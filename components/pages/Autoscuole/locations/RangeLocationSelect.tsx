@@ -18,24 +18,9 @@ export type RangeLocationOption = {
   isPrecise: boolean;
 };
 
-/** Pin del luogo, stesso disegno dell'anteprima approvata (REG-705c). */
-function PinGlyph({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 16 16" className={className} aria-hidden>
-      <path
-        d="M8 14.2s4.6-4.1 4.6-7.6A4.6 4.6 0 0 0 3.4 6.6c0 3.5 4.6 7.6 4.6 7.6Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      />
-      <circle cx="8" cy="6.5" r="1.6" fill="none" stroke="currentColor" strokeWidth="1.4" />
-    </svg>
-  );
-}
-
 /**
  * Luogo di una fascia di disponibilità (REG-705c): bottone su fondo tenue con
- * pin, nome e chevron; menu con «Tutti i luoghi» in cima e i luoghi con
+ * nome e chevron (niente spillo: solo testo, decisione del 20/12/2026); menu con «Tutti i luoghi» in cima e i luoghi con
  * l'indirizzo, spunta su quello scelto. `null` = la fascia vale per tutti i luoghi.
  */
 export function RangeLocationSelect({
@@ -67,7 +52,6 @@ export function RangeLocationSelect({
           current ? "text-[#222222]" : "text-[#6a6a6a]",
         )}
       >
-        <PinGlyph className="size-[15px] shrink-0" />
         <span className="truncate">{current?.name ?? "Tutti i luoghi"}</span>
         <ChevronDown className="ml-auto size-4 shrink-0" strokeWidth={1.8} />
       </DropdownMenuTrigger>

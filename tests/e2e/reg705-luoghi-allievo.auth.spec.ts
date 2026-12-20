@@ -70,8 +70,8 @@ test("interruttore e pausa tra luoghi in Sede e luoghi", async ({ page, request 
     await expect(main).toHaveAttribute("aria-checked", "true");
     await expect(card.getByText("Pausa tra luoghi diversi")).toBeVisible();
 
-    await card.getByRole("button", { name: "Più minuti" }).click();
-    await expect(card.getByTestId("location-change-buffer-minutes")).toHaveText("35 min");
+    await card.getByRole("button", { name: "Più", exact: true }).click();
+    await expect(card.getByTestId("location-change-buffer-minutes")).toHaveText("35 minuti");
     // Il salvataggio dei minuti parte dopo una pausa nei clic.
     await expect
       .poll(async () => (await readSettings(request)).locationChangeBufferMinutes, {

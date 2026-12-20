@@ -288,7 +288,7 @@ test.describe("Autoscuole smoke", () => {
 
     // Sub-tab Generali (default): motore prenotazioni
     await expect(pane.getByText("Prenotazione degli allievi dall'app")).toBeVisible();
-    await expect(pane.getByText("Durata prenotazione allievo")).toBeVisible();
+    await expect(pane.getByText("Durate che l'allievo può scegliere")).toBeVisible();
 
     // Sub-tab Limiti
     await pane.getByRole("tab", { name: "Limiti", exact: true }).click();
@@ -297,14 +297,14 @@ test.describe("Autoscuole smoke", () => {
 
     // Sub-tab Guide
     await pane.getByRole("tab", { name: "Guide", exact: true }).click();
-    await expect(pane.getByText("Consenti scambi tra allievi")).toBeVisible();
-    await expect(pane.getByText("Attiva guide di gruppo")).toBeVisible();
+    await expect(pane.getByText("Scambi tra allievi", { exact: true })).toBeVisible();
+    await expect(pane.getByText("Guide di gruppo", { exact: true })).toBeVisible();
 
     // Sub-tab App allievi ("Notifica slot disponibili domani" è migrata nel
     // pane Promemoria e notifiche — verificata più sotto)
     await pane.getByRole("tab", { name: "App allievi", exact: true }).click();
-    await expect(pane.getByText("Mostra note e percorsi nell'app allievi")).toBeVisible();
-    await expect(pane.getByText("Consenti scelta istruttore")).toBeVisible();
+    await expect(pane.getByText("Note e percorsi nell'app", { exact: true })).toBeVisible();
+    await expect(pane.getByText("Scelta dell'istruttore", { exact: true })).toBeVisible();
 
     // Sub-tab Crediti e annullamenti (REG-780: niente prezzi, auto-save)
     await pane.getByRole("tab", { name: "Crediti e annullamenti", exact: true }).click();

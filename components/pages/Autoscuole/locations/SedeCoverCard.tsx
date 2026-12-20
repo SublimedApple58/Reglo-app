@@ -5,6 +5,7 @@ import { ImageIcon } from "lucide-react";
 
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 
 /** Lato lungo inviato al server: sotto il limite body di Vercel, il server poi normalizza a 1600 px. */
 const UPLOAD_MAX_SIDE = 2000;
@@ -28,18 +29,17 @@ async function shrinkForUpload(file: File): Promise<Blob> {
 
 type Props = {
   name: string;
-  address: string;
   coverPhotoUrl: string | null;
   onChange: (url: string | null) => void;
 };
 
 /**
- * «Foto della sede» in cima a Sede e luoghi (REG-639, anteprima approvata da
- * Tiziano il 28/10): la copertina che gli istruttori vedono nell'app, in
- * Disponibilità. Solo la sede ce l'ha, non i luoghi extra (parcheggi, punti di
- * ritrovo). Senza foto l'app mostra un'immagine d'esempio di Reglo.
+ * Foto della sede a sinistra delle righe «Indirizzo» e «Patenti» (REG-639,
+ * forma del piano 004 fase 8): 300×200 su #F7F7F7, a 390 px a tutta larghezza
+ * sopra le righe. È la copertina che gli istruttori vedono nell'app, in
+ * Disponibilità; senza foto l'app ne mostra una d'esempio. Solo la sede ce l'ha.
  */
-export function SedeCoverCard({ name, address, coverPhotoUrl, onChange }: Props) {
+export function SedeCoverCard({ name, coverPhotoUrl, onChange }: Props) {
   const toast = useFeedbackToast();
   const inputRef = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<"upload" | "remove" | null>(null);
@@ -94,79 +94,53 @@ export function SedeCoverCard({ name, address, coverPhotoUrl, onChange }: Props)
     }
   };
 
-  const linkClass =
-    "cursor-pointer text-sm font-semibold underline decoration-1 underline-offset-2 transition-colors hover:decoration-2 disabled:cursor-default";
+  const frame = "relative aspect-[3/2] w-full overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7] sm:aspect-auto sm:h-[200px] sm:w-[300px]";
 
   return (
-    <div className="py-6" data-testid="sede-cover-card">
-      <div className="text-base font-normal text-[#222222]">Foto della sede</div>
-      <div className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-        La copertina che gli istruttori vedono nell&apos;app. Senza foto, l&apos;app ne mostra una d&apos;esempio.
-      </div>
-
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div className="min-w-0">
-          {coverPhotoUrl ? (
-            <div className="relative aspect-[402/212] overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7]">
-              {/* eslint-disable-next-line @next/next/no-img-element -- URL pubblico R2, niente ottimizzatore */}
-              <img src={coverPhotoUrl} alt={`Foto di ${name}`} className="size-full object-cover" />
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0)_60%,rgba(0,0,0,0.18))]" />
-              {busy === "upload" ? (
-                <div className="absolute inset-0 flex items-center justify-center bg-white/60">
-                  <LoadingDots className="text-foreground" />
-                </div>
-              ) : null}
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={pick}
-              disabled={busy !== null}
-              data-testid="sede-cover-upload"
-              className="flex aspect-[402/212] w-full cursor-pointer flex-col items-center justify-center gap-2.5 rounded-[var(--radius)] border border-dashed border-[#b0b0b0] bg-white transition-colors hover:border-[#222222] disabled:cursor-default"
-            >
-              {busy === "upload" ? (
-                <LoadingDots className="min-h-5 text-foreground" />
-              ) : (
-                <>
-                  <ImageIcon className="size-6 text-[#222222]" strokeWidth={1.5} />
-                  <span className="text-sm font-semibold text-foreground underline decoration-1 underline-offset-[3px]">
-                    Carica una foto
-                  </span>
-                  <span className="text-[13px] font-normal text-[#6a6a6a]">JPG, PNG o WebP</span>
-                </>
-              )}
-            </button>
-          )}
-
-          <div className="mt-3 flex items-start justify-between gap-3">
-            <div className="min-w-0">
-              <div className="truncate text-sm font-normal text-[#222222]">{name}</div>
-              {/* A capo su due righe (mai i puntini): l'indirizzo deve leggersi tutto anche a 390 px. */}
-              <div className="mt-0.5 line-clamp-2 text-[13px] font-normal leading-[1.45] text-[#6a6a6a] [overflow-wrap:anywhere]">
-                Sede principale · {address}
-              </div>
-            </div>
-            {coverPhotoUrl ? (
-              <div className="flex shrink-0 gap-3.5">
-                <button type="button" onClick={pick} disabled={busy !== null} className={`${linkClass} text-foreground`}>
-                  Sostituisci
-                </button>
-                <button
-                  type="button"
-                  onClick={remove}
-                  disabled={busy !== null}
-                  className={`${linkClass} text-[#6a6a6a]`}
-                  data-testid="sede-cover-remove"
-                >
-                  {busy === "remove" ? <LoadingDots /> : "Rimuovi"}
-                </button>
+    <div className="w-full shrink-0 sm:w-[300px]" data-testid="sede-cover-card">
+      {coverPhotoUrl ? (
+        <>
+          <div className={frame}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- URL pubblico R2, niente ottimizzatore */}
+            <img src={coverPhotoUrl} alt={`Foto di ${name}`} className="size-full object-cover" />
+            {busy === "upload" ? (
+              <div className="absolute inset-0 grid place-items-center bg-white/60">
+                <LoadingDots className="text-[#222222]" />
               </div>
             ) : null}
           </div>
-        </div>
-      </div>
-
+          <div className="mt-3 flex gap-4">
+            <RowLink onClick={pick} disabled={busy !== null} className="text-[14px]">
+              Sostituisci
+            </RowLink>
+            <span data-testid="sede-cover-remove" className="contents">
+              <RowLink onClick={() => void remove()} busy={busy === "remove"} disabled={busy === "upload"} className="text-[14px]">
+                Rimuovi
+              </RowLink>
+            </span>
+          </div>
+        </>
+      ) : (
+        <button
+          type="button"
+          onClick={pick}
+          disabled={busy !== null}
+          data-testid="sede-cover-upload"
+          className={`${frame} grid cursor-pointer place-items-center px-2 text-center transition-colors hover:bg-[#f2f2f2] disabled:cursor-default`}
+        >
+          {busy === "upload" ? (
+            <LoadingDots className="text-[#222222]" />
+          ) : (
+            <span className="block text-[14px] leading-5 text-[#6a6a6a]">
+              <ImageIcon className="mx-auto size-7 text-[#222222]" strokeWidth={1.5} />
+              <span className="mt-2 block text-[16px] font-semibold text-[#222222] underline underline-offset-2">
+                Carica una foto
+              </span>
+              <span className="mt-1 block">La copertina che gli istruttori vedono nell&apos;app</span>
+            </span>
+          )}
+        </button>
+      )}
 
       <input
         ref={inputRef}

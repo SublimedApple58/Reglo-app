@@ -89,3 +89,11 @@ action e stesse route di prima.
 testId per gli e2e: `instructor-row`, `instructor-detail`, `week-editor`,
 `special-days`, `special-day-panel`, `vehicle-card`, `vehicle-row-<campo>`,
 `vehicle-mode-*`, `vehicle-exclusive-instructor`, `vehicle-save`.
+
+## Sede e luoghi, Prenotazioni e allievi, Policy tipi guida v2 (piano 004, fase 8, 20/12/2026)
+
+Stesso stile di Istruttori e Veicoli: righe con «Modifica» che aprono il pannello laterale (`settings-v2/atoms.tsx` → `SettingsSidePanel`), numeri a contatore − + (`Stepper`, salvati 600 ms dopo l'ultimo clic con `useDebouncedCommit`), campi dipendenti sotto l'interruttore con dissolvenza.
+
+- **Policy tipi guida** (`settings-v2/PolicyPane.tsx`): spenta = una riga sola; accesa = «Almeno una guida per tipo obbligatorio» e una riga per tipo con il riassunto («Obbligatoria · lun–ven, 18:00–23:00»). «Modifica» apre il pannello con obbligatoria, «A ogni ora | In una fascia», giorni e orario; obbligatoria e fascia si salvano insieme con un «Salva» (`saveLessonType` in `AutoscuoleResourcesPage.tsx`, una richiesta). testId `policy-pane`, `policy-type-<tipo>`.
+- **Sede e luoghi** e **Prenotazioni e allievi**: vedi i file in `locations/` e `tabs/BookingsTab.tsx`; luoghi e indirizzi solo testo con gerarchia, senza icone di posizione (decisione di Tiziano).
+- Atomi comuni (`SettingRow`, `Tiles`, `PanelTitle`, `FADE`, `TIME_FIELD`) spostati da Gestione autonoma in `settings-v2/atoms.tsx`.

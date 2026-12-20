@@ -3,32 +3,18 @@
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { useSettingsSubTab } from "@/components/pages/Autoscuole/settings/settings-url";
-import { SettingRow, SETTING_SELECT_TRIGGER_CLASS } from "@/components/pages/Autoscuole/settings/SettingRow";
 import {
   WEEKLY_LIMIT_MINUTES_MAX,
   WEEKLY_LIMIT_MINUTES_MIN,
   formatDrivingMinutes,
-  minutesToHoursInput,
-  parseHoursInput,
   type WeeklyLimitUnit,
 } from "@/lib/autoscuole/weekly-limit";
 import React from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Loader2 } from "lucide-react";
 import { DatePickerInput } from "@/components/ui/date-picker";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { InlineToggle } from "@/components/ui/inline-toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
-import { ToggleChip } from "@/components/ui/toggle-chip";
 import { useAtomValue } from "jotai";
-import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { LoadingDots } from "@/components/ui/loading-dots";
 import { SignupStartPhaseSection } from "@/components/pages/Autoscuole/settings/SignupStartPhaseSection";
 import PaymentsSettingsPane from "@/components/pages/Autoscuole/PaymentsSettingsPane";
 import { CountUnitSetting } from "@/components/pages/Autoscuole/settings/CountUnitSetting";
@@ -51,10 +37,20 @@ import {
 import type { LicensePathBucket } from "@/lib/autoscuole/license";
 import {
   NATIONAL_HOLIDAYS,
-  nationalHolidayDateLabel,
+  nationalHolidayDate,
 } from "@/lib/autoscuole/national-holidays";
+import { Btn, Choice } from "@/components/agenda-v3/kit";
+import { IcoChevL, IcoChevR, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import {
-} from "@/lib/actions/autoscuole-settings.actions";
+  FADE,
+  PanelTitle,
+  SettingRow,
+  SettingsSidePanel,
+  Stepper,
+  TIME_FIELD,
+  Tiles,
+  useDebouncedCommit,
+} from "@/components/pages/Autoscuole/settings-v2/atoms";
 
 /** I quattro campi che compongono «Prenotazione degli allievi dall'app». */
 export type StudentBookingSettingsValue = {
@@ -171,12 +167,7 @@ const CONSORTIUM_SUB_TABS: Array<{ key: SubTab; label: string }> = [
   { key: "prezzi", label: "Prezzi" },
 ];
 
-const BOOKING_DURATION_OPTIONS = BOOKABLE_LESSON_DURATIONS;
-const APP_BOOKING_ACTOR_OPTIONS = [
-  { value: "students", label: "Solo allievi" },
-  { value: "instructors", label: "Solo istruttori" },
-  { value: "both", label: "Entrambi" },
-] as const;
+const BOOKING_DURATION_OPTIONS: number[] = [...BOOKABLE_LESSON_DURATIONS];
 // REG-426: license-path buckets for the per-path "chi prenota" override.
 // Le didascalie arrivano da `lib/autoscuole/license.ts`: erano ricopiate a mano
 // qui, e una patente nuova (REG-588) le avrebbe lasciate a mentire.
@@ -185,136 +176,21 @@ const LICENSE_PATH_BUCKETS = LICENSE_PATH_BUCKET_KEYS.map((key) => ({
   label: LICENSE_PATH_BUCKET_LABELS[key],
   cats: LICENSE_PATH_BUCKET_CATEGORIES[key],
 }));
-const INSTRUCTOR_BOOKING_MODE_OPTIONS = [
-  { value: "manual_full", label: "Manuale totale" },
-  { value: "manual_engine", label: "Manuale + motore annullamenti" },
-] as const;
+const INSTRUCTOR_BOOKING_MODE_TEXT: Record<string, string> = {
+  manual_full: "Manuale totale",
+  manual_engine: "Manuale con il motore degli annullamenti",
+};
 
-/** Campo con etichetta grigia sopra (select / input), come nei mock. */
-function FieldBlock({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div className="mt-5">
-      <div className="mb-2 text-[14px] font-normal text-[#222222]">{label}</div>
-      {children}
-    </div>
-  );
-}
+const AVAILABILITY_WEEKS_MAX = 12;
 
-const SELECT_TRIGGER_CLASS = SETTING_SELECT_TRIGGER_CLASS;
+const guideText = (n: number) => (n === 1 ? "1 guida" : `${n} guide`);
 
-/** Input numerico auto-save: modifica libera, commit (clamp + save) su blur/Invio. */
-function NumberField({
-  value,
-  min,
-  max,
-  step,
-  onCommit,
-}: {
-  value: number;
-  min: number;
-  max: number;
-  /** Quando c'è, il valore digitato viene arrotondato al multiplo più vicino. */
-  step?: number;
-  onCommit: (v: number) => void;
-}) {
-  const [draft, setDraft] = React.useState(String(value));
-  React.useEffect(() => setDraft(String(value)), [value]);
-  const commit = () => {
-    const raw = Number(draft) || min;
-    const stepped = step && step > 0 ? Math.round(raw / step) * step : raw;
-    const parsed = Math.max(min, Math.min(max, stepped));
-    setDraft(String(parsed));
-    onCommit(parsed);
-  };
-  return (
-    <input
-      type="number"
-      min={min}
-      max={max}
-      step={step}
-      value={draft}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-      }}
-      className="h-12 w-[120px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
-    />
-  );
-}
-
-/** REG-782: ore del limite settimanale («4», «4,5», «4:30») → minuti, commit su blur/Invio. */
-function HoursField({
-  value,
-  onCommit,
-  testId = "weekly-limit-hours",
-}: {
-  value: number;
-  onCommit: (minutes: number) => void;
-  testId?: string;
-}) {
-  const [draft, setDraft] = React.useState(minutesToHoursInput(value));
-  React.useEffect(() => setDraft(minutesToHoursInput(value)), [value]);
-  const commit = () => {
-    const parsed = parseHoursInput(draft);
-    if (parsed === null) {
-      setDraft(minutesToHoursInput(value));
-      return;
-    }
-    const clamped = Math.max(WEEKLY_LIMIT_MINUTES_MIN, Math.min(WEEKLY_LIMIT_MINUTES_MAX, parsed));
-    setDraft(minutesToHoursInput(clamped));
-    if (clamped !== value) onCommit(clamped);
-  };
-  return (
-    <input
-      type="text"
-      inputMode="decimal"
-      value={draft}
-      onChange={(e) => setDraft(e.target.value)}
-      onBlur={commit}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-      }}
-      data-testid={testId}
-      className="h-12 w-[120px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
-    />
-  );
-}
-
-/** REG-840: il campo cambia con l'unità con una dissolvenza breve, senza salti. */
-function UnitSwap({ unit, children }: { unit: WeeklyLimitUnit; children: React.ReactNode }) {
-  return (
-    <AnimatePresence mode="wait" initial={false}>
-      <motion.div
-        key={unit}
-        initial={{ opacity: 0, y: 3 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: -3 }}
-        transition={{ duration: 0.16, ease: [0.32, 0.72, 0, 1] }}
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
-  );
-}
-
-/** REG-840: sotto il campo, in grigio, da dove viene l'unità (e le ore a parole). */
-function UnitHint({ unit, minutes }: { unit: WeeklyLimitUnit; minutes: number }) {
-  return (
-    <div className="mt-2 text-[13px] font-normal text-[#6a6a6a]">
-      {unit === "minutes"
-        ? `${formatDrivingMinutes(minutes)}. Conta la durata di ogni guida, come scelto in Generali.`
-        : "Ogni guida conta una, come scelto in Generali."}
-    </div>
-  );
-}
-
-/** Tooltip informativo (i) sul titolo, come nel proto guide di gruppo. */
+/** Tooltip informativo (i) accanto al titolo. */
 function InfoTooltip({ text }: { text: string }) {
   const [open, setOpen] = React.useState(false);
   return (
     <span
-      className="relative inline-flex items-center"
+      className="relative ml-1.5 inline-flex translate-y-[2px] items-center"
       onMouseEnter={() => setOpen(true)}
       onMouseLeave={() => setOpen(false)}
       onClick={(e) => { e.stopPropagation(); setOpen((prev) => !prev); }}
@@ -325,7 +201,7 @@ function InfoTooltip({ text }: { text: string }) {
         <circle cx="7" cy="4.2" r="0.85" fill="#b0b0b0" />
       </svg>
       {open && (
-        <span className="absolute bottom-[calc(100%+8px)] left-1/2 z-30 w-[240px] -translate-x-1/2 rounded-[8px] bg-[#222222] px-[11px] py-[9px] text-[11.5px] font-normal normal-case leading-[1.45] tracking-normal text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)]">
+        <span className="absolute bottom-[calc(100%+8px)] left-1/2 z-30 w-[240px] -translate-x-1/2 rounded-[8px] bg-[#222222] px-[11px] py-[9px] text-[12px] font-normal leading-[1.45] tracking-normal text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)]">
           {text}
           <span className="absolute left-1/2 top-full -translate-x-1/2 border-[5px] border-transparent border-t-[#222222]" />
         </span>
@@ -334,109 +210,98 @@ function InfoTooltip({ text }: { text: string }) {
   );
 }
 
-/** Icone delle festività nazionali (path SVG dal proto, stile lucide). */
-function HolidayIcon({ id }: { id: string }) {
-  const paths: Record<string, React.ReactNode> = {
-    capodanno: (<><path d="M5.8 11.3 2 22l10.7-3.79" /><path d="M4 3h.01" /><path d="M22 8h.01" /><path d="M15 2h.01" /><path d="M22 20h.01" /><path d="m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10" /><path d="m22 13-.82-.33c-.86-.34-1.82.2-1.98 1.11c-.11.7-.72 1.22-1.43 1.22H17" /><path d="m11 2 .33.82c.34.86-.2 1.82-1.11 1.98C9.52 4.9 9 5.52 9 6.23V7" /><path d="M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z" /></>),
-    epifania: (<><path d="M6 3h11a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" /><path d="M7 8v6a5 5 0 0 0 5 5h3a3 3 0 0 0 1.1-5.8L15 12V8" /></>),
-    pasqua: <path d="M12 22c6.23-.05 7.87-5.57 7.5-10-.36-4.34-3.95-9.96-7.5-10-3.55.04-7.14 5.66-7.5 10-.37 4.43 1.27 9.95 7.5 10z" />,
-    pasquetta: (<><path d="M13 16a3 3 0 0 1 2.24 5" /><path d="M18 12h.01" /><path d="M18 21h-8a4 4 0 0 1-4-4 7 7 0 0 1 7-7h.2L9.6 6.4a1 1 0 1 1 2.8-2.8L15.8 7h.2c3.3 0 6 2.7 6 6v1a2 2 0 0 1-2 2h-1a3 3 0 0 0-3 3" /><path d="M20 8.54V4a2 2 0 1 0-4 0v3" /><path d="M7.612 12.524a3 3 0 1 0-1.6 4.3" /></>),
-    liberazione: (<><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z" /><line x1="4" y1="22" x2="4" y2="15" /></>),
-    lavoro: (<><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" /><rect x="2" y="6" width="20" height="14" rx="2" /></>),
-    repubblica: (<><line x1="3" y1="22" x2="21" y2="22" /><line x1="6" y1="18" x2="6" y2="11" /><line x1="10" y1="18" x2="10" y2="11" /><line x1="14" y1="18" x2="14" y2="11" /><line x1="18" y1="18" x2="18" y2="11" /><polygon points="12 2 20 7 4 7" /></>),
-    ferragosto: (<><circle cx="12" cy="12" r="4" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" /></>),
-    ognissanti: (<><path d="M12 2.5c1.4 1.7 2 2.7 2 3.7a2 2 0 0 1-4 0c0-1 .6-2 2-3.7z" /><path d="M12 8v1.5" /><path d="M9 10.5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 10.5V21H9z" /></>),
-    immacolata: (<><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .962 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.962 0z" /><path d="M20 3v4" /><path d="M22 5h-4" /><path d="M4 17v2" /><path d="M5 18H3" /></>),
-    natale: (<><rect x="3" y="8" width="18" height="4" rx="1" /><path d="M12 8v13" /><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7" /><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5" /></>),
-    stefano: (<><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /><path d="M3 11v5a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z" /><path d="M5 18v2" /><path d="M19 18v2" /></>),
-  };
+/** Interruttore delle righe (stesso delle altre Impostazioni v2). */
+const Switch = ({ checked, onToggle }: { checked: boolean; onToggle: () => void }) => (
+  <InlineToggle checked={checked} onChange={onToggle} size="lg" />
+);
+
+/** Contatore − + che salva 600 ms dopo l'ultimo clic. */
+function CommitStepper({
+  value,
+  onCommit,
+  testId,
+  ...rest
+}: Omit<React.ComponentProps<typeof Stepper>, "onChange"> & { onCommit: (v: number) => void; testId?: string }) {
+  const [draft, change] = useDebouncedCommit(value, onCommit);
   return (
-    <svg
-      width={17}
-      height={17}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="shrink-0"
-    >
-      {paths[id] ?? <circle cx="12" cy="12" r="9" />}
-    </svg>
+    <span data-testid={testId} className="inline-flex">
+      <Stepper value={draft} onChange={change} {...rest} />
+    </span>
   );
 }
 
-/** Card collassabile "Mostra festività" del proto: lista preset con toggle. */
-function NationalHolidaysCard({
-  disabledIds,
-  onToggle,
-}: {
-  disabledIds: string[];
-  onToggle: (id: string) => void;
-}) {
-  const [open, setOpen] = React.useState(false);
-  const year = new Date().getFullYear();
-  const activeCount = NATIONAL_HOLIDAYS.length - disabledIds.length;
+/** Riga interna a una riga (dettagli che dipendono dall'interruttore sopra). */
+function SubRow({ title, sub, right }: { title: string; sub?: React.ReactNode; right: React.ReactNode }) {
   return (
-    <div className="mt-4 border-y border-[#ebebeb]">
-      <button
-        type="button"
-        onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full cursor-pointer select-none items-center justify-between py-4"
-      >
-        <span className="text-[15px] font-normal text-[#222222]">
-          Mostra festività ({activeCount})
-        </span>
-        <ChevronDown
-          className={cn("size-4 text-[#222222] transition-transform duration-200", open && "rotate-180")}
-          strokeWidth={2}
-        />
-      </button>
-      {open && (
-        <div className="flex flex-col gap-px border-t border-[#ebebeb] py-1.5">
-          {NATIONAL_HOLIDAYS.map((holiday) => {
-            const active = !disabledIds.includes(holiday.id);
-            return (
-              <div
-                key={holiday.id}
-                className="-mx-3 flex cursor-pointer items-center justify-between rounded-[8px] px-3 py-2.5 transition-colors hover:bg-[#f7f7f7]"
-                onClick={() => onToggle(holiday.id)}
-              >
-                <div className={cn("flex items-center gap-3", active ? "text-[#6a6a6a]" : "text-[#c0c0c0]")}>
-                  <HolidayIcon id={holiday.id} />
-                  <div className="flex flex-col gap-px">
-                    <span className={cn("text-[15px] font-normal", active ? "text-[#222222]" : "text-[#a0a0a0]")}>
-                      {holiday.label}
-                    </span>
-                    <span className={cn("text-[13px] font-normal", active ? "text-[#6a6a6a]" : "text-[#c0c0c0]")}>
-                      {nationalHolidayDateLabel(holiday, year)}
-                    </span>
-                  </div>
-                </div>
-                <InlineToggle checked={active} size="lg" />
-              </div>
-            );
-          })}
-        </div>
-      )}
+    <div className="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-t border-[#ebebeb] pt-5">
+      <div className="min-w-[200px] flex-1">
+        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
+        {sub ? <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</div> : null}
+      </div>
+      {right}
     </div>
   );
 }
 
+/** Contatore a guide o a ore, secondo «Le guide si contano». */
+function UnitStepper({
+  unit,
+  lessons,
+  minutes,
+  onLessons,
+  onMinutes,
+  minutesTestId,
+  ariaLabel,
+}: {
+  unit: WeeklyLimitUnit;
+  lessons: number;
+  minutes: number;
+  onLessons: (v: number) => void;
+  onMinutes: (v: number) => void;
+  minutesTestId: string;
+  ariaLabel: string;
+}) {
+  return unit === "minutes" ? (
+    <CommitStepper
+      key="minutes"
+      testId={minutesTestId}
+      value={minutes}
+      onCommit={onMinutes}
+      min={WEEKLY_LIMIT_MINUTES_MIN}
+      max={WEEKLY_LIMIT_MINUTES_MAX}
+      step={30}
+      label={formatDrivingMinutes}
+      ariaLabel={ariaLabel}
+    />
+  ) : (
+    <CommitStepper key="lessons" value={lessons} onCommit={onLessons} min={1} max={50} label={guideText} ariaLabel={ariaLabel} />
+  );
+}
+
 /**
- * Pane unificato "Prenotazioni e allievi": fonde il vecchio pane Prenotazioni
- * (configurazione motore) e Gestione allievi (regole verso gli allievi) in
- * quattro sub-tab: Generali / Limiti / Guide / App allievi.
+ * Pane unificato "Prenotazioni e allievi" (UI v2, piano 004 fase 8): righe
+ * con interruttore, contatori − + e righe «Modifica» che aprono il pannello
+ * laterale. Sotto-schede Generali / Limiti / Guide / App allievi / Crediti.
  */
 
 type StudentBookingModeValue = "open" | "exceptions" | "closed";
+type StudentBookingChoice = StudentBookingModeValue | "per_path";
 
-const STUDENT_BOOKING_MODE_OPTIONS: Array<{ value: StudentBookingModeValue; label: string }> = [
-  { value: "open", label: "Attiva" },
-  { value: "exceptions", label: "Solo eccezioni" },
-  { value: "closed", label: "Disattiva" },
+const MODE_OPTIONS: Array<{ value: StudentBookingModeValue; label: string; sub: string }> = [
+  { value: "open", label: "Attiva per gli allievi", sub: "Gli allievi prenotano quando vogliono." },
+  { value: "exceptions", label: "Solo eccezioni", sub: "Gli allievi prenotano solo nei casi che scegli." },
+  { value: "closed", label: "Disattivata", sub: "Le guide le fissano istruttori e segreteria." },
 ];
+const PER_PATH_OPTION = {
+  value: "per_path" as const,
+  label: "Diversa per percorso",
+  sub: "Una regola per auto, moto e patenti superiori.",
+};
+const MODE_SHORT: Record<StudentBookingModeValue, string> = {
+  open: "attiva",
+  exceptions: "solo eccezioni",
+  closed: "disattivata",
+};
 
 const EXCEPTION_ROWS: Array<{
   key: "slotFill" | "groupSeats" | "lastMinute";
@@ -446,17 +311,17 @@ const EXCEPTION_ROWS: Array<{
   {
     key: "slotFill",
     title: "Slot liberato da un annullamento",
-    description: "Quando un allievo annulla, gli altri ricevono una notifica: il primo che conferma prende il posto.",
+    description: "Gli altri allievi ricevono una notifica: il primo che conferma prende il posto.",
   },
   {
     key: "groupSeats",
-    title: "Posti liberi nelle guide di gruppo",
-    description: "Quando si libera un posto in una guida di gruppo, chi partecipa alle guide di gruppo può prenderlo.",
+    title: "Posti liberi nei gruppi",
+    description: "Chi partecipa alle guide di gruppo può prendere un posto che si libera.",
   },
   {
     key: "lastMinute",
     title: "Ultimo minuto",
-    description: "Gli allievi possono prenotare da soli i posti ancora vuoti nelle prossime ore.",
+    description: "Gli allievi prenotano da soli i posti ancora vuoti nelle prossime ore.",
   },
 ];
 
@@ -473,43 +338,26 @@ export const toExceptions = (ex: StudentBookingExceptions): StudentBookingExcept
   slotFill: ex.slotFill || (!ex.groupSeats && !ex.lastMinute),
 });
 
-/** Ore dell'ultimo minuto: si salva all'uscita dal campo, valore limitato 1–168. */
-function LastMinuteHoursInput({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
-  const [draft, setDraft] = React.useState(String(value));
-  React.useEffect(() => setDraft(String(value)), [value]);
-  const commit = () => {
-    const n = Math.round(Number(draft));
-    if (!Number.isFinite(n) || draft.trim() === "") {
-      setDraft(String(value));
-      return;
-    }
-    const clamped = Math.min(LAST_MINUTE_HOURS_MAX, Math.max(LAST_MINUTE_HOURS_MIN, n));
-    setDraft(String(clamped));
-    if (clamped !== value) onCommit(clamped);
-  };
+/** Ore dell'ultimo minuto: contatore − + (1–168), salva al rilascio. */
+function LastMinuteHours({ value, onCommit }: { value: number; onCommit: (v: number) => void }) {
   return (
-    <div className="mt-3 flex items-center gap-3">
-      <input
-        type="number"
-        inputMode="numeric"
+    <div className="mt-3 flex flex-wrap items-center gap-3">
+      <CommitStepper
+        value={value}
+        onCommit={onCommit}
         min={LAST_MINUTE_HOURS_MIN}
         max={LAST_MINUTE_HOURS_MAX}
-        value={draft}
-        onChange={(e) => setDraft(e.target.value)}
-        onBlur={commit}
-        onKeyDown={(e) => {
-          if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-        }}
-        aria-label="Ore dell'ultimo minuto"
-        className="h-12 w-[96px] rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+        label={(h) => (h === 1 ? "1 ora" : `${h} ore`)}
+        ariaLabel="Ore dell'ultimo minuto"
+        width={80}
       />
-      <span className="text-[14px] font-normal text-[#6a6a6a]">ore prima della guida</span>
+      <span className="text-[14px] text-[#6a6a6a]">prima della guida</span>
     </div>
   );
 }
 
-/** Elenco eccezioni (riquadro bordato del prototipo). `compact` = dentro una riga percorso.
- * Usato anche dal gruppo autonomo (InstructorsTab). */
+/** Elenco eccezioni. `compact` = dentro una riga percorso.
+ * Usato anche dal gruppo autonomo (Gestione autonoma dell'istruttore). */
 export function ExceptionsList({
   value,
   onChange,
@@ -520,8 +368,8 @@ export function ExceptionsList({
   compact?: boolean;
 }) {
   return (
-    <div className={cn(!compact && "mt-4 border-y border-[#ebebeb]")}>
-      {EXCEPTION_ROWS.map((row, i) => {
+    <div className={cn(!compact && "mt-4 border-t border-[#ebebeb]")}>
+      {EXCEPTION_ROWS.map((row) => {
         const checked = value[row.key];
         const toggle = () => {
           const next = { ...value, [row.key]: !checked };
@@ -530,22 +378,12 @@ export function ExceptionsList({
           onChange(next);
         };
         return (
-          <div
-            key={row.key}
-            className={cn(
-              compact ? "py-3 pl-5" : "py-4",
-              i > 0 && !compact && "border-t border-[#ebebeb]",
-            )}
-          >
-            <div className="flex items-center justify-between gap-6">
+          <div key={row.key} className={cn("border-b border-[#ebebeb]", compact ? "py-3 pl-5" : "py-5")}>
+            <div className="flex items-start justify-between gap-6">
               <div className="min-w-0">
-                <div className={cn("font-normal text-[#222222]", compact ? "text-[15px]" : "text-base")}>
-                  {row.title}
-                </div>
+                <div className="text-[16px] leading-5 text-[#222222]">{row.title}</div>
                 {!compact ? (
-                  <div className="mt-0.5 max-w-[620px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
-                    {row.description}
-                  </div>
+                  <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{row.description}</div>
                 ) : null}
               </div>
               <InlineToggle checked={checked} onChange={toggle} size="lg" />
@@ -559,7 +397,7 @@ export function ExceptionsList({
                   exit={{ height: 0, opacity: 0, overflow: "hidden" }}
                   transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
                 >
-                  <LastMinuteHoursInput
+                  <LastMinuteHours
                     value={value.lastMinuteHours}
                     onCommit={(hours) => onChange({ ...value, lastMinuteHours: hours })}
                   />
@@ -573,20 +411,9 @@ export function ExceptionsList({
   );
 }
 
-/**
- * «Prenotazione degli allievi dall'app»: Attiva / Solo eccezioni / Disattiva,
- * con eccezioni per percorso patente. Sotto il cofano resta `appBookingActors`
- * (+ per percorso) e `studentBookingExceptions` (+ per percorso).
- */
-function StudentBookingField({
-  value,
-  onChange,
-  onOpenLimits,
-}: {
-  value: StudentBookingSettingsValue;
-  onChange: (next: StudentBookingSettingsValue) => void;
-  onOpenLimits: () => void;
-}) {
+// ── «Prenotazione degli allievi dall'app»: logica (pura) sui quattro campi ──
+
+function bookingState(value: StudentBookingSettingsValue) {
   const byPath = value.appBookingActorsByPath;
   const perPath = Boolean(byPath.moto || byPath.auto || byPath.pro);
   const defaultMode = modeOf(value.appBookingActors, value.studentBookingExceptions);
@@ -594,7 +421,6 @@ function StudentBookingField({
   const bucketExceptions = (key: LicensePathBucket) =>
     value.studentBookingExceptionsByPath[key] ?? value.studentBookingExceptions;
   const bucketMode = (key: LicensePathBucket) => modeOf(bucketActors(key), bucketExceptions(key));
-
   // «Anche gli istruttori» vale per tutto ciò che è «Attiva».
   const openActors = perPath
     ? LICENSE_PATH_BUCKETS.filter((b) => bucketMode(b.key) === "open").map((b) => bucketActors(b.key))
@@ -605,7 +431,6 @@ function StudentBookingField({
   const openValue = instructorsToo || (openActors.length === 0 && value.appBookingActors !== "students")
     ? "both"
     : "students";
-
   const applyMode = (
     mode: StudentBookingModeValue,
     ex: StudentBookingExceptions,
@@ -614,193 +439,86 @@ function StudentBookingField({
     if (mode === "exceptions") return { actors: "instructors", exceptions: toExceptions(ex) };
     return { actors: "instructors", exceptions: { ...ex, enabled: false } };
   };
-
-  const setDefaultMode = (v: string) => {
-    if (v === "per_path") {
-      // Parte da tre percorsi uguali al valore attuale.
-      const ex = value.studentBookingExceptions;
-      onChange({
-        ...value,
-        appBookingActorsByPath: { moto: value.appBookingActors, auto: value.appBookingActors, pro: value.appBookingActors },
-        studentBookingExceptionsByPath: { moto: ex, auto: ex, pro: ex },
-      });
-      return;
-    }
-    const next = applyMode(v as StudentBookingModeValue, value.studentBookingExceptions);
-    onChange({
-      appBookingActors: next.actors,
-      studentBookingExceptions: next.exceptions,
-      appBookingActorsByPath: {},
-      studentBookingExceptionsByPath: {},
-    });
-  };
-
-  const setBucket = (key: LicensePathBucket, actors: string, exceptions: StudentBookingExceptions) =>
-    onChange({
-      ...value,
-      appBookingActorsByPath: { ...byPath, [key]: actors },
-      studentBookingExceptionsByPath: { ...value.studentBookingExceptionsByPath, [key]: exceptions },
-    });
-
-  const setInstructorsToo = (on: boolean) => {
-    const actors = on ? "both" : "students";
-    if (!perPath) {
-      onChange({ ...value, appBookingActors: actors });
-      return;
-    }
-    const nextByPath = { ...byPath };
-    for (const b of LICENSE_PATH_BUCKETS) {
-      if (bucketMode(b.key) === "open") nextByPath[b.key] = actors;
-    }
-    onChange({ ...value, appBookingActorsByPath: nextByPath });
-  };
-
-  return (
-    <>
-      <SettingRow
-        title="Prenotazione degli allievi dall'app"
-        description="Attiva: gli allievi prenotano quando vogliono. Solo eccezioni: prenotano solo nei casi che scegli tu. Disattiva: le guide le fissano solo istruttori e segreteria."
-        control={
-          <Select value={perPath ? "per_path" : defaultMode} onValueChange={setDefaultMode}>
-            <SelectTrigger className={cn(SELECT_TRIGGER_CLASS, "w-[280px]")}>
-              <SelectValue placeholder="Seleziona" />
-            </SelectTrigger>
-            <SelectContent>
-              {STUDENT_BOOKING_MODE_OPTIONS.map((option) => (
-                <SelectItem key={option.value} value={option.value}>
-                  {option.label}
-                </SelectItem>
-              ))}
-              <SelectItem value="per_path">Differenzia per percorso patente…</SelectItem>
-            </SelectContent>
-          </Select>
-        }
-      />
-
-      <AnimatePresence initial={false} mode="wait">
-        {perPath ? (
-          <motion.div
-            key="per-path"
-            initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-            animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-            exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-            transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <div className="mt-4 border-y border-[#ebebeb]">
-              {LICENSE_PATH_BUCKETS.map((bucket, i) => {
-                const mode = bucketMode(bucket.key);
-                const ex = bucketExceptions(bucket.key);
-                return (
-                  <div key={bucket.key} className={cn(i > 0 && "border-t border-[#ebebeb]")}>
-                    <div className="flex items-center justify-between gap-4 py-3.5">
-                      <div className="min-w-0">
-                        <div className="text-[15px] font-normal text-[#222222]">{bucket.label}</div>
-                        <div className="mt-0.5 text-[13px] font-normal text-[#6a6a6a]">{bucket.cats}</div>
-                      </div>
-                      <Select
-                        value={mode}
-                        onValueChange={(v) => {
-                          const next = applyMode(v as StudentBookingModeValue, ex);
-                          setBucket(bucket.key, next.actors, next.exceptions);
-                        }}
-                      >
-                        <SelectTrigger className={cn(SELECT_TRIGGER_CLASS, "w-[200px]")}>
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {STUDENT_BOOKING_MODE_OPTIONS.map((option) => (
-                            <SelectItem key={option.value} value={option.value}>
-                              {option.label}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
-                      </Select>
-                    </div>
-                    <AnimatePresence initial={false}>
-                      {mode === "exceptions" ? (
-                        <motion.div
-                          key="exceptions"
-                          initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-                          animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-                          exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-                          transition={{ duration: 0.22, ease: [0.25, 0.1, 0.25, 1] }}
-                          className="border-t border-[#ebebeb] pb-2"
-                        >
-                          <ExceptionsList
-                            compact
-                            value={ex}
-                            onChange={(nextEx) =>
-                              setBucket(bucket.key, nextEx.enabled ? "instructors" : bucketActors(bucket.key), nextEx)
-                            }
-                          />
-                        </motion.div>
-                      ) : null}
-                    </AnimatePresence>
-                  </div>
-                );
-              })}
-            </div>
-          </motion.div>
-        ) : defaultMode === "exceptions" ? (
-          <motion.div
-            key="exceptions"
-            initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-            animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-            exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-            transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <ExceptionsList
-              value={value.studentBookingExceptions}
-              onChange={(nextEx) => onChange({ ...value, studentBookingExceptions: nextEx })}
-            />
-          </motion.div>
-        ) : defaultMode === "closed" ? (
-          <motion.div
-            key="closed"
-            initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-            animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-            exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-            transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
-          >
-            <div className="mt-4 max-w-[620px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
-              Gli allievi non possono prenotare in nessun caso e non ricevono notifiche di posti liberi. Le guide le
-              fissano istruttori e segreteria.
-            </div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
-
-      {openActors.length > 0 ? (
-        <div className="mt-6">
-          <SettingRow
-            title="Anche gli istruttori prenotano dall'app"
-            description={
-              perPath
-                ? "Vale per i percorsi con prenotazione attiva. Con «Solo eccezioni» e «Disattiva» gli istruttori prenotano sempre."
-                : "Gli istruttori possono fissare le guide degli allievi dal telefono."
-            }
-            checked={instructorsToo}
-            onToggle={() => setInstructorsToo(!instructorsToo)}
-          />
-        </div>
-      ) : null}
-
-      {perPath || defaultMode === "exceptions" ? (
-        <p className="mt-5 text-[14px] font-normal text-[#6a6a6a]">
-          Gli scambi tra allievi non dipendono da qui: si attivano in{" "}
-          <button
-            type="button"
-            onClick={onOpenLimits}
-            className="cursor-pointer text-foreground underline underline-offset-2"
-          >
-            Limiti
-          </button>
-          .
-        </p>
-      ) : null}
-    </>
-  );
+  const setBucket = (
+    key: LicensePathBucket,
+    actors: string,
+    exceptions: StudentBookingExceptions,
+  ): StudentBookingSettingsValue => ({
+    ...value,
+    appBookingActorsByPath: { ...byPath, [key]: actors },
+    studentBookingExceptionsByPath: { ...value.studentBookingExceptionsByPath, [key]: exceptions },
+  });
+  return { byPath, perPath, defaultMode, bucketActors, bucketExceptions, bucketMode, openActors, instructorsToo, applyMode, setBucket };
 }
+
+function chooseDefault(value: StudentBookingSettingsValue, v: StudentBookingChoice): StudentBookingSettingsValue {
+  if (v === "per_path") {
+    // Parte da tre percorsi uguali al valore attuale.
+    const ex = value.studentBookingExceptions;
+    return {
+      ...value,
+      appBookingActorsByPath: { moto: value.appBookingActors, auto: value.appBookingActors, pro: value.appBookingActors },
+      studentBookingExceptionsByPath: { moto: ex, auto: ex, pro: ex },
+    };
+  }
+  const next = bookingState(value).applyMode(v, value.studentBookingExceptions);
+  return {
+    appBookingActors: next.actors,
+    studentBookingExceptions: next.exceptions,
+    appBookingActorsByPath: {},
+    studentBookingExceptionsByPath: {},
+  };
+}
+
+function withInstructorsToo(value: StudentBookingSettingsValue, on: boolean): StudentBookingSettingsValue {
+  const st = bookingState(value);
+  const actors = on ? "both" : "students";
+  if (!st.perPath) return { ...value, appBookingActors: actors };
+  const nextByPath = { ...st.byPath };
+  for (const b of LICENSE_PATH_BUCKETS) {
+    if (st.bucketMode(b.key) === "open") nextByPath[b.key] = actors;
+  }
+  return { ...value, appBookingActorsByPath: nextByPath };
+}
+
+const exceptionsText = (ex: StudentBookingExceptions) =>
+  [
+    ex.slotFill && "slot liberati da un annullamento",
+    ex.groupSeats && "posti liberi nei gruppi",
+    ex.lastMinute && `ultimo minuto (${ex.lastMinuteHours === 1 ? "1 ora" : `${ex.lastMinuteHours} ore`})`,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+const bucketShort = (label: string) => {
+  const s = label.replace(/^Percorso\s+/i, "");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+};
+
+function bookingSummary(value: StudentBookingSettingsValue): string {
+  const st = bookingState(value);
+  if (st.perPath) {
+    return `Diversa per percorso: ${LICENSE_PATH_BUCKETS.map((b) => `${bucketShort(b.label)} ${MODE_SHORT[st.bucketMode(b.key)]}`).join(" · ")}`;
+  }
+  if (st.defaultMode === "open") return "Attiva: gli allievi prenotano quando vogliono";
+  if (st.defaultMode === "exceptions") return `Solo eccezioni: ${exceptionsText(value.studentBookingExceptions)}`;
+  return "Disattivata: le guide le fissano istruttori e segreteria";
+}
+
+const formatDateLong = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  if (!y || !m || !d) return iso;
+  return new Date(y, m - 1, d).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
+};
+
+/** «1 gennaio», «5 aprile» (data yyyy-mm-dd). */
+const holidayDayText = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("it-IT", { day: "numeric", month: "long" });
+};
+
+const DATE_FIELD =
+  "h-12 w-full rounded-[var(--radius)] border border-[#b0b0b0] px-3.5 shadow-none hover:border-[#222222] hover:shadow-none";
 
 export default function BookingsTab({
   availabilityWeeks,
@@ -808,9 +526,7 @@ export default function BookingsTab({
   bookingMinStartDate,
   setBookingMinStartDate,
   appBookingActors,
-  setAppBookingActors,
   appBookingActorsByPath,
-  setAppBookingActorsByPath: _setAppBookingActorsByPath,
   studentBookingExceptions,
   studentBookingExceptionsByPath,
   onStudentBookingChange,
@@ -878,7 +594,6 @@ export default function BookingsTab({
   setMotoGroupExactCategoryOnly,
   instructorPreferenceEnabled,
   setInstructorPreferenceEnabled,
-  toast,
 }: BookingsTabProps) {
   const company = useAtomValue(companyAtom);
   const consortium = isConsortium(company?.services ?? null);
@@ -892,169 +607,201 @@ export default function BookingsTab({
     examPriorityPausedUntil && new Date(examPriorityPausedUntil) > new Date(),
   );
 
+  // ── Prenotazione degli allievi dall'app ──
+  const booking: StudentBookingSettingsValue = {
+    appBookingActors,
+    appBookingActorsByPath: appBookingActorsByPath ?? {},
+    studentBookingExceptions,
+    studentBookingExceptionsByPath,
+  };
+  const bState = bookingState(booking);
+  // La modalità istruttore serve se gli istruttori sono coinvolti in un
+  // valore qualsiasi (default o uno dei percorsi).
+  const instructorsInvolved = bState.perPath
+    ? [bState.byPath.moto, bState.byPath.auto, bState.byPath.pro].some((v) => v === "instructors" || v === "both")
+    : appBookingActors === "instructors" || appBookingActors === "both";
+
+  const [actorsOpen, setActorsOpen] = React.useState(false);
+  const [actorsView, setActorsView] = React.useState<"main" | LicensePathBucket>("main");
+  const [dBooking, setDBooking] = React.useState<StudentBookingSettingsValue>(booking);
+  const dState = bookingState(dBooking);
+  const dChoice: StudentBookingChoice = dState.perPath ? "per_path" : dState.defaultMode;
+  const openActors = () => {
+    setDBooking(booking);
+    setActorsView("main");
+    setActorsOpen(true);
+  };
+  const saveActors = () => {
+    if (JSON.stringify(dBooking) !== JSON.stringify(booking)) onStudentBookingChange(dBooking);
+    setActorsOpen(false);
+  };
+
+  // ── Modalità degli istruttori ──
+  const [modeOpen, setModeOpen] = React.useState(false);
+  const [dMode, setDMode] = React.useState(instructorBookingMode);
+  const saveMode = () => {
+    if (dMode !== instructorBookingMode) setInstructorBookingMode(dMode);
+    setModeOpen(false);
+  };
+
+  // ── Prenotazioni aperte dal ──
+  const [startOpen, setStartOpen] = React.useState(false);
+  const [dStartKind, setDStartKind] = React.useState<"always" | "date">("always");
+  const [dStartDate, setDStartDate] = React.useState("");
+  const openStart = () => {
+    setDStartKind(bookingMinStartDate ? "date" : "always");
+    setDStartDate(bookingMinStartDate);
+    setStartOpen(true);
+  };
+  const saveStart = () => {
+    const next = dStartKind === "always" ? "" : dStartDate;
+    if (next !== bookingMinStartDate) setBookingMinStartDate(next);
+    setStartOpen(false);
+  };
+
+  // ── Festività ──
+  const [holidaysOpen, setHolidaysOpen] = React.useState(false);
+  const [dHolEnabled, setDHolEnabled] = React.useState(nationalHolidaysEnabled);
+  const [dHolDisabled, setDHolDisabled] = React.useState<string[]>(nationalHolidaysDisabled);
+  const holidayYear = new Date().getFullYear();
+  const closedHolidays = NATIONAL_HOLIDAYS.filter((h) => !nationalHolidaysDisabled.includes(h.id)).length;
+  const openHolidays = () => {
+    setDHolEnabled(nationalHolidaysEnabled);
+    setDHolDisabled(nationalHolidaysDisabled);
+    setHolidaysOpen(true);
+  };
+  const saveHolidays = () => {
+    if (dHolEnabled !== nationalHolidaysEnabled) setNationalHolidaysEnabled(dHolEnabled);
+    const sameList =
+      dHolDisabled.length === nationalHolidaysDisabled.length &&
+      dHolDisabled.every((id) => nationalHolidaysDisabled.includes(id));
+    if (!sameList) setNationalHolidaysDisabled(dHolDisabled);
+    setHolidaysOpen(false);
+  };
+
+  const weeks = Math.min(AVAILABILITY_WEEKS_MAX, Math.max(1, Number(availabilityWeeks) || 1));
+
   return (
     <div data-testid="bookings-pane">
-      {/* ── Sub-tab Generali / Limiti / Guide / App allievi ── */}
-      <UnderlineTabs className="-mx-6 px-6 sm:mx-0 sm:px-0" items={subTabs} value={subTab} onChange={setSubTab} ariaLabel="Prenotazioni e allievi" />
+      {/* ── Sotto-schede: sempre lo stesso componente, sempre montato ── */}
+      <UnderlineTabs
+        size="lg"
+        className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0"
+        items={subTabs}
+        value={subTab}
+        onChange={setSubTab}
+        ariaLabel="Prenotazioni e allievi"
+      />
 
       {/* ══ GENERALI ══ */}
-      <div className={cn("divide-y divide-[#ebebeb]", subTab !== "generali" && "hidden")}>
-        {/* REG-840: l'unità unica, letta da crediti, limite settimanale e blocco. */}
-        <div className="py-6">
+      <div className={cn(FADE, subTab !== "generali" && "hidden")}>
+        <section className="mt-2">
+          <SectionHead title="Prenotazione" />
+          {/* REG-840: l'unità unica, letta da crediti, limite settimanale e blocco. */}
           <CountUnitSetting unit={countUnit} onSwitched={onCountUnitSwitched} />
-        </div>
-        <div className="py-6">
-          <StudentBookingField
-            value={{
-              appBookingActors,
-              appBookingActorsByPath: appBookingActorsByPath ?? {},
-              studentBookingExceptions,
-              studentBookingExceptionsByPath,
-            }}
-            onChange={onStudentBookingChange}
-            onOpenLimits={() => setSubTab("limiti")}
-          />
-          {(() => {
-            // La modalità istruttore serve se gli istruttori sono coinvolti in un
-            // valore qualsiasi (default o uno dei percorsi).
-            const byPath = appBookingActorsByPath ?? {};
-            const perPath = Boolean(byPath.moto || byPath.auto || byPath.pro);
-            const instructorsInvolved = perPath
-              ? [byPath.moto, byPath.auto, byPath.pro].some((v) => v === "instructors" || v === "both")
-              : appBookingActors === "instructors" || appBookingActors === "both";
-            if (!instructorsInvolved) return null;
-            return (
-              <FieldBlock label="Modalità istruttore">
-                <Select value={instructorBookingMode} onValueChange={setInstructorBookingMode}>
-                  <SelectTrigger className={cn(SELECT_TRIGGER_CLASS, "w-[320px]")}>
-                    <SelectValue placeholder="Seleziona modalità" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {INSTRUCTOR_BOOKING_MODE_OPTIONS.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </FieldBlock>
-            );
-          })()}
-        </div>
-
-        <div className="py-6">
           <SettingRow
-            title="Settimane di disponibilità"
-            description="Quante settimane di calendario gli allievi vedono e possono prenotare in app."
-            control={
-              <Select value={availabilityWeeks} onValueChange={setAvailabilityWeeks}>
-                <SelectTrigger className={cn(SELECT_TRIGGER_CLASS, "w-[200px]")}>
-                  <SelectValue placeholder="Settimane" />
-                </SelectTrigger>
-                <SelectContent>
-                  {Array.from({ length: 12 }, (_, idx) => idx + 1).map((weeks) => (
-                    <SelectItem key={weeks} value={String(weeks)}>
-                      {weeks} settimane
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+            title="Prenotazione degli allievi dall'app"
+            sub={bookingSummary(booking)}
+            right={<RowLink onClick={openActors}>Modifica</RowLink>}
+          />
+          {bState.openActors.length > 0 ? (
+            <div className={FADE}>
+              <SettingRow
+                title="Anche gli istruttori prenotano dall'app"
+                sub={
+                  bState.perPath
+                    ? "Vale per i percorsi con prenotazione attiva."
+                    : "Fissano le guide degli allievi dal telefono."
+                }
+                right={
+                  <Switch
+                    checked={bState.instructorsToo}
+                    onToggle={() => onStudentBookingChange(withInstructorsToo(booking, !bState.instructorsToo))}
+                  />
+                }
+              />
+            </div>
+          ) : null}
+          {instructorsInvolved ? (
+            <div className={FADE}>
+              <SettingRow
+                title="Modalità degli istruttori"
+                sub={INSTRUCTOR_BOOKING_MODE_TEXT[instructorBookingMode] ?? "Da scegliere"}
+                right={
+                  <RowLink
+                    onClick={() => {
+                      setDMode(instructorBookingMode);
+                      setModeOpen(true);
+                    }}
+                  >
+                    Modifica
+                  </RowLink>
+                }
+              />
+            </div>
+          ) : null}
+        </section>
+
+        <section className="mt-12">
+          <SectionHead title="Calendario" />
+          <SettingRow
+            title="Settimane prenotabili"
+            sub="Quante settimane gli allievi vedono e prenotano in app."
+            right={
+              <CommitStepper
+                value={weeks}
+                onCommit={(v) => setAvailabilityWeeks(String(v))}
+                min={1}
+                max={AVAILABILITY_WEEKS_MAX}
+                label={(v) => (v === 1 ? "1 settimana" : `${v} settimane`)}
+                ariaLabel="Settimane prenotabili"
+              />
             }
           />
-        </div>
-
-        <div className="py-6">
           <SettingRow
             title="Prenotazioni aperte dal"
-            description="Prima di questa data il calendario resta chiuso alle prenotazioni."
-            control={
-              // "Rimuovi" vive DENTRO il bordo dell'input (come nel proto):
-              // sibling assoluto sopra il trigger, che resta un <button> singolo.
-              <div className="relative shrink-0">
-                <DatePickerInput
-                  value={bookingMinStartDate}
-                  onChange={setBookingMinStartDate}
-                  placeholder="Lascia vuoto per nessun limite."
-                  // Stessa metrica delle select del pane (h-11, campo incavato 14px)
-                  className={cn(
-                    "h-11 w-[270px] px-3.5",
-                    bookingMinStartDate && "pr-[76px]",
-                  )}
-                />
-                {bookingMinStartDate ? (
-                  <button
-                    type="button"
-                    onClick={() => setBookingMinStartDate("")}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-xs font-medium text-[#6a6a6a] transition hover:text-foreground"
-                  >
-                    Rimuovi
-                  </button>
-                ) : null}
-              </div>
-            }
+            sub={bookingMinStartDate ? `Dal ${formatDateLong(bookingMinStartDate)}` : "Sempre aperte"}
+            right={<RowLink onClick={openStart}>Modifica</RowLink>}
           />
-        </div>
+        </section>
 
-        <div className="py-6">
-          <div className="text-base font-normal text-[#222222]">
-            Durata prenotazione allievo
+        <section className="mt-12">
+          <SectionHead title="Guide" />
+          <div className="border-b border-[#ebebeb] py-6">
+            <div className="text-[16px] leading-5 text-[#222222]">Durate che l&apos;allievo può scegliere</div>
+            <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">Almeno una.</div>
+            <Tiles
+              items={BOOKING_DURATION_OPTIONS}
+              selected={bookingSlotDurations}
+              onToggle={toggleBookingDuration}
+              cols={BOOKING_DURATION_OPTIONS.length}
+              label={(m) => `${m} min`}
+              className="max-sm:!grid-cols-3"
+            />
           </div>
-          <div className="mt-0.5 max-w-[680px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
-            Le durate tra cui un allievo può scegliere quando prenota una guida.
-          </div>
-          <div className="mt-4 flex flex-wrap gap-2">
-            {BOOKING_DURATION_OPTIONS.map((duration) => (
-              <ToggleChip
-                key={duration}
-                active={bookingSlotDurations.includes(duration)}
-                onClick={() => toggleBookingDuration(duration)}
-              >
-                {duration} min
-              </ToggleChip>
-            ))}
-          </div>
-        </div>
-
-        <div className="py-6">
           <SettingRow
             title="Solo orari tondi"
-            description="Proponi agli allievi solo orari pieni (16:00, 17:00, ecc.)"
-            checked={roundedHoursOnly}
-            onToggle={() => setRoundedHoursOnly((prev) => !prev)}
+            sub="Proponi solo orari pieni (16:00, 17:00)."
+            right={<Switch checked={roundedHoursOnly} onToggle={() => setRoundedHoursOnly((prev) => !prev)} />}
           />
-        </div>
-
-        <div className="py-6">
           <SettingRow
-            title="Festività non prenotabili"
-            description="I giorni segnati come festivi sul calendario (nazionali e locali) restano chiusi alle prenotazioni."
-            checked={nationalHolidaysEnabled}
-            onToggle={() => setNationalHolidaysEnabled((prev) => !prev)}
+            title={nationalHolidaysEnabled ? `Festività · ${closedHolidays}` : "Festività"}
+            sub={nationalHolidaysEnabled ? "Chiuse alle prenotazioni" : "Si prenota anche nei giorni festivi"}
+            right={<RowLink onClick={openHolidays}>Modifica</RowLink>}
           />
-          {nationalHolidaysEnabled && (
-            <NationalHolidaysCard
-              disabledIds={nationalHolidaysDisabled}
-              onToggle={(id) =>
-                setNationalHolidaysDisabled((prev) =>
-                  prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
-                )
-              }
-            />
-          )}
-        </div>
+        </section>
       </div>
 
       {/* ══ LIMITI ══ */}
-      <div className={cn("divide-y divide-[#ebebeb]", subTab !== "limiti" && "hidden")}>
-        <div className="py-6">
-          <SettingRow
-            title="Stop alle prenotazioni last-minute"
-            description="Dopo un certo orario, gli allievi non possono più prenotare la guida del giorno dopo. Es: oltre le 19:30 si può prenotare solo da due giorni in avanti."
-            checked={bookingCutoffEnabled}
-            onToggle={() => setBookingCutoffEnabled((prev) => !prev)}
-          />
-          {bookingCutoffEnabled && (
-            <FieldBlock label="Orario di chiusura">
+      <div className={cn("mt-2", FADE, subTab !== "limiti" && "hidden")}>
+        <SettingRow
+          title="Stop alle prenotazioni last-minute"
+          sub="Dopo quest'ora non si prenota più la guida del giorno dopo."
+          right={<Switch checked={bookingCutoffEnabled} onToggle={() => setBookingCutoffEnabled((prev) => !prev)} />}
+        >
+          {bookingCutoffEnabled ? (
+            <div className={cn("mt-4 flex flex-wrap items-center gap-3 text-[16px] text-[#222222]", FADE)}>
+              <span>Chiude alle</span>
               <TimePickerInput
                 value={bookingCutoffTime}
                 onChange={setBookingCutoffTime}
@@ -1062,325 +809,540 @@ export default function BookingsTab({
                 maxTime="22:00"
                 minuteStep={30}
                 placeholder="Orario"
-                className="w-[200px] justify-between py-[11px]"
+                className={TIME_FIELD}
               />
-            </FieldBlock>
-          )}
-        </div>
+              <span className="text-[14px] text-[#6a6a6a]">del giorno prima</span>
+            </div>
+          ) : null}
+        </SettingRow>
 
-        <div className="py-6">
-          <SettingRow
-            title="Pausa tra una guida e l'altra"
-            description="Dopo ogni guida l'agenda dell'istruttore resta bloccata per il tempo che scegli: cambio allievo, rientro, due minuti di fiato. La guida dopo si può prendere solo passata la pausa."
-            checked={lessonBufferEnabled}
-            onToggle={() => setLessonBufferEnabled((prev) => !prev)}
-          />
-          {lessonBufferEnabled && (
-            <FieldBlock label="Minuti di pausa">
-              <NumberField
+        <SettingRow
+          title="Pausa tra una guida e l'altra"
+          sub="L'agenda dell'istruttore resta ferma dopo ogni guida."
+          right={<Switch checked={lessonBufferEnabled} onToggle={() => setLessonBufferEnabled((prev) => !prev)} />}
+        >
+          {lessonBufferEnabled ? (
+            <div className={cn("mt-4", FADE)}>
+              <CommitStepper
                 value={lessonBufferMinutes}
+                onCommit={setLessonBufferMinutes}
                 min={5}
                 max={60}
                 step={5}
-                onCommit={setLessonBufferMinutes}
+                label={(v) => `${v} minuti`}
+                ariaLabel="Minuti di pausa"
               />
-            </FieldBlock>
-          )}
-        </div>
-
-        <div className="py-6">
-          <SettingRow
-            title="Limite settimanale"
-            description="Quanto può prenotare un allievo in una settimana (lun–dom). Tu e gli istruttori potete sempre superarlo confermando."
-            checked={weeklyBookingLimitEnabled}
-            onToggle={() => setWeeklyBookingLimitEnabled((prev) => !prev)}
-          />
-          {weeklyBookingLimitEnabled && (
-            <>
-              {/* REG-782: lo stesso limite, a guide o a ore (minuti). REG-840:
-                  l'unità è quella di «Le guide si contano», in Generali; i due
-                  valori restano salvati. */}
-              <FieldBlock label={countUnit === "minutes" ? "Ore di guida per allievo" : "Guide per allievo"}>
-                <UnitSwap unit={countUnit}>
-                  {countUnit === "minutes" ? (
-                    <HoursField value={weeklyBookingLimitMinutes} onCommit={setWeeklyBookingLimitMinutes} />
-                  ) : (
-                    <NumberField value={weeklyBookingLimit} min={1} max={50} onCommit={setWeeklyBookingLimit} />
-                  )}
-                </UnitSwap>
-                <UnitHint unit={countUnit} minutes={weeklyBookingLimitMinutes} />
-              </FieldBlock>
-              <SettingRow
-                nested
-                title="Le guide di gruppo contano"
-                description={
-                  countUnit === "minutes"
-                    ? "Un posto in una guida di gruppo conta con la sua durata. Gli esami non contano mai."
-                    : "Un posto in una guida di gruppo vale come una guida. Gli esami non contano mai."
-                }
-                checked={weeklyLimitCountsGroupLessons}
-                onToggle={() => setWeeklyLimitCountsGroupLessons((prev) => !prev)}
-              />
-              <SettingRow
-                nested
-                title="Precedenza a chi ha l'esame vicino"
-                description="Gli allievi con l'esame in arrivo possono prenotare più guide degli altri."
-                checked={examPriorityEnabled}
-                onToggle={() => setExamPriorityEnabled((prev) => !prev)}
-              />
-              {examPriorityEnabled && (
-                <>
-                  <FieldBlock label="Giorni prima dell'esame in cui scatta la precedenza">
-                    <NumberField value={examPriorityDaysBeforeExam} min={1} max={60} onCommit={setExamPriorityDaysBeforeExam} />
-                  </FieldBlock>
-                  <SettingRow
-                    nested
-                    title="Riserva i posti a chi ha l'esame"
-                    description="Nei giorni di precedenza, chi non ha l'esame può prenotare solo dopo che tutti gli allievi con esame hanno scelto il loro posto."
-                    checked={examPriorityBlockNonExam}
-                    onToggle={() => setExamPriorityBlockNonExam((prev) => !prev)}
-                  />
-                  {examPriorityBlockNonExam && (
-                    <SettingRow
-                      nested
-                      title="Sospendi la riserva per oggi"
-                      description={
-                        isPaused
-                          ? `Riserva in pausa fino al ${new Date(examPriorityPausedUntil!).toLocaleString("it-IT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}.`
-                          : "Disattiva temporaneamente la riserva dei posti, per gestire un'eccezione."
-                      }
-                      control={
-                        <button
-                          type="button"
-                          onClick={() => {
-                            if (isPaused) {
-                              setExamPriorityPausedUntil(null);
-                            } else {
-                              const until = new Date();
-                              until.setHours(23, 59, 59, 999);
-                              setExamPriorityPausedUntil(until.toISOString());
-                            }
-                          }}
-                          className={cn(
-                            "h-10 shrink-0 cursor-pointer select-none whitespace-nowrap rounded-[var(--radius)] px-4 text-[14px] font-medium transition-colors",
-                            isPaused
-                              ? "bg-[#222222] text-white hover:bg-black"
-                              : "bg-[#f2f2f2] text-[#222222] hover:bg-[#ebebeb]",
-                          )}
-                        >
-                          {isPaused ? "Riattiva ora" : "Pausa fino a stasera"}
-                        </button>
-                      }
-                    />
-                  )}
-                </>
-              )}
-            </>
-          )}
-        </div>
-
-        <div className="py-6">
-          <SettingRow
-            title="Riempi le fasce più vuote"
-            description="Scegli una fascia poco richiesta: chi è disponibile in quell'orario potrà prenotare solo lì, così si riempie."
-            checked={restrictedTimeRangeEnabled}
-            onToggle={() => setRestrictedTimeRangeEnabled((prev) => !prev)}
-          />
-          {restrictedTimeRangeEnabled && (
-            <div className="flex flex-wrap gap-5">
-              <FieldBlock label="Inizio fascia">
-                <TimePickerInput
-                  value={restrictedTimeRangeStart}
-                  onChange={setRestrictedTimeRangeStart}
-                  minTime="06:00"
-                  maxTime="14:00"
-                  minuteStep={60}
-                  placeholder="Inizio"
-                  className="w-[180px] justify-between py-[11px]"
-                />
-              </FieldBlock>
-              <FieldBlock label="Fine fascia">
-                <TimePickerInput
-                  value={restrictedTimeRangeEnd}
-                  onChange={setRestrictedTimeRangeEnd}
-                  minTime="09:00"
-                  maxTime="16:00"
-                  minuteStep={60}
-                  placeholder="Fine"
-                  className="w-[180px] justify-between py-[11px]"
-                />
-              </FieldBlock>
             </div>
-          )}
-        </div>
+          ) : null}
+        </SettingRow>
 
-        <div className="py-6">
-          <SettingRow
-            title="Blocca chi ha troppo da pagare"
-            titleExtra={
-              <InfoTooltip text="Usa lo stesso blocco del blocco manuale. L'allievo viene sbloccato in automatico quando torna sotto soglia. Se lo sblocchi tu a mano, non verrà ribloccato per lo stesso debito residuo." />
-            }
-            description={
-              countUnit === "minutes"
-                ? "Quando un allievo arriva a queste ore di guida da pagare, le sue prenotazioni si bloccano finché non salda."
-                : "Quando un allievo arriva a queste guide da pagare, le sue prenotazioni si bloccano finché non salda."
-            }
-            checked={autoBookingBlockEnabled}
-            onToggle={() => setAutoBookingBlockEnabled((prev) => !prev)}
-          />
-          {autoBookingBlockEnabled && (
-            <FieldBlock
-              label={
-                countUnit === "minutes"
-                  ? "Ore da pagare che fanno scattare il blocco"
-                  : "Guide da pagare che fanno scattare il blocco"
+        <SettingRow
+          title="Limite settimanale"
+          sub="Quanto prenota un allievo in una settimana (lun–dom). Tu e gli istruttori potete superarlo confermando."
+          right={
+            <Switch checked={weeklyBookingLimitEnabled} onToggle={() => setWeeklyBookingLimitEnabled((prev) => !prev)} />
+          }
+        >
+          {weeklyBookingLimitEnabled ? (
+            <div className={cn("mt-4 flex flex-wrap items-center gap-3", FADE)}>
+              {/* REG-782/840: a guide o a ore secondo «Le guide si contano»; i due valori restano salvati. */}
+              <UnitStepper
+                unit={countUnit}
+                lessons={weeklyBookingLimit}
+                minutes={weeklyBookingLimitMinutes}
+                onLessons={setWeeklyBookingLimit}
+                onMinutes={setWeeklyBookingLimitMinutes}
+                minutesTestId="weekly-limit-hours"
+                ariaLabel={countUnit === "minutes" ? "Ore di guida per allievo" : "Guide per allievo"}
+              />
+              <span className="text-[14px] text-[#6a6a6a]">per allievo</span>
+            </div>
+          ) : null}
+        </SettingRow>
+
+        {weeklyBookingLimitEnabled ? (
+          <div className={FADE}>
+            <SettingRow
+              title={
+                <>
+                  Le guide di gruppo contano
+                  <InfoTooltip
+                    text={
+                      countUnit === "minutes"
+                        ? "Un posto in una guida di gruppo conta con la sua durata. Gli esami non contano mai."
+                        : "Un posto in una guida di gruppo vale come una guida. Gli esami non contano mai."
+                    }
+                  />
+                </>
               }
+              right={
+                <Switch
+                  checked={weeklyLimitCountsGroupLessons}
+                  onToggle={() => setWeeklyLimitCountsGroupLessons((prev) => !prev)}
+                />
+              }
+            />
+            <SettingRow
+              title={
+                <>
+                  Precedenza a chi ha l&apos;esame vicino
+                  <InfoTooltip text="Gli allievi con l'esame in arrivo possono prenotare più guide degli altri." />
+                </>
+              }
+              right={<Switch checked={examPriorityEnabled} onToggle={() => setExamPriorityEnabled((prev) => !prev)} />}
             >
-              <UnitSwap unit={countUnit}>
-                {countUnit === "minutes" ? (
-                  <HoursField
-                    value={autoBookingBlockThresholdMinutes}
-                    onCommit={setAutoBookingBlockThresholdMinutes}
-                    testId="unpaid-block-hours"
+              {examPriorityEnabled ? (
+                <div className={FADE}>
+                  <div className="mt-4 flex flex-wrap items-center gap-3">
+                    <CommitStepper
+                      value={examPriorityDaysBeforeExam}
+                      onCommit={setExamPriorityDaysBeforeExam}
+                      min={1}
+                      max={60}
+                      label={(v) => (v === 1 ? "1 giorno" : `${v} giorni`)}
+                      ariaLabel="Giorni prima dell'esame"
+                    />
+                    <span className="text-[14px] text-[#6a6a6a]">prima dell&apos;esame</span>
+                  </div>
+                  <SubRow
+                    title="Riserva i posti a chi ha l'esame"
+                    sub="Chi non ha l'esame prenota dopo che gli altri hanno scelto."
+                    right={
+                      <Switch
+                        checked={examPriorityBlockNonExam}
+                        onToggle={() => setExamPriorityBlockNonExam((prev) => !prev)}
+                      />
+                    }
                   />
-                ) : (
-                  <NumberField
-                    value={autoBookingBlockThreshold}
-                    min={1}
-                    max={50}
-                    onCommit={setAutoBookingBlockThreshold}
-                  />
-                )}
-              </UnitSwap>
-              <UnitHint unit={countUnit} minutes={autoBookingBlockThresholdMinutes} />
-            </FieldBlock>
-          )}
-        </div>
+                  {examPriorityBlockNonExam ? (
+                    <div className={FADE}>
+                      <SubRow
+                        title="Sospendi la riserva per oggi"
+                        sub={
+                          isPaused
+                            ? `In pausa fino a ${new Date(examPriorityPausedUntil!).toLocaleString("it-IT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}.`
+                            : "Per gestire un'eccezione, fino a stasera."
+                        }
+                        right={
+                          <Btn
+                            variant={isPaused ? "primary" : "secondary"}
+                            onClick={() => {
+                              if (isPaused) {
+                                setExamPriorityPausedUntil(null);
+                              } else {
+                                const until = new Date();
+                                until.setHours(23, 59, 59, 999);
+                                setExamPriorityPausedUntil(until.toISOString());
+                              }
+                            }}
+                          >
+                            {isPaused ? "Riattiva ora" : "Pausa fino a stasera"}
+                          </Btn>
+                        }
+                      />
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+            </SettingRow>
+          </div>
+        ) : null}
+
+        <SettingRow
+          title="Riempi le fasce più vuote"
+          sub="Chi è libero in quella fascia prenota solo lì, finché non si riempie."
+          right={
+            <Switch
+              checked={restrictedTimeRangeEnabled}
+              onToggle={() => setRestrictedTimeRangeEnabled((prev) => !prev)}
+            />
+          }
+        >
+          {restrictedTimeRangeEnabled ? (
+            <div className={cn("mt-4 flex flex-wrap items-center gap-3 text-[16px] text-[#222222]", FADE)}>
+              <span>Dalle</span>
+              <TimePickerInput
+                value={restrictedTimeRangeStart}
+                onChange={setRestrictedTimeRangeStart}
+                minTime="06:00"
+                maxTime="14:00"
+                minuteStep={60}
+                placeholder="Inizio"
+                className={TIME_FIELD}
+              />
+              <span>alle</span>
+              <TimePickerInput
+                value={restrictedTimeRangeEnd}
+                onChange={setRestrictedTimeRangeEnd}
+                minTime="09:00"
+                maxTime="16:00"
+                minuteStep={60}
+                placeholder="Fine"
+                className={TIME_FIELD}
+              />
+            </div>
+          ) : null}
+        </SettingRow>
+
+        <SettingRow
+          title={
+            <>
+              Blocca chi ha troppo da pagare
+              <InfoTooltip text="Usa lo stesso blocco del blocco manuale. L'allievo viene sbloccato in automatico quando torna sotto soglia. Se lo sblocchi tu a mano, non verrà ribloccato per lo stesso debito residuo." />
+            </>
+          }
+          sub="Le prenotazioni si bloccano finché l'allievo non salda."
+          right={
+            <Switch checked={autoBookingBlockEnabled} onToggle={() => setAutoBookingBlockEnabled((prev) => !prev)} />
+          }
+        >
+          {autoBookingBlockEnabled ? (
+            <div className={cn("mt-4 flex flex-wrap items-center gap-3", FADE)}>
+              <UnitStepper
+                unit={countUnit}
+                lessons={autoBookingBlockThreshold}
+                minutes={autoBookingBlockThresholdMinutes}
+                onLessons={setAutoBookingBlockThreshold}
+                onMinutes={setAutoBookingBlockThresholdMinutes}
+                minutesTestId="unpaid-block-hours"
+                ariaLabel={countUnit === "minutes" ? "Ore da pagare" : "Guide da pagare"}
+              />
+              <span className="text-[14px] text-[#6a6a6a]">da pagare fanno scattare il blocco</span>
+            </div>
+          ) : null}
+        </SettingRow>
       </div>
 
       {/* ══ GUIDE ══ */}
-      <div className={cn("divide-y divide-[#ebebeb]", subTab !== "guide" && "hidden")}>
-        <div className="py-6">
-          <SettingRow
-            title="Consenti scambi tra allievi"
-            description="Gli allievi potranno proporre ad altri di prendere il loro posto in una guida futura."
-            checked={swapEnabled}
-            onToggle={() => setSwapEnabled((prev) => !prev)}
-          />
-        </div>
-
-        <div className="py-6">
-          <SettingRow
-            title="Consenti annullamento guide da app"
-            description={
-              studentCancellationEnabled
-                ? "Gli allievi possono annullare le proprie guide direttamente dall'app."
-                : "Gli allievi non possono annullare le guide. Devono contattare l'autoscuola."
-            }
-            checked={studentCancellationEnabled}
-            onToggle={() => setStudentCancellationEnabled((prev) => !prev)}
-          />
-        </div>
-
-        <div className="py-6">
-          <SettingRow
-            title="Presenza automatica"
-            description={
-              autoCheckinEnabled
-                ? "Attivo — le guide si segnano come presenti in automatico all'orario di inizio."
-                : "Disattivo — l'istruttore deve cliccare \"Presente\"."
-            }
-            checked={autoCheckinEnabled}
-            onToggle={() => setAutoCheckinEnabled((prev) => !prev)}
-          />
-        </div>
-
-        <div className="py-6">
-          <SettingRow
-            title="Attiva guide di gruppo"
-            titleExtra={
+      <div className={cn("mt-2", FADE, subTab !== "guide" && "hidden")}>
+        <SettingRow
+          title="Scambi tra allievi"
+          sub="Un allievo può proporre a un altro di prendere il suo posto."
+          right={<Switch checked={swapEnabled} onToggle={() => setSwapEnabled((prev) => !prev)} />}
+        />
+        <SettingRow
+          title="Annullamento dall'app"
+          sub={
+            studentCancellationEnabled
+              ? "Gli allievi annullano da soli le loro guide."
+              : "Spento: per annullare, gli allievi contattano l'autoscuola."
+          }
+          right={
+            <Switch
+              checked={studentCancellationEnabled}
+              onToggle={() => setStudentCancellationEnabled((prev) => !prev)}
+            />
+          }
+        />
+        <SettingRow
+          title="Presenza automatica"
+          sub={
+            autoCheckinEnabled
+              ? "Accesa: le guide si segnano «Presente» da sole all'orario di inizio."
+              : "Spenta: l'istruttore segna «Presente» a fine guida."
+          }
+          right={<Switch checked={autoCheckinEnabled} onToggle={() => setAutoCheckinEnabled((prev) => !prev)} />}
+        />
+        <SettingRow
+          title={
+            <>
+              Guide di gruppo
               <InfoTooltip text={`Non scala crediti: ogni partecipante avrà una guida "da pagare" al prezzo di una guida normale.`} />
-            }
-            description="Potrai programmare guide di gruppo dall'agenda e invitare gli allievi abilitati a iscriversi."
-            checked={groupLessonsEnabled}
-            onToggle={() => setGroupLessonsEnabled((prev) => !prev)}
-          />
-        </div>
-
-        {groupLessonsEnabled && (
-          <div className="py-6">
+            </>
+          }
+          sub="Le programmi dall'agenda e inviti gli allievi abilitati."
+          right={<Switch checked={groupLessonsEnabled} onToggle={() => setGroupLessonsEnabled((prev) => !prev)} />}
+        />
+        {groupLessonsEnabled ? (
+          <div className={FADE}>
             <SettingRow
               title="Gruppi visibili agli allievi"
-              description={
+              sub={
                 groupLessonsDiscoveryEnabled
-                  ? "Gli allievi abilitati vedono i gruppi con posti liberi nell'app e possono iscriversi da soli."
-                  : "Disattivo — gli allievi vedono solo i gruppi in cui li inserisci tu (niente lista né inviti)."
+                  ? "Gli allievi abilitati vedono i posti liberi e si iscrivono da soli."
+                  : "Spenta: gli allievi vedono solo i gruppi in cui li inserisci tu."
               }
-              checked={groupLessonsDiscoveryEnabled}
-              onToggle={() => setGroupLessonsDiscoveryEnabled((prev) => !prev)}
+              right={
+                <Switch
+                  checked={groupLessonsDiscoveryEnabled}
+                  onToggle={() => setGroupLessonsDiscoveryEnabled((prev) => !prev)}
+                />
+              }
             />
-          </div>
-        )}
-
-        {groupLessonsEnabled && (
-          <div className="py-6">
             <SettingRow
-              title="Guide di gruppo moto: solo moto della categoria esatta"
-              titleExtra={
-                <InfoTooltip text="Vale solo per l'iscrizione autonoma dell'allievo dall'app. L'istruttore da app e il titolare da web possono iscrivere i ragazzi come sempre, senza questo vincolo." />
+              title={
+                <>
+                  Gruppi moto: solo la categoria esatta
+                  <InfoTooltip text="Vale solo per l'iscrizione autonoma dell'allievo dall'app. L'istruttore da app e il titolare da web possono iscrivere i ragazzi come sempre, senza questo vincolo." />
+                </>
               }
-              description={
+              sub={
                 motoGroupExactCategoryOnly
-                  ? "L'allievo può iscriversi da solo a una guida di gruppo moto solo se è libera una moto della sua categoria esatta — mai una inferiore, anche se resterebbero posti liberi."
-                  : "Disattivo — l'allievo può iscriversi anche se resta libera solo una moto di categoria inferiore (guida a rotazione)."
+                  ? "Accesa: l'allievo si iscrive solo se è libera una moto della sua categoria."
+                  : "Spenta: l'allievo si iscrive anche se resta solo una moto di categoria inferiore."
               }
-              checked={motoGroupExactCategoryOnly}
-              onToggle={() => setMotoGroupExactCategoryOnly((prev) => !prev)}
+              right={
+                <Switch
+                  checked={motoGroupExactCategoryOnly}
+                  onToggle={() => setMotoGroupExactCategoryOnly((prev) => !prev)}
+                />
+              }
             />
           </div>
-        )}
+        ) : null}
       </div>
 
       {/* ══ APP ALLIEVI ══ */}
-      <div className={cn("divide-y divide-[#ebebeb]", subTab !== "app" && "hidden")}>
-        <div className="py-6">
-          <SettingRow
-            title="Mostra note e percorsi nell'app allievi"
-            description="Dopo ogni guida gli allievi vedono nella loro app le note dell'istruttore e, con Reglo Road, il percorso fatto e le segnalazioni sul punto."
-            checked={studentNotesEnabled}
-            onToggle={() => setStudentNotesEnabled((prev) => !prev)}
-          />
-        </div>
-
-        {/* "Notifica slot disponibili domani" è stata spostata nel pane
-            "Promemoria e notifiche" (card Notifica slot vuoti, 2026-07-12) */}
-
-        <div className="py-6">
-          <SettingRow
-            title="Consenti scelta istruttore"
-            description="Gli allievi potranno selezionare un istruttore specifico durante la prenotazione. Se non ne selezionano uno, vedranno le proposte di tutti gli istruttori."
-            checked={instructorPreferenceEnabled}
-            onToggle={() => setInstructorPreferenceEnabled((prev) => !prev)}
-          />
-        </div>
-
+      <div className={cn("mt-2", FADE, subTab !== "app" && "hidden")}>
+        <SettingRow
+          title="Note e percorsi nell'app"
+          sub="Dopo ogni guida l'allievo vede le note dell'istruttore e, con Reglo Road, il percorso."
+          right={<Switch checked={studentNotesEnabled} onToggle={() => setStudentNotesEnabled((prev) => !prev)} />}
+        />
+        {/* "Notifica slot disponibili domani" sta in "Promemoria e notifiche" (2026-07-12). */}
+        <SettingRow
+          title="Scelta dell'istruttore"
+          sub="L'allievo può scegliere con chi prenotare; se non sceglie vede tutti."
+          right={
+            <Switch
+              checked={instructorPreferenceEnabled}
+              onToggle={() => setInstructorPreferenceEnabled((prev) => !prev)}
+            />
+          }
+        />
         <SignupStartPhaseSection />
       </div>
 
-      {/* ══ CREDITI E PREZZI ══ */}
-      {/* Ex pane "Fatturazione e pagamenti": self-contained, auto-save. */}
+      {/* ══ CREDITI E ANNULLAMENTI ══ */}
       {!consortium && (
-        <div className={cn(subTab !== "crediti" && "hidden")}>
+        <div className={cn("mt-2", FADE, subTab !== "crediti" && "hidden")}>
           <PaymentsSettingsPane countUnit={countUnit} onOpenCountUnit={() => setSubTab("generali")} />
         </div>
       )}
 
       {/* ══ PREZZI (solo consorzio) ══ */}
       {consortium && (
-        <div className={cn("pt-6", subTab !== "prezzi" && "hidden")}>
+        <div className={cn("pt-6", FADE, subTab !== "prezzi" && "hidden")}>
           <ConsorzioPrezziPane />
         </div>
       )}
+
+      {/* ══ PANNELLI LATERALI ══ */}
+      <SettingsSidePanel
+        open={actorsOpen}
+        onClose={() => setActorsOpen(false)}
+        contentKey={`actors-${actorsView}`}
+        footer={
+          <Btn variant="primary" size="lg" block onClick={saveActors}>
+            Salva
+          </Btn>
+        }
+      >
+        {actorsView === "main" ? (
+          <div>
+            <PanelTitle title="Prenotazione dall'app" sub="Chi può prenotare le guide dall'app." />
+            <div className="mt-4">
+              <Choice<StudentBookingChoice>
+                value={dChoice}
+                onChange={(v) => setDBooking((prev) => chooseDefault(prev, v))}
+                options={[...MODE_OPTIONS, PER_PATH_OPTION]}
+              />
+            </div>
+            {dChoice === "exceptions" ? (
+              <div className={FADE}>
+                <ExceptionsList
+                  value={dBooking.studentBookingExceptions}
+                  onChange={(nextEx) => setDBooking((prev) => ({ ...prev, studentBookingExceptions: nextEx }))}
+                />
+              </div>
+            ) : null}
+            {dChoice === "per_path" ? (
+              <div className={FADE}>
+                <div className="mt-6 border-t border-[#ebebeb]">
+                  {LICENSE_PATH_BUCKETS.map((b) => (
+                    <button
+                      key={b.key}
+                      type="button"
+                      onClick={() => setActorsView(b.key)}
+                      className="flex w-full cursor-pointer items-center gap-4 border-b border-[#ebebeb] py-4 text-left transition-opacity active:opacity-60"
+                    >
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[16px] leading-5 text-[#222222]">{b.label}</span>
+                        <span className="mt-1 block text-[14px] leading-[18px] text-[#6a6a6a]">
+                          {MODE_OPTIONS.find((o) => o.value === dState.bucketMode(b.key))?.label} · {b.cats}
+                        </span>
+                      </span>
+                      <IcoChevR size={18} />
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+            {dChoice === "exceptions" || dChoice === "per_path" ? (
+              <p className="mt-4 text-[14px] leading-5 text-[#6a6a6a]">
+                Gli scambi tra allievi non dipendono da qui: stanno nella scheda Guide.
+              </p>
+            ) : null}
+          </div>
+        ) : (
+          (() => {
+            const b = LICENSE_PATH_BUCKETS.find((x) => x.key === actorsView)!;
+            const mode = dState.bucketMode(b.key);
+            const ex = dState.bucketExceptions(b.key);
+            return (
+              <div>
+                <button
+                  type="button"
+                  onClick={() => setActorsView("main")}
+                  className="-ml-1 mt-1 inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+                >
+                  <IcoChevL size={16} />
+                  Tutti i percorsi
+                </button>
+                <PanelTitle title={b.label} sub={b.cats} />
+                <div className="mt-4">
+                  <Choice<StudentBookingModeValue>
+                    value={mode}
+                    onChange={(v) =>
+                      setDBooking((prev) => {
+                        const st = bookingState(prev);
+                        const next = st.applyMode(v, st.bucketExceptions(b.key));
+                        return st.setBucket(b.key, next.actors, next.exceptions);
+                      })
+                    }
+                    options={MODE_OPTIONS}
+                  />
+                </div>
+                {mode === "exceptions" ? (
+                  <div className={FADE}>
+                    <ExceptionsList
+                      value={ex}
+                      onChange={(nextEx) =>
+                        setDBooking((prev) => {
+                          const st = bookingState(prev);
+                          return st.setBucket(b.key, nextEx.enabled ? "instructors" : st.bucketActors(b.key), nextEx);
+                        })
+                      }
+                    />
+                  </div>
+                ) : null}
+              </div>
+            );
+          })()
+        )}
+      </SettingsSidePanel>
+
+      <SettingsSidePanel
+        open={modeOpen}
+        onClose={() => setModeOpen(false)}
+        contentKey="instructor-mode"
+        footer={
+          <Btn variant="primary" size="lg" block onClick={saveMode}>
+            Salva
+          </Btn>
+        }
+      >
+        <div>
+          <PanelTitle title="Modalità degli istruttori" sub="Come gli istruttori fissano le guide." />
+          <div className="mt-4">
+            <Choice
+              value={dMode}
+              onChange={setDMode}
+              options={(["manual_full", "manual_engine"] as const).map((k) => ({
+                value: k,
+                label: INSTRUCTOR_BOOKING_MODE_TEXT[k],
+              }))}
+            />
+          </div>
+        </div>
+      </SettingsSidePanel>
+
+      <SettingsSidePanel
+        open={startOpen}
+        onClose={() => setStartOpen(false)}
+        contentKey="booking-start"
+        footer={
+          <Btn
+            variant="primary"
+            size="lg"
+            block
+            disabled={dStartKind === "date" && !dStartDate}
+            onClick={saveStart}
+          >
+            Salva
+          </Btn>
+        }
+      >
+        <div>
+          <PanelTitle title="Prenotazioni aperte dal" sub="Prima di questa data il calendario resta chiuso." />
+          <div className="mt-4">
+            <Choice<"always" | "date">
+              value={dStartKind}
+              onChange={setDStartKind}
+              options={[
+                { value: "always", label: "Sempre aperte", sub: "Gli allievi prenotano da subito." },
+                { value: "date", label: "Da una data", sub: "Il calendario apre il giorno che scegli." },
+              ]}
+            />
+          </div>
+          {dStartKind === "date" ? (
+            <div className={cn("mt-6", FADE)}>
+              <div className="mb-2.5 text-[14px] font-semibold text-[#222222]">Data di apertura</div>
+              <DatePickerInput
+                value={dStartDate}
+                onChange={setDStartDate}
+                placeholder="Scegli una data"
+                className={DATE_FIELD}
+              />
+            </div>
+          ) : null}
+        </div>
+      </SettingsSidePanel>
+
+      <SettingsSidePanel
+        open={holidaysOpen}
+        onClose={() => setHolidaysOpen(false)}
+        contentKey="holidays"
+        footer={
+          <Btn variant="primary" size="lg" block onClick={saveHolidays}>
+            Salva
+          </Btn>
+        }
+      >
+        <div>
+          <PanelTitle title="Festività" sub="Nei giorni accesi gli allievi non prenotano." />
+          {/* L'interruttore vale anche per i festivi segnati a mano sul calendario. */}
+          <div className="mt-2">
+            <SettingRow
+              title="Festività non prenotabili"
+              right={<Switch checked={dHolEnabled} onToggle={() => setDHolEnabled((v) => !v)} />}
+            />
+          </div>
+          {dHolEnabled ? (
+            <div className={FADE}>
+              <div className="mb-1 mt-6 text-[14px] font-semibold text-[#222222]">Nazionali · {holidayYear}</div>
+              {NATIONAL_HOLIDAYS.map((h) => {
+                const on = !dHolDisabled.includes(h.id);
+                return (
+                  <SettingRow
+                    key={h.id}
+                    title={h.label}
+                    sub={holidayDayText(nationalHolidayDate(h, holidayYear))}
+                    right={
+                      <Switch
+                        checked={on}
+                        onToggle={() =>
+                          setDHolDisabled((prev) => (on ? [...prev, h.id] : prev.filter((id) => id !== h.id)))
+                        }
+                      />
+                    }
+                  />
+                );
+              })}
+            </div>
+          ) : null}
+        </div>
+      </SettingsSidePanel>
     </div>
   );
 }

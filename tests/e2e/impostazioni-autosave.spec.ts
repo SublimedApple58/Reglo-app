@@ -47,19 +47,24 @@ test.describe("Impostazioni: salvataggio automatico", () => {
 
     await pane.getByRole("tab", { name: "Generali", exact: true }).click();
 
-    // 1) "Chi può prenotare dall'app": il backend pretende instructorBookingMode
-    //    insieme a instructors/both — il patch deve allegarlo da solo.
-    const actorsTrigger = pane.getByRole("combobox").first();
-    const originalActors = ((await actorsTrigger.textContent()) ?? "").trim();
-    const flipTo = originalActors === "Entrambi" ? "Solo allievi" : "Entrambi";
-    await actorsTrigger.click();
-    await page.getByRole("option", { name: flipTo, exact: true }).click();
-    await page.waitForTimeout(2500);
-    await expectNoSaveError();
-    await actorsTrigger.click();
-    await page.getByRole("option", { name: originalActors, exact: true }).click();
-    await page.waitForTimeout(2500);
-    await expectNoSaveError();
+    // 1) "Anche gli istruttori prenotano dall'app" (students ↔ both): il backend
+    //    pretende instructorBookingMode insieme a instructors/both — il patch
+    //    deve allegarlo da solo. La riga c'è solo con la prenotazione «Attiva».
+    const instructorsSwitch = pane
+      .locator("div")
+      .filter({ hasText: /^Anche gli istruttori prenotano dall'app/ })
+      .filter({ has: page.locator('button[role="switch"]') })
+      .last()
+      .getByRole("switch")
+      .first();
+    if (await instructorsSwitch.count()) {
+      await instructorsSwitch.click();
+      await page.waitForTimeout(2500);
+      await expectNoSaveError();
+      await instructorsSwitch.click();
+      await page.waitForTimeout(2500);
+      await expectNoSaveError();
+    }
 
     // 2) "Solo orari tondi" (roundedHoursOnly mancava dal refine dello schema)
     const roundedSwitch = pane

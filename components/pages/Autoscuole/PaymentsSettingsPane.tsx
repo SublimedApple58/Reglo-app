@@ -3,24 +3,14 @@
 import React from "react";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Skeleton } from "@/components/ui/skeleton";
-import { cn } from "@/lib/utils";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { InlineToggle } from "@/components/ui/inline-toggle";
+import { SkBar } from "@/components/ui/skeleton-v2";
 import {
   getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
-import {
-  SETTING_SELECT_TRIGGER_CLASS,
-  SettingRow,
-} from "@/components/pages/Autoscuole/settings/SettingRow";
-import { Button } from "@/components/ui/button";
+import { FADE, SettingRow, Stepper, useDebouncedCommit } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import type { LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 
 /**
@@ -36,7 +26,8 @@ import type { LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
  * REG-783: «Un credito vale» (una guida o il tempo di guida). Non si salva da
  * qui: cambiare voce apre il dialogo di passaggio, che converte i saldi.
  *
- * Stesse righe piatte delle altre sotto-schede (`SettingRow`, REG-780 redesign).
+ * UI v2 (piano 004, fase 8): righe `SettingRow` delle Impostazioni v2; il
+ * preavviso è un contatore − + sugli stessi valori di prima (`CUTOFF_PRESETS`).
  * Auto-save come le pane Veicoli/Promemoria: ogni modifica persiste subito
  * il solo campo toccato, con rollback se il salvataggio fallisce.
  */
@@ -105,90 +96,84 @@ function PaymentsSettingsPane({
     }
   };
 
+  const cutoff = Number(cutoffHours) as (typeof CUTOFF_PRESETS)[number];
+  const [cutoffDraft, changeCutoff] = useDebouncedCommit<number>(cutoff, (v) => {
+    if (v !== Number(cutoffHours)) void save({ penaltyCutoffHoursPreset: v as (typeof CUTOFF_PRESETS)[number] });
+  });
+
   if (!loaded) {
     return (
-      <div className="space-y-4 pt-6">
-        <Skeleton className="h-[60px] w-full rounded-[var(--radius)]" />
-        <Skeleton className="h-[60px] w-full rounded-[var(--radius)]" />
+      <div aria-hidden>
+        {[0, 1].map((i) => (
+          <div key={i} className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
+            <div className="flex-1 space-y-2">
+              <SkBar w={140} h={14} />
+              <SkBar w={300} h={12} />
+            </div>
+            <SkBar w={44} h={26} />
+          </div>
+        ))}
       </div>
     );
   }
 
   return (
-    <div className="divide-y divide-[#ebebeb]">
-      <div className="py-6">
-        <SettingRow
-          title="Crediti guida"
-          description="Le guide si pagano con i crediti che carichi all'allievo."
-          checked={creditFlowEnabled}
-          onToggle={() => save({ lessonCreditFlowEnabled: !creditFlowEnabled })}
-        />
-        {creditFlowEnabled && (
-          <SettingRow
-            nested
-            title="Servono crediti per prenotare"
-            description="Senza crediti l'allievo non può prenotare. Se lo spegni, la guida resta da pagare."
-            checked={creditsRequired}
-            onToggle={() => save({ lessonCreditsRequired: !creditsRequired })}
+    <div>
+      <SettingRow
+        title="Crediti guida"
+        sub="Le guide si pagano con i crediti che carichi all'allievo."
+        right={
+          <InlineToggle
+            checked={creditFlowEnabled}
+            onChange={() => void save({ lessonCreditFlowEnabled: !creditFlowEnabled })}
+            size="lg"
           />
-        )}
-        {/* REG-840: «Un credito vale» non è più una scelta: i crediti seguono
-            «Le guide si contano», in Generali. Qui resta detto, con la strada
-            per cambiarlo. */}
-        {creditFlowEnabled && (
-          <div className="mt-5">
-            <SettingRow
-              stack
-              title={countUnit === "minutes" ? "I crediti si contano a tempo" : "I crediti si contano a guide"}
-              description={
-                countUnit === "minutes"
-                  ? "Ogni guida scala la sua durata: una da 30 minuti scala mezz'ora."
-                  : "Ogni guida scala un credito, qualunque sia la durata."
-              }
-              control={
-                <Button
-                  type="button"
-                  variant="outline"
-                  className="w-full shrink-0 sm:w-auto"
-                  onClick={onOpenCountUnit}
-                  data-testid="lesson-credit-unit"
-                >
-                  Cambia in Generali
-                </Button>
-              }
+        }
+      />
+      {creditFlowEnabled ? (
+        <div className={FADE}>
+          <SettingRow
+            title="Servono crediti per prenotare"
+            sub="Senza crediti l'allievo non prenota. Se lo spegni, la guida resta da pagare."
+            right={
+              <InlineToggle
+                checked={creditsRequired}
+                onChange={() => void save({ lessonCreditsRequired: !creditsRequired })}
+                size="lg"
+              />
+            }
+          />
+          {/* REG-840: i crediti seguono «Le guide si contano», in Generali. */}
+          <SettingRow
+            title={countUnit === "minutes" ? "I crediti si contano a ore" : "I crediti si contano a guide"}
+            sub={
+              countUnit === "minutes"
+                ? "Ogni guida scala la sua durata: una da 30 minuti scala mezz'ora."
+                : "Ogni guida scala un credito, qualunque sia la durata."
+            }
+            right={
+              <span data-testid="lesson-credit-unit">
+                <RowLink onClick={onOpenCountUnit}>Cambia in Generali</RowLink>
+              </span>
+            }
+          />
+        </div>
+      ) : null}
+      <SettingRow
+        title="Preavviso per annullare"
+        sub="Chi annulla più tardi paga la guida; la condoni da Allievi › Cancellazioni tardive."
+        right={
+          <span data-testid="late-cancel-notice" className="inline-flex">
+            <Stepper
+              value={cutoffDraft}
+              onChange={changeCutoff}
+              options={CUTOFF_PRESETS}
+              label={(h) => (h === 1 ? "1 ora prima" : `${h} ore prima`)}
+              ariaLabel="Preavviso per annullare"
             />
-          </div>
-        )}
-      </div>
-      <div className="py-6">
-        <SettingRow
-          stack
-          title="Preavviso per annullare"
-          description="Chi annulla più tardi paga comunque la guida. Puoi condonarla da Allievi → Cancellazioni tardive."
-          control={
-            <Select
-              value={cutoffHours}
-              onValueChange={(value) =>
-                save({ penaltyCutoffHoursPreset: Number(value) as (typeof CUTOFF_PRESETS)[number] })
-              }
-            >
-              <SelectTrigger
-                className={cn(SETTING_SELECT_TRIGGER_CLASS, "w-full shrink-0 sm:w-[200px]")}
-                data-testid="late-cancel-notice"
-              >
-                <SelectValue placeholder="Ore" />
-              </SelectTrigger>
-              <SelectContent>
-                {CUTOFF_PRESETS.map((hours) => (
-                  <SelectItem key={hours} value={String(hours)}>
-                    {hours === 1 ? "1 ora prima" : `${hours} ore prima`}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          }
-        />
-      </div>
+          </span>
+        }
+      />
     </div>
   );
 }

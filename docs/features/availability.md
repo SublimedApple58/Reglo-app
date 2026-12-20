@@ -72,6 +72,8 @@ The orphan filter eliminates the classic 15-min orphans that appear when duratio
 
 End-of-day residues smaller than `min(bookingSlotDurations)` are tolerated and not surfaced to the student: the instructor can still use them manually.
 
+**Guide da 50 minuti (20/12/2026).** Le durate prenotabili sono una sola costante, `BOOKABLE_LESSON_DURATIONS` in `lib/autoscuole/lesson-duration.ts` (30, 45, 50, 60, 90, 120), usata da impostazioni, gestione autonoma, validazione delle richieste (`isBookableLessonDuration`) e scelte rapide; `BOOKING_SLOT_DURATION_OPTIONS` di `lesson-policy.ts` la riesporta. Le partenze restano sulla griglia dei 15 minuti, quindi nell'incastro una durata pesa quanto il suo arrotondamento al quarto d'ora successivo (la 50 «occupa» 60: 09:00–09:50 e poi 10:00), e un bordo di fascia fuori griglia (09:50) si conta dal quarto d'ora dopo invece di bloccare la fascia. Le durate già multiple di 15 non cambiano comportamento.
+
 Unit tests: `tests/unit/autoscuole/slot-packing.test.ts`.
 
 ## Group-lesson containers as busy intervals (fix 2026-06-12)

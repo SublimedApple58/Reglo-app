@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { ExternalLink, MapPin, Pencil, Trash2 } from "lucide-react";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
+import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { getAutoscuolaSettings, updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import {
   locationsByLicenseEnabled,
@@ -13,9 +14,9 @@ import {
 } from "@/lib/autoscuole/location-for-license";
 import { FadeIn } from "@/components/ui/fade-in";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { LocationFormDialog, type LocationFormValues } from "./LocationFormDialog";
+import { LocationPanel, type LocationFormValues, type LocationPanelState } from "./LocationPanel";
 import { SedeCoverCard } from "./SedeCoverCard";
-import { LocationAvailabilityCard } from "./LocationAvailabilityCard";
+import { LocationAvailabilityCard, RowSwitch } from "./LocationAvailabilityCard";
 import {
   readLocationAvailabilitySettings,
   type LocationAvailabilitySettings,
@@ -59,10 +60,12 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
   // REG-705: «Disponibilità per luogo» + pausa tra luoghi diversi.
   const [locationAvailability, setLocationAvailability] =
     useState<LocationAvailabilitySettings | null>(null);
-  const [editing, setEditing] = useState<{
-    mode: "default" | "custom";
-    initial?: Partial<LocationFormValues> & { id?: string };
-  } | null>(null);
+  const [editing, setEditing] = useState<LocationPanelState | null>(null);
+  // Menu dei tre puntini: uno solo, ancorato al bottone della riga toccata.
+  const menuAnchor = useRef<HTMLElement | null>(null);
+  // Il luogo resta dopo la chiusura: il menu sfuma senza cambiare voci.
+  const [menuFor, setMenuFor] = useState<Location | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
   const toast = useFeedbackToast();
 
   const load = useCallback(async () => {
@@ -116,13 +119,9 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
     return map;
   }, [locations, editing]);
 
-  const anyLicenseAssigned = locations.some(
-    (l) => (l.licenseCategories ?? []).length > 0,
-  );
-
   // Interruttore «Luoghi diversi per tipo di patente». Spento, l'API restituisce
-  // i luoghi con le categorie vuote: i tag spariscono dalle card e la sezione
-  // sparisce dalla modale senza che nient'altro debba saperlo.
+  // i luoghi con le categorie vuote: le patenti spariscono dalle righe e dal
+  // pannello senza che nient'altro debba saperlo.
   const byLicense = locationsByLicenseEnabled(byLicenseStored, locations);
 
   const toggleByLicense = async () => {
@@ -239,54 +238,73 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
         : undefined,
     });
 
-  /** Etichetta secondaria come nel proto: indirizzo se preciso, altrimenti "Posizione generica". */
+  /** Indirizzo se la posizione è precisa, altrimenti «Posizione generica». */
   const addressLabel = (loc: Location) =>
     loc.isPrecise && loc.address ? loc.address : "Posizione generica";
 
   /**
-   * Riepilogo delle patenti del luogo (REG-409, riga di testo dal REG-725:
-   * niente etichette). «B solo automatico · A1 · A2». Il segnaposto «Nessuna»
-   * compare solo se l'autoscuola usa la funzione (almeno un luogo assegnato).
+   * Patenti del luogo in una riga di testo (REG-409/725): «Patenti B solo
+   * automatico · A1», «Nessuna patente». Solo con «Luoghi diversi per patente».
    */
-  const licenseSummary = (loc: Location) => {
+  const licenseText = (loc: Location, prefix: boolean) => {
     const categories = loc.licenseCategories ?? [];
-    if (categories.length === 0 && !anyLicenseAssigned) return null;
+    if (categories.length === 0) return "Nessuna patente";
     const transmissions = parseLicenseTransmissions(loc.licenseTransmissions);
-    return (
-      <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]" data-testid="location-licenses">
-        <span>Patenti</span>
-        {"\u2002"}
-        {categories.length === 0 ? (
-          <span>Nessuna</span>
-        ) : (
-          categories.map((category, i) => (
-            <span key={category}>
-              {i > 0 ? " · " : null}
-              {category}
-              {transmissions[category] ? (
-                <span className="text-[#6a6a6a]">
-                  {transmissions[category] === "automatic" ? " solo automatico" : " solo manuale"}
-                </span>
-              ) : null}
-            </span>
-          ))
-        )}
-      </div>
-    );
+    const list = categories
+      .map((c) =>
+        transmissions[c] ? `${c} ${transmissions[c] === "automatic" ? "solo automatico" : "solo manuale"}` : c,
+      )
+      .join(" · ");
+    return prefix ? `Patenti ${list}` : list;
   };
+
+  const editInitial = (loc: Location) => ({
+    id: loc.id,
+    name: loc.name,
+    isPrecise: loc.isPrecise,
+    address: loc.address,
+    latitude: toNumber(loc.latitude),
+    longitude: toNumber(loc.longitude),
+    placeId: loc.placeId,
+    licenseCategories: loc.licenseCategories ?? [],
+    licenseTransmissions: parseLicenseTransmissions(loc.licenseTransmissions),
+  });
+
+  const mapsUrl = (loc: Location) =>
+    `https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}${loc.placeId ? `&query_place_id=${loc.placeId}` : ""}`;
+
+  const panel = (
+    <LocationPanel
+      state={editing}
+      consortium={consortium}
+      otherPlaces={otherPlaces}
+      showLicenseCategories={byLicense}
+      onClose={() => setEditing(null)}
+      onSubmit={async (values) => {
+        if (!editing) return;
+        if (editing.mode === "default") {
+          await handleUpdateDefault(values);
+        } else if (editing.initial?.id) {
+          await handleUpdate(editing.initial.id, values);
+        } else {
+          await handleCreate(values);
+        }
+      }}
+    />
+  );
 
   if (loading) {
     return (
-      <div className="divide-y divide-[#ebebeb]">
-        <div className="py-6 first:pt-0">
-          <Skeleton className="h-4 w-44" />
-          <Skeleton className="mt-2 h-3 w-72" />
-          <Skeleton className="mt-3.5 h-3.5 w-56" />
-        </div>
-        <div className="py-6">
-          <Skeleton className="h-4 w-36" />
-          <Skeleton className="mt-2 h-3 w-64" />
-          <Skeleton className="mt-3 h-[72px] w-full rounded-[var(--radius)]" />
+      <div>
+        <Skeleton className="h-[26px] w-24" />
+        <div className="mt-4 flex flex-col gap-10 sm:flex-row">
+          <Skeleton className="h-[200px] w-full rounded-[var(--radius)] sm:w-[300px]" />
+          <div className="flex-1">
+            <Skeleton className="h-5 w-28" />
+            <Skeleton className="mt-2 h-4 w-64" />
+            <Skeleton className="mt-10 h-5 w-24" />
+            <Skeleton className="mt-2 h-4 w-20" />
+          </div>
         </div>
       </div>
     );
@@ -315,208 +333,149 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
             Imposta la sede
           </Button>
         </FadeIn>
-        {editing ? (
-          <LocationFormDialog
-            open
-            mode={editing.mode}
-            initialValue={editing.initial}
-            consortium={consortium}
-            otherPlaces={otherPlaces}
-            showLicenseCategories={byLicense}
-            onClose={() => setEditing(null)}
-            onSubmit={async (values) => {
-              await handleUpdateDefault(values);
-            }}
-          />
-        ) : null}
+        {panel}
       </>
     );
   }
 
+  const sedeAddress = sede.isPrecise && sede.address ? sede.address : "posizione generica";
+
   return (
-    <FadeIn className="divide-y divide-[#ebebeb] [&>*:first-child]:pt-0">
-      {/* ── Foto della sede (REG-639): copertina di Disponibilità nell'app istruttore ── */}
-      <SedeCoverCard
-        name={sede.name}
-        address={addressLabel(sede)}
-        coverPhotoUrl={sede.coverPhotoUrl ?? null}
-        onChange={(url) =>
-          setLocations((prev) => prev.map((l) => (l.id === sede.id ? { ...l, coverPhotoUrl: url } : l)))
-        }
-      />
-      {/* ── Sede dell'autoscuola ── */}
-      <div className="flex items-start justify-between gap-6 py-6">
-        <div className="min-w-0">
-          <div className="text-base font-normal text-[#222222]">Sede dell&apos;autoscuola</div>
-          <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">{sede.name} · {addressLabel(sede)}</div>
-          {licenseSummary(sede)}
-        </div>
-        <button
-          type="button"
-          onClick={startEditSede}
-          className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
-        >
-          Modifica
-        </button>
-      </div>
-
-      {/* ── Altri luoghi guida ── */}
-      <div className="py-6">
-        <div className="flex items-start justify-between gap-6">
-          <div>
-            <div className="text-base font-normal text-[#222222]">Altri luoghi guida</div>
-            <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-              Luoghi extra dove le guide possono partire.
-            </div>
-          </div>
-          <button
-            type="button"
-            onClick={() => setEditing({ mode: "custom" })}
-            className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
-          >
-            Aggiungi
-          </button>
-        </div>
-
-        {customs.length === 0 ? (
-          <div className="mt-3 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-            Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
-          </div>
-        ) : (
-          <div className="mt-3 border-t border-[#ebebeb]">
-            {customs.map((loc) => (
-              <div
-                key={loc.id}
-                data-testid={`location-row-${loc.id}`}
-                className="flex items-center justify-between gap-3 border-b border-[#ebebeb] py-3 pr-0"
-              >
-                <div className="flex min-w-0 items-start gap-3">
-                  <MapPin className="mt-0.5 size-[18px] shrink-0 text-[#222222]" strokeWidth={1.5} />
-                  <div className="min-w-0">
-                    <div className="truncate text-base font-normal text-[#222222]">{loc.name}</div>
-                    <div className="mt-0.5 truncate text-sm font-normal text-[#6a6a6a]">
-                      {addressLabel(loc)}
-                    </div>
-                    {licenseSummary(loc)}
-                  </div>
-                </div>
-                <div className="flex shrink-0 items-center">
-                  {loc.isPrecise && loc.latitude != null && loc.longitude != null ? (
-                    <a
-                      href={`https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}${loc.placeId ? `&query_place_id=${loc.placeId}` : ""}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex size-11 items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-                      aria-label="Apri in Google Maps"
-                    >
-                      <ExternalLink className="size-4" strokeWidth={1.5} />
-                    </a>
-                  ) : null}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setEditing({
-                        mode: "custom",
-                        initial: {
-                          id: loc.id,
-                          name: loc.name,
-                          isPrecise: loc.isPrecise,
-                          address: loc.address,
-                          latitude: toNumber(loc.latitude),
-                          longitude: toNumber(loc.longitude),
-                          placeId: loc.placeId,
-                          licenseCategories: loc.licenseCategories ?? [],
-                          licenseTransmissions: parseLicenseTransmissions(loc.licenseTransmissions),
-                        },
-                      })
-                    }
-                    className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-                    aria-label="Modifica"
-                  >
-                    <Pencil className="size-4" strokeWidth={1.5} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(loc.id, loc.name)}
-                    className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-                    aria-label="Elimina"
-                  >
-                    <Trash2 className="size-4" strokeWidth={1.5} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-
-      {/* ── Luoghi diversi per tipo di patente ──
-          Sta in fondo e non in cima: nella maggior parte delle autoscuole ogni
-          luogo fa tutte le patenti, quindi è una rifinitura, non la prima cosa
-          da decidere entrando qui. */}
-      {/* Stessa forma della riga "Posizione precisa" della modale: un div
-          `role="switch"`, non un <button> — dentro c'è già il bottone di
-          InlineToggle, e un bottone dentro un bottone è HTML non valido (il
-          parser chiude il primo e il DOM si rompe sotto React). */}
-      <div
-        role="switch"
-        tabIndex={0}
-        aria-checked={byLicense}
-        aria-busy={savingByLicense}
-        onClick={() => {
-          if (!savingByLicense) void toggleByLicense();
-        }}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            if (!savingByLicense) void toggleByLicense();
-          }
-        }}
-        className="flex w-full cursor-pointer select-none items-center justify-between gap-6 py-6 text-left aria-busy:opacity-60"
-      >
-        <div className="min-w-0">
-          <div className="text-base font-normal text-[#222222]">
-            Luoghi diversi per tipo di patente
-          </div>
-          <div className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-            {byLicense
-              ? "Assegni a ogni luogo le patenti e il cambio che fa; una patente può stare in più luoghi. Le guide si precompilano nel luogo giusto."
-              : "Ogni luogo vale per tutte le patenti. Le guide si precompilano con il luogo dell'allievo, se ne ha uno, altrimenti con la sede."}
-          </div>
-        </div>
-        <InlineToggle checked={byLicense} size="lg" decorative />
-      </div>
-
-      {locationAvailability ? (
-        <LocationAvailabilityCard
-          settings={locationAvailability}
-          activeLocationCount={locations.length}
-          onSaved={(patch) =>
-            setLocationAvailability((prev) => (prev ? { ...prev, ...patch } : prev))
-          }
-        />
-      ) : null}
-
-      {editing ? (
-        <LocationFormDialog
-          open
-          mode={editing.mode}
-          initialValue={editing.initial}
-          consortium={consortium}
-          otherPlaces={otherPlaces}
-          showLicenseCategories={byLicense}
-          onClose={() => setEditing(null)}
-          onSubmit={async (values) => {
-            if (editing.mode === "default") {
-              await handleUpdateDefault(values);
-            } else if (editing.initial?.id) {
-              await handleUpdate(editing.initial.id, values);
-            } else {
-              await handleCreate(values);
+    <FadeIn>
+      {/* ── Sede: foto a sinistra, righe a destra (a 390 px la foto sta sopra) ── */}
+      <section className="mt-2">
+        <SectionHead title="Sede" />
+        <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
+          <SedeCoverCard
+            name={sede.name}
+            coverPhotoUrl={sede.coverPhotoUrl ?? null}
+            onChange={(url) =>
+              setLocations((prev) => prev.map((l) => (l.id === sede.id ? { ...l, coverPhotoUrl: url } : l)))
             }
-          }}
+          />
+          <div className="min-w-0 flex-1 [&>*:first-child]:pt-0" data-testid="sede-rows">
+            <SettingRow
+              title="Indirizzo"
+              sub={<span className="[overflow-wrap:anywhere]">{sede.name} · {sedeAddress}</span>}
+              right={<RowLink onClick={startEditSede}>Modifica</RowLink>}
+            />
+            {byLicense ? (
+              <SettingRow
+                title="Patenti"
+                sub={<span data-testid="location-licenses">{licenseText(sede, false)}</span>}
+                right={<RowLink onClick={startEditSede}>Modifica</RowLink>}
+              />
+            ) : null}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Luoghi guida: righe di solo testo ── */}
+      <section className="mt-12">
+        <SectionHead
+          title="Luoghi guida"
+          sub="Dove le guide possono partire, oltre alla sede."
+          action={
+            <OutlineButton onClick={() => setEditing({ mode: "custom" })}>
+              <IcoPlus size={16} />
+              Aggiungi luogo
+            </OutlineButton>
+          }
         />
-      ) : null}
+        {customs.length === 0 ? (
+          <p className="border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">
+            Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
+          </p>
+        ) : (
+          customs.map((loc) => (
+            <div
+              key={loc.id}
+              data-testid={`location-row-${loc.id}`}
+              className="flex items-center gap-4 border-b border-[#ebebeb] py-5"
+            >
+              <div className="min-w-0 flex-1">
+                <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{loc.name}</div>
+                <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a] [overflow-wrap:anywhere]">
+                  {addressLabel(loc)}
+                </div>
+                {byLicense ? (
+                  <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]" data-testid="location-licenses">
+                    {licenseText(loc, true)}
+                  </div>
+                ) : null}
+              </div>
+              <RowLink onClick={() => setEditing({ mode: "custom", initial: editInitial(loc) })}>Modifica</RowLink>
+              <button
+                type="button"
+                aria-label={`Altre azioni per ${loc.name}`}
+                aria-haspopup="menu"
+                onClick={(e) => {
+                  const same = menuOpen && menuFor?.id === loc.id;
+                  menuAnchor.current = e.currentTarget;
+                  setMenuFor(loc);
+                  setMenuOpen(!same);
+                }}
+                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+              >
+                <IcoDots />
+              </button>
+            </div>
+          ))
+        )}
+      </section>
+
+      {/* ── Opzioni ── */}
+      <section className="mt-12">
+        <SectionHead title="Opzioni" />
+        <SettingRow
+          title="Luoghi diversi per patente"
+          sub={
+            byLicense
+              ? "Ogni luogo fa le sue patenti e il suo cambio; le guide si precompilano nel luogo giusto."
+              : "Ogni luogo vale per tutte le patenti."
+          }
+          right={
+            <RowSwitch
+              checked={byLicense}
+              label="Luoghi diversi per patente"
+              onToggle={() => void toggleByLicense()}
+              busy={savingByLicense}
+            />
+          }
+        />
+        {locationAvailability ? (
+          <LocationAvailabilityCard
+            settings={locationAvailability}
+            activeLocationCount={locations.length}
+            onSaved={(patch) =>
+              setLocationAvailability((prev) => (prev ? { ...prev, ...patch } : prev))
+            }
+          />
+        ) : null}
+      </section>
+
+      <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={menuAnchor}>
+        {menuFor?.isPrecise && menuFor.latitude != null && menuFor.longitude != null ? (
+          <MenuItem
+            onClick={() => {
+              window.open(mapsUrl(menuFor), "_blank", "noopener,noreferrer");
+              setMenuOpen(false);
+            }}
+          >
+            Apri in Google Maps
+          </MenuItem>
+        ) : null}
+        <MenuItem
+          onClick={() => {
+            setMenuOpen(false);
+            if (menuFor) void handleDelete(menuFor.id, menuFor.name);
+          }}
+        >
+          Elimina luogo
+        </MenuItem>
+      </Menu>
+
+      {panel}
     </FadeIn>
   );
 }

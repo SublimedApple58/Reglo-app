@@ -98,6 +98,8 @@ export function usePlacesAutocomplete(query: string, enabled = true) {
     return () => {
       cancelled = true;
       clearTimeout(timer);
+      // Una ricerca annullata (nuovo testo, pannello chiuso) non lascia i puntini accesi.
+      setSearching(false);
     };
   }, [query, enabled]);
 

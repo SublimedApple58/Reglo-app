@@ -25,7 +25,7 @@ export function SettingRow({
   children,
   testId,
 }: {
-  title: string;
+  title: React.ReactNode;
   sub?: React.ReactNode;
   right?: React.ReactNode;
   children?: React.ReactNode;
@@ -51,6 +51,8 @@ export function Tiles<T extends string | number>({
   cols,
   small,
   label,
+  testId,
+  className,
 }: {
   items: T[];
   selected: T[];
@@ -58,10 +60,13 @@ export function Tiles<T extends string | number>({
   cols: number;
   small?: boolean;
   label: (v: T) => string;
+  /** `data-testid` di ogni tessera (es. `location-license-B`). */
+  testId?: (v: T) => string;
+  className?: string;
 }) {
   return (
     <div
-      className={cn("mt-4 grid", small ? "gap-2" : "gap-3")}
+      className={cn("mt-4 grid", small ? "gap-2" : "gap-3", className)}
       style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
     >
       {items.map((it) => {
@@ -71,6 +76,7 @@ export function Tiles<T extends string | number>({
             key={String(it)}
             type="button"
             aria-pressed={on}
+            data-testid={testId?.(it)}
             onClick={() => onToggle(it)}
             className={cn(
               "grid cursor-pointer place-items-center rounded-[var(--radius)] tabular-nums text-[#222222] transition-[box-shadow,background-color] duration-200 ease-out",

@@ -2,7 +2,7 @@ import { expect, test, type Page } from "@playwright/test";
 
 /**
  * REG-656 Reglo Road — senza l'indirizzo della sede il titolare viene fermato.
- * Su staging («Autoscuola Reglo», sede a Milano): si spegne «Posizione precisa»
+ * Su staging («Autoscuola Reglo», sede a Milano): si svuota l'Indirizzo della sede (posizione generica)
  * sulla sede (coordinate via), il foglio bloccante compare in Impostazioni ›
  * Reglo Road e nelle pagine Road, non si chiude con Esc; la posizione del
  * browser propone l'indirizzo più vicino; si salva cercando l'indirizzo e la
@@ -21,14 +21,15 @@ const hqStatus = (page: Page) =>
 test.use({ geolocation: { latitude: 45.4654, longitude: 9.1859 }, permissions: ["geolocation"] });
 
 test("foglio della sede: bloccante per il titolare, si sblocca salvando", async ({ page }) => {
-  // 1. Sede senza coordinate: «Posizione precisa» spenta.
+  // 1. Sede senza coordinate: Indirizzo vuoto.
   await page.goto("/it/user/autoscuole?tab=settings&pane=locations");
   await page.getByRole("button", { name: "Modifica" }).first().click();
-  const precise = page.getByRole("switch", { name: /Posizione precisa/ });
-  await expect(precise).toBeVisible({ timeout: 60_000 });
-  if ((await precise.getAttribute("aria-checked")) === "true") await precise.click();
-  await page.getByRole("button", { name: "Salva luogo" }).click();
-  await expect(page.getByRole("button", { name: "Salva luogo" })).toBeHidden({ timeout: 30_000 });
+  // Posizione generica = Indirizzo vuoto nel pannello della sede.
+  const address = page.getByRole("textbox", { name: "Indirizzo" });
+  await expect(address).toBeVisible({ timeout: 60_000 });
+  await address.fill("");
+  await page.getByTestId("location-panel-save").click();
+  await expect(page.getByTestId("location-panel-save")).toBeHidden({ timeout: 30_000 });
   await expect.poll(async () => (await hqStatus(page)).data?.missing, { timeout: 30_000 }).toBe(true);
 
   try {
@@ -86,11 +87,12 @@ test("foglio della sede a 390 px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/it/user/autoscuole?tab=settings&pane=locations");
   await page.getByRole("button", { name: "Modifica" }).first().click();
-  const precise = page.getByRole("switch", { name: /Posizione precisa/ });
-  await expect(precise).toBeVisible({ timeout: 60_000 });
-  if ((await precise.getAttribute("aria-checked")) === "true") await precise.click();
-  await page.getByRole("button", { name: "Salva luogo" }).click();
-  await expect(page.getByRole("button", { name: "Salva luogo" })).toBeHidden({ timeout: 30_000 });
+  // Posizione generica = Indirizzo vuoto nel pannello della sede.
+  const address = page.getByRole("textbox", { name: "Indirizzo" });
+  await expect(address).toBeVisible({ timeout: 60_000 });
+  await address.fill("");
+  await page.getByTestId("location-panel-save").click();
+  await expect(page.getByTestId("location-panel-save")).toBeHidden({ timeout: 30_000 });
   await page.goto("/it/user/autoscuole/road");
   const gate = page.getByTestId("road-hq-gate");
   await expect(gate).toBeVisible({ timeout: 60_000 });

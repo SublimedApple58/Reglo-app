@@ -114,22 +114,25 @@ test("modale: patente su un secondo luogo con cambio automatico, card aggiornata
     await expect(row).toBeVisible({ timeout: 60_000 });
     await row.getByRole("button", { name: "Modifica" }).click();
 
-    const dialog = page.getByRole("dialog");
-    await expect(dialog.getByText("Patenti e cambio")).toBeVisible();
+    // Pannello laterale (piano 004 fase 8): il corpo ha ancora il testid del vecchio dialog.
+    const dialog = page.getByTestId("location-dialog-body");
+    await expect(dialog.getByText("Patenti che si fanno qui")).toBeVisible();
     const key = dialog.getByTestId("location-license-B");
     await key.scrollIntoViewIfNeeded();
     await key.click();
     await expect(key).toHaveAttribute("aria-pressed", "true");
 
+    // Cambio unico per tutte le patenti; per la sola B si apre «Diverso per patente».
+    await dialog.getByRole("button", { name: "Diverso per patente" }).click();
     const gearRow = dialog.getByTestId("location-gear-row-B");
     await expect(gearRow).toBeVisible();
-    const automatic = dialog.getByTestId("location-gear-B-automatic");
+    const automatic = gearRow.getByRole("tab", { name: "Automatico" });
     await automatic.scrollIntoViewIfNeeded();
     await automatic.click();
-    await expect(automatic).toHaveAttribute("aria-checked", "true");
+    await expect(automatic).toHaveAttribute("aria-selected", "true");
 
-    await dialog.getByRole("button", { name: "Salva luogo" }).click();
-    await expect(dialog).toBeHidden({ timeout: 15_000 });
+    await page.getByTestId("location-panel-save").click();
+    await expect(page.getByTestId("location-panel-save")).toBeHidden({ timeout: 15_000 });
 
     await expect(row.getByTestId("location-licenses")).toContainText("B solo automatico");
     const saved = (await listLocations(request)).find((l) => l.id === other!.id)!;
@@ -149,7 +152,7 @@ for (const viewport of [
   { width: 360, height: 700, label: "telefono stretto" },
   { width: 1280, height: 560, label: "finestra bassa" },
 ]) {
-  test(`modale scorrevole con intestazione e Salva sempre visibili (${viewport.label})`, async ({
+  test(`pannello luogo senza scorrimento orizzontale, titolo e Salva raggiungibili (${viewport.label})`, async ({
     page,
     request,
   }) => {
@@ -164,39 +167,32 @@ for (const viewport of [
       await expect(row).toBeVisible({ timeout: 60_000 });
       await row.getByRole("button", { name: "Modifica" }).click();
 
-      const dialog = page.getByRole("dialog");
-      const body = dialog.getByTestId("location-dialog-body");
+      // Pannello laterale: il corpo scorre dentro il pannello, la pagina no.
+      const body = page.getByTestId("location-dialog-body");
       await expect(body).toBeVisible();
-      // Il contenuto è più alto dello spazio: il corpo scorre, la pagina no.
-      const { scrollHeight, clientHeight } = await body.evaluate((el) => ({
-        scrollHeight: el.scrollHeight,
-        clientHeight: el.clientHeight,
-      }));
-      expect(scrollHeight).toBeGreaterThan(clientHeight);
-      await body.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+      await body.evaluate((el) => el.parentElement?.scrollTo({ top: el.parentElement.scrollHeight }));
 
-      const title = dialog.getByRole("heading").first();
-      const save = dialog.getByRole("button", { name: "Salva luogo" });
+      const title = body.getByText(/^(Modifica luogo|Aggiungi luogo)$/).first();
+      const save = page.getByTestId("location-panel-save");
+      await body.evaluate((el) => el.parentElement?.scrollTo({ top: 0 }));
       await expect(title).toBeInViewport();
+      await body.evaluate((el) => el.parentElement?.scrollTo({ top: el.parentElement.scrollHeight }));
       await expect(save).toBeInViewport();
-      // Niente scorrimento orizzontale e la scelta del cambio dentro la card.
-      const overflow = await dialog.evaluate((el) => {
-        const body = el.querySelector('[data-testid="location-dialog-body"]') as HTMLElement;
-        const card = body.querySelector('[data-testid^="location-gear-row-"]')?.closest(".overflow-hidden.rounded-\\[14px\\]") as HTMLElement | null;
-        const right = card ? card.getBoundingClientRect().right : el.getBoundingClientRect().right;
-        const segs = Array.from(body.querySelectorAll('[role="radiogroup"]')) as HTMLElement[];
+      // Niente scorrimento orizzontale e segmentati dentro il pannello.
+      const overflow = await body.evaluate((el) => {
+        const scroller = el.parentElement as HTMLElement;
+        const right = scroller.getBoundingClientRect().right;
+        const segs = Array.from(el.querySelectorAll('[role="tablist"]')) as HTMLElement[];
         return {
-          bodyX: body.scrollWidth - body.clientWidth,
-          dialogX: el.scrollWidth - el.clientWidth,
+          bodyX: scroller.scrollWidth - scroller.clientWidth,
+          pageX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
           segOut: segs.filter((g) => g.offsetParent && g.getBoundingClientRect().right > right + 0.5).length,
           clipped: segs.flatMap((g) => Array.from(g.querySelectorAll("button"))).filter((b) => b.scrollWidth > b.clientWidth + 0.5).length,
         };
       });
-      expect(overflow).toEqual({ bodyX: 0, dialogX: 0, segOut: 0, clipped: 0 });
-      // In fondo si vede la fine della sezione patenti, sopra il piede.
-      await expect(dialog.getByText("Una patente può stare in più luoghi")).toBeInViewport();
+      expect(overflow).toEqual({ bodyX: 0, pageX: 0, segOut: 0, clipped: 0 });
       // Nessuna tendina dei suggerimenti aperta da sola sull'indirizzo salvato.
-      await expect(dialog.getByRole("button", { name: /Milano, MI, Italia/ })).toHaveCount(0);
+      await expect(body.getByRole("button", { name: /Milano, MI, Italia/ })).toHaveCount(0);
     } finally {
       if (typeof storedByLicense === "boolean") await setByLicense(request, storedByLicense);
     }

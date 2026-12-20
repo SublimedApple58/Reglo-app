@@ -1,21 +1,22 @@
 "use client";
 
-import { cn } from "@/lib/utils";
+import { useState } from "react";
+
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { Tiles, FADE } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import {
   TRANSMISSIONLESS_CATEGORIES,
   type LessonTransmission,
 } from "@/lib/autoscuole/location-for-license";
 
 /**
- * «Patenti e cambio» della modale luogo (REG-725, anteprima approvata da
- * Tiziano il 05/11). Sopra la griglia di tasti delle patenti (squadrati, non
- * pillole); sotto, per ogni patente scelta, una riga con il cambio:
- * Entrambi · Manuale · Automatico.
- *
- * Le righe restano sempre nel DOM e si aprono in altezza (grid-rows 0fr→1fr,
- * 260 ms): niente salti quando si accende o spegne un tasto. Il cursore del
- * controllo segmentato scorre in 240 ms. Curva senza overshoot e nessuna
- * eccezione per «Riduci movimento» (regola fissa di Tiziano).
+ * «Patenti che si fanno qui» e «Cambio» del pannello luogo (piano 004 fase 8,
+ * anteprima approvata): tessere 4 per riga e, sotto, un solo segmentato
+ * Manuale | Automatico | Tutti e due che vale per tutte le patenti scelte.
+ * Il cambio diverso per patente (REG-725, «B solo automatico») resta: con «Diverso
+ * per patente» si apre una riga per patente, e si apre da solo se il luogo ha già
+ * cambi diversi salvati.
  */
 
 /** Nome breve della patente nella riga del cambio. */
@@ -40,18 +41,18 @@ const CATEGORY_NAMES: Record<string, string> = {
 
 type Choice = "both" | LessonTransmission;
 const CHOICES: Array<{ value: Choice; label: string }> = [
-  { value: "both", label: "Entrambi" },
   { value: "manual", label: "Manuale" },
   { value: "automatic", label: "Automatico" },
+  { value: "both", label: "Tutti e due" },
 ];
-
-const EASE = "ease-[cubic-bezier(0.2,0.7,0.2,1)]";
 
 function otherPlacesLabel(names: readonly string[] | undefined): string {
   if (!names?.length) return "Solo qui";
   if (names.length === 1) return `Anche su ${names[0]}`;
   return `Anche su ${names.slice(0, -1).join(", ")} e ${names[names.length - 1]}`;
 }
+
+export const FIELD_LABEL = "mb-2.5 mt-6 text-[14px] font-semibold leading-[18px] text-[#222222]";
 
 export type LicenseTransmissionPickerProps = {
   groups: Array<{ label: string; categories: readonly string[] }>;
@@ -73,9 +74,13 @@ export function LicenseTransmissionPicker({
 }: LicenseTransmissionPickerProps) {
   const order = groups.flatMap((g) => g.categories);
   const withGear = order.filter((c) => !TRANSMISSIONLESS_CATEGORIES.includes(c));
-  const anyGear = categories.some((c) => withGear.includes(c));
-  // La riga sottile tra una patente e l'altra, non sopra la prima visibile.
-  const firstShown = withGear.find((c) => categories.includes(c));
+  const chosenGear = withGear.filter((c) => categories.includes(c));
+  const valueOf = (c: string): Choice => transmissions[c] ?? "both";
+  const uniform = chosenGear.every((c) => valueOf(c) === valueOf(chosenGear[0]));
+  // `null` = decide il dato: cambi diversi già salvati aprono le righe per patente.
+  const [perLicense, setPerLicense] = useState<boolean | null>(null);
+  const split = (perLicense ?? !uniform) && chosenGear.length > 1;
+  const shared: Choice | null = chosenGear.length && uniform ? valueOf(chosenGear[0]) : null;
 
   const toggle = (category: string) => {
     if (categories.includes(category)) {
@@ -85,142 +90,94 @@ export function LicenseTransmissionPicker({
         delete rest[category];
         onTransmissionsChange(rest);
       }
-    } else {
-      onCategoriesChange([...categories, category]);
+      return;
+    }
+    onCategoriesChange([...categories, category]);
+    // Col segmentato unico la patente nuova prende il cambio scelto per le altre.
+    if (!split && shared && shared !== "both" && withGear.includes(category)) {
+      onTransmissionsChange({ ...transmissions, [category]: shared });
     }
   };
 
-  const choose = (category: string, value: Choice) => {
+  const choose = (targets: string[], value: Choice) => {
     const next = { ...transmissions };
-    if (value === "both") delete next[category];
-    else next[category] = value;
+    for (const c of targets) {
+      if (value === "both") delete next[c];
+      else next[c] = value;
+    }
     onTransmissionsChange(next);
   };
 
   return (
     <>
-      <div className="mt-6 text-[14px] font-normal text-[#222222]">Patenti e cambio</div>
-      {/* Gruppi a filo del dialog: niente riquadro dentro il riquadro. */}
-      <div className="mt-2">
-        <div className="flex flex-wrap gap-x-6 gap-y-4 pb-4">
-          {groups.map((group) => (
-            <div key={group.label} className="min-w-0">
-              <div className="mb-2 text-[13px] font-normal text-[#6a6a6a]">{group.label}</div>
-              <div className="flex flex-wrap gap-2">
-                {group.categories.map((category) => {
-                  const active = categories.includes(category);
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      onClick={() => toggle(category)}
-                      aria-pressed={active}
-                      data-testid={`location-license-${category}`}
-                      className={cn(
-                        "flex h-10 min-w-[48px] cursor-pointer select-none items-center justify-center rounded-[var(--radius)] bg-white px-3 text-[14px] font-normal transition-[box-shadow,color] duration-200",
-                        EASE,
-                        active
-                          ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
-                          : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
-                      )}
-                    >
-                      {category}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className={FIELD_LABEL}>Patenti che si fanno qui</div>
+      <Tiles
+        items={order}
+        selected={categories}
+        onToggle={toggle}
+        cols={4}
+        small
+        label={(c) => c}
+        testId={(c) => `location-license-${c}`}
+        className="mt-0"
+      />
 
-        {/* ── Cambio, una riga per patente scelta ── */}
-        <div
-          className={cn(
-            "grid transition-[grid-template-rows,opacity] duration-[260ms]",
-            EASE,
-            anyGear ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-          )}
-        >
-          <div className="overflow-hidden">
-            <div className="border-t border-[#ebebeb] pb-1.5">
-              <div className="flex items-baseline justify-between pb-0.5 pt-3">
-                <span className="text-[14px] font-normal text-[#222222]">Cambio</span>
-              </div>
-              {withGear.map((category) => {
-                const on = categories.includes(category);
-                const value: Choice = transmissions[category] ?? "both";
-                const index = CHOICES.findIndex((c) => c.value === value);
-                return (
-                  <div
-                    key={category}
-                    aria-hidden={!on}
-                    className={cn(
-                      "grid transition-[grid-template-rows,opacity] duration-[260ms]",
-                      EASE,
-                      on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
-                    )}
-                  >
-                    <div className="overflow-hidden">
-                      <div
-                        className={cn(
-                          "flex min-h-[60px] min-w-0 flex-wrap items-center gap-x-3 gap-y-2 py-2.5 sm:flex-nowrap",
-                          category !== firstShown && "border-t border-[#ebebeb]",
-                        )}
-                        data-testid={`location-gear-row-${category}`}
-                      >
-                        <span className="w-[30px] shrink-0 text-[15px] font-normal text-[#222222]">
-                          {category}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[14px] font-normal text-[#222222]">
-                            {CATEGORY_NAMES[category] ?? category}
-                          </div>
-                          <div className="mt-px text-[13px] font-normal leading-[1.35] text-[#6a6a6a]">
-                            {otherPlacesLabel(otherPlaces[category])}
-                          </div>
-                        </div>
-                        <div
-                          role="radiogroup"
-                          aria-label={`Cambio ${category}`}
-                          className="relative ml-[42px] grid w-[calc(100%-42px)] min-w-0 shrink-0 grid-cols-[repeat(3,minmax(0,1fr))] rounded-[var(--radius)] bg-[#f2f2f2] p-0.5 sm:ml-0 sm:w-[240px]"
-                        >
-                          <span
-                            aria-hidden
-                            className={cn(
-                              "absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-[9px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)] transition-transform duration-[240ms]",
-                              EASE,
-                            )}
-                            style={{ transform: `translateX(${index * 100}%)` }}
-                          />
-                          {CHOICES.map((choice) => (
-                            <button
-                              key={choice.value}
-                              type="button"
-                              role="radio"
-                              aria-checked={choice.value === value}
-                              tabIndex={on ? 0 : -1}
-                              onClick={() => choose(category, choice.value)}
-                              data-testid={`location-gear-${category}-${choice.value}`}
-                              className={cn(
-                                "relative z-[1] h-8 min-w-0 cursor-pointer whitespace-nowrap px-0.5 text-[13px] font-normal transition-colors duration-200",
-                                choice.value === value
-                                  ? "text-[#222222]"
-                                  : "text-[#6a6a6a] hover:text-[#222222]",
-                              )}
-                            >
-                              {choice.label}
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-                    </div>
+      {chosenGear.length > 0 ? (
+        <div className={FADE}>
+          <div className={FIELD_LABEL}>Cambio</div>
+          {split ? (
+            <div className="border-t border-[#ebebeb]">
+              {chosenGear.map((category) => (
+                <div
+                  key={category}
+                  data-testid={`location-gear-row-${category}`}
+                  className={`border-b border-[#ebebeb] py-4 ${FADE}`}
+                >
+                  <div className="mb-3 flex items-baseline justify-between gap-3">
+                    <span className="text-[16px] leading-5 text-[#222222]">
+                      {category} · {CATEGORY_NAMES[category] ?? category}
+                    </span>
+                    <span className="truncate text-[14px] text-[#6a6a6a]">
+                      {otherPlacesLabel(otherPlaces[category])}
+                    </span>
                   </div>
-                );
-              })}
+                  <SegmentedControl
+                    fluid
+                    value={valueOf(category)}
+                    onChange={(v) => choose([category], v)}
+                    options={CHOICES}
+                  />
+                </div>
+              ))}
             </div>
-          </div>
+          ) : (
+            <SegmentedControl
+              fluid
+              value={shared}
+              onChange={(v) => choose(chosenGear, v)}
+              options={CHOICES}
+            />
+          )}
+          {chosenGear.length > 1 ? (
+            <div className="mt-4">
+              <RowLink
+                className="text-[14px]"
+                onClick={() => {
+                  if (split) {
+                    // Torna uguale per tutte: vale il cambio della prima patente.
+                    choose(chosenGear, valueOf(chosenGear[0]));
+                    setPerLicense(false);
+                  } else {
+                    setPerLicense(true);
+                  }
+                }}
+              >
+                {split ? "Uguale per tutte le patenti" : "Diverso per patente"}
+              </RowLink>
+            </div>
+          ) : null}
         </div>
-      </div>
+      ) : null}
     </>
   );
 }

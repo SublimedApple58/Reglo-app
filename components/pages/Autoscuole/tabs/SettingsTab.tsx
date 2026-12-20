@@ -1,5 +1,6 @@
 "use client";
 
+import { PolicyPane } from "@/components/pages/Autoscuole/settings-v2/PolicyPane";
 import React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -212,6 +213,7 @@ export type SettingsTabProps = {
   toggleConstraintEnabled: (t: LessonTypeValue) => void;
   toggleConstraintDay: (t: LessonTypeValue, d: number) => void;
   updateConstraintWindow: (t: LessonTypeValue, field: "startMinutes" | "endMinutes", v: string) => void;
+  saveLessonType: (t: LessonTypeValue, required: boolean, constraint: LessonConstraintState) => Promise<boolean>;
 };
 
 // ── Sub-components (local) ────────────────────────────────────────────────────
@@ -477,6 +479,7 @@ function SettingsTab({
   setEmptySlotNotificationTimes,
   lessonPolicyEnabled,
   setLessonPolicyEnabled,
+  saveLessonType,
   lessonRequiredTypesEnabled,
   setLessonRequiredTypesEnabled,
   lessonRequiredTypes,
@@ -841,134 +844,15 @@ function SettingsTab({
           onToggle={() => toggleSection("policy")}
           standalone={standalone}
         >
-          <div>
-            {/* Global toggles */}
-            <div className="divide-y divide-[#ebebeb] border-b border-[#ebebeb]">
-              <PolicySwitch
-                checked={lessonPolicyEnabled}
-                onChange={() => setLessonPolicyEnabled((v) => !v)}
-                label="Abilita policy tipi guida"
-                description="Regole di copertura e orario per i tipi di guida."
-              />
-              <PolicySwitch
-                checked={lessonRequiredTypesEnabled}
-                onChange={() => setLessonRequiredTypesEnabled((v) => !v)}
-                label="Richiedi almeno 1 guida per tipo"
-                description="Ogni allievo deve fare almeno una guida per ogni tipo obbligatorio."
-              />
-            </div>
-
-            {/* UI v2: una riga per tipo, «Obbligatoria» e «Limite orario» a destra */}
-            <h3 className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Tipi di guida</h3>
-            <div className="mt-2 divide-y divide-[#ebebeb]">
-              {LESSON_TYPE_OPTIONS.map((option) => {
-                const constraint = lessonConstraints[option.value] ?? DEFAULT_LESSON_CONSTRAINT;
-                const isRequired = lessonRequiredTypes.includes(option.value);
-                const hasLimit = constraint.enabled;
-                return (
-                  <div key={option.value} className="py-4">
-                    <div className="flex flex-col gap-y-1 sm:flex-row sm:items-center sm:justify-between sm:gap-x-6">
-                      <span className="text-base font-normal text-[#222222]">{option.label}</span>
-                      <div className="flex items-center gap-6">
-                        <div
-                          role="switch"
-                          tabIndex={0}
-                          aria-checked={isRequired}
-                          aria-label={`Segna ${option.label} come obbligatorio`}
-                          onClick={() => toggleRequiredType(option.value)}
-                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRequiredType(option.value); } }}
-                          className="flex h-11 cursor-pointer select-none items-center gap-2.5 text-[14px] text-[#222222]"
-                        >
-                          <span
-                            className={cn(
-                              "flex size-[22px] shrink-0 items-center justify-center rounded-[6px] transition-colors duration-200",
-                              isRequired ? "bg-[#222222]" : "shadow-[inset_0_0_0_1px_#b0b0b0]",
-                            )}
-                          >
-                            {isRequired && <Check className="size-3.5 text-white" strokeWidth={2.6} />}
-                          </span>
-                          Obbligatoria
-                        </div>
-                        <div
-                          role="switch"
-                          tabIndex={0}
-                          aria-checked={hasLimit}
-                          aria-label={`Limite orario per ${option.label}`}
-                          onClick={() => toggleConstraintEnabled(option.value)}
-                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleConstraintEnabled(option.value); } }}
-                          className="flex h-11 cursor-pointer select-none items-center gap-3 text-[14px] text-[#222222]"
-                        >
-                          Limite orario
-                          <InlineToggle checked={hasLimit} decorative />
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Aperto: giorni + finestra oraria */}
-                    <SettingsReveal open={hasLimit}>
-                      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-1 pt-3">
-                        <div className="flex flex-wrap gap-1.5">
-                          {WEEKDAY_OPTIONS.map((day) => (
-                            <ToggleChip
-                              key={`${option.value}-${day.value}`}
-                              active={constraint.daysOfWeek.includes(day.value)}
-                              onClick={() => toggleConstraintDay(option.value, day.value)}
-                              size="sm"
-                            >
-                              {day.label}
-                            </ToggleChip>
-                          ))}
-                        </div>
-                        <div className="flex items-center gap-2">
-                          <Select
-                            value={String(constraint.startMinutes)}
-                            onValueChange={(value) =>
-                              updateConstraintWindow(option.value, "startMinutes", value)
-                            }
-                          >
-                            <SelectTrigger className="h-12 w-[112px] text-[16px]" aria-label={`Inizio ${option.label}`}>
-                              <SelectValue placeholder="Inizio" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {START_TIME_OPTIONS.map((minutes) => (
-                                <SelectItem
-                                  key={`${option.value}-start-${minutes}`}
-                                  value={String(minutes)}
-                                >
-                                  {formatMinutes(minutes)}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <span className="text-[#6a6a6a]">–</span>
-                          <Select
-                            value={String(constraint.endMinutes)}
-                            onValueChange={(value) =>
-                              updateConstraintWindow(option.value, "endMinutes", value)
-                            }
-                          >
-                            <SelectTrigger className="h-12 w-[112px] text-[16px]" aria-label={`Fine ${option.label}`}>
-                              <SelectValue placeholder="Fine" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {END_TIME_OPTIONS.map((minutes) => (
-                                <SelectItem
-                                  key={`${option.value}-end-${minutes}`}
-                                  value={String(minutes)}
-                                >
-                                  {formatMinutes(minutes)}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-                    </SettingsReveal>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+          <PolicyPane
+            policyEnabled={lessonPolicyEnabled}
+            setPolicyEnabled={(next) => setLessonPolicyEnabled(next)}
+            requiredTypesEnabled={lessonRequiredTypesEnabled}
+            setRequiredTypesEnabled={(next) => setLessonRequiredTypesEnabled(next)}
+            requiredTypes={lessonRequiredTypes}
+            constraints={lessonConstraints}
+            saveType={saveLessonType}
+          />
         </AccordionSection>
         )}
 

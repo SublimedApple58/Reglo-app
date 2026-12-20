@@ -1468,6 +1468,30 @@ export function AutoscuoleResourcesPage({
     );
   };
 
+  // Policy v2: obbligatoria e fascia di un tipo si salvano insieme (una richiesta).
+  const saveLessonType = async (type: LessonTypeValue, required: boolean, constraint: LessonConstraintState) => {
+    const nextRequired = required
+      ? lessonRequiredTypes.includes(type)
+        ? lessonRequiredTypes
+        : [...lessonRequiredTypes, type]
+      : lessonRequiredTypes.filter((item) => item !== type);
+    const nextConstraints = {
+      ...lessonConstraints,
+      [type]: { ...constraint, daysOfWeek: normalizeDays(constraint.daysOfWeek) },
+    };
+    const res = await updateAutoscuolaSettings({
+      lessonRequiredTypes: nextRequired,
+      lessonTypeConstraints: serializeLessonConstraints(nextConstraints),
+    });
+    if (!res.success) {
+      toast.error({ description: res.message ?? "Impossibile salvare l'impostazione." });
+      return false;
+    }
+    setLessonRequiredTypes(nextRequired);
+    setLessonConstraints(nextConstraints);
+    return true;
+  };
+
   const toggleConstraintEnabled = (type: LessonTypeValue) => {
     const state = lessonConstraints[type] ?? DEFAULT_LESSON_CONSTRAINT;
     applyConstraints({ ...lessonConstraints, [type]: { ...state, enabled: !state.enabled } });
@@ -1748,6 +1772,7 @@ export function AutoscuoleResourcesPage({
             toggleConstraintEnabled={toggleConstraintEnabled}
             toggleConstraintDay={toggleConstraintDay}
             updateConstraintWindow={updateConstraintWindow}
+            saveLessonType={saveLessonType}
           />
   );
 
