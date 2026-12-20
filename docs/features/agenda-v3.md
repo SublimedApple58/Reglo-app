@@ -19,7 +19,8 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 | `NewOthers.tsx` | Nuovo esame, nuovo blocco (con ricorrenza), nuova guida di gruppo |
 | `RequestPanel.tsx` | Richiesta guida del consorzio: accetta, proponi un altro orario, rifiuta |
 | `OutsideSheet.tsx` | «Guide fuori orario»: tieni o cancella, con conferma nella riga (stesse rotte di `OutOfAvailabilitySheet`, che resta per l'Agenda di prima) |
-| `toolbar.tsx` | Filtri salvati nel browser (`reglo-agenda-v3-filters`), ricerca, menu «…», legenda, dati di stampa |
+| `toolbar.tsx` | Filtri salvati nel browser (`reglo-agenda-v3-filters`): `AgendaFilters` (Istruttore, Veicolo, Tipo di guida, Stato con «Mostra le guide annullate», Vista con settimana/giorni/orario), ricerca, menu «…», legenda, dati di stampa |
+| `filter-menu.tsx` | Filtri condivisi con Allievi (piano 005): bottone «Filtri» col pallino → menu con un filtro per riga e cosa è scelto → dialog stretto (`Sheet narrow`) con «Azzera» e la CTA nera «Mostra N …» contata sulla bozza; «Rimuovi filtri» in fondo al menu. Come i filtri di prod (`filters/ToolbarFilters.tsx`), ripuliti in v2 |
 | `panel-kit.tsx`, `kit.tsx`, `agenda.module.css` | Pezzi comuni e token (Aula/sala quiz) |
 
 ## Regole
@@ -28,6 +29,7 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
   - `instructorId` su `rescheduleAutoscuolaAppointment` (non per gruppi ed esami);
   - numeri al posto dei Decimal in `updateAutoscuolaAppointmentDetails`.
 - Pannello unico: dettaglio, sposta, nuova e richiesta sono lo stesso `SidePanel`, cambia solo il contenuto (in dissolvenza).
+- `SidePanel` (kit) si chiude con la X, con Esc e con un clic in un punto qualsiasi fuori (piano 005, 20/12/2026). Non chiude: clic dentro menu, tendine, calendari o dialog aperti sopra (`[role=dialog|menu|listbox]`, popper Radix, `data-keep-panel`), né un clic che apre un altro contenuto nel pannello (cambia `contentKey`). Vale per tutti i pannelli laterali v2 (Agenda, Allievi, Istruttori, Impostazioni).
 - Le regole di precompilazione sono quelle dell'Agenda di prima, esportate e non copiate (`resolveCreateVehicleId`, `vehicleOfferedInCreate`, `vehicleUsableInCreate` da `AutoscuoleAgendaPage`; `resolvePrefilledLocation`, `resolveGroupPrefilledLocation`).
 - Conferme del server (passato, limite settimanale, pausa, crediti): fogli del kit, mai `window.confirm`.
 - e2e: gli smoke aprono la v3 (`data-testid="autoscuole-agenda-page"`). Gli spec dell'Agenda di prima puntano a `?v3=0`.

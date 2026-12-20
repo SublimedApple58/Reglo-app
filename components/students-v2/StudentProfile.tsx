@@ -102,7 +102,7 @@ export const TILE_3D = {
   prenotazioni: "/images/nav/agenda-3d.png",
   crediti: "/images/3d/salvadanaio-ambra.png",
   luoghi: "/images/nav/road-3d.png",
-  contatti: "/images/3d/aula-quiz-classe-3d.png",
+  contatti: "/images/3d/contatti-telefono-3d.png",
   documenti: "/images/3d/cartellina.png",
 } as const;
 /** Dalla lista, prima di aprire una scheda: le icone sono già in cache al primo disegno. */
