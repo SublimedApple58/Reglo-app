@@ -1,0 +1,133 @@
+# Piano 003 — Sezione Allievi v2 (web, titolare)
+
+Richiesta di Tiziano (via Hiro, 20/12/2026): la sezione Allievi oggi non funziona e va ripensata da zero, con lo stesso metodo dell'Agenda v3:
+1. inventario completo, senza perdere nessuna funzione;
+2. riprogettazione in stile Airbnb v2, con lime come brand dal token unico;
+3. anteprime, che controlla Hiro.
+
+**La scheda di dettaglio dell'allievo è il pezzo più importante**: va ripensata del tutto e fatta molto meglio di oggi, con più cura e più anteprime delle altre parti.
+
+Vincoli fissi:
+- niente pillole o etichette decorative;
+- niente righe di servizio superflue;
+- niente `prefers-reduced-motion` che spegne le animazioni;
+- avatar a tinta dal nome (`NameAvatar`);
+- spiegazioni corte e attaccate al titolo;
+- scelte lunghe in una vista a parte con i suggeriti;
+- un solo pannello per tutto, come nell'Agenda v3;
+- prima la fluidità: niente skeleton se i dati ci sono, viste montate, dati prefetchati.
+
+Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo vive accanto al vecchio finché non è completo, come la v3.
+
+## Fasi
+1. **Inventario e anteprime della lista e della scheda**:
+   - inventario completo (qui sotto);
+   - catture di oggi, con una X su ciò che si toglie o si sposta e dove finisce;
+   - anteprime HTML a 1440 della lista e della scheda allievo: più varianti per la scheda, una per ogni sezione importante.
+2. **Anteprime di tutto il ramo**: ogni foglio e dialogo che si apre dalla lista e dalla scheda (nuovo allievo, fase, patente, nuovo percorso, crediti, blocco, fascicolo e sue voci, guide e guida aperta, esito esame, ex allievo, chiave di accesso, azioni di massa), più il telefono a 390.
+3. **Struttura e lista**: modulo `components/students-v2/`, dati (stesse azioni, cache), lista con fasi, filtri, ricerca, ordinamento, selezione e azioni di massa, «Da fare oggi», cancellazioni tardive, ex allievi. Interruttore `?v2=1`.
+4. **Scheda allievo, prima parte**: testata, percorso, prenotazioni, crediti, contatti, luoghi, documenti, percorsi chiusi.
+5. **Scheda allievo, seconda parte**: guide (filtri, guida aperta con presenza, pagamento, pagellino, Road, esito esame, annulla), quiz e sala quiz, fascicolo con le sue voci.
+6. **Fogli e dialoghi rimasti**: nuovo allievo con il benvenuto WhatsApp, chiave di accesso, ex allievo, blocco di massa, consorziata ridotta.
+7. **Rifinitura e rilascio**: 390 px, transizioni, e2e dei flussi principali, doc della feature, v2 predefinita, staging (solo con l'ok).
+
+## Inventario (20/12, da `AutoscuoleStudentsPage.tsx` = SP e file collegati)
+
+### Lista (`?tab=students`)
+- **Viste**: «Tutti» e «Da fare oggi · N», quest'ultima solo con il Gestionale (`FascicoloTodoList`, `GET /api/autoscuole/fascicolo-todo`). Sezioni di «Da fare oggi»: pronti con «Dai il via» / «Dai il via a tutti», «Da guardare», «In scadenza», «Via in sospeso», «In attesa dell'allievo». Il clic apre la scheda sul Fascicolo.
+- **Fasi** con conteggi: In attesa e Teoria solo con la teoria attiva; Pratica sempre; Patentati ed Ex allievi solo se non vuote. In Pratica anche «Lista / Cancellazioni tardive · N».
+- **Barra**:
+  - pagine da 25;
+  - ordine recenti o nome;
+  - chiave di accesso (`InviteCodeDialog`: codice dell'autoscuola e per luogo, PDF con i QR);
+  - nuovo allievo;
+  - filtri Patente, Cambio, Luogo, Istruttore (salvati per autoscuola);
+  - ricerca sul server (nel browser per la consorziata e per gli ex allievi).
+- **Banner licenze quiz** in In attesa e Teoria: posti usati / totale, posti esauriti.
+- **Righe**:
+  - avatar con il pallino del debito, segno di chi non ha mai fatto accesso, «Bloccato fino al …» / «Pronto per l'esame», contatti da `md` in su;
+  - In attesa: iscritto il …, «Assegna quiz»;
+  - Teoria: conto alla rovescia all'esame;
+  - Pratica: patente e istruttore, luogo (+N), ore fatte/obbligatorie (consorziata: N guide), barra «N pronti per l'esame» con «Solo pronti»;
+  - Patentati: la parola «Patentato».
+- **Cancellazioni tardive** (`getLateCancellations`, `resolveLateCancellation`): «Addebita» o «Trattieni il credito», e il gesto opposto.
+- **Ex allievi**:
+  - riepilogo da recuperare, debitori, senza nome;
+  - righe con motivo e data di uscita, ultima guida, saldo, «Assegna nome»;
+  - pannello `FormerStudentPanel`: saldo, anagrafica, storico, segna pagata, assegna nome.
+- **Azioni di massa** (Teoria, Pratica, Patentati): selezione «tutti (N)» sull'intera lista filtrata, «Sblocca», «Blocca prenotazioni» a tempo indeterminato o fino a una data (`setStudentsBookingBlock`).
+- **Nuovo allievo** (`createCompanyUser`, consorziata `createAffiliateStudent`):
+  - nome, cognome, accesso con telefono (consenso WhatsApp) oppure con email e password;
+  - patente, cambio, fase di partenza, istruttore;
+  - poi il benvenuto WhatsApp per il titolare.
+- **Stati vuoti** per fase, skeleton, cache per autoscuola.
+
+### Scheda allievo (oggi `DetailPanel` 600 px, URL `?student=&pane=summary|fascicolo|quiz|lessons`)
+- **Testata**:
+  - foto (caricamento con `POST /api/students/{id}/media/photo`);
+  - nome, «Prenotazioni bloccate»;
+  - messaggio di benvenuto WhatsApp o «Aggiungi il numero» (solo il titolare).
+- **Tab**: Riepilogo · Fascicolo (Gestionale) · Quiz · Guide (non in In attesa e Teoria). La consorziata vede solo il Riepilogo.
+- **Riepilogo**:
+  1. prossimo esame, con il link all'agenda;
+  2. Percorso:
+     - ore fatte/obbligatorie;
+     - Patente (`updateStudentLicensePath`);
+     - Fase e data esame teoria (`updateStudentPhase`);
+     - licenza quiz;
+     - «Pronto per l'esame» (`setStudentExamReady`);
+     - «Avvia un nuovo percorso» (`startNewLicensePath`);
+  3. Guide (contatori, da pagare, tipi completati);
+  4. Prenotazioni:
+     - prenota dall'app / blocco (`toggleStudentBookingBlock`, blocco automatico per debito);
+     - esente dal limite settimanale;
+     - priorità esame Auto / Sì / No;
+     - guide di gruppo;
+     - istruttore;
+  5. Crediti (saldo, assegna/storna in numero o ore, ultimi 8 movimenti);
+  6. disponibilità indicate dall'allievo (sola lettura);
+  7. Luoghi (multipli con principale, o luogo di default);
+  8. Contatti e accesso:
+     - email;
+     - telefono modificabile;
+     - accesso all'app attivato il … / primo accesso da fare;
+  9. Documenti (firma e foto, originale o formato Portale);
+  10. percorsi chiusi con «Vedi guide».
+- **Fascicolo**:
+  - card review / go / complete, «Dai il via» (`approveStudentsDossier`), «Blocca app» (`revokeStudentDossierGo`);
+  - sezioni Dati / Documenti / Firme;
+  - ogni voce si apre in `FascicoloEntryDialog`, con «Conferma» / «Salva» e «Chiedi di rifare» e il suo ritiro.
+- **Quiz**: prontezza, simulazioni, risposte, banca domande, sessioni, argomenti da rivedere, per argomento, recenti; più la Sala quiz.
+- **Guide**:
+  - Road («Dove sbaglia»), Pagellino, filtro per percorso;
+  - filtri Tutte / Future / Da pagare / Completate / Annullate;
+  - elenco per mese, con riga di sola lettura;
+  - guida aperta:
+    - Road e pagellino;
+    - gruppo (`getGroupLesson`, esito del posto);
+    - esito esame e numero patente;
+    - presenza;
+    - pagamento: pagata / da pagare, copri con credito, storico;
+    - nota e tipo;
+    - gestisci il gruppo;
+    - annulla / rimuovi dallo storico.
+- **Permessi**:
+  - consorziata ridotta;
+  - Gestionale;
+  - Road;
+  - modo di pagamento;
+  - teoria;
+  - limite, priorità, gruppi, istruttori autonomi, luoghi;
+  - titolare (WhatsApp).
+- **Da non rompere**:
+  - l'URL `?tab=students&student=&pane=` (Road, Aula, Dashboard);
+  - i componenti condivisi col Consorzio (`ConsorzioStudentDrawer`), l'Agenda vecchia (`ToolbarFilters`, `CancelAppointmentDialog`, `ExamOutcomePanel`) e l'Agenda v3 (`LessonPaymentTrail`).
+
+## Stato
+- **Fatto**: inventario (20/12).
+- **In corso**: Fase 1, catture di oggi e anteprime della lista e della scheda.
+- **Prossimo passo**: catture di oggi su dev (lista per fase, scheda: Riepilogo, Fascicolo, Quiz, Guide, guida aperta) in `/tmp/hiro-anteprime/web-v2/allievi/oggi/`, poi le anteprime in `/tmp/hiro-anteprime/web-v2/allievi/src/`.
+- **Decisioni**:
+  - stesso branch della UI v2;
+  - modulo nuovo accanto al vecchio (`?v2=1`), come l'Agenda v3.
+- **File toccati**: questo piano.
