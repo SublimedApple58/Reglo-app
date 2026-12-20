@@ -20,6 +20,9 @@ import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Auto
 import type { OutOfAvailabilityAppointment } from "@/components/pages/Autoscuole/OutOfAvailabilitySheet";
 import { OutsideSheet } from "./OutsideSheet";
 import { useAgendaWeek } from "./use-agenda-data";
+import { rememberLayout } from "./agenda-cache";
+import { AgendaGridSkeleton } from "./AgendaSkeleton";
+import { SkeletonSwap } from "@/components/ui/skeleton-v2";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
 import { AgendaPanel, type PanelState } from "./DetailPanel";
 import { requestSlot } from "./RequestPanel";
@@ -102,6 +105,11 @@ export function AgendaV3Page() {
   const weekFrom = weekDays[0]?.date ?? dataFrom;
   const weekTo = weekDays[weekDays.length - 1]?.date ?? addDays(dataFrom, 5);
   const outOfAvailability = outsideIds.size;
+  // impalcatura di questa visita: la prossima volta lo skeleton parte uguale
+  React.useEffect(() => {
+    if (!week) return;
+    rememberLayout({ n: model.columns.length, h0: model.h0, h1: model.h1, hh: Math.round(64 * filters.zoom), names: model.columns.map((c) => c.name) });
+  }, [week, model.columns, model.h0, model.h1, filters.zoom]);
 
   /* toolbar */
   const moreRef = React.useRef<HTMLButtonElement>(null);
@@ -271,26 +279,32 @@ export function AgendaV3Page() {
       </div>
 
       <div className={s.stage}>
-        <Grid
-          view={view}
-          model={model}
-          weekDays={weekDays}
-          day={anchor}
-          oneId={oneId}
-          now={now}
-          onZoomDay={onZoomDay}
-          onOne={onOne}
-          onAll={onAll}
-          onBlock={onBlock}
-          selectedKey={panel?.mode === "detail" ? panel.hit.key : null}
-          onHoverBlock={onHoverBlock}
-          draft={draft}
-          liftedKey={panel?.mode === "move" ? panel.hit.key : null}
-          onDrop={onDrop}
-          onDraw={onDraw}
-          onDraftChange={onDraftChange}
-          zoom={filters.zoom}
-        />
+        <SkeletonSwap
+          ready={!!week}
+          className="absolute inset-0"
+          skeleton={<AgendaGridSkeleton view={view} days={view === "day" ? [anchor] : weekDays.map((d) => d.date)} />}
+        >
+          <Grid
+            view={view}
+            model={model}
+            weekDays={weekDays}
+            day={anchor}
+            oneId={oneId}
+            now={now}
+            onZoomDay={onZoomDay}
+            onOne={onOne}
+            onAll={onAll}
+            onBlock={onBlock}
+            selectedKey={panel?.mode === "detail" ? panel.hit.key : null}
+            onHoverBlock={onHoverBlock}
+            draft={draft}
+            liftedKey={panel?.mode === "move" ? panel.hit.key : null}
+            onDrop={onDrop}
+            onDraw={onDraw}
+            onDraftChange={onDraftChange}
+            zoom={filters.zoom}
+          />
+        </SkeletonSwap>
       </div>
 
       <AgendaMenu

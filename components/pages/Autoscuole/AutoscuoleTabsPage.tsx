@@ -16,6 +16,8 @@ import {
 import { LockedSection, LOCKED_SECTIONS } from "./locked/LockedSection";
 import { AffiliateAgendaPage } from "./locked/AffiliateAgendaPage";
 import { AllieviLockedCard } from "./locked/SectionLockedCards";
+import { AgendaSkeleton } from "@/components/agenda-v3/AgendaSkeleton";
+import { prefetchAgenda } from "@/components/agenda-v3/agenda-cache";
 
 const AutoscuoleStudentsPage = dynamic(
   () =>
@@ -36,7 +38,8 @@ const AutoscuoleAgendaPage = dynamic(
 // (colonne per veicolo, guide delle affiliate); `?v3=0` la riapre a chiunque.
 const AgendaV3Page = dynamic(
   () => import("@/components/agenda-v3/AgendaV3Page").then((module) => ({ default: module.AgendaV3Page })),
-  { ssr: false },
+  // lo skeleton compare subito, con la stessa impalcatura della griglia
+  { ssr: false, loading: () => <AgendaSkeleton /> },
 );
 const AutoscuoleResourcesPage = dynamic(
   () =>
@@ -128,6 +131,12 @@ export function AutoscuoleTabsPage() {
     [searchParams],
   );
   const [activeTab, setActiveTab] = React.useState<AutoscuoleTabKey>(initialTab);
+
+  // Agenda v3: i dati partono al primo disegno del guscio, in parallelo al
+  // codice dell'Agenda (prima partivano solo dopo, e in coda alle server action).
+  const agendaV3 =
+    !consortium && !affiliateWithReglo && !affiliateReduced && searchParams.get("v3") !== "0";
+  if (agendaV3 && activeTab === "agenda") prefetchAgenda();
 
   React.useEffect(() => {
     const tab = normalizeTab(searchParams.get("tab"));
