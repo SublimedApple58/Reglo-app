@@ -1375,7 +1375,7 @@ function CalendarOverrides({
                   <button
                     type="button"
                     onClick={() => setAvailable(false)}
-                    className="cursor-pointer text-[14px] font-semibold text-[#222222] underline underline-offset-2"
+                    className="cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
                   >
                     Rimuovi disponibilità
                   </button>
@@ -1407,7 +1407,7 @@ function CalendarOverrides({
                   <button
                     type="button"
                     onClick={removeSelRange}
-                    className="cursor-pointer text-[14px] font-semibold text-[#222222] underline underline-offset-2"
+                    className="cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
                   >
                     Rimuovi disponibilità
                   </button>
@@ -1440,7 +1440,7 @@ function CalendarOverrides({
             <button
               type="button"
               onClick={() => void restoreDefault()}
-              className="cursor-pointer text-[13px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:text-black hover:decoration-2"
+              className="cursor-pointer text-base font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:text-black hover:decoration-2"
             >
               Ripristina predefinito
             </button>
@@ -1661,7 +1661,7 @@ function MalattiaTab({
                         <button
                           type="button"
                           onClick={() => void removePeriod(p)}
-                          className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2"
+                          className="shrink-0 cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
                         >
                           Rimuovi
                         </button>
@@ -1874,7 +1874,7 @@ function FerieTab({
                         <button
                           type="button"
                           onClick={() => void removePeriod(p)}
-                          className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2"
+                          className="shrink-0 cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
                         >
                           Rimuovi
                         </button>

@@ -306,7 +306,7 @@ export function BusinessInfoPane() {
                   <button
                     type="button"
                     onClick={() => startEdit(field)}
-                    className="ml-6 shrink-0 cursor-pointer whitespace-nowrap text-sm font-semibold text-foreground underline underline-offset-2 hover:decoration-2"
+                    className="ml-6 shrink-0 cursor-pointer whitespace-nowrap text-base font-semibold text-foreground underline underline-offset-2 hover:decoration-2"
                   >
                     {hasValue ? "Modifica" : "Aggiungi"}
                   </button>

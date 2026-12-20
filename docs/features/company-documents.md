@@ -1,6 +1,6 @@
 # Company Documents (contratto, fatture, altri documenti)
 
-Il team Reglo carica dal backoffice i documenti di una autoscuola; il titolare li vede e scarica in **Area personale → "Contratto e fattura"**. Prima quella pane era uno scaffold statico.
+Il team Reglo carica dal backoffice i documenti di una autoscuola; il titolare li vede e scarica in **Impostazioni dell'account → "Contratto e fattura"** (ex Area personale, piano 004). Prima quella pane era uno scaffold statico.
 
 ## Modello dati
 
@@ -32,4 +32,4 @@ Il team Reglo carica dal backoffice i documenti di una autoscuola; il titolare l
 
 - **Backoffice**: stessa auth cookie (`requireGlobalAdmin` / `validateBackofficeCookie`).
 - **Storage R2**: stesso client di avatar/aula (`lib/storage/r2.ts`).
-- **Area personale**: pane documenti; le altre pane (profilo/credenziali) sono indipendenti.
+- **Impostazioni dell'account**: voce «Contratto e fattura» nell'ultimo gruppo (`settings-overlay.md`).

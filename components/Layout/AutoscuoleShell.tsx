@@ -395,13 +395,6 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     </>
                   ) : null}
                   <DropdownMenuItem
-                    onClick={() => router.push("/user/autoscuole/area-personale")}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                  >
-                    <UserProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-normal">Area personale</span>
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
                     onClick={() => router.push("/user/autoscuole?tab=settings")}
                     className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
                   >

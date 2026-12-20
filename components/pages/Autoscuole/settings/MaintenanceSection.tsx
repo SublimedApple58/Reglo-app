@@ -72,7 +72,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="shrink-0 cursor-pointer whitespace-nowrap text-sm font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
+            className="shrink-0 cursor-pointer whitespace-nowrap text-base font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
           >
             Attiva
           </button>

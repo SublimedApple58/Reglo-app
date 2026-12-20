@@ -1,6 +1,6 @@
 # Company Plan (abbonamento)
 
-Il team Reglo assegna dal backoffice il piano commerciale di una autoscuola; il titolare lo vede in **Area personale → Abbonamento** con la card proto "Il tuo piano" (righe con icone 3D + totale per periodo).
+Il team Reglo assegna dal backoffice il piano commerciale di una autoscuola; il titolare lo vede in **Impostazioni dell'account → Abbonamento** (ex Area personale, piano 004) con la card proto "Il tuo piano" (righe con icone 3D + totale per periodo).
 
 ## Modello dati
 
@@ -32,4 +32,4 @@ Icone 3D dal proto in `public/images/plan/`: `icon-licenza.png` (libri), `icon-s
 
 - **Support Center**: "Gestisci" nella card porta alla chat (le modifiche piano passano dal team).
 - **Backoffice**: stessa auth cookie; il bottone convive con Documenti nella riga company.
-- **Area personale**: terza pane funzionante (con documenti e credenziali).
+- **Impostazioni dell'account**: voce «Abbonamento» nell'ultimo gruppo (`settings-overlay.md`).

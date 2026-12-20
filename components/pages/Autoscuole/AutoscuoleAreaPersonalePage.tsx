@@ -17,7 +17,6 @@ import { userAvatarUrlAtom, userRefreshAtom, userSessionAtom } from "@/atoms/use
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { FadeIn } from "@/components/ui/fade-in";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { CardProtoIcon, NotepadProtoIcon, UserProtoIcon } from "@/components/ui/proto-icons";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   getCompanyDocumentDownloadUrl,
@@ -33,15 +32,6 @@ import { BILLING_PERIOD_SUFFIX, formatEuroCents } from "@/lib/company-plan";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 
-type PaneKey = "profilo" | "documenti" | "abbonamento";
-
-// Icone 1:1 dal proto (apnav-*): vedi components/ui/proto-icons.tsx
-const PANES: Array<{ key: PaneKey; label: string; icon: React.ReactNode }> = [
-  { key: "profilo", label: "Il tuo profilo", icon: <UserProtoIcon className="size-6" strokeWidth={1.9} /> },
-  { key: "documenti", label: "Contratto e fattura", icon: <NotepadProtoIcon className="size-6" strokeWidth={1.9} /> },
-  { key: "abbonamento", label: "Abbonamento", icon: <CardProtoIcon className="size-6" strokeWidth={1.9} /> },
-];
-
 const RESET_INPUT_CLASS =
   "h-12 w-full rounded-[12px] border border-[#b0b0b0] bg-white px-3.5 text-[16px] text-[#222222] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#b0b0b0] focus:border-[#222222] focus:shadow-[inset_0_0_0_1px_#222222]";
 
@@ -49,7 +39,7 @@ const RESET_INPUT_CLASS =
  * Modifica, stesso pattern della foto autoscuola) + sezione Credenziali:
  * email dell'account e reimpostazione password con codice OTP via email
  * (stessi endpoint del flusso mobile `/api/mobile/auth/password-reset`). */
-function ProfiloPane() {
+export function ProfiloPane() {
   const toast = useFeedbackToast();
   const { data: sessionData, update: updateSession } = useSession();
   const session = useAtomValue(userSessionAtom);
@@ -178,14 +168,11 @@ function ProfiloPane() {
 
   return (
     <div>
-      <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">
-        Il tuo profilo
-      </h2>
-      <div className="flex max-w-[680px] flex-col items-center">
+      <div className="flex flex-col items-center">
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="relative size-[132px] cursor-pointer"
+          className="relative size-32 cursor-pointer"
           title="Modifica foto"
         >
           <input
@@ -200,16 +187,16 @@ function ProfiloPane() {
             <img
               src={avatarUrl}
               alt="Foto profilo"
-              className="size-[132px] rounded-full object-cover"
+              className="size-32 rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-[132px] items-center justify-center rounded-full bg-[#222222] text-[44px] font-medium text-white">
+            <span className="flex size-32 items-center justify-center rounded-full bg-[#222222] text-[44px] font-medium text-white">
               {initials}
             </span>
           )}
           {/* Pill dal proto (photoBtnStyle): niente bordo, all'hover si aggiunge
               un ring 1px #d9d9d9 dentro la box-shadow */}
-          <span className="absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-[7px] whitespace-nowrap rounded-full bg-white px-[15px] py-2 shadow-[0_3px_10px_rgba(0,0,0,0.14)] transition-shadow duration-150 hover:shadow-[0_3px_10px_rgba(0,0,0,0.14),0_0_0_1px_#d9d9d9]">
+          <span className="absolute -bottom-3.5 left-1/2 flex h-8 -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-white px-3 shadow-[0_2px_8px_rgba(0,0,0,0.15)] transition-shadow duration-150 hover:shadow-[0_3px_10px_rgba(0,0,0,0.14),0_0_0_1px_#d9d9d9]">
             {uploading ? (
               <LoadingDots className="min-h-5 text-foreground" />
             ) : (
@@ -220,42 +207,41 @@ function ProfiloPane() {
             )}
           </span>
         </button>
-        <div className="mt-5 text-center">
+        <div className="mt-7 text-center">
           {name && <div className="text-[18px] font-semibold text-[#222222]">{name}</div>}
         </div>
       </div>
 
       {/* ── Credenziali: email account + reimposta password (OTP email) ── */}
-      <div className="mt-12 max-w-[680px]">
-        <h3 className="mb-[18px] text-lg font-semibold tracking-[-0.3px] text-foreground">
+      <div className="mt-12">
+        <h3 className="mb-2 text-[22px] font-semibold tracking-[-0.4px] text-foreground">
           Credenziali
         </h3>
         <div>
           <div>
             <div className="border-b border-[#ebebeb] py-6">
-              <div className="mb-1 text-[16px] text-[#222222]">Email</div>
-              <div className="truncate text-[14px] text-[#6a6a6a]">
+              <div className="text-[16px] leading-5 text-[#222222]">Email</div>
+              <div className="mt-1 truncate text-[14px] text-[#6a6a6a]">
                 {email || "—"}
               </div>
             </div>
             {!resetOpen ? (
-              <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-6">
+              <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
                 <div className="min-w-0">
-                  <div className="mb-1 text-[16px] text-[#222222]">Password</div>
-                  <div className="font-mono text-[14px] tracking-[0.5px] text-[#6a6a6a]">
+                  <div className="text-[16px] leading-5 text-[#222222]">Password</div>
+                  <div className="mt-1 font-mono text-[14px] tracking-[0.5px] text-[#6a6a6a]">
                     ••••••••••••
                   </div>
                 </div>
-                <Button
+                <button
                   type="button"
-                  variant="outline"
-                  size="bare"
                   onClick={requestResetCode}
-                  loading={resetRequesting}
-                  className="select-none px-4 py-2.5 text-[13.5px]"
+                  disabled={resetRequesting}
+                  aria-label="Reimposta password"
+                  className="shrink-0 cursor-pointer whitespace-nowrap text-base font-semibold leading-5 text-[#222222] underline underline-offset-2 hover:decoration-2 disabled:pointer-events-none"
                 >
-                  Reimposta password
-                </Button>
+                  {resetRequesting ? <LoadingDots className="min-h-5 text-foreground" /> : "Reimposta"}
+                </button>
               </div>
             ) : (
               <div className="pt-[11px]">
@@ -351,7 +337,7 @@ function ProfiloPane() {
  * (OWNER/INSTRUCTOR_OWNER): agli altri ruoli l'action risponde con errore
  * e mostriamo la nota dedicata.
  */
-function DocumentiPane() {
+export function DocumentiPane() {
   const toast = useFeedbackToast();
   const [docs, setDocs] = React.useState<CompanyDocumentDto[]>([]);
   const [loaded, setLoaded] = React.useState(false);
@@ -398,24 +384,23 @@ function DocumentiPane() {
       onClick={() => void download(doc)}
       disabled={downloadingId === doc.id}
       title="Scarica"
-      className="flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-[#dddddd] text-[#444444] transition-colors hover:border-[#929292] hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+      aria-label="Scarica"
+      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7] disabled:pointer-events-none disabled:opacity-50"
     >
       {downloadingId === doc.id ? (
         <LoadingDots className="scale-[0.6]" />
       ) : (
-        <Download className="size-4" strokeWidth={1.7} />
+        <Download className="size-5" strokeWidth={1.6} />
       )}
     </button>
   );
 
   const DocRow = ({ doc, icon }: { doc: CompanyDocumentDto; icon: React.ReactNode }) => (
-    <div className="flex items-center gap-3.5 rounded-[12px] border border-[#ebebeb] px-[18px] py-3.5">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7]">
-        {icon}
-      </div>
+    <div className="flex items-center gap-4 border-b border-[#ebebeb] py-5">
+      <div className="flex size-6 shrink-0 items-center justify-center text-[#222222]">{icon}</div>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[15px] font-medium text-[#222222]">{doc.title}</div>
-        <div className="mt-px truncate text-[14px] text-[#6a6a6a]">
+        <div className="truncate text-[16px] text-[#222222]">{doc.title}</div>
+        <div className="mt-1 truncate text-[14px] text-[#6a6a6a]">
           {dateLabel(doc.createdAt)} · {formatDocumentSize(doc.sizeBytes)}
         </div>
       </div>
@@ -426,11 +411,8 @@ function DocumentiPane() {
   if (!loaded) {
     return (
       <div>
-        <h2 className="mb-9 text-2xl font-semibold tracking-[-0.3px] text-foreground">
-          Contratto e fattura
-        </h2>
-        <div className="max-w-[680px] space-y-3">
-          <Skeleton className="h-[88px] rounded-[12px]" />
+        <div className="space-y-3">
+          <Skeleton className="h-[66px] rounded-[12px]" />
           <Skeleton className="h-[66px] rounded-[12px]" />
           <Skeleton className="h-[66px] rounded-[12px]" />
         </div>
@@ -440,10 +422,7 @@ function DocumentiPane() {
 
   return (
     <div>
-      <h2 className="mb-9 text-2xl font-semibold tracking-[-0.3px] text-foreground">
-        Contratto e fattura
-      </h2>
-      <FadeIn className="max-w-[680px]">
+      <FadeIn>
         {restricted ? (
           <div className="flex flex-col items-center rounded-[12px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
             <FileText className="mb-3 size-7 text-[#c1c1c1]" strokeWidth={1.5} />
@@ -457,15 +436,15 @@ function DocumentiPane() {
         ) : (
           <>
             {/* ── Contratto ── */}
-            <div className="mb-8 flex items-center gap-3.5 rounded-[12px] border border-[#ebebeb] px-[18px] py-3.5">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7]">
-                <FileText className="size-[18px] text-[#6a6a6a]" strokeWidth={1.7} />
+            <div className="flex items-center gap-4 border-b border-[#ebebeb] py-5">
+              <div className="flex size-6 shrink-0 items-center justify-center text-[#222222]">
+                <FileText className="size-6" strokeWidth={1.6} />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[15px] font-medium text-[#222222]">
+                <div className="truncate text-[16px] text-[#222222]">
                   {contract?.title ?? "Contratto di servizio Reglo"}
                 </div>
-                <div className="mt-0.5 truncate text-[14px] text-[#6a6a6a]">
+                <div className="mt-1 truncate text-[14px] text-[#6a6a6a]">
                   {contract
                     ? `${dateLabel(contract.createdAt)} · ${formatDocumentSize(contract.sizeBytes)}`
                     : "Sarà disponibile qui non appena caricato dal team Reglo."}
@@ -475,24 +454,21 @@ function DocumentiPane() {
             </div>
 
             {/* ── Fatture ── */}
-            <div className="mb-3 text-[15px] font-semibold text-foreground">Fatture</div>
+            <h4 className="mb-1 mt-10 text-[18px] font-semibold tracking-[-0.3px] text-foreground">Fatture</h4>
             {invoices.length > 0 ? (
-              <div className="space-y-2.5">
+              <div>
                 {invoices.map((doc) => (
                   <DocRow
                     key={doc.id}
                     doc={doc}
-                    icon={<Receipt className="size-[18px] text-[#6a6a6a]" strokeWidth={1.7} />}
+                    icon={<Receipt className="size-6" strokeWidth={1.6} />}
                   />
                 ))}
               </div>
             ) : (
-              <div className="flex flex-col items-center rounded-[12px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
-                <Receipt className="mb-3 size-7 text-[#c1c1c1]" strokeWidth={1.5} />
-                <div className="mb-1 text-sm font-semibold text-foreground">
-                  Nessuna fattura disponibile
-                </div>
-                <div className="text-[14px] text-[#6a6a6a]">
+              <div className="border-b border-[#ebebeb] py-5">
+                <div className="text-[16px] leading-5 text-[#222222]">Nessuna fattura disponibile</div>
+                <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
                   Le fatture del tuo abbonamento compariranno qui.
                 </div>
               </div>
@@ -501,15 +477,15 @@ function DocumentiPane() {
             {/* ── Altri documenti (solo se presenti) ── */}
             {others.length > 0 && (
               <>
-                <div className="mb-3 mt-8 text-[15px] font-semibold text-foreground">
+                <h4 className="mb-1 mt-10 text-[18px] font-semibold tracking-[-0.3px] text-foreground">
                   Altri documenti
-                </div>
-                <div className="space-y-2.5">
+                </h4>
+                <div>
                   {others.map((doc) => (
                     <DocRow
                       key={doc.id}
                       doc={doc}
-                      icon={<FileText className="size-[18px] text-[#6a6a6a]" strokeWidth={1.7} />}
+                      icon={<FileText className="size-6" strokeWidth={1.6} />}
                     />
                   ))}
                 </div>
@@ -529,7 +505,7 @@ function DocumentiPane() {
  * per periodo. "Gestisci" porta alla chat del centro assistenza (le modifiche
  * al piano passano dal team). Riservata al titolare.
  */
-function AbbonamentoPane() {
+export function AbbonamentoPane() {
   const router = useRouter();
   const [plan, setPlan] = React.useState<CompanyPlanDto | null>(null);
   const [purchases, setPurchases] = React.useState<LicensePurchaseDto[]>([]);
@@ -606,18 +582,14 @@ function AbbonamentoPane() {
   if (!loaded) {
     return (
       <div>
-        <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">
-          Abbonamento
-        </h2>
-        <Skeleton className="h-[280px] max-w-[680px] rounded-[12px]" />
+        <Skeleton className="h-[280px] rounded-[12px]" />
       </div>
     );
   }
 
   return (
     <div>
-      <h2 className="mb-8 text-2xl font-semibold tracking-[-0.3px] text-foreground">Abbonamento</h2>
-      <FadeIn className="max-w-[680px]">
+      <FadeIn>
         {restricted ? (
           <div className="flex flex-col items-center rounded-[12px] border border-dashed border-[#dddddd] px-6 py-10 text-center">
             <CreditCard className="mb-3 size-7 text-[#c1c1c1]" strokeWidth={1.5} />
@@ -631,57 +603,55 @@ function AbbonamentoPane() {
         ) : (
           <>
             {!plan ? (
-              <div className="rounded-[12px] border border-[#ebebeb] p-[22px]">
-                <div className="text-[17px] font-semibold text-foreground">Il tuo piano</div>
-                <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
+              <div className="rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+                <div className="text-[18px] font-semibold leading-6 tracking-[-0.3px] text-foreground">Il tuo piano</div>
+                <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
                   Il dettaglio del piano, con il riepilogo delle voci e il totale, sarà
                   disponibile qui non appena attivato dal team Reglo.
                 </div>
               </div>
             ) : (
-              <div className="rounded-[12px] border border-[#ebebeb] p-[22px]">
-                <div className="flex items-start justify-between gap-4">
+              <div className="rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+                <div className="flex items-start justify-between gap-4 border-b border-[#ebebeb] pb-5">
                   <div className="min-w-0">
-                    <div className="text-[17px] font-semibold text-foreground">Il tuo piano</div>
-                    <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
+                    <div className="text-[18px] font-semibold leading-6 tracking-[-0.3px] text-foreground">Il tuo piano</div>
+                    <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
                       {renewLabel}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => router.push("/user/autoscuole/assistenza")}
-                    className="shrink-0 cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 transition-all hover:text-black hover:decoration-2"
+                    className="shrink-0 cursor-pointer text-base font-semibold text-foreground underline decoration-1 underline-offset-2 transition-all hover:text-black hover:decoration-2"
                   >
                     Gestisci
                   </button>
                 </div>
-                <div className="my-[18px] h-px bg-[#efefef]" />
-                <div className="flex flex-col gap-[11px]">
+                <div className="flex flex-col py-1">
                   {rows.map((row) => (
-                    <div key={row.key} className="flex items-center justify-between gap-4">
-                      <div className="flex min-w-0 items-center gap-[13px]">
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7] p-1">
+                    <div key={row.key} className="flex items-center justify-between gap-4 py-4">
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#f7f7f7] p-1">
                           {row.icon}
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[15px] font-medium text-[#222222]">
+                          <div className="text-[16px] leading-5 text-[#222222]">
                             {row.label}
                           </div>
-                          <div className="mt-px text-[14px] text-[#6a6a6a]">
+                          <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]">
                             {row.detail}
                           </div>
                         </div>
                       </div>
-                      <div className="shrink-0 whitespace-nowrap text-[15px] text-[#222222]">
+                      <div className="shrink-0 whitespace-nowrap text-[16px] tabular-nums text-[#222222]">
                         {row.amount}
                       </div>
                     </div>
                   ))}
                 </div>
-                <div className="my-[18px] h-px bg-[#efefef]" />
-                <div className="flex items-center justify-between gap-4">
-                  <div className="text-[15px] font-semibold text-foreground">Totale</div>
-                  <div className="shrink-0 whitespace-nowrap text-[17px] font-medium text-[#222222]">
+                <div className="flex items-baseline justify-between gap-4 border-t border-[#ebebeb] pt-5">
+                  <div className="text-[16px] font-semibold text-foreground">Totale</div>
+                  <div className="shrink-0 whitespace-nowrap text-[18px] font-semibold tabular-nums text-[#222222]">
                     {formatEuroCents(plan.totalCents)}
                     {BILLING_PERIOD_SUFFIX[plan.billingPeriod]}
                   </div>
@@ -691,18 +661,19 @@ function AbbonamentoPane() {
 
             {/* ── Acquisti una tantum: registro degli acquisti licenze ── */}
             {purchases.length > 0 && (
-              <div className="mt-4 rounded-[12px] border border-[#ebebeb] p-[22px]">
-                <div className="text-[15px] font-semibold text-foreground">Acquisti una tantum</div>
-                <div className="mt-1 text-[14px] text-[#6a6a6a]">
-                  Fuori dal totale ricorrente: quando le licenze si esauriscono, se ne
-                  acquistano altre.
+              <div className="mt-6 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+                <div className="border-b border-[#ebebeb] pb-5">
+                  <div className="text-[18px] font-semibold leading-6 tracking-[-0.3px] text-foreground">Acquisti una tantum</div>
+                  <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
+                    Fuori dal totale ricorrente: quando le licenze si esauriscono, se ne
+                    acquistano altre.
+                  </div>
                 </div>
-                <div className="my-4 h-px bg-[#efefef]" />
-                <div className="flex flex-col gap-[11px]">
+                <div className="flex flex-col pt-1">
                   {purchases.map((purchase) => (
-                    <div key={purchase.id} className="flex items-center justify-between gap-4">
-                      <div className="flex min-w-0 items-center gap-[13px]">
-                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[12px] bg-[#f7f7f7] p-1">
+                    <div key={purchase.id} className="flex items-center justify-between gap-4 py-4 last:pb-0">
+                      <div className="flex min-w-0 items-center gap-4">
+                        <div className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-[#f7f7f7] p-1">
                           <Image
                             src="/images/plan/icon-licenza.png"
                             alt=""
@@ -712,10 +683,10 @@ function AbbonamentoPane() {
                           />
                         </div>
                         <div className="min-w-0">
-                          <div className="text-[15px] font-medium text-[#222222]">
+                          <div className="text-[16px] leading-5 text-[#222222]">
                             Licenza formazione
                           </div>
-                          <div className="mt-px text-[14px] text-[#6a6a6a]">
+                          <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]">
                             {purchase.seats} × {formatEuroCents(purchase.seatPriceCents)} ·{" "}
                             {new Date(purchase.purchasedAt).toLocaleDateString("it-IT", {
                               day: "numeric",
@@ -725,7 +696,7 @@ function AbbonamentoPane() {
                           </div>
                         </div>
                       </div>
-                      <div className="shrink-0 whitespace-nowrap text-[15px] text-[#222222]">
+                      <div className="shrink-0 whitespace-nowrap text-[16px] tabular-nums text-[#222222]">
                         {formatEuroCents(purchase.totalCents)}
                       </div>
                     </div>
@@ -734,92 +705,13 @@ function AbbonamentoPane() {
               </div>
             )}
 
-            <p className="mt-4 text-[14px] leading-relaxed text-[#6a6a6a]">
+            <p className="mt-6 max-w-[560px] text-[14px] leading-5 text-[#6a6a6a]">
               Per modifiche al piano, posti istruttore, nuove licenze formazione o disdette
               contatta il team Reglo: ti rispondiamo in giornata.
             </p>
           </>
         )}
       </FadeIn>
-    </div>
-  );
-}
-
-/**
- * Area personale (overlay full-screen stile Impostazioni, dal proto
- * #section-areapersonale). Profilo/credenziali (reset password OTP),
- * "Contratto e fattura" (documenti dal backoffice) e Abbonamento (piano
- * dal backoffice) sono funzionanti.
- */
-export function AutoscuoleAreaPersonalePage() {
-  const router = useRouter();
-  const [pane, setPane] = React.useState<PaneKey>("profilo");
-
-  return (
-    <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white"
-      data-testid="autoscuole-area-personale-page"
-    >
-      {/* ── Header overlay ── */}
-      <div className="h-[72px] shrink-0 border-b border-[#dddddd]">
-        {/* Header full-width: il logo si allinea alla sidebar ancorata a sinistra (Airbnb) */}
-        <div className="flex h-full items-center justify-between px-4 lg:px-10">
-        <Image
-          src="/images/nav/logo-reglo-tight.png"
-          alt="Reglo"
-          width={30}
-          height={30}
-          className="select-none object-contain"
-        />
-        <button
-          type="button"
-          onClick={() => router.push("/user/autoscuole")}
-          className="cursor-pointer select-none rounded-[12px] bg-[#f2f2f2] px-5 py-2.5 text-[14px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
-        >
-          Fatto
-        </button>
-        </div>
-      </div>
-
-      {/* Layout Airbnb: sidebar ancorata al bordo sinistro (divider full-height),
-          contenuto centrato nello spazio rimanente — regge ogni larghezza schermo. */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
-          {/* ── Sidebar ── */}
-          <div className="min-h-0 shrink-0 overflow-y-auto border-b border-[#ebebeb] px-6 py-6 lg:w-[400px] lg:border-b-0 lg:border-r lg:px-10 lg:py-12">
-            <h1 className="mb-8 text-[28px] font-semibold tracking-[-0.6px] text-foreground">
-              Area personale
-            </h1>
-            <div className="flex flex-row gap-1 overflow-x-auto lg:flex-col lg:gap-0.5">
-              {PANES.map((item) => (
-                <button
-                  key={item.key}
-                  type="button"
-                  onClick={() => setPane(item.key)}
-                  className={cn(
-                    "flex shrink-0 cursor-pointer items-center gap-4 rounded-[10px] px-5 py-4 text-left text-lg transition-colors",
-                    pane === item.key
-                      ? "bg-[#e8e8e8] font-semibold text-foreground"
-                      : "font-medium text-[#444444] hover:text-foreground",
-                  )}
-                >
-                  {item.icon}
-                  <span className="whitespace-nowrap">{item.label}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* ── Content ── */}
-          <div className="min-h-0 min-w-0 flex-1 overflow-y-auto">
-            <div className="mx-auto w-full max-w-[860px] px-6 py-8 lg:px-8 lg:py-12">
-              {pane === "profilo" && <ProfiloPane />}
-
-              {pane === "documenti" && <DocumentiPane />}
-
-              {pane === "abbonamento" && <AbbonamentoPane />}
-            </div>
-          </div>
-      </div>
     </div>
   );
 }

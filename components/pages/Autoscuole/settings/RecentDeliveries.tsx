@@ -63,7 +63,7 @@ export function RecentDeliveries() {
           <button
             type="button"
             onClick={() => setExpanded((prev) => !prev)}
-            className="cursor-pointer text-[13.5px] font-semibold text-[#222222] underline underline-offset-[3px] transition-colors duration-200 hover:text-[#555555]"
+            className="cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-[3px] transition-colors duration-200 hover:text-[#555555]"
           >
             {expanded ? "Mostra meno" : "Vedi tutti"}
           </button>

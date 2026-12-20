@@ -438,7 +438,7 @@ function EmptySlotNotificationSection({
                   setSending(false);
                 }
               }}
-              className="inline-flex h-8 cursor-pointer items-center text-sm font-semibold text-[#222222] underline decoration-[1.5px] underline-offset-[4px] transition-opacity duration-200 disabled:pointer-events-none disabled:opacity-60"
+              className="inline-flex h-8 cursor-pointer items-center text-base font-semibold text-[#222222] underline decoration-[1.5px] underline-offset-[4px] transition-opacity duration-200 disabled:pointer-events-none disabled:opacity-60"
             >
               {sending ? <LoadingDots className="min-h-[1.5em] scale-[0.8]" /> : "Invia ora per domani"}
             </button>

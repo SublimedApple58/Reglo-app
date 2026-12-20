@@ -18,7 +18,7 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
-import { Plus, ChevronLeft, ChevronRight, Monitor, Route, X, type LucideIcon } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight, FileText, Monitor, Route, X, type LucideIcon } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
@@ -35,12 +35,18 @@ import {
   NotepadProtoIcon,
   PaletteProtoIcon,
   PhoneProtoIcon,
+  UserProtoIcon,
   UserRoundProtoIcon,
   UsersProtoIcon,
   type ProtoIcon,
   StarProtoIcon,
 } from "@/components/ui/proto-icons";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
+import {
+  AbbonamentoPane,
+  DocumentiPane,
+  ProfiloPane,
+} from "@/components/pages/Autoscuole/AutoscuoleAreaPersonalePage";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Button } from "@/components/ui/button";
@@ -322,6 +328,7 @@ type OverrideInfo = {
 
 /** Voci della sidebar dell'overlay "Impostazioni dell'account" (pattern proto #section-configurazione) */
 type ConfigPane =
+  | "profilo"
   | "business"
   | "locations"
   | "consorzioBilling"
@@ -334,7 +341,9 @@ type ConfigPane =
   | "instructors"
   | "vehicles"
   | "aspetto"
-  | "voice";
+  | "voice"
+  | "abbonamento"
+  | "documenti";
 
 // Dipendenze dati per pane: chi legge i settings autoscuola, chi le risorse
 // (istruttori/veicoli/slot). Business e Fatturazione si caricano da sole.
@@ -346,7 +355,10 @@ const PANES_NEEDING_RESOURCES: ConfigPane[] = ["instructors", "vehicles", "aspet
 const CONFIG_PANE_GROUPS: Array<
   Array<{ key: ConfigPane; label: string; icon: LucideIcon | ProtoIcon; badge?: string }>
 > = [
+  // Piano 004: l'Area personale è dentro le Impostazioni (Tiziano, 20/12/2026):
+  // «Il tuo profilo» in testa, Abbonamento e Contratto in fondo, come su Airbnb.
   [
+    { key: "profilo", label: "Il tuo profilo", icon: UserProtoIcon },
     { key: "business", label: "Informazioni aziendali", icon: UserRoundProtoIcon },
     { key: "locations", label: "Sede e luoghi", icon: FoldedMapIcon },
   ],
@@ -366,7 +378,15 @@ const CONFIG_PANE_GROUPS: Array<
     { key: "aspetto", label: "Aspetto", icon: PaletteProtoIcon },
   ],
   [{ key: "voice", label: "Segretaria", icon: PhoneProtoIcon }],
+  [
+    { key: "abbonamento", label: "Abbonamento", icon: CardProtoIcon },
+    { key: "documenti", label: "Contratto e fattura", icon: FileText },
+  ],
 ];
+
+/** Voci personali (ex Area personale): ci sono per tutti, anche in modalità
+ *  «solo Segretaria» e per la consorziata senza Reglo. */
+const PERSONAL_PANES: ConfigPane[] = ["profilo", "abbonamento", "documenti"];
 
 // Voce "Fatturazione e pagamenti" — SOLO account consorzio (placeholder
 // Reglo × Fatture in Cloud): nel prototipo chiude il primo gruppo della
@@ -385,7 +405,7 @@ const CONFIG_PANE_GROUPS: Array<
  * fanno niente. Meglio la card, che almeno dice perché. "Informazioni
  * aziendali" invece legge company e profilo, che non sono gated.
  */
-const AFFILIATE_OPEN_PANES: ConfigPane[] = ["business"];
+const AFFILIATE_OPEN_PANES: ConfigPane[] = ["business", ...PERSONAL_PANES];
 
 const CONSORZIO_BILLING_PANE = {
   key: "consorzioBilling" as ConfigPane,
@@ -429,6 +449,9 @@ function parseConfigPane(raw: string | null | undefined): ConfigPane | null {
 }
 
 const CONFIG_PANE_TITLES: Record<ConfigPane, string> = {
+  profilo: "Il tuo profilo",
+  abbonamento: "Abbonamento",
+  documenti: "Contratto e fattura",
   business: "Informazioni aziendali",
   locations: "Sede e luoghi",
   consorzioBilling: "Fatturazione e pagamenti",
@@ -464,7 +487,14 @@ export function AutoscuoleResourcesPage({
   const roadEnabled = isRoadEnabled(company?.services ?? null);
   const theoryEnabled = isTheoryEnabled(company?.services ?? null);
   const paneGroups = React.useMemo(() => {
-    if (secretaryOnly) return [CONFIG_PANE_GROUPS[CONFIG_PANE_GROUPS.length - 1]];
+    if (secretaryOnly) {
+      // solo Segretaria: il profilo, la Segretaria e le voci dell'abbonamento
+      const [first] = CONFIG_PANE_GROUPS;
+      return [
+        first.filter((p) => p.key === "profilo"),
+        ...CONFIG_PANE_GROUPS.slice(-2),
+      ];
+    }
     const groups = CONFIG_PANE_GROUPS.map((group) =>
       group.filter(
         (p) => (p.key !== "road" || roadEnabled) && (p.key !== "salaQuiz" || theoryEnabled),
@@ -476,13 +506,19 @@ export function AutoscuoleResourcesPage({
     );
   }, [secretaryOnly, consortium, roadEnabled, theoryEnabled]);
   // REG-778: la sezione vive in `?pane=` (refresh e indietro del browser);
-  // senza indicazioni si apre su "Informazioni aziendali".
+  // senza indicazioni si apre su «Il tuo profilo» (piano 004).
   const urlPane = parseConfigPane(searchParams?.get("pane"));
+  const paneAllowed = React.useCallback(
+    (pane: ConfigPane) =>
+      secretaryOnly ? pane === "voice" || PERSONAL_PANES.includes(pane) : true,
+    [secretaryOnly],
+  );
   const [configTab, setConfigTab] = React.useState<ConfigPane>(() => {
-    if (secretaryOnly) return "voice";
-    // Consorziata senza Reglo: si entra su una pane aperta, mai su una bloccata.
-    if (isAffiliateWithoutReglo(company?.services ?? null)) return "business";
-    return urlPane ?? "business";
+    if (urlPane && paneAllowed(urlPane)) {
+      // Consorziata senza Reglo: si entra su una pane aperta, mai su una bloccata.
+      if (!affiliateReduced || AFFILIATE_OPEN_PANES.includes(urlPane)) return urlPane;
+    }
+    return "profilo";
   });
   const [expandedSection, setExpandedSection] = React.useState<string | null>("bookings");
   const [date] = React.useState(() => formatDateLocal(new Date()));
@@ -513,11 +549,11 @@ export function AutoscuoleResourcesPage({
   React.useEffect(() => {
     if (urlPane === lastUrlPaneRef.current) return;
     lastUrlPaneRef.current = urlPane;
-    if (urlPane && !secretaryOnly) {
+    if (urlPane && paneAllowed(urlPane)) {
       setConfigTab(urlPane);
       contentScrollRef.current?.scrollTo({ top: 0 });
     }
-  }, [urlPane, secretaryOnly]);
+  }, [urlPane, paneAllowed]);
 
   // Sezione → URL senza nuova voce: apertura senza `pane`, link legacy,
   // ingressi forzati (solo Segretaria, consorziata senza Reglo).
@@ -529,13 +565,12 @@ export function AutoscuoleResourcesPage({
   }, [configTab]);
 
   // In modalità "solo Segretaria" l'atom company può caricarsi DOPO il primo
-  // render (quando configTab è già stato inizializzato a "bookings"): appena
-  // sappiamo che è secretary-only, forza il pane su "voice".
+  // render: appena sappiamo che è secretary-only, una pane non sua torna al profilo.
   React.useEffect(() => {
-    if (secretaryOnly && configTab !== "voice") {
-      setConfigTab("voice");
-    }
-  }, [secretaryOnly, configTab]);
+    if (!paneAllowed(configTab)) setConfigTab("profilo");
+  }, [paneAllowed, configTab]);
+  // Stessa cosa per la consorziata senza Reglo arrivata con un link a una pane bloccata
+  // prima che la company fosse caricata: resta valida la card del blocco (paneLocked).
   const [availabilityWeeks, setAvailabilityWeeks] = React.useState("4");
   const [studentReminderMinutes, setStudentReminderMinutes] = React.useState("60");
   const [studentReminderMorningEnabled, setStudentReminderMorningEnabled] = React.useState(false);
@@ -2305,7 +2340,7 @@ export function AutoscuoleResourcesPage({
                   type="button"
                   disabled={savingAvailability}
                   onClick={handleDeleteAvailability}
-                  className="cursor-pointer text-[13px] font-semibold text-[#c13515] underline underline-offset-2 hover:decoration-2 disabled:opacity-50"
+                  className="cursor-pointer text-base font-semibold text-[#c13515] underline underline-offset-2 hover:decoration-2 disabled:opacity-50"
                 >
                   Sì, rimuovi
                 </button>
@@ -2335,7 +2370,7 @@ export function AutoscuoleResourcesPage({
                 type="button"
                 disabled={savingAvailability}
                 onClick={() => { if (calendarSelectedDate) handleResetVehOverride(); }}
-                className="cursor-pointer text-[13px] font-semibold text-navy-900 underline underline-offset-2 hover:decoration-2 disabled:opacity-50"
+                className="cursor-pointer text-base font-semibold text-navy-900 underline underline-offset-2 hover:decoration-2 disabled:opacity-50"
               >
                 Sì, ripristina
               </button>
@@ -2444,7 +2479,7 @@ export function AutoscuoleResourcesPage({
         <button
           type="button"
           onClick={() => router.push(`${pathname}?tab=agenda`)}
-          className="cursor-pointer select-none rounded-[var(--radius)] bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
+          className="h-10 cursor-pointer select-none rounded-[var(--radius)] bg-[#f7f7f7] px-4 text-[14px] font-medium text-foreground transition-colors duration-200 hover:bg-[#ebebeb]"
         >
           Fatto
         </button>
@@ -2465,13 +2500,13 @@ export function AutoscuoleResourcesPage({
               value={configTab}
               onChange={goToPane}
             />
-            <h1 className="mb-8 hidden text-[28px] font-semibold tracking-[-0.6px] text-foreground lg:block">
+            <h1 className="mb-8 hidden whitespace-nowrap text-[28px] font-semibold leading-8 tracking-[-0.6px] text-foreground lg:block">
               Impostazioni dell&apos;account
             </h1>
             <nav className="hidden lg:flex lg:flex-col lg:gap-0.5">
               {paneGroups.map((group, groupIndex) => (
                 <React.Fragment key={groupIndex}>
-                  {groupIndex > 0 && <div className="my-1.5 hidden h-px bg-[#ebebeb] lg:mx-1 lg:block" />}
+                  {groupIndex > 0 && <div className="my-2 hidden h-px bg-[#ebebeb] lg:mx-4 lg:block" />}
                   {group.map((pane) => {
                     const active = configTab === pane.key;
                     // Consorziata senza Reglo: nel menu le voci restano
@@ -2485,13 +2520,11 @@ export function AutoscuoleResourcesPage({
                         type="button"
                         onClick={() => goToPane(pane.key)}
                         className={cn(
-                          "flex shrink-0 cursor-pointer select-none items-center gap-3 whitespace-nowrap rounded-[10px] px-4 py-2.5 text-[14px] transition-colors lg:gap-4 lg:px-5 lg:py-4 lg:text-[17px]",
-                          active
-                            ? "bg-[#f2f2f2] font-semibold text-foreground"
-                            : "font-medium text-[#444444] hover:text-foreground",
+                          "flex shrink-0 cursor-pointer select-none items-center gap-3 whitespace-nowrap rounded-[var(--radius)] px-4 py-2.5 text-[14px] text-[#222222] transition-colors duration-200 lg:h-14 lg:gap-4 lg:py-0 lg:text-[16px]",
+                          active ? "bg-[#f7f7f7] font-semibold" : "font-normal hover:bg-[#f7f7f7]",
                         )}
                       >
-                        <pane.icon className="size-5 shrink-0 lg:size-6" strokeWidth={1.9} />
+                        <pane.icon className="size-5 shrink-0 lg:size-6" strokeWidth={1.6} />
                         {pane.label}
                         {"badge" in pane && pane.badge ? (
                           <span className="-ml-1 grid h-5 place-items-center rounded-[10px] bg-[#222222] px-2 text-[11px] font-semibold text-white lg:-ml-2">
@@ -2511,7 +2544,7 @@ export function AutoscuoleResourcesPage({
             <div className="mx-auto w-full max-w-[860px] px-6 py-8 lg:px-8 lg:py-12">
             {!(configTab === "instructors" && instructorsDetailOpen) &&
               !(configTab === "vehicles" && vehicleDetail !== null) && (
-              <h2 className="mb-9 text-2xl font-semibold tracking-[-0.3px] text-foreground">
+              <h2 className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-foreground">
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
             )}
@@ -2521,8 +2554,17 @@ export function AutoscuoleResourcesPage({
             ) : (
             <div className={paneReady ? undefined : "hidden"}>
           <FadeIn>
+        <KeepAlivePane active={configTab === "profilo"} eager>
+          <ProfiloPane />
+        </KeepAlivePane>
         <KeepAlivePane active={configTab === "business"} eager={mountAllPanes}>
           <BusinessInfoPane />
+        </KeepAlivePane>
+        <KeepAlivePane active={configTab === "abbonamento"} eager={mountAllPanes}>
+          <AbbonamentoPane />
+        </KeepAlivePane>
+        <KeepAlivePane active={configTab === "documenti"} eager={mountAllPanes}>
+          <DocumentiPane />
         </KeepAlivePane>
         {consortium && (
           <KeepAlivePane active={configTab === "consorzioBilling"}>

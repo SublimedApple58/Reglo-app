@@ -206,14 +206,16 @@ test.describe("Autoscuole smoke", () => {
     await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
-    // Area personale: overlay + navigazione pane
+    // Area personale (dentro le Impostazioni dal piano 004): il vecchio link
+    // arriva su «Il tuo profilo», poi la voce «Contratto e fattura»
     await page.goto("/it/user/autoscuole/area-personale");
-    await expect(page.getByTestId("autoscuole-area-personale-page").first()).toBeVisible({ timeout: 60000 });
-    await expect(page.getByTestId("autoscuole-area-personale-page")).toHaveCount(1, { timeout: 30000 });
-    await page.getByRole("button", { name: "Contratto e fattura" }).click();
+    await page.waitForURL(/tab=settings&pane=profilo/, { timeout: 60000 });
+    await expect(page.getByTestId("autoscuole-settings-page").first()).toBeVisible({ timeout: 60000 });
+    await expect(page.getByRole("heading", { name: "Il tuo profilo" })).toBeVisible();
+    await page.getByRole("button", { name: "Contratto e fattura" }).first().click();
     // Indipendente dai dati: la sezione Fatture c'è sia vuota che popolata.
     await expect(page.getByRole("heading", { name: "Contratto e fattura" })).toBeVisible();
-    await expect(page.getByText("Fatture", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fatture" })).toBeVisible();
 
     // Centro assistenza (mock): chat con messaggio di benvenuto
     await page.goto("/it/user/autoscuole/assistenza");

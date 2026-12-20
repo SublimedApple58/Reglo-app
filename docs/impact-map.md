@@ -219,12 +219,12 @@ Each entry: **Feature** → list of features it connects to, with reason.
 ### Company Plan
 - → **Backoffice**: dialog piano nella lista companies (auth cookie); NON sincronizza i CompanyService.limits (attivazione operativa separata in "Gestisci")
 - → **Support Center**: "Gestisci" della card porta alla chat assistenza
-- → **Area personale**: pane Abbonamento (riservata OWNER/INSTRUCTOR_OWNER)
+- → **Impostazioni dell'account** (ex Area personale): pane Abbonamento (riservata OWNER/INSTRUCTOR_OWNER)
 
 ### Company Documents
 - → **Backoffice**: dialog documenti nella lista companies (stessa auth cookie); upload via API route dedicata
 - → **Storage R2**: stesso client di avatar/aula; download solo con URL firmati (mai public base)
-- → **Area personale**: pane "Contratto e fattura" (riservata OWNER/INSTRUCTOR_OWNER)
+- → **Impostazioni dell'account** (ex Area personale): pane "Contratto e fattura" (riservata OWNER/INSTRUCTOR_OWNER)
 
 ### Foto profilo + Firma allievo
 - → **Storage R2**: stesso client (`lib/storage/r2.ts`) di avatar/logo/company-documents; chiavi `users/{userId}/photo-*` e `users/{userId}/signature-*`
