@@ -1318,7 +1318,7 @@ export function StudentProfile({
         <div className={p.idc}>
           <div className={p.idLeft}>
             {person ? <Face name={name} src={photoUrl} size={104} className={p.avatar} /> : <SkCircle size={104} />}
-            <div className={p.name}>{person ? name : <SkBar w={160} h={24} />}</div>
+            {person ? <FitName text={name} /> : <div className={p.name}><SkBar w={160} h={24} /></div>}
             <div className={p.lic}>{person ? licenseLine(license) : <SkBar w={120} h={12} />}</div>
             {flag && (
               <div className={p.flag}>
@@ -1444,3 +1444,33 @@ export function StudentProfile({
 }
 
 export type { Profile };
+
+/**
+ * Nome su una riga: parte da 28 px (anteprima A3) e scende a passi di 1 px fino
+ * a 22; oltre, puntini. Misura prima del disegno, quindi niente salti.
+ */
+function FitName({ text }: { text: string }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const fit = () => {
+      el.style.fontSize = "";
+      const base = parseFloat(getComputedStyle(el).fontSize) || 28;
+      let size = base;
+      while (el.scrollWidth > el.clientWidth && size > base - 6) {
+        size -= 1;
+        el.style.fontSize = `${size}px`;
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [text]);
+  return (
+    <div ref={ref} className={`${p.name} ${p.nameFit}`} title={text}>
+      {text}
+    </div>
+  );
+}

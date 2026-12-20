@@ -260,12 +260,12 @@ export function placesLine(st: Student | null, availability: StudentAvailability
     ? DAY_ORDER.filter((k) => (availability.ranges?.[k]?.length ?? 0) > 0).map((k) => DAY_SHORT[k])
     : [];
   const when = days.length ? days.join(", ") : null;
-  if (place) return when ? `${place} · ${when}` : `${place} · giorni da indicare`;
+  if (place) return when ? `${place} · ${when}` : `${place} · senza giorni`;
   return when ? `Disponibile ${when}` : "Disponibilità da indicare";
 }
 
 export function contactsLine(reg: Register, neverAccessed: boolean) {
-  const inApp = reg.student.activatedAt ? "Nell'app" : neverAccessed ? "Mai entrato nell'app" : reg.student.loginPhone ? "Primo accesso da fare" : "Nell'app";
+  const inApp = reg.student.activatedAt ? "Nell'app" : neverAccessed ? "Mai entrato" : reg.student.loginPhone ? "Primo accesso da fare" : "Nell'app";
   return reg.student.phone ? `${inApp} · ${reg.student.phone}` : `${inApp} · manca il telefono`;
 }
 

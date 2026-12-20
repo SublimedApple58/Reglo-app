@@ -28,7 +28,7 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
 3. **Struttura e lista**: modulo `components/students-v2/`, dati (stesse azioni, cache), lista con fasi, filtri, ricerca, ordinamento, selezione e azioni di massa, «Da fare oggi», cancellazioni tardive, ex allievi. Interruttore `?v2=1`.
 4. **Scheda allievo, prima parte**: testata, percorso, prenotazioni, crediti, contatti, luoghi, documenti, percorsi chiusi.
 5. **Scheda allievo, seconda parte**: guide (filtri, guida aperta con presenza, pagamento, pagellino, Road, esito esame, annulla), quiz e sala quiz, fascicolo con le sue voci.
-6. **Fogli e dialoghi rimasti**: nuovo allievo con il benvenuto WhatsApp, chiave di accesso, ex allievo, blocco di massa, consorziata ridotta.
+6. **Fogli e dialoghi rimasti**: nuovo allievo con il benvenuto WhatsApp, avvia un nuovo percorso (oggi `StartNewLicensePathDialog`), chiave di accesso, ex allievo, blocco di massa, consorziata ridotta.
 7. **Rifinitura e rilascio**: 390 px, transizioni, e2e dei flussi principali, doc della feature, v2 predefinita, staging (solo con l'ok).
 
 ## Inventario (20/12, da `AutoscuoleStudentsPage.tsx` = SP e file collegati)
@@ -159,5 +159,15 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
   - restano di oggi (fase 5): Guide, Fascicolo e Quiz (aprono la scheda di oggi su quel pane, `&pane=`), e «Avvia un nuovo percorso» (dialogo di oggi);
   - tardive «Decise»: `getDecidedLateCancellations` (sola lettura, ultimi 60 giorni, niente migrazioni), gruppo «Decise» con l'esito; «Restituisci il credito» su una già decisa resta fuori, perché servirebbe una scrittura nuova;
   - catture in `/tmp/hiro-anteprime/web-v2/allievi/fase4/` (`scheda-1440.png`, `scheda-390.png`, `fogli.png`, `frames.png`), dati del DB di dev.
-- **Prossimo passo**: Fase 5, scheda seconda parte (Guide con la guida aperta, Quiz e sala quiz, Fascicolo con le sue voci) dentro la scheda nuova, al posto dei pane di oggi. Aspettare il via di Hiro.
+- **Fase 4 su staging (20/12)**: commit `04a8771e` pushato su `staging` (avanti veloce, niente migrazioni) e anche su `origin/feat/web-ui-v2`. Verificato con login su staging.reglo.it: GET lista 200 (con `settings` e `lateDecided`), GET profilo 200, scheda che si apre dalla lista (`allievi/fase4/staging-scheda-1440.png`).
+- **Riscontro di Tiziano sulla fase 4 (20/12)**: scheda ok e fedele ad A3. Ritocchi fatti:
+  - nome su una riga a 1440 (`FitName`: parte da 28 px, scende fino a 22, poi puntini; card d'identità con padding 24 e colonna dei numeri a 104 px);
+  - righe delle tessere su una riga con puntini; testi accorciati: «… · senza giorni» (Luoghi), «Mai entrato · …» (Contatti).
+- **Staging Smoke**: non è roba nostra. GitHub non avvia il job per un pagamento dell'account fallito o per il limite di spesa (annotazione «recent account payments have failed»). Riferito a Tiziano.
+- **Aperto**:
+  - «Avvia un nuovo percorso» con il dialogo di oggi: spostato nella fase 6;
+  - «Restituisci il credito» su una tardiva già decisa: servirebbe una scrittura nuova lato server, non fatta;
+  - «Esporta in Excel»: aspetta la decisione di Tiziano.
+- **In corso**: Fase 5 (via di Tiziano il 20/12): Guide (filtri, guida aperta), Quiz e sala quiz, Fascicolo con le sue voci, identici alle anteprime della fase 2 (`g-lista`, `g-aperta`, `g-esame`, `f-lista`, `f-voce`, `q-quiz`, `m-guida`). Ritorno alla lista com'era; ogni foglio, chiudendosi, aggiorna la scheda senza ricaricarla. Poi staging, mai prod.
+- **Prossimo passo**: leggere i pane di oggi (lezioni, quiz, fascicolo) in `AutoscuoleStudentsPage.tsx` e le anteprime, poi costruire la tab Guide.
 - **File toccati**: questo piano; fase 3 come sopra; fase 4: `components/students-v2/` (`StudentProfile.tsx`, `profile-model.ts`, `profile-cache.ts`, `profile.module.css`, `views.tsx`, `StudentsV2Page.tsx`, `model.ts`), `app/api/autoscuole/students/[id]/profile/route.ts`, `app/api/autoscuole/students/bootstrap/route.ts`, `lib/actions/autoscuole.actions.ts` (`getDecidedLateCancellations`), `components/agenda-v3/AgendaV3Page.tsx` (`newFor`), `AutoscuoleTabsPage.tsx` (ponte); `lib/actions/autoscuola-locations.actions.ts` (fix Decimal).
