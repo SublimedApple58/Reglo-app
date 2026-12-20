@@ -755,7 +755,7 @@ export function LessonNote({
         placeholder="Scrivi una nota"
         disabled={disabled}
         rows={2}
-        className="mt-2.5 block min-h-[72px] w-full resize-none rounded-[14px] border-0 bg-[#f6f6f6] px-4 py-3.5 text-[14.5px] leading-[1.45] text-[#222222] outline-none transition-[background-color,box-shadow] duration-200 ease-out [field-sizing:content] placeholder:text-[#9a9a9a] focus:bg-white focus:shadow-[inset_0_0_0_1.5px_#222222] disabled:opacity-70"
+        className="mt-2.5 block min-h-[72px] w-full resize-none rounded-[var(--radius)] border-0 bg-[#f6f6f6] px-4 py-3.5 text-[14.5px] leading-[1.45] text-[#222222] outline-none transition-[background-color,box-shadow] duration-200 ease-out [field-sizing:content] placeholder:text-[#9a9a9a] focus:bg-white focus:shadow-[inset_0_0_0_1.5px_#222222] disabled:opacity-70"
       />
     </div>
   );

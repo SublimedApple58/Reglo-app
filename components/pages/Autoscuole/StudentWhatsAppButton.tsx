@@ -128,7 +128,7 @@ export function StudentWhatsAppButton({
   if (context === undefined) {
     return (
       <div className={cn("flex flex-col", align === "start" ? "items-start" : "items-center", className)}>
-        <Skeleton className={primary ? "h-12 w-full rounded-full" : "h-9 w-[196px] rounded-full"} />
+        <Skeleton className={primary ? "h-12 w-full rounded-[var(--radius)]" : "h-9 w-[196px] rounded-[var(--radius)]"} />
       </div>
     );
   }
@@ -146,7 +146,15 @@ export function StudentWhatsAppButton({
   if (link.state === "missing" && !onAddPhone) return null;
 
   return (
-    <FadeIn className={cn("flex flex-col", align === "start" ? "items-start" : "items-center", className)}>
+    <FadeIn
+      className={cn(
+        "flex",
+        // Nell'intestazione «Modifica» sta accanto al bottone, non sotto.
+        primary ? "flex-col" : "flex-row items-center gap-4",
+        primary && (align === "start" ? "items-start" : "items-center"),
+        className,
+      )}
+    >
       {link.state === "ready" ? (
         <>
           <a
@@ -163,11 +171,11 @@ export function StudentWhatsAppButton({
             href={settingsHref}
             data-testid="student-whatsapp-edit"
             className={cn(
-              "text-[12px] font-medium text-[#929292] underline-offset-2 transition-colors duration-200 hover:text-[#222222] hover:underline",
-              primary ? "mt-3" : "mt-1.5",
+              "text-[14px] text-[#222222] underline decoration-[1px] underline-offset-[3px] transition-colors duration-200 hover:decoration-2",
+              primary && "mt-3",
             )}
           >
-            Modifica messaggio
+            {primary ? "Modifica messaggio" : "Modifica"}
           </Link>
         </>
       ) : link.state === "missing" ? (

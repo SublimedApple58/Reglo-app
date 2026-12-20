@@ -348,7 +348,7 @@ function PagellinoCard({
     ? `${levels.items.filter((i) => !i.archived).length} voci su ${sheetItems.length} valutate`
     : `${levels.items.length} voci valutate`;
   return (
-    <section className="mt-3 rounded-[20px] bg-[#f7f7f7]" data-testid="student-pagellino">
+    <section className="mt-3 rounded-[var(--radius)] border border-[#ebebeb] bg-white" data-testid="student-pagellino">
       <button
         type="button"
         onClick={onToggle}
@@ -356,8 +356,10 @@ function PagellinoCard({
         data-testid="student-pagellino-toggle"
         className="grid w-full cursor-pointer grid-cols-[36px_minmax(0,1fr)_auto_18px] items-center gap-3 px-4 py-3 text-left"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/menu/feedback-mid.png" alt="" className="size-9 object-contain" />
+        <span className="flex size-9 items-center justify-center rounded-[8px] bg-[#f7f7f7]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/menu/feedback-mid.png" alt="" className="size-7 object-contain" />
+        </span>
         <span className="min-w-0">
           <b className="block text-[16px] font-semibold text-[#222222]">Pagellino</b>
           <span className="mt-px block truncate text-[13px] text-[#6a6a6a]">
@@ -3454,7 +3456,7 @@ export function AutoscuoleStudentsPage({
               {creditsLoading ? (
                 <div className="space-y-3 py-3">
                   <Skeleton className="h-9 w-32" />
-                  <Skeleton className="h-12 w-full rounded-[14px]" />
+                  <Skeleton className="h-12 w-full rounded-[var(--radius)]" />
                 </div>
               ) : (
                 <>
@@ -4164,7 +4166,7 @@ export function AutoscuoleStudentsPage({
         {showPathBanner && (
           <div
             data-testid="lessons-path-banner"
-            className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-[14px] bg-[#f7f7f7] px-4 py-2.5"
+            className="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius)] bg-[#f7f7f7] px-4 py-2.5"
           >
             <p className="text-[13.5px] text-[#222222]">
               {filteredPath ? (
@@ -4418,7 +4420,7 @@ export function AutoscuoleStudentsPage({
 
               {/* ── Banner licenze quiz ── */}
               {quizCtx && theoryPhaseEnabled && (phaseTab === "attesa" || phaseTab === "teoria") && (
-                <section className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] border border-[#dddddd] bg-white px-5 py-3.5">
+                <section className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-[#dddddd] bg-white px-5 py-3.5">
                   <div className="flex items-center gap-3">
                     <div className="flex size-9 items-center justify-center rounded-full bg-[#f7f7f7]">
                       <Ticket className="size-4 text-[#6a6a6a]" aria-hidden />
@@ -4537,7 +4539,7 @@ export function AutoscuoleStudentsPage({
           </DialogHeader>
 
           {/* Chi è coinvolto: nomi in chiaro, non solo un numero. */}
-          <div className="rounded-[14px] bg-[#f7f7f7] px-4 py-3 text-[13px] font-medium leading-relaxed text-[#4a4a4a]">
+          <div className="rounded-[var(--radius)] bg-[#f7f7f7] px-4 py-3 text-[13px] font-medium leading-relaxed text-[#4a4a4a]">
             {selectedStudents
               .slice(0, 6)
               .map((student) => formatStudentName(student, studentNameOrder))
@@ -5035,17 +5037,12 @@ export function AutoscuoleStudentsPage({
               ? formatStudentName(panelHeaderStudent, studentNameOrder)
               : "Dettaglio allievo"
           }
-          subtitle={
-            register
-              ? [pathLabel(register), PHASE_BADGES[register.studentPhase ?? "PRATICA"].label]
-                  .filter(Boolean)
-                  .join(" · ")
-              : undefined
-          }
+          // UI v2: niente sottotitolo sotto il nome, patente e fase sono le
+          // prime righe del Riepilogo (era una riga doppia).
           status={
             register?.bookingBlocked ? (
-              <p className="flex items-center gap-1.5 text-[13.5px] font-semibold text-foreground">
-                <Lock className="size-3.5" strokeWidth={2} aria-hidden />
+              <p className="flex items-center gap-1.5 text-[14px] text-[#c13515]">
+                <Lock className="size-3.5" strokeWidth={1.8} aria-hidden />
                 Prenotazioni bloccate
               </p>
             ) : null

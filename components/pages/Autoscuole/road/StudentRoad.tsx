@@ -119,14 +119,14 @@ export function StudentRoadCard({
   const first = studentName.trim().split(/\s+/)[0] || "l'allievo";
 
   if (!data) {
-    return <div className="h-[174px] animate-pulse rounded-[24px] bg-[#f7f7f7]" data-testid="student-road-card" />;
+    return <div className="h-[174px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" data-testid="student-road-card" />;
   }
 
   const items = data.items;
   if (!items.length) {
     return (
       <section
-        className="flex items-stretch gap-4 rounded-[24px] bg-white p-3 shadow-clay-raise"
+        className="flex items-stretch gap-4 rounded-[var(--radius)] bg-white p-3 shadow-clay-raise"
         data-testid="student-road-card"
       >
         <RoadVoidArt />
@@ -157,7 +157,7 @@ export function StudentRoadCard({
   };
 
   return (
-    <section className="overflow-hidden rounded-[24px] bg-white shadow-clay-raise" data-testid="student-road-card">
+    <section className="overflow-hidden rounded-[var(--radius)] bg-white shadow-clay-raise" data-testid="student-road-card">
       <button
         type="button"
         onClick={toggle}
@@ -167,7 +167,7 @@ export function StudentRoadCard({
       >
         <span
           className={cn(
-            "relative block shrink-0 overflow-hidden rounded-[16px] bg-[#f7f7f7] transition-[width,height,margin,opacity] duration-[280ms]",
+            "relative block shrink-0 overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7] transition-[width,height,margin,opacity] duration-[280ms]",
             EASE_CSS,
             open ? "mr-0 h-0 w-0 opacity-0" : "mr-4 h-[150px] w-[190px] opacity-100",
           )}
@@ -228,7 +228,7 @@ export function StudentRoadCard({
 
       <Fold open={open}>
         <div className="px-3 pb-1.5 pt-1">
-          <div className="relative h-[300px] overflow-hidden rounded-[16px] bg-[#f7f7f7]">
+          <div className="relative h-[300px] overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7]">
             {bigMounted ? <AllRoutesMap items={items} hotspots={hotspots} variant="full" /> : null}
           </div>
 
@@ -304,7 +304,7 @@ export function StudentRoadCard({
 /** Il vuoto di Road: un pezzo di mappa disegnato, l'auto e l'emblema Road. */
 function RoadVoidArt() {
   return (
-    <span className="relative block h-[150px] w-[190px] shrink-0 overflow-hidden rounded-[16px] bg-[#f7f7f7]" aria-hidden>
+    <span className="relative block h-[150px] w-[190px] shrink-0 overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7]" aria-hidden>
       <svg viewBox="0 0 190 150" className="block size-full">
         <rect width="190" height="150" fill="#f7f7f7" />
         <path d="M-5 122 C40 110 80 134 120 124 S170 108 195 116 V155 H-5Z" fill="#e3ebe6" />
@@ -788,7 +788,7 @@ function LessonRouteMap({
 
   return (
     <div
-      className="relative h-[200px] overflow-hidden rounded-[18px] border border-[#ebebeb] bg-[#f7f7f7]"
+      className="relative h-[200px] overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-[#f7f7f7]"
       data-testid="lesson-road-map"
     >
       <RoadMarkerStyles />

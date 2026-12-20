@@ -82,7 +82,7 @@ export function DrawerHeader({
             {name}
           </p>
           {subtitle ? (
-            <p className="mt-0.5 text-[14px] font-medium leading-snug text-[#6a6a6a]">{subtitle}</p>
+            <p className="mt-0.5 text-[14px] leading-snug text-[#6a6a6a]">{subtitle}</p>
           ) : null}
           {status ? <div className="mt-1">{status}</div> : null}
         </div>
@@ -113,7 +113,7 @@ export const drawerBodyClass = "px-4 pb-12 pt-6 sm:px-6";
 /* ---------------------------------------------------------------- sezioni */
 
 /**
- * Sezioni della pagina, separate da una fascia grigia a tutta larghezza.
+ * Sezioni della pagina, separate da un filo sottile come su Airbnb web.
  * I figli `null`/`false` non contano: la fascia sta solo tra sezioni vere.
  */
 export function DetailSections({ children }: { children: React.ReactNode }) {
@@ -122,7 +122,7 @@ export function DetailSections({ children }: { children: React.ReactNode }) {
     <>
       {items.map((child, index) => (
         <React.Fragment key={index}>
-          {index > 0 ? <div aria-hidden className="-mx-4 my-7 h-2 bg-[#f7f7f7] sm:-mx-6" /> : null}
+          {index > 0 ? <div aria-hidden className="my-8 h-px bg-[#ebebeb]" /> : null}
           {child}
         </React.Fragment>
       ))}
@@ -507,7 +507,7 @@ export function DetailBodySkeleton() {
           <Skeleton className="h-4 w-20" />
         </div>
       ))}
-      <div aria-hidden className="-mx-4 h-2 bg-[#f7f7f7] sm:-mx-6" />
+      <div aria-hidden className="h-px bg-[#ebebeb]" />
       <Skeleton className="h-5 w-32" />
       {[0, 1, 2].map((i) => (
         <div key={i} className="flex items-center justify-between py-3">

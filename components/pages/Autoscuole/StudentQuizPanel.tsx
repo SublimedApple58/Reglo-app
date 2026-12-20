@@ -187,12 +187,11 @@ function PlaceholderCard({
   description: string;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-[12px] border border-[#ebebeb] bg-[#fafafa] px-6 py-10 text-center">
-      <div className="mb-3 flex size-11 items-center justify-center rounded-full bg-white shadow-[0_2px_6px_rgba(0,0,0,0.06)]">
-        {icon}
-      </div>
-      <p className="text-sm font-semibold text-foreground">{title}</p>
-      <p className="mt-1.5 max-w-[320px] text-[13px] font-medium leading-relaxed text-[#929292]">
+    // UI v2: stato vuoto come Airbnb, niente riquadro né tondo attorno all'icona.
+    <div className="flex flex-col items-center px-6 py-12 text-center">
+      <div className="mb-3 text-[#6a6a6a]">{icon}</div>
+      <p className="text-[16px] font-semibold text-[#222222]">{title}</p>
+      <p className="mt-1.5 max-w-[320px] text-[14px] leading-relaxed text-[#6a6a6a]">
         {description}
       </p>
     </div>
@@ -229,9 +228,9 @@ export function StudentQuizPanel({
   if (theoryPhaseEnabled === false) {
     return (
       <PlaceholderCard
-        icon={<Lock className="size-5 text-[#929292]" strokeWidth={1.7} />}
+        icon={<Lock className="size-7" strokeWidth={1.4} />}
         title="Fase teoria non attiva"
-        description="La tua autoscuola non ha la fase teoria nel percorso allievo, quindi non c'è una situazione quiz da mostrare. Attivala dal tuo referente Reglo per seguire gli allievi anche nello studio della teoria."
+        description="Il percorso della tua autoscuola non ha la fase teoria. Per attivarla chiedi al tuo referente Reglo."
       />
     );
   }
@@ -248,9 +247,9 @@ export function StudentQuizPanel({
   if (!detail.hasQuizAccess) {
     return (
       <PlaceholderCard
-        icon={<Lock className="size-5 text-[#929292]" strokeWidth={1.7} />}
+        icon={<Lock className="size-7" strokeWidth={1.4} />}
         title="Licenza quiz non assegnata"
-        description="Questo allievo non ha ancora una licenza quiz, quindi non può esercitarsi dall'app. Assegnagliela dal riepilogo per sbloccare i quiz e vedere qui i suoi progressi."
+        description="Assegnala dal Riepilogo: l'allievo potrà esercitarsi nell'app e qui vedrai i suoi progressi."
       />
     );
   }

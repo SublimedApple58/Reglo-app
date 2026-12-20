@@ -124,7 +124,7 @@ export function FormerStudentsSummary({ rows }: { rows: FormerStudentRow[] }) {
   return (
     <section
       data-testid="former-summary"
-      className="grid gap-5 rounded-[16px] border border-[#e6e6e6] bg-[#fbfbfa] px-6 py-5 md:grid-cols-[auto_1fr_auto] md:items-center"
+      className="grid gap-5 rounded-[var(--radius)] border border-[#e6e6e6] bg-[#fbfbfa] px-6 py-5 md:grid-cols-[auto_1fr_auto] md:items-center"
     >
       <div>
         <p className="text-[12px] font-semibold text-[#929292]">Da recuperare</p>
@@ -405,7 +405,7 @@ function AssignNameForm({
   return (
     <form
       data-testid="former-assign-name"
-      className="w-full max-w-[400px] rounded-[14px] border border-[#e6e6e6] bg-[#fbfbfa] p-4 text-left"
+      className="w-full max-w-[400px] rounded-[var(--radius)] border border-[#e6e6e6] bg-[#fbfbfa] p-4 text-left"
       onSubmit={(e) => {
         e.preventDefault();
         void save();
@@ -431,7 +431,7 @@ function AssignNameForm({
           }}
           placeholder="Nome e cognome"
           disabled={saving}
-          className="h-10 min-w-0 flex-1 rounded-[14px] border-0 bg-white px-3 text-sm font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#b0b0b0] focus:shadow-clay-focus disabled:opacity-60"
+          className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3 text-sm font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#b0b0b0] focus:shadow-clay-focus disabled:opacity-60"
         />
         <Button
           type="submit"
@@ -591,7 +591,7 @@ export function FormerStudentPanel({
       {detail && !loading && (
         <div className="px-6 pb-10 pt-6">
           {/* Saldo */}
-          <section className="mb-7 flex items-end justify-between gap-4 rounded-[16px] border border-[#e6e6e6] px-5 py-4" data-testid="former-panel-balance">
+          <section className="mb-7 flex items-end justify-between gap-4 rounded-[var(--radius)] border border-[#e6e6e6] px-5 py-4" data-testid="former-panel-balance">
             <div>
               <p className="text-[12px] font-semibold text-[#929292]">Saldo</p>
               {detail.unpaidCount > 0 ? (
