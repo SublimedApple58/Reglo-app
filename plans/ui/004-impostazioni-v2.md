@@ -43,12 +43,19 @@ Decisione di Tiziano: «Area personale» e «Impostazioni dell'account» diventa
 ## Stato
 - **Fatto**: ricognizione (20/12). Catture di oggi in `/tmp/hiro-anteprime/web-v2/impostazioni/oggi/` (Impostazioni su Informazioni aziendali; Area personale: profilo, contratto, abbonamento; dati di dev).
 - **Fase 1 fatta (20/12)**: anteprima HTML `/tmp/hiro-anteprime/web-v2/impostazioni/src/impostazioni.html` (`?s=profilo|business|abbonamento|documenti`), tavole prima|dopo a 1440 in `impostazioni/prima-dopo-{1-pagina-unificata,2-informazioni-aziendali,3-abbonamento,4-contratto}.png`. «Prima» = catture vere su dev; «dopo» = anteprima con gli stessi dati di dev ricopiati.
-- **In corso**: niente, in attesa del controllo.
-- **Prossimo passo**: al via, fase 2 (unificazione).
+- **Anteprime approvate da Tiziano (20/12)**, anche la posizione delle voci e l'apertura su «Il tuo profilo».
+- **Fasi 2-5 fatte (20/12)**, in un solo giro su richiesta di Hiro:
+  - unificazione: `profilo`, `abbonamento`, `documenti` nel guscio (`PERSONAL_PANES`, sempre montati come gli altri); «solo Segretaria» vede profilo, Segretaria e abbonamento; consorziata senza Reglo con le voci personali aperte; `/area-personale` (anche con `?pane=`) → `?tab=settings&pane=…`; via «Area personale» dal menu dell'avatar;
+  - ritocchi 1:1 con l'anteprima: barra (28/600 su una riga, voci 16 alte 56, scelta su #F7F7F7, icone a 1,6), titolo 32/600, «Fatto» 40 su #F7F7F7; azioni di riga a 16 semibold su tutte le sottopagine (Informazioni aziendali, Manutenzione, Prenotazioni, Istruttori, Ultimi invii, Veicoli); profilo con «Reimposta» come azione di riga; documenti a righe col filo; card dell'Abbonamento con l'ombra v2; una sola larghezza;
+  - «Fatto» torna ancora all'Agenda (come oggi nelle Impostazioni): il ritorno a dove si era (punto 7) non l'ho fatto, è un comportamento nuovo;
+  - smoke `autoscuole-smoke.spec.ts`: il vecchio link dell'Area personale arriva sul profilo; doc `settings-overlay.md`, `company-plan.md`, `company-documents.md`, `INDEX.md`, `impact-map.md`;
+  - verificato su dev e su staging (`5b799b75`, avanti veloce, niente migrazioni, Vercel success): redirect, apertura sul profilo, le tre voci, nessuna «Area personale» nel menu, console pulita su staging. Catture in `impostazioni/finale/` (`stg-*` dati di staging, `dev-*` dati di dev), controllo `finale/controllo-anteprima-vs-codice.png`.
+- **In corso**: niente.
+- **Prossimo passo**: riscontro di Tiziano su staging. Prod solo con l'ok.
 - **Decisioni**:
   - unificare senza chiedere pro e contro (Tiziano);
   - struttura invariata, solo ritocchi (Tiziano);
   - voci personali: profilo in testa, abbonamento e contratto in fondo, come su Airbnb (proposta, da confermare con le anteprime);
   - la pagina si apre su «Il tuo profilo» (proposta, da confermare con le anteprime).
-- **File toccati**: questo piano.
+- **File toccati**: questo piano, `AutoscuoleResourcesPage.tsx`, `AutoscuoleAreaPersonalePage.tsx` (solo pannelli esportati), `area-personale/page.tsx` (redirect), `AutoscuoleShell.tsx`, `tabs/BusinessInfoPane.tsx`, `tabs/SettingsTab.tsx`, `tabs/InstructorsTab.tsx`, `settings/MaintenanceSection.tsx`, `settings/RecentDeliveries.tsx`, `tests/e2e/autoscuole-smoke.spec.ts`, doc.
 - **File che toccherà**: `components/pages/Autoscuole/AutoscuoleResourcesPage.tsx` (barra e guscio), `AutoscuoleAreaPersonalePage.tsx` (pannelli esportati), `app/[locale]/user/(autoscuole)/autoscuole/area-personale/page.tsx` (redirect), `components/Layout/AutoscuoleShell.tsx` (menu), `tabs/SettingsTab.tsx` e i pannelli delle righe.
