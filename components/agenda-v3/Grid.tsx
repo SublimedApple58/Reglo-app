@@ -1,0 +1,463 @@
+"use client";
+
+/**
+ * Griglia dell'Agenda v3 (fase 4): ore a sinistra, una colonna per istruttore.
+ * Tre viste sempre montate una sopra l'altra (src/agenda.html):
+ * - Giorno: una colonna per istruttore (184 px);
+ * - Settimana: un gruppo per giorno, dentro una sottocolonna per istruttore
+ *   (92 px), scorrimento orizzontale agganciato ai giorni;
+ * - Settimana di un istruttore: una colonna per giorno (180 px).
+ * Il passaggio fra le viste è uno zoom dal punto toccato, solo opacity e
+ * transform, gestito sul DOM (niente ridisegno di React a metà animazione).
+ */
+
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import { Face, TextLink, styles as s } from "./kit";
+import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
+
+export type GridView = "day" | "week" | "one";
+
+const HH = 64;
+const CW_DAY = 184;
+const CW_WEEK = 92;
+const CW_ONE = 180;
+const SHORT_DAY = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
+const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
+
+const KIND_CLASS: Partial<Record<GridBlock["kind"], string>> = {
+  annullata: s.kAnnullata,
+  blocco: s.kBlocco,
+  occupato: s.kBlocco,
+  teoria: s.kTeoria,
+  proposta: s.kProposta,
+  attesa: s.kProposta,
+  assente: s.kAssente,
+  rifiutata: s.kRifiutata,
+  altre: s.kAltre,
+};
+
+/** Il colore di «Aspetto agenda» reso vivo e pieno: stessa luce per tutti, tinta dell'autoscuola. */
+const vivid = (hex: string) => `oklch(from ${hex} 0.875 min(calc(c * 3), 0.11) h)`;
+
+type Origin = { x: number; y: number };
+
+export type GridProps = {
+  view: GridView;
+  model: WeekModel | null;
+  /** Giorni della Settimana (già filtrati). */
+  weekDays: DayInfo[];
+  /** Giorno della vista Giorno. */
+  day: Date;
+  oneId: string | null;
+  now: Date;
+  onZoomDay: (date: Date, origin: Origin) => void;
+  onOne: (instructorId: string, origin: Origin) => void;
+  onAll: (origin: Origin) => void;
+};
+
+export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll }: GridProps) {
+  const refs = {
+    day: React.useRef<HTMLDivElement>(null),
+    week: React.useRef<HTMLDivElement>(null),
+    one: React.useRef<HTMLDivElement>(null),
+  };
+  const prev = React.useRef<GridView | null>(null);
+  const origin = React.useRef<Origin | null>(null);
+  const [edge, setEdge] = React.useState(false);
+  const h0 = model?.h0 ?? 7;
+  const today = ymd(now);
+
+  // callback stabili: le viste sono memo e non si ridisegnano a ogni render della pagina
+  const latest = React.useRef({ onZoomDay, onOne, onAll });
+  latest.current = { onZoomDay, onOne, onAll };
+  const remember = (e: React.MouseEvent, el: HTMLElement | null) => {
+    const r = el?.getBoundingClientRect();
+    origin.current = r ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
+    return { x: e.clientX, y: e.clientY };
+  };
+  const zoomFromWeek = React.useCallback((d: Date, e: React.MouseEvent) => latest.current.onZoomDay(d, remember(e, refs.week.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const zoomFromOne = React.useCallback((d: Date, e: React.MouseEvent) => latest.current.onZoomDay(d, remember(e, refs.one.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const oneFromWeek = React.useCallback((id: string, e: React.MouseEvent) => latest.current.onOne(id, remember(e, refs.week.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const oneFromDay = React.useCallback((id: string, e: React.MouseEvent) => latest.current.onOne(id, remember(e, refs.day.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
+  const allFromOne = React.useCallback((e: React.MouseEvent) => latest.current.onAll(remember(e, refs.one.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* dove si apre una vista: sull'ora attuale (o le 8) e, in settimana, su oggi */
+  const scrollHome = React.useCallback(
+    (v: GridView, horizontal = true) => {
+      const el = refs[v].current;
+      if (!el || !model) return;
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const todayShown = v === "day" ? ymd(day) === today : weekDays.some((d) => d.ymd === today);
+      el.scrollTop =
+        todayShown && nowMin >= model.h0 * 60 && nowMin <= model.h1 * 60
+          ? Math.max(0, ((nowMin - model.h0 * 60) / 60) * HH - el.clientHeight / 3)
+          : Math.max(0, (8 - model.h0) * HH - 16);
+      if (horizontal && v === "week") {
+        const g = el.querySelector<HTMLElement>(`[data-day="${today}"]`);
+        el.scrollLeft = g ? g.offsetLeft - 64 : 0;
+      }
+    },
+    [model, now, day, today, weekDays], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+
+  /* cambio vista: zoom dal punto toccato (src/agenda.html `go`) */
+  React.useLayoutEffect(() => {
+    const all = (["day", "week", "one"] as const).map((k) => refs[k].current!);
+    const to = refs[view].current!;
+    const fromKey = prev.current;
+    prev.current = view;
+    if (!fromKey) {
+      for (const el of all) if (el !== to) el.classList.add(s.viewHidden, s.zoomIn);
+      return;
+    }
+    if (fromKey === view) return;
+    const from = refs[fromKey].current!;
+    const deeper = view === "day" || (view === "one" && fromKey === "week");
+    const o = origin.current;
+    origin.current = null;
+    const tOrigin = o ? `${o.x}px ${o.y}px` : "50% 30%";
+    from.style.transformOrigin = to.style.transformOrigin = tOrigin;
+    for (const el of all) if (el !== from && el !== to) el.classList.add(s.viewHidden);
+    from.classList.remove(s.zoomIn, s.zoomOut);
+    to.classList.remove(s.zoomIn, s.zoomOut);
+    to.classList.add(deeper ? s.zoomIn : s.zoomOut);
+    void to.offsetWidth;
+    from.classList.add(s.viewHidden, deeper ? s.zoomOut : s.zoomIn);
+    to.classList.remove(s.viewHidden, s.zoomIn, s.zoomOut);
+    scrollHome(view);
+  }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* primo arrivo dei dati e cambio di settimana: si torna su oggi / sull'ora */
+  const homed = React.useRef<string | null>(null);
+  const weekKey = model?.days[0]?.ymd ?? null;
+  React.useLayoutEffect(() => {
+    if (!model || !weekKey) return;
+    const first = homed.current === null;
+    if (homed.current === weekKey) return;
+    homed.current = weekKey;
+    for (const v of ["day", "week", "one"] as const) {
+      if (first) scrollHome(v);
+      else if (v === "week") {
+        const el = refs.week.current;
+        const g = el?.querySelector<HTMLElement>(`[data-day="${today}"]`);
+        if (el) el.scrollLeft = g ? g.offsetLeft - 64 : 0;
+      }
+    }
+  }, [weekKey, model]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* ombra a destra quando c'è altro da scorrere */
+  const updateEdge = React.useCallback(() => {
+    const v = refs[view].current;
+    if (!v) return;
+    const on = v.scrollLeft + v.clientWidth < v.scrollWidth - 2;
+    setEdge((e) => (e === on ? e : on));
+  }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
+  React.useEffect(() => {
+    updateEdge();
+    window.addEventListener("resize", updateEdge);
+    return () => window.removeEventListener("resize", updateEdge);
+  }, [updateEdge, model, weekDays.length]);
+
+  const cols = model?.columns ?? [];
+  const H = ((model?.h1 ?? 21) - h0) * HH;
+
+  return (
+    <>
+      <div ref={refs.week} className={s.view} onScroll={view === "week" ? updateEdge : undefined}>
+        <WeekView model={model} days={weekDays} today={today} now={now} H={H}
+          onZoom={zoomFromWeek} onOne={oneFromWeek} />
+      </div>
+      <div ref={refs.day} className={s.view} onScroll={view === "day" ? updateEdge : undefined}>
+        <DayView model={model} day={day} today={today} now={now} H={H}
+          onOne={oneFromDay} />
+      </div>
+      <div ref={refs.one} className={s.view} onScroll={view === "one" ? updateEdge : undefined}>
+        <OneView model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H}
+          onZoom={zoomFromOne} onAll={allFromOne} />
+      </div>
+      <div className={cn(s.edge, edge && s.edgeOn)} />
+    </>
+  );
+}
+
+/* ── pezzi comuni ─────────────────────────────────────────────────────── */
+
+const nowMinOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
+
+function HourCol({ h0, h1, now }: { h0: number; h1: number; now: Date | null }) {
+  const nowMin = now ? nowMinOf(now) : null;
+  const showNow = nowMin !== null && nowMin >= h0 * 60 && nowMin <= h1 * 60;
+  const labels = [];
+  for (let x = h0 + 1; x < h1; x++) {
+    if (showNow && Math.abs(x * 60 - nowMin!) < 18) continue;
+    labels.push(
+      <span key={x} className={s.num} style={{ top: (x - h0) * HH }}>
+        {x}:00
+      </span>,
+    );
+  }
+  return (
+    <div className={s.hcol} style={{ height: (h1 - h0) * HH }}>
+      {labels}
+      {showNow && (
+        <span className={cn(s.num, s.nowT)} style={{ top: ((nowMin! - h0 * 60) / 60) * HH }}>
+          {hm(nowMin!)}
+        </span>
+      )}
+    </div>
+  );
+}
+
+function NowLine({ h0, h1, now }: { h0: number; h1: number; now: Date }) {
+  const m = nowMinOf(now);
+  if (m < h0 * 60 || m > h1 * 60) return null;
+  return <div className={s.nowL} style={{ top: ((m - h0 * 60) / 60) * HH }} />;
+}
+
+const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: number; compact: boolean }) {
+  const top = ((Math.max(b.startMin, h0 * 60) - h0 * 60) / 60) * HH;
+  const height = Math.max(18, ((b.endMin - Math.max(b.startMin, h0 * 60)) / 60) * HH);
+  const short = b.endMin - b.startMin <= 30;
+  const lanes = b.lanes > 1;
+  const style: React.CSSProperties = {
+    top: top + 1,
+    height: height - 3,
+    ...(b.tint && !KIND_CLASS[b.kind] ? { background: vivid(b.tint) } : null),
+    ...(b.ring ? { boxShadow: `inset 0 0 0 2px ${b.ring}` } : null),
+    ...(lanes
+      ? {
+          left: `calc(var(--inset) + (100% - 2 * var(--inset)) * ${b.lane / b.lanes})`,
+          width: `calc((100% - 2 * var(--inset)) / ${b.lanes} - 2px)`,
+          right: "auto",
+        }
+      : null),
+  };
+  return (
+    <div
+      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short)}
+      style={style}
+      data-ids={b.appointmentIds.join(",") || undefined}
+      title={`${b.title} · ${b.range}`}
+    >
+      <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
+      <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>
+    </div>
+  );
+});
+
+function Col({
+  model,
+  id,
+  d,
+  compact,
+  H,
+}: {
+  model: WeekModel | null;
+  id: string;
+  d: DayInfo;
+  compact: boolean;
+  H: number;
+}) {
+  const h0 = model?.h0 ?? 7;
+  const h1 = model?.h1 ?? 21;
+  const raw = model?.cells.get(`${id}|${d.ymd}`);
+  const blocks = React.useMemo(() => capLanes(raw ?? [], compact ? 2 : 4), [raw, compact]);
+  const off = model?.off?.get(`${id}|${d.ymd}`) ?? (model?.off ? [[0, 24 * 60] as [number, number]] : []);
+  return (
+    <div className={cn(s.col, d.holiday && s.holiday)} style={{ height: H }}>
+      {!d.holiday &&
+        off.map(([a, b]) => {
+          const top = Math.max(a, h0 * 60);
+          const bot = Math.min(b, h1 * 60);
+          if (bot <= top) return null;
+          return <div key={a} className={s.off} style={{ top: ((top - h0 * 60) / 60) * HH, height: ((bot - top) / 60) * HH }} />;
+        })}
+      {blocks.map((b) => (
+        <Block key={b.key} b={b} h0={h0} compact={compact} />
+      ))}
+    </div>
+  );
+}
+
+/* ── Settimana con tutti ──────────────────────────────────────────────── */
+
+const WeekView = React.memo(function WeekView({
+  model,
+  days,
+  today,
+  now,
+  H,
+  onZoom,
+  onOne,
+}: {
+  model: WeekModel | null;
+  days: DayInfo[];
+  today: string;
+  now: Date;
+  H: number;
+  onZoom: (d: Date, e: React.MouseEvent) => void;
+  onOne: (id: string, e: React.MouseEvent) => void;
+}) {
+  const cols = model?.columns ?? [];
+  const h0 = model?.h0 ?? 7;
+  const h1 = model?.h1 ?? 21;
+  return (
+    <div className={cn(s.cal, s.wkv)} style={{ "--cw": `${CW_WEEK}px`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
+      <div className={s.chead}>
+        <div className={s.corner} />
+        {days.map((d) => {
+          const note = d.holiday ?? d.note;
+          return (
+            <div key={d.ymd} className={cn(s.dg, d.ymd === today && s.today)} data-day={d.ymd}>
+              <div className={s.dl} onClick={(e) => onZoom(d.date, e)} role="button" aria-label={`Apri ${d.date.toLocaleDateString("it-IT", { weekday: "long", day: "numeric" })}`}>
+                <span className={s.stick}>
+                  <span className={s.dname}>{SHORT_DAY[d.date.getDay()]}</span>
+                  <span className={cn(s.dnum, s.num)}>
+                    <i>{d.date.getDate()}</i>
+                  </span>
+                  {note && <span className={s.dnote}>{note}</span>}
+                </span>
+              </div>
+              <div className={s.subs}>
+                {cols.map((c) => (
+                  <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
+                    <Face name={c.name} />
+                    <span className={s.ihName}>{firstName(c.name)}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+      <div className={s.cbody}>
+        <HourCol h0={h0} h1={h1} now={null} />
+        <div className={s.cols}>
+          {days.map((d) => (
+            <div key={d.ymd} className={s.dgBody}>
+              {cols.map((c) => (
+                <Col key={c.id} model={model} id={c.id} d={d} compact H={H} />
+              ))}
+              {d.ymd === today && <NowLine h0={h0} h1={h1} now={now} />}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+});
+
+/* ── Giorno: una colonna per istruttore ───────────────────────────────── */
+
+const DayView = React.memo(function DayView({
+  model,
+  day,
+  today,
+  now,
+  H,
+  onOne,
+}: {
+  model: WeekModel | null;
+  day: Date;
+  today: string;
+  now: Date;
+  H: number;
+  onOne: (id: string, e: React.MouseEvent) => void;
+}) {
+  const cols = model?.columns ?? [];
+  const h0 = model?.h0 ?? 7;
+  const h1 = model?.h1 ?? 21;
+  const key = ymd(day);
+  const d = model?.days.find((x) => x.ymd === key) ?? { ymd: key, date: day, note: null, holiday: null };
+  const isToday = key === today;
+  return (
+    <div className={s.cal} style={{ "--cw": `${CW_DAY}px`, "--hh": `${HH}px`, "--inset": "3px" } as React.CSSProperties}>
+      <div className={s.chead}>
+        <div className={s.corner} />
+        {cols.map((c) => (
+          <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
+            <Face name={c.name} />
+            <span className={s.ihName}>{c.name}</span>
+          </button>
+        ))}
+      </div>
+      <div className={s.cbody}>
+        <HourCol h0={h0} h1={h1} now={isToday ? now : null} />
+        <div className={s.cols}>
+          {cols.map((c) => (
+            <Col key={c.id} model={model} id={c.id} d={d} compact={false} H={H} />
+          ))}
+          {isToday && <NowLine h0={h0} h1={h1} now={now} />}
+        </div>
+      </div>
+    </div>
+  );
+});
+
+/* ── Settimana di un istruttore ───────────────────────────────────────── */
+
+const OneView = React.memo(function OneView({
+  model,
+  days,
+  id,
+  today,
+  now,
+  H,
+  onZoom,
+  onAll,
+}: {
+  model: WeekModel | null;
+  days: DayInfo[];
+  id: string | null;
+  today: string;
+  now: Date;
+  H: number;
+  onZoom: (d: Date, e: React.MouseEvent) => void;
+  onAll: (e: React.MouseEvent) => void;
+}) {
+  const h0 = model?.h0 ?? 7;
+  const h1 = model?.h1 ?? 21;
+  const col = model?.columns.find((c) => c.id === id) ?? null;
+  return (
+    <div className={cn(s.cal, s.wkv, s.one)} style={{ "--cw": `${CW_ONE}px`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
+      <div className={s.chead}>
+        <div className={s.corner} />
+        <div className={s.dg}>
+          <div className={s.dl}>
+            <span className={s.stick}>
+              {col && <Face name={col.name} />}
+              <b>{col?.name ?? ""}</b>
+              <TextLink onClick={onAll}>Tutti gli istruttori</TextLink>
+            </span>
+          </div>
+          <div className={s.subs}>
+            {days.map((d) => {
+              const note = d.holiday ?? d.note;
+              return (
+                <button key={d.ymd} type="button" className={cn(s.ih, d.ymd === today && s.ihToday)} onClick={(e) => onZoom(d.date, e)}>
+                  <span style={{ color: "var(--ink2)" }}>{SHORT_DAY[d.date.getDay()]}</span>
+                  <i className={s.num}>{d.date.getDate()}</i>
+                  {note && <small>{note}</small>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+      <div className={s.cbody}>
+        <HourCol h0={h0} h1={h1} now={null} />
+        <div className={s.cols}>
+          <div className={s.dgBody} style={{ flex: 1 }}>
+            {days.map((d) => (
+              <div key={d.ymd} className={s.oneDay}>
+                {id && <Col model={model} id={id} d={d} compact={false} H={H} />}
+                {d.ymd === today && <NowLine h0={h0} h1={h1} now={now} />}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+});

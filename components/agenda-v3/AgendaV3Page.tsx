@@ -1,10 +1,11 @@
 "use client";
 
 /**
- * Agenda v3 (piano plans/ui/002-agenda-v3.md). Fase 3: fondamenta — toolbar
- * completa, foglio Filtri, menu «…» e pannello laterale col kit di Aula; la
- * griglia arriva in fase 4. Si apre solo con `?tab=agenda&v3=1`: l'Agenda di
- * oggi resta quella di tutti finché la v3 non è completa.
+ * Agenda v3 (piano plans/ui/002-agenda-v3.md). Fase 3: toolbar completa,
+ * foglio Filtri, menu «…» e pannello laterale col kit di Aula. Fase 4: griglia
+ * coi dati veri (Giorno, Settimana con tutti, Settimana di un istruttore).
+ * Si apre solo con `?tab=agenda&v3=1`: l'Agenda di oggi resta quella di tutti
+ * finché la v3 non è completa.
  */
 
 import * as React from "react";
@@ -31,18 +32,24 @@ import {
   TextLink,
   styles as s,
 } from "./kit";
-import { useAgendaData } from "./use-agenda-data";
-
-type View = "day" | "week";
+import { useAgendaWeek } from "./use-agenda-data";
+import { Grid, type GridView } from "./Grid";
+import {
+  addDays,
+  buildWeekModel,
+  emptyWeekModel,
+  mondayOf,
+  startOfDay,
+  visibleDays,
+  weekStartFor,
+  ymd,
+  type Column,
+} from "./model";
+import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 
 const DAY_LONG = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
 
-const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
-const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
-const mondayOf = (d: Date) => addDays(startOfDay(d), -((d.getDay() + 6) % 7));
-const ymd = (d: Date) =>
-  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 function weekTitle(from: Date, to: Date) {
   if (from.getMonth() === to.getMonth()) return `${from.getDate()} – ${to.getDate()} ${MONTHS[to.getMonth()]}`;
@@ -69,12 +76,47 @@ const LESSON_TYPES = ["Urbana", "Extraurbana", "Autostrada", "Notturna", "Manovr
 const STATES = ["In programma", "Presente", "Completata", "Assente"];
 const WEEKDAYS = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"];
 
+/** Giorni della Settimana: lun–sab come l'anteprima, finché non si scelgono nei Filtri (fase 7). */
+const DEFAULT_WEEKDAYS = [1, 2, 3, 4, 5, 6];
+
+/** `?date=AAAA-MM-GG` apre l'Agenda su quel giorno, come oggi. */
+function initialAnchor() {
+  if (typeof window !== "undefined") {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(new URLSearchParams(window.location.search).get("date") ?? "");
+    if (m) return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  }
+  return startOfDay(new Date());
+}
+
 export function AgendaV3Page() {
-  const [view, setView] = React.useState<View>("week");
-  const [anchor, setAnchor] = React.useState(() => startOfDay(new Date()));
-  const weekFrom = mondayOf(anchor);
-  const weekTo = addDays(weekFrom, 5);
-  const { data, outOfAvailability } = useAgendaData(weekFrom, addDays(weekFrom, 7));
+  const [view, setView] = React.useState<GridView>("week");
+  const [anchor, setAnchor] = React.useState(initialAnchor);
+  const [oneId, setOneId] = React.useState<string | null>(null);
+  const [now, setNow] = React.useState(() => new Date());
+  React.useEffect(() => {
+    const t = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(t);
+  }, []);
+
+  // il Giorno legge la settimana a cui appartiene; la Settimana di domenica guarda avanti
+  const dataFromKey = ymd(view === "day" ? mondayOf(anchor) : weekStartFor(anchor));
+  const dataFrom = React.useMemo(() => {
+    const [y, m, d] = dataFromKey.split("-").map(Number);
+    return new Date(y, m - 1, d);
+  }, [dataFromKey]);
+  const { week, settings, outsideIds } = useAgendaWeek(dataFrom);
+  const data = week?.boot ?? null;
+  const nameOrder = useStudentNameOrder();
+  const lastColumns = React.useRef<Column[]>([]);
+  const model = React.useMemo(
+    () => (week ? buildWeekModel(week, dataFrom, settings, nameOrder, outsideIds) : emptyWeekModel(dataFrom, lastColumns.current)),
+    [week, dataFrom, settings, nameOrder, outsideIds],
+  );
+  if (week) lastColumns.current = model.columns;
+  const weekDays = React.useMemo(() => visibleDays(model, DEFAULT_WEEKDAYS), [model]);
+  const weekFrom = weekDays[0]?.date ?? dataFrom;
+  const weekTo = weekDays[weekDays.length - 1]?.date ?? addDays(dataFrom, 5);
+  const outOfAvailability = outsideIds.size;
 
   /* toolbar */
   const [searchOpen, setSearchOpen] = React.useState(false);
@@ -93,6 +135,15 @@ export function AgendaV3Page() {
       : null;
 
   const step = (dir: -1 | 1) => setAnchor((a) => addDays(a, dir * (view === "day" ? 1 : 7)));
+  const onZoomDay = React.useCallback((d: Date) => {
+    setAnchor(startOfDay(d));
+    setView("day");
+  }, []);
+  const onOne = React.useCallback((id: string) => {
+    setOneId(id);
+    setView("one");
+  }, []);
+  const onAll = React.useCallback(() => setView("week"), []);
 
   return (
     <div className={s.root}>
@@ -119,8 +170,8 @@ export function AgendaV3Page() {
         <div className={s.spacer} />
         <SegmentedControl
           className={s.segMd}
-          value={view}
-          onChange={setView}
+          value={view === "one" ? "week" : view}
+          onChange={(v) => setView(v)}
           options={[
             { value: "day", label: "Giorno" },
             { value: "week", label: "Settimana" },
@@ -157,7 +208,19 @@ export function AgendaV3Page() {
         </Btn>
       </div>
 
-      <div className={s.stage}>{/* Fase 4: griglia a colonne per istruttore */}</div>
+      <div className={s.stage}>
+        <Grid
+          view={view}
+          model={model}
+          weekDays={weekDays}
+          day={anchor}
+          oneId={oneId}
+          now={now}
+          onZoomDay={onZoomDay}
+          onOne={onOne}
+          onAll={onAll}
+        />
+      </div>
 
       <AgendaMenu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={moreRef} />
       <FiltersSheet
@@ -165,7 +228,7 @@ export function AgendaV3Page() {
         onClose={() => setFiltersOpen(false)}
         instructors={data?.instructors ?? []}
         vehicles={data?.vehicles ?? []}
-        total={data?.appointments.length ?? 0}
+        total={model.count}
       />
       <SidePanel
         open={panel !== null}
