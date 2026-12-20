@@ -56,7 +56,7 @@ export type LocationFormDialogProps = {
 /** Input della modale dal proto: bg #f7f7f7, bordo 1.5 #ededed, radius 12,
  *  al focus bordo near-black e fondo bianco. */
 const FIELD_CLASS =
-  "w-full rounded-[12px] border-[1.5px] border-[#ededed] bg-[#f7f7f7] px-[15px] py-[13px] text-[15px] font-medium text-foreground outline-none transition-colors placeholder:text-[#c1c1c1] focus:border-[#222222] focus:bg-white";
+  "h-12 w-full rounded-[var(--radius)] bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow placeholder:text-[#929292] focus:shadow-clay-focus";
 
 /**
  * Modale sede/luogo guida dal proto (sedeModalOpen): card 480px radius 20,
@@ -199,50 +199,31 @@ export function LocationFormDialog({
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
       {/* X di default del DialogContent nascosta: il proto usa la sua tonda #f7f7f7 */}
-      <DialogContent className="flex max-h-[calc(100dvh-32px)] max-w-[480px] flex-col gap-0 overflow-hidden rounded-[20px] p-0 [&>button:last-child]:hidden">
-        {/* ── Intestazione: resta in alto, il contenuto scorre sotto (REG-725) ── */}
-        <div
-          className={cn(
-            "shrink-0 border-b px-7 pb-[18px] pt-7 transition-colors duration-200 max-sm:px-5",
-            edges.top ? "border-[#ededed]" : "border-transparent",
-          )}
-        >
-        <div className="flex flex-col items-center px-2 text-center">
-          <Image
-            src={isEditSede ? "/images/settings/sede-autoscuola.png" : "/images/settings/luogo-guida.png"}
-            alt=""
-            width={118}
-            height={118}
-            className="mb-1.5 block size-[118px] select-none object-contain [@media(max-height:760px)]:size-[76px] [@media(max-height:600px)]:hidden"
-          />
-          <DialogTitle className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
-            {title}
-          </DialogTitle>
-          <div className="mt-[3px] text-[12.5px] font-medium leading-[1.4] text-[#929292]">
-            {subtitle}
-          </div>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Chiudi"
-          className="absolute right-5 top-5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
-        >
-          <X className="size-3 text-foreground" strokeWidth={2} />
-        </button>
-
+      <DialogContent className="flex max-h-[calc(100dvh-32px)] max-w-[520px] flex-col gap-0 overflow-hidden p-0 [&>button:last-child]:hidden">
+        {/* ── Intestazione Airbnb: titolo centrato, X nuda, filo sotto ── */}
+        <div className="relative flex min-h-16 shrink-0 items-center justify-center border-b border-[#ebebeb] px-14">
+          <DialogTitle className="text-[16px] font-semibold text-[#222222]">{title}</DialogTitle>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Chiudi"
+            className="absolute right-2.5 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors duration-200 hover:bg-[#f7f7f7]"
+          >
+            <X className="size-4 text-[#222222]" strokeWidth={2} />
+          </button>
         </div>
 
         {/* ── Corpo scorrevole ── */}
         <div
           ref={bodyRef}
           onScroll={measureEdges}
-          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-7 pb-2 pt-1 max-sm:px-5"
+          className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain px-6 pb-6 pt-5 max-sm:px-5"
           data-testid="location-dialog-body"
         >
           <div>
+        <p className="mb-5 text-[14px] leading-[1.45] text-[#6a6a6a]">{subtitle}</p>
         {/* ── Nome ── */}
-        <div className="mb-2 text-[13px] font-semibold text-foreground">Nome del luogo</div>
+        <div className="mb-2 text-[14px] font-normal text-[#222222]">Nome del luogo</div>
         <input
           value={name}
           onChange={(e) => setName(e.target.value)}
@@ -264,11 +245,11 @@ export function LocationFormDialog({
               setIsPrecise((v) => !v);
             }
           }}
-          className="mt-4 flex w-full cursor-pointer select-none items-center justify-between gap-4 rounded-[12px] border-[1.5px] border-[#ededed] px-4 py-[15px]"
+          className="mt-2 flex w-full cursor-pointer select-none items-center justify-between gap-6 border-b border-[#ebebeb] py-5"
         >
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-foreground">Posizione precisa</div>
-            <div className="mt-0.5 text-[12.5px] font-medium leading-[1.4] text-[#929292]">
+            <div className="text-base font-normal text-[#222222]">Posizione precisa</div>
+            <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
               Gli allievi potranno aprire il luogo in Google Maps.
             </div>
           </div>
@@ -278,10 +259,10 @@ export function LocationFormDialog({
         {/* ── Indirizzo (solo posizione precisa) ── */}
         {isPrecise && (
           <>
-            <div className="mb-2 mt-5 text-[13px] font-semibold text-foreground">Indirizzo</div>
+            <div className="mb-2 mt-5 text-[14px] font-normal text-[#222222]">Indirizzo</div>
             <div className="relative">
-              <div className="flex items-center gap-2.5 rounded-[12px] border-[1.5px] border-[#ededed] bg-[#f7f7f7] px-[15px] transition-colors focus-within:border-[#222222] focus-within:bg-white">
-                <Search className="size-4 shrink-0 text-[#a8a8a8]" strokeWidth={1.8} />
+              <div className="flex h-12 items-center gap-2.5 rounded-[var(--radius)] bg-white px-4 shadow-clay-sink transition-shadow focus-within:shadow-clay-focus">
+                <Search className="size-4 shrink-0 text-[#6a6a6a]" strokeWidth={1.8} />
                 <input
                   value={address}
                   onChange={(e) => {
@@ -292,23 +273,23 @@ export function LocationFormDialog({
                     setLongitude(null);
                   }}
                   placeholder="Es. Via Roma 14, Milano"
-                  className="min-w-0 flex-1 bg-transparent py-[13px] text-[15px] font-medium text-foreground outline-none placeholder:text-[#c1c1c1]"
+                  className="min-w-0 flex-1 bg-transparent text-[16px] font-normal text-foreground outline-none placeholder:text-[#929292]"
                 />
                 {searching && <LoadingDots className="shrink-0 scale-[0.6] text-[#a8a8a8]" />}
               </div>
               {suggestions.length > 0 && (
-                <div className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-[12px] border border-[#ededed] bg-white shadow-dropdown">
+                <div className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-[var(--radius)] border-0 bg-white p-1.5 shadow-dropdown">
                   {suggestions.map((s) => (
                     <button
                       key={s.placeId}
                       type="button"
                       onClick={() => selectSuggestion(s)}
-                      className="flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-[#f7f7f7]"
+                      className="flex w-full cursor-pointer items-start gap-3 rounded-[8px] px-3 py-2.5 text-left text-[15px] transition-colors hover:bg-[#f7f7f7]"
                     >
                       <MapPin className="mt-0.5 size-4 shrink-0 text-[#929292]" strokeWidth={1.6} />
                       <div className="min-w-0">
-                        <div className="truncate font-semibold text-foreground">{s.primaryText}</div>
-                        <div className="truncate text-xs font-medium text-[#929292]">
+                        <div className="truncate font-normal text-[#222222]">{s.primaryText}</div>
+                        <div className="truncate text-[13px] font-normal text-[#6a6a6a]">
                           {s.secondaryText}
                         </div>
                       </div>
@@ -317,9 +298,8 @@ export function LocationFormDialog({
                 </div>
               )}
             </div>
-            <div className="mt-[9px] text-xs font-medium leading-[1.45] text-[#a3a3a3]">
-              Inizia a digitare per cercare l&apos;indirizzo. Verrà mostrato agli allievi nel
-              dettaglio della guida.
+            <div className="mt-2 text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
+              Gli allievi lo vedono nel dettaglio della guida.
             </div>
           </>
         )}
@@ -340,15 +320,14 @@ export function LocationFormDialog({
         {/* ── Piede: Annulla + Salva, sempre raggiungibili ── */}
         <div
           className={cn(
-            "flex shrink-0 items-center justify-end gap-3.5 border-t px-7 pb-6 pt-4 transition-colors duration-200 max-sm:px-5",
-            edges.bottom ? "border-[#ededed]" : "border-transparent",
+            "flex shrink-0 items-center justify-between gap-3.5 border-t border-[#ebebeb] px-6 py-4 max-sm:px-5",
           )}
         >
           <button
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="cursor-pointer select-none px-2 py-[11px] text-sm font-semibold text-foreground transition-colors hover:text-[#555555]"
+            className="-ml-2 cursor-pointer select-none rounded-[8px] px-2 py-[11px] text-base font-semibold text-[#222222] underline underline-offset-2 transition-colors hover:bg-[#f7f7f7]"
           >
             Annulla
           </button>
@@ -358,7 +337,7 @@ export function LocationFormDialog({
             onClick={handleSubmit}
             disabled={!canSubmit}
             loading={saving}
-            className="flex min-w-[128px] select-none gap-[7px] px-[26px] py-3 text-sm"
+            className="flex h-12 min-w-[140px] select-none gap-[7px] px-6 text-base"
           >
             Salva luogo
           </Button>

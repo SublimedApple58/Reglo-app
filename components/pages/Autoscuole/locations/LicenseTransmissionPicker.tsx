@@ -100,19 +100,19 @@ export function LicenseTransmissionPicker({
   return (
     <>
       <div className="mt-5 flex items-baseline justify-between gap-2.5">
-        <div className="text-[13px] font-semibold text-foreground">Patenti e cambio</div>
+        <div className="text-[14px] font-normal text-[#222222]">Patenti e cambio</div>
         {categories.length > 0 && (
-          <div className="text-xs font-medium text-[#a3a3a3]" data-testid="location-license-count">
+          <div className="text-[13px] font-normal text-[#6a6a6a]" data-testid="location-license-count">
             {categories.length} {categories.length === 1 ? "patente" : "patenti"}
           </div>
         )}
       </div>
-      <div className="mt-2 overflow-hidden rounded-[14px] border-[1.5px] border-[#ededed]">
-        <div className="flex flex-wrap gap-x-5 gap-y-3.5 px-3.5 pb-3.5 pt-[13px]">
+      <div className="mt-2 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
+        <div className="flex flex-wrap gap-x-6 gap-y-4 p-4">
           {groups.map((group) => (
             <div key={group.label} className="min-w-0">
-              <div className="mb-1.5 text-[11px] font-medium text-[#a8a8a8]">{group.label}</div>
-              <div className="flex flex-wrap gap-[5px]">
+              <div className="mb-2 text-[13px] font-normal text-[#6a6a6a]">{group.label}</div>
+              <div className="flex flex-wrap gap-2">
                 {group.categories.map((category) => {
                   const active = categories.includes(category);
                   return (
@@ -123,11 +123,11 @@ export function LicenseTransmissionPicker({
                       aria-pressed={active}
                       data-testid={`location-license-${category}`}
                       className={cn(
-                        "flex h-[30px] min-w-10 cursor-pointer select-none items-center justify-center rounded-full px-[11px] text-[12.5px] font-semibold transition-[background-color,color,box-shadow] duration-200",
+                        "flex h-10 min-w-[48px] cursor-pointer select-none items-center justify-center rounded-[var(--radius)] bg-white px-3 text-[14px] font-normal transition-[box-shadow,color] duration-200",
                         EASE,
                         active
-                          ? "bg-[#222222] text-white shadow-[0_2px_6px_rgba(17,17,17,0.2)] hover:bg-[#2b2b2b]"
-                          : "bg-[#f4f5f7] text-[#5f5f5f] hover:bg-[#e9eaee] hover:text-[#333333]",
+                          ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
+                          : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
                       )}
                     >
                       {category}
@@ -148,10 +148,9 @@ export function LicenseTransmissionPicker({
           )}
         >
           <div className="overflow-hidden">
-            <div className="border-t-[1.5px] border-[#ededed] pb-1.5">
-              <div className="flex items-baseline justify-between px-3.5 pb-0.5 pt-3">
-                <span className="text-xs font-semibold text-[#444444]">Cambio</span>
-                <span className="text-[11.5px] font-medium text-[#a3a3a3]">per ogni patente scelta</span>
+            <div className="border-t border-[#ebebeb] pb-1.5">
+              <div className="flex items-baseline justify-between px-4 pb-0.5 pt-3">
+                <span className="text-[14px] font-normal text-[#222222]">Cambio</span>
               </div>
               {withGear.map((category) => {
                 const on = categories.includes(category);
@@ -170,31 +169,31 @@ export function LicenseTransmissionPicker({
                     <div className="overflow-hidden">
                       <div
                         className={cn(
-                          "flex min-h-[54px] min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5 sm:flex-nowrap",
-                          category !== firstShown && "border-t border-[#f2f2f2]",
+                          "flex min-h-[60px] min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap",
+                          category !== firstShown && "border-t border-[#ebebeb]",
                         )}
                         data-testid={`location-gear-row-${category}`}
                       >
-                        <span className="w-[30px] shrink-0 text-sm font-semibold text-foreground">
+                        <span className="w-[30px] shrink-0 text-[15px] font-normal text-[#222222]">
                           {category}
                         </span>
                         <div className="min-w-0 flex-1">
-                          <div className="text-[13px] font-medium text-foreground">
+                          <div className="text-[14px] font-normal text-[#222222]">
                             {CATEGORY_NAMES[category] ?? category}
                           </div>
-                          <div className="mt-px text-[11.5px] font-medium leading-[1.35] text-[#a3a3a3]">
+                          <div className="mt-px text-[13px] font-normal leading-[1.35] text-[#6a6a6a]">
                             {otherPlacesLabel(otherPlaces[category])}
                           </div>
                         </div>
                         <div
                           role="radiogroup"
                           aria-label={`Cambio ${category}`}
-                          className="relative ml-[42px] grid w-[calc(100%-42px)] min-w-0 shrink-0 grid-cols-[repeat(3,minmax(0,1fr))] rounded-full bg-white p-0.5 shadow-clay-sink sm:ml-0 sm:w-[228px]"
+                          className="relative ml-[42px] grid w-[calc(100%-42px)] min-w-0 shrink-0 grid-cols-[repeat(3,minmax(0,1fr))] rounded-[var(--radius)] bg-[#f2f2f2] p-0.5 sm:ml-0 sm:w-[240px]"
                         >
                           <span
                             aria-hidden
                             className={cn(
-                              "absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-full bg-[#222222] shadow-clay-ink-sm transition-transform duration-[240ms]",
+                              "absolute bottom-0.5 left-0.5 top-0.5 w-[calc((100%-4px)/3)] rounded-[9px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)] transition-transform duration-[240ms]",
                               EASE,
                             )}
                             style={{ transform: `translateX(${index * 100}%)` }}
@@ -209,10 +208,10 @@ export function LicenseTransmissionPicker({
                               onClick={() => choose(category, choice.value)}
                               data-testid={`location-gear-${category}-${choice.value}`}
                               className={cn(
-                                "relative z-[1] h-7 min-w-0 cursor-pointer whitespace-nowrap px-0.5 text-[11px] transition-colors duration-200 sm:text-[11.5px]",
+                                "relative z-[1] h-8 min-w-0 cursor-pointer whitespace-nowrap px-0.5 text-[13px] font-normal transition-colors duration-200",
                                 choice.value === value
-                                  ? "font-semibold text-white"
-                                  : "font-medium text-[#6a6a6a] hover:text-[#333333]",
+                                  ? "text-[#222222]"
+                                  : "text-[#6a6a6a] hover:text-[#222222]",
                               )}
                             >
                               {choice.label}
@@ -228,9 +227,8 @@ export function LicenseTransmissionPicker({
           </div>
         </div>
       </div>
-      <div className="mt-[9px] text-[11.5px] font-medium leading-[1.45] text-[#a3a3a3]">
-        Una patente può stare in più luoghi. Creando una guida si precompila il luogo che fa la
-        sua patente e il suo cambio.
+      <div className="mt-2 text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
+        Una patente può stare in più luoghi.
       </div>
     </>
   );

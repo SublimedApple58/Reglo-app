@@ -253,11 +253,11 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
     if (categories.length === 0 && !anyLicenseAssigned) return null;
     const transmissions = parseLicenseTransmissions(loc.licenseTransmissions);
     return (
-      <div className="mt-2 text-xs font-medium leading-[1.5] text-[#4a4a4a]" data-testid="location-licenses">
-        <span className="text-[#a3a3a3]">Patenti</span>
+      <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]" data-testid="location-licenses">
+        <span>Patenti</span>
         {"\u2002"}
         {categories.length === 0 ? (
-          <span className="text-[#a3a3a3]">Nessuna</span>
+          <span>Nessuna</span>
         ) : (
           categories.map((category, i) => (
             <span key={category}>
@@ -277,16 +277,16 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
 
   if (loading) {
     return (
-      <div className="space-y-3">
-        <div className="rounded-[12px] border border-[#e8e8e8] p-5">
+      <div className="divide-y divide-[#ebebeb]">
+        <div className="py-6 first:pt-0">
           <Skeleton className="h-4 w-44" />
           <Skeleton className="mt-2 h-3 w-72" />
           <Skeleton className="mt-3.5 h-3.5 w-56" />
         </div>
-        <div className="rounded-[12px] border border-[#e8e8e8] p-5">
+        <div className="py-6">
           <Skeleton className="h-4 w-36" />
           <Skeleton className="mt-2 h-3 w-64" />
-          <Skeleton className="mt-4 h-[62px] w-full rounded-[10px]" />
+          <Skeleton className="mt-3 h-[72px] w-full rounded-[var(--radius)]" />
         </div>
       </div>
     );
@@ -307,7 +307,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
           <div className="mb-2 text-xl font-semibold tracking-[-0.2px] text-foreground">
             Imposta la sede della tua autoscuola
           </div>
-          <div className="mb-[26px] max-w-[430px] text-[15px] font-medium leading-[1.55] text-[#6a6a6a] [text-wrap:pretty]">
+          <div className="mb-[26px] max-w-[430px] text-base font-normal leading-[1.5] text-[#6a6a6a] [text-wrap:pretty]">
             La sede è il luogo di partenza predefinito di ogni guida. Aggiungila ora per
             iniziare a creare le prenotazioni, poi potrai gestire eventuali luoghi extra.
           </div>
@@ -334,12 +334,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
   }
 
   return (
-    <FadeIn className="space-y-3">
-      {/* Sottotitolo del pane: qui e non nel wrapper, così l'onboarding resta pulito */}
-      <p className="mb-6 max-w-[560px] text-sm font-medium text-[#6a6a6a]">
-        Sede dell&apos;autoscuola e luoghi extra per le guide. Mostrati agli allievi nel
-        dettaglio della guida.
-      </p>
+    <FadeIn className="divide-y divide-[#ebebeb] [&>*:first-child]:pt-0">
       {/* ── Foto della sede (REG-639): copertina di Disponibilità nell'app istruttore ── */}
       <SedeCoverCard
         name={sede.name}
@@ -350,75 +345,71 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
         }
       />
       {/* ── Sede dell'autoscuola ── */}
-      <div className="flex items-start justify-between gap-4 rounded-[12px] border border-[#e8e8e8] p-5">
+      <div className="flex items-start justify-between gap-6 py-6">
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-foreground">Sede dell&apos;autoscuola</div>
-          <div className="mt-0.5 text-xs font-medium text-[#929292]">
-            Modificabile solo dal titolare. Usata come luogo di default.
-          </div>
-          <div className="mt-2.5 text-[13px] font-medium text-foreground">{sede.name}</div>
-          <div className="mt-0.5 text-xs font-medium text-[#929292]">{addressLabel(sede)}</div>
+          <div className="text-base font-normal text-[#222222]">Sede dell&apos;autoscuola</div>
+          <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">{sede.name} · {addressLabel(sede)}</div>
           {licenseSummary(sede)}
         </div>
         <button
           type="button"
           onClick={startEditSede}
-          className="shrink-0 cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-black hover:decoration-2"
+          className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
         >
           Modifica
         </button>
       </div>
 
       {/* ── Altri luoghi guida ── */}
-      <div className="rounded-[12px] border border-[#e8e8e8] p-5">
-        <div className="mb-4 flex items-center justify-between gap-4">
+      <div className="py-6">
+        <div className="flex items-start justify-between gap-6">
           <div>
-            <div className="text-sm font-semibold text-foreground">Altri luoghi guida</div>
-            <div className="mt-0.5 text-xs font-medium text-[#929292]">
+            <div className="text-base font-normal text-[#222222]">Altri luoghi guida</div>
+            <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
               Luoghi extra dove le guide possono partire.
             </div>
           </div>
           <button
             type="button"
             onClick={() => setEditing({ mode: "custom" })}
-            className="shrink-0 cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 transition-colors hover:text-black hover:decoration-2"
+            className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
           >
             Aggiungi
           </button>
         </div>
 
         {customs.length === 0 ? (
-          <div className="rounded-[8px] bg-[#fafafa] px-4 py-6 text-center text-[13px] font-medium text-[#c1c1c1]">
-            Nessun luogo custom. Aggiungi un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
+          <div className="mt-3 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
+            Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
           </div>
         ) : (
-          <div className="flex flex-col gap-2.5">
+          <div className="mt-3 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
             {customs.map((loc) => (
               <div
                 key={loc.id}
                 data-testid={`location-row-${loc.id}`}
-                className="flex items-start justify-between gap-3 rounded-[10px] border border-[#eeeeee] bg-[#fafafa] px-4 py-3.5"
+                className="flex items-center justify-between gap-3 border-b border-[#ebebeb] py-3 pl-4 pr-2 last:border-b-0"
               >
-                <div className="flex min-w-0 items-start gap-2.5">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-navy-900" strokeWidth={1.6} />
+                <div className="flex min-w-0 items-start gap-3">
+                  <MapPin className="mt-0.5 size-[18px] shrink-0 text-[#222222]" strokeWidth={1.5} />
                   <div className="min-w-0">
-                    <div className="truncate text-sm font-semibold text-foreground">{loc.name}</div>
-                    <div className="mt-0.5 truncate text-xs font-medium text-[#929292]">
+                    <div className="truncate text-base font-normal text-[#222222]">{loc.name}</div>
+                    <div className="mt-0.5 truncate text-sm font-normal text-[#6a6a6a]">
                       {addressLabel(loc)}
                     </div>
                     {licenseSummary(loc)}
                   </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 items-center">
                   {loc.isPrecise && loc.latitude != null && loc.longitude != null ? (
                     <a
                       href={`https://www.google.com/maps/search/?api=1&query=${loc.latitude},${loc.longitude}${loc.placeId ? `&query_place_id=${loc.placeId}` : ""}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex size-8 items-center justify-center rounded-full border border-[#dddddd] text-[#444444] transition-colors hover:border-[#222222]"
+                      className="flex size-11 items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
                       aria-label="Apri in Google Maps"
                     >
-                      <ExternalLink className="size-[13px]" strokeWidth={1.6} />
+                      <ExternalLink className="size-4" strokeWidth={1.5} />
                     </a>
                   ) : null}
                   <button
@@ -439,18 +430,18 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
                         },
                       })
                     }
-                    className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#dddddd] text-[#444444] transition-colors hover:border-[#222222]"
+                    className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
                     aria-label="Modifica"
                   >
-                    <Pencil className="size-[13px]" strokeWidth={1.6} />
+                    <Pencil className="size-4" strokeWidth={1.5} />
                   </button>
                   <button
                     type="button"
                     onClick={() => handleDelete(loc.id, loc.name)}
-                    className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#dddddd] text-[#c13515] transition-colors hover:border-[#222222]"
+                    className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
                     aria-label="Elimina"
                   >
-                    <Trash2 className="size-[13px]" strokeWidth={1.6} />
+                    <Trash2 className="size-4" strokeWidth={1.5} />
                   </button>
                 </div>
               </div>
@@ -481,13 +472,13 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
             if (!savingByLicense) void toggleByLicense();
           }
         }}
-        className="flex w-full cursor-pointer select-none items-start justify-between gap-4 rounded-[12px] border border-[#e8e8e8] p-5 text-left transition-colors hover:border-[#d2d2d2] aria-busy:opacity-60"
+        className="flex w-full cursor-pointer select-none items-center justify-between gap-6 py-6 text-left aria-busy:opacity-60"
       >
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-foreground">
+          <div className="text-base font-normal text-[#222222]">
             Luoghi diversi per tipo di patente
           </div>
-          <div className="mt-0.5 max-w-[460px] text-xs font-medium text-[#929292]">
+          <div className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             {byLicense
               ? "Assegni a ogni luogo le patenti e il cambio che fa; una patente può stare in più luoghi. Le guide si precompilano nel luogo giusto."
               : "Ogni luogo vale per tutte le patenti. Le guide si precompilano con il luogo dell'allievo, se ne ha uno, altrimenti con la sede."}

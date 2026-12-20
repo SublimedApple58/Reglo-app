@@ -57,7 +57,7 @@ export function DurationField({
   return (
     <div className={cn("flex flex-col gap-1.5", disabled && "pointer-events-none opacity-50")}>
       {label !== null ? (
-        <div className={cn("text-[13px] font-semibold text-[#6a6a6a]", labelClassName)}>{label}</div>
+        <div className={cn("text-[14px] font-normal text-[#222222]", labelClassName)}>{label}</div>
       ) : null}
       {/* Una cornice sola: chip + divisore + picker "fine" collaborano in un
           unico controllo. Si adatta alla larghezza DEL CAMPO (container query,
@@ -68,7 +68,7 @@ export function DurationField({
       <div className="@container" data-testid="duration-field">
        <div
         className={cn(
-          "flex flex-col rounded-[20px] bg-white shadow-clay-sink @[440px]:flex-row @[440px]:items-center @[440px]:gap-1 @[440px]:rounded-full",
+          "flex flex-col rounded-[var(--radius)] bg-[#f2f2f2] @[440px]:flex-row @[440px]:items-center @[440px]:gap-1",
           sm ? "p-[3px]" : "p-1",
         )}
        >
@@ -83,15 +83,15 @@ export function DurationField({
                 aria-pressed={active}
                 onClick={() => onDurationChange(m)}
                 className={cn(
-                  "relative min-w-0 flex-1 cursor-pointer rounded-full font-semibold tabular-nums transition-colors duration-200",
-                  sm ? "py-[5px] text-[11.5px]" : "py-[7px] text-[12.5px]",
-                  active ? "text-white" : "text-[#8a8a8f] hover:bg-[#f5f5f5] hover:text-[#222222]",
+                  "relative min-w-0 flex-1 cursor-pointer rounded-[9px] font-normal tabular-nums transition-colors duration-200",
+                  sm ? "py-[6px] text-[13px]" : "py-[8px] text-[14px]",
+                  active ? "text-[#222222]" : "text-[#6a6a6a] hover:text-[#222222]",
                 )}
               >
                 {active ? (
                   <motion.span
                     layoutId={`duration-active-${indicatorId}`}
-                    className="absolute inset-0 rounded-full bg-[#222222] shadow-clay-ink-sm"
+                    className="absolute inset-0 rounded-[9px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_0_0.5px_rgba(0,0,0,0.04)]"
                     transition={{ type: "tween", duration: 0.22, ease: EASE_OUT }}
                   />
                 ) : null}
@@ -100,9 +100,9 @@ export function DurationField({
             );
           })}
         </div>
-        <div className="mt-1 flex shrink-0 items-center justify-between gap-1 border-t border-[#efeff1] pt-1 @[440px]:mt-0 @[440px]:justify-start @[440px]:border-t-0 @[440px]:pt-0">
-          <div className="mx-0.5 hidden h-5 w-px shrink-0 bg-[#e6e6e8] @[440px]:block" />
-          <span className={cn("pl-2 font-medium text-[#a0a0a5] @[440px]:pl-1", sm ? "text-[11px]" : "text-[12px]")}>
+        <div className="mt-1 flex shrink-0 items-center justify-between gap-1 border-t border-[#e4e4e4] pt-1 @[440px]:mt-0 @[440px]:justify-start @[440px]:border-t-0 @[440px]:pt-0">
+          <div className="mx-0.5 hidden h-5 w-px shrink-0 bg-[#dddddd] @[440px]:block" />
+          <span className={cn("pl-2 font-normal text-[#6a6a6a] @[440px]:pl-1", sm ? "text-[12px]" : "text-[13px]")}>
             fine
           </span>
           <TimePickerInput
@@ -112,9 +112,9 @@ export function DurationField({
             maxTime="24:00"
             minuteStep={15}
             className={cn(
-              "h-auto shrink-0 gap-1.5 rounded-full px-2.5 font-semibold tabular-nums shadow-none transition-colors duration-200 hover:bg-[#f5f5f5]",
-              sm ? "py-[5px] text-[11.5px]" : "py-[7px] text-[12.5px]",
-              customDuration ? "bg-[#f2f2f4] text-[#222222]" : "bg-transparent",
+              "h-auto shrink-0 gap-1.5 rounded-[9px] border-0 px-2.5 font-normal tabular-nums shadow-none transition-colors duration-200 hover:bg-white/70",
+              sm ? "py-[6px] text-[13px]" : "py-[8px] text-[14px]",
+              customDuration ? "bg-white text-[#222222]" : "bg-transparent",
             )}
             onChange={(t) => {
               const d = durationFromEndTime(startTime, t);

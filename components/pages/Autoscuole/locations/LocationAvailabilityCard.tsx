@@ -113,8 +113,7 @@ export function LocationAvailabilityCard({
     <div
       data-testid="location-availability-card"
       className={cn(
-        "rounded-[12px] border border-[#e8e8e8] transition-colors duration-200",
-        !tooFewLocations && "hover:border-[#d2d2d2]",
+        "transition-colors duration-200",
       )}
     >
       {/* div role="switch" e non <button>: dentro c'è il bottone di InlineToggle
@@ -133,15 +132,15 @@ export function LocationAvailabilityCard({
           }
         }}
         className={cn(
-          "flex w-full select-none items-start justify-between gap-4 p-5 text-left",
+          "flex w-full select-none items-center justify-between gap-6 py-6 text-left",
           tooFewLocations ? "cursor-default" : "cursor-pointer",
         )}
       >
         <div className="min-w-0">
-          <div className={cn("text-sm font-semibold", tooFewLocations ? "text-[#b0b0b0]" : "text-foreground")}>
+          <div className={cn("text-base font-normal", tooFewLocations ? "text-[#b0b0b0]" : "text-[#222222]")}>
             Disponibilità per luogo
           </div>
-          <div className="mt-0.5 max-w-[460px] text-xs font-medium leading-[1.5] text-[#929292]">
+          <div className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             {description}
           </div>
         </div>
@@ -158,21 +157,21 @@ export function LocationAvailabilityCard({
         <div className="overflow-hidden">
           <div
             className={cn(
-              "mx-5 flex items-center justify-between gap-4 border-t border-[#f2f2f2] pb-5 pt-[18px] transition-opacity duration-[240ms]",
+              "flex items-center justify-between gap-6 border-t border-[#ebebeb] py-6 transition-opacity duration-[240ms]",
               EASE,
               enabled ? "opacity-100" : "opacity-0",
             )}
           >
             <div className="min-w-0">
-              <div className="text-sm font-medium text-foreground">Pausa tra luoghi diversi</div>
-              <div className="mt-0.5 max-w-[360px] text-xs font-medium leading-[1.5] text-[#929292]">
+              <div className="text-base font-normal text-[#222222]">Pausa tra luoghi diversi</div>
+              <div className="mt-1 max-w-[420px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                 Tempo minimo tra due guide dello stesso istruttore in luoghi diversi, per spostarsi.
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-3.5">
               <div
                 className={cn(
-                  "flex h-9 items-center rounded-full bg-[#f7f7f7] transition-opacity duration-200",
+                  "flex items-center gap-1 transition-opacity duration-200",
                   !local.locationChangeBufferEnabled && "pointer-events-none opacity-35",
                 )}
               >
@@ -181,13 +180,13 @@ export function LocationAvailabilityCard({
                   aria-label="Meno minuti"
                   tabIndex={enabled ? 0 : -1}
                   onClick={() => stepMinutes(-LOCATION_CHANGE_BUFFER_STEP_MINUTES)}
-                  className="size-9 cursor-pointer rounded-full text-[18px] font-medium text-foreground transition-colors duration-200 hover:bg-[#ececec]"
+                  className="grid size-8 cursor-pointer place-items-center rounded-full border border-[#b0b0b0] text-[18px] font-normal leading-none text-[#6a6a6a] transition-colors duration-200 hover:border-[#222222] hover:text-[#222222]"
                 >
                   −
                 </button>
                 <output
                   data-testid="location-change-buffer-minutes"
-                  className="min-w-16 text-center text-sm font-semibold tabular-nums text-foreground"
+                  className="min-w-16 text-center text-base font-normal tabular-nums text-[#222222]"
                 >
                   {local.locationChangeBufferMinutes} min
                 </output>
@@ -196,7 +195,7 @@ export function LocationAvailabilityCard({
                   aria-label="Più minuti"
                   tabIndex={enabled ? 0 : -1}
                   onClick={() => stepMinutes(LOCATION_CHANGE_BUFFER_STEP_MINUTES)}
-                  className="size-9 cursor-pointer rounded-full text-[18px] font-medium text-foreground transition-colors duration-200 hover:bg-[#ececec]"
+                  className="grid size-8 cursor-pointer place-items-center rounded-full border border-[#b0b0b0] text-[18px] font-normal leading-none text-[#6a6a6a] transition-colors duration-200 hover:border-[#222222] hover:text-[#222222]"
                 >
                   +
                 </button>
