@@ -14,14 +14,14 @@ import { ATTIVA_REGLO_URL, SITE_URLS } from "./locked-features";
 
 function Shell({ children }: { background?: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto my-7 w-full max-w-[640px] overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7]">
+    <div className="mx-auto my-7 w-full max-w-[640px] bg-white">
       {children}
     </div>
   );
 }
 
 function Panel({ children }: { children: React.ReactNode }) {
-  return <div className="m-[22px] rounded-[var(--radius)] bg-white px-7 pb-[22px] pt-[26px]">{children}</div>;
+  return <div className="mb-[22px] rounded-[var(--radius)] border border-[#ebebeb] bg-white px-7 pb-[22px] pt-[26px]">{children}</div>;
 }
 
 function Columns({ items }: { items: Array<[string, string]> }) {
@@ -78,7 +78,7 @@ export function AllieviLockedCard({ onProva }: { onProva: () => void }) {
         <h3 className="m-0 mb-1.5 text-[24px] font-semibold tracking-[-0.4px] text-foreground">
           Dal primo accesso alla patente.
         </h3>
-        <svg viewBox="0 -12 460 78" style={{ width: "100%", height: 150, display: "block", marginBottom: 14 }} fill="none"> <path d="M8 54 C 70 54, 96 46, 130 44 C 176 41, 196 40, 238 32 C 292 22, 330 14, 452 10" stroke="#222222" strokeWidth="1.6" strokeLinecap="round" /> <circle cx="60" cy="51" r="4" fill="#c9c9d4" /> <circle cx="130" cy="44" r="4.5" fill="#222222" /> <circle cx="238" cy="32" r="4.5" fill="#e8709f" /> <circle cx="330" cy="19" r="4" fill="#c9c9d4" /> <text x="316" y="42" fontSize="13" fontWeight="600" fill="#5a6a7d" fontFamily="Figtree, sans-serif">guide</text> <circle cx="440" cy="10.6" r="5" fill="#222222" /> <text x="118" y="62" fontSize="13" fontWeight="600" fill="#5a6a7d" fontFamily="Figtree, sans-serif">quiz</text> <text x="222" y="19" fontSize="13" fontWeight="600" fill="#c2427a" fontFamily="Figtree, sans-serif">foglio rosa</text> <text x="404" y="-2" fontSize="13" fontWeight="600" fill="#5a6a7d" fontFamily="Figtree, sans-serif">patente</text> </svg>
+        <svg viewBox="0 -12 460 78" style={{ width: "100%", height: 150, display: "block", marginBottom: 14 }} fill="none"> <path d="M8 54 C 70 54, 96 46, 130 44 C 176 41, 196 40, 238 32 C 292 22, 330 14, 452 10" stroke="#222222" strokeWidth="1.6" strokeLinecap="round" /> <circle cx="60" cy="51" r="4" fill="#c9c9d4" /> <circle cx="130" cy="44" r="4.5" fill="#222222" /> <circle cx="238" cy="32" r="4.5" fill="#e8709f" /> <circle cx="330" cy="19" r="4" fill="#c9c9d4" /> <text x="316" y="42" fontSize="13" fontWeight="600" fill="#6a6a6a" fontFamily="Figtree, sans-serif">guide</text> <circle cx="440" cy="10.6" r="5" fill="#222222" /> <text x="118" y="62" fontSize="13" fontWeight="600" fill="#6a6a6a" fontFamily="Figtree, sans-serif">quiz</text> <text x="222" y="19" fontSize="13" fontWeight="600" fill="#c2427a" fontFamily="Figtree, sans-serif">foglio rosa</text> <text x="404" y="-2" fontSize="13" fontWeight="600" fill="#6a6a6a" fontFamily="Figtree, sans-serif">patente</text> </svg>
         <Columns
           items={[
             ["12 marzo", "Primo accesso in app, i primi quiz svolti."],

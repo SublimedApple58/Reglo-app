@@ -241,8 +241,7 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   return (
     <div className="leading-[1.25]" data-testid="road-hotspots">
       <HotspotStyles />
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
-        <p className="text-[13.5px] text-[#6a6a6a]">Dalle segnalazioni «da migliorare» delle guide</p>
+      <div className="flex flex-wrap items-center justify-end gap-3 pb-4">
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <FilterSelect value={period} onChange={setPeriod} options={[...PERIODS]} />
           <FilterSelect value={instructorId} onChange={setInstructorId} allLabel="Tutti gli istruttori" options={instructors} />
