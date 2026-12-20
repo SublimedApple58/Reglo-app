@@ -119,7 +119,7 @@ export function RoadMarkerEditor({
         </button>
       </div>
 
-      <div className="mt-3.5 flex rounded-full bg-white p-[3px] shadow-clay-sink" role="radiogroup" aria-label="Giudizio">
+      <div className="mt-3.5 flex rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]" role="radiogroup" aria-label="Giudizio">
         {(
           [
             ["bad", "Da migliorare"],
@@ -136,8 +136,8 @@ export function RoadMarkerEditor({
               disabled={Boolean(busy)}
               onClick={() => !on && void patch("sentiment", { sentiment: v })}
               className={cn(
-                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13.5px] font-medium transition-colors duration-200",
-                on ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#222222]",
+                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[9px] text-[14px] transition-[background-color,box-shadow,color] duration-200",
+                on ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]" : "text-[#6a6a6a] hover:text-[#222222]",
               )}
             >
               {busy === "sentiment" && !on ? <LoadingDots /> : label}
@@ -180,7 +180,7 @@ export function RoadMarkerEditor({
 
       {/* R7: punto o tratto della strada percorsa (Tiziano 10/11/2026). */}
       <span className="mt-3.5 block text-[12.5px] font-semibold text-[#6a6a6a]">Dove</span>
-      <div className="mt-1.5 flex rounded-full bg-white p-[3px] shadow-clay-sink" role="radiogroup" aria-label="Punto o tratto">
+      <div className="mt-1.5 flex rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]" role="radiogroup" aria-label="Punto o tratto">
         {([null, 50, 100, 200] as const).map((v) => {
           const on = (marker.extentM ?? null) === v;
           return (
@@ -192,8 +192,8 @@ export function RoadMarkerEditor({
               disabled={Boolean(busy)}
               onClick={() => !on && void patch("extent", { extentM: v })}
               className={cn(
-                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13.5px] font-medium transition-colors duration-200",
-                on ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#222222]",
+                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[9px] text-[14px] transition-[background-color,box-shadow,color] duration-200",
+                on ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]" : "text-[#6a6a6a] hover:text-[#222222]",
               )}
             >
               {busy === "extent" && !on ? <LoadingDots /> : v == null ? "Punto" : `${v} m`}

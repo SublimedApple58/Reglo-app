@@ -161,9 +161,9 @@ export function InstructorQrCardDialog({
 
   const segClass = (selected: boolean) =>
     cn(
-      "flex-1 cursor-pointer select-none rounded-full px-2 py-[9px] text-center text-[13px] leading-[normal] transition-colors duration-200 ease-out",
+      "h-9 flex-1 cursor-pointer select-none rounded-[9px] px-2 text-center text-[14px] leading-[normal] transition-[background-color,box-shadow,color] duration-200 ease-out",
       selected
-        ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm"
+        ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]"
         : "bg-transparent font-medium text-[#6a6a6a] hover:bg-[#f2f2f2]",
     );
 
@@ -199,7 +199,7 @@ export function InstructorQrCardDialog({
             Card QR — {instructorName}
           </div>
 
-          <div className="flex w-[328px] gap-1 self-center rounded-full bg-white p-[3px] shadow-clay-sink">
+          <div className="flex w-[328px] gap-1 self-center rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]">
             <button type="button" onClick={() => setFormat("vert")} className={segClass(format === "vert")}>
               Verticale
             </button>

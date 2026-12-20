@@ -1986,7 +1986,8 @@ export function AutoscuoleResourcesPage({
 
         {/* Modalità di utilizzo: segmented proto + extra per modalità */}
         <div className={cn(VEIC_LBL, "mt-[22px]")}>Modalità di utilizzo</div>
-        <div className="flex gap-1 rounded-full bg-white p-[3px] shadow-clay-sink">
+        {/* UI v2: vestito come il segmentato unico (binario grigio, indicatore bianco); bottoni tenuti per i test. */}
+        <div className="flex rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]">
           {(
             [
               ["open", "Aperto"],
@@ -2001,10 +2002,10 @@ export function AutoscuoleResourcesPage({
               data-active={editVehicleMode === mode}
               onClick={() => setEditVehicleMode(mode)}
               className={cn(
-                "flex-1 cursor-pointer rounded-full py-[9px] text-center text-[13.5px] transition-colors duration-200 ease-out",
+                "h-9 flex-1 cursor-pointer rounded-[9px] text-center text-[14px] transition-[background-color,box-shadow,color] duration-200 ease-out",
                 editVehicleMode === mode
-                  ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm"
-                  : "font-medium text-[#6a6a6a] hover:bg-[#f2f2f2]",
+                  ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]"
+                  : "font-normal text-[#6a6a6a] hover:text-[#222222]",
               )}
             >
               {label}
@@ -2013,7 +2014,7 @@ export function AutoscuoleResourcesPage({
         </div>
         <div className="mt-3">
           {editVehicleMode === "open" && (
-            <p className="text-[12.5px] font-medium leading-normal text-[#929292]">
+            <p className="text-[14px] leading-normal text-[#6a6a6a]">
               Tutti gli istruttori possono usarlo. È l&apos;impostazione predefinita.
             </p>
           )}

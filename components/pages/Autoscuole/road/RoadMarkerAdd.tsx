@@ -235,7 +235,7 @@ export function RoadAddKindPanel({
         </button>
       </div>
 
-      <div className="mt-3.5 flex rounded-full bg-white p-[3px] shadow-clay-sink" role="radiogroup" aria-label="Giudizio">
+      <div className="mt-3.5 flex rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]" role="radiogroup" aria-label="Giudizio">
         {(
           [
             ["bad", "Da migliorare"],
@@ -253,8 +253,8 @@ export function RoadAddKindPanel({
               onClick={() => setSentiment(v)}
               data-testid={`road-add-${v}`}
               className={cn(
-                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-full text-[13.5px] font-medium transition-colors duration-200",
-                on ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm" : "text-[#3a3a3c] hover:text-[#222222]",
+                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[9px] text-[14px] transition-[background-color,box-shadow,color] duration-200",
+                on ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]" : "text-[#6a6a6a] hover:text-[#222222]",
               )}
             >
               {label}

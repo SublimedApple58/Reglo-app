@@ -461,11 +461,11 @@ function Row({
   border?: boolean;
 }) {
   return (
-    <div className={cn("flex items-center justify-between gap-6 py-5", border && "border-t border-[#f0f0f0]")}>
+    <div className={cn("flex items-center justify-between gap-6 py-5", border && "border-t border-[#ebebeb]")}>
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-medium text-[#222222]">{title}</div>
+        <div className="text-base text-[#222222]">{title}</div>
         {description ? (
-          <div className="mt-0.5 max-w-[460px] text-[12.5px] font-medium leading-snug text-[#929292]">{description}</div>
+          <div className="mt-1 max-w-[460px] text-[14px] leading-snug text-[#6a6a6a]">{description}</div>
         ) : null}
       </div>
       {control}

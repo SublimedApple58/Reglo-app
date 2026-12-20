@@ -140,7 +140,7 @@ export function TimePickerInput({
   clearLabel = "Azzera",
   freeInput = false,
   variant = "field",
-  hideIcon = false,
+  hideIcon = true,
   className,
 }: {
   /** Orario corrente "HH:MM" (null/undefined = non impostato, mostra placeholder). */
