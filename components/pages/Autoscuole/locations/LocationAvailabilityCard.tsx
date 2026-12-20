@@ -157,7 +157,7 @@ export function LocationAvailabilityCard({
         <div className="overflow-hidden">
           <div
             className={cn(
-              "flex items-center justify-between gap-6 border-t border-[#ebebeb] py-6 transition-opacity duration-[240ms]",
+              "flex flex-col gap-4 border-t border-[#ebebeb] py-6 transition-opacity duration-[240ms] sm:flex-row sm:items-center sm:justify-between sm:gap-6",
               EASE,
               enabled ? "opacity-100" : "opacity-0",
             )}

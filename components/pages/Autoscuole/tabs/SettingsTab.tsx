@@ -867,7 +867,7 @@ function SettingsTab({
                 const hasLimit = constraint.enabled;
                 return (
                   <div key={option.value} className="py-4">
-                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                    <div className="flex flex-col gap-y-1 sm:flex-row sm:items-center sm:justify-between sm:gap-x-6">
                       <span className="text-base font-normal text-[#222222]">{option.label}</span>
                       <div className="flex items-center gap-6">
                         <div

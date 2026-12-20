@@ -99,54 +99,53 @@ function ItemRow({
       className="list-none border-b border-[#ebebeb] bg-white"
       whileDrag={{ scale: 1.01, boxShadow: "0 6px 20px rgba(0,0,0,0.12)" }}
     >
-      <div className="grid grid-cols-[26px_minmax(0,1fr)_auto_140px_44px] items-center gap-3 py-2 pl-3 pr-1">
+      {/* A 390 stelle e scala scendono sotto il nome. */}
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pl-3 pr-1">
         <button
           type="button"
           onPointerDown={(e) => !disabled && controls.start(e)}
           className={cn(
-            "flex h-10 w-6 cursor-grab items-center justify-center text-[#b0b0b0] hover:text-[#222222] active:cursor-grabbing",
+            "order-1 flex h-10 w-6 shrink-0 cursor-grab items-center justify-center text-[#b0b0b0] hover:text-[#222222] active:cursor-grabbing",
             disabled && "cursor-default opacity-50",
           )}
           aria-label={`Sposta ${item.label || "voce"}`}
         >
           <GripVertical className="size-4" strokeWidth={2} />
         </button>
-
         <input
           value={item.label}
           maxLength={MAX_EVALUATION_LABEL_LENGTH}
           disabled={disabled}
           onChange={(e) => onChange({ ...item, label: e.target.value })}
           placeholder="Nome della voce"
-          className="h-10 w-full bg-transparent text-base font-normal text-[#222222] outline-none placeholder:text-[#929292]"
+          className="order-2 h-10 min-w-0 flex-1 bg-transparent text-base font-normal text-[#222222] outline-none placeholder:text-[#929292]"
         />
-
-        <StarRow total={item.scaleMax} />
-
-        <Select
-          value={String(item.scaleMax)}
-          disabled={disabled}
-          onValueChange={(v) => onChange({ ...item, scaleMax: Number(v) as EvaluationScale })}
-        >
-          <SelectTrigger className="h-10 rounded-[var(--radius)] border-0 bg-white px-3 text-[14px] font-normal text-[#222222] shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
-            <SelectValue />
-          </SelectTrigger>
-          {/* L'overlay Impostazioni è sopra la pagina: il dropdown deve stargli sopra. */}
-          <SelectContent className="z-[300]">
-            {EVALUATION_SCALES.map((scale) => (
-              <SelectItem key={scale} value={String(scale)}>
-                {scaleLabel(scale)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-
+        <div className="order-4 flex w-full items-center justify-between gap-3 pb-1 pl-9 pr-3 sm:order-3 sm:w-auto sm:p-0">
+          <StarRow total={item.scaleMax} />
+          <Select
+            value={String(item.scaleMax)}
+            disabled={disabled}
+            onValueChange={(v) => onChange({ ...item, scaleMax: Number(v) as EvaluationScale })}
+          >
+            <SelectTrigger className="h-10 w-[140px] rounded-[var(--radius)] border-0 bg-white px-3 text-[14px] font-normal text-[#222222] shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
+              <SelectValue />
+            </SelectTrigger>
+            {/* L'overlay Impostazioni è sopra la pagina: il dropdown deve stargli sopra. */}
+            <SelectContent className="z-[300]">
+              {EVALUATION_SCALES.map((scale) => (
+                <SelectItem key={scale} value={String(scale)}>
+                  {scaleLabel(scale)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         <button
           type="button"
           onClick={onRemove}
           disabled={disabled}
           aria-label={`Togli ${item.label || "voce"}`}
-          className="flex size-11 cursor-pointer items-center justify-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f7f7f7] hover:text-[#222222] disabled:opacity-50"
+          className="order-3 flex size-11 shrink-0 cursor-pointer sm:order-4 items-center justify-center rounded-full text-[#6a6a6a] transition-colors hover:bg-[#f7f7f7] hover:text-[#222222] disabled:opacity-50"
         >
           <X className="size-4" strokeWidth={2} />
         </button>
