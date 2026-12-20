@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { IconDeviceMobileOff } from "@tabler/icons-react";
 import * as Popover from "@radix-ui/react-popover";
 
 import { cn } from "@/lib/utils";
@@ -56,14 +57,8 @@ export function NeverAccessedListMark({
 }) {
   return (
     <span className="group relative inline-flex shrink-0 items-center">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/3d/no-phone-3d.png"
-        alt="Non ha mai aperto l'app"
-        width={22}
-        height={22}
-        className="drop-shadow-sm"
-      />
+      {/* UI v2: icona a linea grigia discreta, non un bollino rosso. */}
+      <IconDeviceMobileOff size={16} stroke={1.5} className="text-[#929292]" aria-label="Non ha mai aperto l'app" />
       <span className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 z-50 w-52 -translate-x-1/2 translate-y-1 rounded-lg bg-[#222222] px-3 py-2 text-[11.5px] leading-snug text-white opacity-0 shadow-xl transition-all duration-150 group-hover:translate-y-0 group-hover:opacity-100">
         {pendingActivation
           ? "Primo accesso non ancora fatto: nell'app tocca «Primo accesso» e scrive il suo numero. Finché non lo fa non riceve i promemoria."

@@ -883,7 +883,7 @@ const getTheoryCountdown = (theoryExamAt: string | null | undefined) => {
 
 /** Pallino stato pagamenti accanto all'avatar (soglie invariate) */
 const unpaidDotColor = (manualUnpaid: number) =>
-  manualUnpaid >= 5 ? "#EF4444" : manualUnpaid >= 2 ? "#F59E0B" : manualUnpaid >= 1 ? "#FACC15" : "#22C55E";
+  manualUnpaid >= 5 ? "#C13515" : manualUnpaid >= 2 ? "#E07912" : "#F5B700";
 
 function EmptyList({
   title = "Nessun risultato",
@@ -970,13 +970,6 @@ const drawerTabFromUrl = (pane: string | null): DrawerTab | undefined =>
   pane === "notes" || pane === "road" ? "lessons" : DRAWER_TABS.find((t) => t === pane);
 type PraticaSubTab = "lista" | "cancellazioni";
 
-const PHASE_SUBTITLES: Record<PhaseTab, string> = {
-  attesa: "In attesa di attivazione",
-  teoria: "In preparazione all'esame teorico",
-  pratica: "In preparazione all'esame pratico",
-  patentati: "Percorso completato",
-  ex: "Hanno lasciato l'autoscuola",
-};
 
 /**
  * Ultima lista intera (senza ricerca) per autoscuola, viva finché la scheda
@@ -2755,7 +2748,7 @@ export function AutoscuoleStudentsPage({
     affiliate ? (
       <div />
     ) : (
-    <div className="flex items-center justify-center">
+    <div className="-m-2 flex items-center justify-center p-2" onClick={stop} onKeyDown={stop}>
       <Checkbox
         checked={selectedIds.has(student.id)}
         onCheckedChange={() => toggleRowSelection(student.id)}
@@ -2775,7 +2768,7 @@ export function AutoscuoleStudentsPage({
     const selected = selectedStudents.length;
     const allSelected = selected > 0 && selected === total;
     return (
-      <div className="flex items-center gap-3 border-t border-[#ebebeb] bg-[#fafafa] px-6 py-2.5">
+      <div className="flex items-center gap-3 border-t border-[#ebebeb] bg-white px-6 py-3">
         <Checkbox
           checked={allSelected ? true : selected > 0 ? "indeterminate" : false}
           onCheckedChange={toggleSelectAll}
@@ -2785,7 +2778,7 @@ export function AutoscuoleStudentsPage({
         <button
           type="button"
           onClick={toggleSelectAll}
-          className="cursor-pointer text-[12px] font-medium text-[#6a6a6a] transition-colors hover:text-foreground"
+          className="cursor-pointer text-[13px] text-[#6a6a6a] transition-colors hover:text-[#222222]"
         >
           {selected > 0
             ? `${selected} ${selected === 1 ? "selezionato" : "selezionati"} su ${total}`
@@ -2795,25 +2788,35 @@ export function AutoscuoleStudentsPage({
     );
   };
 
-  /** «Dettaglio» da tablet in su; su telefono una freccia con area touch da 44px. */
-  const renderDetailButton = (student: Student) => (
-    <>
-      <button
-        type="button"
-        className={cn(listButtonClass, "hidden md:inline-block")}
-        onClick={() => openStudentDetail(student.id)}
-      >
-        Dettaglio
-      </button>
-      <button
-        type="button"
-        aria-label={`Apri ${formatStudentName(student, studentNameOrder)}`}
-        className="-mr-2 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#929292] active:bg-[#f2f2f2] md:hidden"
-        onClick={() => openStudentDetail(student.id)}
-      >
-        <ChevronRight className="size-5" strokeWidth={1.8} />
-      </button>
-    </>
+  /**
+   * UI v2: la riga intera apre l'allievo (hover Airbnb), niente «Dettaglio»:
+   * resta solo il chevron. I controlli dentro la riga fermano il clic.
+   */
+  const rowProps = (student: Student) => ({
+    role: "button" as const,
+    tabIndex: 0,
+    "aria-label": `Apri ${formatStudentName(student, studentNameOrder)}`,
+    onClick: () => openStudentDetail(student.id),
+    onKeyDown: (e: React.KeyboardEvent) => {
+      if (e.target !== e.currentTarget) return;
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openStudentDetail(student.id);
+      }
+    },
+  });
+  const rowClass =
+    "flex cursor-pointer items-center gap-3 border-t border-[#ebebeb] px-4 py-3 outline-none transition-colors duration-200 ease-out hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7] md:grid md:px-6 md:py-4";
+  const stop = (e: React.SyntheticEvent) => e.stopPropagation();
+  const renderDetailButton = () => (
+    <ChevronRight className="size-5 shrink-0 text-[#929292]" strokeWidth={1.6} aria-hidden />
+  );
+  /** Contatti in una colonna sola: email e, sotto, il telefono se c'è. */
+  const renderContactCell = (student: Student) => (
+    <div className="hidden min-w-0 pr-3 md:block">
+      <div className="truncate text-[14px] text-[#222222]">{student.email}</div>
+      {student.phone ? <div className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">{student.phone}</div> : null}
+    </div>
   );
 
   const renderNameCell = (
@@ -2827,14 +2830,14 @@ export function AutoscuoleStudentsPage({
         ? blockUntilInstantToDateLabel(student.bookingBlockUntil, { short: true })
         : null;
     const secondLine =
-      [options?.secondLine, blockUntilLabel ? `fino al ${blockUntilLabel}` : null]
+      [blockUntilLabel ? `fino al ${blockUntilLabel}` : null, options?.secondLine]
         .filter(Boolean)
         .join(" · ") || null;
     return (
     <div className="flex min-w-0 flex-1 items-center gap-3">
       <div className="relative shrink-0">
         <StudentAvatar student={student} nameOrder={studentNameOrder} />
-        {options?.showDot && (
+        {options?.showDot && (student.manualUnpaid ?? 0) > 0 && (
           <span
             className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full ring-2 ring-white"
             style={{ backgroundColor: unpaidDotColor(student.manualUnpaid ?? 0) }}
@@ -2844,7 +2847,7 @@ export function AutoscuoleStudentsPage({
       </div>
       <div className="min-w-0">
         <div className="flex items-center gap-2">
-          <span className="truncate text-sm font-semibold text-foreground">
+          <span className="truncate text-[15px] font-medium text-[#222222]">
             {formatStudentName(student, studentNameOrder)}
           </span>
           {student.neverAccessed ? (
@@ -2855,13 +2858,16 @@ export function AutoscuoleStudentsPage({
               />
             </span>
           ) : null}
-          {student.bookingBlocked && (
-            <span className="shrink-0"><Pill tone="red">Bloccato</Pill></span>
-          )}
-          {student.examReady && <span className="shrink-0"><Pill tone="green">Pronto</Pill></span>}
         </div>
-        {secondLine ? (
-          <p className="mt-0.5 truncate text-[12px] font-medium text-[#929292]">{secondLine}</p>
+        {secondLine || student.bookingBlocked || student.examReady ? (
+          <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
+            {student.bookingBlocked ? (
+              <span className="text-[#c13515]">Bloccato{secondLine ? " · " : ""}</span>
+            ) : student.examReady ? (
+              <span className="text-[#222222]">Pronto per l&apos;esame{secondLine ? " · " : ""}</span>
+            ) : null}
+            {secondLine}
+          </p>
         ) : null}
       </div>
     </div>
@@ -2882,12 +2888,13 @@ export function AutoscuoleStudentsPage({
           return (
             <div
               key={student.id}
-              className="flex items-center gap-3 border-t border-[#ebebeb] px-4 py-3.5 md:grid md:grid-cols-[2fr_1.5fr_1fr_auto] md:px-6 md:py-5"
+              {...rowProps(student)}
+              className={cn(rowClass, "md:grid-cols-[2fr_1.5fr_1fr_auto]")}
             >
               {renderNameCell(student)}
-              <div className="hidden truncate pr-3 text-[13px] font-medium text-[#6a6a6a] md:block">{student.email || "—"}</div>
-              <div className="hidden text-[13px] font-medium text-[#929292] md:block">Iscritto il {formatDate(student.createdAt)}</div>
-              <div className="flex shrink-0 items-center justify-end gap-2">
+              {renderContactCell(student)}
+              <div className="hidden text-[14px] text-[#6a6a6a] md:block">Iscritto il {formatDate(student.createdAt)}</div>
+              <div className="flex shrink-0 items-center justify-end gap-3" onClick={stop} onKeyDown={stop}>
                 <button
                   type="button"
                   className={listButtonClass}
@@ -2897,7 +2904,7 @@ export function AutoscuoleStudentsPage({
                 >
                   {isSaving ? "Assegno…" : "Assegna quiz"}
                 </button>
-                {renderDetailButton(student)}
+                {renderDetailButton()}
               </div>
             </div>
           );
@@ -2919,34 +2926,31 @@ export function AutoscuoleStudentsPage({
           return (
             <div
               key={student.id}
-              className="flex items-center gap-3 border-t border-[#ebebeb] px-4 py-3.5 md:grid md:grid-cols-[22px_2fr_1.5fr_1fr_1fr_110px] md:px-6 md:py-5"
+              {...rowProps(student)}
+              className={cn(rowClass, "md:grid-cols-[22px_2fr_1.6fr_1fr_24px]")}
             >
               {renderSelectCell(student)}
               {renderNameCell(student, { showDot: true })}
-              <div className="hidden truncate pr-3 text-[13px] font-medium text-[#6a6a6a] md:block">{student.email || "—"}</div>
-              <div className="hidden text-[13px] font-medium text-foreground md:block">{student.phone || "—"}</div>
+              {renderContactCell(student)}
               <div>
                 {countdown ? (
                   <>
                     <p
                       className={cn(
-                        "text-sm font-semibold",
-                        countdown.tone === "imminent" ? "text-[#c13515]" : "text-foreground",
+                        "text-[14px]",
+                        countdown.tone === "imminent" ? "text-[#c13515]" : "text-[#222222]",
                       )}
                     >
                       {countdown.label}
                     </p>
-                    <p className="mt-px text-[11px] font-medium text-[#929292]">Esame · {countdown.dateText}</p>
+                    <p className="mt-0.5 text-[13px] text-[#6a6a6a]">Esame · {countdown.dateText}</p>
                   </>
                 ) : (
-                  <>
-                    <p className="text-sm font-semibold text-[#929292]">Da fissare</p>
-                    <p className="mt-px text-[11px] font-medium text-[#929292]">Esame teoria</p>
-                  </>
+                  <p className="text-[14px] text-[#6a6a6a]">Esame da fissare</p>
                 )}
               </div>
               <div className="flex shrink-0 justify-end">
-                {renderDetailButton(student)}
+                {renderDetailButton()}
               </div>
             </div>
           );
@@ -2963,11 +2967,13 @@ export function AutoscuoleStudentsPage({
     const readyCount = allPratica.filter((s) => s.examReady).length;
     const list = selectableList;
     const visible = pageSlice(list, pages.pratica);
+    // La colonna «luogo» c'è solo se almeno un allievo a schermo ne ha uno.
+    const hasLocations = visible.some((s) => s.defaultLocationName);
     return (
       <div>
         {readyCount > 0 && (
-          <div className="flex items-center justify-between border-t border-[#ebebeb] bg-[#fbfdfb] px-6 py-2.5">
-            <span className="text-[12px] font-medium text-[#1a7f50]">
+          <div className="flex items-center justify-between border-t border-[#ebebeb] bg-white px-6 py-3">
+            <span className="text-[14px] text-[#222222]">
               {readyCount} {readyCount === 1 ? "allievo pronto" : "allievi pronti"} per l&apos;esame
             </span>
             <button
@@ -2976,12 +2982,7 @@ export function AutoscuoleStudentsPage({
                 setPraticaOnlyReady((v) => !v);
                 setPages((prev) => ({ ...prev, pratica: 1 }));
               }}
-              className={cn(
-                "cursor-pointer select-none rounded-full px-3 py-1 text-[11px] font-medium transition-colors",
-                praticaOnlyReady
-                  ? "bg-[#1a7f50] text-white"
-                  : "border border-[#c5e8d4] text-[#1a7f50] hover:bg-[#f0faf4]",
-              )}
+              className="cursor-pointer select-none text-[14px] font-medium text-[#222222] underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-black"
             >
               {praticaOnlyReady ? "Mostra tutti" : "Solo pronti"}
             </button>
@@ -2996,17 +2997,20 @@ export function AutoscuoleStudentsPage({
           return (
             <div
               key={student.id}
-              className="flex items-center gap-3 border-t border-[#ebebeb] px-4 py-3.5 md:grid md:grid-cols-[22px_2fr_1.5fr_1fr_1.1fr_1fr_110px] md:px-6 md:py-5"
+              {...rowProps(student)}
+              className={cn(
+                rowClass,
+                hasLocations ? "md:grid-cols-[22px_2fr_1.6fr_1.1fr_0.8fr_24px]" : "md:grid-cols-[22px_2fr_1.6fr_0.8fr_24px]",
+              )}
             >
               {renderSelectCell(student)}
               {renderNameCell(student, { showDot: true, secondLine })}
-              <div className="hidden truncate pr-3 text-[13px] font-medium text-[#6a6a6a] md:block">{student.email || "—"}</div>
-              <div className="hidden text-[13px] font-medium text-foreground md:block">{student.phone || "—"}</div>
-              {/* Luogo di default (REG-392): colonna dedicata → righe di altezza
-                  uniforme che ci sia o meno un luogo ("—" quando assente = sede). */}
-              <div className="hidden min-w-0 md:block">
+              {renderContactCell(student)}
+              {/* Luogo di default (REG-392): colonna dedicata, vuota quando
+                  l'allievo usa la sede (niente colonne di trattini). */}
+              {hasLocations ? <div className="hidden min-w-0 md:block">
                 {student.defaultLocationName ? (
-                  <div className="flex items-center gap-1.5 text-[13px] font-medium text-foreground">
+                  <div className="flex items-center gap-1.5 text-[14px] text-[#222222]">
                     <MapPin className="size-3.5 shrink-0 text-[#9a9a9a]" strokeWidth={2} />
                     <span className="truncate">{student.defaultLocationName}</span>
                     {/* REG-705: gli altri luoghi dell'allievo, come numero. */}
@@ -3016,26 +3020,17 @@ export function AutoscuoleStudentsPage({
                       </span>
                     ) : null}
                   </div>
-                ) : (
-                  <span className="text-[13px] font-medium text-[#c4c4c4]">—</span>
-                )}
-              </div>
+                ) : null}
+              </div> : null}
               <div>
-                <p className="text-sm font-semibold text-foreground">
+                <p className="text-[14px] tabular-nums text-[#222222]">
                   {affiliate
-                    ? student.summary.completedLessons
+                    ? `${student.summary.completedLessons} guide`
                     : `${formatDrivingHours(student.summary.completedMinutes ?? 0)}/${formatDrivingHours(student.summary.requiredMinutes ?? 0)} h`}
-                </p>
-                <p className="mt-px text-[11px] font-medium text-[#929292]">
-                  {affiliate
-                    ? "Guide col consorzio"
-                    : student.summary.isCompleted
-                      ? "Obbligo completato"
-                      : "Ore di guida"}
                 </p>
               </div>
               <div className="flex shrink-0 justify-end">
-                {renderDetailButton(student)}
+                {renderDetailButton()}
               </div>
             </div>
           );
@@ -3055,17 +3050,15 @@ export function AutoscuoleStudentsPage({
         {visible.map((student) => (
           <div
             key={student.id}
-            className="flex items-center gap-3 border-t border-[#ebebeb] px-4 py-3.5 md:grid md:grid-cols-[22px_2fr_1.5fr_1fr_1fr_110px] md:px-6 md:py-5"
+            {...rowProps(student)}
+            className={cn(rowClass, "md:grid-cols-[22px_2fr_1.6fr_1fr_24px]")}
           >
             {renderSelectCell(student)}
             {renderNameCell(student)}
-            <div className="hidden truncate pr-3 text-[13px] font-medium text-[#6a6a6a] md:block">{student.email || "—"}</div>
-            <div className="hidden text-[13px] font-medium text-foreground md:block">{student.phone || "—"}</div>
-            <div>
-              <Pill tone="green">Patentato</Pill>
-            </div>
+            {renderContactCell(student)}
+            <div className="hidden text-[14px] text-[#6a6a6a] md:block">Patentato</div>
             <div className="flex shrink-0 justify-end">
-              {renderDetailButton(student)}
+              {renderDetailButton()}
             </div>
           </div>
         ))}
@@ -4267,18 +4260,6 @@ export function AutoscuoleStudentsPage({
         <div className="mx-auto max-w-7xl space-y-6">
           <PageHeader
             title="Allievi"
-            subtitle={listView === "todo" && gestionaleEnabled ? undefined : [
-              // Con i filtri attivi il totale da solo mentirebbe: la lista ne
-              // mostra meno e il numero in testata direbbe un'altra cosa.
-              phaseTab === "ex"
-                ? `${formerStudents.length} ex allievi`
-                : filtersActive
-                  ? `${filteredStudents.length} di ${students.length} allievi`
-                  : `${students.length} allievi`,
-              phaseTab === "pratica" && praticaSubTab === "cancellazioni"
-                ? "Cancellazioni tardive da gestire"
-                : PHASE_SUBTITLES[phaseTab],
-            ]}
           />
 
           {gestionaleEnabled ? (

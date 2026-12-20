@@ -19,8 +19,9 @@ import {
  * invece di ridisegnarne uno parallelo. Vedi docs/features/consorzio.md.
  */
 
-// UI v2: avatar senza foto come Airbnb, solo neutri scuri con l'iniziale bianca.
-const AVATAR_COLORS = ["#222222", "#3f3f3f", "#555555"];
+// UI v2: avatar senza foto come Airbnb, grigio chiaro con le iniziali #222
+// (i tondi neri pieni sembravano macchie nelle liste).
+const AVATAR_COLORS = ["#ebebeb"];
 
 export const avatarColor = (id: string) => {
   let hash = 0;
@@ -42,15 +43,17 @@ export const splitFullName = (fullName: string): { firstName: string; lastName: 
 
 export type PillTone = "green" | "red" | "amber" | "violet" | "blue" | "gray" | "pink";
 
+// UI v2: niente pillole (regola fissa). Lo stato è una parola a peso regolare,
+// colorata solo quando segnala qualcosa (rosso errore, verde fatto).
 const PILL_TONES: Record<PillTone, string> = {
-  green: "border-[#c5e8d4] bg-[#f0faf4] text-[#1a7f50]",
-  red: "border-[#fad4cc] bg-[#fff4f2] text-[#c13515]",
-  amber: "border-[#f0e060] bg-[#fffce0] text-[#7a6a00]",
-  violet: "border-[#e2d0fa] bg-[#f3e8ff] text-[#7c3aed]",
+  green: "text-[#1a7f50]",
+  red: "text-[#c13515]",
+  amber: "text-[#8a5a00]",
+  violet: "text-[#6a6a6a]",
   // REG-774: niente azzurro nell'interfaccia, il tono «blue» è un grigio scuro.
-  blue: "border-[#dddddd] bg-[#f7f7f7] text-[#222222]",
-  gray: "border-[#dddddd] bg-[#f7f7f7] text-[#929292]",
-  pink: "border-[#f0c8df] bg-[#fdf0f6] text-[#92174d]",
+  blue: "text-[#222222]",
+  gray: "text-[#6a6a6a]",
+  pink: "text-[#6a6a6a]",
 };
 
 export function Pill({
@@ -65,7 +68,7 @@ export function Pill({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-[3px] text-[12px] font-semibold",
+        "inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-normal",
         PILL_TONES[tone],
         className,
       )}
@@ -102,7 +105,7 @@ export function StudentAvatar({
   }
   return (
     <div
-      className="flex shrink-0 items-center justify-center rounded-full font-semibold text-white"
+      className="flex shrink-0 items-center justify-center rounded-full font-medium text-[#222222]"
       style={{
         width: size,
         height: size,
