@@ -177,17 +177,13 @@ export function OwnerNotificationsBell() {
         <button
           type="button"
           aria-label="Notifiche"
-          className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F2F2] transition-colors hover:bg-[#EBEBEB]"
+          className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-[#F7F7F7]"
         >
-          <Image
-            src="/images/menu/bell-3d.png"
-            alt=""
-            width={30}
-            height={30}
-            className="block h-[30px] w-[30px] translate-x-[1.5px] translate-y-[1px] object-contain"
-          />
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10 20a2 2 0 0 0 4 0" />
+          </svg>
           {unread > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-brand px-1 text-[11px] font-semibold leading-none text-[#222222]">
+            <span className="absolute right-2 top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-[#222222] px-1 text-[10px] font-semibold leading-none text-white">
               {unread > 99 ? "99+" : unread}
             </span>
           )}

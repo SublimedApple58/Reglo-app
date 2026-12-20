@@ -86,8 +86,11 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
   - e2e: gli smoke aprono la v3 (`data-testid="autoscuole-agenda-page"`), gli spec dell'Agenda di prima vanno su `?v3=0`.
   - Doc: `docs/features/agenda-v3.md`, INDEX, impact-map.
   - Catture finali: `/tmp/hiro-anteprime/web-v2/agenda-v3/fase8/`.
+  - Ritocchi chiesti da Hiro (20/12):
+    - testata come le anteprime, su tutta la web app (logo + «Reglo» | nome autoscuola che apre il cambio autoscuola, campanella a linea, avatar con le iniziali che apre il menu di prima);
+    - «Aggiungi allievo» anche nei gruppi passati o vuoti;
+    - nel trascinamento di una guida passata, una riga dice che l'allievo non riceve avvisi (il server non li manda: `silentRecordFix`).
   - **Non fatto, in attesa di Tiziano**:
-    - testata (il piano dice due cose opposte, e tocca tutta la web app);
     - ship staging;
     - e2e nuovi dei flussi v3;
     - rimozione dell'Agenda di prima (serve ancora ai consorzi).

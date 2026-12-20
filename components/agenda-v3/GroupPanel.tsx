@@ -359,6 +359,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
               {seats.length}/{capacity}
             </span>
           </p>
+          {data && seats.length === 0 && <p className={s.who} style={{ marginTop: 0 }}>Nessun allievo iscritto.</p>}
           <div className={s.list}>
             {seats.map((p) => {
               const name = nameOf(p);
@@ -398,7 +399,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
                 Segna tutti presenti
               </Btn>
             )}
-            {!past && open > 0 && (
+            {open > 0 && (
               <Btn variant="secondary" onClick={() => setSub({ k: "aggiungi" })}>
                 Aggiungi allievo
               </Btn>

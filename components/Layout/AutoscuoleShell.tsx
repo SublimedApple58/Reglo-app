@@ -244,41 +244,21 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
             <Link href="/user/autoscuole" className="flex items-center">
               <Image
                 src="/images/nav/logo-reglo-tight.png"
-                alt="Reglo"
-                width={30}
-                height={30}
-                className="block h-[30px] w-[30px] object-contain"
+                alt=""
+                width={28}
+                height={28}
+                className="block h-7 w-7 object-contain"
               />
+              <span className="ml-2.5 text-[22px] font-semibold tracking-[-0.5px] text-[#222222]">Reglo</span>
             </Link>
-          </div>
-
-          {/* Tab centrali */}
-          <div className="hidden items-stretch justify-center overflow-x-auto [scrollbar-width:none] md:flex">
-            {shellActive && <AutoscuoleNav />}
-          </div>
-
-          {/* Avatar sede + hamburger */}
-          <div className="flex items-center justify-end gap-2.5">
-            {/* Campanella notifiche titolare (annullamenti allievi) */}
-            {shellActive && <OwnerNotificationsBell />}
-            {/* Avatar → switcher autoscuola */}
+            {/* Nome dell'autoscuola → cambio autoscuola */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[#222222] transition-opacity hover:opacity-90"
+                  className="ml-3.5 hidden h-[22px] max-w-[260px] cursor-pointer items-center truncate border-l border-[#DDDDDD] pl-4 text-[16px] font-normal text-[#6a6a6a] transition-colors hover:text-[#222222] md:flex"
                 >
-                  {company?.logoUrl ? (
-                    <Image
-                      src={company.logoUrl}
-                      alt={company.name ?? "Autoscuola"}
-                      width={38}
-                      height={38}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-sm font-semibold tracking-[-0.5px] text-white">{initials}</span>
-                  )}
+                  {company?.name ?? "Autoscuola"}
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -349,6 +329,17 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               </DropdownMenuContent>
             </DropdownMenu>
 
+          </div>
+
+          {/* Tab centrali */}
+          <div className="hidden items-stretch justify-center overflow-x-auto [scrollbar-width:none] md:flex">
+            {shellActive && <AutoscuoleNav />}
+          </div>
+
+          {/* Avatar sede + hamburger */}
+          <div className="flex items-center justify-end gap-3">
+            {/* Campanella notifiche titolare (annullamenti allievi) */}
+            {shellActive && <OwnerNotificationsBell />}
             {/* Hamburger → menu sezioni secondarie.
 
                 `modal={false}` non è un dettaglio: da modale, Radix mette
@@ -367,12 +358,12 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="relative flex h-[38px] w-[38px] shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F2F2] transition-colors hover:bg-[#EBEBEB]"
+                    className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#EBEBEB] text-[15px] font-medium text-[#222222] transition-colors hover:bg-[#E2E2E2]"
                     aria-label="Menu"
                   >
-                    <Menu className="h-[17px] w-[17px] text-foreground" strokeWidth={1.9} />
+                    {initials}
                     {supportUnread > 0 && (
-                      <span className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full bg-brand" />
+                      <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#222222]" />
                     )}
                   </button>
                 </DropdownMenuTrigger>

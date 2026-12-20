@@ -169,6 +169,9 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
           Avvisa {firstName(studentName ?? "l'allievo")} con una notifica
         </Switch>
       </div>
+    ) : isGuide && appt?.student?.id && changed ? (
+      // nel passato il server non avvisa: lo si dice, senza un interruttore che non farebbe niente
+      <p className={s.who}>Guida nel passato: {firstName(studentName ?? "l'allievo")} non riceve avvisi.</p>
     ) : null;
   const warn = outside && changed ? <p className={s.who}>Fuori dalla disponibilità di {m.instructorName(to.instructorId)}.</p> : null;
 
