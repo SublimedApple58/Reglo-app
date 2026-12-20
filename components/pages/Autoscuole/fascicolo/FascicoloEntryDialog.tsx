@@ -726,7 +726,8 @@ function SuggestInput({
 
 /* ------------------------------------------------------ carica e sostituisci */
 
-const FRAME_SURFACE = "rounded-[18px] bg-[linear-gradient(160deg,#F4F2ED,#E4DFD6)] shadow-clay-raise-sm";
+// UI v2: niente crema. Il riquadro vuoto è bianco col bordo tratteggiato tenue, quello con l'immagine grigio neutro.
+const FRAME_SURFACE = "rounded-[18px] border border-dashed border-[#D6D6D6] bg-white transition-colors duration-200 hover:bg-[#F7F7F7]";
 
 /**
  * REG-965 — le immagini della voce con «Carica» dove mancano e «Sostituisci»
@@ -1012,7 +1013,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
 
   if (media.kind === "none" || media.items.length === 0) {
     return (
-      <div className="flex aspect-[1.586] items-center justify-center rounded-[18px] bg-[linear-gradient(160deg,#F4F2ED,#E4DFD6)] shadow-clay-raise-sm">
+      <div className="flex aspect-[1.586] items-center justify-center rounded-[18px] bg-[#F7F7F7]">
         <p className="text-[14px] font-medium text-[#6a6a6a]">Nessuna immagine caricata</p>
       </div>
     );
@@ -1067,7 +1068,7 @@ function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; cl
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#F4F2ED,#E4DFD6)] shadow-clay-raise-sm",
+        "relative overflow-hidden rounded-[18px] bg-[#F7F7F7]",
         className,
       )}
     >
