@@ -2,8 +2,8 @@ import { test, expect, request as pwRequest } from "@playwright/test";
 
 /**
  * REG-451 — card QR dell'istruttore.
- * 1) Titolare: Impostazioni → Istruttori → riga istruttore → Codice → Utilizza: anteprima
- *    verticale/orizzontale, sfondi, Scarica PNG, Stampa.
+ * 1) Titolare: Impostazioni → Istruttori → riga istruttore → Codice: chiave, link per gli
+ *    allievi e card QR nella scheda (verticale/orizzontale, sfondi, Scarica PNG, Stampa).
  * 2) Pagina pubblica /i/<codice> (fallback della fotocamera), valida e non valida.
  * 3) Allievo: anteprima + associazione via API usata dall'app.
  */
@@ -38,46 +38,45 @@ test.describe("Card QR istruttore", () => {
     await page.getByRole("tab", { name: "Codice", exact: true }).click();
     await expect(codiceTab).toBeVisible();
 
-    // Chiave dell'istruttore + Copia.
+    // Chiave dell'istruttore + Copia chiave.
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     const keyValue = codiceTab.getByTestId("instructor-key-value");
     await expect(keyValue).toHaveText(/^[A-Z0-9]{6}$/, { timeout: 30_000 });
-    await codiceTab.getByRole("button", { name: "Copia" }).click();
-    await expect(codiceTab.getByRole("button", { name: "Copiato ✓" })).toBeVisible();
-    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe((await keyValue.textContent())?.trim());
+    const key = (await keyValue.textContent())?.trim() ?? "";
+    await codiceTab.getByRole("button", { name: "Copia chiave" }).click();
+    await expect(codiceTab.getByRole("button", { name: "Copiata" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(key);
+
+    // Link per gli allievi: /i/<chiave>.
+    await expect(codiceTab.getByText(`/i/${key}`, { exact: false })).toBeVisible();
+    await codiceTab.getByRole("button", { name: "Copia link" }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`/i/${key}$`));
 
     await expect(codiceTab.getByText("Card QR da stampare")).toBeVisible();
-    await expect(codiceTab.getByText("Lo scotch non è incluso")).toBeVisible();
-    await expect(codiceTab.getByRole("link", { name: /Cerca una tasca adesiva su Amazon/ })).toHaveAttribute(
-      "href",
-      /amazon\.it/,
-    );
+    await expect(codiceTab.getByText(/Lo scotch non è incluso/)).toBeVisible();
+    await expect(codiceTab.getByRole("link", { name: "Cerca su Amazon" })).toHaveAttribute("href", /amazon\.it/);
 
-    await codiceTab.getByRole("button", { name: "Utilizza" }).click();
-    const dialog = page.getByTestId("qr-card-dialog");
-    await expect(dialog).toBeVisible({ timeout: 30_000 });
-    await expect(dialog.getByText(/^Card QR — /)).toBeVisible();
-
+    // La card QR sta nella scheda, senza codiceTab.
     // Verticale di default, con QR e codice.
-    const vert = dialog.getByTestId("qr-card-vert");
+    const vert = codiceTab.getByTestId("qr-card-vert");
     await expect(vert).toBeVisible();
     await expect(vert.locator("svg").first()).toBeVisible();
     const code = (await vert.locator("div.tracking-\\[2\\.6px\\]").textContent())?.trim() ?? "";
     expect(code).toMatch(/^[A-Z0-9]{6}$/);
 
     // Sfondo: cambia la didascalia del film.
-    await expect(dialog.getByText("Goldfinger · 1964")).toBeVisible();
-    await dialog.getByRole("button", { name: "Scarface · 1983" }).click();
-    await expect(dialog.getByText("Scarface · 1983")).toBeVisible();
+    await expect(codiceTab.getByText("Goldfinger · 1964")).toBeVisible();
+    await codiceTab.getByRole("button", { name: "Scarface · 1983" }).click();
+    await expect(codiceTab.getByText("Scarface · 1983")).toBeVisible();
 
     // Orizzontale.
-    await dialog.getByRole("button", { name: "Orizzontale" }).click();
-    await expect(dialog.getByTestId("qr-card-horiz")).toBeVisible();
+    await codiceTab.getByRole("tab", { name: "Orizzontale" }).click();
+    await expect(codiceTab.getByTestId("qr-card-horiz")).toBeVisible();
     await expect(vert).toBeHidden();
 
     // Scarica PNG: A4 con nome del prototipo.
     const downloadPromise = page.waitForEvent("download", { timeout: 60_000 });
-    await dialog.getByRole("button", { name: "Scarica PNG" }).click();
+    await codiceTab.getByRole("button", { name: "Scarica PNG" }).click();
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/^Reglo - QR .+\.png$/);
     const png = await download.createReadStream().then(
@@ -92,7 +91,7 @@ test.describe("Card QR istruttore", () => {
     expect(png.subarray(1, 4).toString()).toBe("PNG");
     expect(png.readUInt32BE(16)).toBe(1588);
     expect(png.readUInt32BE(20)).toBe(2246);
-    await expect(dialog.getByRole("button", { name: /Scaricato ✓|Scarica PNG/ })).toBeVisible();
+    await expect(codiceTab.getByRole("button", { name: "Scarica PNG" })).toBeEnabled();
 
     // Stampa: prepara il foglio A4 e chiama window.print.
     await page.evaluate(() => {
@@ -101,7 +100,7 @@ test.describe("Card QR istruttore", () => {
         (window as unknown as { __printed: number }).__printed++;
       };
     });
-    await dialog.getByRole("button", { name: "Stampa" }).click();
+    await codiceTab.getByRole("button", { name: "Stampa" }).click();
     await expect.poll(() => page.evaluate(() => (window as unknown as { __printed: number }).__printed)).toBe(1);
     await expect(page.locator("#__print-sheet [data-testid='qr-card-horiz']")).toHaveCount(1);
     await expect(page.locator("#__print-sheet").getByText("taglia qui")).toHaveCount(2);
@@ -115,9 +114,6 @@ test.describe("Card QR istruttore", () => {
     });
     expect(printAdjust).toBe("exact");
     await page.emulateMedia({ media: "screen" });
-
-    await page.keyboard.press("Escape");
-    await expect(dialog).toBeHidden();
 
     // Fallback web aperto dalla fotocamera (anche senza sessione).
     const anon = await context.browser()!.newContext({

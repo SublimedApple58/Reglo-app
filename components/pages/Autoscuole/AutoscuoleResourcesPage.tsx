@@ -106,7 +106,8 @@ import {
   updateAutoscuolaInstructor,
   getAutoscuolaStudentsWithProgress,
 } from "@/lib/actions/autoscuole.actions";
-import { AdminUsersCreateDialog } from "@/components/pages/AdminUsers/AdminUsersCreateDialog";
+import { VehicleAvailability } from "@/components/pages/Autoscuole/vehicles-v2/VehicleAvailability";
+import { CreateVehiclePanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import {
   getAvailabilitySlots,
   setWeeklyAvailabilityOverride,
@@ -686,14 +687,6 @@ export function AutoscuoleResourcesPage({
     Record<string, VehicleWeeklyAvailability>
   >({});
 
-  // ── Shared availability dialog state
-  const [availDialogTab, setAvailDialogTab] = React.useState<"default" | "calendar">("default");
-  // Mode of the instructor currently open in the availability dialog
-  // (publication → week-by-week editor, default → Predefinito/Calendario tabs).
-  const [calendarMonth, setCalendarMonth] = React.useState(() => new Date());
-  const [calendarSelectedDate, setCalendarSelectedDate] = React.useState<string | null>(null);
-  const [calendarDayRanges, setCalendarDayRanges] = React.useState<Array<{ startMinutes: number; endMinutes: number }>>([{ startMinutes: 9 * 60, endMinutes: 18 * 60 }]);
-  const [calendarDayEnabled, setCalendarDayEnabled] = React.useState(true);
 
   // ── Instructor availability dialog
   // Week override state for instructor dialog
@@ -707,15 +700,9 @@ export function AutoscuoleResourcesPage({
   >({});
 
   // ── Invite instructor dialog
-  const [inviteInstructorOpen, setInviteInstructorOpen] = React.useState(false);
 
   // ── Create vehicle dialog
   const [createVehicleOpen, setCreateVehicleOpen] = React.useState(false);
-  const [newVehicleName, setNewVehicleName] = React.useState("");
-  const [newVehiclePlate, setNewVehiclePlate] = React.useState("");
-  const [newVehicleCategory, setNewVehicleCategory] = React.useState("B");
-  const [newVehicleTransmission, setNewVehicleTransmission] = React.useState("manual");
-  const [creatingVehicle, setCreatingVehicle] = React.useState(false);
 
   // ── Edit vehicle dialog
   const [editVehicle, setEditVehicle] = React.useState<VehicleDetail | null>(null);
@@ -738,20 +725,9 @@ export function AutoscuoleResourcesPage({
   >(null);
   // Conferme inline a due step (niente window.confirm).
   const [confirmDeactivateVehicle, setConfirmDeactivateVehicle] = React.useState(false);
-  const [confirmDeleteAvail, setConfirmDeleteAvail] = React.useState(false);
-  const [confirmResetOverride, setConfirmResetOverride] = React.useState(false);
 
   // ── Availability edit dialog
   const [availVehicle, setAvailVehicle] = React.useState<VehicleDetail | null>(null);
-  const [availDays, setAvailDays] = React.useState<number[]>([1, 2, 3, 4, 5]);
-  const [availStartMinutes, setAvailStartMinutes] = React.useState(9 * 60);
-  const [availEndMinutes, setAvailEndMinutes] = React.useState(18 * 60);
-  const [vehDefaultRanges, setVehDefaultRanges] = React.useState<Array<{ startMinutes: number; endMinutes: number }>>([{ startMinutes: 9 * 60, endMinutes: 18 * 60 }]);
-  const [savingAvailability, setSavingAvailability] = React.useState(false);
-  // Week override state for vehicle dialog
-  const [vehSelectedWeek, setVehSelectedWeek] = React.useState<string | null>(null);
-  const [vehOverrides, setVehOverrides] = React.useState<OverrideInfo[]>([]);
-  const [vehDaySchedule, setVehDaySchedule] = React.useState<DayScheduleEntry[]>([]);
 
   const loadResources = React.useCallback(async () => {
     const [instructorRes, vehicleRes, instrWeeklyRes, vehicleWeeklyRes] = await Promise.all([
@@ -1575,49 +1551,7 @@ export function AutoscuoleResourcesPage({
 
   // ── Vehicle management handlers ───────────────────────────────────────────
 
-  const openCreateVehicle = () => {
-    setNewVehicleName("");
-    setNewVehiclePlate("");
-    setNewVehicleCategory(defaultLicenseCategory || "B");
-    setNewVehicleTransmission(defaultTransmission || "manual");
-    setCreateVehicleOpen(true);
-  };
-
-  const handleCreateVehicle = async () => {
-    const name = newVehicleName.trim();
-    if (!name) {
-      toast.error({ description: "Inserisci il nome del veicolo." });
-      return;
-    }
-    setCreatingVehicle(true);
-    const res = await createAutoscuolaVehicle({
-      name,
-      plate: newVehiclePlate.trim() || undefined,
-      licenseCategory: newVehicleCategory as (typeof LICENSE_CATEGORIES)[number],
-      transmission: newVehicleTransmission as (typeof TRANSMISSIONS)[number],
-    });
-    setCreatingVehicle(false);
-    if (!res.success || !res.data) {
-      toast.error({ description: res.message ?? "Impossibile creare il veicolo." });
-      return;
-    }
-    setVehicles((prev) => [
-      ...prev,
-      {
-        id: res.data!.id,
-        name: res.data!.name,
-        plate: res.data!.plate ?? null,
-        status: res.data!.status,
-        assignedInstructorId: res.data!.assignedInstructorId ?? null,
-        poolInstructorIds: [],
-        followsInstructorAvailability: res.data!.followsInstructorAvailability ?? true,
-        licenseCategory: res.data!.licenseCategory ?? newVehicleCategory,
-        transmission: res.data!.transmission ?? newVehicleTransmission,
-      },
-    ]);
-    setCreateVehicleOpen(false);
-    toast.success({ description: `Veicolo "${res.data.name}" aggiunto.` });
-  };
+  const openCreateVehicle = () => setCreateVehicleOpen(true);
 
   const openEditVehicle = (vehicle: VehicleDetail) => {
     setEditVehicle(vehicle);
@@ -1712,215 +1646,14 @@ export function AutoscuoleResourcesPage({
     toast.success({ description: "Veicolo riattivato." });
   };
 
-  const openAvailabilityDialog = (vehicle: VehicleDetail) => {
-    const current = vehicleWeeklyAvailability[vehicle.id];
-    setAvailDialogTab("default");
-    setCalendarSelectedDate(null);
-    setCalendarMonth(new Date());
-    setAvailVehicle(vehicle);
-    setAvailDays(current?.daysOfWeek ?? [1, 2, 3, 4, 5]);
-    setAvailStartMinutes(current?.startMinutes ?? 9 * 60);
-    setAvailEndMinutes(current?.endMinutes ?? 18 * 60);
-    setVehDefaultRanges(
-      current?.ranges?.length ? current.ranges : [{ startMinutes: current?.startMinutes ?? 9 * 60, endMinutes: current?.endMinutes ?? 18 * 60 }],
-    );
-    setVehSelectedWeek(null);
-    setVehDaySchedule([]);
-    // Load daily overrides for this vehicle and group them by week
-    getWeeklyAvailabilityOverrides({
-      ownerType: "vehicle",
-      ownerId: vehicle.id,
-    }).then((res) => {
-      if (res.success && res.data) {
-        const byWeek = new Map<string, DayScheduleEntry[]>();
-        for (const o of res.data) {
-          const d = new Date(o.date);
-          const ws = getWeekStart(d);
-          const key = ws.toISOString().slice(0, 10);
-          const list = byWeek.get(key) ?? [];
-          const dayOfWeek = d.getUTCDay();
-          const ranges = Array.isArray(o.ranges) ? o.ranges as Array<{ startMinutes: number; endMinutes: number }> : [];
-          const first = ranges[0];
-          const second = ranges[1];
-          list.push({
-            dayOfWeek,
-            startMinutes: first?.startMinutes ?? 0,
-            endMinutes: first?.endMinutes ?? 0,
-            startMinutes2: second?.startMinutes ?? null,
-            endMinutes2: second?.endMinutes ?? null,
-          });
-          byWeek.set(key, list);
-        }
-        setVehOverrides(
-          Array.from(byWeek.entries()).map(([weekStart, schedule]) => ({ weekStart, schedule })),
-        );
-      }
-    });
-  };
+  const openAvailabilityDialog = (vehicle: VehicleDetail) => setAvailVehicle(vehicle);
 
-  const toggleAvailDay = (day: number) => {
-    setAvailDays((prev) =>
-      prev.includes(day) ? prev.filter((d) => d !== day) : [...prev, day].sort((a, b) => a - b),
-    );
-  };
-
-  const buildDefaultVehDaySchedule = (vehicleId: string): DayScheduleEntry[] => {
-    const current = vehicleWeeklyAvailability[vehicleId];
-    if (!current) return [1,2,3,4,5].map((dow) => ({ dayOfWeek: dow, startMinutes: 9 * 60, endMinutes: 18 * 60 }));
-    return current.daysOfWeek.map((dow) => ({
-      dayOfWeek: dow,
-      startMinutes: current.startMinutes,
-      endMinutes: current.endMinutes,
-    }));
-  };
-
-  const handleSelectVehWeek = (weekStart: string | null) => {
-    setVehSelectedWeek(weekStart);
-    if (!availVehicle) return;
-    if (weekStart === null) {
-      const current = vehicleWeeklyAvailability[availVehicle.id];
-      setAvailDays(current?.daysOfWeek ?? [1, 2, 3, 4, 5]);
-      setAvailStartMinutes(current?.startMinutes ?? 9 * 60);
-      setAvailEndMinutes(current?.endMinutes ?? 18 * 60);
-      setVehDaySchedule([]);
-    } else {
-      const override = vehOverrides.find((o) => o.weekStart === weekStart);
-      if (override) {
-        setVehDaySchedule(override.schedule);
-      } else {
-        setVehDaySchedule(buildDefaultVehDaySchedule(availVehicle.id));
-      }
-    }
-  };
-
-  const handleSaveAvailability = async () => {
-    if (!availVehicle) return;
-    if (!availDays.length) {
-      toast.error({ description: "Seleziona almeno un giorno." });
-      return;
-    }
-    const invalidRange = vehDefaultRanges.some((r) => r.endMinutes <= r.startMinutes);
-    if (invalidRange) {
-      toast.error({ description: "Una o più fasce orarie non sono valide." });
-      return;
-    }
-    setSavingAvailability(true);
-    const res = await setAutoscuolaVehicleWeeklyAvailability({
-      vehicleId: availVehicle.id,
-      daysOfWeek: availDays,
-      startMinutes: vehDefaultRanges[0]?.startMinutes ?? 9 * 60,
-      endMinutes: vehDefaultRanges[0]?.endMinutes ?? 18 * 60,
-      ranges: vehDefaultRanges,
-    });
-    setSavingAvailability(false);
-    if (!res.success || !res.data) {
-      toast.error({ description: res.message ?? "Impossibile salvare la disponibilità." });
-      return;
-    }
-    setVehicleWeeklyAvailability((prev) => ({
-      ...prev,
-      [availVehicle.id]: res.data!,
-    }));
-    toast.success({ description: "Disponibilità salvata." });
-    loadAvailability(date);
-  };
-
-  const handleResetVehOverride = async () => {
-    if (!availVehicle || !vehSelectedWeek) return;
-    setConfirmResetOverride(false);
-    setSavingAvailability(true);
-    const res = await deleteWeeklyAvailabilityOverride({
-      ownerType: "vehicle",
-      ownerId: availVehicle.id,
-      weekStart: vehSelectedWeek,
-    });
-    setSavingAvailability(false);
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile rimuovere l'override." });
-      return;
-    }
-    setVehOverrides((prev) => prev.filter((o) => o.weekStart !== vehSelectedWeek));
-    const current = vehicleWeeklyAvailability[availVehicle.id];
-    setAvailDays(current?.daysOfWeek ?? [1, 2, 3, 4, 5]);
-    setAvailStartMinutes(current?.startMinutes ?? 9 * 60);
-    setAvailEndMinutes(current?.endMinutes ?? 18 * 60);
-    toast.success({ description: "Override rimosso, settimana tornata al predefinito." });
-    loadAvailability(date);
-  };
-
-  const handleDeleteAvailability = async () => {
-    if (!availVehicle) return;
-    setConfirmDeleteAvail(false);
-    setSavingAvailability(true);
-    const res = await deleteAutoscuolaVehicleWeeklyAvailability(availVehicle.id);
-    setSavingAvailability(false);
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile rimuovere la disponibilità." });
-      return;
-    }
-    setVehicleWeeklyAvailability((prev) => {
-      const next = { ...prev };
-      delete next[availVehicle.id];
-      return next;
-    });
-    toast.success({ description: "Disponibilità rimossa." });
-    loadAvailability(date);
-  };
-
-  /** Salva del pannello disponibilità: default settimanale o override del
-   *  giorno selezionato in calendario (logica invariata dal vecchio dialog). */
-  const handleAvailabilitySaveClick = async () => {
-    if (availDialogTab === "calendar" && calendarSelectedDate && availVehicle) {
-      const dateObj = new Date(calendarSelectedDate);
-      const ws = getWeekStart(dateObj);
-      const weekStartStr = ws.toISOString().slice(0, 10);
-      const dayOfWeek = dateObj.getUTCDay();
-
-      if (!calendarDayEnabled) {
-        setSavingAvailability(true);
-        const res = await setWeeklyAvailabilityOverride({
-          ownerType: "vehicle",
-          ownerId: availVehicle.id,
-          weekStart: weekStartStr,
-          schedule: [{ dayOfWeek, startMinutes: 0, endMinutes: 0 }],
-        });
-        setSavingAvailability(false);
-        if (!res.success) { toast.error({ description: res.message ?? "Errore salvataggio." }); return; }
-      } else {
-        const schedule: DayScheduleEntry[] = [{
-          dayOfWeek,
-          startMinutes: calendarDayRanges[0].startMinutes,
-          endMinutes: calendarDayRanges[0].endMinutes,
-          ...(calendarDayRanges.length > 1 ? { startMinutes2: calendarDayRanges[1].startMinutes, endMinutes2: calendarDayRanges[1].endMinutes } : {}),
-        }];
-        setSavingAvailability(true);
-        const res = await setWeeklyAvailabilityOverride({
-          ownerType: "vehicle",
-          ownerId: availVehicle.id,
-          weekStart: weekStartStr,
-          schedule,
-        });
-        setSavingAvailability(false);
-        if (!res.success) { toast.error({ description: res.message ?? "Errore salvataggio." }); return; }
-        setVehOverrides((prev) => {
-          const filtered = prev.filter((o) => o.weekStart !== weekStartStr);
-          return [...filtered, { weekStart: weekStartStr, schedule }];
-        });
-      }
-      toast.success({ description: "Override salvato." });
-      loadAvailability(date);
-    } else {
-      handleSaveAvailability();
-    }
-  };
 
   // ── Dettaglio veicolo inline: apre/chiude e semina entrambi gli editor.
   const openVehicleDetail = (vehicle: VehicleDetail, tab: "disp" | "dettagli") => {
     openEditVehicle(vehicle);
     openAvailabilityDialog(vehicle);
     setConfirmDeactivateVehicle(false);
-    setConfirmDeleteAvail(false);
-    setConfirmResetOverride(false);
     setVehicleDetail({ vehicleId: vehicle.id, tab });
   };
   const closeVehicleDetail = () => {
@@ -1931,167 +1664,34 @@ export function AutoscuoleResourcesPage({
   const setVehicleDetailTab = (tab: "disp" | "dettagli") =>
     setVehicleDetail((prev) => (prev ? { ...prev, tab } : prev));
 
-  // Etichette dei campi della Disponibilità del veicolo.
-  const VEIC_LBL = "mb-3 text-base text-[#222222]";
-
   /** Tab "Disponibilità" del dettaglio veicolo inline (ex dialog disponibilità). */
   const renderVehicleAvailabilityEditor = () => {
     if (!availVehicle) return null;
-    const hasWeekly = Boolean(vehicleWeeklyAvailability[availVehicle.id]);
+    const vehicle = vehicles.find((v) => v.id === availVehicle.id) ?? availVehicle;
+    const owner = vehicle.assignedInstructorId
+      ? instructors.find((i) => i.id === vehicle.assignedInstructorId) ?? null
+      : null;
     return (
-      <div>
-        {availVehicle.assignedInstructorId && availVehicle.followsInstructorAvailability && (
-          <p className="mb-6 text-[14px] leading-normal text-[#6a6a6a]">
-            Segue la disponibilità del suo istruttore: finché l&apos;opzione in Dettagli è attiva,
-            questi orari non contano.
-          </p>
-        )}
-
-        {/* Tipo di pianificazione (segmented proto) */}
-        <div className={VEIC_LBL}>Tipo di pianificazione</div>
-        <div className="mb-[22px]">
-          <SegmentedControl
-            value={availDialogTab}
-            onChange={(key) => {
-              setAvailDialogTab(key);
-              if (key === "default") setVehSelectedWeek(null);
-            }}
-            options={[
-              { value: "default", label: "Predefinito" },
-              { value: "calendar", label: "Calendario" },
-            ]}
-          />
-        </div>
-
-        {availDialogTab === "default" ? (
-          <>
-            <div className={VEIC_LBL}>Giorni attivi</div>
-            <div className="mb-[22px] flex flex-wrap gap-2">
-              {WEEKDAY_OPTIONS.map((day) => {
-                const active = availDays.includes(day.value);
-                return (
-                  <button
-                    key={day.value}
-                    type="button"
-                    onClick={() => toggleAvailDay(day.value)}
-                    className={cn(
-                      "h-10 min-w-[52px] cursor-pointer rounded-[var(--radius)] bg-white px-3 text-[14px] transition-[box-shadow,color] duration-200 ease-out",
-                      active
-                        ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
-                        : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
-                    )}
-                  >
-                    {day.label}
-                  </button>
-                );
-              })}
-            </div>
-            <div className={VEIC_LBL}>Fasce orarie</div>
-            <TimeRangeRows
-              ranges={vehDefaultRanges}
-              onChange={(next) => {
-                setVehDefaultRanges(next);
-                if (next.length) {
-                  setAvailStartMinutes(next[0].startMinutes);
-                  setAvailEndMinutes(next[0].endMinutes);
-                }
-              }}
-            />
-          </>
-        ) : (
-          <AvailabilityCalendar
-            calendarMonth={calendarMonth}
-            setCalendarMonth={setCalendarMonth}
-            selectedDate={calendarSelectedDate}
-            setSelectedDate={setCalendarSelectedDate}
-            overrides={vehOverrides}
-            ranges={calendarDayRanges}
-            setRanges={setCalendarDayRanges}
-            dayEnabled={calendarDayEnabled}
-            setDayEnabled={setCalendarDayEnabled}
-            defaultAvailability={vehicleWeeklyAvailability[availVehicle.id] ?? null}
-          />
-        )}
-
-        {/* Footer flat: azione secondaria a sinistra, Salva a destra */}
-        <div className="mt-7 flex items-center justify-between gap-3 border-t border-[#eeeeee] pt-5">
-          {availDialogTab === "default" ? (
-            confirmDeleteAvail ? (
-              <div className="flex items-center gap-2.5">
-                <span className="text-[13px] font-medium text-[#7a2e1d]">Rimuovere tutta la disponibilità?</span>
-                <button
-                  type="button"
-                  disabled={savingAvailability}
-                  onClick={() => setConfirmDeleteAvail(false)}
-                  className="cursor-pointer px-1 text-[13px] font-semibold text-foreground hover:text-[#555555]"
-                >
-                  No
-                </button>
-                <button
-                  type="button"
-                  disabled={savingAvailability}
-                  onClick={handleDeleteAvailability}
-                  className="cursor-pointer text-base font-semibold text-[#c13515] underline underline-offset-2 hover:decoration-2 disabled:opacity-50"
-                >
-                  Sì, rimuovi
-                </button>
-              </div>
-            ) : (
-              <button
-                type="button"
-                onClick={() => setConfirmDeleteAvail(true)}
-                disabled={savingAvailability || !hasWeekly}
-                className="cursor-pointer text-[13px] font-semibold text-[#c13515] transition-colors hover:text-[#a52d12] disabled:cursor-default disabled:opacity-40"
-              >
-                Rimuovi disponibilità
-              </button>
-            )
-          ) : confirmResetOverride ? (
-            <div className="flex items-center gap-2.5">
-              <span className="text-[13px] font-medium text-[#555555]">Tornare al predefinito per questa settimana?</span>
-              <button
-                type="button"
-                disabled={savingAvailability}
-                onClick={() => setConfirmResetOverride(false)}
-                className="cursor-pointer px-1 text-[13px] font-semibold text-foreground hover:text-[#555555]"
-              >
-                No
-              </button>
-              <button
-                type="button"
-                disabled={savingAvailability}
-                onClick={() => { if (calendarSelectedDate) handleResetVehOverride(); }}
-                className="cursor-pointer text-base font-semibold text-navy-900 underline underline-offset-2 hover:decoration-2 disabled:opacity-50"
-              >
-                Sì, ripristina
-              </button>
-            </div>
-          ) : (
-            <button
-              type="button"
-              onClick={() => setConfirmResetOverride(true)}
-              disabled={savingAvailability || !calendarSelectedDate}
-              className="cursor-pointer text-[13px] font-semibold text-navy-900 transition-colors hover:text-navy-700 disabled:cursor-default disabled:opacity-40"
-            >
-              Ripristina predefinito
-            </button>
-          )}
-          <Button
-            size="bare"
-            type="button"
-            onClick={() => void handleAvailabilitySaveClick()}
-            disabled={
-              (availDialogTab === "default" &&
-                (!availDays.length || vehDefaultRanges.some((r) => r.endMinutes <= r.startMinutes))) ||
-              (availDialogTab === "calendar" && !calendarSelectedDate)
-            }
-            loading={savingAvailability}
-            className="flex min-h-[40px] min-w-[78px] px-[18px] py-2.5 text-sm"
-          >
-            Salva
-          </Button>
-        </div>
-      </div>
+      <VehicleAvailability
+        key={vehicle.id}
+        vehicleId={vehicle.id}
+        instructorName={owner?.name ?? null}
+        instructorWeekly={owner ? instructorWeeklyAvailability[owner.id] ?? null : null}
+        follows={vehicle.followsInstructorAvailability}
+        weekly={vehicleWeeklyAvailability[vehicle.id] ?? null}
+        setFollows={(next) => saveVehiclePatch({ followsInstructorAvailability: next })}
+        goToDetails={() => setVehicleDetailTab("dettagli")}
+        onWeeklySaved={(next) => setVehicleWeeklyAvailability((prev) => ({ ...prev, [vehicle.id]: next as VehicleWeeklyAvailability }))}
+        onWeeklyRemoved={() =>
+          setVehicleWeeklyAvailability((prev) => {
+            const copy = { ...prev };
+            delete copy[vehicle.id];
+            return copy;
+          })
+        }
+        refreshAgenda={() => loadAvailability(date)}
+        toast={toast}
+      />
     );
   };
 
@@ -2274,7 +1874,6 @@ export function AutoscuoleResourcesPage({
             setInstructors={setInstructors}
             instructorWeeklyAvailability={instructorWeeklyAvailability}
             setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
-            setInviteInstructorOpen={setInviteInstructorOpen}
             refreshAgenda={() => loadAvailability(date)}
             onDetailOpenChange={setInstructorsDetailOpen}
           />
@@ -2423,101 +2022,31 @@ export function AutoscuoleResourcesPage({
       </div>
 
 
-        {/* ── Aggiungi istruttore: crea direttamente l'account (niente invito) */}
-        <AdminUsersCreateDialog
-          open={inviteInstructorOpen}
-          onOpenChange={setInviteInstructorOpen}
-          fixedAutoscuolaRole="INSTRUCTOR"
-          title="Aggiungi istruttore"
-          description="Crea l'account dell'istruttore: potrà accedere subito con email e password."
-          onCreated={() => void loadResources()}
+        {/* ── Aggiungi veicolo: pannello laterale (piano 004, fase 7, tavola 09) */}
+        <CreateVehiclePanel
+          open={createVehicleOpen}
+          onClose={() => setCreateVehicleOpen(false)}
+          defaultCategory={defaultLicenseCategory}
+          defaultTransmission={defaultTransmission}
+          roadEnabled={roadEnabled}
+          toast={toast}
+          onCreated={(created) => {
+            const vehicle: VehicleDetail = {
+              id: created.id,
+              name: created.name,
+              plate: created.plate ?? null,
+              status: created.status,
+              assignedInstructorId: created.assignedInstructorId ?? null,
+              poolInstructorIds: [],
+              followsInstructorAvailability: created.followsInstructorAvailability ?? true,
+              licenseCategory: created.licenseCategory ?? "B",
+              transmission: created.transmission ?? "manual",
+              color: created.color ?? null,
+            };
+            setVehicles((prev) => [...prev, vehicle]);
+            openVehicleDetail(vehicle, "disp");
+          }}
         />
-
-        {/* ── Nuovo veicolo: modale stile proto (veicoloModalOpen, come LocationFormDialog) */}
-        <Dialog open={createVehicleOpen} onOpenChange={setCreateVehicleOpen}>
-          <DialogContent className="max-w-[480px] gap-0 rounded-[20px] p-7 pb-6">
-            <div className="mb-[22px] flex flex-col items-center px-2 text-center">
-              <Image
-                src="/images/road/cars/auto-34-rosso.png"
-                alt=""
-                width={118}
-                height={118}
-                className="mb-1.5 block size-[118px] select-none object-contain"
-              />
-              <DialogTitle className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
-                Nuovo veicolo
-              </DialogTitle>
-              <div className="mt-[3px] text-[12.5px] font-medium leading-[1.4] text-[#929292]">
-                Aggiungi un veicolo alla flotta della tua autoscuola.
-              </div>
-            </div>
-            <div className="mb-2 text-[13px] font-semibold text-foreground">Nome veicolo</div>
-            <input
-              placeholder="Es. Polo, T-cross…"
-              value={newVehicleName}
-              autoFocus
-              onChange={(e) => setNewVehicleName(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleCreateVehicle()}
-              className="w-full rounded-[14px] border-0 bg-white px-[15px] py-[13px] text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#c1c1c1] focus:shadow-clay-focus"
-            />
-            <div className="mb-2 mt-4 text-[13px] font-semibold text-foreground">Targa (opzionale)</div>
-            <input
-              placeholder="Es. AB123CD"
-              value={newVehiclePlate}
-              onChange={(e) => setNewVehiclePlate(e.target.value.toUpperCase())}
-              onKeyDown={(e) => e.key === "Enter" && handleCreateVehicle()}
-              className="w-full rounded-[14px] border-0 bg-white px-[15px] py-[13px] text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#c1c1c1] focus:shadow-clay-focus"
-            />
-            <div className="mt-4 grid grid-cols-2 gap-3">
-              <div>
-                <div className="mb-2 text-[13px] font-semibold text-foreground">Categoria</div>
-                <Select value={newVehicleCategory} onValueChange={setNewVehicleCategory}>
-                  <SelectTrigger className={PROTO_SELECT_TRIGGER}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <LicenseCategorySelectItems />
-                  </SelectContent>
-                </Select>
-              </div>
-              <div>
-                <div className="mb-2 text-[13px] font-semibold text-foreground">Cambio</div>
-                <Select value={newVehicleTransmission} onValueChange={setNewVehicleTransmission}>
-                  <SelectTrigger className={PROTO_SELECT_TRIGGER}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {TRANSMISSIONS.map((t) => (
-                      <SelectItem key={t} value={t}>{TRANSMISSION_LABELS[t]}</SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-            <div className="mt-[26px] flex items-center justify-end gap-3.5">
-              <Button
-                type="button"
-                variant="ghost"
-                size="bare"
-                onClick={() => setCreateVehicleOpen(false)}
-                disabled={creatingVehicle}
-                className="select-none px-4 py-[11px] text-sm"
-              >
-                Annulla
-              </Button>
-              <Button
-                type="button"
-                size="bare"
-                onClick={handleCreateVehicle}
-                disabled={!newVehicleName.trim()}
-                loading={creatingVehicle}
-                className="flex min-w-[150px] select-none gap-[7px] px-[26px] py-3 text-sm"
-              >
-                Aggiungi veicolo
-              </Button>
-            </div>
-          </DialogContent>
-        </Dialog>
 
     </div>
   );
@@ -2568,242 +2097,4 @@ function formatMinutes(totalMinutes: number) {
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
   return `${pad(hours)}:${pad(minutes)}`;
-}
-
-// ── Mini Calendar for availability overrides ──────────────────────────────────
-
-const CAL_DAY_NAMES = ["Lu", "Ma", "Me", "Gi", "Ve", "Sa", "Do"];
-
-type TimeRange = { startMinutes: number; endMinutes: number };
-
-/** Editor fasce orarie (TimePicker inizio–fine, × per rimuovere, + per
- *  aggiungere): usato dai dialog disponibilità istruttore/veicolo. */
-function TimeRangeRows({
-  ranges,
-  onChange,
-}: {
-  ranges: { startMinutes: number; endMinutes: number }[];
-  onChange: (next: { startMinutes: number; endMinutes: number }[]) => void;
-}) {
-  const toTime = (m: number) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-  const toMinutes = (t: string) => {
-    const [h, m] = t.split(":").map(Number);
-    return h * 60 + m;
-  };
-  return (
-    <div className="space-y-2">
-      {ranges.map((range, idx) => (
-        <div key={idx} className="flex items-center gap-2">
-          <TimePickerInput
-            hideIcon
-            className="w-[104px]"
-            value={toTime(range.startMinutes)}
-            onChange={(t) =>
-              onChange(ranges.map((r, i) => (i === idx ? { ...r, startMinutes: toMinutes(t) } : r)))
-            }
-          />
-          <span className="text-sm text-[#929292]">–</span>
-          <TimePickerInput
-            hideIcon
-            className="w-[104px]"
-            value={toTime(range.endMinutes)}
-            onChange={(t) =>
-              onChange(ranges.map((r, i) => (i === idx ? { ...r, endMinutes: toMinutes(t) } : r)))
-            }
-          />
-          {ranges.length > 1 && (
-            <button
-              type="button"
-              onClick={() => onChange(ranges.filter((_, i) => i !== idx))}
-              className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#929292] transition-colors hover:bg-[#f2f2f2] hover:text-[#222222]"
-              aria-label="Rimuovi fascia"
-            >
-              <X className="size-3.5" strokeWidth={2.2} />
-            </button>
-          )}
-        </div>
-      ))}
-      <button
-        type="button"
-        onClick={() => onChange([...ranges, { startMinutes: 14 * 60, endMinutes: 18 * 60 }])}
-        className="flex cursor-pointer items-center gap-1.5 pt-1 text-[14px] font-medium text-[#222222] transition-opacity hover:opacity-70"
-      >
-        <Plus className="size-3.5" strokeWidth={2.2} />
-        Aggiungi fascia
-      </button>
-    </div>
-  );
-}
-
-function AvailabilityCalendar({
-  calendarMonth,
-  setCalendarMonth,
-  selectedDate,
-  setSelectedDate,
-  overrides,
-  ranges,
-  setRanges,
-  dayEnabled,
-  setDayEnabled,
-  defaultAvailability,
-}: {
-  calendarMonth: Date;
-  setCalendarMonth: React.Dispatch<React.SetStateAction<Date>>;
-  selectedDate: string | null;
-  setSelectedDate: (date: string | null) => void;
-  overrides: OverrideInfo[];
-  ranges: TimeRange[];
-  setRanges: React.Dispatch<React.SetStateAction<TimeRange[]>>;
-  dayEnabled: boolean;
-  setDayEnabled: (v: boolean) => void;
-  defaultAvailability: VehicleWeeklyAvailability | null;
-}) {
-  const year = calendarMonth.getFullYear();
-  const month = calendarMonth.getMonth();
-  const today = new Date();
-  const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
-
-  // Build calendar grid
-  const firstDay = new Date(year, month, 1);
-  const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
-  const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-  const calDays: Array<{ day: number; dateStr: string } | null> = [];
-  for (let i = 0; i < startOffset; i++) calDays.push(null);
-  for (let d = 1; d <= daysInMonth; d++) {
-    calDays.push({ day: d, dateStr: `${year}-${pad(month + 1)}-${pad(d)}` });
-  }
-
-  const overrideDates = new Set<string>();
-  for (const o of overrides) {
-    for (const entry of o.schedule) {
-      // Reconstruct date from weekStart + dayOfWeek
-      const ws = new Date(o.weekStart);
-      const dayOffset = entry.dayOfWeek === 0 ? 6 : entry.dayOfWeek - 1;
-      const d = new Date(ws);
-      d.setDate(d.getDate() + dayOffset);
-      overrideDates.add(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
-    }
-  }
-
-  const handleSelectDay = (dateStr: string) => {
-    setSelectedDate(dateStr);
-    const dateObj = new Date(dateStr);
-    const dayOfWeek = dateObj.getDay();
-    const ws = getWeekStart(dateObj).toISOString().slice(0, 10);
-    const override = overrides.find((o) => o.weekStart === ws);
-    const entry = override?.schedule.find((e) => e.dayOfWeek === dayOfWeek);
-    if (entry) {
-      // Build ranges from override entry
-      const r: TimeRange[] = [{ startMinutes: entry.startMinutes, endMinutes: entry.endMinutes }];
-      if (entry.startMinutes2 != null && entry.endMinutes2 != null) {
-        r.push({ startMinutes: entry.startMinutes2, endMinutes: entry.endMinutes2 });
-      }
-      setRanges(r);
-      setDayEnabled(true);
-    } else if (defaultAvailability) {
-      setRanges([{ startMinutes: defaultAvailability.startMinutes, endMinutes: defaultAvailability.endMinutes }]);
-      setDayEnabled(defaultAvailability.daysOfWeek.includes(dayOfWeek));
-    } else {
-      setRanges([{ startMinutes: 9 * 60, endMinutes: 18 * 60 }]);
-      setDayEnabled(true);
-    }
-  };
-
-  const monthLabel = new Date(year, month).toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-
-  const selectedDateObj = selectedDate ? new Date(selectedDate) : null;
-  const selectedDayLabel = selectedDateObj
-    ? selectedDateObj.toLocaleDateString("it-IT", { weekday: "short", day: "2-digit", month: "short" })
-    : null;
-  const hasOverrideOnSelected = selectedDate ? overrideDates.has(selectedDate) : false;
-
-  return (
-    <div className="space-y-4">
-      {/* Month navigation */}
-      <div className="flex items-center justify-between">
-        <span className="text-sm font-semibold text-foreground capitalize">{monthLabel}</span>
-        <div className="flex items-center gap-1">
-          <button
-            type="button"
-            aria-label="Mese precedente"
-            onClick={() => setCalendarMonth(new Date(year, month - 1, 1))}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-gray-100 transition-colors"
-          >
-            <ChevronLeft className="size-4" />
-          </button>
-          <button
-            type="button"
-            aria-label="Mese successivo"
-            onClick={() => setCalendarMonth(new Date(year, month + 1, 1))}
-            className="flex h-7 w-7 items-center justify-center rounded-full text-muted-foreground hover:bg-gray-100 transition-colors"
-          >
-            <ChevronRight className="size-4" />
-          </button>
-        </div>
-      </div>
-
-      {/* Day names header */}
-      <div className="grid grid-cols-7 gap-1 text-center">
-        {CAL_DAY_NAMES.map((name) => (
-          <div key={name} className="text-[10px] font-semibold uppercase text-muted-foreground py-1">{name}</div>
-        ))}
-        {calDays.map((cell, i) => {
-          if (!cell) return <div key={`empty-${i}`} />;
-          const isToday = cell.dateStr === todayStr;
-          const isSelected = cell.dateStr === selectedDate;
-          const hasOverride = overrideDates.has(cell.dateStr);
-          return (
-            <button
-              key={cell.dateStr}
-              type="button"
-              onClick={() => handleSelectDay(cell.dateStr)}
-              className={cn(
-                "relative flex h-8 w-8 mx-auto cursor-pointer items-center justify-center rounded-full text-xs font-medium transition-colors",
-                isSelected
-                  ? "bg-navy-900 text-white"
-                  : isToday
-                    ? "bg-[#f0f0f0] text-navy-900 border border-[#d4d4d4]"
-                    : "text-foreground hover:bg-gray-100",
-              )}
-            >
-              {cell.day}
-              {hasOverride && !isSelected && (
-                <span className="absolute bottom-0.5 left-1/2 -translate-x-1/2 size-1 rounded-full bg-navy-900" />
-              )}
-            </button>
-          );
-        })}
-      </div>
-
-      {/* Selected day editor */}
-      {selectedDate && selectedDayLabel && (
-        <div className="rounded-xl border border-border bg-gray-50/50 p-3 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-foreground capitalize">{selectedDayLabel}</span>
-            {hasOverrideOnSelected && (
-              <span className="rounded-full bg-[#f0f0f0] border border-[#d4d4d4] px-2 py-0.5 text-[10px] font-medium text-navy-900">Override</span>
-            )}
-          </div>
-          <div
-            role="switch"
-            tabIndex={0}
-            aria-checked={dayEnabled}
-            onClick={() => setDayEnabled(!dayEnabled)}
-            onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setDayEnabled(!dayEnabled); } }}
-            className={cn(
-              "flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2 transition-colors",
-              dayEnabled ? "border-[#d4d4d4] bg-[#f0f0f0]" : "border-border bg-white",
-            )}
-          >
-            <span className="text-xs font-medium text-foreground">Disponibile</span>
-            <InlineToggle checked={dayEnabled} size="sm" decorative />
-          </div>
-          {dayEnabled && (
-            <TimeRangeRows ranges={ranges} onChange={(next) => setRanges(() => next)} />
-          )}
-        </div>
-      )}
-    </div>
-  );
 }

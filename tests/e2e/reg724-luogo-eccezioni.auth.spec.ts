@@ -171,7 +171,7 @@ test("settimana a pubblicazione: il luogo della giornata si sceglie e si salva",
   const instructor = marco!;
   const originalSettings = instructor.settings ?? null;
 
-  // Lunedì della «Settimana +4»: non pubblicata dagli altri spec.
+  // Lunedì della quinta settimana (corrente + 4): non pubblicata dagli altri spec.
   const date = ymd(addDaysUTC(mondayOf(new Date()), 28));
   const before = await overrideOn(request, instructor.id, date);
   const target = locations[1];
@@ -180,32 +180,24 @@ test("settimana a pubblicazione: il luogo della giornata si sceglie e si salva",
   await setMode(request, instructor, { ...(originalSettings ?? {}), availabilityMode: "publication" });
   try {
     await openAvailability(page, instructor.name);
-    await page.getByRole("button", { name: /Settimana \+4/ }).click();
-    // La settimana si ricarica (e chiude la riga aperta) quando arrivano le
-    // pubblicate: si riapre finché compare l'editor della giornata.
-    // Riga del lunedì giusto, con i luoghi già caricati (la riga chiusa mostra
-    // il luogo accanto all'orario).
-    const dayNum = Number(date.slice(8, 10));
-    const monday = page.getByRole("button", { name: new RegExp(`^Lunedì ${dayNum} `) });
-    await expect(monday).toContainText(/luoghi|Riposo/, { timeout: 30_000 });
-    const save = page.getByRole("button", { name: "Salva giorno" });
-    await expect(async () => {
-      if (!(await save.isVisible())) await monday.click();
-      await expect(save).toBeVisible({ timeout: 2_000 });
-    }).toPass({ timeout: 30_000 });
-
-    const on = page.getByText("Disponibile", { exact: true }).locator("xpath=..").getByRole("switch");
-    if ((await on.getAttribute("aria-checked")) !== "true") await on.click();
-    await pickLocation(page, page.locator("body"), target.name);
-    await page.getByRole("button", { name: "Salva giorno" }).click();
+    // Barra delle settimane (v2): una colonna per settimana, `data-week` = il lunedì.
+    await page.locator(`[data-week="${date}"]`).click();
+    // La riga del giorno (`data-date`) compare solo a orari caricati; ogni
+    // modifica si salva da sola, niente «Salva giorno».
+    const monday = page.locator(`[data-date="${date}"]`);
+    await expect(monday).toBeVisible({ timeout: 30_000 });
+    if ((await monday.getByTestId("range-location-select").count()) === 0) {
+      await monday.getByRole("button", { name: /^Aggiungi una fascia/ }).click();
+    }
+    await pickLocation(page, monday, target.name);
 
     await expect
       .poll(async () => (await overrideOn(request, instructor.id, date))?.ranges?.[0]?.locationId ?? null, {
         timeout: 20_000,
       })
       .toBe(target.id);
-    // La riga chiusa mostra il luogo accanto all'orario.
-    await expect(monday).toContainText(target.name, { timeout: 20_000 });
+    // La riga mostra il luogo sulla prima fascia.
+    await expect(monday.getByTestId("range-location-select").first()).toHaveText(target.name, { timeout: 20_000 });
   } finally {
     await restoreOverride(request, instructor.id, date, before);
     await setMode(request, instructor, originalSettings);

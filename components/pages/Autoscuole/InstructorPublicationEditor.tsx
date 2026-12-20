@@ -1,60 +1,76 @@
 "use client";
 
 import React from "react";
-import { Check, ChevronRight, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { InlineToggle } from "@/components/ui/inline-toggle";
-import { TimePickerInput } from "@/components/ui/time-picker";
+import { AnimatePresence, motion } from "motion/react";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { SkBar, SkBlock, SKELETON_FADE_MS } from "@/components/ui/skeleton-v2";
+import { Btn, styles as kit } from "@/components/agenda-v3/kit";
 import { cn } from "@/lib/utils";
-import {
-  getDailyAvailabilityOverrides,
-  getInstructorPublishedWeeks,
-  publishInstructorWeek,
-  setDailyAvailabilityOverride,
-  unpublishInstructorWeek,
-} from "@/lib/actions/autoscuole-availability.actions";
 import {
   RangeLocationSelect,
   type RangeLocationOption,
 } from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
+import {
+  IcoCopy,
+  IcoPlus,
+  IcoX,
+  RoundIcon,
+  RowLink,
+  TimeRangeFields,
+  labelToMm,
+  mmToLabel,
+  nextRangeAfter,
+  type Range,
+} from "@/components/pages/Autoscuole/instructors-v2/shared";
+import {
+  WEEK_COUNT,
+  addDaysUTC,
+  dayLabel,
+  fromYmd,
+  mondayOf,
+  weekDates,
+  weekTabLabel,
+  weekTitle,
+  ymd,
+} from "@/components/pages/Autoscuole/instructors-v2/publication-dates";
 
-/** REG-724: `locationId` = luogo della fascia (REG-705), assente/null = tutti i luoghi. */
-type TimeRange = { startMinutes: number; endMinutes: number; locationId?: string | null };
-type DayState = {
-  /** YYYY-MM-DD (UTC) */
-  date: string;
-  on: boolean;
-  ranges: TimeRange[];
-};
+/**
+ * «A pubblicazione» (Impostazioni v2, tavola 07): l'istruttore apre gli orari
+ * settimana per settimana. Le 8 settimane da quella corrente si caricano tutte
+ * insieme all'apertura (GET in parallelo), così cambiare settimana è immediato:
+ * scorre la barretta e sfumano solo i giorni. Ogni modifica di un giorno si
+ * salva da sola come nella «Settimana tipo»; ogni settimana parte vuota (REG-799).
+ */
 
-const WEEK_COUNT = 8;
-const DAY_LABELS = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
-const MONTHS = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
-const DEFAULT_RANGE: TimeRange = { startMinutes: 9 * 60, endMinutes: 18 * 60 };
+type ApiResult = { success: boolean; message?: string; data?: unknown };
+type OverrideRow = { date: string; ranges: unknown };
+type PublishedRow = { weekStart: string };
 
-const pad = (n: number) => String(n).padStart(2, "0");
-const fmtMin = (m: number) => `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
-const labelToMin = (label: string) => {
-  const [h, m] = label.split(":").map(Number);
-  return (h || 0) * 60 + (m || 0);
-};
-const ymd = (d: Date) => d.toISOString().slice(0, 10);
-const addDaysUTC = (d: Date, days: number) =>
-  new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() + days));
-const mondayOf = (date: Date) => {
-  const dow = date.getUTCDay();
-  return addDaysUTC(date, -(dow === 0 ? 6 : dow - 1));
-};
-const positive = (ranges: unknown): TimeRange[] =>
+const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+
+/** Solo fasce valide; `locationId` = luogo della fascia (REG-724), assente = tutti i luoghi. */
+const cleanRanges = (ranges: unknown): Range[] =>
   Array.isArray(ranges)
-    ? (ranges as TimeRange[]).filter((r) => r && r.endMinutes > r.startMinutes)
+    ? (ranges as Range[])
+        .filter((r) => r && r.endMinutes > r.startMinutes)
+        .map((r) => ({ startMinutes: r.startMinutes, endMinutes: r.endMinutes, locationId: r.locationId ?? null }))
     : [];
 
-function weekLabel(weekYmd: string) {
-  const a = new Date(weekYmd + "T00:00:00Z");
-  const b = addDaysUTC(a, 6);
-  return `${a.getUTCDate()} ${MONTHS[a.getUTCMonth()]} – ${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]}`;
+const cloneRanges = (rs: Range[]) => rs.map((r) => ({ ...r }));
+
+async function call(url: string, init?: RequestInit): Promise<ApiResult> {
+  try {
+    const res = await fetch(url, {
+      cache: "no-store",
+      ...init,
+      headers: init?.body ? { "Content-Type": "application/json" } : undefined,
+    });
+    const json = (await res.json().catch(() => null)) as ApiResult | null;
+    if (!json) return { success: false, message: "Operazione non riuscita." };
+    return res.ok ? json : { ...json, success: false };
+  } catch {
+    return { success: false, message: "Connessione non riuscita. Riprova." };
+  }
 }
 
 export function InstructorPublicationEditor({
@@ -73,304 +89,389 @@ export function InstructorPublicationEditor({
     const first = mondayOf(new Date());
     return Array.from({ length: WEEK_COUNT }, (_, i) => ymd(addDaysUTC(first, i * 7)));
   }, []);
+  const rangeFrom = mondays[0];
+  const rangeTo = ymd(addDaysUTC(fromYmd(mondays[WEEK_COUNT - 1]), 6));
 
-  const [published, setPublished] = React.useState<Set<string>>(new Set());
-  const [selWeek, setSelWeek] = React.useState(mondays[0]);
-  const [days, setDays] = React.useState<DayState[] | null>(null);
-  const [loading, setLoading] = React.useState(true);
-  const [actionPending, setActionPending] = React.useState(false);
-  const [editIdx, setEditIdx] = React.useState<number | null>(null);
-  const [draftOn, setDraftOn] = React.useState(true);
-  const [draftRanges, setDraftRanges] = React.useState<TimeRange[]>([DEFAULT_RANGE]);
-  const [savingDay, setSavingDay] = React.useState(false);
+  const [weekIdx, setWeekIdx] = React.useState(0);
+  const [published, setPublished] = React.useState<Set<string> | null>(null);
+  const [overrides, setOverrides] = React.useState<Map<string, Range[]> | null>(null);
+  const [publishing, setPublishing] = React.useState(false);
+  const [confirmUnpublish, setConfirmUnpublish] = React.useState(false);
+  const [copying, setCopying] = React.useState(false);
 
-  const loadPublished = React.useCallback(async () => {
-    const res = await getInstructorPublishedWeeks({
-      instructorId,
-      from: mondays[0],
-      to: ymd(addDaysUTC(new Date(mondays[WEEK_COUNT - 1] + "T00:00:00Z"), 6)),
+  const publishedUrl = `/api/autoscuole/availability/published-weeks?instructorId=${encodeURIComponent(instructorId)}&from=${rangeFrom}&to=${rangeTo}`;
+  const overridesUrl = `/api/autoscuole/availability/overrides?ownerType=instructor&ownerId=${encodeURIComponent(instructorId)}&from=${rangeFrom}&to=${rangeTo}`;
+
+  const toPublishedSet = (data: unknown) =>
+    new Set(((data ?? []) as PublishedRow[]).map((w) => String(w.weekStart).slice(0, 10)));
+  const toOverrideMap = (data: unknown) => {
+    const map = new Map<string, Range[]>();
+    for (const o of (data ?? []) as OverrideRow[]) map.set(String(o.date).slice(0, 10), cleanRanges(o.ranges));
+    return map;
+  };
+
+  // Le due letture partono insieme all'apertura e coprono tutte le 8 settimane.
+  React.useEffect(() => {
+    let alive = true;
+    setPublished(null);
+    setOverrides(null);
+    void call(publishedUrl).then((res) => {
+      if (!alive) return;
+      if (!res.success) toast.error({ description: res.message ?? "Impossibile leggere le settimane pubblicate." });
+      setPublished(toPublishedSet(res.success ? res.data : []));
     });
-    if (res.success && res.data) {
-      setPublished(new Set(res.data.map((w) => ymd(new Date(w.weekStart)))));
-    }
-  }, [instructorId, mondays]);
+    void call(overridesUrl).then((res) => {
+      if (!alive) return;
+      if (!res.success) toast.error({ description: res.message ?? "Impossibile leggere gli orari." });
+      setOverrides(toOverrideMap(res.success ? res.data : []));
+    });
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- rilegge solo al cambio di istruttore
+  }, [publishedUrl, overridesUrl]);
 
-  // REG-724: vince solo l'ultimo caricamento. Cambiando settimana mentre la
-  // precedente si caricava, la risposta vecchia arrivava dopo e mostrava (e
-  // salvava) i giorni della settimana sbagliata.
-  const loadSeq = React.useRef(0);
-  const loadWeek = React.useCallback(
-    async (weekYmd: string) => {
-      const seq = ++loadSeq.current;
-      setLoading(true);
-      setEditIdx(null);
-      try {
-        const from = weekYmd;
-        const to = ymd(addDaysUTC(new Date(weekYmd + "T00:00:00Z"), 6));
-        const res = await getDailyAvailabilityOverrides({
-          ownerType: "instructor",
-          ownerId: instructorId,
-          from,
-          to,
+  const refreshPublished = async () => {
+    const res = await call(publishedUrl);
+    if (res.success) setPublished(toPublishedSet(res.data));
+  };
+  const refreshOverrides = async () => {
+    const res = await call(overridesUrl);
+    if (res.success) setOverrides(toOverrideMap(res.data));
+  };
+
+  const ready = published !== null && overrides !== null;
+  const week = mondays[weekIdx];
+  const dates = React.useMemo(() => weekDates(week), [week]);
+  const isPublished = published?.has(week) ?? false;
+
+  // Cambio settimana: la barretta scorre, i giorni (già in memoria) sfumano dentro.
+  const daysRef = React.useRef<HTMLDivElement>(null);
+  const prevWeek = React.useRef(week);
+  React.useLayoutEffect(() => {
+    if (prevWeek.current === week) return;
+    prevWeek.current = week;
+    daysRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: SKELETON_FADE_MS, easing: EASE });
+  }, [week]);
+
+  const selectWeek = (i: number) => {
+    setWeekIdx(i);
+    setConfirmUnpublish(false);
+  };
+
+  /* ── Salvataggio dei giorni ──────────────────────────────────────────── */
+
+  // Vince l'ultima modifica di ogni giorno: un errore vecchio non annulla una modifica nuova.
+  const seqs = React.useRef(new Map<string, number>());
+  const saveDays = (changes: Array<[string, Range[]]>) => {
+    if (!overrides || !changes.length) return Promise.resolve(true);
+    const before = new Map(changes.map(([date]) => [date, overrides.get(date) ?? []] as const));
+    setOverrides((m) => {
+      const next = new Map(m ?? []);
+      for (const [date, ranges] of changes) next.set(date, ranges);
+      return next;
+    });
+    return Promise.all(
+      changes.map(async ([date, ranges]) => {
+        const seq = (seqs.current.get(date) ?? 0) + 1;
+        seqs.current.set(date, seq);
+        const res = await call("/api/autoscuole/availability/overrides", {
+          method: "POST",
+          body: JSON.stringify({ ownerType: "instructor", ownerId: instructorId, date, ranges }),
         });
-        const byDate = new Map<string, TimeRange[]>();
-        if (res.success && res.data) {
-          for (const o of res.data) byDate.set(ymd(new Date(o.date)), positive(o.ranges));
+        if (!res.success && seqs.current.get(date) === seq) {
+          setOverrides((m) => {
+            const next = new Map(m ?? []);
+            next.set(date, before.get(date) ?? []);
+            return next;
+          });
         }
+        return res;
+      }),
+    ).then((results) => {
+      const failed = results.find((r) => !r.success);
+      if (failed) toast.error({ description: failed.message ?? "Impossibile salvare gli orari." });
+      if (results.some((r) => r.success)) onChanged?.();
+      return !failed;
+    });
+  };
 
-        if (seq !== loadSeq.current) return;
-        const start = new Date(weekYmd + "T00:00:00Z");
-        setDays(
-          Array.from({ length: 7 }, (_, i) => {
-            const date = ymd(addDaysUTC(start, i));
-            // REG-799: ogni settimana a sé — solo i giorni salvati qui, gli altri a riposo.
-            const ranges = byDate.get(date) ?? [];
-            return { date, on: ranges.length > 0, ranges };
-          }),
-        );
-      } finally {
-        if (seq === loadSeq.current) setLoading(false);
-      }
-    },
-    [instructorId],
-  );
+  const rangesOf = (date: string) => overrides?.get(date) ?? [];
 
-  React.useEffect(() => {
-    loadPublished();
-  }, [loadPublished]);
-  React.useEffect(() => {
-    loadWeek(selWeek);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- reload on week/publish-set change only
-  }, [selWeek, published, instructorId]);
+  const setSide = (date: string, i: number, side: "a" | "b", label: string) => {
+    const ranges = cloneRanges(rangesOf(date));
+    const v = labelToMm(label);
+    if (side === "a") ranges[i].startMinutes = v;
+    else ranges[i].endMinutes = v;
+    if (ranges[i].endMinutes <= ranges[i].startMinutes) {
+      toast.error({ description: "L'orario di fine deve essere dopo l'inizio." });
+      return;
+    }
+    void saveDays([[date, ranges]]);
+  };
 
-  const isPublished = published.has(selWeek);
-  const locationName = (id: string | null | undefined) =>
-    locations ? (id ? locations.find((l) => l.id === id)?.name ?? null : "Tutti i luoghi") : null;
+  const setLocation = (date: string, i: number, locationId: string | null) =>
+    void saveDays([[date, rangesOf(date).map((r, k) => (k === i ? { ...r, locationId } : { ...r }))]]);
 
-  const handlePublishToggle = async () => {
-    setActionPending(true);
-    const res = isPublished
-      ? await unpublishInstructorWeek({ weekStart: selWeek, instructorId })
-      : await publishInstructorWeek({ weekStart: selWeek, instructorId });
-    setActionPending(false);
+  const removeRange = (date: string, i: number) => void saveDays([[date, rangesOf(date).filter((_, k) => k !== i)]]);
+
+  // Un giorno vuoto parte da 09:00–18:00; uno con fasce aggiunge la successiva.
+  const addRange = (date: string) => {
+    const current = rangesOf(date);
+    void saveDays([[date, [...cloneRanges(current), nextRangeAfter(current)]]]);
+  };
+
+  const copyToActive = (date: string) => {
+    const source = rangesOf(date);
+    if (!source.length) return;
+    const changes = dates.filter((d) => d !== date && rangesOf(d).length > 0).map((d) => [d, cloneRanges(source)] as [string, Range[]]);
+    void saveDays(changes);
+    toast.success({ description: `Gli orari di ${dayLabel(date).toLowerCase()} valgono ora per tutti i giorni attivi della settimana.` });
+  };
+
+  /* ── Azioni della settimana ──────────────────────────────────────────── */
+
+  const copyPreviousWeek = async () => {
+    if (weekIdx === 0 || !overrides) return;
+    const prevDates = weekDates(mondays[weekIdx - 1]);
+    // Ogni settimana parte vuota: i giorni senza orari della settimana prima restano vuoti.
+    const changes = dates.map((d, i) => [d, cloneRanges(overrides.get(prevDates[i]) ?? [])] as [string, Range[]]);
+    setCopying(true);
+    const ok = await saveDays(changes);
+    setCopying(false);
+    if (ok) toast.success({ description: "Orari della settimana prima copiati." });
+    else void refreshOverrides();
+  };
+
+  const publish = async () => {
+    setPublishing(true);
+    const res = await call("/api/autoscuole/availability/published-weeks", {
+      method: "POST",
+      body: JSON.stringify({ weekStart: week, instructorId }),
+    });
     if (!res.success) {
+      setPublishing(false);
       toast.error({ description: res.message ?? "Operazione non riuscita." });
       return;
     }
-    toast.success({
-      description: isPublished ? "Pubblicazione ritirata." : "Settimana pubblicata.",
-    });
-    await loadPublished();
+    await refreshPublished();
+    setPublishing(false);
+    toast.success({ description: "Settimana pubblicata." });
     onChanged?.();
   };
 
-  const openDayEditor = (idx: number) => {
-    if (!days) return;
-    const d = days[idx];
-    setDraftOn(d.on);
-    setDraftRanges(d.ranges.length ? d.ranges.map((r) => ({ ...r })) : [{ ...DEFAULT_RANGE }]);
-    setEditIdx(editIdx === idx ? null : idx);
-  };
-
-  const handleSaveDay = async () => {
-    if (editIdx === null || !days) return;
-    if (draftOn && draftRanges.some((r) => r.endMinutes <= r.startMinutes)) {
-      toast.error({ description: "Una o più fasce orarie non sono valide." });
-      return;
-    }
-    setSavingDay(true);
-    const res = await setDailyAvailabilityOverride({
-      ownerType: "instructor",
-      ownerId: instructorId,
-      date: days[editIdx].date,
-      ranges: draftOn ? draftRanges : [],
+  const unpublish = async () => {
+    setPublishing(true);
+    const res = await call("/api/autoscuole/availability/published-weeks", {
+      method: "DELETE",
+      body: JSON.stringify({ weekStart: week, instructorId }),
     });
-    setSavingDay(false);
     if (!res.success) {
-      toast.error({ description: res.message ?? "Errore salvataggio." });
+      setPublishing(false);
+      toast.error({ description: res.message ?? "Operazione non riuscita." });
       return;
     }
-    toast.success({ description: "Giornata salvata." });
-    setEditIdx(null);
-    await loadWeek(selWeek);
+    await refreshPublished();
+    setPublishing(false);
+    setConfirmUnpublish(false);
+    toast.success({ description: "Pubblicazione ritirata." });
     onChanged?.();
+  };
+
+  /* ── Vista ───────────────────────────────────────────────────────────── */
+
+  const fadeIn = {
+    initial: { opacity: 0 },
+    animate: { opacity: 1 },
+    transition: { duration: SKELETON_FADE_MS / 1000, ease: [0.2, 0, 0, 1] as const },
   };
 
   return (
-    <div className="space-y-3.5">
-      {/* Week rail */}
-      <div className="flex gap-2 overflow-x-auto pb-1">
-        {mondays.map((w, i) => {
-          const pub = published.has(w);
-          const sel = w === selWeek;
-          return (
-            <button
-              key={w}
-              type="button"
-              onClick={() => setSelWeek(w)}
-              className={cn(
-                "shrink-0 rounded-full border px-3.5 py-2 text-left transition-colors",
-                sel
-                  ? "border-[#222222] bg-[#222222]"
-                  : pub
-                    ? "border-emerald-200 bg-emerald-50 hover:bg-emerald-100"
-                    : "border-border bg-gray-100 hover:bg-gray-200/70",
-              )}
-            >
-              <span className={cn("block text-[9px] font-semibold uppercase tracking-[0.08em]", sel ? "text-gray-400" : "text-muted-foreground")}>
-                {i === 0 ? "Settimana corrente" : `Settimana +${i}`}
-              </span>
-              <span className={cn("mt-0.5 flex items-center gap-1 text-xs font-semibold tabular-nums", sel ? "text-white" : pub ? "text-emerald-700" : "text-foreground")}>
-                {pub && (
-                  <span className={cn("flex size-3.5 items-center justify-center rounded-full", sel ? "bg-white/25" : "bg-emerald-500")}>
-                    <Check className="size-2 text-white" strokeWidth={3.5} />
-                  </span>
+    <div data-testid="publication-editor">
+      {/* Barra delle settimane: colonne uguali, barretta che scorre; a 390 px scorre da sola. */}
+      <div className="mt-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <div className="relative grid min-w-[720px] grid-cols-8 border-b border-[#ebebeb]" role="tablist" aria-label="Settimane">
+          {mondays.map((w, i) => {
+            const on = i === weekIdx;
+            const pub = published?.has(w) ?? false;
+            return (
+              <button
+                key={w}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                data-week={w}
+                onClick={() => selectWeek(i)}
+                className="cursor-pointer pb-3.5 pr-3 pt-3 text-left"
+              >
+                <b
+                  className={cn(
+                    "block whitespace-nowrap text-[14px] tabular-nums transition-colors duration-200",
+                    on ? "font-semibold text-[#222222]" : "font-medium text-[#6a6a6a]",
+                  )}
+                >
+                  {weekTabLabel(w)}
+                </b>
+                <small className="mt-0.5 block h-4 text-[12px] leading-4">
+                  {published ? (
+                    <motion.span {...fadeIn} className={cn("block whitespace-nowrap", pub ? "text-[#222222]" : "text-[#929292]")}>
+                      {pub ? "Pubblicata" : "Da pubblicare"}
+                    </motion.span>
+                  ) : (
+                    <SkBar text="Da pubblicare" h={12} className="align-middle" />
+                  )}
+                </small>
+              </button>
+            );
+          })}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -bottom-px left-0 h-0.5 w-[12.5%]"
+            style={{ transform: `translateX(${weekIdx * 100}%)`, transition: `transform 240ms ${EASE}` }}
+          >
+            <span className="absolute inset-y-0 left-0 right-3 bg-[#222222]" />
+          </span>
+        </div>
+      </div>
+
+      {/* Stato della settimana scelta */}
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4 border-b border-[#ebebeb] py-6">
+        <div className="min-w-0">
+          <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] tabular-nums text-[#222222]">{weekTitle(week)}</div>
+          <div className="mt-1 h-5 text-[14px] leading-5 text-[#6a6a6a]">
+            {published ? (
+              <motion.span {...fadeIn} className="block">
+                {isPublished ? "Pubblicata: gli allievi possono prenotare" : "Da pubblicare: gli allievi non la vedono ancora"}
+              </motion.span>
+            ) : (
+              <SkBar text="Da pubblicare: gli allievi non la vedono ancora" h={14} className="align-middle" />
+            )}
+          </div>
+        </div>
+        {ready ? (
+          <motion.div {...fadeIn} className={cn(kit.layer, "flex min-h-12 flex-wrap items-center gap-x-6 gap-y-3")}>
+            {confirmUnpublish ? (
+              <>
+                <span className="text-[16px] text-[#222222]">Ritirare la settimana? Gli allievi non potranno più prenotarla.</span>
+                <RowLink onClick={() => setConfirmUnpublish(false)} disabled={publishing}>
+                  Annulla
+                </RowLink>
+                <RowLink onClick={() => void unpublish()} busy={publishing}>
+                  Ritira
+                </RowLink>
+              </>
+            ) : (
+              <>
+                <RowLink onClick={() => void copyPreviousWeek()} busy={copying} disabled={weekIdx === 0}>
+                  Copia la settimana prima
+                </RowLink>
+                {isPublished ? (
+                  <RowLink onClick={() => setConfirmUnpublish(true)}>Ritira</RowLink>
+                ) : (
+                  <Btn variant="primary" loading={publishing} onClick={() => void publish()} className="h-12 px-6 text-[16px]">
+                    Pubblica la settimana
+                  </Btn>
                 )}
-                {weekLabel(w)}
-              </span>
-            </button>
+              </>
+            )}
+          </motion.div>
+        ) : (
+          <SkBlock className="h-12 w-[200px]" />
+        )}
+      </div>
+
+      {/* Giorni: righe identiche alla «Settimana tipo» */}
+      <div ref={daysRef}>
+        {dates.map((date, k) => {
+          const name = dayLabel(date);
+          const lower = name.toLowerCase();
+          if (!overrides) {
+            return (
+              <div key={k} className="grid grid-cols-[132px_1fr_auto] items-start gap-4 border-b border-[#ebebeb] py-4" aria-hidden>
+                <div className="text-[16px] leading-[48px] text-[#222222]">{name}</div>
+                <SkBlock className="h-12 w-[232px] max-w-full" />
+                <div className="h-9 w-[76px]" />
+              </div>
+            );
+          }
+          const ranges = rangesOf(date);
+          return (
+            <motion.div
+              key={k}
+              {...fadeIn}
+              data-date={date}
+              className="grid grid-cols-[132px_1fr_auto] items-start gap-4 border-b border-[#ebebeb] py-4"
+            >
+              <div className="text-[16px] leading-[48px] text-[#222222]">{name}</div>
+              <div className="flex min-w-0 flex-col gap-2">
+                <AnimatePresence initial={false} mode="popLayout">
+                  {ranges.length ? (
+                    ranges.map((r, i) => (
+                      <motion.div
+                        key={`${k}-${i}`}
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={{ duration: 0.16, ease: "easeOut" }}
+                        className="flex flex-wrap items-center gap-2"
+                      >
+                        <TimeRangeFields
+                          range={r}
+                          onChange={(side, v) => setSide(date, i, side, v)}
+                          label={`${name}, fascia ${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)}`}
+                        />
+                        {locations ? (
+                          <div className="ml-2 w-[220px]">
+                            <RangeLocationSelect
+                              value={r.locationId ?? null}
+                              locations={locations}
+                              onChange={(id) => setLocation(date, i, id)}
+                              label={`Luogo della fascia ${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)} di ${lower}`}
+                            />
+                          </div>
+                        ) : null}
+                        <RoundIcon
+                          label={`Togli la fascia ${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)} di ${lower}`}
+                          onClick={() => removeRange(date, i)}
+                        >
+                          <IcoX />
+                        </RoundIcon>
+                      </motion.div>
+                    ))
+                  ) : (
+                    <motion.div
+                      key={`${k}-off`}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.16, ease: "easeOut" }}
+                      className="text-[16px] leading-[48px] text-[#6a6a6a]"
+                    >
+                      Non disponibile
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+              <div className="flex gap-1 pt-1.5">
+                <RoundIcon label={`Aggiungi una fascia a ${lower}`} onClick={() => addRange(date)}>
+                  <IcoPlus />
+                </RoundIcon>
+                <RoundIcon
+                  label={`Copia gli orari di ${lower} su tutti i giorni attivi`}
+                  onClick={() => copyToActive(date)}
+                  className={ranges.length ? undefined : "pointer-events-none opacity-30"}
+                >
+                  <IcoCopy />
+                </RoundIcon>
+              </div>
+            </motion.div>
           );
         })}
       </div>
 
-      {/* Action bar */}
-      <div className="flex items-center justify-between rounded-xl border border-border px-3.5 py-2.5">
-        <div className="flex items-center gap-2.5">
-          {isPublished ? (
-            <span className="flex size-[18px] items-center justify-center rounded-full bg-emerald-500">
-              <Check className="size-2.5 text-white" strokeWidth={3.5} />
-            </span>
-          ) : (
-            <span className="size-[18px] rounded-full border-2 border-gray-300" />
-          )}
-          <div>
-            <div className="text-xs font-semibold text-foreground">{isPublished ? "Pubblicata" : "Da pubblicare"}</div>
-            <div className="text-[10.5px] text-muted-foreground">
-              {isPublished ? "Gli allievi possono prenotare" : "Non visibile agli allievi"}
-            </div>
-          </div>
-        </div>
-        <Button
-          type="button"
-          size="sm"
-          variant={isPublished ? "outline" : "default"}
-          className={cn("rounded-full", !isPublished && "bg-[#222222] text-white hover:bg-black")}
-          disabled={actionPending || loading}
-          onClick={handlePublishToggle}
-        >
-          {actionPending ? "Attendi..." : isPublished ? "Ritira" : "Pubblica"}
-        </Button>
-      </div>
-
-      {/* Day rows */}
-      <div className="overflow-hidden rounded-xl border border-border">
-        {loading || !days ? (
-          <div className="space-y-2 p-3.5">
-            {Array.from({ length: 7 }, (_, i) => (
-              <div key={i} className="h-8 animate-pulse rounded-lg bg-gray-100" />
-            ))}
-          </div>
-        ) : (
-          days.map((d, i) => {
-            const dateObj = new Date(d.date + "T00:00:00Z");
-            const open = editIdx === i;
-            return (
-              <div key={d.date} className={cn("border-b border-border/50 last:border-b-0")}>
-                <button
-                  type="button"
-                  onClick={() => openDayEditor(i)}
-                  className="flex w-full items-center gap-2 px-3.5 py-2.5 text-left transition-colors hover:bg-gray-50"
-                >
-                  <span className="w-[86px] text-xs font-semibold text-foreground">
-                    {DAY_LABELS[dateObj.getUTCDay()]}
-                    <span className="block text-[10px] font-medium text-muted-foreground">
-                      {dateObj.getUTCDate()} {MONTHS[dateObj.getUTCMonth()]}
-                    </span>
-                  </span>
-                  {d.on && d.ranges.length ? (
-                    <span className="ml-auto flex flex-wrap justify-end gap-1">
-                      {d.ranges.map((r, ri) => (
-                        <span key={ri} className="rounded-full border border-border bg-white px-2 py-0.5 text-[10.5px] font-semibold tabular-nums">
-                          {fmtMin(r.startMinutes)}–{fmtMin(r.endMinutes)}
-                          {locationName(r.locationId) ? (
-                            <span className="ml-1 font-medium text-muted-foreground">{locationName(r.locationId)}</span>
-                          ) : null}
-                        </span>
-                      ))}
-                    </span>
-                  ) : (
-                    <span className="ml-auto text-[11.5px] text-muted-foreground/70">Riposo</span>
-                  )}
-                  <ChevronRight className={cn("size-3.5 shrink-0 text-gray-300 transition-transform", open && "rotate-90")} />
-                </button>
-                {open && (
-                  <div className="border-t border-dashed border-border bg-gray-50/70 px-3.5 pb-3 pt-2.5">
-                    <div className="flex items-center justify-between pb-2.5">
-                      <span className="text-xs font-semibold">Disponibile</span>
-                      <InlineToggle checked={draftOn} size="sm" onChange={() => setDraftOn((v) => !v)} />
-                    </div>
-                    {draftOn && (
-                      <div className="space-y-1.5">
-                        {draftRanges.map((r, ri) => (
-                          <div key={ri} className="flex flex-wrap items-center gap-2">
-                            <TimePickerInput
-                              value={fmtMin(r.startMinutes)}
-                              onChange={(v) => setDraftRanges((prev) => prev.map((x, xi) => (xi === ri ? { ...x, startMinutes: labelToMin(v) } : x)))}
-                              minTime="00:00"
-                              maxTime="23:45"
-                              minuteStep={15}
-                              className="h-8 w-[96px] justify-between px-2.5 py-1 text-xs"
-                            />
-                            <span className="text-xs text-muted-foreground">–</span>
-                            <TimePickerInput
-                              value={r.endMinutes === 1440 ? "24:00" : fmtMin(r.endMinutes)}
-                              onChange={(v) => setDraftRanges((prev) => prev.map((x, xi) => (xi === ri ? { ...x, endMinutes: labelToMin(v) } : x)))}
-                              minTime="00:15"
-                              maxTime="24:00"
-                              minuteStep={15}
-                              className="h-8 w-[96px] justify-between px-2.5 py-1 text-xs"
-                            />
-                            {locations ? (
-                              <RangeLocationSelect
-                                value={r.locationId ?? null}
-                                locations={locations}
-                                onChange={(id) =>
-                                  setDraftRanges((prev) => prev.map((x, xi) => (xi === ri ? { ...x, locationId: id } : x)))
-                                }
-                                label={`Luogo della fascia ${fmtMin(r.startMinutes)}–${fmtMin(r.endMinutes)}`}
-                              />
-                            ) : null}
-                            {draftRanges.length > 1 && (
-                              <button type="button" aria-label="Rimuovi fascia" onClick={() => setDraftRanges((prev) => prev.filter((_, xi) => xi !== ri))} className="flex size-6 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-red-50 hover:text-red-500">
-                                ×
-                              </button>
-                            )}
-                          </div>
-                        ))}
-                        <button type="button" onClick={() => setDraftRanges((prev) => [...prev, { startMinutes: 14 * 60, endMinutes: 18 * 60 }])} className="flex items-center gap-1 py-1 text-[11.5px] font-semibold text-foreground hover:underline">
-                          <Plus className="size-3" /> Aggiungi fascia
-                        </button>
-                      </div>
-                    )}
-                    <div className="mt-2 flex justify-end gap-2">
-                      <Button type="button" variant="ghost" size="sm" className="h-7 rounded-full text-xs" onClick={() => setEditIdx(null)} disabled={savingDay}>
-                        Annulla
-                      </Button>
-                      <Button type="button" size="sm" className="h-7 rounded-full bg-foreground text-xs text-white hover:bg-black" onClick={handleSaveDay} disabled={savingDay}>
-                        {savingDay ? "Salvataggio..." : "Salva giorno"}
-                      </Button>
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })
-        )}
-      </div>
-
-      <p className="flex items-start gap-1.5 text-[10.5px] leading-snug text-muted-foreground">
-        <span className="mt-px flex size-3.5 shrink-0 items-center justify-center rounded-full border border-gray-300 text-[8px] text-gray-400">i</span>
-        Ogni settimana parte vuota: si pubblicano solo i giorni salvati. Gli allievi possono prenotare solo le settimane pubblicate.
+      <p className="mt-4 max-w-[560px] text-[14px] leading-5 text-[#6a6a6a]">
+        Ogni settimana parte vuota: si pubblicano solo i giorni con degli orari. Gli allievi prenotano solo le settimane
+        pubblicate.
       </p>
     </div>
   );

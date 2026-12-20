@@ -83,12 +83,17 @@ export function SpecialDays({
   refreshAgenda,
   toast,
   locations,
+  ownerType = "instructor",
+  sub = "Orari diversi solo per alcuni giorni. Tocca un giorno o trascina su più giorni.",
 }: {
+  /** Id del proprietario: istruttore, o veicolo con `ownerType="vehicle"`. */
   instructorId: string;
   weekly: Weekly;
   refreshAgenda: () => void;
   toast: Toast;
   locations: RangeLocationOption[] | null;
+  ownerType?: "instructor" | "vehicle";
+  sub?: string;
 }) {
   const todayIso = ymd(new Date());
   const [monthOffset, setMonthOffset] = React.useState(0);
@@ -105,7 +110,7 @@ export function SpecialDays({
   const load = React.useCallback(async () => {
     const to = new Date();
     to.setFullYear(to.getFullYear() + 1);
-    const res = await getDailyAvailabilityOverrides({ ownerType: "instructor", ownerId: instructorId, to: ymd(to) });
+    const res = await getDailyAvailabilityOverrides({ ownerType, ownerId: instructorId, to: ymd(to) });
     if (res.success && res.data) {
       const map: Record<string, Range[]> = {};
       for (const o of res.data as Array<{ date: string | Date; ranges: unknown }>) {
@@ -113,7 +118,7 @@ export function SpecialDays({
       }
       setOverrides(map);
     }
-  }, [instructorId]);
+  }, [instructorId, ownerType]);
   React.useEffect(() => {
     void load();
   }, [load]);
@@ -222,12 +227,12 @@ export function SpecialDays({
       for (const iso of selected) if (!firstByDow.has(dow(iso))) firstByDow.set(dow(iso), iso);
       results = await Promise.all(
         [...firstByDow].map(([dayOfWeek, fromDate]) =>
-          setRecurringAvailabilityOverride({ ownerType: "instructor", ownerId: instructorId, dayOfWeek, ranges, fromDate }),
+          setRecurringAvailabilityOverride({ ownerType, ownerId: instructorId, dayOfWeek, ranges, fromDate }),
         ),
       );
     } else {
       results = await Promise.all(
-        selected.map((date) => setDailyAvailabilityOverride({ ownerType: "instructor", ownerId: instructorId, date, ranges })),
+        selected.map((date) => setDailyAvailabilityOverride({ ownerType, ownerId: instructorId, date, ranges })),
       );
     }
     setSaving(false);
@@ -245,7 +250,7 @@ export function SpecialDays({
     const targets = selected.filter((iso) => iso in overrides);
     if (!targets.length) return;
     setRestoring(true);
-    await Promise.all(targets.map((date) => deleteDailyAvailabilityOverride({ ownerType: "instructor", ownerId: instructorId, date })));
+    await Promise.all(targets.map((date) => deleteDailyAvailabilityOverride({ ownerType, ownerId: instructorId, date })));
     setRestoring(false);
     await load();
     refreshAgenda();
@@ -341,7 +346,7 @@ export function SpecialDays({
 
   return (
     <section data-testid="special-days">
-      <SectionHead title="Giorni speciali" sub="Orari diversi solo per alcuni giorni. Tocca un giorno o trascina su più giorni." />
+      <SectionHead title="Giorni speciali" sub={sub} />
       <div className="mb-4 mt-6 flex items-center justify-between">
         <RoundIcon
           label="Mese precedente"

@@ -8821,6 +8821,12 @@ const setVehicleWeeklyAvailabilitySchema = z.object({
   startMinutes: z.number().int().min(0).max(1410),
   endMinutes: z.number().int().min(30).max(1440),
   ranges: z.array(timeRangeSchema).optional(),
+  // Impostazioni v2 (piano 004, fase 7): orari per giorno anche per il veicolo,
+  // stessa forma e stesse regole dell'istruttore. Presente = autoritativo
+  // (`rangesByDay`); assente = orari condivisi e `rangesByDay` azzerato.
+  scheduleByDay: z
+    .record(z.string().regex(/^[0-6]$/), z.array(timeRangeSchema))
+    .optional(),
 });
 
 export async function setAutoscuolaVehicleWeeklyAvailability(
@@ -8841,21 +8847,50 @@ export async function setAutoscuolaVehicleWeeklyAvailability(
       return { success: false as const, message: "Veicolo non trovato." };
     }
 
-    const daysOfWeek = Array.from(new Set(payload.daysOfWeek)).sort((a, b) => a - b);
-    if (!daysOfWeek.length) {
-      return { success: false as const, message: "Seleziona almeno un giorno." };
-    }
-    if (payload.endMinutes <= payload.startMinutes) {
-      return { success: false as const, message: "Intervallo orario non valido." };
+    type Range = { startMinutes: number; endMinutes: number };
+    let daysOfWeek = Array.from(new Set(payload.daysOfWeek)).sort((a, b) => a - b);
+    let flat: Range[] = payload.ranges?.length
+      ? payload.ranges
+      : [{ startMinutes: payload.startMinutes, endMinutes: payload.endMinutes }];
+    let startMinutes = payload.startMinutes;
+    let endMinutes = payload.endMinutes;
+    let rangesByDayJson: Record<string, Range[]> | null = null;
+
+    if (payload.scheduleByDay) {
+      const map: Record<string, Range[]> = {};
+      const activeDays: number[] = [];
+      for (const [day, dayRanges] of Object.entries(payload.scheduleByDay)) {
+        // I veicoli non hanno luoghi (REG-705c): le fasce si salvano senza.
+        const valid = applyRangeLocations(
+          ((dayRanges ?? []) as Range[]).filter((r) => r.endMinutes > r.startMinutes),
+          null,
+        ) as Range[];
+        if (valid.length) {
+          map[day] = valid;
+          activeDays.push(Number(day));
+        }
+      }
+      if (!activeDays.length) {
+        return { success: false as const, message: "Seleziona almeno un giorno." };
+      }
+      activeDays.sort((a, b) => a - b);
+      const representative = map[String(activeDays[0])];
+      rangesByDayJson = map;
+      daysOfWeek = activeDays;
+      flat = representative;
+      startMinutes = representative[0].startMinutes;
+      endMinutes = representative[0].endMinutes;
+    } else {
+      if (!daysOfWeek.length) {
+        return { success: false as const, message: "Seleziona almeno un giorno." };
+      }
+      if (payload.endMinutes <= payload.startMinutes) {
+        return { success: false as const, message: "Intervallo orario non valido." };
+      }
     }
 
     // I veicoli non hanno luoghi (REG-705c): le fasce si salvano senza.
-    const rangesJson = applyRangeLocations(
-      payload.ranges?.length
-        ? payload.ranges
-        : [{ startMinutes: payload.startMinutes, endMinutes: payload.endMinutes }],
-      null,
-    );
+    const rangesJson = applyRangeLocations(flat, null);
 
     const availability = await prisma.autoscuolaWeeklyAvailability.upsert({
       where: {
@@ -8865,15 +8900,22 @@ export async function setAutoscuolaVehicleWeeklyAvailability(
           ownerId: payload.vehicleId,
         },
       },
-      update: { daysOfWeek, startMinutes: payload.startMinutes, endMinutes: payload.endMinutes, ranges: rangesJson },
+      update: {
+        daysOfWeek,
+        startMinutes,
+        endMinutes,
+        ranges: rangesJson,
+        rangesByDay: rangesByDayJson ?? Prisma.DbNull,
+      },
       create: {
         companyId,
         ownerType: "vehicle",
         ownerId: payload.vehicleId,
         daysOfWeek,
-        startMinutes: payload.startMinutes,
-        endMinutes: payload.endMinutes,
+        startMinutes,
+        endMinutes,
         ranges: rangesJson,
+        rangesByDay: rangesByDayJson ?? Prisma.DbNull,
       },
     });
 
@@ -8900,6 +8942,7 @@ export async function setAutoscuolaVehicleWeeklyAvailability(
         startMinutes: availability.startMinutes,
         endMinutes: availability.endMinutes,
         ranges: rangesJson,
+        ...(rangesByDayJson ? { rangesByDay: rangesByDayJson } : {}),
       },
     };
   } catch (error) {

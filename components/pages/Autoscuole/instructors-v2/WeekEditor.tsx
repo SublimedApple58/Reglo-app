@@ -5,6 +5,8 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   setAutoscuolaInstructorWeeklyAvailability,
   deleteAutoscuolaInstructorWeeklyAvailability,
+  setAutoscuolaVehicleWeeklyAvailability,
+  deleteAutoscuolaVehicleWeeklyAvailability,
 } from "@/lib/actions/autoscuole.actions";
 import {
   activeDaysOf,
@@ -49,8 +51,13 @@ export function WeekEditor({
   onRemoved,
   toast,
   locations,
+  ownerType = "instructor",
+  sub = "Gli orari che si ripetono ogni settimana. Ogni giorno può avere più fasce.",
 }: {
+  /** Id del proprietario: istruttore, o veicolo con `ownerType="vehicle"`. */
   instructorId: string;
+  ownerType?: "instructor" | "vehicle";
+  sub?: string;
   weekly: Weekly | null;
   onSaved: (next: NonNullable<Weekly>) => void;
   onRemoved: () => void;
@@ -82,7 +89,11 @@ export function WeekEditor({
     const uniform = groupDaysByRanges(next, DAY_ORDER).length <= 1;
     const payload = weeklyPayloadFromSchedule(next, hadPerDay.current || !uniform);
     if (!payload) return;
-    void setAutoscuolaInstructorWeeklyAvailability({ instructorId, ...payload }).then((res) => {
+    const save =
+      ownerType === "vehicle"
+        ? setAutoscuolaVehicleWeeklyAvailability({ vehicleId: instructorId, ...payload })
+        : setAutoscuolaInstructorWeeklyAvailability({ instructorId, ...payload });
+    void save.then((res) => {
       if (!res.success || !res.data) {
         setSchedule(prev);
         toast.error({ description: res.message ?? "Impossibile salvare gli orari." });
@@ -139,7 +150,10 @@ export function WeekEditor({
 
   const removeAll = async () => {
     setRemoving(true);
-    const res = await deleteAutoscuolaInstructorWeeklyAvailability(instructorId);
+    const res =
+      ownerType === "vehicle"
+        ? await deleteAutoscuolaVehicleWeeklyAvailability(instructorId)
+        : await deleteAutoscuolaInstructorWeeklyAvailability(instructorId);
     setRemoving(false);
     setConfirmRemove(false);
     if (!res.success) {
@@ -155,7 +169,7 @@ export function WeekEditor({
 
   return (
     <section data-testid="week-editor">
-      <SectionHead title="Settimana tipo" sub="Gli orari che si ripetono ogni settimana. Ogni giorno può avere più fasce." />
+      <SectionHead title="Settimana tipo" sub={sub} />
       <div>
         {DAY_ORDER.map((d) => {
           const ranges = schedule[d] ?? [];

@@ -61,3 +61,59 @@ test.describe("Vehicles — usage mode", () => {
     await expect(page.getByTestId("vehicle-mode-exclusive")).toHaveAttribute("data-active", "true");
   });
 });
+
+/**
+ * Piano 004, fase 7: la disponibilità del veicolo ha la settimana per giorno
+ * come l'istruttore (scheduleByDay) e l'interruttore «Orari dell'istruttore»
+ * sta in Disponibilità. Lunedì con una fascia e sabato con due devono restare
+ * tali dopo il reload; poi si rimette tutto com'era.
+ */
+test.describe("Vehicles — orari per giorno", () => {
+  test("lunedì con una fascia e sabato con due restano dopo il reload @vehicles", async ({ page }) => {
+    test.setTimeout(300_000);
+    const openMoto = async () => {
+      await openVehiclesTab(page);
+      await page.getByTestId("vehicle-card").filter({ hasText: MOTO }).click();
+      await expect(page.getByTestId("vehicle-availability")).toBeVisible();
+      return page.getByTestId("vehicle-availability");
+    };
+    let disp = await openMoto();
+
+    // Esclusivo che segue l'istruttore: si spegne per dargli orari suoi.
+    const follow = disp.getByRole("switch");
+    const followedBefore = (await follow.count()) > 0 && (await follow.getAttribute("aria-checked")) === "true";
+    if (followedBefore) {
+      await follow.click();
+      await expect(page.getByText("Veicolo aggiornato.", { exact: true }).first()).toBeVisible({ timeout: 60_000 });
+    }
+    const week = () => disp.getByTestId("week-editor");
+    const ranges = (day: number) => week().locator(`[data-day-row="${day}"]`).getByRole("group");
+    await expect(week()).toBeVisible();
+    const emptyBefore = (await week().getByRole("group").count()) === 0;
+    test.skip(!emptyBefore, "Serve la moto E2E senza orari propri (seed).");
+
+    await week().getByRole("button", { name: "Aggiungi una fascia a lunedì" }).click();
+    await expect(ranges(1)).toHaveCount(1);
+    await week().getByRole("button", { name: "Aggiungi una fascia a sabato" }).click();
+    await expect(ranges(6)).toHaveCount(1);
+    await week().getByRole("button", { name: "Aggiungi una fascia a sabato" }).click();
+    await expect(ranges(6)).toHaveCount(2);
+    // Ogni modifica si salva da sola: si lascia arrivare l'ultima.
+    await page.waitForTimeout(5_000);
+
+    await page.reload();
+    disp = await openMoto();
+    await expect(ranges(1)).toHaveCount(1, { timeout: 30_000 });
+    await expect(ranges(6)).toHaveCount(2);
+    await expect(ranges(2)).toHaveCount(0);
+
+    // Ripristino: niente orari propri, poi di nuovo «Orari dell'istruttore».
+    await week().getByRole("button", { name: "Rimuovi tutti gli orari" }).click();
+    await week().getByRole("button", { name: "Rimuovi", exact: true }).click();
+    await expect(week().getByRole("group")).toHaveCount(0, { timeout: 60_000 });
+    if (followedBefore) {
+      await disp.getByRole("switch").click();
+      await expect(page.getByText("Veicolo aggiornato.", { exact: true }).first()).toBeVisible({ timeout: 60_000 });
+    }
+  });
+});

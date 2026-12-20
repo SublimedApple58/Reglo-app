@@ -4,7 +4,6 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Btn, Check, Choice, styles as kit } from "@/components/agenda-v3/kit";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { InlineToggle } from "@/components/ui/inline-toggle";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PROTO_INPUT, PROTO_SELECT_TRIGGER } from "@/components/ui/proto-styles";
@@ -86,7 +85,6 @@ export function VehicleDetails({
   const [exclusiveId, setExclusiveId] = React.useState(vehicle.assignedInstructorId ?? "");
   const [pickOpen, setPickOpen] = React.useState(false);
   const [pool, setPool] = React.useState<string[]>(vehicle.poolInstructorIds);
-  const [follows, setFollows] = React.useState(vehicle.followsInstructorAvailability);
   const [status, setStatus] = React.useState<"active" | "maintenance">(vehicle.status === "maintenance" ? "maintenance" : "active");
 
   const active = instructors.filter((i) => i.status !== "inactive");
@@ -102,7 +100,6 @@ export function VehicleDetails({
     setExclusiveId(vehicle.assignedInstructorId ?? "");
     setPickOpen(!vehicle.assignedInstructorId);
     setPool(vehicle.poolInstructorIds);
-    setFollows(vehicle.followsInstructorAvailability);
     setStatus(vehicle.status === "maintenance" ? "maintenance" : "active");
     setError(null);
   };
@@ -130,7 +127,10 @@ export function VehicleDetails({
       patch = {
         assignedInstructorId: usage === "exclusive" ? exclusiveId : null,
         poolInstructorIds: usage === "pool" ? pool : [],
-        followsInstructorAvailability: usage === "exclusive" ? follows : false,
+        // «Orari dell'istruttore» si cambia in Disponibilità (piano 004, fase 7):
+        // qui si tiene quello che c'è; un veicolo che diventa esclusivo lo segue.
+        followsInstructorAvailability:
+          usage === "exclusive" ? (vehicle.assignedInstructorId ? vehicle.followsInstructorAvailability : true) : false,
       };
     } else if (editing === "status") patch = { status };
     if (!patch) return;
@@ -151,7 +151,7 @@ export function VehicleDetails({
   const usageHint: Record<Usage, string> = {
     open: "Aperto: tutti gli istruttori possono usarlo.",
     pool: "Pool: solo gli istruttori scelti possono usarlo.",
-    exclusive: "Esclusivo: riservato a un istruttore, nascosto agli altri.",
+    exclusive: "Esclusivo: riservato a un istruttore, nascosto agli altri. Di base segue i suoi orari: si cambia in Disponibilità.",
   };
 
   const row = (k: RowKey, label: string, value: React.ReactNode, editor: React.ReactNode, hint?: string) => {
@@ -273,19 +273,6 @@ export function VehicleDetails({
                 </span>
               </button>
             )}
-            {exclusiveId ? (
-              <div className="flex items-start justify-between gap-6 py-4">
-                <div>
-                  <div className="text-[16px] leading-5 text-[#222222]">Orari dell&apos;istruttore</div>
-                  <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
-                    {follows
-                      ? `Il veicolo è libero quando lo è ${firstName(nameOf(exclusiveId))}: gli orari del veicolo non contano.`
-                      : "Il veicolo usa i suoi orari (in Disponibilità)."}
-                  </div>
-                </div>
-                <InlineToggle checked={follows} onChange={() => setFollows((f) => !f)} size="lg" />
-              </div>
-            ) : null}
           </>
         ) : null}
       </div>
