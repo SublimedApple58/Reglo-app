@@ -19,8 +19,8 @@ Richiesta di Tiziano (20/12/2026), ramo `feat/web-ui-v2`. Priorità: fluidità, 
 5. Merge origin/staging, ship su staging, deploy verificato.
 
 ## Stato
-- **Fatto**: —
-- **In corso**: fasi 1–4 in parallelo (Road e icone a due agenti, il resto io).
-- **Prossimo passo**: implementare; catture «oggi» già fatte in `/tmp/hiro-anteprime/web-v2/giro-finale/oggi/` (solo riferimento).
-- **Decisioni**: —
-- **File toccati**: —
+- **Fatto**: fase 1 (scheda allievo senza card stretta, b77fe6ba; pannelli laterali chiusi col clic fuori nel `SidePanel` del kit, provato headless) · fase 2 (filtri condivisi `agenda-v3/filter-menu.tsx` in Agenda e Allievi, ff7fbe6c; doc a53a9c48).
+- **In corso**: fase 3 Road v2 (agente), fase 4 icone 3D su Gemini (agente).
+- **Prossimo passo**: rivedere e committare Road e i PNG (anche `public/images/3d/contatti-telefono-3d.png`, già referenziato da `StudentProfile.tsx`), poi tsc + lint, `git fetch && git merge origin/staging`, push `HEAD:staging` e `HEAD:feat/web-ui-v2`, verifica Vercel.
+- **Decisioni**: filtri come prod (menu → dialog per filtro, CTA «Mostra N» contata sulla bozza); la Vista dell'Agenda (settimana, giorni, orario) è una voce del menu con «Applica»; «Contatti e accesso» tiene il vecchio cellulare (`contatti-telefono-3d.png`) perché «Quiz in aula» cambia immagine; clic fuori non chiude se il clic apre altro nel pannello o cade in menu/dialog sopra.
+- **File toccati**: `components/agenda-v3/{kit.tsx,filter-menu.tsx,toolbar.tsx,AgendaV3Page.tsx,agenda.module.css}`, `components/students-v2/{StudentProfile.tsx,AffiliateProfile.tsx,profile.module.css,panels.tsx,StudentsV2Page.tsx}`, `docs/features/{agenda-v3,allievi-v2}.md`.
