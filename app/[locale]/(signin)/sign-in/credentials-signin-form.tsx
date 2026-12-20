@@ -24,15 +24,29 @@ const CredentialsSignInForm = ({ locale }: { locale: string }) => {
   const callbackUrl = searchParams.get('callbackUrl') || '/';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  // Campi vuoti: errore nostro in riga, mai il fumetto nativo del browser.
+  const [localError, setLocalError] = useState('');
 
   return (
-    <form action={action} className="w-full">
+    <form
+      action={action}
+      noValidate
+      onSubmit={(event) => {
+        if (!email.trim() || !password) {
+          event.preventDefault();
+          setLocalError('Scrivi email e password per entrare.');
+          return;
+        }
+        setLocalError('');
+      }}
+      className="w-full"
+    >
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
 
       <label htmlFor="email" className={LABEL_CLASS}>
         Email
       </label>
-      <div className="mb-[18px]">
+      <div className="mb-4">
         <input
           id="email"
           name="email"
@@ -56,7 +70,7 @@ const CredentialsSignInForm = ({ locale }: { locale: string }) => {
         />
       </div>
 
-      <div className="mb-[26px]">
+      <div className="mb-6">
         {/* Il recupero è una pagina vera della web app dal REG-485: prima
             questo link portava all'assistenza del sito marketing. */}
         <Link
@@ -69,11 +83,15 @@ const CredentialsSignInForm = ({ locale }: { locale: string }) => {
         </Link>
       </div>
 
-      {data && !data.success && data.message && <FormError>{data.message}</FormError>}
+      {localError ? (
+        <FormError>{localError}</FormError>
+      ) : (
+        data && !data.success && data.message && <FormError>{data.message}</FormError>
+      )}
 
       <SubmitButton>Accedi</SubmitButton>
 
-      <p className="mt-[22px] text-center text-[14px] font-medium text-[#555555]">
+      <p className="mt-5 text-center text-[14px] font-normal text-[#6a6a6a]">
         Non hai ancora un account?{' '}
         <Link
           href={`/${locale}/sign-up?callbackUrl=${encodeURIComponent(callbackUrl)}`}

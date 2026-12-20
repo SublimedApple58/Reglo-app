@@ -82,13 +82,22 @@ const ResetPasswordForm = ({
       setStep(nextStep);
     });
 
+  // I form hanno noValidate: i campi vuoti li diciamo noi, in riga.
   const submitEmail = (event: React.FormEvent) => {
     event.preventDefault();
+    if (!email.trim()) {
+      setError('Scrivi la tua email.');
+      return;
+    }
     requestCode('code');
   };
 
   const submitCode = (event: React.FormEvent) => {
     event.preventDefault();
+    if (code.length !== 6) {
+      setError('Il codice ha sei cifre.');
+      return;
+    }
     startTransition(async () => {
       setError('');
       setNotice('');
@@ -105,6 +114,10 @@ const ResetPasswordForm = ({
 
   const submitPassword = (event: React.FormEvent) => {
     event.preventDefault();
+    if (!password || !confirmPassword) {
+      setError('Scrivi la password nuova due volte.');
+      return;
+    }
     startTransition(async () => {
       setError('');
       // In caso di successo questa chiamata non torna: fa il login e redirige.
@@ -130,11 +143,11 @@ const ResetPasswordForm = ({
   // ── Passo 1: email ─────────────────────────────────────────────────────────
   if (step === 'email') {
     return (
-      <form onSubmit={submitEmail} className="w-full">
+      <form noValidate onSubmit={submitEmail} className="w-full">
         <label htmlFor="email" className={LABEL_CLASS}>
           Email
         </label>
-        <div className="mb-[26px]">
+        <div className="mb-6">
           <input
             id="email"
             name="email"
@@ -151,13 +164,8 @@ const ResetPasswordForm = ({
 
         {error && <FormError>{error}</FormError>}
 
+        {/* «Torna all'accesso» sta una volta sola, nel piede della pagina. */}
         <SubmitButton pending={pending}>Invia il codice</SubmitButton>
-
-        <p className="mt-[22px] text-center text-[14px] font-medium text-[#555555]">
-          <Link href={`/${locale}/sign-in`} className={LINK_CLASS}>
-            Torna all&apos;accesso
-          </Link>
-        </p>
       </form>
     );
   }
@@ -165,7 +173,7 @@ const ResetPasswordForm = ({
   // ── Passo 2: codice ────────────────────────────────────────────────────────
   if (step === 'code') {
     return (
-      <form onSubmit={submitCode} className="w-full">
+      <form noValidate onSubmit={submitCode} className="w-full">
         {notice && <FormNotice>{notice}</FormNotice>}
 
         <label htmlFor="code" className={LABEL_CLASS}>
@@ -188,11 +196,11 @@ const ResetPasswordForm = ({
             onChange={(event) =>
               setCode(event.target.value.replace(/\D/g, '').slice(0, 6))
             }
-            className={`${INPUT_CLASS} text-center text-[22px] tracking-[10px]`}
+            className={`${INPUT_CLASS} text-center text-[20px] tracking-[8px]`}
           />
         </div>
 
-        <p className="mb-[26px] text-[13px] font-medium text-[#8a8a8a]">
+        <p className="mb-6 text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
           Sei cifre, valide 15 minuti. Controlla anche la posta indesiderata.
         </p>
 
@@ -200,10 +208,10 @@ const ResetPasswordForm = ({
 
         <SubmitButton pending={pending}>Continua</SubmitButton>
 
-        <p className="mt-[22px] text-center text-[14px] font-medium text-[#555555]">
+        <p className="mt-5 text-center text-[14px] font-normal text-[#6a6a6a]">
           Non è arrivato?{' '}
           {cooldown > 0 ? (
-            <span className="text-[14px] font-semibold text-[#9a9a9a]">
+            <span className="text-[14px] font-normal text-[#6a6a6a]">
               Puoi richiederlo tra {cooldown}s
             </span>
           ) : (
@@ -217,7 +225,7 @@ const ResetPasswordForm = ({
             </button>
           )}
         </p>
-        <p className="mt-2 text-center text-[14px] font-medium text-[#555555]">
+        <p className="mt-2 text-center text-[14px] font-normal text-[#6a6a6a]">
           <button
             type="button"
             onClick={() => {
@@ -237,7 +245,7 @@ const ResetPasswordForm = ({
 
   // ── Passo 3: nuova password ────────────────────────────────────────────────
   return (
-    <form onSubmit={submitPassword} className="w-full">
+    <form noValidate onSubmit={submitPassword} className="w-full">
       {notice && (
         <FormNotice>
           {notice}{' '}
@@ -249,7 +257,7 @@ const ResetPasswordForm = ({
 
       {/* Le due etichette non devono essere una la sottostringa dell'altra:
           getByLabel() dei test fa match per sottostringa e ne troverebbe due. */}
-      <div className="mb-[18px]">
+      <div className="mb-4">
         <PasswordField
           id="new-password"
           label="Nuova password"
@@ -269,7 +277,7 @@ const ResetPasswordForm = ({
         />
       </div>
 
-      <p className="mb-[26px] text-[13px] font-medium text-[#8a8a8a]">
+      <p className="mb-6 text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
         Almeno 6 caratteri. Cambiandola, esci da tutti i dispositivi dove eri
         già entrato.
       </p>

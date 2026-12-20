@@ -48,22 +48,22 @@ const SignInPage = async (props: {
     if (!memberships.length) {
       return (
         <Shell locale={locale} withPanel={false}>
-          <h1 className="text-[34px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">
+          <h1 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
             Accesso non disponibile
           </h1>
-          <p className="mt-3 text-[15px] font-medium leading-relaxed text-[#6a6a6a]">
+          <p className="mt-3 text-[16px] font-normal leading-[1.45] text-[#6a6a6a]">
             Il tuo account non è collegato ad alcuna autoscuola. Contatta il
             supporto oppure esci e accedi con un account diverso.
           </p>
           <form action={signOutUser} className="mt-9 w-full">
             <button
               type="submit"
-              className="w-full cursor-pointer rounded-[12px] bg-black py-[15px] text-[15.5px] font-semibold text-white transition-colors hover:bg-[#1a1a1a]"
+              className="w-full cursor-pointer h-12 rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
             >
               Esci
             </button>
           </form>
-          <p className="mt-[22px] w-full text-center text-[14px] font-medium text-[#555555]">
+          <p className="mt-5 w-full text-center text-[14px] font-normal text-[#6a6a6a]">
             <Link
               href={`/${locale}/sign-up`}
               className="font-semibold text-[#222222] underline decoration-1 underline-offset-2"
@@ -100,16 +100,16 @@ const SignInPage = async (props: {
 
   return (
     <Shell locale={locale}>
-      <h1 className="mb-3 text-[34px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">
+      <h1 className="mb-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Bentornato su Reglo
       </h1>
-      <p className="mb-9 text-[15px] font-medium text-[#6a6a6a]">
+      <p className="mb-8 text-[16px] font-normal text-[#6a6a6a]">
         Accedi per gestire la tua autoscuola.
       </p>
 
       <CredentialsSignInForm locale={locale} />
 
-      <div className="mt-11 w-full text-center text-[13px] font-medium text-[#9a9a9a]">
+      <div className="mt-10 w-full text-center text-[14px] font-normal text-[#6a6a6a]">
         Non sei ancora cliente?{' '}
         <a
           href={MARKETING_HOME_URL}

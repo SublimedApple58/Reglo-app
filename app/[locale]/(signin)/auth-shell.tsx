@@ -49,7 +49,7 @@ const AuthShell = ({
     </div>
 
     {withPanel && (
-      <div className="hidden min-w-0 flex-[1.05] bg-white p-[14px] pl-0 lg:flex">
+      <div className="hidden min-w-0 flex-[1.05] bg-white p-4 pl-0 lg:flex">
         <ReviewPanel />
       </div>
     )}

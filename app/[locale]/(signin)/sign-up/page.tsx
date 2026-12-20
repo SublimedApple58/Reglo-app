@@ -34,16 +34,16 @@ const SignUpPage = async (props: {
 
   return (
     <Shell locale={locale}>
-      <h1 className="mb-3 text-[34px] font-semibold leading-tight tracking-[-0.6px] text-[#222222]">
+      <h1 className="mb-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Crea il tuo account
       </h1>
-      <p className="mb-9 text-[15px] font-medium text-[#6a6a6a]">
+      <p className="mb-8 text-[16px] font-normal text-[#6a6a6a]">
         Digitalizza la tua autoscuola con Reglo.
       </p>
 
       <SignUpForm locale={locale} />
 
-      <div className="mt-11 w-full text-center text-[13px] font-medium text-[#9a9a9a]">
+      <div className="mt-10 w-full text-center text-[14px] font-normal text-[#6a6a6a]">
         Vuoi prima dare un&apos;occhiata?{' '}
         <a
           href={MARKETING_HOME_URL}

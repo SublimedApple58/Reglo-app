@@ -38,15 +38,29 @@ const SignUpForm = ({ locale }: { locale: string }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  // Campi vuoti: errore nostro in riga, mai il fumetto nativo del browser.
+  const [localError, setLocalError] = useState('');
 
   return (
-    <form action={action} className="w-full">
+    <form
+      action={action}
+      noValidate
+      onSubmit={(event) => {
+        if (!companyName.trim() || !name.trim() || !email.trim() || !password || !confirmPassword) {
+          event.preventDefault();
+          setLocalError('Compila tutti i campi per creare l\'account.');
+          return;
+        }
+        setLocalError('');
+      }}
+      className="w-full"
+    >
       <input type="hidden" name="callbackUrl" value={callbackUrl} />
 
       <label htmlFor="companyName" className={LABEL_CLASS}>
         Nome autoscuola
       </label>
-      <div className="mb-[18px]">
+      <div className="mb-4">
         <input
           id="companyName"
           name="companyName"
@@ -62,7 +76,7 @@ const SignUpForm = ({ locale }: { locale: string }) => {
       <label htmlFor="name" className={LABEL_CLASS}>
         Nome e cognome
       </label>
-      <div className="mb-[18px]">
+      <div className="mb-4">
         <input
           id="name"
           name="name"
@@ -78,7 +92,7 @@ const SignUpForm = ({ locale }: { locale: string }) => {
       <label htmlFor="email" className={LABEL_CLASS}>
         Email
       </label>
-      <div className="mb-[18px]">
+      <div className="mb-4">
         <input
           id="email"
           name="email"
@@ -91,7 +105,7 @@ const SignUpForm = ({ locale }: { locale: string }) => {
         />
       </div>
 
-      <div className="mb-[18px] grid w-full gap-4 sm:grid-cols-2">
+      <div className="mb-4 grid w-full gap-4 sm:grid-cols-2">
         <div>
           <PasswordField
             id="password"
@@ -112,11 +126,15 @@ const SignUpForm = ({ locale }: { locale: string }) => {
         </div>
       </div>
 
-      {data && !data.success && data.message && <FormError>{data.message}</FormError>}
+      {localError ? (
+        <FormError>{localError}</FormError>
+      ) : (
+        data && !data.success && data.message && <FormError>{data.message}</FormError>
+      )}
 
       <SubmitButton>Registrati</SubmitButton>
 
-      <p className="mt-[22px] text-center text-[14px] font-medium text-[#555555]">
+      <p className="mt-5 text-center text-[14px] font-normal text-[#6a6a6a]">
         Hai già un account?{' '}
         <Link
           href={`/${locale}/sign-in?callbackUrl=${encodeURIComponent(callbackUrl)}`}
