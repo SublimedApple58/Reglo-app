@@ -1,0 +1,492 @@
+"use client";
+
+/**
+ * Kit dell'Agenda v3 — gli stessi pezzi di Aula e della sala quiz, riprodotti
+ * 1:1 dalle anteprime approvate (piano plans/ui/002-agenda-v3.md). Niente
+ * componenti nativi del browser: caselle, scelte e interruttori sono bottoni.
+ * Pannello, foglio e menu restano sempre montati e si aprono con transform e
+ * opacity, così aprire non costa un montaggio e il contenuto non sparisce di
+ * botto alla chiusura.
+ */
+
+import * as React from "react";
+import { createPortal } from "react-dom";
+import { cn } from "@/lib/utils";
+import { LoadingDots } from "@/components/ui/loading-dots";
+import s from "./agenda.module.css";
+
+export { s as styles };
+
+/* ── Icone (tratto 2, come nelle anteprime) ────────────────────────────── */
+
+type IconProps = { size?: number; className?: string };
+const stroke = (size: number, className: string | undefined, d: React.ReactNode, sw = 2) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={sw}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className={className}
+    aria-hidden
+  >
+    {d}
+  </svg>
+);
+export const IcoClose = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="M6 6l12 12M18 6 6 18" />);
+export const IcoPrev = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="m15 18-6-6 6-6" />);
+export const IcoNext = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="m9 18 6-6-6-6" />);
+export const IcoChev = ({ size = 18, className }: IconProps) => stroke(size, cn(s.chev, className), <path d="m9 18 6-6-6-6" />);
+export const IcoDown = ({ size = 18, className }: IconProps) => stroke(size, cn(s.chev, className), <path d="m6 9 6 6 6-6" />);
+export const IcoSearch = ({ size = 20, className }: IconProps) =>
+  stroke(size, className, <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>);
+export const IcoPlus = ({ size = 18, className }: IconProps) => stroke(size, className, <path d="M12 5v14M5 12h14" />, 2.2);
+export const IcoClock = ({ size = 18, className }: IconProps) =>
+  stroke(size, className, <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, 1.8);
+export const IcoFilters = ({ size = 18, className }: IconProps) =>
+  stroke(size, className, <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>, 1.8);
+export const IcoDots = ({ size = 20, className }: IconProps) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+    <circle cx="5" cy="12" r="1.8" />
+    <circle cx="12" cy="12" r="1.8" />
+    <circle cx="19" cy="12" r="1.8" />
+  </svg>
+);
+const IcoCheck = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12 5 5 9-10" />
+  </svg>
+);
+
+/* ── Bottoni ───────────────────────────────────────────────────────────── */
+
+type BtnVariant = "primary" | "secondary" | "outline";
+export const Btn = React.forwardRef<
+  HTMLButtonElement,
+  React.ButtonHTMLAttributes<HTMLButtonElement> & {
+    variant?: BtnVariant;
+    size?: "md" | "lg";
+    block?: boolean;
+    on?: boolean;
+    /** Tre puntini al posto dell'etichetta, larghezza invariata. */
+    loading?: boolean;
+  }
+>(function Btn({ variant = "secondary", size = "md", block, on, loading, className, children, disabled, ...rest }, ref) {
+  return (
+    <button
+      ref={ref}
+      type="button"
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      className={cn(
+        s.btn,
+        s[variant],
+        size === "lg" && s.lg,
+        block && s.block,
+        on && s.on,
+        loading && s.loading,
+        className,
+      )}
+      {...rest}
+    >
+      <span className={s.btnLabel}>
+        {children}
+      </span>
+      {loading && (
+        <span className={s.btnDots}>
+          <LoadingDots />
+        </span>
+      )}
+    </button>
+  );
+});
+
+export const IconBtn = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string }>(
+  function IconBtn({ label, className, children, ...rest }, ref) {
+    return (
+      <button ref={ref} type="button" aria-label={label} className={cn(s.icon, className)} {...rest}>
+        {children}
+      </button>
+    );
+  },
+);
+
+export function TextLink({ className, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
+  return <button type="button" className={cn(s.link, className)} {...rest} />;
+}
+
+/* ── Avatar ────────────────────────────────────────────────────────────── */
+
+export const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((p) => p[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+export function Face({ name, src, size, className }: { name: string; src?: string | null; size?: number; className?: string }) {
+  const st = size ? { width: size, height: size, fontSize: Math.round(size * 0.375) } : undefined;
+  return (
+    <span className={cn(s.face, className)} style={st} aria-hidden>
+      {src ? <img src={src} alt="" /> : initials(name)}
+    </span>
+  );
+}
+
+/* ── Righe e campi ─────────────────────────────────────────────────────── */
+
+/** Riga «chiave · valore ›» che apre una sotto-vista nel pannello. Senza onClick è statica. */
+export function Row({
+  k,
+  children,
+  face,
+  sub,
+  onClick,
+}: {
+  k: React.ReactNode;
+  children: React.ReactNode;
+  face?: { name: string; src?: string | null };
+  sub?: React.ReactNode;
+  onClick?: () => void;
+}) {
+  const inner = (
+    <>
+      <span className={s.k}>{k}</span>
+      {face && <Face name={face.name} src={face.src} />}
+      <span className={s.v}>
+        {children}
+        {sub && <small className={s.small}>{sub}</small>}
+      </span>
+      {onClick && <IcoChev />}
+    </>
+  );
+  return onClick ? (
+    <button type="button" className={s.row} onClick={onClick}>
+      {inner}
+    </button>
+  ) : (
+    <div className={cn(s.row, s.rowStatic)}>{inner}</div>
+  );
+}
+
+export function Rows({ children, className }: { children: React.ReactNode; className?: string }) {
+  return <div className={cn(s.rows, className)}>{children}</div>;
+}
+
+/** Campo alto 64 che apre una scelta (data, orario, allievo…). */
+export function FieldButton({
+  children,
+  sub,
+  focus,
+  onClick,
+  chevron = "right",
+  compact,
+}: {
+  children: React.ReactNode;
+  sub?: React.ReactNode;
+  focus?: boolean;
+  /** Alto 48 (orari nei Filtri). */
+  compact?: boolean;
+  onClick?: () => void;
+  chevron?: "right" | "down" | null;
+}) {
+  return (
+    <button type="button" className={cn(s.field, compact && s.fieldCompact, focus && s.fieldFocus)} onClick={onClick}>
+      <span className={s.grow}>
+        {children}
+        {sub && <small className={s.small}>{sub}</small>}
+      </span>
+      {chevron === "right" && <IcoChev />}
+      {chevron === "down" && <IcoDown />}
+    </button>
+  );
+}
+
+/** Campo di testo alto 64 (ricerca allievo, titolo…). */
+export const FieldInput = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement> & { icon?: React.ReactNode }
+>(function FieldInput({ icon, className, ...rest }, ref) {
+  return (
+    <label className={cn(s.field, className)}>
+      {icon}
+      <input ref={ref} {...rest} />
+    </label>
+  );
+});
+
+export const TextArea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTMLAttributes<HTMLTextAreaElement>>(
+  function TextArea({ className, ...rest }, ref) {
+    return <textarea ref={ref} className={cn(s.area, className)} {...rest} />;
+  },
+);
+
+/* ── Interruttore, casella, scelta singola ─────────────────────────────── */
+
+export function Switch({ checked, onChange, children }: { checked: boolean; onChange: (v: boolean) => void; children: React.ReactNode }) {
+  return (
+    <button type="button" role="switch" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
+      <span className={s.grow}>{children}</span>
+      <span className={s.sw} />
+    </button>
+  );
+}
+
+export function Check({
+  checked,
+  onChange,
+  children,
+  face,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  children: React.ReactNode;
+  face?: { name: string; src?: string | null };
+}) {
+  return (
+    <button type="button" role="checkbox" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
+      {face && <Face name={face.name} src={face.src} />}
+      <span className={s.grow}>{children}</span>
+      <span className={s.box}>
+        <IcoCheck />
+      </span>
+    </button>
+  );
+}
+
+export function Choice<T extends string>({
+  value,
+  onChange,
+  options,
+}: {
+  value: T | null;
+  onChange: (v: T) => void;
+  options: { value: T; label: React.ReactNode; sub?: React.ReactNode }[];
+}) {
+  return (
+    <div role="radiogroup">
+      {options.map((o) => (
+        <button
+          key={o.value}
+          type="button"
+          role="radio"
+          aria-checked={o.value === value}
+          className={cn(s.opt, o.value === value && s.on)}
+          onClick={() => onChange(o.value)}
+        >
+          <span className={s.grow}>
+            {o.label}
+            {o.sub && <small className={s.small}>{o.sub}</small>}
+          </span>
+          <span className={s.radio} />
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/* ── Esc chiude l'ultimo strato aperto ─────────────────────────────────── */
+
+function useEscape(open: boolean, onClose: () => void) {
+  const cb = React.useRef(onClose);
+  cb.current = onClose;
+  React.useEffect(() => {
+    if (!open) return;
+    const h = (e: KeyboardEvent) => {
+      if (e.key === "Escape") cb.current();
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [open]);
+}
+
+function usePortal() {
+  const [el, setEl] = React.useState<HTMLElement | null>(null);
+  React.useEffect(() => setEl(document.body), []);
+  return el;
+}
+
+/* ── Pannello laterale ancorato (440) ──────────────────────────────────── */
+
+/**
+ * Sempre montato. Quando cambia `contentKey` con il pannello già aperto, il
+ * contenuto vecchio sfuma (160 ms), si scambia e quello nuovo rientra: il
+ * pannello non si chiude e non si riapre.
+ */
+export function SidePanel({
+  open,
+  onClose,
+  contentKey,
+  right,
+  footer,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  contentKey: string;
+  right?: React.ReactNode;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  useEscape(open, onClose);
+  const [shown, setShown] = React.useState({ key: contentKey, body: children, footer, right });
+  const [fading, setFading] = React.useState(false);
+  const body = React.useRef<HTMLDivElement>(null);
+  const wasOpen = React.useRef(open);
+
+  React.useEffect(() => {
+    if (!open) {
+      wasOpen.current = false;
+      return; // in chiusura il contenuto resta quello di prima fino a fine scorrimento
+    }
+    if (shown.key === contentKey || !wasOpen.current) {
+      wasOpen.current = true;
+      setShown({ key: contentKey, body: children, footer, right });
+      if (shown.key !== contentKey && body.current) body.current.scrollTop = 0;
+      return;
+    }
+    setFading(true);
+    const t = window.setTimeout(() => {
+      setShown({ key: contentKey, body: children, footer, right });
+      if (body.current) body.current.scrollTop = 0;
+      setFading(false);
+    }, 160);
+    return () => window.clearTimeout(t);
+    // children/footer/right cambiano a ogni render: si seguono senza dissolvenza se la chiave è la stessa
+  }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  return (
+    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} aria-hidden={!open}>
+      <div className={s.ph}>
+        <IconBtn label="Chiudi" onClick={onClose}>
+          <IcoClose />
+        </IconBtn>
+        <span>{shown.right}</span>
+      </div>
+      <div ref={body} className={cn(s.pb, fading && s.fade)}>
+        {shown.body}
+      </div>
+      {shown.footer && <div className={cn(s.pf, fading && s.fade)}>{shown.footer}</div>}
+    </aside>
+  );
+}
+
+/* ── Foglio centrato (come Aula) ───────────────────────────────────────── */
+
+export function Sheet({
+  open,
+  onClose,
+  title,
+  wide,
+  footer,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** Titolo centrato nella testata (Filtri). Senza, la X sta da sola e il titolo è nel corpo. */
+  title?: string;
+  wide?: boolean;
+  footer?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  useEscape(open, onClose);
+  const host = usePortal();
+  if (!host) return null;
+  return createPortal(
+    <div className={s.layer}>
+      <div className={cn(s.scrim, open && s.scrimOpen)} onClick={onClose} />
+      <div className={s.sheetWrap}>
+        <section role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, open && s.sheetOpen)}>
+          <div className={cn(s.sh, title && s.lined)}>
+            <IconBtn label="Chiudi" onClick={onClose}>
+              <IcoClose />
+            </IconBtn>
+            {title && <h2>{title}</h2>}
+          </div>
+          <div className={s.sb}>{children}</div>
+          {footer && <div className={s.sf}>{footer}</div>}
+        </section>
+      </div>
+    </div>,
+    host,
+  );
+}
+
+/* ── Menu «…» ancorato al bottone ──────────────────────────────────────── */
+
+export function Menu({
+  open,
+  onClose,
+  anchor,
+  children,
+}: {
+  open: boolean;
+  onClose: () => void;
+  anchor: React.RefObject<HTMLElement | null>;
+  children: React.ReactNode;
+}) {
+  useEscape(open, onClose);
+  const host = usePortal();
+  const ref = React.useRef<HTMLDivElement>(null);
+  const [pos, setPos] = React.useState<{ top: number; right: number }>({ top: 0, right: 0 });
+
+  React.useLayoutEffect(() => {
+    if (!open || !anchor.current) return;
+    const r = anchor.current.getBoundingClientRect();
+    setPos({ top: r.bottom + 8, right: window.innerWidth - r.right });
+  }, [open, anchor]);
+
+  React.useEffect(() => {
+    if (!open) return;
+    const h = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (ref.current?.contains(t) || anchor.current?.contains(t)) return;
+      onClose();
+    };
+    window.addEventListener("pointerdown", h, true);
+    return () => window.removeEventListener("pointerdown", h, true);
+  }, [open, onClose, anchor]);
+
+  if (!host) return null;
+  return createPortal(
+    <div className={s.layer}>
+      <div ref={ref} role="menu" aria-hidden={!open} className={cn(s.menu, open && s.menuOpen)} style={pos}>
+        {children}
+      </div>
+    </div>,
+    host,
+  );
+}
+
+export function MenuItem({
+  icon,
+  children,
+  sub,
+  onClick,
+  trailing,
+}: {
+  icon?: React.ReactNode;
+  children: React.ReactNode;
+  sub?: React.ReactNode;
+  onClick?: () => void;
+  trailing?: React.ReactNode;
+}) {
+  const Tag = onClick ? "button" : "div";
+  return (
+    <Tag type={onClick ? "button" : undefined} role="menuitem" className={s.mi} onClick={onClick} style={onClick ? undefined : { cursor: "default" }}>
+      {icon}
+      <span className={s.grow}>
+        {children}
+        {sub && <small className={s.small}>{sub}</small>}
+      </span>
+      {trailing}
+    </Tag>
+  );
+}
+
+export const MenuSep = () => <div className={s.msep} />;

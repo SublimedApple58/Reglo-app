@@ -31,6 +31,11 @@ const AutoscuoleAgendaPage = dynamic(
     })),
   { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
+// Agenda v3 (piano plans/ui/002-agenda-v3.md): solo con `?v3=1` finché non è completa.
+const AgendaV3Page = dynamic(
+  () => import("@/components/agenda-v3/AgendaV3Page").then((module) => ({ default: module.AgendaV3Page })),
+  { ssr: false },
+);
 const AutoscuoleResourcesPage = dynamic(
   () =>
     import("./AutoscuoleResourcesPage").then((module) => ({
@@ -242,6 +247,8 @@ export function AutoscuoleTabsPage() {
           )
         ) : affiliateWithReglo && agendaScope === "consorzio" ? (
           <AffiliateAgendaPage scope={agendaScope} onScope={setAgendaScope} />
+        ) : searchParams.get("v3") === "1" ? (
+          <AgendaV3Page />
         ) : (
           <AutoscuoleAgendaPage
             tabs={null}

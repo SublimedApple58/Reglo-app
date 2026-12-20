@@ -48,8 +48,9 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
 
 ## Stato
 - **Fatto**: Fase 1 (inventario e studio). Fase 2 approvata da Tiziano il 20/12 («mi piace tanto»): griglia verticale a colonne-istruttore, conferma nel pannello dopo trascina/allunga, settimana del singolo istruttore. Tutte le 14 anteprime rifatte sulla nuova griglia (`src/agenda.html` → `agenda-<stato>.html` / `-1440.png` con `tools/shoot.mjs`): week, day, one, drag, resize, dropped, create, detail, filters, menu, exam, examform, cancel, move. Gesti provati con `tools/gest.mjs` e `tools/gest2.mjs`.
-- **In corso**: Fase 3 (fondamenta).
-- **Prossimo passo**: creare `components/agenda-v3/agenda.module.css` coi token, poi il kit (`kit.tsx`), poi `AgendaV3Page` con la toolbar e l'interruttore `?v3=1` in `AutoscuoleTabsPage`; confronto affiancato con agenda-week, agenda-filters, agenda-menu.
+- **Fase 3 fatta (20/12)**: `components/agenda-v3/` con `agenda.module.css` (token di Aula, lime = `var(--brand)`, raggio = `var(--radius)`, interlinea normale come le anteprime), `kit.tsx` (Btn con `LoadingDots` a larghezza fissa, IconBtn, TextLink, Face, Row, Rows, FieldButton, FieldInput, TextArea, Switch, Check, Choice, SidePanel con dissolvenza del contenuto al cambio chiave, Sheet, Menu, MenuItem, icone), `use-agenda-data.ts` (stessa rotta bootstrap e «fuori disponibilità», cache per settimana), `AgendaV3Page.tsx` (toolbar, menu «…», foglio Filtri con Visualizzazione, pannello «Nuova guida» col segmentato dei tipi). Interruttore `?tab=agenda&v3=1` in `AutoscuoleTabsPage`. La v3 è fissata sotto la testata a tutta larghezza (il `main` della shell ha 40 px di padding e larghezza massima). Typecheck e lint puliti. Confronti affiancati in `/tmp/hiro-anteprime/web-v2/agenda-v3/fase3/` (toolbar, filtri, menu: coincidono).
+- **In corso**: —
+- **Prossimo passo**: Fase 4, griglia: estendere `use-agenda-data` (prefetch settimane vicine, rinfresco silenzioso), poi il componente `Grid` (Giorno, Settimana con tutti, Settimana di un istruttore) con i blocchi dai dati veri. Da decidere in fase 4: di domenica la Settimana «da lunedì» mostra la settimana appena finita (oggi fa così anche la v3); guardare cosa fa l'Agenda di oggi e allinearsi.
 - **Decisioni**:
   - Griglia verticale a colonne-istruttore (vincolo di Tiziano, 20/12).
   - Settimana con tutti = giorni × sottocolonne istruttore con scorrimento orizzontale agganciato ai giorni; in più la settimana del singolo istruttore per vederla tutta. A 1440 con 7 istruttori si vedono circa due giorni: è il prezzo delle colonne leggibili (sotto i 90 px i nomi non si leggono).
@@ -61,4 +62,4 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
   - Presenza solo dal giorno della guida in poi, selettore vuoto finché non si segna.
   - Testo #222 sul lime (oggi, linea dell'ora); bozze sempre grigie, mai lime.
 - **Risposte di Tiziano (20/12)**: conferma nel pannello dopo trascina/allunga; settimana del singolo istruttore ok; nota del giorno sotto la data.
-- **File toccati**: solo questo piano (anteprime in /tmp).
+- **File toccati**: questo piano; `components/agenda-v3/` (agenda.module.css, kit.tsx, use-agenda-data.ts, AgendaV3Page.tsx); `components/pages/Autoscuole/AutoscuoleTabsPage.tsx` (solo l'interruttore `?v3=1`).
