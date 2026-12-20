@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
-import { AgendaMenu, DEFAULT_FILTERS, FiltersSheet, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
+import { AgendaFilters, AgendaMenu, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
 import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal";
 import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
@@ -114,7 +114,6 @@ export function AgendaV3Page() {
   /* toolbar */
   const moreRef = React.useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
-  const [filtersOpen, setFiltersOpen] = React.useState(false);
   const [sheet, setSheet] = React.useState<null | "note" | "holiday" | "print" | "legend" | "outside">(null);
   const [printData, setPrintData] = React.useState<AgendaPrintData | null>(null);
   const [outsideList, setOutsideList] = React.useState<OutOfAvailabilityAppointment[]>([]);
@@ -278,11 +277,13 @@ export function AgendaV3Page() {
           ]}
         />
         <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca allievo o istruttore" ariaLabel="Cerca in agenda" />
-        <Btn variant="outline" onClick={() => setFiltersOpen(true)}>
-          <IcoFilters />
-          Filtri
-          {filterCount(filters) > 0 && <span className={s.fcount}>{filterCount(filters)}</span>}
-        </Btn>
+        <AgendaFilters
+          value={filters}
+          onChange={setFilters}
+          instructors={data?.instructors ?? []}
+          vehicles={data?.vehiclesEnabled === false ? [] : data?.vehicles ?? []}
+          countFor={(f) => applyFilters(fullModel, data, f, deferredQuery).count}
+        />
         <IconBtn label="Altro" ref={moreRef} onClick={() => setMenuOpen((o) => !o)}>
           <IcoDots />
         </IconBtn>
@@ -352,15 +353,6 @@ export function AgendaV3Page() {
           if (document.fullscreenElement) void document.exitFullscreen();
           else void rootRef.current?.requestFullscreen();
         }}
-      />
-      <FiltersSheet
-        open={filtersOpen}
-        onClose={() => setFiltersOpen(false)}
-        value={filters}
-        onChange={setFilters}
-        instructors={data?.instructors ?? []}
-        vehicles={data?.vehiclesEnabled === false ? [] : data?.vehicles ?? []}
-        total={model.count}
       />
       <LegendSheet open={sheet === "legend"} onClose={() => setSheet(null)} settings={settings} />
       <DayNoteDialog

@@ -49,7 +49,7 @@ import {
   type Sort,
   type View,
 } from "./model";
-import { bulkBlockPanel, filtersPanel, type FiltersSub } from "./panels";
+import { bulkBlockPanel, StudentFilters } from "./panels";
 import { loadProfile } from "./profile-cache";
 import { prefetchFormer, prefetchInvite, useFormer, useInvite, useNewStudent } from "./sheets";
 import { AffiliateProfile } from "./AffiliateProfile";
@@ -67,7 +67,7 @@ const EMPTY_TITLES: Record<PhaseView, string> = {
   patentati: "Nessun patentato",
 };
 
-type Panel = { kind: "filters"; sub: FiltersSub } | { kind: "bulk" } | { kind: "new" } | { kind: "invite" } | { kind: "former"; userId: string; assignName: boolean } | null;
+type Panel = { kind: "bulk" } | { kind: "new" } | { kind: "invite" } | { kind: "former"; userId: string; assignName: boolean } | null;
 
 export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = {}) {
   const company = useAtomValue(companyAtom);
@@ -330,23 +330,13 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     for (const st of boot?.students ?? []) if (st.licenseCategory) set.add(st.licenseCategory);
     return [...set].sort((a, b) => a.localeCompare(b, "it", { numeric: true }));
   }, [boot?.students]);
-  const shownCount = isPhaseView(view) ? groups[view].length : visible.length;
+  const countFor = (f: ListFilters) => {
+    const list = applyFilters(boot?.students ?? [], f);
+    const found = deferredQuery.trim() ? list.filter((st) => matchesQuery(st, deferredQuery)) : list;
+    return isPhaseView(view) ? byPhase(found, sort, order)[view].length : found.length;
+  };
   const panelContent =
-    panel?.kind === "filters"
-      ? filtersPanel({
-          sub: panel.sub,
-          setSub: (sub) => setPanel({ kind: "filters", sub }),
-          filters,
-          onFilters: setFilters,
-          sort,
-          onSort: setSort,
-          licenses,
-          instructors: (boot?.instructors ?? []).map((i) => ({ value: i.id, label: i.name })),
-          locations: (boot?.locations ?? []).map((l) => ({ value: l.id, label: l.name })),
-          total: shownCount,
-          onClose: () => setPanel(null),
-        })
-      : panel?.kind === "bulk"
+    panel?.kind === "bulk"
         ? bulkBlockPanel({
             count: selectedList.length,
             mode: bulkMode,
@@ -473,11 +463,18 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         <div className={s.head}>
           <h1 className={s.title}>Allievi</h1>
           <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca per nome, email o telefono" ariaLabel="Cerca allievo" />
-          <Btn variant="outline" className={s.headBtn} onClick={() => setPanel({ kind: "filters", sub: "main" })}>
-            <IcoFilters />
-            <span className={s.label}>Filtri</span>
-            {nFilters > 0 && <span className={s.fcount}>{nFilters}</span>}
-          </Btn>
+          <StudentFilters
+            filters={filters}
+            onFilters={setFilters}
+            sort={sort}
+            onSort={setSort}
+            licenses={licenses}
+            instructors={(boot?.instructors ?? []).map((i) => ({ value: i.id, label: i.name }))}
+            locations={(boot?.locations ?? []).map((l) => ({ value: l.id, label: l.name }))}
+            countFor={countFor}
+            className={s.headBtn}
+            labelClassName={s.label}
+          />
           {!affiliate && (
           <IconBtn
             label="Altro"

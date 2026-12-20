@@ -1,37 +1,32 @@
 "use client";
 
 /**
- * Allievi v2 — contenuti del pannello laterale della lista (anteprime l-filtri e
- * s-blocco): Filtri, con istruttore e luogo in una vista a parte (scelta lunga =
- * vista a parte con i suggeriti), e il blocco di massa delle prenotazioni.
- * Il pannello è uno solo (`SidePanel` del kit), cambia solo il contenuto.
+ * Allievi v2 — filtri della lista (menu + dialog condivisi con l'Agenda) e
+ * contenuto del pannello laterale per il blocco di massa delle prenotazioni.
  */
 
 import * as React from "react";
 
-import { Back } from "@/components/agenda-v3/panel-kit";
-import { Btn, Check, Choice, Row, Rows, Switch } from "@/components/agenda-v3/kit";
+import { Btn, Choice, Switch } from "@/components/agenda-v3/kit";
+import { FilterChecklist, FilterDialog, FilterMenuButton, summaryOf, type FilterEntry } from "@/components/agenda-v3/filter-menu";
 import { DatePickerInput } from "@/components/ui/date-picker";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { cn } from "@/lib/utils";
 
 import { NO_VALUE, type ListFilters, type Sort } from "./model";
 import s from "./students.module.css";
 
 type Option = { value: string; label: string };
 
-const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
-const summary = (values: string[], options: Option[], none: string) => {
-  if (!values.length) return "Tutti";
-  const names = values.map((v) => (v === NO_VALUE ? none : options.find((o) => o.value === v)?.label ?? v));
-  return names.length > 2 ? `${names.slice(0, 2).join(", ")} e altri ${names.length - 2}` : names.join(", ");
-};
 
-export type FiltersSub = "main" | "instructor" | "location";
+/**
+ * Filtri della lista (piano 005, 20/12/2026): da pannello laterale a menu +
+ * dialog stretto, lo stesso componente dell'Agenda (`agenda-v3/filter-menu`).
+ * Ogni filtro si cambia nel suo dialog e si scrive con la CTA «Mostra N allievi»,
+ * contata sulla bozza.
+ */
+type FKey = "sort" | "license" | "transmission" | "instructor" | "location" | "ready";
+const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
-export function filtersPanel({
-  sub,
-  setSub,
+export function StudentFilters({
   filters,
   onFilters,
   sort,
@@ -39,11 +34,10 @@ export function filtersPanel({
   licenses,
   instructors,
   locations,
-  total,
-  onClose,
+  countFor,
+  labelClassName,
+  className,
 }: {
-  sub: FiltersSub;
-  setSub: (v: FiltersSub) => void;
   filters: ListFilters;
   onFilters: (f: ListFilters) => void;
   sort: Sort;
@@ -51,129 +45,108 @@ export function filtersPanel({
   licenses: string[];
   instructors: Option[];
   locations: Option[];
-  total: number;
-  onClose: () => void;
+  countFor: (f: ListFilters) => number;
+  labelClassName?: string;
+  className?: string;
 }) {
+  const [open, setOpen] = React.useState(false);
+  const [k, setK] = React.useState<FKey>("sort");
+  const [draft, setDraft] = React.useState<ListFilters>(filters);
+  const [draftSort, setDraftSort] = React.useState<Sort>(sort);
   const f = filters;
-  const set = (patch: Partial<ListFilters>) => onFilters({ ...f, ...patch });
-  const footer = (
-    <div className={s.pfRow}>
-      <Btn
-        variant="secondary"
-        size="lg"
-        style={{ flex: "0 0 auto" }}
-        onClick={() => onFilters({ license: [], transmission: [], location: [], instructor: [], onlyReady: false })}
+  const set = (patch: Partial<ListFilters>) => setDraft((d) => ({ ...d, ...patch }));
+
+  const insOpts = [...instructors.map((o) => ({ ...o, face: true })), { value: NO_VALUE, label: "Senza istruttore" }];
+  const locOpts = [...locations, { value: NO_VALUE, label: "Senza luogo" }];
+  const licOpts = licenses.map((l) => ({ value: l, label: l }));
+  const trans = (t: string[]) => (t.length === 1 ? (t[0] === "manual" ? "Manuale" : "Automatico") : "Tutti");
+
+  const entries: FilterEntry[] = [
+    { key: "sort", label: "Ordina per", summary: sort === "name" ? "Nome" : "Più recenti", active: false },
+    ...(licenses.length > 1
+      ? [{ key: "license", label: "Patente", summary: summaryOf(f.license, licOpts, "Tutte"), active: f.license.length > 0, sepBefore: true }]
+      : []),
+    { key: "transmission", label: "Cambio", summary: trans(f.transmission), active: f.transmission.length > 0, sepBefore: licenses.length <= 1 },
+    ...(instructors.length > 0
+      ? [{ key: "instructor", label: "Istruttore", summary: summaryOf(f.instructor, insOpts), active: f.instructor.length > 0 }]
+      : []),
+    ...(locations.length > 1 ? [{ key: "location", label: "Luogo", summary: summaryOf(f.location, locOpts), active: f.location.length > 0 }] : []),
+    { key: "ready", label: "Esame", summary: f.onlyReady ? "Solo pronti" : "Tutti", active: f.onlyReady },
+  ];
+
+  const pick = (key: string) => {
+    setDraft(filters);
+    setDraftSort(sort);
+    setK(key as FKey);
+    setOpen(true);
+  };
+  const apply = () => {
+    if (k === "sort") onSort(draftSort);
+    else onFilters(draft);
+    setOpen(false);
+  };
+  const total = countFor(draft);
+  const title = { sort: "Ordina per", license: "Patente", transmission: "Cambio", instructor: "Istruttore", location: "Luogo", ready: "Esame" }[k];
+  const resetDisabled =
+    k === "sort"
+      ? draftSort === "recent"
+      : k === "ready"
+        ? !draft.onlyReady
+        : k === "transmission"
+          ? !draft.transmission.length
+          : !draft[k].length;
+  const reset = () => {
+    if (k === "sort") setDraftSort("recent");
+    else if (k === "ready") set({ onlyReady: false });
+    else set({ [k]: [] });
+  };
+
+  return (
+    <>
+      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onFilters(NO_FILTERS)} className={className} labelClassName={labelClassName} />
+      <FilterDialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title={title}
+        onReset={reset}
+        resetDisabled={resetDisabled}
+        cta={k === "sort" ? "Applica" : total === 1 ? "Mostra 1 allievo" : `Mostra ${total} allievi`}
+        onApply={apply}
       >
-        Azzera
-      </Btn>
-      <Btn variant="primary" size="lg" onClick={onClose}>
-        {total === 1 ? "Mostra 1 allievo" : `Mostra ${total} allievi`}
-      </Btn>
-    </div>
-  );
-
-  if (sub !== "main") {
-    const isIns = sub === "instructor";
-    const options = isIns ? instructors : locations;
-    const key = isIns ? "instructor" : "location";
-    const values = f[key];
-    return {
-      key: `filters-${sub}`,
-      footer,
-      body: (
-        <>
-          <Back onClick={() => setSub("main")} />
-          <div className={s.ptitle}>{isIns ? "Istruttore" : "Luogo"}</div>
-          <Check checked={values.length === 0} onChange={() => set({ [key]: [] })}>
-            {isIns ? "Tutti gli istruttori" : "Tutti i luoghi"}
-          </Check>
-          {options.map((o) => (
-            <Check
-              key={o.value}
-              face={isIns ? { name: o.label } : undefined}
-              checked={values.includes(o.value)}
-              onChange={() => set({ [key]: flip(values, o.value) })}
-            >
-              {o.label}
-            </Check>
-          ))}
-          <Check checked={values.includes(NO_VALUE)} onChange={() => set({ [key]: flip(values, NO_VALUE) })}>
-            {isIns ? "Senza istruttore" : "Senza luogo"}
-          </Check>
-        </>
-      ),
-    };
-  }
-
-  const transmission = f.transmission.length === 1 ? f.transmission[0]! : "all";
-  return {
-    key: "filters",
-    footer,
-    body: (
-      <>
-        <div className={s.ptitle}>Filtri</div>
-        <div className={s.lbl}>Ordina per</div>
-        <SegmentedControl
-          fluid
-          value={sort}
-          onChange={onSort}
-          options={[
-            { value: "recent", label: "Più recenti" },
-            { value: "name", label: "Nome" },
-          ]}
-        />
-        {licenses.length > 1 && (
-          <>
-            <div className={s.lbl}>Patente</div>
-            <div className={s.chips}>
-              <button type="button" className={cn(s.chip, !f.license.length && s.chipOn)} onClick={() => set({ license: [] })}>
-                Tutte
-              </button>
-              {licenses.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  aria-pressed={f.license.includes(l)}
-                  className={cn(s.chip, f.license.includes(l) && s.chipOn)}
-                  onClick={() => set({ license: flip(f.license, l) })}
-                >
-                  {l}
-                </button>
-              ))}
-            </div>
-          </>
-        )}
-        <div className={s.lbl}>Cambio</div>
-        <SegmentedControl
-          fluid
-          value={transmission}
-          onChange={(v) => set({ transmission: v === "all" ? [] : [v] })}
-          options={[
-            { value: "all", label: "Tutti" },
-            { value: "manual", label: "Manuale" },
-            { value: "automatic", label: "Automatico" },
-          ]}
-        />
-        <div style={{ marginTop: 12 }}>
-          <Rows>
-            {instructors.length > 0 && (
-              <Row k="Istruttore" onClick={() => setSub("instructor")}>
-                {summary(f.instructor, instructors, "Senza istruttore")}
-              </Row>
-            )}
-            {locations.length > 1 && (
-              <Row k="Luogo" onClick={() => setSub("location")}>
-                {summary(f.location, locations, "Senza luogo")}
-              </Row>
-            )}
-          </Rows>
-          <Switch checked={f.onlyReady} onChange={(v) => set({ onlyReady: v })}>
+        {k === "sort" ? (
+          <Choice
+            value={draftSort}
+            onChange={setDraftSort}
+            options={[
+              { value: "recent", label: "Più recenti" },
+              { value: "name", label: "Nome" },
+            ]}
+          />
+        ) : k === "transmission" ? (
+          <Choice
+            value={draft.transmission.length === 1 ? draft.transmission[0]! : "all"}
+            onChange={(v) => set({ transmission: v === "all" ? [] : [v] })}
+            options={[
+              { value: "all", label: "Tutti" },
+              { value: "manual", label: "Manuale" },
+              { value: "automatic", label: "Automatico" },
+            ]}
+          />
+        ) : k === "ready" ? (
+          <Switch checked={draft.onlyReady} onChange={(v) => set({ onlyReady: v })}>
             Solo pronti per l&apos;esame
           </Switch>
-        </div>
-      </>
-    ),
-  };
+        ) : (
+          <FilterChecklist
+            options={k === "license" ? licOpts : k === "instructor" ? insOpts : locOpts}
+            selected={draft[k]}
+            onChange={(sel) => set({ [k]: sel })}
+            allLabel={k === "license" ? "Tutte" : k === "instructor" ? "Tutti gli istruttori" : "Tutti i luoghi"}
+          />
+        )}
+      </FilterDialog>
+    </>
+  );
 }
 
 /* ── blocco di massa ─────────────────────────────────────────────────────── */

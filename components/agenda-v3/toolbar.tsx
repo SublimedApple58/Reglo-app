@@ -19,6 +19,9 @@ import {
 } from "@/lib/autoscuole/agenda-color-criterion";
 import type { AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
 import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, styles as s } from "./kit";
+import { FilterChecklist, FilterDialog, FilterMenuButton, type FilterEntry } from "./filter-menu";
+import { TimePickerInput } from "@/components/ui/time-picker";
+import { TIME_FIELD } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { hm, type GridBlock, type WeekModel } from "./model";
 import type { AgendaSettings } from "./use-agenda-data";
 import type { Boot } from "./panel-kit";
@@ -161,7 +164,7 @@ export function applyFilters(model: WeekModel, boot: Boot | null, f: Filters, qu
   return { ...next, ...hours(next) };
 }
 
-/* ── foglio Filtri ────────────────────────────────────────────────────── */
+/* ── Filtri (piano 005: come in produzione, ripuliti in v2) ─────────────── */
 
 const WEEKDAYS = [
   { d: 1, l: "Lun" },
@@ -172,154 +175,203 @@ const WEEKDAYS = [
   { d: 6, l: "Sab" },
   { d: 0, l: "Dom" },
 ];
-const HOURS = Array.from({ length: 25 }, (_, h) => h);
+const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
-export function FiltersSheet({
-  open,
-  onClose,
+type FilterKey = "ins" | "veh" | "type" | "state" | "view";
+type ListKey = "offIns" | "offVeh" | "offTypes" | "offStates";
+
+/** Le liste dei filtri v3 sono «spenti»: nel dialog si sceglie chi si vede. */
+const daysText = (days: number[]) => {
+  const sorted = DAY_ORDER.filter((d) => days.includes(d));
+  if (sorted.length === 7) return "Tutti i giorni";
+  const idx = sorted.map((d) => DAY_ORDER.indexOf(d));
+  const run = idx.every((v, i) => i === 0 || v === idx[i - 1] + 1);
+  const lab = (d: number) => WEEKDAYS.find((w) => w.d === d)!.l.toLowerCase();
+  return run && sorted.length > 2 ? `${lab(sorted[0])}–${lab(sorted[sorted.length - 1])}` : sorted.map(lab).join(", ");
+};
+const hourLabel = (h: number) => `${String(h).padStart(2, "0")}:00`;
+
+/**
+ * Bottone «Filtri» della barra dell'Agenda v3: menu con Istruttore, Veicolo,
+ * Tipo, Stato e Vista; ogni voce apre il suo dialog stretto. Si scrive solo con
+ * la CTA («Mostra N guide»), contata sulla bozza con `countFor`.
+ */
+export function AgendaFilters({
   value,
   onChange,
   instructors,
   vehicles,
-  total,
+  countFor,
 }: {
-  open: boolean;
-  onClose: () => void;
   value: Filters;
   onChange: (f: Filters) => void;
   instructors: { id: string; name: string }[];
   vehicles: { id: string; name: string }[];
-  total: number;
+  countFor: (f: Filters) => number;
 }) {
+  const [open, setOpen] = React.useState<FilterKey | null>(null);
+  const [shownKey, setShownKey] = React.useState<FilterKey>("ins");
+  const [draft, setDraft] = React.useState<Filters>(value);
   const f = value;
-  const set = (patch: Partial<Filters>) => onChange({ ...f, ...patch });
-  const flip = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
+
+  const insOpts = instructors.map((i) => ({ value: i.id, label: i.name, face: true }));
+  const vehOpts = vehicles.map((v) => ({ value: v.id, label: v.name }));
+  const typeOpts = TYPE_FILTERS.map((t) => ({ value: t.label, label: t.label }));
+  const stateOpts = STATE_FILTERS.map((t) => ({ value: t.label, label: t.label }));
+  const optsOf: Record<ListKey, { value: string; label: string; face?: boolean }[]> = {
+    offIns: insOpts,
+    offVeh: vehOpts,
+    offTypes: typeOpts,
+    offStates: stateOpts,
+  };
+  const listOf: Record<Exclude<FilterKey, "view">, ListKey> = { ins: "offIns", veh: "offVeh", type: "offTypes", state: "offStates" };
+
+  /** Visibili = tutti meno gli spenti; nessuno spento = «Tutti» (lista vuota). */
+  const selectedOf = (fl: Filters, k: ListKey) => {
+    const off = fl[k];
+    return off.length ? optsOf[k].map((o) => o.value).filter((v) => !off.includes(v)) : [];
+  };
+  const setSelected = (k: ListKey, sel: string[]) =>
+    setDraft((d) => ({ ...d, [k]: sel.length ? optsOf[k].map((o) => o.value).filter((v) => !sel.includes(v)) : [] }));
+
+  const summary = (k: ListKey) => {
+    const off = f[k];
+    if (!off.length) return "Tutti";
+    const shown = optsOf[k].filter((o) => !off.includes(o.value));
+    if (!shown.length) return "Nessuno";
+    return shown.length <= 2 ? shown.map((o) => o.label).join(", ") : `${shown.length} di ${optsOf[k].length}`;
+  };
+  const viewSummary = `${daysText(f.days)}, ${hourLabel(f.startHour)}–${hourLabel(f.endHour)}`;
+
+  const entries: FilterEntry[] = [
+    { key: "ins", label: "Istruttore", summary: summary("offIns"), active: f.offIns.length > 0 },
+    ...(vehicles.length ? [{ key: "veh", label: "Veicolo", summary: summary("offVeh"), active: f.offVeh.length > 0 }] : []),
+    { key: "type", label: "Tipo di guida", summary: summary("offTypes"), active: f.offTypes.length > 0 },
+    {
+      key: "state",
+      label: "Stato",
+      summary: f.offStates.length ? summary("offStates") : f.cancelled ? "Tutti" : "Senza annullate",
+      active: f.offStates.length > 0 || !f.cancelled,
+    },
+    { key: "view", label: "Vista", summary: viewSummary, active: false, sepBefore: true },
+  ];
+
+  const pick = (key: string) => {
+    setDraft(value);
+    setShownKey(key as FilterKey);
+    setOpen(key as FilterKey);
+  };
+  const apply = () => {
+    onChange({ ...draft, zoom: value.zoom });
+    setOpen(null);
+  };
+
+  const k = shownKey;
+  const total = countFor(draft);
+  const cta = k === "view" ? "Applica" : total === 1 ? "Mostra 1 guida" : `Mostra ${total} guide`;
+  const title = { ins: "Istruttore", veh: "Veicolo", type: "Tipo di guida", state: "Stato", view: "Vista" }[k];
+  const resetDisabled =
+    k === "view"
+      ? draft.weekMode === DEFAULT_FILTERS.weekMode &&
+        draft.days.join() === DEFAULT_FILTERS.days.join() &&
+        draft.startHour === DEFAULT_FILTERS.startHour &&
+        draft.endHour === DEFAULT_FILTERS.endHour
+      : k === "state"
+        ? !draft.offStates.length && draft.cancelled
+        : !draft[listOf[k]].length;
+  const reset = () =>
+    setDraft((d) =>
+      k === "view"
+        ? { ...d, weekMode: DEFAULT_FILTERS.weekMode, days: DEFAULT_FILTERS.days, startHour: DEFAULT_FILTERS.startHour, endHour: DEFAULT_FILTERS.endHour }
+        : k === "state"
+          ? { ...d, offStates: [], cancelled: true }
+          : { ...d, [listOf[k]]: [] },
+    );
+
   return (
-    <Sheet
-      open={open}
-      onClose={onClose}
-      title="Filtri"
-      wide
-      footer={
-        <>
-          <TextLink onClick={() => onChange({ ...DEFAULT_FILTERS, zoom: f.zoom })}>Cancella tutto</TextLink>
-          <Btn variant="primary" size="lg" onClick={onClose}>
-            {total === 1 ? "Mostra 1 guida" : `Mostra ${total} guide`}
-          </Btn>
-        </>
-      }
-    >
-      <div className={s.fsec}>
-        <h3>Istruttori</h3>
-        <div className={s.grid2}>
-          {instructors.map((i) => (
-            <Check key={i.id} face={{ name: i.name }} checked={!f.offIns.includes(i.id)} onChange={() => set({ offIns: flip(f.offIns, i.id) })}>
-              {i.name}
-            </Check>
-          ))}
-        </div>
-      </div>
-      <div className={s.fsec}>
-        <h3>Tipo di guida</h3>
-        <div className={s.grid3}>
-          {TYPE_FILTERS.map((t) => (
-            <Check key={t.label} checked={!f.offTypes.includes(t.label)} onChange={() => set({ offTypes: flip(f.offTypes, t.label) })}>
-              {t.label}
-            </Check>
-          ))}
-        </div>
-      </div>
-      <div className={s.fsec}>
-        <h3>Stato</h3>
-        <div className={s.grid2}>
-          {STATE_FILTERS.map((t) => (
-            <Check key={t.label} checked={!f.offStates.includes(t.label)} onChange={() => set({ offStates: flip(f.offStates, t.label) })}>
-              {t.label}
-            </Check>
-          ))}
-        </div>
-        <div style={{ marginTop: 8 }}>
-          <Switch checked={f.cancelled} onChange={(v) => set({ cancelled: v })}>
-            Mostra le guide annullate
-          </Switch>
-        </div>
-      </div>
-      {vehicles.length > 0 && (
-        <div className={s.fsec}>
-          <h3>Veicoli</h3>
-          <div className={s.grid2}>
-            {vehicles.map((v) => (
-              <Check key={v.id} checked={!f.offVeh.includes(v.id)} onChange={() => set({ offVeh: flip(f.offVeh, v.id) })}>
-                {v.name}
-              </Check>
-            ))}
+    <>
+      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onChange({ ...DEFAULT_FILTERS, zoom: f.zoom, weekMode: f.weekMode, days: f.days, startHour: f.startHour, endHour: f.endHour })} />
+      <FilterDialog
+        open={open !== null}
+        onClose={() => setOpen(null)}
+        title={title}
+        onReset={reset}
+        resetDisabled={resetDisabled}
+        cta={cta}
+        onApply={apply}
+        ctaDisabled={k === "view" && draft.endHour <= draft.startHour}
+      >
+        {k === "view" ? (
+          <div>
+            <div className={s.fsub}>Settimana</div>
+            <SegmentedControl
+              fluid
+              value={draft.weekMode}
+              onChange={(v) => setDraft((d) => ({ ...d, weekMode: v }))}
+              options={[
+                { value: "monday", label: "Da lunedì" },
+                { value: "rolling", label: "7 giorni da oggi" },
+              ]}
+            />
+            <div className={s.fsub}>Giorni</div>
+            <div className={s.days}>
+              {WEEKDAYS.map(({ d, l }) => {
+                const on = draft.days.includes(d);
+                return (
+                  <button
+                    key={l}
+                    type="button"
+                    className={cn(s.day, on && s.dayOn)}
+                    aria-pressed={on}
+                    onClick={() =>
+                      setDraft((x) => ({ ...x, days: on ? (x.days.length > 1 ? x.days.filter((y) => y !== d) : x.days) : [...x.days, d] }))
+                    }
+                  >
+                    {l}
+                  </button>
+                );
+              })}
+            </div>
+            <div className={s.fsub}>Orario</div>
+            <div className={s.ftimes} role="group" aria-label="Orario della griglia">
+              <TimePickerInput
+                value={hourLabel(draft.startHour)}
+                onChange={(v) => {
+                  const h = Number(v.slice(0, 2));
+                  setDraft((d) => ({ ...d, startHour: h, endHour: Math.max(d.endHour, h + 1) }));
+                }}
+                minuteStep={60}
+                className={TIME_FIELD}
+              />
+              <span className={s.muted}>–</span>
+              <TimePickerInput
+                value={hourLabel(draft.endHour)}
+                onChange={(v) => setDraft((d) => ({ ...d, endHour: v.startsWith("24") ? 24 : Number(v.slice(0, 2)) }))}
+                minuteStep={60}
+                maxTime="24:00"
+                className={TIME_FIELD}
+              />
+            </div>
+            <p className={s.fhint}>Le guide fuori orario allargano comunque la griglia.</p>
           </div>
-        </div>
-      )}
-      <div className={s.fsec}>
-        <h3>Visualizzazione</h3>
-        <p className={s.lbl} style={{ fontWeight: 500 }}>
-          Settimana
-        </p>
-        <div style={{ maxWidth: 420 }}>
-          <SegmentedControl
-            fluid
-            className={s.segLg}
-            value={f.weekMode}
-            onChange={(v) => set({ weekMode: v })}
-            options={[
-              { value: "monday", label: "Da lunedì" },
-              { value: "rolling", label: "7 giorni da oggi" },
-            ]}
-          />
-        </div>
-        <p className={s.lbl} style={{ fontWeight: 500, marginTop: 28 }}>
-          Giorni
-        </p>
-        <div className={s.days}>
-          {WEEKDAYS.map(({ d, l }) => {
-            const on = f.days.includes(d);
-            return (
-              <button
-                key={l}
-                type="button"
-                className={cn(s.day, on && s.dayOn)}
-                aria-pressed={on}
-                onClick={() => set({ days: on ? (f.days.length > 1 ? f.days.filter((x) => x !== d) : f.days) : [...f.days, d] })}
-              >
-                {l}
-              </button>
-            );
-          })}
-        </div>
-        <p className={s.lbl} style={{ fontWeight: 500, marginTop: 28 }}>
-          Orario
-        </p>
-        <div className={s.two} style={{ maxWidth: 420 }}>
-          <label className={s.field}>
-            <span className={s.muted}>Dalle</span>
-            <select value={f.startHour} onChange={(e) => set({ startHour: Number(e.target.value), endHour: Math.max(f.endHour, Number(e.target.value) + 1) })}>
-              {HOURS.slice(0, 24).map((h) => (
-                <option key={h} value={h}>
-                  {hm(h * 60)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className={s.field}>
-            <span className={s.muted}>Alle</span>
-            <select value={f.endHour} onChange={(e) => set({ endHour: Number(e.target.value) })}>
-              {HOURS.filter((h) => h > f.startHour).map((h) => (
-                <option key={h} value={h}>
-                  {hm(h * 60)}
-                </option>
-              ))}
-            </select>
-          </label>
-        </div>
-        <p className={s.who}>Le guide fuori da questo orario allargano comunque la griglia.</p>
-      </div>
-    </Sheet>
+        ) : (
+          <div>
+            <FilterChecklist
+              options={optsOf[listOf[k]]}
+              selected={selectedOf(draft, listOf[k])}
+              onChange={(sel) => setSelected(listOf[k], sel)}
+            />
+            {k === "state" && (
+              <div style={{ marginTop: 8 }}>
+                <Switch checked={draft.cancelled} onChange={(v) => setDraft((d) => ({ ...d, cancelled: v }))}>
+                  Mostra le guide annullate
+                </Switch>
+              </div>
+            )}
+          </div>
+        )}
+      </FilterDialog>
+    </>
   );
 }
 
