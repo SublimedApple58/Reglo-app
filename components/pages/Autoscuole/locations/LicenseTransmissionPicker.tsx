@@ -99,16 +99,10 @@ export function LicenseTransmissionPicker({
 
   return (
     <>
-      <div className="mt-5 flex items-baseline justify-between gap-2.5">
-        <div className="text-[14px] font-normal text-[#222222]">Patenti e cambio</div>
-        {categories.length > 0 && (
-          <div className="text-[13px] font-normal text-[#6a6a6a]" data-testid="location-license-count">
-            {categories.length} {categories.length === 1 ? "patente" : "patenti"}
-          </div>
-        )}
-      </div>
-      <div className="mt-2 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
-        <div className="flex flex-wrap gap-x-6 gap-y-4 p-4">
+      <div className="mt-6 text-[14px] font-normal text-[#222222]">Patenti e cambio</div>
+      {/* Gruppi a filo del dialog: niente riquadro dentro il riquadro. */}
+      <div className="mt-2">
+        <div className="flex flex-wrap gap-x-6 gap-y-4 pb-4">
           {groups.map((group) => (
             <div key={group.label} className="min-w-0">
               <div className="mb-2 text-[13px] font-normal text-[#6a6a6a]">{group.label}</div>
@@ -149,7 +143,7 @@ export function LicenseTransmissionPicker({
         >
           <div className="overflow-hidden">
             <div className="border-t border-[#ebebeb] pb-1.5">
-              <div className="flex items-baseline justify-between px-4 pb-0.5 pt-3">
+              <div className="flex items-baseline justify-between pb-0.5 pt-3">
                 <span className="text-[14px] font-normal text-[#222222]">Cambio</span>
               </div>
               {withGear.map((category) => {
@@ -169,7 +163,7 @@ export function LicenseTransmissionPicker({
                     <div className="overflow-hidden">
                       <div
                         className={cn(
-                          "flex min-h-[60px] min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-4 py-2.5 sm:flex-nowrap",
+                          "flex min-h-[60px] min-w-0 flex-wrap items-center gap-x-3 gap-y-2 py-2.5 sm:flex-nowrap",
                           category !== firstShown && "border-t border-[#ebebeb]",
                         )}
                         data-testid={`location-gear-row-${category}`}
@@ -226,9 +220,6 @@ export function LicenseTransmissionPicker({
             </div>
           </div>
         </div>
-      </div>
-      <div className="mt-2 text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
-        Una patente può stare in più luoghi.
       </div>
     </>
   );

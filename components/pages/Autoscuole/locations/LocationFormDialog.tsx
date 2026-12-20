@@ -192,9 +192,8 @@ export function LocationFormDialog({
     : initialValue?.id
       ? "Modifica luogo guida"
       : "Nuovo luogo guida";
-  const subtitle = isEditSede
-    ? "Modificabile solo dal titolare. Usata come luogo di default."
-    : "Un luogo extra da cui le guide possono partire.";
+  // Solo la sede ha una riga d'aiuto: dice chi può modificarla.
+  const subtitle = isEditSede ? "Modificabile solo dal titolare. Usata come luogo di default." : null;
 
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
@@ -221,7 +220,7 @@ export function LocationFormDialog({
           data-testid="location-dialog-body"
         >
           <div>
-        <p className="mb-5 text-[14px] leading-[1.45] text-[#6a6a6a]">{subtitle}</p>
+        {subtitle && <p className="mb-5 text-[14px] leading-[1.45] text-[#6a6a6a]">{subtitle}</p>}
         {/* ── Nome ── */}
         <div className="mb-2 text-[14px] font-normal text-[#222222]">Nome del luogo</div>
         <input
