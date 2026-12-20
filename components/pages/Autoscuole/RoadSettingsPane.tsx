@@ -155,15 +155,14 @@ export function RoadSettingsPane() {
     <div className="-mt-7" data-testid="road-settings-pane">
       {/* REG-656: senza l'indirizzo della sede il titolare viene fermato qui come nelle pagine Road. */}
       <RoadHeadquartersGate />
-      <p className="max-w-[680px] text-[15px] leading-[1.5] text-[#6a6a6a]">
-        Durante la guida l&apos;istruttore segna gli errori sul punto esatto del percorso. Qui scegli quali
-        segnalazioni avere sotto mano oltre a quelle di base.
+      <p className="max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
+        In guida l&apos;istruttore segna gli errori sul punto esatto del percorso.
       </p>
 
-      <div className="mt-[30px] text-base font-semibold text-[#222222]">Il giro</div>
-      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="road-plan-settings">
+      <div className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Il giro</div>
+      <div className="mt-1" data-testid="road-plan-settings">
         {!plan ? (
-          <div className="space-y-3 p-[18px]">
+          <div className="space-y-3 py-5">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-2/3" />
           </div>
@@ -192,10 +191,10 @@ export function RoadSettingsPane() {
       </div>
 
       {/* Ricca 07/11: guida partita prima dell'orario prenotato. */}
-      <div className="mt-[30px] text-base font-semibold text-[#222222]">Guide avviate in anticipo</div>
-      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="road-early-settings">
+      <div className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Guide avviate in anticipo</div>
+      <div className="mt-1" data-testid="road-early-settings">
         {keepDuration === null ? (
-          <div className="space-y-3 p-[18px]">
+          <div className="space-y-3 py-5">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-2/3" />
           </div>
@@ -222,16 +221,16 @@ export function RoadSettingsPane() {
         )}
       </div>
 
-      <div className="mt-[30px] flex items-baseline justify-between text-base font-semibold text-[#222222]">
+      <div className="mt-10 flex items-baseline justify-between text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
         Segnalazioni di base
-        <span className="text-[13px] font-medium text-[#6a6a6a]">uguali per tutte le autoscuole</span>
+        <span className="text-sm font-normal text-[#6a6a6a]">uguali per tutte le autoscuole</span>
       </div>
-      <div className="mt-3.5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+      <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
         {ROAD_BASE_SYMBOLS.map((m) => (
           <div
             key={m.key}
             title={m.label}
-            className="flex h-[92px] flex-col items-center justify-center gap-1.5 rounded-2xl bg-[#f7f7f7] text-[13px] text-[#333333]"
+            className="flex h-[84px] flex-col items-center justify-center gap-1.5 text-[14px] text-[#222222]"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={m.src} alt="" className="size-9 object-contain" draggable={false} />
@@ -240,16 +239,16 @@ export function RoadSettingsPane() {
         ))}
       </div>
 
-      <div className="mt-[30px] flex items-baseline justify-between text-base font-semibold text-[#222222]">
+      <div className="mt-10 flex items-baseline justify-between text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
         Le tue segnalazioni
-        <span className="text-[13px] font-medium text-[#6a6a6a]">
+        <span className="text-sm font-normal text-[#6a6a6a]">
           {items ? `${items.length} di ${ROAD_CUSTOM_MARKERS_MAX}` : ""}
         </span>
       </div>
 
-      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]">
+      <div className="mt-1">
         {!items ? (
-          <div className="space-y-3 p-[18px]">
+          <div className="space-y-3 py-5">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-2/3" />
           </div>
@@ -260,9 +259,9 @@ export function RoadSettingsPane() {
             <div
               key={item.id}
               data-testid="road-custom-row"
-              className={cn("flex h-16 items-center gap-3.5 px-[18px]", index > 0 && "border-t border-[#f0f0f0]")}
+              className={cn("flex h-16 items-center gap-3.5", index > 0 && "border-t border-[#ebebeb]")}
             >
-              <div className="grid size-10 shrink-0 place-items-center rounded-xl bg-[#f7f7f7]">
+              <div className="grid size-10 shrink-0 place-items-center rounded-[8px] bg-[#f7f7f7]">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={CUSTOM_MARKER_SYMBOL} alt="" className="w-[26px]" draggable={false} />
               </div>
@@ -278,10 +277,10 @@ export function RoadSettingsPane() {
                     if (e.key === "Escape") setEditing(null);
                   }}
                   onBlur={() => void rename()}
-                  className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+                  className="h-10 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3 text-[16px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
                 />
               ) : (
-                <b className="min-w-0 flex-1 truncate text-[15px] font-medium text-[#222222]">{item.label}</b>
+                <span className="min-w-0 flex-1 truncate text-base font-normal text-[#222222]">{item.label}</span>
               )}
               {saving === item.id ? <LoadingDots className="mr-2" /> : null}
               <div className="flex gap-1.5">
@@ -315,8 +314,8 @@ export function RoadSettingsPane() {
               void add();
             }}
             className={cn(
-              "flex gap-2.5 rounded-b-[18px] bg-[#fcfcfc] px-[18px] py-3.5",
-              items.length > 0 ? "border-t border-[#f0f0f0]" : "rounded-t-[18px]",
+              "flex gap-2.5 py-4",
+              items.length > 0 && "border-t border-[#ebebeb]",
             )}
           >
             <input
@@ -326,14 +325,14 @@ export function RoadSettingsPane() {
               disabled={full}
               placeholder={full ? `Hai già ${ROAD_CUSTOM_MARKERS_MAX} segnalazioni` : "Es. Uso del freno a mano"}
               aria-label="Nuova segnalazione"
-              className="h-11 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-3.5 text-[14.5px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus disabled:bg-[#f7f7f7]"
+              className="h-12 min-w-0 flex-1 rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#929292] focus:shadow-clay-focus disabled:bg-[#f7f7f7]"
             />
             <Button
               type="submit"
               size="bare"
               disabled={(full || !draft.trim() || Boolean(saving)) && saving !== "add"}
               loading={saving === "add"}
-              className="h-11 min-w-[106px] px-[18px] text-[14.5px]"
+              className="h-12 min-w-[110px] px-6 text-base"
             >
               Aggiungi
             </Button>
@@ -341,9 +340,8 @@ export function RoadSettingsPane() {
         ) : null}
       </div>
 
-      <p className="mt-3 max-w-[680px] text-[13px] leading-[1.5] text-[#6a6a6a]">
-        Le segnalazioni personalizzate compaiono agli istruttori nella sezione «Della tua autoscuola». Rinominarle o
-        toglierle non cambia le guide già fatte.
+      <p className="mt-1 max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
+        Rinominarle o toglierle non cambia le guide già fatte.
       </p>
 
       <RoadExamRoutesLink />
@@ -373,10 +371,10 @@ function PlanToggleRow({
   divided?: boolean;
 }) {
   return (
-    <div className={cn("flex items-center gap-4 px-[18px] py-4", divided && "border-t border-[#f0f0f0]")}>
+    <div className={cn("flex items-center gap-6 py-5", divided && "border-t border-[#ebebeb]")}>
       <div className={cn("min-w-0 flex-1", disabled && "opacity-50")}>
-        <b className="block text-[15px] font-medium text-[#222222]">{title}</b>
-        <span className="mt-0.5 block text-[13.5px] leading-[1.45] text-[#6a6a6a]">{description}</span>
+        <span className="block text-base font-normal text-[#222222]">{title}</span>
+        <span className="mt-1 block text-sm leading-[1.45] text-[#6a6a6a]">{description}</span>
       </div>
       {saving ? <LoadingDots className="mr-1" /> : null}
       <div data-testid={testId}>
@@ -412,13 +410,13 @@ function ChoiceRow({
       onClick={onSelect}
       data-testid={testId}
       className={cn(
-        "flex w-full cursor-pointer items-center gap-4 px-[18px] py-4 text-left transition-colors duration-200 first:rounded-t-[18px] last:rounded-b-[18px] hover:bg-[#fafafa]",
-        divided && "border-t border-[#f0f0f0]",
+        "flex w-full cursor-pointer items-center gap-6 py-5 text-left",
+        divided && "border-t border-[#ebebeb]",
       )}
     >
       <span className="min-w-0 flex-1">
-        <b className="block text-[15px] font-medium text-[#222222]">{title}</b>
-        <span className="mt-0.5 block text-[13.5px] leading-[1.45] text-[#6a6a6a]">{description}</span>
+        <span className="block text-base font-normal text-[#222222]">{title}</span>
+        <span className="mt-1 block text-sm leading-[1.45] text-[#6a6a6a]">{description}</span>
       </span>
       <span className="grid w-6 shrink-0 place-items-center">
         {saving ? (
@@ -445,13 +443,13 @@ function RoadExamRoutesLink() {
     <Link
       href={`/${locale}/user/autoscuole/road?view=routes`}
       data-testid="road-settings-exam-routes-link"
-      className="mt-[30px] flex items-center justify-between gap-4 rounded-[var(--radius)] border border-[#ebebeb] px-[18px] py-4 transition-colors duration-200 hover:bg-[#fafafa]"
+      className="mt-10 flex items-center justify-between gap-6 border-y border-[#ebebeb] py-5"
     >
       <span className="min-w-0">
-        <b className="block text-[15px] font-medium text-[#222222]">Percorsi d&apos;esame</b>
-        <span className="text-[13px] text-[#6a6a6a]">Si disegnano e si modificano in Road › Percorsi d&apos;esame.</span>
+        <span className="block text-base font-normal text-[#222222]">Percorsi d&apos;esame</span>
+        <span className="text-sm text-[#6a6a6a]">Si disegnano e si modificano in Road › Percorsi d&apos;esame.</span>
       </span>
-      <ChevronRight className="size-4 shrink-0 text-[#b0b0b0]" strokeWidth={2} />
+      <ChevronRight className="size-4 shrink-0 text-[#222222]" strokeWidth={1.8} />
     </Link>
   );
 }
