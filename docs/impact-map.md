@@ -5,6 +5,7 @@ When modifying a feature, read its connected features to verify nothing breaks.
 ## Adjacency List
 
 - → **Agenda web v3 (20/12)**: la v3 (`components/agenda-v3/`) e l'Agenda di prima (`AutoscuoleAgendaPage`, ancora usata da consorzi e affiliate) chiamano le stesse server action e leggono lo stesso bootstrap. Chi cambia un'azione delle guide, dei gruppi, degli esami o dei blocchi la cambia per entrambe. La v3 importa da `AutoscuoleAgendaPage` le regole del veicolo precompilato. Vedi `features/agenda-v3.md`.
+- → **Allievi web v2 (20/12)**: la v2 (`components/students-v2/`) e la pagina di prima (`AutoscuoleStudentsPage`, ancora usata da consorzi e consorziate con Reglo) chiamano le stesse server action. Chi cambia un'azione di allievi, guide, crediti, fascicolo, invito o nuovo percorso la cambia per entrambe; la v2 riusa `EntryBody` del fascicolo, `PresenceSeg`/`CancelSheet` dell'Agenda v3, `InviteCodeDialog`, `FormerStudentPanel`, `StartNewLicensePathDialog`. Vedi `features/allievi-v2.md`.
 
 Each entry: **Feature** → list of features it connects to, with reason.
 

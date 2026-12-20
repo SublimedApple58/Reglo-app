@@ -121,7 +121,8 @@ test.describe("Autoscuole smoke", () => {
     await page.waitForURL((url) => !url.pathname.includes("sign-in"), { timeout: LOGIN_TIMEOUT_MS });
     await enterSchoolIfAsked(page);
 
-    await page.goto("/it/user/autoscuole?tab=students");
+    // la pagina di prima (Allievi v2 è la predefinita: la copre allievi-v2.auth.spec.ts)
+    await page.goto("/it/user/autoscuole?tab=students&v2=0");
     await expect(page.getByTestId("autoscuole-students-page").first()).toBeVisible({ timeout: 60000 });
     await expect(page.getByTestId("autoscuole-students-page")).toHaveCount(1, { timeout: 30000 });
 

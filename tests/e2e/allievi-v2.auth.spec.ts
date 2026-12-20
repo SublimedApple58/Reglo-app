@@ -1,0 +1,70 @@
+import { expect, test, type Page } from "@playwright/test";
+
+/**
+ * Allievi v2 (piano plans/ui/003-allievi-v2.md) — i flussi principali, in sola
+ * lettura: niente allievi creati né percorsi avviati, così gira anche su staging.
+ *
+ * 1. lista → ricerca → scheda a pagina intera → tab Guide → ritorno alla lista
+ *    (che resta montata, con la ricerca com'era);
+ * 2. «Nuovo allievo» apre il foglio nel pannello unico e si chiude;
+ * 3. «···» → «Chiave di accesso» mostra il codice.
+ */
+
+test.use({ viewport: { width: 1440, height: 900 } });
+
+const LIST = "/it/user/autoscuole?tab=students";
+
+const openList = async (page: Page) => {
+  await page.goto(LIST);
+  const list = page.getByTestId("students-v2-page");
+  const rows = list.locator('button[class*="lrow"]:not([class*="Head"])');
+  await expect(rows.first()).toBeVisible({ timeout: 60_000 });
+  return { list, rows };
+};
+
+test("lista, ricerca, scheda e ritorno", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  const { list, rows } = await openList(page);
+  const name = (await rows.first().innerText()).split("\n")[0].trim();
+  expect(name.length).toBeGreaterThan(0);
+
+  await page.getByRole("button", { name: "Cerca allievo" }).click();
+  await page.getByRole("textbox", { name: "Cerca allievo" }).fill(name);
+  await expect(rows.first()).toContainText(name);
+
+  await rows.first().click();
+  const profile = page.getByTestId("student-profile-v2");
+  await expect(profile).toBeVisible();
+  await expect(profile).toContainText(name);
+  await expect(page).toHaveURL(/student=/);
+  await expect(profile.getByText("Panoramica", { exact: true }).first()).toBeVisible();
+
+  await profile.getByRole("button", { name: /^Guide/ }).or(profile.getByRole("tab", { name: /^Guide/ })).first().click();
+  await expect(page).toHaveURL(/pane=lessons/);
+
+  await profile.getByRole("button", { name: "Allievi" }).first().click();
+  await expect(list).toBeVisible();
+  await expect(page).not.toHaveURL(/student=/);
+  await expect(page.getByRole("textbox", { name: "Cerca allievo" })).toHaveValue(name);
+
+  expect(errors).toEqual([]);
+});
+
+test("Nuovo allievo apre il foglio e si chiude", async ({ page }) => {
+  await openList(page);
+  await page.getByRole("button", { name: /Nuovo allievo/ }).first().click();
+  const first = page.getByPlaceholder("Nome", { exact: true });
+  await expect(first).toBeVisible();
+  await expect(page.getByPlaceholder("Cognome", { exact: true })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(first).toBeHidden();
+});
+
+test("Chiave di accesso mostra il codice", async ({ page }) => {
+  await openList(page);
+  await page.getByRole("button", { name: "Altro" }).click();
+  await page.getByText("Chiave di accesso").click();
+  await expect(page.getByTestId("invite-code-value").locator("b")).toBeVisible({ timeout: 20_000 });
+});

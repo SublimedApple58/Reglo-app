@@ -45,8 +45,9 @@ const AgendaV3Page = dynamic(
   { ssr: false, loading: () => <AgendaSkeleton /> },
 );
 // Allievi v2 (piano plans/ui/003-allievi-v2.md): la predefinita, con lo stesso
-// interruttore dell'Agenda v3 (Tiziano, 20/12/2026). Consorzi e affiliate restano
-// sulla pagina di prima; `?v2=0` la riapre a chiunque. La scheda allievo
+// interruttore dell'Agenda v3 (Tiziano, 20/12/2026). Consorzi e consorziate con Reglo restano
+// sulla pagina di prima; le consorziate senza Reglo hanno la vista ridotta v2;
+// `?v2=0` riapre la vecchia a chiunque. La scheda allievo
 // (`?student=`, `&pane=` per Guide, Fascicolo e Quiz) è nuova; `?new=1` apre il
 // foglio «Nuovo allievo» (fase 6).
 const StudentsV2Page = dynamic(
@@ -155,9 +156,9 @@ export function AutoscuoleTabsPage() {
     !affiliateWithReglo &&
     !affiliateReduced &&
     searchParams.get("v2") !== "0";
-  // consorziata senza Reglo: la lista nuova in vista ridotta, per ora solo con
-  // `?v2=1` (l'Agenda v3 esclude le consorziate; si accende quando Tiziano approva)
-  const affiliateV2 = affiliateReduced && searchParams.get("v2") === "1";
+  // consorziata senza Reglo: la lista nuova in vista ridotta, predefinita anche
+  // lei (Tiziano, 20/12/2026); `?v2=0` riapre la pagina di prima
+  const affiliateV2 = affiliateReduced && searchParams.get("v2") !== "0";
   if ((studentsV2 || affiliateV2) && activeTab === "students") {
     prefetchStudents(company?.id, studentsV2 && isGestionaleEnabled(company?.services ?? null), affiliateV2);
   }
