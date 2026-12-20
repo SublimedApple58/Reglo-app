@@ -390,6 +390,7 @@ export function useNewStudent({
               onChange={(e) => set({ phone: e.target.value })}
             />
             {phoneHint && <p className={cn(p.hint, s.hintSm, phone && !affiliate && !loginPhone && s.hintBad)}>{phoneHint}</p>}
+            <div className={s.mt12} />
             <Check checked={d.consent} onChange={(consent) => set({ consent })}>
               Avvisi delle guide su WhatsApp
               <small className={kit.small}>L&apos;allievo è d&apos;accordo. Può smettere rispondendo STOP.</small>
