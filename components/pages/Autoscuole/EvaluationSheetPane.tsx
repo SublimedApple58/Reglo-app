@@ -361,11 +361,11 @@ export function EvaluationSheetPane() {
         >
           Salva pagellino
         </Button>
-        <span className="text-sm font-normal text-[#6a6a6a]">
-          {items.length === 0
-            ? "Nessuna voce: gli istruttori vedranno solo le stelle complessive"
-            : `${items.length} ${items.length === 1 ? "voce" : "voci"}`}
-        </span>
+        {items.length === 0 && (
+          <span className="text-sm font-normal text-[#6a6a6a]">
+            Nessuna voce: gli istruttori vedranno solo le stelle complessive
+          </span>
+        )}
       </div>
 
       {previewItems.length > 0 && (
