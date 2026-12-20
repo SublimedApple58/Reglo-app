@@ -33,7 +33,9 @@ import {
   styles as s,
 } from "./kit";
 import { useAgendaWeek } from "./use-agenda-data";
-import { Grid, type GridView } from "./Grid";
+import { Grid, type BlockHit, type GridView } from "./Grid";
+import { DetailPanel } from "./DetailPanel";
+import { loadExtras } from "./detail-data";
 import {
   addDays,
   buildWeekModel,
@@ -104,7 +106,7 @@ export function AgendaV3Page() {
     const [y, m, d] = dataFromKey.split("-").map(Number);
     return new Date(y, m - 1, d);
   }, [dataFromKey]);
-  const { week, settings, outsideIds } = useAgendaWeek(dataFrom);
+  const { week, settings, outsideIds, reloadAfterChange } = useAgendaWeek(dataFrom);
   const data = week?.boot ?? null;
   const nameOrder = useStudentNameOrder();
   const lastColumns = React.useRef<Column[]>([]);
@@ -126,6 +128,21 @@ export function AgendaV3Page() {
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [filtersOpen, setFiltersOpen] = React.useState(false);
   const [panel, setPanel] = React.useState<null | "new">(null);
+
+  /* fase 5: tocco su un blocco → pannello di dettaglio */
+  const [hit, setHit] = React.useState<BlockHit | null>(null);
+  const onBlock = React.useCallback((h: BlockHit) => {
+    setPanel(null);
+    setHit(h);
+  }, []);
+  const closeDetail = React.useCallback(() => setHit(null), []);
+  const appointmentsRef = React.useRef(data?.appointments ?? []);
+  appointmentsRef.current = data?.appointments ?? [];
+  const onHoverBlock = React.useCallback((ids: string[], kind: string) => {
+    if (kind !== "guida" && kind !== "assente") return;
+    const a = appointmentsRef.current.find((x) => x.id === ids[0]);
+    if (a) void loadExtras({ id: a.id, startsAt: a.startsAt, student: a.student });
+  }, []);
 
   const dayNote =
     view === "day"
@@ -202,7 +219,13 @@ export function AgendaV3Page() {
         <IconBtn label="Altro" ref={moreRef} onClick={() => setMenuOpen((o) => !o)}>
           <IcoDots />
         </IconBtn>
-        <Btn variant="primary" onClick={() => setPanel("new")}>
+        <Btn
+          variant="primary"
+          onClick={() => {
+            setHit(null);
+            setPanel("new");
+          }}
+        >
           <IcoPlus />
           Nuova guida
         </Btn>
@@ -219,6 +242,9 @@ export function AgendaV3Page() {
           onZoomDay={onZoomDay}
           onOne={onOne}
           onAll={onAll}
+          onBlock={onBlock}
+          selectedKey={hit?.key ?? null}
+          onHoverBlock={onHoverBlock}
         />
       </div>
 
@@ -230,6 +256,7 @@ export function AgendaV3Page() {
         vehicles={data?.vehicles ?? []}
         total={model.count}
       />
+      <DetailPanel hit={hit} boot={data} vehiclesEnabled={data?.vehiclesEnabled !== false} onClose={closeDetail} onChanged={reloadAfterChange} />
       <SidePanel
         open={panel !== null}
         onClose={() => setPanel(null)}

@@ -55,6 +55,8 @@ export type BlockKind =
 
 export type GridBlock = {
   key: string;
+  /** Chiave della cosa (guida, esame, gruppo…), uguale in ogni colonna e giorno in cui compare. */
+  baseKey: string;
   kind: BlockKind;
   /** Nome per esteso (Giorno, Settimana di un istruttore). */
   title: string;
@@ -268,7 +270,7 @@ export function buildWeekModel(
     instructorIds: string[],
     start: Date,
     end: Date,
-    make: (startMin: number, endMin: number, wholeDay: boolean) => Omit<GridBlock, "startMin" | "endMin" | "lane" | "lanes">,
+    make: (startMin: number, endMin: number, wholeDay: boolean) => Omit<GridBlock, "baseKey" | "startMin" | "endMin" | "lane" | "lanes">,
   ) => {
     for (let d = startOfDay(start); d < end; d = addDays(d, 1)) {
       const key = ymd(d);
@@ -277,7 +279,8 @@ export function buildWeekModel(
       const s = start > d ? minutesOf(start) : 0;
       const e = end < dayEnd ? minutesOf(end) || 24 * 60 : 24 * 60;
       if (e <= s) continue;
-      const block = { ...make(s, e, s === 0 && e === 24 * 60), startMin: s, endMin: e, lane: 0, lanes: 1 };
+      const made = make(s, e, s === 0 && e === 24 * 60);
+      const block = { ...made, baseKey: made.key, startMin: s, endMin: e, lane: 0, lanes: 1 };
       if (block.kind !== "blocco") {
         minMin = Math.min(minMin, s);
         maxMin = Math.max(maxMin, e);
@@ -507,6 +510,7 @@ export function capLanes(blocks: GridBlock[], max: number): GridBlock[] {
     const e = Math.max(...list.map((b) => b.endMin));
     out.push({
       key: `more:${id}:${list[0].key}`,
+      baseKey: `more:${id}:${list[0].key}`,
       kind: "altre",
       title: `+${list.length}`,
       titleShort: `+${list.length}`,

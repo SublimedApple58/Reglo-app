@@ -1317,3 +1317,104 @@
     opacity: 0;
   }
 }
+
+/* ── Fase 5: blocco aperto e pannello di dettaglio ──────────────────────── */
+.sel {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--ink) !important;
+  z-index: 3;
+}
+.list .it {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  border-bottom: 1px solid var(--line);
+}
+.list .it .grow {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+}
+.list .it small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+.list .it .face {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+button.it {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: opacity 160ms var(--ease);
+}
+button.it:active {
+  opacity: 0.55;
+}
+.itOn {
+  font-weight: 600;
+}
+/* presenza: selettore incassato con tinta tenue verde/rosa */
+.presYes > span[aria-hidden],
+.outYes > span[aria-hidden] {
+  background: var(--ok-soft) !important;
+  box-shadow: none !important;
+}
+.presNo > span[aria-hidden],
+.outNo > span[aria-hidden] {
+  background: var(--ko-soft) !important;
+  box-shadow: none !important;
+}
+.segOut {
+  width: 184px;
+  flex: none;
+  height: 44px;
+  padding: 4px !important;
+}
+.segOut button {
+  height: 36px !important;
+  font-size: 15px !important;
+}
+.who {
+  margin: 10px 0 0;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.err {
+  margin: 12px 0 0;
+  font-size: 15px;
+  color: var(--danger);
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 12px -6px;
+}
+.paid {
+  margin-top: 28px;
+}
+/* i dati che arrivano dopo (pagamento, chi ha segnato) entrano in dissolvenza */
+.fadeIn {
+  animation: evIn 180ms var(--ease) both;
+}
+.sec,
+.list {
+  transition: opacity 180ms var(--ease);
+}
+.list .it small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

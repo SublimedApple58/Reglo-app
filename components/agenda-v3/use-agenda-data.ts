@@ -69,10 +69,11 @@ async function fetchWeek(from: Date): Promise<WeekData> {
 }
 
 /** Carica (o riusa la richiesta in corso) e aggiorna la cache. */
-function loadWeek(from: Date): Promise<WeekData> {
+function loadWeek(from: Date, force = false): Promise<WeekData> {
   const key = ymd(from);
   const running = inflight.get(key);
-  if (running) return running;
+  // dopo un salvataggio una richiesta partita prima porterebbe i dati vecchi
+  if (running && !force) return running;
   const p = fetchWeek(from)
     .then((w) => {
       const sig = signature(w);
@@ -106,10 +107,10 @@ export function useAgendaWeek(from: Date) {
   const fromRef = React.useRef(from);
   fromRef.current = from;
 
-  const refresh = React.useCallback(() => {
+  const refresh = React.useCallback((force = false) => {
     const f = fromRef.current;
     const k = ymd(f);
-    return loadWeek(f)
+    return loadWeek(f, force)
       .then((w) => {
         if (ymd(fromRef.current) !== k) return;
         setWeek((prev) => (prev === w ? prev : w));
@@ -161,6 +162,16 @@ export function useAgendaWeek(from: Date) {
     };
   }, [refresh]);
 
-  return { week, settings, error, outsideIds, refresh };
+  /** Dopo un salvataggio: settimana in vista riletta subito, le altre in memoria alla prossima visita. */
+  const reloadAfterChange = React.useCallback(async () => {
+    const k = ymd(fromRef.current);
+    for (const key of [...weeks.keys()]) if (key !== k) {
+      weeks.delete(key);
+      signatures.delete(key);
+    }
+    await refresh(true);
+  }, [refresh]);
+
+  return { week, settings, error, outsideIds, refresh, reloadAfterChange };
 }
 

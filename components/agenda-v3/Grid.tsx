@@ -54,9 +54,20 @@ export type GridProps = {
   onZoomDay: (date: Date, origin: Origin) => void;
   onOne: (instructorId: string, origin: Origin) => void;
   onAll: (origin: Origin) => void;
+  /** Tocco su un blocco (non «+N altre», che porta al Giorno da sé). */
+  onBlock: (hit: BlockHit) => void;
+  /** Chiave del blocco aperto nel pannello: contornato in tutte le viste. */
+  selectedKey: string | null;
+  /** Passaggio del mouse su un blocco: il pannello precarica i suoi dati. */
+  onHoverBlock?: (ids: string[], kind: GridBlock["kind"]) => void;
 };
 
-export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll }: GridProps) {
+export type BlockHit = { key: string; kind: GridBlock["kind"]; ids: string[]; instructorId: string; day: string };
+
+/** Larghezza del pannello laterale: il blocco toccato non deve finirci sotto. */
+const PANEL_W = 440;
+
+export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock }: GridProps) {
   const refs = {
     day: React.useRef<HTMLDivElement>(null),
     week: React.useRef<HTMLDivElement>(null),
@@ -69,8 +80,8 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const today = ymd(now);
 
   // callback stabili: le viste sono memo e non si ridisegnano a ogni render della pagina
-  const latest = React.useRef({ onZoomDay, onOne, onAll });
-  latest.current = { onZoomDay, onOne, onAll };
+  const latest = React.useRef({ onZoomDay, onOne, onAll, onBlock, onHoverBlock });
+  latest.current = { onZoomDay, onOne, onAll, onBlock, onHoverBlock };
   const remember = (e: React.MouseEvent, el: HTMLElement | null) => {
     const r = el?.getBoundingClientRect();
     origin.current = r ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
@@ -81,6 +92,44 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const oneFromWeek = React.useCallback((id: string, e: React.MouseEvent) => latest.current.onOne(id, remember(e, refs.week.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const oneFromDay = React.useCallback((id: string, e: React.MouseEvent) => latest.current.onOne(id, remember(e, refs.day.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const allFromOne = React.useCallback((e: React.MouseEvent) => latest.current.onAll(remember(e, refs.one.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* tocco su un blocco: un solo ascoltatore per vista, niente handler per blocco */
+  const onViewClick = React.useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-key]");
+    if (!el) return;
+    const key = el.dataset.key!;
+    const kind = el.dataset.kind as GridBlock["kind"];
+    const dayKey = el.parentElement?.dataset.cell?.split("|")[1] ?? "";
+    const instructorId = el.parentElement?.dataset.cell?.split("|")[0] ?? "";
+    if (kind === "altre") {
+      const [y, m, d] = dayKey.split("-").map(Number);
+      latest.current.onZoomDay(new Date(y, m - 1, d), remember(e, e.currentTarget));
+      return;
+    }
+    // il blocco non resta sotto il pannello: la vista scorre quanto basta
+    const v = e.currentTarget;
+    const r = el.getBoundingClientRect();
+    const limit = window.innerWidth - PANEL_W - 24;
+    if (r.right > limit) v.scrollBy({ left: r.right - limit + 24, behavior: "smooth" });
+    latest.current.onBlock({ key, kind, ids: (el.dataset.ids ?? "").split(",").filter(Boolean), instructorId, day: dayKey });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const hovered = React.useRef<string | null>(null);
+  const onViewOver = React.useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-key]");
+    const key = el?.dataset.key ?? null;
+    if (!el || key === hovered.current) return;
+    hovered.current = key;
+    latest.current.onHoverBlock?.((el.dataset.ids ?? "").split(",").filter(Boolean), el.dataset.kind as GridBlock["kind"]);
+  }, []);
+
+  /* blocco aperto: contorno nero sul DOM, così il tocco non ridisegna le colonne */
+  React.useLayoutEffect(() => {
+    const roots = [refs.day.current, refs.week.current, refs.one.current];
+    for (const r of roots) r?.querySelectorAll(`.${s.sel}`).forEach((x) => x.classList.remove(s.sel));
+    if (!selectedKey) return;
+    for (const r of roots) r?.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(selectedKey)}"]`).forEach((x) => x.classList.add(s.sel));
+  }); // ogni render: i blocchi possono essere arrivati o cambiati
 
   /* dove si apre una vista: sull'ora attuale (o le 8) e, in settimana, su oggi */
   const scrollHome = React.useCallback(
@@ -164,15 +213,15 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
 
   return (
     <>
-      <div ref={refs.week} className={s.view} onScroll={view === "week" ? updateEdge : undefined}>
+      <div ref={refs.week} className={s.view} onClick={onViewClick} onPointerOver={onViewOver} onScroll={view === "week" ? updateEdge : undefined}>
         <WeekView model={model} days={weekDays} today={today} now={now} H={H}
           onZoom={zoomFromWeek} onOne={oneFromWeek} />
       </div>
-      <div ref={refs.day} className={s.view} onScroll={view === "day" ? updateEdge : undefined}>
+      <div ref={refs.day} className={s.view} onClick={onViewClick} onPointerOver={onViewOver} onScroll={view === "day" ? updateEdge : undefined}>
         <DayView model={model} day={day} today={today} now={now} H={H}
           onOne={oneFromDay} />
       </div>
-      <div ref={refs.one} className={s.view} onScroll={view === "one" ? updateEdge : undefined}>
+      <div ref={refs.one} className={s.view} onClick={onViewClick} onPointerOver={onViewOver} onScroll={view === "one" ? updateEdge : undefined}>
         <OneView model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H}
           onZoom={zoomFromOne} onAll={allFromOne} />
       </div>
@@ -238,6 +287,10 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short)}
       style={style}
       data-ids={b.appointmentIds.join(",") || undefined}
+      data-key={b.baseKey}
+      data-kind={b.kind}
+      role="button"
+      tabIndex={-1}
       title={`${b.title} · ${b.range}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
@@ -265,7 +318,7 @@ function Col({
   const blocks = React.useMemo(() => capLanes(raw ?? [], compact ? 2 : 4), [raw, compact]);
   const off = model?.off?.get(`${id}|${d.ymd}`) ?? (model?.off ? [[0, 24 * 60] as [number, number]] : []);
   return (
-    <div className={cn(s.col, d.holiday && s.holiday)} style={{ height: H }}>
+    <div className={cn(s.col, d.holiday && s.holiday)} style={{ height: H }} data-cell={`${id}|${d.ymd}`}>
       {!d.holiday &&
         off.map(([a, b]) => {
           const top = Math.max(a, h0 * 60);
