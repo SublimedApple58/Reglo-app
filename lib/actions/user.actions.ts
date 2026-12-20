@@ -57,7 +57,7 @@ export async function signInWithCredentials(
     if (isRedirectError(error)) {
       throw error;
     }
-    return { success: false, message: 'Invalid email or password' };
+    return { success: false, message: 'Email o password non corretti.' };
   }
 }
 
