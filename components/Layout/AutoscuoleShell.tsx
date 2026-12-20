@@ -5,6 +5,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
+import { rememberAppUrl } from "@/lib/ui/settings-return";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
 import { Plus, Check, Menu } from "lucide-react";
@@ -89,6 +90,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   // L'agenda è la landing (nessun ?tab) oltre che ?tab=agenda.
   const tabParam = searchParams.get("tab");
   const isAgenda = tabParam === "agenda" || (tabParam === null && /\/user\/autoscuole\/?$/.test(pathname ?? ""));
+  // «Fatto» delle Impostazioni torna qui (lib/ui/settings-return.ts)
+  React.useEffect(() => {
+    rememberAppUrl(window.location.pathname, window.location.search);
+  }, [pathname, searchParams]);
   const [agendaStoredMode, setAgendaStoredMode] = React.useState("instructor");
   React.useEffect(() => {
     if (!isAgenda) return;

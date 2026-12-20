@@ -42,6 +42,7 @@ import {
   StarProtoIcon,
 } from "@/components/ui/proto-icons";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
+import { settingsReturnUrl } from "@/lib/ui/settings-return";
 import {
   AbbonamentoPane,
   DocumentiPane,
@@ -2478,7 +2479,7 @@ export function AutoscuoleResourcesPage({
         />
         <button
           type="button"
-          onClick={() => router.push(`${pathname}?tab=agenda`)}
+          onClick={() => router.push(settingsReturnUrl() ?? `${pathname}?tab=agenda`)}
           className="h-10 cursor-pointer select-none rounded-[var(--radius)] bg-[#f7f7f7] px-4 text-[14px] font-medium text-foreground transition-colors duration-200 hover:bg-[#ebebeb]"
         >
           Fatto
