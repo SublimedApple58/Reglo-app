@@ -3,14 +3,34 @@
 /**
  * Agenda v3, fase 6 — «Nuova guida» nello stesso pannello del dettaglio
  * (anteprime `agenda-create`, `agenda-examform`). La bozza grigia in griglia è
- * il «Quando»: si disegna, si trascina, si allunga.
+ * il «Quando»: si disegna, si trascina, si allunga, e il pannello la segue.
+ *
+ * Guida singola: stesse regole del form di oggi (`AutoscuoleAgendaPage`
+ * `handleCreate`): veicolo precompilato con `resolveCreateVehicleId`, partenza
+ * con `resolvePrefilledLocation`, auto al seguito per le moto se l'autoscuola
+ * la chiede, conferme del server (passato, limite settimanale, pausa, crediti)
+ * che si sommano tentativo dopo tentativo. Qui le conferme sono fogli del kit,
+ * non `window.confirm`.
  */
 
 import * as React from "react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Btn, styles as s } from "./kit";
-import type { Slot } from "./Grid";
-import type { Boot, PanelContent } from "./panel-kit";
+import { createAutoscuolaAppointment } from "@/lib/actions/autoscuole.actions";
+import {
+  resolveCreateVehicleId,
+  vehicleOfferedInCreate,
+  vehicleUsableInCreate,
+} from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
+import { resolvePrefilledLocation } from "@/lib/autoscuole/location-for-license";
+import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
+import { formatStudentName } from "@/lib/autoscuole/student-name-order";
+import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
+import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, TextArea, styles as s } from "./kit";
+import { hm } from "./model";
+import type { BlockHit, Slot } from "./Grid";
+import { WhenPicker } from "./MovePanel";
+import { loadLocations, useOnce, type Location } from "./detail-data";
+import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, fail, type Boot, type PanelContent } from "./panel-kit";
 
 export type NewType = "guida" | "gruppo" | "esame" | "blocco";
 export type NewSeed = {
@@ -28,40 +48,429 @@ export type NewCtx = {
   onSeed: (seed: NewSeed) => void;
   onChanged: () => Promise<void> | void;
   onClose: () => void;
+  /** Creata: il pannello mostra il dettaglio della cosa nuova. */
+  onCreated: (hit: BlockHit | null) => void;
   vehiclesEnabled: boolean;
 };
 
 export const NEW_TITLE: Record<NewType, string> = { guida: "Nuova guida", gruppo: "Nuova guida di gruppo", esame: "Nuovo esame", blocco: "Nuovo blocco" };
 
+const DURATIONS = [30, 60, 90, 120] as const;
+const durLabel = (m: number) => (m === 30 ? "30 min" : m === 60 ? "1 ora" : m === 90 ? "1 h 30" : `${m / 60} ore`);
+const dateOf = (day: string, min: number) => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d, Math.floor(min / 60), min % 60);
+};
+const slotLabel = (x: Slot) => {
+  const d = dateOf(x.day, 0);
+  return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${hm(x.startMin)} – ${hm(x.endMin)}`;
+};
+
+type Sub = null | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto";
+type Ask = { title: string; text: string; cta: string; resolve: (ok: boolean) => void };
+
+/** Il segmentato in cima: cambia il modulo senza chiudere il pannello. */
+function TypeSeg({ value, onChange }: { value: NewType; onChange: (t: NewType) => void }) {
+  return (
+    <SegmentedControl
+      fluid
+      className={s.segLg}
+      value={value}
+      onChange={onChange}
+      options={[
+        { value: "guida", label: "Guida" },
+        { value: "gruppo", label: "Gruppo" },
+        { value: "esame", label: "Esame" },
+        { value: "blocco", label: "Blocco" },
+      ]}
+    />
+  );
+}
+
 export function useNew(c: NewCtx | null): PanelContent | null {
-  if (!c) return null;
+  const nameOrder = useStudentNameOrder();
+  const locations = useOnce(loadLocations, [] as Location[]);
+  const active = Boolean(c);
+  const [studentId, setStudentId] = React.useState<string | null>(null);
+  const [q, setQ] = React.useState("");
+  const [vehicleTouched, setVehicleTouched] = React.useState<string | null>(null);
+  const [followId, setFollowId] = React.useState<string | null>(null); // "none" = nessuna
+  const [motoType, setMotoType] = React.useState<"birilli" | "strada" | null>(null);
+  const [types, setTypes] = React.useState<string[]>([]);
+  const [locationTouched, setLocationTouched] = React.useState<string | null>(null);
+  const [notes, setNotes] = React.useState("");
+  const [sub, setSub] = React.useState<Sub>(null);
+  const [busy, setBusy] = React.useState(false);
+  const [err, setErr] = React.useState<string | null>(null);
+  const [ask, setAsk] = React.useState<Ask | null>(null);
+
+  // ogni «Nuova guida» parte pulita (o con l'allievo del sostituto)
+  const seedStudent = c?.seed.studentId ?? null;
+  React.useEffect(() => {
+    if (!active) return;
+    setStudentId(seedStudent);
+    setQ("");
+    setVehicleTouched(null);
+    setFollowId(null);
+    setMotoType(null);
+    setTypes([]);
+    setLocationTouched(null);
+    setNotes("");
+    setSub(null);
+    setErr(null);
+  }, [active, seedStudent]);
+  React.useEffect(() => setErr(null), [c?.seed.slot.startMin, c?.seed.slot.endMin, c?.seed.slot.day, c?.seed.slot.instructorId, studentId]);
+
+  const boot = c?.boot ?? null;
+  const slot = c?.seed.slot ?? null;
+  const student = boot && studentId ? boot.students.find((x) => x.id === studentId) ?? null : null;
+  const vehiclesEnabled = c?.vehiclesEnabled ?? false;
+  const mode: "auto" | "moto" = student && isMotoLicenseCategory(student.licenseCategory) ? "moto" : "auto";
+  const lastByIns = React.useMemo(
+    () => Object.fromEntries((boot?.lastVehicleByInstructor ?? []).map((x) => [x.instructorId, x.vehicleId])) as Record<string, string>,
+    [boot],
+  );
+  const autoVehicle =
+    boot && slot && vehiclesEnabled
+      ? resolveCreateVehicleId({ vehicles: boot.vehicles, student, instructorId: slot.instructorId, bookingMode: mode, lastVehicleByInstructor: lastByIns })
+      : "";
+  // la scelta a mano resta finché il veicolo è ancora offerto (come oggi)
+  const touched = vehicleTouched ? boot?.vehicles.find((v) => v.id === vehicleTouched) ?? null : null;
+  const vehicleId = touched && vehicleOfferedInCreate(touched, student, mode) ? touched.id : autoVehicle;
+  const vehicle = vehicleId ? boot?.vehicles.find((v) => v.id === vehicleId) ?? null : null;
+  const loc = resolvePrefilledLocation({
+    locations,
+    studentDefaultLocationId: student?.defaultLocationId ?? null,
+    studentLocationIds: (student as { locationIds?: string[] } | null)?.locationIds ?? [],
+    student,
+    vehicle,
+  });
+  const locationId = locationTouched ?? loc.locationId ?? null;
+  const needFollow = vehiclesEnabled && mode === "moto" && Object.values(boot?.followCarRules ?? {}).some((r) => r?.enabled === true);
+
+  if (!c || !boot || !slot) return null;
   const { seed } = c;
-  const body = (
+
+  /* ── i moduli diversi dalla guida arrivano nel passo 4 della fase 6 ── */
+  if (seed.type !== "guida") {
+    return {
+      key: `new:${seed.type}`,
+      body: (
+        <>
+          <h2 className={s.ptitle}>{NEW_TITLE[seed.type]}</h2>
+          <div className={s.sec} style={{ marginTop: 20 }}>
+            <TypeSeg value={seed.type} onChange={(type) => c.onSeed({ ...seed, type })} />
+          </div>
+        </>
+      ),
+    };
+  }
+
+  const confirmAsk = (title: string, text: string, cta: string) => new Promise<boolean>((resolve) => setAsk({ title, text, cta, resolve }));
+  const closeAsk = (ok: boolean) => {
+    ask?.resolve(ok);
+    setAsk(null);
+  };
+
+  const missing = !studentId
+    ? "Scegli l'allievo"
+    : vehiclesEnabled && !vehicleId
+      ? "Scegli il veicolo"
+      : needFollow && !followId
+        ? "Scegli l'auto al seguito"
+        : loc.ambiguous && !locationId
+          ? "Scegli la partenza"
+          : null;
+
+  const create = async () => {
+    if (missing || !student) return;
+    if (vehiclesEnabled && vehicle && !vehicleServesLicense(vehicle, student)) return setErr("Il veicolo scelto non è idoneo alla patente dell'allievo.");
+    const start = dateOf(slot.day, slot.startMin);
+    const end = dateOf(slot.day, slot.endMin);
+    const flags = { past: false, skip: false, noBuffer: false, credits: false };
+    if (start.getTime() < Date.now()) {
+      if (!(await confirmAsk("La guida è nel passato", `${slotLabel(slot)}. La registri lo stesso?`, "Registrala"))) return;
+      flags.past = true;
+    }
+    setBusy(true);
+    setErr(null);
+    const payload = () => ({
+      studentId: student.id,
+      type: types[0] ?? "guida",
+      types: types.length ? types : ["guida"],
+      startsAt: start.toISOString(),
+      endsAt: end.toISOString(),
+      instructorId: slot.instructorId,
+      vehicleId: vehiclesEnabled ? vehicleId || null : null,
+      followVehicleId: needFollow && followId && followId !== "none" ? followId : null,
+      extraMotoVehicleIds: [],
+      motoLessonType: mode === "moto" ? motoType : null,
+      locationId,
+      notes: notes.trim() || undefined,
+      ...(flags.skip ? { skipWeeklyLimitCheck: true } : {}),
+      ...(flags.noBuffer ? { confirmNoBuffer: true } : {}),
+      ...(flags.credits ? { confirmLessonCredits: true } : {}),
+      ...(flags.past ? { allowPast: true } : {}),
+    });
+    let res = await createAutoscuolaAppointment(payload());
+    // le conferme si sommano: ogni «sì» resta nel tentativo dopo
+    for (let round = 0; round < 3 && !res.success; round += 1) {
+      const code = (res as { code?: string }).code;
+      const msg = res.message ?? "";
+      let ok = false;
+      setBusy(false);
+      if (code === "WEEKLY_LIMIT_CONFIRM") ok = flags.skip = await confirmAsk("Limite settimanale", msg || "L'allievo ha raggiunto il limite settimanale.", "Prenota lo stesso");
+      else if (code === "LESSON_BUFFER_CONFIRM") ok = flags.noBuffer = await confirmAsk("Niente pausa dopo", msg || "Non avrai tempo per una pausa.", "Prenota lo stesso");
+      else if (code === "LESSON_CREDITS_CONFIRM")
+        ok = flags.credits = await confirmAsk((res as { title?: string }).title ?? "L'allievo non ha crediti", msg || "La guida resterà da pagare.", "Prenota lo stesso");
+      else break;
+      if (!ok) return;
+      setBusy(true);
+      res = await createAutoscuolaAppointment(payload());
+    }
+    const e = fail(res);
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    await c.onChanged();
+    setBusy(false);
+    const id = (res as { data?: { id?: string } }).data?.id;
+    c.onCreated(
+      id
+        ? { key: id, kind: "guida", ids: [id], instructorId: slot.instructorId, day: slot.day, startMin: slot.startMin, endMin: slot.endMin, title: formatStudentName(student, nameOrder) }
+        : null,
+    );
+  };
+
+  /* ── sotto-viste ── */
+  let body: React.ReactNode;
+  const pick = (node: React.ReactNode, title: string) => (
     <>
-      <h2 className={s.ptitle}>{NEW_TITLE[seed.type]}</h2>
+      <Back onClick={() => setSub(null)} />
+      <h2 className={s.ptitle}>{title}</h2>
       <div className={s.sec} style={{ marginTop: 20 }}>
-        <SegmentedControl
-          fluid
-          className={s.segLg}
-          value={seed.type}
-          onChange={(type) => c.onSeed({ ...seed, type })}
-          options={[
-            { value: "guida", label: "Guida" },
-            { value: "gruppo", label: "Gruppo" },
-            { value: "esame", label: "Esame" },
-            { value: "blocco", label: "Blocco" },
-          ]}
-        />
+        {node}
       </div>
     </>
   );
+  const offered = boot.vehicles.filter((v) => vehicleOfferedInCreate(v, student, mode));
+  if (sub === "quando") {
+    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} />;
+  } else if (sub === "istruttore") {
+    body = pick(
+      <PickList
+        items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+        value={slot.instructorId}
+        onPick={(id) => {
+          c.onSeed({ ...seed, slot: { ...slot, instructorId: id } });
+          setSub(null);
+        }}
+      />,
+      "Istruttore",
+    );
+  } else if (sub === "veicolo") {
+    body = pick(
+      <PickList
+        items={offered.map((v) => ({
+          value: v.id,
+          label: v.name,
+          sub: vehicleUsableInCreate(v, student, mode, slot.instructorId) ? undefined : `Di ${c.instructorName(v.assignedInstructorId ?? "")}`,
+        }))}
+        value={vehicleId || null}
+        onPick={(id) => {
+          setVehicleTouched(id);
+          setSub(null);
+        }}
+      />,
+      "Veicolo",
+    );
+  } else if (sub === "seguito") {
+    body = pick(
+      <PickList
+        items={[
+          { value: "none", label: "Nessuna auto al seguito" },
+          ...boot.vehicles.filter((v) => !isMotoLicenseCategory(v.licenseCategory)).map((v) => ({ value: v.id, label: v.name })),
+        ]}
+        value={followId}
+        onPick={(id) => {
+          setFollowId(id);
+          setSub(null);
+        }}
+      />,
+      "Auto al seguito",
+    );
+  } else if (sub === "moto") {
+    body = pick(
+      <PickList
+        items={[
+          { value: "birilli", label: "Birilli", sub: "Area chiusa" },
+          { value: "strada", label: "Strada" },
+        ]}
+        value={motoType}
+        onPick={(v) => {
+          setMotoType(v as "birilli" | "strada");
+          setSub(null);
+        }}
+      />,
+      "Tipo di guida moto",
+    );
+  } else if (sub === "tipo") {
+    body = pick(
+      <>
+        {LESSON_TYPES.map((t) => (
+          <Check key={t.value} checked={types.includes(t.value)} onChange={(on) => setTypes(on ? [...types, t.value] : types.filter((x) => x !== t.value))}>
+            {t.label}
+          </Check>
+        ))}
+      </>,
+      "Tipo",
+    );
+  } else if (sub === "luogo") {
+    const compatible = new Set(loc.compatibleIds);
+    const sorted = [...locations].sort((a, b) => Number(compatible.has(b.id)) - Number(compatible.has(a.id)));
+    body = pick(
+      <PickList
+        items={sorted.map((l) => ({ value: l.id, label: l.name, sub: loc.filtered && !compatible.has(l.id) ? "Non per questa patente" : undefined }))}
+        value={locationId}
+        onPick={(id) => {
+          setLocationTouched(id);
+          setSub(null);
+        }}
+      />,
+      "Partenza",
+    );
+  } else {
+    /* ── il modulo (anteprima agenda-create) ── */
+    const ql = q.trim().toLowerCase();
+    const found = ql
+      ? boot.students.filter((st) => `${st.firstName} ${st.lastName}`.toLowerCase().includes(ql) || `${st.lastName} ${st.firstName}`.toLowerCase().includes(ql)).slice(0, 6)
+      : [];
+    const dur = slot.endMin - slot.startMin;
+    const locName = locationId ? locations.find((l) => l.id === locationId)?.name ?? "Sede" : "Da scegliere";
+    body = (
+      <>
+        <h2 className={s.ptitle}>Nuova guida</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <TypeSeg value="guida" onChange={(type) => c.onSeed({ ...seed, type })} />
+        </div>
+        <div className={s.sec} style={{ marginTop: 28 }}>
+          <p className={s.lbl}>Allievo</p>
+          {student ? (
+            <FieldButton onClick={() => setStudentId(null)}>
+              <span className={s.fieldFace}>
+                <Face name={formatStudentName(student, nameOrder)} />
+                <span className={s.grow}>
+                  {formatStudentName(student, nameOrder)}
+                  {student.licenseCategory && <small className={s.small}>{licensePathPhrase(student.licenseCategory, student.transmission)}</small>}
+                </span>
+              </span>
+            </FieldButton>
+          ) : (
+            <>
+              <FieldInput icon={<IcoSearch />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un allievo" autoFocus />
+              {found.length > 0 && (
+                <div className={s.list} style={{ marginTop: 4 }}>
+                  {found.map((st) => {
+                    const nm = formatStudentName(st, nameOrder);
+                    return (
+                      <button
+                        key={st.id}
+                        type="button"
+                        className={s.it}
+                        onClick={() => {
+                          setStudentId(st.id);
+                          setQ("");
+                        }}
+                      >
+                        <Face name={nm} />
+                        <span className={s.grow}>
+                          {nm}
+                          {st.licenseCategory && <small>{licensePathPhrase(st.licenseCategory, st.transmission)}</small>}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+              {ql && !found.length && <p className={s.who}>Nessun allievo con questo nome.</p>}
+            </>
+          )}
+        </div>
+        <div className={s.sec}>
+          <p className={s.lbl}>Quando</p>
+          <FieldButton onClick={() => setSub("quando")}>
+            <span className={s.num}>{slotLabel(slot)}</span>
+          </FieldButton>
+          <div style={{ marginTop: 12 }}>
+            <SegmentedControl
+              fluid
+              className={s.segLg}
+              value={(DURATIONS as readonly number[]).includes(dur) ? String(dur) : null}
+              onChange={(v) => c.onSeed({ ...seed, slot: { ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) } })}
+              options={DURATIONS.map((m) => ({ value: String(m), label: durLabel(m) }))}
+            />
+          </div>
+          {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
+        </div>
+        <Rows>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+            {c.instructorName(slot.instructorId)}
+          </Row>
+          {vehiclesEnabled && (
+            <Row k="Veicolo" onClick={() => setSub("veicolo")}>
+              {vehicle ? vehicle.name : <span className={s.muted}>{offered.length ? "Da scegliere" : "Nessun veicolo per questa patente"}</span>}
+            </Row>
+          )}
+          {needFollow && (
+            <Row k="Auto al seguito" onClick={() => setSub("seguito")}>
+              {followId === "none" ? "Nessuna" : followId ? boot.vehicles.find((v) => v.id === followId)?.name : <span className={s.muted}>Da scegliere</span>}
+            </Row>
+          )}
+          {mode === "moto" && (
+            <Row k="Guida moto" onClick={() => setSub("moto")}>
+              {motoType === "birilli" ? "Birilli" : motoType === "strada" ? "Strada" : <span className={s.muted}>Facoltativo</span>}
+            </Row>
+          )}
+          <Row k="Tipo" onClick={() => setSub("tipo")}>
+            {types.length ? types.map((t) => LESSON_TYPES.find((x) => x.value === t)?.label ?? t).join(", ") : "Guida"}
+          </Row>
+          {locations.length > 0 && (
+            <Row k="Partenza" onClick={() => setSub("luogo")}>
+              {locationId ? locName : <span className={s.muted}>Da scegliere</span>}
+            </Row>
+          )}
+        </Rows>
+        <div className={s.sec}>
+          <p className={s.lbl}>Nota</p>
+          <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
+        </div>
+        {err && <p className={s.err}>{err}</p>}
+      </>
+    );
+  }
+
   return {
-    key: `new:${seed.type}`,
+    key: `new:guida:${sub ?? ""}`,
     body,
-    footer: (
-      <Btn variant="primary" size="lg" block disabled>
+    footer: sub ? undefined : (
+      <Btn variant="primary" size="lg" block disabled={Boolean(missing)} loading={busy} onClick={() => void create()}>
         Crea guida
       </Btn>
+    ),
+    sheet: (
+      <Sheet open={ask !== null} onClose={() => closeAsk(false)}>
+        <h2 className={s.stitle}>{ask?.title}</h2>
+        <p className={s.scall}>{ask?.text}</p>
+        <div className={s.footRow} style={{ marginTop: 24 }}>
+          <Btn variant="secondary" size="lg" style={{ flex: 1 }} onClick={() => closeAsk(false)}>
+            Annulla
+          </Btn>
+          <Btn variant="primary" size="lg" style={{ flex: 1.4 }} onClick={() => closeAsk(true)}>
+            {ask?.cta}
+          </Btn>
+        </div>
+      </Sheet>
     ),
   };
 }

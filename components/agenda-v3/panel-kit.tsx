@@ -47,7 +47,7 @@ export const LESSON_TYPES = [
 ] as const;
 export const TYPE_VALUES = new Set<string>(LESSON_TYPES.map((t) => t.value));
 export const typeLabel = (types: string[]) =>
-  types.length ? types.map((t) => LESSON_TYPES.find((x) => x.value === t)?.label ?? t).join(", ") : "Da scegliere";
+  types.length ? types.map((t) => LESSON_TYPES.find((x) => x.value === t)?.label ?? t).join(", ") : "Guida"; // senza tipi specifici è una guida e basta (type "guida", come oggi)
 export const initialTypes = (a: Appointment) => {
   const list = (a.types ?? []).filter((t) => TYPE_VALUES.has(t));
   return list.length ? list : TYPE_VALUES.has(a.type) ? [a.type] : [];

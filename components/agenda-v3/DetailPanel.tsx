@@ -1541,7 +1541,17 @@ export function AgendaPanel({
   );
   const create = useNew(
     state?.mode === "new" && boot
-      ? { boot, seed: state.seed, instructorName, isOutside, onSeed: (seed) => setState({ mode: "new", seed }), onChanged, onClose, vehiclesEnabled }
+      ? {
+          boot,
+          seed: state.seed,
+          instructorName,
+          isOutside,
+          onSeed: (seed) => setState({ mode: "new", seed }),
+          onChanged,
+          onClose,
+          onCreated: (h) => setState(h ? { mode: "detail", hit: h } : null),
+          vehiclesEnabled,
+        }
       : null,
   );
   const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create;

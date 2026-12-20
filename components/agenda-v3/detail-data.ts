@@ -26,7 +26,14 @@ export type AppointmentExtras = {
 };
 
 export type PaymentMode = { auto: boolean; credits: boolean; creditsRequired: boolean };
-export type Location = { id: string; name: string; isDefault: boolean };
+export type Location = {
+  id: string;
+  name: string;
+  isDefault: boolean;
+  /** Patenti e cambi del luogo (REG-409/725): servono a precompilare la partenza di una guida nuova. */
+  licenseCategories?: string[] | null;
+  licenseTransmissions?: unknown;
+};
 
 const extras = new Map<string, AppointmentExtras>();
 const pending = new Map<string, Promise<AppointmentExtras | null>>();
@@ -128,7 +135,9 @@ export const loadLocations = () =>
   (locP ??= fetch("/api/autoscuole/locations", { cache: "no-store" })
     .then((res) => res.json().catch(() => null))
     .then((r: { success?: boolean; data?: Location[] } | null) =>
-      r?.success && Array.isArray(r.data) ? r.data.map((l) => ({ id: l.id, name: l.name, isDefault: l.isDefault })) : [],
+      r?.success && Array.isArray(r.data)
+        ? r.data.map((l) => ({ id: l.id, name: l.name, isDefault: l.isDefault, licenseCategories: l.licenseCategories ?? null, licenseTransmissions: l.licenseTransmissions ?? null }))
+        : [],
     )
     .catch(() => []));
 

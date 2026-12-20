@@ -1519,3 +1519,14 @@ button.it:active {
   display: flex;
   gap: 12px;
 }
+.fieldFace {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.fieldFace .face {
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
+}

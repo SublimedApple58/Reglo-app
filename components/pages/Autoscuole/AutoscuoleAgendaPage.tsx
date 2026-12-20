@@ -393,7 +393,7 @@ export type AgendaBootstrapPayload = {
  * Usato sia per disegnare le opzioni sia per precompilare il campo, così le
  * due cose non possono divergere.
  */
-const vehicleOfferedInCreate = (
+export const vehicleOfferedInCreate = (
   vehicle: ResourceOption,
   student: StudentOption | null,
   bookingMode: "auto" | "moto",
@@ -410,7 +410,7 @@ const vehicleOfferedInCreate = (
  * istruttore, vedi docs/features/vehicles.md), ma non glielo suggeriamo e non
  * glielo lasciamo addosso quando l'istruttore cambia.
  */
-const vehicleUsableInCreate = (
+export const vehicleUsableInCreate = (
   vehicle: ResourceOption,
   student: StudentOption | null,
   bookingMode: "auto" | "moto",
@@ -434,7 +434,7 @@ const vehicleUsableInCreate = (
  * Se i candidati sono molti e non c'è storico utile il campo resta vuoto:
  * meglio farlo scegliere che indovinare.
  */
-const resolveCreateVehicleId = (args: {
+export const resolveCreateVehicleId = (args: {
   vehicles: ResourceOption[];
   student: StudentOption | null;
   instructorId: string;
