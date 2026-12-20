@@ -2,7 +2,7 @@ import { test, expect, request as pwRequest } from "@playwright/test";
 
 /**
  * REG-451 — card QR dell'istruttore.
- * 1) Titolare: Impostazioni → Istruttori → Gestisci → Codice → Utilizza: anteprima
+ * 1) Titolare: Impostazioni → Istruttori → riga istruttore → Codice → Utilizza: anteprima
  *    verticale/orizzontale, sfondi, Scarica PNG, Stampa.
  * 2) Pagina pubblica /i/<codice> (fallback della fotocamera), valida e non valida.
  * 3) Allievo: anteprima + associazione via API usata dall'app.
@@ -18,7 +18,7 @@ test.describe("Card QR istruttore", () => {
     await page.goto("/it/user/autoscuole?tab=settings&pane=instructors");
     const codiceTab = page.getByTestId("instructor-codice-tab");
     // La scheda Codice esiste solo per gli istruttori in gestione autonoma.
-    const gestisci = page.getByRole("button", { name: "Gestisci" });
+    const gestisci = page.getByTestId("instructor-row");
     await expect(gestisci.first()).toBeVisible({ timeout: 120_000 });
     const count = await gestisci.count();
     let withCodice = 0;
@@ -31,7 +31,7 @@ test.describe("Card QR istruttore", () => {
         break;
       }
       withoutCodice++;
-      await page.getByTestId("instructors-pane").getByRole("button", { name: "Istruttori" }).click();
+      await page.getByTestId("instructor-detail").getByRole("button", { name: "Istruttori" }).click();
     }
     expect(withCodice, "serve almeno un istruttore in gestione autonoma").toBe(1);
     console.log(`istruttori senza scheda Codice prima di quello autonomo: ${withoutCodice}`);

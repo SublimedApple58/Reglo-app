@@ -333,6 +333,7 @@ export function SidePanel({
   right,
   footer,
   children,
+  top,
 }: {
   open: boolean;
   onClose: () => void;
@@ -340,6 +341,8 @@ export function SidePanel({
   right?: React.ReactNode;
   footer?: React.ReactNode;
   children: React.ReactNode;
+  /** Distanza dall'alto quando la testata non è quella da 84 px (Impostazioni: 72). */
+  top?: number;
 }) {
   useEscape(open, onClose);
   const [shown, setShown] = React.useState({ key: contentKey, body: children, footer, right });
@@ -369,7 +372,7 @@ export function SidePanel({
   }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} aria-hidden={!open}>
+    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null ? { top } : undefined} aria-hidden={!open}>
       <div className={s.ph}>
         <IconBtn label="Chiudi" onClick={onClose}>
           <IcoClose />

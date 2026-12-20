@@ -145,6 +145,8 @@ import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { type CarColorKey, isCarColorKey } from "@/lib/autoscuole/road/car-colors";
 import { VehicleColorField } from "@/components/pages/Autoscuole/road/VehicleColorField";
+import { prefetchInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
+import { VehicleDetails, type VehiclePatch } from "@/components/pages/Autoscuole/vehicles-v2/VehicleDetails";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/ui/fade-in";
 
@@ -547,6 +549,11 @@ export function AutoscuoleResourcesPage({
   // URL → sezione quando cambia da fuori (indietro/avanti del browser, link).
   // Solo sui cambi: al primo giro decide l'inizializzazione qui sopra.
   const lastUrlPaneRef = React.useRef(urlPane);
+  // Istruttori v2: email e assenze partono subito, così la lista è pronta al primo tocco.
+  React.useEffect(() => {
+    if (!affiliateReduced) void prefetchInstructorsOverview();
+  }, [affiliateReduced]);
+
   React.useEffect(() => {
     if (urlPane === lastUrlPaneRef.current) return;
     lastUrlPaneRef.current = urlPane;
@@ -1625,80 +1632,37 @@ export function AutoscuoleResourcesPage({
     setEditVehicleColor(isCarColorKey(vehicle.color) ? vehicle.color : null);
   };
 
-  const handleSaveEditVehicle = async () => {
-    if (!editVehicle) return;
-    const name = editVehicleName.trim();
-    if (!name) {
-      toast.error({ description: "Inserisci il nome del veicolo." });
-      return;
-    }
-    // Usage mode → payload: exclusive binds one instructor; pool sets the list;
-    // open clears both.
-    const exclusiveId =
-      editVehicleMode === "exclusive" ? editVehicleInstructorId || null : null;
-    const poolIds = editVehicleMode === "pool" ? editVehiclePoolIds : [];
-    if (editVehicleMode === "exclusive" && !exclusiveId) {
-      toast.error({ description: "Scegli l'istruttore esclusivo." });
-      return;
-    }
-    if (editVehicleMode === "pool" && poolIds.length === 0) {
-      toast.error({ description: "Seleziona almeno un istruttore nel pool." });
-      return;
-    }
-    setSavingEditVehicle(true);
+  /** Dettagli v2: ogni riga scrive solo i suoi campi (piano 004, fase 6). */
+  const saveVehiclePatch = async (patch: VehiclePatch): Promise<boolean> => {
+    if (!editVehicle) return false;
+    const { color, licenseCategory, transmission, ...rest } = patch;
     const res = await updateAutoscuolaVehicle({
       vehicleId: editVehicle.id,
-      name,
-      plate: editVehiclePlate.trim() || null,
-      assignedInstructorId: exclusiveId,
-      poolInstructorIds: poolIds,
-      followsInstructorAvailability:
-        editVehicleMode === "exclusive" ? editVehicleFollowsAvailability : false,
-      licenseCategory: editVehicleCategory as LicenseCategory,
-      transmission: editVehicleTransmission as "manual" | "automatic",
-      ...(roadEnabled ? { color: editVehicleColor } : {}),
+      ...rest,
+      ...(licenseCategory ? { licenseCategory: licenseCategory as LicenseCategory } : {}),
+      ...(transmission ? { transmission: transmission as "manual" | "automatic" } : {}),
+      ...(roadEnabled && color !== undefined ? { color } : {}),
     });
-    setSavingEditVehicle(false);
     if (!res.success || !res.data) {
       toast.error({ description: res.message ?? "Impossibile aggiornare il veicolo." });
-      return;
+      return false;
     }
-    const nextVehicle = {
-      name: res.data!.name,
-      plate: res.data!.plate ?? null,
-      status: res.data!.status,
-      assignedInstructorId: res.data!.assignedInstructorId ?? null,
-      poolInstructorIds: poolIds,
-      followsInstructorAvailability: res.data!.followsInstructorAvailability ?? true,
-      licenseCategory: res.data!.licenseCategory ?? "B",
-      transmission: res.data!.transmission ?? "manual",
-      color: res.data!.color ?? null,
+    const next = {
+      name: res.data.name,
+      plate: res.data.plate ?? null,
+      status: res.data.status,
+      assignedInstructorId: res.data.assignedInstructorId ?? null,
+      poolInstructorIds: patch.poolInstructorIds ?? editVehicle.poolInstructorIds,
+      followsInstructorAvailability: res.data.followsInstructorAvailability ?? true,
+      licenseCategory: res.data.licenseCategory ?? "B",
+      transmission: res.data.transmission ?? "manual",
+      color: res.data.color ?? null,
     };
-    setVehicles((prev) =>
-      prev.map((v) => (v.id === editVehicle.id ? { ...v, ...nextVehicle } : v)),
-    );
-    // Si resta nel dettaglio inline: aggiorna il veicolo in modifica.
-    setEditVehicle((prev) => (prev ? { ...prev, ...nextVehicle } : prev));
+    setVehicles((prev) => prev.map((v) => (v.id === editVehicle.id ? { ...v, ...next } : v)));
+    setEditVehicle((prev) => (prev ? { ...prev, ...next } : prev));
+    setAvailVehicle((prev) => (prev && prev.id === editVehicle.id ? { ...prev, ...next } : prev));
     toast.success({ description: "Veicolo aggiornato." });
-  };
-
-  const handleSetVehicleMaintenance = async (toMaintenance: boolean) => {
-    if (!editVehicle) return;
-    setSavingEditVehicle(true);
-    const res = await updateAutoscuolaVehicle({
-      vehicleId: editVehicle.id,
-      status: toMaintenance ? "maintenance" : "active",
-    });
-    setSavingEditVehicle(false);
-    if (!res.success || !res.data) {
-      toast.error({ description: res.message ?? "Impossibile aggiornare lo stato." });
-      return;
-    }
-    const nextStatus = res.data.status;
-    setEditVehicle((prev) => (prev ? { ...prev, status: nextStatus } : prev));
-    setVehicles((prev) =>
-      prev.map((v) => (v.id === editVehicle.id ? { ...v, status: nextStatus } : v)),
-    );
+    return true;
   };
 
   const handleDeactivateVehicle = async () => {
@@ -1967,282 +1931,8 @@ export function AutoscuoleResourcesPage({
   const setVehicleDetailTab = (tab: "disp" | "dettagli") =>
     setVehicleDetail((prev) => (prev ? { ...prev, tab } : prev));
 
-  // Label uppercase dei campi veicolo (LBL del proto _paintVeicDettagli).
+  // Etichette dei campi della Disponibilità del veicolo.
   const VEIC_LBL = "mb-3 text-base text-[#222222]";
-
-  /** Tab "Dettagli" del dettaglio veicolo inline (ex dialog Modifica veicolo). */
-  const renderVehicleDetailsForm = () => {
-    if (!editVehicle) return null;
-    return (
-      <div>
-        <div className={VEIC_LBL}>Nome veicolo</div>
-        <input
-          placeholder="es. Fiat 500"
-          value={editVehicleName}
-          onChange={(e) => setEditVehicleName(e.target.value)}
-          className={cn(PROTO_INPUT, "mb-[18px]")}
-        />
-        <div className={VEIC_LBL}>Targa (opzionale)</div>
-        <input
-          placeholder="es. AB123CD"
-          value={editVehiclePlate}
-          onChange={(e) => setEditVehiclePlate(e.target.value.toUpperCase())}
-          className={cn(PROTO_INPUT, "mb-[18px]")}
-        />
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <div className={VEIC_LBL}>Categoria</div>
-            <Select value={editVehicleCategory} onValueChange={setEditVehicleCategory}>
-              <SelectTrigger className={PROTO_SELECT_TRIGGER}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <LicenseCategorySelectItems />
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <div className={VEIC_LBL}>Cambio</div>
-            <Select value={editVehicleTransmission} onValueChange={setEditVehicleTransmission}>
-              <SelectTrigger className={PROTO_SELECT_TRIGGER}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {TRANSMISSIONS.map((t) => (
-                  <SelectItem key={t} value={t}>{TRANSMISSION_LABELS[t]}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
-
-        {roadEnabled ? (
-          <VehicleColorField value={editVehicleColor} onChange={setEditVehicleColor} labelClassName={VEIC_LBL} />
-        ) : null}
-
-        {/* Modalità di utilizzo: segmented proto + extra per modalità */}
-        <div className={cn(VEIC_LBL, "mt-[22px]")}>Modalità di utilizzo</div>
-        {/* UI v2: vestito come il segmentato unico (binario grigio, indicatore bianco); bottoni tenuti per i test. */}
-        <div className="flex rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]">
-          {(
-            [
-              ["open", "Aperto"],
-              ["pool", "Pool"],
-              ["exclusive", "Esclusivo"],
-            ] as Array<[VehicleUsageMode, string]>
-          ).map(([mode, label]) => (
-            <button
-              key={mode}
-              type="button"
-              data-testid={`vehicle-mode-${mode}`}
-              data-active={editVehicleMode === mode}
-              onClick={() => setEditVehicleMode(mode)}
-              className={cn(
-                "h-9 flex-1 cursor-pointer rounded-[9px] text-center text-[14px] transition-[background-color,box-shadow,color] duration-200 ease-out",
-                editVehicleMode === mode
-                  ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]"
-                  : "font-normal text-[#6a6a6a] hover:text-[#222222]",
-              )}
-            >
-              {label}
-            </button>
-          ))}
-        </div>
-        <div className="mt-3">
-          {editVehicleMode === "open" && (
-            <p className="text-[14px] leading-normal text-[#6a6a6a]">
-              Tutti gli istruttori possono usarlo. È l&apos;impostazione predefinita.
-            </p>
-          )}
-          {editVehicleMode === "pool" && (
-            <>
-              <p className="mb-2.5 text-[12.5px] font-medium leading-normal text-[#929292]">
-                Solo gli istruttori selezionati possono usare questo veicolo.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {instructors
-                  .filter((ins) => ins.status !== "inactive")
-                  .map((ins) => {
-                    const active = editVehiclePoolIds.includes(ins.id);
-                    return (
-                      <button
-                        key={ins.id}
-                        type="button"
-                        onClick={() =>
-                          setEditVehiclePoolIds((prev) =>
-                            active ? prev.filter((id) => id !== ins.id) : [...prev, ins.id],
-                          )
-                        }
-                        className={cn(
-                          "cursor-pointer rounded-full border-[1.5px] px-3.5 py-2 text-[13px] font-semibold transition-colors",
-                          active
-                            ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#222222]"
-                            : "border-[#e0e0e0] bg-white text-[#666666] hover:border-[#c9c9c9]",
-                        )}
-                      >
-                        {ins.name}
-                      </button>
-                    );
-                  })}
-              </div>
-            </>
-          )}
-          {editVehicleMode === "exclusive" && (
-            <>
-              <Select
-                value={editVehicleInstructorId || "none"}
-                onValueChange={(v) => setEditVehicleInstructorId(v === "none" ? "" : v)}
-              >
-                <SelectTrigger data-testid="vehicle-exclusive-instructor" className={PROTO_SELECT_TRIGGER}>
-                  <SelectValue placeholder="Scegli istruttore" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="none">Scegli istruttore</SelectItem>
-                  {instructors
-                    .filter((ins) => ins.status !== "inactive")
-                    .map((ins) => (
-                      <SelectItem key={ins.id} value={ins.id}>{ins.name}</SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
-              <p className="mt-2 text-[12.5px] font-medium leading-normal text-[#929292]">
-                Riservato a un istruttore, nascosto agli altri. Un istruttore può avere più mezzi
-                esclusivi (es. la sua auto e la sua moto).
-              </p>
-            </>
-          )}
-        </div>
-
-        {editVehicleMode === "exclusive" && editVehicleInstructorId ? (
-          <div
-            role="switch"
-            tabIndex={0}
-            aria-checked={editVehicleFollowsAvailability}
-            onClick={() => setEditVehicleFollowsAvailability((prev) => !prev)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                setEditVehicleFollowsAvailability((prev) => !prev);
-              }
-            }}
-            className="mt-4 flex w-full cursor-pointer select-none items-center justify-between gap-4 rounded-[12px] border-[1.5px] border-[#ededed] px-4 py-[15px]"
-          >
-            <div className="min-w-0">
-              <div className="text-sm font-semibold text-foreground">
-                Disponibilità: segue l&apos;istruttore
-              </div>
-              <div className="mt-0.5 text-[12.5px] font-medium leading-[1.4] text-[#929292]">
-                {editVehicleFollowsAvailability
-                  ? "Disponibile quando lo è l'istruttore (orari del veicolo ignorati)."
-                  : "Usa gli orari propri del veicolo (impostali da Disponibilità)."}
-              </div>
-            </div>
-            <InlineToggle checked={editVehicleFollowsAvailability} size="lg" decorative />
-          </div>
-        ) : null}
-
-        {/* Stato: riga titolo+descrizione a sinistra, select a destra (proto) */}
-        {editVehicle.status !== "inactive" && (
-          <div className="mt-[26px] flex items-start justify-between gap-6">
-            <div className="min-w-0 flex-1">
-              <div className="text-[15px] font-semibold text-foreground">Stato</div>
-              <div className="mt-1 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
-                {editVehicle.status === "maintenance"
-                  ? "Escluso dalle nuove prenotazioni; gli appuntamenti già fissati restano."
-                  : "Il veicolo è prenotabile normalmente."}
-              </div>
-            </div>
-            <Select
-              value={editVehicle.status === "maintenance" ? "maintenance" : "active"}
-              onValueChange={(v) => void handleSetVehicleMaintenance(v === "maintenance")}
-            >
-              <SelectTrigger className={cn(PROTO_SELECT_TRIGGER, "w-[220px] shrink-0")}>
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="active">Attivo</SelectItem>
-                <SelectItem value="maintenance">Manutenzione</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
-        )}
-
-        {/* Disattiva / Riattiva (conferma inline) */}
-        <div className="mt-6">
-          {editVehicle.status !== "inactive" ? (
-            confirmDeactivateVehicle ? (
-              <div className="flex items-center justify-between gap-3 rounded-[12px] bg-[#fdf3f1] px-4 py-3">
-                <span className="text-[13px] font-medium leading-snug text-[#7a2e1d]">
-                  Disattivare &laquo;{editVehicle.name}&raquo;? Gli appuntamenti futuri verranno riprogrammati.
-                </span>
-                <div className="flex shrink-0 items-center gap-2.5">
-                  <button
-                    type="button"
-                    disabled={savingEditVehicle}
-                    onClick={() => setConfirmDeactivateVehicle(false)}
-                    className="cursor-pointer px-1 text-[13px] font-semibold text-foreground transition-colors hover:text-[#555555]"
-                  >
-                    No
-                  </button>
-                  <button
-                    type="button"
-                    disabled={savingEditVehicle}
-                    onClick={handleDeactivateVehicle}
-                    className="flex min-w-[110px] cursor-pointer items-center justify-center rounded-full bg-[#c13515] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#a52d12] disabled:opacity-60"
-                  >
-                    {savingEditVehicle ? <LoadingDots className="scale-[0.6]" /> : "Sì, disattiva"}
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <button
-                type="button"
-                disabled={savingEditVehicle}
-                onClick={() => setConfirmDeactivateVehicle(true)}
-                className="cursor-pointer text-[13.5px] font-semibold text-[#c13515] transition-colors hover:text-[#a52d12] disabled:opacity-50"
-              >
-                Disattiva veicolo
-              </button>
-            )
-          ) : (
-            <button
-              type="button"
-              disabled={savingEditVehicle}
-              onClick={handleReactivateVehicle}
-              className="cursor-pointer text-[13.5px] font-semibold text-[#0f7a4d] transition-colors hover:text-[#0a5c3a] disabled:opacity-50"
-            >
-              Riattiva veicolo
-            </button>
-          )}
-        </div>
-
-        {/* Footer: Salva near-black + Annulla che torna alla lista */}
-        <div className="mt-7 flex items-center gap-2.5 border-t border-[#eeeeee] pt-5">
-          <Button
-            type="button"
-            size="bare"
-            data-testid="vehicle-save"
-            disabled={!editVehicleName.trim()}
-            loading={savingEditVehicle}
-            onClick={handleSaveEditVehicle}
-            className="flex min-h-[40px] min-w-[78px] px-[18px] py-2.5 text-sm"
-          >
-            Salva
-          </Button>
-          <Button
-            type="button"
-            variant="ghost"
-            size="bare"
-            disabled={savingEditVehicle}
-            onClick={closeVehicleDetail}
-            className="px-[18px] py-2.5 text-sm"
-          >
-            Annulla
-          </Button>
-        </div>
-      </div>
-    );
-  };
 
   /** Tab "Disponibilità" del dettaglio veicolo inline (ex dialog disponibilità). */
   const renderVehicleAvailabilityEditor = () => {
@@ -2543,8 +2233,9 @@ export function AutoscuoleResourcesPage({
           {/* ── Content ── */}
           <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
             <div className="mx-auto w-full max-w-[860px] px-6 py-8 lg:px-8 lg:py-12">
-            {!(configTab === "instructors" && instructorsDetailOpen) &&
-              !(configTab === "vehicles" && vehicleDetail !== null) && (
+            {/* Istruttori e Veicoli v2 disegnano da sé la testata (titolo + ricerca e CTA). */}
+            {!(configTab === "instructors" && (instructorsDetailOpen || !paneLocked)) &&
+              !(configTab === "vehicles" && (vehicleDetail !== null || !paneLocked)) && (
               <h2 className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-foreground">
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
@@ -2671,6 +2362,7 @@ export function AutoscuoleResourcesPage({
         <KeepAlivePane active={configTab === "vehicles"} eager={mountAllPanes}>
           <VehiclesTab
             vehicles={vehicles}
+            instructors={instructors}
             vehicleWeeklyAvailability={vehicleWeeklyAvailability}
             vehicleAvailability={vehicleAvailability}
             loading={loading}
@@ -2685,7 +2377,19 @@ export function AutoscuoleResourcesPage({
             openDetail={openVehicleDetail}
             closeDetail={closeVehicleDetail}
             setDetailTab={setVehicleDetailTab}
-            detailsForm={renderVehicleDetailsForm()}
+            detailsForm={
+              editVehicle ? (
+                <VehicleDetails
+                  key={editVehicle.id}
+                  vehicle={vehicles.find((v) => v.id === editVehicle.id) ?? editVehicle}
+                  instructors={instructors}
+                  roadEnabled={roadEnabled}
+                  save={saveVehiclePatch}
+                  onDeactivate={handleDeactivateVehicle}
+                  onReactivate={handleReactivateVehicle}
+                />
+              ) : null
+            }
             availabilityEditor={renderVehicleAvailabilityEditor()}
           />
         </KeepAlivePane>

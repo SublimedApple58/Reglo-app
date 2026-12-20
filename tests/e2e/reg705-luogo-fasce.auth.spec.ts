@@ -25,9 +25,10 @@ async function patchSettings(request: APIRequestContext, data: Record<string, un
 
 async function openAvailability(page: import("@playwright/test").Page) {
   await page.goto(URL);
-  const gestisci = page.getByRole("button", { name: "Gestisci" });
-  await expect(gestisci.first()).toBeVisible({ timeout: 120_000 });
-  await gestisci.first().click();
+  // Il primo istruttore con la settimana tipo (non «A pubblicazione»).
+  const rows = page.getByTestId("instructor-row").filter({ hasNotText: "A pubblicazione" });
+  await expect(rows.first()).toBeVisible({ timeout: 120_000 });
+  await rows.first().click();
   await page.getByRole("tab", { name: "Disponibilità", exact: true }).click();
 }
 
@@ -42,7 +43,7 @@ test("luogo della fascia nella settimana tipo", async ({ page, request }) => {
 
   try {
     await openAvailability(page);
-    const list = page.getByTestId("located-range-list").first();
+    const list = page.getByTestId("week-editor");
     await expect(list).toBeVisible({ timeout: 30_000 });
     const select = list.getByTestId("range-location-select").first();
     const before = (await select.textContent())?.trim() ?? "";
@@ -56,7 +57,7 @@ test("luogo della fascia nella settimana tipo", async ({ page, request }) => {
     // Salvato davvero: ricaricando torna lo stesso luogo.
     await page.waitForTimeout(1500);
     await openAvailability(page);
-    const again = page.getByTestId("located-range-list").first().getByTestId("range-location-select").first();
+    const again = page.getByTestId("week-editor").getByTestId("range-location-select").first();
     await expect(again).toHaveText(target.name, { timeout: 30_000 });
 
     // Rimette «Tutti i luoghi» (la fascia torna senza luogo, come prima).
@@ -69,13 +70,13 @@ test("luogo della fascia nella settimana tipo", async ({ page, request }) => {
   }
 });
 
-test("spenta la funzione, le fasce restano pillole senza luogo", async ({ page, request }) => {
+test("spenta la funzione, le fasce restano senza luogo", async ({ page, request }) => {
   const original = (await (await request.get("/api/autoscuole/settings")).json()).data;
   await patchSettings(request, { availabilityByLocation: false });
   try {
     await openAvailability(page);
-    await expect(page.getByText("Fasce orarie").first()).toBeVisible({ timeout: 30_000 });
-    await expect(page.getByTestId("located-range-list")).toHaveCount(0);
+    await expect(page.getByTestId("week-editor")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("week-editor").getByTestId("range-location-select")).toHaveCount(0);
   } finally {
     await patchSettings(request, { availabilityByLocation: original.availabilityByLocation === true });
   }

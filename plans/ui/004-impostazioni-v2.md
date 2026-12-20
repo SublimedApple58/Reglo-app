@@ -63,6 +63,11 @@ Dopo l'unificazione, tutte le pagine e le sotto-schede delle Impostazioni si rif
 
 **Ordine:** Istruttori e Veicoli per primi, poi a scelta di Tiziano.
 
+### Fasi della parte 2
+
+6. Istruttori e Veicoli in codice 1:1 dalle tavole approvate il 20/12 (lista istruttori, scheda, settimana tipo, giorni speciali, malattia e ferie nel pannello laterale, lista veicoli, dettagli a righe in linea), poi staging come predefinita e confronto anteprima | staging.
+7. Anteprime del resto del ramo: Gestione autonoma, Codice, editor «A pubblicazione», pannelli nuovo istruttore e nuovo veicolo, disponibilità del veicolo. Stop per l'approvazione.
+
 ### Inventario da spuntare (✓ = rifatta e su staging)
 
 - [x] Il tuo profilo (`AutoscuoleAreaPersonalePage.tsx` › `ProfiloPane`): foto, Credenziali (Email, Password › reimposta con codice) — ritocchi, parte 1
@@ -92,17 +97,17 @@ Dopo l'unificazione, tutte le pagine e le sotto-schede delle Impostazioni si rif
   - [ ] Manuale: benvenuto WhatsApp, Comunicato
   - [ ] Ultimi invii
 - [ ] **Istruttori** (`tabs/InstructorsTab.tsx`, `InstructorPublicationEditor.tsx`, `instructor-qr/*`) ← per primi
-  - [ ] Lista + «Aggiungi istruttore» (`AdminUsersCreateDialog`: nome, email, password)
-  - [ ] Dettaglio › Disponibilità: Predefinita / A pubblicazione (editor settimane, pubblica/ritira); Predefinito (orari diversi per giorno, giorni, fasce, luogo per fascia, rimuovi) / Calendario (giorni, fasce, ricorrenze, ripristina)
-  - [ ] Dettaglio › Malattia: date, mezza giornata con ora, aggiungi, registrate con rimuovi
-  - [ ] Dettaglio › Ferie: come Malattia (rimuovere non ripristina le guide cancellate)
+  - [x] Lista + «Aggiungi istruttore» (fase 6; il pannello nuovo istruttore è in fase 7) (`AdminUsersCreateDialog`: nome, email, password)
+  - [x] Dettaglio › Disponibilità (fase 6: «Chi decide gli orari», settimana tipo, giorni speciali; l'editor «A pubblicazione» è in fase 7): Predefinita / A pubblicazione (editor settimane, pubblica/ritira); Predefinito (orari diversi per giorno, giorni, fasce, luogo per fascia, rimuovi) / Calendario (giorni, fasce, ricorrenze, ripristina)
+  - [x] Dettaglio › Malattia: date, mezza giornata con ora, aggiungi, registrate con rimuovi
+  - [x] Dettaglio › Ferie: come Malattia (rimuovere non ripristina le guide cancellate)
   - [ ] Dettaglio › Gestione autonoma: orario di lavoro, modalità autonoma (durate, orari tondi, chi prenota, modalità prenotazione, 7 regole a tre stati, allievi assegnati, Parco Allievi)
   - [ ] Dettaglio › Codice (solo autonoma): chiave, QR, card da stampare
   - [ ] Consorziata senza Reglo: lista e dettaglio bloccati (`locked/LockedInstructors.tsx`)
 - [ ] **Veicoli** (`tabs/VehiclesTab.tsx`; dettaglio in `AutoscuoleResourcesPage.tsx`) ← per primi
-  - [ ] Lista: Modulo veicoli, Scelta libera del percorso (+ percorso di default), Auto al seguito, righe, «Nuovo veicolo» (dialog: nome, targa, categoria, cambio)
+  - [x] Lista (fase 6; il pannello nuovo veicolo è in fase 7): Modulo veicoli, Scelta libera del percorso (+ percorso di default), Auto al seguito, righe, «Nuovo veicolo» (dialog: nome, targa, categoria, cambio)
   - [ ] Dettaglio › Disponibilità: segue l'istruttore, Predefinito / Calendario, rimuovi, salva
-  - [ ] Dettaglio › Dettagli: nome, targa, categoria, cambio, colore (Road), Aperto / Pool / Esclusivo + istruttori, segue l'istruttore, stato, disattiva/riattiva
+  - [x] Dettaglio › Dettagli: nome, targa, categoria, cambio, colore (Road), Aperto / Pool / Esclusivo + istruttori, segue l'istruttore, stato, disattiva/riattiva
 - [ ] Aspetto (`AspettoSettingsPane.tsx`): criterio colori (personalizza, eccezioni, bordo), 3 interruttori, nome allievi, istruttori in agenda (ordine, colore, ripristina)
 - [ ] Segretaria (`VoiceSettingsPane.tsx`): stato non attivo; Linea (numero, trasferimento, linea attiva, tutorial, disattiva); Comportamento; Orari e registrazioni; Istruzioni
 - [x] Abbonamento (`AbbonamentoPane`): piano, Gestisci, acquisti una tantum — ritocchi, parte 1
@@ -119,8 +124,9 @@ Dopo l'unificazione, tutte le pagine e le sotto-schede delle Impostazioni si rif
   - smoke `autoscuole-smoke.spec.ts`: il vecchio link dell'Area personale arriva sul profilo; doc `settings-overlay.md`, `company-plan.md`, `company-documents.md`, `INDEX.md`, `impact-map.md`;
   - verificato su dev e su staging (`5b799b75`, avanti veloce, niente migrazioni, Vercel success): redirect, apertura sul profilo, le tre voci, nessuna «Area personale» nel menu, console pulita su staging. Catture in `impostazioni/finale/` (`stg-*` dati di staging, `dev-*` dati di dev), controllo `finale/controllo-anteprima-vs-codice.png`.
 - **«Fatto» (20/12)**: torna alla pagina da cui si sono aperte le Impostazioni, link diretto → Agenda (`lib/ui/settings-return.ts`, memoria del modulo aggiornata dal guscio). Su staging `28668bbb`, provato su dev e staging: da Allievi, dalla scheda allievo, da link diretto.
-- **In corso**: parte 2, anteprime di Istruttori e Veicoli.
-- **Prossimo passo**: anteprime pronte in `/tmp/hiro-anteprime/web-v2/impostazioni/istruttori-veicoli/` (tavole 1–6, sorgente `src/iv.html`). Si aspetta l'ok di Tiziano, poi codice 1:1. Restano da disegnare: Gestione autonoma, Codice, «A pubblicazione», dialog nuovo istruttore/veicolo, disponibilità del veicolo (stessa «Settimana tipo»).
+- **Fase 6, codice (20/12)**: Istruttori (lista, «Chi decide gli orari», settimana tipo, giorni speciali, malattia, ferie) e Veicoli (lista + Opzioni, Dettagli a righe) in codice 1:1 con le tavole; GET nuova `/api/autoscuole/instructors/overview` (sola lettura); nessuna action nuova. e2e aggiornati (`vehicles`, `reg705`, `reg724`, `instructor-qr`, smoke). Doc: `settings-overlay.md`, `availability.md`, `availability-by-location.md`, `vehicles.md`, `INDEX.md`, `impact-map.md`.
+- **In corso**: fase 6, pubblicazione su staging e confronto anteprima | staging.
+- **Prossimo passo**: merge di `origin/staging`, push avanti veloce su `staging`, verifica Vercel, catture 1440 anteprima | staging; poi fase 7 (anteprime di Gestione autonoma, Codice, editor «A pubblicazione», pannelli nuovo istruttore/veicolo, disponibilità del veicolo) e stop.
 - **Decisioni**:
   - unificare senza chiedere pro e contro (Tiziano);
   - struttura invariata, solo ritocchi (Tiziano);

@@ -34,7 +34,10 @@ export function UnderlineTabs<T extends string>({
   ariaLabel,
   className,
   testId,
+  size = "md",
 }: {
+  /** `lg`: 16 px e spazi larghi, nelle schede delle Impostazioni v2 (Istruttori, Veicoli). */
+  size?: "md" | "lg";
   items: ReadonlyArray<UnderlineTabItem<T>>;
   value: T;
   onChange?: (key: T) => void;
@@ -68,16 +71,17 @@ export function UnderlineTabs<T extends string>({
         "relative flex shadow-[inset_0_-1px_0_#efefef]",
         fill
           ? "items-stretch"
-          : "gap-x-7 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+          : cn(size === "lg" ? "gap-x-8" : "gap-x-7", "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"),
         className,
       )}
     >
       {items.map((item) => {
         const active = item.key === value;
         const classes = cn(
-          "relative cursor-pointer select-none whitespace-nowrap py-3 text-sm transition-colors duration-200",
+          "relative cursor-pointer select-none whitespace-nowrap transition-colors duration-200",
+          size === "lg" ? "py-3.5 text-[16px]" : "py-3 text-sm",
           fill ? "flex-1 px-1 text-center sm:px-2" : "flex shrink-0 items-center gap-2 px-px",
-          active ? "font-semibold text-foreground" : "font-medium text-[#6a6a6a] hover:text-foreground",
+          active ? "font-semibold text-foreground" : cn(size === "lg" ? "font-normal" : "font-medium", "text-[#6a6a6a] hover:text-foreground"),
         );
         const bar = (
           <span

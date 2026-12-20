@@ -23,10 +23,11 @@ test.describe("Staging smoke — vehicles release", () => {
       await expect(page.getByTestId("vehicle-card").first()).toBeVisible({ timeout: 3_000 });
     }).toPass({ timeout: 120_000 });
 
-    // Redesign Impostazioni: "Gestisci" → tab Dettagli (ex dialog Modifica veicolo).
-    await page.getByTestId("vehicle-card").first().getByRole("button", { name: "Gestisci" }).click();
+    // Impostazioni v2: la riga apre il veicolo → Dettagli → «Chi lo usa» → Modifica.
+    await page.getByTestId("vehicle-card").first().click();
     await page.getByRole("tab", { name: "Dettagli", exact: true }).click();
-    // The details form exposes the Aperto/Pool/Esclusivo segmented control.
+    await page.getByTestId("vehicle-row-usage").getByRole("button", { name: "Modifica" }).click();
+    // «Chi lo usa» espone il selettore Aperto/Pool/Esclusivo.
     await expect(page.getByTestId("vehicle-mode-exclusive")).toBeVisible({ timeout: 10_000 });
     await expect(page.getByTestId("vehicle-mode-pool")).toBeVisible();
   });

@@ -692,3 +692,5 @@ autoscuole-reminders.ts → communications.ts →
 - → **Modulo Gestionale (REG-961)**: `guardGestionaleRoute()` (anche `/api/geo/*` la usa ora), 403 a modulo spento
 - ← **App allievo (REG-853 tessera, REG-854 documento)**: scanner del telefono + OCR sul dispositivo, poi `POST /api/documents/read`; conferma dell'allievo (anteprime m04–m07)
 - ← **Pagina del genitore (REG-861)**: non usa l'API con sessione; scrive il documento del genitore (`kind identity`, `holder guardian`) dalle sue route `app/api/genitore/[token]/**`, con `documentStatus` e la stessa cartella R2 (`documentKeyPrefix`)
+
+- **Impostazioni v2 Istruttori/Veicoli (20/12/2026)** → GET `/api/autoscuole/instructors/overview` (email + malattie/ferie) usata solo dalla lista istruttori; `refreshInstructorsOverview` dopo ogni assenza aggiunta/tolta. Editor settimana e giorni speciali (`instructors-v2/`) scrivono con le stesse action della disponibilità (`setAutoscuolaInstructorWeeklyAvailability`, override giornalieri/ricorrenti): l'app istruttore legge gli stessi dati.

@@ -2,7 +2,7 @@ import { test, expect, type APIRequestContext, type Page } from "@playwright/tes
 import { markNewsSeen } from "./news-seen";
 
 /**
- * REG-724 — luogo delle fasce nelle eccezioni (Calendario della modalità
+ * REG-724 — luogo delle fasce nelle eccezioni (Giorni speciali, ex Calendario della modalità
  * predefinita) e nelle settimane della modalità «A pubblicazione» (web).
  *
  * Gira sul titolare del seed, su Marco Bianchi. Accende «Disponibilità per
@@ -64,7 +64,10 @@ async function seed(request: APIRequestContext) {
   const instructors = ((await json(await request.get("/api/autoscuole/instructors"))).data ?? []) as Instructor[];
   const locations = ((await json(await request.get("/api/autoscuole/locations"))).data ?? []) as Location[];
   const marco = instructors.find((i) => i.name === "Marco Bianchi" && i.status === "active") ?? null;
-  return { locations, marco };
+  // Per i giorni speciali serve un istruttore con la settimana tipo (non «A pubblicazione»).
+  const weekly =
+    [marco, ...instructors].find((i) => i && i.status === "active" && i.settings?.availabilityMode !== "publication") ?? null;
+  return { locations, marco, weekly };
 }
 
 // `settings` null nel database = nessuna personalizzazione: l'API vuole un
@@ -78,10 +81,9 @@ async function setMode(request: APIRequestContext, instructor: Instructor, setti
 
 async function openAvailability(page: Page, name: string) {
   await page.goto(URL);
-  const row = page.getByText(name, { exact: true }).first().locator("xpath=../..");
-  const gestisci = row.getByRole("button", { name: "Gestisci" });
-  await expect(gestisci).toBeVisible({ timeout: 120_000 });
-  await gestisci.click();
+  const row = page.getByTestId("instructor-row").filter({ hasText: name }).first();
+  await expect(row).toBeVisible({ timeout: 120_000 });
+  await row.click();
   await page.getByRole("tab", { name: "Disponibilità", exact: true }).click();
 }
 
@@ -95,12 +97,11 @@ async function pickLocation(page: Page, scope: ReturnType<Page["locator"]>, targ
   await expect(select).toHaveText(target);
 }
 
-test("eccezione del giorno dal Calendario: il luogo si sceglie e si salva", async ({ page, request }) => {
+test("eccezione del giorno dai Giorni speciali: il luogo si sceglie e si salva", async ({ page, request }) => {
   const original = (await json(await request.get("/api/autoscuole/settings"))).data as Record<string, unknown>;
-  const { locations, marco } = await seed(request);
-  test.skip(!marco || locations.length < 2, "Servono Marco Bianchi e almeno due luoghi.");
-  const instructor = marco!;
-  test.skip(instructor.settings?.availabilityMode === "publication", "Marco è in modalità pubblicazione.");
+  const { locations, weekly } = await seed(request);
+  test.skip(!weekly || locations.length < 2, "Servono un istruttore con la settimana tipo e almeno due luoghi.");
+  const instructor = weekly!;
 
   // Un mercoledì tra ~6 settimane, nel mese successivo o in quello dopo.
   const today = new Date();
@@ -132,15 +133,15 @@ test("eccezione del giorno dal Calendario: il luogo si sceglie e si salva", asyn
     expect(seeded.success, seeded.message).toBe(true);
 
     await openAvailability(page, instructor.name);
-    await page.getByRole("button", { name: "Calendario", exact: true }).click();
+    // Giorni speciali (v2): il tocco sul giorno apre il pannello con le sue fasce.
     for (let i = 0; i < monthOffset; i++) await page.getByRole("button", { name: "Mese successivo" }).click();
-    const list = page.getByTestId("located-range-list");
+    const list = page.getByTestId("special-day-panel");
     await expect(async () => {
-      const cell = page.locator(`[data-date="${date}"]`);
-      if ((await cell.getAttribute("class"))?.includes("bg-navy-900") !== true) await cell.click();
-      await expect(list.getByTestId("located-range-row")).toHaveCount(2, { timeout: 3_000 });
+      await page.locator(`[data-date="${date}"]`).click();
+      await expect(list.getByTestId("range-location-select")).toHaveCount(2, { timeout: 3_000 });
     }).toPass({ timeout: 60_000 });
     await pickLocation(page, list, target.name);
+    await page.getByRole("button", { name: "Salva", exact: true }).click();
 
     // Salvato davvero: l'override del giorno porta il luogo sulla prima fascia.
     await expect
@@ -151,10 +152,9 @@ test("eccezione del giorno dal Calendario: il luogo si sceglie e si salva", asyn
 
     // Ricaricando, il selettore mostra lo stesso luogo.
     await openAvailability(page, instructor.name);
-    await page.getByRole("button", { name: "Calendario", exact: true }).click();
     for (let i = 0; i < monthOffset; i++) await page.getByRole("button", { name: "Mese successivo" }).click();
     await page.locator(`[data-date="${date}"]`).click();
-    await expect(page.getByTestId("located-range-list").getByTestId("range-location-select").first()).toHaveText(
+    await expect(page.getByTestId("special-day-panel").getByTestId("range-location-select").first()).toHaveText(
       target.name,
       { timeout: 30_000 },
     );

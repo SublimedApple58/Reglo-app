@@ -473,6 +473,16 @@
 
 /* Loading dots (proto .ab-dots) — 3 puntini che pulsano a cascata, lo stato
    di loading unico di TUTTI i bottoni (componente ui/loading-dots.tsx) */
+/* Contenuto che arriva dopo il tocco di un selettore (Impostazioni v2): solo opacità. */
+@keyframes settings-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
 @keyframes loading-dots-pulse {
   0%,
   80%,

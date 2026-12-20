@@ -15,10 +15,9 @@ import {
 } from "@/lib/autoscuole/student-booking-policy";
 import { ExceptionsList, toExceptions } from "@/components/pages/Autoscuole/tabs/BookingsTab";
 import React from "react";
-import Image from "next/image";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, ChevronLeft, Loader2, Plus, X } from "lucide-react";
+import { Check, Loader2, Plus, X } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -27,40 +26,18 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { InlineToggle } from "@/components/ui/inline-toggle";
-import { DatePickerInput } from "@/components/ui/date-picker";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { PROTO_INPUT, PROTO_SELECT_TRIGGER } from "@/components/ui/proto-styles";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Button } from "@/components/ui/button";
 import { UserPhotoCircle } from "@/components/ui/user-photo";
-import { SuccessOverlay } from "@/components/ui/success-overlay";
 import {
   updateAutoscuolaInstructor,
   getAutoscuolaInstructors,
-  setAutoscuolaInstructorWeeklyAvailability,
-  deleteAutoscuolaInstructorWeeklyAvailability,
   getAutoscuolaStudentsWithProgress,
-  listInstructorSickLeaves,
-  deleteInstructorSickLeave,
-  listInstructorFerie,
-  deleteInstructorFerie,
 } from "@/lib/actions/autoscuole.actions";
-import {
-  getDailyAvailabilityOverrides,
-  setDailyAvailabilityOverride,
-  deleteDailyAvailabilityOverride,
-  setRecurringAvailabilityOverride,
-} from "@/lib/actions/autoscuole-availability.actions";
 import { InstructorPublicationEditor } from "@/components/pages/Autoscuole/InstructorPublicationEditor";
-import {
-  activeDaysOf,
-  groupDaysByRanges,
-  hasPerDayHours,
-  rangesForWeekday,
-  scheduleFromWeekly,
-  weeklyPayloadFromSchedule,
-  type WeeklySchedule,
-} from "@/lib/autoscuole/weekly-schedule";
+import { groupDaysByRanges, scheduleFromWeekly } from "@/lib/autoscuole/weekly-schedule";
 import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
@@ -71,14 +48,19 @@ import {
   licensePathPhrase,
 } from "@/lib/autoscuole/license";
 import { CodiceTab } from "@/components/pages/Autoscuole/instructor-qr/CodiceTab";
-import {
-  RangeLocationSelect,
-  type RangeLocationOption,
-} from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
+import { type RangeLocationOption } from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
 import { getAutoscuolaLocations } from "@/lib/actions/autoscuola-locations.actions";
 import { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import { availabilityByLocationEnabled } from "@/lib/autoscuole/location-availability";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { ExpandingSearch } from "@/components/ui/expanding-search";
+import { useInstructorPhotoUrl } from "@/components/ui/user-photo";
+import { nextAbsenceLabel, useInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
+import { WeekEditor } from "@/components/pages/Autoscuole/instructors-v2/WeekEditor";
+import { SpecialDays } from "@/components/pages/Autoscuole/instructors-v2/SpecialDays";
+import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/AbsenceTab";
+import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -105,8 +87,6 @@ export type WeeklyAvailability = {
   rangesByDay?: Record<string, Range[]>;
 };
 
-/** Giorno della settimana → fasce attive. Modello unico dell'editor (= quello dell'app). */
-type Schedule = WeeklySchedule;
 
 type StudentEntry = {
   id: string;
@@ -121,9 +101,6 @@ type StudentEntry = {
 
 const DAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
 const DAY_LABELS: Record<number, string> = { 1: "Lun", 2: "Mar", 3: "Mer", 4: "Gio", 5: "Ven", 6: "Sab", 0: "Dom" };
-const DAY_FULL: Record<number, string> = { 1: "lunedì", 2: "martedì", 3: "mercoledì", 4: "giovedì", 5: "venerdì", 6: "sabato", 0: "domenica" };
-const MONTHS = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
-const MONTHS_AB = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 
 const LBL = "mb-3 text-base text-[#222222]";
 
@@ -131,62 +108,7 @@ const LBL = "mb-3 text-base text-[#222222]";
 
 const pad2 = (n: number) => String(n).padStart(2, "0");
 const mmToLabel = (m: number) => `${pad2(Math.floor(m / 60))}:${pad2(m % 60)}`;
-const labelToMm = (l: string) => {
-  const [h, m] = l.split(":").map(Number);
-  return h * 60 + m;
-};
-const ymd = (d: Date) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
-const fmtIso = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  return `${d} ${MONTHS_AB[m - 1]} ${y}`;
-};
-
-/** "Lun–Ven" / "Lun, Mar, Gio" — comprime i giorni contigui nell'ordine Lun→Dom. */
-function compressDays(days: number[]): string {
-  const idx = days
-    .map((d) => DAY_ORDER.indexOf(d as (typeof DAY_ORDER)[number]))
-    .filter((i) => i >= 0)
-    .sort((a, b) => a - b);
-  if (!idx.length) return "";
-  const runs: Array<[number, number]> = [];
-  for (const i of idx) {
-    const last = runs[runs.length - 1];
-    if (last && i === last[1] + 1) last[1] = i;
-    else runs.push([i, i]);
-  }
-  return runs
-    .map(([a, b]) =>
-      b - a >= 2
-        ? `${DAY_LABELS[DAY_ORDER[a]]}–${DAY_LABELS[DAY_ORDER[b]]}`
-        : Array.from({ length: b - a + 1 }, (_, k) => DAY_LABELS[DAY_ORDER[a + k]]).join(", "),
-    )
-    .join(", ");
-}
-
-const rangesOf = (w: WeeklyAvailability | null | undefined): Range[] =>
-  w ? (w.ranges?.length ? w.ranges.map((r) => ({ ...r })) : [{ startMinutes: w.startMinutes, endMinutes: w.endMinutes }]) : [];
-
-const mkDefaultRange = (): Range => ({ startMinutes: 9 * 60, endMinutes: 18 * 60 });
-
-/** Fascia suggerita quando se ne aggiunge una: parte un'ora dopo l'ultima. */
-const nextRangeAfter = (rs: Range[]): Range => {
-  const start = Math.min((rs[rs.length - 1]?.endMinutes ?? 9 * 60) + 60, 21 * 60);
-  return { startMinutes: start, endMinutes: Math.min(start + 120, 23 * 60) };
-};
-
-const rangesLabel = (rs: Range[]): string =>
-  rs.map((r) => `${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)}`).join(", ");
-
-/**
- * Riepilogo in lista: i giorni che condividono le stesse fasce vengono raggruppati,
- * così l'orario condiviso resta una riga sola e quello per-giorno resta leggibile.
- */
-function weeklySummary(w: WeeklyAvailability | null | undefined): string | null {
-  const groups = groupDaysByRanges(scheduleFromWeekly(w), DAY_ORDER);
-  if (!groups.length) return null;
-  const parts = groups.map((g) => `${rangesLabel(g.ranges)} · ${compressDays(g.days)}`);
-  return parts.length <= 2 ? parts.join("  •  ") : `${parts[0]}  •  +${parts.length - 1} altri orari`;
-}
+const weeklySummary = (w: WeeklyAvailability | null | undefined) => weekSummary(w);
 
 // ── Atomi UI ───────────────────────────────────────────────────────────────────
 
@@ -205,133 +127,6 @@ function BlueChip({ active, onClick, children }: { active: boolean; onClick: () 
       )}
     >
       {children}
-    </button>
-  );
-}
-
-// ── Settimana tipo: atomi dedicati ────────────────────────────────────────────
-
-/**
- * Una fascia = UN oggetto: i due orari vivono dentro lo stesso guscio a pillola,
- * senza le due cornici da campo di testo che facevano sembrare la settimana un
- * modulo da compilare. I TimePicker restano quelli di sistema, solo smontati
- * della loro cornice (l'icona orologio è nascosta: la pillola è già il comando).
- */
-function TimeBand({
-  range,
-  onSide,
-  onRemove,
-  removeLabel,
-}: {
-  range: Range;
-  onSide: (side: "a" | "b", label: string) => void;
-  onRemove?: () => void;
-  removeLabel?: string;
-}) {
-  const inner =
-    "h-9 rounded-[8px] border-transparent bg-transparent px-2.5 py-0 text-[15px] tabular-nums text-[#222222] shadow-none outline-none hover:border-transparent focus-visible:bg-[#f7f7f7] data-[state=open]:bg-[#f2f2f2] [&>svg]:hidden";
-  return (
-    <div className="inline-flex h-12 items-center rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-1.5 transition-colors duration-150 hover:border-[#222222] focus-within:border-[#222222] has-[[data-state=open]]:border-[#222222]">
-      <TimePickerInput value={mmToLabel(range.startMinutes)} onChange={(v) => onSide("a", v)} minTime="06:00" maxTime="23:00" className={inner} />
-      <span className="select-none text-[12px] text-[#c9c9c9]">–</span>
-      <TimePickerInput value={mmToLabel(range.endMinutes)} onChange={(v) => onSide("b", v)} minTime="06:00" maxTime="24:00" className={inner} />
-      {onRemove ? (
-        <button
-          type="button"
-          onClick={onRemove}
-          aria-label={removeLabel}
-          className="ml-0.5 mr-[3px] flex size-[22px] cursor-pointer items-center justify-center rounded-full text-[#bdbdbd] transition-colors hover:bg-[#f2f2f2] hover:text-[#222222]"
-        >
-          <X className="size-3" strokeWidth={2.6} />
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-/** Comando "aggiungi": tratteggiato e in sordina, non compete con gli orari. */
-/**
- * Fasce con il luogo (REG-705c, anteprima approvata il 03/11): una riga per
- * fascia con orario, luogo e rimozione, «+ Aggiungi fascia» in fondo.
- */
-function LocatedRangeList({
-  ranges,
-  locations,
-  onSide,
-  onLocation,
-  onRemove,
-  onAdd,
-  dayLabel,
-}: {
-  ranges: Range[];
-  locations: RangeLocationOption[];
-  onSide: (index: number, side: "a" | "b", label: string) => void;
-  onLocation: (index: number, locationId: string | null) => void;
-  onRemove?: (index: number) => void;
-  onAdd: () => void;
-  dayLabel?: string;
-}) {
-  return (
-    <div className="mb-4 border-t border-[#ebebeb]" data-testid="located-range-list">
-      <AnimatePresence initial={false}>
-        {ranges.map((r, i) => {
-          const span = `${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)}`;
-          return (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeOut" }}
-              className="grid grid-cols-[auto_1fr_44px] items-center gap-3 border-b border-[#ebebeb] py-3 pr-0"
-              data-testid="located-range-row"
-            >
-              <TimeBand range={r} onSide={(side, v) => onSide(i, side, v)} />
-              <div className="min-w-0">
-                <RangeLocationSelect
-                  value={r.locationId ?? null}
-                  locations={locations}
-                  onChange={(id) => onLocation(i, id)}
-                  label={`Luogo della fascia ${span}${dayLabel ? ` di ${dayLabel}` : ""}`}
-                />
-              </div>
-              {onRemove ? (
-                <button
-                  type="button"
-                  onClick={() => onRemove(i)}
-                  aria-label={`Rimuovi la fascia ${span}${dayLabel ? ` di ${dayLabel}` : ""}`}
-                  className="grid size-11 cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f7f7f7] hover:text-[#222222]"
-                >
-                  <X className="size-3.5" strokeWidth={1.8} />
-                </button>
-              ) : (
-                <span />
-              )}
-            </motion.div>
-          );
-        })}
-      </AnimatePresence>
-      <button
-        type="button"
-        onClick={onAdd}
-        className="flex w-full cursor-pointer items-center gap-2 py-3.5 text-left text-[15px] font-normal text-[#222222] underline-offset-2 hover:underline"
-      >
-        <Plus className="size-3.5" strokeWidth={2} />
-        Aggiungi fascia
-      </button>
-    </div>
-  );
-}
-
-function AddBandButton({ onClick, label = "Fascia" }: { onClick: () => void; label?: string }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-3 text-[14px] font-medium text-[#222222] underline-offset-[3px] transition-colors duration-150 hover:bg-[#f7f7f7]"
-    >
-      <Plus className="size-3.5" strokeWidth={2.4} />
-      {label}
     </button>
   );
 }
@@ -423,6 +218,57 @@ interface InstructorsTabProps {
   onDetailOpenChange?: (open: boolean) => void;
 }
 
+type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice";
+
+const LIST_COLS = "md:grid-cols-[1.5fr_1.1fr_1fr_24px]";
+
+/** Riga della lista (tavola 1): avatar, nome ed email, settimana tipo, assenze. */
+function InstructorRow({
+  instructor,
+  email,
+  week,
+  absence,
+  onOpen,
+}: {
+  instructor: InstructorDetail;
+  email: string | null | undefined;
+  week: { text: string; todo: boolean };
+  absence: string;
+  onOpen: () => void;
+}) {
+  const photo = useInstructorPhotoUrl(instructor.id);
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      data-testid="instructor-row"
+      className={cn(
+        "grid min-h-[76px] w-full cursor-pointer grid-cols-[1fr_24px] items-center gap-x-4 border-b border-[#ebebeb] py-3 text-left transition-colors duration-150 hover:bg-[#f7f7f7]",
+        LIST_COLS,
+      )}
+    >
+      <div className="flex min-w-0 items-center gap-4">
+        <NameAvatar name={instructor.name} src={photo} size={44} />
+        <div className="min-w-0">
+          <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{instructor.name}</div>
+          <div className="mt-0.5 truncate text-[14px] leading-[18px] text-[#6a6a6a] md:hidden">
+            <span className={week.todo ? "font-semibold text-[#222222]" : undefined}>{week.text}</span>
+            {absence ? ` · ${absence}` : ""}
+          </div>
+          <div className="mt-0.5 hidden truncate text-[14px] leading-[18px] text-[#6a6a6a] md:block">{email ?? " "}</div>
+        </div>
+      </div>
+      <div className={cn("hidden min-w-0 pr-4 text-[14px] leading-5 tabular-nums md:block", week.todo ? "font-semibold text-[#222222]" : "text-[#6a6a6a]")}>
+        {week.text}
+      </div>
+      <div className="hidden min-w-0 pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">{absence}</div>
+      <span className="justify-self-end text-[#222222]">
+        <IcoChevR size={20} />
+      </span>
+    </button>
+  );
+}
+
 // ── Componente principale ──────────────────────────────────────────────────────
 
 export default function InstructorsTab({
@@ -435,139 +281,165 @@ export default function InstructorsTab({
   onDetailOpenChange,
 }: InstructorsTabProps) {
   const toast = useFeedbackToast();
+  const overview = useInstructorsOverview();
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
-  const [tab, setTab] = React.useState<"disp" | "malattia" | "ferie" | "autonoma" | "codice">("disp");
+  const [tab, setTab] = React.useState<DetailTab>("disp");
+  const [query, setQuery] = React.useState("");
 
-  const selectedIndex = instructors.findIndex((i) => i.id === selectedId);
-  const selected = selectedIndex >= 0 ? instructors[selectedIndex] : null;
+  const selected = instructors.find((i) => i.id === selectedId) ?? null;
 
   const reloadInstructors = React.useCallback(async () => {
     const res = await getAutoscuolaInstructors();
     if (res.success && res.data) setInstructors(res.data);
   }, [setInstructors]);
 
-  // ── Vista LISTA ──
-  if (!selected) {
-    return (
-      <div data-testid="instructors-pane">
-        <div>
-          {instructors.map((instructor, i) => {
-            const summary = weeklySummary(instructorWeeklyAvailability[instructor.id]);
-            const open = () => {
-              setSelectedId(instructor.id);
-              setTab("disp");
-              onDetailOpenChange?.(true);
-            };
-            // UI v2: riga intera cliccabile come le righe di «Account» di Airbnb.
-            return (
-              <button
-                type="button"
-                key={instructor.id}
-                onClick={open}
-                className={cn(
-                  "group flex w-full cursor-pointer items-start justify-between gap-4 py-[18px] text-left",
-                  i < instructors.length - 1 && "border-b border-[#ebebeb]",
-                )}
-              >
-                <div className="min-w-0">
-                  <div className="truncate text-base text-[#222222]">{instructor.name}</div>
-                  <div className="mt-1 text-[14px] leading-normal text-[#6a6a6a]">
-                    {summary ?? "Nessuna disponibilità settimanale"}
-                  </div>
-                </div>
-                <span className="shrink-0 whitespace-nowrap text-[14px] font-medium text-[#222222] underline decoration-1 underline-offset-2 transition-all group-hover:decoration-2">
-                  Gestisci
-                </span>
-              </button>
-            );
-          })}
-          {/* Invita istruttore */}
-          <button
-            type="button"
-            onClick={() => setInviteInstructorOpen(true)}
-            className="flex cursor-pointer items-center gap-3 py-[18px] text-navy-900 transition-opacity hover:opacity-75"
-          >
-            <span className="relative size-[46px] shrink-0">
-              <Image
-                src="/images/settings/istruttore-nuovo.png"
-                alt=""
-                width={46}
-                height={46}
-                className="size-[46px] object-contain"
-              />
-              <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full border-2 border-white bg-navy-900">
-                <Plus className="size-2.5 text-white" strokeWidth={2.6} />
-              </span>
-            </span>
-            <span className="text-sm font-semibold">Aggiungi istruttore</span>
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const q = query.trim().toLowerCase();
+  const shown = q
+    ? instructors.filter((i) => i.name.toLowerCase().includes(q) || (overview?.emails[i.id] ?? "").toLowerCase().includes(q))
+    : instructors;
 
-  // ── Vista DETTAGLIO ──
-  // Il colore istruttore si gestisce nel pannello "Aspetto" delle Impostazioni.
-  const TABS = [
-    { key: "disp" as const, label: "Disponibilità" },
-    { key: "malattia" as const, label: "Malattia" },
-    { key: "ferie" as const, label: "Ferie" },
-    { key: "autonoma" as const, label: "Gestione autonoma" },
-    // Chiave e card QR hanno senso solo per chi gestisce i propri allievi.
-    ...(selected.autonomousMode ? [{ key: "codice" as const, label: "Codice" }] : []),
-  ];
-  const activeTab = tab === "codice" && !selected.autonomousMode ? "disp" : tab;
+  const weekOf = (i: InstructorDetail) => {
+    const publication = ((i.settings ?? {}) as Record<string, unknown>).availabilityMode === "publication";
+    if (publication) return { text: "A pubblicazione", todo: false };
+    const summary = weeklySummary(instructorWeeklyAvailability[i.id]);
+    return summary ? { text: summary, todo: false } : { text: "Orari da impostare", todo: true };
+  };
+
+  const open = (id: string) => {
+    setSelectedId(id);
+    setTab("disp");
+    onDetailOpenChange?.(true);
+  };
+  const back = () => {
+    setSelectedId(null);
+    onDetailOpenChange?.(false);
+  };
+
+  // Il colore istruttore si gestisce nel pannello «Aspetto» delle Impostazioni.
+  const TABS = selected
+    ? [
+        { key: "disp" as const, label: "Disponibilità" },
+        { key: "malattia" as const, label: "Malattia" },
+        { key: "ferie" as const, label: "Ferie" },
+        { key: "autonoma" as const, label: "Gestione autonoma" },
+        // Chiave e card QR hanno senso solo per chi gestisce i propri allievi.
+        ...(selected.autonomousMode ? [{ key: "codice" as const, label: "Codice" }] : []),
+      ]
+    : [];
+  const activeTab: DetailTab = selected && tab === "codice" && !selected.autonomousMode ? "disp" : tab;
 
   return (
     <div data-testid="instructors-pane">
+      {/* Lista: resta montata sotto il dettaglio, così il ritorno è immediato e la ricerca resta com'era. */}
+      <div className={selected ? "hidden" : undefined}>
+        <div className="mb-8 flex items-center justify-between gap-4">
+          <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">Istruttori</h2>
+          <div className="flex items-center gap-3">
+            <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
+            <PrimaryButton onClick={() => setInviteInstructorOpen(true)} testId="add-instructor">
+              <IcoPlus size={16} />
+              <span className="hidden sm:inline">Aggiungi istruttore</span>
+              <span className="sm:hidden">Aggiungi</span>
+            </PrimaryButton>
+          </div>
+        </div>
+        <div className={cn("hidden h-11 items-center border-b border-[#ebebeb] text-[14px] text-[#6a6a6a] md:grid", LIST_COLS)}>
+          <span>Istruttore</span>
+          <span>Settimana tipo</span>
+          <span>Assenze</span>
+          <span />
+        </div>
+        {shown.map((instructor) => (
+          <InstructorRow
+            key={instructor.id}
+            instructor={instructor}
+            email={overview?.emails[instructor.id]}
+            week={weekOf(instructor)}
+            absence={nextAbsenceLabel(overview, instructor.id)}
+            onOpen={() => open(instructor.id)}
+          />
+        ))}
+        {q && !shown.length ? (
+          <div className="py-6 text-[16px] text-[#6a6a6a]">Nessun istruttore per «{query.trim()}».</div>
+        ) : null}
+      </div>
+
+      {selected ? (
+        <InstructorDetailView
+          key={selected.id}
+          instructor={selected}
+          email={overview?.emails[selected.id]}
+          tabs={TABS}
+          activeTab={activeTab}
+          setTab={setTab}
+          onBack={back}
+        >
+          {activeTab === "disp" && (
+            <DisponibilitaTab
+              instructor={selected}
+              weekly={instructorWeeklyAvailability[selected.id] ?? null}
+              setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
+              setInstructors={setInstructors}
+              refreshAgenda={refreshAgenda}
+              toast={toast}
+            />
+          )}
+          {activeTab === "malattia" && <AbsenceTab kind="sick_leave" instructorId={selected.id} refreshAgenda={refreshAgenda} toast={toast} />}
+          {activeTab === "ferie" && <AbsenceTab kind="ferie" instructorId={selected.id} refreshAgenda={refreshAgenda} toast={toast} />}
+          {activeTab === "codice" && <CodiceTab instructorId={selected.id} />}
+          {activeTab === "autonoma" && (
+            <AutonomaTab
+              instructor={selected}
+              instructors={instructors}
+              setInstructors={setInstructors}
+              reloadInstructors={reloadInstructors}
+              toast={toast}
+            />
+          )}
+        </InstructorDetailView>
+      ) : null}
+    </div>
+  );
+}
+
+/** Testata della scheda (tavola 2): «‹ Istruttori», avatar 72, nome ed email, schede sottolineate. */
+function InstructorDetailView({
+  instructor,
+  email,
+  tabs,
+  activeTab,
+  setTab,
+  onBack,
+  children,
+}: {
+  instructor: InstructorDetail;
+  email: string | null | undefined;
+  tabs: Array<{ key: DetailTab; label: string }>;
+  activeTab: DetailTab;
+  setTab: (t: DetailTab) => void;
+  onBack: () => void;
+  children: React.ReactNode;
+}) {
+  const photo = useInstructorPhotoUrl(instructor.id);
+  return (
+    <div data-testid="instructor-detail">
       <button
         type="button"
-        onClick={() => {
-          setSelectedId(null);
-          onDetailOpenChange?.(false);
-        }}
-        className="mb-3.5 inline-flex cursor-pointer select-none items-center gap-1.5 text-[14px] font-normal text-[#6a6a6a] transition-colors hover:text-[#222222]"
+        onClick={onBack}
+        className="-ml-1 mb-6 inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
-        <ChevronLeft className="size-4" strokeWidth={1.8} />
+        <IcoChevL size={16} />
         Istruttori
       </button>
-
-      <div className="flex items-center justify-between gap-4">
+      <div className="mb-8 flex items-center gap-6">
+        <NameAvatar name={instructor.name} src={photo} size={72} />
         <div className="min-w-0">
-          <div className="text-2xl font-semibold tracking-[-0.3px] text-[#222222]">{selected.name}</div>
+          <h2 className="truncate text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">{instructor.name}</h2>
+          <div className="mt-1.5 truncate text-[16px] text-[#6a6a6a]">{email ?? " "}</div>
         </div>
       </div>
-
-      <UnderlineTabs className="mb-6 mt-5 -mx-6 px-6 sm:mx-0 sm:px-0" items={TABS} value={activeTab} onChange={setTab} ariaLabel={selected.name} />
-
-      <div>
-        {activeTab === "disp" && (
-          <DisponibilitaTab
-            instructor={selected}
-            weekly={instructorWeeklyAvailability[selected.id] ?? null}
-            setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
-            setInstructors={setInstructors}
-            refreshAgenda={refreshAgenda}
-            toast={toast}
-          />
-        )}
-        {activeTab === "malattia" && (
-          <MalattiaTab instructor={selected} refreshAgenda={refreshAgenda} toast={toast} />
-        )}
-        {activeTab === "ferie" && (
-          <FerieTab instructor={selected} refreshAgenda={refreshAgenda} toast={toast} />
-        )}
-        {activeTab === "codice" && <CodiceTab instructorId={selected.id} />}
-        {activeTab === "autonoma" && (
-          <AutonomaTab
-            instructor={selected}
-            instructors={instructors}
-            setInstructors={setInstructors}
-            reloadInstructors={reloadInstructors}
-            toast={toast}
-          />
-        )}
-      </div>
+      <UnderlineTabs size="lg" className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0" items={tabs} value={activeTab} onChange={setTab} ariaLabel={instructor.name} />
+      <div>{children}</div>
     </div>
   );
 }
@@ -595,31 +467,6 @@ function DisponibilitaTab({
   const [mode, setMode] = React.useState<"default" | "publication">(
     settings.availabilityMode === "publication" ? "publication" : "default",
   );
-  const [plan, setPlan] = React.useState<"pre" | "cal">("pre");
-
-  // Stato locale della settimana tipo (draft = server, auto-save a ogni modifica).
-  // Sorgente unica: `schedule` (giorno → fasce), lo STESSO modello per-giorno che
-  // scrive l'app istruttore. Con «Orari diversi per giorno» spento tutti i giorni
-  // attivi condividono le fasce del primo, e si salva nel modello piatto legacy.
-  const [schedule, setSchedule] = React.useState<Schedule>(() => {
-    const initial = scheduleFromWeekly(weekly);
-    if (Object.keys(initial).length) return initial;
-    const suggested: Schedule = {};
-    for (const d of [1, 2, 3, 4, 5]) suggested[d] = [mkDefaultRange()];
-    return suggested;
-  });
-  const [perDay, setPerDay] = React.useState<boolean>(() => hasPerDayHours(weekly));
-  // Lista per-giorno a fisarmonica: un giorno aperto alla volta. All'apertura è
-  // quello di oggi se ha orari, altrimenti il primo attivo — gli altri restano
-  // chiusi, così la settimana si legge tutta senza scorrere.
-  const [openDay, setOpenDay] = React.useState<number | null>(() => {
-    const initial = scheduleFromWeekly(weekly);
-    const active = DAY_ORDER.filter((d) => (initial[d]?.length ?? 0) > 0);
-    if (!active.length) return null;
-    const today = new Date().getDay();
-    return active.includes(today as (typeof DAY_ORDER)[number]) ? today : active[0];
-  });
-  const hasWeekly = Boolean(weekly);
 
   // REG-705c: luogo delle fasce, solo con «Disponibilità per luogo» accesa
   // (Impostazioni → Sede e luoghi) e almeno due luoghi.
@@ -646,180 +493,11 @@ function DisponibilitaTab({
     };
   }, []);
   const locationMode = availabilityByLocationEnabled(availabilityByLocationStored, rangeLocations.length);
+  const locations = locationMode ? rangeLocations : null;
 
-  const days = DAY_ORDER.filter((d) => (schedule[d]?.length ?? 0) > 0);
-  const sharedRanges: Range[] = (() => {
-    const first = days[0];
-    const ranges = first == null ? undefined : schedule[first];
-    return ranges?.length ? ranges.map((r) => ({ ...r })) : [mkDefaultRange()];
-  })();
-
-  // ── persistenza settimana tipo ──
-  // `scheduleByDay` viene inviato SOLO in modalità per-giorno: senza, il backend
-  // azzera `rangesByDay` e la settimana torna al modello condiviso (anche se il
-  // per-giorno era stato scritto dall'app).
-  const persist = async (next: Schedule, usePerDay: boolean, rollback: () => void) => {
-    const payload = weeklyPayloadFromSchedule(next, usePerDay);
-    if (!payload) {
-      rollback();
-      toast.error({ description: "Seleziona almeno un giorno attivo." });
-      return;
-    }
-    const res = await setAutoscuolaInstructorWeeklyAvailability({ instructorId: instructor.id, ...payload });
-    if (!res.success || !res.data) {
-      rollback();
-      toast.error({ description: res.message ?? "Impossibile salvare la disponibilità." });
-      return;
-    }
-    setInstructorWeeklyAvailability((prev) => ({ ...prev, [instructor.id]: res.data! }));
-    refreshAgenda();
-  };
-
-  const commit = (next: Schedule, usePerDay: boolean) => {
-    const prev = schedule;
-    setSchedule(next);
-    void persist(next, usePerDay, () => setSchedule(prev));
-  };
-
-  // ── modalità orari condivisi ──
-  const applyShared = (nextRanges: Range[], nextDays: number[]) => {
-    const next: Schedule = {};
-    for (const d of nextDays) next[d] = nextRanges.map((r) => ({ ...r }));
-    commit(next, false);
-  };
-
-  const toggleDay = (day: number) => {
-    const nextDays = days.includes(day as (typeof DAY_ORDER)[number])
-      ? days.filter((d) => d !== day)
-      : [...days, day];
-    if (!nextDays.length) {
-      toast.error({ description: "Seleziona almeno un giorno attivo." });
-      return;
-    }
-    applyShared(sharedRanges, nextDays);
-  };
-
-  const setRangeSide = (i: number, side: "a" | "b", label: string) => {
-    const next = sharedRanges.map((r) => ({ ...r }));
-    const v = labelToMm(label);
-    if (side === "a") next[i].startMinutes = v;
-    else next[i].endMinutes = v;
-    if (next[i].endMinutes <= next[i].startMinutes) {
-      toast.error({ description: "L'orario di fine deve essere successivo all'inizio." });
-      return;
-    }
-    applyShared(next, [...days]);
-  };
-
-  const addRange = () => applyShared([...sharedRanges, nextRangeAfter(sharedRanges)], [...days]);
-
-  // REG-705c: luogo della fascia (null = tutti i luoghi) e rimozione di una
-  // fascia precisa nella lista con i luoghi.
-  const setRangeLocation = (i: number, locationId: string | null) => {
-    const next = sharedRanges.map((r, k) => (k === i ? { ...r, locationId } : { ...r }));
-    applyShared(next, [...days]);
-  };
-  const removeSharedRange = (i: number) => {
-    if (sharedRanges.length <= 1) return;
-    applyShared(sharedRanges.filter((_, k) => k !== i), [...days]);
-  };
-  const setDayRangeLocation = (day: number, i: number, locationId: string | null) => {
-    const dayRanges = (schedule[day] ?? []).map((r, k) => (k === i ? { ...r, locationId } : { ...r }));
-    commit({ ...schedule, [day]: dayRanges }, true);
-  };
-
-  // ── modalità orari per giorno ──
-  const setDayAvailable = (day: number, on: boolean) => {
-    const next: Schedule = { ...schedule };
-    if (on) next[day] = (schedule[day]?.length ? schedule[day] : sharedRanges).map((r) => ({ ...r }));
-    else delete next[day];
-    if (!activeDaysOf(next).length) {
-      toast.error({ description: "Seleziona almeno un giorno attivo." });
-      return;
-    }
-    // Acceso → si apre da solo sulle fasce appena assegnate; spento → si chiude.
-    setOpenDay(on ? day : (prev) => (prev === day ? null : prev));
-    commit(next, true);
-  };
-
-  const setDayRangeSide = (day: number, i: number, side: "a" | "b", label: string) => {
-    const dayRanges = (schedule[day] ?? []).map((r) => ({ ...r }));
-    const v = labelToMm(label);
-    if (side === "a") dayRanges[i].startMinutes = v;
-    else dayRanges[i].endMinutes = v;
-    if (dayRanges[i].endMinutes <= dayRanges[i].startMinutes) {
-      toast.error({ description: "L'orario di fine deve essere successivo all'inizio." });
-      return;
-    }
-    commit({ ...schedule, [day]: dayRanges }, true);
-  };
-
-  const addDayRange = (day: number) => {
-    const current = schedule[day] ?? [];
-    commit({ ...schedule, [day]: [...current.map((r) => ({ ...r })), nextRangeAfter(current)] }, true);
-  };
-
-  const removeDayRange = (day: number, i: number) => {
-    const current = (schedule[day] ?? []).filter((_, k) => k !== i);
-    if (!current.length) {
-      setDayAvailable(day, false);
-      return;
-    }
-    commit({ ...schedule, [day]: current }, true);
-  };
-
-  // ── switch condivisi ⇄ per giorno ──
-  const togglePerDay = () => {
-    const nextPerDay = !perDay;
-    const prevSchedule = schedule;
-    let next: Schedule;
-    if (nextPerDay) {
-      // La struttura è già per-giorno (fasce uguali): si persiste subito così il
-      // DB passa a `rangesByDay` e l'app vede esattamente la stessa cosa.
-      next = { ...schedule };
-    } else {
-      // Collasso: vincono le fasce del primo giorno attivo (e lo diciamo).
-      next = {};
-      for (const d of days) next[d] = sharedRanges.map((r) => ({ ...r }));
-    }
-    setPerDay(nextPerDay);
-    setSchedule(next);
-    void persist(next, nextPerDay, () => {
-      setPerDay(!nextPerDay);
-      setSchedule(prevSchedule);
-    });
-    if (!nextPerDay && days.length > 1) {
-      toast.success({ description: `Tutti i giorni attivi usano ora ${rangesLabel(sharedRanges)}.` });
-    }
-  };
-
-  const removeAvailability = async () => {
-    if (!perDay && sharedRanges.length > 1) {
-      applyShared(sharedRanges.slice(0, -1), [...days]);
-      return;
-    }
-    if (!hasWeekly) return;
-    if (!window.confirm("Rimuovere tutta la disponibilità settimanale di questo istruttore?")) return;
-    const res = await deleteAutoscuolaInstructorWeeklyAvailability(instructor.id);
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile rimuovere la disponibilità." });
-      return;
-    }
-    setInstructorWeeklyAvailability((prev) => {
-      const next = { ...prev };
-      delete next[instructor.id];
-      return next;
-    });
-    const suggested: Schedule = {};
-    for (const d of [1, 2, 3, 4, 5]) suggested[d] = [mkDefaultRange()];
-    setSchedule(suggested);
-    setPerDay(false);
-    refreshAgenda();
-    toast.success({ description: "Disponibilità rimossa." });
-  };
-
-  // ── modalità disponibilità (predefinita / a pubblicazione) ──
+  // ── chi decide gli orari (predefinita / a pubblicazione) ──
   const saveMode = async (next: "default" | "publication") => {
+    if (next === mode) return;
     const prev = mode;
     setMode(next);
     const merged = { ...settings, availabilityMode: next };
@@ -837,1059 +515,59 @@ function DisponibilitaTab({
 
   return (
     <div>
-      {/* Modalità disponibilità */}
-      <div className="mb-[22px] flex items-start justify-between gap-6">
-        <div className="min-w-0 flex-1">
-          <div className="text-base text-[#222222]">Modalità disponibilità</div>
-          <div className="mt-1 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
-            In «A pubblicazione» è l&apos;istruttore a pubblicare la disponibilità settimana per settimana.
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 pb-6 pt-8">
+        <div className="min-w-0 max-w-[420px]">
+          <div className="text-[16px] leading-5 text-[#222222]">Chi decide gli orari</div>
+          <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
+            Con «A pubblicazione» l&apos;istruttore pubblica la sua disponibilità settimana per settimana dall&apos;app.
           </div>
         </div>
-        <div className="w-[220px] shrink-0">
-          <OptField
-            value={mode}
-            onChange={(v) => void saveMode(v)}
-            options={[
-              { v: "default", l: "Predefinita" },
-              { v: "publication", l: "A pubblicazione" },
-            ]}
-          />
-        </div>
-      </div>
-
-      {mode === "publication" ? (
-        // In modalità pubblicazione è l'istruttore a compilare le settimane:
-        // il titolare vede/gestisce il rail di pubblicazione (editor esistente).
-        <InstructorPublicationEditor
-          instructorId={instructor.id}
-          onChanged={refreshAgenda}
-          locations={locationMode ? rangeLocations : null}
-        />
-      ) : (
-        <>
-      <div className={LBL}>Tipo di pianificazione</div>
-      <div className="mb-[22px]">
-        <Seg
+        <SegmentedControl
+          value={mode}
+          onChange={(v) => void saveMode(v)}
           options={[
-            { v: "pre", l: "Predefinito" },
-            { v: "cal", l: "Calendario" },
+            { value: "default", label: "Predefinita" },
+            { value: "publication", label: "A pubblicazione" },
           ]}
-          value={plan}
-          onChange={setPlan}
         />
       </div>
 
-      {plan === "pre" ? (
-        /* Stesso impianto delle altre Impostazioni: righe piatte separate da
-           filetti, nessuna card. Il blocco vive dentro il pane, non accanto. */
-        <div>
-          <div className="flex items-center justify-between gap-6 border-b border-[#ebebeb] pb-5">
-            <div className="min-w-0">
-              <div className="text-base text-foreground">Orari diversi per giorno</div>
-              <div className="mt-0.5 max-w-[680px] text-[14px] leading-[1.45] text-[#6a6a6a]">
-                Ogni giorno con le sue fasce, come nell&apos;app istruttore. Spento, tutti i giorni attivi condividono gli stessi orari.
-              </div>
+      <div key={mode} className="animate-[settings-fade_200ms_ease-out]">
+        {mode === "publication" ? (
+          // In modalità pubblicazione è l'istruttore a compilare le settimane:
+          // il titolare vede/gestisce il rail di pubblicazione (editor esistente).
+          <InstructorPublicationEditor instructorId={instructor.id} onChanged={refreshAgenda} locations={locations} />
+        ) : (
+          <>
+            <WeekEditor
+              instructorId={instructor.id}
+              weekly={weekly}
+              toast={toast}
+              locations={locations}
+              onSaved={(next) => {
+                setInstructorWeeklyAvailability((prev) => ({ ...prev, [instructor.id]: next as WeeklyAvailability }));
+                refreshAgenda();
+              }}
+              onRemoved={() => {
+                setInstructorWeeklyAvailability((prev) => {
+                  const next = { ...prev };
+                  delete next[instructor.id];
+                  return next;
+                });
+                refreshAgenda();
+                toast.success({ description: "Orari rimossi." });
+              }}
+            />
+            <div className="mt-12">
+              <SpecialDays instructorId={instructor.id} weekly={weekly} refreshAgenda={refreshAgenda} toast={toast} locations={locations} />
             </div>
-            <InlineToggle checked={perDay} onChange={togglePerDay} size="lg" />
-          </div>
-
-          <AnimatePresence mode="wait" initial={false}>
-            {perDay ? (
-              <motion.div
-                key="per-giorno"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-              >
-                {DAY_ORDER.map((d, i) => {
-                  const dayRanges = schedule[d] ?? [];
-                  const on = dayRanges.length > 0;
-                  const open = openDay === d && on;
-                  return (
-                    <div
-                      key={d}
-                      data-day-row={d}
-                      className={cn(i < DAY_ORDER.length - 1 && "border-b border-[#f2f2f2]")}
-                    >
-                      <div className="flex items-center gap-3 py-[13px]">
-                        <button
-                          type="button"
-                          onClick={() => setOpenDay(open ? null : d)}
-                          aria-expanded={open}
-                          disabled={!on}
-                          className={cn(
-                            "flex min-w-0 flex-1 items-center gap-3 text-left",
-                            on ? "cursor-pointer" : "cursor-default",
-                          )}
-                        >
-                          <ChevronDown
-                            className={cn(
-                              "size-4 shrink-0 transition-all duration-200 ease-out",
-                              open ? "rotate-180 text-[#222222]" : "text-[#c4c4c4]",
-                              !on && "opacity-0",
-                            )}
-                            strokeWidth={2.2}
-                          />
-                          <span
-                            className={cn(
-                              "w-[86px] shrink-0 text-[15px] font-normal capitalize transition-colors",
-                              on ? "text-[#222222]" : "text-[#b0b0b0]",
-                            )}
-                          >
-                            {DAY_FULL[d]}
-                          </span>
-                          <span
-                            className={cn(
-                              "min-w-0 flex-1 truncate text-[13px] font-medium tabular-nums transition-opacity duration-200",
-                              on ? "text-[#6a6a6a]" : "text-[#b0b0b0]",
-                              open && "opacity-0",
-                            )}
-                          >
-                            {on ? rangesLabel(dayRanges) : "Riposo"}
-                          </span>
-                        </button>
-                        <InlineToggle checked={on} onChange={() => setDayAvailable(d, !on)} />
-                      </div>
-
-                      <AnimatePresence initial={false}>
-                        {open && (
-                          <motion.div
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: "auto" }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.28, ease: "easeOut" }}
-                            className="overflow-hidden"
-                          >
-                            <div className="pb-[15px] pl-7">
-                              {locationMode ? (
-                                <LocatedRangeList
-                                  ranges={dayRanges}
-                                  locations={rangeLocations}
-                                  onSide={(k, side, v) => setDayRangeSide(d, k, side, v)}
-                                  onLocation={(k, id) => setDayRangeLocation(d, k, id)}
-                                  onRemove={dayRanges.length > 1 ? (k) => removeDayRange(d, k) : undefined}
-                                  onAdd={() => addDayRange(d)}
-                                  dayLabel={DAY_FULL[d]}
-                                />
-                              ) : (
-                              <div className="flex flex-wrap items-center gap-2">
-                              <AnimatePresence initial={false}>
-                                {dayRanges.map((r, k) => (
-                                  <motion.div
-                                    key={k}
-                                    initial={{ opacity: 0, scale: 0.96 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    exit={{ opacity: 0, scale: 0.96 }}
-                                    transition={{ duration: 0.16, ease: "easeOut" }}
-                                  >
-                                    <TimeBand
-                                      range={r}
-                                      onSide={(side, v) => setDayRangeSide(d, k, side, v)}
-                                      /* Con una fascia sola la rimozione è già l'interruttore del giorno. */
-                                      onRemove={dayRanges.length > 1 ? () => removeDayRange(d, k) : undefined}
-                                      removeLabel={`Rimuovi la fascia ${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)} di ${DAY_FULL[d]}`}
-                                    />
-                                  </motion.div>
-                                ))}
-                              </AnimatePresence>
-                                <AddBandButton onClick={() => addDayRange(d)} />
-                              </div>
-                              )}
-                            </div>
-                          </motion.div>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  );
-                })}
-              </motion.div>
-            ) : (
-              <motion.div
-                key="condivisi"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.18, ease: "easeOut" }}
-                className="pt-6"
-              >
-                <div className={LBL}>Giorni attivi</div>
-                <div className="mb-6 flex flex-wrap gap-2">
-                  {DAY_ORDER.map((d) => (
-                    <BlueChip key={d} active={days.includes(d)} onClick={() => toggleDay(d)}>
-                      {DAY_LABELS[d]}
-                    </BlueChip>
-                  ))}
-                </div>
-                <div className={LBL}>Fasce orarie</div>
-                {locationMode ? (
-                  <LocatedRangeList
-                    ranges={sharedRanges}
-                    locations={rangeLocations}
-                    onSide={(i, side, v) => setRangeSide(i, side, v)}
-                    onLocation={setRangeLocation}
-                    onRemove={sharedRanges.length > 1 ? removeSharedRange : undefined}
-                    onAdd={addRange}
-                  />
-                ) : (
-                <div className="flex flex-wrap items-center gap-2">
-                  <AnimatePresence initial={false}>
-                    {sharedRanges.map((r, i) => (
-                      <motion.div
-                        key={i}
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.96 }}
-                        transition={{ duration: 0.16, ease: "easeOut" }}
-                      >
-                        <TimeBand range={r} onSide={(side, v) => setRangeSide(i, side, v)} />
-                      </motion.div>
-                    ))}
-                  </AnimatePresence>
-                  <AddBandButton onClick={addRange} />
-                </div>
-                )}
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <div className="mt-6 flex justify-end border-t border-[#ebebeb] pt-5">
-            <button
-              type="button"
-              onClick={() => void removeAvailability()}
-              className="shrink-0 cursor-pointer text-[15px] text-[#222222] underline underline-offset-[3px] transition-colors hover:text-black"
-            >
-              Rimuovi disponibilità
-            </button>
-          </div>
-        </div>
-      ) : (
-        <CalendarOverrides
-          instructor={instructor}
-          weekly={weekly}
-          refreshAgenda={refreshAgenda}
-          toast={toast}
-          locations={locationMode ? rangeLocations : null}
-        />
-      )}
-        </>
-      )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
 
-/** Pianificazione a calendario: override giornalieri con multi-selezione. */
-function CalendarOverrides({
-  instructor,
-  weekly,
-  refreshAgenda,
-  toast,
-  locations,
-}: {
-  instructor: InstructorDetail;
-  weekly: WeeklyAvailability | null;
-  refreshAgenda: () => void;
-  toast: ToastApi;
-  /** REG-724: luoghi delle fasce, solo con «Disponibilità per luogo» effettiva (null = spenta). */
-  locations: RangeLocationOption[] | null;
-}) {
-  const todayIso = ymd(new Date());
-  const [monthOffset, setMonthOffset] = React.useState(0);
-  const [selectedDays, setSelectedDays] = React.useState<string[]>([]);
-  // date ISO → ranges [] (vuoto = assente)
-  const [overrides, setOverrides] = React.useState<Record<string, Range[]>>({});
-  const [applyingRec, setApplyingRec] = React.useState(false);
-
-  const loadOverrides = React.useCallback(async () => {
-    const to = new Date();
-    to.setFullYear(to.getFullYear() + 1);
-    const res = await getDailyAvailabilityOverrides({
-      ownerType: "instructor",
-      ownerId: instructor.id,
-      to: ymd(to),
-    });
-    if (res.success && res.data) {
-      const map: Record<string, Range[]> = {};
-      for (const o of res.data as Array<{ date: string | Date; ranges: unknown }>) {
-        const iso = ymd(new Date(o.date));
-        map[iso] = Array.isArray(o.ranges) ? (o.ranges as Range[]) : [];
-      }
-      setOverrides(map);
-    }
-  }, [instructor.id]);
-
-  React.useEffect(() => {
-    void loadOverrides();
-  }, [loadOverrides]);
-
-  // ── griglia del mese ──
-  const base = new Date();
-  const view = new Date(base.getFullYear(), base.getMonth() + monthOffset, 1);
-  const firstDow = (view.getDay() + 6) % 7; // Lun=0
-  const daysInMonth = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
-  const cells: Array<string | null> = [
-    ...Array.from({ length: firstDow }, () => null),
-    ...Array.from({ length: daysInMonth }, (_, d) => ymd(new Date(view.getFullYear(), view.getMonth(), d + 1))),
-  ];
-  while (cells.length % 7 !== 0) cells.push(null);
-
-  // ── stato del giorno selezionato (default dalla settimana tipo) ──
-  const defaultFor = (iso: string): { available: boolean; ranges: Range[] } => {
-    const dow = new Date(iso + "T00:00:00").getDay();
-    // Fasce DEL GIORNO: con orari per-giorno la settimana tipo non è più uniforme.
-    const ranges = rangesForWeekday(weekly, dow);
-    return { available: ranges.length > 0, ranges };
-  };
-  const stateFor = (iso: string): { available: boolean; ranges: Range[] } =>
-    iso in overrides ? { available: overrides[iso].length > 0, ranges: overrides[iso] } : defaultFor(iso);
-
-  const firstSel = selectedDays[0] ?? null;
-  const sel = firstSel ? stateFor(firstSel) : null;
-
-  const persistDays = async (isoList: string[], ranges: Range[]) => {
-    const results = await Promise.all(
-      isoList.map((date) =>
-        setDailyAvailabilityOverride({ ownerType: "instructor", ownerId: instructor.id, date, ranges }),
-      ),
-    );
-    const failed = results.find((r) => !r.success);
-    if (failed) {
-      toast.error({ description: ("message" in failed && failed.message) || "Impossibile salvare l'eccezione." });
-    }
-    await loadOverrides();
-    refreshAgenda();
-  };
-
-  const setAvailable = (on: boolean) => {
-    const current = sel;
-    const fromWeekly = firstSel ? defaultFor(firstSel).ranges : [];
-    const ranges = on
-      ? current && current.ranges.length
-        ? current.ranges
-        : fromWeekly.length
-          ? fromWeekly
-          : [mkDefaultRange()]
-      : [];
-    // ottimista: aggiorna subito i pallini
-    setOverrides((prev) => {
-      const next = { ...prev };
-      for (const iso of selectedDays) next[iso] = ranges;
-      return next;
-    });
-    void persistDays(selectedDays, ranges);
-  };
-
-  const setSelRange = (i: number, side: "a" | "b", label: string) => {
-    if (!sel) return;
-    const next = sel.ranges.map((r) => ({ ...r }));
-    const v = labelToMm(label);
-    if (side === "a") next[i].startMinutes = v;
-    else next[i].endMinutes = v;
-    if (next[i].endMinutes <= next[i].startMinutes) {
-      toast.error({ description: "L'orario di fine deve essere successivo all'inizio." });
-      return;
-    }
-    setOverrides((prev) => {
-      const nx = { ...prev };
-      for (const iso of selectedDays) nx[iso] = next;
-      return nx;
-    });
-    void persistDays(selectedDays, next);
-  };
-
-  const addSelRange = () => {
-    if (!sel) return;
-    const last = sel.ranges[sel.ranges.length - 1];
-    const start = Math.min((last?.endMinutes ?? 9 * 60) + 60, 21 * 60);
-    const next = [...sel.ranges.map((r) => ({ ...r })), { startMinutes: start, endMinutes: Math.min(start + 120, 23 * 60) }];
-    setOverrides((prev) => {
-      const nx = { ...prev };
-      for (const iso of selectedDays) nx[iso] = next;
-      return nx;
-    });
-    void persistDays(selectedDays, next);
-  };
-
-  const removeSelRange = () => {
-    if (!sel || !sel.ranges.length) return;
-    const next = sel.ranges.slice(0, -1);
-    setOverrides((prev) => {
-      const nx = { ...prev };
-      for (const iso of selectedDays) nx[iso] = next;
-      return nx;
-    });
-    void persistDays(selectedDays, next);
-  };
-
-  // REG-724: luogo della fascia (null = tutti i luoghi) e rimozione di una
-  // fascia precisa, come nella settimana tipo.
-  const applySelRanges = (next: Range[]) => {
-    setOverrides((prev) => {
-      const nx = { ...prev };
-      for (const iso of selectedDays) nx[iso] = next;
-      return nx;
-    });
-    void persistDays(selectedDays, next);
-  };
-  const setSelRangeLocation = (i: number, locationId: string | null) => {
-    if (!sel) return;
-    applySelRanges(sel.ranges.map((r, k) => (k === i ? { ...r, locationId } : { ...r })));
-  };
-  const removeSelRangeAt = (i: number) => {
-    if (!sel || sel.ranges.length <= 1) return;
-    applySelRanges(sel.ranges.filter((_, k) => k !== i));
-  };
-
-  const applyRecurring = async () => {
-    if (!sel || !selectedDays.length) return;
-    setApplyingRec(true);
-    const results = await Promise.all(
-      selectedDays.map((iso) =>
-        setRecurringAvailabilityOverride({
-          ownerType: "instructor",
-          ownerId: instructor.id,
-          dayOfWeek: new Date(iso + "T00:00:00").getDay(),
-          ranges: sel.available ? sel.ranges : [],
-          fromDate: iso,
-        }),
-      ),
-    );
-    setApplyingRec(false);
-    const failed = results.find((r) => !r.success);
-    if (failed) {
-      toast.error({ description: ("message" in failed && failed.message) || "Impossibile applicare la ricorrenza." });
-      return;
-    }
-    toast.success({ description: "Ricorrenza applicata alle prossime settimane." });
-    await loadOverrides();
-    refreshAgenda();
-  };
-
-  const restoreDefault = async () => {
-    const targets = selectedDays.filter((iso) => iso in overrides);
-    if (!targets.length) return;
-    await Promise.all(
-      targets.map((date) => deleteDailyAvailabilityOverride({ ownerType: "instructor", ownerId: instructor.id, date })),
-    );
-    toast.success({ description: "Giorni ripristinati al predefinito." });
-    await loadOverrides();
-    refreshAgenda();
-  };
-
-  const selTitle =
-    selectedDays.length === 0
-      ? null
-      : selectedDays.length === 1
-        ? (() => {
-            const iso = selectedDays[0];
-            const d = new Date(iso + "T00:00:00");
-            return `${DAY_LABELS[d.getDay()]} ${pad2(d.getDate())} ${MONTHS_AB[d.getMonth()].charAt(0).toUpperCase()}${MONTHS_AB[d.getMonth()].slice(1)}`;
-          })()
-        : `${selectedDays.length} giorni selezionati`;
-
-  return (
-    <div>
-      {/* Mese */}
-      <div className="mb-3 flex items-center justify-between">
-        <button
-          type="button"
-          disabled={monthOffset <= 0}
-          onClick={() => setMonthOffset((m) => m - 1)}
-          aria-label="Mese precedente"
-          className={cn("flex cursor-pointer p-1", monthOffset <= 0 && "cursor-default opacity-25")}
-        >
-          <ChevronLeft className="size-4 text-[#222222]" strokeWidth={1.8} />
-        </button>
-        <div className="text-base font-semibold text-[#222222]">
-          {MONTHS[view.getMonth()]} {view.getFullYear()}
-        </div>
-        <button type="button" onClick={() => setMonthOffset((m) => m + 1)} aria-label="Mese successivo" className="flex cursor-pointer p-1">
-          <ChevronLeft className="size-4 rotate-180 text-[#222222]" strokeWidth={1.8} />
-        </button>
-      </div>
-      <div className="mb-1 grid grid-cols-7">
-        {["L", "M", "M", "G", "V", "S", "D"].map((w, i) => (
-          <div key={i} className="py-0.5 text-center text-[12px] font-normal text-[#6a6a6a]">{w}</div>
-        ))}
-      </div>
-      <div className="grid grid-cols-7">
-        {cells.map((iso, i) => {
-          if (!iso) return <div key={i} className="h-[46px]" />;
-          const past = iso < todayIso;
-          const isToday = iso === todayIso;
-          const selDay = selectedDays.includes(iso);
-          const ov = overrides[iso];
-          const dot = ov !== undefined ? (ov.length > 0 ? "#3f7fe0" : "#d64530") : null;
-          const dayNum = Number(iso.slice(-2));
-          return (
-            <div key={iso} className="flex h-[46px] flex-col items-center justify-center gap-px">
-              <button
-                type="button"
-                disabled={past}
-                data-date={iso}
-                onClick={() =>
-                  setSelectedDays((prev) => (prev.includes(iso) ? prev.filter((x) => x !== iso) : [...prev, iso]))
-                }
-                className={cn(
-                  "flex size-[38px] items-center justify-center rounded-full text-[15px] box-border",
-                  past ? "cursor-default text-[#cccccc]" : "cursor-pointer",
-                  selDay ? "bg-[#222222] font-normal text-white" : !past && "font-normal text-[#222222] hover:bg-[#f2f2f2]",
-                  isToday && !selDay && "border-2 border-[#93b4f0]",
-                )}
-              >
-                {dayNum}
-              </button>
-              <span className="size-[5px] rounded-full" style={{ background: dot && !selDay ? dot : "transparent" }} />
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Pannello giorni selezionati */}
-      {!selectedDays.length ? (
-        <div className="mt-[18px] border-t border-[#f0f0f0] pb-1 pt-5 text-[13.5px] text-[#aaaaaa]">
-          Seleziona uno o più giorni.
-        </div>
-      ) : (
-        <>
-          <div className="mt-[18px] border-t border-[#f0f0f0] pb-[22px] pt-[18px]">
-            <div className="mb-1.5 text-base text-[#222222]">{selTitle}</div>
-            <div className="flex items-center justify-between gap-3.5 py-2.5">
-              <span className="text-sm font-medium text-[#222222]">Disponibile</span>
-              <InlineToggle checked={Boolean(sel?.available)} onChange={() => setAvailable(!sel?.available)} size="lg" />
-            </div>
-            {sel?.available && locations ? (
-              <>
-                <div className="mt-2.5">
-                  <LocatedRangeList
-                    ranges={sel.ranges}
-                    locations={locations}
-                    onSide={(i, side, v) => setSelRange(i, side, v)}
-                    onLocation={setSelRangeLocation}
-                    onRemove={sel.ranges.length > 1 ? removeSelRangeAt : undefined}
-                    onAdd={addSelRange}
-                    dayLabel={selectedDays.length === 1 ? selTitle ?? undefined : undefined}
-                  />
-                </div>
-                <div className="flex justify-end">
-                  <button
-                    type="button"
-                    onClick={() => setAvailable(false)}
-                    className="cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
-                  >
-                    Rimuovi disponibilità
-                  </button>
-                </div>
-              </>
-            ) : sel?.available ? (
-              <>
-                <div className="mt-2.5 flex flex-col gap-2.5">
-                  {!sel.ranges.length && (
-                    <div className="text-[14px] text-[#6a6a6a]">Nessuna fascia impostata</div>
-                  )}
-                  {sel.ranges.map((r, i) => (
-                    <div key={i} className="flex items-center gap-2">
-                      <TimePickerInput value={mmToLabel(r.startMinutes)} onChange={(v) => setSelRange(i, "a", v)} minTime="06:00" maxTime="23:00" className="h-12 min-w-0 flex-1 justify-between" />
-                      <span className="text-[13px] text-[#999999]">–</span>
-                      <TimePickerInput value={mmToLabel(r.endMinutes)} onChange={(v) => setSelRange(i, "b", v)} minTime="06:00" maxTime="24:00" className="h-12 min-w-0 flex-1 justify-between" />
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-3 flex items-center justify-between">
-                  <button
-                    type="button"
-                    onClick={addSelRange}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-semibold text-[#222222]"
-                  >
-                    <Plus className="size-3.5" strokeWidth={2.2} />
-                    Aggiungi fascia
-                  </button>
-                  <button
-                    type="button"
-                    onClick={removeSelRange}
-                    className="cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
-                  >
-                    Rimuovi disponibilità
-                  </button>
-                </div>
-              </>
-            ) : null}
-          </div>
-          <div className="flex items-center justify-between gap-3.5 border-t border-[#ebebeb] py-5">
-            <div className="min-w-0">
-              <div className="text-[15px] text-[#222222]">
-                {sel?.available ? "Disponibilità ricorrente" : "Assenza ricorrente"}
-              </div>
-              <div className="mt-0.5 text-[13px] font-normal text-[#6a6a6a]">
-                {selectedDays.length === 1 && firstSel
-                  ? `Applica a tutti i ${DAY_FULL[new Date(firstSel + "T00:00:00").getDay()]} dal ${fmtIso(firstSel)} in poi`
-                  : "Applica ai giorni della settimana selezionati, da ogni data in poi"}
-              </div>
-            </div>
-            <Button
-              type="button"
-              size="bare"
-              loading={applyingRec}
-              onClick={() => void applyRecurring()}
-              className="px-5 py-2.5 text-[13.5px]"
-            >
-              Applica
-            </Button>
-          </div>
-          <div className="mt-2">
-            <button
-              type="button"
-              onClick={() => void restoreDefault()}
-              className="cursor-pointer text-base font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:text-black hover:decoration-2"
-            >
-              Ripristina predefinito
-            </button>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
-
-// ═══ TAB MALATTIA ══════════════════════════════════════════════════════════════
-
-type SickPeriod = { ids: string[]; start: string; end: string; half: boolean; time: string | null };
-
-function MalattiaTab({
-  instructor,
-  refreshAgenda,
-  toast,
-}: {
-  instructor: InstructorDetail;
-  refreshAgenda: () => void;
-  toast: ToastApi;
-}) {
-  const todayIso = ymd(new Date());
-  const [startIso, setStartIso] = React.useState(todayIso);
-  const [endIso, setEndIso] = React.useState(todayIso);
-  const [half, setHalf] = React.useState(false);
-  const [time, setTime] = React.useState("14:00");
-  const [saving, setSaving] = React.useState(false);
-  // Overlay di esito del proto (_istrInfoBanner): "Assenza aggiunta/rimossa"
-  const [overlay, setOverlay] = React.useState<{ title: string; subtitle: string } | null>(null);
-  const [periods, setPeriods] = React.useState<SickPeriod[]>([]);
-  const [loaded, setLoaded] = React.useState(false);
-
-  const loadPeriods = React.useCallback(async () => {
-    const res = await listInstructorSickLeaves(instructor.id);
-    if (!res.success || !res.data) {
-      setLoaded(true);
-      return;
-    }
-    // Raggruppa i blocchi giornalieri contigui in periodi.
-    const blocks = res.data
-      .map((b) => {
-        const starts = new Date(b.startsAt);
-        return { id: b.id, iso: ymd(starts), startMinutes: starts.getHours() * 60 + starts.getMinutes() };
-      })
-      .sort((a, b) => a.iso.localeCompare(b.iso));
-    const grouped: SickPeriod[] = [];
-    for (const b of blocks) {
-      const last = grouped[grouped.length - 1];
-      const prevDate = last ? new Date(last.end + "T00:00:00") : null;
-      if (prevDate) prevDate.setDate(prevDate.getDate() + 1);
-      if (last && prevDate && ymd(prevDate) === b.iso) {
-        last.end = b.iso;
-        last.ids.push(b.id);
-      } else {
-        grouped.push({
-          ids: [b.id],
-          start: b.iso,
-          end: b.iso,
-          half: b.startMinutes > 0,
-          time: b.startMinutes > 0 ? mmToLabel(b.startMinutes) : null,
-        });
-      }
-    }
-    setPeriods(grouped);
-    setLoaded(true);
-  }, [instructor.id]);
-
-  React.useEffect(() => {
-    void loadPeriods();
-  }, [loadPeriods]);
-
-  const save = async () => {
-    if (!startIso || !endIso) return;
-    setSaving(true);
-    try {
-      const res = await fetch("/api/autoscuole/instructor-sick-leave", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          instructorId: instructor.id,
-          startDate: startIso,
-          endDate: endIso,
-          startTime: half ? time : undefined,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        const cancelled = data.data.appointmentsCancelled as number;
-        setOverlay({
-          title: "Assenza aggiunta",
-          subtitle: `Il periodo di malattia è stato registrato.${cancelled > 0 ? ` ${cancelled} guide cancellate.` : ""}`,
-        });
-        setStartIso(todayIso);
-        setEndIso(todayIso);
-        setHalf(false);
-        setTime("14:00");
-        await loadPeriods();
-        refreshAgenda();
-      } else {
-        toast.error({ description: data.message ?? "Errore nel salvataggio." });
-      }
-    } catch {
-      toast.error({ description: "Errore nel salvataggio." });
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const removePeriod = async (p: SickPeriod) => {
-    const res = await deleteInstructorSickLeave(p.ids);
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile rimuovere l'assenza." });
-      return;
-    }
-    setOverlay({
-      title: "Assenza rimossa",
-      subtitle: "L'assenza è stata eliminata. Le guide già cancellate non vengono ripristinate.",
-    });
-    await loadPeriods();
-    refreshAgenda();
-  };
-
-  return (
-    <div>
-      <SuccessOverlay
-        open={overlay != null}
-        onClose={() => setOverlay(null)}
-        image="/images/settings/malattia-icon.png"
-        title={overlay?.title ?? ""}
-        subtitle={overlay?.subtitle}
-      />
-      <div className="mb-[18px] flex gap-3">
-        <div className="flex-1">
-          <div className={LBL}>Data inizio</div>
-          <DatePickerInput
-            value={startIso}
-            onChange={(v) => {
-              setStartIso(v);
-              if (endIso < v) setEndIso(v);
-            }}
-            className="h-12 rounded-[var(--radius)] px-4"
-          />
-        </div>
-        <div className="flex-1">
-          <div className={LBL}>Data fine</div>
-          <DatePickerInput
-            value={endIso}
-            onChange={(v) => {
-              setEndIso(v);
-              if (v < startIso) setStartIso(v);
-            }}
-            className="h-12 rounded-[var(--radius)] px-4"
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-3.5 border-t border-[#ebebeb] py-5">
-        <div className="min-w-0 flex-1">
-          <div className="text-base font-normal text-[#222222]">Mezza giornata</div>
-          <div className="mt-0.5 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-            La malattia inizia a un orario specifico del primo giorno.
-          </div>
-        </div>
-        <InlineToggle checked={half} onChange={() => setHalf((v) => !v)} size="lg" />
-      </div>
-      {half && (
-        <div className="mt-1">
-          <div className={LBL}>Orario inizio malattia</div>
-          <TimePickerInput freeInput value={time} onChange={setTime} minTime="06:00" maxTime="20:00" className="h-12 w-full justify-between" />
-        </div>
-      )}
-
-      <Button
-        type="button"
-        size="bare"
-        loading={saving}
-        onClick={() => void save()}
-        className="mt-4 h-12 min-w-[180px] px-6 text-base"
-      >
-        Aggiungi assenza
-      </Button>
-
-      {loaded && (
-        <AnimatePresence initial={false}>
-          {periods.length > 0 && (
-            <motion.div
-              key="sick-list"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              <div className={cn(LBL, "mt-7")}>Assenze registrate</div>
-              <div className="flex flex-col">
-                {/* Righe animate: entrano/escono con fade + height (dolce) */}
-                <AnimatePresence initial={false}>
-                  {periods.map((p) => (
-                    <motion.div
-                      key={p.ids[0]}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.28, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="flex items-center gap-3 border-b border-[#f2f2f2] px-0.5 py-[13px]">
-                        <span className="size-2 shrink-0 rounded-full bg-[#d64530]" />
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-medium text-[#222222]">
-                            {p.start === p.end ? fmtIso(p.start) : `${fmtIso(p.start)} → ${fmtIso(p.end)}`}
-                          </div>
-                          <div className="mt-px text-[13px] font-normal text-[#6a6a6a]">
-                            {p.half ? `Mezza giornata${p.time ? ` · dalle ${p.time}` : ""}` : "Giornata intera"}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => void removePeriod(p)}
-                          className="shrink-0 cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
-                        >
-                          Rimuovi
-                        </button>
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
-    </div>
-  );
-}
-
-// ═══ TAB FERIE ═════════════════════════════════════════════════════════════════
-// Stesso identico meccanismo della Malattia (blocchi a giornata piena + cancella
-// le guide + avvisa gli allievi), ma scheda separata e notifica dedicata "in
-// ferie" (route instructor-vacation, reason blocco "ferie").
-function FerieTab({
-  instructor,
-  refreshAgenda,
-  toast,
-}: {
-  instructor: InstructorDetail;
-  refreshAgenda: () => void;
-  toast: ToastApi;
-}) {
-  const todayIso = ymd(new Date());
-  const [startIso, setStartIso] = React.useState(todayIso);
-  const [endIso, setEndIso] = React.useState(todayIso);
-  const [half, setHalf] = React.useState(false);
-  const [time, setTime] = React.useState("14:00");
-  const [saving, setSaving] = React.useState(false);
-  const [periods, setPeriods] = React.useState<SickPeriod[]>([]);
-  const [loaded, setLoaded] = React.useState(false);
-
-  const loadPeriods = React.useCallback(async () => {
-    const res = await listInstructorFerie(instructor.id);
-    if (!res.success || !res.data) {
-      setLoaded(true);
-      return;
-    }
-    // Raggruppa i blocchi giornalieri contigui in periodi.
-    const blocks = res.data
-      .map((b) => {
-        const starts = new Date(b.startsAt);
-        return { id: b.id, iso: ymd(starts), startMinutes: starts.getHours() * 60 + starts.getMinutes() };
-      })
-      .sort((a, b) => a.iso.localeCompare(b.iso));
-    const grouped: SickPeriod[] = [];
-    for (const b of blocks) {
-      const last = grouped[grouped.length - 1];
-      const prevDate = last ? new Date(last.end + "T00:00:00") : null;
-      if (prevDate) prevDate.setDate(prevDate.getDate() + 1);
-      if (last && prevDate && ymd(prevDate) === b.iso) {
-        last.end = b.iso;
-        last.ids.push(b.id);
-      } else {
-        grouped.push({
-          ids: [b.id],
-          start: b.iso,
-          end: b.iso,
-          half: b.startMinutes > 0,
-          time: b.startMinutes > 0 ? mmToLabel(b.startMinutes) : null,
-        });
-      }
-    }
-    setPeriods(grouped);
-    setLoaded(true);
-  }, [instructor.id]);
-
-  React.useEffect(() => {
-    void loadPeriods();
-  }, [loadPeriods]);
-
-  const save = async () => {
-    if (!startIso || !endIso) return;
-    setSaving(true);
-    try {
-      const res = await fetch("/api/autoscuole/instructor-vacation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          instructorId: instructor.id,
-          startDate: startIso,
-          endDate: endIso,
-          startTime: half ? time : undefined,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        const cancelled = data.data.appointmentsCancelled as number;
-        toast.success({
-          description: `Ferie aggiunte.${cancelled > 0 ? ` ${cancelled} ${cancelled === 1 ? "guida cancellata" : "guide cancellate"}.` : ""}`,
-        });
-        setStartIso(todayIso);
-        setEndIso(todayIso);
-        setHalf(false);
-        setTime("14:00");
-        await loadPeriods();
-        refreshAgenda();
-      } else {
-        toast.error({ description: data.message ?? "Errore nel salvataggio." });
-      }
-    } catch {
-      toast.error({ description: "Errore nel salvataggio." });
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const removePeriod = async (p: SickPeriod) => {
-    const res = await deleteInstructorFerie(p.ids);
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile rimuovere le ferie." });
-      return;
-    }
-    toast.success({ description: "Ferie rimosse. Le guide già cancellate non vengono ripristinate." });
-    await loadPeriods();
-    refreshAgenda();
-  };
-
-  return (
-    <div>
-      <div className="mb-[18px] flex gap-3">
-        <div className="flex-1">
-          <div className={LBL}>Data inizio</div>
-          <DatePickerInput
-            value={startIso}
-            onChange={(v) => {
-              setStartIso(v);
-              if (endIso < v) setEndIso(v);
-            }}
-            className="h-12 rounded-[var(--radius)] px-4"
-          />
-        </div>
-        <div className="flex-1">
-          <div className={LBL}>Data fine</div>
-          <DatePickerInput
-            value={endIso}
-            onChange={(v) => {
-              setEndIso(v);
-              if (v < startIso) setStartIso(v);
-            }}
-            className="h-12 rounded-[var(--radius)] px-4"
-          />
-        </div>
-      </div>
-
-      <div className="flex items-center gap-3.5 border-t border-[#ebebeb] py-5">
-        <div className="min-w-0 flex-1">
-          <div className="text-base font-normal text-[#222222]">Mezza giornata</div>
-          <div className="mt-0.5 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-            Le ferie iniziano a un orario specifico del primo giorno.
-          </div>
-        </div>
-        <InlineToggle checked={half} onChange={() => setHalf((v) => !v)} size="lg" />
-      </div>
-      {half && (
-        <div className="mt-1">
-          <div className={LBL}>Orario inizio ferie</div>
-          <TimePickerInput freeInput value={time} onChange={setTime} minTime="06:00" maxTime="20:00" className="h-12 w-full justify-between" />
-        </div>
-      )}
-
-      <Button
-        type="button"
-        size="bare"
-        loading={saving}
-        onClick={() => void save()}
-        className="mt-4 h-12 min-w-[180px] px-6 text-base"
-      >
-        Aggiungi ferie
-      </Button>
-
-      {loaded && (
-        <AnimatePresence initial={false}>
-          {periods.length > 0 && (
-            <motion.div
-              key="ferie-list"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-            >
-              <div className={cn(LBL, "mt-7")}>Ferie registrate</div>
-              <div className="flex flex-col">
-                <AnimatePresence initial={false}>
-                  {periods.map((p) => (
-                    <motion.div
-                      key={p.ids[0]}
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: "auto" }}
-                      exit={{ opacity: 0, height: 0 }}
-                      transition={{ duration: 0.28, ease: "easeOut" }}
-                      className="overflow-hidden"
-                    >
-                      <div className="flex items-center gap-3 border-b border-[#f2f2f2] px-0.5 py-[13px]">
-                        <span className="size-2 shrink-0 rounded-full bg-[#e8a020]" />
-                        <div className="min-w-0 flex-1">
-                          <div className="text-sm font-medium text-[#222222]">
-                            {p.start === p.end ? fmtIso(p.start) : `${fmtIso(p.start)} → ${fmtIso(p.end)}`}
-                          </div>
-                          <div className="mt-px text-[13px] font-normal text-[#6a6a6a]">
-                            {p.half ? `Mezza giornata${p.time ? ` · dalle ${p.time}` : ""}` : "Giornata intera"}
-                          </div>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => void removePeriod(p)}
-                          className="shrink-0 cursor-pointer text-base font-semibold text-[#222222] underline underline-offset-2"
-                        >
-                          Rimuovi
-                        </button>
-                      </div>
-                    </motion.div>
-                  ))}
-                </AnimatePresence>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      )}
-    </div>
-  );
-}
 
 // ═══ TAB GESTIONE AUTONOMA ═════════════════════════════════════════════════════
 

@@ -47,3 +47,45 @@ sono nascoste (`KeepAlivePane`): il cambio sezione è istantaneo.
 + ancora del benvenuto → scheda «Manuale»), `AutoscuoleVoicePage`
 (`pane=voice`), `AutoscuoleRoadPage` (`pane=road`), redirect di
 `/user/settings` (`pane=business`) e `/user/autoscuole/settings`.
+
+## Istruttori e Veicoli v2 (piano `plans/ui/004-impostazioni-v2.md`, fase 6, 20/12/2026)
+
+Rifatte 1:1 sulle tavole approvate da Tiziano. Nessuna scrittura nuova: stesse
+action e stesse route di prima.
+
+**Istruttori** (`tabs/InstructorsTab.tsx` + `components/pages/Autoscuole/instructors-v2/`)
+- Lista a tabella: avatar (`NameAvatar` o foto), nome ed email, settimana tipo
+  («Lun–Ven · 08:00–13:00», «A pubblicazione», «Orari da impostare» in nero),
+  prossima assenza. Email e assenze arrivano da GET
+  `/api/autoscuole/instructors/overview` (cache di modulo in `overview.ts`,
+  prefetch all'apertura delle Impostazioni). La lista resta montata sotto la
+  scheda.
+- Scheda: «‹ Istruttori», avatar 72, schede `UnderlineTabs size="lg"`.
+- Disponibilità: «Chi decide gli orari» (`SegmentedControl` Predefinita /
+  A pubblicazione, salva `settings.availabilityMode`); con la predefinita
+  `WeekEditor.tsx` (un giorno per riga, più fasce, copia sui giorni attivi,
+  salvataggio a ogni modifica; condiviso se i giorni sono uguali, per giorno
+  altrimenti: l'interruttore «Orari diversi per giorno» non c'è più) e
+  `SpecialDays.tsx` (mese a griglia, tocco o trascinamento su più giorni,
+  `SidePanel` con Disponibile/Non disponibile, fasce, luogo della fascia,
+  «Ripeti ogni settimana» = override ricorrente, «Torna alla settimana tipo»;
+  scrive solo con «Salva»). Ex «Calendario» del vecchio Predefinito.
+- Malattia e Ferie: `AbsenceTab.tsx` (periodi in corso/in arrivo e passati,
+  pannello con calendario a intervallo e mezza giornata).
+- Gestione autonoma e Codice: invariate (fase 7 del piano).
+
+**Veicoli** (`tabs/VehiclesTab.tsx` + `vehicles-v2/VehicleDetails.tsx`)
+- Lista a tabella: miniatura (auto 3D di Reglo Road del colore del veicolo, o
+  della tinta dell'istruttore esclusivo; moto a linea), patente, uso, orari
+  («Segue l'istruttore», settimana, «In manutenzione»/«Disattivato» in nero).
+  Le opzioni (modulo veicoli, scelta libera del percorso + percorso di default,
+  auto al seguito per le moto) stanno in fondo in «Opzioni».
+- Dettagli: righe con «Modifica» sul posto, una alla volta, ognuna salva solo
+  i suoi campi (`saveVehiclePatch` → `updateAutoscuolaVehicle`): nome, targa,
+  patente e cambio, colore su Reglo Road (solo con Road), «Chi lo usa»
+  (Aperto/Pool/Esclusivo + «Orari dell'istruttore»), stato, disattiva/riattiva.
+- Disponibilità del veicolo: invariata (fase 7).
+
+testId per gli e2e: `instructor-row`, `instructor-detail`, `week-editor`,
+`special-days`, `special-day-panel`, `vehicle-card`, `vehicle-row-<campo>`,
+`vehicle-mode-*`, `vehicle-exclusive-instructor`, `vehicle-save`.

@@ -76,7 +76,7 @@ Tiziano: `plans/availability/004-reg-705-706-disponibilita-per-luogo.md`.
   helper di `weekly-schedule.ts` copiano l'oggetto intero, quindi il luogo
   arriva a web, mobile e alle settimane pubblicate senza altre modifiche.
 - **Web**: `locations/RangeLocationSelect.tsx` (menu «Tutti i luoghi» + luoghi
-  con indirizzo) e `LocatedRangeList` in `tabs/InstructorsTab.tsx`, usati dal
+  con indirizzo) e, dal 20/12/2026, `RangeLocationSelect` dentro `instructors-v2/WeekEditor.tsx` e `SpecialDays.tsx` (ex `LocatedRangeList` in `tabs/InstructorsTab.tsx`), usati dal
   Predefinito (orari condivisi e giorno aperto di «Orari diversi per giorno»);
   `DayTimeline` mostra il nome del luogo sotto ogni tratto (grigio = tutti).
   **Calendario e Pubblicazione** hanno lo stesso selettore dal 05/11 (REG-724,

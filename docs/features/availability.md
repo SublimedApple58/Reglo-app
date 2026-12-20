@@ -33,6 +33,8 @@ Read accessor: `rangesForDay(record, dayOfWeek)` returns the ranges effective on
 
 Write: `createAvailabilitySlots()` (mobile) **e** `setAutoscuolaInstructorWeeklyAvailability()` (web, dal 2026-09-14) accettano un `scheduleByDay` opzionale; quando c'è persistono `rangesByDay` e derivano i campi piatti dal primo giorno attivo. Un salvataggio a orari condivisi (senza `scheduleByDay`) **azzera** `rangesByDay` (torna al modello legacy). Read: `getDefaultAvailability()` always returns `scheduleByDay` (legacy records are projected by applying the shared ranges to each active day). Daily overrides are unchanged and still win over the base.
 
+**Impostazioni v2 (20/12/2026)**: lo switch «Orari diversi per giorno» e il «Calendario» qui sotto sono stati sostituiti da `instructors-v2/WeekEditor.tsx` (un giorno per riga; per-giorno solo se i giorni differiscono o lo erano già) e `instructors-v2/SpecialDays.tsx` (giorni speciali). Vedi `settings-overlay.md`.
+
 **Allineamento web ↔ app (2026-09-14).** Prima la web app applicava UNA fascia a tutti i giorni attivi: l'app istruttore scriveva `rangesByDay`, la web non lo leggeva né lo cancellava, quindi un salvataggio dal web veniva *silenziosamente ignorato* (il per-giorno restava autoritativo). Ora il tab Disponibilità → Predefinito (`tabs/InstructorsTab.tsx`) ha lo switch **«Orari diversi per giorno»**:
 - spento → giorni attivi a chip + fasce condivise (UI invariata), salva senza `scheduleByDay` → `rangesByDay = NULL`;
 - acceso → lista dei 7 giorni con toggle e fasce indipendenti (stesso modello della `DefaultAvailabilityEditor` mobile), salva `scheduleByDay` → `rangesByDay`.

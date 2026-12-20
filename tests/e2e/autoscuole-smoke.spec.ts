@@ -319,7 +319,7 @@ test.describe("Autoscuole smoke", () => {
     // scrive sulle impostazioni dell'autoscuola, quindi non è uno smoke (REG-820).
   });
 
-  test("impostazioni: istruttori lista + hub Gestisci @smoke", async ({ page }) => {
+  test("impostazioni: istruttori lista + scheda @smoke", async ({ page }) => {
     test.setTimeout(180_000);
     const emailInput = page.locator('input[name="email"], input[type="email"]');
     const passwordInput = page.locator('input[name="password"], input[type="password"]');
@@ -336,27 +336,25 @@ test.describe("Autoscuole smoke", () => {
     const pane = page.getByTestId("instructors-pane");
     await expect(pane).toBeVisible({ timeout: 60000 });
 
-    // Lista flat: riga istruttore con Gestisci + riga Invita istruttore
-    const gestisci = pane.getByRole("button", { name: "Gestisci" }).first();
-    await expect(gestisci).toBeVisible({ timeout: 30000 });
+    // Lista v2: righe istruttore cliccabili + «Aggiungi istruttore»
+    const row = pane.getByTestId("instructor-row").first();
+    await expect(row).toBeVisible({ timeout: 30000 });
     await expect(pane.getByText("Aggiungi istruttore")).toBeVisible();
 
-    // Hub Gestisci: tab Disponibilità (default), Malattia, Gestione autonoma
-    await gestisci.click();
-    await expect(pane.getByText("Modalità disponibilità")).toBeVisible({ timeout: 20000 });
-    await expect(pane.getByText("Tipo di pianificazione")).toBeVisible();
-    // Settimana tipo: switch orari condivisi ⇄ orari indipendenti per giorno
-    await expect(pane.getByText("Orari diversi per giorno")).toBeVisible();
+    // Scheda: Disponibilità (default), Malattia, Gestione autonoma
+    await row.click();
+    await expect(pane.getByText("Chi decide gli orari")).toBeVisible({ timeout: 20000 });
+    await expect(pane.getByTestId("week-editor").or(pane.getByText("A pubblicazione")).first()).toBeVisible();
 
     await pane.getByRole("tab", { name: "Malattia", exact: true }).click();
-    await expect(pane.getByRole("button", { name: "Aggiungi assenza" })).toBeVisible();
+    await expect(pane.getByRole("button", { name: "Aggiungi malattia" })).toBeVisible();
 
     await pane.getByRole("tab", { name: "Gestione autonoma", exact: true }).click();
     await expect(pane.getByText("Orario di lavoro")).toBeVisible();
     await expect(pane.getByText("Modalità autonoma")).toBeVisible();
 
-    // Back alla lista
-    await pane.getByRole("button", { name: "Istruttori", exact: true }).click();
-    await expect(pane.getByRole("button", { name: "Gestisci" }).first()).toBeVisible();
+    // Ritorno alla lista
+    await pane.getByTestId("instructor-detail").getByRole("button", { name: "Istruttori", exact: true }).click();
+    await expect(pane.getByTestId("instructor-row").first()).toBeVisible();
   });
 });

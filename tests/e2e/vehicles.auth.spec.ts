@@ -8,8 +8,8 @@ import { test, expect } from "@playwright/test";
  *
  * Verifies the "Modalità di utilizzo" control: switching a vehicle from Aperto
  * (open) to Esclusivo (exclusive owner) persists across a reload. Redesign
- * Impostazioni: la lista è a righe flat con "Gestisci", il vecchio dialog
- * "Modifica veicolo" è diventato il tab "Dettagli" del dettaglio inline.
+ * Impostazioni v2: la riga apre il veicolo; in «Dettagli» la riga «Chi lo usa»
+ * si apre con «Modifica» e salva solo l'uso.
  */
 const MOTO = "Yamaha MT (moto E2E)";
 
@@ -28,8 +28,9 @@ async function openVehiclesTab(page: import("@playwright/test").Page) {
 async function openVehicleDetails(page: import("@playwright/test").Page, name: string) {
   const row = page.getByTestId("vehicle-card").filter({ hasText: name });
   await expect(row).toBeVisible();
-  await row.getByRole("button", { name: "Gestisci" }).click();
+  await row.click();
   await page.getByRole("tab", { name: "Dettagli", exact: true }).click();
+  await page.getByTestId("vehicle-row-usage").getByRole("button", { name: "Modifica" }).click();
   await expect(page.getByTestId("vehicle-mode-open")).toBeVisible();
 }
 
@@ -50,10 +51,7 @@ test.describe("Vehicles — usage mode", () => {
 
     // Switch to Esclusivo and assign the seeded instructor.
     await page.getByTestId("vehicle-mode-exclusive").click();
-    await page.getByTestId("vehicle-exclusive-instructor").click();
-    await page.getByRole("option", { name: "Istruttore E2E" }).click();
-    // Il click su Salva mentre il listbox Radix si sta chiudendo va perso.
-    await expect(page.getByRole("listbox")).toBeHidden();
+    await page.getByTestId("vehicle-exclusive-instructor").getByRole("radio", { name: "Istruttore E2E" }).click();
     await page.getByTestId("vehicle-save").click();
     await expect(page.getByText("Veicolo aggiornato.", { exact: true }).first()).toBeVisible({ timeout: 20_000 });
 
