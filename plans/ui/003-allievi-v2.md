@@ -137,7 +137,9 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
   - `g-lista`, `g-aperta`, `g-esame`, `f-lista`, `f-voce`, `q-quiz`;
   - fogli: `s-patente`, `s-fase`, `s-percorso`, `s-crediti`, `s-blocco`, `s-istruttore` (vista a parte coi suggeriti), `s-luoghi`, `s-telefono`, `s-whatsapp`, `s-prenota` (Nuova guida v3 con l'allievo scelto);
   - telefono: `m-lista`, `m-scheda`, `m-guida`, `m-crediti`.
-- **In corso**: niente, si aspetta il giudizio di Hiro e Tiziano sulla variante della Panoramica (A1 proposta, A2, A3) e sul resto del ramo.
-- **Prossimo passo**: dopo l'ok, Fase 3 (modulo `components/students-v2/`, lista dietro `?v2=1`).
+- **Decisione di Tiziano (20/12, dopo la fase 2)**: Panoramica = **A3 tessere, piatte** come la pagina Account di Airbnb: niente ombra, bordo 1 px `#DDDDDD`, raggio `--radius`, icona a linea in alto, titolo e una riga sotto, hover appena accennato (sfondo `#F7F7F7`). Anche la card in evidenza («2 guide da pagare») è piatta, con lo stesso bordo. Ogni tessera apre il suo foglio. Resto del ramo approvato. Anteprime: niente note di debug, barra in alto col solo simbolo. Cattura: `allievi/fase2/a3-piatta.png` (prima: `a3-prima.png`).
+- **In corso**: Fase 3.
+- **Prossimo passo**: Fase 3 (modulo `components/students-v2/`, lista dietro `?v2=1`).
+- **In coda (richiesti da Hiro il 20/12)**: skeleton dell'Agenda v3 da guardare su staging; «2 Issues» in console di Allievi.
 - **Da verificare in Fase 3**: in dev la pagina Allievi di oggi mostra «2 Issues» (errori in console), da capire.
 - **File toccati**: questo piano.
