@@ -140,6 +140,7 @@ export function TimePickerInput({
   clearLabel = "Azzera",
   freeInput = false,
   variant = "field",
+  hideIcon = false,
   className,
 }: {
   /** Orario corrente "HH:MM" (null/undefined = non impostato, mostra placeholder). */
@@ -164,6 +165,8 @@ export function TimePickerInput({
    * orari dentro le impostazioni («Posti liberi per domani»).
    */
   variant?: "field" | "text";
+  /** Campo compatto senza l'orologio (es. «Dalle … alle …» nei popover). */
+  hideIcon?: boolean;
   className?: string;
 }) {
   const [open, setOpen] = React.useState(false);
@@ -260,13 +263,13 @@ export function TimePickerInput({
             ) : (
               <span className="text-[#929292]">{placeholder ?? "—"}</span>
             )}
-            <Clock
+            {!hideIcon && <Clock
               className={cn(
                 "size-[15px] shrink-0 transition-all duration-300 ease-out",
                 open ? "-rotate-[30deg] scale-110 text-[#222222]" : "text-[#929292]",
               )}
               strokeWidth={1.8}
-            />
+            />}
           </button>
         )}
       </PopoverPrimitive.Trigger>

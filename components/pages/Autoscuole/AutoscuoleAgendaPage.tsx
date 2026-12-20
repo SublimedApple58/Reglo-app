@@ -2060,8 +2060,12 @@ export function AutoscuoleAgendaPage({
       const scroller = calendarScrollRef.current;
       if (!scroller) return;
       const now = new Date();
-      const currentMinutes = now.getHours() * 60 + now.getMinutes() - DAY_START_HOUR * 60;
-      const top = Math.max(0, currentMinutes * PIXELS_PER_MINUTE - scroller.clientHeight / 3);
+      // Fuori dall'orario di lavoro (notte) si apre sulle 7:00, non a mezzanotte.
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const inWorkHours = nowMin >= 7 * 60 && nowMin < 21 * 60;
+      const top = inWorkHours
+        ? Math.max(0, (nowMin - DAY_START_HOUR * 60) * PIXELS_PER_MINUTE - scroller.clientHeight / 3)
+        : Math.max(0, (7 * 60 - DAY_START_HOUR * 60) * PIXELS_PER_MINUTE - 8);
       let left = scroller.scrollLeft;
       const headerWrap = scroller.parentElement?.querySelector<HTMLElement>("[data-agenda-header-wrap]");
       const todayHeader = headerWrap?.querySelector<HTMLElement>(`[data-agenda-day-header="${formatYmd(now)}"]`);
@@ -2094,8 +2098,9 @@ export function AutoscuoleAgendaPage({
     setWeekStart(weekAnchor(today, viewPrefs.weekMode));
     setDayFocus(today);
   };
-  // «Oggi»: bottone secondario vero (filo #222 come Airbnb), sempre al suo
-  // posto; con oggi già a schermo è disabilitato con filo e testo grigi.
+  // «Oggi»: bottone secondario vero (grigio pieno Airbnb, testo #222), alto e
+  // tondo come il segmentato accanto; con oggi già a schermo resta leggibile,
+  // solo un filo più tenue e non cliccabile.
   const renderTodayButton = (className: string) => (
     <button
       type="button"
@@ -2103,7 +2108,7 @@ export function AutoscuoleAgendaPage({
       disabled={todayVisible}
       aria-label="Vai a oggi"
       className={cn(
-        "shrink-0 items-center justify-center rounded-[12px] border border-[#222222] bg-white px-4 text-[14px] font-medium text-[#222222] transition-[background-color,border-color,color] duration-200 ease-out enabled:cursor-pointer enabled:hover:bg-[#f7f7f7] disabled:cursor-default disabled:border-[#dddddd] disabled:text-[#b0b0b0]",
+        "shrink-0 items-center justify-center rounded-[var(--radius)] bg-[#f2f2f2] px-4 text-[14px] font-medium text-[#222222] transition-[background-color,color] duration-200 ease-out enabled:cursor-pointer enabled:hover:bg-[#ebebeb] enabled:active:bg-[#dddddd] disabled:cursor-default disabled:text-[#6a6a6a]",
         className,
       )}
       onClick={goToToday}
@@ -4347,7 +4352,8 @@ export function AutoscuoleAgendaPage({
                   align="end"
                   sideOffset={8}
                   collisionPadding={8}
-                  className="z-[60] w-[320px] rounded-xl border border-[#ebebeb] bg-white p-4 shadow-dropdown outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
+                  onOpenAutoFocus={(e) => e.preventDefault()}
+                  className="z-[60] w-[360px] rounded-xl border border-[#ebebeb] bg-white p-5 shadow-dropdown outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95"
                 >
                   <div className="space-y-4">
                     <div className="text-[15px] font-semibold text-foreground">Visualizzazione</div>
@@ -4367,11 +4373,6 @@ export function AutoscuoleAgendaPage({
                             { value: "vehicle", label: "Veicoli" },
                           ]}
                         />
-                        <p className="text-[13px] text-[#6a6a6a]">
-                          {viewPrefs.columnsBy === "vehicle"
-                            ? "Le colonne dell'agenda diventano i mezzi del consorzio."
-                            : "Le colonne dell'agenda diventano gli istruttori del consorzio."}
-                        </p>
                       </div>
                     )}
                     <div className="space-y-2">
@@ -4389,13 +4390,10 @@ export function AutoscuoleAgendaPage({
                           { value: "rolling", label: "7 giorni da oggi" },
                         ]}
                       />
-                      <p className="text-[13px] text-[#6a6a6a]">
-                        &quot;7 giorni da oggi&quot; parte dal giorno corrente invece che da lunedì.
-                      </p>
                     </div>
                     <div className="space-y-2">
                       <div className="text-[14px] font-medium text-[#222222]">Giorni visibili</div>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="grid grid-cols-7 gap-1">
                         {WEEKDAY_CHIPS.map(({ dow, label }) => {
                           const on = viewPrefs.days.includes(dow);
                           return (
@@ -4411,8 +4409,10 @@ export function AutoscuoleAgendaPage({
                                 })
                               }
                               className={cn(
-                                "h-9 min-w-[44px] cursor-pointer rounded-[12px] border px-3 text-[14px] transition-colors duration-200 ease-out",
-                                on ? "border-[#222222] bg-[#222222] text-white" : "border-[#dddddd] bg-white text-[#222222] hover:border-[#222222]",
+                                "h-10 cursor-pointer rounded-[var(--radius)] bg-white text-[13px] transition-[box-shadow,color] duration-200 ease-out",
+                                on
+                                  ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
+                                  : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
                               )}
                             >
                               {label}
@@ -4420,25 +4420,28 @@ export function AutoscuoleAgendaPage({
                           );
                         })}
                       </div>
-                      <p className="text-[13px] text-[#6a6a6a]">Nascondi i giorni in cui l&apos;autoscuola è chiusa.</p>
                     </div>
                     <div className="space-y-2">
                       <div className="text-[14px] font-medium text-[#222222]">Orario visibile</div>
                       <div className="flex items-center gap-2">
-                        <span className="text-[13px] text-muted-foreground">Dalle</span>
+                        <span className="text-[14px] text-[#6a6a6a]">Dalle</span>
                         <TimePickerInput
                           value={hourToTime(viewPrefs.startHour)}
                           minuteStep={60}
                           minTime="00:00"
                           maxTime={hourToTime(viewPrefs.endHour - 1)}
+                          hideIcon
+                          className="h-10 flex-1 justify-center px-3 text-[15px] tabular-nums"
                           onChange={(v) => setViewPrefs((p) => ({ ...p, startHour: timeToHour(v) }))}
                         />
-                        <span className="text-[13px] text-muted-foreground">alle</span>
+                        <span className="text-[14px] text-[#6a6a6a]">alle</span>
                         <TimePickerInput
                           value={hourToTime(viewPrefs.endHour)}
                           minuteStep={60}
                           minTime={hourToTime(viewPrefs.startHour + 1)}
                           maxTime="24:00"
+                          hideIcon
+                          className="h-10 flex-1 justify-center px-3 text-[15px] tabular-nums"
                           onChange={(v) => setViewPrefs((p) => ({ ...p, endHour: timeToHour(v) }))}
                         />
                       </div>
@@ -5074,7 +5077,7 @@ export function AutoscuoleAgendaPage({
                           </div>
                         ) : (
                           <UserPhotoCircle instructorId={instr.instructorId} size={20}>
-                            <div className="flex size-5 items-center justify-center rounded-full bg-[#222222] text-[8px] font-medium text-white">{initials}</div>
+                            <div className="flex size-5 items-center justify-center rounded-full bg-[#ebebeb] text-[8px] font-medium text-[#222222]">{initials}</div>
                           </UserPhotoCircle>
                         )}
                         {/* w-0 + min-w-full: l'etichetta NON contribuisce alla larghezza
@@ -5717,7 +5720,7 @@ export function AutoscuoleAgendaPage({
                       </div>
                     ) : (
                       <UserPhotoCircle instructorId={instr.id} size={32}>
-                        <div className="flex size-8 items-center justify-center rounded-full bg-[#222222] text-[12px] font-medium text-white">
+                        <div className="flex size-8 items-center justify-center rounded-full bg-[#ebebeb] text-[12px] font-medium text-[#222222]">
                           {initials}
                         </div>
                       </UserPhotoCircle>
