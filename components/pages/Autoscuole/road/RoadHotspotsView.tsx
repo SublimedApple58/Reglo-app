@@ -5,12 +5,10 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { GeoJSONSource, Marker as MlMarker } from "maplibre-gl";
 
 import { companyAtom } from "@/atoms/company.store";
 import { getServiceLimits } from "@/lib/services";
-import { getAutoscuolaInstructors, getAutoscuolaVehicles } from "@/lib/actions/autoscuole.actions";
 import { CUSTOM_KIND_PREFIX, parseRoadCustomMarkers, ROAD_BASE_MARKERS } from "@/lib/autoscuole/road/catalog";
 import {
   roadApi,
@@ -19,8 +17,12 @@ import {
   type RoadHotspotDetail,
   type RoadHotspots,
 } from "@/lib/autoscuole/road/client";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { IcoChev, IcoPrev } from "@/components/agenda-v3/kit";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { SkBar } from "@/components/ui/skeleton-v2";
 import { cn } from "@/lib/utils";
+import { loadInstructorOptions, loadLicenseOptions, loadRoutes, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
+import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle, RoadToolbar, ROAD_ROW, ROAD_ROW_HOVER } from "./road-v2";
 import { studentHref } from "./road-nav";
 import {
   addHtmlMarker,
@@ -43,11 +45,13 @@ import {
 } from "./road-ui";
 
 const ALL = "all";
-const PERIODS = [
-  { value: "30", label: "Ultimi 30 giorni" },
-  { value: "90", label: "Ultimi 3 mesi" },
-  { value: "365", label: "Ultimo anno" },
-] as const;
+const PERIODS: RoadOption[] = [
+  { value: "30", label: "30 giorni" },
+  { value: "90", label: "3 mesi" },
+  { value: "365", label: "Un anno" },
+];
+const PERIOD_TEXT: Record<string, string> = { "30": "Ultimi 30 giorni", "90": "Ultimi 3 mesi", "365": "Ultimo anno" };
+const DEFAULT_PERIOD = "90";
 
 /** Arancio caldo dei punti «con alcuni errori» (il rosso è quello di «da migliorare»). */
 const HOT_SOME = "#f59e0b";
@@ -55,7 +59,7 @@ const HOT_SOME = "#f59e0b";
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
 const MAP_EASE_MS = 280;
 
-type Option = { value: string; label: string };
+type Option = RoadOption;
 
 /**
  * «Punti critici» (REG-644): dove gli allievi dell'autoscuola sbagliano più
@@ -64,32 +68,47 @@ type Option = { value: string; label: string };
  * Le animazioni (pannello, puntine, mappa) restano anche con «Riduci
  * movimento»: per MapLibre serve `essential: true`.
  */
-export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list: string[]) => void }) {
+export function RoadHotspotsView({
+  onOpen,
+  active = true,
+}: {
+  onOpen: (sessionId: string, list: string[]) => void;
+  active?: boolean;
+}) {
   const company = useAtomValue(companyAtom);
   // Le voci personalizzate stanno nei limits grezzi (`roadCustomMarkers`), non tipizzati in ServiceLimits.
   const rawCustom = (getServiceLimits(company?.services ?? null, "AUTOSCUOLE") as Record<string, unknown>).roadCustomMarkers;
   const customMarkers = React.useMemo(() => parseRoadCustomMarkers(rawCustom), [rawCustom]);
 
-  const [period, setPeriod] = React.useState<string>("90");
+  const [period, setPeriod] = React.useState<string>(DEFAULT_PERIOD);
   const [instructorId, setInstructorId] = React.useState(ALL);
   const [license, setLicense] = React.useState(ALL);
   const [kind, setKind] = React.useState(ALL);
-  const [instructors, setInstructors] = React.useState<Option[]>([]);
-  const [licenses, setLicenses] = React.useState<Option[]>([]);
+  const [instructors, setInstructors] = React.useState<Option[] | null>(() => peek<Option[]>("opt:instructors") ?? null);
+  const [licenses, setLicenses] = React.useState<Option[] | null>(() => peek<Option[]>("opt:licenses") ?? null);
+  const [sheet, setSheet] = React.useState(false);
 
   const [data, setData] = React.useState<RoadHotspots | null>(null);
-  const [routes, setRoutes] = React.useState<RoadExamRoute[]>([]);
+  const [routes, setRoutes] = React.useState<RoadExamRoute[]>(
+    () => peek<RoadExamRoute[]>(ROUTES_KEY)?.filter((r) => !r.archivedAt) ?? [],
+  );
   const [error, setError] = React.useState<string | null>(null);
   // REG-716: il punto aperto sta nell'URL (`?point=`): il ritorno dal dettaglio
   // guida e i link dagli altri punti di Road riaprono proprio quello.
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const selected = searchParams.get("point");
+  // Con la scheda nascosta l'URL è di un'altra scheda: il punto aperto resta quello.
+  const urlPoint = searchParams.get("point");
+  const [selected, setSelectedState] = React.useState<string | null>(urlPoint);
+  React.useEffect(() => {
+    if (active) setSelectedState(urlPoint);
+  }, [active, urlPoint]);
   const setSelected = React.useCallback(
     (next: string | null | ((cur: string | null) => string | null)) => {
       const cur = new URLSearchParams(window.location.search);
       const value = typeof next === "function" ? next(cur.get("point")) : next;
+      setSelectedState(value);
       if (value) cur.set("point", value);
       else cur.delete("point");
       router.replace(`${pathname}?${cur}`, { scroll: false });
@@ -100,21 +119,23 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   const [detailError, setDetailError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
-    void getAutoscuolaInstructors().then((res) => {
-      if (res.success && res.data) setInstructors(res.data.map((i) => ({ value: i.id, label: i.name })));
-    });
-    void getAutoscuolaVehicles().then((res) => {
-      if (!res.success || !res.data) return;
-      const cats = [...new Set(res.data.map((v) => v.licenseCategory).filter(Boolean) as string[])].sort();
-      setLicenses(cats.map((c) => ({ value: c, label: `Patente ${c}` })));
-    });
-    const ctrl = new AbortController();
-    roadApi
-      .examRoutes(ctrl.signal)
-      .then(setRoutes)
+    let alive = true;
+    loadRoutes()
+      .then((r) => alive && setRoutes(r.filter((x) => !x.archivedAt)))
       .catch(() => undefined);
-    return () => ctrl.abort();
+    // la patente compare nel foglio solo se ce n'è più d'una: serve saperlo subito
+    void loadLicenseOptions().then((l) => alive && setLicenses(l)).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
   }, []);
+  const warmOptions = React.useCallback(() => {
+    void loadInstructorOptions().then(setInstructors).catch(() => setInstructors([]));
+    void loadLicenseOptions().then(setLicenses).catch(() => setLicenses([]));
+  }, []);
+  React.useEffect(() => {
+    if (instructorId !== ALL) warmOptions();
+  }, [instructorId, warmOptions]);
 
   const kinds = React.useMemo<Option[]>(
     () => [
@@ -136,7 +157,8 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   );
 
   // Cambiando i filtri il punto aperto si chiude (al primo giro no: viene dall'URL).
-  const paramsKey = JSON.stringify(params);
+  // la chiave sono i filtri, non `from` (un ricalcolo di Date.now() non deve chiudere il punto)
+  const paramsKey = [period, instructorId, license, kind].join("|");
   const firstParamsRef = React.useRef(paramsKey);
   React.useEffect(() => {
     if (firstParamsRef.current !== paramsKey) {
@@ -182,6 +204,11 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   const pinsRef = React.useRef<Map<string, { marker: MlMarker; el: HTMLElement }>>(new Map());
   const fitKeyRef = React.useRef<string | null>(null);
 
+  // Tornando sulla scheda la mappa riprende la misura del riquadro (era nascosta).
+  React.useEffect(() => {
+    if (active && handle) handle.map.resize();
+  }, [active, handle]);
+
   React.useEffect(() => {
     if (!handle) return;
     drawExamRoutes(handle, routes);
@@ -201,7 +228,8 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
     });
     // Inquadra ogni volta che cambiano i filtri (non quando si seleziona un punto).
     const fitKey = JSON.stringify(params);
-    if (fitKeyRef.current !== fitKey) {
+    // scheda nascosta (misura 0): si inquadra al ritorno
+    if (fitKeyRef.current !== fitKey && active && handle.map.getContainer().clientWidth > 0) {
       fitKeyRef.current = fitKey;
       const pts = [
         ...hotspots.map((h) => toLngLat(h)),
@@ -211,7 +239,7 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
       if (b) handle.map.fitBounds(b, { padding: 80, maxZoom: 16, duration: MAP_EASE_MS, essential: true });
       else if (pts.length === 1) handle.map.easeTo({ center: pts[0], zoom: 15, duration: MAP_EASE_MS, essential: true });
     }
-  }, [handle, hotspots, params, routes, setSelected]);
+  }, [handle, hotspots, params, routes, setSelected, active]);
 
   React.useEffect(() => {
     pinsRef.current.forEach(({ el }, key) => el.querySelector("button")?.classList.toggle("sel", key === selected));
@@ -237,28 +265,36 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   }, [selected]);
 
   const maxErrors = hotspots?.[0]?.errors ?? 0;
+  const nActive = (period !== DEFAULT_PERIOD ? 1 : 0) + (instructorId !== ALL ? 1 : 0) + (license !== ALL ? 1 : 0) + (kind !== ALL ? 1 : 0);
+  const summary = [
+    PERIOD_TEXT[period],
+    instructorId !== ALL ? instructors?.find((o) => o.value === instructorId)?.label : null,
+    license !== ALL ? `Patente ${license}` : null,
+    kind !== ALL ? kinds.find((o) => o.value === kind)?.label : null,
+    hotspots ? (hotspots.length === 1 ? "1 punto" : `${hotspots.length} punti`) : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <div className="leading-[1.25]" data-testid="road-hotspots">
+    <div data-testid="road-hotspots">
       <HotspotStyles />
-      <div className="flex flex-wrap items-center justify-end gap-3 pb-4">
-        <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
-          <FilterSelect value={period} onChange={setPeriod} options={[...PERIODS]} />
-          <FilterSelect value={instructorId} onChange={setInstructorId} allLabel="Tutti gli istruttori" options={instructors} />
-          {licenses.length > 1 ? (
-            <FilterSelect value={license} onChange={setLicense} allLabel="Tutte le patenti" options={licenses} />
-          ) : null}
-          <FilterSelect value={kind} onChange={setKind} allLabel="Tutti gli errori" options={kinds} />
-        </div>
-      </div>
+      <RoadToolbar
+        left={summary}
+        right={
+          <FilterButton
+            count={nActive}
+            onHover={warmOptions}
+            onClick={() => {
+              warmOptions();
+              setSheet(true);
+            }}
+          />
+        }
+      />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-        <div
-          className={cn(
-            ROAD_MAP_BOX_CLASS,
-            "h-[340px] sm:h-[420px] lg:h-[calc(100vh-330px)] lg:min-h-[520px]",
-          )}
-        >
+        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[340px] sm:h-[420px] lg:h-[calc(100vh-300px)] lg:min-h-[520px]")}>
           <div className="absolute inset-0">
             <div ref={containerRef} className="h-full w-full" data-testid="road-hotspots-map" />
           </div>
@@ -267,28 +303,19 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
           {handle && (hotspots?.length || routes.length) ? <Legend routes={routes.length > 0} /> : null}
         </div>
 
-        <div
-          ref={panelRef}
-          className="relative min-h-[160px] scroll-mt-20 lg:max-h-[calc(100vh-330px)] lg:min-h-[520px] lg:overflow-y-auto"
-        >
-          {error ? <p className="px-5 py-5 text-[13.5px] text-[#6a6a6a]">{error}</p> : null}
+        <div ref={panelRef} className="relative min-h-[160px] scroll-mt-20 lg:max-h-[calc(100vh-300px)] lg:min-h-[520px] lg:overflow-y-auto">
+          {error ? <RoadEmpty title="Non siamo riusciti a caricare i punti critici">{error}</RoadEmpty> : null}
           {!hotspots && !error ? <ListSkeleton /> : null}
 
           {hotspots && !current ? (
-            <div key="list" className="hs-in" data-testid="road-hotspots-list">
+            <div key="list" className={FADE} data-testid="road-hotspots-list">
               {hotspots.length === 0 ? (
                 <EmptyState totalErrors={data?.totalErrors ?? 0} />
               ) : (
-                <ol className="px-3 py-2">
+                <ol className="border-t border-[#ebebeb]">
                   {hotspots.map((h, i) => (
                     <li key={h.key}>
-                      <HotspotRow
-                        n={i + 1}
-                        h={h}
-                        hot={h.errors >= Math.max(3, maxErrors / 2)}
-                        onSelect={() => setSelected(h.key)}
-                        divided={i > 0}
-                      />
+                      <HotspotRow n={i + 1} h={h} hot={h.errors >= Math.max(3, maxErrors / 2)} onSelect={() => setSelected(h.key)} />
                     </li>
                   ))}
                 </ol>
@@ -297,7 +324,7 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
           ) : null}
 
           {current ? (
-            <div key={current.key} className="hs-in" data-testid="road-hotspot-detail">
+            <div key={current.key} className={FADE} data-testid="road-hotspot-detail">
               <HotspotDetailPanel
                 n={index.get(current.key) ?? 0}
                 h={current}
@@ -310,6 +337,56 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
           ) : null}
         </div>
       </div>
+
+      <RoadFiltersSheet
+        open={sheet}
+        onClose={() => setSheet(false)}
+        active={nActive}
+        onClear={() => {
+          setPeriod(DEFAULT_PERIOD);
+          setInstructorId(ALL);
+          setLicense(ALL);
+          setKind(ALL);
+        }}
+        cta="Mostra i punti"
+        filters={[
+          { kind: "segmented", key: "period", title: "Periodo", value: period, options: PERIODS, onChange: setPeriod },
+          {
+            kind: "pick",
+            key: "instructor",
+            title: "Istruttore",
+            allLabel: "Tutti gli istruttori",
+            value: instructorId === ALL ? null : instructorId,
+            options: instructors,
+            onChange: (v) => setInstructorId(v ?? ALL),
+            placeholder: "Cerca un istruttore",
+          },
+          // la patente solo se l'autoscuola ne ha più d'una (dalle categorie dei veicoli)
+          ...((licenses?.length ?? 0) > 1
+            ? [
+                {
+                  kind: "pick" as const,
+                  key: "license",
+                  title: "Patente",
+                  allLabel: "Tutte le patenti",
+                  value: license === ALL ? null : license,
+                  options: licenses,
+                  onChange: (v: string | null) => setLicense(v ?? ALL),
+                },
+              ]
+            : []),
+          {
+            kind: "pick",
+            key: "kind",
+            title: "Errore",
+            allLabel: "Tutti gli errori",
+            value: kind === ALL ? null : kind,
+            options: kinds,
+            onChange: (v) => setKind(v ?? ALL),
+            placeholder: "Cerca un tipo di errore",
+          },
+        ]}
+      />
     </div>
   );
 }
@@ -404,45 +481,43 @@ function drawExamRoutes(handle: RoadMapHandle, routes: RoadExamRoute[]) {
 
 // ─── pannello ───────────────────────────────────────────────────────────────
 
-function HotspotRow({
-  n,
-  h,
-  hot,
-  onSelect,
-  divided,
-}: {
-  n: number;
-  h: RoadHotspot;
-  hot: boolean;
-  onSelect: () => void;
-  divided: boolean;
-}) {
+/** Numero del punto: tondo nero come la puntina sulla mappa. */
+function PinNumber({ n, muted }: { n: number; muted?: boolean }) {
+  return (
+    <span
+      className={cn(
+        "grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-semibold tabular-nums",
+        muted ? "bg-[#f2f2f2] text-[#6a6a6a]" : "bg-[#222222] text-white",
+      )}
+    >
+      {n}
+    </span>
+  );
+}
+
+function HotspotRow({ n, h, hot, onSelect }: { n: number; h: RoadHotspot; hot: boolean; onSelect: () => void }) {
   return (
     <button
       type="button"
       onClick={onSelect}
       data-testid="road-hotspot-row"
-      className={cn(
-        "hs-row grid w-full cursor-pointer grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3 px-2.5 py-3.5 text-left hover:bg-[#f7f7f7]",
-        divided && "border-t border-[#ebebeb]",
-      )}
+      className={cn(ROAD_ROW, ROAD_ROW_HOVER, "grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 px-2 py-3")}
     >
-      <span className="mt-px grid size-7 place-items-center rounded-full bg-[#222222] text-[12.5px] font-semibold text-white">{n}</span>
+      <PinNumber n={n} />
       <span className="min-w-0">
-        <span className="block truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">
-          {h.street ?? h.label}
-        </span>
-        <span className="mt-0.5 flex items-center gap-1.5 text-[13px] text-[#6a6a6a]">
-          <i className="block size-[7px] shrink-0 rounded-full" style={{ background: hot ? SENTIMENT_BAD : HOT_SOME }} aria-hidden />
+        <span className="block truncate text-[16px] text-[#222222]">{h.street ?? h.label}</span>
+        <span className="mt-0.5 flex items-center gap-1.5 text-[14px] text-[#6a6a6a]">
+          {/* il colore è il dato della mappa: rosso molti errori, arancio alcuni */}
+          <i className="block size-2 shrink-0 rounded-full" style={{ background: hot ? SENTIMENT_BAD : HOT_SOME }} aria-hidden />
           <span className="truncate">
             {h.label}
-            {h.examRoutes.length ? <b className="font-semibold text-[#222222]"> · sul percorso d&apos;esame</b> : null}
+            {h.examRoutes.length ? <span className="text-[#222222]"> · sul percorso d&apos;esame</span> : null}
           </span>
         </span>
       </span>
       <span className="text-right">
-        <b className="block text-[20px] font-semibold tabular-nums leading-none tracking-[-0.5px] text-[#222222]">{h.errors}</b>
-        <span className="mt-1 block text-[12.5px] text-[#6a6a6a]">{h.students} allievi</span>
+        <b className="block text-[20px] font-semibold tabular-nums leading-6 text-[#222222]">{h.errors}</b>
+        <span className="block text-[14px] text-[#6a6a6a]">{h.students === 1 ? "1 allievo" : `${h.students} allievi`}</span>
       </span>
     </button>
   );
@@ -466,37 +541,37 @@ function HotspotDetailPanel({
   const locale = useLocale();
   const ids = detail?.sessions.map((s) => s.id) ?? [];
   return (
-    <div className="px-5 pb-5 pt-3.5">
+    <div className="pb-5">
       <button
         type="button"
         onClick={onBack}
-        className="-ml-2 flex h-9 cursor-pointer items-center gap-1 rounded-full pl-1 pr-3 text-[13.5px] font-medium text-[#444444] transition-colors duration-200 hover:bg-[#f4f4f4] hover:text-[#222222]"
+        className="-ml-3 inline-flex h-11 cursor-pointer items-center gap-1 rounded-[var(--radius)] pl-2 pr-3 text-[16px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
       >
-        <ChevronLeft className="size-4" strokeWidth={2} />
+        <IcoPrev size={20} />
         Tutti i punti
       </button>
 
-      <div className="mt-2.5 flex items-start gap-3">
+      <div className="mt-3 flex items-start gap-3">
         <SymbolTile kind={h.kind} size={40} sentiment="bad" />
         <div className="min-w-0">
-          <h3 className="text-[19px] font-semibold leading-tight tracking-[-0.4px] text-[#222222]">
+          <h3 className="text-[22px] font-semibold leading-7 tracking-[-0.4px] text-[#222222]">
             <span className="text-[#6a6a6a]">{n}.</span> {h.street ?? h.label}
           </h3>
-          <p className="mt-0.5 text-[13.5px] text-[#6a6a6a]">
+          <p className="mt-0.5 text-[14px] text-[#6a6a6a]">
             {h.label} · ultima volta {shortDay(h.lastAt).toLowerCase()}
           </p>
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 border-y border-[#ebebeb] py-3.5">
+      <div className="mt-5 grid grid-cols-3 border-y border-[#ebebeb] py-4">
         <Num value={h.errors} label="Errori" />
         <Num value={h.students} label="Allievi" divided />
         <Num value={h.sessions} label="Guide" divided />
       </div>
 
       {h.examRoutes.length ? (
-        <p className="mt-3.5 flex items-start gap-2.5 text-[13.5px] text-[#333333]">
-          <svg width="22" height="12" viewBox="0 0 22 12" className="mt-[3px] shrink-0" aria-hidden>
+        <p className="mt-4 flex items-start gap-2.5 text-[14px] leading-[1.45] text-[#222222]">
+          <svg width="22" height="12" viewBox="0 0 22 12" className="mt-[4px] shrink-0" aria-hidden>
             <path d="M1 6h20" stroke="#3a3a3a" strokeWidth="2.5" strokeDasharray="4.5 3.5" />
           </svg>
           <span>
@@ -506,7 +581,7 @@ function HotspotDetailPanel({
                 {i > 0 ? ", " : null}
                 <Link
                   href={`/${locale}/user/autoscuole/road/percorsi/${r.id}`}
-                  className="font-semibold text-[#222222] underline decoration-[#c8c8c8] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]"
+                  className="font-medium text-[#222222] underline decoration-[#dddddd] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]"
                 >
                   «{r.name}»
                 </Link>
@@ -517,67 +592,72 @@ function HotspotDetailPanel({
         </p>
       ) : null}
 
-      {error ? <p className="mt-4 text-[13.5px] text-[#6a6a6a]">{error}</p> : null}
+      {error ? <p className="mt-4 text-[14px] text-[#c13515]">{error}</p> : null}
       {!detail && !error ? (
-        <div className="mt-5 grid gap-2">
+        <div className="mt-6 grid gap-5" aria-hidden>
+          <SkBar w={180} h={16} />
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[52px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
+            <div key={i} className="flex items-center gap-3">
+              <SkBar w={36} h={36} className="!rounded-full" />
+              <div className="grid flex-1 gap-2">
+                <SkBar w={`${55 - i * 8}%`} h={14} />
+                <SkBar w={`${35 - i * 5}%`} h={12} />
+              </div>
+            </div>
           ))}
         </div>
       ) : null}
 
       {detail ? (
-        <>
-          <h4 className="mt-5 text-[14.5px] font-semibold text-[#222222]">Allievi che ci sbagliano</h4>
-          <div className="mt-1">
-            {detail.students.map((s, i) => (
+        <div className={FADE}>
+          <RoadSectionTitle title="Allievi che ci sbagliano" className="mt-6" />
+          <div className="mt-2 border-t border-[#ebebeb]">
+            {detail.students.map((s) => (
               <Link
                 key={s.id}
                 href={studentHref(locale, s.id)}
                 data-testid="road-hotspot-student"
-                className={cn(
-                  "hs-row -mx-2 flex items-center justify-between gap-3 px-2 py-2.5 text-[14px] hover:bg-[#f7f7f7]",
-                  i > 0 && "border-t border-[#ebebeb]",
-                )}
+                className={cn(ROAD_ROW, ROAD_ROW_HOVER, "flex min-h-16 items-center gap-3 px-2 py-2")}
               >
-                <span className="truncate font-medium text-[#222222]">{s.name ?? "Allievo"}</span>
-                <span className="flex shrink-0 items-center gap-2 tabular-nums text-[#6a6a6a]">
+                <NameAvatar name={s.name ?? "Allievo"} size={36} />
+                <span className="min-w-0 flex-1 truncate text-[16px] text-[#222222]">{s.name ?? "Allievo"}</span>
+                <span className="flex shrink-0 items-center gap-2 text-[14px] tabular-nums text-[#6a6a6a]">
                   {s.errors === 1 ? "1 volta" : `${s.errors} volte`}
-                  <ChevronRight className="size-4 text-[#b0b0b0]" strokeWidth={2} />
+                  <IcoChev size={16} />
                 </span>
               </Link>
             ))}
           </div>
 
-          <h4 className="mt-5 text-[14.5px] font-semibold text-[#222222]">Le guide</h4>
-          <div className="mt-1 grid">
+          <RoadSectionTitle title="Le guide" className="mt-6" />
+          <div className="mt-2 border-t border-[#ebebeb]">
             {detail.sessions.map((s) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => onOpen(s.id, ids)}
                 data-testid="road-hotspot-session"
-                className="hs-row -mx-2 grid cursor-pointer grid-cols-[86px_minmax(0,1fr)_auto_16px] items-center gap-3 rounded-[var(--radius)] px-2 py-2.5 text-left hover:bg-[#fafafa]"
+                className={cn(ROAD_ROW, ROAD_ROW_HOVER, "grid min-h-16 grid-cols-[76px_minmax(0,1fr)_auto_16px] items-center gap-3 px-2 py-2")}
               >
-                <span className="whitespace-nowrap text-[13.5px] font-semibold text-[#222222]">
+                <span className="whitespace-nowrap text-[14px] text-[#222222]">
                   {shortDay(s.startedAt)}
-                  <span className="block text-[12px] font-normal tabular-nums text-[#6a6a6a]">{hhmm(s.startedAt)}</span>
+                  <small className="block text-[13px] tabular-nums text-[#6a6a6a]">{hhmm(s.startedAt)}</small>
                 </span>
                 <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-medium text-[#222222]">{s.student?.name ?? "Allievo"}</span>
-                  <span className="block truncate text-[12.5px] text-[#6a6a6a]">con {s.instructor?.name ?? "istruttore"}</span>
+                  <span className="block truncate text-[16px] text-[#222222]">{s.student?.name ?? "Allievo"}</span>
+                  <span className="block truncate text-[14px] text-[#6a6a6a]">con {s.instructor?.name ?? "istruttore"}</span>
                 </span>
-                <span className="text-[12.5px] tabular-nums text-[#6a6a6a]">{s.errors === 1 ? "1 errore" : `${s.errors} errori`}</span>
-                <ChevronRight className="size-4 text-[#b0b0b0]" strokeWidth={2} />
+                <span className="text-[14px] tabular-nums text-[#6a6a6a]">{s.errors === 1 ? "1 errore" : `${s.errors} errori`}</span>
+                <IcoChev size={16} />
               </button>
             ))}
           </div>
           {detail.hiddenSessions > 0 ? (
-            <p className="mt-2 text-[12.5px] text-[#6a6a6a]">
+            <p className="mt-3 text-[14px] text-[#6a6a6a]">
               {detail.hiddenSessions === 1 ? "Un'altra guida" : `Altre ${detail.hiddenSessions} guide`} di altri istruttori.
             </p>
           ) : null}
-        </>
+        </div>
       ) : null}
     </div>
   );
@@ -586,36 +666,37 @@ function HotspotDetailPanel({
 function Num({ value, label, divided }: { value: number; label: string; divided?: boolean }) {
   return (
     <div className={cn(divided && "border-l border-[#ebebeb] pl-4")}>
-      <b className="block text-[22px] font-semibold tabular-nums tracking-[-0.6px] text-[#222222]">{value}</b>
-      <span className="text-[12.5px] text-[#6a6a6a]">{label}</span>
+      <b className="block text-[26px] font-semibold tabular-nums leading-8 tracking-[-0.6px] text-[#222222]">{value}</b>
+      <span className="text-[14px] text-[#6a6a6a]">{label}</span>
     </div>
   );
 }
 
 function EmptyState({ totalErrors }: { totalErrors: number }) {
   return (
-    <div className="px-6 py-8" data-testid="road-hotspots-empty">
-      <b className="block text-[16px] font-semibold text-[#222222]">Ancora nessun punto critico</b>
-      <p className="mt-1.5 text-[14px] leading-[1.45] text-[#555555]">
-        Un punto compare quando almeno due allievi sbagliano nello stesso posto, per tre volte in tutto. Più guide si
-        registrano con Road, più la mappa diventa precisa.
-      </p>
-      <p className="mt-3 text-[13px] text-[#6a6a6a]">
-        {totalErrors === 0
-          ? "In questo periodo non ci sono segnalazioni «da migliorare»."
-          : totalErrors === 1
-            ? "In questo periodo c'è 1 segnalazione «da migliorare», ancora isolata."
-            : `In questo periodo ci sono ${totalErrors} segnalazioni «da migliorare», ancora isolate.`}
-      </p>
-    </div>
+    <RoadEmpty testId="road-hotspots-empty" title="Ancora nessun punto critico" className="min-h-[320px]">
+      Un punto compare quando almeno due allievi sbagliano nello stesso posto, tre volte in tutto.{" "}
+      {totalErrors === 0
+        ? "In questo periodo non ci sono segnalazioni «da migliorare»."
+        : totalErrors === 1
+          ? "In questo periodo c'è 1 segnalazione «da migliorare», ancora isolata."
+          : `In questo periodo ci sono ${totalErrors} segnalazioni «da migliorare», ancora isolate.`}
+    </RoadEmpty>
   );
 }
 
 function ListSkeleton() {
   return (
-    <div className="grid gap-2 p-4">
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="h-[64px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
+    <div className="border-t border-[#ebebeb]" aria-hidden>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <div key={i} className="flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] px-2">
+          <SkBar w={32} h={32} className="!rounded-full" />
+          <div className="grid flex-1 gap-2">
+            <SkBar w={`${58 - (i % 3) * 8}%`} h={14} />
+            <SkBar w={`${36 - (i % 2) * 6}%`} h={12} />
+          </div>
+          <SkBar w={28} h={18} />
+        </div>
       ))}
     </div>
   );
@@ -623,7 +704,7 @@ function ListSkeleton() {
 
 function Legend({ routes }: { routes: boolean }) {
   return (
-    <div className="absolute left-3 top-3 z-[3] flex max-w-[calc(100%-24px)] sm:bottom-3 sm:top-auto sm:max-w-none flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[var(--radius)] bg-white/95 px-3.5 py-2 text-[12.5px] text-[#444444] shadow-[0_2px_10px_rgba(0,0,0,0.10)]">
+    <div className="absolute left-3 top-3 z-[3] flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[var(--radius)] bg-white px-3.5 py-2 text-[13px] text-[#222222] shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.1)] sm:bottom-4 sm:left-4 sm:top-auto sm:max-w-none">
       <span className="flex items-center gap-1.5">
         <i className="block size-2.5 rounded-full" style={{ background: SENTIMENT_BAD }} /> molti errori
       </span>
@@ -654,33 +735,5 @@ function HotspotStyles() {
 .road-hs:hover b{transform:scale(1.08)}
 .road-hs.sel b{transform:scale(1.18);box-shadow:0 0 0 4px rgba(17,17,17,.14),0 4px 14px rgba(0,0,0,.3)}
 `}</style>
-  );
-}
-
-function FilterSelect({
-  value,
-  onChange,
-  options,
-  allLabel,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  options: Option[];
-  allLabel?: string;
-}) {
-  return (
-    <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="h-10 w-full min-w-0 gap-1.5 rounded-[var(--radius)] border-[#dddddd] bg-white px-3 text-[13px] font-medium text-[#222222] sm:w-auto sm:min-w-[140px] sm:max-w-[220px] sm:gap-2 sm:px-3.5 sm:text-[13.5px] [&>span]:truncate [&>span]:text-left">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent className="max-h-[320px]">
-        {allLabel ? <SelectItem value={ALL}>{allLabel}</SelectItem> : null}
-        {options.map((o) => (
-          <SelectItem key={o.value} value={o.value}>
-            {o.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }

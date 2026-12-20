@@ -667,7 +667,7 @@ export function LessonRoadSection({
   return (
     <div data-testid="lesson-road">
       {!yard ? <LessonRouteMap item={item} detail={detail} markers={markers} color={color} /> : null}
-      <div className="mb-1 mt-3 flex items-center gap-[18px] text-[13.5px] tabular-nums text-[#6a6a6a]">
+      <div className="mb-1 mt-3 flex items-center gap-[18px] text-[14px] tabular-nums text-[#6a6a6a]">
         {!yard ? (
           <span>
             <b className="font-semibold text-[#222222]">{km(item.distanceMeters)}</b> km
@@ -683,7 +683,7 @@ export function LessonRoadSection({
           href={href}
           onClick={onClick}
           data-testid="lesson-road-open"
-          className={cn(lessonCapsuleClass, "ml-auto h-[30px] text-[13px]")}
+          className="ml-auto inline-flex min-h-11 items-center whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2"
         >
           Apri in Road
         </Link>
@@ -691,22 +691,22 @@ export function LessonRoadSection({
       {markers.map((m) => (
         <div
           key={m.id}
-          className="grid grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 border-t border-[#f4f4f4] py-[9px]"
+          className="grid grid-cols-[34px_minmax(0,1fr)_auto] items-center gap-3 border-t border-[#ebebeb] py-3"
           data-testid="lesson-road-marker"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={roadMarkerSymbol(m.kind)} alt="" className="size-[34px] object-contain" />
           <span className="min-w-0">
-            <b className="block truncate text-[14px] font-semibold text-[#222222]">{m.label}</b>
-            <span className="block truncate text-[13px] tabular-nums text-[#6a6a6a]">
+            <b className="block truncate text-[16px] font-normal text-[#222222]">{m.label}</b>
+            <span className="block truncate text-[14px] tabular-nums text-[#6a6a6a]">
               {[m.street, hhmm(m.recordedAt)].filter(Boolean).join(" · ")}
             </span>
           </span>
           {m.sentiment ? (
             <span
               className={cn(
-                "text-right text-[13px]",
-                m.sentiment === "bad" ? "font-semibold text-[#222222]" : "text-[#6a6a6a]",
+                "text-right text-[14px]",
+                m.sentiment === "bad" ? "font-medium text-[#222222]" : "text-[#6a6a6a]",
               )}
             >
               {m.sentiment === "bad" ? "Da migliorare" : "Fatto bene"}

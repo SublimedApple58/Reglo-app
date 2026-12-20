@@ -93,8 +93,8 @@ function SheetHeader({ title, children }: { title: string; children: React.React
         priority
         className="mb-1.5 block size-[108px] select-none object-contain"
       />
-      <DialogTitle className="text-[20px] font-semibold tracking-[-0.3px] text-foreground">{title}</DialogTitle>
-      <DialogDescription className="mt-1.5 max-w-[340px] text-[13.5px] font-medium leading-[1.45] text-[#7a7a7a]">
+      <DialogTitle className="text-[22px] font-semibold tracking-[-0.4px] text-[#222222]">{title}</DialogTitle>
+      <DialogDescription className="mt-2 max-w-[360px] text-[15px] font-normal leading-[1.45] text-[#6a6a6a]">
         {children}
       </DialogDescription>
     </div>
@@ -109,7 +109,7 @@ function HeadquartersNotice({ open, onClose }: { open: boolean; onClose: () => v
           Il titolare deve ancora inserirlo nella web app, in Impostazioni › Sede e luoghi. Fino ad allora il giro
           della prossima guida si chiude all&apos;ultima tappa.
         </SheetHeader>
-        <Button type="button" size="bare" onClick={onClose} className="h-12 w-full select-none text-[14.5px]">
+        <Button type="button" size="bare" onClick={onClose} className="h-12 w-full select-none text-[16px]">
           Ho capito
         </Button>
       </DialogContent>
@@ -228,13 +228,13 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
           anche gli allievi nel dettaglio della guida.
         </SheetHeader>
 
-        <div className="mb-2 text-[13px] font-semibold text-foreground">Indirizzo della sede</div>
+        <div className="mb-2 text-[16px] font-medium text-[#222222]">Indirizzo della sede</div>
         {picked ? (
           <div
             data-testid="road-hq-picked"
-            className="flex items-center gap-3 rounded-[var(--radius)] border-[1.5px] border-[#222222] bg-white px-3.5 py-3 animate-in fade-in-0 duration-200"
+            className="flex min-h-16 items-center gap-3 rounded-[var(--radius)] bg-white px-4 py-3 shadow-[inset_0_0_0_2px_#222222] animate-in fade-in-0 duration-200"
           >
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f4f4f4]">
+            <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f2f2f2]">
               {picked.source === "position" ? (
                 <LocateFixed className="size-4 text-foreground" strokeWidth={1.8} />
               ) : (
@@ -242,8 +242,8 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[14.5px] font-semibold text-foreground">{picked.address}</div>
-              <div className="mt-0.5 text-[12px] font-medium text-[#929292]">
+              <div className="truncate text-[16px] font-medium text-[#222222]">{picked.address}</div>
+              <div className="mt-0.5 text-[14px] text-[#6a6a6a]">
                 {picked.source === "position" ? "Dalla tua posizione attuale" : "Da Google Maps"}
               </div>
             </div>
@@ -251,15 +251,15 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               type="button"
               onClick={change}
               disabled={saving}
-              className="shrink-0 cursor-pointer select-none px-1.5 py-1 text-[13px] font-semibold text-foreground underline-offset-2 transition-colors hover:underline"
+              className="shrink-0 cursor-pointer select-none px-1.5 py-1 text-[15px] font-semibold text-[#222222] underline underline-offset-2"
             >
               Cambia
             </button>
           </div>
         ) : (
           <div className="relative">
-            <div className="flex items-center gap-2.5 rounded-[var(--radius)] bg-white px-[15px] shadow-clay-sink transition-shadow duration-200 focus-within:shadow-clay-focus">
-              <Search className="size-4 shrink-0 text-[#a8a8a8]" strokeWidth={1.8} />
+            <div className="flex h-12 items-center gap-2.5 rounded-[var(--radius)] bg-white px-4 shadow-[inset_0_0_0_1px_#b0b0b0] transition-shadow duration-200 focus-within:shadow-[inset_0_0_0_2px_#222222]">
+              <Search className="size-[18px] shrink-0 text-[#6a6a6a]" strokeWidth={1.8} />
               <input
                 data-testid="road-hq-address"
                 value={query}
@@ -269,23 +269,23 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
                 }}
                 placeholder="Es. Via Roma 14, Milano"
                 autoFocus
-                className="min-w-0 flex-1 bg-transparent py-[13px] text-[15px] font-medium text-foreground outline-none placeholder:text-[#c1c1c1]"
+                className="min-w-0 flex-1 bg-transparent text-[16px] text-[#222222] outline-none placeholder:text-[#929292]"
               />
-              {places.searching && <LoadingDots className="shrink-0 scale-[0.6] text-[#a8a8a8]" />}
+              {places.searching && <LoadingDots className="shrink-0 scale-[0.6] text-[#6a6a6a]" />}
             </div>
             {places.suggestions.length > 0 && (
-              <div className="absolute z-50 mt-1.5 w-full overflow-hidden rounded-[12px] border border-[#ededed] bg-white shadow-dropdown animate-in fade-in-0 duration-200">
+              <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-[var(--radius)] bg-white py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)] animate-in fade-in-0 duration-200">
                 {places.suggestions.map((s) => (
                   <button
                     key={s.placeId}
                     type="button"
                     onClick={() => choose(s)}
-                    className="flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left text-sm transition-colors hover:bg-[#f7f7f7]"
+                    className="flex min-h-14 w-full cursor-pointer items-center gap-3 px-4 py-2 text-left transition-colors hover:bg-[#f7f7f7]"
                   >
-                    <MapPin className="mt-0.5 size-4 shrink-0 text-[#929292]" strokeWidth={1.6} />
+                    <MapPin className="size-[18px] shrink-0 text-[#6a6a6a]" strokeWidth={1.6} />
                     <div className="min-w-0">
-                      <div className="truncate font-semibold text-foreground">{s.primaryText}</div>
-                      <div className="truncate text-xs font-medium text-[#929292]">{s.secondaryText}</div>
+                      <div className="truncate text-[16px] text-[#222222]">{s.primaryText}</div>
+                      <div className="truncate text-[14px] text-[#6a6a6a]">{s.secondaryText}</div>
                     </div>
                   </button>
                 ))}
@@ -296,10 +296,10 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
 
         {!picked && canLocate && (
           <>
-            <div className="my-4 flex items-center gap-3 text-[12px] font-medium text-[#a3a3a3]">
-              <div className="h-px flex-1 bg-[#ededed]" />
+            <div className="my-4 flex items-center gap-3 text-[14px] text-[#6a6a6a]">
+              <div className="h-px flex-1 bg-[#ebebeb]" />
               oppure
-              <div className="h-px flex-1 bg-[#ededed]" />
+              <div className="h-px flex-1 bg-[#ebebeb]" />
             </div>
             <Button
               type="button"
@@ -308,13 +308,13 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               data-testid="road-hq-locate"
               onClick={locate}
               loading={locating}
-              className="h-12 w-full select-none text-[14px]"
+              className="h-12 w-full select-none text-[16px]"
             >
               <LocateFixed className="size-4" strokeWidth={1.8} />
               Usa la mia posizione attuale
             </Button>
             {locateError && (
-              <div className="mt-2 text-center text-[12px] font-medium text-[#7a7a7a]">{locateError}</div>
+              <div className="mt-2 text-center text-[14px] text-[#6a6a6a]">{locateError}</div>
             )}
           </>
         )}
@@ -326,11 +326,11 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
           onClick={save}
           disabled={!picked}
           loading={saving}
-          className="mt-6 flex h-12 w-full select-none text-[14.5px]"
+          className="mt-6 flex h-12 w-full select-none text-[16px]"
         >
           Salva e continua
         </Button>
-        <div className="mt-3 text-center text-[12px] font-medium text-[#a3a3a3]">
+        <div className="mt-3 text-center text-[14px] text-[#6a6a6a]">
           Potrai cambiarla quando vuoi in Impostazioni › Sede e luoghi.
         </div>
       </DialogContent>

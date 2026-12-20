@@ -431,3 +431,71 @@ Come funziona:
 Rilascio: la migrazione prima del codice; il job va in produzione con `pnpm trigger:deploy:prod` **subito dopo** il deploy web. Finché gira il job vecchio, una guida partita tardi o prolungata con «Continua» oltre fine prenotata + 30 min verrebbe ancora chiusa come `abandoned` (i suoi punti restano accettati fino alla scadenza nuova e «Termina» la completa).
 
 Test: `tests/unit/road/road-auto-end.test.ts` (regole e job), `tests/unit/road/road-auto-end-service.test.ts` (lotti, punti in ritardo, «Continua», chiusura dal telefono).
+
+## UI v2, piano 005 (20/12/2026, worktree `web-v2`, branch `feat/web-ui-v2`)
+
+La sezione Road è stata rifatta nello stile UI v2 come Allievi, Agenda v3 e Impostazioni (`plans/ui/005-giro-finale-v2.md`). Niente backend né API toccati, nessuna funzione tolta. **A differenza di Agenda e Allievi, Road è rifatta sul posto: non c'è un `?v2=0` che riapra la vecchia.**
+
+**File nuovi**
+- `road/road-v2.tsx`: i pezzi comuni delle schede. Contiene:
+  - `ROAD_VARS`, le variabili del kit sulla radice delle pagine;
+  - le costanti di stile `ROAD_CARD`, `ROAD_FLOAT`, `ROAD_ROW`, `LINK_PRIMARY`, `LINK_OUTLINE`, `LINK_SECONDARY` e `FADE` (200 ms, solo opacità);
+  - `RoadToolbar`, cioè la barra della vista: i numeri a sinistra, i comandi a destra;
+  - `FilterButton`: «Filtri» con il numero dei filtri attivi, `data-testid="road-filters"`;
+  - `RoadFiltersSheet`: il foglio «Filtri» del kit.
+    - Le scelte corte stanno in un `SegmentedControl`.
+    - Istruttore, allievo, patente e tipo di errore si scelgono in una vista a parte, con la ricerca aperta e i suggeriti in cima.
+    - Ogni filtro vale al tocco. In fondo ci sono «Cancella tutto» e il bottone «Mostra le guide» / «Mostra i punti» (`data-testid="road-filters-done"`).
+  - `RoadEmpty` e `RoadError` per gli stati vuoti e d'errore;
+  - `RowsSkeleton`, lo skeleton v2 con l'impalcatura vera delle righe;
+  - `RoadSectionTitle`, il titolo di sezione da 18 px con la nota attaccata;
+  - `markerSummary`, che scrive «3 segnalazioni · 1 da migliorare».
+- `road/road-cache.ts`: una cache nel modulo con deduplica delle richieste in volo.
+  - Funzioni: `peek`, `load`, `remember` e `forget`.
+  - Caricatori: `loadToday`, `loadRoutes`, `loadHistory(filtri)`, più le opzioni dei filtri `loadInstructorOptions`, `loadStudentOptions` e `loadLicenseOptions`.
+  - `prefetchRoad()` scarica in parallelo, all'apertura di Road, Oggi, Percorsi e Storico a 30 giorni.
+  - Dopo il salvataggio o l'archiviazione di un percorso, l'editor svuota la cache (`forget("routes")`).
+
+**Comportamento**
+- **Testata e schede**: titolo 32/600 e «Impostazioni» con il filo; a 390 px c'è solo l'icona.
+  - Le schede sono la `UnderlineTabs` grande (16 px) e tengono `road-tab-*` e `aria-current`.
+  - Il sottotitolo resta solo per i lettori di schermo (`road-subtitle`).
+- **Viste montate**: una scheda già visitata resta montata (`hidden`) ed entra in dissolvenza. Tornandoci la si ritrova com'era, senza skeleton e senza nuove richieste.
+  - Ogni scheda ricorda il suo URL (filtri dello Storico, punto critico aperto) e il link della scheda riporta lì.
+  - Le viste ricevono `active`. Dal vivo e Oggi fermano il polling quando non sono visibili.
+  - Le mappe di Dal vivo e Punti critici fanno `resize()` al ritorno e inquadrano solo se il riquadro ha una misura (con la scheda nascosta misura 0).
+- **Righe**: righe piatte a filo alte 76 px, con hover `#f7f7f7`, `NameAvatar` e i numeri in testo.
+  - Al posto della pillola con i simboli c'è la riga «N segnalazioni · N da migliorare».
+  - Le auto 3D non stanno più nelle righe: restano sulla mappa.
+  - A 390 px giorno, km e segnalazioni scendono in una riga sotto il nome.
+- **Storico**: i filtri (`instructor`, `student`, `days`) restano nell'URL e si cambiano dal foglio «Filtri».
+  - Nella barra della vista: periodo, nomi dei filtri e totali (`road-history-totals`).
+  - «Carica altre» è un `Btn` con i tre puntini mentre carica.
+- **Punti critici**:
+  - Periodo, istruttore, patente (solo se le patenti sono più d'una) e tipo di errore stanno nel foglio «Filtri».
+  - Lista e pannello del punto seguono lo stile v2.
+  - Rosso e arancio restano, perché sono il dato della mappa.
+- **Percorsi d'esame**: «Nuovo percorso» è la CTA nera nella barra; la riga intera apre l'editor.
+  - Il link steso sulla riga mantiene `aria-label="Modifica <nome>"`.
+  - Il menu «…» del kit (`road-exam-more`) contiene «Modifica», «Assegna esaminatori» (solo il titolare, gruppo «Senza esaminatore») e «Archivia».
+  - Gli esaminatori si assegnano nel `SidePanel` del kit, con la casella `Check` e il volto.
+  - «Archiviati (n)» è un `TextLink`; «Ripristina» è una `RowLink`.
+- **Dettaglio guida**:
+  - Il menu «…» è il `Menu` del kit (`road-detail-more`, `road-use-as-exam`).
+  - «Apri in agenda» è un bottone secondario.
+  - Il selettore dell'allievo nelle uscite di gruppo è un `SegmentedControl` (`road-detail-who`).
+  - Le stelle del pagellino sono nere.
+  - Le card sulla mappa (tratto d'esame, «Sposta», «Dove è successo?») usano `ROAD_FLOAT` e i `Btn` del kit.
+  - **La modifica e l'aggiunta di una segnalazione si aprono nel `SidePanel` del kit**, e la mappa non chiude il pannello (`data-keep-panel`). Mentre si sceglie sulla mappa (sposta, mirino) il pannello si toglie di mezzo.
+    - Nell'editor, giudizio e tratto sono `SegmentedControl`: il cursore va dove tocchi e torna indietro se il server rifiuta.
+    - Il tipo si sceglie in una vista a parte (`Choice`) invece che con la tendina nativa.
+    - La nota resta salvata all'uscita dal campo.
+  - «Elimina segnalazione» e l'avviso «Guida di <collega>» (`road-colleague-confirm`) sono il `Sheet` del kit.
+- **Editor percorso**:
+  - I campi v2 sono alti 48 px, con filo `#b0b0b0` e, a fuoco, filo pieno 2 px `#222`.
+  - «Salva percorso» è un `Btn` nero; «Archivia percorso» è una `RowLink`.
+  - Il pallino verde di «Segue le strade» è stato tolto.
+- **Foglio della sede** (`RoadHeadquartersGate`): resta il Dialog bloccante; campi, suggerimenti e testi sono passati alla v2.
+- **Scheda allievo** (`LessonRoadSection`): «Apri in Road» è un link sottolineato v2 (`lesson-road-open`).
+- `road-ui.tsx`: tolti `Car3D`, `PinIcon` e `MarkerPill`, che non usava più nessuno. `RoadMapFallback` mostra uno skeleton mentre la mappa carica.
+- `StudentRoadCard`, usata solo dalla scheda allievo vecchia, non è cambiata.

@@ -1,13 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { Plus, X } from "lucide-react";
 
 import { roadApi, type RoadMarker } from "@/lib/autoscuole/road/client";
 import { CUSTOM_KIND_PREFIX, ROAD_BASE_MARKERS, type RoadCustomMarker } from "@/lib/autoscuole/road/catalog";
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import { LoadingDots } from "@/components/ui/loading-dots";
+import { Btn, IcoPlus } from "@/components/agenda-v3/kit";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import { ROAD_FLOAT, RoadSectionTitle } from "./road-v2";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { hhmm } from "./road-ui";
 import { RoadColleagueCancelled, type RoadColleagueWrite } from "./road-colleague";
@@ -45,19 +47,13 @@ export function RoadMarkerAddStyles() {
   );
 }
 
-/** Il comando in fondo alla card «Segnalazioni»: secondario, largo quanto la card. */
+/** Il comando sotto la lista «Segnalazioni»: secondario vero, largo quanto la colonna. */
 export function RoadAddButton({ disabled, onClick }: { disabled?: boolean; onClick: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      data-testid="road-marker-add"
-      className="mt-2.5 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] bg-[#f2f2f2] text-[14.5px] font-semibold text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-[#f2f2f2]"
-    >
-      <Plus className="size-4" strokeWidth={2.2} />
+    <Btn variant="secondary" block onClick={onClick} disabled={disabled} data-testid="road-marker-add" className="!mt-4">
+      <IcoPlus />
       Aggiungi segnalazione
-    </button>
+    </Btn>
   );
 }
 
@@ -86,38 +82,31 @@ export function RoadAddWhere({
       </div>
       <div
         data-testid="road-add-where"
-        className="road-add-card absolute bottom-3 left-3 right-3 z-[5] rounded-[var(--radius)] bg-white px-[18px] py-4 leading-[1.25] shadow-[0_4px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]"
+        className={cn(
+          ROAD_FLOAT,
+          "road-add-card absolute bottom-3 left-3 right-3 z-[5] p-5 leading-[1.25] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]",
+        )}
       >
-        <b className="block text-[15.5px] font-semibold text-[#222222]">Dove è successo?</b>
-        <p className="mt-1 text-[13.5px] leading-[1.45] text-[#6a6a6a]">Muovi la mappa sotto il mirino</p>
-        <div className="mt-3.5 border-t border-[#f2f2f2] pt-3.5">
-          <span className="block truncate text-[13px] text-[#6a6a6a]" data-testid="road-add-street">
+        <b className="block text-[18px] font-semibold text-[#222222]">Dove è successo?</b>
+        <p className="mt-1 text-[14px] leading-[1.45] text-[#6a6a6a]">Muovi la mappa sotto il mirino</p>
+        <div className="mt-4 border-t border-[#ebebeb] pt-4">
+          <span className="block truncate text-[14px] text-[#6a6a6a]" data-testid="road-add-street">
             {on ? street ?? "Sul percorso" : "Avvicina il mirino al percorso"}
           </span>
           <b
-            className="mt-0.5 block text-[19px] font-semibold tabular-nums tracking-[-0.4px] text-[#222222]"
+            className="mt-0.5 block text-[20px] font-semibold tabular-nums tracking-[-0.4px] text-[#222222]"
             data-testid="road-add-when"
           >
             {on ? `Passato qui alle ${hhmm(new Date(atMs))}` : "Fuori dal percorso"}
           </b>
         </div>
-        <div className="mt-3.5 grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onClick={onCancel}
-            className="h-11 cursor-pointer rounded-[var(--radius)] text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f6f6f6]"
-          >
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Btn variant="secondary" onClick={onCancel}>
             Annulla
-          </button>
-          <button
-            type="button"
-            onClick={onPlace}
-            disabled={!on}
-            data-testid="road-add-place"
-            className="h-11 cursor-pointer rounded-[var(--radius)] bg-[#222222] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a] disabled:cursor-default disabled:bg-[#e9e9e9] disabled:text-[#a3a3a3]"
-          >
+          </Btn>
+          <Btn variant="primary" onClick={onPlace} disabled={!on} data-testid="road-add-place">
             Metti qui
-          </button>
+          </Btn>
         </div>
       </div>
     </>
@@ -127,7 +116,11 @@ export function RoadAddWhere({
 type Sentiment = "good" | "bad";
 type Item = { kind: string; label: string };
 
-/** Passo 2, nella colonna sotto la lista: giudizio e griglia dei tipi. Un clic sul tipo salva. */
+/**
+ * Passo 2: giudizio e griglia dei tipi, un clic sul tipo salva. UI v2: è il
+ * contenuto del pannello laterale del kit (la X è del pannello, che chiama
+ * `onClose`).
+ */
 export function RoadAddKindPanel({
   sessionId,
   point,
@@ -148,10 +141,6 @@ export function RoadAddKindPanel({
   const [busy, setBusy] = React.useState<string | null>(null);
   // Un solo id per questo punto: un doppio invio non crea due segnalazioni.
   const [clientId] = React.useState(() => crypto.randomUUID());
-  const ref = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
-    ref.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
-  }, []);
 
   const base: Item[] = ROAD_BASE_MARKERS.map((b) => ({ kind: b.key, label: b.label }));
   const own: Item[] = custom.map((c) => ({ kind: `${CUSTOM_KIND_PREFIX}${c.id}`, label: c.label }));
@@ -195,8 +184,8 @@ export function RoadAddKindPanel({
         >
           <span
             className={cn(
-              "grid size-16 place-items-center rounded-[var(--radius)] bg-[#f4f4f2] transition-[background-color,opacity] duration-200",
-              busy == null && "group-hover:bg-[#ebebe8]",
+              "grid size-16 place-items-center rounded-[var(--radius)] bg-[#f2f2f2] transition-[background-color,opacity] duration-200",
+              busy == null && "group-hover:bg-[#e8e8e8]",
               busy != null && busy !== item.kind && "opacity-50",
             )}
           >
@@ -207,67 +196,37 @@ export function RoadAddKindPanel({
               <img src={roadMarkerSymbol(item.kind)} alt="" className="size-[42px] object-contain" draggable={false} />
             )}
           </span>
-          <span className="text-center text-[12.5px] leading-[15px] text-[#3a3a3c]">{item.label}</span>
+          <span className="text-center text-[13px] leading-4 text-[#222222]">{item.label}</span>
         </button>
       ))}
     </div>
   );
 
   return (
-    <div ref={ref} className="road-add-panel rounded-[var(--radius)] border border-[#ebebeb] p-[18px]" data-testid="road-add-kind">
-      <div className="flex items-center gap-3">
-        <div className="min-w-0 flex-1">
-          <b className="block text-[17px] font-semibold tracking-[-0.2px] text-[#222222]">
-            {sentiment === "good" ? "Cosa è andato bene?" : "Cosa è da migliorare?"}
-          </b>
-          <span className="block truncate text-[13px] text-[#6a6a6a]">
-            {[hhmm(new Date(point.atMs)), point.street].filter(Boolean).join(" · ")}
-          </span>
-        </div>
-        <button
-          type="button"
-          onClick={onClose}
-          disabled={busy != null}
-          aria-label="Chiudi"
-          className="grid size-[30px] cursor-pointer place-items-center rounded-full bg-transparent text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
-        >
-          <X className="size-4" strokeWidth={2} />
-        </button>
-      </div>
+    <div data-testid="road-add-kind">
+      <h2 className="text-[22px] font-semibold leading-7 tracking-[-0.4px] text-[#222222]">
+        {sentiment === "good" ? "Cosa è andato bene?" : "Cosa è da migliorare?"}
+      </h2>
+      <p className="mt-1 truncate text-[15px] text-[#6a6a6a]">
+        {[hhmm(new Date(point.atMs)), point.street].filter(Boolean).join(" · ")}
+      </p>
 
-      <div className="mt-3.5 flex rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]" role="radiogroup" aria-label="Giudizio">
-        {(
-          [
-            ["bad", "Da migliorare"],
-            ["good", "Fatto bene"],
-          ] as const
-        ).map(([v, label]) => {
-          const on = sentiment === v;
-          return (
-            <button
-              key={v}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              disabled={busy != null}
-              onClick={() => setSentiment(v)}
-              data-testid={`road-add-${v}`}
-              className={cn(
-                "flex h-9 flex-1 cursor-pointer items-center justify-center rounded-[9px] text-[14px] transition-[background-color,box-shadow,color] duration-200",
-                on ? "bg-white font-medium text-[#222222] shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]" : "text-[#6a6a6a] hover:text-[#222222]",
-              )}
-            >
-              {label}
-            </button>
-          );
-        })}
-      </div>
+      <SegmentedControl
+        fluid
+        className="mt-6"
+        value={sentiment}
+        onChange={(v) => busy == null && setSentiment(v)}
+        options={[
+          { value: "bad" as const, label: "Da migliorare" },
+          { value: "good" as const, label: "Fatto bene" },
+        ]}
+      />
 
-      <div className="mt-4">{grid(base)}</div>
+      <div className="mt-6">{grid(base)}</div>
       {own.length ? (
         <>
-          <span className="mt-[18px] block text-[12.5px] font-semibold text-[#6a6a6a]">Della tua autoscuola</span>
-          <div className="mt-2.5">{grid(own)}</div>
+          <RoadSectionTitle title="Della tua autoscuola" className="mt-8" />
+          <div className="mt-4">{grid(own)}</div>
         </>
       ) : null}
     </div>

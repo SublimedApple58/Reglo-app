@@ -22,17 +22,15 @@ import {
   useRoadMap,
 } from "./road-map";
 import {
-  Car3D,
   carLabel,
+  formatPlate,
   groupLine,
   hhmm,
   initials,
   instructorTint,
   km,
   LiveDot,
-  MarkerPill,
   minutesBetween,
-  PinIcon,
   ROAD_MAP_BOX_CLASS,
   RoadMapFallback,
   RoadMarkerStyles,
@@ -42,7 +40,10 @@ import {
   ZoomControls,
   roadSessionName,
 } from "./road-ui";
-import { Button } from "@/components/ui/button";
+import { Btn, IcoClose, IconBtn } from "@/components/agenda-v3/kit";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { SkBar } from "@/components/ui/skeleton-v2";
+import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle, RowsSkeleton } from "./road-v2";
 
 const POLL_MS = 5000;
 const MOVE_MS = 1000;
@@ -94,7 +95,7 @@ function progress(s: RoadLiveSession, now: number) {
   return Math.min(1, Math.max(0, (now - start) / (end - start)));
 }
 
-export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }) {
+export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: string) => void; active?: boolean }) {
   const [live, setLive] = React.useState<RoadLive | null>(null);
   const [loadError, setLoadError] = React.useState<string | null>(null);
   const [selectedId, setSelectedId] = React.useState<string | null>(null);
@@ -149,6 +150,8 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
   }, []);
 
   React.useEffect(() => {
+    // scheda nascosta (Road v2 tiene montate le viste): niente polling
+    if (!active) return;
     let alive = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const schedule = () => {
@@ -167,7 +170,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [tick]);
+  }, [tick, active]);
 
   // ── mappa ─────────────────────────────────────────────────────────────────
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -180,6 +183,11 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
   const fittedRef = React.useRef(false);
 
   const sessions = React.useMemo(() => live?.sessions ?? [], [live]);
+
+  // Tornando sulla scheda la mappa riprende la misura del riquadro (era nascosta).
+  React.useEffect(() => {
+    if (active && handle) handle.map.resize();
+  }, [active, handle]);
 
   React.useEffect(() => {
     if (!handle || !live) return;
@@ -300,7 +308,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
     }
 
     // inquadratura: una volta sola, appena ci sono i percorsi
-    if (!fittedRef.current && trackVersion > 0) {
+    if (!fittedRef.current && trackVersion > 0 && active && map.getContainer().clientWidth > 0) {
       fittedRef.current = true;
       const pts: LngLat[] = [];
       for (const s of sessions) {
@@ -314,7 +322,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
       if (b) map.fitBounds(b, { padding: { top: 80, bottom: 70, left: 60, right: 400 }, duration: 0, maxZoom: 15 });
       else if (pts.length === 1) map.jumpTo({ center: pts[0], zoom: 14 });
     }
-  }, [handle, live, sessions, selectedId, trackVersion]);
+  }, [handle, live, sessions, selectedId, trackVersion, active]);
 
   // pulizia marker allo smontaggio
   React.useEffect(() => {
@@ -356,96 +364,77 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
   const markerTotal = sessions.reduce((sum, s) => sum + s.markerCount, 0);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[404px_minmax(0,1fr)]">
+    <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
       <RoadMarkerStyles />
-      {/* ── pannello sinistro ── */}
-      <div
-        className="flex h-auto flex-col pb-4 pt-1 leading-[1.25] lg:h-[calc(100vh-230px)] lg:min-h-[560px]"
-        data-testid="road-live-panel"
-      >
-        <div className="flex items-baseline justify-between px-1.5">
-          <b className="text-lg font-semibold tracking-[-0.3px] text-[#222222]">In giro adesso</b>
-          <span className="text-[13px] text-[#6a6a6a]">
-            {live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : ""}
-          </span>
-        </div>
-        <div className="flex gap-[22px] border-b border-[#ebebeb] px-1.5 pb-4 pt-3.5">
+      {/* ── colonna sinistra ── */}
+      <div className="flex h-auto flex-col lg:h-[calc(100vh-300px)] lg:min-h-[520px]" data-testid="road-live-panel">
+        <RoadSectionTitle
+          title="In giro adesso"
+          aside={live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : <SkBar w={96} h={12} />}
+        />
+        <div className="mt-4 grid grid-cols-3 border-b border-[#ebebeb] pb-5">
           <Kpi value={live ? sessions.length : null} label="auto in guida" />
-          <Kpi value={live ? live.atBase.length : null} label="auto in sede" />
-          <Kpi value={live ? markerTotal : null} label="segnalazioni" />
+          <Kpi value={live ? live.atBase.length : null} label="auto in sede" divided />
+          <Kpi value={live ? markerTotal : null} label="segnalazioni" divided />
         </div>
 
-        <div className="-mx-1 min-h-0 flex-1 overflow-y-auto px-1 [scrollbar-width:thin]">
-          {!live && !loadError ? (
-            <div className="mt-3 grid gap-2">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[88px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
-              ))}
-            </div>
-          ) : null}
-          {loadError && !live ? <p className="px-1.5 pt-4 text-[13.5px] text-[#6a6a6a]">{loadError}</p> : null}
+        <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
+          {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} /> : null}
+          {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
           {live && sessions.length === 0 ? (
-            <div className="px-1.5 pt-5" data-testid="road-live-empty">
-              <p className="text-[15px] font-medium text-[#222222]">Nessuna guida in corso in questo momento.</p>
-              <p className="mt-1 text-[13px] leading-[1.5] text-[#6a6a6a]">
+            <div className={cn("py-6", FADE)} data-testid="road-live-empty">
+              <p className="text-[16px] text-[#222222]">Nessuna guida in corso</p>
+              <p className="mt-1 text-[14px] leading-[1.45] text-[#6a6a6a]">
                 Quando un istruttore entra in Road, la sua auto compare qui e sulla mappa.
               </p>
             </div>
           ) : null}
 
           {sessions.length ? (
-            <div className="mt-3 grid gap-2">
+            <div className={cn("pt-2", FADE)}>
               {sessions.map((s) => {
-                const tint = instructorTint(s.lesson.instructor);
                 const isSel = s.id === selectedId;
                 const lost = live ? signalLostLabel(s, live.now) : null;
+                const name = s.lesson.instructor?.name ?? "Istruttore";
                 return (
                   <button
                     key={s.id}
                     type="button"
                     data-testid="road-live-row"
+                    aria-pressed={isSel}
                     onClick={() => setSelectedId((cur) => (cur === s.id ? null : s.id))}
                     className={cn(
-                      "relative grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-[var(--radius)] border py-3 pb-4 pl-2.5 pr-3.5 text-left transition-colors",
-                      isSel
-                        ? "border-[#222222] bg-white shadow-[inset_0_0_0_1px_#222222]"
-                        : "border-transparent hover:bg-[#fafafa]",
+                      "relative -mx-3 grid w-[calc(100%+24px)] cursor-pointer grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius)] px-3 pb-5 pt-3 text-left transition-[background-color,box-shadow] duration-200",
+                      isSel ? "bg-white shadow-[inset_0_0_0_2px_#222222]" : "hover:bg-[#f7f7f7]",
                     )}
                   >
-                    <Car3D color={s.lesson.carColor} tint={tint} label={initials(s.lesson.instructor?.name)} stale={!!lost} />
-                    <div className="min-w-0">
-                      <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">
-                        {s.lesson.instructor?.name ?? "Istruttore"}
-                      </div>
-                      <div className="mt-px truncate text-[13.5px] text-[#444444]" data-testid="road-live-who">
+                    <NameAvatar name={name} size={40} className={cn("transition-opacity duration-300", lost && "opacity-50")} />
+                    <span className="min-w-0">
+                      <span className="block truncate text-[16px] text-[#222222]">{name}</span>
+                      <span className="block truncate text-[14px] text-[#6a6a6a]" data-testid="road-live-who">
                         {s.lesson.group ? groupLine(s.lesson.group) : `con ${s.lesson.student?.name ?? "allievo"}`}
-                      </div>
+                      </span>
                       {lost ? (
                         // al posto della via e mai troncato: è l'informazione che conta
-                        <div className="mt-[3px] text-[12.5px] font-medium leading-[1.35] text-[#222222]" data-testid="road-live-signal">
+                        <span className="mt-0.5 block text-[14px] font-medium leading-[1.35] text-[#222222]" data-testid="road-live-signal">
                           {lost}
-                        </div>
+                        </span>
                       ) : s.last?.street ? (
-                        <div className="mt-[3px] flex items-center gap-1 truncate text-[12.5px] text-[#6a6a6a]">
-                          <PinIcon />
-                          <span className="truncate">{s.last.street}</span>
-                        </div>
+                        <span className="mt-0.5 block truncate text-[14px] text-[#6a6a6a]">{s.last.street}</span>
                       ) : null}
-                    </div>
-                    <div className="grid justify-items-end gap-1.5 text-right">
-                      <div className="text-sm font-semibold tabular-nums text-[#222222]">
-                        {minutesBetween(s.startedAt, now)} min
-                      </div>
-                      <RoadLiveReturn s={s} now={now} />
-                      <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
-                    </div>
-                    <div className="absolute bottom-[7px] left-3.5 right-3.5 h-[3px] overflow-hidden rounded-sm bg-[#f0f0f0]">
+                    </span>
+                    <span className="grid justify-items-end gap-0.5 text-right">
+                      <span className="text-[16px] tabular-nums text-[#222222]">{minutesBetween(s.startedAt, now)} min</span>
+                      <RoadLiveReturn s={s} now={now} className="text-[14px]" />
+                      <span className="whitespace-nowrap text-[14px] text-[#6a6a6a]">{markerSummary(s.markerCount)}</span>
+                    </span>
+                    <span className="absolute bottom-2 left-3 right-3 h-[3px] overflow-hidden rounded-sm bg-[#ebebeb]">
                       <i
-                        className="block h-[3px] origin-left rounded-sm transition-transform duration-700 ease-out"
-                        style={{ background: tint, transform: `scaleX(${progress(s, now)})` }}
+                        className="block h-[3px] origin-left rounded-sm bg-[#222222] transition-transform duration-700 ease-out"
+                        style={{ transform: `scaleX(${progress(s, now)})` }}
                       />
-                    </div>
+                    </span>
                   </button>
                 );
               })}
@@ -453,74 +442,84 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
           ) : null}
 
           {live && live.atBase.length ? (
-            <>
-              <div className="mx-1.5 mb-1 mt-[18px] text-[15px] font-semibold text-[#222222]">In sede</div>
-              <div className="grid gap-2">
+            <div className={FADE}>
+              <RoadSectionTitle title="In sede" className="mt-6" />
+              <div className="mt-2 border-t border-[#ebebeb]">
                 {live.atBase.map((v) => (
-                  <div
-                    key={v.id}
-                    className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-3 rounded-[var(--radius)] py-3 pl-2.5 pr-3.5 opacity-75"
-                  >
-                    <Car3D color={v.carColor} />
-                    <div className="min-w-0">
-                      <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]">{v.name}</div>
-                      <div className="mt-0.5 text-[12.5px] text-[#6a6a6a]">
-                        {v.freeUntil ? `Libera fino alle ${hhmm(v.freeUntil)}` : "Libera"}
-                      </div>
-                    </div>
+                  <div key={v.id} className="flex min-h-16 items-center justify-between gap-3 border-b border-[#ebebeb] py-2">
+                    <span className="min-w-0">
+                      <span className="block truncate text-[16px] text-[#222222]">{v.name}</span>
+                      {v.plate ? <span className="block truncate text-[14px] text-[#6a6a6a]">{formatPlate(v.plate)}</span> : null}
+                    </span>
+                    <span className="shrink-0 text-[14px] text-[#6a6a6a]">
+                      {v.freeUntil ? `Libera fino alle ${hhmm(v.freeUntil)}` : "Libera"}
+                    </span>
                   </div>
                 ))}
               </div>
-            </>
+            </div>
           ) : null}
         </div>
       </div>
 
       {/* ── mappa ── */}
-      <div className={cn(ROAD_MAP_BOX_CLASS, "h-[560px] lg:h-[calc(100vh-230px)] lg:min-h-[560px]")} data-testid="road-live-map">
+      <div className={cn(ROAD_MAP_BOX_CLASS, "h-[460px] lg:h-[calc(100vh-300px)] lg:min-h-[520px]")} data-testid="road-live-map">
         <div className="absolute inset-0">
           {/* MapLibre mette position:relative sul contenitore: niente absolute qui */}
           <div ref={containerRef} className="h-full w-full" />
         </div>
         {!handle ? <RoadMapFallback failed={failed} /> : null}
 
-        <div className="absolute bottom-4 left-4 z-[3] flex gap-1.5">
-          <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+        <div className="absolute bottom-4 left-4 z-[3] flex max-w-[calc(100%-96px)] flex-wrap gap-1.5">
+          <LegendChip>
             <i className="size-[9px] rounded-full bg-[#222222]" />
             Percorso fatto
-          </div>
-          <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+          </LegendChip>
+          <LegendChip>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={roadMarkerSymbol("stop")} alt="" width={16} />
             Segnalazione
-          </div>
+          </LegendChip>
           {live?.places?.length ? (
-            <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+            <LegendChip>
               <MapPin className="size-3.5 text-[#3a3a3a]" strokeWidth={2} />
               Luogo
-            </div>
+            </LegendChip>
           ) : null}
         </div>
 
         {selected && live ? (
-          <SelectedCard s={selected} now={now} lost={signalLostLabel(selected, live.now)} onOpen={() => onOpen(selected.id)} />
+          <SelectedCard
+            key={selected.id}
+            s={selected}
+            now={now}
+            lost={signalLostLabel(selected, live.now)}
+            onOpen={() => onOpen(selected.id)}
+            onClose={() => setSelectedId(null)}
+          />
         ) : null}
 
-        {handle ? (
-          <ZoomControls onIn={() => handle.map.zoomIn()} onOut={() => handle.map.zoomOut()} />
-        ) : null}
+        {handle ? <ZoomControls onIn={() => handle.map.zoomIn()} onOut={() => handle.map.zoomOut()} /> : null}
       </div>
     </div>
   );
 }
 
-function Kpi({ value, label }: { value: number | null; label: string }) {
+function LegendChip({ children }: { children: React.ReactNode }) {
   return (
-    <div>
-      <b className="block text-2xl font-semibold tabular-nums tracking-[-0.6px] text-[#222222]">
-        {value ?? "–"}
+    <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] text-[#222222] shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.1)]">
+      {children}
+    </div>
+  );
+}
+
+function Kpi({ value, label, divided }: { value: number | null; label: string; divided?: boolean }) {
+  return (
+    <div className={cn(divided && "border-l border-[#ebebeb] pl-4")}>
+      <b className="block text-[26px] font-semibold tabular-nums leading-8 tracking-[-0.6px] text-[#222222]">
+        {value ?? <SkBar w={24} h={20} className="my-1.5" />}
       </b>
-      <span className="text-[12.5px] text-[#6a6a6a]">{label}</span>
+      <span className="text-[14px] text-[#6a6a6a]">{label}</span>
     </div>
   );
 }
@@ -530,12 +529,14 @@ function SelectedCard({
   now,
   lost,
   onOpen,
+  onClose,
 }: {
   s: RoadLiveSession;
   now: number;
   /** REG-695: «Ultimo segnale 4 min fa», null se il segnale c'è. */
   lost: string | null;
   onOpen: () => void;
+  onClose: () => void;
 }) {
   // senza segnale la velocità è vecchia: non la si mostra come «adesso»
   const speed = !lost && s.last?.speed != null ? Math.round(s.last.speed * 3.6) : null;
@@ -543,59 +544,66 @@ function SelectedCard({
   const phone = s.lesson.instructor?.phone;
   return (
     <div
-      className="absolute right-[18px] top-[18px] z-[5] w-[330px] rounded-[var(--radius)] leading-[1.25] bg-white p-[18px] shadow-[0_22px_50px_rgba(0,0,0,0.22),0_2px_6px_rgba(0,0,0,0.06)]"
+      className={cn(
+        ROAD_FLOAT,
+        FADE,
+        "absolute inset-x-3 bottom-3 z-[5] max-h-[calc(100%-24px)] overflow-y-auto p-5 sm:inset-x-auto sm:bottom-auto sm:right-4 sm:top-4 sm:w-[340px]",
+      )}
       data-testid="road-live-card"
     >
-      <div className="flex items-center justify-between text-[13.5px] font-semibold text-[#222222]">
+      <div className="flex items-center justify-between gap-3 text-[14px] text-[#222222]">
         {lost ? (
-          <span className="text-[13px] font-semibold text-[#222222]" data-testid="road-live-card-signal">
+          <span className="font-medium" data-testid="road-live-card-signal">
             {lost}
           </span>
         ) : (
-          <span className="flex items-center gap-[7px]">
+          <span className="flex items-center gap-[7px] font-medium">
             <LiveDot />
             Guida in corso
           </span>
         )}
-        <b className="text-[13px] normal-case tracking-normal text-[#222222]">{minutesBetween(s.startedAt, now)} min</b>
+        <span className="flex items-center gap-1">
+          <span className="tabular-nums text-[#6a6a6a]">{minutesBetween(s.startedAt, now)} min</span>
+          <IconBtn label="Chiudi" onClick={onClose} className="-mr-3">
+            <IcoClose size={18} />
+          </IconBtn>
+        </span>
       </div>
-      <h3 className="mt-2 text-[21px] font-semibold tracking-[-0.4px] text-[#222222]">
-        {roadSessionName(s.lesson)}
-      </h3>
-      <div className="mt-0.5 text-[13.5px] text-[#6a6a6a]">
-        {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, vehicle, `${hhmm(s.lesson.startsAt)} – ${hhmm(s.lesson.endsAt)}`]
+      <h3 className="mt-1 text-[22px] font-semibold leading-7 tracking-[-0.4px] text-[#222222]">{roadSessionName(s.lesson)}</h3>
+      <p className="mt-0.5 text-[14px] text-[#6a6a6a]">
+        {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, vehicle, `${hhmm(s.lesson.startsAt)}–${hhmm(s.lesson.endsAt)}`]
           .filter(Boolean)
           .join(" · ")}
-      </div>
+      </p>
       {s.lesson.group ? (
-        <div className="mt-1 text-[13.5px] font-medium text-[#222222]" data-testid="road-live-card-group">
+        <p className="mt-0.5 text-[14px] text-[#222222]" data-testid="road-live-card-group">
           {groupLine(s.lesson.group)}
-        </div>
+        </p>
       ) : null}
-      <RoadLiveReturn s={s} now={now} className="mt-1 text-[13.5px]" />
-      <div className="mt-3.5 grid grid-cols-3 border-y border-[#ebebeb] py-3">
+      <RoadLiveReturn s={s} now={now} className="mt-0.5 text-[14px]" />
+      <div className="mt-4 grid grid-cols-3 border-y border-[#ebebeb] py-3">
         <Stat value={`${km(s.distanceMeters)} km`} label="percorsi" />
-        <Stat value={speed != null ? `${speed} km/h` : "–"} label="adesso" />
-        <Stat value={String(s.markerCount)} label="segnalazioni" />
+        <Stat value={speed != null ? `${speed} km/h` : "–"} label="adesso" divided />
+        <Stat value={String(s.markerCount)} label="segnalazioni" divided />
       </div>
       {s.recentMarkers.slice(0, 2).map((m) => (
-        <div key={m.id} className="mt-3 flex items-center gap-2.5">
+        <div key={m.id} className="flex items-center gap-3 border-b border-[#ebebeb] py-3">
           <SymbolTile kind={m.kind} sentiment={m.sentiment} />
           <div className="min-w-0 flex-1">
-            <b className="block truncate text-sm font-medium text-[#222222]">{m.label}</b>
-            {m.street ? <span className="mt-px block truncate text-[12.5px] text-[#6a6a6a]">{m.street}</span> : null}
+            <span className="block truncate text-[16px] text-[#222222]">{m.label}</span>
+            {m.street ? <span className="block truncate text-[14px] text-[#6a6a6a]">{m.street}</span> : null}
           </div>
-          <time className="ml-auto text-[13px] text-[#6a6a6a]">{hhmm(m.recordedAt)}</time>
+          <time className="text-[14px] tabular-nums text-[#6a6a6a]">{hhmm(m.recordedAt)}</time>
         </div>
       ))}
       <div className={cn("mt-4 grid gap-2", phone ? "grid-cols-[1fr_auto]" : "grid-cols-1")}>
-        <Button type="button" size="bare" onClick={onOpen} className="h-11 px-[18px] text-[14.5px]">
+        <Btn variant="primary" onClick={onOpen}>
           Apri la guida
-        </Button>
+        </Btn>
         {phone ? (
           <a
             href={`tel:${phone.replace(/\s+/g, "")}`}
-            className="grid h-11 place-items-center rounded-[var(--radius)] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8]"
+            className="grid h-11 place-items-center rounded-[var(--radius)] bg-[#f2f2f2] px-5 text-[15px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
           >
             Chiama
           </a>
@@ -605,14 +613,15 @@ function SelectedCard({
   );
 }
 
-function Stat({ value, label }: { value: string; label: string }) {
+function Stat({ value, label, divided }: { value: string; label: string; divided?: boolean }) {
   return (
-    <div>
-      <b className="block text-lg font-semibold tabular-nums text-[#222222]">{value}</b>
-      <span className="text-xs text-[#6a6a6a]">{label}</span>
+    <div className={cn(divided && "border-l border-[#ebebeb] pl-3")}>
+      <b className="block text-[18px] font-semibold tabular-nums text-[#222222]">{value}</b>
+      <span className="text-[13px] text-[#6a6a6a]">{label}</span>
     </div>
   );
 }
+
 
 // ─── animazione auto ────────────────────────────────────────────────────────
 

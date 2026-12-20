@@ -4,6 +4,7 @@ import * as React from "react";
 
 import { roadCarImages, roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
+import { SkBlock } from "@/components/ui/skeleton-v2";
 
 /**
  * Pezzi condivisi delle viste Road (Dal vivo, Guide di oggi, Storico,
@@ -157,43 +158,6 @@ export function LiveDot({ className }: { className?: string }) {
   );
 }
 
-/** Auto 3D 3/4 nel colore del veicolo, con il badge iniziali nella tinta dell'istruttore. */
-export function Car3D({
-  color,
-  tint,
-  label,
-  stale,
-}: {
-  color?: string | null;
-  tint?: string;
-  label?: string;
-  /** REG-695: segnale perso → auto grigia. */
-  stale?: boolean;
-}) {
-  return (
-    <div className={cn("relative w-16 transition-[filter,opacity] duration-300 ease-out", stale && "opacity-60 grayscale")}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={roadCarImages(color).threeQuarter} alt="" className="block w-16" draggable={false} />
-      {tint && label ? (
-        <div
-          className="absolute -bottom-0.5 -right-1 grid size-6 place-items-center rounded-full border-2 border-white text-[10.5px] font-semibold text-white"
-          style={{ background: tint }}
-        >
-          {label}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-export function PinIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6a6a6a" strokeWidth="2.2" aria-hidden>
-      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
-    </svg>
-  );
-}
-
 export const SENTIMENT_GOOD = "#16a34a";
 export const SENTIMENT_BAD = "#dc2626";
 
@@ -226,7 +190,7 @@ export function SentimentBadge({ sentiment, className }: { sentiment: "good" | "
 export function SentimentCounts({ good, bad, className }: { good: number; bad: number; className?: string }) {
   if (!good && !bad) return null;
   return (
-    <div className={cn("flex items-center gap-3.5 text-[13px] text-[#3a3a3c]", className)}>
+    <div className={cn("flex items-center gap-3.5 text-[14px] text-[#6a6a6a]", className)}>
       {good ? (
         <span className="flex items-center gap-1.5">
           <i className="block size-[7px] rounded-full" style={{ background: SENTIMENT_GOOD }} />
@@ -243,44 +207,7 @@ export function SentimentCounts({ good, bad, className }: { good: number; bad: n
   );
 }
 
-/** Pillola segnalazioni: ultimi simboli + conteggio, oppure «Nessuna» verde. */
-/**
- * Segnalazioni di una guida in una riga discreta (niente pillola, niente
- * colori): «Nessuna segnalazione» in grigio, oppure i simboli 3D delle ultime
- * e il numero, con «N bene» quando ci sono segnalazioni positive.
- */
-export function MarkerPill({
-  count,
-  kinds,
-  good = 0,
-}: {
-  count: number;
-  kinds: string[];
-  good?: number;
-  bad?: number;
-}) {
-  if (!count) {
-    return <span className="whitespace-nowrap text-[12.5px] text-[#6a6a6a]">Nessuna segnalazione</span>;
-  }
-  const shown: string[] = [];
-  for (const k of [...kinds].reverse()) {
-    const src = roadMarkerSymbol(k);
-    if (!shown.includes(src)) shown.unshift(src);
-    if (shown.length === 3) break;
-  }
-  return (
-    <span className="inline-flex items-center gap-[3px] whitespace-nowrap text-[12.5px] font-medium tabular-nums text-[#222222]">
-      {shown.map((src) => (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img key={src} src={src} alt="" className="size-[18px] object-contain" draggable={false} />
-      ))}
-      <span className="ml-0.5">{count}</span>
-      {good ? <span className="font-normal text-[#6a6a6a]">· {good} bene</span> : null}
-    </span>
-  );
-}
-
-/** Simbolo 3D su fondo grigio caldo (liste segnalazioni). */
+/** Simbolo 3D su fondo grigio (liste segnalazioni). */
 export function SymbolTile({
   kind,
   size = 34,
@@ -293,7 +220,7 @@ export function SymbolTile({
   return (
     <div
       className={cn(
-        "relative grid shrink-0 place-items-center bg-[#f4f4f2]",
+        "relative grid shrink-0 place-items-center bg-[#f2f2f2]",
         size === 40 ? "size-10 rounded-[var(--radius)]" : "size-[34px] rounded-[11px]",
       )}
     >
@@ -316,16 +243,16 @@ export type RoadStatusKind = "todo" | "live" | "done" | "missed" | "auto";
  * corso» in nero, gli altri in grigio; «In corso» con il pallino rosso.
  */
 export function RoadStatusChip({ kind }: { kind: RoadStatusKind }) {
-  const base = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[13.5px]";
+  const base = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px]";
   if (kind === "live")
     return (
-      <span className={cn(base, "font-semibold text-[#222222]")}>
+      <span className={cn(base, "font-medium text-[#222222]")}>
         <LiveDot />
         In corso
       </span>
     );
-  if (kind === "done") return <span className={cn(base, "font-semibold text-[#222222]")}>Completata</span>;
-  if (kind === "auto") return <span className={cn(base, "text-[#555555]")}>Chiusa in automatico</span>;
+  if (kind === "done") return <span className={cn(base, "font-medium text-[#222222]")}>Completata</span>;
+  if (kind === "auto") return <span className={cn(base, "text-[#6a6a6a]")}>Chiusa in automatico</span>;
   if (kind === "missed") return <span className={cn(base, "text-[#6a6a6a]")}>Non registrata</span>;
   return <span className={cn(base, "text-[#6a6a6a]")}>Da iniziare</span>;
 }
@@ -333,12 +260,12 @@ export function RoadStatusChip({ kind }: { kind: RoadStatusKind }) {
 /** Zoom +/− in basso a destra, sopra l'attribuzione della mappa. */
 export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => void }) {
   return (
-    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
+    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)]">
       <button
         type="button"
         aria-label="Avvicina"
         onClick={onIn}
-        className="grid h-11 cursor-pointer place-items-center text-xl text-[#333] transition-colors hover:bg-[#f7f7f7]"
+        className="grid h-11 cursor-pointer place-items-center text-xl text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
         +
       </button>
@@ -346,7 +273,7 @@ export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => v
         type="button"
         aria-label="Allontana"
         onClick={onOut}
-        className="grid h-11 cursor-pointer place-items-center border-t border-[#eee] text-xl text-[#333] transition-colors hover:bg-[#f7f7f7]"
+        className="grid h-11 cursor-pointer place-items-center border-t border-[#ebebeb] text-xl text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
         –
       </button>
@@ -403,8 +330,8 @@ export function RoadMarkerStyles() {
 
 export function RoadMapFallback({ failed }: { failed: boolean }) {
   return (
-    <div className="absolute inset-0 grid place-items-center text-[13.5px] text-[#6a6a6a]">
-      {failed ? "Mappa non disponibile in questo momento." : null}
+    <div className="absolute inset-0 grid place-items-center text-[14px] text-[#6a6a6a]">
+      {failed ? "Mappa non disponibile in questo momento." : <SkBlock className="absolute inset-0" />}
     </div>
   );
 }

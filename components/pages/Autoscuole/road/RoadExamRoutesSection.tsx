@@ -1,24 +1,22 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { Archive, Pencil, Plus, RotateCcw, UserRound } from "lucide-react";
-
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
 import { roadApi, type RoadExamRoute } from "@/lib/autoscuole/road/client";
 import { groupExamRoutesByExaminer, NO_EXAMINER_KEY } from "@/lib/autoscuole/road/road-exam";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Button } from "@/components/ui/button";
-import { LoadingDots } from "@/components/ui/loading-dots";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Btn, Check, FieldInput, IcoDots, IconBtn, IcoPlus, Menu, MenuItem, MenuSep, SidePanel, TextLink } from "@/components/agenda-v3/kit";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { cn } from "@/lib/utils";
 import { km } from "./road-ui";
-
-const EASE = "cubic-bezier(0.2, 0, 0, 1)";
+import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
+import { FADE, LINK_PRIMARY, RoadEmpty, RoadSectionTitle, RoadToolbar, RowsSkeleton } from "./road-v2";
 
 /**
  * Road › «Percorsi d'esame» (REG-645; dal REG-716 è una tab di Road, prima
@@ -26,33 +24,33 @@ const EASE = "cubic-bezier(0.2, 0, 0, 1)";
  * percorsi dell'autoscuola (nome, sede, patenti, km), apertura dell'editor a
  * pagina intera, archivio e ripristino. Archiviare non cancella: il percorso
  * esce dalla mappa dei punti critici e dal giro.
+ * UI v2: la riga intera apre l'editor, le altre azioni nel menu «…»; gli
+ * esaminatori si assegnano nel pannello laterale.
  */
 export function RoadExamRoutesSection() {
   const locale = useLocale();
+  const router = useRouter();
   const toast = useFeedbackToast();
   const editorBase = `/${locale}/user/autoscuole/road/percorsi`;
-  const [routes, setRoutes] = React.useState<RoadExamRoute[] | null>(null);
+  const [routes, setRoutes] = React.useState<RoadExamRoute[] | null>(() => peek<RoadExamRoute[]>(ROUTES_KEY) ?? null);
   const [showArchived, setShowArchived] = React.useState(false);
   const [busy, setBusy] = React.useState<string | null>(null);
 
   const load = React.useCallback(
-    (signal?: AbortSignal) =>
-      roadApi
-        .examRoutes(signal, { archived: true })
-        .then(setRoutes)
-        .catch((e: unknown) => {
-          if (signal?.aborted) return;
-          setRoutes([]);
-          toast.error({ description: e instanceof Error ? e.message : "Impossibile caricare i percorsi d'esame." });
-        }),
+    (fresh = false) => {
+      const p = fresh ? roadApi.examRoutes(undefined, { archived: true }).then((r) => remember(ROUTES_KEY, r)) : loadRoutes();
+      return p.then(setRoutes).catch((e: unknown) => {
+        setRoutes((cur) => cur ?? []);
+        toast.error({ description: e instanceof Error ? e.message : "Impossibile caricare i percorsi d'esame." });
+      });
+    },
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
 
   React.useEffect(() => {
-    const ctrl = new AbortController();
-    void load(ctrl.signal);
-    return () => ctrl.abort();
+    // dato del prefetch subito, poi sempre fresco (l'editor può averlo cambiato)
+    void load(Boolean(peek(ROUTES_KEY)));
   }, [load]);
 
   const active = React.useMemo(() => routes?.filter((r) => !r.archivedAt) ?? [], [routes]);
@@ -68,7 +66,8 @@ export function RoadExamRoutesSection() {
   const knownExaminers = React.useMemo(() => groups.filter((g) => g.name).map((g) => g.name!), [groups]);
   const company = useAtomValue(companyAtom);
   const isOwner = company?.role === "admin";
-  const [assigning, setAssigning] = React.useState<string | null>(null);
+  const [assigning, setAssigning] = React.useState<RoadExamRoute | null>(null);
+  const [assignOpen, setAssignOpen] = React.useState(false);
   const archived = routes?.filter((r) => r.archivedAt) ?? [];
 
   const act = async (r: RoadExamRoute, kind: "archive" | "restore") => {
@@ -77,7 +76,7 @@ export function RoadExamRoutesSection() {
     try {
       if (kind === "archive") await roadApi.archiveExamRoute(r.id);
       else await roadApi.updateExamRoute(r.id, { restore: true });
-      await load();
+      await load(true);
       toast.success({ description: kind === "archive" ? "Percorso archiviato." : "Percorso ripristinato." });
     } catch (e) {
       toast.error({ description: e instanceof Error ? e.message : "Operazione non riuscita." });
@@ -87,182 +86,200 @@ export function RoadExamRoutesSection() {
   };
 
   return (
-    <section className="max-w-[880px]" data-testid="road-exam-routes">
-      <style>{`.er-list-row{animation:er-list-in 220ms ${EASE} backwards}@keyframes er-list-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}`}</style>
-      <div className="flex items-baseline justify-between gap-3 text-base font-semibold text-[#222222]">
-        <span className="text-[13.5px] font-normal leading-[1.5] text-[#6a6a6a]">
-          Sulla mappa dei punti critici vedi quali errori cadono proprio lì; il giro li propone agli allievi.
-        </span>
-      </div>
+    <section data-testid="road-exam-routes">
+      <RoadToolbar
+        left={routes && active.length ? (active.length === 1 ? "1 percorso" : `${active.length} percorsi`) : null}
+        right={
+          <Link href={`${editorBase}/nuovo`} data-testid="road-exam-new" className={LINK_PRIMARY}>
+            <IcoPlus />
+            <span className="max-sm:hidden">Nuovo percorso</span>
+            <span className="sm:hidden">Nuovo</span>
+          </Link>
+        }
+      />
 
-      <div className="mt-2">
-        {!routes ? (
-          <div className="space-y-3 py-[18px]">
-            <Skeleton className="h-12 w-full" />
-            <Skeleton className="h-12 w-2/3" />
-          </div>
-        ) : null}
-        {routes && active.length === 0 ? (
-          <div className="flex items-center gap-4 py-5" data-testid="road-exam-routes-empty">
-            <RouteThumb path={[]} />
-            <div className="min-w-0 text-[14px] leading-[1.45] text-[#6a6a6a]">
-              <b className="block font-medium text-[#222222]">Ancora nessun percorso d&apos;esame</b>
-              Disegnalo sulla mappa, oppure ricavalo da una guida: apri una guida dello Storico e scegli «Usa come
-              percorso d&apos;esame» dal menu.
-            </div>
-          </div>
-        ) : null}
-        {groups.map((g, gi) => (
-          <div key={g.key || "none"} className={cn(gi > 0 && "border-t border-[#ebebeb]")} data-testid="road-exam-group">
-            <div className="flex items-center justify-between gap-3 pb-1.5 pt-4">
-              <span className="flex min-w-0 items-center gap-2.5">
-                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#f1f1f1] text-[12px] font-medium text-[#222222]" style={g.name ? { background: avatarTone(g.name).bg, color: avatarTone(g.name).fg } : undefined}>
-                  {g.name ? initials(g.name) : <UserRound className="size-4 text-[#8e8e8e]" strokeWidth={1.8} />}
-                </span>
-                <b className="truncate text-[15.5px] font-semibold tracking-[-0.2px] text-[#222222]">
-                  {g.name ?? "Senza esaminatore"}
-                </b>
-              </span>
-              <span className="shrink-0 text-[13px] text-[#6a6a6a]">
-                {[
-                  g.routes.length === 1 ? "1 percorso" : `${g.routes.length} percorsi`,
-                  g.name && g.lastExamAt ? `ultimo esame ${dayLabel(g.lastExamAt)}` : null,
-                ]
-                  .filter(Boolean)
-                  .join(" · ")}
-              </span>
-            </div>
-            {g.routes.map((r, i) => (
-              <Row key={`${g.key}:${r.id}`} route={r} first={i === 0}>
-                {isOwner && g.key === NO_EXAMINER_KEY ? (
-                  <span className="relative">
-                    <button
-                      type="button"
-                      onClick={() => setAssigning((cur) => (cur === r.id ? null : r.id))}
-                      aria-expanded={assigning === r.id}
-                      className={cn(
-                        "h-[34px] cursor-pointer rounded-full px-2.5 text-[13.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f2f2f2]",
-                        assigning === r.id && "bg-[#f2f2f2]",
-                      )}
-                      data-testid="road-exam-assign"
-                    >
-                      Assegna
-                    </button>
-                    {assigning === r.id ? (
-                      <AssignExaminers
-                        route={r}
-                        known={knownExaminers}
-                        onClose={() => setAssigning(null)}
-                        onSaved={async () => {
-                          setAssigning(null);
-                          await load();
-                        }}
-                      />
-                    ) : null}
-                  </span>
-                ) : null}
-            <Link
-              href={`${editorBase}/${r.id}`}
-              aria-label={`Modifica ${r.name}`}
-              className="grid size-[34px] place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222]"
-            >
-              <Pencil className="size-4" strokeWidth={1.8} />
-            </Link>
-            <button
-              type="button"
-              aria-label={`Archivia ${r.name}`}
-              disabled={Boolean(busy)}
-              onClick={() => void act(r, "archive")}
-              className="grid size-[34px] cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
-            >
-              {busy === r.id ? <LoadingDots /> : <Archive className="size-4" strokeWidth={1.8} />}
-            </button>
-          </Row>
-            ))}
-          </div>
-        ))}
-        {routes ? (
-          <div
-            className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ebebeb] py-3.5"
-          >
-            {archived.length ? (
-              <button
-                type="button"
-                onClick={() => setShowArchived((v) => !v)}
-                aria-expanded={showArchived}
-                className="cursor-pointer text-[13.5px] font-medium text-[#6a6a6a] transition-colors duration-200 hover:text-[#222222]"
-              >
-                {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
-              </button>
-            ) : (
-              <span />
-            )}
-            <Link
-              href={`${editorBase}/nuovo`}
-              data-testid="road-exam-new"
-              className="flex h-11 items-center gap-2 rounded-[var(--radius)] bg-[#222222] px-[18px] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a]"
-            >
-              <Plus className="size-4" strokeWidth={2.2} />
-              Nuovo percorso
-            </Link>
-          </div>
-        ) : null}
-      </div>
-
-      {showArchived && archived.length ? (
-        <div className="mt-1 border-t border-[#ebebeb]" data-testid="road-exam-archived">
-          {archived.map((r, i) => (
-            <Row key={r.id} route={r} first={i === 0} muted>
-              <button
-                type="button"
-                aria-label={`Ripristina ${r.name}`}
-                disabled={Boolean(busy)}
-                onClick={() => void act(r, "restore")}
-                className="flex h-[34px] cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-[13.5px] font-medium text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f2f2f2] hover:text-[#222222] disabled:cursor-default"
-              >
-                {busy === r.id ? <LoadingDots /> : <RotateCcw className="size-4" strokeWidth={1.8} />}
-                <span className="hidden sm:inline">Ripristina</span>
-              </button>
-            </Row>
-          ))}
+      {!routes ? (
+        <div className="border-t border-[#ebebeb]">
+          <RowsSkeleton rows={4} lead={false} />
         </div>
       ) : null}
+      {routes && active.length === 0 ? (
+        <RoadEmpty testId="road-exam-routes-empty" title="Ancora nessun percorso d'esame">
+          Disegnalo sulla mappa, oppure ricavalo da una guida: apri una guida dello Storico e scegli «Usa come percorso
+          d&apos;esame» dal menu.
+        </RoadEmpty>
+      ) : null}
+
+      {routes ? (
+        <div className={FADE}>
+          {groups.map((g, gi) => (
+            <div key={g.key || "none"} className={cn(gi > 0 && "mt-8")} data-testid="road-exam-group">
+              <div className="flex items-center gap-3 pb-3">
+                {g.name ? <NameAvatar name={g.name} size={32} /> : null}
+                <RoadSectionTitle
+                  className="min-w-0 flex-1"
+                  title={<span className="block truncate">{g.name ?? "Senza esaminatore"}</span>}
+                  aside={[
+                    g.routes.length === 1 ? "1 percorso" : `${g.routes.length} percorsi`,
+                    g.name && g.lastExamAt ? `ultimo esame ${dayLabel(g.lastExamAt)}` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                />
+              </div>
+              <div className="border-t border-[#ebebeb]">
+                {g.routes.map((r) => (
+                  <Row key={`${g.key}:${r.id}`} route={r} href={`${editorBase}/${r.id}`}>
+                    <RouteMenu
+                      route={r}
+                      busy={busy === r.id}
+                      disabled={Boolean(busy)}
+                      onEdit={() => router.push(`${editorBase}/${r.id}`)}
+                      onAssign={
+                        isOwner && g.key === NO_EXAMINER_KEY
+                          ? () => {
+                              setAssigning(r);
+                              setAssignOpen(true);
+                            }
+                          : undefined
+                      }
+                      onArchive={() => void act(r, "archive")}
+                    />
+                  </Row>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          {archived.length ? (
+            <div className="mt-6">
+              <TextLink onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived}>
+                {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
+              </TextLink>
+              {showArchived ? (
+                <div className={cn("mt-3 border-t border-[#ebebeb]", FADE)} data-testid="road-exam-archived">
+                  {archived.map((r) => (
+                    <Row key={r.id} route={r} muted>
+                      <RowLink busy={busy === r.id} disabled={Boolean(busy)} onClick={() => void act(r, "restore")}>
+                        Ripristina
+                      </RowLink>
+                    </Row>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      <SidePanel
+        open={assignOpen}
+        onClose={() => setAssignOpen(false)}
+        contentKey={assigning?.id ?? "none"}
+      >
+        {assigning ? (
+          <AssignExaminers
+            key={assigning.id}
+            route={assigning}
+            known={knownExaminers}
+            onClose={() => setAssignOpen(false)}
+            onSaved={async () => {
+              setAssignOpen(false);
+              await load(true);
+            }}
+          />
+        ) : null}
+      </SidePanel>
     </section>
+  );
+}
+
+function RouteMenu({
+  route,
+  busy,
+  disabled,
+  onEdit,
+  onAssign,
+  onArchive,
+}: {
+  route: RoadExamRoute;
+  busy: boolean;
+  disabled: boolean;
+  onEdit: () => void;
+  onAssign?: () => void;
+  onArchive: () => void;
+}) {
+  const ref = React.useRef<HTMLButtonElement>(null);
+  const [open, setOpen] = React.useState(false);
+  const run = (fn: () => void) => () => {
+    setOpen(false);
+    fn();
+  };
+  return (
+    <>
+      <IconBtn
+        ref={ref}
+        label={`Altre azioni per ${route.name}`}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        disabled={disabled}
+        onClick={() => setOpen((v) => !v)}
+        data-testid="road-exam-more"
+        className="relative z-[1]"
+      >
+        {busy ? <span className="text-[13px]">…</span> : <IcoDots />}
+      </IconBtn>
+      <Menu open={open} onClose={() => setOpen(false)} anchor={ref}>
+        <MenuItem onClick={run(onEdit)}>Modifica</MenuItem>
+        {onAssign ? (
+          <MenuItem onClick={run(onAssign)}>
+            <span data-testid="road-exam-assign">Assegna esaminatori</span>
+          </MenuItem>
+        ) : null}
+        <MenuSep />
+        <MenuItem onClick={run(onArchive)}>
+          <span aria-label={`Archivia ${route.name}`}>Archivia</span>
+        </MenuItem>
+      </Menu>
+    </>
   );
 }
 
 function Row({
   route,
-  first,
+  href,
   muted,
   children,
 }: {
   route: RoadExamRoute;
-  first: boolean;
+  /** La riga intera apre l'editor (link steso sotto i comandi). */
+  href?: string;
   muted?: boolean;
   children: React.ReactNode;
 }) {
   const meta = [
     route.origin === "exam" ? "Registrato con Road Exam" : null,
     route.examSite,
-    route.licenseCategories.length ? `Patente\u00a0${route.licenseCategories.join(", ")}` : "Tutte le patenti",
-    `${km(route.lengthMeters)}\u00a0km`,
+    route.licenseCategories.length ? `Patente ${route.licenseCategories.join(", ")}` : "Tutte le patenti",
+    `${km(route.lengthMeters)} km`,
   ]
     .filter(Boolean)
-    .join("\u00a0· ");
+    .join(" · ");
   return (
     <div
       data-testid="road-exam-route-row"
-      className={cn("er-list-row flex min-h-[72px] items-center gap-3.5 py-3", !first && "border-t border-[#ebebeb]")}
+      className={cn(
+        "relative flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] py-3 transition-colors duration-200",
+        href && "hover:bg-[#f7f7f7]",
+      )}
     >
+      {href ? <Link href={href} aria-label={`Modifica ${route.name}`} className="absolute inset-0 z-0" /> : null}
       <RouteThumb path={route.path} muted={muted} />
       <div className="min-w-0 flex-1">
-        <b className={cn("block truncate text-[15px] font-medium", muted ? "text-[#6a6a6a]" : "text-[#222222]")}>
-          {route.name}
-        </b>
-        <span className="line-clamp-2 block text-[13px] leading-[1.4] text-[#6a6a6a]">{meta}</span>
+        <span className={cn("block truncate text-[16px]", muted ? "text-[#6a6a6a]" : "text-[#222222]")}>{route.name}</span>
+        <span className="line-clamp-2 block text-[14px] leading-[1.4] text-[#6a6a6a]">{meta}</span>
       </div>
-      <div className="flex shrink-0 gap-1.5">{children}</div>
+      <div className="relative z-[1] flex shrink-0 items-center gap-1.5">{children}</div>
     </div>
   );
 }
@@ -273,15 +290,12 @@ function dayLabel(iso: string) {
   if (d.toDateString() === new Date().toDateString()) return "oggi";
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 }
-function initials(name: string) {
-  const words = name.replace(/^(ing|dott|dr|sig|arch|geom)\.?\s+/i, "").split(/\s+/).filter(Boolean);
-  return (words.slice(0, 2).map((w) => w[0]!.toUpperCase()).join("") || name.slice(0, 2)).toUpperCase();
-}
 
 /**
  * R4: il titolare assegna gli esaminatori a un percorso che non li ha (i
  * percorsi disegnati, o registrati con un esame senza esaminatori scritti).
- * Nomi liberi come sull'esame (REG-640) più quelli già usati.
+ * Nomi liberi come sull'esame (REG-640) più quelli già usati. UI v2: nel
+ * pannello laterale del kit, Salva in fondo.
  */
 function AssignExaminers({
   route,
@@ -295,23 +309,11 @@ function AssignExaminers({
   onSaved: () => Promise<void>;
 }) {
   const toast = useFeedbackToast();
-  const ref = React.useRef<HTMLDivElement>(null);
   const [picked, setPicked] = React.useState<string[]>(route.examiners ?? []);
   const [typed, setTyped] = React.useState("");
   const [saving, setSaving] = React.useState(false);
-  React.useEffect(() => {
-    const onDown = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("mousedown", onDown);
-    window.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onDown);
-      window.removeEventListener("keydown", onKey);
-    };
-  }, [onClose]);
   const toggle = (n: string) => setPicked((cur) => (cur.includes(n) ? cur.filter((x) => x !== n) : [...cur, n]));
+  const ready = picked.length > 0 || Boolean(typed.trim());
   const save = async () => {
     const names = [...picked, ...(typed.trim() ? [typed.trim()] : [])];
     if (!names.length || saving) return;
@@ -326,63 +328,37 @@ function AssignExaminers({
     }
   };
   return (
-    <div
-      ref={ref}
-      role="dialog"
-      aria-label="Esaminatori del percorso"
-      className="er-pop absolute right-0 top-[40px] z-20 w-[320px] rounded-[var(--radius)] bg-white p-4 text-left shadow-[0_0_0_1px_rgba(17,17,17,0.06),0_24px_48px_-12px_rgba(17,17,17,0.28)]"
-      data-testid="road-exam-assign-panel"
-    >
-      <style>{`.er-pop{animation:er-pop-in 200ms ${EASE} backwards}@keyframes er-pop-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}`}</style>
-      <b className="block text-[15.5px] font-semibold text-[#222222]">Esaminatori del percorso</b>
-      <span className="block truncate text-[13px] text-[#6a6a6a]">{route.name}</span>
-      <input
+    <div data-testid="road-exam-assign-panel" role="group" aria-label="Esaminatori del percorso">
+      <h2 className="text-[22px] font-semibold leading-7 tracking-[-0.4px] text-[#222222]">Esaminatori</h2>
+      <p className="mt-1 truncate text-[15px] text-[#6a6a6a]">{route.name}</p>
+      <FieldInput
+        className="mt-6"
         value={typed}
         onChange={(e) => setTyped(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && void save()}
         maxLength={80}
-        placeholder="Scrivi un nome…"
-        className="mt-3 h-[42px] w-full rounded-[var(--radius)] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+        placeholder="Scrivi un nome"
+        aria-label="Nome dell'esaminatore"
       />
       {known.length ? (
         <>
-          <span className="mt-3 block text-[12.5px] font-semibold text-[#6a6a6a]">Già usati</span>
-          <div className="mt-1">
-            {known.map((n, i) => {
-              const on = picked.includes(n);
-              return (
-                <label
-                  key={n}
-                  className={cn("flex cursor-pointer items-center gap-2.5 py-2.5 text-[14.5px] text-[#222222]", i > 0 && "border-t border-[#f0f0f0]")}
-                >
-                  <input type="checkbox" checked={on} onChange={() => toggle(n)} className="size-[18px] cursor-pointer accent-[#222222]" />
-                  {n}
-                </label>
-              );
-            })}
+          <RoadSectionTitle title="Già usati" className="mt-8" />
+          <div className="mt-2">
+            {known.map((n) => (
+              <Check key={n} checked={picked.includes(n)} onChange={() => toggle(n)} face={{ name: n }}>
+                {n}
+              </Check>
+            ))}
           </div>
         </>
       ) : null}
-      <div className="mt-3 flex justify-end gap-2">
-        <Button
-          type="button"
-          variant="ghost"
-          size="bare"
-          onClick={onClose}
-          className="h-[34px] px-3.5 text-[13.5px] font-semibold"
-        >
+      <div className="mt-8 flex justify-end gap-2">
+        <Btn variant="secondary" onClick={onClose}>
           Annulla
-        </Button>
-        <Button
-          type="button"
-          size="bare"
-          onClick={() => void save()}
-          disabled={!picked.length && !typed.trim()}
-          loading={saving}
-          className="h-[34px] min-w-[64px] px-3.5 text-[13.5px]"
-        >
+        </Btn>
+        <Btn variant="primary" onClick={() => void save()} disabled={!ready} loading={saving}>
           Salva
-        </Button>
+        </Btn>
       </div>
     </div>
   );
@@ -427,7 +403,7 @@ export function RouteThumb({
       .join("");
   }
   return (
-    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-xl bg-[#f7f7f7]" aria-hidden>
+    <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-[var(--radius)] bg-[#f7f7f7]" aria-hidden>
       {d ? (
         <path d={d} fill="none" stroke={muted ? "#9a9a9a" : color ?? "#222222"} strokeWidth={color ? 2.4 : 2.2} strokeLinecap="round" strokeLinejoin="round" />
       ) : (

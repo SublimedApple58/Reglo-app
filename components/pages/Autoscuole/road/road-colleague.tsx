@@ -4,16 +4,7 @@ import * as React from "react";
 
 import { RoadApiError } from "@/lib/autoscuole/road/client";
 import { OTHER_INSTRUCTOR_CONFIRM_CODE } from "@/lib/autoscuole/lesson-sheet-text";
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
+import { Btn, Sheet, TextLink } from "@/components/agenda-v3/kit";
 
 /** «Annulla» sull'avviso «Guida di <nome>»: non è un errore da mostrare. */
 export class RoadColleagueCancelled extends Error {}
@@ -84,19 +75,28 @@ export function useRoadColleagueConfirm({
     [ask, sessionId],
   );
 
+  // UI v2: il foglio di conferma del kit (centrato, X, Esc e tocco fuori = Annulla).
   const dialog = (
-    <AlertDialog open={pending != null} onOpenChange={(open) => !open && answer(false)}>
-      <AlertDialogContent data-testid="road-colleague-confirm">
-        <AlertDialogHeader>
-          <AlertDialogTitle>{instructorName ? `Guida di ${instructorName}` : "Guida di un collega"}</AlertDialogTitle>
-          <AlertDialogDescription>Questa guida non l&apos;hai fatta tu. Vuoi modificarla lo stesso?</AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>Annulla</AlertDialogCancel>
-          <AlertDialogAction onClick={() => answer(true)}>Modifica</AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
+    <Sheet
+      open={pending != null}
+      onClose={() => answer(false)}
+      narrow
+      footer={
+        <>
+          <TextLink onClick={() => answer(false)}>Annulla</TextLink>
+          <Btn variant="primary" onClick={() => answer(true)}>
+            Modifica
+          </Btn>
+        </>
+      }
+    >
+      <div data-testid="road-colleague-confirm">
+        <h2 className="text-[22px] font-semibold leading-7 tracking-[-0.4px] text-[#222222]">
+          {instructorName ? `Guida di ${instructorName}` : "Guida di un collega"}
+        </h2>
+        <p className="mt-2 text-[16px] leading-[1.45] text-[#6a6a6a]">Questa guida non l&apos;hai fatta tu. Vuoi modificarla lo stesso?</p>
+      </div>
+    </Sheet>
   );
 
   return { guard, write, dialog };

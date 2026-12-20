@@ -2,122 +2,125 @@
 
 import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ChevronRight } from "lucide-react";
 
+import { Btn, IcoChev } from "@/components/agenda-v3/kit";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { roadApi, type RoadHistoryItem } from "@/lib/autoscuole/road/client";
-import { getAutoscuolaInstructors, getAutoscuolaStudentsList } from "@/lib/actions/autoscuole.actions";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
+import { durationMin, groupLine, hhmm, km, shortDay, roadSessionName } from "./road-ui";
 import {
-  Car3D,
-  durationMin,
-  groupLine,
-  hhmm,
-  initials,
-  instructorTint,
-  km,
-  MarkerPill,
-  shortDay,
-  roadSessionName,
-} from "./road-ui";
+  historyKey,
+  historyParams,
+  loadHistory,
+  loadInstructorOptions,
+  loadStudentOptions,
+  peek,
+  type HistoryFilters,
+  type RoadOption,
+} from "./road-cache";
+import {
+  FADE,
+  FilterButton,
+  markerSummary,
+  ROAD_ROW,
+  ROAD_ROW_HOVER,
+  RoadEmpty,
+  RoadError,
+  RoadFiltersSheet,
+  RoadToolbar,
+  RowsSkeleton,
+} from "./road-v2";
 
-const PAGE = 20;
-const ALL = "all";
+type Page = { items: RoadHistoryItem[]; nextCursor: string | null };
 
-const PERIODS = [
-  { value: "7", label: "Ultimi 7 giorni" },
-  { value: "30", label: "Ultimi 30 giorni" },
-  { value: "90", label: "Ultimi 3 mesi" },
-  { value: ALL, label: "Da sempre" },
-] as const;
+const PERIODS: RoadOption[] = [
+  { value: "7", label: "7 giorni" },
+  { value: "30", label: "30 giorni" },
+  { value: "90", label: "3 mesi" },
+  { value: "all", label: "Da sempre" },
+];
+const PERIOD_TEXT: Record<string, string> = {
+  "7": "Ultimi 7 giorni",
+  "30": "Ultimi 30 giorni",
+  "90": "Ultimi 3 mesi",
+  all: "Da sempre",
+};
+const DEFAULT_DAYS = "30";
 
-type Option = { value: string; label: string };
+/** Colonne: giorno · allievo · durata · km · segnalazioni · ›. */
+const GRID =
+  "grid grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-x-4 md:grid-cols-[88px_40px_minmax(0,1.3fr)_64px_80px_minmax(0,1fr)_16px]";
 
-const PERIOD_VALUES: string[] = PERIODS.map((p) => p.value);
+function filtersFrom(sp: URLSearchParams | ReturnType<typeof useSearchParams>): HistoryFilters {
+  const days = sp.get("days");
+  return {
+    days: days && PERIOD_TEXT[days] ? days : DEFAULT_DAYS,
+    instructorId: sp.get("instructor") || null,
+    studentId: sp.get("student") || null,
+  };
+}
 
 /**
- * «Storico»: guide registrate con Road (chiuse), dalla più recente. Filtri
- * istruttore / allievo / periodo, «Carica altre» a cursore. REG-716: i filtri
- * stanno nell'URL (`instructor`, `student`, `days`), così ci si arriva già
- * filtrati (dalla scheda allievo, dal dettaglio guida) e il ritorno li ritrova.
+ * «Storico»: guide registrate con Road (chiuse), dalla più recente, 20 per
+ * volta con «Carica altre». REG-716: i filtri stanno nell'URL (`instructor`,
+ * `student`, `days`), così ci si arriva già filtrati (dalla scheda allievo,
+ * dal dettaglio guida) e il ritorno li ritrova. UI v2: i filtri stanno nel
+ * foglio «Filtri» (periodo a segmentato, istruttore e allievo nella loro vista
+ * di scelta con la ricerca), i numeri nella barra della vista.
  */
-export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: string[]) => void }) {
+export function RoadHistoryView({
+  onOpen,
+  active = true,
+}: {
+  onOpen: (sessionId: string, list: string[]) => void;
+  active?: boolean;
+}) {
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const instructorId = searchParams.get("instructor") || ALL;
-  const studentId = searchParams.get("student") || ALL;
-  const daysParam = searchParams.get("days");
-  const period = daysParam && PERIOD_VALUES.includes(daysParam) ? daysParam : "30";
-  const setFilter = (key: "instructor" | "student" | "days", value: string) => {
-    const q = new URLSearchParams(searchParams.toString());
-    const isDefault = key === "days" ? value === "30" : value === ALL;
-    if (isDefault) q.delete(key);
-    else q.set(key, value);
+
+  // Con la scheda nascosta l'URL è di un'altra scheda: i filtri restano quelli di prima.
+  const urlFilters = filtersFrom(searchParams);
+  const urlKey = historyKey(urlFilters);
+  const [filters, setFilters] = React.useState<HistoryFilters>(urlFilters);
+  React.useEffect(() => {
+    if (active) setFilters((cur) => (historyKey(cur) === urlKey ? cur : filtersFrom(new URLSearchParams(window.location.search))));
+  }, [active, urlKey]);
+  const key = historyKey(filters);
+
+  const setFilter = (k: "instructor" | "student" | "days", value: string | null) => {
+    const q = new URLSearchParams(window.location.search);
+    const isDefault = k === "days" ? value === DEFAULT_DAYS : value == null;
+    if (isDefault || value == null) q.delete(k);
+    else q.set(k, value);
     router.replace(`${pathname}?${q}`, { scroll: false });
   };
-  const setInstructorId = (v: string) => setFilter("instructor", v);
-  const setStudentId = (v: string) => setFilter("student", v);
-  const setPeriod = (v: string) => setFilter("days", v);
-  const [items, setItems] = React.useState<RoadHistoryItem[] | null>(null);
-  const [cursor, setCursor] = React.useState<string | null>(null);
+
+  const [page, setPage] = React.useState<Page | null>(() => peek<Page>(key) ?? null);
   const [loadingMore, setLoadingMore] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
-  const [instructors, setInstructors] = React.useState<Option[]>([]);
-  const [students, setStudents] = React.useState<Option[]>([]);
+  const [reloadTick, setReloadTick] = React.useState(0);
 
   React.useEffect(() => {
-    void getAutoscuolaInstructors().then((res) => {
-      if (res.success && res.data) {
-        setInstructors(res.data.map((i) => ({ value: i.id, label: i.name })));
-      }
-    });
-    void getAutoscuolaStudentsList().then((res) => {
-      if (res.success) {
-        setStudents(
-          [...res.data]
-            .sort((a, b) => a.name.localeCompare(b.name, "it"))
-            .map((s) => ({ value: s.id, label: s.name })),
-        );
-      }
-    });
-  }, []);
-
-  const params = React.useMemo(() => {
-    const from = period === ALL ? null : new Date(Date.now() - Number(period) * 86400000).toISOString();
-    return {
-      from,
-      instructorId: instructorId === ALL ? null : instructorId,
-      studentId: studentId === ALL ? null : studentId,
-      limit: PAGE,
-    };
-  }, [period, instructorId, studentId]);
-
-  React.useEffect(() => {
-    const ctrl = new AbortController();
-    setItems(null);
+    let alive = true;
+    // dato già in mano per questi filtri: si mostra subito e si rinfresca sotto
+    setPage(peek<Page>(key) ?? null);
     setError(null);
-    roadApi
-      .history(params, ctrl.signal)
-      .then((res) => {
-        setItems(res.items);
-        setCursor(res.nextCursor);
-      })
-      .catch((e: unknown) => {
-        if (ctrl.signal.aborted) return;
-        setError(e instanceof Error ? e.message : "Impossibile caricare lo storico.");
-      });
-    return () => ctrl.abort();
-  }, [params]);
+    loadHistory(filters)
+      .then((res) => alive && setPage(res))
+      .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "Impossibile caricare lo storico."));
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, reloadTick]);
 
   const loadMore = async () => {
-    if (!cursor) return;
+    if (!page?.nextCursor) return;
     setLoadingMore(true);
     try {
-      const res = await roadApi.history({ ...params, cursor });
-      setItems((cur) => [...(cur ?? []), ...res.items]);
-      setCursor(res.nextCursor);
+      const res = await roadApi.history({ ...historyParams(filters), cursor: page.nextCursor });
+      setPage((cur) => ({ items: [...(cur?.items ?? []), ...res.items], nextCursor: res.nextCursor }));
     } catch (e) {
       setError(e instanceof Error ? e.message : "Impossibile caricare lo storico.");
     } finally {
@@ -125,143 +128,195 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
     }
   };
 
-  const filtered = studentId !== ALL || instructorId !== ALL;
+  // ── foglio dei filtri ──
+  const [sheet, setSheet] = React.useState(false);
+  const [instructors, setInstructors] = React.useState<RoadOption[] | null>(() => peek<RoadOption[]>("opt:instructors") ?? null);
+  const [students, setStudents] = React.useState<RoadOption[] | null>(() => peek<RoadOption[]>("opt:students") ?? null);
+  const warmOptions = React.useCallback(() => {
+    void loadInstructorOptions().then(setInstructors).catch(() => setInstructors([]));
+    void loadStudentOptions().then(setStudents).catch(() => setStudents([]));
+  }, []);
+  // il nome del filtro attivo nella barra serve subito, anche a foglio chiuso
+  React.useEffect(() => {
+    if (filters.instructorId || filters.studentId) warmOptions();
+  }, [filters.instructorId, filters.studentId, warmOptions]);
+
+  const items = page?.items ?? null;
+  const ids = React.useMemo(() => (items ?? []).map((s) => s.id), [items]);
+  const filtered = Boolean(filters.studentId || filters.instructorId);
   const totals = React.useMemo(() => {
     if (!items?.length) return null;
-    const meters = items.reduce((a, s) => a + s.distanceMeters, 0);
-    const bad = items.reduce((a, s) => a + (s.markerBad ?? 0), 0);
-    return { count: items.length, meters, bad };
+    return {
+      count: items.length,
+      meters: items.reduce((a, s) => a + s.distanceMeters, 0),
+      bad: items.reduce((a, s) => a + (s.markerBad ?? 0), 0),
+    };
   }, [items]);
-  const ids = React.useMemo(() => (items ?? []).map((s) => s.id), [items]);
+  // gli allievi delle guide in elenco, in cima alla scelta prima di scrivere
+  const suggested = React.useMemo(() => {
+    const seen = new Map<string, string>();
+    for (const s of items ?? []) {
+      const st = s.lesson.student;
+      if (st?.id && st.name && !seen.has(st.id)) seen.set(st.id, st.name);
+    }
+    return [...seen].slice(0, 6).map(([value, label]) => ({ value, label }));
+  }, [items]);
+  const nActive = (filters.days !== DEFAULT_DAYS ? 1 : 0) + (filters.instructorId ? 1 : 0) + (filters.studentId ? 1 : 0);
+  const nameOf = (list: RoadOption[] | null, id: string | null) => (id ? list?.find((o) => o.value === id)?.label ?? null : null);
+
+  const summary = [
+    PERIOD_TEXT[filters.days],
+    nameOf(instructors, filters.instructorId),
+    nameOf(students, filters.studentId),
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
-    <div className="leading-[1.25]" data-testid="road-history">
-      <div className="flex flex-wrap items-center justify-between gap-3 pb-3">
-        <div className="-mx-4 flex w-[calc(100%+2rem)] gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:w-auto sm:flex-wrap sm:overflow-visible sm:px-0 [&::-webkit-scrollbar]:hidden">
-          <FilterSelect value={instructorId} onChange={setInstructorId} allLabel="Tutti gli istruttori" options={instructors} />
-          <FilterSelect value={studentId} onChange={setStudentId} allLabel="Tutti gli allievi" options={students} />
-          <FilterSelect value={period} onChange={setPeriod} options={[...PERIODS]} />
-        </div>
-        {filtered && totals && !cursor ? (
-          <span className="text-[13.5px] tabular-nums text-[#6a6a6a]" data-testid="road-history-totals">
-            {totals.count === 1 ? "1 guida" : `${totals.count} guide`} · {km(totals.meters)} km
-            {totals.bad ? ` · ${totals.bad} da migliorare` : ""}
-          </span>
-        ) : null}
-      </div>
+    <div data-testid="road-history">
+      <RoadToolbar
+        left={
+          <>
+            {summary}
+            {filtered && totals && !page?.nextCursor ? (
+              <span data-testid="road-history-totals">
+                {" · "}
+                {totals.count === 1 ? "1 guida" : `${totals.count} guide`} · {km(totals.meters)} km
+                {totals.bad ? ` · ${totals.bad} da migliorare` : ""}
+              </span>
+            ) : null}
+          </>
+        }
+        right={
+          <FilterButton
+            count={nActive}
+            onHover={warmOptions}
+            onClick={() => {
+              warmOptions();
+              setSheet(true);
+            }}
+          />
+        }
+      />
 
+      {!items && error ? <RoadError message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
       {!items && !error ? (
-        <div className="grid gap-2 border-t border-[#ebebeb] pt-2">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[76px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
-          ))}
+        <div className="border-t border-[#ebebeb]">
+          <RowsSkeleton />
         </div>
       ) : null}
-      {error ? <p className="pb-3 text-[13.5px] text-[#6a6a6a]">{error}</p> : null}
       {items && items.length === 0 ? (
-        <p className="border-t border-[#ebebeb] pt-5 text-[14px] text-[#6a6a6a]">
-          Nessuna guida registrata con Road con questi filtri.
-        </p>
+        <RoadEmpty
+          title="Nessuna guida registrata"
+          action={
+            nActive ? (
+              <Btn
+                variant="outline"
+                onClick={() => router.replace(`${pathname}?view=history`, { scroll: false })}
+              >
+                Togli i filtri
+              </Btn>
+            ) : null
+          }
+        >
+          {nActive ? "Con questi filtri non ci sono guide registrate con Road." : "Le guide registrate con Road compaiono qui."}
+        </RoadEmpty>
       ) : null}
 
       {items && items.length ? (
-        <div className="grid border-t border-[#ebebeb]">
-          {items.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => onOpen(s.id, ids)}
-              data-testid="road-history-row"
-              className="grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_16px] items-center gap-x-3 gap-y-1 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left transition-colors duration-200 hover:bg-[#fafafa] md:grid-cols-[96px_64px_minmax(0,1fr)_auto_20px] md:gap-4 md:rounded-[var(--radius)] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5"
-            >
-              <div className="hidden text-sm font-semibold text-[#222222] md:block">
-                {shortDay(s.startedAt)}
-                <span className="block text-[12.5px] font-normal tabular-nums text-[#6a6a6a]">
-                  {hhmm(s.startedAt)}
-                  {s.endedAt ? ` – ${hhmm(s.endedAt)}` : ""}
+        <div key={key} className={cn("border-t border-[#ebebeb]", FADE)}>
+          {items.map((s) => {
+            const name = roadSessionName(s.lesson);
+            const yard = s.surface === "yard";
+            return (
+              <button
+                key={s.id}
+                type="button"
+                onClick={() => onOpen(s.id, ids)}
+                data-testid="road-history-row"
+                className={cn(ROAD_ROW, ROAD_ROW_HOVER, GRID, "min-h-[76px] py-3")}
+              >
+                <span className="hidden text-[16px] text-[#222222] md:block">
+                  {shortDay(s.startedAt)}
+                  <small className="block text-[14px] tabular-nums text-[#6a6a6a]">
+                    {hhmm(s.startedAt)}
+                    {s.endedAt ? `–${hhmm(s.endedAt)}` : ""}
+                  </small>
                 </span>
-              </div>
-              <div className="self-start pt-0.5 md:self-auto md:pt-0">
-                <Car3D color={s.lesson.carColor} tint={instructorTint(s.lesson.instructor)} label={initials(s.lesson.instructor?.name)} />
-              </div>
-              <div className="min-w-0">
-                <div className="truncate text-[15px] font-semibold tracking-[-0.2px] text-[#222222]" data-testid="road-history-student">
-                  {roadSessionName(s.lesson)}
-                </div>
-                <div className="mt-px truncate text-[13.5px] text-[#444444]">
-                  {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name]
-                    .filter(Boolean)
-                    .join(" · ")}
-                </div>
-                {/* A 390 px data, km e segnalazioni vanno in una riga sotto il nome. */}
-                <div className="mt-1 flex min-w-0 items-center gap-2 text-[13px] tabular-nums text-[#6a6a6a] md:hidden">
-                  <span className="shrink-0">
-                    {shortDay(s.startedAt)} · {hhmm(s.startedAt)}
+                <NameAvatar name={name} size={40} />
+                <span className="min-w-0">
+                  <span className="block truncate text-[16px] text-[#222222]" data-testid="road-history-student">
+                    {name}
                   </span>
-                  {s.surface === "yard" ? null : <b className="shrink-0 font-semibold text-[#222222]">{km(s.distanceMeters)} km</b>}
-                  <span className="min-w-0 truncate">
-                    <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
+                  <span className="block truncate text-[14px] text-[#6a6a6a]">
+                    {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
-                </div>
-              </div>
-              <div className="hidden items-center justify-end gap-3 md:flex">
-                <span className="text-[13px] tabular-nums text-[#6a6a6a]">{durationMin(s.durationSec)} min</span>
-                {s.surface === "yard" ? null : (
-                  <span className="text-sm font-semibold tabular-nums text-[#222222]">{km(s.distanceMeters)} km</span>
-                )}
-                <MarkerPill count={s.markerCount} kinds={s.markerKinds} good={s.markerGood} bad={s.markerBad} />
-              </div>
-              <ChevronRight className="size-4 text-[#b0b0b0]" strokeWidth={2} />
-            </button>
-          ))}
+                  {/* A 390 px giorno, km e segnalazioni vanno in una riga sotto il nome. */}
+                  <span className="block truncate text-[14px] tabular-nums text-[#6a6a6a] md:hidden">
+                    {[`${shortDay(s.startedAt)} · ${hhmm(s.startedAt)}`, yard ? null : `${km(s.distanceMeters)} km`, markerSummary(s.markerCount, s.markerBad)]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </span>
+                </span>
+                <span className="hidden text-[14px] tabular-nums text-[#6a6a6a] md:block">{durationMin(s.durationSec)} min</span>
+                <span className="hidden text-[16px] tabular-nums text-[#222222] md:block">{yard ? "" : `${km(s.distanceMeters)} km`}</span>
+                <span className="hidden truncate text-[14px] text-[#6a6a6a] md:block">{markerSummary(s.markerCount, s.markerBad)}</span>
+                <IcoChev size={16} />
+              </button>
+            );
+          })}
         </div>
       ) : null}
 
-      {cursor ? (
-        <div className="flex justify-center pt-3">
-          <button
-            type="button"
-            onClick={() => void loadMore()}
-            disabled={loadingMore}
-            className="grid h-11 min-w-[150px] cursor-pointer place-items-center rounded-[var(--radius)] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8] disabled:cursor-default"
-          >
-            {loadingMore ? <LoadingDots /> : "Carica altre"}
-          </button>
+      {page?.nextCursor ? (
+        <div className="flex justify-center pt-6">
+          <Btn variant="outline" loading={loadingMore} onClick={() => void loadMore()} className="!min-w-[160px]">
+            Carica altre
+          </Btn>
         </div>
       ) : null}
+      {items && error ? <p className="pt-4 text-center text-[14px] text-[#c13515]">{error}</p> : null}
+
+      <RoadFiltersSheet
+        open={sheet}
+        onClose={() => setSheet(false)}
+        active={nActive}
+        onClear={() => router.replace(`${pathname}?view=history`, { scroll: false })}
+        cta="Mostra le guide"
+        filters={[
+          {
+            kind: "segmented",
+            key: "days",
+            title: "Periodo",
+            value: filters.days,
+            options: PERIODS,
+            onChange: (v) => setFilter("days", v),
+          },
+          {
+            kind: "pick",
+            key: "instructor",
+            title: "Istruttore",
+            allLabel: "Tutti gli istruttori",
+            value: filters.instructorId,
+            options: instructors,
+            onChange: (v) => setFilter("instructor", v),
+            placeholder: "Cerca un istruttore",
+          },
+          {
+            kind: "pick",
+            key: "student",
+            title: "Allievo",
+            allLabel: "Tutti gli allievi",
+            value: filters.studentId,
+            options: students,
+            suggested,
+            onChange: (v) => setFilter("student", v),
+            placeholder: "Cerca un allievo",
+          },
+        ]}
+      />
     </div>
-  );
-}
-
-function FilterSelect({
-  value,
-  onChange,
-  options,
-  allLabel,
-}: {
-  value: string;
-  onChange: (v: string) => void;
-  options: Option[];
-  allLabel?: string;
-}) {
-  return (
-    <Select value={value} onValueChange={onChange}>
-      <SelectTrigger
-        className={cn(
-          "h-10 w-auto min-w-[150px] max-w-[220px] shrink-0 gap-2 rounded-[var(--radius)] bg-white px-3.5 text-[13.5px] font-medium text-[#222222]",
-          allLabel && value !== ALL ? "border-[#222222] font-semibold" : "border-[#dddddd]",
-        )}
-      >
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent className="max-h-[320px]">
-        {allLabel ? <SelectItem value={ALL}>{allLabel}</SelectItem> : null}
-        {options.map((o) => (
-          <SelectItem key={o.value} value={o.value}>
-            {o.label}
-          </SelectItem>
-        ))}
-      </SelectContent>
-    </Select>
   );
 }
