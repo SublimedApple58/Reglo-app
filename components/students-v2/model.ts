@@ -204,7 +204,7 @@ export function rowSub(s: Student, instructors: Map<string, string>) {
 export const contactOf = (s: Student) => s.phone || s.loginPhone || s.email || "";
 
 /** Ore fatte e obbligatorie (a mezz'ore); senza obbligo in ore, le guide. */
-export function hoursOf(s: Student): { label: string; ratio: number } {
+export function hoursOf(s: Student): { label: string; ratio: number; goal: boolean } {
   const { completedMinutes, requiredMinutes, completedLessons, requiredLessons } = s.summary;
   if (requiredMinutes != null && completedMinutes != null) {
     const h = (m: number) => {
@@ -214,11 +214,13 @@ export function hoursOf(s: Student): { label: string; ratio: number } {
     return {
       label: `${h(completedMinutes)} di ${h(requiredMinutes)} h`,
       ratio: requiredMinutes > 0 ? Math.min(1, completedMinutes / requiredMinutes) : 0,
+      goal: requiredMinutes > 0,
     };
   }
   return {
     label: requiredLessons > 0 ? `${completedLessons} di ${requiredLessons} guide` : `${completedLessons} guide`,
     ratio: requiredLessons > 0 ? Math.min(1, completedLessons / requiredLessons) : 0,
+    goal: requiredLessons > 0,
   };
 }
 

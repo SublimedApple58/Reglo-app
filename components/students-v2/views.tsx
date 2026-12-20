@@ -156,9 +156,12 @@ const StudentRow = React.memo(function StudentRow({
         return (
           <span className={cn(s.hrs, s.num)}>
             {h.label}
-            <span className={s.bar}>
-              <i style={{ width: `${Math.round(h.ratio * 100)}%` }} />
-            </span>
+            {/* senza obbligo (consorziata) la barra non ha niente da riempire */}
+            {h.goal && (
+              <span className={s.bar}>
+                <i style={{ width: `${Math.round(h.ratio * 100)}%` }} />
+              </span>
+            )}
           </span>
         );
       })()
