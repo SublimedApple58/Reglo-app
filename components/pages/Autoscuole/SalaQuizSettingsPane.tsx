@@ -140,18 +140,18 @@ export function SalaQuizSettingsPane() {
 
   return (
     <div className="-mt-7" data-testid="sala-quiz-settings-pane">
-      <p className="max-w-[680px] text-[15px] leading-[1.5] text-[#6a6a6a]">
+      <p className="max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
         I quiz della patente sui PC della tua sala. Gli allievi si allenano anche senza account, o collegano il
         profilo con il codice quiz che trovi nella loro scheda, tab Quiz.
       </p>
 
-      <div className="mt-[30px] text-base font-semibold text-[#222222]">Indirizzo</div>
-      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="sala-quiz-address">
-        <div className="flex flex-col gap-4 p-[18px] sm:flex-row sm:items-center">
+      <div className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Indirizzo</div>
+      <div className="mt-1" data-testid="sala-quiz-address">
+        <div className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center">
           <div className="min-w-0 flex-1">
-            <div className="text-[13px] text-[#6a6a6a]">Apri questo indirizzo sul PC</div>
+            <div className="text-sm text-[#6a6a6a]">Apri questo indirizzo sul PC</div>
             {url ? (
-              <div className="mt-1 truncate text-[20px] font-semibold tracking-[-0.01em] text-[#222222]">
+              <div className="mt-1 truncate text-[18px] font-normal text-[#222222]">
                 {displayUrl}
               </div>
             ) : (
@@ -162,7 +162,7 @@ export function SalaQuizSettingsPane() {
             <Button
               variant="secondary"
               size="bare"
-              className="h-11 px-[18px] text-[14.5px]"
+              className="h-12 px-6 text-base"
               disabled={!url}
               onClick={() => {
                 void navigator.clipboard?.writeText(url).then(
@@ -174,7 +174,7 @@ export function SalaQuizSettingsPane() {
               <IconCopy size={17} stroke={1.6} />
               Copia
             </Button>
-            <Button variant="secondary" size="bare" className="h-11 px-[18px] text-[14.5px]" disabled={!url} asChild>
+            <Button variant="secondary" size="bare" className="h-12 px-6 text-base" disabled={!url} asChild>
               <a href={url || undefined} target="_blank" rel="noopener noreferrer">
                 <IconExternalLink size={17} stroke={1.6} />
                 Apri
@@ -182,7 +182,7 @@ export function SalaQuizSettingsPane() {
             </Button>
           </div>
         </div>
-        <ul className="space-y-2.5 border-t border-[#f2f2f2] px-[18px] py-4 text-[14px] text-[#6a6a6a]">
+        <ul className="space-y-2.5 border-t border-[#ebebeb] py-5 text-[14px] text-[#6a6a6a]">
           <li className="flex items-start gap-3">
             <IconMaximize size={18} stroke={1.5} className="mt-px shrink-0 text-[#222222]" />
             A schermo intero (F11): gli allievi vedono solo i quiz.
@@ -194,36 +194,36 @@ export function SalaQuizSettingsPane() {
         </ul>
       </div>
 
-      <div className="mt-[30px] flex items-baseline justify-between text-base font-semibold text-[#222222]">
+      <div className="mt-10 flex items-baseline justify-between text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">
         Postazioni
-        <span className="text-[13px] font-medium text-[#6a6a6a]">
+        <span className="text-sm font-normal text-[#6a6a6a]">
           {stations ? (stations.length === 1 ? "1 collegata" : `${stations.length} collegate`) : ""}
         </span>
       </div>
 
-      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]">
+      <div className="mt-1">
         {!stations && !error ? (
-          <div className="space-y-3 p-[18px]">
+          <div className="space-y-3 py-5">
             <Skeleton className="h-10 w-full" />
             <Skeleton className="h-10 w-2/3" />
           </div>
         ) : null}
-        {error ? <p className="p-[18px] text-[15px] text-[#6a6a6a]">{error}</p> : null}
+        {error ? <p className="py-5 text-[15px] text-[#6a6a6a]">{error}</p> : null}
         {stations?.length === 0 && !code ? (
-          <p className="p-[18px] text-[15px] text-[#6a6a6a]">Nessuna postazione collegata.</p>
+          <p className="py-5 text-[15px] text-[#6a6a6a]">Nessuna postazione collegata.</p>
         ) : null}
         {stations?.map((st, index) => (
           <div
             key={st.id}
             data-testid="sala-quiz-station-row"
             className={cn(
-              "flex min-h-16 flex-wrap items-center gap-x-3.5 gap-y-2 px-[18px] py-3",
-              index > 0 && "border-t border-[#f0f0f0]",
+              "flex min-h-16 flex-wrap items-center gap-x-3.5 gap-y-2 py-4",
+              index > 0 && "border-t border-[#ebebeb]",
             )}
           >
             <div className="min-w-0 flex-1">
-              <b className="block truncate text-[15px] font-medium text-[#222222]">{st.name}</b>
-              <span className="text-[13px] text-[#6a6a6a]">
+              <span className="block truncate text-base font-normal text-[#222222]">{st.name}</span>
+              <span className="text-sm text-[#6a6a6a]">
                 {seenLabel(st.lastSeenAt)} ·{" "}
                 {st.quizzesThisWeek === 1 ? "1 quiz" : `${st.quizzesThisWeek} quiz`} negli ultimi 7 giorni
               </span>
@@ -233,7 +233,7 @@ export function SalaQuizSettingsPane() {
                 <Button
                   variant="secondary"
                   size="bare"
-                  className="h-10 px-4 text-[14px]"
+                  className="h-10 px-4 text-[15px]"
                   onClick={() => setConfirming(null)}
                 >
                   Annulla
@@ -241,7 +241,7 @@ export function SalaQuizSettingsPane() {
                 <Button
                   variant="destructive"
                   size="bare"
-                  className="h-10 px-4 text-[14px]"
+                  className="h-10 px-4 text-[15px]"
                   loading={revoking === st.id}
                   onClick={() => void revoke(st.id)}
                 >
@@ -252,7 +252,7 @@ export function SalaQuizSettingsPane() {
               <Button
                 variant="secondary"
                 size="bare"
-                className="h-10 px-4 text-[14px]"
+                className="h-10 px-4 text-[15px]"
                 onClick={() => setConfirming(st.id)}
               >
                 Scollega
@@ -264,16 +264,16 @@ export function SalaQuizSettingsPane() {
         {code ? (
           <div
             className={cn(
-              "rounded-b-[18px] bg-[#fcfcfc] px-[18px] py-5",
-              stations && stations.length > 0 ? "border-t border-[#f0f0f0]" : "rounded-t-[18px]",
+              "py-6",
+              stations && stations.length > 0 && "border-t border-[#ebebeb]",
             )}
             data-testid="sala-quiz-pairing-code"
           >
-            <div className="text-[15px] font-medium text-[#222222]">Scrivi questo codice sul PC</div>
+            <div className="text-base font-normal text-[#222222]">Scrivi questo codice sul PC</div>
             <div className="mt-2 font-sans text-[40px] font-semibold tracking-[0.12em] text-[#222222] tabular-nums">
               {code.code.slice(0, 3)} {code.code.slice(3)}
             </div>
-            <div className="mt-1 text-[13px] text-[#6a6a6a] tabular-nums">
+            <div className="mt-1 text-sm text-[#6a6a6a] tabular-nums">
               {left > 0
                 ? `Vale una volta sola, per altri ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")} minuti.`
                 : "Il codice è scaduto: creane un altro."}
@@ -282,13 +282,13 @@ export function SalaQuizSettingsPane() {
               <Button
                 variant="secondary"
                 size="bare"
-                className="h-11 px-[18px] text-[14.5px]"
+                className="h-12 px-6 text-base"
                 onClick={() => setCode(null)}
               >
                 Fatto
               </Button>
               {left === 0 ? (
-                <Button size="bare" className="h-11 px-[18px] text-[14.5px]" loading={creating} onClick={() => void newCode()}>
+                <Button size="bare" className="h-12 px-6 text-base" loading={creating} onClick={() => void newCode()}>
                   Nuovo codice
                 </Button>
               ) : null}
@@ -297,13 +297,13 @@ export function SalaQuizSettingsPane() {
         ) : stations ? (
           <div
             className={cn(
-              "rounded-b-[18px] bg-[#fcfcfc] px-[18px] py-3.5",
-              stations.length > 0 ? "border-t border-[#f0f0f0]" : "rounded-t-[18px]",
+              "py-4",
+              stations.length > 0 && "border-t border-[#ebebeb]",
             )}
           >
             <Button
               size="bare"
-              className="h-11 px-[18px] text-[14.5px]"
+              className="h-12 px-6 text-base"
               loading={creating}
               onClick={() => void newCode()}
               data-testid="sala-quiz-new-code"
@@ -313,19 +313,19 @@ export function SalaQuizSettingsPane() {
           </div>
         ) : null}
       </div>
-      <p className="mt-3 max-w-[680px] text-[13px] leading-[1.5] text-[#6a6a6a]">
+      <p className="mt-1 max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
         Una postazione scollegata torna alla schermata del codice, e chi era collegato lì esce subito.
       </p>
 
       {schede?.canRegenerate ? (
         <>
-          <div className="mt-[30px] text-base font-semibold text-[#222222]">Schede</div>
+          <div className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Schede</div>
           <div
-            className="mt-3.5 flex flex-wrap items-center gap-x-3.5 gap-y-3 rounded-[var(--radius)] border border-[#ebebeb] p-[18px]"
+            className="mt-1 flex flex-wrap items-center gap-x-3.5 gap-y-3 py-5"
             data-testid="sala-quiz-schede"
           >
             <div className="min-w-0 flex-1">
-              <b className="block text-[15px] font-medium text-[#222222]">
+              <b className="block text-base font-normal text-[#222222]">
                 {schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "Schede standard"}
               </b>
               <span className="text-[13px] text-[#6a6a6a]">
@@ -337,14 +337,14 @@ export function SalaQuizSettingsPane() {
                 <Button
                   variant="secondary"
                   size="bare"
-                  className="h-10 px-4 text-[14px]"
+                  className="h-10 px-4 text-[15px]"
                   onClick={() => setConfirmSchede(false)}
                 >
                   Annulla
                 </Button>
                 <Button
                   size="bare"
-                  className="h-10 px-4 text-[14px]"
+                  className="h-10 px-4 text-[15px]"
                   loading={regenerating}
                   onClick={() => void regenerateSchede()}
                   data-testid="sala-quiz-schede-confirm"
@@ -356,7 +356,7 @@ export function SalaQuizSettingsPane() {
               <Button
                 variant="secondary"
                 size="bare"
-                className="h-10 px-4 text-[14px]"
+                className="h-10 px-4 text-[15px]"
                 onClick={() => setConfirmSchede(true)}
                 data-testid="sala-quiz-schede-regenerate"
               >
@@ -364,7 +364,7 @@ export function SalaQuizSettingsPane() {
               </Button>
             )}
           </div>
-          <p className="mt-3 max-w-[680px] text-[13px] leading-[1.5] text-[#6a6a6a]">
+          <p className="mt-1 max-w-[560px] text-sm leading-[1.45] text-[#6a6a6a]">
             {confirmSchede
               ? "Le schede della sala quiz cambiano domande. Chi ha collegato il profilo continua con le sue."
               : "Rigenerale ogni tanto, così chi viene spesso non impara le risposte a memoria."}
