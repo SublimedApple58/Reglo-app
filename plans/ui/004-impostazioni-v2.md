@@ -120,7 +120,7 @@ Dopo l'unificazione, tutte le pagine e le sotto-schede delle Impostazioni si rif
   - verificato su dev e su staging (`5b799b75`, avanti veloce, niente migrazioni, Vercel success): redirect, apertura sul profilo, le tre voci, nessuna «Area personale» nel menu, console pulita su staging. Catture in `impostazioni/finale/` (`stg-*` dati di staging, `dev-*` dati di dev), controllo `finale/controllo-anteprima-vs-codice.png`.
 - **«Fatto» (20/12)**: torna alla pagina da cui si sono aperte le Impostazioni, link diretto → Agenda (`lib/ui/settings-return.ts`, memoria del modulo aggiornata dal guscio). Su staging `28668bbb`, provato su dev e staging: da Allievi, dalla scheda allievo, da link diretto.
 - **In corso**: parte 2, anteprime di Istruttori e Veicoli.
-- **Prossimo passo**: anteprime prima|dopo in `/tmp/hiro-anteprime/web-v2/impostazioni/istruttori-veicoli/`, poi stop per il controllo di Tiziano.
+- **Prossimo passo**: anteprime pronte in `/tmp/hiro-anteprime/web-v2/impostazioni/istruttori-veicoli/` (tavole 1–6, sorgente `src/iv.html`). Si aspetta l'ok di Tiziano, poi codice 1:1. Restano da disegnare: Gestione autonoma, Codice, «A pubblicazione», dialog nuovo istruttore/veicolo, disponibilità del veicolo (stessa «Settimana tipo»).
 - **Decisioni**:
   - unificare senza chiedere pro e contro (Tiziano);
   - struttura invariata, solo ritocchi (Tiziano);
