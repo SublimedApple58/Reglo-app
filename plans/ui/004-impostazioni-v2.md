@@ -40,6 +40,74 @@ Decisione di Tiziano: «Area personale» e «Impostazioni dell'account» diventa
 4. **Controllo a 390, e2e, doc**: barra a tab sotto `lg` con le voci nuove; e2e del redirect e dell'apertura delle tre voci personali; aggiornare i doc delle Impostazioni e dell'Area personale.
 5. **Staging** (solo con l'ok): merge di `origin/staging`, push avanti veloce, verifica con login.
 
+## Parte 2 — ogni pagina ripensata (Tiziano, 20/12/2026)
+
+Dopo l'unificazione, tutte le pagine e le sotto-schede delle Impostazioni si rifanno una per una. Resta la navigazione di oggi: barra laterale, sotto-schede, lista → dettaglio. Il contenuto di ogni pagina invece si ripensa da capo: gerarchia, righe, modifica in linea, dialog e drawer come Airbnb.
+
+**Priorità:** fluidità, poi esperienza, poi design copiato da Airbnb.
+
+**Regole fisse:**
+- nessuna funzione persa;
+- niente pillole, eyebrow né righe di servizio;
+- raggio unico;
+- icone 3D riusate, mai generate;
+- segmentati trascinabili;
+- CTA coi tre puntini mentre caricano.
+
+**Metodo, per ogni pagina:**
+1. anteprime prima|dopo a 1440, con le schermate di oggi segnate da una X su ciò che si toglie o si sposta, e l'indicazione di dove finisce;
+2. ok di Tiziano;
+3. codice 1:1;
+4. controllo a 390;
+5. staging.
+
+**Ordine:** Istruttori e Veicoli per primi, poi a scelta di Tiziano.
+
+### Inventario da spuntare (✓ = rifatta e su staging)
+
+- [x] Il tuo profilo (`AutoscuoleAreaPersonalePage.tsx` › `ProfiloPane`): foto, Credenziali (Email, Password › reimposta con codice) — ritocchi, parte 1
+- [ ] Informazioni aziendali (`tabs/BusinessInfoPane.tsx`, `settings/MaintenanceSection.tsx`)
+  - [ ] Logo «Modifica foto»; righe in linea: Nome e cognome, Nome Autoscuola, Telefono; Email
+  - [ ] Modalità manutenzione › dialog «Metti in manutenzione» (Solo te / Tutti, conferma col nome)
+- [ ] Sede e luoghi (`locations/LocationsSection.tsx`)
+  - [ ] Stato vuoto «Imposta la sede»; card Sede (Modifica) + Foto della sede
+  - [ ] Altri luoghi guida (Aggiungi, Maps, Modifica, Elimina); «Luoghi diversi per tipo di patente»
+  - [ ] Disponibilità per luogo (+ Pausa tra luoghi diversi)
+  - [ ] Dialog luogo (`LocationFormDialog`: nome, indirizzo Google, indirizzo per gli allievi, patenti)
+- [ ] Fatturazione e pagamenti, solo consorzio (`ConsorzioFatturazionePane.tsx`)
+- [ ] Prenotazioni e allievi (`tabs/BookingsTab.tsx`)
+  - [ ] Generali: guide a numero o a tempo (+ dialog `CreditUnitSwitchDialog`), prenotazione dall'app (Attiva / Solo eccezioni / Disattiva, per percorso, istruttori), settimane, apertura, orari tondi, festività
+  - [ ] Limiti: stop last-minute, pausa, limite settimanale (gruppi), precedenza esame (riserva, sospendi oggi), fasce vuote, blocco per debito
+  - [ ] Guide: scambi, annullamento da app, presenza automatica, guide di gruppo (visibili, moto)
+  - [ ] App allievi: note e percorsi, scelta istruttore, fase di partenza
+  - [ ] Crediti e annullamenti (`PaymentsSettingsPane.tsx`): crediti, servono crediti, unità, preavviso
+  - [ ] Prezzi, solo consorzio (`ConsorzioPrezziPane.tsx`, `PricingApplyDialog`)
+- [ ] Policy tipi guida (`tabs/SettingsTab.tsx`): abilita, almeno 1 per tipo, 7 tipi (Obbligatoria, Limite orario)
+- [ ] Pagellino (`EvaluationSheetPane.tsx`): modello base / da zero, attivo, voci trascinabili, aggiungi, salva
+- [ ] Reglo Road (`RoadSettingsPane.tsx`): blocco sede, il giro, guide in anticipo, segnalazioni base e tue, percorsi d'esame
+- [ ] Sala quiz (`SalaQuizSettingsPane.tsx`): indirizzo, postazioni (scollega, collega con codice), rigenera schede
+- [ ] Promemoria e notifiche (`tabs/SettingsTab.tsx`)
+  - [ ] Allievi: 3 promemoria, 5 avvisi, solo nell'app (posti liberi per domani, posto liberato)
+  - [ ] Istruttori: 6 righe con i canali
+  - [ ] Manuale: benvenuto WhatsApp, Comunicato
+  - [ ] Ultimi invii
+- [ ] **Istruttori** (`tabs/InstructorsTab.tsx`, `InstructorPublicationEditor.tsx`, `instructor-qr/*`) ← per primi
+  - [ ] Lista + «Aggiungi istruttore» (`AdminUsersCreateDialog`: nome, email, password)
+  - [ ] Dettaglio › Disponibilità: Predefinita / A pubblicazione (editor settimane, pubblica/ritira); Predefinito (orari diversi per giorno, giorni, fasce, luogo per fascia, rimuovi) / Calendario (giorni, fasce, ricorrenze, ripristina)
+  - [ ] Dettaglio › Malattia: date, mezza giornata con ora, aggiungi, registrate con rimuovi
+  - [ ] Dettaglio › Ferie: come Malattia (rimuovere non ripristina le guide cancellate)
+  - [ ] Dettaglio › Gestione autonoma: orario di lavoro, modalità autonoma (durate, orari tondi, chi prenota, modalità prenotazione, 7 regole a tre stati, allievi assegnati, Parco Allievi)
+  - [ ] Dettaglio › Codice (solo autonoma): chiave, QR, card da stampare
+  - [ ] Consorziata senza Reglo: lista e dettaglio bloccati (`locked/LockedInstructors.tsx`)
+- [ ] **Veicoli** (`tabs/VehiclesTab.tsx`; dettaglio in `AutoscuoleResourcesPage.tsx`) ← per primi
+  - [ ] Lista: Modulo veicoli, Scelta libera del percorso (+ percorso di default), Auto al seguito, righe, «Nuovo veicolo» (dialog: nome, targa, categoria, cambio)
+  - [ ] Dettaglio › Disponibilità: segue l'istruttore, Predefinito / Calendario, rimuovi, salva
+  - [ ] Dettaglio › Dettagli: nome, targa, categoria, cambio, colore (Road), Aperto / Pool / Esclusivo + istruttori, segue l'istruttore, stato, disattiva/riattiva
+- [ ] Aspetto (`AspettoSettingsPane.tsx`): criterio colori (personalizza, eccezioni, bordo), 3 interruttori, nome allievi, istruttori in agenda (ordine, colore, ripristina)
+- [ ] Segretaria (`VoiceSettingsPane.tsx`): stato non attivo; Linea (numero, trasferimento, linea attiva, tutorial, disattiva); Comportamento; Orari e registrazioni; Istruzioni
+- [x] Abbonamento (`AbbonamentoPane`): piano, Gestisci, acquisti una tantum — ritocchi, parte 1
+- [x] Contratto e fattura (`DocumentiPane`): contratto, fatture, altri documenti — ritocchi, parte 1
+
 ## Stato
 - **Fatto**: ricognizione (20/12). Catture di oggi in `/tmp/hiro-anteprime/web-v2/impostazioni/oggi/` (Impostazioni su Informazioni aziendali; Area personale: profilo, contratto, abbonamento; dati di dev).
 - **Fase 1 fatta (20/12)**: anteprima HTML `/tmp/hiro-anteprime/web-v2/impostazioni/src/impostazioni.html` (`?s=profilo|business|abbonamento|documenti`), tavole prima|dopo a 1440 in `impostazioni/prima-dopo-{1-pagina-unificata,2-informazioni-aziendali,3-abbonamento,4-contratto}.png`. «Prima» = catture vere su dev; «dopo» = anteprima con gli stessi dati di dev ricopiati.
@@ -50,8 +118,9 @@ Decisione di Tiziano: «Area personale» e «Impostazioni dell'account» diventa
   - «Fatto» torna ancora all'Agenda (come oggi nelle Impostazioni): il ritorno a dove si era (punto 7) non l'ho fatto, è un comportamento nuovo;
   - smoke `autoscuole-smoke.spec.ts`: il vecchio link dell'Area personale arriva sul profilo; doc `settings-overlay.md`, `company-plan.md`, `company-documents.md`, `INDEX.md`, `impact-map.md`;
   - verificato su dev e su staging (`5b799b75`, avanti veloce, niente migrazioni, Vercel success): redirect, apertura sul profilo, le tre voci, nessuna «Area personale» nel menu, console pulita su staging. Catture in `impostazioni/finale/` (`stg-*` dati di staging, `dev-*` dati di dev), controllo `finale/controllo-anteprima-vs-codice.png`.
-- **In corso**: niente.
-- **Prossimo passo**: riscontro di Tiziano su staging. Prod solo con l'ok.
+- **«Fatto» (20/12)**: torna alla pagina da cui si sono aperte le Impostazioni, link diretto → Agenda (`lib/ui/settings-return.ts`, memoria del modulo aggiornata dal guscio). Su staging `28668bbb`, provato su dev e staging: da Allievi, dalla scheda allievo, da link diretto.
+- **In corso**: parte 2, anteprime di Istruttori e Veicoli.
+- **Prossimo passo**: anteprime prima|dopo in `/tmp/hiro-anteprime/web-v2/impostazioni/istruttori-veicoli/`, poi stop per il controllo di Tiziano.
 - **Decisioni**:
   - unificare senza chiedere pro e contro (Tiziano);
   - struttura invariata, solo ritocchi (Tiziano);
