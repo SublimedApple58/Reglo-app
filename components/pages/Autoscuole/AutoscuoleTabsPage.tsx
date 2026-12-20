@@ -44,9 +44,11 @@ const AgendaV3Page = dynamic(
   // lo skeleton compare subito, con la stessa impalcatura della griglia
   { ssr: false, loading: () => <AgendaSkeleton /> },
 );
-// Allievi v2 (piano plans/ui/003-allievi-v2.md): dietro `?v2=1` finché non è
-// completa. La scheda allievo (`?student=`, `&pane=` per Guide, Fascicolo e Quiz) è
-// nuova; con `?new=1` si apre ancora la pagina di oggi (fase 6).
+// Allievi v2 (piano plans/ui/003-allievi-v2.md): la predefinita, con lo stesso
+// interruttore dell'Agenda v3 (Tiziano, 20/12/2026). Consorzi e affiliate restano
+// sulla pagina di prima; `?v2=0` la riapre a chiunque. La scheda allievo
+// (`?student=`, `&pane=` per Guide, Fascicolo e Quiz) è nuova; con `?new=1` si
+// apre ancora il modulo di oggi finché non arriva il suo foglio (fase 6).
 const StudentsV2Page = dynamic(
   () => import("@/components/students-v2/StudentsV2Page").then((module) => ({ default: module.StudentsV2Page })),
   { ssr: false, loading: () => <StudentsPageSkeleton /> },
@@ -147,10 +149,12 @@ export function AutoscuoleTabsPage() {
   const agendaV3 =
     !consortium && !affiliateWithReglo && !affiliateReduced && searchParams.get("v3") !== "0";
   if (agendaV3 && activeTab === "agenda") prefetchAgenda();
+  // stesso interruttore dell'Agenda v3: predefinita, `?v2=0` torna alla pagina di prima
   const studentsV2 =
     !consortium &&
+    !affiliateWithReglo &&
     !affiliateReduced &&
-    searchParams.get("v2") === "1" &&
+    searchParams.get("v2") !== "0" &&
     searchParams.get("new") !== "1";
   if (studentsV2 && activeTab === "students") {
     prefetchStudents(company?.id, isGestionaleEnabled(company?.services ?? null));

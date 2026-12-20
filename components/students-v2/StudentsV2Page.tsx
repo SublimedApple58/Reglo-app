@@ -2,8 +2,8 @@
 
 /**
  * Allievi v2 — la lista (piano plans/ui/003-allievi-v2.md, fase 3; anteprime
- * /tmp/hiro-anteprime/web-v2/allievi/fase2/l-*.png). Dietro `?v2=1` finché non
- * è completa.
+ * /tmp/hiro-anteprime/web-v2/allievi/fase2/l-*.png). La predefinita dal 20/12/2026
+ * (come l'Agenda v3); `?v2=0` riapre la pagina di prima.
  *
  * Fluidità prima di tutto: i dati arrivano da una GET sola, prefetchata dal
  * guscio delle schede e tenuta in cache per autoscuola; ricerca, filtri e fasi
