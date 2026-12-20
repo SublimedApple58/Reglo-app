@@ -113,8 +113,8 @@ import {
 
 type Block = { id: string; instructorId: string; startsAt: string; endsAt: string; reason: string | null; description?: string | null; recurrenceGroupId?: string | null };
 
-type Presence = "present" | "absent";
-function PresenceSeg({ value, onChange, disabled }: { value: Presence | null; onChange: (v: Presence) => void; disabled?: boolean }) {
+export type Presence = "present" | "absent";
+export function PresenceSeg({ value, onChange, disabled }: { value: Presence | null; onChange: (v: Presence) => void; disabled?: boolean }) {
   return (
     <div style={disabled ? { pointerEvents: "none", opacity: 0.6 } : undefined}>
       <SegmentedControl
@@ -528,7 +528,7 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
 /* ── foglio «Annullare la guida?» (anteprima agenda-cancel) ───────────── */
 
 type LateOutcome = "penalize" | "waive" | "defer";
-function CancelSheet({
+export function CancelSheet({
   open,
   onClose,
   a,

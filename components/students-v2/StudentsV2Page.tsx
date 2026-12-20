@@ -84,8 +84,7 @@ export function StudentsV2Page() {
   const pathname = usePathname();
   const { boot, todo, failed, todoFailed, reload, reloadTodo } = useStudentsData(companyId, gestionale);
   const searchParams = useSearchParams();
-  const paneParam = searchParams.get("pane");
-  const profileId = searchParams.get("student") && (!paneParam || paneParam === "summary") ? searchParams.get("student") : null;
+  const profileId = searchParams.get("student");
 
   /* ── filtri salvati per autoscuola (come la lista di oggi, REG-841) ───── */
   const [filters, setFilters] = React.useState<ListFilters>(NO_FILTERS);
@@ -223,19 +222,15 @@ export function StudentsV2Page() {
       const q = new URLSearchParams(window.location.search);
       q.set("tab", "students");
       q.set("student", id);
-      if (pane) {
-        // Guide, Fascicolo e Quiz: la scheda di oggi (fino alla fase 5)
-        q.set("pane", pane);
-        router.push(`${pathname}?${q.toString()}`, { scroll: false });
-        return;
-      }
-      q.delete("pane");
+      // Guide, Fascicolo e Quiz (fase 5): la scheda nuova si apre già su quella tab
+      if (pane) q.set("pane", pane);
+      else q.delete("pane");
       void loadProfile(id);
       listScroll.current = window.scrollY;
       pushed.current = true;
       window.history.pushState(null, "", `${pathname}?${q.toString()}`);
     },
-    [router, pathname],
+    [pathname],
   );
   const closeStudent = React.useCallback(() => {
     if (pushed.current) {
@@ -435,6 +430,8 @@ export function StudentsV2Page() {
           canWrite={company?.role === "admin"}
           onBack={closeStudent}
           onChanged={reload}
+          onGiveGo={(person) => setGiveGo([person])}
+          onBlockApp={(st) => setBlocking({ studentId: st.studentId, firstName: st.firstName, lastName: "", name: st.firstName })}
         />
       )}
       {/* nascosta, non smontata: tornando è com'era; riappare in dissolvenza */}

@@ -11,8 +11,10 @@
  * dissolvenza senza spostare niente. Ogni tessera apre il suo foglio nel
  * pannello unico del kit (cambia solo il contenuto, mai il pannello).
  *
- * Guide, Fascicolo e Quiz arrivano nella fase 5: per ora aprono la scheda di oggi
- * su quel pane. «Avvia un nuovo percorso» apre ancora il dialogo di oggi.
+ * Fase 5: Guide, Fascicolo e Quiz sono tab della scheda (`&pane=lessons|fascicolo|quiz`,
+ * con `replaceState`: niente giro al server). Una tab visitata resta montata e
+ * nascosta, quindi tornarci è istantaneo; i loro dati partono all'apertura della
+ * scheda, in parallelo. «Avvia un nuovo percorso» apre ancora il dialogo di oggi (fase 6).
  */
 
 import * as React from "react";
@@ -56,7 +58,11 @@ import { parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { buildWhatsAppLink, licenseCategoryWithArticle, renderWelcomeMessage } from "@/lib/autoscuole/whatsapp-welcome";
 import { cn } from "@/lib/utils";
 
+import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import type { Student, StudentsBoot } from "./model";
+import { FascicoloTab, loadFascicolo } from "./ProfileFascicolo";
+import { GuidesTab, type Lesson } from "./ProfileGuides";
+import { QuizTab, loadQuiz } from "./ProfileQuiz";
 import { patchProfile, useStudentProfile } from "./profile-cache";
 import {
   PHASE_LABEL,
@@ -225,6 +231,11 @@ type Sheet =
   | "documenti"
   | "whatsapp";
 
+type Tab = "panoramica" | "guide" | "fascicolo" | "quiz";
+const PANE_OF: Record<Exclude<Tab, "panoramica">, string> = { guide: "lessons", fascicolo: "fascicolo", quiz: "quiz" };
+const tabFromPane = (pane: string | null): Tab =>
+  pane === "lessons" || pane === "notes" || pane === "road" ? "guide" : pane === "fascicolo" ? "fascicolo" : pane === "quiz" ? "quiz" : "panoramica";
+
 const PARENT: Partial<Record<Sheet, Sheet>> = {
   patente: "percorso",
   fase: "percorso",
@@ -244,6 +255,8 @@ export function StudentProfile({
   canWrite,
   onBack,
   onChanged,
+  onGiveGo,
+  onBlockApp,
 }: {
   studentId: string;
   companyId: string | null;
@@ -255,6 +268,9 @@ export function StudentProfile({
   onBack: () => void;
   /** Dopo un salvataggio che cambia la lista (fase, patente, blocco…). */
   onChanged: () => void;
+  /** Fascicolo: «Dai il via» e «Blocca l'app» con i dialoghi della lista. */
+  onGiveGo: (person: TodoPerson) => void;
+  onBlockApp: (student: { studentId: string; firstName: string }) => void;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -568,14 +584,29 @@ export function StudentProfile({
     router.push(`${pathname}?${q.toString()}`, { scroll: true });
   };
   const book = (type: "guida" | "esame") => go({ tab: "agenda", newFor: studentId, ...(type === "esame" ? { newType: "esame" } : {}) });
-  // Guide, Fascicolo e Quiz: fino alla fase 5 la scheda di oggi su quel pane
-  const openPane = (pane: string) => {
+  /* ── tab: Panoramica, Guide, Fascicolo, Quiz ──────────────────────────── */
+  const [tab, setTabState] = React.useState<Tab>(() =>
+    typeof window === "undefined" ? "panoramica" : tabFromPane(new URLSearchParams(window.location.search).get("pane")),
+  );
+  const [visited, setVisited] = React.useState<Set<Tab>>(() => new Set([tab]));
+  const setTab = React.useCallback((next: Tab) => {
+    setTabState(next);
+    setVisited((v) => (v.has(next) ? v : new Set(v).add(next)));
     const q = new URLSearchParams(window.location.search);
-    q.set("tab", "students");
-    q.set("student", studentId);
-    q.set("pane", pane);
-    router.push(`${pathname}?${q.toString()}`, { scroll: false });
-  };
+    if (next === "panoramica") q.delete("pane");
+    else q.set("pane", PANE_OF[next]);
+    window.history.replaceState(window.history.state, "", `${pathname}?${q.toString()}`);
+  }, [pathname]);
+  // i dati delle tab partono subito, in parallelo: aprendole ci sono già
+  React.useEffect(() => {
+    void loadQuiz(studentId);
+    if (gestionale) void loadFascicolo(studentId);
+  }, [studentId, gestionale]);
+  const [panelHost, setPanelHost] = React.useState<HTMLDivElement | null>(null);
+  const patchLesson = React.useCallback(
+    (id: string, patch: Partial<Lesson>) => patchReg((r) => ({ ...r, lessons: r.lessons.map((l) => (l.id === id ? { ...l, ...patch } : l)) })),
+    [patchReg],
+  );
 
   /* ── WhatsApp ─────────────────────────────────────────────────────────── */
   if (canWrite && typeof window !== "undefined") prefetchWhatsAppWelcomeContext();
@@ -788,7 +819,7 @@ export function StudentProfile({
                         {pathLabel(cp)}
                         <small>{cp.closedAt ? `Chiuso il ${dayMonthLong(String(cp.closedAt))}` : "Chiuso"}</small>
                       </span>
-                      <TextLink onClick={() => openPane("lessons")}>Vedi guide</TextLink>
+                      <TextLink onClick={() => setTab("guide")}>Vedi guide</TextLink>
                     </div>
                   ))}
                 </>
@@ -1404,35 +1435,97 @@ export function StudentProfile({
       {/* ── destra: Panoramica ─────────────────────────────────────────── */}
       <div className={p.main}>
         <nav className={p.tabs} aria-label="Scheda allievo">
-          <button type="button" className={cn(p.tab, p.tabOn)} aria-current="page">
+          <button type="button" className={cn(p.tab, tab === "panoramica" && p.tabOn)} aria-current={tab === "panoramica" ? "page" : undefined} onClick={() => setTab("panoramica")}>
             Panoramica
           </button>
           {showGuides && (
-            <button type="button" className={p.tab} onClick={() => openPane("lessons")}>
+            <button type="button" className={cn(p.tab, tab === "guide" && p.tabOn)} aria-current={tab === "guide" ? "page" : undefined} onClick={() => setTab("guide")}>
               Guide {guides !== null ? <span className={cn(p.n, s.num, p.fade)}>{guides}</span> : <SkBar w={14} h={12} style={{ alignSelf: "center" }} />}
             </button>
           )}
           {gestionale && (
-            <button type="button" className={p.tab} onClick={() => openPane("fascicolo")}>
+            <button type="button" className={cn(p.tab, tab === "fascicolo" && p.tabOn)} aria-current={tab === "fascicolo" ? "page" : undefined} onClick={() => setTab("fascicolo")}>
               Fascicolo
             </button>
           )}
-          <button type="button" className={p.tab} onClick={() => openPane("quiz")}>
+          <button type="button" className={cn(p.tab, tab === "quiz" && p.tabOn)} aria-current={tab === "quiz" ? "page" : undefined} onClick={() => setTab("quiz")}>
             Quiz
           </button>
         </nav>
 
-        {hero}
+        <div hidden={tab !== "panoramica"}>
+          {hero}
 
-        <div className={p.tiles}>
-          {tiles.map((t) => (
-            <button key={t.k} type="button" className={p.tile} onClick={() => reg && open(t.k)} aria-disabled={!reg || undefined}>
-              <TileIcon src={t.icon} />
-              <h3>{t.title}</h3>
-              <div className={p.tileSub}>{sub(t.text)}</div>
-            </button>
-          ))}
+          <div className={p.tiles}>
+            {tiles.map((t) => (
+              <button key={t.k} type="button" className={p.tile} onClick={() => reg && open(t.k)} aria-disabled={!reg || undefined}>
+                <TileIcon src={t.icon} />
+                <h3>{t.title}</h3>
+                <div className={p.tileSub}>{sub(t.text)}</div>
+              </button>
+            ))}
+          </div>
         </div>
+
+        {visited.has("guide") && showGuides && (
+          <div hidden={tab !== "guide"}>
+            <GuidesTab
+              studentId={studentId}
+              firstName={firstName}
+              lessons={(reg?.lessons as Lesson[] | undefined) ?? null}
+              manual={manual}
+              mode={mode}
+              phase={phase}
+              availableCredits={credits?.availableCredits ?? 0}
+              creditUnitMinutes={(credits?.unit ?? unit) === "minutes"}
+              host={tab === "guide" ? panelHost : null}
+              patchLesson={patchLesson}
+              reload={reload}
+              onChanged={(patch) => {
+                if (patch?.studentPhase) {
+                  patchReg((x) => ({ ...x, studentPhase: patch.studentPhase as Phase, ...(patch.licenseNumber ? { licenseNumber: patch.licenseNumber } : {}) }));
+                  patchRow({ studentPhase: patch.studentPhase as Phase });
+                }
+                onChanged();
+              }}
+            />
+          </div>
+        )}
+        {visited.has("fascicolo") && gestionale && (
+          <div hidden={tab !== "fascicolo"}>
+            <FascicoloTab
+              studentId={studentId}
+              reloadKey={row}
+              host={tab === "fascicolo" ? panelHost : null}
+              onGiveGo={(goNote, v) =>
+                onGiveGo({
+                  studentId,
+                  name,
+                  firstName: person?.firstName ?? v.studentFirstName,
+                  lastName: person?.lastName ?? "",
+                  phase: reg?.studentPhase ?? row?.studentPhase ?? null,
+                  goNote,
+                })
+              }
+              onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })}
+              onChanged={onChanged}
+            />
+          </div>
+        )}
+        {visited.has("quiz") && (
+          <div hidden={tab !== "quiz"}>
+            <QuizTab
+              studentId={studentId}
+              firstName={firstName}
+              theoryEnabled={phasesEnabled ? phasesEnabled.includes("TEORIA") : null}
+              hasSeat={hasSeat}
+              host={tab === "quiz" ? panelHost : null}
+              canGrant={(quiz?.available ?? 0) > 0}
+              granting={busy === "seat"}
+              onGrantSeat={() => void grantSeat()}
+            />
+          </div>
+        )}
       </div>
     </div>
 
@@ -1440,6 +1533,8 @@ export function StudentProfile({
       <SidePanel open={sheet !== null && Boolean(reg)} onClose={close} contentKey={shown?.key ?? "none"} footer={shown?.footer}>
         {shown?.body}
       </SidePanel>
+      {/* qui le tab montano il loro pannello (Guide, Fascicolo, Quiz) */}
+      <div ref={setPanelHost} />
 
       {reg && newPathOpen && (
         <StartNewLicensePathDialog

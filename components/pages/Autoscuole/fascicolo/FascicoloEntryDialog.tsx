@@ -125,18 +125,25 @@ function parseItalianDate(text: string): string | null | undefined {
   return `${match[3]}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 }
 
-function EntryBody({
+/**
+ * Il corpo della voce. Allievi v2 (piano plans/ui/003-allievi-v2.md, fase 5):
+ * con `inPanel` sta nel pannello laterale della scheda nuova (anteprima
+ * `f-voce`): una colonna, titolo semplice, la X è quella del pannello.
+ */
+export function EntryBody({
   studentId,
   studentName,
   entry,
   onClose,
   onSaved,
+  inPanel = false,
 }: {
   studentId: string;
   studentName: string;
   entry: FascicoloEntry;
   onClose: () => void;
   onSaved: () => void;
+  inPanel?: boolean;
 }) {
   const toast = useFeedbackToast();
   const [drafts, setDrafts] = React.useState<Record<string, Draft>>(() =>
@@ -224,7 +231,17 @@ function EntryBody({
   })();
 
   return (
-    <div className={cn("grid gap-7", !isDataOnly(entry) && "md:grid-cols-[1.15fr_1fr]")}>
+    <div className={cn("grid gap-7", !isDataOnly(entry) && !inPanel && "md:grid-cols-[1.15fr_1fr]", inPanel && "gap-6")}>
+      {inPanel ? (
+        <div className="min-w-0">
+          <h2 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">
+            {mode === "redo" ? "Cosa non va?" : entry.title}
+          </h2>
+          <p className="mt-1.5 text-[17px] leading-6 text-[#6a6a6a]">
+            {mode === "redo" ? `${entry.title} · ${studentName}` : studentName}
+          </p>
+        </div>
+      ) : null}
       {isDataOnly(entry) ? null : entry.uploads.length ? (
         <UploadMedia
           shape={entry.key === "photo" ? "portrait" : "card"}
@@ -238,6 +255,7 @@ function EntryBody({
       )}
 
       <div className="flex min-w-0 flex-col">
+{inPanel ? null : (
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <DialogPrimitive.Title className="text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#222222]">
@@ -259,6 +277,7 @@ function EntryBody({
             </svg>
           </DialogPrimitive.Close>
         </div>
+        )}
 
         <AnimatePresence mode="wait" initial={false}>
           {mode === "redo" ? (

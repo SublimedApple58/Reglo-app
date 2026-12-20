@@ -1,0 +1,485 @@
+/*
+ * Allievi v2, scheda allievo: tab Guide, Fascicolo e Quiz (piano
+ * plans/ui/003-allievi-v2.md, fase 5). Fonte di verità: le anteprime della fase 2
+ * (`g-lista`, `g-aperta`, `g-esame`, `f-lista`, `f-voce`, `q-quiz`). Card in
+ * evidenza con l'ombra corta delle card di Airbnb (Tiziano, 20/12/2026).
+ * Vive dentro `.root` della lista: stessi token.
+ */
+
+.pane {
+  animation: paneIn 180ms var(--ease) both;
+}
+@keyframes paneIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fade {
+  animation: paneIn 200ms var(--ease) both;
+}
+
+/* ── card piatte in cima ─────────────────────────────────────────────────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.cards3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.card {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r);
+  padding: 18px 22px;
+  min-width: 0;
+  transition: box-shadow 200ms var(--ease);
+}
+button.card {
+  cursor: pointer;
+}
+button.card:hover {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+.card b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.card span {
+  display: block;
+  font-size: 15px;
+  color: var(--ink2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.big {
+  font-size: 36px !important;
+  line-height: 40px;
+  font-weight: 600 !important;
+  letter-spacing: -1px !important;
+  font-variant-numeric: tabular-nums;
+}
+.card .big + span {
+  margin-top: 6px;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r);
+  padding: 22px 28px;
+  margin-bottom: 40px;
+}
+.hero h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.hero p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--ink2);
+}
+
+/* ── filtri (pillole come la lista) ──────────────────────────────────────── */
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.chip {
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 14px;
+  background: #fff;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+  transition: box-shadow 120ms var(--ease);
+  font-variant-numeric: tabular-nums;
+}
+.chip:hover {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.chipOn,
+.chipOn:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+  font-weight: 500;
+}
+
+/* ── guide per mese ──────────────────────────────────────────────────────── */
+
+.month {
+  font-size: 14px;
+  color: var(--ink2);
+  margin: 28px 0 4px;
+}
+.lesson {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  width: calc(100% + 32px);
+  margin: 0 -16px;
+  padding: 14px 16px;
+  min-height: 76px;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: var(--r);
+  cursor: pointer;
+  position: relative;
+  transition: background-color 150ms ease;
+}
+.lesson::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+}
+.lesson:hover,
+.lessonOn {
+  background: var(--hover);
+}
+.lesson:hover::after,
+.lessonOn::after {
+  opacity: 0;
+}
+.day b {
+  display: block;
+  font-size: 22px;
+  line-height: 26px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.day span {
+  font-size: 13px;
+  color: var(--ink2);
+}
+.when {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.struck {
+  text-decoration: line-through;
+  color: var(--ink2);
+}
+.sub {
+  font-size: 14px;
+  color: var(--ink2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.state {
+  font-size: 15px;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.todo {
+  color: var(--ink);
+  font-weight: 500;
+}
+.empty {
+  font-size: 16px;
+  color: var(--ink2);
+  padding: 32px 0;
+}
+
+/* ── due colonne (Fascicolo, Quiz) ───────────────────────────────────────── */
+
+.cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+.colTitle {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  margin: 0 0 8px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 0;
+  font: inherit;
+  font-size: 16px;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 150ms ease, padding 150ms var(--ease);
+}
+.item:hover,
+.itemOn {
+  background: var(--hover);
+  border-radius: var(--r);
+  padding: 0 16px;
+  margin: 0 -16px;
+  width: calc(100% + 32px);
+  border-bottom-color: transparent;
+}
+.itemStatic {
+  cursor: default;
+}
+.itemStatic:hover {
+  background: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  border-bottom-color: var(--line);
+}
+.item > span:last-child {
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.item > span.todo {
+  color: var(--ink);
+  font-weight: 500;
+}
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 40px;
+}
+.foot b {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+}
+.foot span {
+  font-size: 14px;
+  color: var(--ink2);
+}
+
+/* quiz: argomenti da rivedere */
+.topic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 160px 44px;
+  gap: 16px;
+  align-items: center;
+  min-height: 52px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.bar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar > i {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: 2px;
+}
+.pct {
+  color: var(--ink2);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.sess {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sess b {
+  display: block;
+  font-size: 16px;
+  font-weight: 400;
+}
+.sess small {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.sess > span {
+  color: var(--ink2);
+  white-space: nowrap;
+}
+
+/* ── pannello: righe a due livelli, card piatta ──────────────────────────── */
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 76px;
+  padding: 14px 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.line:active {
+  opacity: 0.55;
+}
+.lineStatic {
+  cursor: default;
+}
+.lineStatic:active {
+  opacity: 1;
+}
+.line > span:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.line b {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+}
+.line small {
+  display: block;
+  font-size: 14px;
+  color: var(--ink2);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lines {
+  margin-top: 16px;
+}
+.flat {
+  margin-top: 28px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: 20px;
+  padding: 22px 24px;
+}
+.flat h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.flat p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.flat .cta {
+  margin-top: 16px;
+}
+.flatLink {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+.hint {
+  font-size: 13px;
+  color: var(--ink2);
+  margin: 8px 0 0;
+}
+.score {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+}
+.score > span:last-child {
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* corpo della voce del Fascicolo di oggi dentro il pannello */
+.entry {
+  margin-top: 4px;
+}
+
+/* ── telefono (390) ──────────────────────────────────────────────────────── */
+
+@media (max-width: 760px) {
+  .cards,
+  .cards3 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .hero {
+    display: block;
+    padding: 18px 20px;
+    margin-bottom: 28px;
+  }
+  .hero > :last-child {
+    width: 100%;
+    margin-top: 14px;
+  }
+  .cols {
+    grid-template-columns: 1fr;
+  }
+  .cols > * + * {
+    margin-top: 32px;
+  }
+  .lesson {
+    grid-template-columns: 44px minmax(0, 1fr);
+    row-gap: 2px;
+  }
+  .lesson .state {
+    grid-column: 2;
+    font-size: 14px;
+  }
+  .topic {
+    grid-template-columns: minmax(0, 1fr) 80px 40px;
+  }
+  .foot {
+    display: block;
+  }
+  .foot > :last-child {
+    margin-top: 12px;
+  }
+}
