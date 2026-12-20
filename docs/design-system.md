@@ -75,6 +75,72 @@
   spiegazione), marcato `data-scroll-ok`; l'e2e controlla che nient'altro
   scorra.
 
+### 0.2 UI v2 «come Airbnb» (piano `plans/ui/001-web-ui-v2-airbnb.md`, dicembre 2026)
+
+> **Vince su tutto ciò che segue in questo documento** (§2 colori, §3 pesi, §4
+> raggi, §4b clay, §4b-bis capsule, §5 ombre): quelle sezioni descrivono lo
+> stato di prima e restano per storia. Priorità di ogni lavoro di frontend:
+> **fluidità**, poi **esperienza utente**, poi **aspetto Airbnb** (1:1 con la
+> schermata Airbnb equivalente; se non c'è, col suo design system).
+> Il backoffice interno (`backoffice/**`, `backoffice-sign-in`) è fuori dal
+> perimetro v2 e resta com'è.
+
+**Colori.** Testo e CTA `#222222` (`--primary`, `--navy-900`), secondari
+`#6a6a6a`, fili `#ebebeb` (righe) e `#dddddd`/`#b0b0b0` (controlli). Il **lime
+`--brand` (#C8F169) è solo il brand**: «oggi» nel calendario, badge delle
+notifiche, linea dell'ora, voce attiva puntuale. Testo o icone sopra il lime
+in `--brand-on` (verde scuro calcolato), mai nero. Tinte derivate solo con
+`oklch(from var(--brand) …)`. Niente rosa, giallo, navy o blu
+nell'interfaccia; i colori che sono **dati** (palette istruttori, tipi di
+guida, stati) restano. Errori `#c13515`.
+
+**Raggio unico.** `--radius` = **12px** per tutto: bottoni, CTA, campi, card,
+dialog, menu, caselle di scelta. Tondi solo avatar, giorni del calendario e
+il fondo al passaggio dei bottoni-icona. Niente capsule (la regola comune 11
+qui vale come «un raggio solo»; da allineare nel blocco condiviso).
+
+**Tipografia.** Testo regolare (400); **semibold (600) solo nei titoli** e
+nelle CTA; mai 700/800. Titoli di pagina 32 semibold, di sezione 18
+semibold, righe 16 regolare con descrizione 14 `#6a6a6a`.
+
+**Controlli.**
+| Elemento | Forma |
+|---|---|
+| Campo (`Input`, `Textarea`, `SelectTrigger`, data, ora, `PROTO_INPUT`, `SETTINGS_SELECT_TRIGGER`) | alto **48**, testo 16 regolare, filo 1px `#B0B0B0`, fuoco **2px `#222`** |
+| `Button` primario | pieno `#222`, testo bianco 600, alto 48 nei form |
+| `Button` secondario | grigio pieno `#F2F2F2`, testo `#222` |
+| `Button` outline | filo `#dddddd` su bianco |
+| Casella di scelta (`ToggleChip`, patenti, giorni) | bianca col raggio unico; spenta filo 1px `#dddddd` testo `#929292`; accesa filo **1,5px `#222`** testo `#222` |
+| Segmentato (`SegmentedControl` unico, trascinabile) | binario `#F2F2F2`, indicatore bianco, niente bordo nero |
+| Interruttore | piatto, acceso `#222` |
+| X di dialog, sheet, drawer, popover | **nuda**, bersaglio 44, tondo `#F7F7F7` solo al passaggio |
+| Ombre | piatte: filo 1px per le superfici, `0 8px 28px rgba(0,0,0,.18–.28)` solo per ciò che galleggia (menu, dialog, cartelli) |
+
+Componenti vicini hanno la stessa altezza. Sempre componenti nostri, mai
+quelli nativi del browser: form con `noValidate` e controllo nostro (niente
+fumetti «Please fill out this field»), niente picker nativi né icona
+orologio.
+
+**Impaginazione.**
+- **Righe piatte a filo** `#ebebeb` (stile Account Airbnb), niente riquadri
+  bordati intorno a un solo gruppo di controlli, mai box nel box. Restano
+  bordate solo le anteprime (es. «Come la vede l'istruttore») e le mappe.
+- Righe intere cliccabili (hover `#F7F7F7`, Invio/Spazio, al più un chevron),
+  mai un bottone «Dettaglio» per riga.
+- **Niente pillole, tag, maiuscole, contatori sotto i titoli, righe di
+  servizio**, icone 3D dentro le righe. Le informazioni secondarie sono testo.
+- Errori **in riga** sotto il campo o sopra la CTA (icona + testo `#c13515`),
+  mai riquadri rossi o verdi.
+- Nelle Impostazioni una sola larghezza di contenuto (`max-w-[860px]`
+  dell'overlay) per tutte le sottopagine.
+- **Flussi a passi centrati** (genitore, invito, onboarding): da `md` la CTA
+  segue subito il contenuto; la barra fissa in fondo solo su telefono.
+- Dati già in mano = niente skeleton; lo skeleton ha la forma vera e sfuma
+  nei dati.
+
+**Prima di dire finito**: catture a 1440 (e 390 dove serve) di ogni
+schermata toccata; `data-testid` e `aria-label` invariati.
+
 ---
 
 ## 1. Stack UI
@@ -89,6 +155,9 @@
 ---
 
 ## 2. Palette — bianco/nero (2026-09)
+
+> **Superata in parte dalla UI v2 (§0.2)**: `--primary` oggi è `#222222`,
+> si aggiunge il lime `--brand` come solo colore di marca.
 
 > **Attenzione:** questa sezione fino al 2026-09-17 descriveva ancora il rosa
 > `#EC4899` della prima versione, rimosso dal codice col redesign Airbnb di
@@ -180,6 +249,10 @@ CSS utility classes definite in `globals.css`:
 ---
 
 ## 4. Border Radius
+
+> **Superata dalla UI v2 (§0.2)**: `--radius` è **12px** e vale per tutto
+> (campi alti 48, bottoni, card, dialog); niente capsule. Le tabelle qui sotto,
+> e §4b/§4b-bis, descrivono lo stato di prima.
 
 Definiti via `--radius: 0.875rem` (**14px**) in `:root`:
 

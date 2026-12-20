@@ -52,7 +52,7 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
 - Zod for input validation, `formatError()` for error responses
 - Kebab-case file names, PascalCase component exports
 - Short imperative commit messages, single-change scope
-- UI: Radix UI + Tailwind CSS 4 + CVA. Colors: 70% neutrals, 20% pink (`#EC4899`), 10% yellow (`#FACC15`)
+- UI: Radix UI + Tailwind CSS 4 + CVA. Colori (UI v2, dic 2026): bianco e neutri, testo e CTA `#222222`, lime `--brand` (#C8F169) solo come brand; niente rosa, giallo, navy o blu nell'interfaccia (restano i colori che sono dati). Raggio unico `--radius` 12px. Regole complete in `docs/design-system.md` §0.2
 - Icons: `@tabler/icons-react` and `lucide-react`
 - Env: `.env.dev`, `.env.staging`, `.env.prod` via `DOTENV_CONFIG_PATH`. Never commit `.env.*`. Staging = isolated DB + `APP_ENV=staging` (external sends no-op). See `docs/architecture/environments.md`.
 - Run `pnpm lint` before PRs
