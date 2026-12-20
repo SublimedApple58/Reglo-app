@@ -2,14 +2,16 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+
+import AuthShell from "@/app/[locale]/(signin)/auth-shell";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+  FormError,
+  INPUT_CLASS,
+  LABEL_CLASS,
+  LINK_CLASS,
+  PasswordField,
+  SubmitButton,
+} from "@/app/[locale]/(signin)/auth-form-ui";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   acceptCompanyInvite,
@@ -17,8 +19,6 @@ import {
   acceptCompanyInviteWithPassword,
   getCompanyInviteContext,
 } from "@/lib/actions/invite.actions";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { signOutUser } from "@/lib/actions/user.actions";
 import { setActiveCompany } from "@/lib/actions/company.actions";
 
@@ -34,6 +34,21 @@ type InviteDetails = {
   sessionEmail: string | null;
 };
 
+/**
+ * Invito a entrare in un'autoscuola. UI v2: stessa pagina dell'accesso
+ * (`AuthShell` senza pannello), titolo, una riga d'aiuto e il form; niente
+ * card, niente riquadri colorati. I messaggi del server sono in inglese:
+ * a schermo mostriamo testi nostri in italiano.
+ */
+
+const TITLE_CLASS = "text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]";
+const SUB_CLASS = "mt-2 text-[16px] font-normal leading-[1.45] text-[#6a6a6a]";
+
+const acceptErrorText = (message?: string) =>
+  message && /password/i.test(message)
+    ? "Password non corretta."
+    : "Non siamo riusciti ad accettare l'invito. Riprova.";
+
 export default function InviteAcceptWrapper({
   token,
 }: {
@@ -42,15 +57,16 @@ export default function InviteAcceptWrapper({
   const [invite, setInvite] = useState<InviteDetails | null>(null);
   const [loading, setLoading] = useState(true);
   const [accepting, setAccepting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [unavailable, setUnavailable] = useState(false);
+  const [formError, setFormError] = useState("");
   const [name, setName] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const toast = useFeedbackToast();
   const router = useRouter();
   const params = useParams<{ locale?: string }>();
-  const locale = typeof params?.locale === "string" ? params.locale : undefined;
-  const base = locale ? `/${locale}` : "";
+  const locale = typeof params?.locale === "string" ? params.locale : "it";
+  const base = `/${locale}`;
 
   useEffect(() => {
     let isMounted = true;
@@ -58,7 +74,7 @@ export default function InviteAcceptWrapper({
       const res = await getCompanyInviteContext({ token });
       if (!isMounted) return;
       if (!res.success || !res.data) {
-        setError(res.message ?? "Invite not available.");
+        setUnavailable(true);
         setLoading(false);
         return;
       }
@@ -72,61 +88,53 @@ export default function InviteAcceptWrapper({
     };
   }, [token]);
 
-  const handleAccept = async () => {
-    setAccepting(true);
-    const res = await acceptCompanyInvite({ token });
+  const finish = (res: { success: boolean; message?: string }, onOk?: () => void) => {
     if (!res.success) {
-      toast.error({ description: res.message ?? "Invite failed." });
+      setFormError(acceptErrorText(res.message));
       setAccepting(false);
       return;
     }
-
-    toast.success({
-      title: "Invite accepted",
-      description: res.message ?? "You joined the company.",
-    });
-    router.push(`${base}/user/home`);
+    toast.success({ description: invite ? `Sei entrato in ${invite.companyName}.` : "Invito accettato." });
+    onOk?.();
   };
 
-  const handleAcceptWithPassword = async () => {
+  const handleAccept = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setFormError("");
     setAccepting(true);
-    const res = await acceptCompanyInviteWithPassword({ token, password });
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Invite failed." });
-      setAccepting(false);
+    finish(await acceptCompanyInvite({ token }), () => router.push(`${base}/user/home`));
+  };
+
+  const handleAcceptWithPassword = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!password) {
+      setFormError("Scrivi la password del tuo account.");
       return;
     }
-    toast.success({
-      title: "Invite accepted",
-      description: res.message ?? "You joined the company.",
-    });
+    setFormError("");
+    setAccepting(true);
+    finish(await acceptCompanyInviteWithPassword({ token, password }));
   };
 
-  const handleAcceptAndRegister = async () => {
-    setAccepting(true);
-    const res = await acceptCompanyInviteAndRegister({
-      token,
-      name,
-      password,
-      confirmPassword,
-    });
-    if (!res.success) {
-      toast.error({ description: res.message ?? "Invite failed." });
-      setAccepting(false);
+  const handleAcceptAndRegister = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!name.trim() || !password || !confirmPassword) {
+      setFormError("Compila tutti i campi per creare l'account.");
       return;
     }
-    toast.success({
-      title: "Invite accepted",
-      description: res.message ?? "You joined the company.",
-    });
+    setFormError("");
+    setAccepting(true);
+    finish(await acceptCompanyInviteAndRegister({ token, name, password, confirmPassword }));
   };
 
-  const handleGoToCompany = async () => {
+  const handleGoToCompany = async (event: React.FormEvent) => {
+    event.preventDefault();
     if (!invite) return;
+    setFormError("");
     setAccepting(true);
     const res = await setActiveCompany({ companyId: invite.companyId });
     if (!res.success) {
-      toast.error({ description: res.message ?? "Impossibile entrare." });
+      setFormError("Non siamo riusciti ad aprire l'autoscuola. Riprova.");
       setAccepting(false);
       return;
     }
@@ -139,164 +147,142 @@ export default function InviteAcceptWrapper({
     return invite.sessionEmail !== invite.email.toLowerCase();
   }, [invite]);
 
+  // Caricamento: lo scheletro ha la forma del titolo e della riga d'aiuto.
   if (loading) {
     return (
-      <div className="mx-auto flex min-h-[60vh] w-full max-w-xl items-center px-6">
-        <Card className="glass-panel glass-strong w-full">
-          <CardHeader>
-            <CardTitle>Caricamento invito</CardTitle>
-            <CardDescription>Verifica in corso.</CardDescription>
-          </CardHeader>
-        </Card>
-      </div>
+      <AuthShell locale={locale} withPanel={false}>
+        <div className="w-full" aria-busy="true" aria-label="Caricamento dell'invito">
+          <div className="h-[37px] w-64 animate-pulse rounded-[8px] bg-[#f2f2f2]" />
+          <div className="mt-3 h-5 w-80 max-w-full animate-pulse rounded-[6px] bg-[#f2f2f2]" />
+          <div className="mt-8 h-12 w-full animate-pulse rounded-[var(--radius)] bg-[#f2f2f2]" />
+        </div>
+      </AuthShell>
     );
   }
 
-  if (error || !invite) {
+  if (unavailable || !invite) {
     return (
-      <div className="mx-auto flex min-h-[60vh] w-full max-w-xl items-center px-6">
-        <Card className="glass-panel glass-strong w-full">
-          <CardHeader>
-            <CardTitle>Invito non disponibile</CardTitle>
-            <CardDescription>{error ?? "Invito non trovato."}</CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Button variant="outline" onClick={() => router.back()}>
-              Torna indietro
-            </Button>
-          </CardContent>
-        </Card>
-      </div>
+      <AuthShell locale={locale} withPanel={false}>
+        <div className="invite-fade w-full">
+          <h1 className={TITLE_CLASS}>Invito non disponibile</h1>
+          <p className={SUB_CLASS}>
+            Forse è scaduto o è già stato usato. Chiedi all&apos;autoscuola di mandartene uno nuovo.
+          </p>
+          <p className="mt-8 text-[14px] font-normal text-[#6a6a6a]">
+            Hai già un account?{" "}
+            <a href={`${base}/sign-in`} className={LINK_CLASS}>
+              Accedi
+            </a>
+          </p>
+        </div>
+      </AuthShell>
     );
   }
+
+  const roleText = invite.role === "admin" ? "amministratore" : "membro del team";
 
   return (
-    <div className="mx-auto flex min-h-[60vh] w-full max-w-xl items-center px-6">
-      <Card className="glass-panel glass-strong w-full">
-        <CardHeader>
-          <CardTitle>Invito a {invite.companyName}</CardTitle>
-          <CardDescription>
-            Sei stato invitato come {invite.role === "admin" ? "Admin" : "Member"}.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="rounded-xl border bg-muted/30 px-4 py-3 text-sm">
-              <p className="font-medium text-foreground">{invite.email}</p>
-              <p className="text-xs text-muted-foreground">
-                Accetta l&apos;invito per accedere al workspace della company.
-              </p>
-            </div>
+    <AuthShell locale={locale} withPanel={false}>
+      <div className="invite-fade w-full">
+        <h1 className={TITLE_CLASS}>Unisciti a {invite.companyName}</h1>
+        <p className={SUB_CLASS}>
+          Invito per <span className="text-[#222222]">{invite.email}</span> come {roleText}.
+        </p>
+
+        <div className="mt-8">
           {isWrongAccount ? (
-            <div className="space-y-3">
-              <div className="rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
-                Sei loggato con un&apos;email diversa da quella invitata.
-                Esci e accedi con {invite.email}.
-              </div>
-              <form action={signOutUser}>
-                <Button variant="outline" type="submit" className="w-full">
-                  Esci
-                </Button>
-              </form>
-            </div>
+            <form action={signOutUser} className="w-full">
+              <p className="mb-6 text-[16px] font-normal leading-[1.45] text-[#222222]">
+                Sei entrato con un&apos;altra email. Esci e accedi con {invite.email}.
+              </p>
+              <SubmitButton>Esci</SubmitButton>
+            </form>
           ) : invite.alreadyMember ? (
-            <div className="space-y-3">
-              <div className="rounded-xl border border-primary/20 bg-primary/5 px-4 py-3 text-sm">
-                Sei gi&agrave; membro di questa company.
+            invite.isAuthenticated ? (
+              <form onSubmit={handleGoToCompany} noValidate className="w-full">
+                <p className="mb-6 text-[16px] font-normal leading-[1.45] text-[#222222]">
+                  Fai già parte di questa autoscuola.
+                </p>
+                {formError ? <FormError>{formError}</FormError> : null}
+                <SubmitButton pending={accepting}>Apri l&apos;autoscuola</SubmitButton>
+              </form>
+            ) : (
+              <div className="w-full">
+                <p className="mb-6 text-[16px] font-normal leading-[1.45] text-[#222222]">
+                  Fai già parte di questa autoscuola: accedi per entrare.
+                </p>
+                <a
+                  href={`${base}/sign-in?callbackUrl=${encodeURIComponent(`${base}/invite/${token}`)}`}
+                  className="flex h-12 w-full items-center justify-center rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
+                >
+                  Accedi
+                </a>
               </div>
-              {invite.isAuthenticated ? (
-                <Button
-                  onClick={handleGoToCompany}
-                  disabled={accepting}
-                  className="w-full"
-                >
-                  {accepting ? "Caricamento..." : "Vai alla company"}
-                </Button>
-              ) : (
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    router.push(
-                      `${base}/sign-in?callbackUrl=${encodeURIComponent(
-                        `${base}/invite/${token}`
-                      )}`
-                    )
-                  }
-                  className="w-full"
-                >
-                  Accedi per continuare
-                </Button>
-              )}
-            </div>
+            )
           ) : invite.isAuthenticated ? (
-            <div className="flex items-center justify-end gap-3">
-              <Button variant="outline" onClick={() => router.back()}>
-                Annulla
-              </Button>
-              <Button onClick={handleAccept} disabled={accepting}>
-                {accepting ? "Accettazione..." : "Accetta invito"}
-              </Button>
-            </div>
+            <form onSubmit={handleAccept} noValidate className="w-full">
+              {formError ? <FormError>{formError}</FormError> : null}
+              <SubmitButton pending={accepting}>Accetta l&apos;invito</SubmitButton>
+              <p className="mt-5 text-center">
+                <button type="button" onClick={() => router.back()} className={`${LINK_CLASS} cursor-pointer`}>
+                  Non ora
+                </button>
+              </p>
+            </form>
           ) : invite.hasAccount ? (
-            <div className="space-y-3">
-              <div className="space-y-2">
-                <Label htmlFor="invite-password">Password</Label>
-                <Input
+            <form onSubmit={handleAcceptWithPassword} noValidate className="w-full">
+              <div className="mb-6">
+                <PasswordField
                   id="invite-password"
-                  type="password"
+                  label="Password"
                   value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  onChange={setPassword}
+                  autoComplete="current-password"
                 />
               </div>
-              <Button
-                onClick={handleAcceptWithPassword}
-                disabled={accepting || !password}
-                className="w-full"
-              >
-                {accepting ? "Accettazione..." : "Accetta invito"}
-              </Button>
-            </div>
+              {formError ? <FormError>{formError}</FormError> : null}
+              <SubmitButton pending={accepting}>Accetta l&apos;invito</SubmitButton>
+            </form>
           ) : (
-            <div className="space-y-3">
-              <div className="space-y-2">
-                <Label htmlFor="invite-name">Nome completo</Label>
-                <Input
+            <form onSubmit={handleAcceptAndRegister} noValidate className="w-full">
+              <label htmlFor="invite-name" className={LABEL_CLASS}>
+                Nome completo
+              </label>
+              <div className="mb-4">
+                <input
                   id="invite-name"
                   value={name}
                   onChange={(event) => setName(event.target.value)}
-                  placeholder="Nome e Cognome"
+                  placeholder="Nome e cognome"
+                  autoComplete="name"
+                  className={INPUT_CLASS}
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="invite-password-new">Password</Label>
-                <Input
+              <div className="mb-4">
+                <PasswordField
                   id="invite-password-new"
-                  type="password"
+                  label="Password"
                   value={password}
-                  onChange={(event) => setPassword(event.target.value)}
+                  onChange={setPassword}
+                  autoComplete="new-password"
                 />
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="invite-password-confirm">Conferma password</Label>
-                <Input
+              <div className="mb-6">
+                <PasswordField
                   id="invite-password-confirm"
-                  type="password"
+                  label="Conferma password"
                   value={confirmPassword}
-                  onChange={(event) => setConfirmPassword(event.target.value)}
+                  onChange={setConfirmPassword}
+                  autoComplete="new-password"
                 />
               </div>
-              <Button
-                onClick={handleAcceptAndRegister}
-                disabled={
-                  accepting || !name.trim() || !password || !confirmPassword
-                }
-                className="w-full"
-              >
-                {accepting ? "Creazione..." : "Crea account e accetta"}
-              </Button>
-            </div>
+              {formError ? <FormError>{formError}</FormError> : null}
+              <SubmitButton pending={accepting}>Crea l&apos;account ed entra</SubmitButton>
+            </form>
           )}
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+      </div>
+      <style>{`@keyframes invite-fade{from{opacity:0}}.invite-fade{animation:invite-fade 180ms cubic-bezier(.33,1,.68,1) both}`}</style>
+    </AuthShell>
   );
 }
