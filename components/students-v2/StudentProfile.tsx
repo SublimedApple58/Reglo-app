@@ -86,10 +86,31 @@ import s from "./students.module.css";
 
 /* ── icone (dall'anteprima: tessere tratto 1,5 a 32, fatti 1,6 a 22) ───── */
 
-const TileIcon = ({ children }: { children: React.ReactNode }) => (
-  <svg className={p.tileIc} width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    {children}
-  </svg>
+/*
+ * Tessere: icone 3D della web app (Tiziano, 20/12: «equilibrio» come Aula e la
+ * sala quiz, 3D sulle card principali, a linea i livelli secondari). Già in
+ * `public/images`, PNG trasparenti; misura fissa, quindi niente salti.
+ */
+const TILE_3D = {
+  percorso: "/images/3d/aula-presentazioni-3d.png",
+  prenotazioni: "/images/nav/agenda-3d.png",
+  crediti: "/images/3d/salvadanaio-ambra.png",
+  luoghi: "/images/nav/road-3d.png",
+  contatti: "/images/3d/aula-quiz-classe-3d.png",
+  documenti: "/images/3d/cartellina.png",
+} as const;
+/** Dalla lista, prima di aprire una scheda: le icone sono già in cache al primo disegno. */
+export function warmTileIcons() {
+  if (typeof window === "undefined") return;
+  for (const src of Object.values(TILE_3D)) {
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+  }
+}
+const TileIcon = ({ src }: { src: string }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img className={p.tileIc} src={src} alt="" width={56} height={56} decoding="async" draggable={false} />
 );
 const FactIcon = ({ children }: { children: React.ReactNode }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -663,23 +684,23 @@ export function StudentProfile({
   /* ── tessere ──────────────────────────────────────────────────────────── */
   const sub = (text: string | null) => (profile && text !== null ? <span className={p.fade}>{text}</span> : <SkBar w={150} h={12} />);
   const hours = summary ? hoursFigure(summary) : null;
-  const tiles: Array<{ k: Sheet; icon: React.ReactNode; title: string; text: string | null }> = [
+  const tiles: Array<{ k: Sheet; icon: string; title: string; text: string | null }> = [
     {
       k: "percorso",
-      icon: I.chart,
+      icon: TILE_3D.percorso,
       title: "Percorso",
       text: [hours?.long, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
     },
-    { k: "prenotazioni", icon: I.calendar, title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null },
-    ...(hasCredits(mode) ? [{ k: "crediti" as Sheet, icon: I.coin, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
+    { k: "prenotazioni", icon: TILE_3D.prenotazioni, title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null },
+    ...(hasCredits(mode) ? [{ k: "crediti" as Sheet, icon: TILE_3D.crediti, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
     {
       k: "luoghi",
-      icon: I.pin,
+      icon: TILE_3D.luoghi,
       title: locations.length ? "Luoghi e disponibilità" : "Disponibilità",
       text: profile ? placesLine(row, profile.availability, locations) : null,
     },
-    { k: "contatti", icon: I.phone, title: "Contatti e accesso", text: reg ? contactsLine(reg, Boolean(row?.neverAccessed)) : null },
-    { k: "documenti", icon: I.doc, title: "Documenti", text: profile ? documentsLine(profile.media) : null },
+    { k: "contatti", icon: TILE_3D.contatti, title: "Contatti e accesso", text: reg ? contactsLine(reg, Boolean(row?.neverAccessed)) : null },
+    { k: "documenti", icon: TILE_3D.documenti, title: "Documenti", text: profile ? documentsLine(profile.media) : null },
   ];
 
   /* ── contenuto del pannello ───────────────────────────────────────────── */
@@ -1406,7 +1427,7 @@ export function StudentProfile({
         <div className={p.tiles}>
           {tiles.map((t) => (
             <button key={t.k} type="button" className={p.tile} onClick={() => reg && open(t.k)} aria-disabled={!reg || undefined}>
-              <TileIcon>{t.icon}</TileIcon>
+              <TileIcon src={t.icon} />
               <h3>{t.title}</h3>
               <div className={p.tileSub}>{sub(t.text)}</div>
             </button>

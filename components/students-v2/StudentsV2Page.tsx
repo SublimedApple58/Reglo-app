@@ -58,7 +58,7 @@ import {
 } from "./model";
 import { bulkBlockPanel, filtersPanel, type FiltersSub } from "./panels";
 import { loadProfile } from "./profile-cache";
-import { StudentProfile } from "./StudentProfile";
+import { StudentProfile, warmTileIcons } from "./StudentProfile";
 import { lastTabs, patchBoot, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
 import { AwaitingList, FormerView, LateView, ListSkeleton, PhaseList, SeatsBar, TodayView } from "./views";
@@ -90,6 +90,11 @@ export function StudentsV2Page() {
   /* ── filtri salvati per autoscuola (come la lista di oggi, REG-841) ───── */
   const [filters, setFilters] = React.useState<ListFilters>(NO_FILTERS);
   const filtersFor = React.useRef<string | null>(null);
+  // icone 3D delle tessere: in cache prima che si apra una scheda
+  React.useEffect(() => {
+    const t = window.setTimeout(warmTileIcons, 600);
+    return () => window.clearTimeout(t);
+  }, []);
   React.useEffect(() => {
     if (!companyId) return;
     let saved = parseStudentFilters(null);

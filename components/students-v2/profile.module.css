@@ -288,10 +288,14 @@
   outline-offset: 2px;
 }
 .tileIc {
-  margin-bottom: auto;
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  margin: -4px 0 auto -4px;
+  user-select: none;
 }
 .tile h3 {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   font-size: 18px;
   font-weight: 600;
   letter-spacing: -0.3px;
@@ -558,6 +562,10 @@
   .tile {
     min-height: 0;
     padding: 18px 20px 16px;
+  }
+  .tileIc {
+    width: 48px;
+    height: 48px;
   }
   .tile h3 {
     font-size: 17px;
