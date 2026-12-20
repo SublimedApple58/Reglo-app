@@ -383,12 +383,12 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
             Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
           </div>
         ) : (
-          <div className="mt-3 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
+          <div className="mt-3 border-t border-[#ebebeb]">
             {customs.map((loc) => (
               <div
                 key={loc.id}
                 data-testid={`location-row-${loc.id}`}
-                className="flex items-center justify-between gap-3 border-b border-[#ebebeb] py-3 pl-4 pr-2 last:border-b-0"
+                className="flex items-center justify-between gap-3 border-b border-[#ebebeb] py-3 pr-0"
               >
                 <div className="flex min-w-0 items-start gap-3">
                   <MapPin className="mt-0.5 size-[18px] shrink-0 text-[#222222]" strokeWidth={1.5} />

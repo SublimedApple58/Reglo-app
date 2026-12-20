@@ -378,11 +378,11 @@ function NationalHolidaysCard({
   const year = new Date().getFullYear();
   const activeCount = NATIONAL_HOLIDAYS.length - disabledIds.length;
   return (
-    <div className="mt-4 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
+    <div className="mt-4 border-y border-[#ebebeb]">
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-full cursor-pointer select-none items-center justify-between bg-white px-4 py-3.5 transition-colors hover:bg-[#f7f7f7]"
+        className="flex w-full cursor-pointer select-none items-center justify-between py-4"
       >
         <span className="text-[15px] font-normal text-[#222222]">
           Mostra festività ({activeCount})
@@ -393,13 +393,13 @@ function NationalHolidaysCard({
         />
       </button>
       {open && (
-        <div className="flex flex-col gap-px border-t border-[#ebebeb] p-1.5">
+        <div className="flex flex-col gap-px border-t border-[#ebebeb] py-1.5">
           {NATIONAL_HOLIDAYS.map((holiday) => {
             const active = !disabledIds.includes(holiday.id);
             return (
               <div
                 key={holiday.id}
-                className="flex cursor-pointer items-center justify-between rounded-[8px] px-3 py-2.5 transition-colors hover:bg-[#f7f7f7]"
+                className="-mx-3 flex cursor-pointer items-center justify-between rounded-[8px] px-3 py-2.5 transition-colors hover:bg-[#f7f7f7]"
                 onClick={() => onToggle(holiday.id)}
               >
                 <div className={cn("flex items-center gap-3", active ? "text-[#6a6a6a]" : "text-[#c0c0c0]")}>
@@ -519,7 +519,7 @@ export function ExceptionsList({
   compact?: boolean;
 }) {
   return (
-    <div className={cn(!compact && "mt-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white")}>
+    <div className={cn(!compact && "mt-4 border-y border-[#ebebeb]")}>
       {EXCEPTION_ROWS.map((row, i) => {
         const checked = value[row.key];
         const toggle = () => {
@@ -532,7 +532,7 @@ export function ExceptionsList({
           <div
             key={row.key}
             className={cn(
-              compact ? "py-3 pl-10 pr-5" : "px-5 py-4",
+              compact ? "py-3 pl-5" : "py-4",
               i > 0 && !compact && "border-t border-[#ebebeb]",
             )}
           >
@@ -685,13 +685,13 @@ function StudentBookingField({
             exit={{ height: 0, opacity: 0, overflow: "hidden" }}
             transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <div className="mt-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white">
+            <div className="mt-4 border-y border-[#ebebeb]">
               {LICENSE_PATH_BUCKETS.map((bucket, i) => {
                 const mode = bucketMode(bucket.key);
                 const ex = bucketExceptions(bucket.key);
                 return (
                   <div key={bucket.key} className={cn(i > 0 && "border-t border-[#ebebeb]")}>
-                    <div className="flex items-center justify-between gap-4 px-5 py-3.5">
+                    <div className="flex items-center justify-between gap-4 py-3.5">
                       <div className="min-w-0">
                         <div className="text-[15px] font-normal text-[#222222]">{bucket.label}</div>
                         <div className="mt-0.5 text-[13px] font-normal text-[#6a6a6a]">{bucket.cats}</div>
@@ -761,7 +761,7 @@ function StudentBookingField({
             exit={{ height: 0, opacity: 0, overflow: "hidden" }}
             transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <div className="mt-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white px-5 py-4 text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
+            <div className="mt-4 max-w-[620px] text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
               Gli allievi non possono prenotare in nessun caso e non ricevono notifiche di posti liberi. Le guide le
               fissano istruttori e segreteria.
             </div>

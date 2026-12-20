@@ -100,7 +100,7 @@ function ItemRow({
       whileDrag={{ scale: 1.01, boxShadow: "0 6px 20px rgba(0,0,0,0.12)" }}
     >
       {/* A 390 stelle e scala scendono sotto il nome. */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pl-3 pr-1">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2 pr-0">
         <button
           type="button"
           onPointerDown={(e) => !disabled && controls.start(e)}
@@ -318,7 +318,7 @@ export function EvaluationSheetPane() {
       </div>
 
       <h3 className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Voci</h3>
-      <div className="mt-3 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]">
+      <div className="mt-3 border-t border-[#ebebeb]">
         <Reorder.Group
           axis="y"
           values={items}
@@ -343,7 +343,7 @@ export function EvaluationSheetPane() {
             type="button"
             onClick={addItem}
             disabled={saving}
-            className="flex w-full cursor-pointer items-center gap-2 bg-white px-4 py-3.5 text-left text-[15px] font-normal text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+            className="flex w-full cursor-pointer items-center gap-2 py-3.5 text-left text-[15px] font-normal text-[#222222] underline-offset-2 hover:underline"
           >
             <Plus className="size-3.5" strokeWidth={2} />
             Aggiungi voce

@@ -272,7 +272,7 @@ function LocatedRangeList({
   dayLabel?: string;
 }) {
   return (
-    <div className="mb-4 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]" data-testid="located-range-list">
+    <div className="mb-4 border-t border-[#ebebeb]" data-testid="located-range-list">
       <AnimatePresence initial={false}>
         {ranges.map((r, i) => {
           const span = `${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)}`;
@@ -283,7 +283,7 @@ function LocatedRangeList({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="grid grid-cols-[auto_1fr_44px] items-center gap-3 border-b border-[#ebebeb] py-3 pl-4 pr-2"
+              className="grid grid-cols-[auto_1fr_44px] items-center gap-3 border-b border-[#ebebeb] py-3 pr-0"
               data-testid="located-range-row"
             >
               <TimeBand range={r} onSide={(side, v) => onSide(i, side, v)} />
@@ -314,7 +314,7 @@ function LocatedRangeList({
       <button
         type="button"
         onClick={onAdd}
-        className="flex w-full cursor-pointer items-center gap-2 bg-white px-4 py-3.5 text-left text-[15px] font-normal text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+        className="flex w-full cursor-pointer items-center gap-2 py-3.5 text-left text-[15px] font-normal text-[#222222] underline-offset-2 hover:underline"
       >
         <Plus className="size-3.5" strokeWidth={2} />
         Aggiungi fascia

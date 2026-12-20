@@ -586,7 +586,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         </button>
       </div>
       {openPanel === "colors" && (
-        <div className="mt-3 rounded-[var(--radius)] border border-[#ebebeb] p-4">
+        <div className="mt-3 border-b border-[#ebebeb] pb-4">
           <p className="text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             Tocca una voce per cambiarne il colore. &laquo;Colore standard&raquo; ripristina la
             palette Reglo.
@@ -623,7 +623,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       )}
 
       {openPanel === "exceptions" && (
-        <div className="mt-3 rounded-[var(--radius)] border border-[#ebebeb] p-4">
+        <div className="mt-3 border-b border-[#ebebeb] pb-4">
           <p className="text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             Regole pronte all&apos;uso che vincono sul criterio scelto: le guide che
             corrispondono prendono il colore dell&apos;eccezione. Tocca il colore per
