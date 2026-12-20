@@ -57,16 +57,16 @@ export function VoiceInactiveState() {
       </div>
       {sent ? (
         <div className="mt-6 flex flex-col items-center">
-          <div className="flex items-center gap-2.5 rounded-full bg-[#e7f6ec] px-5 py-2.5">
-            <Check className="size-4 text-[#1a7f50]" strokeWidth={2.4} />
-            <span className="text-sm font-semibold text-[#1a7f50]">
+          <div className="flex items-center gap-2.5">
+            <Check className="size-4 text-[#222222]" strokeWidth={2.2} />
+            <span className="text-base font-normal text-[#222222]">
               Richiesta inviata! Il team Reglo ti ricontatterà a breve.
             </span>
           </div>
           <button
             type="button"
             onClick={() => router.push(assistenzaUrl)}
-            className="mt-4 cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 hover:text-navy-900"
+            className="mt-4 cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 hover:decoration-2"
           >
             Apri il centro assistenza
           </button>

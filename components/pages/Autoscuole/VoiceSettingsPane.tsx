@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertTriangle, X } from "lucide-react";
+import { X } from "lucide-react";
 
 import {
   getAutoscuolaSettings,
@@ -87,10 +87,10 @@ const normalizeDays = (days: number[]) =>
 
 // ─── Small primitives (stile proto) ──────────────────────────────────────────
 
-const fieldLabelClass = "mb-2 text-xs font-semibold text-[#555555]";
+const fieldLabelClass = "mb-2 text-[14px] font-normal text-[#222222]";
 
 const textareaClass =
-  "w-full resize-y rounded-[var(--radius)] border-[1.5px] border-[#dddddd] bg-white px-3.5 py-3 text-sm font-medium leading-[1.6] text-foreground outline-none transition focus:border-navy-900";
+  "w-full resize-y rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-4 py-3 text-[16px] font-normal leading-[1.5] text-foreground outline-none transition focus:border-navy-900";
 
 /** Riga impostazione con toggle a destra (hairline sotto, stile proto config). */
 function ToggleRow({
@@ -116,7 +116,7 @@ function ToggleRow({
       )}
     >
       <div className="min-w-0">
-        <div className="text-sm font-semibold text-foreground">{label}</div>
+        <div className="text-base font-normal text-[#222222]">{label}</div>
         <div className="mt-0.5 text-[13px] font-medium leading-normal text-[#929292]">
           {description}
         </div>
@@ -456,7 +456,7 @@ export function VoiceSettingsPane() {
             className="mb-5 select-none object-contain"
           />
           <div className="text-xl font-semibold tracking-[-0.2px] text-foreground">Linea Telefonica</div>
-          <div className="mt-3 max-w-[440px] text-[15px] font-medium leading-[1.55] text-[#6a6a6a] [text-wrap:pretty]">
+          <div className="mt-3 max-w-[440px] text-base font-normal leading-[1.5] text-[#6a6a6a] [text-wrap:pretty]">
             La segretaria AI risponde alle chiamate 24/7 al posto tuo, dando risposte immediate agli
             allievi. Attiva la linea ora per alleggerire la segreteria e non perdere nessun contatto.
           </div>
@@ -484,12 +484,12 @@ export function VoiceSettingsPane() {
         <div>
           <div className="flex items-start justify-between gap-4 border-b border-[#ebebeb] py-5">
             <div>
-              <div className="text-base font-semibold text-foreground">Numero della segretaria</div>
+              <div className="text-base font-normal text-[#222222]">Numero della segretaria</div>
               <div className="mt-1.5 max-w-[520px] text-[13px] font-medium leading-normal text-[#929292]">
                 Il numero a cui rispondono le chiamate.
               </div>
             </div>
-            <span className="shrink-0 text-[15px] font-semibold tracking-[0.2px] text-foreground">
+            <span className="shrink-0 text-base font-normal tabular-nums text-[#222222]">
               {voiceDisplayNumber ?? "—"}
             </span>
           </div>
@@ -498,7 +498,7 @@ export function VoiceSettingsPane() {
             {!handoffEditing ? (
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="text-base font-semibold text-foreground">Numero di telefono</div>
+                  <div className="text-base font-normal text-[#222222]">Numero di telefono</div>
                   <div className="mt-1 text-sm font-medium text-[#6a6a6a]">
                     {voiceHandoffPhone?.trim() || "—"}
                   </div>
@@ -519,7 +519,7 @@ export function VoiceSettingsPane() {
               </div>
             ) : (
               <div>
-                <div className="text-base font-semibold text-foreground">Numero di telefono</div>
+                <div className="text-base font-normal text-[#222222]">Numero di telefono</div>
                 <input
                   type="tel"
                   value={handoffDraft}
@@ -554,7 +554,7 @@ export function VoiceSettingsPane() {
 
           <div className="flex items-center justify-between gap-4 py-5">
             <div>
-              <div className="text-base font-semibold text-foreground">Linea attiva</div>
+              <div className="text-base font-normal text-[#222222]">Linea attiva</div>
               <div className="mt-1 text-[13px] font-medium leading-normal text-[#929292]">
                 La segretaria risponde alle chiamate. Disattivala per fermarla.
               </div>
@@ -572,7 +572,7 @@ export function VoiceSettingsPane() {
       {activeSubTab === "comportamento" && (
         <div>
           <div className="mb-3">
-            <div className="text-sm font-semibold text-foreground">Azioni consentite</div>
+            <div className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Azioni consentite</div>
             <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
               Clicca per scegliere cosa può fare l&apos;assistente
             </div>
@@ -594,7 +594,7 @@ export function VoiceSettingsPane() {
                     saving && "opacity-60",
                   )}
                 >
-                  <div className="mb-0.5 text-[13px] font-semibold text-foreground">
+                  <div className="mb-0.5 text-[15px] font-normal text-[#222222]">
                     {option.label}
                   </div>
                   <div className="text-[13px] font-normal text-[#6a6a6a]">{option.description}</div>
@@ -673,10 +673,10 @@ export function VoiceSettingsPane() {
                   onClick={() => toggleDay(day.value)}
                   disabled={savingKey === `day-${day.value}`}
                   className={cn(
-                    "cursor-pointer select-none rounded-full border-[1.5px] px-3.5 py-2 text-[13px] font-semibold transition-colors",
+                    "h-10 min-w-[52px] cursor-pointer select-none rounded-[var(--radius)] bg-white px-3 text-[14px] font-normal transition-[box-shadow,color] duration-200",
                     active
-                      ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#222222]"
-                      : "border-[#e0e0e0] bg-white text-[#666666] hover:border-[#c9c9c9]",
+                      ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
+                      : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
                     savingKey === `day-${day.value}` && "opacity-60",
                   )}
                 >
@@ -819,44 +819,39 @@ export function VoiceSettingsPane() {
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.98, y: 4 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
-              className="relative w-[420px] max-w-[92vw] rounded-[var(--radius)] bg-white px-8 pb-7 pt-9 text-center shadow-[0_16px_56px_rgba(0,0,0,0.28)]"
+              className="relative w-[440px] max-w-[92vw] overflow-hidden rounded-[var(--radius)] bg-white text-left shadow-clay-overlay"
               onClick={(e) => e.stopPropagation()}
             >
-              <button
-                type="button"
-                onClick={() => setDeactivateOpen(false)}
-                aria-label="Chiudi"
-                className="absolute right-[18px] top-[18px] flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
-              >
-                <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
-              </button>
-              <div className="mx-auto mb-4 flex size-14 items-center justify-center rounded-full bg-[#fdf0ed]">
-                <AlertTriangle className="size-6 text-[#c13515]" strokeWidth={1.8} />
+              <div className="relative flex min-h-16 items-center justify-center border-b border-[#ebebeb] px-14">
+                <div className="text-[16px] font-semibold text-[#222222]">Disattivare la linea?</div>
+                <button
+                  type="button"
+                  onClick={() => setDeactivateOpen(false)}
+                  aria-label="Chiudi"
+                  className="absolute right-2.5 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
+                >
+                  <X className="size-4 text-[#222222]" strokeWidth={2} />
+                </button>
               </div>
-              <div className="mb-2 text-[19px] font-semibold tracking-[-0.2px] text-foreground">
-                Disattivare la linea?
-              </div>
-              <div className="mb-[22px] text-sm font-medium leading-[1.5] text-[#6a6a6a] [text-wrap:pretty]">
+              <div className="px-6 py-6 text-base font-normal leading-[1.5] text-[#222222] [text-wrap:pretty]">
                 La segretaria AI smetterà di rispondere alle chiamate. Gli allievi che chiamano non
                 riceveranno risposta finché non riattivi la linea.
               </div>
-              <div className="flex gap-3">
-                <Button
+              <div className="flex items-center justify-between gap-3 border-t border-[#ebebeb] px-6 py-4">
+                <button
                   type="button"
-                  variant="outline"
-                  size="bare"
                   onClick={() => setDeactivateOpen(false)}
-                  className="flex-1 px-5 py-3 text-sm"
+                  className="-ml-2 cursor-pointer rounded-[8px] px-2 py-[11px] text-base font-semibold text-[#222222] underline underline-offset-2 transition-colors hover:bg-[#f7f7f7]"
                 >
                   Annulla
-                </Button>
-                {/* REG-776: capsula rossa (azione distruttiva), attesa con i puntini */}
+                </button>
+                {/* UI v2: CTA nera come Airbnb, attesa con i puntini */}
                 <Button
                   type="button"
                   size="bare"
                   onClick={handleDeactivate}
                   loading={savingKey === "linea"}
-                  className="flex-1 bg-[#c13515] px-5 py-3 text-sm shadow-none hover:bg-[#a92d10]"
+                  className="h-12 min-w-[140px] px-6 text-base"
                 >
                   Disattiva
                 </Button>
