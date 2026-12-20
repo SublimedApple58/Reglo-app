@@ -5,7 +5,7 @@ import Image from "next/image";
 
 import { sendBroadcastPush } from "@/lib/actions/autoscuole.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -24,7 +24,7 @@ const DEST_OPTIONS = [
 ] as const;
 
 const fieldClass =
-  "w-full rounded-[14px] border-0 bg-white px-4 py-3 text-[15px] text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus";
+  "h-12 w-full rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus";
 
 /**
  * "Invia comunicato" dal menu hamburger (stile proto): notifica push broadcast
@@ -84,29 +84,20 @@ export function ComunicatoDialog({
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="max-w-[460px] rounded-[20px] px-8 pb-7 pt-8">
+      <DialogContent className="max-w-[520px]">
         {!sent ? (
           <>
-            <div className="mb-2 text-center">
-              <Image
-                src="/images/menu/bell-gold.png"
-                alt=""
-                width={88}
-                height={88}
-                className="mx-auto mb-3.5 block h-[88px] w-[88px] object-contain"
-              />
-              <DialogTitle className="mb-1.5 text-[22px] font-semibold tracking-[-0.3px] text-foreground">
-                Invia comunicato
-              </DialogTitle>
-              <p className="text-sm font-medium leading-normal text-[#6a6a6a]">
-                Invia una notifica agli utenti della tua autoscuola.
-              </p>
-            </div>
+            <DialogHeader>
+              <DialogTitle>Invia comunicato</DialogTitle>
+            </DialogHeader>
+            <p className="text-sm font-normal leading-[1.45] text-[#6a6a6a]">
+              Una notifica agli utenti della tua autoscuola.
+            </p>
             <div className="space-y-4">
               <div>
-                <div className="mb-2 text-[13px] font-semibold text-[#444444]">Destinatari</div>
+                <div className="mb-2 text-[14px] font-normal text-[#222222]">Destinatari</div>
                 <Select value={dest} onValueChange={setDest}>
-                  <SelectTrigger className="h-auto w-full rounded-lg border-[#e5e5e5] bg-[#f7f7f7] px-4 py-3 text-[15px] font-medium">
+                  <SelectTrigger className="h-12 w-full text-[16px] font-normal">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -117,35 +108,37 @@ export function ComunicatoDialog({
                 </Select>
               </div>
               <div>
-                <div className="mb-2 text-[13px] font-semibold text-[#444444]">Titolo</div>
+                <div className="mb-2 text-[14px] font-normal text-[#222222]">Titolo</div>
                 <input
                   value={titolo}
                   onChange={(e) => setTitolo(e.target.value)}
                   placeholder="Titolo notifica"
                   maxLength={80}
-                  className={cn(fieldClass, "font-semibold")}
+                  className={fieldClass}
                 />
               </div>
               <div>
-                <div className="mb-2 text-[13px] font-semibold text-[#444444]">Messaggio</div>
+                <div className="mb-2 text-[14px] font-normal text-[#222222]">Messaggio</div>
                 <textarea
                   value={messaggio}
                   onChange={(e) => setMessaggio(e.target.value)}
                   placeholder="Corpo del messaggio"
                   maxLength={300}
-                  className={cn(fieldClass, "min-h-[92px] resize-none font-medium leading-normal")}
+                  className={cn(fieldClass, "h-auto min-h-[104px] resize-none py-3 leading-[1.5]")}
                 />
               </div>
+            </div>
+            <DialogFooter>
               <Button
                 type="button"
                 onClick={handleSend}
                 disabled={!canSend && !sending}
                 loading={sending}
-                className="w-full"
+                className="h-12 min-w-[160px] px-6 text-base"
               >
                 Invia notifica
               </Button>
-            </div>
+            </DialogFooter>
           </>
         ) : (
           <div className="flex flex-col items-center px-2 pb-4 pt-6 text-center">
@@ -156,11 +149,11 @@ export function ComunicatoDialog({
               height={96}
               className="mx-auto mb-5 block h-24 w-24 object-contain"
             />
-            <DialogTitle className="mb-2 text-[19px] font-semibold tracking-[-0.2px] text-foreground">
+            <DialogTitle className="mb-2 text-[22px] font-semibold tracking-[-0.3px] text-[#222222]">
               Comunicato inviato
             </DialogTitle>
-            <p className="text-sm font-medium leading-normal text-[#6a6a6a]">
-              Inviato correttamente a <b className="font-semibold text-foreground">{destLabel}</b>.
+            <p className="text-base font-normal leading-[1.5] text-[#6a6a6a]">
+              Inviato a <span className="text-[#222222]">{destLabel}</span>.
             </p>
           </div>
         )}

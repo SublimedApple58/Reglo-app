@@ -4,7 +4,7 @@ import React from "react";
 import { AnimatePresence, motion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -79,8 +79,8 @@ function ChoiceRow({
       className="reglo-focus-ring flex w-full cursor-pointer items-center gap-4 py-3.5 text-left"
     >
       <span className="min-w-0 flex-1">
-        <span className="block text-[15px] font-medium text-foreground">{label}</span>
-        {hint ? <span className="mt-0.5 block text-[13px] font-medium text-[#8a8a8a]">{hint}</span> : null}
+        <span className="block text-[15px] font-normal text-foreground">{label}</span>
+        {hint ? <span className="mt-0.5 block text-[14px] font-normal text-[#6a6a6a]">{hint}</span> : null}
       </span>
       <span
         aria-hidden
@@ -97,11 +97,11 @@ function ChoiceRow({
 function SettingChange({ label, change }: { label: string; change: { before: string; after: string } }) {
   return (
     <div className="flex items-baseline gap-3 py-3">
-      <div className="min-w-0 flex-1 text-[15px] font-medium text-foreground">{label}</div>
-      <div className="whitespace-nowrap text-[15px] font-medium tabular-nums text-[#8a8a8a]">
+      <div className="min-w-0 flex-1 text-[15px] font-normal text-foreground">{label}</div>
+      <div className="whitespace-nowrap text-[15px] font-normal tabular-nums text-[#6a6a6a]">
         {change.before}
         <span className="px-1.5 text-[#b8b8b8]">→</span>
-        <span className="font-semibold text-foreground">{change.after}</span>
+        <span className="text-[#222222]">{change.after}</span>
       </div>
     </div>
   );
@@ -110,9 +110,9 @@ function SettingChange({ label, change }: { label: string; change: { before: str
 function Question({ title, hint, children }: { title: string; hint?: string; children: React.ReactNode }) {
   return (
     <div className="pt-6">
-      <div className="text-[15px] font-semibold text-foreground">{title}</div>
-      {hint ? <p className="mt-0.5 text-[13px] font-medium text-[#8a8a8a]">{hint}</p> : null}
-      <div role="radiogroup" aria-label={title} className="mt-1 divide-y divide-[#efefef]">
+      <div className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">{title}</div>
+      {hint ? <p className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">{hint}</p> : null}
+      <div role="radiogroup" aria-label={title} className="mt-1 divide-y divide-[#ebebeb]">
         {children}
       </div>
     </div>
@@ -229,11 +229,11 @@ export function CreditUnitSwitchDialog({
   return (
     <Dialog open={open} onOpenChange={(next) => !saving && onOpenChange(next)}>
       <DialogContent className="max-h-[92dvh] gap-0 overflow-y-auto" data-testid="credit-unit-switch-dialog">
-        <div className="pr-11">
-          <DialogTitle className="text-[21px] font-semibold leading-tight tracking-[-0.4px]">
-            {toMinutes ? "Conta le guide a tempo" : "Conta le guide una per una"}
-          </DialogTitle>
-          <DialogDescription className="mt-2 text-[15px] font-medium leading-[1.45] text-[#5f5f5f]">
+        <DialogHeader className="mb-0">
+          <DialogTitle>{toMinutes ? "Conta le guide a tempo" : "Conta le guide una per una"}</DialogTitle>
+        </DialogHeader>
+        <div className="pt-5">
+          <DialogDescription className="text-base font-normal leading-[1.5] text-[#222222]">
             {toMinutes
               ? "Da ora ogni guida pesa la sua durata: nei crediti, nel limite settimanale e in quanto c'è da pagare."
               : "Da ora ogni guida conta una, che duri mezz'ora o due ore: nei crediti, nel limite settimanale e in quanto c'è da pagare."}
@@ -241,7 +241,7 @@ export function CreditUnitSwitchDialog({
         </div>
 
         {preview && (preview.weeklyLimit || preview.blockThreshold) ? (
-          <div className="mt-5 divide-y divide-[#efefef]" data-testid="count-unit-settings-change">
+          <div className="mt-5 divide-y divide-[#ebebeb]" data-testid="count-unit-settings-change">
             {preview.weeklyLimit ? (
               <SettingChange label="Limite settimanale" change={preview.weeklyLimit} />
             ) : null}
@@ -299,14 +299,14 @@ export function CreditUnitSwitchDialog({
                               onChange={(e) => setCustomDraft(e.target.value.replace(/[^\d]/g, "").slice(0, 3))}
                               aria-label="Minuti di una guida"
                               data-testid="credit-unit-minutes-per-lesson"
-                              className="w-full min-w-0 border-0 bg-transparent text-[15px] font-medium tabular-nums text-foreground outline-none"
+                              className="w-full min-w-0 border-0 bg-transparent text-[15px] font-normal tabular-nums text-foreground outline-none"
                             />
-                            <span className="shrink-0 pl-2 text-[15px] font-medium text-[#8a8a8a]">minuti</span>
+                            <span className="shrink-0 pl-2 text-[15px] font-normal text-[#6a6a6a]">minuti</span>
                           </label>
                           <p
                             className={cn(
                               "mt-2 text-[13px] font-medium",
-                              customInvalid ? "text-foreground" : "text-[#8a8a8a]",
+                              customInvalid ? "text-foreground" : "text-[#6a6a6a]",
                             )}
                           >
                             {customInvalid
@@ -341,12 +341,12 @@ export function CreditUnitSwitchDialog({
                   {examples.map((row) => (
                     <div key={row.studentId} className="flex items-baseline gap-3 py-1.5">
                       <div className="min-w-0 flex-1">
-                        <div className="truncate text-[15px] font-medium text-foreground">{row.name}</div>
+                        <div className="truncate text-[15px] font-normal text-foreground">{row.name}</div>
                         {row.remainderLabel ? (
-                          <div className="text-[13px] font-medium text-[#8a8a8a]">{row.remainderLabel}</div>
+                          <div className="text-[14px] font-normal text-[#6a6a6a]">{row.remainderLabel}</div>
                         ) : null}
                       </div>
-                      <div className="whitespace-nowrap text-[15px] font-medium tabular-nums text-[#8a8a8a]">
+                      <div className="whitespace-nowrap text-[15px] font-normal tabular-nums text-[#6a6a6a]">
                         {row.beforeLabel}
                         <span className="px-1.5 text-[#b8b8b8]">→</span>
                         <AnimatePresence mode="popLayout" initial={false}>
@@ -366,7 +366,7 @@ export function CreditUnitSwitchDialog({
                   ))}
                 </div>
                 {others > 0 ? (
-                  <div className="mt-1 text-[13px] font-medium text-[#8a8a8a]">
+                  <div className="mt-1 text-[14px] font-normal text-[#6a6a6a]">
                     {others === 1 ? "e un altro allievo" : `e altri ${others} allievi`}
                   </div>
                 ) : null}
@@ -376,7 +376,7 @@ export function CreditUnitSwitchDialog({
         </AnimatePresence>
 
         {preview && preview.paidFutureLessons > 0 ? (
-          <p className="mt-5 text-[13px] font-medium leading-normal text-[#8a8a8a]">
+          <p className="mt-5 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             {preview.paidFutureLessons === 1
               ? "La guida già pagata in agenda resta pagata."
               : `Le ${preview.paidFutureLessons} guide già pagate in agenda restano pagate.`}
@@ -385,12 +385,18 @@ export function CreditUnitSwitchDialog({
           </p>
         ) : null}
 
-        <div className="mt-7 flex flex-col-reverse gap-2.5 sm:flex-row sm:justify-end">
-          <Button type="button" variant="outline" disabled={saving} onClick={() => onOpenChange(false)}>
+        <DialogFooter className="mt-7 sm:justify-between">
+          <button
+            type="button"
+            disabled={saving}
+            onClick={() => onOpenChange(false)}
+            className="-ml-2 cursor-pointer rounded-[8px] px-2 py-[11px] text-base font-semibold text-[#222222] underline underline-offset-2 transition-colors hover:bg-[#f7f7f7] disabled:opacity-50"
+          >
             Annulla
-          </Button>
+          </button>
           <Button
             type="button"
+            className="h-12 min-w-[160px] px-6 text-base"
             loading={saving}
             disabled={stale || saving}
             onClick={() => void confirm()}
@@ -398,7 +404,7 @@ export function CreditUnitSwitchDialog({
           >
             {toMinutes ? "Passa a tempo" : "Passa a guide"}
           </Button>
-        </div>
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
