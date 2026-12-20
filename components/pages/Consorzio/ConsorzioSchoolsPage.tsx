@@ -1,10 +1,11 @@
 "use client";
 
+import { ExpandingSearch } from "@/components/ui/expanding-search";
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronRight, Plus, Search } from "lucide-react";
+import { ArrowRight, ChevronRight, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -383,16 +384,7 @@ export function ConsorzioSchoolsPage() {
           </p>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2.5 sm:w-auto">
-          <div className="flex h-10 w-full items-center sm:w-[320px] gap-2 rounded-[50px] border border-[#e2e2e2] bg-white px-3.5">
-            <Search className="h-[15px] w-[15px] shrink-0 text-[#a0a0a0]" />
-            <input
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cerca autoscuola, titolare, codice o allievo"
-              aria-label="Cerca autoscuola, titolare, codice o allievo"
-              className="w-full border-0 bg-transparent p-0 text-[15px] font-medium text-[#222222] outline-none placeholder:text-[#a0a0a0]"
-            />
-          </div>
+          <ExpandingSearch value={search} onChange={setSearch} placeholder="Cerca autoscuola, titolare, codice o allievo" width={340} className="max-w-full" />
           {invitableOwners > 0 && (
             <button
               type="button"

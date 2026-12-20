@@ -11,7 +11,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, IcoSearch, TextLink, styles as s } from "./kit";
+import { Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
+import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { AgendaMenu, DEFAULT_FILTERS, FiltersSheet, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
 import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal";
@@ -103,8 +104,6 @@ export function AgendaV3Page() {
   const outOfAvailability = outsideIds.size;
 
   /* toolbar */
-  const [searchOpen, setSearchOpen] = React.useState(false);
-  const searchRef = React.useRef<HTMLInputElement>(null);
   const moreRef = React.useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [filtersOpen, setFiltersOpen] = React.useState(false);
@@ -253,24 +252,7 @@ export function AgendaV3Page() {
             { value: "week", label: "Settimana" },
           ]}
         />
-        <div
-          className={cn(s.search, searchOpen && s.searchOpen)}
-          onClick={() => {
-            setSearchOpen(true);
-            searchRef.current?.focus();
-          }}
-        >
-          <IcoSearch />
-          <input
-            ref={searchRef}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            onBlur={() => !query && setSearchOpen(false)}
-            placeholder="Cerca allievo o istruttore"
-            aria-label="Cerca in agenda"
-            tabIndex={searchOpen ? 0 : -1}
-          />
-        </div>
+        <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca allievo o istruttore" ariaLabel="Cerca in agenda" />
         <Btn variant="outline" onClick={() => setFiltersOpen(true)}>
           <IcoFilters />
           Filtri

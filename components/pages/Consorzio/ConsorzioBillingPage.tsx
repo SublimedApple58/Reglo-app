@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
@@ -334,15 +334,7 @@ export function ConsorzioBillingPage() {
 
       {/* Search a sinistra, legenda a destra */}
       <div className="mt-9 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex h-[39px] w-[320px] items-center gap-2 rounded-[50px] border border-[#e2e2e2] bg-white px-3.5">
-          <Search className="h-[15px] w-[15px] shrink-0 text-[#a0a0a0]" />
-          <input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cerca autoscuola..."
-            className="w-full border-0 bg-transparent p-0 text-[14px] font-medium text-[#222222] outline-none placeholder:text-[#a0a0a0]"
-          />
-        </div>
+        <ExpandingSearch value={search} onChange={setSearch} placeholder="Cerca autoscuola" width={320} />
         <div className="flex items-center gap-4 text-[12.5px] font-medium text-[#6a6a6a]">
           <span className="flex items-center gap-1.5">
             <span className="h-3 w-3 rounded-[3px]" style={{ background: "#1F6B2A" }} /> Saldata
