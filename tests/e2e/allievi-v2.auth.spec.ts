@@ -27,7 +27,7 @@ test("lista, ricerca, scheda e ritorno", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
 
   const { list, rows } = await openList(page);
-  const name = (await rows.first().innerText()).split("\n")[0].trim();
+  const name = (await rows.first().locator('[class*="nm"]').first().innerText()).trim();
   expect(name.length).toBeGreaterThan(0);
 
   await page.getByRole("button", { name: "Cerca allievo" }).click();
