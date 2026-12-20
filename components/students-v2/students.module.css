@@ -622,3 +622,203 @@ button.trow:hover::before,
     display: none;
   }
 }
+
+/* ── fogli della fase 6: nuovo allievo, chiave di accesso, ex allievo ─────── */
+
+.grid2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.stack {
+  display: grid;
+  gap: 12px;
+}
+.mt12 {
+  margin-top: 12px;
+}
+.mt20 {
+  margin-top: 20px;
+}
+.mb16 {
+  margin-bottom: 16px;
+}
+.prefix {
+  font-size: 16px;
+  color: var(--ink);
+  flex: none;
+}
+.hintSm {
+  font-size: 13px;
+  margin: 8px 0 4px;
+}
+.hintBad {
+  color: #c13515;
+}
+.sheetFace {
+  margin: 4px 0 16px;
+}
+.keyCard {
+  border-radius: var(--r);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  min-height: 128px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.keyCard span {
+  font-size: 14px;
+  color: var(--ink2);
+}
+.keyCode {
+  font-size: 40px;
+  line-height: 44px;
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin-right: -6px;
+}
+.keyRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.keyName {
+  flex: 1;
+  min-width: 0;
+}
+.keyName small {
+  display: block;
+  font-size: 13px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.keyRowCode {
+  font-weight: 600;
+  letter-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.legal {
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--ink2);
+  margin: 28px 0 0;
+}
+.exHead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 4px 0 24px;
+}
+.exFaceNone,
+.exFaceSk {
+  width: 64px;
+  height: 64px;
+  border-radius: 32px;
+  background: #f2f2f2;
+  color: #6a6a6a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  flex: none;
+}
+.exName {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.exSub {
+  font-size: 15px;
+  color: var(--ink2);
+}
+.exCard {
+  border-radius: var(--r);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  padding: 20px 24px 24px;
+  margin-bottom: 24px;
+}
+.exCard h3 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.exCard p {
+  margin: 2px 0 16px;
+  font-size: 14px;
+  color: var(--ink2);
+}
+.exCard p:last-child {
+  margin-bottom: 0;
+}
+.exMonth {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 20px 0 4px;
+}
+.exLesson {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 12px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+}
+.exLesson small {
+  display: block;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.exDay {
+  width: 40px;
+  flex: none;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink2);
+  text-transform: capitalize;
+}
+.exDay b {
+  display: block;
+  font-size: 18px;
+  line-height: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.exPay {
+  font-size: 14px;
+  color: var(--ink2);
+  flex: none;
+}
+.grow {
+  flex: 1;
+  min-width: 0;
+}

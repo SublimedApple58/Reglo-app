@@ -150,10 +150,11 @@ export function AutoscuoleTabsPage() {
   const studentsV2 =
     !consortium &&
     !affiliateReduced &&
-    searchParams.get("v2") === "1" &&
-    searchParams.get("new") !== "1";
-  if (studentsV2 && activeTab === "students") {
-    prefetchStudents(company?.id, isGestionaleEnabled(company?.services ?? null));
+    searchParams.get("v2") === "1";
+  // consorziata senza Reglo: la stessa lista nuova in vista ridotta (fase 6)
+  const affiliateV2 = affiliateReduced && searchParams.get("v2") === "1";
+  if ((studentsV2 || affiliateV2) && activeTab === "students") {
+    prefetchStudents(company?.id, studentsV2 && isGestionaleEnabled(company?.services ?? null), affiliateV2);
   }
 
   React.useEffect(() => {
@@ -255,7 +256,7 @@ export function AutoscuoleTabsPage() {
               className={allieviProvato ? undefined : "pointer-events-none select-none blur-[3px]"}
               aria-hidden={allieviProvato ? undefined : true}
             >
-              <AutoscuoleStudentsPage tabs={null} affiliate />
+              {affiliateV2 ? <StudentsV2Page affiliate /> : <AutoscuoleStudentsPage tabs={null} affiliate />}
             </div>
             {!allieviProvato && (
               <div className="fixed inset-x-0 bottom-0 top-[84px] z-30 overflow-y-auto px-4 py-6">

@@ -56,6 +56,9 @@ export async function GET() {
               examPriority: settings.data.examPriorityEnabled ?? false,
               groupLessons: settings.data.groupLessonsEnabled === true,
               availabilityByLocation: settings.data.availabilityByLocation === true,
+              // «Nuovo allievo» parte da qui
+              defaultLicense: settings.data.defaultLicenseCategory ?? "B",
+              defaultTransmission: settings.data.defaultTransmission ?? "manual",
             }
           : null,
     },

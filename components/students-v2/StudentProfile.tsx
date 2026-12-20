@@ -21,8 +21,7 @@ import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { Back, PickList } from "@/components/agenda-v3/panel-kit";
-import { Btn, Check, Choice, Face, Row, Rows, SidePanel, Switch, TextLink, styles as kit } from "@/components/agenda-v3/kit";
-import { StartNewLicensePathDialog } from "@/components/pages/Autoscuole/dialogs/StartNewLicensePathDialog";
+import { Btn, Check, Choice, Face, FieldInput, Row, Rows, SidePanel, Switch, TextLink, styles as kit } from "@/components/agenda-v3/kit";
 import {
   prefetchWhatsAppWelcomeContext,
   useWelcomeSettingsHref,
@@ -48,11 +47,12 @@ import {
   updateStudentPhone,
 } from "@/lib/actions/autoscuole.actions";
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
+import { getNewLicensePathPreview, startNewLicensePath, type NewLicensePathPreviewDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import { setStudentLocations } from "@/lib/actions/autoscuole-student-locations.actions";
 import { blockUntilDateToInstant, blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCredits } from "@/lib/autoscuole/lesson-credit-unit";
 import { LICENSE_CATEGORIES, TRANSMISSIONS, licenseCategoryShort, type LicenseCategory, type Transmission } from "@/lib/autoscuole/license";
-import { closedPathsNewestFirst, openPath, pathLabel } from "@/lib/autoscuole/license-paths";
+import { closedPathsNewestFirst, isQualification, openPath, pathLabel } from "@/lib/autoscuole/license-paths";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { buildWhatsAppLink, licenseCategoryWithArticle, renderWelcomeMessage } from "@/lib/autoscuole/whatsapp-welcome";
@@ -97,7 +97,7 @@ import s from "./students.module.css";
  * sala quiz, 3D sulle card principali, a linea i livelli secondari). Già in
  * `public/images`, PNG trasparenti; misura fissa, quindi niente salti.
  */
-const TILE_3D = {
+export const TILE_3D = {
   percorso: "/images/3d/aula-presentazioni-3d.png",
   prenotazioni: "/images/nav/agenda-3d.png",
   crediti: "/images/3d/salvadanaio-ambra.png",
@@ -114,16 +114,16 @@ export function warmTileIcons() {
     img.src = src;
   }
 }
-const TileIcon = ({ src }: { src: string }) => (
+export const TileIcon = ({ src }: { src: string }) => (
   // eslint-disable-next-line @next/next/no-img-element
   <img className={p.tileIc} src={src} alt="" width={56} height={56} decoding="async" draggable={false} />
 );
-const FactIcon = ({ children }: { children: React.ReactNode }) => (
+export const FactIcon = ({ children }: { children: React.ReactNode }) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     {children}
   </svg>
 );
-const I = {
+export const I = {
   chart: <path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" />,
   calendar: (
     <>
@@ -164,7 +164,7 @@ const I = {
   call: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
 };
 
-const IcoBack = () => (
+export const IcoBack = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m15 18-6-6 6-6" />
   </svg>
@@ -188,7 +188,7 @@ const IcoPlus = () => (
 /* ── costanti ───────────────────────────────────────────────────────────── */
 
 /** Le patenti nell'ordine in cui si pensano (moto, auto, camion, bus, qualifiche). */
-const CATEGORY_ORDER: LicenseCategory[] = ["AM", "A1", "A2", "A", "B1", "B", "BE", "C1", "C1E", "C", "CE", "D1", "D1E", "D", "DE", "CQC", "CQCP", "ADR", "AMQ"].filter(
+export const CATEGORY_ORDER: LicenseCategory[] = ["AM", "A1", "A2", "A", "B1", "B", "BE", "C1", "C1E", "C", "CE", "D1", "D1E", "D", "DE", "CQC", "CQCP", "ADR", "AMQ"].filter(
   (c): c is LicenseCategory => (LICENSE_CATEGORIES as readonly string[]).includes(c),
 );
 
@@ -229,7 +229,9 @@ type Sheet =
   | "contatti"
   | "telefono"
   | "documenti"
-  | "whatsapp";
+  | "whatsapp"
+  | "nuovo"
+  | "nuovoPatente";
 
 type Tab = "panoramica" | "guide" | "fascicolo" | "quiz";
 const PANE_OF: Record<Exclude<Tab, "panoramica">, string> = { guide: "lessons", fascicolo: "fascicolo", quiz: "quiz" };
@@ -242,6 +244,24 @@ const PARENT: Partial<Record<Sheet, Sheet>> = {
   blocco: "prenotazioni",
   istruttore: "prenotazioni",
   telefono: "contatti",
+  nuovo: "percorso",
+  nuovoPatente: "nuovo",
+};
+/** Nel nuovo percorso, le patenti che si prendono dopo (anteprima s-percorso); le altre in una vista a parte. */
+const NEXT_COMMON = ["AM", "A1", "A2", "A", "BE", "C"];
+
+const UPCOMING_KIND: Record<NewLicensePathPreviewDto["upcoming"][number]["kind"], string> = {
+  single: "Guida",
+  group: "Guida di gruppo",
+  group_moto: "Guida di gruppo moto",
+  exam: "Esame",
+};
+/** «Lun 7 dic · 18:00», nell'ora italiana. */
+const whenShort = (iso: string) => {
+  const d = new Date(iso);
+  const day = d.toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Rome" }).replace(/\./g, "");
+  const time = d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+  return `${day.charAt(0).toUpperCase()}${day.slice(1)} · ${time}`;
 };
 
 /* ── la scheda ──────────────────────────────────────────────────────────── */
@@ -329,7 +349,17 @@ export function StudentProfile({
   const [dBlock, setDBlock] = React.useState<{ mode: "indefinite" | "date"; until: string }>({ mode: "indefinite", until: "" });
   const [dCredits, setDCredits] = React.useState<{ dir: "grant" | "revoke"; n: number; hours: string }>({ dir: "grant", n: 1, hours: "" });
   const [dPhone, setDPhone] = React.useState("");
-  const [newPathOpen, setNewPathOpen] = React.useState(false);
+  // «Nuovo percorso» (oggi `StartNewLicensePathDialog`, REG-458/835): esito di quello in corso, patente nuova, da dove riparte
+  const [dNew, setDNew] = React.useState<{ outcome: "obtained" | "abandoned" | null; number: string; c: string; t: string; phase: "PRATICA" | "TEORIA" }>({
+    outcome: null,
+    number: "",
+    c: "B",
+    t: "manual",
+    phase: "PRATICA",
+  });
+  // cosa si azzera e quali guide restano: si legge quando si apre il Percorso, così al foglio c'è già
+  const [newPreview, setNewPreview] = React.useState<NewLicensePathPreviewDto | null>(null);
+  const previewAsked = React.useRef(false);
 
   const open = React.useCallback(
     (next: Sheet) => {
@@ -338,9 +368,20 @@ export function StudentProfile({
       if (next === "blocco") setDBlock({ mode: "indefinite", until: "" });
       if (next === "crediti") setDCredits({ dir: "grant", n: 1, hours: "" });
       if (next === "telefono") setDPhone(reg?.student.phone ?? "");
+      if (next === "nuovo") {
+        const cur = openPath(reg?.licensePaths ?? []);
+        setDNew({ outcome: cur ? null : "obtained", number: cur?.licenseNumber ?? "", c: "B", t: "manual", phase: "PRATICA" });
+      }
+      if ((next === "percorso" || next === "nuovo") && !previewAsked.current) {
+        previewAsked.current = true;
+        void getNewLicensePathPreview({ studentId }).then((r) => {
+          if (r.success) setNewPreview(r.data);
+          else previewAsked.current = false;
+        });
+      }
       setSheet(next);
     },
-    [license.licenseCategory, license.transmission, phase, reg?.theoryExamAt, reg?.student.phone],
+    [license.licenseCategory, license.transmission, phase, reg?.theoryExamAt, reg?.student.phone, reg?.licensePaths, studentId],
   );
   const close = React.useCallback(() => setSheet(null), []);
   const back = sheet && PARENT[sheet] ? () => setSheet(PARENT[sheet]!) : null;
@@ -374,6 +415,33 @@ export function StudentProfile({
     patchRow({ licenseCategory: dLicense.c, transmission: dLicense.t });
     toast.success({ description: r.message ?? "Patente aggiornata." });
     setSheet("percorso");
+    void reload();
+  };
+
+  const saveNewPath = async () => {
+    const cur = openPath(reg?.licensePaths ?? []);
+    if (cur && !dNew.outcome) return;
+    setBusy("newpath");
+    const qualification = isQualification(dNew.c);
+    const r = await startNewLicensePath({
+      studentId,
+      closing: {
+        outcome: dNew.outcome ?? "obtained",
+        // assente = non toccare il numero già registrato
+        licenseNumber: dNew.outcome === "obtained" ? dNew.number.trim() : undefined,
+      },
+      next: { licenseCategory: dNew.c as LicenseCategory, transmission: (qualification ? "manual" : dNew.t) as Transmission, startPhase: dNew.phase },
+    });
+    setBusy(null);
+    if (failMsg(r)) return;
+    const t = qualification ? "manual" : dNew.t;
+    patchReg((x) => ({ ...x, licenseCategory: dNew.c, transmission: t, studentPhase: dNew.phase, examReady: false }));
+    patchRow({ licenseCategory: dNew.c, transmission: t, studentPhase: dNew.phase, examReady: false, assignedInstructorId: null });
+    toast.success({ description: r.message ?? "Nuovo percorso avviato." });
+    previewAsked.current = false;
+    setNewPreview(null);
+    setSheet("percorso");
+    onChanged();
     void reload();
   };
 
@@ -807,7 +875,7 @@ export function StudentProfile({
                   </Switch>
                 )}
               </div>
-              <Btn variant="secondary" size="lg" block className={p.secondaryWide} onClick={() => setNewPathOpen(true)}>
+              <Btn variant="secondary" size="lg" block className={p.secondaryWide} onClick={() => open("nuovo")}>
                 Avvia un nuovo percorso
               </Btn>
               {closed.length > 0 && (
@@ -828,6 +896,137 @@ export function StudentProfile({
           ),
         };
       }
+      case "nuovo": {
+        const cur = openPath(reg.licensePaths ?? []);
+        const curShort = cur?.licenseCategory ? licenseCategoryShort(cur.licenseCategory) : null;
+        const qualification = isQualification(dNew.c);
+        const theory = Boolean(phasesEnabled?.includes("TEORIA"));
+        const c = newPreview?.current;
+        const resets: Array<[string, string]> = [];
+        if (c?.assignedInstructorName) resets.push(["Istruttore assegnato", c.assignedInstructorName]);
+        if (c?.groupLessonsOptIn) resets.push(["Guide di gruppo", "Abilitate"]);
+        if (c?.weeklyBookingLimitExempt) resets.push(["Limite settimanale", "Esente"]);
+        if (c && c.examPriorityOverride !== null) resets.push(["Priorità esame", c.examPriorityOverride ? "Sì" : "No"]);
+        if (c?.examReady) resets.push(["Pronto per l'esame", "Sì"]);
+        const upcoming = newPreview?.upcoming ?? [];
+        return {
+          key: "nuovo",
+          footer: (
+            <Btn variant="primary" size="lg" block disabled={Boolean(cur) && !dNew.outcome} loading={busy === "newpath"} onClick={() => void saveNewPath()}>
+              Avvia il percorso {licenseCategoryShort(dNew.c)}
+            </Btn>
+          ),
+          body: (
+            <>
+              {head(
+                "Nuovo percorso",
+                cur ? `Il percorso ${pathLabel(cur)} si chiude e resta nei percorsi chiusi con le sue guide.` : "Non c'è un percorso aperto: si apre subito il nuovo.",
+              )}
+              {cur && (
+                <>
+                  <div className={s.lbl}>Com&apos;è finito il {curShort ?? "percorso"}</div>
+                  <Choice
+                    value={dNew.outcome}
+                    onChange={(outcome) => setDNew((d) => ({ ...d, outcome }))}
+                    options={[
+                      { value: "obtained", label: "Ha preso la patente" },
+                      { value: "abandoned", label: "L'ha lasciato a metà" },
+                    ]}
+                  />
+                  {dNew.outcome === "obtained" && (
+                    <FieldInput
+                      style={{ marginTop: 12 }}
+                      value={dNew.number}
+                      maxLength={40}
+                      placeholder="Numero di patente (facoltativo)"
+                      onChange={(e) => setDNew((d) => ({ ...d, number: e.target.value }))}
+                    />
+                  )}
+                </>
+              )}
+              <div className={s.lbl}>Patente</div>
+              <div className={s.chips}>
+                {(NEXT_COMMON.includes(dNew.c) ? NEXT_COMMON : [...NEXT_COMMON, dNew.c]).map((cat) => (
+                  <button key={cat} type="button" aria-pressed={dNew.c === cat} className={cn(s.chip, dNew.c === cat && s.chipOn)} onClick={() => setDNew((d) => ({ ...d, c: cat }))}>
+                    {licenseCategoryShort(cat)}
+                  </button>
+                ))}
+                <button type="button" className={s.chip} onClick={() => setSheet("nuovoPatente")}>
+                  Altre
+                </button>
+              </div>
+              {!qualification && (
+                <>
+                  <div className={s.lbl}>Cambio</div>
+                  <SegmentedControl
+                    fluid
+                    value={dNew.t}
+                    onChange={(t) => setDNew((d) => ({ ...d, t }))}
+                    options={TRANSMISSIONS.map((t) => ({ value: t, label: t === "manual" ? "Manuale" : "Automatico" }))}
+                  />
+                </>
+              )}
+              {theory && (
+                <>
+                  <div className={s.lbl}>Parte da</div>
+                  <SegmentedControl
+                    fluid
+                    value={dNew.phase}
+                    onChange={(phase) => setDNew((d) => ({ ...d, phase }))}
+                    options={[
+                      { value: "TEORIA", label: "Teoria" },
+                      { value: "PRATICA", label: "Pratica" },
+                    ]}
+                  />
+                  {dNew.phase === "TEORIA" && !reg.quizSeatGrantedAt && <p className={p.hint}>Prima assegnagli una licenza quiz.</p>}
+                </>
+              )}
+              {resets.length > 0 && (
+                <>
+                  <div className={s.lbl}>Si azzera</div>
+                  <Rows>
+                    {resets.map(([k, v]) => (
+                      <Row key={k} k={k}>
+                        {v}
+                      </Row>
+                    ))}
+                  </Rows>
+                </>
+              )}
+              {upcoming.length > 0 && (
+                <>
+                  <div className={s.lbl}>Restano in agenda</div>
+                  <Rows>
+                    {upcoming.map((u) => (
+                      <Row key={u.id} k={whenShort(u.startsAt)}>
+                        {UPCOMING_KIND[u.kind]}
+                      </Row>
+                    ))}
+                  </Rows>
+                </>
+              )}
+              <p className={p.hint}>Crediti e pagamenti restano a {firstName}.</p>
+            </>
+          ),
+        };
+      }
+      case "nuovoPatente":
+        return {
+          key: "nuovoPatente",
+          body: (
+            <>
+              {head("Patente")}
+              <PickList<string>
+                items={CATEGORY_ORDER.map((c) => ({ value: c, label: licenseCategoryShort(c) }))}
+                value={dNew.c}
+                onPick={(c) => {
+                  setDNew((d) => ({ ...d, c }));
+                  setSheet("nuovo");
+                }}
+              />
+            </>
+          ),
+        };
       case "patente": {
         const unchanged = dLicense.c === (license.licenseCategory ?? null) && dLicense.t === (license.transmission ?? null);
         return {
@@ -1536,25 +1735,6 @@ export function StudentProfile({
       {/* qui le tab montano il loro pannello (Guide, Fascicolo, Quiz) */}
       <div ref={setPanelHost} />
 
-      {reg && newPathOpen && (
-        <StartNewLicensePathDialog
-          open={newPathOpen}
-          onOpenChange={setNewPathOpen}
-          studentId={studentId}
-          studentName={name}
-          currentPath={(() => {
-            const a = openPath(reg.licensePaths ?? []);
-            return a ? { licenseCategory: a.licenseCategory, transmission: a.transmission, startedAt: a.startedAt, licenseNumber: a.licenseNumber } : null;
-          })()}
-          theoryPhaseEnabled={Boolean(phasesEnabled?.includes("TEORIA"))}
-          onSuccess={() => {
-            setNewPathOpen(false);
-            setSheet(null);
-            onChanged();
-            void reload();
-          }}
-        />
-      )}
     </>
   );
 }
@@ -1565,7 +1745,7 @@ export type { Profile };
  * Nome su una riga: parte da 28 px (anteprima A3) e scende a passi di 1 px fino
  * a 22; oltre, puntini. Misura prima del disegno, quindi niente salti.
  */
-function FitName({ text }: { text: string }) {
+export function FitName({ text }: { text: string }) {
   const ref = React.useRef<HTMLDivElement>(null);
   React.useLayoutEffect(() => {
     const el = ref.current;

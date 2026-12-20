@@ -106,6 +106,8 @@ export type StudentsBoot = {
     examPriority: boolean;
     groupLessons: boolean;
     availabilityByLocation: boolean;
+    defaultLicense?: string;
+    defaultTransmission?: string;
   } | null;
 };
 

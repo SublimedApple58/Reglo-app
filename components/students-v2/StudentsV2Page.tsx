@@ -25,18 +25,11 @@ import { companyAtom } from "@/atoms/company.store";
 import { Btn, IcoDots, IcoFilters, IcoPlus, IconBtn, Menu, MenuItem, SidePanel } from "@/components/agenda-v3/kit";
 import { BlockAppDialog } from "@/components/pages/Autoscuole/fascicolo/BlockAppDialog";
 import { GiveGoDialog } from "@/components/pages/Autoscuole/fascicolo/GiveGoDialog";
-import { FormerStudentPanel } from "@/components/pages/Autoscuole/FormerStudents";
-import { InviteCodeDialog, type LocationInviteCodes } from "@/components/pages/Autoscuole/dialogs/InviteCodeDialog";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
-import {
-  getCompanyInviteCode,
-  resolveLateCancellation,
-  setStudentsBookingBlock,
-} from "@/lib/actions/autoscuole.actions";
-import { getLocationInviteCodes } from "@/lib/actions/autoscuole-location-invites.actions";
+import { resolveLateCancellation, setStudentsBookingBlock } from "@/lib/actions/autoscuole.actions";
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { blockUntilDateToInstant } from "@/lib/autoscuole/booking-block";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
@@ -58,6 +51,8 @@ import {
 } from "./model";
 import { bulkBlockPanel, filtersPanel, type FiltersSub } from "./panels";
 import { loadProfile } from "./profile-cache";
+import { prefetchFormer, prefetchInvite, useFormer, useInvite, useNewStudent } from "./sheets";
+import { AffiliateProfile } from "./AffiliateProfile";
 import { StudentProfile, warmTileIcons } from "./StudentProfile";
 import { lastTabs, patchBoot, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
@@ -72,17 +67,18 @@ const EMPTY_TITLES: Record<PhaseView, string> = {
   patentati: "Nessun patentato",
 };
 
-type Panel = { kind: "filters"; sub: FiltersSub } | { kind: "bulk" } | null;
+type Panel = { kind: "filters"; sub: FiltersSub } | { kind: "bulk" } | { kind: "new" } | { kind: "invite" } | { kind: "former"; userId: string; assignName: boolean } | null;
 
-export function StudentsV2Page() {
+export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = {}) {
   const company = useAtomValue(companyAtom);
   const companyId = company?.id ?? null;
-  const gestionale = isGestionaleEnabled(company?.services ?? null);
+  // consorziata senza Reglo (REG-429): solo l'anagrafica, niente Gestionale
+  const gestionale = !affiliate && isGestionaleEnabled(company?.services ?? null);
   const order = useStudentNameOrder();
   const toast = useFeedbackToast();
   const router = useRouter();
   const pathname = usePathname();
-  const { boot, todo, failed, todoFailed, reload, reloadTodo } = useStudentsData(companyId, gestionale);
+  const { boot, todo, failed, todoFailed, reload, reloadTodo } = useStudentsData(companyId, gestionale, affiliate);
   const searchParams = useSearchParams();
   const profileId = searchParams.get("student");
 
@@ -256,12 +252,16 @@ export function StudentsV2Page() {
     }
     wasProfile.current = profileId;
   }, [profileId]);
-  const openNew = React.useCallback(() => {
+  // «Nuovo allievo» nel pannello unico (fase 6): niente giro al server
+  const openNew = React.useCallback(() => setPanel({ kind: "new" }), []);
+  // `?new=1` (link da altre pagine) apre lo stesso foglio
+  React.useEffect(() => {
+    if (searchParams.get("new") !== "1") return;
+    setPanel({ kind: "new" });
     const q = new URLSearchParams(window.location.search);
-    q.set("tab", "students");
-    q.set("new", "1");
-    router.push(`${pathname}?${q.toString()}`, { scroll: false });
-  }, [router, pathname]);
+    q.delete("new");
+    router.replace(`${pathname}?${q.toString()}`, { scroll: false });
+  }, [searchParams, router, pathname]);
 
   const [granting, setGranting] = React.useState<string | null>(null);
   const grant = React.useCallback(
@@ -299,24 +299,30 @@ export function StudentsV2Page() {
 
   const [giveGo, setGiveGo] = React.useState<TodoPerson[] | null>(null);
   const [blocking, setBlocking] = React.useState<TodoPerson | null>(null);
-  const [former_, setFormerPanel] = React.useState<{ userId: string; assignName: boolean } | null>(null);
 
   const [menuOpen, setMenuOpen] = React.useState(false);
   const moreRef = React.useRef<HTMLButtonElement>(null);
-  const [inviteOpen, setInviteOpen] = React.useState(false);
-  const [inviteCode, setInviteCode] = React.useState<string | null>(null);
-  const [locationCodes, setLocationCodes] = React.useState<LocationInviteCodes>(null);
-  const [copied, setCopied] = React.useState<string | null>(null);
-  React.useEffect(() => {
-    if (!inviteOpen) return;
-    void getCompanyInviteCode().then((r) => r.success && r.data && setInviteCode(r.data));
-    void getLocationInviteCodes().then((r) => r.success && r.data && setLocationCodes(r.data));
-  }, [inviteOpen]);
-  const copy = React.useCallback((code: string) => {
-    void navigator.clipboard.writeText(code);
-    setCopied(code);
-    window.setTimeout(() => setCopied(null), 2000);
-  }, []);
+
+  /* ── fogli della fase 6 (sheets.tsx) ───────────────────────────────────── */
+  const closePanel = React.useCallback(() => setPanel(null), []);
+  const newSheet = useNewStudent({
+    open: panel?.kind === "new",
+    boot,
+    affiliate,
+    canWelcome: company?.role === "admin",
+    companyId,
+    order,
+    onClose: closePanel,
+    onCreated: reload,
+  });
+  const inviteSheet = useInvite({ open: panel?.kind === "invite", boot });
+  const formerSheet = useFormer({
+    userId: panel?.kind === "former" ? panel.userId : null,
+    assignName: panel?.kind === "former" && panel.assignName,
+    order,
+    onClose: closePanel,
+    onChanged: reload,
+  });
 
   /* ── pannello laterale ─────────────────────────────────────────────────── */
   const licenses = React.useMemo(() => {
@@ -350,7 +356,13 @@ export function StudentsV2Page() {
             saving: bulkSaving === "block",
             onSubmit: () => void applyBlock(true),
           })
-        : null;
+        : panel?.kind === "new"
+          ? newSheet
+          : panel?.kind === "invite"
+            ? inviteSheet
+            : panel?.kind === "former"
+              ? formerSheet
+              : null;
   // in chiusura il pannello tiene l'ultimo contenuto fino a fine scorrimento
   const lastPanel = React.useRef(panelContent);
   if (panelContent) lastPanel.current = panelContent;
@@ -389,7 +401,13 @@ export function StudentsV2Page() {
       case "tardive":
         return <LateView items={late} decided={boot.lateDecided ?? []} order={order} busy={resolving} onResolve={(id, a) => void resolve(id, a)} onOpen={(id) => openStudent(id, "lessons")} />;
       case "ex":
-        return <FormerView rows={former} order={order} openId={former_?.userId ?? null} onOpen={(userId, assignName) => setFormerPanel({ userId, assignName })} />;
+        return <FormerView
+            rows={former}
+            order={order}
+            openId={panel?.kind === "former" ? panel.userId : null}
+            onHover={prefetchFormer}
+            onOpen={(userId, assignName) => setPanel({ kind: "former", userId, assignName })}
+          />;
       case "attesa":
         return (
           <>
@@ -419,7 +437,10 @@ export function StudentsV2Page() {
 
   return (
     <div className={s.root} data-testid="students-v2-page">
-      {profileId && (
+      {profileId && affiliate && (
+        <AffiliateProfile key={profileId} studentId={profileId} companyId={companyId} boot={boot} order={order} onBack={closeStudent} />
+      )}
+      {profileId && !affiliate && (
         <StudentProfile
           key={profileId}
           studentId={profileId}
@@ -457,9 +478,20 @@ export function StudentsV2Page() {
             <span className={s.label}>Filtri</span>
             {nFilters > 0 && <span className={s.fcount}>{nFilters}</span>}
           </Btn>
-          <IconBtn label="Altro" ref={moreRef} className={s.headIcon} onClick={() => setMenuOpen((o) => !o)}>
+          {!affiliate && (
+          <IconBtn
+            label="Altro"
+            ref={moreRef}
+            className={s.headIcon}
+            onPointerEnter={() => void prefetchInvite()}
+            onClick={() => {
+              void prefetchInvite();
+              setMenuOpen((o) => !o);
+            }}
+          >
             <IcoDots />
           </IconBtn>
+          )}
           <Btn variant="primary" className={s.headBtn} onClick={openNew}>
             <IcoPlus />
             <span className={s.label}>Nuovo allievo</span>
@@ -528,31 +560,12 @@ export function StudentsV2Page() {
         <MenuItem
           onClick={() => {
             setMenuOpen(false);
-            setInviteOpen(true);
+            setPanel({ kind: "invite" });
           }}
         >
           Chiave di accesso
         </MenuItem>
       </Menu>
-
-      <InviteCodeDialog
-        open={inviteOpen}
-        onOpenChange={setInviteOpen}
-        inviteCode={inviteCode}
-        autonomousInstructors={(boot?.instructors ?? [])
-          .filter((i) => i.autonomousMode)
-          .map((i) => ({ id: i.id, name: i.name, inviteCode: i.inviteCode ?? null }))}
-        copiedCode={copied}
-        onCopy={copy}
-        locationCodes={locationCodes}
-      />
-
-      <FormerStudentPanel
-        userId={former_?.userId ?? null}
-        focusAssignName={former_?.assignName ?? false}
-        onClose={() => setFormerPanel(null)}
-        onChanged={reload}
-      />
 
       {gestionale && (
         <>

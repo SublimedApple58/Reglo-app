@@ -542,11 +542,14 @@ export function FormerView({
   order,
   openId,
   onOpen,
+  onHover,
 }: {
   rows: FormerStudentRow[];
   order: StudentNameOrder;
   openId: string | null;
   onOpen: (id: string, assignName: boolean) => void;
+  /** Prefetch del dettaglio: aprendo, il foglio è già pieno. */
+  onHover?: (id: string) => void;
 }) {
   if (!rows.length) return <Empty title="Nessun ex allievo" />;
   const debtors = rows.filter((r) => r.unpaidCount > 0);
@@ -577,6 +580,7 @@ export function FormerView({
             key={r.userId}
             type="button"
             className={cn(s.trow, openId === r.userId && s.trowOn)}
+            onPointerEnter={() => onHover?.(r.userId)}
             onClick={() => onOpen(r.userId, !name)}
           >
             {name ? (

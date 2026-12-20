@@ -67,15 +67,16 @@ const pickBoot = (b: unknown) => {
 };
 const pickTodo = (b: unknown) => (b as { todo?: FascicoloTodo } | null)?.todo ?? null;
 
-export const loadBoot = (companyId: string, force = false) =>
-  load(boots, companyId, "/api/autoscuole/students/bootstrap", pickBoot, force);
+// la consorziata senza Reglo legge i suoi allievi dal consorzio (vista ridotta)
+export const loadBoot = (companyId: string, force = false, affiliate = false) =>
+  load(boots, companyId, affiliate ? "/api/autoscuole/students/affiliate" : "/api/autoscuole/students/bootstrap", pickBoot, force);
 export const loadTodo = (companyId: string, force = false) =>
   load(todos, companyId, "/api/autoscuole/fascicolo-todo", pickTodo, force);
 
 /** Dal guscio delle schede: i dati partono insieme al codice della pagina. */
-export function prefetchStudents(companyId: string | null | undefined, gestionale: boolean) {
+export function prefetchStudents(companyId: string | null | undefined, gestionale: boolean, affiliate = false) {
   if (typeof window === "undefined" || !companyId) return;
-  if (!boots.get(companyId)?.inflight) void loadBoot(companyId);
+  if (!boots.get(companyId)?.inflight) void loadBoot(companyId, false, affiliate);
   if (gestionale && !todos.get(companyId)?.inflight) void loadTodo(companyId);
 }
 
@@ -103,21 +104,21 @@ function useCacheTick() {
  * Dati della lista per l'autoscuola attiva. Al montaggio rilegge sempre (la
  * cache si mostra subito); `failed` solo se non c'è niente da mostrare.
  */
-export function useStudentsData(companyId: string | null, gestionale: boolean) {
+export function useStudentsData(companyId: string | null, gestionale: boolean, affiliate = false) {
   useCacheTick();
   const [failed, setFailed] = React.useState(false);
   const [todoFailed, setTodoFailed] = React.useState(false);
   React.useEffect(() => {
     if (!companyId) return;
-    void loadBoot(companyId).then((d) => setFailed(!d));
+    void loadBoot(companyId, false, affiliate).then((d) => setFailed(!d));
     if (gestionale) void loadTodo(companyId).then((d) => setTodoFailed(!d));
-  }, [companyId, gestionale]);
+  }, [companyId, gestionale, affiliate]);
   const boot = companyId ? boots.get(companyId)?.data ?? null : null;
   const todo = companyId && gestionale ? todos.get(companyId)?.data ?? null : null;
   const reload = React.useCallback(() => {
     if (!companyId) return;
-    void loadBoot(companyId, true).then((d) => setFailed(!d));
-  }, [companyId]);
+    void loadBoot(companyId, true, affiliate).then((d) => setFailed(!d));
+  }, [companyId, affiliate]);
   const reloadTodo = React.useCallback(() => {
     if (!companyId || !gestionale) return;
     void loadTodo(companyId, true).then((d) => setTodoFailed(!d));
