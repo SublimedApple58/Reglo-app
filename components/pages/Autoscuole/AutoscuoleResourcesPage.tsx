@@ -135,6 +135,7 @@ import {
   triggerEmptySlotNotification,
 } from "@/lib/actions/autoscuole-settings.actions";
 import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { type CarColorKey, isCarColorKey } from "@/lib/autoscuole/road/car-colors";
 import { VehicleColorField } from "@/components/pages/Autoscuole/road/VehicleColorField";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -1931,7 +1932,7 @@ export function AutoscuoleResourcesPage({
     setVehicleDetail((prev) => (prev ? { ...prev, tab } : prev));
 
   // Label uppercase dei campi veicolo (LBL del proto _paintVeicDettagli).
-  const VEIC_LBL = "mb-2 text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]";
+  const VEIC_LBL = "mb-3 text-base text-[#222222]";
 
   /** Tab "Dettagli" del dettaglio veicolo inline (ex dialog Modifica veicolo). */
   const renderVehicleDetailsForm = () => {
@@ -2213,38 +2214,26 @@ export function AutoscuoleResourcesPage({
     return (
       <div>
         {availVehicle.assignedInstructorId && availVehicle.followsInstructorAvailability && (
-          <div className="mb-5 rounded-[12px] bg-[#f7f7f7] px-4 py-3 text-[12.5px] font-medium leading-normal text-[#6a6a6a]">
-            Questo veicolo segue la disponibilità dell&apos;istruttore esclusivo: finché
-            l&apos;opzione è attiva (tab Dettagli), gli orari qui sotto vengono ignorati.
-          </div>
+          <p className="mb-6 text-[14px] leading-normal text-[#6a6a6a]">
+            Segue la disponibilità del suo istruttore: finché l&apos;opzione in Dettagli è attiva,
+            questi orari non contano.
+          </p>
         )}
 
         {/* Tipo di pianificazione (segmented proto) */}
         <div className={VEIC_LBL}>Tipo di pianificazione</div>
-        <div className="mb-[22px] flex max-w-[320px] gap-1 rounded-full bg-white p-[3px] shadow-clay-sink">
-          {(
-            [
-              ["default", "Predefinito"],
-              ["calendar", "Calendario"],
-            ] as Array<["default" | "calendar", string]>
-          ).map(([key, label]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => {
-                setAvailDialogTab(key);
-                if (key === "default") setVehSelectedWeek(null);
-              }}
-              className={cn(
-                "flex-1 cursor-pointer rounded-full py-[9px] text-center text-[13.5px] transition-colors duration-200 ease-out",
-                availDialogTab === key
-                  ? "bg-[#222222] font-semibold text-white shadow-clay-ink-sm"
-                  : "font-medium text-[#6a6a6a] hover:bg-[#f2f2f2]",
-              )}
-            >
-              {label}
-            </button>
-          ))}
+        <div className="mb-[22px]">
+          <SegmentedControl
+            value={availDialogTab}
+            onChange={(key) => {
+              setAvailDialogTab(key);
+              if (key === "default") setVehSelectedWeek(null);
+            }}
+            options={[
+              { value: "default", label: "Predefinito" },
+              { value: "calendar", label: "Calendario" },
+            ]}
+          />
         </div>
 
         {availDialogTab === "default" ? (
@@ -2259,10 +2248,10 @@ export function AutoscuoleResourcesPage({
                     type="button"
                     onClick={() => toggleAvailDay(day.value)}
                     className={cn(
-                      "cursor-pointer rounded-full border-[1.5px] px-3.5 py-2 text-[13px] font-semibold transition-colors",
+                      "h-10 min-w-[52px] cursor-pointer rounded-[var(--radius)] bg-white px-3 text-[14px] transition-[box-shadow,color] duration-200 ease-out",
                       active
-                        ? "border-[#b0b0b0] bg-[#e6e6e6] text-[#222222]"
-                        : "border-[#e0e0e0] bg-white text-[#666666] hover:border-[#c9c9c9]",
+                        ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
+                        : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
                     )}
                   >
                     {day.label}
@@ -2858,13 +2847,17 @@ function TimeRangeRows({
       {ranges.map((range, idx) => (
         <div key={idx} className="flex items-center gap-2">
           <TimePickerInput
+            hideIcon
+            className="w-[104px]"
             value={toTime(range.startMinutes)}
             onChange={(t) =>
               onChange(ranges.map((r, i) => (i === idx ? { ...r, startMinutes: toMinutes(t) } : r)))
             }
           />
-          <span className="text-sm font-medium text-[#929292]">–</span>
+          <span className="text-sm text-[#929292]">–</span>
           <TimePickerInput
+            hideIcon
+            className="w-[104px]"
             value={toTime(range.endMinutes)}
             onChange={(t) =>
               onChange(ranges.map((r, i) => (i === idx ? { ...r, endMinutes: toMinutes(t) } : r)))
@@ -2885,7 +2878,7 @@ function TimeRangeRows({
       <button
         type="button"
         onClick={() => onChange([...ranges, { startMinutes: 14 * 60, endMinutes: 18 * 60 }])}
-        className="flex cursor-pointer items-center gap-1.5 pt-0.5 text-[13px] font-semibold text-[#222222] transition-opacity hover:opacity-70"
+        className="flex cursor-pointer items-center gap-1.5 pt-1 text-[14px] font-medium text-[#222222] transition-opacity hover:opacity-70"
       >
         <Plus className="size-3.5" strokeWidth={2.2} />
         Aggiungi fascia

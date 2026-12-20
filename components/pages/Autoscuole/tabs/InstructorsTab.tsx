@@ -62,6 +62,7 @@ import {
   type WeeklySchedule,
 } from "@/lib/autoscuole/weekly-schedule";
 import { cn } from "@/lib/utils";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import {
   LICENSE_PATH_BUCKETS as LICENSE_PATH_BUCKET_KEYS,
   LICENSE_PATH_BUCKET_CATEGORIES,
@@ -124,7 +125,7 @@ const DAY_FULL: Record<number, string> = { 1: "lunedì", 2: "martedì", 3: "merc
 const MONTHS = ["Gennaio", "Febbraio", "Marzo", "Aprile", "Maggio", "Giugno", "Luglio", "Agosto", "Settembre", "Ottobre", "Novembre", "Dicembre"];
 const MONTHS_AB = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 
-const LBL = "mb-2 text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]";
+const LBL = "mb-3 text-base text-[#222222]";
 
 // ── Helpers ────────────────────────────────────────────────────────────────────
 
@@ -196,10 +197,11 @@ function BlueChip({ active, onClick, children }: { active: boolean; onClick: () 
       aria-pressed={active}
       onClick={onClick}
       className={cn(
-        "cursor-pointer rounded-full border px-3.5 py-[7px] text-[13px] font-semibold transition-colors duration-150",
+        // UI v2: casella quadrata col raggio unico, scelta = filo nero 1,5px (come Visualizzazione).
+        "h-10 min-w-[52px] cursor-pointer rounded-[var(--radius)] bg-white px-3 text-[14px] transition-[box-shadow,color] duration-200 ease-out",
         active
-          ? "border-[#222222] bg-[#222222] text-white hover:bg-black"
-          : "border-[#e2e2e2] bg-white text-[#8a8a8a] hover:border-[#c2c2c2] hover:text-[#585858]",
+          ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
+          : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
       )}
     >
       {children}
@@ -291,9 +293,9 @@ function TimeBand({
   removeLabel?: string;
 }) {
   const inner =
-    "rounded-full border-transparent bg-transparent px-2.5 py-[5px] text-[13px] font-semibold tabular-nums text-[#222222] outline-none hover:border-transparent focus-visible:bg-[#f4f4f4] data-[state=open]:bg-[#f0f0f0] [&>svg]:hidden";
+    "h-9 rounded-[8px] border-transparent bg-transparent px-2.5 py-0 text-[15px] tabular-nums text-[#222222] shadow-none outline-none hover:border-transparent focus-visible:bg-[#f7f7f7] data-[state=open]:bg-[#f2f2f2] [&>svg]:hidden";
   return (
-    <div className="inline-flex items-center rounded-full border border-[#e6e6e6] bg-white p-[3px] transition-colors duration-150 hover:border-[#cfcfcf] focus-within:border-[#222222] focus-within:shadow-[0_0_0_3px_rgba(34,34,34,0.08)] has-[[data-state=open]]:border-[#222222]">
+    <div className="inline-flex h-12 items-center rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-1.5 transition-colors duration-150 hover:border-[#222222] focus-within:border-[#222222] has-[[data-state=open]]:border-[#222222]">
       <TimePickerInput value={mmToLabel(range.startMinutes)} onChange={(v) => onSide("a", v)} minTime="06:00" maxTime="23:00" className={inner} />
       <span className="select-none text-[12px] text-[#c9c9c9]">–</span>
       <TimePickerInput value={mmToLabel(range.endMinutes)} onChange={(v) => onSide("b", v)} minTime="06:00" maxTime="24:00" className={inner} />
@@ -376,7 +378,7 @@ function LocatedRangeList({
       <button
         type="button"
         onClick={onAdd}
-        className="flex w-full cursor-pointer items-center gap-2 bg-[#fcfcfc] px-4 py-3 text-left text-[13px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+        className="flex w-full cursor-pointer items-center gap-2 bg-white px-4 py-3 text-left text-[14px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
       >
         <Plus className="size-3.5" strokeWidth={2} />
         Aggiungi fascia
@@ -390,7 +392,7 @@ function AddBandButton({ onClick, label = "Fascia" }: { onClick: () => void; lab
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-dashed border-[#d8d8d8] px-3 py-[7px] text-[12.5px] font-semibold text-[#909090] transition-colors duration-150 hover:border-[#222222] hover:text-[#222222]"
+      className="inline-flex h-10 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] px-3 text-[14px] font-medium text-[#222222] underline-offset-[3px] transition-colors duration-150 hover:bg-[#f7f7f7]"
     >
       <Plus className="size-3.5" strokeWidth={2.4} />
       {label}
@@ -398,6 +400,7 @@ function AddBandButton({ onClick, label = "Fascia" }: { onClick: () => void; lab
   );
 }
 
+/** UI v2: lo stesso segmentato trascinabile di tutta la web app. */
 function Seg<T extends string>({
   options,
   value,
@@ -410,25 +413,13 @@ function Seg<T extends string>({
   small?: boolean;
 }) {
   return (
-    <div className="flex shrink-0 gap-1 rounded-full bg-white p-[3px] shadow-clay-sink">
-      {options.map((o) => {
-        const on = o.v === value;
-        return (
-          <button
-            key={o.v}
-            type="button"
-            onClick={() => onChange(o.v)}
-            className={cn(
-              "cursor-pointer rounded-full font-semibold transition-colors duration-200 ease-out",
-              small ? "px-[11px] py-1.5 text-[12.5px]" : "flex-1 px-2 py-[9px] text-center text-[13.5px]",
-              on ? "bg-[#222222] text-white shadow-clay-ink-sm" : "bg-transparent text-[#6a6a6a] hover:bg-[#f2f2f2]",
-            )}
-          >
-            {o.l}
-          </button>
-        );
-      })}
-    </div>
+    <SegmentedControl
+      value={value}
+      onChange={onChange}
+      options={options.map((o) => ({ value: o.v, label: o.l }))}
+      size={small ? "sm" : "default"}
+      className="shrink-0"
+    />
   );
 }
 
@@ -472,7 +463,7 @@ function Row({
   return (
     <div className={cn("flex items-center justify-between gap-6 py-5", border && "border-t border-[#f0f0f0]")}>
       <div className="min-w-0 flex-1">
-        <div className="text-sm font-semibold text-[#222222]">{title}</div>
+        <div className="text-sm font-medium text-[#222222]">{title}</div>
         {description ? (
           <div className="mt-0.5 max-w-[460px] text-[12.5px] font-medium leading-snug text-[#929292]">{description}</div>
         ) : null}
@@ -608,9 +599,6 @@ export default function InstructorsTab({
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <div className="text-2xl font-semibold tracking-[-0.3px] text-[#222222]">{selected.name}</div>
-          <div className="mt-0.5 text-[13.5px] font-medium text-[#929292]">
-            Gestisci le impostazioni dell&apos;istruttore
-          </div>
         </div>
       </div>
 
@@ -920,7 +908,7 @@ function DisponibilitaTab({
       {/* Modalità disponibilità */}
       <div className="mb-[22px] flex items-start justify-between gap-6">
         <div className="min-w-0 flex-1">
-          <div className="text-[15px] font-semibold text-[#222222]">Modalità disponibilità</div>
+          <div className="text-base text-[#222222]">Modalità disponibilità</div>
           <div className="mt-1 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
             In «A pubblicazione» è l&apos;istruttore a pubblicare la disponibilità settimana per settimana.
           </div>
@@ -965,8 +953,8 @@ function DisponibilitaTab({
         <div>
           <div className="flex items-center justify-between gap-6 border-b border-[#ebebeb] pb-5">
             <div className="min-w-0">
-              <div className="text-[15px] font-semibold text-foreground">Orari diversi per giorno</div>
-              <div className="mt-0.5 max-w-[680px] text-[13.5px] font-medium leading-relaxed text-[#6a6a6a]">
+              <div className="text-base text-foreground">Orari diversi per giorno</div>
+              <div className="mt-0.5 max-w-[680px] text-[14px] leading-relaxed text-[#6a6a6a]">
                 Ogni giorno con le sue fasce, come nell&apos;app istruttore. Spento, tutti i giorni attivi condividono gli stessi orari.
               </div>
             </div>
@@ -1442,9 +1430,9 @@ function CalendarOverrides({
       ) : (
         <>
           <div className="mt-[18px] border-t border-[#f0f0f0] pb-[22px] pt-[18px]">
-            <div className="mb-1.5 text-[15px] font-semibold text-[#222222]">{selTitle}</div>
+            <div className="mb-1.5 text-base text-[#222222]">{selTitle}</div>
             <div className="flex items-center justify-between gap-3.5 py-2.5">
-              <span className="text-sm font-semibold text-[#222222]">Disponibile</span>
+              <span className="text-sm font-medium text-[#222222]">Disponibile</span>
               <InlineToggle checked={Boolean(sel?.available)} onChange={() => setAvailable(!sel?.available)} size="lg" />
             </div>
             {sel?.available && locations ? (
@@ -1506,7 +1494,7 @@ function CalendarOverrides({
           </div>
           <div className="flex items-center justify-between gap-3.5 border-t border-[#f0f0f0] py-4">
             <div className="min-w-0">
-              <div className="text-[14.5px] font-semibold text-[#222222]">
+              <div className="text-[15px] text-[#222222]">
                 {sel?.available ? "Disponibilità ricorrente" : "Assenza ricorrente"}
               </div>
               <div className="mt-0.5 text-[12.5px] font-medium text-[#929292]">
@@ -1690,7 +1678,7 @@ function MalattiaTab({
 
       <div className="flex items-center gap-3.5 border-t border-[#f0f0f0] py-4">
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-[#222222]">Mezza giornata</div>
+          <div className="text-sm font-medium text-[#222222]">Mezza giornata</div>
           <div className="mt-0.5 text-[12.5px] font-medium leading-snug text-[#929292]">
             La malattia inizia a un orario specifico del primo giorno.
           </div>
@@ -1740,7 +1728,7 @@ function MalattiaTab({
                       <div className="flex items-center gap-3 border-b border-[#f2f2f2] px-0.5 py-[13px]">
                         <span className="size-2 shrink-0 rounded-full bg-[#d64530]" />
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-[#222222]">
+                          <div className="text-sm font-medium text-[#222222]">
                             {p.start === p.end ? fmtIso(p.start) : `${fmtIso(p.start)} → ${fmtIso(p.end)}`}
                           </div>
                           <div className="mt-px text-[12.5px] font-medium text-[#929292]">
@@ -1904,7 +1892,7 @@ function FerieTab({
 
       <div className="flex items-center gap-3.5 border-t border-[#f0f0f0] py-4">
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-semibold text-[#222222]">Mezza giornata</div>
+          <div className="text-sm font-medium text-[#222222]">Mezza giornata</div>
           <div className="mt-0.5 text-[12.5px] font-medium leading-snug text-[#929292]">
             Le ferie iniziano a un orario specifico del primo giorno.
           </div>
@@ -1953,7 +1941,7 @@ function FerieTab({
                       <div className="flex items-center gap-3 border-b border-[#f2f2f2] px-0.5 py-[13px]">
                         <span className="size-2 shrink-0 rounded-full bg-[#e8a020]" />
                         <div className="min-w-0 flex-1">
-                          <div className="text-sm font-semibold text-[#222222]">
+                          <div className="text-sm font-medium text-[#222222]">
                             {p.start === p.end ? fmtIso(p.start) : `${fmtIso(p.start)} → ${fmtIso(p.end)}`}
                           </div>
                           <div className="mt-px text-[12.5px] font-medium text-[#929292]">
@@ -2081,7 +2069,7 @@ function ClusterBookingActorsField({
 
   return (
     <div className="border-t border-[#f0f0f0] py-5">
-      <div className="text-[15px] font-semibold text-[#222222]">Prenotazione degli allievi dall&apos;app</div>
+      <div className="text-base text-[#222222]">Prenotazione degli allievi dall&apos;app</div>
       <div className="mt-4 w-[260px]">
         <OptField
           value={perPathMode ? "per_path" : clusterDefault}
@@ -2147,7 +2135,7 @@ function ClusterBookingActorsField({
                   <div key={bucket.key} className={cn(i > 0 && "border-t border-[#f0f0f0]")}>
                     <div className="flex items-center justify-between gap-4 px-4 py-3">
                       <div className="min-w-0">
-                        <div className="text-[13.5px] font-semibold text-[#222222]">{bucket.label}</div>
+                        <div className="text-[14px] font-medium text-[#222222]">{bucket.label}</div>
                         <div className="mt-0.5 text-[11.5px] font-medium text-[#a0a0a0]">{bucket.cats}</div>
                       </div>
                       <div className="w-[210px] shrink-0">
@@ -2397,7 +2385,7 @@ function AutonomaTab({
         <div>
           {/* Durata guide */}
           <div className="border-t border-[#f0f0f0] py-5">
-            <div className="text-[15px] font-semibold text-[#222222]">Durata guide</div>
+            <div className="text-base text-[#222222]">Durata guide</div>
             <div className="mt-0.5 text-[13px] font-medium text-[#929292]">Durate proponibili per le guide</div>
             <div className="mt-4 flex flex-wrap gap-2">
               {[30, 45, 60, 90, 120].map((d) => (
@@ -2441,7 +2429,7 @@ function AutonomaTab({
 
           {/* Modalità prenotazione */}
           <div className="border-t border-[#f0f0f0] py-5">
-            <div className="text-[15px] font-semibold text-[#222222]">Modalità prenotazione</div>
+            <div className="text-base text-[#222222]">Modalità prenotazione</div>
             <div className="mt-4">
               <OptField
                 value={(settings.instructorBookingMode as string) ?? "default"}
@@ -2462,7 +2450,7 @@ function AutonomaTab({
               <div key={g.key} className="border-t border-[#f0f0f0]">
                 <div className="flex items-center gap-3.5 py-[18px]">
                   <div className="min-w-0 flex-1">
-                    <div className="text-sm font-semibold text-[#222222]">{g.title}</div>
+                    <div className="text-sm font-medium text-[#222222]">{g.title}</div>
                     <div className="mt-0.5 text-[12.5px] font-medium leading-snug text-[#929292]">{g.sub}</div>
                   </div>
                   <Seg
@@ -2614,7 +2602,7 @@ function AutonomaTab({
 
           {/* Allievi assegnati */}
           <div className="border-t border-[#f0f0f0] py-5">
-            <div className="text-[15px] font-semibold text-[#222222]">
+            <div className="text-base text-[#222222]">
               Allievi assegnati ({assignedIds.length})
             </div>
             <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
@@ -2655,7 +2643,7 @@ function AutonomaTab({
                         className={cn(
                           "flex cursor-pointer items-center gap-3 px-3.5 py-[11px] text-left",
                           i < filteredStudents.length - 1 && "border-b border-[#f4f4f4]",
-                          on ? "bg-[#f7f8ff]" : "bg-white hover:bg-[#fafafa]",
+                          on ? "bg-[#f7f7f7]" : "bg-white hover:bg-[#fafafa]",
                         )}
                       >
                         <span
@@ -2666,15 +2654,15 @@ function AutonomaTab({
                         >
                           {on && <Check className="size-3 text-white" strokeWidth={2.4} />}
                         </span>
-                        <span className="flex-1 truncate text-[13.5px] font-semibold text-[#222222]">
+                        <span className="flex-1 truncate text-[15px] text-[#222222]">
                           {s.firstName} {s.lastName}
                         </span>
                         {other ? (
-                          <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-semibold text-[#888888]">
+                          <span className="shrink-0 text-[14px] text-[#6a6a6a]">
                             {other}
                           </span>
                         ) : s.licenseCategory ? (
-                          <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-semibold text-[#888888]">
+                          <span className="shrink-0 text-[14px] text-[#6a6a6a]">
                             {licenseCategoryShort(s.licenseCategory)}
                           </span>
                         ) : null}
@@ -3015,11 +3003,11 @@ function ParcoAllievi({
                     i < addable.length - 1 && "border-b border-[#f4f4f4]",
                   )}
                 >
-                  <span className="flex-1 truncate text-[13.5px] font-semibold text-[#222222]">
+                  <span className="flex-1 truncate text-[15px] text-[#222222]">
                     {s.firstName} {s.lastName}
                   </span>
                   {s.licenseCategory ? (
-                    <span className="shrink-0 rounded-md bg-[#f0f0f0] px-[7px] py-0.5 text-[11px] font-semibold text-[#888888]">
+                    <span className="shrink-0 text-[14px] text-[#6a6a6a]">
                       {licenseCategoryShort(s.licenseCategory)}
                     </span>
                   ) : null}
