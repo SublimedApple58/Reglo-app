@@ -54,10 +54,11 @@ export function Shell({ school, bar, children, foot }: {
           ) : null}
         </div>
       </header>
-      <div className="mx-auto flex w-full max-w-[480px] flex-1 flex-col">{children}</div>
+      <div className={cn("mx-auto flex w-full max-w-[480px] flex-1 flex-col", foot && "md:flex-none md:pt-6")}>{children}</div>
+      {/* Barra fissa in fondo solo su telefono; da md la CTA segue subito il contenuto. */}
       {foot ? (
-        <footer className="sticky bottom-0 z-10 bg-white">
-          <div className="mx-auto flex w-full max-w-[480px] flex-col gap-2.5 px-5 pb-[max(34px,env(safe-area-inset-bottom))] pt-3">
+        <footer className="sticky bottom-0 z-10 bg-white md:static">
+          <div className="mx-auto flex w-full max-w-[480px] flex-col gap-2.5 px-5 pb-[max(34px,env(safe-area-inset-bottom))] pt-3 md:pb-16">
             {foot}
           </div>
         </footer>
@@ -77,7 +78,7 @@ export function Title({ title, sub }: { title: string; sub?: React.ReactNode }) 
 
 /** Contenuto di un passo: entra con la dissolvenza a ogni cambio di passo. */
 export function Main({ children }: { children: React.ReactNode }) {
-  return <section className="guardian-fade flex-1 px-5 pb-6 pt-[26px]">{children}</section>;
+  return <section className="guardian-fade flex-1 px-5 pb-6 pt-[26px] md:flex-none">{children}</section>;
 }
 
 export const Block = ({ children }: { children: React.ReactNode }) => (
