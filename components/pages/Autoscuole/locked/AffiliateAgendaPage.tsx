@@ -721,19 +721,17 @@ function ProposalDialog({
             la conferma finale — l&apos;istruttore lo sceglie lui.
           </DialogDescription>
         </DialogHeader>
-      <div className="mb-3 mt-1 rounded-[14px] bg-[#f7f7f7] px-4 py-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.6px] text-[#929292]">
+      <div className="mb-3 mt-1 rounded-[var(--radius)] bg-[#f7f7f7] px-4 py-3">
+        <p className="text-[13px] font-semibold text-[#6a6a6a]">
           Avevi chiesto
         </p>
-        <p className="mt-0.5 text-[14px] font-medium text-[#6a6a6a]">
+        <p className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
           {fmtFull(request.requestedStartsAt)} · {request.durationMinutes} min
         </p>
       </div>
-      <div className="mb-5 rounded-[14px] border-[1.5px] border-[#e0b93a] bg-[#fdf3d4] px-4 py-3">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.6px] text-[#8a6d0b]">
-          Il consorzio propone
-        </p>
-        <p className="mt-0.5 text-[14px] font-semibold text-[#6b5407]">
+      <div className="mb-5 border-y border-[#ebebeb] py-3.5">
+        <p className="text-[14px] font-normal text-[#6a6a6a]">Il consorzio propone</p>
+        <p className="mt-0.5 text-[16px] font-semibold text-[#222222]">
           {request.proposedStartsAt ? fmtFull(request.proposedStartsAt) : "—"}
           {request.proposedDurationMinutes ? ` · ${request.proposedDurationMinutes} min` : ""}
         </p>
@@ -798,7 +796,7 @@ function CancelRequestDialog({
             Il consorzio non ha ancora risposto. Annullandola sparisce anche dalla sua campanella.
           </DialogDescription>
         </DialogHeader>
-      <div className="mb-5 mt-1 rounded-[14px] bg-[#f7f7f7] px-4 py-3">
+      <div className="mb-5 mt-1 rounded-[var(--radius)] bg-[#f7f7f7] px-4 py-3">
         <p className="text-[14px] font-semibold text-foreground">{request.studentName}</p>
         <p className="mt-0.5 text-[13px] font-medium text-[#6a6a6a]">
           {fmtFull(request.startsAt)} · {request.durationMinutes} min

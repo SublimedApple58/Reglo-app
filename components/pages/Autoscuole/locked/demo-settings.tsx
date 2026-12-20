@@ -30,7 +30,7 @@ const Card = ({
   note?: string;
   children?: React.ReactNode;
 }) => (
-  <div className="rounded-[14px] border border-[#e8e8e8] bg-white px-5 py-4">
+  <div className="rounded-[var(--radius)] border border-[#e8e8e8] bg-white px-5 py-4">
     <p className="text-[15px] font-semibold text-foreground">{title}</p>
     {note ? <p className="mt-1 text-[13px] leading-[1.45] text-[#929292]">{note}</p> : null}
     {children ? <div className="mt-3">{children}</div> : null}
@@ -39,7 +39,7 @@ const Card = ({
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section>
-    <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.7px] text-[#929292]">{title}</p>
+    <p className="mb-3 text-[13px] font-semibold text-[#6a6a6a]">{title}</p>
     <div className="space-y-3">{children}</div>
   </section>
 );

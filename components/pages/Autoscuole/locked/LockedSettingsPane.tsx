@@ -64,14 +64,14 @@ const NERO = "#222222";
 
 /** Etichetta di campo: 11px/700, maiuscoletto spaziato. */
 export const FieldLabel = ({ children }: { children: React.ReactNode }) => (
-  <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]">
+  <p className="mb-1.5 text-[13px] font-semibold text-[#6a6a6a]">
     {children}
   </p>
 );
 
 /** Etichetta di gruppo dentro il cartello: 10.5px/700, più spaziata. */
 const MiniLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("text-[10.5px] font-semibold uppercase tracking-[0.5px] text-[#929292]", className)}>
+  <p className={cn("text-[13px] font-semibold text-[#6a6a6a]", className)}>
     {children}
   </p>
 );
@@ -113,7 +113,7 @@ export const PreviewChip = ({
     className={cn(
       // `whitespace-nowrap`: senza, a 420px la spunta finisce sopra la parola
       // e il chip diventa alto il doppio. Nel prototipo sta su una riga.
-      "flex items-center justify-center whitespace-nowrap rounded-[20px] border-[1.5px]",
+      "flex items-center justify-center whitespace-nowrap rounded-[var(--radius)] border-[1.5px]",
       compact ? "px-[11px] py-1.5 text-[12px]" : "px-[13px] py-[7px] text-[12.5px]",
       checked
         ? "border-[#222222] bg-[#f7f7f7] font-semibold text-[#222222]"
@@ -126,12 +126,6 @@ export const PreviewChip = ({
 );
 
 /** Pillola **non** selezionabile: elenca funzioni, senza spunta ("E c'è tanto altro"). */
-const Tag = ({ children }: { children: React.ReactNode }) => (
-  <span className="rounded-[20px] border-[1.5px] border-[#ebebeb] px-[11px] py-1.5 text-[12px] font-medium text-[#444444]">
-    {children}
-  </span>
-);
-
 /** Riquadro selezionabile (Policy): squadrato, non a pillola. */
 const BoxChoice = ({
   checked,
@@ -284,7 +278,7 @@ const Avatar = ({ src, size }: { src: string; size: number }) => (
 
 /** Etichetta dei blocchi in Segretaria: 10.5px/700, molto spaziata. */
 const SectionLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("mb-2 text-[10.5px] font-semibold uppercase tracking-[0.9px] text-[#929292]", className)}>
+  <p className={cn("mb-2 text-[13px] font-semibold text-[#6a6a6a]", className)}>
     {children}
   </p>
 );
@@ -329,7 +323,7 @@ const SwapRow = ({
   badge: string;
   accepted?: boolean;
 }) => (
-  <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3.5 py-[13px]">
+  <div className="flex items-center gap-3 rounded-[var(--radius)] bg-[#f7f7f7] px-3.5 py-[13px]">
     <Avatar src={avatar} size={40} />
     <span className="min-w-0 flex-1">
       <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">{name}</span>
@@ -337,7 +331,7 @@ const SwapRow = ({
     </span>
     <span
       className={cn(
-        "shrink-0 whitespace-nowrap rounded-[20px] px-[11px] py-1.5 text-[11.5px] font-semibold",
+        "shrink-0 whitespace-nowrap rounded-[var(--radius)] px-[11px] py-1.5 text-[11.5px] font-semibold",
         accepted ? "bg-[#e9f7ef] text-[#1a8a5a]" : "border border-[#ebebeb] bg-white text-[#222222]",
       )}
     >
@@ -484,11 +478,9 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
         </div>
         <div className="mt-[18px]">
           <MiniLabel className="mb-2 !text-[11px] !tracking-[0.4px]">E c&apos;è tanto altro</MiniLabel>
-          <div className="flex flex-wrap gap-1.5">
-            <Tag>Presenza automatica</Tag>
-            <Tag>Guide di gruppo</Tag>
-            <Tag>Gruppi visibili agli allievi</Tag>
-          </div>
+          <p className="text-[14px] font-normal leading-[1.5] text-[#222222]">
+            Presenza automatica · Guide di gruppo · Gruppi visibili agli allievi
+          </p>
         </div>
       </>
     ),
@@ -512,7 +504,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
             />
           </ToggleList>
         </div>
-        <div className="mt-2 rounded-[14px] bg-[#f7f7f7] p-3.5">
+        <div className="mt-2 rounded-[var(--radius)] bg-[#f7f7f7] p-3.5">
           <MiniLabel>Anteprima · Nota nell&apos;app</MiniLabel>
           <div className="mt-2.5 flex items-start gap-2.5 rounded-[12px] border border-[#e8e8ee] bg-white px-[13px] py-[11px]">
             <Avatar src="/images/locked/nota-valerio.png" size={32} />
@@ -667,7 +659,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       "Aggiungi i veicoli alle guide per avere più dettagli: ogni guida ha il suo mezzo, sempre.",
     preview: (
       <div className="flex flex-col gap-1">
-        <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3 py-[11px]">
+        <div className="flex items-center gap-3 rounded-[var(--radius)] bg-[#f7f7f7] px-3 py-[11px]">
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">
               Veicolo 1
@@ -676,11 +668,11 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
               HA996EF · B · Manuale
             </span>
           </span>
-          <span className="shrink-0 whitespace-nowrap rounded-[20px] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-semibold text-[#1a8a5a]">
+          <span className="shrink-0 whitespace-nowrap rounded-[var(--radius)] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-semibold text-[#1a8a5a]">
             Disponibile
           </span>
         </div>
-        <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3 py-[11px]">
+        <div className="flex items-center gap-3 rounded-[var(--radius)] bg-[#f7f7f7] px-3 py-[11px]">
           <span className="min-w-0 flex-1">
             <span className="block text-[15px] font-semibold tracking-[-0.3px] text-[#222222]">
               Veicolo 2
@@ -689,7 +681,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
               GY355GJ · B · Automatico
             </span>
           </span>
-          <span className="shrink-0 whitespace-nowrap rounded-[20px] border border-[#ebebeb] bg-white px-[11px] py-1.5 text-[11.5px] font-semibold text-[#222222]">
+          <span className="shrink-0 whitespace-nowrap rounded-[var(--radius)] border border-[#ebebeb] bg-white px-[11px] py-1.5 text-[11.5px] font-semibold text-[#222222]">
             In guida · 16:00
           </span>
         </div>
@@ -707,7 +699,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       "Un numero dedicato a cui la segretaria AI risponde 24/7, mentre tu resti sulle guide.",
     preview: (
       // Una riga sola: cerchio scuro, chi chiama, e a destra chi risponde.
-      <div className="flex items-center gap-3 rounded-[14px] bg-[#f7f7f7] px-3.5 py-[13px]">
+      <div className="flex items-center gap-3 rounded-[var(--radius)] bg-[#f7f7f7] px-3.5 py-[13px]">
         <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-[#222222]">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
@@ -721,7 +713,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
             +39 340 776 2201
           </span>
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[20px] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-semibold text-[#1a8a5a]">
+        <span className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[var(--radius)] bg-[#e9f7ef] px-[11px] py-1.5 text-[11.5px] font-semibold text-[#1a8a5a]">
           <span className="size-1.5 rounded-full bg-[#1a8a5a]" />
           Risponde l&apos;AI
         </span>
@@ -737,7 +729,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
       "Decidi cosa può fare e come si presenta: saluto personalizzato, FAQ e prenotazioni vocali.",
     preview: (
       // Citazione e chip stanno **dentro lo stesso** riquadro grigio.
-      <div className="rounded-[14px] bg-[#f7f7f7] px-4 py-3.5">
+      <div className="rounded-[var(--radius)] bg-[#f7f7f7] px-4 py-3.5">
         <p className="text-[13px] font-medium italic leading-[1.55] text-[#444444]">
           &ldquo;Scuola Guida Montreal, buongiorno! Sono l&apos;assistente virtuale
           dell&apos;autoscuola, come posso aiutarti?&rdquo;
@@ -746,7 +738,7 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
           {["FAQ autoscuola", "Info lezioni", "Prenota guida"].map((label) => (
             <span
               key={label}
-              className="rounded-[20px] border border-[#ebebeb] bg-white px-[11px] py-[5px] text-[11.5px] font-semibold text-[#222222]"
+              className="rounded-[var(--radius)] border border-[#ebebeb] bg-white px-[11px] py-[5px] text-[11.5px] font-semibold text-[#222222]"
             >
               {label}
             </span>
@@ -791,8 +783,8 @@ export const LOCKED_PANE_CARDS: Record<string, LockedPaneCard> = {
     subtitle:
       "Dai alla segretaria le informazioni della tua autoscuola: risponde seguendo le tue regole.",
     preview: (
-      <div className="rounded-[14px] bg-[#f7f7f7] px-4 py-3.5">
-        <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.8px] text-[#929292]">
+      <div className="rounded-[var(--radius)] bg-[#f7f7f7] px-4 py-3.5">
+        <p className="mb-2.5 text-[13px] font-semibold text-[#6a6a6a]">
           Cosa sa la segretaria
         </p>
         <div className="flex flex-col gap-2">
@@ -973,7 +965,7 @@ function CtaRow({ scopriUrl }: { scopriUrl: string }) {
         href={scopriUrl}
         target="_blank"
         rel="noreferrer"
-        className="rounded-[32px] border-[1.5px] border-[#dddddd] px-5 py-2.5 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#b5b5b5]"
+        className="rounded-[var(--radius)] border-[1.5px] border-[#dddddd] px-5 py-2.5 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#b5b5b5]"
       >
         Scopri di più
       </a>
@@ -982,7 +974,7 @@ function CtaRow({ scopriUrl }: { scopriUrl: string }) {
         target="_blank"
         rel="noreferrer"
         style={{ backgroundColor: NERO }}
-        className="rounded-[32px] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
+        className="rounded-[var(--radius)] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
       >
         Attiva Reglo
       </a>
@@ -1061,7 +1053,7 @@ export function LockedSettingsPane({
           <div
             data-testid="locked-pane-card"
             style={{ maxWidth: card.width ?? 420 }}
-            className="w-full rounded-[22px] bg-white p-[26px_24px_24px] shadow-[0_26px_70px_rgba(10,20,30,0.32)]"
+            className="w-full rounded-[var(--radius)] bg-white p-[26px_24px_24px] shadow-[0_8px_28px_rgba(0,0,0,0.18)]"
           >
             <LockedCardBody card={card} />
           </div>

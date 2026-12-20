@@ -12,22 +12,16 @@
 
 import { ATTIVA_REGLO_URL, SITE_URLS } from "./locked-features";
 
-function Shell({
-  background,
-  children,
-}: {
-  background: string;
-  children: React.ReactNode;
-}) {
+function Shell({ children }: { background?: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto my-7 w-full max-w-[640px] overflow-hidden rounded-[28px] shadow-[0_18px_50px_rgba(10,20,30,0.10)]" style={{ background }}>
+    <div className="mx-auto my-7 w-full max-w-[640px] overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7]">
       {children}
     </div>
   );
 }
 
 function Panel({ children }: { children: React.ReactNode }) {
-  return <div className="m-[22px] rounded-[24px] bg-white px-7 pb-[22px] pt-[26px]">{children}</div>;
+  return <div className="m-[22px] rounded-[var(--radius)] bg-white px-7 pb-[22px] pt-[26px]">{children}</div>;
 }
 
 function Columns({ items }: { items: Array<[string, string]> }) {
@@ -67,9 +61,9 @@ function Foot({
 }
 
 const ghostClass =
-  "rounded-[32px] border-[1.5px] border-[#e2e2e2] bg-white px-[26px] py-[13px] text-[15px] font-semibold text-foreground transition-colors hover:border-[#b5b5b5]";
+  "rounded-[var(--radius)] border-[1.5px] border-[#e2e2e2] bg-white px-[26px] py-[13px] text-[15px] font-semibold text-foreground transition-colors hover:border-[#b5b5b5]";
 const ctaClass =
-  "rounded-[32px] bg-[#222222] px-[34px] py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]";
+  "rounded-[var(--radius)] bg-[#222222] px-[34px] py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]";
 
 /**
  * Allievi — l'unica card con un CTA che **non** porta al calendario: "Prova"
@@ -78,7 +72,7 @@ const ctaClass =
  */
 export function AllieviLockedCard({ onProva }: { onProva: () => void }) {
   return (
-    <Shell background="linear-gradient(180deg,#FBEFC8 0%,#FDF7E6 42%,#ffffff 100%)">
+    <Shell>
       <Panel>
         <div className="mb-1.5 text-[14px] text-[#929292]">marzo 2026 → luglio 2026</div>
         <h3 className="m-0 mb-1.5 text-[24px] font-semibold tracking-[-0.4px] text-foreground">
@@ -107,7 +101,7 @@ export function AllieviLockedCard({ onProva }: { onProva: () => void }) {
 
 export function SegretariaLockedCard() {
   return (
-    <Shell background="linear-gradient(180deg,#DCE9F7 0%,#EDF4FB 45%,#ffffff 100%)">
+    <Shell>
       <Panel>
         <div className="mb-1.5 text-[14px] text-[#929292]">una giornata in autoscuola</div>
         <h3 className="m-0 mb-1.5 text-[24px] font-semibold tracking-[-0.4px] text-foreground">

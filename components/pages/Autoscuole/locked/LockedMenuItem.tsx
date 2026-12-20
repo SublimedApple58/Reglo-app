@@ -213,7 +213,7 @@ export function LockedMenuItem({
               onFocusCapture={cancelClose}
               onBlurCapture={scheduleClose}
               style={{ top: tip.top, left: tip.left, width: TIP_WIDTH }}
-              className="fixed z-[80] rounded-[20px] bg-white p-[18px] shadow-[0_22px_60px_rgba(10,20,30,0.26)]"
+              className="fixed z-[80] rounded-[var(--radius)] bg-white p-[18px] shadow-[0_22px_60px_rgba(10,20,30,0.26)]"
             >
               {/* Ponte invisibile sullo stacco fra pannello e voce: il cursore
                   non passa mai per il vuoto, quindi non esce dall'area. */}
@@ -240,7 +240,7 @@ export function LockedMenuItem({
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  "block rounded-[32px] bg-[#222222] py-3 text-center text-[14px] font-semibold text-white",
+                  "block rounded-[var(--radius)] bg-[#222222] py-3 text-center text-[14px] font-semibold text-white",
                   "transition-colors hover:bg-[#2b2b2b]",
                 )}
               >

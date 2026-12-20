@@ -95,10 +95,10 @@ const LegendaTip = () => (
 const VizTip = () => (
   <Frame>
     <div className="flex gap-1.5">
-      <span className="rounded-[20px] bg-[#222222] px-[13px] py-[7px] text-[11.5px] font-semibold text-white">
+      <span className="rounded-[var(--radius)] bg-[#222222] px-[13px] py-[7px] text-[11.5px] font-semibold text-white">
         Classica (lun–dom)
       </span>
-      <span className="rounded-[20px] bg-[#f2f2f2] px-[13px] py-[7px] text-[11.5px] font-semibold text-[#6a6a6a]">
+      <span className="rounded-[var(--radius)] bg-[#f2f2f2] px-[13px] py-[7px] text-[11.5px] font-semibold text-[#6a6a6a]">
         7 giorni da oggi
       </span>
     </div>
@@ -431,7 +431,7 @@ export function LockedToolbarTip({
               // il pannello finisce 11px più alto del prototipo. L'unica
               // interlinea esplicita resta quella della descrizione (1.5),
               // che nel prototipo è dichiarata.
-              className="fixed z-[520] rounded-[16px] border border-[#ececec] bg-white p-[18px] leading-[normal] tracking-normal shadow-[0_14px_40px_rgba(0,0,0,0.18)]"
+              className="fixed z-[520] rounded-[var(--radius)] border border-[#ececec] bg-white p-[18px] leading-[normal] tracking-normal shadow-[0_14px_40px_rgba(0,0,0,0.18)]"
             >
               {/* Ponte invisibile sullo stacco: il cursore non passa dal vuoto. */}
               <span
@@ -455,7 +455,7 @@ export function LockedToolbarTip({
                   target="_blank"
                   rel="noreferrer"
                   style={{ backgroundColor: NERO }}
-                  className="rounded-[32px] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
+                  className="rounded-[var(--radius)] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
                 >
                   Attiva Reglo
                 </a>

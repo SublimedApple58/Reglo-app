@@ -52,7 +52,7 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 /* ── Primitivi del prototipo ────────────────────────────────────────── */
 
 const MiniLabel = ({ children, className }: { children: React.ReactNode; className?: string }) => (
-  <p className={cn("text-[11px] font-semibold uppercase tracking-[0.4px] text-[#929292]", className)}>
+  <p className={cn("text-[13px] font-semibold text-[#6a6a6a]", className)}>
     {children}
   </p>
 );
@@ -108,7 +108,7 @@ const CtaRow = () => (
       href={SITE_URLS.istruttori}
       target="_blank"
       rel="noreferrer"
-      className="rounded-[32px] border-[1.5px] border-[#dddddd] px-5 py-2.5 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#b5b5b5]"
+      className="rounded-[var(--radius)] border-[1.5px] border-[#dddddd] px-5 py-2.5 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#b5b5b5]"
     >
       Scopri di più
     </a>
@@ -117,7 +117,7 @@ const CtaRow = () => (
       target="_blank"
       rel="noreferrer"
       style={{ backgroundColor: NERO }}
-      className="rounded-[32px] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
+      className="rounded-[var(--radius)] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
     >
       Attiva Reglo
     </a>
@@ -138,7 +138,7 @@ const Card = ({
     data-testid="locked-instructor-card"
     style={{ maxWidth: width }}
     className={cn(
-      "w-full rounded-[22px] bg-white p-[26px_24px_24px] leading-[normal] tracking-normal shadow-[0_26px_70px_rgba(10,20,30,0.32)]",
+      "w-full rounded-[var(--radius)] bg-white p-[26px_24px_24px] leading-[normal] tracking-normal shadow-[0_8px_28px_rgba(0,0,0,0.18)]",
       center && "p-8 text-center",
     )}
   >
@@ -181,7 +181,7 @@ const MalattiaCard = () => (
   // Unico cartello centrato, con l'illustrazione sopra e un'ombra più bassa.
   <div
     data-testid="locked-instructor-card"
-    className="w-full max-w-[400px] rounded-[22px] bg-white p-8 text-center leading-[normal] tracking-normal shadow-[0_8px_32px_rgba(0,0,0,0.18)]"
+    className="w-full max-w-[400px] rounded-[var(--radius)] bg-white p-8 text-center leading-[normal] tracking-normal shadow-[0_8px_32px_rgba(0,0,0,0.18)]"
   >
     <Image
       src="/images/locked/malattia-icon.png"
@@ -214,7 +214,7 @@ const FerieRow = ({
 }) => (
   <div
     className={cn(
-      "flex items-center gap-3 rounded-[14px] px-3 py-2.5",
+      "flex items-center gap-3 rounded-[var(--radius)] px-3 py-2.5",
       highlight && "bg-[#f7f7f7]",
     )}
   >
@@ -281,7 +281,7 @@ const AutonomaCard = () => (
   <Card>
     <span
       style={{ backgroundColor: NERO }}
-      className="mb-3 inline-flex rounded-[20px] px-3.5 py-1.5 text-[12px] font-semibold text-white"
+      className="mb-3 inline-flex rounded-[var(--radius)] px-3.5 py-1.5 text-[12px] font-semibold text-white"
     >
       In 1 minuto
     </span>
@@ -400,7 +400,7 @@ function ColorDotWithPopover({ color }: { color: string }) {
             <div
               ref={popRef}
               style={{ top: pos.top, left: pos.left, width: POP_WIDTH }}
-              className="fixed z-[520] rounded-[16px] border border-[#ececec] bg-white p-[14px] leading-[normal] shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
+              className="fixed z-[520] rounded-[var(--radius)] border border-[#ececec] bg-white p-[14px] leading-[normal] shadow-[0_12px_40px_rgba(0,0,0,0.18)]"
             >
               {/* La griglia si vede ma non si tocca: è la funzione non comprata. */}
               <div
@@ -551,7 +551,7 @@ const BACKDROPS: Record<TabKey, React.ReactNode> = {
             <span
               key={d}
               className={cn(
-                "rounded-[20px] border-[1.5px] px-[13px] py-[7px] text-[12.5px]",
+                "rounded-[var(--radius)] border-[1.5px] px-[13px] py-[7px] text-[12.5px]",
                 i % 2 === 0
                   ? "border-[#222222] bg-[#f7f7f7] font-semibold text-[#222222]"
                   : "border-[#ebebeb] font-medium text-[#6a6a6a]",

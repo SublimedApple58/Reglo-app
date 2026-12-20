@@ -76,7 +76,7 @@ const Frame = ({ children, className }: { children: React.ReactNode; className?:
 const Durata = ({ children, on }: { children: React.ReactNode; on?: boolean }) => (
   <span
     className={cn(
-      "rounded-[16px] px-2.5 py-1.5 text-[10.5px] font-semibold",
+      "rounded-[var(--radius)] px-2.5 py-1.5 text-[10.5px] font-semibold",
       on ? "bg-[#222222] text-white" : "bg-[#f2f2f2] text-[#6a6a6a]",
     )}
   >
@@ -123,7 +123,7 @@ const EsameArt = () => (
       <Durata>1h30</Durata>
       <Durata>2h</Durata>
     </div>
-    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-[20px] border border-[#e6e6e6] px-[13px] py-[7px] text-[11.5px] font-semibold text-[#222222]">
+    <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-[var(--radius)] border border-[#e6e6e6] px-[13px] py-[7px] text-[11.5px] font-semibold text-[#222222]">
       + Sfoglia allievi · 260
     </div>
   </Frame>
@@ -190,7 +190,7 @@ const GruppoArt = () => (
         className="block h-[92px] w-full object-cover object-[center_0%]"
       />
       <div className="p-[12px_14px_13px]">
-        <div className="text-[9.5px] font-semibold uppercase tracking-[0.8px] text-[#8a8a98]">
+        <div className="text-[11px] font-semibold text-[#6a6a6a]">
           Anteprima · Novità
         </div>
         <div className="mt-[3px] text-[13px] font-semibold text-white">Guide di gruppo</div>
@@ -532,7 +532,7 @@ export function LockedPlusItem({
               onMouseEnter={cancelClose}
               onMouseLeave={scheduleClose}
               style={{ top: pos.top, left: pos.left, width: TIP_WIDTH }}
-              className="fixed z-[540] rounded-[16px] border border-[#ececec] bg-white p-[18px] leading-[normal] tracking-normal shadow-[0_14px_40px_rgba(0,0,0,0.18)]"
+              className="fixed z-[540] rounded-[var(--radius)] border border-[#ececec] bg-white p-[18px] leading-[normal] tracking-normal shadow-[0_14px_40px_rgba(0,0,0,0.18)]"
             >
               {/* Ponte invisibile sullo stacco, a destra: il cursore non passa dal vuoto. */}
               <span
@@ -558,7 +558,7 @@ export function LockedPlusItem({
                   target="_blank"
                   rel="noreferrer"
                   style={{ backgroundColor: NERO }}
-                  className="rounded-[32px] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
+                  className="rounded-[var(--radius)] px-4 py-2 text-[12px] font-semibold text-white transition-colors hover:!bg-[#2b2b2b]"
                 >
                   Attiva Reglo
                 </a>

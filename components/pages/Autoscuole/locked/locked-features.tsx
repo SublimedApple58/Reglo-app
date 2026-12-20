@@ -90,7 +90,7 @@ const Avatar = ({ src, alt }: { src: string; alt: string }) => (
 
 /** Riquadro bordato che nel prototipo contiene le righe finte. */
 const MockBox = ({ children }: { children: React.ReactNode }) => (
-  <div className="rounded-[14px] border border-[#ededed] px-2.5 py-1.5">{children}</div>
+  <div className="rounded-[var(--radius)] border border-[#ededed] px-2.5 py-1.5">{children}</div>
 );
 
 const MockRow = ({
@@ -110,7 +110,7 @@ const MockRow = ({
 );
 
 const RolePill = ({ children }: { children: React.ReactNode }) => (
-  <span className="rounded-full bg-[#eef0f6] px-2.5 py-1 text-[11.5px] font-semibold text-[#4a4a6a]">
+  <span className="text-[13px] font-normal text-[#6a6a6a]">
     {children}
   </span>
 );
@@ -166,7 +166,7 @@ export const LOCKED_FEATURES: Record<LockedFeatureKey, LockedFeature> = {
     description:
       "Un codice da condividere per far registrare allievi e collaboratori da soli, senza inserimenti a mano.",
     preview: (
-      <div className="overflow-hidden rounded-[14px] border border-[#ededed]">
+      <div className="overflow-hidden rounded-[var(--radius)] border border-[#ededed]">
         <Image
           src="/images/locked/chiave-di-accesso-0.png"
           alt=""
@@ -183,7 +183,7 @@ export const LOCKED_FEATURES: Record<LockedFeatureKey, LockedFeature> = {
       "Una notifica a tutti i tuoi utenti in un colpo solo: chiusure, avvisi, novità.",
     preview: (
       // Notifica push finta sopra la foto, come nel prototipo.
-      <div className="relative h-[146px] overflow-hidden rounded-[14px]">
+      <div className="relative h-[146px] overflow-hidden rounded-[var(--radius)]">
         <Image
           src="/images/locked/invia-comunicato-0.png"
           alt=""
@@ -191,7 +191,7 @@ export const LOCKED_FEATURES: Record<LockedFeatureKey, LockedFeature> = {
           height={240}
           className="h-full w-full object-cover"
         />
-        <div className="absolute inset-x-3 top-[52px] flex gap-2.5 rounded-[14px] bg-black/70 px-3 py-2.5 text-white backdrop-blur-sm">
+        <div className="absolute inset-x-3 top-[52px] flex gap-2.5 rounded-[var(--radius)] bg-black/70 px-3 py-2.5 text-white backdrop-blur-sm">
           <Image
             src="/images/locked/invia-comunicato-1.png"
             alt=""
@@ -217,7 +217,7 @@ export const LOCKED_FEATURES: Record<LockedFeatureKey, LockedFeature> = {
     description:
       "Suggerisci miglioramenti direttamente al team Reglo: le funzioni nascono dai feedback delle autoscuole.",
     preview: (
-      <div className="overflow-hidden rounded-[14px] border border-[#ededed]">
+      <div className="overflow-hidden rounded-[var(--radius)] border border-[#ededed]">
         <Image
           src="/images/locked/lascia-un-feedback-0.png"
           alt=""

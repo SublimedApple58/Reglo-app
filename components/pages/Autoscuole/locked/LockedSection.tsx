@@ -103,7 +103,7 @@ function SegretariaPreview() {
         {DEMO_PENDING_CALLS.map((call) => (
           <div
             key={call.name}
-            className="flex items-center gap-4 rounded-[16px] border border-[#ececec] bg-white px-5 py-4"
+            className="flex items-center gap-4 rounded-[var(--radius)] border border-[#ececec] bg-white px-5 py-4"
           >
             <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] text-[13px] font-semibold text-[#6a6a6a]">
               {call.initials}
@@ -114,7 +114,7 @@ function SegretariaPreview() {
               </p>
               <p className="mt-0.5 truncate text-[13.5px] text-[#6a6a6a]">{call.topic}</p>
             </div>
-            <span className="shrink-0 rounded-full bg-[#f2f2f2] px-3.5 py-1.5 text-[12.5px] font-semibold text-foreground">
+            <span className="shrink-0 rounded-[var(--radius)] bg-[#f2f2f2] px-3.5 py-1.5 text-[12.5px] font-semibold text-foreground">
               Richiama
             </span>
           </div>
@@ -175,15 +175,12 @@ export function LockedCard({
   scopriUrl: string;
 }) {
   return (
-    <div className="w-full max-w-[420px] rounded-[24px] bg-white p-7 text-center shadow-[0_26px_70px_rgba(10,20,30,0.14)]">
-      <div className="mx-auto mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-[#f2f2f2]">
+    <div className="w-full max-w-[420px] rounded-[var(--radius)] bg-white p-7 text-center shadow-[0_8px_28px_rgba(0,0,0,0.18)]">
+      <div className="mx-auto mb-3.5 flex h-[46px] w-[46px] items-center justify-center rounded-[var(--radius)] bg-[#f2f2f2]">
         <Padlock />
       </div>
-      <span className="mb-3 inline-flex items-center rounded-full bg-[#f2f2f2] px-2.5 py-1 text-[11.5px] font-semibold text-muted-foreground">
-        Funzione extra di Reglo
-      </span>
       <h2 className="mb-2 text-[17px] font-semibold tracking-[-0.2px] text-foreground">{title}</h2>
-      <p className="mb-5 text-[13.5px] font-medium leading-[1.5] text-muted-foreground">
+      <p className="mb-5 text-[14px] font-normal leading-[1.5] text-[#6a6a6a]">
         {description}
       </p>
       <div className="flex items-center justify-center gap-2.5">
@@ -191,7 +188,7 @@ export function LockedCard({
           href={scopriUrl}
           target="_blank"
           rel="noreferrer"
-          className="rounded-[32px] border-[1.5px] border-[#dddddd] bg-white px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors hover:border-[#b5b5b5]"
+          className="rounded-[var(--radius)] border-[1.5px] border-[#dddddd] bg-white px-5 py-2.5 text-[14px] font-semibold text-foreground transition-colors hover:border-[#b5b5b5]"
         >
           Scopri di più
         </a>
@@ -199,7 +196,7 @@ export function LockedCard({
           href={ATTIVA_REGLO_URL}
           target="_blank"
           rel="noreferrer"
-          className="rounded-[32px] bg-[#222222] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+          className="rounded-[var(--radius)] bg-[#222222] px-[22px] py-[11px] text-[14px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
         >
           Attiva Reglo
         </a>
