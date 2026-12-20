@@ -138,6 +138,11 @@ Dopo l'unificazione, tutte le pagine e le sotto-schede delle Impostazioni si rif
   - veicolo: settimana per giorno come l'istruttore (serve `scheduleByDay` nella action del veicolo) + giorni speciali (override giornalieri, già supportati per i veicoli); con «Orari dell'istruttore» acceso niente orari né giorni speciali (il motore li ignora davvero) e l'interruttore sta qui, non più in Dettagli › Chi lo usa.
 - **Difetti di oggi trovati in ricognizione (da correggere con la fase 7)**: «Sì, ripristina» del Calendario veicolo non fa niente (settimana mai selezionata); il Calendario veicolo salva al massimo due fasce; il campo del limite settimanale non si aggiorna se il valore cambia da fuori.
 - **Prossimo passo**: dopo l'ok di Tiziano alle anteprime della fase 8, implementarle 1:1 (righe «Modifica» + pannello laterale, contatori − +, «Le guide si contano» segmentato, luoghi come righe con «Modifica» e tre puntini, policy per tipo nel pannello). Poi docs feature da aggiornare (instructor-qr-link, publication editor). Parco Allievi resta al blocco dopo.
+- **In coda (subito dopo le tavole fase 8, insieme al ship su staging della fase 8)** — durata guida **50 minuti** ovunque su web e backend (richiesta di Tiziano, 20/12/2026; il mobile lo fa un'altra chat):
+  - un'unica costante condivisa per le durate, al posto delle liste sparse: `lib/autoscuole/lesson-policy.ts:38` BOOKING_SLOT_DURATION_OPTIONS, `lib/autoscuole/lesson-duration.ts:20` DURATION_CHIPS, `tabs/BookingsTab.tsx:173` e `AutoscuoleResourcesPage.tsx:217` BOOKING_DURATION_OPTIONS, `tabs/InstructorsTab.tsx:2403`, `locked/AffiliateAgendaPage.tsx:69`, `AutoscuoleAgendaPage.tsx:8045`, `settings/CreditUnitSwitchDialog.tsx:39`, `road/service.ts:2379`;
+  - controllare validazioni zod/API che accettano le durate;
+  - slot-packing sulla griglia da 30 minuti: una guida da 50 deve incastrarsi bene (niente buchi da 10 minuti non prenotabili né sovrapposizioni);
+  - tessere delle durate nelle anteprime (Generali e Gestione autonoma) con 50 min.
 - **Decisioni**:
   - unificare senza chiedere pro e contro (Tiziano);
   - struttura invariata, solo ritocchi (Tiziano);
