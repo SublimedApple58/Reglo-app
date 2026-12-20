@@ -492,7 +492,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             <IcoDots />
           </IconBtn>
           )}
-          <Btn variant="primary" className={s.headBtn} onClick={openNew}>
+          <Btn variant="primary" className={s.headBtn} aria-label="Nuovo allievo" onClick={openNew}>
             <IcoPlus />
             <span className={s.label}>Nuovo allievo</span>
           </Btn>
