@@ -526,7 +526,7 @@ export default function InstructorsTab({
           setSelectedId(null);
           onDetailOpenChange?.(false);
         }}
-        className="mb-3.5 inline-flex cursor-pointer select-none items-center gap-1.5 text-[13px] font-semibold text-[#6a6a6a] transition-colors hover:text-[#222222]"
+        className="mb-3.5 inline-flex cursor-pointer select-none items-center gap-1.5 text-[14px] font-normal text-[#6a6a6a] transition-colors hover:text-[#222222]"
       >
         <ChevronLeft className="size-4" strokeWidth={1.8} />
         Istruttori
@@ -886,7 +886,7 @@ function DisponibilitaTab({
           <div className="flex items-center justify-between gap-6 border-b border-[#ebebeb] pb-5">
             <div className="min-w-0">
               <div className="text-base text-foreground">Orari diversi per giorno</div>
-              <div className="mt-0.5 max-w-[680px] text-[14px] leading-relaxed text-[#6a6a6a]">
+              <div className="mt-0.5 max-w-[680px] text-[14px] leading-[1.45] text-[#6a6a6a]">
                 Ogni giorno con le sue fasce, come nell&apos;app istruttore. Spento, tutti i giorni attivi condividono gli stessi orari.
               </div>
             </div>
@@ -933,7 +933,7 @@ function DisponibilitaTab({
                           />
                           <span
                             className={cn(
-                              "w-[86px] shrink-0 text-sm font-semibold capitalize tracking-[-0.1px] transition-colors",
+                              "w-[86px] shrink-0 text-[15px] font-normal capitalize transition-colors",
                               on ? "text-[#222222]" : "text-[#b0b0b0]",
                             )}
                           >
@@ -1309,7 +1309,7 @@ function CalendarOverrides({
       </div>
       <div className="mb-1 grid grid-cols-7">
         {["L", "M", "M", "G", "V", "S", "D"].map((w, i) => (
-          <div key={i} className="py-0.5 text-center text-[11px] font-semibold text-[#bbbbbb]">{w}</div>
+          <div key={i} className="py-0.5 text-center text-[12px] font-normal text-[#6a6a6a]">{w}</div>
         ))}
       </div>
       <div className="grid grid-cols-7">
@@ -1333,7 +1333,7 @@ function CalendarOverrides({
                 className={cn(
                   "flex size-[38px] items-center justify-center rounded-full text-[15px] box-border",
                   past ? "cursor-default text-[#cccccc]" : "cursor-pointer",
-                  selDay ? "bg-navy-900 font-semibold text-white" : !past && "font-medium text-[#222222] hover:bg-[#f2f2f2]",
+                  selDay ? "bg-[#222222] font-normal text-white" : !past && "font-normal text-[#222222] hover:bg-[#f2f2f2]",
                   isToday && !selDay && "border-2 border-[#93b4f0]",
                 )}
               >
@@ -1375,7 +1375,7 @@ function CalendarOverrides({
                   <button
                     type="button"
                     onClick={() => setAvailable(false)}
-                    className="cursor-pointer text-[13px] font-semibold text-[#c13515]"
+                    className="cursor-pointer text-[14px] font-semibold text-[#222222] underline underline-offset-2"
                   >
                     Rimuovi disponibilità
                   </button>
@@ -1389,9 +1389,9 @@ function CalendarOverrides({
                   )}
                   {sel.ranges.map((r, i) => (
                     <div key={i} className="flex items-center gap-2">
-                      <TimePickerInput value={mmToLabel(r.startMinutes)} onChange={(v) => setSelRange(i, "a", v)} minTime="06:00" maxTime="23:00" className="min-w-0 flex-1 justify-between py-[11px]" />
+                      <TimePickerInput value={mmToLabel(r.startMinutes)} onChange={(v) => setSelRange(i, "a", v)} minTime="06:00" maxTime="23:00" className="h-12 min-w-0 flex-1 justify-between" />
                       <span className="text-[13px] text-[#999999]">–</span>
-                      <TimePickerInput value={mmToLabel(r.endMinutes)} onChange={(v) => setSelRange(i, "b", v)} minTime="06:00" maxTime="24:00" className="min-w-0 flex-1 justify-between py-[11px]" />
+                      <TimePickerInput value={mmToLabel(r.endMinutes)} onChange={(v) => setSelRange(i, "b", v)} minTime="06:00" maxTime="24:00" className="h-12 min-w-0 flex-1 justify-between" />
                     </div>
                   ))}
                 </div>
@@ -1399,7 +1399,7 @@ function CalendarOverrides({
                   <button
                     type="button"
                     onClick={addSelRange}
-                    className="inline-flex cursor-pointer items-center gap-1.5 text-[13.5px] font-semibold text-navy-900"
+                    className="inline-flex cursor-pointer items-center gap-1.5 text-[14px] font-semibold text-[#222222]"
                   >
                     <Plus className="size-3.5" strokeWidth={2.2} />
                     Aggiungi fascia
@@ -1407,7 +1407,7 @@ function CalendarOverrides({
                   <button
                     type="button"
                     onClick={removeSelRange}
-                    className="cursor-pointer text-[13px] font-semibold text-[#c13515]"
+                    className="cursor-pointer text-[14px] font-semibold text-[#222222] underline underline-offset-2"
                   >
                     Rimuovi disponibilità
                   </button>
@@ -1415,12 +1415,12 @@ function CalendarOverrides({
               </>
             ) : null}
           </div>
-          <div className="flex items-center justify-between gap-3.5 border-t border-[#f0f0f0] py-4">
+          <div className="flex items-center justify-between gap-3.5 border-t border-[#ebebeb] py-5">
             <div className="min-w-0">
               <div className="text-[15px] text-[#222222]">
                 {sel?.available ? "Disponibilità ricorrente" : "Assenza ricorrente"}
               </div>
-              <div className="mt-0.5 text-[12.5px] font-medium text-[#929292]">
+              <div className="mt-0.5 text-[13px] font-normal text-[#6a6a6a]">
                 {selectedDays.length === 1 && firstSel
                   ? `Applica a tutti i ${DAY_FULL[new Date(firstSel + "T00:00:00").getDay()]} dal ${fmtIso(firstSel)} in poi`
                   : "Applica ai giorni della settimana selezionati, da ogni data in poi"}
@@ -1583,7 +1583,7 @@ function MalattiaTab({
               setStartIso(v);
               if (endIso < v) setEndIso(v);
             }}
-            className="h-auto rounded-[10px] border-[1.5px] px-3.5 py-[11px]"
+            className="h-12 rounded-[var(--radius)] px-4"
           />
         </div>
         <div className="flex-1">
@@ -1594,15 +1594,15 @@ function MalattiaTab({
               setEndIso(v);
               if (v < startIso) setStartIso(v);
             }}
-            className="h-auto rounded-[10px] border-[1.5px] px-3.5 py-[11px]"
+            className="h-12 rounded-[var(--radius)] px-4"
           />
         </div>
       </div>
 
-      <div className="flex items-center gap-3.5 border-t border-[#f0f0f0] py-4">
+      <div className="flex items-center gap-3.5 border-t border-[#ebebeb] py-5">
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-medium text-[#222222]">Mezza giornata</div>
-          <div className="mt-0.5 text-[12.5px] font-medium leading-snug text-[#929292]">
+          <div className="text-base font-normal text-[#222222]">Mezza giornata</div>
+          <div className="mt-0.5 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             La malattia inizia a un orario specifico del primo giorno.
           </div>
         </div>
@@ -1611,7 +1611,7 @@ function MalattiaTab({
       {half && (
         <div className="mt-1">
           <div className={LBL}>Orario inizio malattia</div>
-          <TimePickerInput freeInput value={time} onChange={setTime} minTime="06:00" maxTime="20:00" className="w-full justify-between py-[11px]" />
+          <TimePickerInput freeInput value={time} onChange={setTime} minTime="06:00" maxTime="20:00" className="h-12 w-full justify-between" />
         </div>
       )}
 
@@ -1620,7 +1620,7 @@ function MalattiaTab({
         size="bare"
         loading={saving}
         onClick={() => void save()}
-        className="mt-[18px] w-full p-[13px] text-sm"
+        className="mt-4 h-12 min-w-[180px] px-6 text-base"
       >
         Aggiungi assenza
       </Button>
@@ -1654,14 +1654,14 @@ function MalattiaTab({
                           <div className="text-sm font-medium text-[#222222]">
                             {p.start === p.end ? fmtIso(p.start) : `${fmtIso(p.start)} → ${fmtIso(p.end)}`}
                           </div>
-                          <div className="mt-px text-[12.5px] font-medium text-[#929292]">
+                          <div className="mt-px text-[13px] font-normal text-[#6a6a6a]">
                             {p.half ? `Mezza giornata${p.time ? ` · dalle ${p.time}` : ""}` : "Giornata intera"}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => void removePeriod(p)}
-                          className="shrink-0 cursor-pointer text-sm font-semibold text-[#c1360f]"
+                          className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2"
                         >
                           Rimuovi
                         </button>
@@ -1797,7 +1797,7 @@ function FerieTab({
               setStartIso(v);
               if (endIso < v) setEndIso(v);
             }}
-            className="h-auto rounded-[10px] border-[1.5px] px-3.5 py-[11px]"
+            className="h-12 rounded-[var(--radius)] px-4"
           />
         </div>
         <div className="flex-1">
@@ -1808,15 +1808,15 @@ function FerieTab({
               setEndIso(v);
               if (v < startIso) setStartIso(v);
             }}
-            className="h-auto rounded-[10px] border-[1.5px] px-3.5 py-[11px]"
+            className="h-12 rounded-[var(--radius)] px-4"
           />
         </div>
       </div>
 
-      <div className="flex items-center gap-3.5 border-t border-[#f0f0f0] py-4">
+      <div className="flex items-center gap-3.5 border-t border-[#ebebeb] py-5">
         <div className="min-w-0 flex-1">
-          <div className="text-sm font-medium text-[#222222]">Mezza giornata</div>
-          <div className="mt-0.5 text-[12.5px] font-medium leading-snug text-[#929292]">
+          <div className="text-base font-normal text-[#222222]">Mezza giornata</div>
+          <div className="mt-0.5 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             Le ferie iniziano a un orario specifico del primo giorno.
           </div>
         </div>
@@ -1825,7 +1825,7 @@ function FerieTab({
       {half && (
         <div className="mt-1">
           <div className={LBL}>Orario inizio ferie</div>
-          <TimePickerInput freeInput value={time} onChange={setTime} minTime="06:00" maxTime="20:00" className="w-full justify-between py-[11px]" />
+          <TimePickerInput freeInput value={time} onChange={setTime} minTime="06:00" maxTime="20:00" className="h-12 w-full justify-between" />
         </div>
       )}
 
@@ -1834,7 +1834,7 @@ function FerieTab({
         size="bare"
         loading={saving}
         onClick={() => void save()}
-        className="mt-[18px] w-full p-[13px] text-sm"
+        className="mt-4 h-12 min-w-[180px] px-6 text-base"
       >
         Aggiungi ferie
       </Button>
@@ -1867,14 +1867,14 @@ function FerieTab({
                           <div className="text-sm font-medium text-[#222222]">
                             {p.start === p.end ? fmtIso(p.start) : `${fmtIso(p.start)} → ${fmtIso(p.end)}`}
                           </div>
-                          <div className="mt-px text-[12.5px] font-medium text-[#929292]">
+                          <div className="mt-px text-[13px] font-normal text-[#6a6a6a]">
                             {p.half ? `Mezza giornata${p.time ? ` · dalle ${p.time}` : ""}` : "Giornata intera"}
                           </div>
                         </div>
                         <button
                           type="button"
                           onClick={() => void removePeriod(p)}
-                          className="shrink-0 cursor-pointer text-sm font-semibold text-[#c1360f]"
+                          className="shrink-0 cursor-pointer text-sm font-semibold text-[#222222] underline underline-offset-2"
                         >
                           Rimuovi
                         </button>
@@ -2050,7 +2050,7 @@ function ClusterBookingActorsField({
             exit={{ height: 0, opacity: 0, overflow: "hidden" }}
             transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
           >
-            <div className="mt-3 rounded-[14px] border border-[#e2e2e2] bg-white">
+            <div className="mt-3 rounded-[var(--radius)] border border-[#e2e2e2] bg-white">
               {CLUSTER_PATH_BUCKETS.map((bucket, i) => {
                 const bucketEx = exByPath[bucket.key];
                 const value = clusterOptionValue(byPath[bucket.key], bucketEx);
@@ -2059,7 +2059,7 @@ function ClusterBookingActorsField({
                     <div className="flex items-center justify-between gap-4 px-4 py-3">
                       <div className="min-w-0">
                         <div className="text-[14px] font-medium text-[#222222]">{bucket.label}</div>
-                        <div className="mt-0.5 text-[11.5px] font-medium text-[#a0a0a0]">{bucket.cats}</div>
+                        <div className="mt-0.5 text-[13px] font-normal text-[#6a6a6a]">{bucket.cats}</div>
                       </div>
                       <div className="w-[210px] shrink-0">
                         <OptField
@@ -2099,7 +2099,7 @@ function ClusterBookingActorsField({
                 );
               })}
             </div>
-            <div className="mt-2 text-[12px] font-medium leading-normal text-[#929292]">
+            <div className="mt-2 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
               «Default autoscuola» eredita, per quel percorso, il valore impostato dall&apos;autoscuola.
             </div>
           </motion.div>
@@ -2278,7 +2278,7 @@ function AutonomaTab({
           placeholder="Non impostato"
           onClear={() => saveSetting("workingHoursStart", undefined)}
           clearLabel="Non impostato"
-          className="min-w-0 flex-1 justify-between py-[11px]"
+          className="h-12 min-w-0 flex-1 justify-between"
         />
         <span className="text-[13px] text-[#999999]">–</span>
         <TimePickerInput
@@ -2289,10 +2289,10 @@ function AutonomaTab({
           placeholder="Non impostato"
           onClear={() => saveSetting("workingHoursEnd", undefined)}
           clearLabel="Non impostato"
-          className="min-w-0 flex-1 justify-between py-[11px]"
+          className="h-12 min-w-0 flex-1 justify-between"
         />
       </div>
-      <div className="mb-[22px] text-xs font-medium leading-normal text-[#929292]">
+      <div className="mb-[22px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
         Definisci la fascia lavorativa per identificare le ore extra.
       </div>
 
@@ -2309,7 +2309,7 @@ function AutonomaTab({
           {/* Durata guide */}
           <div className="border-t border-[#f0f0f0] py-5">
             <div className="text-base text-[#222222]">Durata guide</div>
-            <div className="mt-0.5 text-[13px] font-medium text-[#929292]">Durate proponibili per le guide</div>
+            <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">Durate proponibili per le guide</div>
             <div className="mt-4 flex flex-wrap gap-2">
               {[30, 45, 60, 90, 120].map((d) => (
                 <BlueChip key={d} active={durations.includes(d)} onClick={() => toggleDuration(d)}>
@@ -2334,15 +2334,15 @@ function AutonomaTab({
 
           {/* Governance */}
           <div className={cn(LBL, "mt-[22px]")}>Governance prenotazione</div>
-          <div className="mb-4 flex gap-2.5 rounded-[12px] bg-[#f6f7f9] px-[15px] py-[13px]">
+          <div className="mb-4 flex gap-2.5 rounded-[var(--radius)] bg-[#f6f7f9] px-[15px] py-[13px]">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" className="mt-px shrink-0">
               <circle cx="8" cy="8" r="6.5" stroke="#8a8a8a" strokeWidth="1.4" />
               <path d="M8 7.2v3.6" stroke="#8a8a8a" strokeWidth="1.4" strokeLinecap="round" />
               <circle cx="8" cy="5" r="0.9" fill="#8a8a8a" />
             </svg>
-            <div className="text-[12.5px] font-medium leading-normal text-[#6a6a6a]">
-              Le opzioni impostate su <b className="font-semibold text-[#444444]">Autoscuola</b> (o{" "}
-              <b className="font-semibold text-[#444444]">Default autoscuola</b>) ereditano l&apos;impostazione definita
+            <div className="text-[13px] font-normal leading-normal text-[#6a6a6a]">
+              Le opzioni impostate su <b className="font-normal text-[#222222]">Autoscuola</b> (o{" "}
+              <b className="font-normal text-[#222222]">Default autoscuola</b>) ereditano l&apos;impostazione definita
               dall&apos;autoscuola.
             </div>
           </div>
@@ -2374,7 +2374,7 @@ function AutonomaTab({
                 <div className="flex items-center gap-3.5 py-[18px]">
                   <div className="min-w-0 flex-1">
                     <div className="text-sm font-medium text-[#222222]">{g.title}</div>
-                    <div className="mt-0.5 text-[12.5px] font-medium leading-snug text-[#929292]">{g.sub}</div>
+                    <div className="mt-0.5 text-sm font-normal leading-[1.45] text-[#6a6a6a]">{g.sub}</div>
                   </div>
                   <Seg
                     small
@@ -2401,7 +2401,7 @@ function AutonomaTab({
                           placeholder="Default autoscuola"
                           onClear={() => saveSetting("bookingCutoffTime", undefined)}
                           clearLabel="Default autoscuola"
-                          className="w-full justify-between py-[11px]"
+                          className="h-12 w-full justify-between"
                         />
                       </div>
                     )}
@@ -2498,7 +2498,7 @@ function AutonomaTab({
                             placeholder="Default autoscuola"
                             onClear={() => saveSetting("restrictedTimeRangeStart", undefined)}
                             clearLabel="Default autoscuola"
-                            className="w-full justify-between py-[11px]"
+                            className="h-12 w-full justify-between"
                           />
                         </div>
                         <div className="flex-1">
@@ -2512,7 +2512,7 @@ function AutonomaTab({
                             placeholder="Default autoscuola"
                             onClear={() => saveSetting("restrictedTimeRangeEnd", undefined)}
                             clearLabel="Default autoscuola"
-                            className="w-full justify-between py-[11px]"
+                            className="h-12 w-full justify-between"
                           />
                         </div>
                       </div>
@@ -2528,7 +2528,7 @@ function AutonomaTab({
             <div className="text-base text-[#222222]">
               Allievi assegnati ({assignedIds.length})
             </div>
-            <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
+            <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
               Assegna gli allievi gestiti da questo istruttore.
             </div>
             <div className="mt-3.5">
@@ -2544,7 +2544,7 @@ function AutonomaTab({
                   <path d="M11 11l3 3" stroke="#aaaaaa" strokeWidth="1.5" strokeLinecap="round" />
                 </svg>
               </div>
-              <div className="flex max-h-[230px] flex-col overflow-y-auto rounded-[12px] border border-[#eeeeee]">
+              <div className="flex max-h-[230px] flex-col overflow-y-auto rounded-[var(--radius)] border border-[#eeeeee]">
                 {!studentsLoaded ? (
                   <div className="flex items-center justify-center p-4">
                     <Loader2 className="size-4 animate-spin text-[#929292]" />
@@ -2776,7 +2776,7 @@ function ParcoAllievi({
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-center justify-between px-7 py-[22px]">
         <div className="pointer-events-auto">
           <div className="text-xl font-semibold tracking-[-0.3px] text-[#222222]">Parco Allievi</div>
-          <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
+          <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
             Muovi il mouse per esplorare · clicca per i dettagli
           </div>
         </div>
@@ -2846,7 +2846,7 @@ function ParcoAllievi({
 
       {/* Card dettaglio allievo */}
       {detail && (
-        <div className="absolute bottom-9 left-1/2 z-20 w-[340px] max-w-[90vw] -translate-x-1/2 rounded-[22px] border border-[#ececec] bg-white p-[22px] shadow-[0_16px_50px_rgba(0,0,0,0.18)]">
+        <div className="absolute bottom-9 left-1/2 z-20 w-[340px] max-w-[90vw] -translate-x-1/2 rounded-[var(--radius)] border border-[#ececec] bg-white p-[22px] shadow-[0_16px_50px_rgba(0,0,0,0.18)]">
           <button
             type="button"
             onClick={() => setDetailId(null)}
@@ -2867,7 +2867,7 @@ function ParcoAllievi({
               <div className="text-[17px] font-semibold text-[#222222]">
                 {detail.firstName} {detail.lastName}
               </div>
-              <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
+              <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
                 {detail.licenseCategory ? `${licensePathPhrase(detail.licenseCategory)} · ` : ""}
                 {assignedIds.includes(detail.id) ? "Assegnato" : "Non assegnato"}
               </div>
@@ -2877,7 +2877,7 @@ function ParcoAllievi({
             type="button"
             onClick={() => onToggle(detail.id)}
             className={cn(
-              "flex w-full cursor-pointer items-center justify-center gap-2 rounded-full p-[13px] text-sm font-semibold transition-colors duration-200",
+              "flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] px-6 text-base font-medium transition-colors duration-200",
               assignedIds.includes(detail.id)
                 ? "bg-[#f4f4f4] text-[#c13515] hover:bg-[#eeeeee]"
                 : "bg-[#222222] text-white shadow-clay-cta hover:bg-[#2a2a2a]",
@@ -2890,7 +2890,7 @@ function ParcoAllievi({
 
       {/* Card aggiungi allievo */}
       {addOpen && (
-        <div className="absolute bottom-9 left-1/2 z-20 w-[360px] max-w-[90vw] -translate-x-1/2 rounded-[22px] border border-[#ececec] bg-white p-[22px] shadow-[0_16px_50px_rgba(0,0,0,0.18)]">
+        <div className="absolute bottom-9 left-1/2 z-20 w-[360px] max-w-[90vw] -translate-x-1/2 rounded-[var(--radius)] border border-[#ececec] bg-white p-[22px] shadow-[0_16px_50px_rgba(0,0,0,0.18)]">
           <button
             type="button"
             onClick={() => setAddOpen(false)}
@@ -2912,7 +2912,7 @@ function ParcoAllievi({
               <path d="M11 11l3 3" stroke="#aaaaaa" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
           </div>
-          <div className="flex max-h-[220px] flex-col overflow-y-auto rounded-[12px] border border-[#eeeeee]">
+          <div className="flex max-h-[220px] flex-col overflow-y-auto rounded-[var(--radius)] border border-[#eeeeee]">
             {!addable.length ? (
               <div className="p-4 text-center text-[13px] text-[#aaaaaa]">Nessun allievo trovato</div>
             ) : (
