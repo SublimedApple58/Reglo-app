@@ -327,6 +327,8 @@ const rescheduleAppointmentSchema = z.object({
   appointmentId: z.string().uuid(),
   startsAt: z.string().min(1),
   endsAt: z.string().optional().nullable(),
+  /** Agenda v3, «Avvisa … con una notifica»: false = l'allievo non riceve niente (l'istruttore sì, come oggi). */
+  notifyStudent: z.boolean().optional(),
 });
 
 const RESCHEDULE_ALLOWED_STATUSES = new Set([
@@ -758,10 +760,13 @@ const notifyAppointmentRescheduled = async ({
   appointment,
   oldStartsAt,
   oldEndsAt,
+  notifyStudent = true,
 }: {
   companyId: string;
   actorUserId: string;
   actorRole: "instructor" | "owner" | "admin";
+  /** Agenda v3, «Avvisa … con una notifica» spento: tace solo verso l'allievo. */
+  notifyStudent?: boolean;
   appointment: {
     id: string;
     studentId: string;
@@ -796,7 +801,7 @@ const notifyAppointmentRescheduled = async ({
 
   // Reschedule is informational (not a booking invitation), so we always
   // notify the student — even in manual_full clusters.
-  const shouldNotifyStudent = actorUserId !== appointment.studentId;
+  const shouldNotifyStudent = notifyStudent && actorUserId !== appointment.studentId;
 
   // `null` = le due etichette coincidono (cambiata solo la durata, o esame
   // senza orario rimasto nello stesso giorno): mandare "spostato dal 14 al 14"
@@ -5642,6 +5647,8 @@ const annulAppointmentSchema = z.object({
    * la può fare anche l'istruttore non titolare.
    */
   fault: z.enum(["student", "school"]).optional(),
+  /** Agenda v3, «Avvisa … con una notifica»: false = l'allievo non riceve niente. */
+  notifyStudent: z.boolean().optional(),
 });
 
 export async function annulAutoscuolaAppointment(
@@ -5666,6 +5673,7 @@ export async function annulAutoscuolaAppointment(
       actorUserId: membership.userId,
       lateOutcome,
       fault: payload.fault ?? "student",
+      notifyStudent: payload.notifyStudent ?? true,
     });
   } catch (error) {
     return { success: false, message: formatError(error) };
@@ -6205,6 +6213,7 @@ export async function rescheduleAutoscuolaAppointment(
       },
       oldStartsAt,
       oldEndsAt: oldEndsAtRaw,
+      notifyStudent: payload.notifyStudent ?? true,
     });
 
     const serializedAppointment = {
@@ -7394,7 +7403,16 @@ export async function updateAutoscuolaAppointmentDetails(
       }
     }
 
-    return { success: true, data: updated };
+    // I Decimal non passano al browser (React li segnala): numeri come in rescheduleAutoscuolaAppointment.
+    return {
+      success: true,
+      data: {
+        ...updated,
+        priceAmount: Number(updated.priceAmount),
+        penaltyAmount: Number(updated.penaltyAmount),
+        paidAmount: Number(updated.paidAmount),
+      },
+    };
   } catch (error) {
     return { success: false, message: formatError(error) };
   }

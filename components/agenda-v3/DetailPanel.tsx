@@ -608,10 +608,12 @@ function CancelSheet({
   const [outcome, setOutcome] = React.useState<LateOutcome>("penalize");
   const [keepInHours, setKeepInHours] = React.useState<"drop" | "keep">("drop");
   const [refund, setRefund] = React.useState(false);
+  const [notify, setNotify] = React.useState(true);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
   React.useEffect(() => {
     if (!open) return;
+    setNotify(true);
     setFault(null);
     setOutcome("penalize");
     setKeepInHours("drop");
@@ -636,6 +638,7 @@ function CancelSheet({
       ? await hardCleanupAutoscuolaAppointment({ appointmentId: a.id, keepInHours: keepInHours === "keep", refundCredit: refund })
       : await annulAutoscuolaAppointment({
           appointmentId: a.id,
+          notifyStudent: notify,
           ...(late ? { fault: fault ?? "student", lateOutcome: fault === "school" ? undefined : outcome } : {}),
         });
     setBusy(false);
@@ -729,6 +732,13 @@ function CancelSheet({
   return (
     <Sheet open={open} onClose={() => !busy && onClose()}>
       {body}
+      {!past && (
+        <div style={{ marginTop: 8 }}>
+          <Switch checked={notify} onChange={setNotify}>
+            Avvisa {first} con una notifica
+          </Switch>
+        </div>
+      )}
       {err && <p className={s.err}>{err}</p>}
       <Btn variant="primary" size="lg" block style={{ marginTop: 24 }} disabled={late && fault === null} loading={busy} onClick={() => void confirm()}>
         {past ? "Rimuovi dallo storico" : "Annulla la guida"}

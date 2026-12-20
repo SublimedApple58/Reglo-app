@@ -509,6 +509,7 @@ export async function annulFutureAppointment({
   actorUserId,
   lateOutcome,
   fault = "student",
+  notifyStudent = true,
 }: {
   prisma?: PrismaClientLike;
   companyId: string;
@@ -516,6 +517,8 @@ export async function annulFutureAppointment({
   actorUserId?: string | null;
   lateOutcome?: "penalize" | "waive" | "defer";
   fault?: "student" | "school";
+  /** Agenda v3: interruttore «Avvisa … con una notifica». Spento = l'allievo non riceve niente. */
+  notifyStudent?: boolean;
 }): Promise<{
   success: boolean;
   message?: string;
@@ -660,16 +663,18 @@ export async function annulFutureAppointment({
     }
   });
 
-  await notifyOperationalCancellation({
-    companyId,
-    appointmentId: appointment.id,
-    studentId: appointment.studentId,
-    startsAt: appointment.startsAt,
-    endsAt: appointment.endsAt,
-    type: appointment.type,
-    reason: schoolFault ? "school_fault" : "owner_delete",
-    instructorId: appointment.instructorId,
-  });
+  if (notifyStudent) {
+    await notifyOperationalCancellation({
+      companyId,
+      appointmentId: appointment.id,
+      studentId: appointment.studentId,
+      startsAt: appointment.startsAt,
+      endsAt: appointment.endsAt,
+      type: appointment.type,
+      reason: schoolFault ? "school_fault" : "owner_delete",
+      instructorId: appointment.instructorId,
+    });
+  }
 
   await invalidateAutoscuoleCache({
     companyId,
