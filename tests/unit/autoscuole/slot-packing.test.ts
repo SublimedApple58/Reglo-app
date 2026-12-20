@@ -370,3 +370,23 @@ describe("computeAnchorAwareEntryPoints — packing-complete (allowedDurations)"
     expect(all.map(fmt)).toEqual(["14:15", "16:15", "17:15"]);
   });
 });
+
+// ── Guide da 50 minuti (20/12/2026) ──────────────────────────────────────────
+describe("computeAnchorAwareEntryPoints — guide da 50 minuti", () => {
+  const opts = { slotGridMinutes: 30, allowedDurations: [30, 50, 60] };
+
+  it("dopo una guida 09:00–09:50 la fascia resta prenotabile dalle 10:00", () => {
+    const interval: FreeInterval = { startMinutes: m(9, 50), endMinutes: m(13) };
+    for (const d of [30, 50, 60]) {
+      const points = computeAnchorAwareEntryPoints(interval, d, 30, opts);
+      expect(points.length).toBeGreaterThan(0);
+      expect(points.every((t) => t % 15 === 0)).toBe(true);
+    }
+    expect(computeAnchorAwareEntryPoints(interval, 60, 30, opts).map(fmt)).toContain("10:00");
+  });
+
+  it("una fascia di un'ora piena accetta la 50 in testa", () => {
+    const interval: FreeInterval = { startMinutes: m(9), endMinutes: m(10) };
+    expect(computeAnchorAwareEntryPoints(interval, 50, 30, opts).map(fmt)).toContain("09:00");
+  });
+});

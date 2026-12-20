@@ -20,6 +20,7 @@
  *   `getAffiliateAgenda` legge tre campi dell'appuntamento e nient'altro.
  */
 
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import * as React from "react";
 import { useSearchParams } from "next/navigation";
 import { Ban, CalendarPlus, Car, GraduationCap, Plus, Search, Sun, Users, X } from "lucide-react";
@@ -66,7 +67,7 @@ import {
 } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
 import { LockedCard, LOCKED_SECTIONS, useDemoAgendaSource } from "./LockedSection";
 
-const DURATIONS = [30, 45, 60, 90, 120];
+const DURATIONS: number[] = [...BOOKABLE_LESSON_DURATIONS];
 /** Radix Select non accetta il valore vuoto: serve un sentinella per "nessuno". */
 const NO_VEHICLE = "__none__";
 

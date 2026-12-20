@@ -1,5 +1,7 @@
 "use server";
 
+import { isBookableLessonDuration } from "@/lib/autoscuole/lesson-duration";
+
 import { APP_BLOCKED_CODE, APP_BLOCKED_MESSAGE, isStudentAppBlocked } from "@/lib/autoscuole/fascicolo/app-block";
 import {
   countStudentWeeklyLessons,
@@ -247,7 +249,7 @@ const getWaitlistOffersSchema = z.object({
 
 const SLOT_MINUTES = 30;
 const DEFAULT_MAX_DAYS = 4;
-const DURATION_PRIORITY = [60, 45, 30, 90, 120] as const;
+const DURATION_PRIORITY = [60, 50, 45, 30, 90, 120] as const;
 const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 const WEEKDAY_TO_INDEX: Record<string, number> = {
   Sun: 0,
@@ -1773,7 +1775,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
     // Eccezione «ultimo minuto» (prenotazione «solo eccezioni»).
     const lastMinuteUntil = bookingAccess.bookableUntil;
     const now = new Date();
-    if (payload.durationMinutes < 30 || payload.durationMinutes > 120 || payload.durationMinutes % 15 !== 0) {
+    if (!isBookableLessonDuration(payload.durationMinutes)) {
       return { success: false, message: "Durata non valida." };
     }
     const requestedLessonType = normalizeLessonType(payload.lessonType);
@@ -3213,7 +3215,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
     }
 
     const now = new Date();
-    if (payload.durationMinutes < 30 || payload.durationMinutes > 120 || payload.durationMinutes % 15 !== 0) {
+    if (!isBookableLessonDuration(payload.durationMinutes)) {
       return { success: false, message: "Durata non valida." };
     }
 

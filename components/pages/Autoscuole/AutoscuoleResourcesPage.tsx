@@ -1,5 +1,6 @@
 "use client";
 
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import {
   LEGACY_INSTRUCTORS_EXCEPTIONS,
   type StudentBookingExceptions,
@@ -225,7 +226,7 @@ const formatDateLocal = (date: Date) =>
   `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 
 const REMINDER_OPTIONS = [120, 60, 30, 20, 15] as const;
-const BOOKING_DURATION_OPTIONS = [30, 45, 60, 90, 120] as const;
+const BOOKING_DURATION_OPTIONS = BOOKABLE_LESSON_DURATIONS;
 const APP_BOOKING_ACTOR_OPTIONS = [
   { value: "students", label: "Solo allievi" },
   { value: "instructors", label: "Solo istruttori" },

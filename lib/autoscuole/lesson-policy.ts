@@ -1,4 +1,5 @@
 import { prisma } from "@/db/prisma";
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import { pickActiveCase } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 
@@ -35,7 +36,7 @@ export type LessonPolicyConfig = {
   lessonTypeConstraints: LessonTypeConstraintsMap;
 };
 
-export const BOOKING_SLOT_DURATION_OPTIONS = [30, 45, 60, 90, 120] as const;
+export const BOOKING_SLOT_DURATION_OPTIONS = BOOKABLE_LESSON_DURATIONS;
 type BookingSlotDuration = (typeof BOOKING_SLOT_DURATION_OPTIONS)[number];
 const BOOKING_SLOT_DURATION_SET = new Set<number>(BOOKING_SLOT_DURATION_OPTIONS);
 

@@ -194,7 +194,14 @@ export function computeAnchorAwareEntryPoints(
   const packDurations =
     options.allowedDurations?.filter((d) => Number.isFinite(d) && d > 0) ?? [];
   if (packDurations.length) {
-    const reach = buildReachableMinutes(packDurations, e - s);
+    // Footprint: starts sit on the 15-minute grid, so a lesson really takes
+    // its duration rounded up to the next tick — a 50-minute lesson leaves
+    // 10 minutes nobody can book and packs like a 60 (20/12/2026). Durations
+    // already on the grid (30, 45, 60, 90, 120) are unchanged.
+    const foot = (d: number) => Math.ceil(d / 15) * 15;
+    const reach = buildReachableMinutes(packDurations.map(foot), e - s);
+    const footprint = foot(durationMinutes);
+    const gridStart = Math.ceil(s / 15) * 15;
     const last = e - durationMinutes;
     const hourCascadeOnly = gridStep >= 60;
     const onHourCascade = (t: number) =>
@@ -227,8 +234,10 @@ export function computeAnchorAwareEntryPoints(
       // not on a 15-minute boundary, so never PROPOSE one (possible when a
       // free-interval edge is spurious, e.g. an exam ending at 15:05).
       if (t % 15 !== 0) continue;
-      const front = t - s;
-      const back = e - (t + durationMinutes);
+      // An edge off the grid (a 50 ended at 09:50) leaves at most 14 minutes
+      // before the next tick: they are lost whatever happens, not a residue.
+      const front = t - gridStart;
+      const back = Math.max(0, e - (t + footprint));
       const frontOk = reach[front] === 1;
       const backOk = reach[back] === 1;
       if (!frontOk && !backOk) continue;
@@ -241,7 +250,7 @@ export function computeAnchorAwareEntryPoints(
       else half.push(t);
     }
     if (perfect.length) return perfect;
-    const intervalFillable = reach[e - s] === 1;
+    const intervalFillable = reach[Math.max(0, e - gridStart)] === 1;
     return intervalFillable ? [] : half;
   }
 

@@ -10,6 +10,7 @@
  * un «Salva»: Orario di lavoro e i pannelli laterali.
  */
 
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import React from "react";
 import { createPortal } from "react-dom";
 import { Plus, X } from "lucide-react";
@@ -47,6 +48,7 @@ import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Btn, Check, Choice, IcoSearch, SidePanel } from "@/components/agenda-v3/kit";
 import { IcoChevL, IcoChevR, OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { FADE, PanelTitle, SettingRow, TIME_FIELD, Tiles } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
 import type { InstructorDetail } from "@/components/pages/Autoscuole/tabs/InstructorsTab";
 
@@ -83,7 +85,7 @@ const TRI_OPTIONS: Array<{ value: TriState; label: string }> = [
   { value: "off", label: "No" },
 ];
 
-const DURATIONS = [30, 45, 60, 90, 120];
+const DURATIONS: number[] = [...BOOKABLE_LESSON_DURATIONS];
 const NOTIF_TIMES = ["08:00", "10:00", "12:00", "14:00", "16:00", "18:00", "20:00"];
 const MOTO = new Set(["AM", "A1", "A2", "A"]);
 
@@ -163,84 +165,7 @@ const actorOptions = (current: string, withPerPath: boolean, sub?: string) => {
   return keys.map((k) => ({ value: k, label: ACTOR_TEXT[k], sub: k === "default" ? sub : undefined }));
 };
 
-/** Campo orario delle anteprime: 48 di altezza, filo #b0b0b0, raggio unico. */
-const TIME_FIELD =
-  "h-12 w-auto min-w-[104px] justify-start rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] tabular-nums text-[#222222] shadow-none transition-colors duration-150 hover:border-[#222222] data-[state=open]:border-[#222222] [&>svg]:hidden";
-
-const FADE = "animate-[settings-fade_200ms_ease-out]";
-
 // ── Atomi ──────────────────────────────────────────────────────────────────────
-
-/** Riga impostazione: titolo 16, sottotitolo 14 attaccato, controllo a destra. */
-function SettingRow({
-  title,
-  sub,
-  right,
-  children,
-  testId,
-}: {
-  title: string;
-  sub?: React.ReactNode;
-  right?: React.ReactNode;
-  children?: React.ReactNode;
-  testId?: string;
-}) {
-  return (
-    <div data-testid={testId} className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 border-b border-[#ebebeb] py-6">
-      <div className="min-w-[220px] flex-1">
-        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
-        {sub ? <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</div> : null}
-        {children}
-      </div>
-      {right}
-    </div>
-  );
-}
-
-/** Tessere a larghezza uguale (durate, orari dell'avviso): scelta = filo 2px nero. */
-function Tiles<T extends string | number>({
-  items,
-  selected,
-  onToggle,
-  cols,
-  small,
-  label,
-}: {
-  items: T[];
-  selected: T[];
-  onToggle: (v: T) => void;
-  cols: number;
-  small?: boolean;
-  label: (v: T) => string;
-}) {
-  return (
-    <div
-      className={cn("mt-4 grid", small ? "gap-2" : "gap-3")}
-      style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}
-    >
-      {items.map((it) => {
-        const on = selected.includes(it);
-        return (
-          <button
-            key={String(it)}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onToggle(it)}
-            className={cn(
-              "grid cursor-pointer place-items-center rounded-[var(--radius)] tabular-nums text-[#222222] transition-[box-shadow,background-color] duration-200 ease-out",
-              small ? "h-12 text-[14px]" : "h-14 text-[16px]",
-              on
-                ? "bg-[#f7f7f7] font-semibold shadow-[inset_0_0_0_2px_#222222]"
-                : "bg-white shadow-[inset_0_0_0_1px_#dddddd] hover:shadow-[inset_0_0_0_1px_#222222]",
-            )}
-          >
-            {label(it)}
-          </button>
-        );
-      })}
-    </div>
-  );
-}
 
 function TriSeg({ value, onChange }: { value: TriState; onChange: (v: TriState) => void }) {
   return (
@@ -356,13 +281,6 @@ function PickRow({
     </div>
   );
 }
-
-const PanelTitle = ({ title, sub }: { title: string; sub?: string }) => (
-  <div className="pt-2">
-    <div className="text-[26px] font-semibold leading-8 tracking-[-0.5px] text-[#222222]">{title}</div>
-    {sub ? <p className="mt-1 text-[14px] leading-5 text-[#6a6a6a]">{sub}</p> : null}
-  </div>
-);
 
 // ═══ SCHEDA ════════════════════════════════════════════════════════════════════
 
@@ -790,7 +708,7 @@ export function AutonomaTab({
               <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
                 Le durate che l&apos;istruttore può proporre agli allievi. Almeno una.
               </div>
-              <Tiles items={DURATIONS} selected={durations} onToggle={toggleDuration} cols={5} label={(m) => `${m} min`} />
+              <Tiles items={DURATIONS} selected={durations} onToggle={toggleDuration} cols={DURATIONS.length} label={(m) => `${m} min`} />
             </div>
             <SettingRow
               title="Solo orari tondi"

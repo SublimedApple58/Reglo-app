@@ -7995,7 +7995,7 @@ export function AutoscuoleAgendaPage({
             startTime={blockForm.startTime}
             durationMin={parseInt(blockForm.duration, 10) || 60}
             onDurationChange={(m) => setBlockForm((f) => ({ ...f, duration: String(m) }))}
-            chips={[15, 30, 45, 60, 90, 120]}
+            chips={[15, 30, 45, 50, 60, 90, 120]}
           />
           {blockKind === "theory" ? (
             <div className="flex items-start gap-2.5 rounded-[10px] bg-[#E6E9FF] px-3.5 py-3">

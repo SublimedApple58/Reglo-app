@@ -16,8 +16,19 @@ export function exceedsMaxLessonDuration(startsAt: Date, endsAt: Date): boolean 
   return endsAt.getTime() - startsAt.getTime() > MAX_LESSON_DURATION_MINUTES * 60 * 1000;
 }
 
+/**
+ * Durate che un'autoscuola può rendere prenotabili (Impostazioni › Prenotazioni,
+ * Gestione autonoma degli istruttori) e che le richieste di guida accettano.
+ * Unica fonte per web e backend: 50 minuti aggiunti il 20/12/2026 (Tiziano).
+ */
+export const BOOKABLE_LESSON_DURATIONS = [30, 45, 50, 60, 90, 120] as const;
+export type BookableLessonDuration = (typeof BOOKABLE_LESSON_DURATIONS)[number];
+const BOOKABLE_SET = new Set<number>(BOOKABLE_LESSON_DURATIONS);
+export const isBookableLessonDuration = (minutes: number): minutes is BookableLessonDuration =>
+  BOOKABLE_SET.has(minutes);
+
 /** Scelte rapide del campo «Durata» (guide, esami): l'orario di fine copre il resto. */
-export const DURATION_CHIPS = [30, 45, 60, 90, 120, 180, 240];
+export const DURATION_CHIPS = [30, 45, 50, 60, 90, 120, 180, 240];
 
 export const formatDurationChip = (min: number) => {
   if (min < 60) return `${min}m`;

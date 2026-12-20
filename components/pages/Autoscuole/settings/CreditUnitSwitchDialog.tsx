@@ -36,7 +36,7 @@ import { cn } from "@/lib/utils";
  * e l'anteprima mostra come cambiano. Si apre anche con i crediti spenti.
  */
 
-const PRESET_MINUTES = [45, 60, 90] as const;
+const PRESET_MINUTES = [45, 50, 60, 90] as const;
 const EXAMPLE_ROWS = 3;
 
 // Veloce e morbida, senza rimbalzo.

@@ -1,5 +1,6 @@
 "use client";
 
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { useSettingsSubTab } from "@/components/pages/Autoscuole/settings/settings-url";
 import { SettingRow, SETTING_SELECT_TRIGGER_CLASS } from "@/components/pages/Autoscuole/settings/SettingRow";
@@ -170,7 +171,7 @@ const CONSORTIUM_SUB_TABS: Array<{ key: SubTab; label: string }> = [
   { key: "prezzi", label: "Prezzi" },
 ];
 
-const BOOKING_DURATION_OPTIONS = [30, 45, 60, 90, 120] as const;
+const BOOKING_DURATION_OPTIONS = BOOKABLE_LESSON_DURATIONS;
 const APP_BOOKING_ACTOR_OPTIONS = [
   { value: "students", label: "Solo allievi" },
   { value: "instructors", label: "Solo istruttori" },
