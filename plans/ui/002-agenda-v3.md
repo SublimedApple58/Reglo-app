@@ -99,15 +99,19 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
     - allievo scelto in una vista a parte con i suggeriti;
     - righe di spiegazione corte e attaccate al titolo;
     - campanella in un tondo grigio come Airbnb.
+  - Secondo giro di riscontri (20/12), fatti e su staging (`0039f6ec`):
+    - avatar tenui e desaturati (`lib/ui/avatar-tone.ts`, componente unico);
+    - ricerca unica a bottone che si allarga (`components/ui/expanding-search.tsx`, la lente della v3), anche in Allievi e Consorzio;
+    - caricamento: skeleton subito con l'impalcatura vera (`AgendaSkeleton.tsx`, sistema unico `components/ui/skeleton-v2.tsx`: `SkBar`, `SkCircle`, `SkBlock`, `SkeletonSwap` con dissolvenza di 200 ms); colonne, nomi, ore e zoom dell'ultima visita in `localStorage` (`reglo-agenda-v3-layout`), così all'arrivo dei dati non si sposta niente. Sul server parte solo la barra fantasma (il server non conosce né la memoria del browser né il fuso).
+    - dati prima: cache in `agenda-cache.ts` (modulo leggero), `prefetchAgenda()` dal guscio delle schede al primo disegno; disponibilità e impostazioni da GET (`/api/autoscuole/agenda/availability`, `/api/autoscuole/settings`) in parallelo invece che da server action, che Next mette in fila (sette in coda: le disponibilità arrivavano dopo 4,4 s in dev, ora i dati sono pronti a ~1,8 s). Per i ruoli senza la GET delle disponibilità (403) si torna alla server action. Al primo caricamento la settimana si mostra insieme alle impostazioni, così i colori non cambiano dopo.
   - **Non fatto, in attesa di Tiziano**:
-    - ship staging;
     - e2e nuovi dei flussi v3;
     - rimozione dell'Agenda di prima (serve ancora ai consorzi).
 - **Fase 7 fatta (20/12)** (`toolbar.tsx`): Filtri veri e salvati nel browser (`reglo-agenda-v3-filters`: istruttori, tipo, stato, annullate, veicoli, settimana da lunedì / 7 giorni da oggi, giorni, orario), applicati al modello senza ricalcolare le corsie; numero dei filtri sul bottone; «Mostra N guide» col conteggio vero. Ricerca per allievo o istruttore (`useDeferredValue`). Menu «…»: nota del giorno (`DayNoteDialog`), festivo (`HolidayModal`), stampa (`AgendaPrintDialog` coi dati della vista), legenda (voci di Aspetto coi colori scelti), schermo intero, altezza righe (60–160 %, griglia che si ridisegna senza rimontaggi). «N guide fuori orario» apre `OutOfAvailabilitySheet`. Prova: `tools/tool7.mjs`.
 - **Fase 6 chiusa** il 20/12. Da qui fasi 7 e 8 di fila (indicazione di Hiro: niente stop a fine fase, verifiche minime, una sola serie di catture a 1440 alla fine).
 - **Prossimo passo (vecchio, fatto)**: Fase 5, pannello: tocco su un blocco → dettaglio guida nel `SidePanel` (card «Da pagare», presenza, righe che aprono sotto-viste, nota, «Salva» spento finché non cambia niente), poi esame, gruppo, annullata, eventi bloccanti, richiesta consorzio; il blocco «+N altre» porta al Giorno. I blocchi hanno già `data-ids` con gli id degli appuntamenti.
 - **Prossimo passo (21/12)**:
-  - fasi 1–8 fatte, riscontri di Tiziano fatti, su staging (`2c9460cc`, verificato);
+  - fasi 1–8 fatte, due giri di riscontri di Tiziano fatti, su staging (`0039f6ec`);
   - si aspettano altri riscontri di Tiziano da staging (link `https://staging.reglo.it/it/user/autoscuole?tab=agenda`);
   - mai produzione senza ok;
   - restano:
@@ -135,4 +139,4 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
 - **Risposte di Tiziano (20/12)**: conferma nel pannello dopo trascina/allunga; settimana del singolo istruttore ok; nota del giorno sotto la data.
 - **Risposte di Tiziano (20/12, via Hiro)**: anteprime rifatte e fase 3 ok; domenica = settimana che inizia domani.
 - **Risposte di Hiro (20/12, via fase 5)**: confermati colori di Aspetto vivi alla stessa luce (testo scuro leggibile, mai lime a contatto col nero), sovrapposizioni affiancate in corsie, Settimana lun–sab più i giorni che hanno qualcosa. Testata come le anteprime → fase 8.
-- **File toccati**: questo piano; `components/agenda-v3/` (agenda.module.css, kit.tsx, use-agenda-data.ts, model.ts, Grid.tsx, AgendaV3Page.tsx, DetailPanel.tsx, detail-data.ts); `components/pages/Autoscuole/AutoscuoleTabsPage.tsx` (solo l'interruttore `?v3=1`).
+- **File toccati**: questo piano; `components/agenda-v3/` (agenda.module.css, kit.tsx, agenda-cache.ts, use-agenda-data.ts, model.ts, Grid.tsx, AgendaSkeleton.tsx, AgendaV3Page.tsx, DetailPanel.tsx, detail-data.ts…); `components/ui/skeleton-v2.tsx`, `components/ui/expanding-search.tsx`, `lib/ui/avatar-tone.ts`; `components/pages/Autoscuole/AutoscuoleTabsPage.tsx` (v3 predefinita, skeleton e prefetch); `components/pages/Consorzio/` (ricerca).

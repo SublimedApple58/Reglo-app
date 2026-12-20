@@ -127,23 +127,19 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
 - **Fatto**:
   - inventario (20/12);
   - **Fase 1** (20/12): catture di oggi in `/tmp/hiro-anteprime/web-v2/allievi/oggi/`, oggi con le X (`allievi/oggi-con-x-*.png`), anteprime in `allievi/anteprima-*.png` (sorgente `allievi/src/allievi.html`).
-- **In corso**: niente, si aspetta il giudizio di Hiro e Tiziano sulle anteprime.
-- **Prossimo passo**: dopo la scelta della scheda (A pagina intera, oppure D pannello largo), Fase 2, cioè le anteprime di tutto il ramo:
-  - fogli e dialoghi;
+- **Decisioni di Tiziano (20/12)**:
+  - scheda allievo = **A, pagina intera** stile profilo Airbnb (D scartata);
+  - ricerca della lista = bottone con la lente che si allarga, col componente unico `ExpandingSearch` (già fatto nel codice: Agenda v3, Allievi di oggi, Consorzio). Le ricerche dentro una vista di scelta restano campi aperti;
+  - avatar tenui (fatto, su staging).
+- **In corso**: Fase 2. Sorgente `allievi/src/allievi2.html` scritta, con ~40 schermate:
+  - lista: Pratica, ricerca aperta, menu «···», Filtri, Da fare oggi, Cancellazioni tardive, Ex allievi col pannello, selezione con azioni di massa, In attesa con le licenze, nuovo allievo, benvenuto, chiave di accesso;
+  - scheda A: 3 varianti della Panoramica (A1 colonna unica, A2 due colonne, A3 tessere), stati della carta;
+  - Guide con la guida aperta, esito esame;
+  - Fascicolo con la voce aperta;
   - Quiz;
-  - «Da fare oggi»;
-  - ex allievi;
-  - nuovo allievo;
-  - telefono a 390.
-- **Decisioni proposte, da confermare**:
-  - **scheda come pagina intera** stile profilo Airbnb: card dell'allievo a sinistra con 3 numeri, contatti e due azioni; a destra Panoramica · Guide · Fascicolo · Quiz. Una sola card in evidenza con la cosa da fare. Righe «Modifica» sottolineate come le Informazioni personali di Airbnb. L'URL resta `?student=&pane=`;
-  - variante D, pannello largo 640 px sopra la lista, come confronto;
-  - lista:
-    - fasi come schede di testo, con «Da fare oggi» e «Cancellazioni tardive» nella stessa riga;
-    - colonna «Da fare» in nero al posto di pallini e icone;
-    - niente pagine, si scorre;
-    - le caselle compaiono con «Seleziona allievi» dal menu «···»;
-    - l'ordine va nei Filtri;
-  - «Prenota una guida» dalla scheda apre la «Nuova guida» dell'Agenda v3 con l'allievo già scelto.
+  - fogli: patente, fase, nuovo percorso, crediti, blocco, istruttore, luoghi, telefono, WhatsApp, «Prenota una guida» (Nuova guida v3 con l'allievo già scelto);
+  - telefono a 390: lista, scheda, guida, crediti.
+  Fermata per il riscontro sull'Agenda (skeleton), da riprendere.
+- **Prossimo passo**: catturare `allievi2.html` (uno script come `tools/allievi-prev.mjs`, `?s=<id>`, le schermate `tall` a pagina intera), guardarle e rifinirle, poi mandarle a Hiro con le righe HIRO_SHOT.
 - **Da verificare in Fase 3**: in dev la pagina Allievi di oggi mostra «2 Issues» (errori in console), da capire.
 - **File toccati**: questo piano.
