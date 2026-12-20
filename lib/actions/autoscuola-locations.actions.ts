@@ -84,7 +84,15 @@ export async function getAutoscuolaLocations() {
     const locations = await listLocationsForCompany(membership.companyId);
     // REG-639: la copertina della sede esce già come URL (pubblico R2, non scade).
     const data = await Promise.all(
-      locations.map(async (l) => ({ ...l, coverPhotoUrl: await coverPhotoUrl(l.coverPhotoKey) })),
+      // Decimal di Prisma → numero: come server action React accetta solo oggetti
+      // semplici (in dev erano i «2 Issues» della pagina Allievi). Il JSON della
+      // GET passa da stringa a numero: il mobile accetta già `number | string`.
+      locations.map(async (l) => ({
+        ...l,
+        latitude: l.latitude == null ? null : Number(l.latitude),
+        longitude: l.longitude == null ? null : Number(l.longitude),
+        coverPhotoUrl: await coverPhotoUrl(l.coverPhotoKey),
+      })),
     );
     return { success: true, data };
   } catch (error) {
