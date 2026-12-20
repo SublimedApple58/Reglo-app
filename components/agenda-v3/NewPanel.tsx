@@ -29,6 +29,7 @@ import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet,
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
+import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, fail, type Boot, type PanelContent } from "./panel-kit";
 
@@ -70,7 +71,7 @@ type Sub = null | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "lu
 type Ask = { title: string; text: string; cta: string; resolve: (ok: boolean) => void };
 
 /** Il segmentato in cima: cambia il modulo senza chiudere il pannello. */
-function TypeSeg({ value, onChange }: { value: NewType; onChange: (t: NewType) => void }) {
+function TypeSeg({ value, onChange, groups }: { value: NewType; onChange: (t: NewType) => void; groups: boolean }) {
   return (
     <SegmentedControl
       fluid
@@ -79,7 +80,8 @@ function TypeSeg({ value, onChange }: { value: NewType; onChange: (t: NewType) =
       onChange={onChange}
       options={[
         { value: "guida", label: "Guida" },
-        { value: "gruppo", label: "Gruppo" },
+        // gruppi solo col modulo attivo: mai offrire ciò che il server rifiuta
+        ...(groups ? [{ value: "gruppo" as const, label: "Gruppo" }] : []),
         { value: "esame", label: "Esame" },
         { value: "blocco", label: "Blocco" },
       ]}
@@ -146,25 +148,39 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     vehicle,
   });
   const locationId = locationTouched ?? loc.locationId ?? null;
+  const groups = boot?.groupLessonsEnabled === true;
+  const other = (type: NewType): OtherCtx | null =>
+    c && boot && slot && c.seed.type === type
+      ? {
+          boot,
+          slot,
+          head: (
+            <>
+              <h2 className={s.ptitle}>{NEW_TITLE[type]}</h2>
+              <div className={s.sec} style={{ marginTop: 20 }}>
+                <TypeSeg groups={groups} value={type} onChange={(t) => c.onSeed({ ...c.seed, type: t })} />
+              </div>
+            </>
+          ),
+          instructorName: c.instructorName,
+          isOutside: c.isOutside,
+          onSlot: (x) => c.onSeed({ ...c.seed, slot: x }),
+          onChanged: c.onChanged,
+          onCreated: c.onCreated,
+          vehiclesEnabled,
+        }
+      : null;
+  const exam = useNewExam(other("esame"));
+  const block = useNewBlock(other("blocco"));
+  const group = useNewGroup(groups ? other("gruppo") : null);
   const needFollow = vehiclesEnabled && mode === "moto" && Object.values(boot?.followCarRules ?? {}).some((r) => r?.enabled === true);
 
   if (!c || !boot || !slot) return null;
   const { seed } = c;
 
-  /* ── i moduli diversi dalla guida arrivano nel passo 4 della fase 6 ── */
-  if (seed.type !== "guida") {
-    return {
-      key: `new:${seed.type}`,
-      body: (
-        <>
-          <h2 className={s.ptitle}>{NEW_TITLE[seed.type]}</h2>
-          <div className={s.sec} style={{ marginTop: 20 }}>
-            <TypeSeg value={seed.type} onChange={(type) => c.onSeed({ ...seed, type })} />
-          </div>
-        </>
-      ),
-    };
-  }
+  if (seed.type === "esame") return exam;
+  if (seed.type === "blocco") return block;
+  if (seed.type === "gruppo") return group;
 
   const confirmAsk = (title: string, text: string, cta: string) => new Promise<boolean>((resolve) => setAsk({ title, text, cta, resolve }));
   const closeAsk = (ok: boolean) => {
@@ -352,7 +368,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
       <>
         <h2 className={s.ptitle}>Nuova guida</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
-          <TypeSeg value="guida" onChange={(type) => c.onSeed({ ...seed, type })} />
+          <TypeSeg groups={groups} value="guida" onChange={(type) => c.onSeed({ ...seed, type })} />
         </div>
         <div className={s.sec} style={{ marginTop: 28 }}>
           <p className={s.lbl}>Allievo</p>

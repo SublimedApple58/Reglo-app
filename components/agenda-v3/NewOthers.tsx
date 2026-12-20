@@ -1,0 +1,677 @@
+"use client";
+
+/**
+ * Agenda v3, fase 6 — i moduli «Nuovo esame», «Nuovo blocco» e «Nuova guida di
+ * gruppo» del pannello unico. Stesse regole dei dialoghi di oggi
+ * (`AutoscuoleAgendaPage` per esame e blocco, `GroupLessonCreateDialog` per il
+ * gruppo); qui il «Quando» è la bozza grigia in griglia.
+ */
+
+import * as React from "react";
+import { SegmentedControl } from "@/components/ui/segmented-control";
+import {
+  createExamEvent,
+  createGroupLesson,
+  createInstructorBlock,
+  listOptedInGroupLessonStudents,
+} from "@/lib/actions/autoscuole.actions";
+import { inviteToGroupLesson } from "@/lib/actions/autoscuole-availability.actions";
+import { instructorCanUseVehicle } from "@/lib/autoscuole/group-moto";
+import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
+import { resolveGroupPrefilledLocation } from "@/lib/autoscuole/location-for-license";
+import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
+import { formatStudentName } from "@/lib/autoscuole/student-name-order";
+import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
+import { Btn, Check, Choice, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, styles as s } from "./kit";
+import { hm } from "./model";
+import type { BlockHit, Slot } from "./Grid";
+import { WhenPicker } from "./MovePanel";
+import { loadLocations, useOnce, type Location } from "./detail-data";
+import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, fail, type Boot, type PanelContent } from "./panel-kit";
+
+export type OtherCtx = {
+  boot: Boot;
+  slot: Slot;
+  /** Titolo e segmentato in cima, uguali per tutti i moduli. */
+  head: React.ReactNode;
+  instructorName: (id: string) => string;
+  isOutside: (slot: Slot) => boolean;
+  onSlot: (slot: Slot) => void;
+  onChanged: () => Promise<void> | void;
+  onCreated: (hit: BlockHit | null) => void;
+  vehiclesEnabled: boolean;
+};
+
+const dateOf = (day: string, min: number) => {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d, Math.floor(min / 60), min % 60);
+};
+export const slotLabel = (x: Slot) => {
+  const d = dateOf(x.day, 0);
+  return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${hm(x.startMin)} – ${hm(x.endMin)}`;
+};
+const durLabel = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : m === 60 ? "1 ora" : `${m / 60} ore`);
+
+/** «Quando»: campo che apre calendario e orari, più le durate tipiche. */
+function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; durations: number[]; onOpen: () => void; availability?: boolean }) {
+  const { slot } = c;
+  const dur = slot.endMin - slot.startMin;
+  return (
+    <div className={s.sec}>
+      <p className={s.lbl}>Quando</p>
+      <FieldButton onClick={onOpen}>
+        <span className={s.num}>{slotLabel(slot)}</span>
+      </FieldButton>
+      <div style={{ marginTop: 12 }}>
+        <SegmentedControl
+          fluid
+          className={s.segLg}
+          value={durations.includes(dur) ? String(dur) : null}
+          onChange={(v) => c.onSlot({ ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) })}
+          options={durations.map((m) => ({ value: String(m), label: durLabel(m) }))}
+        />
+      </div>
+      {availability && c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
+    </div>
+  );
+}
+
+/** Conferma in un foglio del kit (mai `window.confirm`). */
+function useAsk() {
+  const [ask, setAsk] = React.useState<{ title: string; text: string; cta: string; resolve: (ok: boolean) => void } | null>(null);
+  const confirm = (title: string, text: string, cta: string) => new Promise<boolean>((resolve) => setAsk({ title, text, cta, resolve }));
+  const close = (ok: boolean) => {
+    ask?.resolve(ok);
+    setAsk(null);
+  };
+  const sheet = (
+    <Sheet open={ask !== null} onClose={() => close(false)}>
+      <h2 className={s.stitle}>{ask?.title}</h2>
+      <p className={s.scall}>{ask?.text}</p>
+      <div className={s.footRow} style={{ marginTop: 24 }}>
+        <Btn variant="secondary" size="lg" style={{ flex: 1 }} onClick={() => close(false)}>
+          Annulla
+        </Btn>
+        <Btn variant="primary" size="lg" style={{ flex: 1.4 }} onClick={() => close(true)}>
+          {ask?.cta}
+        </Btn>
+      </div>
+    </Sheet>
+  );
+  return { confirm, sheet };
+}
+
+const pastOk = async (slot: Slot, confirm: ReturnType<typeof useAsk>["confirm"], what: string) =>
+  dateOf(slot.day, slot.startMin).getTime() >= Date.now() || confirm(`${what} è nel passato`, `${slotLabel(slot)}. La registri lo stesso?`, "Registrala");
+
+/** Lista di allievi con ricerca e caselle (esame e gruppo). */
+function StudentPicker({
+  list,
+  value,
+  onChange,
+  max,
+}: {
+  list: { id: string; name: string; sub?: string }[];
+  value: string[];
+  onChange: (ids: string[]) => void;
+  max?: number;
+}) {
+  const [q, setQ] = React.useState("");
+  const shown = list.filter((st) => value.includes(st.id) || (q.trim() && matchesPersonSearch(st.name, q))).slice(0, 40);
+  return (
+    <>
+      <FieldInput icon={<IcoSearch />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un allievo" autoFocus />
+      <div style={{ marginTop: 8 }}>
+        {shown.map((st) => (
+          <Check
+            key={st.id}
+            face={{ name: st.name }}
+            checked={value.includes(st.id)}
+            onChange={(on) => {
+              if (on && max !== undefined && value.length >= max) return;
+              onChange(on ? [...value, st.id] : value.filter((x) => x !== st.id));
+            }}
+          >
+            {st.name}
+            {st.sub && <small className={s.small}>{st.sub}</small>}
+          </Check>
+        ))}
+        {q.trim() && !shown.length && <p className={s.who}>Nessun allievo con questo nome.</p>}
+      </div>
+    </>
+  );
+}
+
+const namesLabel = (ids: string[], nameOf: (id: string) => string) =>
+  ids.length === 0 ? null : ids.length <= 2 ? ids.map(nameOf).join(", ") : `${nameOf(ids[0])} e altri ${ids.length - 1}`;
+
+/* ══ Nuovo esame ═══════════════════════════════════════════════════════ */
+
+export function useNewExam(c: OtherCtx | null): PanelContent | null {
+  const nameOrder = useStudentNameOrder();
+  const active = Boolean(c);
+  const [ids, setIds] = React.useState<string[]>([]);
+  const [notes, setNotes] = React.useState("");
+  const [sub, setSub] = React.useState<null | "quando" | "allievi" | "istruttore">(null);
+  const [busy, setBusy] = React.useState(false);
+  const [err, setErr] = React.useState<string | null>(null);
+  const ask = useAsk();
+  React.useEffect(() => {
+    if (!active) return;
+    setIds([]);
+    setNotes("");
+    setSub(null);
+    setErr(null);
+  }, [active]);
+  if (!c) return null;
+  const { boot, slot } = c;
+  const nameOf = (id: string) => {
+    const st = boot.students.find((x) => x.id === id);
+    return st ? formatStudentName(st, nameOrder) : "Allievo";
+  };
+
+  const create = async () => {
+    if (!ids.length) return;
+    if (!(await pastOk(slot, ask.confirm, "L'esame"))) return;
+    setBusy(true);
+    setErr(null);
+    const res = await createExamEvent({
+      studentIds: ids,
+      startsAt: dateOf(slot.day, slot.startMin).toISOString(),
+      endsAt: dateOf(slot.day, slot.endMin).toISOString(),
+      instructorId: slot.instructorId,
+      notes: notes.trim() || undefined,
+    });
+    const e = fail(res);
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    await c.onChanged();
+    setBusy(false);
+    c.onCreated(null);
+  };
+
+  let body: React.ReactNode;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  else if (sub === "istruttore")
+    body = (
+      <>
+        <Back onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Istruttore</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <PickList
+            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+            value={slot.instructorId}
+            onPick={(id) => {
+              c.onSlot({ ...slot, instructorId: id });
+              setSub(null);
+            }}
+          />
+        </div>
+      </>
+    );
+  else if (sub === "allievi")
+    body = (
+      <>
+        <Back onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Allievi</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <StudentPicker
+            list={boot.students.map((st) => ({ id: st.id, name: formatStudentName(st, nameOrder), sub: licensePathPhrase(st.licenseCategory, st.transmission) || undefined }))}
+            value={ids}
+            onChange={setIds}
+          />
+        </div>
+      </>
+    );
+  else
+    body = (
+      <>
+        {c.head}
+        <When c={c} durations={[30, 60, 90, 120]} onOpen={() => setSub("quando")} />
+        <Rows>
+          <Row k="Allievi" onClick={() => setSub("allievi")}>
+            {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
+          </Row>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+            {c.instructorName(slot.instructorId)}
+          </Row>
+        </Rows>
+        <div className={s.sec}>
+          <p className={s.lbl}>Nota</p>
+          <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
+        </div>
+        {ids.length > 0 && <p className={s.who}>{ids.length === 1 ? "L'allievo riceve" : "Gli allievi ricevono"} una notifica con data e ora.</p>}
+        {err && <p className={s.err}>{err}</p>}
+      </>
+    );
+
+  return {
+    key: `new:esame:${sub ?? ""}`,
+    body,
+    footer:
+      sub === "allievi" ? (
+        <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
+          {ids.length ? `Fatto · ${ids.length}` : "Fatto"}
+        </Btn>
+      ) : sub ? undefined : (
+        <Btn variant="primary" size="lg" block disabled={!ids.length} loading={busy} onClick={() => void create()}>
+          Crea esame
+        </Btn>
+      ),
+    sheet: ask.sheet,
+  };
+}
+
+/* ══ Nuovo blocco (pausa, ferie, malattia, lezione teorica) ═════════════ */
+
+const WEEKS = [4, 8, 12, 26] as const;
+
+export function useNewBlock(c: OtherCtx | null): PanelContent | null {
+  const active = Boolean(c);
+  const [reason, setReason] = React.useState<string>("");
+  const [desc, setDesc] = React.useState("");
+  const [repeat, setRepeat] = React.useState(false);
+  const [weeks, setWeeks] = React.useState<number>(12);
+  const [sub, setSub] = React.useState<null | "quando" | "istruttore">(null);
+  const [busy, setBusy] = React.useState(false);
+  const [err, setErr] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    if (!active) return;
+    setReason("");
+    setDesc("");
+    setRepeat(false);
+    setWeeks(12);
+    setSub(null);
+    setErr(null);
+  }, [active]);
+  if (!c) return null;
+  const { boot, slot } = c;
+  const label = BLOCK_REASONS.find((r) => r.value === reason)?.label ?? "Blocco";
+
+  const create = async () => {
+    setBusy(true);
+    setErr(null);
+    const res = await createInstructorBlock({
+      instructorId: slot.instructorId,
+      startsAt: dateOf(slot.day, slot.startMin).toISOString(),
+      endsAt: dateOf(slot.day, slot.endMin).toISOString(),
+      reason: reason || undefined,
+      description: desc.trim() || undefined,
+      recurring: repeat,
+      recurringWeeks: repeat ? weeks : undefined,
+    });
+    const e = fail(res);
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    await c.onChanged();
+    setBusy(false);
+    const id = (res as { data?: { id?: string } }).data?.id;
+    c.onCreated(
+      id
+        ? { key: `bl:${id}`, kind: reason === "theory_lesson" ? "teoria" : "blocco", ids: [id], instructorId: slot.instructorId, day: slot.day, startMin: slot.startMin, endMin: slot.endMin, title: label }
+        : null,
+    );
+  };
+
+  let body: React.ReactNode;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  else if (sub === "istruttore")
+    body = (
+      <>
+        <Back onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Istruttore</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <PickList
+            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+            value={slot.instructorId}
+            onPick={(id) => {
+              c.onSlot({ ...slot, instructorId: id });
+              setSub(null);
+            }}
+          />
+        </div>
+      </>
+    );
+  else
+    body = (
+      <>
+        {c.head}
+        <div className={s.sec}>
+          <p className={s.lbl}>Che cos&apos;è</p>
+          <Choice value={reason} onChange={setReason} options={BLOCK_REASONS.map((r) => ({ value: r.value, label: r.label }))} />
+        </div>
+        <When c={c} durations={[15, 30, 60, 120]} onOpen={() => setSub("quando")} />
+        <Rows>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+            {c.instructorName(slot.instructorId)}
+          </Row>
+        </Rows>
+        <div className={s.sec}>
+          <Switch checked={repeat} onChange={setRepeat}>
+            Ripeti ogni settimana
+          </Switch>
+          {repeat && (
+            <div style={{ marginTop: 12 }}>
+              <SegmentedControl
+                fluid
+                className={s.segLg}
+                value={String(weeks)}
+                onChange={(v) => setWeeks(Number(v))}
+                options={WEEKS.map((w) => ({ value: String(w), label: `${w} sett.` }))}
+              />
+            </div>
+          )}
+        </div>
+        <div className={s.sec}>
+          <p className={s.lbl}>Descrizione</p>
+          <TextArea value={desc} maxLength={500} placeholder="Facoltativa" onChange={(e) => setDesc(e.target.value)} />
+        </div>
+        {err && <p className={s.err}>{err}</p>}
+      </>
+    );
+
+  return {
+    key: `new:blocco:${sub ?? ""}`,
+    body,
+    footer: sub ? undefined : (
+      <Btn variant="primary" size="lg" block loading={busy} onClick={() => void create()}>
+        {reason === "theory_lesson" ? "Crea lezione" : `Crea ${label.toLowerCase()}`}
+      </Btn>
+    ),
+  };
+}
+
+/* ══ Nuova guida di gruppo ═════════════════════════════════════════════ */
+
+type Opted = { id: string; name: string | null; licenseCategory: string | null; transmission: string | null; defaultLocationId?: string | null };
+type GSub = null | "quando" | "istruttore" | "veicolo" | "moto" | "seguito" | "tipo" | "posti" | "allievi" | "luogo";
+
+export function useNewGroup(c: OtherCtx | null): PanelContent | null {
+  const locations = useOnce(loadLocations, [] as Location[]);
+  const active = Boolean(c);
+  const [opted, setOpted] = React.useState<Opted[] | null>(null);
+  const [kind, setKind] = React.useState<"standard" | "moto">("standard");
+  const [vehicleId, setVehicleId] = React.useState<string | null>(null);
+  const [fleet, setFleet] = React.useState<string[]>([]);
+  const [followId, setFollowId] = React.useState<string | null>(null);
+  const [motoType, setMotoType] = React.useState<"birilli" | "strada" | null>(null);
+  const [capacity, setCapacity] = React.useState(3);
+  const [ids, setIds] = React.useState<string[]>([]);
+  const [locTouched, setLocTouched] = React.useState<string | null>(null);
+  const [invite, setInvite] = React.useState(true);
+  const [notes, setNotes] = React.useState("");
+  const [sub, setSub] = React.useState<GSub>(null);
+  const [busy, setBusy] = React.useState(false);
+  const [err, setErr] = React.useState<string | null>(null);
+  const ask = useAsk();
+  React.useEffect(() => {
+    if (!active) return;
+    setKind("standard");
+    setVehicleId(null);
+    setFleet([]);
+    setFollowId(null);
+    setMotoType(null);
+    setCapacity(3);
+    setIds([]);
+    setLocTouched(null);
+    setInvite(true);
+    setNotes("");
+    setSub(null);
+    setErr(null);
+    let live = true;
+    void listOptedInGroupLessonStudents().then((r) => live && setOpted(r.success && r.data ? (r.data as Opted[]) : []));
+    return () => {
+      live = false;
+    };
+  }, [active]);
+
+  if (!c) return null;
+  const { boot, slot } = c;
+  const ins = slot.instructorId;
+  const usable = c.vehiclesEnabled
+    ? boot.vehicles.filter((v) => instructorCanUseVehicle({ assignedInstructorId: v.assignedInstructorId ?? null, poolInstructorIds: v.poolInstructorIds ?? [] }, ins))
+    : [];
+  const motos = usable.filter((v) => isMotoLicenseCategory(v.licenseCategory));
+  const cars = usable.filter((v) => !isMotoLicenseCategory(v.licenseCategory));
+  const isMoto = kind === "moto";
+  // una scelta che l'istruttore non può usare decade (come oggi)
+  const vehicle = vehicleId ? cars.find((v) => v.id === vehicleId) ?? null : null;
+  const fleetV = motos.filter((v) => fleet.includes(v.id));
+  const follow = followId ? cars.find((v) => v.id === followId) ?? null : null;
+  const lic = (v: { licenseCategory?: string | null; transmission?: string | null } | null) =>
+    v ? { licenseCategory: v.licenseCategory ?? null, transmission: v.transmission ?? null } : null;
+  const serves = (st: Opted) =>
+    isMoto ? fleetV.length > 0 && fleetV.some((v) => vehicleServesLicense(lic(v)!, st)) : !vehicle || vehicleServesLicense(lic(vehicle)!, st);
+  const eligible = (opted ?? []).filter(serves);
+  const chosen = ids.filter((id) => eligible.some((st) => st.id === id)).slice(0, capacity);
+  const loc = resolveGroupPrefilledLocation({
+    locations,
+    studentDefaultLocationIds: chosen.map((id) => eligible.find((st) => st.id === id)?.defaultLocationId ?? null),
+    licenseCategories: isMoto ? fleetV.map(lic) : [lic(vehicle)],
+  });
+  const locationId = locTouched ?? loc.locationId ?? null;
+  const nameOf = (id: string) => eligible.find((st) => st.id === id)?.name ?? "Allievo";
+
+  const missing = isMoto ? !fleetV.length : c.vehiclesEnabled && !vehicle;
+  const locMissing = locations.length > 0 && loc.ambiguous && !locationId;
+
+  const create = async () => {
+    if (missing || locMissing) return;
+    if (!(await pastOk(slot, ask.confirm, "La guida"))) return;
+    setBusy(true);
+    setErr(null);
+    const res = await createGroupLesson({
+      startsAt: dateOf(slot.day, slot.startMin).toISOString(),
+      endsAt: dateOf(slot.day, slot.endMin).toISOString(),
+      instructorId: ins,
+      ...(isMoto
+        ? { kind: "moto" as const, vehicleIds: fleetV.map((v) => v.id), followVehicleId: follow?.id, motoLessonType: motoType, capacity }
+        : { vehicleId: c.vehiclesEnabled ? vehicle?.id : undefined, capacity }),
+      studentIds: chosen,
+      ...(locationId ? { locationId } : {}),
+      notes: notes.trim() || undefined,
+    });
+    const e = fail(res);
+    const data = (res as { data?: { groupLessonId: string; participants: number; capacity: number } }).data;
+    if (e || !data) {
+      setBusy(false);
+      return setErr(e ?? "Creazione non riuscita.");
+    }
+    if (invite && data.participants < data.capacity) {
+      const inv = await inviteToGroupLesson({ groupLessonId: data.groupLessonId });
+      if (!inv.success) setErr(`Guida creata, ma gli inviti non sono partiti: ${inv.message ?? "errore inatteso."}`);
+    }
+    await c.onChanged();
+    setBusy(false);
+    c.onCreated({ key: `gl:${data.groupLessonId}`, kind: "gruppo", ids: [], instructorId: ins, day: slot.day, startMin: slot.startMin, endMin: slot.endMin, title: "Guida di gruppo" });
+  };
+
+  const pick = (title: string, node: React.ReactNode) => (
+    <>
+      <Back onClick={() => setSub(null)} />
+      <h2 className={s.ptitle}>{title}</h2>
+      <div className={s.sec} style={{ marginTop: 20 }}>
+        {node}
+      </div>
+    </>
+  );
+  const close = <T,>(f: (v: T) => void) => (v: T) => {
+    f(v);
+    setSub(null);
+  };
+
+  let body: React.ReactNode;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  else if (sub === "istruttore")
+    body = pick(
+      "Istruttore",
+      <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))} value={ins} onPick={close((id: string) => c.onSlot({ ...slot, instructorId: id }))} />,
+    );
+  else if (sub === "veicolo")
+    body = pick("Veicolo", <PickList items={cars.map((v) => ({ value: v.id, label: v.name }))} value={vehicleId} onPick={close(setVehicleId)} />);
+  else if (sub === "moto")
+    body = pick(
+      "Moto",
+      <>
+        {motos.map((v) => (
+          <Check key={v.id} checked={fleet.includes(v.id)} onChange={(on) => setFleet(on ? [...fleet, v.id] : fleet.filter((x) => x !== v.id))}>
+            {v.name}
+          </Check>
+        ))}
+      </>,
+    );
+  else if (sub === "seguito")
+    body = pick(
+      "Auto al seguito",
+      <PickList items={[{ value: "", label: "Nessuna" }, ...cars.map((v) => ({ value: v.id, label: v.name }))]} value={followId ?? ""} onPick={close((v: string) => setFollowId(v || null))} />,
+    );
+  else if (sub === "tipo")
+    body = pick(
+      "Tipo di guida moto",
+      <PickList
+        items={[
+          { value: "", label: "Non specificato" },
+          { value: "birilli", label: "Birilli", sub: "Area chiusa" },
+          { value: "strada", label: "Strada" },
+        ]}
+        value={motoType ?? ""}
+        onPick={close((v: string) => setMotoType((v || null) as "birilli" | "strada" | null))}
+      />,
+    );
+  else if (sub === "posti")
+    body = pick(
+      "Posti",
+      <PickList
+        items={Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: i === 0 ? "1 posto" : `${i + 1} posti` }))}
+        value={String(capacity)}
+        onPick={close((v: string) => setCapacity(Number(v)))}
+      />,
+    );
+  else if (sub === "allievi")
+    body = pick(
+      "Allievi",
+      opted === null ? (
+        <p className={s.who}>Carico gli allievi…</p>
+      ) : (
+        <>
+          <p className={s.who} style={{ marginTop: 0, marginBottom: 12 }}>
+            Solo chi ha scelto le guide di gruppo e ha la patente del veicolo. Al massimo {capacity}.
+          </p>
+          {eligible.length === 0 && (
+            <p className={s.who}>
+              {!isMoto && c.vehiclesEnabled && !vehicle
+                ? "Scegli prima il veicolo: qui compare chi ha la sua patente."
+                : isMoto && !fleetV.length
+                  ? "Scegli prima le moto: qui compare chi ha la loro patente."
+                  : "Nessun allievo ha scelto le guide di gruppo per questa patente. Puoi crearla vuota e invitarli."}
+            </p>
+          )}
+          <StudentPicker
+            list={eligible.map((st) => ({ id: st.id, name: st.name ?? "Allievo", sub: licensePathPhrase(st.licenseCategory, st.transmission) || undefined }))}
+            value={chosen}
+            onChange={setIds}
+            max={capacity}
+          />
+        </>
+      ),
+    );
+  else if (sub === "luogo") {
+    const ok = new Set(loc.compatibleIds);
+    body = pick(
+      "Partenza",
+      <PickList
+        items={[...locations].sort((a, b) => Number(ok.has(b.id)) - Number(ok.has(a.id))).map((l) => ({ value: l.id, label: l.name, sub: loc.filtered && !ok.has(l.id) ? "Non per queste patenti" : undefined }))}
+        value={locationId}
+        onPick={close((id: string | null) => setLocTouched(id))}
+      />,
+    );
+  } else {
+    const free = capacity - chosen.length;
+    body = (
+      <>
+        {c.head}
+        {c.vehiclesEnabled && motos.length > 0 && (
+          <div className={s.sec}>
+            <SegmentedControl
+              fluid
+              className={s.segLg}
+              value={kind}
+              onChange={(k) => setKind(k as "standard" | "moto")}
+              options={[
+                { value: "standard", label: "Auto" },
+                { value: "moto", label: "Moto" },
+              ]}
+            />
+          </div>
+        )}
+        <When c={c} durations={[60, 120, 180, 240]} availability onOpen={() => setSub("quando")} />
+        <Rows>
+          <Row k="Istruttore" face={{ name: c.instructorName(ins) }} onClick={() => setSub("istruttore")}>
+            {c.instructorName(ins)}
+          </Row>
+          {c.vehiclesEnabled && !isMoto && (
+            <Row k="Veicolo" onClick={() => setSub("veicolo")}>
+              {vehicle ? vehicle.name : <span className={s.muted}>{cars.length ? "Da scegliere" : "Nessun veicolo per questo istruttore"}</span>}
+            </Row>
+          )}
+          {isMoto && (
+            <>
+              <Row k="Moto" onClick={() => setSub("moto")}>
+                {fleetV.length ? fleetV.map((v) => v.name).join(", ") : <span className={s.muted}>Da scegliere</span>}
+              </Row>
+              <Row k="Auto al seguito" onClick={() => setSub("seguito")}>
+                {follow ? follow.name : <span className={s.muted}>Nessuna</span>}
+              </Row>
+              <Row k="Guida moto" onClick={() => setSub("tipo")}>
+                {motoType === "birilli" ? "Birilli" : motoType === "strada" ? "Strada" : <span className={s.muted}>Facoltativo</span>}
+              </Row>
+            </>
+          )}
+          <Row k="Posti" onClick={() => setSub("posti")}>
+            {capacity}
+          </Row>
+          <Row k="Allievi" onClick={() => setSub("allievi")}>
+            {namesLabel(chosen, nameOf) ?? <span className={s.muted}>Nessuno</span>}
+          </Row>
+          {locations.length > 0 && (
+            <Row k="Partenza" onClick={() => setSub("luogo")}>
+              {locationId ? locations.find((l) => l.id === locationId)?.name ?? "Sede" : <span className={s.muted}>Da scegliere</span>}
+            </Row>
+          )}
+        </Rows>
+        {free > 0 && (
+          <div className={s.sec}>
+            <Switch checked={invite} onChange={setInvite}>
+              Invita gli allievi ai {free === 1 ? "posto libero" : `${free} posti liberi`}
+            </Switch>
+          </div>
+        )}
+        <div className={s.sec}>
+          <p className={s.lbl}>Nota</p>
+          <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
+        </div>
+        {err && <p className={s.err}>{err}</p>}
+      </>
+    );
+  }
+
+  return {
+    key: `new:gruppo:${sub ?? ""}`,
+    body,
+    footer:
+      sub === "allievi" || sub === "moto" ? (
+        <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
+          Fatto
+        </Btn>
+      ) : sub ? undefined : (
+        <Btn variant="primary" size="lg" block disabled={missing || locMissing} loading={busy} onClick={() => void create()}>
+          Crea guida di gruppo
+        </Btn>
+      ),
+    sheet: ask.sheet,
+  };
+}

@@ -105,3 +105,12 @@ export function PickList<T extends string | null>({
   );
 }
 
+
+/** Motivi dei blocchi: stesse parole nel dettaglio e nella creazione. */
+export const BLOCK_REASONS = [
+  { value: "", label: "Blocco" },
+  { value: "lesson_buffer", label: "Pausa" },
+  { value: "ferie", label: "Ferie" },
+  { value: "sick_leave", label: "Malattia" },
+  { value: "theory_lesson", label: "Lezione teorica" },
+] as const;

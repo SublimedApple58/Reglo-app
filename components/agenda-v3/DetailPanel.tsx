@@ -98,6 +98,7 @@ import {
   type Appointment,
   type Boot,
   type PanelContent,
+  BLOCK_REASONS,
 } from "./panel-kit";
 import {
   loadLocations,
@@ -1324,13 +1325,8 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
 
 /* ══ Eventi bloccanti (malattia, ferie, pausa, teoria, blocco) ═════════ */
 
-const REASONS = [
-  { value: "sick_leave", label: "Malattia" },
-  { value: "ferie", label: "Ferie" },
-  { value: "lesson_buffer", label: "Pausa" },
-  { value: "theory_lesson", label: "Lezione teorica" },
-  { value: "", label: "Blocco" },
-] as const;
+// stesse parole della creazione (`BLOCK_REASONS`), con «Blocco» in fondo come prima
+const REASONS = [...BLOCK_REASONS.slice(1), BLOCK_REASONS[0]];
 
 function useBlock(ctx: Ctx | null): PanelContent | null {
   const blockId = ctx?.hit.key.startsWith("bl:") ? ctx.hit.key.slice(3) : null;
