@@ -2,7 +2,6 @@
 
 import React from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/ui/fade-in";
@@ -77,7 +76,7 @@ const formatNoticeGiven = (timeDeltaMinutes: number, cutoffHours: number) => {
   const hours = Math.floor(Math.abs(timeDeltaMinutes) / 60);
   const mins = Math.abs(timeDeltaMinutes) % 60;
   const given = hours > 0 ? `${hours}h ${mins}min` : `${mins}min`;
-  return `${given} (minimo richiesto: ${cutoffHours}h)`;
+  return `${given} di preavviso (minimo ${cutoffHours}h)`;
 };
 
 export function AutoscuoleLateCancellationsPanel({
@@ -131,26 +130,27 @@ export function AutoscuoleLateCancellationsPanel({
     [resolving, toast, onCountChange],
   );
 
+  // UI v2: righe Airbnb (niente muro di card né pillole); lo scheletro ha la
+  // stessa impalcatura delle righe vere.
+  const rowClass =
+    "flex flex-col gap-3 border-t border-[#ebebeb] px-4 py-4 md:grid md:grid-cols-[2fr_2fr_auto] md:items-center md:gap-6 md:px-6";
+
   if (loading) {
     return (
-      <div className="flex flex-col gap-4">
-        {Array.from({ length: 2 }).map((_, i) => (
-          <div key={i} className="rounded-[14px] border border-[#dddddd] bg-white p-6">
-            <div className="mb-5 flex items-start justify-between gap-4">
-              <Skeleton className="h-5 w-44 rounded" />
-              <Skeleton className="h-6 w-32 rounded-full" />
+      <div>
+        {Array.from({ length: 3 }).map((_, i) => (
+          <div key={i} className={rowClass}>
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-40" />
+              <Skeleton className="h-3.5 w-28" />
             </div>
-            <div className="mb-5 grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
-              {Array.from({ length: 4 }).map((_, j) => (
-                <div key={j}>
-                  <Skeleton className="mb-1.5 h-3 w-24 rounded" />
-                  <Skeleton className="h-3.5 w-44 max-w-full rounded" />
-                </div>
-              ))}
+            <div className="space-y-2">
+              <Skeleton className="h-4 w-52" />
+              <Skeleton className="h-3.5 w-40" />
             </div>
-            <div className="flex items-center gap-2.5 border-t border-[#f2f2f2] pt-5">
-              <Skeleton className="h-8 w-24 rounded-md" />
-              <Skeleton className="h-8 w-32 rounded-md" />
+            <div className="flex gap-2">
+              <Skeleton className="h-9 w-32" />
+              <Skeleton className="h-9 w-24" />
             </div>
           </div>
         ))}
@@ -161,91 +161,74 @@ export function AutoscuoleLateCancellationsPanel({
   if (!items.length) {
     return (
       <FadeIn className="flex min-h-[280px] flex-col items-center justify-center border-t border-[#ebebeb] text-center">
-        <p className="text-sm font-semibold text-foreground">Tutto in ordine</p>
-        <p className="mt-1 text-[13px] font-medium text-[#929292]">
+        <p className="text-[16px] font-semibold text-[#222222]">Tutto in ordine</p>
+        <p className="mt-1 text-[14px] text-[#6a6a6a]">
           Nessuna cancellazione tardiva o no-show da gestire.
         </p>
       </FadeIn>
     );
   }
 
-  const infoField = (label: string, value: React.ReactNode, valueClassName = "text-[#222222]") => (
-    <div>
-      <p className="mb-0.5 text-[12px] font-medium text-[#929292]">{label}</p>
-      <p className={`text-[13px] font-medium ${valueClassName}`}>{value}</p>
-    </div>
-  );
-
   return (
-    <FadeIn className="flex flex-col gap-4">
-      {items.map((item) => (
-        <div key={item.id} className="rounded-[14px] border border-[#dddddd] bg-white p-6">
-          <div className="mb-5 flex items-start justify-between gap-4">
-            <p className="text-base font-semibold text-foreground">
-              {item.studentName ? formatStoredName(item.studentName, nameOrder) : "Allievo sconosciuto"}
-            </p>
-            <div className="flex shrink-0 items-center gap-1.5">
-              {item.kind === "no_show" && (
-                <Badge variant="outline" className="rounded-full border-[#f0e060] bg-[#fffce0] text-[#7a6a00]">
-                  Assente
-                </Badge>
-              )}
-              <Badge variant="outline" className="rounded-full border-[#fad4cc] bg-[#fff4f2] text-[#c13515]">
-                {item.studentLateCancellationsCount} tardiv{item.studentLateCancellationsCount === 1 ? "a" : "e"} (4 sett.)
-              </Badge>
-            </div>
-          </div>
-
-          <div className="mb-5 grid grid-cols-1 gap-x-8 gap-y-2.5 sm:grid-cols-2">
-            {infoField("Guida prevista", `${formatDateTime(item.startsAt)} · ${item.durationMinutes} min`)}
-            {infoField("Prenotata il", formatDateOnly(item.createdAt))}
-            {item.kind === "late_cancellation" && (
-              <>
-                {infoField("Annullata il", item.cancelledAt ? formatDateTime(item.cancelledAt) : "—")}
-                {infoField(
-                  "Preavviso dato",
-                  item.timeDeltaMinutes != null
-                    ? formatNoticeGiven(item.timeDeltaMinutes, item.penaltyCutoffHours)
-                    : "—",
-                  "text-[#c13515]",
-                )}
-              </>
-            )}
-            {item.kind === "no_show" && infoField("Esito", "Non presentato", "text-[#c13515]")}
-            {infoField("Istruttore", `${item.instructorName ?? "—"} · ${formatLessonType(item.lessonType)}`)}
-          </div>
-
-          <div className="border-t border-[#f2f2f2] pt-5">
-            {item.creditApplied && (
-              <p className="mb-3 text-[12px] font-medium text-[#929292]">
-                Guida coperta da un credito · <span className="text-[#222222]">Trattieni</span> = l&apos;allievo lo perde ·{" "}
-                <span className="text-[#222222]">Restituisci</span> = gli torna il credito della guida
+    <FadeIn>
+      {items.map((item) => {
+        const outcome =
+          item.kind === "no_show"
+            ? "Non presentato"
+            : item.timeDeltaMinutes != null
+              ? `Annullata con ${formatNoticeGiven(item.timeDeltaMinutes, item.penaltyCutoffHours)}`
+              : "Annullata in ritardo";
+        const count = item.studentLateCancellationsCount;
+        return (
+          <div key={item.id} className={rowClass}>
+            <div className="min-w-0">
+              <p className="truncate text-[15px] font-medium text-[#222222]">
+                {item.studentName ? formatStoredName(item.studentName, nameOrder) : "Allievo sconosciuto"}
               </p>
-            )}
-            <div className="flex items-center gap-2.5">
+              <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
+                <span className="text-[#c13515]">{outcome}</span>
+                {count > 0 ? ` · ${count} ${count === 1 ? "tardiva" : "tardive"} in 4 settimane` : ""}
+                {item.creditApplied ? " · coperta da credito" : ""}
+              </p>
+            </div>
+            <div className="min-w-0">
+              <p className="truncate text-[14px] text-[#222222]">
+                {formatDateTime(item.startsAt)} · {item.durationMinutes} min
+              </p>
+              <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
+                {[
+                  item.instructorName,
+                  formatLessonType(item.lessonType),
+                  `prenotata il ${formatDateOnly(item.createdAt)}`,
+                  item.kind === "late_cancellation" && item.cancelledAt
+                    ? `annullata il ${formatDateTime(item.cancelledAt)}`
+                    : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-2 md:justify-end">
               <Button
-                size="sm"
-                disabled={resolving === item.id}
-                onClick={() => void handleResolve(item.id, "charge")}
-              >
-                {resolving === item.id
-                  ? "Elaboro..."
-                  : item.creditApplied
-                    ? "Trattieni il credito"
-                    : "Addebita"}
-              </Button>
-              <Button
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 disabled={resolving === item.id}
                 onClick={() => void handleResolve(item.id, "dismiss")}
               >
                 {item.creditApplied ? "Restituisci il credito" : "Non addebitare"}
               </Button>
+              <Button
+                size="sm"
+                loading={resolving === item.id}
+                disabled={resolving === item.id}
+                onClick={() => void handleResolve(item.id, "charge")}
+              >
+                {item.creditApplied ? "Trattieni il credito" : "Addebita"}
+              </Button>
             </div>
           </div>
-        </div>
-      ))}
+        );
+      })}
     </FadeIn>
   );
 }
