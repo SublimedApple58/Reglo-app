@@ -124,7 +124,7 @@ function InstructorOrderRow<T extends AspettoInstructor>({
       className="list-none"
       whileDrag={{ scale: 1.01, boxShadow: "0 10px 24px rgba(0,0,0,0.10)" }}
     >
-      <div className="flex items-center gap-3 rounded-[var(--radius)] border-[1.5px] border-[#ededed] bg-white px-3 py-2.5">
+      <div className="flex items-center gap-3 border-b border-[#ebebeb] bg-white py-3 pr-1">
         {/* Maniglia: trascinabile col mouse, ↑/↓ da tastiera (la lista è corta,
             un drag&drop puro sarebbe inaccessibile). */}
         <button
@@ -150,7 +150,7 @@ function InstructorOrderRow<T extends AspettoInstructor>({
           className="size-2.5 shrink-0 rounded-full"
           style={{ backgroundColor: dotHex }}
         />
-        <div className="min-w-0 flex-1 truncate text-sm font-semibold text-[#222222]">
+        <div className="min-w-0 flex-1 truncate text-base font-normal text-[#222222]">
           {instructor.name}
         </div>
         <ColorSwatchPicker
@@ -492,10 +492,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       {/* ── Colore dei blocchi in agenda ── */}
       <section>
         <div className="flex items-center gap-2.5">
-          <h3 className="text-base font-semibold text-[#222222]">Colore dei blocchi in agenda</h3>
+          <h3 className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Colore dei blocchi in agenda</h3>
           {savingCriterion && <LoadingDots className="text-[#929292]" />}
         </div>
-        <p className="mt-1 max-w-[560px] text-[13px] font-medium leading-normal text-[#929292]">
+        <p className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
           Scegli come colorare le guide normali in agenda. Esami, guide di gruppo e blocchi
           (malattia, ferie, teoria) mantengono sempre il loro colore per tipo.
         </p>
@@ -516,17 +516,17 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="text-sm font-semibold text-[#222222]">{option.label}</div>
+                  <div className="text-base font-normal text-[#222222]">{option.label}</div>
                   <span
                     className={cn(
-                      "flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px]",
-                      active ? "border-[#222222]" : "border-[#c9c9c9]",
+                      "flex size-[22px] shrink-0 items-center justify-center rounded-full border",
+                      active ? "border-[#222222] border-[7px]" : "border-[#b0b0b0]",
                     )}
                   >
-                    {active && <span className="size-2.5 rounded-full bg-[#222222]" />}
+                    
                   </span>
                 </div>
-                <div className="mt-1 text-[13px] font-normal leading-snug text-[#929292]">
+                <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                   {option.description}
                 </div>
                 {/* Anteprima chip (coi colori personalizzati, se presenti) */}
@@ -560,7 +560,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <button
           type="button"
           onClick={() => setOpenPanel((p) => (p === "colors" ? null : "colors"))}
-          className="inline-flex cursor-pointer select-none items-center gap-1.5 text-[13px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:decoration-2"
+          className="inline-flex cursor-pointer select-none items-center gap-1.5 text-[14px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:decoration-2"
         >
           Personalizza i colori
           <ChevronDown
@@ -571,11 +571,11 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <button
           type="button"
           onClick={() => setOpenPanel((p) => (p === "exceptions" ? null : "exceptions"))}
-          className="inline-flex cursor-pointer select-none items-center gap-1.5 text-[13px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:decoration-2"
+          className="inline-flex cursor-pointer select-none items-center gap-1.5 text-[14px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:decoration-2"
         >
           Eccezioni
           {activeExceptionCount > 0 && (
-            <span className="rounded-full bg-[#f2f2f2] px-1.5 py-0.5 text-[11px] font-semibold no-underline">
+            <span className="font-normal text-[#6a6a6a] no-underline">
               {activeExceptionCount}
             </span>
           )}
@@ -586,8 +586,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         </button>
       </div>
       {openPanel === "colors" && (
-        <div className="mt-3 rounded-2xl bg-[#fafafa] p-4">
-          <p className="text-[13px] font-normal leading-normal text-[#929292]">
+        <div className="mt-3 rounded-[var(--radius)] border border-[#ebebeb] p-4">
+          <p className="text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             Tocca una voce per cambiarne il colore. &laquo;Colore standard&raquo; ripristina la
             palette Reglo.
           </p>
@@ -598,7 +598,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                   {/* Stesso py-1.5 delle voci: l'etichetta sta in riga con la
                       prima fila, e le voci che vanno a capo restano nella loro
                       colonna invece di finire sotto l'etichetta. */}
-                  <span className="w-[104px] shrink-0 py-1.5 text-[12px] font-semibold text-[#929292]">
+                  <span className="w-[104px] shrink-0 py-1.5 text-[13px] font-normal text-[#6a6a6a]">
                     {group.label}
                   </span>
                   <div className="flex min-w-0 flex-1 flex-wrap gap-2">
@@ -609,7 +609,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                   </div>
                 </div>
               ))}
-              <p className="mt-1 text-[12px] font-medium leading-normal text-[#a8a8a8]">
+              <p className="mt-1 text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
                 CE, C1, C1E e CQC merci hanno il colore della C, DE, D1, D1E e CQC persone
                 quello della D, la B1 quello della AM quadriciclo, finché non li personalizzi.
               </p>
@@ -623,8 +623,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       )}
 
       {openPanel === "exceptions" && (
-        <div className="mt-3 rounded-2xl bg-[#fafafa] p-4">
-          <p className="text-[13px] font-normal leading-normal text-[#929292]">
+        <div className="mt-3 rounded-[var(--radius)] border border-[#ebebeb] p-4">
+          <p className="text-sm font-normal leading-[1.45] text-[#6a6a6a]">
             Regole pronte all&apos;uso che vincono sul criterio scelto: le guide che
             corrispondono prendono il colore dell&apos;eccezione. Tocca il colore per
             personalizzarlo.
@@ -636,7 +636,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                 key={exc.key}
                 className={cn(
                   "flex items-center justify-between gap-4 py-3.5",
-                  index < applicableExceptions.length - 1 && "border-b border-[#eeeeee]",
+                  index < applicableExceptions.length - 1 && "border-b border-[#ebebeb]",
                 )}
               >
                 <div className="flex min-w-0 items-center gap-3.5">
@@ -664,8 +664,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                     )}
                   />
                   <div className="min-w-0">
-                    <div className="text-sm font-semibold text-foreground">{exc.label}</div>
-                    <div className="mt-0.5 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
+                    <div className="text-base font-normal text-[#222222]">{exc.label}</div>
+                    <div className="mt-0.5 max-w-[460px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                       {exc.description}
                     </div>
                   </div>
@@ -688,8 +688,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       )}
 
       {/* ── Guide con mezzi automatici (REG-622): bordo, non colore ── */}
-      <section className="mt-10" data-testid="automatic-marker-setting">
-        <div className="flex items-center justify-between gap-4 rounded-2xl border-[1.5px] border-[#ededed] p-4">
+      <section className="mt-8 border-t border-[#ebebeb]" data-testid="automatic-marker-setting">
+        <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-5">
           <div className="flex min-w-0 items-center gap-4">
             {/* Anteprima: un blocco guida col bordo. Tocca → colore del bordo. */}
             <ColorSwatchPicker
@@ -727,10 +727,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
               )}
             />
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-[#222222]">
+              <div className="text-base font-normal text-[#222222]">
                 Contrassegna le guide con mezzi automatici
               </div>
-              <div className="mt-0.5 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
+              <div className="mt-0.5 max-w-[460px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                 Le guide con veicolo o percorso a cambio automatico tengono il loro colore e
                 hanno in più un bordo, in agenda sul web e sull&apos;app.
                 {markerEnabled && " Tocca il blocco per cambiare il colore del bordo."}
@@ -752,8 +752,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       </section>
 
       {/* ── Guide annullate (REG-623) ── */}
-      <section className="mt-4" data-testid="cancelled-blocks-setting">
-        <div className="flex items-center justify-between gap-4 rounded-2xl border-[1.5px] border-[#ededed] p-4">
+      <section data-testid="cancelled-blocks-setting">
+        <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-5">
           <div className="flex min-w-0 items-center gap-4">
             {/* Anteprima: il blocco della guida annullata com'è in agenda. */}
             <div
@@ -767,7 +767,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                   "repeating-linear-gradient(135deg, rgba(0,0,0,0.045) 0 5px, rgba(255,255,255,0) 5px 10px), #ffffff",
               }}
             >
-              <span className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.06em] text-[#8a8a8a]">
+              <span className="flex items-center gap-1 text-[9px] font-medium text-[#8a8a8a]">
                 <CalendarX2 className="size-2.5 shrink-0" strokeWidth={2.4} />
                 Annullata
               </span>
@@ -776,10 +776,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
               </span>
             </div>
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-[#222222]">
+              <div className="text-base font-normal text-[#222222]">
                 Mostra le guide annullate non ancora sostituite
               </div>
-              <div className="mt-0.5 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
+              <div className="mt-0.5 max-w-[460px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                 Quando un allievo o la segreteria annulla una guida, in agenda resta un blocco
                 rigato finché l&apos;orario non viene occupato da un&apos;altra guida. Cliccalo per
                 i dettagli e per assegnare un sostituto.
@@ -802,8 +802,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
 
       {/* ── Veicolo nei blocchi (REG-633) ── */}
       {vehiclesEnabled && (
-        <section className="mt-4" data-testid="agenda-vehicle-setting">
-          <div className="flex items-center justify-between gap-4 rounded-2xl border-[1.5px] border-[#ededed] p-4">
+        <section data-testid="agenda-vehicle-setting">
+          <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-5">
             <div className="flex min-w-0 items-center gap-4">
               {/* Anteprima: un blocco guida con la riga del veicolo. */}
               <div
@@ -830,10 +830,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                 </span>
               </div>
               <div className="min-w-0">
-                <div className="text-sm font-semibold text-[#222222]">
+                <div className="text-base font-normal text-[#222222]">
                   Mostra il veicolo nei blocchi delle guide
                 </div>
-                <div className="mt-0.5 max-w-[460px] text-[13px] font-medium leading-normal text-[#929292]">
+                <div className="mt-0.5 max-w-[460px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                   Sotto il nome dell&apos;allievo compare il mezzo della guida, in agenda sul web e
                   sull&apos;app. Per le guide moto anche l&apos;auto al seguito.
                 </div>
@@ -857,10 +857,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       {/* ── Nome degli allievi (REG-507) ── */}
       <section className="mt-10">
         <div className="flex items-center gap-2.5">
-          <h3 className="text-base font-semibold text-[#222222]">Nome degli allievi</h3>
+          <h3 className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Nome degli allievi</h3>
           {savingNameOrder && <LoadingDots className="text-[#929292]" />}
         </div>
-        <p className="mt-1 max-w-[560px] text-[13px] font-medium leading-normal text-[#929292]">
+        <p className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
           Come scrivere il nome degli allievi in tutta l&apos;app, e in che ordine elencarli.
           Vale per l&apos;agenda, la lista Allievi e le schede.
         </p>
@@ -881,17 +881,17 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                 )}
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div className="text-sm font-semibold text-[#222222]">{option.label}</div>
+                  <div className="text-base font-normal text-[#222222]">{option.label}</div>
                   <span
                     className={cn(
-                      "flex size-[18px] shrink-0 items-center justify-center rounded-full border-[1.5px]",
-                      active ? "border-[#222222]" : "border-[#c9c9c9]",
+                      "flex size-[22px] shrink-0 items-center justify-center rounded-full border",
+                      active ? "border-[#222222] border-[7px]" : "border-[#b0b0b0]",
                     )}
                   >
-                    {active && <span className="size-2.5 rounded-full bg-[#222222]" />}
+                    
                   </span>
                 </div>
-                <div className="mt-1 text-[13px] font-normal leading-snug text-[#929292]">
+                <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">
                   {option.description}
                 </div>
               </button>
@@ -903,10 +903,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       {/* ── Istruttori in agenda: ordine delle colonne + colore ── */}
       <section className="mt-10">
         <div className="flex items-center gap-2.5">
-          <h3 className="text-base font-semibold text-[#222222]">Istruttori in agenda</h3>
+          <h3 className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Istruttori in agenda</h3>
           {savingOrder && <LoadingDots className="text-[#929292]" />}
         </div>
-        <p className="mt-1 max-w-[560px] text-[13px] font-medium leading-normal text-[#929292]">
+        <p className="mt-1 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
           Trascina per scegliere in che ordine compaiono le colonne in agenda. Il colore
           identifica l&apos;istruttore (banda di disponibilit&agrave;, avatar e stampa):
           &quot;Automatico&quot; assegna una tinta dalla palette.
@@ -923,7 +923,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
                 axis="y"
                 values={rows}
                 onReorder={(next) => setRows(next as T[])}
-                className="flex list-none flex-col gap-2"
+                className="flex list-none flex-col border-t border-[#ebebeb]"
               >
                 {rows.map((instructor) => (
                   <InstructorOrderRow
