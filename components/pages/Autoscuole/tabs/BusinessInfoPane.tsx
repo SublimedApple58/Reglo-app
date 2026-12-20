@@ -166,7 +166,7 @@ export function BusinessInfoPane() {
 
   if (loading) {
     return (
-      <div className="max-w-[640px]">
+      <div>
         <div className="mb-10 flex justify-center">
           <Skeleton className="size-[132px] rounded-full" />
         </div>
@@ -203,7 +203,7 @@ export function BusinessInfoPane() {
   ];
 
   return (
-    <FadeIn className="max-w-[640px]">
+    <FadeIn>
       {/* ── Foto profilo ── */}
       <div className="mb-10 flex justify-center">
         <button

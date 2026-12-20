@@ -141,7 +141,7 @@ export default function VehiclesTab({
           onChange={setDetailTab}
           ariaLabel={detailVehicle.name}
         />
-        <div className="max-w-[640px]">
+        <div>
           {detailView.tab === "disp" ? availabilityEditor : detailsForm}
         </div>
       </div>

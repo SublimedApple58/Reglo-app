@@ -211,70 +211,6 @@ function BlueChip({ active, onClick, children }: { active: boolean; onClick: () 
 
 // ── Settimana tipo: atomi dedicati ────────────────────────────────────────────
 
-/** Arco della giornata mostrato dalla barra: dalle 6:00 a mezzanotte. */
-const TIMELINE_FROM = 6 * 60;
-const TIMELINE_TO = 24 * 60;
-
-/**
- * Barra sottile che colloca le fasce nella giornata: rende leggibile a colpo
- * d'occhio la FORMA della settimana (mattina/pomeriggio, buchi, giorni pieni),
- * cosa che una colonna di orari non dice. Puramente decorativa.
- */
-function DayTimeline({
-  ranges,
-  locationNames,
-}: {
-  ranges: Range[];
-  /** REG-705c: con la disponibilità per luogo, il nome sotto ogni tratto; i
-   *  tratti senza luogo (tutti i luoghi) sono grigi e senza nome. */
-  locationNames?: Map<string, string> | null;
-}) {
-  const span = TIMELINE_TO - TIMELINE_FROM;
-  const segments = ranges
-    .map((r) => {
-      const from = Math.max(r.startMinutes, TIMELINE_FROM);
-      const to = Math.min(r.endMinutes, TIMELINE_TO);
-      if (to <= from) return null;
-      return {
-        left: ((from - TIMELINE_FROM) / span) * 100,
-        width: ((to - from) / span) * 100,
-        name: locationNames && r.locationId ? locationNames.get(r.locationId) ?? null : null,
-      };
-    })
-    .filter((x): x is { left: number; width: number; name: string | null } => x !== null);
-  return (
-    <>
-      <div className="relative mt-2.5 h-[3px] w-full overflow-hidden rounded-full bg-[#f3f3f3]" aria-hidden>
-        {segments.map((seg, i) => (
-          <span
-            key={i}
-            className={cn(
-              "absolute inset-y-0 rounded-full transition-colors duration-200",
-              locationNames && !seg.name ? "bg-[#a8a8a8]" : "bg-[#3d3d3d]",
-            )}
-            style={{ left: `${seg.left}%`, width: `${seg.width}%` }}
-          />
-        ))}
-      </div>
-      {locationNames && segments.some((seg) => seg.name) ? (
-        <div className="relative mt-1.5 h-4 w-full" aria-hidden>
-          {segments.map((seg, i) =>
-            seg.name ? (
-              <span
-                key={i}
-                className="absolute truncate text-[11px] font-semibold text-[#9a9a9a]"
-                style={{ left: `${seg.left}%`, maxWidth: `${Math.max(seg.width, 12)}%` }}
-              >
-                {seg.name}
-              </span>
-            ) : null,
-          )}
-        </div>
-      ) : null}
-    </>
-  );
-}
-
 /**
  * Una fascia = UN oggetto: i due orari vivono dentro lo stesso guscio a pillola,
  * senza le due cornici da campo di testo che facevano sembrare la settimana un
@@ -336,7 +272,7 @@ function LocatedRangeList({
   dayLabel?: string;
 }) {
   return (
-    <div className="mb-4 overflow-hidden rounded-[14px] border border-[#e8e8e8]" data-testid="located-range-list">
+    <div className="mb-4 overflow-hidden rounded-[var(--radius)] border border-[#ebebeb]" data-testid="located-range-list">
       <AnimatePresence initial={false}>
         {ranges.map((r, i) => {
           const span = `${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)}`;
@@ -347,7 +283,7 @@ function LocatedRangeList({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="grid grid-cols-[auto_1fr_32px] items-center gap-3.5 border-b border-[#f2f2f2] py-3 pl-4 pr-3.5"
+              className="grid grid-cols-[auto_1fr_44px] items-center gap-3 border-b border-[#ebebeb] py-3 pl-4 pr-2"
               data-testid="located-range-row"
             >
               <TimeBand range={r} onSide={(side, v) => onSide(i, side, v)} />
@@ -364,7 +300,7 @@ function LocatedRangeList({
                   type="button"
                   onClick={() => onRemove(i)}
                   aria-label={`Rimuovi la fascia ${span}${dayLabel ? ` di ${dayLabel}` : ""}`}
-                  className="grid size-8 cursor-pointer place-items-center rounded-full text-[#9a9a9a] transition-colors duration-200 hover:bg-[#f4f4f4] hover:text-[#222222]"
+                  className="grid size-11 cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#f7f7f7] hover:text-[#222222]"
                 >
                   <X className="size-3.5" strokeWidth={1.8} />
                 </button>
@@ -378,7 +314,7 @@ function LocatedRangeList({
       <button
         type="button"
         onClick={onAdd}
-        className="flex w-full cursor-pointer items-center gap-2 bg-white px-4 py-3 text-left text-[14px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+        className="flex w-full cursor-pointer items-center gap-2 bg-white px-4 py-3.5 text-left text-[15px] font-normal text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
       >
         <Plus className="size-3.5" strokeWidth={2} />
         Aggiungi fascia
@@ -604,7 +540,7 @@ export default function InstructorsTab({
 
       <UnderlineTabs className="mb-6 mt-5 -mx-6 px-6 sm:mx-0 sm:px-0" items={TABS} value={activeTab} onChange={setTab} ariaLabel={selected.name} />
 
-      <div className={activeTab === "codice" ? "max-w-[720px]" : "max-w-[680px]"}>
+      <div>
         {activeTab === "disp" && (
           <DisponibilitaTab
             instructor={selected}
@@ -710,10 +646,6 @@ function DisponibilitaTab({
     };
   }, []);
   const locationMode = availabilityByLocationEnabled(availabilityByLocationStored, rangeLocations.length);
-  const locationNames = React.useMemo(
-    () => (locationMode ? new Map(rangeLocations.map((l) => [l.id, l.name])) : null),
-    [locationMode, rangeLocations],
-  );
 
   const days = DAY_ORDER.filter((d) => (schedule[d]?.length ?? 0) > 0);
   const sharedRanges: Range[] = (() => {
@@ -1064,9 +996,6 @@ function DisponibilitaTab({
                                 <AddBandButton onClick={() => addDayRange(d)} />
                               </div>
                               )}
-                              {/* La barra spiega la fascia che stai modificando: sta
-                                  nel giorno aperto, non sotto ogni riga chiusa. */}
-                              <DayTimeline ranges={dayRanges} locationNames={locationNames} />
                             </div>
                           </motion.div>
                         )}
@@ -1120,21 +1049,15 @@ function DisponibilitaTab({
                   <AddBandButton onClick={addRange} />
                 </div>
                 )}
-                <DayTimeline ranges={sharedRanges} locationNames={locationNames} />
               </motion.div>
             )}
           </AnimatePresence>
 
-          <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#ebebeb] pt-5">
-            {/* La nota spiega la barra: se nessuna barra è a schermo (tutti i
-                giorni chiusi) non ha niente da spiegare. */}
-            <span className="text-[12px] font-medium text-[#a8a8a8]">
-              {!perDay || openDay != null ? "La barra copre la giornata dalle 6:00 a mezzanotte." : ""}
-            </span>
+          <div className="mt-6 flex justify-end border-t border-[#ebebeb] pt-5">
             <button
               type="button"
               onClick={() => void removeAvailability()}
-              className="shrink-0 cursor-pointer text-[13px] font-semibold text-[#b4472c] transition-colors hover:text-[#8f2f18]"
+              className="shrink-0 cursor-pointer text-[15px] text-[#222222] underline underline-offset-[3px] transition-colors hover:text-black"
             >
               Rimuovi disponibilità
             </button>
