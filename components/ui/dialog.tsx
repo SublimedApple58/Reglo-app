@@ -49,7 +49,7 @@ const DialogContent = React.forwardRef<
     >
       {children}
       {/* UI v2: X nuda come nei dialog di Airbnb; al passaggio un tondo grigio tenue */}
-      <DialogPrimitive.Close className="reglo-focus-ring absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-out hover:bg-[#f7f7f7] active:scale-[0.92] disabled:pointer-events-none">
+      <DialogPrimitive.Close className="reglo-focus-ring absolute right-2.5 top-2.5 flex size-11 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-out hover:bg-[#f7f7f7] active:scale-[0.92] disabled:pointer-events-none">
         <X className="size-4 text-[#222222]" strokeWidth={2} />
         <span className="sr-only">Close</span>
       </DialogPrimitive.Close>

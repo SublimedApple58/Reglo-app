@@ -229,7 +229,7 @@ export function RoadAddKindPanel({
           onClick={onClose}
           disabled={busy != null}
           aria-label="Chiudi"
-          className="grid size-[30px] cursor-pointer place-items-center rounded-full bg-[#f4f4f4] text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
+          className="grid size-[30px] cursor-pointer place-items-center rounded-full bg-transparent text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
         >
           <X className="size-4" strokeWidth={2} />
         </button>

@@ -2872,7 +2872,7 @@ function ParcoAllievi({
         <button
           type="button"
           onClick={onClose}
-          className="pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f0f0f0]"
+          className="pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
         >
           <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
         </button>
@@ -2939,7 +2939,7 @@ function ParcoAllievi({
           <button
             type="button"
             onClick={() => setDetailId(null)}
-            className="absolute right-3.5 top-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f0f0f0]"
+            className="absolute right-3.5 top-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
           >
             <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
           </button>
@@ -2983,7 +2983,7 @@ function ParcoAllievi({
           <button
             type="button"
             onClick={() => setAddOpen(false)}
-            className="absolute right-3.5 top-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f0f0f0]"
+            className="absolute right-3.5 top-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
           >
             <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
           </button>

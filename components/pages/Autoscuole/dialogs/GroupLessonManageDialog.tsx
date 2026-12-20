@@ -1151,7 +1151,7 @@ export function GroupLessonManageDialog({
                   type="button"
                   aria-label="Chiudi elenco"
                   onClick={() => setSidePanel(null)}
-                  className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#e9e9e9]"
+                  className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
                 >
                   <X className="size-3.5 text-foreground" strokeWidth={2} />
                 </button>
@@ -1231,7 +1231,7 @@ export function GroupLessonManageDialog({
                   type="button"
                   aria-label="Chiudi elenco"
                   onClick={() => setSidePanel(null)}
-                  className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#e9e9e9]"
+                  className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
                 >
                   <X className="size-3.5 text-foreground" strokeWidth={2} />
                 </button>

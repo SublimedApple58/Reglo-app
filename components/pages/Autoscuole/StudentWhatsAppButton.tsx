@@ -24,9 +24,17 @@ type WelcomeContext =
 // Un giro solo per pagina: il testo cambia di rado e la scheda allievo si apre
 // e si chiude di continuo. Il pane delle impostazioni lo svuota quando salva.
 let contextPromise: Promise<WelcomeContext | null> | null = null;
+// Valore già arrivato: le riaperture partono pronte, senza segnaposto.
+let contextValue: WelcomeContext | null | undefined = undefined;
 
 export function invalidateWhatsAppWelcomeContext() {
   contextPromise = null;
+  contextValue = undefined;
+}
+
+/** Da chiamare all'apertura della lista: la scheda trova il testo già pronto. */
+export function prefetchWhatsAppWelcomeContext() {
+  void loadContext();
 }
 
 function loadContext(): Promise<WelcomeContext | null> {
@@ -43,6 +51,7 @@ function loadContext(): Promise<WelcomeContext | null> {
     // Un errore non resta in cache: alla prossima scheda si riprova.
     void contextPromise.then((value) => {
       if (value === null) contextPromise = null;
+      else contextValue = value;
     });
   }
   return contextPromise;
@@ -50,9 +59,9 @@ function loadContext(): Promise<WelcomeContext | null> {
 
 /** Il contesto del messaggio: `undefined` mentre carica. */
 export function useWhatsAppWelcomeContext(enabled = true) {
-  const [context, setContext] = React.useState<WelcomeContext | null | undefined>(undefined);
+  const [context, setContext] = React.useState<WelcomeContext | null | undefined>(() => contextValue);
   React.useEffect(() => {
-    if (!enabled) return;
+    if (!enabled || contextValue !== undefined) return;
     let alive = true;
     void loadContext().then((value) => {
       if (alive) setContext(value);
@@ -70,17 +79,17 @@ export function useWelcomeSettingsHref() {
   return `/${locale}/user/autoscuole?tab=settings&pane=reminders#${WELCOME_SECTION_ANCHOR}`;
 }
 
-// REG-775: capsula bianca in rilievo, come i `Button` outline del design system.
+// UI v2: bottone secondario Airbnb (grigio pieno, raggio unico), niente capsula in rilievo.
 const headerButtonClass = cn(
-  "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-full bg-white px-3.5 shadow-clay-raise",
-  "text-[13.5px] font-semibold text-[#222222]",
+  "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] bg-[#f2f2f2] px-3.5",
+  "text-[14px] font-medium text-[#222222]",
   "transition-[transform,background-color] duration-200 ease-out",
-  "hover:bg-[#fafafa] active:scale-[0.98] active:shadow-clay-raise-pressed",
+  "hover:bg-[#ebebeb] active:scale-[0.98]",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/20",
 );
 
 const primaryButtonClass = cn(
-  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#222222] px-6",
+  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] bg-[#222222] px-6",
   "text-[15px] font-semibold text-white transition-colors duration-200 ease-out hover:bg-[#2b2b2b]",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/30 focus-visible:ring-offset-2",
 );

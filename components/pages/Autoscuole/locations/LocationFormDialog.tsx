@@ -226,7 +226,7 @@ export function LocationFormDialog({
           type="button"
           onClick={onClose}
           aria-label="Chiudi"
-          className="absolute right-5 top-5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#e9e9e9]"
+          className="absolute right-5 top-5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
         >
           <X className="size-3 text-foreground" strokeWidth={2} />
         </button>

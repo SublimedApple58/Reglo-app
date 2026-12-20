@@ -173,6 +173,7 @@ import {
 import {
   StudentAddedWelcomeStep,
   StudentWhatsAppButton,
+  prefetchWhatsAppWelcomeContext,
 } from "@/components/pages/Autoscuole/StudentWhatsAppButton";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -1132,6 +1133,10 @@ export function AutoscuoleStudentsPage({
 
   // Crea account allievo
   const company = useAtomValue(companyAtom);
+  // UI v2: il testo del benvenuto arriva prima che si apra una scheda (niente segnaposto sotto il nome).
+  React.useEffect(() => {
+    if (company?.role === "admin") prefetchWhatsAppWelcomeContext();
+  }, [company?.role]);
   const [createOpen, setCreateOpen] = React.useState(false);
   const [createSaving, setCreateSaving] = React.useState(false);
   // REG-767: allievo appena creato col telefono → la modale resta aperta sulla
@@ -5040,7 +5045,7 @@ export function AutoscuoleStudentsPage({
           // UI v2: niente sottotitolo sotto il nome, patente e fase sono le
           // prime righe del Riepilogo (era una riga doppia).
           status={
-            register?.bookingBlocked ? (
+            (register?.bookingBlocked ?? selectedStudent?.bookingBlocked) ? (
               <p className="flex items-center gap-1.5 text-[14px] text-[#c13515]">
                 <Lock className="size-3.5" strokeWidth={1.8} aria-hidden />
                 Prenotazioni bloccate
@@ -5048,16 +5053,18 @@ export function AutoscuoleStudentsPage({
             ) : null
           }
           actions={
-            register && !affiliate ? (
+            (register || selectedStudent) && !affiliate ? (
               // REG-767: messaggio di benvenuto su WhatsApp, solo titolare e segreteria.
+              // UI v2: con i dati della riga della lista compare subito, senza far scendere le schede.
               <StudentWhatsAppButton
                 align="start"
                 canWrite={company?.role === "admin"}
                 student={{
-                  phone: register.student.phone,
-                  firstName: register.student.firstName,
-                  lastName: register.student.lastName,
-                  licenseCategory: activeLicensePath?.licenseCategory ?? register.licenseCategory,
+                  phone: register?.student.phone ?? selectedStudent?.phone,
+                  firstName: register?.student.firstName ?? selectedStudent?.firstName ?? "",
+                  lastName: register?.student.lastName ?? selectedStudent?.lastName ?? "",
+                  licenseCategory:
+                    activeLicensePath?.licenseCategory ?? register?.licenseCategory ?? selectedStudent?.licenseCategory,
                 }}
                 onAddPhone={() => {
                   setDrawerTab("summary");

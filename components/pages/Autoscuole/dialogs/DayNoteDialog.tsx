@@ -106,7 +106,7 @@ export function DayNoteDialog({
           onClick={() => {
             if (!pending) onClose();
           }}
-          className="absolute right-3.5 top-3.5 flex size-[30px] items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f0f0f0]"
+          className="absolute right-3.5 top-3.5 flex size-[30px] items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
         >
           <X className="size-3 text-[#6a6a6a]" strokeWidth={1.8} />
         </button>

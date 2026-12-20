@@ -38,7 +38,7 @@ export function DrawerCloseButton({ onClick, label = "Chiudi" }: { onClick: () =
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white shadow-clay-raise-sm transition-transform duration-200 active:scale-[0.96]",
+        "-mr-2 -mt-1.5 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 hover:bg-[#f7f7f7] active:scale-[0.94]",
         EASE,
       )}
     >

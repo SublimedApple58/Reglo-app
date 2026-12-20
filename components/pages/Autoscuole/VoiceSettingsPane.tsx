@@ -826,7 +826,7 @@ export function VoiceSettingsPane() {
                 type="button"
                 onClick={() => setDeactivateOpen(false)}
                 aria-label="Chiudi"
-                className="absolute right-[18px] top-[18px] flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f0f0f0]"
+                className="absolute right-[18px] top-[18px] flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
               >
                 <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
               </button>

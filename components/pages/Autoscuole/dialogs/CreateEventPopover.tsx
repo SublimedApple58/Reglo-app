@@ -207,7 +207,7 @@ export function CreateEventPopover({
                   type="button"
                   onClick={onBack}
                   aria-label="Indietro"
-                  className="reglo-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white shadow-clay-raise-sm transition-[transform,background-color] duration-200 ease-out hover:bg-[#fafafa] active:scale-[0.92]"
+                  className="reglo-focus-ring -mr-1.5 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-out hover:bg-[#f7f7f7] active:scale-[0.92]"
                 >
                   <ChevronLeft className="size-4 text-foreground" strokeWidth={2.2} />
                 </button>
@@ -222,7 +222,7 @@ export function CreateEventPopover({
             <button
               type="button"
               onClick={onClose}
-              className="reglo-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white shadow-clay-raise-sm transition-[transform,background-color] duration-200 ease-out hover:bg-[#fafafa] active:scale-[0.92]"
+              className="reglo-focus-ring -mr-1.5 flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-out hover:bg-[#f7f7f7] active:scale-[0.92]"
             >
               <X className="size-3.5 text-foreground" strokeWidth={2} />
             </button>
