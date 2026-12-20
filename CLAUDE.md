@@ -67,6 +67,8 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
   - nel client, dati da GET in parallelo e avviati presto, non da server action (Next le mette in fila);
   - tessere e card in evidenza con l'ombra corta e morbida delle card di Airbnb (`0 6px 16px rgba(0,0,0,0.12)`, bordo 1 px `rgba(0,0,0,0.04)`, raggio `--radius`); all'hover l'ombra cresce appena (200 ms). Icone 3D della web app sulle card principali, a linea nei livelli secondari (righe, contatti): l'equilibrio di Aula e della sala quiz (Tiziano, 20/12/2026);
   - anteprime HTML: niente note di debug sulla tavola, barra in alto col solo simbolo (senza la scritta «Reglo»).
+  - una sezione v2 arriva su staging già PREDEFINITA, senza parametri nell'URL, con lo stesso interruttore dell'Agenda v3 (consorzi e affiliate esclusi, `?v2=0`/`?v3=0` riapre la vecchia);
+  - selettori che cambiano il modulo (tipo, tab): stesso componente sempre montato nella stessa posizione per tutti i rami, l'indicatore scorre al tocco e il contenuto arriva dopo in dissolvenza; mai un ramo che lo rimonta.
 - **RESPONSIVE (regola permanente)**: ogni modifica o pagina nuova deve essere responsive e curata anche da telefono (controllo a 390px), in particolare il **backoffice interno** (`app/[locale]/backoffice/**`, `app/[locale]/backoffice-sign-in/**`, `components/pages/Backoffice/**`): niente scroll orizzontale della pagina, target touch ≥ 44px, tabelle → colonne essenziali o card sotto `md`, navigazione che scorre invece di troncare. Breakpoint, pattern e checklist in `docs/design-system.md` §8b.
 
 ## Documentation
