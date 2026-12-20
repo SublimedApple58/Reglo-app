@@ -57,6 +57,11 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
 - Env: `.env.dev`, `.env.staging`, `.env.prod` via `DOTENV_CONFIG_PATH`. Never commit `.env.*`. Staging = isolated DB + `APP_ENV=staging` (external sends no-op). See `docs/architecture/environments.md`.
 - Run `pnpm lint` before PRs
 - **«RIDUCI MOVIMENTO» NON SPEGNE NIENTE (regola fissa di Tiziano, 2026-10-25)**: in tutto lo sviluppo `prefers-reduced-motion` non deve mai spegnere né ridurre animazioni e transizioni. Niente `useReducedMotion()` per decidere se animare, niente `MotionConfig reducedMotion="user"`, niente media query `prefers-reduced-motion` che azzerino `animation`/`transition`, niente `motion-reduce:`. Dettagli e codice vecchio da allineare in `docs/design-system.md` §6.
+- **UI v2, regole di Tiziano (20/12/2026, valgono per tutta la web app)**:
+  - avatar senza foto = iniziali su tinta tenue dal nome (`components/ui/name-avatar.tsx`, `lib/ui/avatar-tone.ts`), mai tondi grigi;
+  - righe di spiegazione solo se servono, corte e attaccate al titolo;
+  - un modulo non si sposta MAI mentre si cerca: le scelte da elenchi lunghi stanno in una vista a parte, con i suggeriti subito, prima di scrivere;
+  - quando cambia una parte di un pannello sfuma solo quella, mai tutto il pannello.
 - **RESPONSIVE (regola permanente)**: ogni modifica o pagina nuova deve essere responsive e curata anche da telefono (controllo a 390px), in particolare il **backoffice interno** (`app/[locale]/backoffice/**`, `app/[locale]/backoffice-sign-in/**`, `components/pages/Backoffice/**`): niente scroll orizzontale della pagina, target touch ≥ 44px, tabelle → colonne essenziali o card sotto `md`, navigazione che scorre invece di troncare. Breakpoint, pattern e checklist in `docs/design-system.md` §8b.
 
 ## Documentation
