@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { Archive, Check, PencilLine, UserRound } from "lucide-react";
+import { Archive, Check, ChevronRight, PencilLine, UserRound } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { DetailPanel } from "@/components/ui/detail-panel";
@@ -63,13 +63,13 @@ const initialsOf = (name: string) =>
 
 /** Link-azione dell'archivio: nero sottolineato, non il blu delle schede attive. */
 const inkLinkClass =
-  "cursor-pointer text-[12px] font-semibold text-[#222222] underline decoration-[#cfcfcf] underline-offset-[3px] transition-colors hover:decoration-[#222222] disabled:cursor-default disabled:opacity-50";
+  "cursor-pointer text-[13px] font-medium text-[#222222] underline decoration-[#cfcfcf] underline-offset-[3px] transition-colors hover:decoration-[#222222] disabled:cursor-default disabled:opacity-50";
 
 export function FormerAvatar({ name, size = 40 }: { name: string | null; size?: number }) {
   return (
     <div
       aria-hidden
-      className="flex shrink-0 items-center justify-center rounded-full border-[1.5px] border-dashed border-[#c9c9c9] bg-[#f7f7f7] font-semibold text-[#8a8a8a]"
+      className="flex shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] font-medium text-[#6a6a6a]"
       style={{ width: size, height: size, fontSize: size >= 72 ? 24 : 12 }}
     >
       {name ? initialsOf(name) : <UserRound className="text-[#b0b0b0]" style={{ width: size * 0.42, height: size * 0.42 }} strokeWidth={1.6} />}
@@ -78,9 +78,10 @@ export function FormerAvatar({ name, size = 40 }: { name: string | null; size?: 
 }
 
 const REASON_CHIP: Record<FormerStudentReason, string> = {
-  self_delete: "border-[#222222] bg-white text-[#222222]",
-  office_removed: "border-[#dddddd] bg-[#f7f7f7] text-[#555555]",
-  unknown: "border-[#e6e6e6] bg-white text-[#929292]",
+  // UI v2: niente pillole, il motivo è testo.
+  self_delete: "text-[#222222]",
+  office_removed: "text-[#6a6a6a]",
+  unknown: "text-[#929292]",
 };
 
 export function FormerReasonChip({ reason }: { reason: FormerStudentReason }) {
@@ -88,7 +89,7 @@ export function FormerReasonChip({ reason }: { reason: FormerStudentReason }) {
     <span
       data-testid="former-reason-chip"
       className={cn(
-        "inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2 py-[3px] text-[11.5px] font-semibold",
+        "inline-flex items-center gap-1 whitespace-nowrap text-[14px]",
         REASON_CHIP[reason],
       )}
     >
@@ -102,7 +103,7 @@ const lessonsLabel = (n: number) => `${n} ${n === 1 ? "guida" : "guide"}`;
 function Balance({ row, align = "right" }: { row: Pick<FormerStudentRow, "unpaidCount">; align?: "right" | "left" }) {
   if (row.unpaidCount === 0) {
     return (
-      <div className={cn("flex items-center gap-1.5 text-[13px] font-semibold text-[#1a7f50]", align === "right" && "justify-end")}>
+      <div className={cn("flex items-center gap-1.5 text-[14px] text-[#6a6a6a]", align === "right" && "justify-end")}>
         <Check className="size-3.5" strokeWidth={2.4} />
         In pari
       </div>
@@ -110,8 +111,7 @@ function Balance({ row, align = "right" }: { row: Pick<FormerStudentRow, "unpaid
   }
   return (
     <div className={align === "right" ? "text-right" : undefined} data-testid="former-balance">
-      <p className="text-[15px] font-semibold tabular-nums text-[#c13515]">{lessonsLabel(row.unpaidCount)}</p>
-      <p className="text-[12px] font-medium text-[#929292]">da pagare</p>
+      <p className="text-[14px] tabular-nums text-[#c13515]">{lessonsLabel(row.unpaidCount)} da pagare</p>
     </div>
   );
 }
@@ -169,29 +169,42 @@ export function FormerStudentsRows({
           <div
             key={row.userId}
             data-testid="former-student-row"
-            className="grid grid-cols-[2.2fr_1.1fr_1fr_1fr_110px] items-center gap-3 border-t border-[#ebebeb] px-6 py-5"
+            role="button"
+            tabIndex={0}
+            onClick={() => onOpen(row.userId)}
+            onKeyDown={(e) => {
+              if (e.target !== e.currentTarget) return;
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                onOpen(row.userId);
+              }
+            }}
+            className="grid cursor-pointer grid-cols-[2.2fr_1.1fr_1fr_1fr_24px] items-center gap-3 border-t border-[#ebebeb] px-6 py-4 outline-none transition-colors duration-200 ease-out hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7]"
           >
             <div className="flex min-w-0 items-center gap-3">
               <FormerAvatar name={row.name} />
               <div className="min-w-0">
                 <div className="flex items-center gap-2">
                   {row.name ? (
-                    <span className="truncate text-sm font-semibold text-foreground">{row.name}</span>
+                    <span className="truncate text-[15px] font-medium text-[#222222]">{row.name}</span>
                   ) : (
                     <>
-                      <span className="truncate text-sm font-semibold italic text-[#929292]">{NAMELESS}</span>
+                      <span className="truncate text-[15px] italic text-[#929292]">{NAMELESS}</span>
                       <button
                         type="button"
                         data-testid="former-assign-name-link"
                         className={inkLinkClass}
-                        onClick={() => onOpen(row.userId, { assignName: true })}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpen(row.userId, { assignName: true });
+                        }}
                       >
                         Assegna nome
                       </button>
                     </>
                   )}
                 </div>
-                <p className="mt-0.5 truncate text-[12px] font-medium text-[#929292]">
+                <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
                   {[license, `${row.lessonsCount} ${row.lessonsCount === 1 ? "guida" : "guide"} in archivio`].filter(Boolean).join(" · ")}
                 </p>
               </div>
@@ -206,9 +219,8 @@ export function FormerStudentsRows({
             </div>
             <Balance row={row} />
             <div className="flex justify-end">
-              <button type="button" className={listButtonClass} onClick={() => onOpen(row.userId)}>
-                Scheda
-              </button>
+              {/* UI v2: la riga intera apre la scheda, resta solo il chevron. */}
+              <ChevronRight className="size-5 text-[#929292]" strokeWidth={1.6} aria-hidden />
             </div>
           </div>
         );
@@ -564,7 +576,6 @@ export function FormerStudentPanel({
                 )}
               </div>
               <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
-                <span className="rounded-full bg-[#222222] px-2.5 py-[3px] text-[11.5px] font-semibold text-white">Ex allievo</span>
                 <FormerReasonChip reason={detail.reason} />
                 <span className="text-[12px] font-medium text-[#929292]">il {shortDate(detail.leftAt)}</span>
               </div>
