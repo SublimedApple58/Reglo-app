@@ -8,14 +8,12 @@ Un'Agenda che il titolare usa più in fretta di oggi (creare, spostare, gestire 
 ## Fasi
 1. **Inventario e studio**: tutte le funzioni di oggi (sotto) e cosa rende diverse Aula e la sala quiz.
 2. **Anteprime HTML a 1440** (due giri; il secondo con la griglia verticale a colonne-istruttore): settimana con istruttori, toolbar e filtri, creazione, dettaglio con azioni, form lungo col piede fisso (più annullamento). **STOP per l'approvazione.**
-3. **Fondamenta Agenda v3**: token e kit di Aula portati nella web app (tipografia, fogli, pannello laterale, campi «riga che apre»), senza toccare le altre pagine.
-4. **Griglia**: verticale a colonne-istruttore (giorno, settimana con tutti, settimana di un istruttore), colonna ore e intestazioni ferme, zoom fra le viste, trascina e allunga le guide, ora attuale, festivi, note del giorno, riga esami.
-5. **Pannello laterale**: dettaglio guida, esame (esito, esaminatori), gruppo, blocco annullato, sposta (bozza in griglia).
-6. **Creazione**: trascina/clicca → bozza grigia + pannello «Nuova guida» (tutti i tipi del «+»), prenotazione multipla, avvisi e conflitti.
-7. **Toolbar, filtri, ricerca, menu «…»**: foglio Filtri alla Airbnb (assorbe Visualizzazione), stampa, legenda, festivi, fuori disponibilità, varianti consorzio/sola lettura.
-8. **Rifinitura**: registrazione delle transizioni col bundle di produzione, 390 px, test, ship staging.
-
-(Fasi 3–8 da confermare dopo le anteprime.)
+3. **Fondamenta**: modulo nuovo `components/agenda-v3/` con i token di Aula e della sala quiz (`agenda.module.css`: inchiostri, riempimenti, fili, ombre, curva unica; lime = `var(--brand)`, raggio = `var(--radius)`) e il kit: bottoni (primario, secondario, contorno, icona, spento; caricamento con `LoadingDots`), pannello laterale 440 (solo transform, contenuto in dissolvenza, piede fisso, Esc), foglio centrato 560/760 (scala 0,96 → 1), riga che apre, campo, area di testo, interruttore, casella, scelta singola, menu «…», avatar. Segmentato = `SegmentedControl` esistente (variante grande e tinte presenza/esito se mancano). Pagina `AgendaV3Page` con la toolbar completa (titolo e nota del giorno, frecce, Oggi, fuori orario, Giorno/Settimana, ricerca che si allarga, Filtri, «…», Nuova guida) e area griglia vuota; si apre solo con `?tab=agenda&v3=1` (interruttore temporaneo in `AutoscuoleTabsPage`), l'Agenda di oggi resta quella di default. Verifica: confronto affiancato con le anteprime (toolbar, foglio Filtri, menu), typecheck e lint.
+4. **Griglia**: dati dalle stesse query e azioni dell'Agenda di oggi (estratte in un hook senza cambiarne il comportamento); Giorno, Settimana con tutti, Settimana di un istruttore; colonna ore e intestazioni ferme, larghezze minime (184 / 92 / 180), aggancio ai giorni, zoom fra le viste (solo transform e opacity), ora attuale, disponibilità, festivi, nota del giorno, tutti i tipi di blocco coi colori di Aspetto, sovrapposizioni affiancate, skeleton con la stessa impalcatura, apertura su oggi e sull'ora attuale, link `?date=` e `?guideRequestId=`.
+5. **Pannello**: dettaglio guida (card «Da pagare», presenza, righe che aprono sotto-viste nel pannello: istruttore, veicolo, tipo, luogo, pagellino; nota; «Salva» spento finché non cambia niente), esame (esito per allievo, esaminatori, accompagnatori, stampa), guida di gruppo, guida annullata (assegna sostituto, togli dall'agenda), eventi bloccanti, richiesta consorzio; foglio «Annullare la guida?».
+6. **Gesti e creazione**: trascina e allunga le guide con aggancio ai quarti e conferma nel pannello (Prima/Dopo, avviso all'allievo), «Sposta» dal pannello con la bozza trascinabile, bozza disegnata sullo spazio vuoto, scorrimento automatico ai bordi; pannello «Nuova guida» con tutti i tipi del «+» (guida, gruppo, esame, blocco e teoria con ricorrenza, prenotazione multipla), avvisi e conflitti (fuori disponibilità, sovrapposizioni, veicolo, auto al seguito, crediti).
+7. **Toolbar e fogli**: Filtri alla Airbnb (assorbono Visualizzazione, filtri salvati, «Mostra N guide»), ricerca, menu «…» (nota del giorno, festivo, stampa, legenda, schermo intero, altezza righe), fuori disponibilità, varianti consorzio, sola lettura e affiliata.
+8. **Rifinitura e rilascio**: la v3 diventa l'Agenda di default e si toglie la vecchia (con i componenti rimasti senza uso), 390 px, registrazione delle transizioni col bundle di produzione, e2e dei flussi (crea, sposta, allunga, annulla, esito), doc della feature e design system, ship staging.
 
 ## Inventario (funzioni di oggi, nessuna deve sparire)
 Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
@@ -49,17 +47,18 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
 - **Fogli centrati alla Aula** solo per decisioni (annulla guida) e per i Filtri alla Airbnb (assorbono Visualizzazione).
 
 ## Stato
-- **Fatto**: Fase 1 (inventario e studio). Fase 2, primo giro (righe per istruttore), scartato da Tiziano sulla vista principale. Secondo giro (20/12): sorgente `src/agenda.html` riscritta a griglia verticale (il primo giro resta in `src/agenda-v1-righe.html`), catture con `tools/shoot.mjs <stati>`: week, day, one, drag, resize, dropped, create, detail. Gesti provati con Playwright (`tools/gest.mjs`): trascina su altro istruttore, allunga di 45 min, disegna una guida nuova, zoom settimana → giorno; nessun errore.
-- **In corso**: — (in attesa dell'ok di Hiro/Tiziano sul secondo giro).
-- **Prossimo passo**: raccogliere le correzioni; con l'ok rifare sulla nuova griglia gli stati non toccati (filters, menu, exam, examform, cancel, move: le catture in cartella sono ancora del primo giro), poi dettagliare le fasi 3–8 e partire dalla 3.
+- **Fatto**: Fase 1 (inventario e studio). Fase 2 approvata da Tiziano il 20/12 («mi piace tanto»): griglia verticale a colonne-istruttore, conferma nel pannello dopo trascina/allunga, settimana del singolo istruttore. Tutte le 14 anteprime rifatte sulla nuova griglia (`src/agenda.html` → `agenda-<stato>.html` / `-1440.png` con `tools/shoot.mjs`): week, day, one, drag, resize, dropped, create, detail, filters, menu, exam, examform, cancel, move. Gesti provati con `tools/gest.mjs` e `tools/gest2.mjs`.
+- **In corso**: Fase 3 (fondamenta).
+- **Prossimo passo**: creare `components/agenda-v3/agenda.module.css` coi token, poi il kit (`kit.tsx`), poi `AgendaV3Page` con la toolbar e l'interruttore `?v3=1` in `AutoscuoleTabsPage`; confronto affiancato con agenda-week, agenda-filters, agenda-menu.
 - **Decisioni**:
   - Griglia verticale a colonne-istruttore (vincolo di Tiziano, 20/12).
   - Settimana con tutti = giorni × sottocolonne istruttore con scorrimento orizzontale agganciato ai giorni; in più la settimana del singolo istruttore per vederla tutta. A 1440 con 7 istruttori si vedono circa due giorni: è il prezzo delle colonne leggibili (sotto i 90 px i nomi non si leggono).
-  - Trascinamento e allungamento confermati nel pannello invece di salvare al rilascio: niente modifiche per sbaglio, avviso all'allievo scelto lì. Alternativa da valutare con Tiziano: salvataggio al rilascio con «Annulla» per qualche secondo.
+  - Trascinamento e allungamento confermati nel pannello invece di salvare al rilascio (approvato da Tiziano).
   - Pannello sopra la griglia (solo transform), non griglia che si restringe: restringerla ricalcolerebbe tutte le colonne a ogni fotogramma.
   - Pannello laterale ancorato (440) per creazione, dettaglio, esame e sposta; fogli centrati solo per decisioni e Filtri.
+  - La v3 è un modulo nuovo (`components/agenda-v3/`) accanto all'Agenda di oggi, acceso con `?v3=1` finché non è completa: si confronta coi dati veri senza toccare chi la usa. La testata v2 con le icone 3D (`AutoscuoleShell`, 84 px) resta com'è: l'anteprima la imita a 80 px, fa fede quella vera.
   - Visualizzazione dentro i Filtri; strumenti rari nel menu «…».
   - Presenza solo dal giorno della guida in poi, selettore vuoto finché non si segna.
   - Testo #222 sul lime (oggi, linea dell'ora); bozze sempre grigie, mai lime.
-- **Aperte per Tiziano**: (1) spostamento e allungamento: conferma nel pannello (proposta) o salvataggio subito con «Annulla»? (2) la settimana del singolo istruttore (tocco sull'avatar) va bene come risposta ai tanti istruttori?
+- **Risposte di Tiziano (20/12)**: conferma nel pannello dopo trascina/allunga; settimana del singolo istruttore ok; nota del giorno sotto la data.
 - **File toccati**: solo questo piano (anteprime in /tmp).
