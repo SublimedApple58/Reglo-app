@@ -72,12 +72,19 @@ type Ask = { title: string; text: string; cta: string; resolve: (ok: boolean) =>
 
 /** Il segmentato in cima: cambia il modulo senza chiudere il pannello. */
 function TypeSeg({ value, onChange, groups }: { value: NewType; onChange: (t: NewType) => void; groups: boolean }) {
+  // l'indicatore si sposta al tocco (aggiornamento urgente, solo il segmentato);
+  // il modulo nuovo arriva dopo, in una transizione, e sfuma
+  const [shown, setShown] = React.useState(value);
+  React.useEffect(() => setShown(value), [value]);
   return (
     <SegmentedControl
       fluid
       className={s.segLg}
-      value={value}
-      onChange={onChange}
+      value={shown}
+      onChange={(t) => {
+        setShown(t);
+        React.startTransition(() => onChange(t));
+      }}
       options={[
         { value: "guida", label: "Guida" },
         // gruppi solo col modulo attivo: mai offrire ciò che il server rifiuta
@@ -152,19 +159,23 @@ export function useNew(c: NewCtx | null): PanelContent | null {
   });
   const locationId = locationTouched ?? loc.locationId ?? null;
   const groups = boot?.groupLessonsEnabled === true;
+  // Titolo e segmentato: STESSO elemento, nella stessa posizione, per tutti i tipi.
+  // Prima «Guida» li metteva sciolti e gli altri dentro un frammento: React vedeva un
+  // tipo diverso in testa e rimontava il segmentato, che saltava invece di scorrere.
+  const headOf = (type: NewType) => (
+    <React.Fragment key="new-head">
+      <h2 className={s.ptitle}>{NEW_TITLE[type]}</h2>
+      <div className={s.sec} style={{ marginTop: 20 }}>
+        <TypeSeg groups={groups} value={type} onChange={(t) => c && c.onSeed({ ...c.seed, type: t })} />
+      </div>
+    </React.Fragment>
+  );
   const other = (type: NewType): OtherCtx | null =>
     c && boot && slot && c.seed.type === type
       ? {
           boot,
           slot,
-          head: (
-            <>
-              <h2 className={s.ptitle}>{NEW_TITLE[type]}</h2>
-              <div className={s.sec} style={{ marginTop: 20 }}>
-                <TypeSeg groups={groups} value={type} onChange={(t) => c.onSeed({ ...c.seed, type: t })} />
-              </div>
-            </>
-          ),
+          head: headOf(type),
           instructorName: c.instructorName,
           isOutside: c.isOutside,
           onSlot: (x) => c.onSeed({ ...c.seed, slot: x }),
@@ -493,10 +504,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     const locName = locationId ? locations.find((l) => l.id === locationId)?.name ?? "Sede" : "Da scegliere";
     body = (
       <>
-        <h2 className={s.ptitle}>Nuova guida</h2>
-        <div className={s.sec} style={{ marginTop: 20 }}>
-          <TypeSeg groups={groups} value="guida" onChange={(type) => c.onSeed({ ...seed, type })} />
-        </div>
+        {headOf("guida")}
         <div className={s.sec} style={{ marginTop: 28 }}>
           <p className={s.lbl}>Allievo</p>
           <FieldButton onClick={() => setSub("allievo")}>
