@@ -124,10 +124,26 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
   - i componenti condivisi col Consorzio (`ConsorzioStudentDrawer`), l'Agenda vecchia (`ToolbarFilters`, `CancelAppointmentDialog`, `ExamOutcomePanel`) e l'Agenda v3 (`LessonPaymentTrail`).
 
 ## Stato
-- **Fatto**: inventario (20/12).
-- **In corso**: Fase 1, catture di oggi e anteprime della lista e della scheda.
-- **Prossimo passo**: catture di oggi su dev (lista per fase, scheda: Riepilogo, Fascicolo, Quiz, Guide, guida aperta) in `/tmp/hiro-anteprime/web-v2/allievi/oggi/`, poi le anteprime in `/tmp/hiro-anteprime/web-v2/allievi/src/`.
-- **Decisioni**:
-  - stesso branch della UI v2;
-  - modulo nuovo accanto al vecchio (`?v2=1`), come l'Agenda v3.
+- **Fatto**:
+  - inventario (20/12);
+  - **Fase 1** (20/12): catture di oggi in `/tmp/hiro-anteprime/web-v2/allievi/oggi/`, oggi con le X (`allievi/oggi-con-x-*.png`), anteprime in `allievi/anteprima-*.png` (sorgente `allievi/src/allievi.html`).
+- **In corso**: niente, si aspetta il giudizio di Hiro e Tiziano sulle anteprime.
+- **Prossimo passo**: dopo la scelta della scheda (A pagina intera, oppure D pannello largo), Fase 2, cioè le anteprime di tutto il ramo:
+  - fogli e dialoghi;
+  - Quiz;
+  - «Da fare oggi»;
+  - ex allievi;
+  - nuovo allievo;
+  - telefono a 390.
+- **Decisioni proposte, da confermare**:
+  - **scheda come pagina intera** stile profilo Airbnb: card dell'allievo a sinistra con 3 numeri, contatti e due azioni; a destra Panoramica · Guide · Fascicolo · Quiz. Una sola card in evidenza con la cosa da fare. Righe «Modifica» sottolineate come le Informazioni personali di Airbnb. L'URL resta `?student=&pane=`;
+  - variante D, pannello largo 640 px sopra la lista, come confronto;
+  - lista:
+    - fasi come schede di testo, con «Da fare oggi» e «Cancellazioni tardive» nella stessa riga;
+    - colonna «Da fare» in nero al posto di pallini e icone;
+    - niente pagine, si scorre;
+    - le caselle compaiono con «Seleziona allievi» dal menu «···»;
+    - l'ordine va nei Filtri;
+  - «Prenota una guida» dalla scheda apre la «Nuova guida» dell'Agenda v3 con l'allievo già scelto.
+- **Da verificare in Fase 3**: in dev la pagina Allievi di oggi mostra «2 Issues» (errori in console), da capire.
 - **File toccati**: questo piano.
