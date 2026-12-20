@@ -613,6 +613,7 @@ export function AutonomaTab({
       : null;
 
   const [parcoOpen, setParcoOpen] = React.useState(false);
+  const closeParco = React.useCallback(() => setParcoOpen(false), []);
 
   // ── Righe di governance ──
   const tri = (key: string) => triOf(settings[key]);
@@ -890,7 +891,15 @@ export function AutonomaTab({
       ) : null}
 
       {parcoOpen && (
-        <ParcoAllievi students={students} assignedIds={assignedIds} onToggle={toggleStudent} onClose={() => setParcoOpen(false)} />
+        <ParcoAllievi
+          students={students}
+          assignedIds={assignedIds}
+          firstName={first}
+          panelOpen={assignOpen}
+          onToggle={toggleStudent}
+          onAdd={openAssign}
+          onClose={closeParco}
+        />
       )}
 
       {host
@@ -1008,7 +1017,8 @@ export function AutonomaTab({
                 open={assignOpen}
                 onClose={() => setAssignOpen(false)}
                 contentKey="assign"
-                top={72}
+                top={parcoOpen ? 0 : 72}
+                z={parcoOpen ? 90 : undefined}
                 footer={
                   <Btn
                     variant="primary"
@@ -1080,27 +1090,7 @@ export function AutonomaTab({
   );
 }
 
-// ═══ PARCO ALLIEVI — overlay fisheye a bolle esagonali (invariato) ═════════════
-
-const PARCO_PAL: Array<{ bg: string; fg: string }> = [
-  { bg: "#dbeafe", fg: "#1e3a5f" },
-  { bg: "#fce7f0", fg: "#be1250" },
-  { bg: "#dcfce7", fg: "#15803d" },
-  { bg: "#ede9fe", fg: "#5b21b6" },
-  { bg: "#fff0dd", fg: "#b45309" },
-  { bg: "#d9f2f4", fg: "#0e7490" },
-  { bg: "#ffe4e6", fg: "#be123c" },
-  { bg: "#e7eaf6", fg: "#3730a3" },
-];
-
-const initialsOf = (name: string) =>
-  name
-    .split(/[\s.]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("")
-    .toUpperCase();
+// ═══ PARCO ALLIEVI — bolle esagonali con parallasse e lente (fase 10) ═══════════
 
 /** Coordinate assiali di una spirale esagonale (centro incluso). */
 function hexSpiral(count: number): Array<[number, number]> {
@@ -1120,15 +1110,36 @@ function hexSpiral(count: number): Array<[number, number]> {
   return cells;
 }
 
+/** «Patente B · Manuale», «Patente A2», «CQC persone». */
+const parcoLicense = (s: StudentEntry) => {
+  if (!s.licenseCategory) return "";
+  const txt = licenseText(s);
+  const tail = txt.includes(" · ") ? txt.slice(txt.indexOf(" · ")) : "";
+  return `${licensePathPhrase(s.licenseCategory)}${tail}`;
+};
+
+/**
+ * Parco Allievi v2 (piano 004 fase 10, tavole 6–8): fondo bianco, bolle con le
+ * tinte degli avatar (`NameAvatar`), bolla scelta con l'anello nero e le altre
+ * attenuate. Il «+» apre il pannello «Assegna allievi» (scelta multipla, lo
+ * stesso della scheda), che qui si apre sopra il Parco e da cima a fondo.
+ */
 function ParcoAllievi({
   students,
   assignedIds,
+  firstName,
+  panelOpen,
   onToggle,
+  onAdd,
   onClose,
 }: {
   students: StudentEntry[];
   assignedIds: string[];
+  firstName: string;
+  /** Pannello «Assegna allievi» aperto sopra: Escape e movimento restano a lui. */
+  panelOpen: boolean;
   onToggle: (id: string) => void;
+  onAdd: () => void;
   onClose: () => void;
 }) {
   const gridRef = React.useRef<HTMLDivElement>(null);
@@ -1136,34 +1147,29 @@ function ParcoAllievi({
   const mouse = React.useRef({ x: 0.5, y: 0.5 });
   const pan = React.useRef({ x: 0, y: 0 });
   const [detailId, setDetailId] = React.useState<string | null>(null);
-  const [addOpen, setAddOpen] = React.useState(false);
-  const [addQuery, setAddQuery] = React.useState("");
-
-  const colorOf = React.useCallback(
-    (id: string) => {
-      const i = students.findIndex((s) => s.id === id);
-      return PARCO_PAL[(i < 0 ? 0 : i) % PARCO_PAL.length];
-    },
-    [students],
-  );
+  const [busy, setBusy] = React.useState(false);
+  const panelRef = React.useRef(panelOpen);
+  panelRef.current = panelOpen;
 
   const assigned = assignedIds
     .map((id) => students.find((s) => s.id === id))
     .filter((s): s is StudentEntry => Boolean(s));
-  // prima bolla = "aggiungi", poi gli assegnati in spirale
+  // prima bolla = «aggiungi», poi gli assegnati in spirale
   const items: Array<{ add: true } | StudentEntry> = [{ add: true as const }, ...assigned];
   const coords = hexSpiral(items.length);
   const SZ = 52;
   const BUB = 74;
 
-  // blocco scroll body + Escape
+  // blocco scroll body + Escape (se il pannello è aperto, Escape chiude lui)
   React.useEffect(() => {
     const prevHtml = document.documentElement.style.overflow;
     const prevBody = document.body.style.overflow;
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key !== "Escape" || panelRef.current) return;
+      if (detailId) setDetailId(null);
+      else onClose();
     };
     window.addEventListener("keydown", onKey);
     return () => {
@@ -1171,13 +1177,13 @@ function ParcoAllievi({
       document.body.style.overflow = prevBody;
       window.removeEventListener("keydown", onKey);
     };
-  }, [onClose]);
+  }, [onClose, detailId]);
 
-  // parallax + fisheye (rAF, niente re-render React)
+  // parallasse + lente (rAF, niente re-render React)
   React.useEffect(() => {
     let alive = true;
     const onMove = (e: MouseEvent) => {
-      if (addOpen) return; // fermo mentre si cerca
+      if (panelRef.current) return; // fermo mentre si sceglie nel pannello
       mouse.current = { x: e.clientX / window.innerWidth, y: e.clientY / window.innerHeight };
     };
     window.addEventListener("mousemove", onMove);
@@ -1214,45 +1220,49 @@ function ParcoAllievi({
       cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
     };
-  }, [addOpen]);
+  }, []);
 
   const detail = detailId ? students.find((s) => s.id === detailId) ?? null : null;
-  const addable = students.filter(
-    (s) =>
-      !assignedIds.includes(s.id) &&
-      (addQuery.trim() ? `${s.firstName} ${s.lastName}`.toLowerCase().includes(addQuery.trim().toLowerCase()) : true),
-  );
+  const detailAssigned = detail ? assignedIds.includes(detail.id) : false;
+  const n = assigned.length;
+
+  const toggleDetail = () => {
+    if (!detail || busy) return;
+    setBusy(true);
+    onToggle(detail.id);
+    window.setTimeout(() => setBusy(false), 250);
+  };
 
   return createPortal(
-    <div
-      className="fixed inset-0 z-[80] overflow-hidden"
-      style={{ background: "radial-gradient(circle at 50% 40%, #ffffff 0%, #ebebeb 78%)", fontFamily: "inherit" }}
-    >
-      {/* Header */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-center justify-between px-7 py-[22px]">
+    <div className="fixed inset-0 z-[80] overflow-hidden bg-white" role="dialog" aria-modal="true" aria-label="Parco Allievi">
+      {/* Testata */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-start justify-between px-7 py-[22px]">
         <div className="pointer-events-auto">
-          <div className="text-xl font-semibold tracking-[-0.3px] text-[#222222]">Parco Allievi</div>
-          <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
-            Muovi il mouse per esplorare · clicca per i dettagli
+          <div className="text-[22px] font-semibold tracking-[-0.3px] text-[#222222]">Parco Allievi</div>
+          <div className="mt-0.5 text-[14px] text-[#6a6a6a]">
+            {n} {n === 1 ? "allievo" : "allievi"} di {firstName}
           </div>
         </div>
         <button
           type="button"
           onClick={onClose}
-          className="pointer-events-auto flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
+          aria-label="Chiudi"
+          className="pointer-events-auto flex size-10 cursor-pointer items-center justify-center rounded-full bg-transparent text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
         >
-          <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
+          <X className="size-5" strokeWidth={2} />
         </button>
       </div>
 
-      {/* Stage */}
-      <div className="absolute inset-0">
+      {/* Bolle */}
+      <div className="absolute inset-0" onClick={() => setDetailId(null)}>
         <div ref={gridRef} className="absolute left-1/2 top-1/2 will-change-transform">
           {items.map((it, i) => {
             const [q, r] = coords[i];
             const x = SZ * Math.sqrt(3) * (q + r / 2);
             const y = SZ * 1.5 * r;
             const key = "add" in it ? "__add__" : it.id;
+            const selected = !("add" in it) && it.id === detailId;
+            const dim = detailId != null && !selected;
             return (
               <div
                 key={key}
@@ -1262,136 +1272,65 @@ function ParcoAllievi({
                 }}
                 data-bx={x}
                 data-by={y}
-                className="absolute flex cursor-pointer items-center justify-center will-change-transform"
+                data-testid={"add" in it ? "parco-add" : "parco-bubble"}
+                className="absolute cursor-pointer will-change-transform"
                 style={{ width: BUB, height: BUB, left: x - BUB / 2, top: y - BUB / 2, borderRadius: "50%" }}
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation();
                   if ("add" in it) {
                     setDetailId(null);
-                    setAddOpen(true);
-                    setAddQuery("");
+                    onAdd();
                   } else {
-                    setAddOpen(false);
                     setDetailId(it.id);
                   }
                 }}
               >
-                {"add" in it ? (
-                  <div className="flex size-full items-center justify-center rounded-full border-2 border-dashed border-[#c4c4cc] bg-black/[0.03]">
-                    <Plus className="size-6 text-[#7a7a7a]" strokeWidth={2.2} />
-                  </div>
-                ) : (
-                  (() => {
-                    const col = colorOf(it.id);
-                    return (
-                      <UserPhotoCircle userId={it.id} size={BUB}>
-                        <div
-                          className="flex size-full items-center justify-center rounded-full text-[22px] font-semibold"
-                          style={{ background: col.bg, color: col.fg }}
-                        >
-                          {initialsOf(`${it.firstName} ${it.lastName}`)}
-                        </div>
-                      </UserPhotoCircle>
-                    );
-                  })()
-                )}
+                <div
+                  className="flex size-full items-center justify-center rounded-full transition-[opacity,box-shadow] duration-200"
+                  style={{
+                    opacity: dim ? 0.45 : 1,
+                    boxShadow: selected ? "0 0 0 3px #fff, 0 0 0 5px #222222" : undefined,
+                  }}
+                >
+                  {"add" in it ? (
+                    <div className="flex size-full items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222]">
+                      <Plus className="size-[26px] text-[#222222]" strokeWidth={2} />
+                    </div>
+                  ) : (
+                    <StudentAvatar student={it} size={BUB} />
+                  )}
+                </div>
               </div>
             );
           })}
         </div>
       </div>
 
-      {/* Card dettaglio allievo */}
+      {/* Scheda dell'allievo */}
       {detail && (
-        <div className="absolute bottom-9 left-1/2 z-20 w-[340px] max-w-[90vw] -translate-x-1/2 rounded-[var(--radius)] border border-[#ececec] bg-white p-[22px] shadow-[0_16px_50px_rgba(0,0,0,0.18)]">
-          <button
-            type="button"
-            onClick={() => setDetailId(null)}
-            className="absolute right-3.5 top-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
-          >
-            <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
-          </button>
-          <div className="mb-[18px] flex items-center gap-3.5 pr-[38px]">
-            <UserPhotoCircle userId={detail.id} size={52}>
-              <div
-                className="flex size-[52px] shrink-0 items-center justify-center rounded-full text-[19px] font-semibold"
-                style={{ background: colorOf(detail.id).bg, color: colorOf(detail.id).fg }}
-              >
-                {initialsOf(`${detail.firstName} ${detail.lastName}`)}
-              </div>
-            </UserPhotoCircle>
+        <div
+          key={detail.id}
+          className="absolute bottom-10 left-1/2 z-20 w-[360px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius)] border border-black/[0.04] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] animate-in fade-in duration-200"
+        >
+          <div className="flex items-center gap-4">
+            <StudentAvatar student={detail} size={56} />
             <div className="min-w-0 flex-1">
-              <div className="text-[17px] font-semibold text-[#222222]">
-                {detail.firstName} {detail.lastName}
-              </div>
-              <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
-                {detail.licenseCategory ? `${licensePathPhrase(detail.licenseCategory)} · ` : ""}
-                {assignedIds.includes(detail.id) ? "Assegnato" : "Non assegnato"}
-              </div>
+              <div className="truncate text-[18px] font-medium text-[#222222]">{fullName(detail)}</div>
+              {parcoLicense(detail) ? <div className="mt-0.5 text-[14px] text-[#6a6a6a]">{parcoLicense(detail)}</div> : null}
             </div>
+            <button
+              type="button"
+              onClick={() => setDetailId(null)}
+              aria-label="Chiudi"
+              className="-mr-2 -mt-2 flex size-10 shrink-0 cursor-pointer items-center justify-center self-start rounded-full text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+            >
+              <X className="size-[18px]" strokeWidth={2} />
+            </button>
           </div>
-          <button
-            type="button"
-            onClick={() => onToggle(detail.id)}
-            className={cn(
-              "flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] px-6 text-base font-medium transition-colors duration-200",
-              assignedIds.includes(detail.id)
-                ? "bg-[#f4f4f4] text-[#c13515] hover:bg-[#eeeeee]"
-                : "bg-[#222222] text-white shadow-clay-cta hover:bg-[#2a2a2a]",
-            )}
-          >
-            {assignedIds.includes(detail.id) ? "Rimuovi dall'istruttore" : "Assegna all'istruttore"}
-          </button>
-        </div>
-      )}
-
-      {/* Card aggiungi allievo */}
-      {addOpen && (
-        <div className="absolute bottom-9 left-1/2 z-20 w-[360px] max-w-[90vw] -translate-x-1/2 rounded-[var(--radius)] border border-[#ececec] bg-white p-[22px] shadow-[0_16px_50px_rgba(0,0,0,0.18)]">
-          <button
-            type="button"
-            onClick={() => setAddOpen(false)}
-            className="absolute right-3.5 top-3.5 flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
-          >
-            <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
-          </button>
-          <div className="mb-3.5 pr-[38px] text-base font-semibold text-[#222222]">Aggiungi allievo</div>
-          <div className="relative mb-2.5">
-            <input
-              autoFocus
-              placeholder="Cerca allievo…"
-              value={addQuery}
-              onChange={(e) => setAddQuery(e.target.value)}
-              className={cn(PROTO_INPUT, "pl-[38px]")}
-            />
-            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" className="absolute left-[13px] top-1/2 -translate-y-1/2">
-              <circle cx="7" cy="7" r="5" stroke="#aaaaaa" strokeWidth="1.5" />
-              <path d="M11 11l3 3" stroke="#aaaaaa" strokeWidth="1.5" strokeLinecap="round" />
-            </svg>
-          </div>
-          <div className="flex max-h-[220px] flex-col overflow-y-auto rounded-[var(--radius)] border border-[#eeeeee]">
-            {!addable.length ? (
-              <div className="p-4 text-center text-[13px] text-[#aaaaaa]">Nessun allievo trovato</div>
-            ) : (
-              addable.map((s, i) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  onClick={() => onToggle(s.id)}
-                  className={cn(
-                    "flex cursor-pointer items-center gap-3 px-3.5 py-[11px] text-left hover:bg-[#fafafa]",
-                    i < addable.length - 1 && "border-b border-[#f4f4f4]",
-                  )}
-                >
-                  <span className="flex-1 truncate text-[15px] text-[#222222]">
-                    {s.firstName} {s.lastName}
-                  </span>
-                  {s.licenseCategory ? (
-                    <span className="shrink-0 text-[14px] text-[#6a6a6a]">{licenseCategoryShort(s.licenseCategory)}</span>
-                  ) : null}
-                  <Plus className="size-3.5 shrink-0 text-navy-900" strokeWidth={2} />
-                </button>
-              ))
-            )}
+          <div className="mt-5">
+            <OutlineButton onClick={toggleDetail} className="w-full justify-center">
+              {detailAssigned ? `Togli a ${firstName}` : "Assegna di nuovo"}
+            </OutlineButton>
           </div>
         </div>
       )}

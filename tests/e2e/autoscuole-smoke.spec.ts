@@ -253,17 +253,15 @@ test.describe("Autoscuole smoke", () => {
       const pane = page.getByTestId("voice-settings-pane");
       await expect(pane).toBeVisible({ timeout: 60000 });
 
-      // Linea attiva (sub-tabs) o onboarding di attivazione
-      const subTabs = pane.getByRole("button", { name: "Comportamento ed azioni" });
-      const onboarding = pane.getByText("Linea Telefonica");
-      await expect(subTabs.or(onboarding).first()).toBeVisible({ timeout: 60000 });
+      // Linea attiva (pagina unica a sezioni, UI v2 fase 10) o invito ad attivarla
+      const active = pane.getByText("Cosa può fare");
+      const onboarding = pane.getByText(/Linea telefonica|Linea in configurazione/);
+      await expect(active.or(onboarding).first()).toBeVisible({ timeout: 60000 });
 
-      if (await subTabs.isVisible().catch(() => false)) {
-        await expect(pane.getByText("Numero della segretaria")).toBeVisible();
-        await subTabs.click();
-        await expect(pane.getByText("Azioni consentite")).toBeVisible({ timeout: 10000 });
-        await pane.getByRole("button", { name: "Orari e registrazioni" }).click();
-        await expect(pane.getByText("Giorni attivi")).toBeVisible({ timeout: 10000 });
+      if (await active.isVisible().catch(() => false)) {
+        await expect(pane.getByText("Linea attiva")).toBeVisible();
+        await expect(pane.getByText("Prenotare guide")).toBeVisible();
+        await expect(pane.getByText("Orari di ufficio")).toBeVisible();
       }
     }
   });

@@ -2,8 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { AnimatePresence, motion } from "motion/react";
-import { X } from "lucide-react";
 
 import {
   getAutoscuolaSettings,
@@ -11,22 +9,27 @@ import {
 } from "@/lib/actions/autoscuole-settings.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { InlineToggle } from "@/components/ui/inline-toggle";
-import { Button } from "@/components/ui/button";
-import { SELECTABLE_CARD, SELECTABLE_CARD_OFF, SELECTABLE_CARD_ON } from "@/components/ui/proto-styles";
-import { Skeleton } from "@/components/ui/skeleton";
-import { LoadingDots } from "@/components/ui/loading-dots";
+import { SkBar } from "@/components/ui/skeleton-v2";
 import { TimePickerInput } from "@/components/ui/time-picker";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
-import { useSettingsSubTab } from "./settings/settings-url";
+import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
+import { RowLink, SectionHead, compressDays, labelToMm, mmToLabel } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import {
+  FADE,
+  PanelTitle,
+  SettingRow,
+  SettingsSidePanel,
+  TIME_FIELD,
+  Tiles,
+} from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { FloatingField } from "@/components/pages/Autoscuole/settings-v2/AddButton";
 import { VoiceLineTutorialModal } from "./dialogs/VoiceLineTutorialModal";
 import { VoiceInactiveState } from "./VoiceInactiveState";
-import { cn } from "@/lib/utils";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
 type VoiceProvisioningStatus = "not_started" | "provisioning" | "ready" | "error";
 type VoiceAllowedAction = "faq" | "lesson_info" | "booking";
-type SegSubTab = "linea" | "comportamento" | "orari" | "istruzioni";
+type PanelKind = "handoff" | "hours" | "greeting" | "transfer" | "instructions";
 
 /** Sotto-insieme voice dei settings, comune a get e update. */
 type VoiceSettingsData = {
@@ -46,87 +49,63 @@ type VoiceSettingsData = {
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 
-const WEEKDAY_OPTIONS = [
-  { value: 1, label: "Lun" },
-  { value: 2, label: "Mar" },
-  { value: 3, label: "Mer" },
-  { value: 4, label: "Gio" },
-  { value: 5, label: "Ven" },
-  { value: 6, label: "Sab" },
-  { value: 0, label: "Dom" },
-] as const;
-
-const VOICE_ALLOWED_ACTION_OPTIONS = [
-  { value: "faq" as const, label: "FAQ autoscuola", description: "Risponde a domande frequenti" },
-  { value: "lesson_info" as const, label: "Info lezioni", description: "Dettagli su corsi e lezioni" },
-  { value: "booking" as const, label: "Prenota guida", description: "Prenotazione diretta sull'agenda" },
-];
-
-const SUB_TABS: Array<{ key: SegSubTab; label: string }> = [
-  { key: "linea", label: "Linea" },
-  { key: "comportamento", label: "Comportamento ed azioni" },
-  { key: "orari", label: "Orari e registrazioni" },
-  { key: "istruzioni", label: "Istruzioni" },
-];
-const SUB_TAB_KEYS = SUB_TABS.map((tab) => tab.key);
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-const pad = (n: number) => String(n).padStart(2, "0");
-const formatMinutes = (totalMinutes: number) =>
-  `${pad(Math.floor(totalMinutes / 60))}:${pad(totalMinutes % 60)}`;
-const labelToMinutes = (label: string) => {
-  const [h, m] = label.split(":").map(Number);
-  return (h || 0) * 60 + (m || 0);
-};
+const DAYS = [1, 2, 3, 4, 5, 6, 0];
+const DAY_LABEL: Record<number, string> = { 1: "Lun", 2: "Mar", 3: "Mer", 4: "Gio", 5: "Ven", 6: "Sab", 0: "Dom" };
+const VALID_ACTIONS: VoiceAllowedAction[] = ["faq", "lesson_info", "booking"];
+const GREETING_MAX = 500;
+const RULES_MAX = 1000;
+const INSTRUCTIONS_MAX = 1500;
 
 const normalizeDays = (days: number[]) =>
   Array.from(new Set(days.filter((d) => Number.isInteger(d) && d >= 0 && d <= 6))).sort(
     (a, b) => a - b,
   );
 
-// ─── Small primitives (stile proto) ──────────────────────────────────────────
+/** «Lun–ven», «Lun · mer · ven». */
+const daysText = (days: number[]) => {
+  const s = compressDays(days);
+  return s ? s.charAt(0) + s.slice(1).toLowerCase() : "";
+};
 
-const fieldLabelClass = "mb-2 text-[14px] font-normal text-[#222222]";
+const TEXTAREA =
+  "block w-full resize-none rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 py-3 text-[16px] leading-6 text-[#222222] outline-none transition-colors duration-150 placeholder:text-[#929292] focus:border-[#222222] focus:shadow-[inset_0_0_0_1px_#222222]";
 
-const textareaClass =
-  "w-full resize-y rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-4 py-3 text-[16px] font-normal leading-[1.5] text-foreground outline-none transition focus:border-navy-900";
+/** Testo lungo nella riga: al massimo due righe. */
+const Clamp = ({ children }: { children: React.ReactNode }) => (
+  <span className="line-clamp-2 max-w-[560px]">{children}</span>
+);
 
-/** Riga impostazione con toggle a destra (hairline sotto, stile proto config). */
-function ToggleRow({
+function TextArea({
+  value,
+  onChange,
+  max,
+  rows,
+  placeholder,
   label,
-  description,
-  checked,
-  onToggle,
-  saving,
-  isLast,
+  testId,
 }: {
+  value: string;
+  onChange: (v: string) => void;
+  max: number;
+  rows: number;
+  placeholder: string;
   label: string;
-  description: string;
-  checked: boolean;
-  onToggle: () => void;
-  saving?: boolean;
-  isLast?: boolean;
+  testId?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-center justify-between gap-4 py-3.5",
-        !isLast && "border-b border-[#eeeeee]",
-      )}
-    >
-      <div className="min-w-0">
-        <div className="text-base font-normal text-[#222222]">{label}</div>
-        <div className="mt-0.5 text-[13px] font-medium leading-normal text-[#929292]">
-          {description}
-        </div>
-      </div>
-      <div className="flex shrink-0 items-center">
-        {saving ? (
-          <LoadingDots className="text-[#929292]" />
-        ) : (
-          <InlineToggle checked={checked} size="lg" onChange={onToggle} />
-        )}
+    <div>
+      <textarea
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        maxLength={max}
+        rows={rows}
+        placeholder={placeholder}
+        aria-label={label}
+        data-testid={testId}
+        className={TEXTAREA}
+      />
+      <div className="mt-1.5 text-right text-[14px] tabular-nums text-[#6a6a6a]">
+        {value.length}/{max}
       </div>
     </div>
   );
@@ -134,20 +113,19 @@ function ToggleRow({
 
 function PaneSkeleton() {
   return (
-    <div>
-      <div className="mb-7 flex gap-8 border-b border-[#e8e8e8] pb-3.5">
-        <Skeleton className="h-5 w-14" />
-        <Skeleton className="h-5 w-44" />
-        <Skeleton className="h-5 w-36" />
-        <Skeleton className="h-5 w-20" />
-      </div>
-      {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="flex items-start justify-between gap-4 border-b border-[#ebebeb] py-5">
-          <div className="min-w-0 flex-1">
-            <Skeleton className="mb-2 h-4 w-48" />
-            <Skeleton className="h-3.5 w-72 max-w-full" />
-          </div>
-          <Skeleton className="h-6 w-11 rounded-full" />
+    <div aria-hidden>
+      {[0, 1].map((s) => (
+        <div key={s} className={s ? "mt-12" : "mt-2"}>
+          <SkBar w={120} h={22} />
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
+              <div className="space-y-2">
+                <SkBar w={180} h={14} />
+                <SkBar w={300} h={12} />
+              </div>
+              <SkBar w={48} h={28} />
+            </div>
+          ))}
         </div>
       ))}
     </div>
@@ -157,17 +135,18 @@ function PaneSkeleton() {
 // ─── Main component ───────────────────────────────────────────────────────────
 
 /**
- * Pane "Segretaria" delle Impostazioni (proto config-tab-segretaria):
- * sub-tabs Linea / Comportamento ed azioni / Orari e registrazioni / Istruzioni.
- * A linea spenta resta solo l'onboarding Linea con il tutorial di attivazione.
- * Salvataggi: i controlli discreti (toggle, chips, giorni, orari) salvano
- * subito; le textarea salvano su blur se cambiate (come l'onchange del proto).
+ * Segretaria v2 (piano 004 fase 10, tavole 1–5). Linea attiva: una pagina sola
+ * a sezioni (Linea, Cosa può fare, In chiamata, Registrazioni). Gli interruttori
+ * salvano al tocco; numero di trasferimento, orari, saluto, trasferimento e
+ * istruzioni si cambiano nel pannello laterale con un solo «Salva».
+ * «Prenotare guide» è UNA riga: accende e spegne insieme l'azione `booking`
+ * e `voiceBookingEnabled` (decisione di Tiziano, 20/12/2026).
+ * Linea spenta: invito ad attivarla (tutorial) o «Linea in configurazione».
  */
 export function VoiceSettingsPane() {
   const toast = useFeedbackToast();
 
   const [loading, setLoading] = React.useState(true);
-  const [subTab, setSubTab] = useSettingsSubTab(SUB_TAB_KEYS, "linea");
   const [savingKey, setSavingKey] = React.useState<string | null>(null);
 
   // Stato linea / feature
@@ -177,7 +156,7 @@ export function VoiceSettingsPane() {
   const [voiceLineRef, setVoiceLineRef] = React.useState<string | null>(null);
   const [voiceDisplayNumber, setVoiceDisplayNumber] = React.useState<string | null>(null);
 
-  // Impostazioni voce
+  // Impostazioni voce (sempre i valori salvati)
   const [voiceAssistantEnabled, setVoiceAssistantEnabled] = React.useState(false);
   const [voiceBookingEnabled, setVoiceBookingEnabled] = React.useState(false);
   const [voiceLegalGreetingEnabled, setVoiceLegalGreetingEnabled] = React.useState(true);
@@ -196,17 +175,25 @@ export function VoiceSettingsPane() {
   ]);
   const [voiceInstructions, setVoiceInstructions] = React.useState("");
   const [voiceCustomGreeting, setVoiceCustomGreeting] = React.useState("");
-  const [voiceCustomGreetingEnabled, setVoiceCustomGreetingEnabled] = React.useState(false);
 
   // UI
   const [tutorialOpen, setTutorialOpen] = React.useState(false);
   const [activating, setActivating] = React.useState(false);
   const [deactivateOpen, setDeactivateOpen] = React.useState(false);
-  const [handoffEditing, setHandoffEditing] = React.useState(false);
-  const [handoffDraft, setHandoffDraft] = React.useState("");
+  const [panel, setPanel] = React.useState<PanelKind | null>(null);
+  const [shownPanel, setShownPanel] = React.useState<PanelKind>("handoff");
+  const [panelSaving, setPanelSaving] = React.useState(false);
 
-  // Ultimi valori salvati delle textarea, per salvare su blur solo se cambiate
-  const savedTextsRef = React.useRef({ greeting: "", rules: "", instructions: "" });
+  // Bozze dei pannelli
+  const [dPhone, setDPhone] = React.useState("");
+  const [dDays, setDDays] = React.useState<number[]>([]);
+  const [dStart, setDStart] = React.useState(9 * 60);
+  const [dEnd, setDEnd] = React.useState(19 * 60);
+  const [dGreetingOn, setDGreetingOn] = React.useState(false);
+  const [dGreeting, setDGreeting] = React.useState("");
+  const [dTransferOn, setDTransferOn] = React.useState(false);
+  const [dRules, setDRules] = React.useState("");
+  const [dInstructions, setDInstructions] = React.useState("");
 
   const applySettings = React.useCallback((d: VoiceSettingsData | null | undefined) => {
     if (!d) return;
@@ -217,35 +204,16 @@ export function VoiceSettingsPane() {
     setVoiceTranscriptionEnabled(d.voiceTranscriptionEnabled !== false);
     setVoiceHandoffPhone(d.voiceHandoffPhone ?? null);
     setVoiceHandoffDuringCallEnabled(d.voiceHandoffDuringCallEnabled ?? false);
+    setVoiceHandoffDuringCallInstructions(d.voiceHandoffDuringCallInstructions ?? "");
     setVoiceOfficeDays(normalizeDays(Array.from(d.voiceOfficeHours?.daysOfWeek ?? [1, 2, 3, 4, 5])));
     setVoiceOfficeStartMinutes(d.voiceOfficeHours?.startMinutes ?? 9 * 60);
     setVoiceOfficeEndMinutes(d.voiceOfficeHours?.endMinutes ?? 19 * 60);
-    // Le textarea si riallineano al server solo se il valore salvato è davvero
-    // cambiato: il save di un campo qualsiasi non deve buttare via bozze locali
-    // né spegnere il toggle del saluto appena acceso ma non ancora salvato.
-    const serverGreeting = d.voiceCustomGreeting ?? "";
-    const serverRules = d.voiceHandoffDuringCallInstructions ?? "";
-    const serverInstructions = d.voiceInstructions ?? "";
-    if (serverRules !== savedTextsRef.current.rules) {
-      setVoiceHandoffDuringCallInstructions(serverRules);
-    }
-    if (serverInstructions !== savedTextsRef.current.instructions) {
-      setVoiceInstructions(serverInstructions);
-    }
-    if (serverGreeting !== savedTextsRef.current.greeting) {
-      setVoiceCustomGreeting(serverGreeting);
-      setVoiceCustomGreetingEnabled(Boolean(serverGreeting));
-    }
-    const VALID_ACTIONS: VoiceAllowedAction[] = ["faq", "lesson_info", "booking"];
+    setVoiceInstructions(d.voiceInstructions ?? "");
+    setVoiceCustomGreeting(d.voiceCustomGreeting ?? "");
     const loaded = (d.voiceAllowedActions ?? []).filter((a): a is VoiceAllowedAction =>
       VALID_ACTIONS.includes(a as VoiceAllowedAction),
     );
     setVoiceAllowedActions(loaded.length ? loaded : ["faq", "lesson_info"]);
-    savedTextsRef.current = {
-      greeting: d.voiceCustomGreeting ?? "",
-      rules: d.voiceHandoffDuringCallInstructions ?? "",
-      instructions: d.voiceInstructions ?? "",
-    };
   }, []);
 
   React.useEffect(() => {
@@ -319,13 +287,17 @@ export function VoiceSettingsPane() {
     const ok = await save({ voiceAssistantEnabled: false }, "linea");
     if (ok) {
       setDeactivateOpen(false);
-      setSubTab("linea");
+      setPanel(null);
       toast.success({ description: "Linea disattivata." });
     }
   };
 
-  // ── Handler campi ──
-  const toggleAction = (action: VoiceAllowedAction) => {
+  // ── Interruttori (salvano al tocco) ──
+  /** L'interruttore si sposta subito; se il server rifiuta torna com'era. */
+  const shown = (key: string, value: boolean) => (savingKey === key ? !value : value);
+
+  const toggleAction = (action: "faq" | "lesson_info") => {
+    if (savingKey) return;
     const next = voiceAllowedActions.includes(action)
       ? voiceAllowedActions.filter((a) => a !== action)
       : [...voiceAllowedActions, action];
@@ -333,91 +305,90 @@ export function VoiceSettingsPane() {
       toast.error({ description: "Deve restare attiva almeno un'azione." });
       return;
     }
-    if (!next.includes("booking") && voiceBookingEnabled) {
-      // Coerenza: prenotazioni voce richiedono l'azione "Prenota guida".
-      save({ voiceAllowedActions: next, voiceBookingEnabled: false }, `action-${action}`);
-      return;
-    }
-    save({ voiceAllowedActions: next }, `action-${action}`);
+    void save({ voiceAllowedActions: next }, `action-${action}`);
   };
 
+  /** «Prenotare guide»: una riga sola per l'azione `booking` e `voiceBookingEnabled`. */
   const toggleBooking = () => {
-    const next = !voiceBookingEnabled;
-    if (next && !voiceAllowedActions.includes("booking")) {
-      // Attivare le prenotazioni accende anche l'azione corrispondente.
-      save(
-        { voiceBookingEnabled: true, voiceAllowedActions: [...voiceAllowedActions, "booking"] },
-        "booking",
-      );
-      return;
-    }
-    save({ voiceBookingEnabled: next }, "booking");
-  };
-
-  const toggleDay = (day: number) => {
-    const next = voiceOfficeDays.includes(day)
-      ? voiceOfficeDays.filter((d) => d !== day)
-      : normalizeDays([...voiceOfficeDays, day]);
-    if (!next.length) {
-      toast.error({ description: "Deve restare attivo almeno un giorno." });
-      return;
-    }
-    save(
-      {
-        voiceOfficeHours: {
-          daysOfWeek: next,
-          startMinutes: voiceOfficeStartMinutes,
-          endMinutes: voiceOfficeEndMinutes,
-        },
-      },
-      `day-${day}`,
-    );
-  };
-
-  const saveHours = (startMinutes: number, endMinutes: number) => {
-    if (endMinutes <= startMinutes) {
-      toast.error({ description: "L'orario di fine deve essere dopo quello di inizio." });
-      return;
-    }
-    save(
-      { voiceOfficeHours: { daysOfWeek: voiceOfficeDays, startMinutes, endMinutes } },
-      "hours",
-    );
-  };
-
-  const saveHandoff = async () => {
-    const value = handoffDraft.trim();
-    if (!value && voiceAssistantEnabled) {
-      toast.error({ description: "Con la linea attiva serve un numero di trasferimento." });
-      return;
-    }
-    const ok = await save({ voiceHandoffPhone: value || null }, "handoff");
-    if (ok) setHandoffEditing(false);
-  };
-
-  const toggleCustomGreeting = () => {
-    if (voiceCustomGreetingEnabled) {
-      // Spegnere il saluto personalizzato lo cancella (comportamento attuale).
-      if (savedTextsRef.current.greeting) {
-        save({ voiceCustomGreeting: null }, "greeting-toggle");
-      } else {
-        // Niente di salvato sul server: basta chiudere localmente.
-        setVoiceCustomGreetingEnabled(false);
-        setVoiceCustomGreeting("");
+    if (savingKey) return;
+    if (voiceBookingEnabled) {
+      const next = voiceAllowedActions.filter((a) => a !== "booking");
+      if (!next.length) {
+        toast.error({ description: "Deve restare attiva almeno un'azione." });
+        return;
       }
-    } else {
-      setVoiceCustomGreetingEnabled(true);
+      void save({ voiceBookingEnabled: false, voiceAllowedActions: next }, "booking");
+      return;
     }
+    const next = voiceAllowedActions.includes("booking") ? voiceAllowedActions : [...voiceAllowedActions, "booking" as const];
+    void save({ voiceBookingEnabled: true, voiceAllowedActions: next }, "booking");
   };
 
-  const saveTextOnBlur = (
-    kind: "greeting" | "rules" | "instructions",
-    value: string,
+  const toggleFlag = (
+    key: "legal" | "recording" | "transcription",
+    patch: Parameters<typeof updateAutoscuolaSettings>[0],
   ) => {
-    if (savedTextsRef.current[kind] === value) return;
-    if (kind === "greeting") save({ voiceCustomGreeting: value.trim() || null }, "greeting");
-    if (kind === "rules") save({ voiceHandoffDuringCallInstructions: value }, "rules");
-    if (kind === "instructions") save({ voiceInstructions: value }, "instructions");
+    if (savingKey) return;
+    void save(patch, key);
+  };
+
+  // ── Pannelli ──
+  const openPanel = (kind: PanelKind) => {
+    setShownPanel(kind);
+    setDPhone(voiceHandoffPhone ?? "");
+    setDDays([...voiceOfficeDays]);
+    setDStart(voiceOfficeStartMinutes);
+    setDEnd(voiceOfficeEndMinutes);
+    setDGreetingOn(Boolean(voiceCustomGreeting.trim()));
+    setDGreeting(voiceCustomGreeting);
+    setDTransferOn(voiceHandoffDuringCallEnabled);
+    setDRules(voiceHandoffDuringCallInstructions);
+    setDInstructions(voiceInstructions);
+    setPanel(kind);
+  };
+
+  const toggleDay = (d: number) =>
+    setDDays((days) => (days.includes(d) ? days.filter((x) => x !== d) : normalizeDays([...days, d])));
+
+  const sameDays = (a: number[], b: number[]) => normalizeDays(a).join() === normalizeDays(b).join();
+  const phoneMissing = !dPhone.trim() && voiceAssistantEnabled;
+  const hoursInvalid = !dDays.length || dEnd <= dStart;
+
+  const panelState: Record<PanelKind, { dirty: boolean; invalid: boolean }> = {
+    handoff: { dirty: dPhone.trim() !== (voiceHandoffPhone ?? "").trim(), invalid: phoneMissing },
+    hours: {
+      dirty:
+        !sameDays(dDays, voiceOfficeDays) || dStart !== voiceOfficeStartMinutes || dEnd !== voiceOfficeEndMinutes,
+      invalid: hoursInvalid,
+    },
+    greeting: {
+      dirty: dGreetingOn ? dGreeting.trim() !== voiceCustomGreeting.trim() : Boolean(voiceCustomGreeting.trim()),
+      invalid: dGreetingOn && !dGreeting.trim(),
+    },
+    transfer: {
+      dirty: dTransferOn !== voiceHandoffDuringCallEnabled || dRules !== voiceHandoffDuringCallInstructions,
+      invalid: false,
+    },
+    instructions: { dirty: dInstructions !== voiceInstructions, invalid: false },
+  };
+  const cur = panelState[shownPanel];
+
+  const savePanel = async () => {
+    if (!panel || cur.invalid || !cur.dirty) return;
+    setPanelSaving(true);
+    const patch: Parameters<typeof updateAutoscuolaSettings>[0] =
+      panel === "handoff"
+        ? { voiceHandoffPhone: dPhone.trim() || null }
+        : panel === "hours"
+          ? { voiceOfficeHours: { daysOfWeek: normalizeDays(dDays), startMinutes: dStart, endMinutes: dEnd } }
+          : panel === "greeting"
+            ? { voiceCustomGreeting: dGreetingOn ? dGreeting.trim() || null : null }
+            : panel === "transfer"
+              ? { voiceHandoffDuringCallEnabled: dTransferOn, voiceHandoffDuringCallInstructions: dRules }
+              : { voiceInstructions: dInstructions };
+    const ok = await save(patch, `panel-${panel}`);
+    setPanelSaving(false);
+    if (ok) setPanel(null);
   };
 
   // ── Render ──
@@ -429,437 +400,343 @@ export function VoiceSettingsPane() {
   }
 
   const lineaAttiva = voiceAssistantEnabled;
-  const visibleTabs = lineaAttiva ? SUB_TABS : SUB_TABS.slice(0, 1);
-  const activeSubTab: SegSubTab = lineaAttiva ? subTab : "linea";
 
-  return (
-    <div data-testid="voice-settings-pane">
-      {/* ── Sub-tabs (visibili solo a linea attiva, come il proto) ── */}
-      {lineaAttiva && (
-        <UnderlineTabs
-          className="mb-7 -mx-6 px-6 sm:mx-0 sm:px-0"
-          items={visibleTabs}
-          value={activeSubTab}
-          onChange={setSubTab}
-          ariaLabel="Segretaria"
-        />
-      )}
+  const tutorial = (
+    <VoiceLineTutorialModal
+      open={tutorialOpen}
+      onClose={() => setTutorialOpen(false)}
+      phoneNumber={voiceDisplayNumber ?? ""}
+      initialHandoff={voiceHandoffPhone ?? ""}
+      activating={activating}
+      onActivate={handleActivate}
+    />
+  );
 
-      {/* ══ LINEA ══ */}
-      {activeSubTab === "linea" && !lineaAttiva && (
-        <div className="flex min-h-[55vh] flex-col items-center justify-center px-6 py-10 text-center">
+  if (!lineaAttiva) {
+    return (
+      <div data-testid="voice-settings-pane">
+        <div className={`flex min-h-[55vh] flex-col items-center justify-center px-6 py-10 text-center ${FADE}`}>
           <Image
             src="/images/nav/segretaria-3d.png"
             alt=""
-            width={128}
-            height={128}
-            className="mb-5 select-none object-contain"
+            width={120}
+            height={120}
+            className="select-none object-contain"
           />
-          <div className="text-xl font-semibold tracking-[-0.2px] text-foreground">Linea Telefonica</div>
-          <div className="mt-3 max-w-[440px] text-base font-normal leading-[1.5] text-[#6a6a6a] [text-wrap:pretty]">
-            La segretaria AI risponde alle chiamate 24/7 al posto tuo, dando risposte immediate agli
-            allievi. Attiva la linea ora per alleggerire la segreteria e non perdere nessun contatto.
+          <div className="mt-4 text-[22px] font-semibold leading-7 tracking-[-0.3px] text-[#222222]">
+            {isReady ? "Linea telefonica" : "Linea in configurazione"}
           </div>
-          {isReady ? (
-            <Button
-              type="button"
-              size="bare"
-              onClick={() => setTutorialOpen(true)}
-              className="mt-6 px-[26px] py-3 text-[15px]"
-            >
+          <p className="mt-2 max-w-[420px] text-[15px] leading-[22px] text-[#6a6a6a] [text-wrap:pretty]">
+            {isReady
+              ? "La segretaria risponde alle chiamate al posto tuo, a ogni ora. Attiva la linea per non perdere nessun contatto."
+              : "Stiamo preparando il tuo numero: appena è pronto potrai attivare la linea da qui."}
+          </p>
+          <div className="mt-6">
+            <Btn variant="primary" size="lg" disabled={!isReady} onClick={() => setTutorialOpen(true)}>
               Attiva linea
-            </Button>
-          ) : (
-            <div className="mt-6 rounded-[var(--radius)] border border-[#f0e060] bg-[#fffce0] px-4 py-3">
-              <p className="text-xs font-medium text-[#7a6a00]">
-                Il tuo numero è in configurazione: appena pronto potrai attivare la linea. Per
-                qualsiasi dubbio contatta il team Reglo.
-              </p>
-            </div>
-          )}
-        </div>
-      )}
-
-      {activeSubTab === "linea" && lineaAttiva && (
-        <div>
-          <div className="flex items-start justify-between gap-4 border-b border-[#ebebeb] py-5">
-            <div>
-              <div className="text-base font-normal text-[#222222]">Numero della segretaria</div>
-              <div className="mt-1.5 max-w-[520px] text-[13px] font-medium leading-normal text-[#929292]">
-                Il numero a cui rispondono le chiamate.
-              </div>
-            </div>
-            <span className="shrink-0 text-base font-normal tabular-nums text-[#222222]">
-              {voiceDisplayNumber ?? "—"}
-            </span>
-          </div>
-
-          <div className="border-b border-[#ebebeb] py-5">
-            {!handoffEditing ? (
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <div className="text-base font-normal text-[#222222]">Numero di telefono</div>
-                  <div className="mt-1 text-sm font-medium text-[#6a6a6a]">
-                    {voiceHandoffPhone?.trim() || "—"}
-                  </div>
-                  <div className="mt-1.5 max-w-[520px] text-[13px] font-medium leading-normal text-[#929292]">
-                    Numero a cui trasferire la chiamata fuori orario.
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setHandoffDraft(voiceHandoffPhone ?? "");
-                    setHandoffEditing(true);
-                  }}
-                  className="shrink-0 cursor-pointer whitespace-nowrap text-sm font-semibold text-foreground underline underline-offset-2 hover:decoration-2"
-                >
-                  Modifica
-                </button>
-              </div>
-            ) : (
-              <div>
-                <div className="text-base font-normal text-[#222222]">Numero di telefono</div>
-                <input
-                  type="tel"
-                  value={handoffDraft}
-                  onChange={(e) => setHandoffDraft(e.target.value)}
-                  placeholder="+39..."
-                  autoFocus
-                  className="mt-3 w-full max-w-[420px] rounded-[var(--radius)] border-0 bg-white px-3.5 py-3 text-[15px] font-medium text-foreground shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
-                />
-                <div className="mt-3.5 flex items-center gap-2.5">
-                  <Button
-                    type="button"
-                    size="bare"
-                    onClick={saveHandoff}
-                    loading={savingKey === "handoff"}
-                    className="min-h-10 min-w-[78px] px-[18px] py-2.5 text-sm"
-                  >
-                    Salva
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="bare"
-                    onClick={() => setHandoffEditing(false)}
-                    className="px-[18px] py-2.5 text-sm"
-                  >
-                    Annulla
-                  </Button>
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="flex items-center justify-between gap-4 py-5">
-            <div>
-              <div className="text-base font-normal text-[#222222]">Linea attiva</div>
-              <div className="mt-1 text-[13px] font-medium leading-normal text-[#929292]">
-                La segretaria risponde alle chiamate. Disattivala per fermarla.
-              </div>
-            </div>
-            {savingKey === "linea" ? (
-              <LoadingDots className="text-[#929292]" />
-            ) : (
-              <InlineToggle checked size="lg" onChange={() => setDeactivateOpen(true)} />
-            )}
+            </Btn>
           </div>
         </div>
-      )}
+        {tutorial}
+      </div>
+    );
+  }
 
-      {/* ══ COMPORTAMENTO ED AZIONI ══ */}
-      {activeSubTab === "comportamento" && (
-        <div>
-          <div className="mb-3">
-            <div className="text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Azioni consentite</div>
-            <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
-              Clicca per scegliere cosa può fare l&apos;assistente
-            </div>
-          </div>
-          <div className="mb-4 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            {VOICE_ALLOWED_ACTION_OPTIONS.map((option) => {
-              const active = voiceAllowedActions.includes(option.value);
-              const saving = savingKey === `action-${option.value}`;
-              return (
-                <button
-                  key={option.value}
-                  type="button"
-                  onClick={() => toggleAction(option.value)}
-                  disabled={saving}
-                  className={cn(
-                    SELECTABLE_CARD,
-                    "px-3.5 py-3",
-                    active ? SELECTABLE_CARD_ON : SELECTABLE_CARD_OFF,
-                    saving && "opacity-60",
-                  )}
-                >
-                  <div className="mb-0.5 text-[15px] font-normal text-[#222222]">
-                    {option.label}
-                  </div>
-                  <div className="text-[13px] font-normal text-[#6a6a6a]">{option.description}</div>
-                </button>
-              );
-            })}
-          </div>
+  const greeting = voiceCustomGreeting.trim();
+  const phone = voiceHandoffPhone?.trim();
 
-          <ToggleRow
-            label="Prenotazioni voce"
-            description="L'assistente può prenotare guide sull'agenda"
-            checked={voiceBookingEnabled}
-            onToggle={toggleBooking}
-            saving={savingKey === "booking"}
+  const panelBody: Record<PanelKind, { title: string; sub: string; body: React.ReactNode }> = {
+    handoff: {
+      title: "Numero di trasferimento",
+      sub: "Fuori orario e quando serve una persona, la chiamata passa qui.",
+      body: (
+        <div className="mt-6">
+          <FloatingField
+            label="Numero di telefono"
+            value={dPhone}
+            onChange={setDPhone}
+            placeholder="+39…"
+            maxLength={30}
+            autoFocus
+            onEnter={() => void savePanel()}
+            testId="voice-handoff-input"
           />
-          <ToggleRow
-            label="Avviso legale"
-            description="Avvisa il chiamante che la chiamata è gestita da un AI"
-            checked={voiceLegalGreetingEnabled}
-            onToggle={() => save({ voiceLegalGreetingEnabled: !voiceLegalGreetingEnabled }, "legal")}
-            saving={savingKey === "legal"}
-          />
-          <ToggleRow
-            label="Saluto personalizzato"
-            description="Messaggio iniziale personalizzato prima della conversazione"
-            checked={voiceCustomGreetingEnabled}
-            onToggle={toggleCustomGreeting}
-            saving={savingKey === "greeting-toggle"}
-            isLast={!voiceCustomGreetingEnabled}
-          />
-          <AnimatePresence initial={false}>
-            {voiceCustomGreetingEnabled && (
-              <motion.div
-                key="greeting-textarea"
-                initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-                animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-                exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-                transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                <div className="pb-1 pt-4">
-                  <div className={fieldLabelClass}>Testo del saluto</div>
-                  <textarea
-                    value={voiceCustomGreeting}
-                    onChange={(e) => setVoiceCustomGreeting(e.target.value)}
-                    onBlur={(e) => saveTextOnBlur("greeting", e.target.value)}
-                    maxLength={500}
-                    className={cn(textareaClass, "min-h-[110px]")}
-                    placeholder="Scrivi qui il messaggio che la segretaria dirà all'inizio della chiamata…"
-                  />
-                  <div className="mt-1.5 flex items-start justify-between gap-2">
-                    <div className="shrink-0 text-[13px] font-normal text-[#6a6a6a]">
-                      {voiceCustomGreeting.length}/500 caratteri
-                    </div>
-                    <div className="text-right text-[11px] font-medium leading-normal text-[#b2b2b2]">
-                      Letto all&apos;inizio di ogni chiamata, dopo l&apos;avviso legale (se attivo).
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {phoneMissing ? (
+            <p className="mt-3 text-[14px] leading-5 text-[#6a6a6a]">Con la linea attiva serve un numero.</p>
+          ) : null}
         </div>
-      )}
-
-      {/* ══ ORARI E REGISTRAZIONI ══ */}
-      {activeSubTab === "orari" && (
+      ),
+    },
+    hours: {
+      title: "Orari di ufficio",
+      sub: "Fuori orario la chiamata passa al numero di trasferimento.",
+      body: (
         <div>
-          <div className={fieldLabelClass}>Giorni attivi</div>
-          <div className="mb-4 flex flex-wrap gap-2">
-            {WEEKDAY_OPTIONS.map((day) => {
-              const active = voiceOfficeDays.includes(day.value);
-              return (
-                <button
-                  key={`voice-day-${day.value}`}
-                  type="button"
-                  onClick={() => toggleDay(day.value)}
-                  disabled={savingKey === `day-${day.value}`}
-                  className={cn(
-                    "h-10 min-w-[52px] cursor-pointer select-none rounded-[var(--radius)] bg-white px-3 text-[14px] font-normal transition-[box-shadow,color] duration-200",
-                    active
-                      ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
-                      : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
-                    savingKey === `day-${day.value}` && "opacity-60",
-                  )}
-                >
-                  {day.label}
-                </button>
-              );
-            })}
+          <div className="mt-6 text-[14px] font-semibold text-[#222222]">Giorni</div>
+          <Tiles items={DAYS} selected={dDays} onToggle={toggleDay} cols={7} small label={(d) => DAY_LABEL[d]} />
+          <div className="mt-6 text-[14px] font-semibold text-[#222222]">Orario</div>
+          <div className="mt-3 flex items-center gap-2" role="group" aria-label="Orario di ufficio">
+            <TimePickerInput value={mmToLabel(dStart)} onChange={(v) => setDStart(labelToMm(v))} minuteStep={15} className={TIME_FIELD} />
+            <span className="text-[#6a6a6a]">–</span>
+            <TimePickerInput
+              value={mmToLabel(dEnd)}
+              onChange={(v) => setDEnd(labelToMm(v))}
+              minuteStep={15}
+              maxTime="24:00"
+              className={TIME_FIELD}
+            />
           </div>
-
-          <div className="mb-4 grid grid-cols-2 gap-4">
-            <div>
-              <div className={fieldLabelClass}>Inizio</div>
-              <TimePickerInput
-                value={formatMinutes(voiceOfficeStartMinutes)}
-                onChange={(v) => saveHours(labelToMinutes(v), voiceOfficeEndMinutes)}
-                minTime="00:00"
-                maxTime="23:30"
-                minuteStep={30}
-                className="w-full justify-between py-[11px]"
+          {hoursInvalid ? (
+            <p className="mt-3 text-[14px] leading-5 text-[#6a6a6a]">
+              {dDays.length ? "La fine deve venire dopo l'inizio." : "Scegli almeno un giorno."}
+            </p>
+          ) : null}
+        </div>
+      ),
+    },
+    greeting: {
+      title: "Saluto",
+      sub: "La prima frase di ogni chiamata, dopo l'avviso legale.",
+      body: (
+        <div>
+          <div className="mt-2">
+            <SettingRow
+              title="Saluto personalizzato"
+              sub="Se lo spegni usa il saluto standard."
+              right={<InlineToggle checked={dGreetingOn} onChange={() => setDGreetingOn((v) => !v)} size="lg" />}
+            />
+          </div>
+          {dGreetingOn ? (
+            <div className={`mt-6 ${FADE}`}>
+              <div className="mb-3 text-[14px] font-semibold text-[#222222]">Testo</div>
+              <TextArea
+                value={dGreeting}
+                onChange={setDGreeting}
+                max={GREETING_MAX}
+                rows={4}
+                label="Testo del saluto"
+                placeholder="Es. «Buongiorno, ha chiamato l'autoscuola. Come posso aiutarla?»"
+                testId="voice-greeting-input"
               />
             </div>
-            <div>
-              <div className={fieldLabelClass}>Fine</div>
-              <TimePickerInput
-                value={formatMinutes(voiceOfficeEndMinutes)}
-                onChange={(v) => saveHours(voiceOfficeStartMinutes, labelToMinutes(v))}
-                minTime="00:00"
-                maxTime="23:30"
-                minuteStep={30}
-                className="w-full justify-between py-[11px]"
+          ) : null}
+        </div>
+      ),
+    },
+    transfer: {
+      title: "Trasferimento a una persona",
+      sub: "Durante la chiamata passa al numero di trasferimento quando serve.",
+      body: (
+        <div>
+          <div className="mt-2">
+            <SettingRow
+              title="Trasferisci durante la chiamata"
+              sub={phone ? `Al ${phone}.` : "Serve il numero di trasferimento."}
+              right={<InlineToggle checked={dTransferOn} onChange={() => setDTransferOn((v) => !v)} size="lg" />}
+            />
+          </div>
+          {dTransferOn ? (
+            <div className={`mt-6 ${FADE}`}>
+              <div className="mb-3 text-[14px] font-semibold text-[#222222]">Quando trasferire</div>
+              <TextArea
+                value={dRules}
+                onChange={setDRules}
+                max={RULES_MAX}
+                rows={5}
+                label="Regole di trasferimento"
+                placeholder="Es. «Se vogliono parlare con una persona» oppure «Se chiedono insistentemente i prezzi»."
+                testId="voice-rules-input"
               />
             </div>
-          </div>
-
-          <ToggleRow
-            label="Trasferimento durante chiamata"
-            description="Consenti alla segretaria AI di trasferire la chiamata al numero handoff in base a regole personalizzate"
-            checked={voiceHandoffDuringCallEnabled}
-            onToggle={() =>
-              save({ voiceHandoffDuringCallEnabled: !voiceHandoffDuringCallEnabled }, "transfer")
-            }
-            saving={savingKey === "transfer"}
-            isLast={!voiceHandoffDuringCallEnabled}
-          />
-          <AnimatePresence initial={false}>
-            {voiceHandoffDuringCallEnabled && (
-              <motion.div
-                key="rules-textarea"
-                initial={{ height: 0, opacity: 0, overflow: "hidden" }}
-                animate={{ height: "auto", opacity: 1, transitionEnd: { overflow: "visible" } }}
-                exit={{ height: 0, opacity: 0, overflow: "hidden" }}
-                transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-              >
-                <div className="border-b border-[#eeeeee] pb-4 pt-4">
-                  <div className={fieldLabelClass}>Regole di trasferimento</div>
-                  <textarea
-                    value={voiceHandoffDuringCallInstructions}
-                    onChange={(e) => setVoiceHandoffDuringCallInstructions(e.target.value)}
-                    onBlur={(e) => saveTextOnBlur("rules", e.target.value)}
-                    maxLength={1000}
-                    className={cn(textareaClass, "min-h-[70px]")}
-                    placeholder="Scrivi qui in quali casi la segretaria deve trasferire la chiamata…"
-                  />
-                  <div className="mt-1.5 text-[11px] font-medium leading-normal text-[#b2b2b2]">
-                    Es: &laquo;Se chiedono insistentemente i prezzi&raquo; oppure &laquo;Se vogliono
-                    parlare con una persona fisica&raquo;.
-                  </div>
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <ToggleRow
-            label="Registra audio"
-            description="Salva una registrazione audio della chiamata"
-            checked={voiceRecordingEnabled}
-            onToggle={() => save({ voiceRecordingEnabled: !voiceRecordingEnabled }, "recording")}
-            saving={savingKey === "recording"}
-          />
-          <ToggleRow
-            label="Trascrivi chiamate"
-            description="Genera trascrizione testuale della conversazione"
-            checked={voiceTranscriptionEnabled}
-            onToggle={() =>
-              save({ voiceTranscriptionEnabled: !voiceTranscriptionEnabled }, "transcription")
-            }
-            saving={savingKey === "transcription"}
-            isLast
+          ) : null}
+        </div>
+      ),
+    },
+    instructions: {
+      title: "Istruzioni",
+      sub: "Tono, regole e informazioni che la segretaria deve seguire.",
+      body: (
+        <div className="mt-6">
+          <TextArea
+            value={dInstructions}
+            onChange={setDInstructions}
+            max={INSTRUCTIONS_MAX}
+            rows={10}
+            label="Istruzioni personalizzate"
+            placeholder="Es. «Dai del lei. Per i prezzi rimanda alla segreteria.»"
+            testId="voice-instructions-input"
           />
         </div>
-      )}
+      ),
+    },
+  };
+  const P = panelBody[shownPanel];
 
-      {/* ══ ISTRUZIONI ══ */}
-      {activeSubTab === "istruzioni" && (
-        <div>
-          <div className={fieldLabelClass}>Istruzioni personalizzate</div>
-          <textarea
-            value={voiceInstructions}
-            onChange={(e) => setVoiceInstructions(e.target.value)}
-            onBlur={(e) => saveTextOnBlur("instructions", e.target.value)}
-            maxLength={1500}
-            className={cn(textareaClass, "min-h-[180px] leading-[1.7]")}
-            placeholder="Scrivi qui policy, tono comunicativo e regole operative che la segretaria deve seguire…"
-          />
-          <div className="mt-1.5 flex items-start justify-between gap-2">
-            <div className="shrink-0 text-[13px] font-normal text-[#6a6a6a]">
-              {voiceInstructions.length}/1500 caratteri
-            </div>
-            <div className="text-right text-[11px] font-medium leading-normal text-[#b2b2b2]">
-              Policy, tono comunicativo e regole operative dell&apos;assistente.
-            </div>
-          </div>
-        </div>
-      )}
+  return (
+    <div data-testid="voice-settings-pane" className={FADE}>
+      <section className="mt-2">
+        <SectionHead title="Linea" />
+        <SettingRow
+          testId="voice-line"
+          title="Linea attiva"
+          sub={voiceDisplayNumber ? `Risponde alle chiamate al ${voiceDisplayNumber}.` : "Risponde alle chiamate."}
+          right={
+            <InlineToggle checked={!deactivateOpen} onChange={() => setDeactivateOpen(true)} size="lg" />
+          }
+        />
+        <SettingRow
+          title="Numero di trasferimento"
+          sub={phone ? `${phone} · fuori orario e quando serve una persona` : "Nessun numero."}
+          right={<RowLink onClick={() => openPanel("handoff")}>Modifica</RowLink>}
+        />
+        <SettingRow
+          title="Orari di ufficio"
+          sub={`${daysText(voiceOfficeDays)}, ${mmToLabel(voiceOfficeStartMinutes)}–${mmToLabel(voiceOfficeEndMinutes)}. Fuori orario la chiamata passa al numero di trasferimento.`}
+          right={<RowLink onClick={() => openPanel("hours")}>Modifica</RowLink>}
+        />
+      </section>
 
-      {/* ── Tutorial attivazione linea ── */}
-      <VoiceLineTutorialModal
-        open={tutorialOpen}
-        onClose={() => setTutorialOpen(false)}
-        phoneNumber={voiceDisplayNumber ?? ""}
-        initialHandoff={voiceHandoffPhone ?? ""}
-        activating={activating}
-        onActivate={handleActivate}
-      />
+      <section className="mt-12">
+        <SectionHead title="Cosa può fare" />
+        <SettingRow
+          testId="voice-action-faq"
+          title="Rispondere alle domande"
+          sub="Orari, prezzi e documenti, dalle informazioni dell'autoscuola."
+          right={
+            <InlineToggle
+              checked={shown("action-faq", voiceAllowedActions.includes("faq"))}
+              onChange={() => toggleAction("faq")}
+              size="lg"
+            />
+          }
+        />
+        <SettingRow
+          testId="voice-action-lesson-info"
+          title="Dare informazioni sulle lezioni"
+          sub="Corsi, lezioni di teoria e guide."
+          right={
+            <InlineToggle
+              checked={shown("action-lesson_info", voiceAllowedActions.includes("lesson_info"))}
+              onChange={() => toggleAction("lesson_info")}
+              size="lg"
+            />
+          }
+        />
+        <SettingRow
+          testId="voice-booking"
+          title="Prenotare guide"
+          sub="Fissa la guida direttamente in agenda."
+          right={<InlineToggle checked={shown("booking", voiceBookingEnabled)} onChange={toggleBooking} size="lg" />}
+        />
+      </section>
 
-      {/* ── Conferma disattivazione linea ── */}
-      <AnimatePresence>
-        {deactivateOpen && (
-          <motion.div
-            key="voice-deactivate-overlay"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.12 }}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/45 p-8"
-            onClick={() => setDeactivateOpen(false)}
+      <section className="mt-12">
+        <SectionHead title="In chiamata" />
+        <SettingRow
+          title="Avviso legale"
+          sub="All'inizio dice che risponde un'intelligenza artificiale."
+          right={
+            <InlineToggle
+              checked={shown("legal", voiceLegalGreetingEnabled)}
+              onChange={() => toggleFlag("legal", { voiceLegalGreetingEnabled: !voiceLegalGreetingEnabled })}
+              size="lg"
+            />
+          }
+        />
+        <SettingRow
+          title="Saluto"
+          sub={greeting ? <Clamp>«{greeting}»</Clamp> : "Saluto standard."}
+          right={<RowLink onClick={() => openPanel("greeting")}>Modifica</RowLink>}
+        />
+        <SettingRow
+          title="Trasferimento a una persona"
+          sub={
+            voiceHandoffDuringCallEnabled ? (
+              <Clamp>{voiceHandoffDuringCallInstructions.trim() || "Acceso, senza regole."}</Clamp>
+            ) : (
+              "Spento."
+            )
+          }
+          right={<RowLink onClick={() => openPanel("transfer")}>Modifica</RowLink>}
+        />
+        <SettingRow
+          title="Istruzioni"
+          sub={voiceInstructions.trim() ? <Clamp>{voiceInstructions.trim()}</Clamp> : "Nessuna istruzione."}
+          right={<RowLink onClick={() => openPanel("instructions")}>Modifica</RowLink>}
+        />
+      </section>
+
+      <section className="mt-12">
+        <SectionHead title="Registrazioni" />
+        <SettingRow
+          title="Registra l'audio"
+          sub="Salva la registrazione di ogni chiamata."
+          right={
+            <InlineToggle
+              checked={shown("recording", voiceRecordingEnabled)}
+              onChange={() => toggleFlag("recording", { voiceRecordingEnabled: !voiceRecordingEnabled })}
+              size="lg"
+            />
+          }
+        />
+        <SettingRow
+          title="Trascrivi le chiamate"
+          sub="Salva il testo della conversazione."
+          right={
+            <InlineToggle
+              checked={shown("transcription", voiceTranscriptionEnabled)}
+              onChange={() =>
+                toggleFlag("transcription", { voiceTranscriptionEnabled: !voiceTranscriptionEnabled })
+              }
+              size="lg"
+            />
+          }
+        />
+      </section>
+
+      <SettingsSidePanel
+        open={panel !== null}
+        onClose={() => !panelSaving && setPanel(null)}
+        contentKey={`voice-${shownPanel}`}
+        footer={
+          <Btn
+            variant="primary"
+            size="lg"
+            block
+            loading={panelSaving}
+            disabled={!cur.dirty || cur.invalid}
+            onClick={() => void savePanel()}
+            data-testid="voice-panel-save"
           >
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 6 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.98, y: 4 }}
-              transition={{ duration: 0.16, ease: "easeOut" }}
-              className="relative w-[440px] max-w-[92vw] overflow-hidden rounded-[var(--radius)] bg-white text-left shadow-clay-overlay"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <div className="relative flex min-h-16 items-center justify-center border-b border-[#ebebeb] px-14">
-                <div className="text-[16px] font-semibold text-[#222222]">Disattivare la linea?</div>
-                <button
-                  type="button"
-                  onClick={() => setDeactivateOpen(false)}
-                  aria-label="Chiudi"
-                  className="absolute right-2.5 top-1/2 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
-                >
-                  <X className="size-4 text-[#222222]" strokeWidth={2} />
-                </button>
-              </div>
-              <div className="px-6 py-6 text-base font-normal leading-[1.5] text-[#222222] [text-wrap:pretty]">
-                La segretaria AI smetterà di rispondere alle chiamate. Gli allievi che chiamano non
-                riceveranno risposta finché non riattivi la linea.
-              </div>
-              <div className="flex items-center justify-between gap-3 border-t border-[#ebebeb] px-6 py-4">
-                <button
-                  type="button"
-                  onClick={() => setDeactivateOpen(false)}
-                  className="-ml-2 cursor-pointer rounded-[8px] px-2 py-[11px] text-base font-semibold text-[#222222] underline underline-offset-2 transition-colors hover:bg-[#f7f7f7]"
-                >
-                  Annulla
-                </button>
-                {/* UI v2: CTA nera come Airbnb, attesa con i puntini */}
-                <Button
-                  type="button"
-                  size="bare"
-                  onClick={handleDeactivate}
-                  loading={savingKey === "linea"}
-                  className="h-12 min-w-[140px] px-6 text-base"
-                >
-                  Disattiva
-                </Button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            Salva
+          </Btn>
+        }
+      >
+        <div>
+          <PanelTitle title={P.title} sub={P.sub} />
+          {P.body}
+        </div>
+      </SettingsSidePanel>
+
+      <Sheet open={deactivateOpen} onClose={() => savingKey !== "linea" && setDeactivateOpen(false)}>
+        <h2 className={kit.stitle}>Disattivare la linea?</h2>
+        <p className={kit.scall}>
+          La segretaria smette di rispondere alle chiamate finché non riattivi la linea.
+        </p>
+        <Btn
+          variant="primary"
+          size="lg"
+          block
+          style={{ marginTop: 24 }}
+          loading={savingKey === "linea"}
+          onClick={() => void handleDeactivate()}
+          data-testid="voice-deactivate-confirm"
+        >
+          Disattiva
+        </Btn>
+      </Sheet>
+
+      {tutorial}
     </div>
   );
 }

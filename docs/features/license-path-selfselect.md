@@ -64,7 +64,7 @@ Setting a livello autoscuola `licensePathMode: 'fixed_default' | 'student_choice
 
 **Plumbing** (`lib/actions/autoscuole-settings.actions.ts`): zod schema, tipo `AutoscuolaSettingsData`, resolver di lettura, merge in update, persistenza in `nextLimits`, backfill al passaggio a `fixed_default`.
 
-**UI** (Impostazioni → Veicoli): toggle "Scelta libera del percorso patente" (`VehiclesTab.tsx`, wiring in `AutoscuoleResourcesPage.tsx`). Attivo = `student_choice`. La card "Percorso patente di default" è visibile **solo** in `fixed_default`, con collapse animato height+opacità (`AnimatePresence`/`motion.div`, stesso idioma di `VoiceSettingsPane`). Nessuna migrazione DB, nessuna OTA (comportamento mobile guidato dalla registrazione backend).
+**UI** (Impostazioni → Veicoli): toggle "Scelta libera del percorso patente" (`VehiclesTab.tsx`, wiring in `AutoscuoleResourcesPage.tsx`). Attivo = `student_choice`. La card "Percorso patente di default" è visibile **solo** in `fixed_default`, con collapse animato height+opacità (`AnimatePresence`/`motion.div`, stesso idioma usato allora da `VoiceSettingsPane`). Nessuna migrazione DB, nessuna OTA (comportamento mobile guidato dalla registrazione backend).
 
 ## Connessioni
 

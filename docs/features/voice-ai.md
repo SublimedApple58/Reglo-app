@@ -11,7 +11,7 @@ AI voice secretary: answers incoming calls, uses company knowledge base, handles
 - `app/api/voice/twilio/` — incoming, status, recording, transfer-fallback
 - `app/api/voice/telnyx/` — call-control, tools
 - `components/pages/Autoscuole/AutoscuoleVoicePage.tsx` — pagina Segretaria (saluto con typewriter + "Chiamate in sospeso" con Info/Chiama/Fatto; modal Info con player registrazione e trascrizione quando disponibili)
-- `components/pages/Autoscuole/VoiceSettingsPane.tsx` — pane "Segretaria" dell'overlay Impostazioni (sub-tabs Linea / Comportamento ed azioni / Orari e registrazioni / Istruzioni; salvataggi immediati su toggle, su blur per le textarea)
+- `components/pages/Autoscuole/VoiceSettingsPane.tsx` — pane "Segretaria" dell'overlay Impostazioni: dal piano 004 fase 10 una pagina sola a sezioni, interruttori al tocco e testi nel pannello laterale. Dettagli in [voice-settings.md](voice-settings.md)
 - `components/pages/Autoscuole/dialogs/VoiceLineTutorialModal.tsx` — tutorial "Collega il numero": solo deviazione incondizionata ("sempre"); scelta cellulare/fisso (i codici GSM sono identici tra operatori: **21 su mobile, *21 su fisso con note per gestore); CTA "Attiva segretaria" sbloccata da tipo linea + handoff
 
 ## Web UX (redesign 2026-07)

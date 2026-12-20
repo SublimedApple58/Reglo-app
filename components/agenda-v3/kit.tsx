@@ -341,6 +341,7 @@ export function SidePanel({
   footer,
   children,
   top,
+  z,
 }: {
   open: boolean;
   onClose: () => void;
@@ -354,6 +355,8 @@ export function SidePanel({
    * la barra delle schede del telefono da scavalcare (a 390 px restava un buco).
    */
   top?: number;
+  /** Livello sopra cui aprirsi (Parco Allievi: sopra l'overlay a tutto schermo). */
+  z?: number;
 }) {
   useEscape(open, onClose);
   const [shown, setShown] = React.useState({ key: contentKey, body: children, footer, right });
@@ -383,7 +386,7 @@ export function SidePanel({
   }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null ? { top, bottom: 0 } : undefined} aria-hidden={!open}>
+    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
       <div className={s.ph}>
         <IconBtn label="Chiudi" onClick={onClose}>
           <IcoClose />

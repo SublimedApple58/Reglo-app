@@ -151,12 +151,20 @@ export function SectionHead({ title, sub, action }: { title: string; sub?: strin
 }
 
 /** Bottone secondario vero (bordo #222), come «Aggiungi malattia». */
-export function OutlineButton({ children, onClick }: { children: React.ReactNode; onClick: () => void }) {
+export function OutlineButton({
+  children,
+  onClick,
+  className,
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  className?: string;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98]"
+      className={`inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98]${className ? ` ${className}` : ""}`}
     >
       {children}
     </button>
