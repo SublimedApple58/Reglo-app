@@ -434,6 +434,8 @@ Test: `tests/unit/road/road-auto-end.test.ts` (regole e job), `tests/unit/road/r
 
 ## UI v2, piano 005 (20/12/2026, worktree `web-v2`, branch `feat/web-ui-v2`)
 
+- **Auto 3D nelle righe** (Tiziano, 20/12/2026): `RoadCarThumb` in `road-ui.tsx` = PNG 3/4 del colore del veicolo (`roadCarImages`) su quadratino grigio tenue 56 px, a sinistra delle righe di Dal vivo (grigia con segnale perso), «In sede», Oggi e Storico; skeleton `RowsSkeleton car`. Sulle mappe restano le auto viste dall'alto.
+
 La sezione Road è stata rifatta nello stile UI v2 come Allievi, Agenda v3 e Impostazioni (`plans/ui/005-giro-finale-v2.md`). Niente backend né API toccati, nessuna funzione tolta. **A differenza di Agenda e Allievi, Road è rifatta sul posto: non c'è un `?v2=0` che riapra la vecchia.**
 
 **File nuovi**

@@ -11,7 +11,7 @@ import * as React from "react";
 
 import { Btn, Choice, FieldInput, IcoFilters, IcoPrev, IcoSearch, IconBtn, Row, Rows, Sheet, TextLink } from "@/components/agenda-v3/kit";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock, SkCircle } from "@/components/ui/skeleton-v2";
 import { cn } from "@/lib/utils";
 import type { RoadOption } from "./road-cache";
 
@@ -132,13 +132,13 @@ export function RoadError({ message, onRetry }: { message: string; onRetry: () =
 }
 
 /** Righe fantasma con la stessa impalcatura delle righe vere (avatar, due righe, a destra i numeri). */
-export function RowsSkeleton({ rows = 6, lead = true, height = 76 }: { rows?: number; lead?: boolean; height?: number }) {
+export function RowsSkeleton({ rows = 6, lead = true, height = 76, car = false }: { rows?: number; lead?: boolean; height?: number; car?: boolean }) {
   return (
     <div aria-hidden>
       {Array.from({ length: rows }, (_, i) => (
         <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb]" style={{ height }}>
           {lead ? <SkBar w={44} h={14} className="max-md:hidden" /> : null}
-          <SkCircle size={40} />
+          {car ? <SkBlock className="size-14 shrink-0" /> : <SkCircle size={40} />}
           <div className="grid min-w-0 flex-1 gap-2">
             <SkBar w={`${42 - (i % 3) * 7}%`} h={14} />
             <SkBar w={`${30 - (i % 2) * 6}%`} h={12} />

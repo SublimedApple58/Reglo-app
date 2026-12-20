@@ -4,10 +4,9 @@ import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { Btn, IcoChev } from "@/components/agenda-v3/kit";
-import { NameAvatar } from "@/components/ui/name-avatar";
 import { roadApi, type RoadHistoryItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
-import { durationMin, groupLine, hhmm, km, shortDay, roadSessionName } from "./road-ui";
+import { durationMin, groupLine, RoadCarThumb, hhmm, km, shortDay, roadSessionName } from "./road-ui";
 import {
   historyKey,
   historyParams,
@@ -49,7 +48,7 @@ const DEFAULT_DAYS = "30";
 
 /** Colonne: giorno · allievo · durata · km · segnalazioni · ›. */
 const GRID =
-  "grid grid-cols-[40px_minmax(0,1fr)_16px] items-center gap-x-4 md:grid-cols-[88px_40px_minmax(0,1.3fr)_64px_80px_minmax(0,1fr)_16px]";
+  "grid grid-cols-[56px_minmax(0,1fr)_16px] items-center gap-x-4 md:grid-cols-[88px_56px_minmax(0,1.3fr)_64px_80px_minmax(0,1fr)_16px]";
 
 function filtersFrom(sp: URLSearchParams | ReturnType<typeof useSearchParams>): HistoryFilters {
   const days = sp.get("days");
@@ -202,7 +201,7 @@ export function RoadHistoryView({
       {!items && error ? <RoadError message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
       {!items && !error ? (
         <div className="border-t border-[#ebebeb]">
-          <RowsSkeleton />
+          <RowsSkeleton car />
         </div>
       ) : null}
       {items && items.length === 0 ? (
@@ -243,7 +242,7 @@ export function RoadHistoryView({
                     {s.endedAt ? `–${hhmm(s.endedAt)}` : ""}
                   </small>
                 </span>
-                <NameAvatar name={name} size={40} />
+                <RoadCarThumb color={s.lesson.carColor} />
                 <span className="min-w-0">
                   <span className="block truncate text-[16px] text-[#222222]" data-testid="road-history-student">
                     {name}

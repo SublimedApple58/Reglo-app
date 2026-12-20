@@ -355,3 +355,25 @@ export function roadSessionName(
   }
   return lesson?.student?.name ?? "Allievo";
 }
+
+/**
+ * Auto 3D della riga (Dal vivo, In sede, Oggi, Storico): il PNG trasparente
+ * del colore del veicolo su un quadratino grigio tenue. Tornata il 20/12/2026
+ * su richiesta di Tiziano (le iniziali al suo posto erano solo testo).
+ * `stale`: segnale perso (REG-695) → auto grigia.
+ */
+export function RoadCarThumb({ color, stale, className }: { color?: string | null; stale?: boolean; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "grid size-14 shrink-0 place-items-center rounded-[var(--radius)] bg-[#f7f7f7] transition-[filter,opacity] duration-300 ease-out",
+        stale && "opacity-60 grayscale",
+        className,
+      )}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={roadCarImages(color).threeQuarter} alt="" className="block w-12" draggable={false} />
+    </span>
+  );
+}

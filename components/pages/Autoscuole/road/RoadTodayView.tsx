@@ -5,10 +5,9 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 
 import { IcoChev } from "@/components/agenda-v3/kit";
-import { NameAvatar } from "@/components/ui/name-avatar";
 import type { RoadTodayItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
-import { groupLine, hhmm, km, RoadStatusChip, roadSessionName, romeYmd, type RoadStatusKind } from "./road-ui";
+import { groupLine, hhmm, RoadCarThumb, km, RoadStatusChip, roadSessionName, romeYmd, type RoadStatusKind } from "./road-ui";
 import { loadToday, peek, TODAY_KEY } from "./road-cache";
 import { FADE, markerSummary, ROAD_ROW, ROAD_ROW_HOVER, RoadEmpty, RoadError, RoadToolbar, RowsSkeleton } from "./road-v2";
 
@@ -23,7 +22,7 @@ export function todayStatus(item: RoadTodayItem, now: number): RoadStatusKind {
 
 /** Colonne della riga: ora · allievo · stato · km · segnalazioni · ›. */
 const GRID =
-  "grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-x-4 md:grid-cols-[56px_40px_minmax(0,1.3fr)_150px_80px_minmax(0,1fr)_16px]";
+  "grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-x-4 md:grid-cols-[56px_56px_minmax(0,1.3fr)_150px_80px_minmax(0,1fr)_16px]";
 
 /**
  * «Oggi»: le guide di oggi (singole e di gruppo) con lo stato Road di
@@ -92,7 +91,7 @@ export function RoadTodayView({
       {!items && error ? <RoadError message={error} onRetry={() => void load()} /> : null}
       {!items && !error ? (
         <div className="border-t border-[#ebebeb]">
-          <RowsSkeleton />
+          <RowsSkeleton car />
         </div>
       ) : null}
 
@@ -132,7 +131,7 @@ export function RoadTodayView({
                   {hhmm(it.startsAt)}
                   <small className="block text-[14px] text-[#6a6a6a]">{hhmm(it.endsAt)}</small>
                 </span>
-                <NameAvatar name={name} size={40} />
+                <RoadCarThumb color={it.carColor} />
                 <span className="min-w-0">
                   <span className="block truncate text-[16px] text-[#222222]">{name}</span>
                   <span className="block truncate text-[14px] text-[#6a6a6a]">

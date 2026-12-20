@@ -39,9 +39,9 @@ import {
   SymbolTile,
   ZoomControls,
   roadSessionName,
+  RoadCarThumb,
 } from "./road-ui";
 import { Btn, IcoClose, IconBtn } from "@/components/agenda-v3/kit";
-import { NameAvatar } from "@/components/ui/name-avatar";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle, RowsSkeleton } from "./road-v2";
 
@@ -379,7 +379,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
         </div>
 
         <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
-          {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} /> : null}
+          {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} car /> : null}
           {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
           {live && sessions.length === 0 ? (
@@ -405,11 +405,11 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
                     aria-pressed={isSel}
                     onClick={() => setSelectedId((cur) => (cur === s.id ? null : s.id))}
                     className={cn(
-                      "relative -mx-3 grid w-[calc(100%+24px)] cursor-pointer grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius)] px-3 pb-5 pt-3 text-left transition-[background-color,box-shadow] duration-200",
+                      "relative -mx-3 grid w-[calc(100%+24px)] cursor-pointer grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius)] px-3 pb-5 pt-3 text-left transition-[background-color,box-shadow] duration-200",
                       isSel ? "bg-white shadow-[inset_0_0_0_2px_#222222]" : "hover:bg-[#f7f7f7]",
                     )}
                   >
-                    <NameAvatar name={name} size={40} className={cn("transition-opacity duration-300", lost && "opacity-50")} />
+                    <RoadCarThumb color={s.lesson.carColor} stale={!!lost} />
                     <span className="min-w-0">
                       <span className="block truncate text-[16px] text-[#222222]">{name}</span>
                       <span className="block truncate text-[14px] text-[#6a6a6a]" data-testid="road-live-who">
@@ -446,8 +446,9 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
               <RoadSectionTitle title="In sede" className="mt-6" />
               <div className="mt-2 border-t border-[#ebebeb]">
                 {live.atBase.map((v) => (
-                  <div key={v.id} className="flex min-h-16 items-center justify-between gap-3 border-b border-[#ebebeb] py-2">
-                    <span className="min-w-0">
+                  <div key={v.id} className="flex min-h-[72px] items-center gap-3 border-b border-[#ebebeb] py-2">
+                    <RoadCarThumb color={v.carColor} />
+                    <span className="min-w-0 flex-1">
                       <span className="block truncate text-[16px] text-[#222222]">{v.name}</span>
                       {v.plate ? <span className="block truncate text-[14px] text-[#6a6a6a]">{formatPlate(v.plate)}</span> : null}
                     </span>
