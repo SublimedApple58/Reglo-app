@@ -93,7 +93,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
           </DialogHeader>
           <DialogDescription className="mt-5 text-[16px] leading-[1.5] text-[#222222]">
             L&apos;account si blocca subito. Nessun dato viene cancellato, ma{" "}
-            <span className="font-semibold text-foreground">non potrai riattivarlo tu</span>: lo
+            non potrai riattivarlo tu: lo
             sblocco lo fa solo Reglo.
           </DialogDescription>
 
@@ -135,7 +135,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
           </div>
 
           <label className="mt-5 block text-sm font-normal text-[#6a6a6a]">
-            Per confermare scrivi <span className="font-semibold text-foreground">{companyName}</span>
+            Per confermare scrivi <span className="text-[#222222]">{companyName}</span>
             <input
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
