@@ -70,7 +70,8 @@ import {
   TextLink,
   styles as s,
 } from "./kit";
-import { blockReasonLabel, type BlockKind } from "./model";
+import { blockReasonLabel, hm, type BlockKind } from "./model";
+import { cancellationNoticeLabel, cancelledByLabel, isShortNotice, lateCancellationLabel } from "@/lib/autoscuole/cancelled-lesson-blocks";
 import type { BlockHit } from "./Grid";
 import {
   loadLocations,
@@ -1156,27 +1157,27 @@ function useGroup(ctx: Ctx | null): PanelContent | null {
           {seats.map((p) => {
             const name = p.studentName ?? "Allievo";
             const v: Presence | null = p.attendance === "present" ? "present" : p.attendance === "absent" ? "absent" : null;
+            const sub = [p.vehicleName, v && p.outcomeBy?.name && p.outcomeAt ? `${p.outcomeBy.name} · ${stamp(p.outcomeAt)}` : null].filter(Boolean).join(" · ");
             return (
-              <div key={p.appointmentId} className={s.it} style={{ flexWrap: "wrap", paddingBlock: 8 }}>
-                <Face name={name} />
-                <span className={s.grow}>
-                  {name}
-                  {(p.vehicleName || (v && p.outcomeBy?.name)) && (
-                    <small>{v && p.outcomeBy?.name && p.outcomeAt ? `${p.outcomeBy.name} · ${stamp(p.outcomeAt)}` : p.vehicleName}</small>
-                  )}
-                </span>
+              <div key={p.appointmentId} className={s.seat}>
+                <div className={s.seatHead}>
+                  <Face name={name} />
+                  <span className={s.grow}>
+                    <span className={s.seatName}>{name}</span>
+                    {sub && <small>{sub}</small>}
+                  </span>
+                </div>
                 {started && (
-                  <div style={{ width: 184, flex: "none" }}>
-                    <SegmentedControl
-                      className={cn(s.segOut, v === "present" && s.outYes, v === "absent" && s.outNo)}
-                      value={v}
-                      onChange={(x) => void run(p.appointmentId, () => setGroupLessonSeatOutcome({ appointmentId: p.appointmentId, outcome: x }))}
-                      options={[
-                        { value: "present", label: "Presente" },
-                        { value: "absent", label: "Assente" },
-                      ]}
-                    />
-                  </div>
+                  <SegmentedControl
+                    fluid
+                    className={cn(s.segOut, s.segFull, v === "present" && s.outYes, v === "absent" && s.outNo)}
+                    value={v}
+                    onChange={(x) => void run(p.appointmentId, () => setGroupLessonSeatOutcome({ appointmentId: p.appointmentId, outcome: x }))}
+                    options={[
+                      { value: "present", label: "Presente" },
+                      { value: "absent", label: "Assente" },
+                    ]}
+                  />
                 )}
               </div>
             );
@@ -1285,8 +1286,14 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
   const name = formatStudentName(a.student, nameOrder);
   const office = Boolean(ctx.boot.meta?.officeNotes);
   const curNote = note ?? a.agendaNote ?? "";
-  const by = a.cancelledBy?.name;
-  const at = a.cancelledAt ? stamp(toDate(a.cancelledAt).toISOString()) : null;
+  const cancelledAt = a.cancelledAt ? toDate(a.cancelledAt) : null;
+  const at = cancelledAt ? stamp(cancelledAt.toISOString()) : null;
+  // stesse righe del riquadro di oggi (CancelledLessonBlock)
+  const notice = cancellationNoticeLabel(start, cancelledAt);
+  const shortNotice = isShortNotice(start, cancelledAt);
+  const late = lateCancellationLabel(a.lateCancellationAction ?? null);
+  const pendingLate = !late && !!cancelledAt && !!a.penaltyCutoffAt && cancelledAt > toDate(a.penaltyCutoffAt) && a.cancelledBy?.role === "student";
+  const offer = a.slotFillOffer;
   const ids = rows.map((r) => r.id);
 
   const body = (
@@ -1314,17 +1321,25 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
         </Btn>
       </div>
       <Rows>
-        {(by || at) && (
-          <Row k="Annullata">
-            {[by, at].filter(Boolean).join(" · ")}
+        <Row k="Quando">{at ?? "—"}</Row>
+        <Row k="Da chi">{cancelledByLabel(a.cancelledBy)}</Row>
+        <Row k="Preavviso">{[notice ?? "—", shortNotice ? "meno di 24 ore" : null].filter(Boolean).join(" · ")}</Row>
+        {late && <Row k="Penale">{late}</Row>}
+        {pendingLate && <Row k="Penale">Da decidere in Cancellazioni tardive</Row>}
+        {a.creditRefundedAt && <Row k="Credito">Guida restituita all&apos;allievo</Row>}
+        {offer && (
+          <Row k="Posto" wrap>
+            {toDate(offer.expiresAt).getTime() < Date.now()
+              ? `Offerto agli allievi, nessuno l'ha preso${offer.declined ? ` (${offer.declined} no)` : ""}`
+              : `Offerto agli allievi alle ${hm(toDate(offer.sentAt).getHours() * 60 + toDate(offer.sentAt).getMinutes())}, in attesa`}
           </Row>
         )}
-        {a.cancellationReason && <Row k="Motivo">{a.cancellationReason}</Row>}
         {a.instructor && (
           <Row k="Istruttore" face={{ name: a.instructor.name }}>
             {a.instructor.name}
           </Row>
         )}
+        {initialTypes(a).length > 0 && <Row k="Tipo">{typeLabel(initialTypes(a))}</Row>}
         {a.vehicle && <Row k="Veicolo">{a.vehicle.name}</Row>}
       </Rows>
       {office && (

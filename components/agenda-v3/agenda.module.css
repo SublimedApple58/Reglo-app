@@ -445,6 +445,11 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.row .vWrap {
+  white-space: normal;
+  padding-block: 18px;
+  line-height: 1.4;
+}
 .muted {
   color: var(--ink2);
 }
@@ -1257,6 +1262,18 @@
 .wkv .short .evS {
   display: none;
 }
+/* blocchi bassi (es. pausa di 15 min): una sola riga centrata, testo più piccolo */
+.ev.tiny {
+  display: flex;
+  align-items: center;
+  padding-block: 0;
+}
+.tiny .evN {
+  display: block;
+  min-width: 0;
+  font-size: 12px;
+  line-height: 14px;
+}
 /* corsie affiancate quando due blocchi si sovrappongono */
 .kAnnullata .evN {
   text-decoration: line-through;
@@ -1417,4 +1434,41 @@ button.it:active {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* partecipante del gruppo: nome e una riga sotto, presenza a tutta larghezza su riga propria */
+.seat {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+.seatHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.seatHead .face {
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
+}
+.seatName {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.seatHead small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--ink2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.segOut.segFull {
+  width: 100%;
+  margin-top: 12px;
 }

@@ -268,6 +268,8 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   const top = ((Math.max(b.startMin, h0 * 60) - h0 * 60) / 60) * HH;
   const height = Math.max(18, ((b.endMin - Math.max(b.startMin, h0 * 60)) / 60) * HH);
   const short = b.endMin - b.startMin <= 30;
+  // sotto i 26 px non ci stanno due righe: solo il titolo, centrato, mai lettere tagliate a metà
+  const tiny = height - 3 < 26;
   const lanes = b.lanes > 1;
   const style: React.CSSProperties = {
     top: top + 1,
@@ -284,7 +286,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   };
   return (
     <div
-      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short)}
+      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tiny && s.tiny)}
       style={style}
       data-ids={b.appointmentIds.join(",") || undefined}
       data-key={b.baseKey}
@@ -294,7 +296,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       title={`${b.title} · ${b.range}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
-      <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>
+      {!tiny && <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>}
     </div>
   );
 });

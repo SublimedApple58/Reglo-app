@@ -147,7 +147,10 @@ export function Row({
   face,
   sub,
   onClick,
+  wrap,
 }: {
+  /** Testo lungo: va a capo invece dei puntini. */
+  wrap?: boolean;
   k: React.ReactNode;
   children: React.ReactNode;
   face?: { name: string; src?: string | null };
@@ -158,7 +161,7 @@ export function Row({
     <>
       <span className={s.k}>{k}</span>
       {face && <Face name={face.name} src={face.src} />}
-      <span className={s.v}>
+      <span className={cn(s.v, wrap && s.vWrap)}>
         {children}
         {sub && <small className={s.small}>{sub}</small>}
       </span>
