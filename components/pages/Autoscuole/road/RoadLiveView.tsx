@@ -360,7 +360,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
       <RoadMarkerStyles />
       {/* ── pannello sinistro ── */}
       <div
-        className="flex h-auto flex-col rounded-[var(--radius)] border border-[#ebebeb] px-4 pb-4 pt-5 leading-[1.25] lg:h-[calc(100vh-230px)] lg:min-h-[560px]"
+        className="flex h-auto flex-col pb-4 pt-1 leading-[1.25] lg:h-[calc(100vh-230px)] lg:min-h-[560px]"
         data-testid="road-live-panel"
       >
         <div className="flex items-baseline justify-between px-1.5">

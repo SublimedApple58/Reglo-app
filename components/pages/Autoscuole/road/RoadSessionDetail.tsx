@@ -762,7 +762,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
         </div>
 
         <div className="grid content-start gap-3.5 leading-[1.25]">
-          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="border-b border-[#ebebeb] pb-5 pt-1">
             <div className={cn("grid", yard ? "grid-cols-2" : "grid-cols-3")}>
               {yard ? null : <Big value={detail ? km(meters) : "–"} unit="km" label="Percorsi" />}
               <Big value={detail ? String(minutes) : "–"} unit="min" label={yard ? "In piazzale" : sel ? "Alla guida" : "Di guida"} divided={!yard} />
@@ -798,7 +798,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
             />
           ) : null}
 
-          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-markers">
+          <div className="border-b border-[#ebebeb] pb-5 pt-1" data-testid="road-detail-markers">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               Segnalazioni <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
             </h4>
@@ -904,7 +904,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           {detail?.hotspotChecks?.length ? <RoadHotspotChecksBlock checks={detail.hotspotChecks} /> : null}
 
           {isGroup && !sel ? null : (
-          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="border-b border-[#ebebeb] pb-5 pt-1">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               {sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"}
               {evaluation ? (
@@ -947,7 +947,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               href={roadViewHref(locale, "history", { student: studentId, days: "all" })}
               onClick={rememberPrev}
               data-testid="road-detail-student-history"
-              className="flex items-center justify-between gap-3 rounded-[var(--radius)] border border-[#ebebeb] px-5 py-4 transition-colors duration-200 hover:bg-[#fafafa]"
+              className="flex min-h-11 items-center justify-between gap-3 border-b border-[#ebebeb] pb-5 pt-1 [&_b]:underline-offset-2 hover:[&_b]:underline"
             >
               <b className="text-[15px] font-semibold text-[#222222]">Le guide di {firstName(student)} in Road</b>
               <ChevronRight className="size-4 shrink-0 text-[#b0b0b0]" strokeWidth={2} />
@@ -1024,7 +1024,7 @@ function GroupPeopleBlock({
         .reduce((a, t) => a + Math.max(0, (t.endedAt ? new Date(t.endedAt).getTime() : end) - new Date(t.startedAt).getTime()), 0) / 60000,
     );
   return (
-    <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-people">
+    <div className="border-b border-[#ebebeb] pb-5 pt-1" data-testid="road-detail-people">
       <h4 className="text-[15.5px] font-semibold text-[#222222]">Gli allievi</h4>
       <div className="mt-1.5">
         {people.map((p, i) => {
@@ -1148,7 +1148,7 @@ function Big({ value, unit, label, divided }: { value: string; unit?: string; la
  */
 function RoadHotspotChecksBlock({ checks }: { checks: NonNullable<RoadDetail["hotspotChecks"]> }) {
   return (
-    <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-hotspot-checks">
+    <div className="border-b border-[#ebebeb] pb-5 pt-1" data-testid="road-detail-hotspot-checks">
       <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
         Ripassi sui punti critici
         <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
@@ -1197,7 +1197,7 @@ function RoadPlanBlock({
 }) {
   const done = reached ? reached.reached.length : null;
   return (
-    <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-plan">
+    <div className="border-b border-[#ebebeb] pb-5 pt-1" data-testid="road-detail-plan">
       <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
         Giro
         <span className="text-[13px] font-medium text-[#6a6a6a]">

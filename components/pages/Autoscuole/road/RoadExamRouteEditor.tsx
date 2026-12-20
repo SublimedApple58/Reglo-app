@@ -649,7 +649,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
         </div>
 
         <div className="grid content-start gap-3.5 leading-[1.25]">
-          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="border-b border-[#ebebeb] pb-5 pt-1">
             <label className="block text-[13px] font-medium text-[#6a6a6a]" htmlFor="er-name">
               Nome
             </label>
@@ -709,7 +709,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
             </p>
           </div>
 
-          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="border-b border-[#ebebeb] pb-5 pt-1">
             <div className="grid grid-cols-2">
               <div>
                 <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]" data-testid="road-exam-km">
@@ -743,7 +743,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
             </div>
           </div>
 
-          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-exam-points">
+          <div className="border-b border-[#ebebeb] pb-5 pt-1" data-testid="road-exam-points">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               Punti <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di passaggio</span>
             </h4>

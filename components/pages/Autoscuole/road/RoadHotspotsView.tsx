@@ -239,9 +239,9 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   const maxErrors = hotspots?.[0]?.errors ?? 0;
 
   return (
-    <div className="rounded-[var(--radius)] border border-[#ebebeb] leading-[1.25]" data-testid="road-hotspots">
+    <div className="leading-[1.25]" data-testid="road-hotspots">
       <HotspotStyles />
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 pb-4">
         <p className="text-[13.5px] text-[#6a6a6a]">Dalle segnalazioni «da migliorare» delle guide</p>
         <div className="grid w-full grid-cols-2 gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <FilterSelect value={period} onChange={setPeriod} options={[...PERIODS]} />
@@ -253,11 +253,11 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
         </div>
       </div>
 
-      <div className="grid border-t border-[#ebebeb] lg:grid-cols-[minmax(0,1fr)_400px]">
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div
           className={cn(
             ROAD_MAP_BOX_CLASS,
-            "h-[340px] rounded-none border-0 sm:h-[420px] lg:h-[calc(100vh-330px)] lg:min-h-[520px] lg:rounded-bl-[24px]",
+            "h-[340px] sm:h-[420px] lg:h-[calc(100vh-330px)] lg:min-h-[520px]",
           )}
         >
           <div className="absolute inset-0">
@@ -270,7 +270,7 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
 
         <div
           ref={panelRef}
-          className="relative min-h-[160px] scroll-mt-20 border-t border-[#ebebeb] lg:max-h-[calc(100vh-330px)] lg:min-h-[520px] lg:overflow-y-auto lg:border-l lg:border-t-0"
+          className="relative min-h-[160px] scroll-mt-20 lg:max-h-[calc(100vh-330px)] lg:min-h-[520px] lg:overflow-y-auto"
         >
           {error ? <p className="px-5 py-5 text-[13.5px] text-[#6a6a6a]">{error}</p> : null}
           {!hotspots && !error ? <ListSkeleton /> : null}
@@ -424,8 +424,8 @@ function HotspotRow({
       onClick={onSelect}
       data-testid="road-hotspot-row"
       className={cn(
-        "hs-row grid w-full cursor-pointer grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3 rounded-[var(--radius)] px-2.5 py-3.5 text-left hover:bg-[#fafafa]",
-        divided && "border-t border-[#f2f2f2]",
+        "hs-row grid w-full cursor-pointer grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3 px-2.5 py-3.5 text-left hover:bg-[#f7f7f7]",
+        divided && "border-t border-[#ebebeb]",
       )}
     >
       <span className="mt-px grid size-7 place-items-center rounded-full bg-[#222222] text-[12.5px] font-semibold text-white">{n}</span>
@@ -489,7 +489,7 @@ function HotspotDetailPanel({
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 rounded-[var(--radius)] border border-[#ebebeb] px-4 py-3.5">
+      <div className="mt-4 grid grid-cols-3 border-y border-[#ebebeb] py-3.5">
         <Num value={h.errors} label="Errori" />
         <Num value={h.students} label="Allievi" divided />
         <Num value={h.sessions} label="Guide" divided />
@@ -537,8 +537,8 @@ function HotspotDetailPanel({
                 href={studentHref(locale, s.id)}
                 data-testid="road-hotspot-student"
                 className={cn(
-                  "hs-row -mx-2 flex items-center justify-between gap-3 rounded-[12px] px-2 py-2.5 text-[14px] hover:bg-[#fafafa]",
-                  i > 0 && "border-t border-[#f2f2f2]",
+                  "hs-row -mx-2 flex items-center justify-between gap-3 px-2 py-2.5 text-[14px] hover:bg-[#f7f7f7]",
+                  i > 0 && "border-t border-[#ebebeb]",
                 )}
               >
                 <span className="truncate font-medium text-[#222222]">{s.name ?? "Allievo"}</span>

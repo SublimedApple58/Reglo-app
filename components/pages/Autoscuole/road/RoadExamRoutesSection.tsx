@@ -92,20 +92,17 @@ export function RoadExamRoutesSection() {
         <span className="text-[13.5px] font-normal leading-[1.5] text-[#6a6a6a]">
           Sulla mappa dei punti critici vedi quali errori cadono proprio lì; il giro li propone agli allievi.
         </span>
-        <span className="shrink-0 text-[13px] font-medium text-[#6a6a6a]">
-          {routes ? (active.length === 1 ? "1 percorso" : `${active.length} percorsi`) : ""}
-        </span>
       </div>
 
-      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]">
+      <div className="mt-2">
         {!routes ? (
-          <div className="space-y-3 p-[18px]">
+          <div className="space-y-3 py-[18px]">
             <Skeleton className="h-12 w-full" />
             <Skeleton className="h-12 w-2/3" />
           </div>
         ) : null}
         {routes && active.length === 0 ? (
-          <div className="flex items-center gap-4 px-[18px] py-5" data-testid="road-exam-routes-empty">
+          <div className="flex items-center gap-4 py-5" data-testid="road-exam-routes-empty">
             <RouteThumb path={[]} />
             <div className="min-w-0 text-[14px] leading-[1.45] text-[#6a6a6a]">
               <b className="block font-medium text-[#222222]">Ancora nessun percorso d&apos;esame</b>
@@ -116,7 +113,7 @@ export function RoadExamRoutesSection() {
         ) : null}
         {groups.map((g, gi) => (
           <div key={g.key || "none"} className={cn(gi > 0 && "border-t border-[#ebebeb]")} data-testid="road-exam-group">
-            <div className="flex items-center justify-between gap-3 px-[18px] pb-1.5 pt-4">
+            <div className="flex items-center justify-between gap-3 pb-1.5 pt-4">
               <span className="flex min-w-0 items-center gap-2.5">
                 <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#f1f1f1] text-[12px] font-semibold text-[#222222] shadow-[0_0_0_1px_rgba(17,17,17,0.05)]">
                   {g.name ? initials(g.name) : <UserRound className="size-4 text-[#8e8e8e]" strokeWidth={1.8} />}
@@ -185,7 +182,7 @@ export function RoadExamRoutesSection() {
         ))}
         {routes ? (
           <div
-            className="flex flex-wrap items-center justify-between gap-3 rounded-b-[18px] border-t border-[#f0f0f0] bg-[#fcfcfc] px-[18px] py-3.5"
+            className="flex flex-wrap items-center justify-between gap-3 border-t border-[#ebebeb] py-3.5"
           >
             {archived.length ? (
               <button
@@ -212,7 +209,7 @@ export function RoadExamRoutesSection() {
       </div>
 
       {showArchived && archived.length ? (
-        <div className="mt-3 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="road-exam-archived">
+        <div className="mt-1 border-t border-[#ebebeb]" data-testid="road-exam-archived">
           {archived.map((r, i) => (
             <Row key={r.id} route={r} first={i === 0} muted>
               <button
@@ -255,7 +252,7 @@ function Row({
   return (
     <div
       data-testid="road-exam-route-row"
-      className={cn("er-list-row flex min-h-[72px] items-center gap-3.5 px-[18px] py-3", !first && "border-t border-[#f0f0f0]")}
+      className={cn("er-list-row flex min-h-[72px] items-center gap-3.5 py-3", !first && "border-t border-[#ebebeb]")}
     >
       <RouteThumb path={route.path} muted={muted} />
       <div className="min-w-0 flex-1">
