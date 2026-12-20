@@ -136,7 +136,15 @@ orologio.
 - **Flussi a passi centrati** (genitore, invito, onboarding): da `md` la CTA
   segue subito il contenuto; la barra fissa in fondo solo su telefono.
 - Dati già in mano = niente skeleton; lo skeleton ha la forma vera e sfuma
-  nei dati.
+  nei dati. Web v2: sistema unico `components/ui/skeleton-v2.tsx` (`SkBar`,
+  `SkCircle`, `SkBlock`, `SkeletonSwap` = dissolvenza di 200 ms, contenuto
+  montato sotto, niente spostamenti). Lo skeleton usa le classi della
+  schermata vera; ciò che dipende dai dati (numero di colonne, larghezze)
+  si ricorda dall'ultima visita. Esempio: `components/agenda-v3/AgendaSkeleton.tsx`.
+- **Ricerca nelle barre delle pagine**: sempre `ExpandingSearch`
+  (`components/ui/expanding-search.tsx`), un bottone con la lente che si
+  allarga; mai un campo sempre aperto. Dentro le viste di scelta (elenco in
+  un foglio) il campo resta aperto e col fuoco.
 
 **Prima di dire finito**: catture a 1440 (e 390 dove serve) di ogni
 schermata toccata; `data-testid` e `aria-label` invariati.

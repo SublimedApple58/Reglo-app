@@ -9,7 +9,9 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 | `AgendaV3Page.tsx` | Toolbar, stato del pannello unico (`detail | move | new | request`), bozza in griglia, `?date=`, `?guideRequestId=` |
 | `Grid.tsx` | Giorno, Settimana con tutti, Settimana di un istruttore. Gesti sul DOM (trascina, allunga, disegna, scorrimento ai bordi, quarti d'ora), `zoom` = altezza righe |
 | `model.ts` | Dal bootstrap ai blocchi: colori di Aspetto, corsie, fasce fuori disponibilità |
-| `use-agenda-data.ts` | Stessa rotta bootstrap dell'Agenda di prima, cache per settimana, «fuori disponibilità» |
+| `agenda-cache.ts` | Cache per settimana e richieste (bootstrap, `GET /api/autoscuole/agenda/availability`, `GET /api/autoscuole/settings`, in parallelo: niente server action, che Next mette in fila). `prefetchAgenda()` parte dal guscio delle schede prima del codice dell'Agenda; impalcatura dell'ultima visita per lo skeleton (`reglo-agenda-v3-layout`) |
+| `use-agenda-data.ts` | Hook della settimana sopra la cache: settimane vicine, rinfreschi silenziosi, «fuori disponibilità»; al primo caricamento aspetta anche le impostazioni (colori) |
+| `AgendaSkeleton.tsx` | Skeleton con le classi e le misure della griglia vera (`AgendaGridSkeleton` sopra la griglia mentre arrivano i dati; `AgendaSkeleton` pagina intera mentre arriva il codice) |
 | `DetailPanel.tsx` | Dettaglio di guida, esame, guida annullata (con «Assegna sostituto»), eventi, e `AgendaPanel` (un solo `SidePanel` per tutto) |
 | `GroupPanel.tsx` | Guida di gruppo con la gestione completa (partecipanti, moto per posto con scambio, inviti, posti, veicoli, nota). Al posto di `GroupLessonManageDialog` |
 | `MovePanel.tsx` | «Spostare la guida?» / «Cambiare la durata?» dopo un gesto, e «Sposta» dal pannello |
