@@ -18,7 +18,8 @@ import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from 
 
 export type GridView = "day" | "week" | "one";
 
-const HH = 64;
+/** Altezza di un'ora in px: 64 × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
+let HH = 64;
 const CW_DAY = 184;
 const CW_WEEK = 92;
 const CW_ONE = 180;
@@ -43,6 +44,8 @@ const vivid = (hex: string) => `oklch(from ${hex} 0.875 min(calc(c * 3), 0.11) h
 type Origin = { x: number; y: number };
 
 export type GridProps = {
+  /** «Altezza righe» (1 = 64 px l'ora). */
+  zoom?: number;
   view: GridView;
   model: WeekModel | null;
   /** Giorni della Settimana (già filtrati). */
@@ -113,7 +116,8 @@ function hitOf(el: HTMLElement): BlockHit {
 /** Larghezza del pannello laterale: il blocco toccato non deve finirci sotto. */
 const PANEL_W = 440;
 
-export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange }: GridProps) {
+export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange, zoom = 1 }: GridProps) {
+  HH = Math.round(64 * zoom);
   const refs = {
     day: React.useRef<HTMLDivElement>(null),
     week: React.useRef<HTMLDivElement>(null),
@@ -491,7 +495,8 @@ function NowLine({ h0, h1, now }: { h0: number; h1: number; now: Date }) {
   return <div className={s.nowL} style={{ top: ((m - h0 * 60) / 60) * HH }} />;
 }
 
-const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: number; compact: boolean }) {
+// `H` non si legge: c'è perché il blocco si ridisegni quando cambia l'altezza delle righe
+const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: number; compact: boolean; H: number }) {
   const top = ((Math.max(b.startMin, h0 * 60) - h0 * 60) / 60) * HH;
   const height = Math.max(18, ((b.endMin - Math.max(b.startMin, h0 * 60)) / 60) * HH);
   const short = b.endMin - b.startMin <= 30;
@@ -566,7 +571,7 @@ const Col = React.memo(function Col({
           return <div key={a} className={s.off} style={{ top: ((top - h0 * 60) / 60) * HH, height: ((bot - top) / 60) * HH }} />;
         })}
       {blocks.map((b) => (
-        <Block key={b.key} b={b} h0={h0} compact={compact} />
+        <Block key={b.key} b={b} h0={h0} compact={compact} H={H} />
       ))}
       {draft && <DraftBlock d={draft} h0={h0} />}
     </div>

@@ -1540,3 +1540,30 @@ button.it:active {
   font: inherit;
   color: inherit;
 }
+.fcount {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: #222;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.swatch {
+  width: 32px;
+  height: 20px;
+  border-radius: 6px;
+  flex: none;
+}
+.field select {
+  flex: 1;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  outline: none;
+}
