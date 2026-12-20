@@ -60,14 +60,60 @@ export type GridProps = {
   selectedKey: string | null;
   /** Passaggio del mouse su un blocco: il pannello precarica i suoi dati. */
   onHoverBlock?: (ids: string[], kind: GridBlock["kind"]) => void;
+  /** Bozza ferma da disegnare (nuova guida, guida da spostare). */
+  draft: Draft | null;
+  /** Blocco che si sta spostando: resta al suo posto, sbiadito. */
+  liftedKey: string | null;
+  /** Blocco trascinato o allungato e lasciato altrove. */
+  onDrop?: (hit: BlockHit, to: Slot, how: "move" | "resize") => void;
+  /** Spazio vuoto toccato o disegnato: nuova bozza. */
+  onDraw?: (slot: Slot) => void;
+  /** La bozza ferma è stata trascinata o allungata. */
+  onDraftChange?: (slot: Slot) => void;
 };
 
-export type BlockHit = { key: string; kind: GridBlock["kind"]; ids: string[]; instructorId: string; day: string };
+export type BlockHit = {
+  key: string;
+  kind: GridBlock["kind"];
+  ids: string[];
+  instructorId: string;
+  day: string;
+  /** Minuti dalla mezzanotte del blocco toccato (per «Sposta»). */
+  startMin: number;
+  endMin: number;
+  title: string;
+};
+
+/** Un posto nella griglia: istruttore, giorno (AAAA-MM-GG), minuti. */
+export type Slot = { instructorId: string; day: string; startMin: number; endMin: number };
+export const sameSlot = (a: Slot, b: Slot) => a.instructorId === b.instructorId && a.day === b.day && a.startMin === b.startMin && a.endMin === b.endMin;
+
+/** Bozza grigia ferma (nuova guida o guida da spostare). */
+export type Draft = Slot & { title: string; /** colonna fissa: esami ed eventi si spostano solo nel proprio istruttore */ lock?: string | null };
+
+/** Cosa si può trascinare: guide, gruppi, esami con orario, eventi bloccanti di un giorno. */
+const MOVABLE = new Set<GridBlock["kind"]>(["guida", "proposta", "attesa", "gruppo", "esame", "blocco", "teoria"]);
+const SNAP = 15;
+
+/** Il blocco del DOM → cosa è, dove sta, quando. */
+function hitOf(el: HTMLElement): BlockHit {
+  const [instructorId = "", dayKey = ""] = (el.parentElement?.dataset.cell ?? "").split("|");
+  return {
+    key: el.dataset.key!,
+    kind: el.dataset.kind as GridBlock["kind"],
+    ids: (el.dataset.ids ?? "").split(",").filter(Boolean),
+    instructorId,
+    day: dayKey,
+    startMin: Number(el.dataset.s ?? 0),
+    endMin: Number(el.dataset.e ?? 0),
+    title: el.dataset.t ?? "",
+  };
+}
 
 /** Larghezza del pannello laterale: il blocco toccato non deve finirci sotto. */
 const PANEL_W = 440;
 
-export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock }: GridProps) {
+export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange }: GridProps) {
   const refs = {
     day: React.useRef<HTMLDivElement>(null),
     week: React.useRef<HTMLDivElement>(null),
@@ -80,8 +126,10 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const today = ymd(now);
 
   // callback stabili: le viste sono memo e non si ridisegnano a ogni render della pagina
-  const latest = React.useRef({ onZoomDay, onOne, onAll, onBlock, onHoverBlock });
-  latest.current = { onZoomDay, onOne, onAll, onBlock, onHoverBlock };
+  const latest = React.useRef({ onZoomDay, onOne, onAll, onBlock, onHoverBlock, onDrop, onDraw, onDraftChange, draft, h0, h1: model?.h1 ?? 21, view });
+  latest.current = { onZoomDay, onOne, onAll, onBlock, onHoverBlock, onDrop, onDraw, onDraftChange, draft, h0, h1: model?.h1 ?? 21, view };
+  /** Dopo un gesto il clic che segue non apre niente. */
+  const suppressClick = React.useRef(false);
   const remember = (e: React.MouseEvent, el: HTMLElement | null) => {
     const r = el?.getBoundingClientRect();
     origin.current = r ? { x: e.clientX - r.left, y: e.clientY - r.top } : null;
@@ -95,12 +143,14 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
 
   /* tocco su un blocco: un solo ascoltatore per vista, niente handler per blocco */
   const onViewClick = React.useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (suppressClick.current) {
+      suppressClick.current = false;
+      return;
+    }
     const el = (e.target as HTMLElement).closest<HTMLElement>("[data-key]");
     if (!el) return;
-    const key = el.dataset.key!;
     const kind = el.dataset.kind as GridBlock["kind"];
     const dayKey = el.parentElement?.dataset.cell?.split("|")[1] ?? "";
-    const instructorId = el.parentElement?.dataset.cell?.split("|")[0] ?? "";
     if (kind === "altre") {
       const [y, m, d] = dayKey.split("-").map(Number);
       latest.current.onZoomDay(new Date(y, m - 1, d), remember(e, e.currentTarget));
@@ -111,7 +161,184 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
     const r = el.getBoundingClientRect();
     const limit = window.innerWidth - PANEL_W - 24;
     if (r.right > limit) v.scrollBy({ left: r.right - limit + 24, behavior: "smooth" });
-    latest.current.onBlock({ key, kind, ids: (el.dataset.ids ?? "").split(",").filter(Boolean), instructorId, day: dayKey });
+    latest.current.onBlock(hitOf(el));
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  /* ── gesti (src/agenda.html): trascina, allunga, disegna; bozza sul DOM durante il gesto ── */
+  const onViewPointerDown = React.useCallback((e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 || e.pointerType === "touch") return;
+    const viewEl = e.currentTarget;
+    const target = e.target as HTMLElement;
+    const L = latest.current;
+    const H0 = L.h0 * 60;
+    const H1 = L.h1 * 60;
+    const x0 = e.clientX;
+    const y0 = e.clientY;
+    const minAt = (col: HTMLElement, y: number) => H0 + ((y - col.getBoundingClientRect().top) / HH) * 60;
+    const q = (m: number) => Math.round(m / SNAP) * SNAP;
+    const cellOf = (col: HTMLElement) => {
+      const [instructorId, dayKey] = (col.dataset.cell ?? "|").split("|");
+      return { instructorId, day: dayKey };
+    };
+    const colAt = (x: number, y: number, lock: string | null) =>
+      document
+        .elementsFromPoint(x, y)
+        .find((n): n is HTMLElement => n instanceof HTMLElement && !!n.dataset.cell && viewEl.contains(n) && (!lock || n.dataset.cell.startsWith(`${lock}|`))) ?? null;
+
+    let ghost: HTMLDivElement | null = null;
+    const place = (col: HTMLElement, s0: number, f0: number, title: string) => {
+      if (!ghost) {
+        ghost = document.createElement("div");
+        ghost.className = cn(s.ev, s.draft, s.draftLive);
+        ghost.innerHTML = `<div class="${s.evN}"></div><div class="${cn(s.evS, s.num)}"></div>`;
+      }
+      if (ghost.parentElement !== col) col.appendChild(ghost);
+      ghost.style.top = `${((s0 - H0) / 60) * HH + 1}px`;
+      ghost.style.height = `${((f0 - s0) / 60) * HH - 3}px`;
+      ghost.classList.toggle(s.short, f0 - s0 <= 30);
+      ghost.classList.toggle(s.tiny, ((f0 - s0) / 60) * HH - 3 < 26);
+      (ghost.children[0] as HTMLElement).textContent = title;
+      (ghost.children[1] as HTMLElement).textContent = `${hm(s0)} – ${hm(f0)}`;
+    };
+
+    /* scorrimento automatico vicino ai bordi */
+    let raf = 0;
+    let last: { x: number; y: number } | null = null;
+    let onTick: (() => void) | null = null;
+    const tick = () => {
+      if (last) {
+        const r = viewEl.getBoundingClientRect();
+        const dx = last.x > r.right - 48 ? 12 : last.x < r.left + 64 + 32 ? -12 : 0;
+        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 110 ? -10 : 0;
+        if (dx || dy) {
+          viewEl.scrollBy(dx, dy);
+          onTick?.();
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const run = (move: (x: number, y: number) => void, done: (started: boolean) => void, cursor: "grabbing" | "ns-resize", threshold = 4) => {
+      let started = false;
+      const mv = (pe: PointerEvent) => {
+        if (!started) {
+          if (Math.hypot(pe.clientX - x0, pe.clientY - y0) < threshold) return;
+          started = true;
+          document.body.style.cursor = cursor;
+          document.body.classList.add(s.gesturing);
+          raf = requestAnimationFrame(tick);
+        }
+        last = { x: pe.clientX, y: pe.clientY };
+        onTick = () => last && move(last.x, last.y);
+        move(pe.clientX, pe.clientY);
+      };
+      const up = () => {
+        window.removeEventListener("pointermove", mv);
+        window.removeEventListener("pointerup", up);
+        window.removeEventListener("pointercancel", up);
+        cancelAnimationFrame(raf);
+        document.body.style.cursor = "";
+        document.body.classList.remove(s.gesturing);
+        if (started) suppressClick.current = true;
+        done(started);
+        ghost?.remove();
+      };
+      window.addEventListener("pointermove", mv);
+      window.addEventListener("pointerup", up);
+      window.addEventListener("pointercancel", up);
+    };
+
+    /* 1. la bozza ferma: si trascina o si allunga */
+    const draftEl = target.closest<HTMLElement>("[data-draft]");
+    const d = L.draft;
+    if (draftEl && d) {
+      e.preventDefault();
+      const resize = target.dataset.rz === "1";
+      const col0 = draftEl.parentElement as HTMLElement;
+      const dur = d.endMin - d.startMin;
+      const grab = minAt(col0, y0) - d.startMin;
+      let cur: Slot = d;
+      run(
+        (x, y) => {
+          draftEl.style.visibility = "hidden";
+          if (resize) {
+            const f = Math.max(d.startMin + SNAP, Math.min(H1, q(minAt(col0, y))));
+            cur = { ...d, endMin: f };
+            place(col0, d.startMin, f, d.title);
+            return;
+          }
+          const col = colAt(x, y, d.lock ?? null) ?? (ghost?.parentElement as HTMLElement | null) ?? col0;
+          const st = Math.max(H0, Math.min(H1 - dur, q(minAt(col, y) - grab)));
+          cur = { ...cellOf(col), startMin: st, endMin: st + dur };
+          place(col, st, st + dur, d.title);
+        },
+        (started) => {
+          draftEl.style.visibility = "";
+          if (started && !sameSlot(cur, d)) latest.current.onDraftChange?.(cur);
+        },
+        resize ? "ns-resize" : "grabbing",
+      );
+      return;
+    }
+
+    /* 2. un blocco: si trascina (anche in un'altra colonna) o si allunga dal bordo basso */
+    const evEl = target.closest<HTMLElement>("[data-key]");
+    if (evEl) {
+      if (evEl.dataset.move !== "1") return;
+      const hit = hitOf(evEl);
+      const col0 = evEl.parentElement as HTMLElement;
+      const resize = target.dataset.rz === "1";
+      const s0 = hit.startMin;
+      const f0 = hit.endMin;
+      const dur = f0 - s0;
+      const grab = minAt(col0, y0) - s0;
+      const lock = hit.kind === "esame" || hit.kind === "blocco" || hit.kind === "teoria" ? hit.instructorId : null;
+      let cur: Slot = { instructorId: hit.instructorId, day: hit.day, startMin: s0, endMin: f0 };
+      const from = cur;
+      const lifted = viewEl.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(hit.key)}"]`);
+      run(
+        (x, y) => {
+          lifted.forEach((x2) => x2.classList.add(s.lifted));
+          if (resize) {
+            const f = Math.max(s0 + SNAP, Math.min(H1, q(minAt(col0, y))));
+            cur = { ...from, endMin: f };
+            place(col0, s0, f, hit.title);
+            return;
+          }
+          const col = colAt(x, y, lock) ?? (ghost?.parentElement as HTMLElement | null) ?? col0;
+          const st = Math.max(H0, Math.min(H1 - dur, q(minAt(col, y) - grab)));
+          cur = { ...cellOf(col), startMin: st, endMin: st + dur };
+          place(col, st, st + dur, hit.title);
+        },
+        (started) => {
+          if (!started) return;
+          if (sameSlot(cur, from)) {
+            lifted.forEach((x2) => x2.classList.remove(s.lifted));
+            return;
+          }
+          latest.current.onDrop?.(hit, cur, resize ? "resize" : "move");
+        },
+        resize ? "ns-resize" : "grabbing",
+      );
+      return;
+    }
+
+    /* 3. spazio vuoto: tocco = un'ora, trascina in giù = disegna */
+    const col = target.closest<HTMLElement>("[data-cell]");
+    if (!col || !viewEl.contains(col) || col.classList.contains(s.holiday)) return;
+    const s0 = Math.max(H0, Math.min(H1 - 30, Math.floor(minAt(col, y0) / SNAP) * SNAP));
+    let f = s0 + 60;
+    run(
+      (_x, y) => {
+        f = Math.max(s0 + 30, Math.min(H1, q(minAt(col, y))));
+        place(col, s0, f, "Nuova guida");
+      },
+      (started) => {
+        if (!started) f = Math.min(H1, s0 + 60);
+        suppressClick.current = true;
+        latest.current.onDraw?.({ ...cellOf(col), startMin: s0, endMin: f });
+      },
+      "ns-resize",
+    );
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const hovered = React.useRef<string | null>(null);
@@ -126,9 +353,9 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   /* blocco aperto: contorno nero sul DOM, così il tocco non ridisegna le colonne */
   React.useLayoutEffect(() => {
     const roots = [refs.day.current, refs.week.current, refs.one.current];
-    for (const r of roots) r?.querySelectorAll(`.${s.sel}`).forEach((x) => x.classList.remove(s.sel));
-    if (!selectedKey) return;
-    for (const r of roots) r?.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(selectedKey)}"]`).forEach((x) => x.classList.add(s.sel));
+    for (const r of roots) r?.querySelectorAll(`.${s.sel}, .${s.lifted}`).forEach((x) => x.classList.remove(s.sel, s.lifted));
+    if (liftedKey) for (const r of roots) r?.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(liftedKey)}"]`).forEach((x) => x.classList.add(s.lifted));
+    else if (selectedKey) for (const r of roots) r?.querySelectorAll<HTMLElement>(`[data-key="${CSS.escape(selectedKey)}"]`).forEach((x) => x.classList.add(s.sel));
   }); // ogni render: i blocchi possono essere arrivati o cambiati
 
   /* dove si apre una vista: sull'ora attuale (o le 8) e, in settimana, su oggi */
@@ -213,16 +440,16 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
 
   return (
     <>
-      <div ref={refs.week} className={s.view} onClick={onViewClick} onPointerOver={onViewOver} onScroll={view === "week" ? updateEdge : undefined}>
-        <WeekView model={model} days={weekDays} today={today} now={now} H={H}
+      <div ref={refs.week} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "week" ? updateEdge : undefined}>
+        <WeekView model={model} days={weekDays} today={today} now={now} H={H} draft={draft}
           onZoom={zoomFromWeek} onOne={oneFromWeek} />
       </div>
-      <div ref={refs.day} className={s.view} onClick={onViewClick} onPointerOver={onViewOver} onScroll={view === "day" ? updateEdge : undefined}>
-        <DayView model={model} day={day} today={today} now={now} H={H}
+      <div ref={refs.day} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "day" ? updateEdge : undefined}>
+        <DayView model={model} day={day} today={today} now={now} H={H} draft={draft}
           onOne={oneFromDay} />
       </div>
-      <div ref={refs.one} className={s.view} onClick={onViewClick} onPointerOver={onViewOver} onScroll={view === "one" ? updateEdge : undefined}>
-        <OneView model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H}
+      <div ref={refs.one} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "one" ? updateEdge : undefined}>
+        <OneView model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H} draft={draft}
           onZoom={zoomFromOne} onAll={allFromOne} />
       </div>
       <div className={cn(s.edge, edge && s.edgeOn)} />
@@ -270,6 +497,8 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   const short = b.endMin - b.startMin <= 30;
   // sotto i 26 px non ci stanno due righe: solo il titolo, centrato, mai lettere tagliate a metà
   const tiny = height - 3 < 26;
+  // spostabile: tipi che hanno un'azione per farlo, con un orario vero dentro un solo giorno
+  const movable = MOVABLE.has(b.kind) && b.startMin > 0 && b.endMin < 24 * 60 && b.startLabel !== "Orario da definire";
   const lanes = b.lanes > 1;
   const style: React.CSSProperties = {
     top: top + 1,
@@ -291,28 +520,36 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       data-ids={b.appointmentIds.join(",") || undefined}
       data-key={b.baseKey}
       data-kind={b.kind}
+      data-s={b.startMin}
+      data-e={b.endMin}
+      data-t={b.title}
+      data-move={movable ? "1" : undefined}
       role="button"
       tabIndex={-1}
       title={`${b.title} · ${b.range}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>}
+      {movable && <span className={s.rz} data-rz="1" />}
     </div>
   );
 });
 
-function Col({
+const Col = React.memo(function Col({
   model,
   id,
   d,
   compact,
   H,
+  draft,
 }: {
   model: WeekModel | null;
   id: string;
   d: DayInfo;
   compact: boolean;
   H: number;
+  /** Solo se la bozza sta in questa cella. */
+  draft: Draft | null;
 }) {
   const h0 = model?.h0 ?? 7;
   const h1 = model?.h1 ?? 21;
@@ -331,9 +568,26 @@ function Col({
       {blocks.map((b) => (
         <Block key={b.key} b={b} h0={h0} compact={compact} />
       ))}
+      {draft && <DraftBlock d={draft} h0={h0} />}
+    </div>
+  );
+});
+
+/** La bozza grigia ferma: si trascina, si allunga dal bordo basso. */
+function DraftBlock({ d, h0 }: { d: Draft; h0: number }) {
+  const top = ((d.startMin - h0 * 60) / 60) * HH;
+  const height = ((d.endMin - d.startMin) / 60) * HH;
+  const tiny = height - 3 < 26;
+  return (
+    <div className={cn(s.ev, s.draft, d.endMin - d.startMin <= 30 && s.short, tiny && s.tiny)} style={{ top: top + 1, height: height - 3 }} data-draft="1">
+      <div className={s.evN}>{d.title}</div>
+      {!tiny && <div className={cn(s.evS, s.num)}>{`${hm(d.startMin)} – ${hm(d.endMin)}`}</div>}
+      <span className={s.rz} data-rz="1" />
     </div>
   );
 }
+
+const draftIn = (draft: Draft | null, id: string, day: string) => (draft && draft.instructorId === id && draft.day === day ? draft : null);
 
 /* ── Settimana con tutti ──────────────────────────────────────────────── */
 
@@ -345,6 +599,7 @@ const WeekView = React.memo(function WeekView({
   H,
   onZoom,
   onOne,
+  draft,
 }: {
   model: WeekModel | null;
   days: DayInfo[];
@@ -353,6 +608,7 @@ const WeekView = React.memo(function WeekView({
   H: number;
   onZoom: (d: Date, e: React.MouseEvent) => void;
   onOne: (id: string, e: React.MouseEvent) => void;
+  draft: Draft | null;
 }) {
   const cols = model?.columns ?? [];
   const h0 = model?.h0 ?? 7;
@@ -392,7 +648,7 @@ const WeekView = React.memo(function WeekView({
           {days.map((d) => (
             <div key={d.ymd} className={s.dgBody}>
               {cols.map((c) => (
-                <Col key={c.id} model={model} id={c.id} d={d} compact H={H} />
+                <Col key={c.id} model={model} id={c.id} d={d} compact H={H} draft={draftIn(draft, c.id, d.ymd)} />
               ))}
               {d.ymd === today && <NowLine h0={h0} h1={h1} now={now} />}
             </div>
@@ -412,6 +668,7 @@ const DayView = React.memo(function DayView({
   now,
   H,
   onOne,
+  draft,
 }: {
   model: WeekModel | null;
   day: Date;
@@ -419,6 +676,7 @@ const DayView = React.memo(function DayView({
   now: Date;
   H: number;
   onOne: (id: string, e: React.MouseEvent) => void;
+  draft: Draft | null;
 }) {
   const cols = model?.columns ?? [];
   const h0 = model?.h0 ?? 7;
@@ -441,7 +699,7 @@ const DayView = React.memo(function DayView({
         <HourCol h0={h0} h1={h1} now={isToday ? now : null} />
         <div className={s.cols}>
           {cols.map((c) => (
-            <Col key={c.id} model={model} id={c.id} d={d} compact={false} H={H} />
+            <Col key={c.id} model={model} id={c.id} d={d} compact={false} H={H} draft={draftIn(draft, c.id, d.ymd)} />
           ))}
           {isToday && <NowLine h0={h0} h1={h1} now={now} />}
         </div>
@@ -461,6 +719,7 @@ const OneView = React.memo(function OneView({
   H,
   onZoom,
   onAll,
+  draft,
 }: {
   model: WeekModel | null;
   days: DayInfo[];
@@ -470,6 +729,7 @@ const OneView = React.memo(function OneView({
   H: number;
   onZoom: (d: Date, e: React.MouseEvent) => void;
   onAll: (e: React.MouseEvent) => void;
+  draft: Draft | null;
 }) {
   const h0 = model?.h0 ?? 7;
   const h1 = model?.h1 ?? 21;
@@ -506,7 +766,7 @@ const OneView = React.memo(function OneView({
           <div className={s.dgBody} style={{ flex: 1 }}>
             {days.map((d) => (
               <div key={d.ymd} className={s.oneDay}>
-                {id && <Col model={model} id={id} d={d} compact={false} H={H} />}
+                {id && <Col model={model} id={id} d={d} compact={false} H={H} draft={draftIn(draft, id, d.ymd)} />}
                 {d.ymd === today && <NowLine h0={h0} h1={h1} now={now} />}
               </div>
             ))}

@@ -72,7 +72,33 @@ import {
 } from "./kit";
 import { blockReasonLabel, hm, type BlockKind } from "./model";
 import { cancellationNoticeLabel, cancelledByLabel, isShortNotice, lateCancellationLabel } from "@/lib/autoscuole/cancelled-lesson-blocks";
-import type { BlockHit } from "./Grid";
+import type { BlockHit, Slot } from "./Grid";
+import { useMove, type MoveVia } from "./MovePanel";
+import { useNew, type NewSeed } from "./NewPanel";
+import {
+  Back,
+  DAY_LONG,
+  LESSON_TYPES,
+  MONTHS,
+  PickList,
+  STATUS_NOTE,
+  TYPE_VALUES,
+  endOf,
+  fail,
+  firstName,
+  hhmm,
+  initialTypes,
+  pad,
+  sameDay,
+  sameList,
+  stamp,
+  toDate,
+  typeLabel,
+  whenLabel,
+  type Appointment,
+  type Boot,
+  type PanelContent,
+} from "./panel-kit";
 import {
   loadLocations,
   loadPaymentMode,
@@ -82,100 +108,7 @@ import {
   type Location,
 } from "./detail-data";
 
-type Boot = AgendaBootstrapPayload;
-type Appointment = Boot["appointments"][number];
 type Block = { id: string; instructorId: string; startsAt: string; endsAt: string; reason: string | null; description?: string | null; recurrenceGroupId?: string | null };
-
-/* ── parole e date ────────────────────────────────────────────────────── */
-
-const DAY_LONG = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
-const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
-const MON_SHORT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
-const pad = (n: number) => String(n).padStart(2, "0");
-const toDate = (v: string | Date) => (v instanceof Date ? v : new Date(v));
-const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
-const endOf = (a: { startsAt: string | Date; endsAt?: string | Date | null }) =>
-  a.endsAt ? toDate(a.endsAt) : new Date(toDate(a.startsAt).getTime() + 30 * 60_000);
-const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
-function whenLabel(start: Date, end: Date) {
-  const day = `${DAY_LONG[start.getDay()]} ${start.getDate()} ${MONTHS[start.getMonth()]}`;
-  if (start.getHours() === 0 && start.getMinutes() === 0 && end.getTime() - start.getTime() >= 86_400_000 - 60_000) return `${day}, tutto il giorno`;
-  return sameDay(start, end) ? `${day}, ${hhmm(start)} – ${hhmm(end)}` : `${day}, ${hhmm(start)} – ${end.getDate()} ${MONTHS[end.getMonth()]}, ${hhmm(end)}`;
-}
-const stamp = (iso: string) => {
-  const d = new Date(iso);
-  return `${d.getDate()} ${MON_SHORT[d.getMonth()]}, ${hhmm(d)}`;
-};
-const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
-
-const LESSON_TYPES = [
-  { value: "manovre", label: "Manovre" },
-  { value: "urbano", label: "Urbano" },
-  { value: "extraurbano", label: "Extraurbano" },
-  { value: "notturna", label: "Notturna" },
-  { value: "autostrada", label: "Autostrada" },
-  { value: "parcheggio", label: "Parcheggio" },
-  { value: "altro", label: "Altro" },
-] as const;
-const TYPE_VALUES = new Set<string>(LESSON_TYPES.map((t) => t.value));
-const typeLabel = (types: string[]) =>
-  types.length ? types.map((t) => LESSON_TYPES.find((x) => x.value === t)?.label ?? t).join(", ") : "Da scegliere";
-const initialTypes = (a: Appointment) => {
-  const list = (a.types ?? []).filter((t) => TYPE_VALUES.has(t));
-  return list.length ? list : TYPE_VALUES.has(a.type) ? [a.type] : [];
-};
-
-const STATUS_NOTE: Record<string, string> = {
-  proposal: "Proposta all'allievo, in attesa di risposta",
-  consortium_pending: "Richiesta al consorzio, in attesa",
-  consortium_rejected: "Rifiutata dal consorzio",
-  consortium_cancelled: "Annullata dal consorzio",
-  consortium_busy: "Occupato da un'altra autoscuola del consorzio",
-};
-
-const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
-const fail = (r: { success: boolean; message?: string }) => (r.success ? null : r.message ?? "Non è andata. Riprova.");
-
-/* ── pezzi comuni ─────────────────────────────────────────────────────── */
-
-function Back({ onClick }: { onClick: () => void }) {
-  return (
-    <TextLink className={s.back} onClick={onClick} style={{ textDecoration: "none" }}>
-      <IcoPrev size={18} />
-      Indietro
-    </TextLink>
-  );
-}
-
-/** Lista di scelte a una riga (istruttore, veicolo, partenza…). */
-function PickList<T extends string | null>({
-  items,
-  value,
-  onPick,
-}: {
-  items: { value: T; label: string; sub?: string; face?: boolean }[];
-  value: T;
-  onPick: (v: T) => void;
-}) {
-  return (
-    <div className={s.list}>
-      {items.map((it) => (
-        <button key={String(it.value)} type="button" className={cn(s.it, it.value === value && s.itOn)} onClick={() => onPick(it.value)}>
-          {it.face && <Face name={it.label} />}
-          <span className={s.grow}>
-            {it.label}
-            {it.sub && <small>{it.sub}</small>}
-          </span>
-          {it.value === value && (
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-              <path d="m5 12 5 5 9-10" />
-            </svg>
-          )}
-        </button>
-      ))}
-    </div>
-  );
-}
 
 type Presence = "present" | "absent";
 function PresenceSeg({ value, onChange, disabled }: { value: Presence | null; onChange: (v: Presence) => void; disabled?: boolean }) {
@@ -195,7 +128,6 @@ function PresenceSeg({ value, onChange, disabled }: { value: Presence | null; on
   );
 }
 
-export type PanelContent = { key: string; body: React.ReactNode; footer?: React.ReactNode; right?: React.ReactNode; sheet?: React.ReactNode };
 type Ctx = {
   boot: Boot;
   hit: BlockHit;
@@ -203,6 +135,10 @@ type Ctx = {
   onChanged: () => Promise<void> | void;
   onClose: () => void;
   vehiclesEnabled: boolean;
+  /** «Sposta»: la bozza nasce sopra il blocco e il pannello diventa «Sposta la guida». */
+  onMove: () => void;
+  /** «Assegna sostituto» e simili: il pannello diventa «Nuova guida» già compilato. */
+  onNew: (seed: NewSeed) => void;
 };
 
 /* ══ Guida ════════════════════════════════════════════════════════════ */
@@ -487,7 +423,7 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
       {(STATUS_NOTE[status] || cancelled) && <p className={s.psub}>{cancelled ? "Guida annullata" : STATUS_NOTE[status]}</p>}
       {canCancel && (
         <div className={s.acts}>
-          <Btn variant="secondary" disabled title="Arriva con i gesti (fase 6)">
+          <Btn variant="secondary" onClick={ctx.onMove}>
             Sposta
           </Btn>
           <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
@@ -975,7 +911,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
       <h2 className={s.ptitle}>{title}</h2>
       <p className={cn(s.psub, s.num)}>{hasTime ? whenLabel(start, end) : `${DAY_LONG[start.getDay()]} ${start.getDate()} ${MONTHS[start.getMonth()]}, orario da definire`}</p>
       <div className={s.acts}>
-        <Btn variant="secondary" disabled title="Arriva con i gesti (fase 6)">
+        <Btn variant="secondary" onClick={ctx.onMove}>
           Sposta
         </Btn>
         <Btn variant="secondary" disabled title="Arriva col menu «…» (fase 7)">
@@ -1152,7 +1088,7 @@ function useGroup(ctx: Ctx | null): PanelContent | null {
       <h2 className={s.ptitle}>{moto ? "Guida di gruppo moto" : "Guida di gruppo"}</h2>
       <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
       <div className={s.acts}>
-        <Btn variant="secondary" disabled title="Arriva con i gesti (fase 6)">
+        <Btn variant="secondary" onClick={ctx.onMove}>
           Sposta
         </Btn>
         <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
@@ -1425,9 +1361,12 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
       <h2 className={s.ptitle}>{title}</h2>
       <p className={cn(s.psub, s.num)}>{whenLabel(toDate(b.startsAt), toDate(b.endsAt))}</p>
       <div className={s.acts}>
-        <Btn variant="secondary" disabled title="Arriva con i gesti (fase 6)">
-          Sposta
-        </Btn>
+        {/* ferie e malattie di uno o più giorni interi non si spostano */}
+        {ctx.hit.startMin > 0 && ctx.hit.endMin < 24 * 60 && sameDay(toDate(b.startsAt), new Date(toDate(b.endsAt).getTime() - 1)) && (
+          <Btn variant="secondary" onClick={ctx.onMove}>
+            Sposta
+          </Btn>
+        )}
         <Btn variant="secondary" onClick={() => setDelOpen(true)}>
           Elimina
         </Btn>
@@ -1532,42 +1471,86 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
   };
 }
 
-/* ══ Il pannello ══════════════════════════════════════════════════════ */
+/* ══ Il pannello: dettaglio, «Sposta», «Nuova guida» in un solo SidePanel ══ */
+
+export type PanelState =
+  | { mode: "detail"; hit: BlockHit }
+  | { mode: "move"; hit: BlockHit; to: Slot; via: MoveVia }
+  | { mode: "new"; seed: NewSeed };
 
 const GUIDE_KINDS = new Set<BlockKind>(["guida", "proposta", "assente", "attesa", "rifiutata", "occupato"]);
 
-export function DetailPanel({
-  hit,
+export function AgendaPanel({
+  state,
+  setState,
   boot,
   vehiclesEnabled,
-  onClose,
   onChanged,
+  instructorName,
+  isOutside,
 }: {
-  hit: BlockHit | null;
+  state: PanelState | null;
+  setState: (s: PanelState | null) => void;
   boot: Boot | null;
   vehiclesEnabled: boolean;
-  onClose: () => void;
   onChanged: () => Promise<void> | void;
+  instructorName: (id: string) => string;
+  isOutside: (slot: Slot) => boolean;
 }) {
   const nameOrder = useStudentNameOrder();
+  const onClose = React.useCallback(() => setState(null), [setState]);
+  const hit = state?.mode === "detail" ? state.hit : null;
   const ctx = React.useMemo<Ctx | null>(
-    () => (hit && boot ? { boot, hit, nameOrder, onChanged, onClose, vehiclesEnabled } : null),
-    [hit, boot, nameOrder, onChanged, onClose, vehiclesEnabled],
+    () =>
+      hit && boot
+        ? {
+            boot,
+            hit,
+            nameOrder,
+            onChanged,
+            onClose,
+            vehiclesEnabled,
+            onMove: () => setState({ mode: "move", hit, to: { instructorId: hit.instructorId, day: hit.day, startMin: hit.startMin, endMin: hit.endMin }, via: "panel" }),
+            onNew: (seed) => setState({ mode: "new", seed }),
+          }
+        : null,
+    [hit, boot, nameOrder, onChanged, onClose, vehiclesEnabled, setState],
   );
   const kind = hit?.kind;
-  // tutti gli hook girano sempre (stesso ordine); vince quello del blocco toccato
+  // tutti gli hook girano sempre (stesso ordine); vince quello dello stato
   const guide = useGuide(ctx && kind && GUIDE_KINDS.has(kind) ? ctx : null);
   const exam = useExam(ctx && kind === "esame" ? ctx : null);
   const group = useGroup(ctx && kind === "gruppo" ? ctx : null);
   const cancelled = useCancelled(ctx && kind === "annullata" ? ctx : null);
   const block = useBlock(ctx && (kind === "blocco" || kind === "teoria") ? ctx : null);
-  const content = guide ?? exam ?? group ?? cancelled ?? block;
+  const move = useMove(
+    state?.mode === "move" && boot
+      ? {
+          boot,
+          hit: state.hit,
+          to: state.to,
+          via: state.via,
+          instructorName,
+          isOutside,
+          onTo: (to) => setState({ ...state, to }),
+          onRevert: () => setState({ mode: "detail", hit: state.hit }),
+          onSaved: (h) => setState(h ? { mode: "detail", hit: h } : null),
+          onChanged,
+        }
+      : null,
+  );
+  const create = useNew(
+    state?.mode === "new" && boot
+      ? { boot, seed: state.seed, instructorName, isOutside, onSeed: (seed) => setState({ mode: "new", seed }), onChanged, onClose, vehiclesEnabled }
+      : null,
+  );
+  const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create;
 
   // il blocco può sparire (annullato, eliminato, settimana cambiata): il pannello si chiude
-  const open = Boolean(hit && content);
+  const open = Boolean(state && content);
   React.useEffect(() => {
-    if (hit && boot && !content) onClose();
-  }, [hit, boot, content, onClose]);
+    if (state && boot && !content) onClose();
+  }, [state, boot, content, onClose]);
 
   return (
     <>

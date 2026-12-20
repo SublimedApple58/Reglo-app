@@ -33,8 +33,9 @@ import {
   styles as s,
 } from "./kit";
 import { useAgendaWeek } from "./use-agenda-data";
-import { Grid, type BlockHit, type GridView } from "./Grid";
-import { DetailPanel } from "./DetailPanel";
+import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
+import { AgendaPanel, type PanelState } from "./DetailPanel";
+import { NEW_TITLE } from "./NewPanel";
 import { loadExtras } from "./detail-data";
 import {
   addDays,
@@ -127,15 +128,52 @@ export function AgendaV3Page() {
   const moreRef = React.useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [filtersOpen, setFiltersOpen] = React.useState(false);
-  const [panel, setPanel] = React.useState<null | "new">(null);
-
-  /* fase 5: tocco su un blocco → pannello di dettaglio */
-  const [hit, setHit] = React.useState<BlockHit | null>(null);
-  const onBlock = React.useCallback((h: BlockHit) => {
-    setPanel(null);
-    setHit(h);
-  }, []);
-  const closeDetail = React.useCallback(() => setHit(null), []);
+  /* un solo pannello: dettaglio (fase 5), «Sposta» e «Nuova guida» (fase 6) */
+  const [panel, setPanel] = React.useState<PanelState | null>(null);
+  const onBlock = React.useCallback((h: BlockHit) => setPanel({ mode: "detail", hit: h }), []);
+  const onDrop = React.useCallback(
+    (h: BlockHit, to: Slot, how: "move" | "resize") => setPanel({ mode: "move", hit: h, to, via: how === "resize" ? "resize" : "drag" }),
+    [],
+  );
+  const onDraw = React.useCallback(
+    (slot: Slot) => setPanel((p) => ({ mode: "new", seed: { slot, type: p?.mode === "new" ? p.seed.type : "guida" } })),
+    [],
+  );
+  const onDraftChange = React.useCallback(
+    (slot: Slot) =>
+      setPanel((p) => (p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p)),
+    [],
+  );
+  const draft = React.useMemo<Draft | null>(() => {
+    if (panel?.mode === "move") {
+      const k = panel.hit.kind;
+      return { ...panel.to, title: panel.hit.title, lock: k === "esame" || k === "blocco" || k === "teoria" ? panel.hit.instructorId : null };
+    }
+    if (panel?.mode === "new") return { ...panel.seed.slot, title: NEW_TITLE[panel.seed.type] };
+    return null;
+  }, [panel]);
+  const instructorName = React.useCallback(
+    (id: string) => model.columns.find((c) => c.id === id)?.name ?? data?.instructors.find((i) => i.id === id)?.name ?? "Istruttore",
+    [model, data],
+  );
+  const isOutside = React.useCallback(
+    (x: Slot) => {
+      if (!model.off) return false;
+      const off = model.off.get(`${x.instructorId}|${x.day}`) ?? [[0, 24 * 60] as [number, number]];
+      return off.some(([a, b]) => a < x.endMin && b > x.startMin);
+    },
+    [model],
+  );
+  /** «Nuova guida» dalla toolbar: bozza di un'ora nel giorno in vista, al prossimo quarto d'ora se è oggi. */
+  const newFromToolbar = () => {
+    const todayKey = ymd(now);
+    const dayKey = view === "day" ? ymd(anchor) : weekDays.some((d) => d.ymd === todayKey) ? todayKey : weekDays[0]?.ymd ?? todayKey;
+    const h0 = model.h0 * 60;
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+    const startMin = dayKey === todayKey ? Math.min(model.h1 * 60 - 60, Math.max(h0, Math.ceil(nowMin / 15) * 15)) : Math.max(h0, 9 * 60);
+    const instructorId = (view === "one" ? oneId : null) ?? model.columns[0]?.id ?? "";
+    setPanel({ mode: "new", seed: { slot: { instructorId, day: dayKey, startMin, endMin: startMin + 60 }, type: "guida" } });
+  };
   const appointmentsRef = React.useRef(data?.appointments ?? []);
   appointmentsRef.current = data?.appointments ?? [];
   const onHoverBlock = React.useCallback((ids: string[], kind: string) => {
@@ -221,10 +259,7 @@ export function AgendaV3Page() {
         </IconBtn>
         <Btn
           variant="primary"
-          onClick={() => {
-            setHit(null);
-            setPanel("new");
-          }}
+          onClick={newFromToolbar}
         >
           <IcoPlus />
           Nuova guida
@@ -243,8 +278,13 @@ export function AgendaV3Page() {
           onOne={onOne}
           onAll={onAll}
           onBlock={onBlock}
-          selectedKey={hit?.key ?? null}
+          selectedKey={panel?.mode === "detail" ? panel.hit.key : null}
           onHoverBlock={onHoverBlock}
+          draft={draft}
+          liftedKey={panel?.mode === "move" ? panel.hit.key : null}
+          onDrop={onDrop}
+          onDraw={onDraw}
+          onDraftChange={onDraftChange}
         />
       </div>
 
@@ -256,41 +296,16 @@ export function AgendaV3Page() {
         vehicles={data?.vehicles ?? []}
         total={model.count}
       />
-      <DetailPanel hit={hit} boot={data} vehiclesEnabled={data?.vehiclesEnabled !== false} onClose={closeDetail} onChanged={reloadAfterChange} />
-      <SidePanel
-        open={panel !== null}
-        onClose={() => setPanel(null)}
-        contentKey={panel ?? "none"}
-        footer={
-          <Btn variant="primary" size="lg" block disabled>
-            Crea guida
-          </Btn>
-        }
-      >
-        <h2 className={s.ptitle}>Nuova guida</h2>
-        <div className={s.sec} style={{ marginTop: 20 }}>
-          <NewTypeSegmented />
-        </div>
-      </SidePanel>
+      <AgendaPanel
+        state={panel}
+        setState={setPanel}
+        boot={data}
+        vehiclesEnabled={data?.vehiclesEnabled !== false}
+        onChanged={reloadAfterChange}
+        instructorName={instructorName}
+        isOutside={isOutside}
+      />
     </div>
-  );
-}
-
-function NewTypeSegmented() {
-  const [type, setType] = React.useState<"guida" | "gruppo" | "esame" | "blocco">("guida");
-  return (
-    <SegmentedControl
-      fluid
-      className={s.segLg}
-      value={type}
-      onChange={setType}
-      options={[
-        { value: "guida", label: "Guida" },
-        { value: "gruppo", label: "Gruppo" },
-        { value: "esame", label: "Esame" },
-        { value: "blocco", label: "Blocco" },
-      ]}
-    />
   );
 }
 

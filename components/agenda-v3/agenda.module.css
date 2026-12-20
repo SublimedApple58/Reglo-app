@@ -1472,3 +1472,50 @@ button.it:active {
   width: 100%;
   margin-top: 12px;
 }
+
+/* ── Fase 6: gesti e bozza (src/agenda.html) ──────────────────────────────── */
+.rz {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  cursor: ns-resize;
+}
+.ev.lifted {
+  opacity: 0.4;
+  box-shadow: none;
+}
+/* bozza grigia neutra: mai lime */
+.ev.draft {
+  background: var(--fill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink2);
+  z-index: 4;
+  cursor: grab;
+  animation: none;
+}
+.ev.draft .evN {
+  color: var(--ink);
+}
+.ev.draft .evS {
+  color: var(--ink2);
+}
+.ev.draftLive {
+  box-shadow:
+    inset 0 0 0 1px var(--line-strong),
+    0 8px 24px rgba(0, 0, 0, 0.1);
+  cursor: grabbing;
+  pointer-events: none;
+  transition:
+    top 90ms var(--ease),
+    height 90ms var(--ease);
+}
+.gesturing,
+.gesturing * {
+  user-select: none !important;
+}
+.footRow {
+  display: flex;
+  gap: 12px;
+}

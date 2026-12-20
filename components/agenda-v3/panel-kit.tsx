@@ -1,0 +1,107 @@
+"use client";
+
+/**
+ * Agenda v3 — pezzi comuni dei pannelli (dettaglio, «Sposta», «Nuova guida»):
+ * parole, date, «Indietro», lista di scelte.
+ */
+
+import * as React from "react";
+import { cn } from "@/lib/utils";
+import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
+import { Face, IcoPrev, TextLink, styles as s } from "./kit";
+
+export type Boot = AgendaBootstrapPayload;
+export type Appointment = Boot["appointments"][number];
+export type PanelContent = { key: string; body: React.ReactNode; footer?: React.ReactNode; right?: React.ReactNode; sheet?: React.ReactNode };
+
+/* ── parole e date ────────────────────────────────────────────────────── */
+
+export const DAY_LONG = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+export const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+export const MON_SHORT = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
+export const pad = (n: number) => String(n).padStart(2, "0");
+export const toDate = (v: string | Date) => (v instanceof Date ? v : new Date(v));
+export const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+export const endOf = (a: { startsAt: string | Date; endsAt?: string | Date | null }) =>
+  a.endsAt ? toDate(a.endsAt) : new Date(toDate(a.startsAt).getTime() + 30 * 60_000);
+export const sameDay = (a: Date, b: Date) => a.toDateString() === b.toDateString();
+export function whenLabel(start: Date, end: Date) {
+  const day = `${DAY_LONG[start.getDay()]} ${start.getDate()} ${MONTHS[start.getMonth()]}`;
+  if (start.getHours() === 0 && start.getMinutes() === 0 && end.getTime() - start.getTime() >= 86_400_000 - 60_000) return `${day}, tutto il giorno`;
+  return sameDay(start, end) ? `${day}, ${hhmm(start)} – ${hhmm(end)}` : `${day}, ${hhmm(start)} – ${end.getDate()} ${MONTHS[end.getMonth()]}, ${hhmm(end)}`;
+}
+export const stamp = (iso: string) => {
+  const d = new Date(iso);
+  return `${d.getDate()} ${MON_SHORT[d.getMonth()]}, ${hhmm(d)}`;
+};
+export const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
+
+export const LESSON_TYPES = [
+  { value: "manovre", label: "Manovre" },
+  { value: "urbano", label: "Urbano" },
+  { value: "extraurbano", label: "Extraurbano" },
+  { value: "notturna", label: "Notturna" },
+  { value: "autostrada", label: "Autostrada" },
+  { value: "parcheggio", label: "Parcheggio" },
+  { value: "altro", label: "Altro" },
+] as const;
+export const TYPE_VALUES = new Set<string>(LESSON_TYPES.map((t) => t.value));
+export const typeLabel = (types: string[]) =>
+  types.length ? types.map((t) => LESSON_TYPES.find((x) => x.value === t)?.label ?? t).join(", ") : "Da scegliere";
+export const initialTypes = (a: Appointment) => {
+  const list = (a.types ?? []).filter((t) => TYPE_VALUES.has(t));
+  return list.length ? list : TYPE_VALUES.has(a.type) ? [a.type] : [];
+};
+
+export const STATUS_NOTE: Record<string, string> = {
+  proposal: "Proposta all'allievo, in attesa di risposta",
+  consortium_pending: "Richiesta al consorzio, in attesa",
+  consortium_rejected: "Rifiutata dal consorzio",
+  consortium_cancelled: "Annullata dal consorzio",
+  consortium_busy: "Occupato da un'altra autoscuola del consorzio",
+};
+
+export const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+export const fail = (r: { success: boolean; message?: string }) => (r.success ? null : r.message ?? "Non è andata. Riprova.");
+
+/* ── pezzi comuni ─────────────────────────────────────────────────────── */
+
+export function Back({ onClick }: { onClick: () => void }) {
+  return (
+    <TextLink className={s.back} onClick={onClick} style={{ textDecoration: "none" }}>
+      <IcoPrev size={18} />
+      Indietro
+    </TextLink>
+  );
+}
+
+/** Lista di scelte a una riga (istruttore, veicolo, partenza…). */
+export function PickList<T extends string | null>({
+  items,
+  value,
+  onPick,
+}: {
+  items: { value: T; label: string; sub?: string; face?: boolean }[];
+  value: T;
+  onPick: (v: T) => void;
+}) {
+  return (
+    <div className={s.list}>
+      {items.map((it) => (
+        <button key={String(it.value)} type="button" className={cn(s.it, it.value === value && s.itOn)} onClick={() => onPick(it.value)}>
+          {it.face && <Face name={it.label} />}
+          <span className={s.grow}>
+            {it.label}
+            {it.sub && <small>{it.sub}</small>}
+          </span>
+          {it.value === value && (
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d="m5 12 5 5 9-10" />
+            </svg>
+          )}
+        </button>
+      ))}
+    </div>
+  );
+}
+
