@@ -341,7 +341,11 @@ export function SidePanel({
   right?: React.ReactNode;
   footer?: React.ReactNode;
   children: React.ReactNode;
-  /** Distanza dall'alto quando la testata non è quella da 84 px (Impostazioni: 72). */
+  /**
+   * Distanza dall'alto quando la testata non è quella da 84 px (Impostazioni: 72).
+   * Con `top` il pannello arriva anche fino in fondo: nelle Impostazioni non c'è
+   * la barra delle schede del telefono da scavalcare (a 390 px restava un buco).
+   */
   top?: number;
 }) {
   useEscape(open, onClose);
@@ -372,7 +376,7 @@ export function SidePanel({
   }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null ? { top } : undefined} aria-hidden={!open}>
+    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null ? { top, bottom: 0 } : undefined} aria-hidden={!open}>
       <div className={s.ph}>
         <IconBtn label="Chiudi" onClick={onClose}>
           <IcoClose />
