@@ -244,12 +244,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
             <Link href="/user/autoscuole" className="flex items-center">
               <Image
                 src="/images/nav/logo-reglo-tight.png"
-                alt=""
-                width={28}
-                height={28}
-                className="block h-7 w-7 object-contain"
+                alt="Reglo"
+                width={30}
+                height={30}
+                className="block h-[30px] w-[30px] object-contain"
               />
-              <span className="ml-2.5 text-[22px] font-semibold tracking-[-0.5px] text-[#222222]">Reglo</span>
             </Link>
             {/* Nome dell'autoscuola → cambio autoscuola */}
             <DropdownMenu>
