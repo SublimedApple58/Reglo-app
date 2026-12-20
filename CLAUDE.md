@@ -64,7 +64,9 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
   - quando cambia una parte di un pannello sfuma solo quella, mai tutto il pannello;
   - ricerca nelle barre delle pagine = sempre `ExpandingSearch` (bottone con la lente che si allarga), mai un campo sempre aperto; nelle viste di scelta il campo resta aperto;
   - caricamenti = skeleton unico `components/ui/skeleton-v2.tsx`, subito, con l'impalcatura vera e dissolvenza di 200 ms senza spostamenti;
-  - nel client, dati da GET in parallelo e avviati presto, non da server action (Next le mette in fila).
+  - nel client, dati da GET in parallelo e avviati presto, non da server action (Next le mette in fila);
+  - tessere e card in evidenza piatte come la pagina Account di Airbnb: niente ombra, bordo 1 px `#DDDDDD`, raggio `--radius`, hover appena accennato;
+  - anteprime HTML: niente note di debug sulla tavola, barra in alto col solo simbolo (senza la scritta «Reglo»).
 - **RESPONSIVE (regola permanente)**: ogni modifica o pagina nuova deve essere responsive e curata anche da telefono (controllo a 390px), in particolare il **backoffice interno** (`app/[locale]/backoffice/**`, `app/[locale]/backoffice-sign-in/**`, `components/pages/Backoffice/**`): niente scroll orizzontale della pagina, target touch ≥ 44px, tabelle → colonne essenziali o card sotto `md`, navigazione che scorre invece di troncare. Breakpoint, pattern e checklist in `docs/design-system.md` §8b.
 
 ## Documentation

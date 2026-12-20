@@ -148,6 +148,7 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
   - bottoni, pannello laterale e menu dal kit dell'Agenda v3; skeleton con le fasi dell'ultima visita (niente salti);
   - a 390 px: riga con nome e «Da fare» (anteprima m-lista), niente «···» (come l'anteprima: Seleziona e Chiave di accesso stanno solo da computer);
   - catture in `/tmp/hiro-anteprime/web-v2/allievi/fase3/` (dati del DB di dev: lì non ci sono Gestionale, patentati né ex allievi, quindi «Da fare oggi», Patentati ed Ex allievi non hanno cattura);
+  - «Cancellazioni tardive» mostra solo «Da decidere»: `getLateCancellations` non restituisce quelle già decise, quindi il gruppo «Decise» dell'anteprima (con «Restituisci il credito») serve un dato nuovo dal server;
   - provati: riga → scheda di oggi e ritorno alla lista nuova, «Nuovo allievo» → modulo di oggi e ritorno, cache al ritorno (dati subito), console pulita.
 - **Fix fuori fase (20/12)**: i «2 Issues» in console di Allievi erano `latitude`/`longitude` Decimal di Prisma passati al client da `getAutoscuolaLocations` (commit 95874258). Skeleton dell'Agenda guardato su staging (`/tmp/hiro-anteprime/web-v2/skeleton/stg-*-griglia.png`): funziona.
 - **Prossimo passo**: Fase 4, scheda allievo prima parte (pagina intera, Panoramica a tessere piatte A3: testata, percorso, prenotazioni, crediti, contatti, luoghi, documenti, percorsi chiusi), al posto della scheda di oggi per `?v2=1&student=`.
