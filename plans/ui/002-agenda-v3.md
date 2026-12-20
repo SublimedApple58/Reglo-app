@@ -7,9 +7,9 @@ Un'Agenda che il titolare usa più in fretta di oggi (creare, spostare, gestire 
 
 ## Fasi
 1. **Inventario e studio**: tutte le funzioni di oggi (sotto) e cosa rende diverse Aula e la sala quiz.
-2. **Anteprime HTML a 1440**: settimana con istruttori, toolbar e filtri, creazione, dettaglio con azioni, form lungo col piede fisso (più annullamento). **STOP per l'approvazione.**
+2. **Anteprime HTML a 1440** (due giri; il secondo con la griglia verticale a colonne-istruttore): settimana con istruttori, toolbar e filtri, creazione, dettaglio con azioni, form lungo col piede fisso (più annullamento). **STOP per l'approvazione.**
 3. **Fondamenta Agenda v3**: token e kit di Aula portati nella web app (tipografia, fogli, pannello laterale, campi «riga che apre»), senza toccare le altre pagine.
-4. **Griglia**: settimana a matrice istruttori × giorni, giorno a corsie orizzontali, zoom fra le due, ora attuale, festivi, note del giorno, riga esami.
+4. **Griglia**: verticale a colonne-istruttore (giorno, settimana con tutti, settimana di un istruttore), colonna ore e intestazioni ferme, zoom fra le viste, trascina e allunga le guide, ora attuale, festivi, note del giorno, riga esami.
 5. **Pannello laterale**: dettaglio guida, esame (esito, esaminatori), gruppo, blocco annullato, sposta (bozza in griglia).
 6. **Creazione**: trascina/clicca → bozza grigia + pannello «Nuova guida» (tutti i tipi del «+»), prenotazione multipla, avvisi e conflitti.
 7. **Toolbar, filtri, ricerca, menu «…»**: foglio Filtri alla Airbnb (assorbe Visualizzazione), stampa, legenda, festivi, fuori disponibilità, varianti consorzio/sola lettura.
@@ -36,22 +36,30 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
 - **Moto**: curva unica `cubic-bezier(.2,0,0,1)`, 200–300 ms, scala 0,96 → 1 in entrata, pressione 0,97.
 - **Altezza fissa**: l'app sta in una schermata, scorre solo la zona del contenuto.
 
-## Idea v3 (da anteprime)
-- **Settimana = matrice istruttori × giorni** (come il multi-calendario host di Airbnb): una riga per istruttore, una colonna per giorno, guide come blocchi leggibili (ora + allievo) a colori pieni. Un clic su una cella zooma nella giornata.
-- **Giorno = corsie orizzontali**: una corsia per istruttore, ore 7–21 in orizzontale; i buchi liberi si vedono a colpo d'occhio, trascinare in orizzontale cambia ora e in verticale istruttore.
-- **Un solo pannello laterale** (440, ancorato a destra, come il calendario host Airbnb) per dettaglio, creazione, esame, sposta: l'agenda resta visibile e la bozza grigia si muove mentre compili. I campi sono righe che aprono una sotto-vista nello stesso pannello (niente tendine).
+## Idea v3 (rivista il 20/12 dopo le risposte di Tiziano)
+- **Vincolo fisso**: agenda VERTICALE, ore a sinistra e una COLONNA per istruttore (i clienti sono abituati così). La matrice istruttori × giorni e le corsie orizzontali del primo giro sono scartate.
+- **Giorno**: una colonna per istruttore (minimo 184 px), ore 7–21 a 64 px l'ora con mezz'ora più tenue. Colonna delle ore e intestazioni (avatar + nome, niente sotto) restano ferme mentre si scorre in orizzontale e in verticale; ombra sfumata a destra quando c'è altro da scorrere. Con 7 istruttori a 1440 si scorre di poco.
+- **Settimana con tutti**: un gruppo per giorno, dentro una sottocolonna per istruttore (minimo 92 px, avatar + nome di battesimo). Lo scorrimento orizzontale si aggancia all'inizio del giorno; l'etichetta del giorno (con la nota sotto la data) resta visibile finché il giorno è in vista. Si apre sul giorno di oggi. Blocchi compatti: nome abbreviato + ora d'inizio.
+- **Settimana di un istruttore**: tocco sull'avatar in testata → un gruppo per l'istruttore e una colonna per giorno (180 px), la settimana intera senza scorrere; «Tutti gli istruttori» torna indietro. È la risposta a «tanti istruttori».
+- **Passaggi**: tocco sulla data di un giorno → zoom nel Giorno da quel punto; segmentato Giorno/Settimana; solo opacity e transform (220–260 ms).
+- **Trascinare e allungare le guide esistenti**: si prende il blocco, l'originale resta al suo posto sbiadito e una bozza grigia neutra lo segue con aggancio ai quarti d'ora, anche su un altro istruttore; il bordo inferiore cambia solo il cursore (niente maniglie) e allunga o accorcia. Al rilascio la bozza resta dov'è e il pannello chiede la conferma («Spostare la guida?» / «Cambiare la durata?»: Prima, Dopo, eventuale istruttore nuovo, avvisa l'allievo) con «Lascia com'era» e la CTA. Scorrimento automatico vicino ai bordi. Esami, gruppi, ferie e malattia non si trascinano (si gestiscono dal pannello).
+- **Creare**: trascinare in giù su uno spazio vuoto disegna la bozza grigia; un clic semplice fa una bozza da un'ora. Poi il pannello «Nuova guida».
+- **Un solo pannello laterale** (440, ancorato a destra) per dettaglio, creazione, esame, sposta e conferme; se il blocco toccato finisce sotto il pannello, la griglia scorre per mostrarlo.
+- **Nota del giorno** sotto la data: nel Giorno sotto il titolo, nella Settimana accanto alla data del gruppo.
 - **Fogli centrati alla Aula** solo per decisioni (annulla guida) e per i Filtri alla Airbnb (assorbono Visualizzazione).
 
 ## Stato
-- **Fatto**: Fase 1 (inventario e studio). Fase 2: anteprime in `/tmp/hiro-anteprime/web-v2/agenda-v3/` (sorgente unica `src/agenda.html`, una copia per stato `agenda-<stato>.html`, catture `agenda-<stato>-1440.png`): week, day, filters, menu, create, detail, exam, examform, move, cancel. Interattive: segmentati trascinabili, zoom settimana → giorno al clic su una cella, pannello che scorre da destra con dissolvenza del contenuto, bozza grigia che segue il trascinamento su una corsia, fogli in scala 0,96 → 1, ricerca che si allarga.
-- **In corso**: — (in attesa dell'ok di Hiro/Tiziano sulle anteprime).
-- **Prossimo passo**: raccogliere le correzioni sulle anteprime; con l'ok, dettagliare le fasi 3–8 e partire dalla 3 (fondamenta) sul worktree `web-v2`.
+- **Fatto**: Fase 1 (inventario e studio). Fase 2, primo giro (righe per istruttore), scartato da Tiziano sulla vista principale. Secondo giro (20/12): sorgente `src/agenda.html` riscritta a griglia verticale (il primo giro resta in `src/agenda-v1-righe.html`), catture con `tools/shoot.mjs <stati>`: week, day, one, drag, resize, dropped, create, detail. Gesti provati con Playwright (`tools/gest.mjs`): trascina su altro istruttore, allunga di 45 min, disegna una guida nuova, zoom settimana → giorno; nessun errore.
+- **In corso**: — (in attesa dell'ok di Hiro/Tiziano sul secondo giro).
+- **Prossimo passo**: raccogliere le correzioni; con l'ok rifare sulla nuova griglia gli stati non toccati (filters, menu, exam, examform, cancel, move: le catture in cartella sono ancora del primo giro), poi dettagliare le fasi 3–8 e partire dalla 3.
 - **Decisioni**:
-  - Pannello laterale ancorato (440) invece di dialog per creazione, dettaglio, esame e sposta: la griglia resta visibile, la bozza si muove dal vivo, un solo posto per tutto. Fogli centrati solo per decisioni (annulla) e Filtri.
-  - Settimana a matrice istruttori × giorni: la vista di oggi (giorni × colonne istruttore) a 1440 dà colonne da 80 px illeggibili.
-  - Giorno a corsie orizzontali da 150 px l'ora con scorrimento orizzontale (a 80 px l'ora i nomi non si leggevano).
-  - Visualizzazione (giorni, orario, tipo di settimana) dentro il foglio Filtri; strumenti rari nel menu «…» (nota del giorno, festivo, stampa, legenda, schermo intero, altezza righe).
-  - Presenza mostrata solo dal giorno della guida in poi, con selettore vuoto finché non si segna («Presenza da segnare»).
-  - Testo #222 sul lime (oggi, linea dell'ora), come da brief.
-- **Aperte per Tiziano**: (1) trascinare/allungare guide esistenti oggi non esiste: nella v3 «Sposta» usa la bozza in griglia; vogliamo anche il trascinamento diretto? (2) la «Nota del giorno» resta sotto la data (è contenuto dell'utente, non un contatore): ok?
+  - Griglia verticale a colonne-istruttore (vincolo di Tiziano, 20/12).
+  - Settimana con tutti = giorni × sottocolonne istruttore con scorrimento orizzontale agganciato ai giorni; in più la settimana del singolo istruttore per vederla tutta. A 1440 con 7 istruttori si vedono circa due giorni: è il prezzo delle colonne leggibili (sotto i 90 px i nomi non si leggono).
+  - Trascinamento e allungamento confermati nel pannello invece di salvare al rilascio: niente modifiche per sbaglio, avviso all'allievo scelto lì. Alternativa da valutare con Tiziano: salvataggio al rilascio con «Annulla» per qualche secondo.
+  - Pannello sopra la griglia (solo transform), non griglia che si restringe: restringerla ricalcolerebbe tutte le colonne a ogni fotogramma.
+  - Pannello laterale ancorato (440) per creazione, dettaglio, esame e sposta; fogli centrati solo per decisioni e Filtri.
+  - Visualizzazione dentro i Filtri; strumenti rari nel menu «…».
+  - Presenza solo dal giorno della guida in poi, selettore vuoto finché non si segna.
+  - Testo #222 sul lime (oggi, linea dell'ora); bozze sempre grigie, mai lime.
+- **Aperte per Tiziano**: (1) spostamento e allungamento: conferma nel pannello (proposta) o salvataggio subito con «Annulla»? (2) la settimana del singolo istruttore (tocco sull'avatar) va bene come risposta ai tanti istruttori?
 - **File toccati**: solo questo piano (anteprime in /tmp).
