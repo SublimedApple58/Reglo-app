@@ -19,8 +19,8 @@ Richiesta di Tiziano (20/12/2026), ramo `feat/web-ui-v2`. Priorità: fluidità, 
 5. Merge origin/staging, ship su staging, deploy verificato.
 
 ## Stato
-- **Fatto**: fase 1 (scheda allievo senza card stretta, b77fe6ba; pannelli laterali chiusi col clic fuori nel `SidePanel` del kit, provato headless) · fase 2 (filtri condivisi `agenda-v3/filter-menu.tsx` in Agenda e Allievi, ff7fbe6c; doc a53a9c48).
-- **In corso**: fase 3 Road v2 (agente), fase 4 icone 3D su Gemini (agente).
-- **Prossimo passo**: rivedere e committare Road e i PNG (anche `public/images/3d/contatti-telefono-3d.png`, già referenziato da `StudentProfile.tsx`), poi tsc + lint, `git fetch && git merge origin/staging`, push `HEAD:staging` e `HEAD:feat/web-ui-v2`, verifica Vercel.
-- **Decisioni**: filtri come prod (menu → dialog per filtro, CTA «Mostra N» contata sulla bozza); la Vista dell'Agenda (settimana, giorni, orario) è una voce del menu con «Applica»; «Contatti e accesso» tiene il vecchio cellulare (`contatti-telefono-3d.png`) perché «Quiz in aula» cambia immagine; clic fuori non chiude se il clic apre altro nel pannello o cade in menu/dialog sopra.
-- **File toccati**: `components/agenda-v3/{kit.tsx,filter-menu.tsx,toolbar.tsx,AgendaV3Page.tsx,agenda.module.css}`, `components/students-v2/{StudentProfile.tsx,AffiliateProfile.tsx,profile.module.css,panels.tsx,StudentsV2Page.tsx}`, `docs/features/{agenda-v3,allievi-v2}.md`.
+- **Fatto**: tutte le fasi, su STAGING il 20/12/2026 (3c40040f, Vercel success, niente migrazioni). Fase 1 scheda allievo + clic fuori (b77fe6ba) · fase 2 filtri condivisi (ff7fbe6c) · fase 3 Road v2 (3c40040f, agente) · fase 4 icone 3D Gemini (6d894c78) · fase 5 merge di origin/staging (già allineato) e push.
+- **In corso**: —
+- **Prossimo passo**: QA di Tiziano su staging.reglo.it; mobile: rigenerare `assets/web/nav/road-3d.png` @1x/@2x/@3x dal nuovo PNG (non fatto).
+- **Decisioni**: filtri come prod (menu → dialog per filtro, CTA «Mostra N» contata sulla bozza); Vista dell'Agenda = voce del menu con «Applica»; «Contatti e accesso» tiene il vecchio cellulare (`contatti-telefono-3d.png`); Road rifatta sul posto, senza `?v2=0`; mappe Road non viste in headless (manca WebGL).
+- **File toccati**: `components/agenda-v3/*`, `components/students-v2/*`, `components/pages/Autoscuole/road/*`, `public/images/{nav/road-3d.png,3d/aula-quiz-classe-3d.png,3d/cartellina.png,3d/contatti-telefono-3d.png}`, `docs/features/{agenda-v3,allievi-v2,reglo-road}.md`, `docs/INDEX.md`.
