@@ -122,7 +122,7 @@ async function setCancelledBlocks(page: Page, on: boolean) {
 }
 
 async function openWeek(page: Page) {
-  await page.goto("/it/user/autoscuole?tab=agenda");
+  await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
   await expect(page.locator("[data-agenda-col-day]").first()).toBeVisible({ timeout: 60_000 });
   await page.getByRole("tab", { name: "Settimana", exact: true }).click();
   const next = page.locator("span.min-w-\\[130px\\]").locator("xpath=following-sibling::button[1]");
@@ -312,7 +312,7 @@ test.describe("REG-624/625 note in agenda", () => {
     await realisticNames(page);
 
     try {
-      await page.goto("/it/user/autoscuole?tab=agenda");
+      await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
       await expect(page.getByTestId("autoscuole-agenda-page").first()).toBeVisible({ timeout: 60_000 });
       const newAppointment = page.getByRole("button", { name: "Appuntamento" }).first();
       for (let attempt = 0; attempt < 4; attempt += 1) {

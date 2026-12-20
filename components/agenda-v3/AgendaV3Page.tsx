@@ -57,7 +57,8 @@ function initialAnchor() {
 }
 
 export function AgendaV3Page() {
-  const [view, setView] = React.useState<GridView>("week");
+  // sul telefono si parte dal Giorno, come l'Agenda di prima
+  const [view, setView] = React.useState<GridView>(() => (typeof window !== "undefined" && window.innerWidth < 760 ? "day" : "week"));
   const [anchor, setAnchor] = React.useState(initialAnchor);
   const [oneId, setOneId] = React.useState<string | null>(null);
   const [now, setNow] = React.useState(() => new Date());
@@ -212,7 +213,7 @@ export function AgendaV3Page() {
   const onAll = React.useCallback(() => setView("week"), []);
 
   return (
-    <div className={s.root} ref={rootRef}>
+    <div className={s.root} ref={rootRef} data-testid="autoscuole-agenda-page">
       <div className={s.head}>
         <div className={s.titles}>
           <h1 className={cn(s.period, s.num)}>{view === "day" ? dayTitle(anchor) : weekTitle(weekFrom, weekTo)}</h1>

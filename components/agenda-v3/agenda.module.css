@@ -1567,3 +1567,36 @@ button.it:active {
   color: inherit;
   outline: none;
 }
+.scall,
+.err {
+  white-space: pre-line;
+}
+
+/* ── telefono (390 px): la toolbar va a capo, pannello a tutta larghezza ── */
+@media (max-width: 760px) {
+  .root {
+    --gutter: 16px;
+  }
+  .head {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px var(--gutter) 12px;
+  }
+  .titles {
+    width: 100%;
+    height: auto;
+    margin-right: 0;
+  }
+  .period {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .spacer {
+    display: none;
+  }
+  .panel {
+    width: 100vw;
+    /* sopra la barra delle schede del telefono (AutoscuoleNav, 64 px + area sicura) */
+    bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}

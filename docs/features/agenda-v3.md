@@ -1,0 +1,30 @@
+# Agenda web v3
+
+Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dicembre 2026). È l'Agenda predefinita della scheda `?tab=agenda` per le autoscuole. Consorzi e affiliate col selettore «Consorzio» restano su `AutoscuoleAgendaPage`, perché la v3 non ha ancora le colonne per veicolo né le guide delle affiliate. Con `?v3=0` chiunque riapre la vecchia.
+
+## File (`components/agenda-v3/`)
+
+| File | Cosa fa |
+|------|---------|
+| `AgendaV3Page.tsx` | Toolbar, stato del pannello unico (`detail | move | new | request`), bozza in griglia, `?date=`, `?guideRequestId=` |
+| `Grid.tsx` | Giorno, Settimana con tutti, Settimana di un istruttore. Gesti sul DOM (trascina, allunga, disegna, scorrimento ai bordi, quarti d'ora), `zoom` = altezza righe |
+| `model.ts` | Dal bootstrap ai blocchi: colori di Aspetto, corsie, fasce fuori disponibilità |
+| `use-agenda-data.ts` | Stessa rotta bootstrap dell'Agenda di prima, cache per settimana, «fuori disponibilità» |
+| `DetailPanel.tsx` | Dettaglio di guida, esame, guida annullata (con «Assegna sostituto»), eventi, e `AgendaPanel` (un solo `SidePanel` per tutto) |
+| `GroupPanel.tsx` | Guida di gruppo con la gestione completa (partecipanti, moto per posto con scambio, inviti, posti, veicoli, nota). Al posto di `GroupLessonManageDialog` |
+| `MovePanel.tsx` | «Spostare la guida?» / «Cambiare la durata?» dopo un gesto, e «Sposta» dal pannello |
+| `NewPanel.tsx` | «Nuova guida» singola e multipla («Ripeti ogni settimana», prova a vuoto `checkAutoscuolaAppointmentBatch`) |
+| `NewOthers.tsx` | Nuovo esame, nuovo blocco (con ricorrenza), nuova guida di gruppo |
+| `RequestPanel.tsx` | Richiesta guida del consorzio: accetta, proponi un altro orario, rifiuta |
+| `toolbar.tsx` | Filtri salvati nel browser (`reglo-agenda-v3-filters`), ricerca, menu «…», legenda, dati di stampa |
+| `panel-kit.tsx`, `kit.tsx`, `agenda.module.css` | Pezzi comuni e token (Aula/sala quiz) |
+
+## Regole
+- Nessuna azione nuova lato server: la v3 usa le stesse server action dell'Agenda di prima. Le aggiunte del 20/12:
+  - `notifyStudent` facoltativo su `annulAutoscuolaAppointment` e `rescheduleAutoscuolaAppointment`;
+  - `instructorId` su `rescheduleAutoscuolaAppointment` (non per gruppi ed esami);
+  - numeri al posto dei Decimal in `updateAutoscuolaAppointmentDetails`.
+- Pannello unico: dettaglio, sposta, nuova e richiesta sono lo stesso `SidePanel`, cambia solo il contenuto (in dissolvenza).
+- Le regole di precompilazione sono quelle dell'Agenda di prima, esportate e non copiate (`resolveCreateVehicleId`, `vehicleOfferedInCreate`, `vehicleUsableInCreate` da `AutoscuoleAgendaPage`; `resolvePrefilledLocation`, `resolveGroupPrefilledLocation`).
+- Conferme del server (passato, limite settimanale, pausa, crediti): fogli del kit, mai `window.confirm`.
+- e2e: gli smoke aprono la v3 (`data-testid="autoscuole-agenda-page"`). Gli spec dell'Agenda di prima puntano a `?v3=0`.

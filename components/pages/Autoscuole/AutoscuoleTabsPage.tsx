@@ -31,7 +31,9 @@ const AutoscuoleAgendaPage = dynamic(
     })),
   { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
 );
-// Agenda v3 (piano plans/ui/002-agenda-v3.md): solo con `?v3=1` finché non è completa.
+// Agenda v3 (piano plans/ui/002-agenda-v3.md): la predefinita per le autoscuole.
+// Consorzi e affiliate col selettore «Consorzio» restano sull'Agenda di prima
+// (colonne per veicolo, guide delle affiliate); `?v3=0` la riapre a chiunque.
 const AgendaV3Page = dynamic(
   () => import("@/components/agenda-v3/AgendaV3Page").then((module) => ({ default: module.AgendaV3Page })),
   { ssr: false },
@@ -247,7 +249,7 @@ export function AutoscuoleTabsPage() {
           )
         ) : affiliateWithReglo && agendaScope === "consorzio" ? (
           <AffiliateAgendaPage scope={agendaScope} onScope={setAgendaScope} />
-        ) : searchParams.get("v3") === "1" ? (
+        ) : !consortium && !affiliateWithReglo && searchParams.get("v3") !== "0" ? (
           <AgendaV3Page />
         ) : (
           <AutoscuoleAgendaPage

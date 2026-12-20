@@ -295,7 +295,7 @@ test.describe("Pausa tra le guide (REG-484)", () => {
       );
       uiCleanup.push(...uiBlocks.map((b) => b.id));
 
-      await page.goto("/it/user/autoscuole?tab=agenda");
+      await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
       await expect(page.getByTestId("autoscuole-agenda-page").first()).toBeVisible({
         timeout: 60_000,
       });

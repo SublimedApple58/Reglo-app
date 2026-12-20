@@ -75,7 +75,7 @@ const pickTime = async (page: Page, trigger: Locator, hhmm: string) => {
 
 /** Apre il form, modalità moto, allievo+moto+auto al seguito già scelti. */
 const openMotoForm = async (page: Page) => {
-  await page.goto("/it/user/autoscuole?tab=agenda");
+  await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
   await expect(page.getByTestId("autoscuole-agenda-page").first()).toBeVisible({ timeout: 60_000 });
   // Il menu "+" a volte non si apre al primo click (pagina ancora in idratazione):
   // si riprova invece di far cadere il test.

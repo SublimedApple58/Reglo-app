@@ -158,7 +158,7 @@ async function shot(page: Page, file: string, els: Locator[], pad = 10) {
 }
 
 async function openManageDialog(page: Page) {
-  await page.goto("/it/user/autoscuole?tab=agenda");
+  await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
   await expect(page.locator("[data-agenda-col-day]").first()).toBeVisible({ timeout: 60_000 });
   await page.getByRole("tab", { name: "Settimana", exact: true }).click();
   const next = page.locator("span.md\\:min-w-\\[130px\\]").locator("xpath=following-sibling::button[1]");

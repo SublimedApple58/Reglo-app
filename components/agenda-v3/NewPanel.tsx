@@ -15,7 +15,7 @@
 
 import * as React from "react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { createAutoscuolaAppointment } from "@/lib/actions/autoscuole.actions";
+import { checkAutoscuolaAppointmentBatch, createAutoscuolaAppointment, createAutoscuolaAppointmentBatch } from "@/lib/actions/autoscuole.actions";
 import {
   resolveCreateVehicleId,
   vehicleOfferedInCreate,
@@ -25,7 +25,7 @@ import { resolvePrefilledLocation } from "@/lib/autoscuole/location-for-license"
 import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, TextArea, styles as s } from "./kit";
+import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, styles as s } from "./kit";
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
@@ -101,6 +101,8 @@ export function useNew(c: NewCtx | null): PanelContent | null {
   const [types, setTypes] = React.useState<string[]>([]);
   const [locationTouched, setLocationTouched] = React.useState<string | null>(null);
   const [notes, setNotes] = React.useState("");
+  /** Prenotazione multipla: la stessa guida per N settimane (1 = solo questa). */
+  const [weeks, setWeeks] = React.useState(1);
   const [sub, setSub] = React.useState<Sub>(null);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
@@ -118,6 +120,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     setTypes([]);
     setLocationTouched(null);
     setNotes("");
+    setWeeks(1);
     setSub(null);
     setErr(null);
   }, [active, seedStudent]);
@@ -203,6 +206,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     if (vehiclesEnabled && vehicle && !vehicleServesLicense(vehicle, student)) return setErr("Il veicolo scelto non è idoneo alla patente dell'allievo.");
     const start = dateOf(slot.day, slot.startMin);
     const end = dateOf(slot.day, slot.endMin);
+    if (weeks > 1) return createMany(start, end);
     const flags = { past: false, skip: false, noBuffer: false, credits: false };
     if (start.getTime() < Date.now()) {
       if (!(await confirmAsk("La guida è nel passato", `${slotLabel(slot)}. La registri lo stesso?`, "Registrala"))) return;
@@ -257,6 +261,86 @@ export function useNew(c: NewCtx | null): PanelContent | null {
         ? { key: id, kind: "guida", ids: [id], instructorId: slot.instructorId, day: slot.day, startMin: slot.startMin, endMin: slot.endMin, title: formatStudentName(student, nameOrder) }
         : null,
     );
+  };
+
+  /** La multipla: prova a vuoto, conflitti nel foglio, poi le guide libere in un colpo. */
+  const createMany = async (start: Date, end: Date) => {
+    if (!student) return;
+    const all = Array.from({ length: weeks }, (_, i) => ({
+      startsAt: new Date(start.getTime() + i * 7 * 86_400_000).toISOString(),
+      endsAt: new Date(end.getTime() + i * 7 * 86_400_000).toISOString(),
+    }));
+    const flags = { past: false, skip: false, credits: false };
+    if (start.getTime() < Date.now()) {
+      if (!(await confirmAsk("La prima guida è nel passato", `${slotLabel(slot)}. Le registri lo stesso?`, "Registrale"))) return;
+      flags.past = true;
+    }
+    setBusy(true);
+    setErr(null);
+    const shared = {
+      instructorId: slot.instructorId,
+      vehicleId: vehiclesEnabled ? vehicleId || null : null,
+      followVehicleId: needFollow && followId && followId !== "none" ? followId : null,
+      extraMotoVehicleIds: [] as string[],
+    };
+    const check = await checkAutoscuolaAppointmentBatch({ ...shared, entries: all });
+    const ce = fail(check);
+    if (ce || !check.success) {
+      setBusy(false);
+      return setErr(ce ?? "Impossibile verificare le date.");
+    }
+    let entries = all;
+    if (check.data.conflictCount) {
+      setBusy(false);
+      const bad = check.data.entries.filter((x) => x.conflict);
+      const list = bad
+        .map((x) => `${new Date(all[x.index].startsAt).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" })}: ${x.conflict!.label}`)
+        .join("\n");
+      if (!check.data.freeCount) return setErr(`Nessuna data è libera.\n${list}`);
+      const ok = await confirmAsk(
+        `${bad.length === 1 ? "Una data non va" : `${bad.length} date non vanno`}`,
+        list,
+        check.data.freeCount === 1 ? "Crea solo quella libera" : `Crea solo le ${check.data.freeCount} libere`,
+      );
+      if (!ok) return;
+      entries = all.filter((_, i) => !bad.some((x) => x.index === i));
+      setBusy(true);
+    }
+    const payload = () => ({
+      studentId: student.id,
+      ...shared,
+      motoLessonType: mode === "moto" ? motoType : null,
+      locationId,
+      type: types[0] ?? "guida",
+      types: types.length ? types : ["guida"],
+      notes: notes.trim() || undefined,
+      entries,
+      ...(flags.skip ? { skipWeeklyLimitCheck: true } : {}),
+      ...(flags.credits ? { confirmLessonCredits: true } : {}),
+      ...(flags.past ? { allowPast: true } : {}),
+    });
+    let res = await createAutoscuolaAppointmentBatch(payload());
+    for (let round = 0; round < 2 && !res.success; round += 1) {
+      const code = (res as { code?: string }).code;
+      const msg = res.message ?? "";
+      let ok = false;
+      setBusy(false);
+      if (code === "WEEKLY_LIMIT_CONFIRM") ok = flags.skip = await confirmAsk("Limite settimanale", msg || "L'allievo supererebbe il limite settimanale.", "Prenota lo stesso");
+      else if (code === "LESSON_CREDITS_CONFIRM")
+        ok = flags.credits = await confirmAsk((res as { title?: string }).title ?? "L'allievo non ha crediti", msg || "Le guide resteranno da pagare.", "Prenota lo stesso");
+      else break;
+      if (!ok) return;
+      setBusy(true);
+      res = await createAutoscuolaAppointmentBatch(payload());
+    }
+    const e = fail(res);
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    await c.onChanged();
+    setBusy(false);
+    c.onCreated(null);
   };
 
   /* ── sotto-viste ── */
@@ -458,6 +542,22 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           )}
         </Rows>
         <div className={s.sec}>
+          <Switch checked={weeks > 1} onChange={(on) => setWeeks(on ? 4 : 1)}>
+            Ripeti ogni settimana
+          </Switch>
+          {weeks > 1 && (
+            <div style={{ marginTop: 12 }}>
+              <SegmentedControl
+                fluid
+                className={s.segLg}
+                value={String(weeks)}
+                onChange={(v) => setWeeks(Number(v))}
+                options={[2, 4, 6, 8].map((w) => ({ value: String(w), label: `${w} sett.` }))}
+              />
+            </div>
+          )}
+        </div>
+        <div className={s.sec}>
           <p className={s.lbl}>Nota</p>
           <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
         </div>
@@ -471,7 +571,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     body,
     footer: sub ? undefined : (
       <Btn variant="primary" size="lg" block disabled={Boolean(missing)} loading={busy} onClick={() => void create()}>
-        Crea guida
+        {weeks > 1 ? `Crea ${weeks} guide` : "Crea guida"}
       </Btn>
     ),
     sheet: (

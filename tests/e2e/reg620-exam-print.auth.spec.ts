@@ -29,7 +29,7 @@ async function shot(page: Page, locator: Locator, path: string, pad = 24) {
 }
 
 async function openExamSetup(page: Page) {
-  await page.goto("/it/user/autoscuole?tab=agenda");
+  await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
   await expect(page.locator("[data-agenda-col-day]").first()).toBeVisible({ timeout: 60_000 });
   await page.getByTitle("Stampa agenda").click();
   await page.getByTestId("print-mode-switch").getByRole("tab", { name: "Solo esami" }).click();

@@ -309,7 +309,7 @@ test("guida senza luogo rifiutata solo se ambigua; agenda blocca finché non si 
 
     // 4. Agenda: messaggio sotto il campo e «Crea guida» disabilitato finché non
     //    si sceglie il luogo; i dati inseriti restano.
-    await page.goto("/it/user/autoscuole?tab=agenda");
+    await page.goto("/it/user/autoscuole?tab=agenda&v3=0");
     await expect(page.getByTestId("autoscuole-agenda-page").first()).toBeVisible({ timeout: 60_000 });
     const newAppointment = page.getByRole("button", { name: "Appuntamento" }).first();
     for (let attempt = 0; attempt < 5; attempt += 1) {

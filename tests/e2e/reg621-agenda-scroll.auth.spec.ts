@@ -14,7 +14,7 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
  * I risultati finiscono anche in `test-results/reg621-matrix.json`.
  */
 
-const AGENDA = "/it/user/autoscuole?tab=agenda";
+const AGENDA = "/it/user/autoscuole?tab=agenda&v3=0";
 const PREFS_KEY = "reglo-agenda-view-prefs";
 const RESULTS = path.join(__dirname, "../../test-results/reg621-matrix.json");
 
