@@ -131,15 +131,13 @@ Branch e worktree: `feat/web-ui-v2` (`reglo-worktrees/web-v2`). Il modulo nuovo 
   - scheda allievo = **A, pagina intera** stile profilo Airbnb (D scartata);
   - ricerca della lista = bottone con la lente che si allarga, col componente unico `ExpandingSearch` (già fatto nel codice: Agenda v3, Allievi di oggi, Consorzio). Le ricerche dentro una vista di scelta restano campi aperti;
   - avatar tenui (fatto, su staging).
-- **In corso**: Fase 2. Sorgente `allievi/src/allievi2.html` scritta, con ~40 schermate:
-  - lista: Pratica, ricerca aperta, menu «···», Filtri, Da fare oggi, Cancellazioni tardive, Ex allievi col pannello, selezione con azioni di massa, In attesa con le licenze, nuovo allievo, benvenuto, chiave di accesso;
-  - scheda A: 3 varianti della Panoramica (A1 colonna unica, A2 due colonne, A3 tessere), stati della carta;
-  - Guide con la guida aperta, esito esame;
-  - Fascicolo con la voce aperta;
-  - Quiz;
-  - fogli: patente, fase, nuovo percorso, crediti, blocco, istruttore, luoghi, telefono, WhatsApp, «Prenota una guida» (Nuova guida v3 con l'allievo già scelto);
-  - telefono a 390: lista, scheda, guida, crediti.
-  Fermata per il riscontro sull'Agenda (skeleton), da riprendere.
-- **Prossimo passo**: catturare `allievi2.html` (uno script come `tools/allievi-prev.mjs`, `?s=<id>`, le schermate `tall` a pagina intera), guardarle e rifinirle, poi mandarle a Hiro con le righe HIRO_SHOT.
+- **Fase 2 fatta (20/12)**: anteprime di tutto il ramo sulla scheda A, sorgente `allievi/src/allievi2.html` (`?s=<id>`), catture in `/tmp/hiro-anteprime/web-v2/allievi/fase2/<id>.png` con `agenda-v3/tools/allievi2.mjs`; indici `allievi/fase2-indice.png` e `allievi/fase2-telefono.png`. 36 schermate:
+  - lista: `l-pratica`, `l-ricerca` (lente aperta), `l-menu` («···»: Seleziona allievi, Chiave di accesso, Esporta), `l-filtri` (con l'ordine), `l-oggi`, `l-tardive`, `l-ex` (col pannello), `l-selezione` (barra delle azioni di massa), `l-attesa` (licenze quiz), `l-nuovo`, `l-benvenuto`, `l-chiave`;
+  - scheda: `a1` colonna unica (proposta), `a2` due colonne, `a3` tessere, `a-stati` (bloccato, pronta, esame fissato);
+  - `g-lista`, `g-aperta`, `g-esame`, `f-lista`, `f-voce`, `q-quiz`;
+  - fogli: `s-patente`, `s-fase`, `s-percorso`, `s-crediti`, `s-blocco`, `s-istruttore` (vista a parte coi suggeriti), `s-luoghi`, `s-telefono`, `s-whatsapp`, `s-prenota` (Nuova guida v3 con l'allievo scelto);
+  - telefono: `m-lista`, `m-scheda`, `m-guida`, `m-crediti`.
+- **In corso**: niente, si aspetta il giudizio di Hiro e Tiziano sulla variante della Panoramica (A1 proposta, A2, A3) e sul resto del ramo.
+- **Prossimo passo**: dopo l'ok, Fase 3 (modulo `components/students-v2/`, lista dietro `?v2=1`).
 - **Da verificare in Fase 3**: in dev la pagina Allievi di oggi mostra «2 Issues» (errori in console), da capire.
 - **File toccati**: questo piano.
