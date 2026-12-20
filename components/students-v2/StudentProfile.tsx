@@ -1568,7 +1568,7 @@ export function StudentProfile({
         </button>
         <div className={p.idc}>
           <div className={p.idLeft}>
-            {person ? <Face name={name} src={photoUrl} size={104} className={p.avatar} /> : <SkCircle size={104} />}
+            {person ? <Face name={name} src={photoUrl} size={88} className={p.avatar} /> : <SkCircle size={88} />}
             {person ? <FitName text={name} /> : <div className={p.name}><SkBar w={160} h={24} /></div>}
             <div className={p.lic}>{person ? licenseLine(license) : <SkBar w={120} h={12} />}</div>
             {flag && (
@@ -1580,7 +1580,7 @@ export function StudentProfile({
           </div>
           <div className={p.stats}>
             <div className={p.st}>
-              <b className={s.num}>{hours ? hours.short : <SkBar w={44} h={20} />}</b>
+              <b className={s.num}>{hours ? hours.short.replace("/", " di ") : <SkBar w={44} h={16} />}</b>
               <span>{hours?.label ?? "Ore di guida"}</span>
             </div>
             <div className={p.st}>

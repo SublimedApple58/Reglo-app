@@ -230,7 +230,7 @@ export function AffiliateProfile({
           </button>
           <div className={p.idc}>
             <div className={p.idLeft}>
-              <Face name={name} size={104} className={p.avatar} />
+              <Face name={name} size={88} className={p.avatar} />
               <FitName text={name} />
               <div className={p.lic}>{licenseLine(license)}</div>
             </div>

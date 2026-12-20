@@ -53,20 +53,18 @@
   text-underline-offset: 2px;
 }
 
+/* Identità senza scatola (piano 005, 20/12/2026: la card stretta «metteva ansia»):
+   avatar, nome e patente in colonna con respiro, poi un riepilogo leggero a righe. */
 .idc {
-  border-radius: 24px;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.11);
-  padding: 32px 24px 24px;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 104px;
-  gap: 12px;
-  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  background: none;
 }
 .idLeft {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
   min-width: 0;
 }
 .avatar {
@@ -74,11 +72,11 @@
   border-radius: 50%;
 }
 .name {
-  font-size: 28px;
-  line-height: 32px;
+  font-size: 32px;
+  line-height: 36px;
   font-weight: 600;
   letter-spacing: -0.6px;
-  margin-top: 14px;
+  margin-top: 20px;
   overflow-wrap: anywhere;
 }
 .nameFit {
@@ -89,14 +87,15 @@
   overflow-wrap: normal;
 }
 .lic {
-  font-size: 15px;
+  font-size: 16px;
+  line-height: 20px;
   color: var(--ink2);
-  margin-top: 4px;
+  margin-top: 6px;
 }
 .flag {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  margin-top: 10px;
+  margin-top: 12px;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -104,47 +103,52 @@
 .stats {
   display: flex;
   flex-direction: column;
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
 }
 .st {
-  padding: 10px 0;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 14px 0;
   border-bottom: 1px solid var(--line);
-  min-height: 63px;
-}
-.st:last-child {
-  border: 0;
 }
 .st b {
   display: block;
-  font-size: 22px;
-  font-weight: 600;
-  line-height: 26px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--ink);
 }
 .st > span {
-  font-size: 12px;
+  font-size: 16px;
+  line-height: 20px;
   color: var(--ink2);
 }
 
 .acts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 20px;
+  gap: 12px;
+  margin-top: 28px;
 }
 .acts > * {
   min-width: 0;
 }
 .actBtn {
-  height: 40px !important;
+  height: 48px !important;
   padding: 0 12px !important;
-  font-size: 15px !important;
+  font-size: 16px !important;
   width: 100%;
 }
 
 .facts {
-  margin-top: 28px;
+  margin-top: 32px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
   font-size: 16px;
 }
 .fact {
@@ -529,16 +533,9 @@
   .back {
     margin-bottom: 12px;
   }
-  .idc {
-    padding: 24px 20px 20px;
-    grid-template-columns: minmax(0, 1fr) 96px;
-  }
   .name {
-    font-size: 24px;
-    line-height: 28px;
-  }
-  .st b {
-    font-size: 20px;
+    font-size: 28px;
+    line-height: 32px;
   }
   .tabs {
     gap: 24px;

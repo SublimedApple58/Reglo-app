@@ -328,6 +328,59 @@ function usePortal() {
 
 /* ── Pannello laterale ancorato (440) ──────────────────────────────────── */
 
+
+/** Dove un clic NON chiude il pannello: menu, tendine, calendari e fogli aperti sopra. */
+const KEEP_OPEN =
+  "[data-radix-popper-content-wrapper],[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[data-keep-panel],[data-sonner-toaster]";
+
+/**
+ * Pannello laterale: si chiude anche con un clic in un punto qualsiasi fuori
+ * (piano 005, richiesta di Tiziano 20/12/2026), oltre che con la X e con Esc.
+ * Si guarda il clic intero (pointerdown fuori + click), non il solo pointerdown,
+ * così un trascinamento o una selezione non chiudono niente. Se il clic apre un
+ * altro contenuto nel pannello (`contentKey` cambia: un'altra guida, un altro
+ * «Modifica») il pannello resta aperto e scambia il contenuto come prima.
+ */
+function useCloseOnOutsideClick(
+  open: boolean,
+  contentKey: string,
+  ref: React.RefObject<HTMLElement | null>,
+  onClose: () => void,
+) {
+  const latest = React.useRef({ open, contentKey, onClose });
+  latest.current = { open, contentKey, onClose };
+  React.useEffect(() => {
+    if (!open) return;
+    let armed: string | null = null;
+    const outside = (t: EventTarget | null) => {
+      const el = t instanceof Element ? t : null;
+      if (!el || !el.isConnected) return false;
+      if (ref.current?.contains(el)) return false;
+      if (el.closest(KEEP_OPEN)) return false;
+      return true;
+    };
+    const down = (e: PointerEvent) => {
+      armed = e.button === 0 && outside(e.target) ? latest.current.contentKey : null;
+    };
+    const click = () => {
+      const key = armed;
+      armed = null;
+      // React ha già gestito il clic: se ha aperto altro, il pannello resta.
+      if (key !== null && latest.current.open && latest.current.contentKey === key) latest.current.onClose();
+    };
+    // il pannello si apre spesso proprio con un clic: si arma dal prossimo
+    const t = window.setTimeout(() => {
+      document.addEventListener("pointerdown", down, true);
+      document.addEventListener("click", click);
+    }, 0);
+    return () => {
+      window.clearTimeout(t);
+      document.removeEventListener("pointerdown", down, true);
+      document.removeEventListener("click", click);
+    };
+  }, [open, ref]);
+}
+
 /**
  * Sempre montato. Quando cambia `contentKey` con il pannello già aperto, il
  * contenuto vecchio sfuma (160 ms), si scambia e quello nuovo rientra: il
@@ -359,6 +412,8 @@ export function SidePanel({
   z?: number;
 }) {
   useEscape(open, onClose);
+  const aside = React.useRef<HTMLElement>(null);
+  useCloseOnOutsideClick(open, contentKey, aside, onClose);
   const [shown, setShown] = React.useState({ key: contentKey, body: children, footer, right });
   const [fading, setFading] = React.useState(false);
   const body = React.useRef<HTMLDivElement>(null);
@@ -386,7 +441,7 @@ export function SidePanel({
   }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
+    <aside ref={aside} className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
       <div className={s.ph}>
         <IconBtn label="Chiudi" onClick={onClose}>
           <IcoClose />
