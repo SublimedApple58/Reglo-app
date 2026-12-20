@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import { IconMotorbike } from "@tabler/icons-react";
 import { ArrowLeftRight, ArrowRight, Check, ChevronDown, Info, RotateCw } from "lucide-react";
@@ -160,7 +161,7 @@ export function GroupMotoTrigger({
               {c.state === "current" ? (
                 <Check className="size-4 text-[#222222]" strokeWidth={2.4} />
               ) : c.state === "taken" ? (
-                <span className="flex size-[18px] items-center justify-center rounded-full bg-[#f2f2f2] text-[8.5px] font-semibold text-[#555555]">
+                <span className="flex size-[18px] items-center justify-center rounded-full text-[8.5px] font-semibold" style={{ background: avatarTone(holderName).bg, color: avatarTone(holderName).fg }}>
                   {initials(holderName)}
                 </span>
               ) : null}

@@ -821,8 +821,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     if (sub === "con")
       body = (
         <>
-          <h2 className={s.ptitle}>Con</h2>
-          <p className={s.psub}>Gli altri istruttori che accompagnano.</p>
+          <h2 className={s.ptitle}>Altri istruttori</h2>
           <div className={s.sec} style={{ marginTop: 16 }}>
             {boot.instructors
               .filter((i) => i.id !== curInstructorId)

@@ -16,6 +16,7 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 | `NewPanel.tsx` | «Nuova guida» singola e multipla («Ripeti ogni settimana», prova a vuoto `checkAutoscuolaAppointmentBatch`) |
 | `NewOthers.tsx` | Nuovo esame, nuovo blocco (con ricorrenza), nuova guida di gruppo |
 | `RequestPanel.tsx` | Richiesta guida del consorzio: accetta, proponi un altro orario, rifiuta |
+| `OutsideSheet.tsx` | «Guide fuori orario»: tieni o cancella, con conferma nella riga (stesse rotte di `OutOfAvailabilitySheet`, che resta per l'Agenda di prima) |
 | `toolbar.tsx` | Filtri salvati nel browser (`reglo-agenda-v3-filters`), ricerca, menu «…», legenda, dati di stampa |
 | `panel-kit.tsx`, `kit.tsx`, `agenda.module.css` | Pezzi comuni e token (Aula/sala quiz) |
 
@@ -28,3 +29,5 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 - Le regole di precompilazione sono quelle dell'Agenda di prima, esportate e non copiate (`resolveCreateVehicleId`, `vehicleOfferedInCreate`, `vehicleUsableInCreate` da `AutoscuoleAgendaPage`; `resolvePrefilledLocation`, `resolveGroupPrefilledLocation`).
 - Conferme del server (passato, limite settimanale, pausa, crediti): fogli del kit, mai `window.confirm`.
 - e2e: gli smoke aprono la v3 (`data-testid="autoscuole-agenda-page"`). Gli spec dell'Agenda di prima puntano a `?v3=0`.
+- Cambio di tipo in «Nuova …»: la chiave del pannello non contiene il tipo (`new:<sotto-vista>`), così il pannello non sfuma; `TypeFade` del kit sfuma solo i campi e l'etichetta del bottone.
+- Titolo del periodo: a cavallo di mese i mesi si abbreviano («28 dic – 2 gen»), il testo non si taglia mai.

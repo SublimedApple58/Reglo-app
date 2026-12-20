@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import { Archive, Check, ChevronRight, PencilLine, UserRound } from "lucide-react";
 
@@ -70,7 +71,7 @@ export function FormerAvatar({ name, size = 40 }: { name: string | null; size?: 
     <div
       aria-hidden
       className="flex shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] font-medium text-[#6a6a6a]"
-      style={{ width: size, height: size, fontSize: size >= 72 ? 24 : 12 }}
+      style={{ width: size, height: size, fontSize: size >= 72 ? 24 : 12, ...(name ? { background: avatarTone(name).bg, color: avatarTone(name).fg } : null) }}
     >
       {name ? initialsOf(name) : <UserRound className="text-[#b0b0b0]" style={{ width: size * 0.42, height: size * 0.42 }} strokeWidth={1.6} />}
     </div>

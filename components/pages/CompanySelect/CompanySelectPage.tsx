@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -104,12 +105,12 @@ export function CompanySelectPage({
             onClick={() => handleSelect(company.id)}
             className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7] disabled:cursor-default"
           >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#222222]">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full" style={company.logoUrl ? undefined : { background: avatarTone(company.name).bg, color: avatarTone(company.name).fg }}>
               {company.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={company.logoUrl} alt="" className="h-full w-full object-cover" />
               ) : (
-                <span className="text-[15px] font-semibold text-white">{initialsOf(company.name)}</span>
+                <span className="text-[15px] font-medium">{initialsOf(company.name)}</span>
               )}
             </span>
             <span className="min-w-0 flex-1">

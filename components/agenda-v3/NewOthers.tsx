@@ -117,7 +117,9 @@ function StudentPicker({
   max?: number;
 }) {
   const [q, setQ] = React.useState("");
-  const shown = list.filter((st) => value.includes(st.id) || (q.trim() && matchesPersonSearch(st.name, q))).slice(0, 40);
+  // suggeriti subito, prima di scrivere (riscontro di Tiziano, 20/12)
+  // ordine fisso: spuntare un allievo non sposta le righe
+  const shown = q.trim() ? list.filter((st) => value.includes(st.id) || matchesPersonSearch(st.name, q)).slice(0, 40) : list.filter((st, i) => i < 40 || value.includes(st.id));
   return (
     <>
       <FieldInput icon={<IcoSearch />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un allievo" autoFocus />
@@ -242,13 +244,13 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
           <p className={s.lbl}>Nota</p>
           <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
         </div>
-        {ids.length > 0 && <p className={s.who}>{ids.length === 1 ? "L'allievo riceve" : "Gli allievi ricevono"} una notifica con data e ora.</p>}
+        {ids.length > 0 && <p className={s.who}>{ids.length === 1 ? "L'allievo riceve" : "Gli allievi ricevono"} una notifica.</p>}
         {err && <p className={s.err}>{err}</p>}
       </>
     );
 
   return {
-    key: `new:esame:${sub ?? ""}`,
+    key: `new:${sub ?? ""}`,
     body,
     footer:
       sub === "allievi" ? (
@@ -375,7 +377,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     );
 
   return {
-    key: `new:blocco:${sub ?? ""}`,
+    key: `new:${sub ?? ""}`,
     body,
     footer: sub ? undefined : (
       <Btn variant="primary" size="lg" block loading={busy} onClick={() => void create()}>
@@ -490,10 +492,11 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
     c.onCreated({ key: `gl:${data.groupLessonId}`, kind: "gruppo", ids: [], instructorId: ins, day: slot.day, startMin: slot.startMin, endMin: slot.endMin, title: "Guida di gruppo" });
   };
 
-  const pick = (title: string, node: React.ReactNode) => (
+  const pick = (title: string, node: React.ReactNode, note?: string) => (
     <>
       <Back onClick={() => setSub(null)} />
       <h2 className={s.ptitle}>{title}</h2>
+      {note && <p className={s.psub}>{note}</p>}
       <div className={s.sec} style={{ marginTop: 20 }}>
         {node}
       </div>
@@ -558,9 +561,6 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
         <p className={s.who}>Carico gli allievi…</p>
       ) : (
         <>
-          <p className={s.who} style={{ marginTop: 0, marginBottom: 12 }}>
-            Solo chi ha scelto le guide di gruppo e ha la patente del veicolo. Al massimo {capacity}.
-          </p>
           {eligible.length === 0 && (
             <p className={s.who}>
               {!isMoto && c.vehiclesEnabled && !vehicle
@@ -578,6 +578,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
           />
         </>
       ),
+      `Al massimo ${capacity}.`,
     );
   else if (sub === "luogo") {
     const ok = new Set(loc.compatibleIds);
@@ -660,7 +661,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   }
 
   return {
-    key: `new:gruppo:${sub ?? ""}`,
+    key: `new:${sub ?? ""}`,
     body,
     footer:
       sub === "allievi" || sub === "moto" ? (

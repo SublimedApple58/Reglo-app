@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -177,14 +178,16 @@ export function OwnerNotificationsBell() {
         <button
           type="button"
           aria-label="Notifiche"
-          className="relative flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl transition-colors hover:bg-[#F7F7F7]"
+          // come i tondi della testata di Airbnb: cerchio grigio chiaro da 40 px, icona a linea da 18,
+          // e il numero in un tondo nero sul bordo, con l'anello bianco che lo stacca
+          className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F2F2] transition-colors hover:bg-[#EBEBEB] active:scale-[0.96]"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
             <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10 20a2 2 0 0 0 4 0" />
           </svg>
           {unread > 0 && (
-            <span className="absolute right-2 top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-[#222222] px-1 text-[10px] font-semibold leading-none text-white">
-              {unread > 99 ? "99+" : unread}
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#222222] px-1.5 text-[11px] font-semibold leading-none text-white ring-2 ring-white">
+              {unread > 9 ? "9+" : unread}
             </span>
           )}
         </button>
@@ -362,7 +365,7 @@ export function OwnerNotificationsBell() {
                   const text = typeof n.meta?.text === "string" ? n.meta.text : "";
                   return (
                     <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[13px] font-semibold text-[#222222]">
+                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full text-[14px] font-medium" style={{ background: avatarTone(n.studentName).bg, color: avatarTone(n.studentName).fg }}>
                         {initialsOf(n.studentName)}
                       </span>
                       <div className="min-w-0 flex-1 pr-4">
@@ -384,7 +387,7 @@ export function OwnerNotificationsBell() {
                 }
                 return (
                   <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                    <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[13px] font-semibold text-[#222222]">
+                    <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full text-[14px] font-medium" style={{ background: avatarTone(n.studentName).bg, color: avatarTone(n.studentName).fg }}>
                       {initialsOf(n.studentName)}
                     </span>
                     <div className="min-w-0 flex-1 pr-4">

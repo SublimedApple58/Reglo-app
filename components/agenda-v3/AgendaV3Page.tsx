@@ -16,7 +16,8 @@ import { AgendaMenu, DEFAULT_FILTERS, FiltersSheet, LegendSheet, applyFilters, b
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
 import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal";
 import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
-import { OutOfAvailabilitySheet } from "@/components/pages/Autoscuole/OutOfAvailabilitySheet";
+import type { OutOfAvailabilityAppointment } from "@/components/pages/Autoscuole/OutOfAvailabilitySheet";
+import { OutsideSheet } from "./OutsideSheet";
 import { useAgendaWeek } from "./use-agenda-data";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
 import { AgendaPanel, type PanelState } from "./DetailPanel";
@@ -43,7 +44,9 @@ const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "l
 
 function weekTitle(from: Date, to: Date) {
   if (from.getMonth() === to.getMonth()) return `${from.getDate()} – ${to.getDate()} ${MONTHS[to.getMonth()]}`;
-  return `${from.getDate()} ${MONTHS[from.getMonth()]} – ${to.getDate()} ${MONTHS[to.getMonth()]}`;
+  // a cavallo di mese (o d'anno) i mesi si abbreviano: «28 dic – 2 gen», mai tagliato
+  const short = (d: Date) => MONTHS[d.getMonth()].slice(0, 3);
+  return `${from.getDate()} ${short(from)} – ${to.getDate()} ${short(to)}`;
 }
 const dayTitle = (d: Date) => `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 
@@ -107,7 +110,7 @@ export function AgendaV3Page() {
   const [filtersOpen, setFiltersOpen] = React.useState(false);
   const [sheet, setSheet] = React.useState<null | "note" | "holiday" | "print" | "legend" | "outside">(null);
   const [printData, setPrintData] = React.useState<AgendaPrintData | null>(null);
-  const [outsideList, setOutsideList] = React.useState<React.ComponentProps<typeof OutOfAvailabilitySheet>["appointments"]>([]);
+  const [outsideList, setOutsideList] = React.useState<OutOfAvailabilityAppointment[]>([]);
   const loadOutside = React.useCallback(async () => {
     const r = await fetch("/api/autoscuole/appointments/out-of-availability", { cache: "no-store" }).then((x) => x.json()).catch(() => null);
     if (r?.success && Array.isArray(r.data)) setOutsideList(r.data);
@@ -362,11 +365,11 @@ export function AgendaV3Page() {
         onDone={() => void reloadAfterChange()}
       />
       <AgendaPrintDialog open={sheet === "print"} data={printData} onClose={() => setSheet(null)} />
-      <OutOfAvailabilitySheet
+      <OutsideSheet
         open={sheet === "outside"}
-        onOpenChange={(o) => !o && setSheet(null)}
+        onClose={() => setSheet(null)}
         appointments={outsideList}
-        onActionComplete={() => {
+        onDone={() => {
           void loadOutside();
           void reloadAfterChange();
         }}

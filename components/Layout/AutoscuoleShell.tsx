@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -265,7 +266,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 sideOffset={10}
                 className="w-72 rounded-xl border-border p-4 text-center shadow-dropdown"
               >
-                <div className="mx-auto mb-2.5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-[#222222]">
+                <div className="mx-auto mb-2.5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full" style={company?.logoUrl ? undefined : { background: avatarTone(company?.name).bg, color: avatarTone(company?.name).fg }}>
                   {company?.logoUrl ? (
                     <Image
                       src={company.logoUrl}
@@ -275,7 +276,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <span className="text-xl font-semibold tracking-[-0.5px] text-white">{initials}</span>
+                    <span className="text-xl font-medium tracking-[-0.5px]">{initials}</span>
                   )}
                 </div>
                 <div className="mb-3 text-[17px] font-semibold text-foreground">
@@ -292,7 +293,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       onClick={() => handleCompanySwitch(entry.id)}
                       className="cursor-pointer gap-3 rounded-lg p-2"
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#222222]">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full" style={entry.logoUrl ? undefined : { background: avatarTone(entry.name).bg, color: avatarTone(entry.name).fg }}>
                         {entry.logoUrl ? (
                           <Image
                             src={entry.logoUrl}
@@ -302,7 +303,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                             className="h-full w-full object-cover"
                           />
                         ) : (
-                          <span className="text-xs font-semibold text-white">
+                          <span className="text-xs font-medium">
                             {companyInitials(entry.name)}
                           </span>
                         )}
@@ -357,7 +358,8 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 <DropdownMenuTrigger asChild>
                   <button
                     type="button"
-                    className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#EBEBEB] text-[15px] font-medium text-[#222222] transition-colors hover:bg-[#E2E2E2]"
+                    className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[15px] font-medium transition-[filter] hover:brightness-95"
+                    style={{ background: avatarTone(company?.name).bg, color: avatarTone(company?.name).fg }}
                     aria-label="Menu"
                   >
                     {initials}

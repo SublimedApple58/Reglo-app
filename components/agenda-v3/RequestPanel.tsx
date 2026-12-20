@@ -78,7 +78,7 @@ export function useRequest(c: RequestCtx | null): PanelContent | null {
           <p className={s.num}>{slotLabel(slot)}</p>
           {moved && <p className={s.who}>Richiesto: {slotLabel(asked)}</p>}
           {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
-          <p className={s.who}>Trascina la bozza in agenda per cambiare orario o istruttore.</p>
+          <p className={s.who}>Trascina la bozza per cambiare orario.</p>
         </div>
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }}>

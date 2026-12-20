@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAtomValue } from "jotai";
@@ -114,11 +115,7 @@ const ROLE_OPTIONS: AutoscuolaRole[] = [
 
 const AVATAR_COLORS = ["#222222", "#3f3f3f", "#6a6a6a", "#460479", "#428bff", "#1a7f50", "#c13515", "#b45309"];
 
-const avatarColor = (id: string) => {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
-};
+
 
 const initialsOf = (name: string) => {
   const parts = name.trim().split(/\s+/).filter(Boolean);
@@ -481,9 +478,9 @@ export function AdminUsersPage({
                   <UserPhotoCircle userId={user.id} size={36}>
                     <div
                       className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                      style={{ backgroundColor: avatarColor(user.id) }}
+                      style={{ backgroundColor: avatarTone(user.name).bg, color: avatarTone(user.name).fg }}
                     >
-                      <span className="text-xs font-bold text-white">{initialsOf(user.name)}</span>
+                      <span className="text-xs font-medium">{initialsOf(user.name)}</span>
                     </div>
                   </UserPhotoCircle>
                   <div className="min-w-0">
@@ -791,9 +788,9 @@ function UserDetailPanelContent({
           <UserPhotoCircle userId={user.id} size={64}>
             <div
               className="flex h-16 w-16 items-center justify-center rounded-full"
-              style={{ backgroundColor: avatarColor(user.id) }}
+              style={{ backgroundColor: avatarTone(user.name).bg, color: avatarTone(user.name).fg }}
             >
-              <span className="text-lg font-bold text-white">{initialsOf(user.name)}</span>
+              <span className="text-lg font-medium">{initialsOf(user.name)}</span>
             </div>
           </UserPhotoCircle>
           <div className="mt-3">

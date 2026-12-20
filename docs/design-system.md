@@ -164,6 +164,11 @@ schermata toccata; `data-testid` e `aria-label` invariati.
 > luglio (che aveva introdotto il navy `#1a1a2e`). Ora l'accento è **nero
 > neutro**. Il mobile NON è allineato: vedi §10.
 
+- **Avatar** (Tiziano, 20/12/2026): niente tondi grigi. Foto se c'è, altrimenti iniziali su una tinta tenue ricavata dal nome (`lib/ui/avatar-tone.ts`, componente `components/ui/name-avatar.tsx`; nell'Agenda v3 `Face` del kit usa la stessa tinta). Stesso hash del mobile (`reglo-mobile/src/utils/avatarColors.ts`), solo le sue tinte colorate: il mobile ha ancora due grigi nella palette, da allineare.
+- **Righe di spiegazione**: solo se servono; corte e attaccate al titolo (`.psub` sotto `.ptitle`), mai una riga staccata sopra un elenco.
+- **Scelte da un elenco lungo** (allievo, allievi): vista a parte nel pannello, con i suggeriti subito, prima di scrivere. Il modulo non si sposta mai mentre si cerca.
+- **Testata**: simbolo del logo | nome dell'autoscuola (apre il cambio autoscuola), campanella in un tondo `#F2F2F2` da 40 px con il numero in un tondo nero sul bordo, avatar con le iniziali che apre il menu.
+
 ### Regola
 
 Superfici neutre (bianco → grigi), **accento nero**, colore riservato a ciò che

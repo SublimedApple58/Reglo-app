@@ -231,10 +231,10 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
               );
             })}
           </div>
-          {!list.length && <p className={s.who}>{invitees.length ? "Nessun allievo con questo nome." : "Nessun allievo idoneo: chi ha scelto le guide di gruppo e ha la patente del veicolo è già dentro."}</p>}
+          {!list.length && <p className={s.who}>{invitees.length ? "Nessun allievo con questo nome." : "Nessun altro allievo ha scelto le guide di gruppo con questa patente."}</p>}
         </>
       ),
-      <p className={s.psub}>Chi ha scelto le guide di gruppo e ha la patente {moto ? "di una delle moto" : "del veicolo"}.</p>,
+      open > 1 ? <p className={s.psub}>Ancora {open} posti.</p> : undefined,
     );
   } else if (seat) {
     const nm = nameOf(seat);

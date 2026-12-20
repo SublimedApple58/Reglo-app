@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
@@ -21,13 +22,8 @@ import {
 
 // UI v2: avatar senza foto come Airbnb, grigio chiaro con le iniziali #222
 // (i tondi neri pieni sembravano macchie nelle liste).
-const AVATAR_COLORS = ["#ebebeb"];
-
-export const avatarColor = (id: string) => {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return AVATAR_COLORS[hash % AVATAR_COLORS.length];
-};
+/** Tinta tenue dal nome (avatar unico della web app, `lib/ui/avatar-tone.ts`). */
+export const avatarColor = (name: string) => avatarTone(name).bg;
 
 export const initialsOf = (firstName: string, lastName: string) =>
   `${firstName.charAt(0)}${lastName.charAt(0)}`.toUpperCase();
@@ -105,11 +101,12 @@ export function StudentAvatar({
   }
   return (
     <div
-      className="flex shrink-0 items-center justify-center rounded-full font-medium text-[#222222]"
+      className="flex shrink-0 items-center justify-center rounded-full font-medium"
       style={{
         width: size,
         height: size,
-        background: avatarColor(student.id),
+        background: avatarTone(formatStudentName(student, nameOrder)).bg,
+        color: avatarTone(formatStudentName(student, nameOrder)).fg,
         fontSize: size >= 96 ? 30 : size >= 56 ? 20 : 12,
       }}
     >

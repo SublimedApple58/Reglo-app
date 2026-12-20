@@ -215,20 +215,19 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  width: 340px;
+  /* larghezza fissa: le frecce non si spostano cambiando settimana; il testo non si taglia mai */
+  min-width: 300px;
   flex: none;
   height: 60px;
   margin-right: 8px;
 }
 .period {
-  font-size: 32px;
-  line-height: 38px;
+  font-size: 26px;
+  line-height: 32px;
   font-weight: 600;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.4px;
   margin: 0;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 .daynote {
   font-size: 15px;
@@ -1599,4 +1598,12 @@ button.it:active {
     /* sopra la barra delle schede del telefono (AutoscuoleNav, 64 px + area sicura) */
     bottom: calc(64px + env(safe-area-inset-bottom));
   }
+}
+
+button.seatHead {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
 }

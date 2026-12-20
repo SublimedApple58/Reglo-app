@@ -1,5 +1,6 @@
 "use client";
 
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
@@ -115,7 +116,7 @@ export function RoadExamRoutesSection() {
           <div key={g.key || "none"} className={cn(gi > 0 && "border-t border-[#ebebeb]")} data-testid="road-exam-group">
             <div className="flex items-center justify-between gap-3 pb-1.5 pt-4">
               <span className="flex min-w-0 items-center gap-2.5">
-                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#f1f1f1] text-[12px] font-semibold text-[#222222] shadow-[0_0_0_1px_rgba(17,17,17,0.05)]">
+                <span className="grid size-[30px] shrink-0 place-items-center rounded-full bg-[#f1f1f1] text-[12px] font-medium text-[#222222]" style={g.name ? { background: avatarTone(g.name).bg, color: avatarTone(g.name).fg } : undefined}>
                   {g.name ? initials(g.name) : <UserRound className="size-4 text-[#8e8e8e]" strokeWidth={1.8} />}
                 </span>
                 <b className="truncate text-[15.5px] font-semibold tracking-[-0.2px] text-[#222222]">

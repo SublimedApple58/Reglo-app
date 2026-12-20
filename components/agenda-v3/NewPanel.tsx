@@ -25,7 +25,7 @@ import { resolvePrefilledLocation } from "@/lib/autoscuole/location-for-license"
 import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, styles as s } from "./kit";
+import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, TypeFade, styles as s } from "./kit";
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
@@ -67,7 +67,7 @@ const slotLabel = (x: Slot) => {
   return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${hm(x.startMin)} – ${hm(x.endMin)}`;
 };
 
-type Sub = null | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto";
+type Sub = null | "allievo" | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto";
 type Ask = { title: string; text: string; cta: string; resolve: (ok: boolean) => void };
 
 /** Il segmentato in cima: cambia il modulo senza chiudere il pannello. */
@@ -181,9 +181,20 @@ export function useNew(c: NewCtx | null): PanelContent | null {
   if (!c || !boot || !slot) return null;
   const { seed } = c;
 
-  if (seed.type === "esame") return exam;
-  if (seed.type === "blocco") return block;
-  if (seed.type === "gruppo") return group;
+  // il pannello resta fermo al cambio di tipo: sfumano solo i campi e l'etichetta del bottone
+  const faded = <T extends { body: React.ReactNode; footer?: React.ReactNode } | null>(x: T): T =>
+    x && {
+      ...x,
+      body: <TypeFade k={seed.type}>{x.body}</TypeFade>,
+      footer: x.footer && (
+        <TypeFade k={seed.type} label>
+          {x.footer}
+        </TypeFade>
+      ),
+    };
+  if (seed.type === "esame") return faded(exam);
+  if (seed.type === "blocco") return faded(block);
+  if (seed.type === "gruppo") return faded(group);
 
   const confirmAsk = (title: string, text: string, cta: string) => new Promise<boolean>((resolve) => setAsk({ title, text, cta, resolve }));
   const closeAsk = (ok: boolean) => {
@@ -355,7 +366,43 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     </>
   );
   const offered = boot.vehicles.filter((v) => vehicleOfferedInCreate(v, student, mode));
-  if (sub === "quando") {
+  if (sub === "allievo") {
+    // scelta a parte (riscontro di Tiziano, 20/12): il modulo non si muove mai; suggeriti subito, prima di scrivere
+    const ql = q.trim().toLowerCase();
+    const list = ql
+      ? boot.students.filter((st) => `${st.firstName} ${st.lastName}`.toLowerCase().includes(ql) || `${st.lastName} ${st.firstName}`.toLowerCase().includes(ql))
+      : boot.students;
+    body = pick(
+      <>
+        <FieldInput icon={<IcoSearch />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un allievo" autoFocus />
+        <div className={s.list} style={{ marginTop: 8 }}>
+          {list.slice(0, 40).map((st) => {
+            const nm = formatStudentName(st, nameOrder);
+            return (
+              <button
+                key={st.id}
+                type="button"
+                className={s.it}
+                onClick={() => {
+                  setStudentId(st.id);
+                  setQ("");
+                  setSub(null);
+                }}
+              >
+                <Face name={nm} />
+                <span className={s.grow}>
+                  {nm}
+                  {st.licenseCategory && <small>{licensePathPhrase(st.licenseCategory, st.transmission)}</small>}
+                </span>
+              </button>
+            );
+          })}
+          {ql && !list.length && <p className={s.who}>Nessun allievo con questo nome.</p>}
+        </div>
+      </>,
+      "Allievo",
+    );
+  } else if (sub === "quando") {
     body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} />;
   } else if (sub === "istruttore") {
     body = pick(
@@ -442,10 +489,6 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     );
   } else {
     /* ── il modulo (anteprima agenda-create) ── */
-    const ql = q.trim().toLowerCase();
-    const found = ql
-      ? boot.students.filter((st) => `${st.firstName} ${st.lastName}`.toLowerCase().includes(ql) || `${st.lastName} ${st.firstName}`.toLowerCase().includes(ql)).slice(0, 6)
-      : [];
     const dur = slot.endMin - slot.startMin;
     const locName = locationId ? locations.find((l) => l.id === locationId)?.name ?? "Sede" : "Da scegliere";
     body = (
@@ -456,8 +499,8 @@ export function useNew(c: NewCtx | null): PanelContent | null {
         </div>
         <div className={s.sec} style={{ marginTop: 28 }}>
           <p className={s.lbl}>Allievo</p>
-          {student ? (
-            <FieldButton onClick={() => setStudentId(null)}>
+          <FieldButton onClick={() => setSub("allievo")}>
+            {student ? (
               <span className={s.fieldFace}>
                 <Face name={formatStudentName(student, nameOrder)} />
                 <span className={s.grow}>
@@ -465,37 +508,15 @@ export function useNew(c: NewCtx | null): PanelContent | null {
                   {student.licenseCategory && <small className={s.small}>{licensePathPhrase(student.licenseCategory, student.transmission)}</small>}
                 </span>
               </span>
-            </FieldButton>
-          ) : (
-            <>
-              <FieldInput icon={<IcoSearch />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un allievo" autoFocus />
-              {found.length > 0 && (
-                <div className={s.list} style={{ marginTop: 4 }}>
-                  {found.map((st) => {
-                    const nm = formatStudentName(st, nameOrder);
-                    return (
-                      <button
-                        key={st.id}
-                        type="button"
-                        className={s.it}
-                        onClick={() => {
-                          setStudentId(st.id);
-                          setQ("");
-                        }}
-                      >
-                        <Face name={nm} />
-                        <span className={s.grow}>
-                          {nm}
-                          {st.licenseCategory && <small>{licensePathPhrase(st.licenseCategory, st.transmission)}</small>}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
-              {ql && !found.length && <p className={s.who}>Nessun allievo con questo nome.</p>}
-            </>
-          )}
+            ) : (
+              <span className={s.fieldFace}>
+                <IcoSearch />
+                <span className={s.grow} style={{ color: "var(--ink3)" }}>
+                  Scegli l&apos;allievo
+                </span>
+              </span>
+            )}
+          </FieldButton>
         </div>
         <div className={s.sec}>
           <p className={s.lbl}>Quando</p>
@@ -566,8 +587,8 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     );
   }
 
-  return {
-    key: `new:guida:${sub ?? ""}`,
+  return faded({
+    key: `new:${sub ?? ""}`,
     body,
     footer: sub ? undefined : (
       <Btn variant="primary" size="lg" block disabled={Boolean(missing)} loading={busy} onClick={() => void create()}>
@@ -588,5 +609,5 @@ export function useNew(c: NewCtx | null): PanelContent | null {
         </div>
       </Sheet>
     ),
-  };
+  });
 }

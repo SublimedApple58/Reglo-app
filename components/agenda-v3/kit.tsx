@@ -12,6 +12,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { avatarTone } from "@/lib/ui/avatar-tone";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import s from "./agenda.module.css";
 
@@ -130,7 +131,11 @@ export const initials = (name: string) =>
     .toUpperCase();
 
 export function Face({ name, src, size, className }: { name: string; src?: string | null; size?: number; className?: string }) {
-  const st = size ? { width: size, height: size, fontSize: Math.round(size * 0.375) } : undefined;
+  const tone = avatarTone(name);
+  const st: React.CSSProperties = {
+    ...(size ? { width: size, height: size, fontSize: Math.round(size * 0.375) } : null),
+    ...(src ? null : { background: tone.bg, color: tone.fg }),
+  };
   return (
     <span className={cn(s.face, className)} style={st} aria-hidden>
       {src ? <img src={src} alt="" /> : initials(name)}
@@ -493,3 +498,28 @@ export function MenuItem({
 }
 
 export const MenuSep = () => <div className={s.msep} />;
+
+/**
+ * Cambio di tipo nel pannello «Nuova …» (riscontro di Tiziano, 20/12): il pannello resta fermo
+ * e sfuma solo ciò che cambia. Niente rimontaggi: al cambio di `k` si animano i figli già
+ * aggiornati (tutti tranne il selettore del tipo, `keep`), oppure solo l'etichetta del bottone.
+ */
+export function TypeFade({ k, keep = 1, label, children }: { k: string; keep?: number; label?: boolean; children: React.ReactNode }) {
+  const ref = React.useRef<HTMLDivElement>(null);
+  const prev = React.useRef(k);
+  React.useLayoutEffect(() => {
+    if (prev.current === k) return;
+    prev.current = k;
+    const el = ref.current;
+    if (!el) return;
+    const targets = label
+      ? Array.from(el.querySelectorAll<HTMLElement>(`.${s.btnLabel}`))
+      : Array.from(el.children as HTMLCollectionOf<HTMLElement>).filter((_, i) => i !== keep);
+    for (const t of targets) t.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: "cubic-bezier(0.2, 0, 0, 1)" });
+  }, [k, keep, label]);
+  return (
+    <div ref={ref} style={label ? undefined : { display: "contents" }}>
+      {children}
+    </div>
+  );
+}

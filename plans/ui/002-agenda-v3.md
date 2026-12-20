@@ -90,6 +90,15 @@ Ancore in `components/pages/Autoscuole/AutoscuoleAgendaPage.tsx` (AAP).
     - testata come le anteprime, su tutta la web app (logo + «Reglo» | nome autoscuola che apre il cambio autoscuola, campanella a linea, avatar con le iniziali che apre il menu di prima);
     - «Aggiungi allievo» anche nei gruppi passati o vuoti;
     - nel trascinamento di una guida passata, una riga dice che l'allievo non riceve avvisi (il server non li manda: `silentRecordFix`).
+  - Riscontri di Tiziano su staging (20/12), tutti fatti:
+    - logo senza scritta;
+    - avatar a tinta dal nome ovunque (`NameAvatar`);
+    - date compatte;
+    - «Guide fuori orario» nello stile v3;
+    - cambio tipo senza sfumare il pannello;
+    - allievo scelto in una vista a parte con i suggeriti;
+    - righe di spiegazione corte e attaccate al titolo;
+    - campanella in un tondo grigio come Airbnb.
   - **Non fatto, in attesa di Tiziano**:
     - ship staging;
     - e2e nuovi dei flussi v3;
