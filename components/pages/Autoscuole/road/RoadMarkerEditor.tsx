@@ -215,7 +215,7 @@ export function RoadMarkerEditor({
           disabled={Boolean(busy)}
           aria-pressed={moving}
           className={cn(
-            "flex h-9 cursor-pointer items-center gap-2 rounded-full border px-3.5 text-[13.5px] font-semibold transition-colors duration-200",
+            "flex h-9 cursor-pointer items-center gap-2 rounded-[var(--radius)] border px-3.5 text-[13.5px] font-semibold transition-colors duration-200",
             moving ? "border-[#222222] bg-[#222222] text-white" : "border-[#dcdcdc] text-[#222222] hover:bg-[#f6f6f6]",
           )}
         >

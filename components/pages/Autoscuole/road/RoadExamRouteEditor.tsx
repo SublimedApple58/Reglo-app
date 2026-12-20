@@ -692,13 +692,13 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                       setDirty(true);
                     }}
                     className={cn(
-                      "flex h-10 min-w-[64px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 text-[14px] font-semibold transition-colors duration-200",
+                      // v2: caselle come ToggleChip (raggio unico, selezionata = filo 1,5px #222).
+                      "flex h-10 min-w-[64px] cursor-pointer items-center justify-center rounded-[var(--radius)] bg-white px-3 text-[14px] font-normal transition-[color,box-shadow] duration-200",
                       on
-                        ? "border-[#222222] bg-[#222222] text-white"
-                        : "border-[#d9d9d9] bg-white text-[#222222] hover:border-[#9a9a9a]",
+                        ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
+                        : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
                     )}
                   >
-                    {on ? <Check className="size-3.5" strokeWidth={2.4} /> : null}
                     {c}
                   </button>
                 );

@@ -671,7 +671,7 @@ function FilterSelect({
 }) {
   return (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger className="h-9 w-full min-w-0 gap-1.5 rounded-full border-[#dddddd] bg-white px-3 text-[13px] font-medium text-[#222222] sm:w-auto sm:min-w-[140px] sm:max-w-[220px] sm:gap-2 sm:px-3.5 sm:text-[13.5px] [&>span]:truncate [&>span]:text-left">
+      <SelectTrigger className="h-10 w-full min-w-0 gap-1.5 rounded-[var(--radius)] border-[#dddddd] bg-white px-3 text-[13px] font-medium text-[#222222] sm:w-auto sm:min-w-[140px] sm:max-w-[220px] sm:gap-2 sm:px-3.5 sm:text-[13.5px] [&>span]:truncate [&>span]:text-left">
         <SelectValue />
       </SelectTrigger>
       <SelectContent className="max-h-[320px]">

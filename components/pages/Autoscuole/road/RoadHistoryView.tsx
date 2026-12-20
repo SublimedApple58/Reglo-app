@@ -248,7 +248,7 @@ function FilterSelect({
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger
         className={cn(
-          "h-10 w-auto min-w-[150px] max-w-[220px] shrink-0 gap-2 rounded-full bg-white px-3.5 text-[13.5px] font-medium text-[#222222]",
+          "h-10 w-auto min-w-[150px] max-w-[220px] shrink-0 gap-2 rounded-[var(--radius)] bg-white px-3.5 text-[13.5px] font-medium text-[#222222]",
           allLabel && value !== ALL ? "border-[#222222] font-semibold" : "border-[#dddddd]",
         )}
       >
