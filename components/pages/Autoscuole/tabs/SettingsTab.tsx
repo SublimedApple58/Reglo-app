@@ -242,7 +242,7 @@ function AccordionSection({
     return (
       <div>
         {description && (
-          <p className="mb-6 max-w-[560px] text-sm font-medium text-[#6a6a6a]">{description}</p>
+          <p className="mb-2 max-w-[560px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">{description}</p>
         )}
         {children}
       </div>
@@ -308,11 +308,11 @@ function PolicySwitch({
   description?: string;
 }) {
   return (
-    <div className="flex w-full items-center justify-between gap-4 rounded-[var(--radius)] bg-[#f8f8f8] p-4 text-left">
+    <div className="flex w-full items-center justify-between gap-6 py-6 text-left">
       <div>
-        <div className="text-sm font-semibold text-foreground">{label}</div>
+        <div className="text-base font-normal text-[#222222]">{label}</div>
         {description && (
-          <div className="mt-0.5 text-[13px] font-medium text-[#929292]">{description}</div>
+          <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">{description}</div>
         )}
       </div>
       <InlineToggle checked={checked} onChange={onChange} size="lg" />
@@ -558,7 +558,7 @@ function SettingsTab({
               <div className="max-w-[620px]">
                 <p className="text-[14px] font-normal leading-[1.45] text-[#6a6a6a]">
                   Per ogni messaggio scegli i canali: arriva su{" "}
-                  <span className="font-semibold text-[#222222]">tutti quelli accesi</span>. Tutti
+                  <span className="text-[#222222]">tutti quelli accesi</span>. Tutti
                   spenti, il messaggio non parte.
                 </p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[13px] font-medium text-[#6a6a6a]">
@@ -813,7 +813,7 @@ function SettingsTab({
                   onClick={() => setComunicatoOpen(true)}
                   className="group flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 py-1.5 text-left outline-none focus-visible:underline"
                 >
-                  <span className="text-[15px] font-semibold text-[#222222]">Invia un comunicato</span>
+                  <span className="text-base font-normal text-[#222222]">Invia un comunicato</span>
                   <ChevronRight
                     className="size-4 shrink-0 text-[#929292] transition-transform duration-200 ease-out group-hover:translate-x-0.5"
                     strokeWidth={2}
@@ -836,159 +836,137 @@ function SettingsTab({
         <AccordionSection
           icon={ClipboardList}
           title="Policy tipi guida"
-          description="Regole opzionali su copertura tipi e finestre settimanali per ogni tipo guida."
+          description=""
           expanded={expandedSection === "policy"}
           onToggle={() => toggleSection("policy")}
           standalone={standalone}
         >
-          <div className="space-y-5">
+          <div>
             {/* Global toggles */}
-            <div className="space-y-2">
+            <div className="divide-y divide-[#ebebeb] border-b border-[#ebebeb]">
               <PolicySwitch
                 checked={lessonPolicyEnabled}
                 onChange={() => setLessonPolicyEnabled((v) => !v)}
                 label="Abilita policy tipi guida"
-                description="Attiva le regole di copertura e orario per i tipi di guida"
+                description="Regole di copertura e orario per i tipi di guida."
               />
               <PolicySwitch
                 checked={lessonRequiredTypesEnabled}
                 onChange={() => setLessonRequiredTypesEnabled((v) => !v)}
                 label="Richiedi almeno 1 guida per tipo"
-                description="Ogni allievo deve completare almeno una guida per ogni tipo selezionato"
+                description="Ogni allievo deve fare almeno una guida per ogni tipo obbligatorio."
               />
             </div>
 
-            {/* Per-type cards — chip proto (check azzurra) + limite orario */}
-            <div>
-              <div className="mb-3 text-[11px] font-semibold uppercase tracking-[0.5px] text-[#929292]">
-                Configura per tipo di guida
-              </div>
-              <div className="grid gap-2.5 sm:grid-cols-2 xl:grid-cols-3">
-                {LESSON_TYPE_OPTIONS.map((option) => {
-                  const constraint = lessonConstraints[option.value] ?? DEFAULT_LESSON_CONSTRAINT;
-                  const isRequired = lessonRequiredTypes.includes(option.value);
-                  const hasLimit = constraint.enabled;
-                  return (
-                    <div
-                      key={option.value}
-                      className={cn(
-                        "rounded-[var(--radius)] border-[1.5px] p-[13px] transition-colors",
-                        isRequired ? "border-[#b0b0b0] bg-[#f0f0f0]" : "border-[#e8e8e8] bg-white",
-                      )}
-                    >
-                      {/* Header proto: cerchio check + label, click = obbligatorio */}
-                      <div
-                        role="switch"
-                        tabIndex={0}
-                        aria-checked={isRequired}
-                        aria-label={`Segna ${option.label} come obbligatorio`}
-                        onClick={() => toggleRequiredType(option.value)}
-                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRequiredType(option.value); } }}
-                        className="flex cursor-pointer select-none items-center gap-2.5 px-0.5"
-                      >
-                        <span
-                          className={cn(
-                            "flex size-5 shrink-0 items-center justify-center rounded-full transition-colors",
-                            isRequired ? "bg-[#e6e6e6]" : "border-[1.5px] border-[#dcdcdc]",
-                          )}
+            {/* UI v2: una riga per tipo, «Obbligatoria» e «Limite orario» a destra */}
+            <h3 className="mt-10 text-[18px] font-semibold tracking-[-0.2px] text-[#222222]">Tipi di guida</h3>
+            <div className="mt-2 divide-y divide-[#ebebeb]">
+              {LESSON_TYPE_OPTIONS.map((option) => {
+                const constraint = lessonConstraints[option.value] ?? DEFAULT_LESSON_CONSTRAINT;
+                const isRequired = lessonRequiredTypes.includes(option.value);
+                const hasLimit = constraint.enabled;
+                return (
+                  <div key={option.value} className="py-4">
+                    <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+                      <span className="text-base font-normal text-[#222222]">{option.label}</span>
+                      <div className="flex items-center gap-6">
+                        <div
+                          role="switch"
+                          tabIndex={0}
+                          aria-checked={isRequired}
+                          aria-label={`Segna ${option.label} come obbligatorio`}
+                          onClick={() => toggleRequiredType(option.value)}
+                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleRequiredType(option.value); } }}
+                          className="flex h-11 cursor-pointer select-none items-center gap-2.5 text-[14px] text-[#222222]"
                         >
-                          {isRequired && (
-                            <Check className="size-3 text-[#222222]" strokeWidth={2.4} />
-                          )}
-                        </span>
-                        <span
-                          className={cn(
-                            "text-[13.5px] font-semibold",
-                            isRequired ? "text-[#222222]" : "text-[#444444]",
-                          )}
-                        >
-                          {option.label}
-                        </span>
-                      </div>
-
-                      {/* Limite orario toggle row */}
-                      <div
-                        role="switch"
-                        tabIndex={0}
-                        aria-checked={hasLimit}
-                        aria-label={`Limite orario per ${option.label}`}
-                        onClick={() => toggleConstraintEnabled(option.value)}
-                        onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleConstraintEnabled(option.value); } }}
-                        className={cn(
-                          "mt-3 flex w-full cursor-pointer items-center justify-between rounded-[8px] px-2.5 py-2 text-xs transition-colors",
-                          hasLimit
-                            ? "bg-white text-foreground shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-                            : "bg-[#f8f8f8] text-[#6a6a6a] hover:bg-[#f2f2f2]",
-                          isRequired && !hasLimit && "bg-white/60 hover:bg-white/80",
-                        )}
-                      >
-                        <span className="font-medium">Limite orario</span>
-                        <InlineToggle checked={hasLimit} size="sm" />
-                      </div>
-
-                      {/* Expanded: days + time window */}
-                      {hasLimit && (
-                        <div className="mt-3 space-y-2.5 border-t border-black/[0.06] pt-2.5">
-                          <div className="flex flex-wrap gap-1">
-                            {WEEKDAY_OPTIONS.map((day) => (
-                              <ToggleChip
-                                key={`${option.value}-${day.value}`}
-                                active={constraint.daysOfWeek.includes(day.value)}
-                                onClick={() => toggleConstraintDay(option.value, day.value)}
-                                size="sm"
-                              >
-                                {day.label}
-                              </ToggleChip>
-                            ))}
-                          </div>
-                          <div className="grid grid-cols-2 gap-1.5">
-                            <Select
-                              value={String(constraint.startMinutes)}
-                              onValueChange={(value) =>
-                                updateConstraintWindow(option.value, "startMinutes", value)
-                              }
-                            >
-                              <SelectTrigger className="h-7 text-xs">
-                                <SelectValue placeholder="Inizio" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {START_TIME_OPTIONS.map((minutes) => (
-                                  <SelectItem
-                                    key={`${option.value}-start-${minutes}`}
-                                    value={String(minutes)}
-                                  >
-                                    {formatMinutes(minutes)}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                            <Select
-                              value={String(constraint.endMinutes)}
-                              onValueChange={(value) =>
-                                updateConstraintWindow(option.value, "endMinutes", value)
-                              }
-                            >
-                              <SelectTrigger className="h-7 text-xs">
-                                <SelectValue placeholder="Fine" />
-                              </SelectTrigger>
-                              <SelectContent>
-                                {END_TIME_OPTIONS.map((minutes) => (
-                                  <SelectItem
-                                    key={`${option.value}-end-${minutes}`}
-                                    value={String(minutes)}
-                                  >
-                                    {formatMinutes(minutes)}
-                                  </SelectItem>
-                                ))}
-                              </SelectContent>
-                            </Select>
-                          </div>
+                          <span
+                            className={cn(
+                              "flex size-[22px] shrink-0 items-center justify-center rounded-[6px] transition-colors duration-200",
+                              isRequired ? "bg-[#222222]" : "shadow-[inset_0_0_0_1px_#b0b0b0]",
+                            )}
+                          >
+                            {isRequired && <Check className="size-3.5 text-white" strokeWidth={2.6} />}
+                          </span>
+                          Obbligatoria
                         </div>
-                      )}
+                        <div
+                          role="switch"
+                          tabIndex={0}
+                          aria-checked={hasLimit}
+                          aria-label={`Limite orario per ${option.label}`}
+                          onClick={() => toggleConstraintEnabled(option.value)}
+                          onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggleConstraintEnabled(option.value); } }}
+                          className="flex h-11 cursor-pointer select-none items-center gap-3 text-[14px] text-[#222222]"
+                        >
+                          Limite orario
+                          <InlineToggle checked={hasLimit} decorative />
+                        </div>
+                      </div>
                     </div>
-                  );
-                })}
-              </div>
+
+                    {/* Aperto: giorni + finestra oraria */}
+                    <SettingsReveal open={hasLimit}>
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 pb-1 pt-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          {WEEKDAY_OPTIONS.map((day) => (
+                            <ToggleChip
+                              key={`${option.value}-${day.value}`}
+                              active={constraint.daysOfWeek.includes(day.value)}
+                              onClick={() => toggleConstraintDay(option.value, day.value)}
+                              size="sm"
+                            >
+                              {day.label}
+                            </ToggleChip>
+                          ))}
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Select
+                            value={String(constraint.startMinutes)}
+                            onValueChange={(value) =>
+                              updateConstraintWindow(option.value, "startMinutes", value)
+                            }
+                          >
+                            <SelectTrigger className="h-12 w-[112px] text-[16px]" aria-label={`Inizio ${option.label}`}>
+                              <SelectValue placeholder="Inizio" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {START_TIME_OPTIONS.map((minutes) => (
+                                <SelectItem
+                                  key={`${option.value}-start-${minutes}`}
+                                  value={String(minutes)}
+                                >
+                                  {formatMinutes(minutes)}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <span className="text-[#6a6a6a]">–</span>
+                          <Select
+                            value={String(constraint.endMinutes)}
+                            onValueChange={(value) =>
+                              updateConstraintWindow(option.value, "endMinutes", value)
+                            }
+                          >
+                            <SelectTrigger className="h-12 w-[112px] text-[16px]" aria-label={`Fine ${option.label}`}>
+                              <SelectValue placeholder="Fine" />
+                            </SelectTrigger>
+                            <SelectContent>
+                              {END_TIME_OPTIONS.map((minutes) => (
+                                <SelectItem
+                                  key={`${option.value}-end-${minutes}`}
+                                  value={String(minutes)}
+                                >
+                                  {formatMinutes(minutes)}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                        </div>
+                      </div>
+                    </SettingsReveal>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </AccordionSection>

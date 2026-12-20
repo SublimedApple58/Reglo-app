@@ -202,7 +202,7 @@ export function WhatsAppWelcomeSection({
                   // Il campo non perde il fuoco: niente salvataggio a metà, cursore intatto.
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => insert(p.token)}
-                  className="min-h-8 cursor-pointer font-semibold text-[#222222] outline-none transition-[color,transform] duration-200 ease-out hover:text-[#555555] focus-visible:underline active:scale-[0.97]"
+                  className="min-h-8 cursor-pointer font-normal text-[#222222] underline underline-offset-[3px] outline-none transition-[color,transform] duration-200 ease-out hover:text-[#555555] focus-visible:underline active:scale-[0.97]"
                 >
                   {p.token === "{autoscuola}" && consortium ? "Consorzio" : p.short}
                 </button>

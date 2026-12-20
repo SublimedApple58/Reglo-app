@@ -90,7 +90,7 @@ export function RecentDeliveries() {
           >
             <div className="font-medium tabular-nums text-[#929292]">{timeLabel(item.at)}</div>
             <div className="min-w-0">
-              <div className="truncate font-semibold text-[#222222]">
+              <div className="truncate font-normal text-[#222222]">
                 {item.studentName ?? "Allievo"}{" "}
                 <span className="font-medium text-[#929292]">· {item.label}</span>
               </div>
