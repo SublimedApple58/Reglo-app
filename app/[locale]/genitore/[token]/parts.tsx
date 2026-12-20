@@ -32,7 +32,7 @@ export function Shell({ school, bar, children, foot }: {
       <FadeStyles />
       <header className="sticky top-0 z-10 bg-white">
         <div className="mx-auto w-full max-w-[480px]">
-          <div className="flex h-16 items-center gap-[10px] px-5 text-[15px] font-semibold">
+          <div className="flex h-16 items-center gap-[10px] px-5 text-[16px] font-semibold">
             {school ? (
               <>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -70,7 +70,7 @@ export function Title({ title, sub }: { title: string; sub?: React.ReactNode }) 
   return (
     <>
       <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">{title}</h1>
-      {sub ? <p className="mt-2 text-[15.5px] font-medium leading-[22px] text-[#6a6a6a]">{sub}</p> : null}
+      {sub ? <p className="mt-2 text-[16px] font-normal leading-[22px] text-[#6a6a6a]">{sub}</p> : null}
     </>
   );
 }
@@ -107,12 +107,13 @@ export function Button({
       disabled={disabled || loading}
       data-testid={testId}
       className={cn(
-        "inline-flex h-[52px] w-full items-center justify-center rounded-full text-[16px] font-semibold active:scale-[.98]",
+        // v2: raggio unico, niente capsule né ombre clay.
+        "inline-flex h-12 w-full items-center justify-center rounded-[var(--radius)] text-[16px] font-semibold active:scale-[.98]",
         variant === "outline"
-          ? cn("bg-white shadow-clay-raise", off ? "text-[#b0b0b0]" : "text-[#222222]")
+          ? cn("bg-white shadow-[inset_0_0_0_1px_#222222]", off ? "text-[#b0b0b0] shadow-[inset_0_0_0_1px_#dddddd]" : "text-[#222222]")
           : off
-            ? "bg-[#d9d9d9] text-white shadow-none"
-            : "bg-[#222222] text-white shadow-clay-cta",
+            ? "bg-[#dddddd] text-white"
+            : "bg-[#222222] text-white hover:bg-black",
       )}
       style={{ transition: `transform 200ms ${EASE}, background-color 200ms ${EASE}, color 200ms ${EASE}` }}
     >
@@ -126,16 +127,16 @@ export function Row({ label, value, lead }: { label: string; value?: React.React
   return (
     <div className="flex min-h-[60px] items-center gap-3.5 py-3">
       {lead}
-      <div className="min-w-0 flex-1 text-[15px] font-medium leading-[1.3] text-[#222222]">{label}</div>
+      <div className="min-w-0 flex-1 text-[15px] font-normal leading-[1.3] text-[#222222]">{label}</div>
       {value != null ? (
-        <div className="min-w-0 break-words text-right text-[15px] font-medium text-[#6a6a6a]">{value}</div>
+        <div className="min-w-0 break-words text-right text-[15px] font-normal text-[#6a6a6a]">{value}</div>
       ) : null}
     </div>
   );
 }
 
 export const Rows = ({ children }: { children: React.ReactNode }) => (
-  <div className="[&>div+div]:border-t [&>div+div]:border-[#efefef]">{children}</div>
+  <div className="[&>div+div]:border-t [&>div+div]:border-[#ebebeb]">{children}</div>
 );
 
 export function Field({
@@ -149,10 +150,10 @@ export function Field({
 }) {
   return (
     <label className="block">
-      <div className="mb-[7px] ml-[2px] text-[14px] font-medium">{label}</div>
+      <div className="mb-2 text-[14px] font-normal">{label}</div>
       {children}
       {error ? (
-        <div className="guardian-fade ml-[2px] mt-1.5 text-[13px] font-medium text-[#d92d20]">{error}</div>
+        <div className="guardian-fade mt-1.5 text-[14px] font-normal text-[#c13515]">{error}</div>
       ) : null}
     </label>
   );
@@ -160,8 +161,11 @@ export function Field({
 
 export const inputClass = (invalid?: boolean) =>
   cn(
-    "h-11 w-full rounded-[18px] bg-white px-3.5 text-[16px] font-medium text-[#222222] outline-none placeholder:text-[#b0b0b0] focus:shadow-clay-focus",
-    invalid ? "shadow-[inset_0_0_0_1.5px_#d92d20]" : "shadow-clay-sink",
+    // v2: campo 48, filo #B0B0B0, al fuoco 2px #222, errore filo rosso.
+    "h-12 w-full rounded-[var(--radius)] border bg-white px-4 text-[16px] font-normal text-[#222222] outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-[#929292]",
+    invalid
+      ? "border-[#c13515] shadow-[inset_0_0_0_1px_#c13515]"
+      : "border-[#b0b0b0] hover:border-[#717171] focus:border-[#222222] focus:shadow-[inset_0_0_0_1px_#222222]",
   );
 
 // Il segmentato trascinabile è un componente unico di tutta la web app (REG-865).

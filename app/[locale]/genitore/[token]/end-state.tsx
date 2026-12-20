@@ -33,7 +33,7 @@ export function EndState({
   return (
     <main className="flex min-h-svh flex-col bg-white text-[#222222] antialiased">
       <FadeStyles />
-      <header className="mx-auto flex h-16 w-full max-w-[480px] flex-none items-center gap-[10px] px-5 text-[15px] font-semibold">
+      <header className="mx-auto flex h-16 w-full max-w-[480px] flex-none items-center gap-[10px] px-5 text-[16px] font-semibold">
         {school ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -47,7 +47,7 @@ export function EndState({
         data-testid={`guardian-end-${state}`}
       >
         <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">{text.title}</h1>
-        <p className="mt-2 text-[15.5px] font-medium leading-[22px] text-[#6a6a6a]">{text.sub}</p>
+        <p className="mt-2 text-[16px] font-normal leading-[22px] text-[#6a6a6a]">{text.sub}</p>
       </section>
     </main>
   );
@@ -71,7 +71,7 @@ export function DoneState({
   return (
     <main className="flex min-h-svh flex-col bg-white text-[#222222] antialiased">
       <FadeStyles />
-      <header className="mx-auto flex h-16 w-full max-w-[480px] flex-none items-center gap-[10px] px-5 text-[15px] font-semibold">
+      <header className="mx-auto flex h-16 w-full max-w-[480px] flex-none items-center gap-[10px] px-5 text-[16px] font-semibold">
         {school ? (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -89,7 +89,7 @@ export function DoneState({
         <h1 className="mt-[18px] text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">
           {parent ? `Grazie, ${parent}` : "Grazie"}
         </h1>
-        <p className="mt-2 text-[15.5px] font-medium leading-[22px] text-[#6a6a6a]">
+        <p className="mt-2 text-[16px] font-normal leading-[22px] text-[#6a6a6a]">
           {complete
             ? `Il fascicolo di ${student ?? "tuo figlio"} è completo ed è arrivato all'autoscuola. Puoi chiudere questa pagina.`
             : "La tua parte è fatta. Puoi chiudere questa pagina."}

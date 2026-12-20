@@ -198,14 +198,14 @@ export function GuardianFlow({
         <Main key="intro">
           <Title title={data.firstName ? `Ciao ${data.firstName}` : "Ciao"} sub={introText(initial.student, initial.licenseCategory)} />
           <Block>
-            <div className="rounded-[18px] bg-white px-5 py-1.5 shadow-clay-raise">
+            <div className="border-y border-[#ebebeb]">
               <Rows>
                 {["I tuoi dati", "Una foto del tuo documento", "La firma del contratto"].map((label, i) => (
                   <Row
                     key={label}
                     label={label}
                     lead={
-                      <span className="grid size-7 flex-none place-items-center rounded-full text-[13px] font-semibold text-[#6a6a6a] shadow-clay-sink">
+                      <span className="w-5 flex-none text-[16px] font-semibold text-[#222222]">
                         {i + 1}
                       </span>
                     }
@@ -339,7 +339,7 @@ export function GuardianFlow({
                   }}
                   placeholder="Scegli la data"
                   minDate={new Date()}
-                  className={`rounded-[18px] text-[16px] ${fieldError("expiresAt") ? "shadow-[inset_0_0_0_1.5px_#d92d20]" : ""}`}
+                  className={`text-[16px] ${fieldError("expiresAt") ? "shadow-[inset_0_0_0_2px_#c13515]" : ""}`}
                 />
               </div>
             </Field>
@@ -370,7 +370,7 @@ export function GuardianFlow({
         <Main key="review">
           <Title title="Sono giusti?" sub="Controllali prima di firmare." />
           <Block>
-            <div className="relative h-[150px] overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] shadow-clay-raise-sm">
+            <div className="relative h-[150px] overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7]">
               {front.url ? <FadeImage src={front.url} /> : null}
             </div>
             <Rows>
@@ -414,17 +414,17 @@ export function GuardianFlow({
             <button
               type="button"
               onClick={() => setReading(true)}
-              className="w-full rounded-[18px] bg-white px-5 py-1 text-left shadow-clay-raise active:scale-[.99]"
+              className="w-full border-y border-[#ebebeb] bg-white text-left active:scale-[.99]"
               style={{ transition: "transform 200ms cubic-bezier(.33,1,.68,1)" }}
               data-testid="guardian-contract"
             >
               <div className="flex min-h-[60px] items-center gap-3.5 py-3">
                 <MiniDoc />
                 <div className="min-w-0 flex-1">
-                  <div className="text-[15px] font-medium leading-[1.3] text-[#222222]">Contratto e privacy</div>
-                  <div className="mt-0.5 text-[13px] font-medium text-[#6a6a6a]">{contract.pages}</div>
+                  <div className="text-[16px] font-normal leading-[1.3] text-[#222222]">Contratto e privacy</div>
+                  <div className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">{contract.pages}</div>
                 </div>
-                <IconChevronRight size={16} stroke={2} className="flex-none text-[#b8b8b8]" />
+                <IconChevronRight size={16} stroke={2} className="flex-none text-[#222222]" />
               </div>
             </button>
             <button
@@ -432,14 +432,14 @@ export function GuardianFlow({
               role="checkbox"
               aria-checked={accepted}
               onClick={() => setAccepted((v) => !v)}
-              className="flex min-h-11 items-start gap-3 text-left text-[14.5px] font-medium leading-5 text-[#222222]"
+              className="flex min-h-11 items-start gap-3 text-left text-[16px] font-normal leading-[22px] text-[#222222]"
               data-testid="guardian-accept"
             >
               <span
-                className={`mt-px grid size-[18px] flex-none place-items-center rounded-[6px] ${accepted ? "bg-[#222222] shadow-clay-ink-sm" : "bg-white shadow-clay-sink"}`}
+                className={`grid size-[22px] flex-none place-items-center rounded-[4px] ${accepted ? "bg-[#222222] shadow-[inset_0_0_0_1px_#222222]" : "bg-white shadow-[inset_0_0_0_1px_#b0b0b0]"}`}
                 style={{ transition: "background-color 200ms cubic-bezier(.33,1,.68,1)" }}
               >
-                <svg viewBox="0 0 24 24" className="size-[11px]" style={{ opacity: accepted ? 1 : 0, transition: "opacity 200ms" }}>
+                <svg viewBox="0 0 24 24" className="size-[14px]" style={{ opacity: accepted ? 1 : 0, transition: "opacity 200ms" }}>
                   <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" strokeWidth={3.2} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
@@ -545,22 +545,22 @@ function ContractSheet({ open, onClose, contract }: { open: boolean; onClose: ()
         style={{ opacity: shown ? 1 : 0, transition: `opacity 260ms ${ease}` }}
       />
       <div
-        className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[88svh] w-full max-w-[480px] flex-col rounded-t-[18px] bg-white shadow-clay-overlay"
+        className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[88svh] w-full max-w-[480px] flex-col rounded-t-[var(--radius)] bg-white shadow-[0_-8px_28px_rgba(0,0,0,0.18)]"
         style={{ transform: shown ? "translateY(0)" : "translateY(100%)", transition: `transform 260ms ${ease}` }}
         data-testid="guardian-contract-sheet"
       >
         <div className="flex flex-none items-center justify-between px-5 pb-2 pt-4">
-          <div className="text-[17px] font-semibold text-[#222222]">Contratto e privacy</div>
+          <div className="text-[16px] font-semibold text-[#222222]">Contratto e privacy</div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Chiudi"
-            className="grid size-9 place-items-center rounded-full bg-white shadow-clay-raise-sm"
+            className="-mr-2.5 grid size-11 place-items-center rounded-full bg-transparent transition-colors duration-200 hover:bg-[#f7f7f7]"
           >
-            <IconX size={16} stroke={2.2} className="text-[#222222]" />
+            <IconX size={16} stroke={2} className="text-[#222222]" />
           </button>
         </div>
-        <div className="overflow-y-auto px-5 pb-[max(28px,env(safe-area-inset-bottom))] text-[15px] font-medium leading-[22px] text-[#222222]">
+        <div className="overflow-y-auto px-5 pb-[max(28px,env(safe-area-inset-bottom))] text-[15px] font-normal leading-[22px] text-[#222222]">
           {contract.docs.map((d) => (
             <section key={d.kind} className="pt-4 first:pt-2">
               <h2 className="text-[20px] font-semibold leading-[26px] tracking-[-0.3px] text-[#222222]">{d.title}</h2>
@@ -574,7 +574,7 @@ function ContractSheet({ open, onClose, contract }: { open: boolean; onClose: ()
 }
 
 function ErrorLine({ text }: { text: string }) {
-  return <p className="guardian-fade ml-[2px] text-[13px] font-medium text-[#d92d20]">{text}</p>;
+  return <p className="guardian-fade text-[14px] font-normal text-[#c13515]">{text}</p>;
 }
 
 /**
@@ -619,7 +619,7 @@ function PhotoTile({
       onClick={() => input.current?.click()}
       disabled={photo.busy}
       data-testid={testId}
-      className={`relative w-full overflow-hidden rounded-[18px] bg-[linear-gradient(160deg,#f7f7f7,#ebebeb)] shadow-clay-raise-sm active:scale-[.98] ${tall ? "h-[150px]" : "h-[118px]"}`}
+      className={`relative w-full overflow-hidden rounded-[var(--radius)] border border-dashed border-[#b0b0b0] bg-white transition-colors duration-200 hover:border-[#222222] active:scale-[.98] ${tall ? "h-[150px]" : "h-[118px]"}`}
       style={{ transition: "transform 200ms cubic-bezier(.33,1,.68,1)" }}
     >
       <input
@@ -635,7 +635,7 @@ function PhotoTile({
       {photo.busy ? <span className="guardian-sk absolute inset-0" /> : null}
       {!photo.busy && photo.url ? <FadeImage key={photo.url} src={photo.url} /> : null}
       {!photo.busy && !photo.url ? (
-        <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-[14px] font-medium text-[#6a6a6a]">
+        <span className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-[14px] font-normal text-[#6a6a6a]">
           <IconCamera size={22} stroke={1.8} className="text-[#6a6a6a]" />
           {label}
         </span>

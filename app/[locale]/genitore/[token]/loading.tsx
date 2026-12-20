@@ -12,7 +12,7 @@ export default function Loading() {
           <span className={`${sk} block h-[30px] w-44`} />
           <span className={`${sk} mt-3 block h-4 w-full`} />
           <span className={`${sk} mt-2 block h-4 w-3/4`} />
-          <span className={`${sk} mt-[26px] block h-[188px] w-full rounded-[18px]`} />
+          <span className={`${sk} mt-[26px] block h-[188px] w-full rounded-[var(--radius)]`} />
         </div>
       </div>
     </main>
