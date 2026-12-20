@@ -13950,6 +13950,76 @@ export async function getLateCancellations() {
   }
 }
 
+/**
+ * Allievi v2 (piano plans/ui/003-allievi-v2.md): le cancellazioni tardive e le
+ * assenze GIÀ decise, ultime 60 giorni, in sola lettura (la lista «Decise»
+ * accanto a «Da decidere»). Stessi criteri di `getLateCancellations`, con
+ * l'esito al posto del null.
+ */
+export async function getDecidedLateCancellations() {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) {
+      return { success: false, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const companyId = membership.companyId;
+    const since = new Date();
+    since.setDate(since.getDate() - 60);
+    const rows = await prisma.$queryRaw<
+      Array<{
+        id: string;
+        status: string;
+        startsAt: Date;
+        studentId: string;
+        studentName: string | null;
+        action: string;
+        creditApplied: boolean;
+        creditRefundedAt: Date | null;
+      }>
+    >`
+      SELECT
+        a.id,
+        a.status,
+        a."startsAt",
+        a."studentId",
+        u.name AS "studentName",
+        a."lateCancellationAction" AS action,
+        a."creditApplied",
+        a."creditRefundedAt"
+      FROM "AutoscuolaAppointment" a
+      JOIN "User" u ON u.id = a."studentId"
+      WHERE a."companyId" = ${companyId}::uuid
+        AND a."lateCancellationAction" IS NOT NULL
+        AND a."startsAt" >= ${since}
+        AND (
+          (a.status = 'cancelled'
+           AND a."cancelledAt" IS NOT NULL
+           AND a."penaltyCutoffAt" IS NOT NULL
+           AND a."cancelledAt" > a."penaltyCutoffAt"
+           AND a."cancellationKind" = 'manual_cancel')
+          OR
+          (a.status = 'no_show')
+        )
+      ORDER BY a."startsAt" DESC
+      LIMIT 50
+    `;
+    return {
+      success: true,
+      data: rows.map((r) => ({
+        id: r.id,
+        kind: r.status === "no_show" ? ("no_show" as const) : ("late_cancellation" as const),
+        startsAt: r.startsAt,
+        studentId: r.studentId,
+        studentName: r.studentName,
+        action: r.action === "charged" ? ("charged" as const) : ("dismissed" as const),
+        creditRefunded: r.creditApplied && r.creditRefundedAt !== null,
+      })),
+    };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
+
 // ---------------------------------------------------------------------------
 // Resolve late cancellation
 // ---------------------------------------------------------------------------

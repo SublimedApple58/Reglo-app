@@ -10,13 +10,16 @@
  * lavorano sulla lista già in memoria (niente giri al server, niente skeleton al
  * cambio di fase). Lo skeleton c'è solo alla primissima apertura.
  *
- * Fino alle fasi 4 e 6 la riga apre la scheda di oggi (`?student=`), «Nuovo
- * allievo» il modulo di oggi (`?new=1`), l'ex allievo il suo pannello di oggi.
+ * La riga apre la scheda nuova a pagina intera (`?student=`, fase 4) con
+ * `history.pushState`: niente giro al server, la lista resta montata sotto e al
+ * ritorno è com'era (fase, filtri, ricerca, scorrimento). Con `&pane=` (Guide,
+ * Fascicolo, Quiz, fino alla fase 5) si apre ancora la scheda di oggi; «Nuovo
+ * allievo» apre il modulo di oggi (`?new=1`), l'ex allievo il suo pannello.
  */
 
 import * as React from "react";
 import { useAtomValue } from "jotai";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { companyAtom } from "@/atoms/company.store";
 import { Btn, IcoDots, IcoFilters, IcoPlus, IconBtn, Menu, MenuItem, SidePanel } from "@/components/agenda-v3/kit";
@@ -54,6 +57,8 @@ import {
   type View,
 } from "./model";
 import { bulkBlockPanel, filtersPanel, type FiltersSub } from "./panels";
+import { loadProfile } from "./profile-cache";
+import { StudentProfile } from "./StudentProfile";
 import { lastTabs, patchBoot, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
 import { AwaitingList, FormerView, LateView, ListSkeleton, PhaseList, SeatsBar, TodayView } from "./views";
@@ -78,6 +83,9 @@ export function StudentsV2Page() {
   const router = useRouter();
   const pathname = usePathname();
   const { boot, todo, failed, todoFailed, reload, reloadTodo } = useStudentsData(companyId, gestionale);
+  const searchParams = useSearchParams();
+  const paneParam = searchParams.get("pane");
+  const profileId = searchParams.get("student") && (!paneParam || paneParam === "summary") ? searchParams.get("student") : null;
 
   /* ── filtri salvati per autoscuola (come la lista di oggi, REG-841) ───── */
   const [filters, setFilters] = React.useState<ListFilters>(NO_FILTERS);
@@ -133,9 +141,9 @@ export function StudentsV2Page() {
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });
     if (allGroups.patentati.length) t.push({ v: "patentati", label: "Patentati", n: groups.patentati.length });
     if ((boot?.former.length ?? 0) > 0) t.push({ v: "ex", label: "Ex allievi", n: former.length });
-    if (late.length > 0 || view === "tardive") t.push({ v: "tardive", label: "Cancellazioni tardive", n: late.length, right: true });
+    if (late.length > 0 || (boot?.lateDecided?.length ?? 0) > 0 || view === "tardive") t.push({ v: "tardive", label: "Cancellazioni tardive", n: late.length, right: true });
     return t;
-  }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, former.length, late.length, view]);
+  }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, boot?.lateDecided?.length, former.length, late.length, view]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
   const [stubTabs] = React.useState(lastTabs);
   React.useEffect(() => {
@@ -202,17 +210,52 @@ export function StudentsV2Page() {
   );
 
   /* ── altre azioni ──────────────────────────────────────────────────────── */
+  /* ── scheda allievo: si apre sopra la lista, che resta montata ────────── */
+  const listScroll = React.useRef(0);
+  const pushed = React.useRef(false);
   const openStudent = React.useCallback(
     (id: string, pane?: string) => {
       const q = new URLSearchParams(window.location.search);
       q.set("tab", "students");
       q.set("student", id);
-      if (pane) q.set("pane", pane);
-      else q.delete("pane");
-      router.push(`${pathname}?${q.toString()}`, { scroll: false });
+      if (pane) {
+        // Guide, Fascicolo e Quiz: la scheda di oggi (fino alla fase 5)
+        q.set("pane", pane);
+        router.push(`${pathname}?${q.toString()}`, { scroll: false });
+        return;
+      }
+      q.delete("pane");
+      void loadProfile(id);
+      listScroll.current = window.scrollY;
+      pushed.current = true;
+      window.history.pushState(null, "", `${pathname}?${q.toString()}`);
     },
     [router, pathname],
   );
+  const closeStudent = React.useCallback(() => {
+    if (pushed.current) {
+      pushed.current = false;
+      window.history.back();
+      return;
+    }
+    const q = new URLSearchParams(window.location.search);
+    q.delete("student");
+    q.delete("pane");
+    window.history.pushState(null, "", `${pathname}?${q.toString()}`);
+  }, [pathname]);
+  // in cima all'apertura, lo scorrimento di prima al ritorno (prima del disegno)
+  const wasProfile = React.useRef(profileId);
+  React.useLayoutEffect(() => {
+    if (wasProfile.current === profileId) return;
+    if (profileId && !wasProfile.current) window.scrollTo(0, 0);
+    if (!profileId && wasProfile.current) {
+      const y = listScroll.current;
+      window.scrollTo(0, y);
+      // il router, al ritorno con «Indietro», può riportare in cima dopo il disegno
+      requestAnimationFrame(() => window.scrollY !== y && window.scrollTo(0, y));
+    }
+    wasProfile.current = profileId;
+  }, [profileId]);
   const openNew = React.useCallback(() => {
     const q = new URLSearchParams(window.location.search);
     q.set("tab", "students");
@@ -344,7 +387,7 @@ export function StudentsV2Page() {
           />
         );
       case "tardive":
-        return <LateView items={late} order={order} busy={resolving} onResolve={(id, a) => void resolve(id, a)} onOpen={(id) => openStudent(id, "lessons")} />;
+        return <LateView items={late} decided={boot.lateDecided ?? []} order={order} busy={resolving} onResolve={(id, a) => void resolve(id, a)} onOpen={(id) => openStudent(id, "lessons")} />;
       case "ex":
         return <FormerView rows={former} order={order} openId={former_?.userId ?? null} onOpen={(userId, assignName) => setFormerPanel({ userId, assignName })} />;
       case "attesa":
@@ -376,6 +419,21 @@ export function StudentsV2Page() {
 
   return (
     <div className={s.root} data-testid="students-v2-page">
+      {profileId && (
+        <StudentProfile
+          key={profileId}
+          studentId={profileId}
+          companyId={companyId}
+          boot={boot}
+          order={order}
+          gestionale={gestionale}
+          canWrite={company?.role === "admin"}
+          onBack={closeStudent}
+          onChanged={reload}
+        />
+      )}
+      {/* nascosta, non smontata: tornando è com'era; riappare in dissolvenza */}
+      <div hidden={Boolean(profileId)} className={s.listWrap}>
       {selecting ? (
         <div className={s.head}>
           <h1 className={cn(s.title, s.num)}>{selected.size === 1 ? "1 selezionato" : `${selected.size} selezionati`}</h1>
@@ -446,6 +504,8 @@ export function StudentsV2Page() {
         >
           Blocca prenotazioni
         </button>
+      </div>
+
       </div>
 
       <SidePanel open={panel !== null} onClose={() => setPanel(null)} contentKey={shownPanel?.key ?? "none"} footer={shownPanel?.footer}>

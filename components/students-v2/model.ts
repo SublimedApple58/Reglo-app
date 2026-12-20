@@ -93,7 +93,30 @@ export type StudentsBoot = {
   quiz: QuizCtx | null;
   instructors: Instructor[];
   locations: Place[];
-  payment: { lessonCreditFlowEnabled?: boolean } | null;
+  /** Le tardive già decise (ultimi 60 giorni), in sola lettura. */
+  lateDecided?: DecidedLate[];
+  payment: {
+    autoPaymentsEnabled?: boolean;
+    lessonCreditFlowEnabled?: boolean;
+    lessonCreditsRequired?: boolean;
+    lessonCreditUnit?: "lessons" | "minutes";
+  } | null;
+  settings?: {
+    weeklyLimit: boolean;
+    examPriority: boolean;
+    groupLessons: boolean;
+    availabilityByLocation: boolean;
+  } | null;
+};
+
+export type DecidedLate = {
+  id: string;
+  kind: "late_cancellation" | "no_show";
+  startsAt: string;
+  studentId: string;
+  studentName: string | null;
+  action: "charged" | "dismissed";
+  creditRefunded: boolean;
 };
 
 /* ── viste ──────────────────────────────────────────────────────────────── */

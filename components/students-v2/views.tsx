@@ -24,11 +24,13 @@ import {
   rowSub,
   theoryOf,
   todoOf,
+  type DecidedLate,
   type LateCancellation,
   type PhaseView,
   type QuizCtx,
   type Student,
 } from "./model";
+import { prefetchProfile } from "./profile-cache";
 import { lastTabs, type TabStub } from "./students-cache";
 import s from "./students.module.css";
 
@@ -166,6 +168,7 @@ const StudentRow = React.memo(function StudentRow({
       type="button"
       className={s.lrow}
       aria-pressed={selecting ? on : undefined}
+      onPointerEnter={selecting ? undefined : () => prefetchProfile(st.id)}
       onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
     >
       {selecting && <span className={cn(s.cb, on && s.cbOn)}>{on && <CheckMark />}</span>}
@@ -423,26 +426,36 @@ const notice = (c: LateCancellation) => {
   return h > 0 ? `annullata ${h === 1 ? "1 ora" : `${h} ore`} prima` : `annullata ${m} minuti prima`;
 };
 
+const DECIDED: Record<string, string> = {
+  charged: "Addebitata",
+  dismissed: "Non addebitata",
+};
+
 export function LateView({
   items,
+  decided = [],
   order,
   busy,
   onResolve,
   onOpen,
 }: {
   items: LateCancellation[];
+  /** Già decise, ultimi 60 giorni: sola lettura, un tocco apre la scheda. */
+  decided?: DecidedLate[];
   order: StudentNameOrder;
   busy: string | null;
   onResolve: (id: string, action: "charge" | "dismiss") => void;
   onOpen: (id: string) => void;
 }) {
-  if (!items.length) return <Empty title="Tutto in ordine" sub="Nessuna cancellazione tardiva da decidere." />;
+  if (!items.length && !decided.length) return <Empty title="Tutto in ordine" sub="Nessuna cancellazione tardiva da decidere." />;
   return (
     <div className={cn(s.list, s.fadeIn)}>
-      <div className={s.grp} style={{ marginTop: 28 }}>
-        <b>Da decidere</b>
-        <span className={s.num}>{items.length}</span>
-      </div>
+      {items.length > 0 && (
+        <div className={s.grp} style={{ marginTop: 28 }}>
+          <b>Da decidere</b>
+          <span className={s.num}>{items.length}</span>
+        </div>
+      )}
       {items.map((c) => {
         const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo sconosciuto";
         const extra = [
@@ -480,6 +493,39 @@ export function LateView({
           </div>
         );
       })}
+      {decided.length > 0 && (
+        <>
+          <div className={s.grp}>
+            <b>Decise</b>
+            <span className={s.num}>{decided.length}</span>
+          </div>
+          {decided.map((c) => {
+            const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo sconosciuto";
+            const what = c.kind === "no_show" ? "assente" : "annullata in ritardo";
+            const outcome = c.creditRefunded ? "Credito restituito" : DECIDED[c.action];
+            return (
+              <button
+                key={c.id}
+                type="button"
+                className={cn(s.trow, s.trowClick)}
+                style={{ gridTemplateColumns: "40px minmax(0,1fr) auto", width: "100%", textAlign: "left" }}
+                onClick={() => onOpen(c.studentId)}
+              >
+                <Face name={name} size={40} />
+                <span style={{ minWidth: 0 }}>
+                  <span className={s.nm} style={{ display: "block" }}>
+                    {name}
+                  </span>
+                  <span className={s.sub} style={{ display: "block" }}>
+                    Guida di {WEEKDAY_DATE(c.startsAt)} · {what}
+                  </span>
+                </span>
+                <span className={s.state}>{outcome}</span>
+              </button>
+            );
+          })}
+        </>
+      )}
     </div>
   );
 }

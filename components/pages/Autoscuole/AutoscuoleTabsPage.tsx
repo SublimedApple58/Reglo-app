@@ -45,8 +45,8 @@ const AgendaV3Page = dynamic(
   { ssr: false, loading: () => <AgendaSkeleton /> },
 );
 // Allievi v2 (piano plans/ui/003-allievi-v2.md): dietro `?v2=1` finché non è
-// completa. Con `?student=` o `?new=1` si apre ancora la pagina di oggi (scheda e
-// «Nuovo allievo» arrivano nelle fasi 4-6).
+// completa. La scheda allievo (`?student=`) è nuova nella Panoramica; con `&pane=`
+// (Guide, Fascicolo, Quiz) o `?new=1` si apre ancora la pagina di oggi (fasi 5-6).
 const StudentsV2Page = dynamic(
   () => import("@/components/students-v2/StudentsV2Page").then((module) => ({ default: module.StudentsV2Page })),
   { ssr: false, loading: () => <StudentsPageSkeleton /> },
@@ -151,7 +151,8 @@ export function AutoscuoleTabsPage() {
     !consortium &&
     !affiliateReduced &&
     searchParams.get("v2") === "1" &&
-    !searchParams.get("student") &&
+    // la scheda nuova è la Panoramica: Guide, Fascicolo e Quiz (fase 5) restano di oggi
+    !(searchParams.get("student") && (searchParams.get("pane") ?? "summary") !== "summary") &&
     searchParams.get("new") !== "1";
   if (studentsV2 && activeTab === "students") {
     prefetchStudents(company?.id, isGestionaleEnabled(company?.services ?? null));

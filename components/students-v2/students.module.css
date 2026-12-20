@@ -406,6 +406,12 @@ button.trow:hover::before,
   color: var(--ink2);
 }
 
+/* la lista riappare in dissolvenza tornando dalla scheda (l'animazione riparte
+   quando smette di essere nascosta) */
+.listWrap {
+  animation: fadeIn 200ms var(--ease) both;
+}
+
 /* il contenuto di una vista entra in dissolvenza (solo lui, mai la pagina) */
 .fadeIn {
   animation: fadeIn 180ms var(--ease) both;
