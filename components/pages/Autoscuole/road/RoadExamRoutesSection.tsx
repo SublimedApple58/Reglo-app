@@ -97,7 +97,7 @@ export function RoadExamRoutesSection() {
         </span>
       </div>
 
-      <div className="mt-3.5 rounded-[18px] border border-[#ebebeb]">
+      <div className="mt-3.5 rounded-[var(--radius)] border border-[#ebebeb]">
         {!routes ? (
           <div className="space-y-3 p-[18px]">
             <Skeleton className="h-12 w-full" />
@@ -202,7 +202,7 @@ export function RoadExamRoutesSection() {
             <Link
               href={`${editorBase}/nuovo`}
               data-testid="road-exam-new"
-              className="flex h-11 items-center gap-2 rounded-[22px] bg-[#222222] px-[18px] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a]"
+              className="flex h-11 items-center gap-2 rounded-[var(--radius)] bg-[#222222] px-[18px] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a]"
             >
               <Plus className="size-4" strokeWidth={2.2} />
               Nuovo percorso
@@ -212,7 +212,7 @@ export function RoadExamRoutesSection() {
       </div>
 
       {showArchived && archived.length ? (
-        <div className="mt-3 rounded-[18px] border border-[#ebebeb]" data-testid="road-exam-archived">
+        <div className="mt-3 rounded-[var(--radius)] border border-[#ebebeb]" data-testid="road-exam-archived">
           {archived.map((r, i) => (
             <Row key={r.id} route={r} first={i === 0} muted>
               <button
@@ -332,7 +332,7 @@ function AssignExaminers({
       ref={ref}
       role="dialog"
       aria-label="Esaminatori del percorso"
-      className="er-pop absolute right-0 top-[40px] z-20 w-[320px] rounded-[18px] bg-white p-4 text-left shadow-[0_0_0_1px_rgba(17,17,17,0.06),0_24px_48px_-12px_rgba(17,17,17,0.28)]"
+      className="er-pop absolute right-0 top-[40px] z-20 w-[320px] rounded-[var(--radius)] bg-white p-4 text-left shadow-[0_0_0_1px_rgba(17,17,17,0.06),0_24px_48px_-12px_rgba(17,17,17,0.28)]"
       data-testid="road-exam-assign-panel"
     >
       <style>{`.er-pop{animation:er-pop-in 200ms ${EASE} backwards}@keyframes er-pop-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}`}</style>
@@ -344,7 +344,7 @@ function AssignExaminers({
         onKeyDown={(e) => e.key === "Enter" && void save()}
         maxLength={80}
         placeholder="Scrivi un nome…"
-        className="mt-3 h-[42px] w-full rounded-[14px] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+        className="mt-3 h-[42px] w-full rounded-[var(--radius)] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
       />
       {known.length ? (
         <>

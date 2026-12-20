@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, BookOpen, Download } from "lucide-react";
+import { ChevronLeft, ChevronRight, Download } from "lucide-react";
 
 import { useAtomValue } from "jotai";
 
@@ -254,7 +254,7 @@ function AutoscuoleOreGuidaPageInner() {
           <button
             type="button"
             onClick={() => router.push("/user/autoscuole")}
-            className="cursor-pointer select-none rounded-full bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
+            className="cursor-pointer select-none rounded-[var(--radius)] bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
           >
             Fatto
           </button>
@@ -266,23 +266,13 @@ function AutoscuoleOreGuidaPageInner() {
         <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-10">
           {/* Titolo + totale team + export */}
           <div className="flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h1 className="text-2xl font-semibold tracking-[-0.3px] text-foreground">Ore guida</h1>
-              <div className="mt-1.5 text-sm font-medium text-[#929292]">
-                Totale ore · {formatMinutesAsHours(teamTotalMinutes)}
-                {teamTheoryMinutes > 0 && (
-                  <span className="text-[#4f46e5]">
-                    {" "}
-                    · Teoria {formatMinutesAsHours(teamTheoryMinutes)}
-                  </span>
-                )}
-              </div>
-            </div>
+            {/* UI v2: niente contatori sotto il titolo; il totale sta nella barra del periodo. */}
+            <h1 className="text-2xl font-semibold tracking-[-0.3px] text-foreground">Ore guida</h1>
             <button
               type="button"
               onClick={handleExport}
               disabled={!entries.length}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#dddddd] bg-white px-[15px] py-[7px] text-[13px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius)] bg-white px-4 text-[14px] font-medium text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Download className="size-3.5" strokeWidth={2} />
               Esporta
@@ -301,7 +291,7 @@ function AutoscuoleOreGuidaPageInner() {
               >
                 <ChevronLeft className="size-4" strokeWidth={2} />
               </button>
-              <span className="min-w-[150px] select-none whitespace-nowrap text-center text-[15px] font-semibold text-[#222222]">
+              <span className="min-w-[150px] select-none whitespace-nowrap text-center text-[15px] font-medium text-[#222222]">
                 {label}
               </span>
               <button
@@ -322,7 +312,7 @@ function AutoscuoleOreGuidaPageInner() {
                   }
                   className="h-9 w-[160px]"
                 />
-                <span className="text-[13px] font-medium text-[#9a9a9a]">→</span>
+                <span className="text-[13px] text-[#6a6a6a]">→</span>
                 <DatePickerInput
                   value={range.to}
                   onChange={(value) =>
@@ -332,12 +322,12 @@ function AutoscuoleOreGuidaPageInner() {
                 />
               </div>
             )}
-            {loading && data !== null && (
-              <span className="inline-flex items-center gap-2 text-[12.5px] font-medium text-[#9a9a9a]">
-                <span className="size-1.5 animate-pulse rounded-full bg-[#222222]" />
-                aggiorno…
-              </span>
-            )}
+            <span className="ml-auto whitespace-nowrap text-[15px] text-[#222222]">
+              Totale {formatMinutesAsHours(teamTotalMinutes)}
+              {teamTheoryMinutes > 0 ? (
+                <span className="text-[#6a6a6a]"> · Teoria {formatMinutesAsHours(teamTheoryMinutes)}</span>
+              ) : null}
+            </span>
           </div>
 
           {entries.length > 0 && <AgendaOccupancyBand occupancy={teamOccupancy} meta={meta} />}
@@ -349,7 +339,7 @@ function AutoscuoleOreGuidaPageInner() {
               ))}
             </div>
           ) : !entries.length ? (
-            <div className="flex items-center justify-center rounded-[14px] border border-dashed border-[#d5d5d5] p-10 text-sm font-medium text-[#929292]">
+            <div className="flex items-center justify-center rounded-[var(--radius)] border border-[#ebebeb] p-10 text-[15px] text-[#6a6a6a]">
               Nessun istruttore trovato.
             </div>
           ) : (
@@ -397,15 +387,15 @@ function AgendaOccupancyBand({
   const hasAvailability = occupancy.availableMinutes > 0;
 
   return (
-    <div className="mb-3.5 flex flex-col items-stretch gap-4 rounded-[14px] border border-[#dddddd] bg-white px-4 py-4 md:flex-row md:items-start md:gap-10 md:px-[22px] md:py-[18px]">
+    <div className="mb-3.5 flex flex-col items-stretch gap-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white px-4 py-4 md:flex-row md:items-start md:gap-10 md:px-[22px] md:py-[18px]">
       <div className="md:w-[250px] md:flex-none">
-        <div className="text-[13px] font-semibold uppercase tracking-[0.1px] text-[#929292]">
+        <div className="text-[15px] text-[#222222]">
           Agenda occupata
         </div>
         <div className="mt-[7px] text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
           {notStarted || !hasAvailability ? "—" : `${percent}%`}
         </div>
-        <div className="mt-1.5 text-[13px] font-medium text-[#929292]">
+        <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
           {notStarted
             ? "Il periodo non è ancora iniziato"
             : hasAvailability
@@ -416,7 +406,7 @@ function AgendaOccupancyBand({
       {notStarted ? (
         // Barra, legenda e spiegazioni su un periodo che deve ancora arrivare
         // sarebbero solo rumore: non c'è niente da misurare, e basta dirlo.
-        <p className="min-w-0 flex-1 text-[12.5px] md:pt-2 font-medium leading-[1.5] text-[#b0b0b0]">
+        <p className="min-w-0 flex-1 text-[14px] md:pt-2 leading-[1.5] text-[#6a6a6a]">
           {"L'occupazione si misura sulle ore già trascorse. Scegli un periodo che è già cominciato per vedere quante delle ore dichiarate in agenda sono state occupate."}
         </p>
       ) : (
@@ -427,40 +417,36 @@ function AgendaOccupancyBand({
             style={{ width: `${Math.min(100, percent)}%` }}
           />
         </div>
-        <div className="mt-[11px] flex flex-wrap gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-[#929292]">
+        <div className="mt-[11px] flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#6a6a6a]">
           <span>
             <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#222222]" />
             Occupate{" "}
-            <b className="font-semibold text-[#222222]">
+            <b className="font-normal text-[#222222]">
               {formatMinutesAsHours(occupancy.busyMinutes)}
             </b>
           </span>
           <span>
             <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#ebebeb]" />
-            Libere <b className="font-semibold text-[#222222]">{formatMinutesAsHours(freeMinutes)}</b>
+            Libere <b className="font-normal text-[#222222]">{formatMinutesAsHours(freeMinutes)}</b>
           </span>
           {occupancy.outsideMinutes > 0 && (
             <span>
               <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] border border-dashed border-[#c4c4c4]" />
               Fuori fascia{" "}
-              <b className="font-semibold text-[#222222]">
+              <b className="font-normal text-[#222222]">
                 {formatMinutesAsHours(occupancy.outsideMinutes)}
               </b>
             </span>
           )}
         </div>
-        <p className="mt-3.5 max-w-[700px] text-[12px] font-medium leading-[1.5] text-[#b0b0b0]">
-          Si contano solo le ore <b className="font-semibold">già trascorse</b>
+        <p className="mt-3.5 max-w-[700px] text-[13px] leading-[1.5] text-[#6a6a6a]">
+          Contano solo le ore già trascorse
           {meta.partial && meta.measuredUntil
-            ? ` (misurato fino a ${formatMeasuredUntil(meta.measuredUntil)})`
+            ? ` (fino a ${formatMeasuredUntil(meta.measuredUntil)})`
             : ""}
-          : quelle che devono ancora venire non sono né occupate né perse. Le ore disponibili
-          sono le fasce in agenda al netto di ferie, malattia, lezioni teoriche, blocchi e
-          chiusure; sono occupate tutte le guide, gli esami e le guide di gruppo non annullati —
-          anche quelli non ancora svolti, per questo le ore occupate non coincidono con le ore
-          di guida qui sopra.
-          {occupancy.outsideMinutes > 0 &&
-            " Quello che cade fuori dalle fasce dichiarate è contato a parte e non entra nel rapporto."}
+          . Occupate: guide, esami e guide di gruppo non annullati. Disponibili: le fasce in agenda
+          meno ferie, malattia, teoria, blocchi e chiusure.
+          {occupancy.outsideMinutes > 0 && " Le ore fuori fascia restano fuori dal rapporto."}
         </p>
         </div>
       )}
@@ -478,14 +464,14 @@ function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
   if (occupancy.availableMinutes <= 0) {
     const allBlocked = occupancy.declaredMinutes > 0;
     return (
-      <div className="mt-auto border-t border-[#f5f5f5] pt-3">
+      <div className="mt-auto border-t border-[#ebebeb] pt-3">
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[13px] font-medium text-[#929292]">Agenda occupata</span>
-          <span className="shrink-0 text-[13px] font-medium text-[#c1c1c1]">
+          <span className="text-[14px] text-[#6a6a6a]">Agenda occupata</span>
+          <span className="shrink-0 text-[14px] text-[#6a6a6a]">
             {allBlocked ? "Non disponibile" : "Nessuna fascia"}
           </span>
         </div>
-        <div className="mt-1.5 text-[12px] font-medium text-[#b0b0b0]">
+        <div className="mt-1.5 text-[13px] text-[#6a6a6a]">
           {allBlocked
             ? "Le fasce del periodo sono coperte da ferie, malattia o blocchi."
             : "Non ha fasce di disponibilità in agenda nel periodo."}
@@ -495,10 +481,10 @@ function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
   }
 
   return (
-    <div className="mt-auto border-t border-[#f5f5f5] pt-3">
+    <div className="mt-auto border-t border-[#ebebeb] pt-3">
       <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[13px] font-medium text-[#929292]">Agenda occupata</span>
-        <span className="shrink-0 text-[13px] font-semibold text-[#222222]">{percent}%</span>
+        <span className="text-[14px] text-[#6a6a6a]">Agenda occupata</span>
+        <span className="shrink-0 text-[14px] text-[#222222]">{percent}%</span>
       </div>
       <div className="mt-[7px] h-1.5 overflow-hidden rounded-full bg-[#f0f0f0]">
         <span
@@ -506,7 +492,7 @@ function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
           style={{ width: `${Math.min(100, percent)}%` }}
         />
       </div>
-      <div className="mt-1.5 text-[12px] font-medium text-[#b0b0b0]">
+      <div className="mt-1.5 text-[13px] text-[#6a6a6a]">
         {formatMinutesAsHours(occupancy.busyMinutes)} su{" "}
         {formatMinutesAsHours(occupancy.availableMinutes)} disponibili
         {occupancy.outsideMinutes > 0 &&
@@ -519,7 +505,7 @@ function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
 function HoursCardSkeleton() {
   const barHeights = [45, 70, 55, 90, 60, 30, 18];
   return (
-    <div className="flex flex-col rounded-[14px] border border-[#dddddd] bg-white p-5">
+    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
       <Skeleton className="mb-3 h-5 w-36" />
       <Skeleton className="h-8 w-16" />
       <Skeleton className="mb-4 mt-2 h-3.5 w-28" />
@@ -532,7 +518,7 @@ function HoursCardSkeleton() {
           />
         ))}
       </div>
-      <div className="mt-3 border-t border-[#f5f5f5] pt-3">
+      <div className="mt-3 border-t border-[#ebebeb] pt-3">
         <div className="flex items-center justify-between">
           <Skeleton className="h-4 w-28" />
           <Skeleton className="h-4 w-8" />
@@ -562,17 +548,16 @@ function InstructorHoursCard({
 }) {
   const step = labelEvery(entry.buckets.length);
   return (
-    <div className="flex flex-col rounded-[14px] border border-[#dddddd] bg-white p-5">
+    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
       <div className="mb-2 text-base font-semibold text-[#222222]">{entry.instructorName}</div>
       <div className="mb-4">
         <span className="text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
           {formatMinutesAsHours(entry.total.totalMinutes)}
         </span>
-        <div className="mt-[5px] text-[13px] font-medium text-[#929292]">{periodLabel}</div>
+        <div className="mt-[5px] text-[14px] text-[#6a6a6a]">{periodLabel}</div>
         {entry.total.theoryMinutes > 0 && (
-          <div className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-[#E6E9FF] px-2.5 py-1 text-[12px] font-semibold text-[#3730a3]">
-            <BookOpen className="size-3.5" strokeWidth={2} />
-            Lezione teorica · {formatMinutesAsHours(entry.total.theoryMinutes)}
+          <div className="mt-1 text-[14px] text-[#6a6a6a]">
+            Teoria · {formatMinutesAsHours(entry.total.theoryMinutes)}
           </div>
         )}
       </div>
@@ -621,7 +606,7 @@ function InstructorHoursCard({
 function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] }) {
   const [infoOpen, setInfoOpen] = React.useState(false);
   return (
-    <div className="flex flex-col rounded-[14px] border border-[#dddddd] bg-white p-5">
+    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
       <div className="mb-4 flex items-center gap-1.5">
         <span className="text-base font-semibold text-[#222222]">Cancellazioni tardive</span>
         <span
@@ -654,7 +639,7 @@ function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] })
         {entries.map((entry) => (
           <div
             key={entry.instructorId}
-            className="flex items-center justify-between gap-3 border-t border-[#f5f5f5] py-[11px] first:border-t-0"
+            className="flex items-center justify-between gap-3 border-t border-[#ebebeb] py-[11px] first:border-t-0"
           >
             <span className="min-w-0 truncate text-sm font-semibold text-[#222222]">
               {entry.instructorName}

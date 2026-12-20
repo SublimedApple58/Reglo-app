@@ -78,7 +78,7 @@ export function VehicleColorField({
           );
         })}
       </div>
-      <div className="mb-1 flex items-center gap-4 rounded-[14px] border border-[#eeeeee] px-4 py-3">
+      <div className="mb-1 flex items-center gap-4 rounded-[var(--radius)] border border-[#eeeeee] px-4 py-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={roadCarImages(value).threeQuarter}

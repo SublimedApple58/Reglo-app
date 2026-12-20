@@ -89,7 +89,7 @@ function vehicleSubtitle(vehicle: VehicleDetail, wa: VehicleWeeklyAvailability |
 
 /** Link azione stile "Gestisci" del proto (underline che si ispessisce). */
 const MANAGE_LINK =
-  "shrink-0 cursor-pointer whitespace-nowrap text-sm font-semibold text-foreground underline underline-offset-2 decoration-1 transition-colors hover:text-black hover:decoration-2";
+  "shrink-0 cursor-pointer whitespace-nowrap text-[14px] font-medium text-foreground underline underline-offset-2 decoration-1 transition-all group-hover:decoration-2 hover:decoration-2";
 
 /**
  * Pane Veicoli dal proto (config-tab-veicoli): riga flat "Modulo veicoli" con
@@ -128,15 +128,12 @@ export default function VehiclesTab({
         <button
           type="button"
           onClick={closeDetail}
-          className="mb-3.5 inline-flex cursor-pointer select-none items-center gap-1.5 text-[13px] font-semibold text-[#6a6a6a] transition-colors hover:text-[#222222]"
+          className="mb-3.5 inline-flex cursor-pointer select-none items-center gap-1.5 text-[14px] text-[#6a6a6a] transition-colors hover:text-[#222222]"
         >
           <ChevronLeft className="size-4" strokeWidth={1.8} />
           Veicoli
         </button>
         <div className="text-2xl font-semibold tracking-[-0.3px] text-[#222222]">{detailVehicle.name}</div>
-        <div className="mt-[3px] text-[13.5px] font-medium text-[#929292]">
-          Gestisci disponibilità e dati del veicolo
-        </div>
         <UnderlineTabs
           className="mb-6 mt-5 -mx-6 px-6 sm:mx-0 sm:px-0"
           items={TABS}
@@ -154,13 +151,13 @@ export default function VehiclesTab({
   return (
     <div>
       {/* ── Modulo veicoli (riga flat dal proto) ── */}
-      <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#eeeeee] py-3.5">
+      <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-[18px]">
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-foreground">Modulo veicoli</div>
-          <div className="mt-0.5 text-[13px] font-medium leading-normal text-[#929292]">
+          <div className="text-base text-foreground">Modulo veicoli</div>
+          <div className="mt-1 text-[14px] leading-normal text-[#6a6a6a]">
             {vehiclesEnabled
-              ? "Attivo — i veicoli vengono tracciati e assegnati alle guide."
-              : "Disattivo — le guide non richiedono un veicolo."}
+              ? "I veicoli si assegnano alle guide."
+              : "Le guide non richiedono un veicolo."}
           </div>
         </div>
         <InlineToggle
@@ -173,13 +170,13 @@ export default function VehiclesTab({
       {vehiclesEnabled && (
         <>
           {/* ── Assegnazione percorso patente (REG-424) ── */}
-          <div className="mb-5 flex items-center justify-between gap-4 border-b border-[#eeeeee] py-3.5">
+          <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-[18px]">
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-foreground">Scelta libera del percorso patente</div>
-              <div className="mt-0.5 text-[13px] font-medium leading-normal text-[#929292]">
+              <div className="text-base text-foreground">Scelta libera del percorso patente</div>
+              <div className="mt-1 text-[14px] leading-normal text-[#6a6a6a]">
                 {licensePathMode === "student_choice"
-                  ? "Attivo — chi si registra da solo dall'app sceglie il proprio percorso patente al primo accesso."
-                  : "Disattivo — ai nuovi allievi viene assegnato il percorso patente di default qui sotto. Puoi modificarlo a mano dalla scheda allievo; l'allievo non sceglie."}
+                  ? "Chi si registra dall'app sceglie la patente al primo accesso."
+                  : "I nuovi allievi ricevono il percorso qui sotto; si cambia dalla scheda allievo."}
               </div>
             </div>
             <InlineToggle
@@ -205,14 +202,14 @@ export default function VehiclesTab({
                 exit={{ height: 0, opacity: 0, overflow: "hidden" }}
                 transition={{ duration: 0.24, ease: [0.25, 0.1, 0.25, 1] }}
               >
-                <div className="mb-5 rounded-[14px] border border-[#dddddd] bg-white px-6 py-5">
-                  <div className="text-[15px] font-semibold text-foreground">Percorso patente di default</div>
-                  <div className="mt-0.5 text-[13px] font-medium text-[#929292]">
-                    Assegnato a tutti i nuovi allievi alla registrazione (self-registered e aggiunti dallo staff).
+                <div className="border-b border-[#ebebeb] py-[18px]">
+                  <div className="text-base text-foreground">Percorso patente di default</div>
+                  <div className="mt-1 text-[14px] text-[#6a6a6a]">
+                    Per tutti i nuovi allievi, registrati da soli o aggiunti da voi.
                   </div>
                   <div className="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
-                      <div className="mb-2 text-xs font-semibold text-[#555555]">Categoria</div>
+                      <div className="mb-2 text-[14px] text-[#222222]">Categoria</div>
                       <Select
                         value={defaultLicenseCategory}
                         onValueChange={(v) => updateVehicleSettings({ defaultLicenseCategory: v })}
@@ -226,7 +223,7 @@ export default function VehiclesTab({
                       </Select>
                     </div>
                     <div>
-                      <div className="mb-2 text-xs font-semibold text-[#555555]">Cambio</div>
+                      <div className="mb-2 text-[14px] text-[#222222]">Cambio</div>
                       <Select
                         value={defaultTransmission}
                         onValueChange={(v) => updateVehicleSettings({ defaultTransmission: v })}
@@ -248,12 +245,11 @@ export default function VehiclesTab({
           </AnimatePresence>
 
           {/* ── Auto al seguito (riga flat dal proto) ── */}
-          <div className="mb-1 flex items-center justify-between gap-4 border-b border-[#eeeeee] py-3.5">
+          <div className="flex items-center justify-between gap-4 border-b border-[#ebebeb] py-[18px]">
             <div className="min-w-0">
-              <div className="text-sm font-semibold text-foreground">Auto al seguito (moto)</div>
-              <div className="mt-0.5 text-[13px] font-medium leading-normal text-[#929292]">
-                Quando attivo, ogni guida moto prenota anche un&apos;auto al seguito; entrambi i
-                veicoli risultano occupati in agenda.
+              <div className="text-base text-foreground">Auto al seguito (moto)</div>
+              <div className="mt-1 text-[14px] leading-normal text-[#6a6a6a]">
+                Ogni guida moto prenota anche un&apos;auto al seguito.
               </div>
             </div>
             <InlineToggle
@@ -264,29 +260,26 @@ export default function VehiclesTab({
           </div>
 
           {/* ── Lista veicoli (righe flat dal proto) ── */}
-          <div className="max-w-[760px]">
+          <div>
             {vehicles.map((vehicle) => {
               const wa = vehicleWeeklyAvailability[vehicle.id] ?? null;
               return (
-                <div
+                // UI v2: riga intera cliccabile, «Gestisci» resta come indicazione.
+                <button
+                  type="button"
                   key={vehicle.id}
                   data-testid="vehicle-card"
-                  className="flex items-start justify-between gap-4 border-b border-[#eeeeee] py-[18px]"
+                  onClick={() => openDetail(vehicle, "disp")}
+                  className="group flex w-full cursor-pointer items-start justify-between gap-4 border-b border-[#ebebeb] py-[18px] text-left"
                 >
                   <div className={vehicle.status === "inactive" ? "min-w-0 opacity-50" : "min-w-0"}>
-                    <div className="text-base font-semibold text-foreground">{vehicle.name}</div>
-                    <div className="mt-1 text-[13px] font-medium leading-normal text-[#929292]">
+                    <div className="truncate text-base text-foreground">{vehicle.name}</div>
+                    <div className="mt-1 text-[14px] leading-normal text-[#6a6a6a]">
                       {vehicleSubtitle(vehicle, wa)}
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => openDetail(vehicle, "disp")}
-                    className={cn(MANAGE_LINK, "pt-0.5")}
-                  >
-                    Gestisci
-                  </button>
-                </div>
+                  <span className={cn(MANAGE_LINK, "pt-0.5")}>Gestisci</span>
+                </button>
               );
             })}
 
@@ -294,7 +287,7 @@ export default function VehiclesTab({
             <button
               type="button"
               onClick={openCreateVehicle}
-              className="flex cursor-pointer items-center gap-3 py-[18px] text-navy-900 transition-opacity hover:opacity-75"
+              className="flex cursor-pointer items-center gap-3 py-[18px] text-[#222222] transition-opacity hover:opacity-75"
             >
               <span className="relative size-[46px] shrink-0">
                 <Image
@@ -304,11 +297,11 @@ export default function VehiclesTab({
                   height={46}
                   className="block size-[46px] object-contain"
                 />
-                <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full border-2 border-white bg-navy-900">
+                <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full border-2 border-white bg-[#222222]">
                   <Plus className="size-2.5 text-white" strokeWidth={2.6} />
                 </span>
               </span>
-              <span className="text-sm font-semibold">Nuovo veicolo</span>
+              <span className="text-base">Nuovo veicolo</span>
             </button>
           </div>
         </>

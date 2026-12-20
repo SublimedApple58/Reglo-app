@@ -616,7 +616,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           {handle ? <ZoomControls onIn={() => handle.map.zoomIn()} onOut={() => handle.map.zoomOut()} /> : null}
           <div className="pointer-events-none absolute left-3 right-3 top-3 z-[3] flex flex-col items-start gap-2 sm:left-4 sm:top-4">
             {hint && loaded && handle ? (
-              <div key={hint} className="er-card pointer-events-auto max-w-[340px] rounded-2xl bg-white px-4 py-3 text-[14px] leading-[1.4] text-[#222222] shadow-[0_2px_14px_rgba(0,0,0,0.12)]">
+              <div key={hint} className="er-card pointer-events-auto max-w-[340px] rounded-[var(--radius)] bg-white px-4 py-3 text-[14px] leading-[1.4] text-[#222222] shadow-[0_2px_14px_rgba(0,0,0,0.12)]">
                 {hint}
               </div>
             ) : null}
@@ -624,7 +624,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
               <div
                 key={snap.kind}
                 data-testid="road-exam-snap"
-                className="er-card pointer-events-auto flex max-w-[360px] items-center gap-2.5 rounded-2xl bg-white px-4 py-2.5 text-[13.5px] text-[#222222] shadow-[0_2px_14px_rgba(0,0,0,0.12)]"
+                className="er-card pointer-events-auto flex max-w-[360px] items-center gap-2.5 rounded-[var(--radius)] bg-white px-4 py-2.5 text-[13.5px] text-[#222222] shadow-[0_2px_14px_rgba(0,0,0,0.12)]"
               >
                 {snap.kind === "busy" ? (
                   <>
@@ -649,7 +649,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
         </div>
 
         <div className="grid content-start gap-3.5 leading-[1.25]">
-          <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
             <label className="block text-[13px] font-medium text-[#6a6a6a]" htmlFor="er-name">
               Nome
             </label>
@@ -662,7 +662,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                 setDirty(true);
               }}
               placeholder="Es. Giro della Motorizzazione"
-              className="mt-1.5 h-11 w-full rounded-[14px] border-0 bg-white px-3.5 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+              className="mt-1.5 h-11 w-full rounded-[var(--radius)] border-0 bg-white px-3.5 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
             />
             <label className="mt-4 block text-[13px] font-medium text-[#6a6a6a]" htmlFor="er-site">
               Sede d&apos;esame <span className="font-normal text-[#9a9a9a]">(facoltativa)</span>
@@ -676,7 +676,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                 setDirty(true);
               }}
               placeholder="Es. Motorizzazione, via Bertola"
-              className="mt-1.5 h-11 w-full rounded-[14px] border-0 bg-white px-3.5 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+              className="mt-1.5 h-11 w-full rounded-[var(--radius)] border-0 bg-white px-3.5 text-[15px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
             />
             <div className="mt-4 text-[13px] font-medium text-[#6a6a6a]">Patenti</div>
             <div className="mt-1.5 flex flex-wrap gap-2" role="group" aria-label="Patenti">
@@ -709,7 +709,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
             </p>
           </div>
 
-          <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
             <div className="grid grid-cols-2">
               <div>
                 <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]" data-testid="road-exam-km">
@@ -743,7 +743,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
             </div>
           </div>
 
-          <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-exam-points">
+          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-exam-points">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               Punti <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di passaggio</span>
             </h4>

@@ -360,7 +360,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
       <RoadMarkerStyles />
       {/* ── pannello sinistro ── */}
       <div
-        className="flex h-auto flex-col rounded-[24px] border border-[#ebebeb] px-4 pb-4 pt-5 leading-[1.25] lg:h-[calc(100vh-230px)] lg:min-h-[560px]"
+        className="flex h-auto flex-col rounded-[var(--radius)] border border-[#ebebeb] px-4 pb-4 pt-5 leading-[1.25] lg:h-[calc(100vh-230px)] lg:min-h-[560px]"
         data-testid="road-live-panel"
       >
         <div className="flex items-baseline justify-between px-1.5">
@@ -379,7 +379,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
           {!live && !loadError ? (
             <div className="mt-3 grid gap-2">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="h-[88px] animate-pulse rounded-[20px] bg-[#f7f7f7]" />
+                <div key={i} className="h-[88px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
               ))}
             </div>
           ) : null}
@@ -407,7 +407,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
                     data-testid="road-live-row"
                     onClick={() => setSelectedId((cur) => (cur === s.id ? null : s.id))}
                     className={cn(
-                      "relative grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-[20px] border py-3 pb-4 pl-2.5 pr-3.5 text-left transition-colors",
+                      "relative grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 overflow-hidden rounded-[var(--radius)] border py-3 pb-4 pl-2.5 pr-3.5 text-left transition-colors",
                       isSel
                         ? "border-[#222222] bg-white shadow-[inset_0_0_0_1px_#222222]"
                         : "border-transparent hover:bg-[#fafafa]",
@@ -459,7 +459,7 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
                 {live.atBase.map((v) => (
                   <div
                     key={v.id}
-                    className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-3 rounded-[20px] py-3 pl-2.5 pr-3.5 opacity-75"
+                    className="grid grid-cols-[64px_minmax(0,1fr)] items-center gap-3 rounded-[var(--radius)] py-3 pl-2.5 pr-3.5 opacity-75"
                   >
                     <Car3D color={v.carColor} />
                     <div className="min-w-0">
@@ -485,17 +485,17 @@ export function RoadLiveView({ onOpen }: { onOpen: (sessionId: string) => void }
         {!handle ? <RoadMapFallback failed={failed} /> : null}
 
         <div className="absolute bottom-4 left-4 z-[3] flex gap-1.5">
-          <div className="flex h-8 items-center gap-[7px] rounded-2xl bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+          <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
             <i className="size-[9px] rounded-full bg-[#222222]" />
             Percorso fatto
           </div>
-          <div className="flex h-8 items-center gap-[7px] rounded-2xl bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+          <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={roadMarkerSymbol("stop")} alt="" width={16} />
             Segnalazione
           </div>
           {live?.places?.length ? (
-            <div className="flex h-8 items-center gap-[7px] rounded-2xl bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
+            <div className="flex h-8 items-center gap-[7px] rounded-[var(--radius)] bg-white px-3 text-[13px] font-medium text-[#222] shadow-[0_1px_6px_rgba(0,0,0,0.1)]">
               <MapPin className="size-3.5 text-[#3a3a3a]" strokeWidth={2} />
               Luogo
             </div>
@@ -543,7 +543,7 @@ function SelectedCard({
   const phone = s.lesson.instructor?.phone;
   return (
     <div
-      className="absolute right-[18px] top-[18px] z-[5] w-[330px] rounded-[24px] leading-[1.25] bg-white p-[18px] shadow-[0_22px_50px_rgba(0,0,0,0.22),0_2px_6px_rgba(0,0,0,0.06)]"
+      className="absolute right-[18px] top-[18px] z-[5] w-[330px] rounded-[var(--radius)] leading-[1.25] bg-white p-[18px] shadow-[0_22px_50px_rgba(0,0,0,0.22),0_2px_6px_rgba(0,0,0,0.06)]"
       data-testid="road-live-card"
     >
       <div className="flex items-center justify-between text-[13.5px] font-semibold text-[#222222]">
@@ -595,7 +595,7 @@ function SelectedCard({
         {phone ? (
           <a
             href={`tel:${phone.replace(/\s+/g, "")}`}
-            className="grid h-11 place-items-center rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8]"
+            className="grid h-11 place-items-center rounded-[var(--radius)] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8]"
           >
             Chiama
           </a>

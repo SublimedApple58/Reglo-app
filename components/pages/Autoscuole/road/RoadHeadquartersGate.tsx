@@ -104,7 +104,7 @@ function SheetHeader({ title, children }: { title: string; children: React.React
 function HeadquartersNotice({ open, onClose }: { open: boolean; onClose: () => void }) {
   return (
     <Dialog open={open} onOpenChange={(o) => !o && onClose()}>
-      <DialogContent data-testid="road-hq-notice" className="max-w-[440px] gap-0 rounded-[22px] p-7 pb-6">
+      <DialogContent data-testid="road-hq-notice" className="max-w-[440px] gap-0 rounded-[var(--radius)] p-7 pb-6">
         <SheetHeader title="Manca l'indirizzo della sede">
           Il titolare deve ancora inserirlo nella web app, in Impostazioni › Sede e luoghi. Fino ad allora il giro
           della prossima guida si chiude all&apos;ultima tappa.
@@ -221,7 +221,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
         onPointerDownOutside={block}
         onInteractOutside={block}
         // Bloccante: la X del DialogContent non c'è.
-        className="max-w-[460px] gap-0 rounded-[22px] p-7 pb-6 [&>button:last-child]:hidden"
+        className="max-w-[460px] gap-0 rounded-[var(--radius)] p-7 pb-6 [&>button:last-child]:hidden"
       >
         <SheetHeader title="Dove si trova la sede?">
           Reglo Road chiude il giro di ogni guida in sede. Inserisci l&apos;indirizzo per continuare: lo vedranno
@@ -232,7 +232,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
         {picked ? (
           <div
             data-testid="road-hq-picked"
-            className="flex items-center gap-3 rounded-[14px] border-[1.5px] border-[#222222] bg-white px-3.5 py-3 animate-in fade-in-0 duration-200"
+            className="flex items-center gap-3 rounded-[var(--radius)] border-[1.5px] border-[#222222] bg-white px-3.5 py-3 animate-in fade-in-0 duration-200"
           >
             <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#f4f4f4]">
               {picked.source === "position" ? (
@@ -258,7 +258,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
           </div>
         ) : (
           <div className="relative">
-            <div className="flex items-center gap-2.5 rounded-[14px] bg-white px-[15px] shadow-clay-sink transition-shadow duration-200 focus-within:shadow-clay-focus">
+            <div className="flex items-center gap-2.5 rounded-[var(--radius)] bg-white px-[15px] shadow-clay-sink transition-shadow duration-200 focus-within:shadow-clay-focus">
               <Search className="size-4 shrink-0 text-[#a8a8a8]" strokeWidth={1.8} />
               <input
                 data-testid="road-hq-address"

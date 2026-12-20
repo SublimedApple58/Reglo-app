@@ -99,7 +99,7 @@ export function RoadMarkerEditor({
   const signature = roadEditSignature(marker.edited);
 
   return (
-    <div className="rounded-[22px] border border-[#ebebeb] p-[18px] er-panel-in" data-testid="road-marker-editor">
+    <div className="rounded-[var(--radius)] border border-[#ebebeb] p-[18px] er-panel-in" data-testid="road-marker-editor">
       <style>{`.er-panel-in{animation:er-panel-in 220ms cubic-bezier(.2,.8,.2,1) backwards}@keyframes er-panel-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}`}</style>
       <div className="flex items-center gap-3">
         <SymbolTile kind={marker.kind} size={40} sentiment={marker.sentiment} />
@@ -154,7 +154,7 @@ export function RoadMarkerEditor({
         value={marker.kind}
         disabled={Boolean(busy)}
         onChange={(e) => void patch("kind", { kind: e.target.value })}
-        className="mt-1.5 h-[42px] w-full cursor-pointer rounded-[14px] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+        className="mt-1.5 h-[42px] w-full cursor-pointer rounded-[var(--radius)] border-0 bg-white px-3 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 focus:shadow-clay-focus"
       >
         {kinds.map((k) => (
           <option key={k.value} value={k.value}>
@@ -175,7 +175,7 @@ export function RoadMarkerEditor({
         onBlur={saveNote}
         placeholder="Aggiungi una nota"
         rows={2}
-        className="mt-1.5 w-full resize-none rounded-[14px] border-0 bg-white px-3 py-2.5 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
+        className="mt-1.5 w-full resize-none rounded-[var(--radius)] border-0 bg-white px-3 py-2.5 text-[14px] text-[#222222] shadow-clay-sink outline-none transition-shadow duration-200 placeholder:text-[#9a9a9a] focus:shadow-clay-focus"
       />
 
       {/* R7: punto o tratto della strada percorsa (Tiziano 10/11/2026). */}

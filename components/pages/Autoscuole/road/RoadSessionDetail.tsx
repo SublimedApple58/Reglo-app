@@ -625,7 +625,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           <div className="flex items-center gap-2">
             <Link
               href={`/${locale}/user/autoscuole?tab=agenda&date=${romeYmd(detail.lesson.startsAt)}`}
-              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8] sm:flex-none"
+              className="flex h-11 flex-1 items-center justify-center gap-2 rounded-[var(--radius)] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8] sm:flex-none"
             >
               <CalendarDays className="size-4" strokeWidth={1.9} />
               Apri in agenda
@@ -638,7 +638,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               >
                 <MoreHorizontal className="size-5" strokeWidth={1.9} />
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-64 rounded-[14px] p-1.5 shadow-dropdown">
+              <DropdownMenuContent align="end" className="w-64 rounded-[var(--radius)] p-1.5 shadow-dropdown">
                 {isOwner && !active && detail.track.length >= 2 ? (
                   <DropdownMenuItem
                     data-testid="road-use-as-exam"
@@ -694,7 +694,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           {moving && editing ? (
             <div
               data-testid="road-move-banner"
-              className="road-trim-card absolute left-1/2 top-3 z-[5] flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-2xl bg-[#222222] py-2.5 pl-[18px] pr-2.5 text-[14px] font-medium text-white shadow-[0_12px_24px_-10px_rgba(0,0,0,0.5)]"
+              className="road-trim-card absolute left-1/2 top-3 z-[5] flex -translate-x-1/2 items-center gap-4 whitespace-nowrap rounded-[var(--radius)] bg-[#222222] py-2.5 pl-[18px] pr-2.5 text-[14px] font-medium text-white shadow-[0_12px_24px_-10px_rgba(0,0,0,0.5)]"
             >
               Clicca sulla mappa dove va «{editing.label}»
               <button
@@ -722,7 +722,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           {trimming && trimInfo ? (
             <div
               data-testid="road-trim-card"
-              className="road-trim-card absolute bottom-3 left-3 right-3 z-[4] rounded-[20px] bg-white px-[18px] py-4 shadow-[0_4px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]"
+              className="road-trim-card absolute bottom-3 left-3 right-3 z-[4] rounded-[var(--radius)] bg-white px-[18px] py-4 shadow-[0_4px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <b className="text-[15.5px] font-semibold text-[#222222]">Scegli il tratto dell&apos;esame</b>
@@ -762,7 +762,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
         </div>
 
         <div className="grid content-start gap-3.5 leading-[1.25]">
-          <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
             <div className={cn("grid", yard ? "grid-cols-2" : "grid-cols-3")}>
               {yard ? null : <Big value={detail ? km(meters) : "–"} unit="km" label="Percorsi" />}
               <Big value={detail ? String(minutes) : "–"} unit="min" label={yard ? "In piazzale" : sel ? "Alla guida" : "Di guida"} divided={!yard} />
@@ -798,7 +798,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
             />
           ) : null}
 
-          <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-markers">
+          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-markers">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               Segnalazioni <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
             </h4>
@@ -904,7 +904,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           {detail?.hotspotChecks?.length ? <RoadHotspotChecksBlock checks={detail.hotspotChecks} /> : null}
 
           {isGroup && !sel ? null : (
-          <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]">
+          <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]">
             <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
               {sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"}
               {evaluation ? (
@@ -947,7 +947,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               href={roadViewHref(locale, "history", { student: studentId, days: "all" })}
               onClick={rememberPrev}
               data-testid="road-detail-student-history"
-              className="flex items-center justify-between gap-3 rounded-[22px] border border-[#ebebeb] px-5 py-4 transition-colors duration-200 hover:bg-[#fafafa]"
+              className="flex items-center justify-between gap-3 rounded-[var(--radius)] border border-[#ebebeb] px-5 py-4 transition-colors duration-200 hover:bg-[#fafafa]"
             >
               <b className="text-[15px] font-semibold text-[#222222]">Le guide di {firstName(student)} in Road</b>
               <ChevronRight className="size-4 shrink-0 text-[#b0b0b0]" strokeWidth={2} />
@@ -1024,7 +1024,7 @@ function GroupPeopleBlock({
         .reduce((a, t) => a + Math.max(0, (t.endedAt ? new Date(t.endedAt).getTime() : end) - new Date(t.startedAt).getTime()), 0) / 60000,
     );
   return (
-    <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-people">
+    <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-people">
       <h4 className="text-[15.5px] font-semibold text-[#222222]">Gli allievi</h4>
       <div className="mt-1.5">
         {people.map((p, i) => {
@@ -1148,7 +1148,7 @@ function Big({ value, unit, label, divided }: { value: string; unit?: string; la
  */
 function RoadHotspotChecksBlock({ checks }: { checks: NonNullable<RoadDetail["hotspotChecks"]> }) {
   return (
-    <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-hotspot-checks">
+    <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-hotspot-checks">
       <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
         Ripassi sui punti critici
         <span className="text-[13px] font-medium text-[#6a6a6a]">in ordine di tempo</span>
@@ -1197,7 +1197,7 @@ function RoadPlanBlock({
 }) {
   const done = reached ? reached.reached.length : null;
   return (
-    <div className="rounded-[22px] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-plan">
+    <div className="rounded-[var(--radius)] border border-[#ebebeb] px-5 py-[18px]" data-testid="road-detail-plan">
       <h4 className="flex items-baseline justify-between text-[15.5px] font-semibold text-[#222222]">
         Giro
         <span className="text-[13px] font-medium text-[#6a6a6a]">

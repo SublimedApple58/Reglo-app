@@ -53,7 +53,7 @@ export function RoadAddButton({ disabled, onClick }: { disabled?: boolean; onCli
       onClick={onClick}
       disabled={disabled}
       data-testid="road-marker-add"
-      className="mt-2.5 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[22px] bg-[#f2f2f2] text-[14.5px] font-semibold text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-[#f2f2f2]"
+      className="mt-2.5 flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] bg-[#f2f2f2] text-[14.5px] font-semibold text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-[#f2f2f2]"
     >
       <Plus className="size-4" strokeWidth={2.2} />
       Aggiungi segnalazione
@@ -86,7 +86,7 @@ export function RoadAddWhere({
       </div>
       <div
         data-testid="road-add-where"
-        className="road-add-card absolute bottom-3 left-3 right-3 z-[5] rounded-[20px] bg-white px-[18px] py-4 leading-[1.25] shadow-[0_4px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]"
+        className="road-add-card absolute bottom-3 left-3 right-3 z-[5] rounded-[var(--radius)] bg-white px-[18px] py-4 leading-[1.25] shadow-[0_4px_24px_rgba(0,0,0,0.16)] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]"
       >
         <b className="block text-[15.5px] font-semibold text-[#222222]">Dove è successo?</b>
         <p className="mt-1 text-[13.5px] leading-[1.45] text-[#6a6a6a]">Muovi la mappa sotto il mirino</p>
@@ -105,7 +105,7 @@ export function RoadAddWhere({
           <button
             type="button"
             onClick={onCancel}
-            className="h-11 cursor-pointer rounded-[22px] text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f6f6f6]"
+            className="h-11 cursor-pointer rounded-[var(--radius)] text-[14.5px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#f6f6f6]"
           >
             Annulla
           </button>
@@ -114,7 +114,7 @@ export function RoadAddWhere({
             onClick={onPlace}
             disabled={!on}
             data-testid="road-add-place"
-            className="h-11 cursor-pointer rounded-[22px] bg-[#222222] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a] disabled:cursor-default disabled:bg-[#e9e9e9] disabled:text-[#a3a3a3]"
+            className="h-11 cursor-pointer rounded-[var(--radius)] bg-[#222222] text-[14.5px] font-semibold text-white transition-colors duration-200 hover:bg-[#2a2a2a] disabled:cursor-default disabled:bg-[#e9e9e9] disabled:text-[#a3a3a3]"
           >
             Metti qui
           </button>
@@ -195,7 +195,7 @@ export function RoadAddKindPanel({
         >
           <span
             className={cn(
-              "grid size-16 place-items-center rounded-[20px] bg-[#f4f4f2] transition-[background-color,opacity] duration-200",
+              "grid size-16 place-items-center rounded-[var(--radius)] bg-[#f4f4f2] transition-[background-color,opacity] duration-200",
               busy == null && "group-hover:bg-[#ebebe8]",
               busy != null && busy !== item.kind && "opacity-50",
             )}
@@ -214,7 +214,7 @@ export function RoadAddKindPanel({
   );
 
   return (
-    <div ref={ref} className="road-add-panel rounded-[22px] border border-[#ebebeb] p-[18px]" data-testid="road-add-kind">
+    <div ref={ref} className="road-add-panel rounded-[var(--radius)] border border-[#ebebeb] p-[18px]" data-testid="road-add-kind">
       <div className="flex items-center gap-3">
         <div className="min-w-0 flex-1">
           <b className="block text-[17px] font-semibold tracking-[-0.2px] text-[#222222]">

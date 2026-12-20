@@ -294,7 +294,7 @@ export function SymbolTile({
     <div
       className={cn(
         "relative grid shrink-0 place-items-center bg-[#f4f4f2]",
-        size === 40 ? "size-10 rounded-[13px]" : "size-[34px] rounded-[11px]",
+        size === 40 ? "size-10 rounded-[var(--radius)]" : "size-[34px] rounded-[11px]",
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -333,7 +333,7 @@ export function RoadStatusChip({ kind }: { kind: RoadStatusKind }) {
 /** Zoom +/− in basso a destra, sopra l'attribuzione della mappa. */
 export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => void }) {
   return (
-    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[14px] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
+    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[0_2px_10px_rgba(0,0,0,0.12)]">
       <button
         type="button"
         aria-label="Avvicina"
@@ -360,7 +360,7 @@ export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => v
  * semitrasparente), e gli stili dei marker HTML (`.road-*`).
  */
 export const ROAD_MAP_BOX_CLASS = cn(
-  "relative overflow-hidden rounded-[24px] border border-[#ebebeb] bg-[#f7f7f7]",
+  "relative overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-[#f7f7f7]",
   "[&_.maplibregl-ctrl-attrib]:!m-2 [&_.maplibregl-ctrl-attrib]:!rounded-[10px] [&_.maplibregl-ctrl-attrib]:!bg-white/80",
   "[&_.maplibregl-ctrl-attrib]:!text-[10.5px] [&_.maplibregl-ctrl-attrib]:!leading-[16px] [&_.maplibregl-ctrl-attrib]:!text-[#555]",
   "[&_.maplibregl-ctrl-attrib_a]:!text-[#555]",

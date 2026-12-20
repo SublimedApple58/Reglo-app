@@ -153,7 +153,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
       {!items && !error ? (
         <div className="grid gap-2 border-t border-[#ebebeb] pt-2">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[76px] animate-pulse rounded-[20px] bg-[#f7f7f7]" />
+            <div key={i} className="h-[76px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
           ))}
         </div>
       ) : null}
@@ -172,7 +172,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
               type="button"
               onClick={() => onOpen(s.id, ids)}
               data-testid="road-history-row"
-              className="grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_16px] items-center gap-x-3 gap-y-1 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left transition-colors duration-200 hover:bg-[#fafafa] md:grid-cols-[96px_64px_minmax(0,1fr)_auto_20px] md:gap-4 md:rounded-[16px] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5"
+              className="grid cursor-pointer grid-cols-[64px_minmax(0,1fr)_16px] items-center gap-x-3 gap-y-1 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left transition-colors duration-200 hover:bg-[#fafafa] md:grid-cols-[96px_64px_minmax(0,1fr)_auto_20px] md:gap-4 md:rounded-[var(--radius)] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5"
             >
               <div className="hidden text-sm font-semibold text-[#222222] md:block">
                 {shortDay(s.startedAt)}
@@ -223,7 +223,7 @@ export function RoadHistoryView({ onOpen }: { onOpen: (sessionId: string, list: 
             type="button"
             onClick={() => void loadMore()}
             disabled={loadingMore}
-            className="grid h-11 min-w-[150px] cursor-pointer place-items-center rounded-[22px] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8] disabled:cursor-default"
+            className="grid h-11 min-w-[150px] cursor-pointer place-items-center rounded-[var(--radius)] bg-[#f2f2f2] px-[18px] text-[14.5px] font-semibold text-[#222222] transition-colors hover:bg-[#e8e8e8] disabled:cursor-default"
           >
             {loadingMore ? <LoadingDots /> : "Carica altre"}
           </button>

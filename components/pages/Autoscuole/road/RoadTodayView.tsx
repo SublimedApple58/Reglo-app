@@ -78,7 +78,7 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
       {!items && !error ? (
         <div className="grid gap-2">
           {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="h-[76px] animate-pulse rounded-[20px] bg-[#f7f7f7]" />
+            <div key={i} className="h-[76px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
           ))}
         </div>
       ) : null}
@@ -91,7 +91,7 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
           </p>
           <Link
             href={agendaHref}
-            className="mt-4 inline-flex h-10 items-center rounded-[20px] bg-[#f4f4f4] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
+            className="mt-4 inline-flex h-10 items-center rounded-[var(--radius)] bg-[#f4f4f4] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#ebebeb]"
           >
             Apri l&apos;agenda di oggi
           </Link>
@@ -111,7 +111,7 @@ export function RoadTodayView({ onOpen }: { onOpen: (sessionId: string, list: st
                 {...(clickable ? { type: "button" as const, onClick: () => onOpen(it.road!.id, ids) } : {})}
                 data-testid="road-today-row"
                 className={cn(
-                  "grid grid-cols-[48px_64px_minmax(0,1fr)] items-center gap-3 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left md:grid-cols-[80px_64px_minmax(0,1fr)_150px_auto_20px] md:gap-4 md:rounded-[16px] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5",
+                  "grid grid-cols-[48px_64px_minmax(0,1fr)] items-center gap-3 border-b border-[#f0f0f0] py-3.5 pl-1 pr-1 text-left md:grid-cols-[80px_64px_minmax(0,1fr)_150px_auto_20px] md:gap-4 md:rounded-[var(--radius)] md:border-b-0 md:py-3 md:pl-2.5 md:pr-3.5",
                   clickable ? "cursor-pointer transition-colors hover:bg-[#fafafa]" : "",
                 )}
               >

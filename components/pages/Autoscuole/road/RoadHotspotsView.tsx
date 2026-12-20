@@ -239,7 +239,7 @@ export function RoadHotspotsView({ onOpen }: { onOpen: (sessionId: string, list:
   const maxErrors = hotspots?.[0]?.errors ?? 0;
 
   return (
-    <div className="rounded-[24px] border border-[#ebebeb] leading-[1.25]" data-testid="road-hotspots">
+    <div className="rounded-[var(--radius)] border border-[#ebebeb] leading-[1.25]" data-testid="road-hotspots">
       <HotspotStyles />
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-5">
         <p className="text-[13.5px] text-[#6a6a6a]">Dalle segnalazioni «da migliorare» delle guide</p>
@@ -424,7 +424,7 @@ function HotspotRow({
       onClick={onSelect}
       data-testid="road-hotspot-row"
       className={cn(
-        "hs-row grid w-full cursor-pointer grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3 rounded-[18px] px-2.5 py-3.5 text-left hover:bg-[#fafafa]",
+        "hs-row grid w-full cursor-pointer grid-cols-[28px_minmax(0,1fr)_auto] items-start gap-3 rounded-[var(--radius)] px-2.5 py-3.5 text-left hover:bg-[#fafafa]",
         divided && "border-t border-[#f2f2f2]",
       )}
     >
@@ -489,7 +489,7 @@ function HotspotDetailPanel({
         </div>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 rounded-[18px] border border-[#ebebeb] px-4 py-3.5">
+      <div className="mt-4 grid grid-cols-3 rounded-[var(--radius)] border border-[#ebebeb] px-4 py-3.5">
         <Num value={h.errors} label="Errori" />
         <Num value={h.students} label="Allievi" divided />
         <Num value={h.sessions} label="Guide" divided />
@@ -522,7 +522,7 @@ function HotspotDetailPanel({
       {!detail && !error ? (
         <div className="mt-5 grid gap-2">
           {[0, 1, 2].map((i) => (
-            <div key={i} className="h-[52px] animate-pulse rounded-[14px] bg-[#f7f7f7]" />
+            <div key={i} className="h-[52px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
           ))}
         </div>
       ) : null}
@@ -558,7 +558,7 @@ function HotspotDetailPanel({
                 type="button"
                 onClick={() => onOpen(s.id, ids)}
                 data-testid="road-hotspot-session"
-                className="hs-row -mx-2 grid cursor-pointer grid-cols-[86px_minmax(0,1fr)_auto_16px] items-center gap-3 rounded-[14px] px-2 py-2.5 text-left hover:bg-[#fafafa]"
+                className="hs-row -mx-2 grid cursor-pointer grid-cols-[86px_minmax(0,1fr)_auto_16px] items-center gap-3 rounded-[var(--radius)] px-2 py-2.5 text-left hover:bg-[#fafafa]"
               >
                 <span className="whitespace-nowrap text-[13.5px] font-semibold text-[#222222]">
                   {shortDay(s.startedAt)}
@@ -616,7 +616,7 @@ function ListSkeleton() {
   return (
     <div className="grid gap-2 p-4">
       {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="h-[64px] animate-pulse rounded-[18px] bg-[#f7f7f7]" />
+        <div key={i} className="h-[64px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
       ))}
     </div>
   );
@@ -624,7 +624,7 @@ function ListSkeleton() {
 
 function Legend({ routes }: { routes: boolean }) {
   return (
-    <div className="absolute left-3 top-3 z-[3] flex max-w-[calc(100%-24px)] sm:bottom-3 sm:top-auto sm:max-w-none flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[14px] bg-white/95 px-3.5 py-2 text-[12.5px] text-[#444444] shadow-[0_2px_10px_rgba(0,0,0,0.10)]">
+    <div className="absolute left-3 top-3 z-[3] flex max-w-[calc(100%-24px)] sm:bottom-3 sm:top-auto sm:max-w-none flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[var(--radius)] bg-white/95 px-3.5 py-2 text-[12.5px] text-[#444444] shadow-[0_2px_10px_rgba(0,0,0,0.10)]">
       <span className="flex items-center gap-1.5">
         <i className="block size-2.5 rounded-full" style={{ background: SENTIMENT_BAD }} /> molti errori
       </span>

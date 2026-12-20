@@ -526,32 +526,32 @@ export default function InstructorsTab({
         <div>
           {instructors.map((instructor, i) => {
             const summary = weeklySummary(instructorWeeklyAvailability[instructor.id]);
+            const open = () => {
+              setSelectedId(instructor.id);
+              setTab("disp");
+              onDetailOpenChange?.(true);
+            };
+            // UI v2: riga intera cliccabile come le righe di «Account» di Airbnb.
             return (
-              <div
+              <button
+                type="button"
                 key={instructor.id}
+                onClick={open}
                 className={cn(
-                  "flex items-start justify-between gap-4 py-[18px]",
-                  i < instructors.length - 1 && "border-b border-[#eeeeee]",
+                  "group flex w-full cursor-pointer items-start justify-between gap-4 py-[18px] text-left",
+                  i < instructors.length - 1 && "border-b border-[#ebebeb]",
                 )}
               >
                 <div className="min-w-0">
-                  <div className="text-base font-semibold text-[#222222]">{instructor.name}</div>
-                  <div className={cn("mt-1 text-[13px] font-medium leading-normal", summary ? "text-[#929292]" : "italic text-[#a8a8a8]")}>
+                  <div className="truncate text-base text-[#222222]">{instructor.name}</div>
+                  <div className="mt-1 text-[14px] leading-normal text-[#6a6a6a]">
                     {summary ?? "Nessuna disponibilità settimanale"}
                   </div>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedId(instructor.id);
-                    setTab("disp");
-                    onDetailOpenChange?.(true);
-                  }}
-                  className="shrink-0 cursor-pointer whitespace-nowrap text-sm font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-all hover:text-black hover:decoration-2"
-                >
+                <span className="shrink-0 whitespace-nowrap text-[14px] font-medium text-[#222222] underline decoration-1 underline-offset-2 transition-all group-hover:decoration-2">
                   Gestisci
-                </button>
-              </div>
+                </span>
+              </button>
             );
           })}
           {/* Invita istruttore */}
@@ -1474,7 +1474,7 @@ function CalendarOverrides({
               <>
                 <div className="mt-2.5 flex flex-col gap-2.5">
                   {!sel.ranges.length && (
-                    <div className="text-[13px] italic text-[#aaaaaa]">Nessuna fascia impostata</div>
+                    <div className="text-[14px] text-[#6a6a6a]">Nessuna fascia impostata</div>
                   )}
                   {sel.ranges.map((r, i) => (
                     <div key={i} className="flex items-center gap-2">
