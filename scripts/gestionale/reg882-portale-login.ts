@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-explicit-any */
 /**
  * REG-882 (piano gestionale 011, fase b): lettore del Portale dell'Automobilista
  * in SOLA LETTURA, da riga di comando, solo in locale.

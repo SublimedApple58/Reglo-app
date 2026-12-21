@@ -82,6 +82,8 @@ export async function runPortaleReader(opts: {
   companyId: string;
   mode: PortaleRunMode;
   shotsDir?: string;
+  /** Dopo un accesso riuscito, nella stessa sessione (un solo login per giro). Solo navigazione GET. */
+  afterLogin?: (page: Page) => Promise<void>;
 }): Promise<PortaleRunResult> {
   const { companyId, mode } = opts;
   const shotsDir = opts.shotsDir ?? path.join(os.tmpdir(), "reglo-portale");
@@ -132,7 +134,14 @@ export async function runPortaleReader(opts: {
     await context.route("**/*", (route: Route) => {
       const req = route.request();
       const method = req.method().toUpperCase();
-      if (method === "GET" || method === "HEAD") return route.continue();
+      if (method === "GET" || method === "HEAD") {
+        // Mai uscire dalla sessione o seguire link di disconnessione.
+        if (/logout|logoff|signout|esci/i.test(stripQuery(req.url()))) {
+          result.blockedRequests.push(`${method} ${stripQuery(req.url())}`);
+          return route.abort("blockedbyclient");
+        }
+        return route.continue();
+      }
       let isLoginPost = false;
       try {
         const u = new URL(req.url());
@@ -230,6 +239,7 @@ export async function runPortaleReader(opts: {
     result.outcome = "logged-in";
     result.message = errorText;
     await recordPortaleCheck(companyId, true, null);
+    if (opts.afterLogin) await opts.afterLogin(page);
     return result;
   } catch (err) {
     const msg = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Errore sconosciuto";

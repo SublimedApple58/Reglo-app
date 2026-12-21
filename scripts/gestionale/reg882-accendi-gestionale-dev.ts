@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-require-imports, @typescript-eslint/no-explicit-any */
 /**
  * REG-882: accende il modulo Gestionale su un'autoscuola SOLO sul DB dev,
  * con gli stessi passi di `updateCompanyService` del backoffice (limits +
