@@ -4,7 +4,7 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
-import type { Browser, Page, Route } from "@playwright/test";
+import type { BrowserContext, Page, Route } from "@playwright/test";
 
 import { getPortaleCredentialStatus, loadPortaleSecretForReader, recordPortaleCheck } from "@/lib/portale/credentials";
 
@@ -36,6 +36,29 @@ const SEL = {
 };
 
 const NAV_TIMEOUT_MS = 45_000;
+
+/** User agent di un Chrome desktop normale (stessa versione del Chromium di Playwright), mai «HeadlessChrome». */
+const DESKTOP_UA =
+  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36";
+
+/**
+ * POST automatici del sensore del firewall del Portale (es. `/c99a4269-…`):
+ * telemetria del browser, non toccano dati. Consentiti da Tiziano il 21/12.
+ * Solo verso il dominio del Portale e solo su un percorso radice a forma di UUID.
+ */
+function isFirewallSensorPost(u: URL) {
+  return u.origin === PORTALE_ORIGIN && /^\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u.pathname);
+}
+
+/** Pagina di blocco del firewall (403 + «Transaction ID») o challenge: ci si ferma subito. */
+export async function detectFirewallBlock(page: Page, status: number | null): Promise<string | null> {
+  if (status === 403 || status === 429) return `Il Portale ha risposto ${status}.`;
+  const text = await page.evaluate(() => (document.body?.innerText ?? "").slice(0, 600)).catch(() => "");
+  if (/403 Forbidden|Transaction ID|Access Denied|Request Rejected|captcha|challenge/i.test(text)) {
+    return `Blocco del firewall del Portale: «${text.replace(/\s+/g, " ").trim().slice(0, 120)}».`;
+  }
+  return null;
+}
 
 export type PortaleRunMode = "dry-run" | "login";
 
@@ -84,6 +107,8 @@ export async function runPortaleReader(opts: {
   shotsDir?: string;
   /** Dopo un accesso riuscito, nella stessa sessione (un solo login per giro). Solo navigazione GET. */
   afterLogin?: (page: Page) => Promise<void>;
+  /** Profilo del browser persistente (cookie del firewall tra un giro e l'altro). Fuori dal repo. */
+  profileDir?: string;
 }): Promise<PortaleRunResult> {
   const { companyId, mode } = opts;
   const shotsDir = opts.shotsDir ?? path.join(os.tmpdir(), "reglo-portale");
@@ -121,14 +146,21 @@ export async function runPortaleReader(opts: {
   }
 
   const { chromium } = await import("@playwright/test");
-  let browser: Browser | null = null;
+  let context: BrowserContext | null = null;
+  let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null;
   let loginPostArmed = false;
   let loginPostUsed = false;
 
   try {
-    browser = await chromium.launch({ headless: true });
-    const context = await browser.newContext({ locale: "it-IT" });
-    const page = await context.newPage();
+    const ctxOpts = { locale: "it-IT", userAgent: DESKTOP_UA, viewport: { width: 1280, height: 800 }, timezoneId: "Europe/Rome" };
+    if (opts.profileDir) {
+      fs.mkdirSync(opts.profileDir, { recursive: true });
+      context = await chromium.launchPersistentContext(opts.profileDir, { headless: true, ...ctxOpts });
+    } else {
+      browser = await chromium.launch({ headless: true });
+      context = await browser.newContext(ctxOpts);
+    }
+    const page = context.pages()[0] ?? (await context.newPage());
     page.setDefaultTimeout(NAV_TIMEOUT_MS);
 
     await context.route("**/*", (route: Route) => {
@@ -149,6 +181,11 @@ export async function runPortaleReader(opts: {
       } catch {
         isLoginPost = false;
       }
+      try {
+        if (method === "POST" && isFirewallSensorPost(new URL(req.url()))) return route.continue();
+      } catch {
+        /* URL non valido: si blocca sotto */
+      }
       if (isLoginPost && loginPostArmed && !loginPostUsed) {
         loginPostUsed = true;
         loginPostArmed = false;
@@ -158,7 +195,9 @@ export async function runPortaleReader(opts: {
       return route.abort("blockedbyclient");
     });
 
-    await page.goto(LOGIN_PAGE_URL, { waitUntil: "domcontentloaded" });
+    const first = await page.goto(LOGIN_PAGE_URL, { waitUntil: "domcontentloaded" });
+    const blockedAtStart = await detectFirewallBlock(page, first?.status() ?? null);
+    if (blockedAtStart) return { ...result, outcome: "firewall-blocked", message: blockedAtStart };
     await page.waitForSelector(SEL.password, { state: "visible" });
     await page.waitForSelector(SEL.username, { state: "visible" });
     await page.waitForSelector(SEL.submit, { state: "visible" });
@@ -182,7 +221,7 @@ export async function runPortaleReader(opts: {
     secret = null;
 
     loginPostArmed = true;
-    await Promise.all([
+    const [nav] = await Promise.all([
       page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
       page.click(SEL.submit),
     ]);
@@ -199,6 +238,14 @@ export async function runPortaleReader(opts: {
     const shot = path.join(shotsDir, `login-${Date.now()}.png`);
     await page.screenshot({ path: shot }).catch(() => null);
     result.screenshot = shot;
+
+    // Blocco del firewall dopo l'invio: non è un errore di credenziali, non si registra come accesso fallito.
+    const blockedAfterLogin = await detectFirewallBlock(page, nav?.status() ?? null);
+    if (blockedAfterLogin) {
+      result.outcome = "firewall-blocked";
+      result.message = blockedAfterLogin;
+      return result;
+    }
 
     if (!loginPostUsed) {
       result.outcome = "error";
@@ -239,7 +286,15 @@ export async function runPortaleReader(opts: {
     result.outcome = "logged-in";
     result.message = errorText;
     await recordPortaleCheck(companyId, true, null);
-    if (opts.afterLogin) await opts.afterLogin(page);
+    if (opts.afterLogin) {
+      // Un errore durante l'esplorazione non cambia l'esito dell'accesso.
+      try {
+        await opts.afterLogin(page);
+      } catch (err) {
+        result.message = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Esplorazione interrotta";
+        if (/firewall|403|429/i.test(result.message)) result.outcome = "firewall-blocked";
+      }
+    }
     return result;
   } catch (err) {
     const msg = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Errore sconosciuto";
@@ -249,6 +304,7 @@ export async function runPortaleReader(opts: {
     if (mode === "login" && loginPostUsed) await recordPortaleCheck(companyId, false, msg).catch(() => null);
     return result;
   } finally {
+    await context?.close().catch(() => null);
     await browser?.close().catch(() => null);
   }
 }
