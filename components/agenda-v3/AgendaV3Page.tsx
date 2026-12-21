@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
-import { AgendaFilters, AgendaMenu, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
+import { AgendaFilters, AgendaMenu, blockDetailsMask, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
 import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal";
 import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
@@ -283,6 +283,7 @@ export function AgendaV3Page() {
           instructors={data?.instructors ?? []}
           vehicles={data?.vehiclesEnabled === false ? [] : data?.vehicles ?? []}
           countFor={(f) => applyFilters(fullModel, data, f, deferredQuery).count}
+          blockDefault={settings?.agendaBlockDetails === true}
         />
         <IconBtn label="Altro" ref={moreRef} onClick={() => setMenuOpen((o) => !o)}>
           <IcoDots />
@@ -321,6 +322,7 @@ export function AgendaV3Page() {
             onDraw={onDraw}
             onDraftChange={onDraftChange}
             zoom={filters.zoom}
+            details={blockDetailsMask(filters, settings?.agendaBlockDetails === true)}
           />
         </SkeletonSwap>
       </div>

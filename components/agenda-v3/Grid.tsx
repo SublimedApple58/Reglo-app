@@ -46,6 +46,8 @@ type Origin = { x: number; y: number };
 export type GridProps = {
   /** «Altezza righe» (1 = 64 px l'ora). */
   zoom?: number;
+  /** Righe in più nei blocchi (Filtri → Vista), maschera: 1 veicolo, 2 allievi, 4 note. */
+  details?: number;
   view: GridView;
   model: WeekModel | null;
   /** Giorni della Settimana (già filtrati). */
@@ -116,8 +118,9 @@ function hitOf(el: HTMLElement): BlockHit {
 /** Larghezza del pannello laterale: il blocco toccato non deve finirci sotto. */
 const PANEL_W = 440;
 
-export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange, zoom = 1 }: GridProps) {
+export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange, zoom = 1, details = 0 }: GridProps) {
   HH = Math.round(64 * zoom);
+  DETAILS = details;
   const refs = {
     day: React.useRef<HTMLDivElement>(null),
     week: React.useRef<HTMLDivElement>(null),
@@ -445,15 +448,15 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   return (
     <>
       <div ref={refs.week} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "week" ? updateEdge : undefined}>
-        <WeekView model={model} days={weekDays} today={today} now={now} H={H} draft={draft}
+        <WeekView D={details} model={model} days={weekDays} today={today} now={now} H={H} draft={draft}
           onZoom={zoomFromWeek} onOne={oneFromWeek} />
       </div>
       <div ref={refs.day} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "day" ? updateEdge : undefined}>
-        <DayView model={model} day={day} today={today} now={now} H={H} draft={draft}
+        <DayView D={details} model={model} day={day} today={today} now={now} H={H} draft={draft}
           onOne={oneFromDay} />
       </div>
       <div ref={refs.one} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "one" ? updateEdge : undefined}>
-        <OneView model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H} draft={draft}
+        <OneView D={details} model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H} draft={draft}
           onZoom={zoomFromOne} onAll={allFromOne} />
       </div>
       <div className={cn(s.edge, edge && s.edgeOn)} />
@@ -496,7 +499,21 @@ function NowLine({ h0, h1, now }: { h0: number; h1: number; now: Date }) {
 }
 
 // `H` non si legge: c'è perché il blocco si ridisegni quando cambia l'altezza delle righe
-const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: number; compact: boolean; H: number }) {
+/* Righe in più nei blocchi: ogni riga 16 px, solo quelle che entrano intere. */
+let DETAILS = 0;
+const DETAIL_LINE = 16;
+function detailLines(b: GridBlock, room: number) {
+  const n = Math.floor(room / DETAIL_LINE);
+  if (n <= 0 || !DETAILS) return [];
+  const lines: string[] = [];
+  if (DETAILS & 1 && b.vehicle) lines.push(b.vehicle);
+  if (DETAILS & 2 && b.people) lines.push(b.people);
+  if (DETAILS & 4 && b.note) lines.push(b.note);
+  return lines.slice(0, n);
+}
+
+// `H` e `D` non si leggono: ci sono perché il blocco si ridisegni quando cambiano altezza righe e righe in più
+const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: number; compact: boolean; H: number; D: number }) {
   const top = ((Math.max(b.startMin, h0 * 60) - h0 * 60) / 60) * HH;
   const height = Math.max(18, ((b.endMin - Math.max(b.startMin, h0 * 60)) / 60) * HH);
   const short = b.endMin - b.startMin <= 30;
@@ -535,6 +552,9 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>}
+      {!tiny && !short && detailLines(b, height - 3 - 12 - 18 - 17).map((line, i) => (
+        <div key={i} className={s.evD}>{line}</div>
+      ))}
       {movable && <span className={s.rz} data-rz="1" />}
     </div>
   );
@@ -553,6 +573,7 @@ const Col = React.memo(function Col({
   d: DayInfo;
   compact: boolean;
   H: number;
+  D: number;
   /** Solo se la bozza sta in questa cella. */
   draft: Draft | null;
 }) {
@@ -571,7 +592,7 @@ const Col = React.memo(function Col({
           return <div key={a} className={s.off} style={{ top: ((top - h0 * 60) / 60) * HH, height: ((bot - top) / 60) * HH }} />;
         })}
       {blocks.map((b) => (
-        <Block key={b.key} b={b} h0={h0} compact={compact} H={H} />
+        <Block key={b.key} b={b} h0={h0} compact={compact} H={H} D={DETAILS} />
       ))}
       {draft && <DraftBlock d={draft} h0={h0} />}
     </div>
@@ -611,6 +632,7 @@ const WeekView = React.memo(function WeekView({
   today: string;
   now: Date;
   H: number;
+  D: number;
   onZoom: (d: Date, e: React.MouseEvent) => void;
   onOne: (id: string, e: React.MouseEvent) => void;
   draft: Draft | null;
@@ -653,7 +675,7 @@ const WeekView = React.memo(function WeekView({
           {days.map((d) => (
             <div key={d.ymd} className={s.dgBody}>
               {cols.map((c) => (
-                <Col key={c.id} model={model} id={c.id} d={d} compact H={H} draft={draftIn(draft, c.id, d.ymd)} />
+                <Col key={c.id} model={model} id={c.id} d={d} compact H={H} D={DETAILS} draft={draftIn(draft, c.id, d.ymd)} />
               ))}
               {d.ymd === today && <NowLine h0={h0} h1={h1} now={now} />}
             </div>
@@ -680,6 +702,7 @@ const DayView = React.memo(function DayView({
   today: string;
   now: Date;
   H: number;
+  D: number;
   onOne: (id: string, e: React.MouseEvent) => void;
   draft: Draft | null;
 }) {
@@ -704,7 +727,7 @@ const DayView = React.memo(function DayView({
         <HourCol h0={h0} h1={h1} now={isToday ? now : null} />
         <div className={s.cols}>
           {cols.map((c) => (
-            <Col key={c.id} model={model} id={c.id} d={d} compact={false} H={H} draft={draftIn(draft, c.id, d.ymd)} />
+            <Col key={c.id} model={model} id={c.id} d={d} compact={false} H={H} D={DETAILS} draft={draftIn(draft, c.id, d.ymd)} />
           ))}
           {isToday && <NowLine h0={h0} h1={h1} now={now} />}
         </div>
@@ -732,6 +755,7 @@ const OneView = React.memo(function OneView({
   today: string;
   now: Date;
   H: number;
+  D: number;
   onZoom: (d: Date, e: React.MouseEvent) => void;
   onAll: (e: React.MouseEvent) => void;
   draft: Draft | null;
@@ -771,7 +795,7 @@ const OneView = React.memo(function OneView({
           <div className={s.dgBody} style={{ flex: 1 }}>
             {days.map((d) => (
               <div key={d.ymd} className={s.oneDay}>
-                {id && <Col model={model} id={id} d={d} compact={false} H={H} draft={draftIn(draft, id, d.ymd)} />}
+                {id && <Col model={model} id={id} d={d} compact={false} H={H} D={DETAILS} draft={draftIn(draft, id, d.ymd)} />}
                 {d.ymd === today && <NowLine h0={h0} h1={h1} now={now} />}
               </div>
             ))}

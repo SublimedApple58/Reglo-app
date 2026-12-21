@@ -40,6 +40,10 @@ export type Filters = {
   startHour: number;
   endHour: number;
   zoom: number;
+  /** Dentro i blocchi (Vista). Assente = default dell'autoscuola. */
+  blockVeh?: boolean;
+  blockPeople?: boolean;
+  blockNotes?: boolean;
 };
 export const DEFAULT_FILTERS: Filters = {
   offIns: [],
@@ -74,6 +78,9 @@ export function readFilters(): Filters {
       startHour: sh,
       endHour: eh,
       zoom: typeof p.zoom === "number" && p.zoom >= 0.6 && p.zoom <= 1.6 ? p.zoom : 1,
+      blockVeh: typeof p.blockVeh === "boolean" ? p.blockVeh : undefined,
+      blockPeople: typeof p.blockPeople === "boolean" ? p.blockPeople : undefined,
+      blockNotes: typeof p.blockNotes === "boolean" ? p.blockNotes : undefined,
     };
   } catch {
     return DEFAULT_FILTERS;
@@ -85,6 +92,11 @@ export function saveFilters(f: Filters) {
   } catch {
     /* navigazione privata: i filtri valgono finché resti nella pagina */
   }
+}
+
+/** Righe in più nei blocchi (maschera per la griglia): la scelta dell'utente, altrimenti il default dell'autoscuola. */
+export function blockDetailsMask(f: Filters, autoscuolaDefault: boolean) {
+  return ((f.blockVeh ?? autoscuolaDefault) ? 1 : 0) | ((f.blockPeople ?? autoscuolaDefault) ? 2 : 0) | ((f.blockNotes ?? autoscuolaDefault) ? 4 : 0);
 }
 
 /** Voci del filtro Tipo: le guide per tipo, poi esami, gruppi, eventi. */
@@ -202,12 +214,15 @@ export function AgendaFilters({
   instructors,
   vehicles,
   countFor,
+  blockDefault = false,
 }: {
   value: Filters;
   onChange: (f: Filters) => void;
   instructors: { id: string; name: string }[];
   vehicles: { id: string; name: string }[];
   countFor: (f: Filters) => number;
+  /** Default dell'autoscuola per le righe dentro i blocchi. */
+  blockDefault?: boolean;
 }) {
   const [open, setOpen] = React.useState<FilterKey | null>(null);
   const [shownKey, setShownKey] = React.useState<FilterKey>("ins");
@@ -275,14 +290,17 @@ export function AgendaFilters({
       ? draft.weekMode === DEFAULT_FILTERS.weekMode &&
         draft.days.join() === DEFAULT_FILTERS.days.join() &&
         draft.startHour === DEFAULT_FILTERS.startHour &&
-        draft.endHour === DEFAULT_FILTERS.endHour
+        draft.endHour === DEFAULT_FILTERS.endHour &&
+        draft.blockVeh === undefined &&
+        draft.blockPeople === undefined &&
+        draft.blockNotes === undefined
       : k === "state"
         ? !draft.offStates.length && draft.cancelled
         : !draft[listOf[k]].length;
   const reset = () =>
     setDraft((d) =>
       k === "view"
-        ? { ...d, weekMode: DEFAULT_FILTERS.weekMode, days: DEFAULT_FILTERS.days, startHour: DEFAULT_FILTERS.startHour, endHour: DEFAULT_FILTERS.endHour }
+        ? { ...d, weekMode: DEFAULT_FILTERS.weekMode, days: DEFAULT_FILTERS.days, startHour: DEFAULT_FILTERS.startHour, endHour: DEFAULT_FILTERS.endHour, blockVeh: undefined, blockPeople: undefined, blockNotes: undefined }
         : k === "state"
           ? { ...d, offStates: [], cancelled: true }
           : { ...d, [listOf[k]]: [] },
@@ -290,7 +308,7 @@ export function AgendaFilters({
 
   return (
     <>
-      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onChange({ ...DEFAULT_FILTERS, zoom: f.zoom, weekMode: f.weekMode, days: f.days, startHour: f.startHour, endHour: f.endHour })} />
+      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onChange({ ...DEFAULT_FILTERS, zoom: f.zoom, weekMode: f.weekMode, days: f.days, startHour: f.startHour, endHour: f.endHour, blockVeh: f.blockVeh, blockPeople: f.blockPeople, blockNotes: f.blockNotes })} />
       <FilterDialog
         open={open !== null}
         onClose={() => setOpen(null)}
@@ -353,6 +371,20 @@ export function AgendaFilters({
               />
             </div>
             <p className={s.fhint}>Le guide fuori orario allargano comunque la griglia.</p>
+            <div className={s.fsub}>Dentro i blocchi</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {vehicles.length > 0 && (
+                <Switch checked={draft.blockVeh ?? blockDefault} onChange={(v) => setDraft((d) => ({ ...d, blockVeh: v }))}>
+                  Veicolo delle guide
+                </Switch>
+              )}
+              <Switch checked={draft.blockPeople ?? blockDefault} onChange={(v) => setDraft((d) => ({ ...d, blockPeople: v }))}>
+                Allievi di gruppi ed esami
+              </Switch>
+              <Switch checked={draft.blockNotes ?? blockDefault} onChange={(v) => setDraft((d) => ({ ...d, blockNotes: v }))}>
+                Inizio delle note
+              </Switch>
+            </div>
           </div>
         ) : (
           <div>

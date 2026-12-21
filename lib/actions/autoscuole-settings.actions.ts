@@ -841,6 +841,8 @@ export type AutoscuolaSettingsData = {
   automaticLessonMarkerColor: string | null;
   cancelledLessonBlocks: boolean;
   agendaShowVehicle: boolean;
+  /** Default dell'autoscuola per veicolo, allievi e note dentro i blocchi dell'agenda (la scelta in «Vista» del singolo utente vince). Si accende solo da DB/backoffice. */
+  agendaBlockDetails: boolean;
   /** REG-638 Reglo Road: sola lettura, si accende dal backoffice. */
   roadEnabled: boolean;
   /** REG-638: segnalazioni personalizzate dell'autoscuola. */
@@ -1281,6 +1283,8 @@ const resolveAutoscuolaSettingsData = async (
     cancelledLessonBlocks: limits.cancelledLessonBlocks === true,
     // REG-633: nasce SPENTO.
     agendaShowVehicle: limits.agendaShowVehicle === true,
+    // Contenuto dei blocchi agenda: nasce SPENTO (acceso per Macchiavello, 21/12).
+    agendaBlockDetails: limits.agendaBlockDetails === true,
     // REG-638: modulo Road, nasce SPENTO e si accende solo dal backoffice.
     roadEnabled: limits.roadEnabled === true,
     roadCustomMarkers: parseRoadCustomMarkers(limits.roadCustomMarkers),

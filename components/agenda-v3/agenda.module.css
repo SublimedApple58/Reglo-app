@@ -215,11 +215,9 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* larghezza fissa: le frecce non si spostano cambiando settimana; il testo non si taglia mai */
-  min-width: 300px;
+  /* la data sta attaccata alle frecce: un solo gruppo di navigazione (Tiziano, 21/12) */
   flex: none;
   height: 60px;
-  margin-right: 8px;
 }
 .period {
   font-size: 26px;
@@ -1199,6 +1197,14 @@
   font-size: 13px;
   line-height: 17px;
   color: rgba(34, 34, 34, 0.72);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.evD {
+  font-size: 12px;
+  line-height: 16px;
+  color: rgba(34, 34, 34, 0.6);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;

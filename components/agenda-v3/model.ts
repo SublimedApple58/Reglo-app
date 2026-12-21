@@ -22,6 +22,7 @@ import {
   licenseColorEntryForTag,
   resolveColorOverride,
 } from "@/lib/autoscuole/agenda-color-criterion";
+import { agendaVehicleLabel } from "@/lib/autoscuole/agenda-vehicle-label";
 import { agendaInstructorComparator } from "@/lib/autoscuole/agenda-instructor-order";
 import { findCancelledLessonBlocks } from "@/lib/autoscuole/cancelled-lesson-blocks";
 import { isMotoLicenseCategory, licenseBlockTag } from "@/lib/autoscuole/license";
@@ -76,6 +77,10 @@ export type GridBlock = {
   /** Guida fuori dalla disponibilità dell'istruttore. */
   outside?: boolean;
   appointmentIds: string[];
+  /** Righe facoltative dentro il blocco (Filtri → Vista): veicolo, allievi coinvolti, inizio della nota. */
+  vehicle?: string | null;
+  people?: string | null;
+  note?: string | null;
   lane: number;
   lanes: number;
 };
@@ -293,6 +298,8 @@ export function buildWeekModel(
       }
     }
   };
+  const noteOf = (n: string | null | undefined) => n?.replace(/\s+/g, " ").trim() || null;
+  const namesOf = (rows: Appointment[]) => rows.map((r) => formatStudentName(r.student, nameOrder)).join(", ") || null;
   const rangeLabel = (s: number, e: number, whole: boolean) => (whole ? "Tutto il giorno" : `${hm(s)} – ${hm(e)}`);
 
   /* guide, gruppi, esami (AAP regularAppointments / examGroups) */
@@ -329,6 +336,8 @@ export function buildWeekModel(
       ring: color?.ring,
       outside: outsideIds.has(a.id),
       appointmentIds: [a.id],
+      vehicle: boot.vehiclesEnabled === false ? null : agendaVehicleLabel(a),
+      note: noteOf(a.notes),
     }));
   }
 
@@ -349,6 +358,8 @@ export function buildWeekModel(
       startLabel: hm(s),
       tint: moto ? GROUP_MOTO_TINT : GROUP_TINT,
       appointmentIds: rows.map((r) => r.id),
+      people: namesOf(rows.filter((r) => !String(r.id).startsWith("gl-empty:"))),
+      note: noteOf(rep.notes),
     }));
   }
 
@@ -376,6 +387,8 @@ export function buildWeekModel(
       startLabel: hasTime ? hm(s) : "Orario da definire",
       tint: EXAM_TINT,
       appointmentIds: rows.map((r) => r.id),
+      people: namesOf(real),
+      note: noteOf(first.notes),
     }));
   }
 
