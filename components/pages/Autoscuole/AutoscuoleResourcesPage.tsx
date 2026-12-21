@@ -758,6 +758,8 @@ export function AutoscuoleResourcesPage({
           autonomousMode: item.autonomousMode,
           settings: item.settings,
           color: item.color ?? null,
+          firstName: item.firstName ?? null,
+          lastName: item.lastName ?? null,
           _count: item._count,
         })),
       );
@@ -778,6 +780,8 @@ export function AutoscuoleResourcesPage({
           licenseCategory: item.licenseCategory ?? "B",
           transmission: item.transmission ?? "manual",
           color: item.color ?? null,
+          insuranceExpiresAt: item.insuranceExpiresAt ?? null,
+          revisionExpiresAt: item.revisionExpiresAt ?? null,
         })),
       );
     }

@@ -182,7 +182,7 @@ export function PortaleSettingsPane() {
   };
 
   // Piano 014: dal fascicolo si arriva con `&sub=codici` e si apre subito il
-  // pannello dei codici; senza consenso si apre appena lo si dà.
+  // pannello dei codici (anche prima del consenso: non sono credenziali).
   const paneActive = React.useContext(SettingsPaneActiveContext);
   const searchParams = useSearchParams();
   const wantCodes = React.useRef(false);
@@ -192,7 +192,7 @@ export function PortaleSettingsPane() {
     writeSettingsUrl({ sub: null }, "replace");
   }, [paneActive, searchParams]);
   React.useEffect(() => {
-    if (!wantCodes.current || !status?.consent) return;
+    if (!wantCodes.current || !status) return;
     wantCodes.current = false;
     openCodes();
     // eslint-disable-next-line react-hooks/exhaustive-deps

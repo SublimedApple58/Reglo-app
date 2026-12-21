@@ -38,7 +38,8 @@ export async function savePortaleCredentials(input: z.input<typeof saveSchema>) 
     const parsed = saveSchema.safeParse(input);
     if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Dati non validi.");
     // REG-983: niente credenziali senza l'autorizzazione del titolare.
-    if (!(await hasActivePortaleConsent(context.company.id))) return fail("Prima serve il tuo consenso.");
+    // I codici non sono credenziali e non fanno entrare Reglo nel Portale:
+    // si salvano anche prima del consenso (dal fascicolo si arriva qui diretti).
     await savePortaleCredential({
       companyId: context.company.id,
       userId: context.membership.userId,
@@ -91,7 +92,11 @@ export async function revokePortaleConsentAction() {
   }
 }
 
-/** Codici dell'autoscuola per le pratiche (piano 014). Solo titolare, solo dopo il consenso. */
+/**
+ * Codici dell'autoscuola per le pratiche (piano 014). Solo titolare. Non sono
+ * credenziali e non fanno entrare Reglo nel Portale: si salvano anche prima del
+ * consenso (dal fascicolo si arriva al pannello direttamente).
+ */
 export async function savePortaleConfigAction(input: {
   officeCode?: string | null;
   operatorCode?: string | null;
@@ -101,7 +106,6 @@ export async function savePortaleConfigAction(input: {
 }) {
   try {
     const context = await requireOwnerWithGestionale();
-    if (!(await hasActivePortaleConsent(context.company.id))) return fail("Prima serve il tuo consenso.");
     const res = await savePortaleConfig(context.company.id, context.membership.userId, input);
     if (!res.ok) return fail(res.message);
     return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
