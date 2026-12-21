@@ -49,6 +49,8 @@ export type PortaleRunResult = {
   title: string | null;
   blockedRequests: string[];
   screenshot: string | null;
+  /** Dopo l'accesso: voci e link visibili (testo + URL senza query), solo lettura del DOM. */
+  links: { text: string; href: string }[];
 };
 
 function stripQuery(url: string) {
@@ -94,6 +96,7 @@ export async function runPortaleReader(opts: {
     title: null,
     blockedRequests: [],
     screenshot: null,
+    links: [],
   };
 
   // Prima di aprire il browser: in modalità login servono credenziali salvate e
@@ -215,6 +218,14 @@ export async function runPortaleReader(opts: {
       return result;
     }
 
+    result.links = await page
+      .$$eval("a[href]", (els) =>
+        els
+          .filter((e) => (e as HTMLElement).offsetParent !== null)
+          .map((e) => ({ text: (e.textContent ?? "").replace(/\s+/g, " ").trim(), href: (e as HTMLAnchorElement).href.split("?")[0] }))
+          .filter((l) => l.text),
+      )
+      .catch(() => []);
     result.ok = true;
     result.outcome = "logged-in";
     result.message = errorText;
