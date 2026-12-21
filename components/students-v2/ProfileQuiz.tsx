@@ -4,7 +4,7 @@
  * Allievi v2, scheda allievo: tab «Quiz» (piano plans/ui/003-allievi-v2.md,
  * fase 5; rifatta nel piano 005 il 21/12/2026): in cima la preparazione alla
  * teoria come unico protagonista, simulazioni e domande in righe calme; «Da
- * rivedere» = card con la copertina del capitolo (come in sala quiz), poi le
+ * rivedere» = card con l'icona 3D del capitolo (`quiz-chapter-icons.ts`), poi le
  * simulazioni e «In sala quiz» (pannello con codice e schede, solo titolare).
  *
  * Una GET (`/api/autoscuole/students/[id]/quiz`, dettaglio e sala quiz in
@@ -17,8 +17,7 @@ import { createPortal } from "react-dom";
 import { Btn, SidePanel, TextLink, styles as kit } from "@/components/agenda-v3/kit";
 import type { StudentQuizDetail } from "@/components/pages/Autoscuole/StudentQuizPanel";
 import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
-import { SceneStill } from "@/components/aula-v2/Scene";
-import { QuizFigure } from "@/components/sala-quiz/QuizFigure";
+import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { regenerateStudentQuizCode, regenerateStudentSchede } from "@/lib/actions/sala-quiz.actions";
 import { cn } from "@/lib/utils";
@@ -171,10 +170,9 @@ export function QuizTab({
                 return (
                   <div key={c.chapterNumber} className={t.qzCard}>
                     <div className={t.qzPhoto}>
-                      {c.coverUrl ? (
-                        <QuizFigure src={c.coverUrl} className={t.qzFig} />
-                      ) : c.coverScene ? (
-                        <SceneStill sceneKey={c.coverScene} />
+                      {quizChapterIconSrc(c.chapterNumber) ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={quizChapterIconSrc(c.chapterNumber)!} alt="" className={t.qzIcon} draggable={false} />
                       ) : null}
                     </div>
                     <div className={t.qzName}>{c.description}</div>

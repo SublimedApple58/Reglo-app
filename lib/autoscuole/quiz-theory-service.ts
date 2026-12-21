@@ -585,29 +585,3 @@ export async function theoryForAula(companyId: string, chapterNumber: number, to
     sources,
   };
 }
-
-/**
- * Copertina di ogni capitolo (scheda allievo › Quiz, «Da rivedere»): quella del
- * primo tema del capitolo, cioè la stessa miniatura che il tema ha in sala quiz
- * (`coverUrl`, altrimenti la scena `coverScene`).
- */
-export async function chapterCovers(companyId: string, chapterNumbers: number[]) {
-  const out = new Map<number, { coverUrl: string | null; coverScene: string | null }>();
-  if (!chapterNumbers.length) return out;
-  const topics = await prisma.quizTheoryTopic.findMany({
-    where: { kind: "TOPIC", ...visibleTopicWhere(companyId), chapter: { chapterNumber: { in: chapterNumbers } } },
-    orderBy: { order: "asc" },
-    select: { id: true, slug: true, chapter: { select: { chapterNumber: true } } },
-  });
-  await Promise.all(
-    chapterNumbers.map(async (n) => {
-      const own = topics.filter((t) => t.chapter.chapterNumber === n).map((t) => ({ id: t.id, slug: t.slug }));
-      if (!own.length) return;
-      const covers = await topicCovers(companyId, n, own);
-      const first = own[0]!;
-      const coverUrl = covers.get(first.id) ?? null;
-      out.set(n, { coverUrl, coverScene: coverUrl ? null : topicCoverScene(n, first.slug) });
-    }),
-  );
-  return out;
-}
