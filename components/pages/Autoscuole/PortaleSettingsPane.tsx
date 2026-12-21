@@ -2,7 +2,20 @@
 
 import React from "react";
 
-import { removePortaleCredentials, savePortaleCredentials } from "@/lib/actions/portale.actions";
+import {
+  acceptPortaleConsentAction,
+  removePortaleCredentials,
+  revokePortaleConsentAction,
+  savePortaleCredentials,
+} from "@/lib/actions/portale.actions";
+import {
+  PORTALE_CONSENT_CTA_TEXT,
+  PORTALE_CONSENT_INTRO,
+  PORTALE_CONSENT_SECTIONS,
+  PORTALE_CONSENT_SUMMARY,
+  PORTALE_CONSENT_TITLE,
+  PORTALE_CONSENT_VERSION,
+} from "@/lib/portale/consent-text";
 import type { PortaleCredentialStatus } from "@/lib/portale/credentials";
 import type { PortaleOffice } from "@/lib/portale/snapshot";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -37,6 +50,15 @@ function noticesLabel(n: PortaleOffice["notices"]) {
   return `${n.count === 1 ? "Un avviso" : `${n.count} avvisi`}, controllato ${when(n.readAt)}.`;
 }
 
+/** Spunta nera su lime: il solo tocco di brand della card. */
+const LimeCheck = () => (
+  <span aria-hidden className="mt-px grid size-5 shrink-0 place-items-center rounded-full bg-[var(--brand)]">
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+      <path d="m5 12 5 5 9-10" />
+    </svg>
+  </span>
+);
+
 const FIELD_LABEL = "mb-2 block text-[14px] leading-[18px] text-[#222222]";
 
 /**
@@ -58,6 +80,12 @@ export function PortaleSettingsPane() {
 
   const [removeOpen, setRemoveOpen] = React.useState(false);
   const [removing, setRemoving] = React.useState(false);
+
+  // REG-983: informativa e consenso prima di tutto.
+  const [textOpen, setTextOpen] = React.useState(false);
+  const [accepting, setAccepting] = React.useState(false);
+  const [revokeOpen, setRevokeOpen] = React.useState(false);
+  const [revoking, setRevoking] = React.useState(false);
 
   React.useEffect(() => {
     let alive = true;
@@ -110,6 +138,31 @@ export function PortaleSettingsPane() {
     toast.success({ description: "Credenziali salvate." });
   };
 
+  const accept = async () => {
+    setAccepting(true);
+    const res = await acceptPortaleConsentAction({ textVersion: PORTALE_CONSENT_VERSION });
+    setAccepting(false);
+    if (!res.success) {
+      toast.error({ description: res.message });
+      return;
+    }
+    setTextOpen(false);
+    setStatus(res.data);
+  };
+
+  const revoke = async () => {
+    setRevoking(true);
+    const res = await revokePortaleConsentAction();
+    setRevoking(false);
+    if (!res.success) {
+      toast.error({ description: res.message });
+      return;
+    }
+    setStatus(res.data);
+    setRevokeOpen(false);
+    toast.success({ description: "Consenso revocato. Credenziali cancellate." });
+  };
+
   const remove = async () => {
     setRemoving(true);
     const res = await removePortaleCredentials();
@@ -133,6 +186,41 @@ export function PortaleSettingsPane() {
           <SkBar w={96} h={96} />
           <SkBar w={260} h={18} className="mt-5 max-w-full" />
           <SkBar w={200} h={12} className="mt-2" />
+        </div>
+      ) : !status.consent ? (
+        /* ── REG-983: informativa e consenso, prima del modulo delle credenziali ── */
+        <div
+          data-testid="portale-consent-card"
+          className={`mt-2 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] sm:p-8 ${FADE}`}
+        >
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/images/3d/chiave-3d.png" alt="" width={80} height={80} className="size-20 shrink-0 object-contain" />
+            <div className="min-w-0 flex-1">
+              <div className="text-[22px] font-medium leading-7 tracking-[-0.3px] text-[#222222]">
+                Prima di collegare il Portale
+              </div>
+              <p className="mt-1.5 max-w-[560px] text-[14px] leading-5 text-[#6a6a6a]">{PORTALE_CONSENT_INTRO}</p>
+            </div>
+          </div>
+          <ul className="mt-7 grid gap-x-8 gap-y-5 border-t border-[#ebebeb] pt-7 sm:grid-cols-2">
+            {PORTALE_CONSENT_SUMMARY.map((p) => (
+              <li key={p.title} className="flex gap-3">
+                <LimeCheck />
+                <div>
+                  <div className="text-[15px] font-medium leading-5 text-[#222222]">{p.title}</div>
+                  <div className="mt-0.5 text-[14px] leading-5 text-[#6a6a6a]">{p.text}</div>
+                </div>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-8 border-t border-[#ebebeb] pt-6 text-[13px] leading-[18px] text-[#6a6a6a]">{PORTALE_CONSENT_CTA_TEXT}</p>
+          <div className="mt-5 flex flex-col-reverse gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <RowLink onClick={() => setTextOpen(true)}>Leggi l&apos;informativa completa</RowLink>
+            <Btn variant="primary" size="lg" loading={accepting} onClick={() => void accept()} data-testid="portale-consent-accept">
+              Acconsento
+            </Btn>
+          </div>
         </div>
       ) : !configured ? (
         /* ── Card in evidenza: ancora da collegare ── */
@@ -185,6 +273,17 @@ export function PortaleSettingsPane() {
               title={<span className="block truncate">{status.username}</span>}
               sub={status.hasPin ? "Password e PIN salvati, cifrati." : "Password salvata, cifrata."}
               right={<RowLink onClick={openEdit}>Modifica</RowLink>}
+            />
+            <SettingRow
+              testId="portale-consent-row"
+              title="Consenso"
+              sub={`Dato${status.consent.acceptedByName ? ` da ${status.consent.acceptedByName}` : ""} ${when(status.consent.acceptedAt)}.`}
+              right={
+                <span className="flex gap-5">
+                  <RowLink onClick={() => setTextOpen(true)}>Informativa</RowLink>
+                  <RowLink onClick={() => setRevokeOpen(true)}>Revoca</RowLink>
+                </span>
+              }
             />
             <SettingRow
               testId="portale-last-check"
@@ -317,6 +416,61 @@ export function PortaleSettingsPane() {
           <button type="submit" hidden aria-hidden tabIndex={-1} />
         </form>
       </SettingsSidePanel>
+
+      {/* ── REG-983: informativa completa ── */}
+      <SettingsSidePanel
+        open={textOpen}
+        onClose={() => !accepting && setTextOpen(false)}
+        contentKey="portale-consent-text"
+        footer={
+          status && !status.consent ? (
+            <Btn variant="primary" size="lg" block loading={accepting} onClick={() => void accept()} data-testid="portale-consent-accept-panel">
+              Acconsento
+            </Btn>
+          ) : undefined
+        }
+      >
+        <div className="mb-6">
+          <PanelTitle title={PORTALE_CONSENT_TITLE} sub={`Versione ${PORTALE_CONSENT_VERSION}`} />
+        </div>
+        <p className="text-[15px] leading-6 text-[#222222]">{PORTALE_CONSENT_INTRO}</p>
+        {PORTALE_CONSENT_SECTIONS.map((sec) => (
+          <section key={sec.title} className="mt-7">
+            <h3 className="text-[16px] font-semibold leading-6 text-[#222222]">{sec.title}</h3>
+            {sec.paragraphs.map((t) => (
+              <p key={t} className="mt-2 text-[15px] leading-6 text-[#484848]">
+                {t}
+              </p>
+            ))}
+            {sec.bullets?.length ? (
+              <ul className="mt-2 list-disc space-y-1.5 pl-5 text-[15px] leading-6 text-[#484848]">
+                {sec.bullets.map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ))}
+        {status && !status.consent ? (
+          <p className="mt-8 border-t border-[#ebebeb] pt-6 text-[14px] leading-5 text-[#6a6a6a]">{PORTALE_CONSENT_CTA_TEXT}</p>
+        ) : null}
+      </SettingsSidePanel>
+
+      <Sheet open={revokeOpen} onClose={() => !revoking && setRevokeOpen(false)}>
+        <h2 className={kit.stitle}>Revocare il consenso?</h2>
+        <p className={kit.scall}>Reglo cancella subito le credenziali e i dati letti, e smette di entrare nel Portale.</p>
+        <Btn
+          variant="primary"
+          size="lg"
+          block
+          style={{ marginTop: 24 }}
+          loading={revoking}
+          onClick={() => void revoke()}
+          data-testid="portale-consent-revoke-confirm"
+        >
+          Revoca
+        </Btn>
+      </Sheet>
 
       {/* ── Conferma ── */}
       <Sheet open={removeOpen} onClose={() => !removing && setRemoveOpen(false)}>

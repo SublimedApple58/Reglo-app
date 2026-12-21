@@ -145,6 +145,9 @@ export async function runPortaleReader(opts: {
     if (!status.configured) {
       return { ...result, outcome: "refused", message: "Credenziali del Portale non salvate." };
     }
+    if (!status.consent) {
+      return { ...result, outcome: "refused", message: "Manca il consenso del titolare (REG-983)." };
+    }
     if (status.lastCheckOk === false) {
       return {
         ...result,

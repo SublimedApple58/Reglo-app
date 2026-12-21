@@ -5,6 +5,7 @@ import crypto from "crypto";
 import { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
+import { getActivePortaleConsent, type PortaleConsentStatus } from "@/lib/portale/consent";
 import { parsePortaleSnapshot, type PortaleSnapshot } from "@/lib/portale/snapshot";
 
 /**
@@ -51,9 +52,12 @@ export type PortaleCredentialStatus = {
   /** Ultima lettura dal Portale (uffici, avvisi): solo dati letti davvero. */
   snapshot: PortaleSnapshot | null;
   snapshotAt: string | null;
+  /** REG-983: autorizzazione attiva del titolare (null = da chiedere prima di tutto). */
+  consent: PortaleConsentStatus;
 };
 
 export async function getPortaleCredentialStatus(companyId: string): Promise<PortaleCredentialStatus> {
+  const consentP = getActivePortaleConsent(companyId);
   const row = await prisma.portaleCredential.findUnique({
     where: { companyId },
     select: {
@@ -77,6 +81,7 @@ export async function getPortaleCredentialStatus(companyId: string): Promise<Por
     lastCheckError: row?.lastCheckError ?? null,
     snapshot: parsePortaleSnapshot(row?.snapshot),
     snapshotAt: row?.snapshotAt?.toISOString() ?? null,
+    consent: await consentP,
   };
 }
 

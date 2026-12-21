@@ -8,6 +8,7 @@ import {
   getPortaleCredentialStatus,
   savePortaleCredential,
 } from "@/lib/portale/credentials";
+import { acceptPortaleConsent, hasActivePortaleConsent, revokePortaleConsent } from "@/lib/portale/consent";
 import { requireGestionaleAccess } from "@/lib/service-access";
 
 // Impostazioni › Portale dell'Automobilista (REG-882). Solo titolare, solo a
@@ -35,6 +36,8 @@ export async function savePortaleCredentials(input: z.input<typeof saveSchema>) 
     const context = await requireOwnerWithGestionale();
     const parsed = saveSchema.safeParse(input);
     if (!parsed.success) return fail(parsed.error.issues[0]?.message ?? "Dati non validi.");
+    // REG-983: niente credenziali senza l'autorizzazione del titolare.
+    if (!(await hasActivePortaleConsent(context.company.id))) return fail("Prima serve il tuo consenso.");
     await savePortaleCredential({
       companyId: context.company.id,
       userId: context.membership.userId,
@@ -54,5 +57,35 @@ export async function removePortaleCredentials() {
     return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
   } catch {
     return fail("Impossibile togliere le credenziali.");
+  }
+}
+
+// REG-983: autorizzazione all'accesso di Reglo al Portale. Solo titolare.
+export async function acceptPortaleConsentAction(input: { textVersion: string }) {
+  try {
+    const context = await requireOwnerWithGestionale();
+    await acceptPortaleConsent({
+      companyId: context.company.id,
+      userId: context.membership.userId,
+      textVersion: z.string().max(40).parse(input.textVersion),
+    });
+    return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
+  } catch (error) {
+    return fail(
+      error instanceof Error && error.message === "TEXT_CHANGED"
+        ? "Il testo è stato aggiornato: ricarica la pagina e rileggilo."
+        : "Impossibile salvare il consenso.",
+    );
+  }
+}
+
+/** Revoca: cancella anche credenziali e dati letti dal Portale. */
+export async function revokePortaleConsentAction() {
+  try {
+    const context = await requireOwnerWithGestionale();
+    await revokePortaleConsent({ companyId: context.company.id, userId: context.membership.userId });
+    return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
+  } catch {
+    return fail("Impossibile revocare il consenso.");
   }
 }

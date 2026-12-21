@@ -324,6 +324,7 @@ model Company {
   invites                              CompanyInvite[]
   integrationConnections               IntegrationConnection[]
   portaleCredential                    PortaleCredential?
+  portaleConsents                      PortaleConsent[]
   autoscuolaCases                      AutoscuolaCase[]
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
@@ -630,6 +631,24 @@ model IntegrationConnection {
 /// `PORTALE_CREDENTIALS_KEY`, separata da quella delle integrazioni) e si
 /// decifrano solo nel lettore del Portale: non tornano mai al client né nei log.
 /// `lastCheck*` = esito dell'ultimo accesso del lettore (sola lettura).
+/// REG-983: autorizzazione del titolare all'accesso di Reglo al Portale
+/// dell'Automobilista. Una riga per consenso (storico, si conserva dopo la
+/// revoca); attiva = ultima riga senza `revokedAt` con la versione del testo
+/// corrente (`lib/portale/consent-text.ts`). La revoca cancella le credenziali.
+model PortaleConsent {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId   String    @db.Uuid
+  userId      String    @db.Uuid
+  textVersion String
+  acceptedAt  DateTime  @default(now())
+  revokedAt   DateTime?
+  revokedById String?   @db.Uuid
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, acceptedAt])
+}
+
 model PortaleCredential {
   id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   companyId        String    @unique @db.Uuid
