@@ -642,6 +642,9 @@ model PortaleCredential {
   lastCheckAt      DateTime?
   lastCheckOk      Boolean?
   lastCheckError   String?
+  /// Ultima lettura dal Portale (REG-882): uffici, avvisi, sezioni che chiedono il PIN. Vedi lib/portale/snapshot.ts.
+  snapshot         Json?
+  snapshotAt       DateTime?
   updatedById      String?   @db.Uuid
   createdAt        DateTime  @default(now()) @db.Timestamp(6)
   updatedAt        DateTime  @updatedAt

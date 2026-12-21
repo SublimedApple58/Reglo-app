@@ -2,7 +2,10 @@ import "server-only";
 
 import crypto from "crypto";
 
+import { Prisma } from "@prisma/client";
+
 import { prisma } from "@/db/prisma";
+import { parsePortaleSnapshot, type PortaleSnapshot } from "@/lib/portale/snapshot";
 
 /**
  * Credenziali del Portale dell'Automobilista (REG-882, piano gestionale 011
@@ -45,12 +48,24 @@ export type PortaleCredentialStatus = {
   lastCheckAt: string | null;
   lastCheckOk: boolean | null;
   lastCheckError: string | null;
+  /** Ultima lettura dal Portale (uffici, avvisi): solo dati letti davvero. */
+  snapshot: PortaleSnapshot | null;
+  snapshotAt: string | null;
 };
 
 export async function getPortaleCredentialStatus(companyId: string): Promise<PortaleCredentialStatus> {
   const row = await prisma.portaleCredential.findUnique({
     where: { companyId },
-    select: { username: true, hasPin: true, updatedAt: true, lastCheckAt: true, lastCheckOk: true, lastCheckError: true },
+    select: {
+      username: true,
+      hasPin: true,
+      updatedAt: true,
+      lastCheckAt: true,
+      lastCheckOk: true,
+      lastCheckError: true,
+      snapshot: true,
+      snapshotAt: true,
+    },
   });
   return {
     configured: Boolean(row),
@@ -60,6 +75,8 @@ export async function getPortaleCredentialStatus(companyId: string): Promise<Por
     lastCheckAt: row?.lastCheckAt?.toISOString() ?? null,
     lastCheckOk: row?.lastCheckOk ?? null,
     lastCheckError: row?.lastCheckError ?? null,
+    snapshot: parsePortaleSnapshot(row?.snapshot),
+    snapshotAt: row?.snapshotAt?.toISOString() ?? null,
   };
 }
 
@@ -88,6 +105,8 @@ export async function savePortaleCredential(input: {
     lastCheckAt: null,
     lastCheckOk: null,
     lastCheckError: null,
+    // Un'altra utenza vede altri uffici: la lettura vecchia non vale più.
+    ...(existing && existing.username !== input.username ? { snapshot: Prisma.DbNull, snapshotAt: null } : {}),
     updatedById: input.userId,
   };
   await prisma.portaleCredential.upsert({
@@ -120,5 +139,13 @@ export async function recordPortaleCheck(companyId: string, ok: boolean, error: 
   await prisma.portaleCredential.updateMany({
     where: { companyId },
     data: { lastCheckAt: new Date(), lastCheckOk: ok, lastCheckError: ok ? null : error },
+  });
+}
+
+/** Salva l'ultima lettura dal Portale (solo il lettore). */
+export async function recordPortaleSnapshot(companyId: string, snapshot: PortaleSnapshot) {
+  await prisma.portaleCredential.updateMany({
+    where: { companyId },
+    data: { snapshot: snapshot as unknown as Prisma.InputJsonValue, snapshotAt: new Date() },
   });
 }

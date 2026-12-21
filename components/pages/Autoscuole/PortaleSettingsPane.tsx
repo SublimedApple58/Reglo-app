@@ -4,6 +4,7 @@ import React from "react";
 
 import { removePortaleCredentials, savePortaleCredentials } from "@/lib/actions/portale.actions";
 import type { PortaleCredentialStatus } from "@/lib/portale/credentials";
+import type { PortaleOffice } from "@/lib/portale/snapshot";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, FieldInput, Sheet, styles as kit } from "@/components/agenda-v3/kit";
@@ -28,6 +29,12 @@ function checkLabel(s: PortaleCredentialStatus) {
   return s.lastCheckOk
     ? `Entrato ${when(s.lastCheckAt)}.`
     : `Non è entrato ${when(s.lastCheckAt)}${s.lastCheckError ? `: ${s.lastCheckError}` : "."}`;
+}
+
+function noticesLabel(n: PortaleOffice["notices"]) {
+  if (!n) return "Avvisi non ancora letti.";
+  if (n.count === 0) return `Nessun avviso, controllato ${when(n.readAt)}.`;
+  return `${n.count === 1 ? "Un avviso" : `${n.count} avvisi`}, controllato ${when(n.readAt)}.`;
 }
 
 const FIELD_LABEL = "mb-2 block text-[14px] leading-[18px] text-[#222222]";
@@ -68,6 +75,9 @@ export function PortaleSettingsPane() {
   }, []);
 
   const configured = Boolean(status?.configured);
+  const snapshot = status?.snapshot ?? null;
+  // Pratiche ed esami stanno dietro il PIN: finché manca è l'unica cosa da fare.
+  const needsPin = configured && !status?.hasPin && (snapshot?.pinRequired ?? true);
 
   const openEdit = () => {
     setUsername(status?.username ?? "");
@@ -145,16 +155,87 @@ export function PortaleSettingsPane() {
           </Btn>
         </div>
       ) : (
-        /* ── Collegato ── */
+        /* ── Collegato: l'unica cosa da fare in evidenza, poi ciò che Reglo ha letto ── */
         <section className={`mt-2 ${FADE}`}>
-          <SectionHead title="Accesso" />
-          <SettingRow
-            testId="portale-credentials-row"
-            title={<span className="block truncate">{status.username}</span>}
-            sub={`Password${status.hasPin ? " e PIN" : ""} salvati ${when(status.updatedAt!)}.`}
-            right={<RowLink onClick={openEdit}>Modifica</RowLink>}
-          />
-          <SettingRow testId="portale-last-check" title="Ultimo accesso" sub={checkLabel(status)} />
+          {needsPin ? (
+            <div
+              data-testid="portale-pin-card"
+              className="flex flex-col gap-5 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/images/3d/cartellina.png" alt="" width={96} height={96} className="size-24 shrink-0 object-contain" />
+              <div className="min-w-0 flex-1">
+                <div className="text-[22px] font-medium leading-7 tracking-[-0.3px] text-[#222222]">
+                  Pratiche, foglio rosa ed esami
+                </div>
+                <div className="mt-1.5 text-[14px] leading-[18px] text-[#6a6a6a]">
+                  Il Portale li mostra solo con il PIN della tua utenza.
+                </div>
+              </div>
+              <Btn variant="primary" size="lg" onClick={openEdit} data-testid="portale-add-pin">
+                Aggiungi il PIN
+              </Btn>
+            </div>
+          ) : null}
+
+          <div className={needsPin ? "mt-12" : undefined}>
+            <SectionHead title="Accesso" />
+            <SettingRow
+              testId="portale-credentials-row"
+              title={<span className="block truncate">{status.username}</span>}
+              sub={status.hasPin ? "Password e PIN salvati, cifrati." : "Password salvata, cifrata."}
+              right={<RowLink onClick={openEdit}>Modifica</RowLink>}
+            />
+            <SettingRow
+              testId="portale-last-check"
+              title="Ultimo accesso"
+              sub={
+                <span className="inline-flex items-center gap-2">
+                  {status.lastCheckOk ? (
+                    <span aria-hidden className="size-2 shrink-0 rounded-full bg-[var(--brand)] ring-1 ring-[rgba(0,0,0,0.08)]" />
+                  ) : null}
+                  {checkLabel(status)}
+                </span>
+              }
+            />
+          </div>
+
+          {(snapshot?.sections ?? []).map((sec) => (
+            <div key={sec.key} className="mt-12" data-testid={`portale-section-${sec.key}`}>
+              <SectionHead title={sec.title} sub={`Letti dal Portale ${when(sec.readAt)}.`} />
+              {sec.rows.length === 0 ? (
+                <p className="border-b border-[#ebebeb] py-6 text-[14px] leading-5 text-[#6a6a6a]">Niente da mostrare.</p>
+              ) : (
+                sec.rows.map((r) => <SettingRow key={r.id} title={r.title} sub={r.sub ?? undefined} />)
+              )}
+            </div>
+          ))}
+
+          {snapshot && snapshot.offices.length > 0 ? (
+            <div className="mt-12" data-testid="portale-offices">
+              <SectionHead
+                title={snapshot.province ? `Uffici di ${snapshot.province}` : "I tuoi uffici"}
+                sub="Gli avvisi che pubblicano per le autoscuole."
+              />
+              {snapshot.offices.map((o) => (
+                <SettingRow
+                  key={o.portaleId}
+                  testId={`portale-office-${o.portaleId}`}
+                  title={o.name}
+                  sub={noticesLabel(o.notices)}
+                >
+                  {o.notices && o.notices.titles.length > 0 ? (
+                    <ul className="mt-3 space-y-1.5 text-[14px] leading-5 text-[#222222]">
+                      {o.notices.titles.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                </SettingRow>
+              ))}
+            </div>
+          ) : null}
+
           <div className="pt-6">
             <RowLink onClick={() => setRemoveOpen(true)}>Togli le credenziali</RowLink>
           </div>

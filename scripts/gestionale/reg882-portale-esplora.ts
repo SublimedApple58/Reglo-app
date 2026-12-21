@@ -71,7 +71,9 @@ async function main() {
   const { prisma } = require("../../db/prisma");
 
   // Permesso per il POST di passaggio SSO: si arma solo aprendo queste voci, una volta per apertura.
+  // Tiziano 21/12: ok anche per tutte le voci di «Accesso ai servizi» (--dispatch sui percorsi), mai per inviare form.
   const DISPATCH_OK = new Set(["Richiesta patenti", "Sistema Unico Prenotazione Esame"]);
+  const dispatchPaths = args.includes("--dispatch");
   let dispatchPermits = 0;
   const takeDispatchPermit = () => {
     if (dispatchPermits <= 0) return false;
@@ -92,7 +94,20 @@ async function main() {
     }
   };
 
+  const SKIP = /modifica-dati|modifica-password|ChangePassword|logout|esci/i;
+  const blockedLog: string[] = [];
+  let hooked = false;
   const visit = async (page: any, url: string, slug: string) => {
+    if (SKIP.test(url)) {
+      console.log("SALTATO", slug);
+      return;
+    }
+    if (!hooked) {
+      hooked = true;
+      page.on("requestfailed", (r: any) => {
+        if (r.failure()?.errorText?.includes("BLOCKED")) blockedLog.push(`${slug}: ${r.method()} ${r.url().split("?")[0]}`);
+      });
+    }
     await pause();
     const resp = await page.goto(url, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("load").catch(() => null);
@@ -116,7 +131,15 @@ async function main() {
       afterLogin: async (page: any) => {
         const found = new Map<string, string>();
         for (const [n, path] of targets.entries()) {
-          await visit(page, BASE + path, `${n + 1}-${path.split("/").filter(Boolean).pop()}`);
+          dispatchPermits = dispatchPaths ? 1 : 0;
+          const name = `${String(n + 1).padStart(2, "0")}-${path.split("/").filter(Boolean).join("-").replace(/[^a-zA-Z0-9-]+/g, "").slice(0, 50)}`;
+          try {
+            await visit(page, BASE + path, name);
+          } catch (e) {
+            if (/firewall/i.test(String(e))) throw e;
+            console.log("ERR", name, e instanceof Error ? e.message.split("\n")[0] : e);
+          }
+          dispatchPermits = 0;
           await findLinks(page, found);
         }
         // Le voci si aprono nell'ordine di --follow; i link trovati nelle pagine aperte valgono per le voci dopo.
@@ -129,7 +152,12 @@ async function main() {
           m++;
           dispatchPermits = DISPATCH_OK.has(t) ? 1 : 0;
           console.log("FOLLOW", t, "->", href.split("?")[0], href.includes("?") ? "(con query)" : "");
-          await visit(page, href, `f${m}-${t.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`);
+          try {
+            await visit(page, href, `f${m}-${t.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`);
+          } catch (e) {
+            if (/firewall/i.test(String(e))) throw e;
+            console.log("ERR", t, e instanceof Error ? e.message.split("\n")[0] : e);
+          }
           dispatchPermits = 0;
           await findLinks(page, found);
         }
@@ -139,6 +167,7 @@ async function main() {
     const { links: _l, ...rest } = res;
     void _l;
     fs.writeFileSync(nodePath.join(outDir, "esito.json"), JSON.stringify(rest, null, 2));
+    fs.writeFileSync(nodePath.join(outDir, "bloccati-per-pagina.txt"), blockedLog.join("\n"));
     console.log(JSON.stringify({ outcome: rest.outcome, message: rest.message, outDir, allowed: rest.allowedPosts, blocked: [...new Set(rest.blockedRequests)] }, null, 2));
   } finally {
     await prisma.$disconnect();
