@@ -28,6 +28,7 @@ import { getPortaleCredentialStatus, loadPortaleSecretForReader, recordPortaleCh
 export const PORTALE_ORIGIN = "https://www.ilportaledellautomobilista.it";
 export const LOGIN_PAGE_URL = `${PORTALE_ORIGIN}/web/portale-automobilista/loginspid`;
 export const LOGIN_POST_PATH = "/SSO/SSOLogin/Login_initAction.action";
+export const DISPATCH_POST_PATH = "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action";
 
 const SEL = {
   username: "#LoginFom_loginView_beanUtente_userName",
@@ -71,6 +72,8 @@ export type PortaleRunResult = {
   finalUrl: string | null;
   title: string | null;
   blockedRequests: string[];
+  /** POST consentiti oltre a login e sensore (es. passaggio SSO), per il resoconto. */
+  allowedPosts: string[];
   screenshot: string | null;
   /** Dopo l'accesso: voci e link visibili (testo + URL senza query), solo lettura del DOM. */
   links: { text: string; href: string }[];
@@ -107,6 +110,13 @@ export async function runPortaleReader(opts: {
   shotsDir?: string;
   /** Dopo un accesso riuscito, nella stessa sessione (un solo login per giro). Solo navigazione GET. */
   afterLogin?: (page: Page) => Promise<void>;
+  /**
+   * POST di passaggio SSO verso un'applicazione del Portale
+   * (`DISPATCH_POST_PATH`): passa solo se questa funzione dice sì (una volta
+   * per apertura, la decide chi esplora). Consentito da Tiziano il 21/12 solo
+   * per entrare in «Richiesta patenti» e «Prenotazione esame».
+   */
+  takeDispatchPermit?: () => boolean;
   /** Profilo del browser persistente (cookie del firewall tra un giro e l'altro). Fuori dal repo. */
   profileDir?: string;
 }): Promise<PortaleRunResult> {
@@ -122,6 +132,7 @@ export async function runPortaleReader(opts: {
     finalUrl: null,
     title: null,
     blockedRequests: [],
+    allowedPosts: [],
     screenshot: null,
     links: [],
   };
@@ -182,7 +193,17 @@ export async function runPortaleReader(opts: {
         isLoginPost = false;
       }
       try {
-        if (method === "POST" && isFirewallSensorPost(new URL(req.url()))) return route.continue();
+        const u = new URL(req.url());
+        if (method === "POST" && isFirewallSensorPost(u)) return route.continue();
+        if (
+          method === "POST" &&
+          u.origin === PORTALE_ORIGIN &&
+          u.pathname === DISPATCH_POST_PATH &&
+          opts.takeDispatchPermit?.()
+        ) {
+          result.allowedPosts.push(`POST ${DISPATCH_POST_PATH}`);
+          return route.continue();
+        }
       } catch {
         /* URL non valido: si blocca sotto */
       }

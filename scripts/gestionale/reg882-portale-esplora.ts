@@ -70,6 +70,28 @@ async function main() {
   const { runPortaleReader, detectFirewallBlock } = require("../../lib/portale/reader");
   const { prisma } = require("../../db/prisma");
 
+  // Permesso per il POST di passaggio SSO: si arma solo aprendo queste voci, una volta per apertura.
+  const DISPATCH_OK = new Set(["Richiesta patenti", "Sistema Unico Prenotazione Esame"]);
+  let dispatchPermits = 0;
+  const takeDispatchPermit = () => {
+    if (dispatchPermits <= 0) return false;
+    dispatchPermits--;
+    return true;
+  };
+
+  const findLinks = async (page: any, found: Map<string, string>) => {
+    for (const t of follow) {
+      if (found.has(t)) continue;
+      const href = await page
+        .$$eval("a[href]", (els: Element[], want: string) => {
+          const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === want);
+          return a ? (a as HTMLAnchorElement).href : null;
+        }, t)
+        .catch(() => null);
+      if (href && /^https?:/.test(href)) found.set(t, href);
+    }
+  };
+
   const visit = async (page: any, url: string, slug: string) => {
     await pause();
     const resp = await page.goto(url, { waitUntil: "domcontentloaded" });
@@ -90,26 +112,26 @@ async function main() {
       mode: "login",
       shotsDir: outDir,
       profileDir: PROFILE_DIR,
+      takeDispatchPermit,
       afterLogin: async (page: any) => {
         const found = new Map<string, string>();
         for (const [n, path] of targets.entries()) {
           await visit(page, BASE + path, `${n + 1}-${path.split("/").filter(Boolean).pop()}`);
-          for (const t of follow) {
-            if (found.has(t)) continue;
-            const href = await page
-              .$$eval("a[href]", (els: Element[], want: string) => {
-                const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === want);
-                return a ? (a as HTMLAnchorElement).href : null;
-              }, t)
-              .catch(() => null);
-            if (href && /^https?:/.test(href)) found.set(t, href);
-          }
+          await findLinks(page, found);
         }
+        // Le voci si aprono nell'ordine di --follow; i link trovati nelle pagine aperte valgono per le voci dopo.
+        const done = new Set<string>();
         let m = 0;
-        for (const [t, href] of found) {
+        for (const t of follow) {
+          const href = found.get(t);
+          if (!href || done.has(t)) continue;
+          done.add(t);
           m++;
+          dispatchPermits = DISPATCH_OK.has(t) ? 1 : 0;
           console.log("FOLLOW", t, "->", href.split("?")[0], href.includes("?") ? "(con query)" : "");
           await visit(page, href, `f${m}-${t.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`);
+          dispatchPermits = 0;
+          await findLinks(page, found);
         }
         for (const t of follow) if (!found.has(t)) console.log("NON TROVATO", t);
       },
@@ -117,7 +139,7 @@ async function main() {
     const { links: _l, ...rest } = res;
     void _l;
     fs.writeFileSync(nodePath.join(outDir, "esito.json"), JSON.stringify(rest, null, 2));
-    console.log(JSON.stringify({ outcome: rest.outcome, message: rest.message, finalUrl: rest.finalUrl, outDir, blocked: [...new Set(rest.blockedRequests)] }, null, 2));
+    console.log(JSON.stringify({ outcome: rest.outcome, message: rest.message, outDir, allowed: rest.allowedPosts, blocked: [...new Set(rest.blockedRequests)] }, null, 2));
   } finally {
     await prisma.$disconnect();
   }
