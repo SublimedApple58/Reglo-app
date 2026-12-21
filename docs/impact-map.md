@@ -245,7 +245,9 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - ← **Modulo Gestionale**: pane, route e azioni solo a Gestionale acceso (`requireGestionaleAccess`), solo titolare
 - → **Impostazioni** (`AutoscuoleResourcesPage`): pane «Portale dell'Automobilista»; a Gestionale spento messaggio al posto del vuoto
 - → **Consenso (REG-983)**: senza consenso attivo niente credenziali e niente lettore; la revoca cancella `PortaleCredential` (credenziali + lettura)
-- → **Pratiche (REG-847)** e **Motorizzazione (piano 003)**: domani i dati letti (pratiche, foglio rosa, esami) andranno confrontati con `AutoscuolaCase`; la scrittura è solo pianificata (plans/gestionale/013)
+- → **Pratiche (REG-847)** e **Motorizzazione (piano 003)**: `applyPortaleReading` (piano 014) scrive su `AutoscuolaCase` marca operativa, protocollo, stato del Ministero, foglio rosa e date d'esame (abbinamento marca → CF → nome unico); la scrittura sul Portale è solo pianificata (plans/gestionale/013)
+- → **Fascicolo web / Allievi v2** (`ProfileFascicolo` → `ProfilePortalePratica`): la richiesta d'esame legge anagrafica (REG-845), documento d'identità (REG-846), certificato medico (REG-851), foto e firma, percorso patente, pratica; se cambiano quei campi va riallineato `lib/portale/exam-request/load.ts`
+- → **Istruttori e veicoli**: `AutoscuolaInstructor.firstName/lastName`, `AutoscuolaVehicle.insuranceExpiresAt/revisionExpiresAt` (piano 014) per le esercitazioni; nessuna schermata li scrive ancora
 
 ### Allievi già iscritti all'accensione del Gestionale (REG-872)
 - ← **Backoffice** (`updateCompanyService`, `BackofficeGestionaleCard`): scrive `gestionaleSince` e la scelta; unico posto dove si cambia

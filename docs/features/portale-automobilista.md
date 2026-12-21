@@ -19,9 +19,24 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 | `lib/actions/portale.actions.ts` | Salva/togli credenziali, accetta/revoca consenso (solo titolare, Gestionale acceso) |
 | `app/api/autoscuole/portale/route.ts` | GET stato (mai segreti) |
 | `components/pages/Autoscuole/PortaleSettingsPane.tsx` | Impostazioni › Portale: consenso → credenziali → vista (card PIN, Accesso, Uffici, sezioni lette) |
-| `scripts/gestionale/reg882-*.ts` | Solo locale: login, esplorazione, lettura salvata su dev, Gestionale acceso su dev |
+| `scripts/gestionale/reg882-*.ts` | Solo locale: login, esplorazione, lettura salvata su dev, Gestionale acceso su dev; `reg882-catture-pratica.mjs` catture della pratica |
+| `prisma/schema.prisma` (`PortaleConfig`, `PortaleSubmission`, `AutoscuolaInstructor.firstName/lastName`, `AutoscuolaVehicle.insuranceExpiresAt/revisionExpiresAt`) | Piano 014: codici dell'autoscuola, registro degli invii (vuoto finché non c'è un invio), dati per le esercitazioni |
+| `lib/portale/config-rules.ts` (puro), `lib/portale/config.ts` | Codici dell'autoscuola: formati dai WSDL (ufficio 2, operatore 4, CIA `X999`, provincia sigla), modo di pagamento; `savePortaleConfigAction` |
+| `lib/portale/exam-request/build.ts` (puro), `load.ts` | Richiesta d'esame dal fascicolo, campo per campo come andrà sul Portale (WSDL `DatiRichiestaEsameInserimento*`), controllo «pronto per il Portale», invio sempre spento in questo lotto |
+| `app/api/students/[studentUserId]/portale-pratica/route.ts` | GET della richiesta d'esame (segreteria, Gestionale acceso) |
+| `components/students-v2/ProfilePortalePratica.tsx`, `pratica.module.css` | Allievi v2 › Fascicolo: «Pratica sul Portale» (card, righe di ciò che manca, anteprima con «Invia al Portale» spento) |
+| `lib/portale/reading/parse.ts` (puro), `map.ts` (puro), `apply.ts` | Lettore col PIN: tabelle estratte dalla pagina (`TABLE_EXTRACTOR`) → richieste, fogli rosa, esercitazioni, prenotazioni; abbinamento alle pratiche (marca → CF → nome unico); `applyPortaleReading` scrive pratiche e `snapshot.sections`. Colonne sanitarie mai lette |
+
+## Pratica sul Portale (piano 014, lotto pre-PIN)
+- Nella tab Fascicolo di Allievi v2, sotto «Dati» e «Documenti e firme»: card «Richiesta d'esame · Patente X» con stato e campi compilati, poi una riga per ogni cosa che manca (prima ciò che blocca; si apre la voce del fascicolo o le Impostazioni › Portale).
+- L'anteprima mostra i gruppi Pratica, Richiedente, Residenza, Certificato medico, Patente e «Controlli di Reglo» (documento d'identità: non va sul Portale). Strada: con protocollo del certificato medico = `…CertificatoMedico…` (solo CF + protocollo + codici + categorie + residenza), senza = strada completa (servono codice del medico e validità, che oggi non raccogliamo).
+- «Invia al Portale» è sempre spento e dice perché. Nessun invio in questo lotto.
+- Le etichette sono quelle dei WSDL (🟡): si tarano in W0 sul form vero.
+- Test: `tests/unit/portale/{config-rules,exam-request,reading}.test.ts`, fixture finte in `tests/unit/portale/fixtures/`.
 
 ## Stato (21/12/2026)
 - Login riuscito su «Reglo srl» (dev). Senza PIN si leggono solo utenza, uffici di Torino e avvisi della Motorizzazione (nessuno). Pratiche ed esami chiedono il PIN (pagina «SSO - Pin Validation»).
 - Il lettore non scrive ancora `snapshot` da solo: la lettura del 21/12 è stata salvata con `reg882-snapshot-dev.ts`. Col PIN il lettore riempirà `sections`.
-- Migrazioni: `20261221120000_reg882_portale_credential`, `20261221200000_reg882_portale_snapshot`, `20261221210000_reg983_portale_consent` (solo dev).
+- Migrazioni: `20261221120000_reg882_portale_credential`, `20261221200000_reg882_portale_snapshot`, `20261221210000_reg983_portale_consent`, `20261222000000_reg882_portale_pre_pin` (solo dev).
+- Il lettore col PIN ha parser e mappatura pronti (`lib/portale/reading/*`), ma non è ancora agganciato al giro in `reader.ts`: si aggancia in W0 dopo aver visto le pagine vere.
+- Bozza dell'informativa v2 «lettura e scrittura»: `plans/gestionale/012b-informativa-portale-v2.md`, non attiva.
