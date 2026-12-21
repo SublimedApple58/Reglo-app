@@ -247,7 +247,8 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Consenso (REG-983)**: senza consenso attivo niente credenziali e niente lettore; la revoca cancella `PortaleCredential` (credenziali + lettura)
 - → **Pratiche (REG-847)** e **Motorizzazione (piano 003)**: `applyPortaleReading` (piano 014) scrive su `AutoscuolaCase` marca operativa, protocollo, stato del Ministero, foglio rosa e date d'esame (abbinamento marca → CF → nome unico); la scrittura sul Portale è solo pianificata (plans/gestionale/013)
 - → **Fascicolo web / Allievi v2** (`ProfileFascicolo` → `ProfilePortalePratica`): la richiesta d'esame legge anagrafica (REG-845), documento d'identità (REG-846), certificato medico (REG-851), foto e firma, percorso patente, pratica; se cambiano quei campi va riallineato `lib/portale/exam-request/load.ts`
-- → **Istruttori e veicoli**: `AutoscuolaInstructor.firstName/lastName`, `AutoscuolaVehicle.insuranceExpiresAt/revisionExpiresAt` (piano 014) per le esercitazioni; nessuna schermata li scrive ancora
+- → **Istruttori e veicoli**: `AutoscuolaInstructor.firstName/lastName` (scheda «Dati», `updateAutoscuolaInstructor`, solo titolare) e `AutoscuolaVehicle.insuranceExpiresAt/revisionExpiresAt` (riga «Scadenze», `updateAutoscuolaVehicle`) per le esercitazioni; `AutoscuoleResourcesPage` li rimappa a mano: un campo nuovo va aggiunto lì
+- → **Agenda / guide** (`AutoscuolaAppointment` completate con tipo extraurbano/autostrada/notturna dopo il foglio rosa): le legge l'anteprima delle esercitazioni; se cambiano i tipi di guida va riallineato `lib/portale/driving-lessons/build.ts`
 
 ### Allievi già iscritti all'accensione del Gestionale (REG-872)
 - ← **Backoffice** (`updateCompanyService`, `BackofficeGestionaleCard`): scrive `gestionaleSince` e la scelta; unico posto dove si cambia

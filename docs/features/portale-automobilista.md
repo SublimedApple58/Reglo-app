@@ -22,6 +22,9 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 | `scripts/gestionale/reg882-*.ts` | Solo locale: login, esplorazione, lettura salvata su dev, Gestionale acceso su dev; `reg882-catture-pratica.mjs` catture della pratica |
 | `prisma/schema.prisma` (`PortaleConfig`, `PortaleSubmission`, `AutoscuolaInstructor.firstName/lastName`, `AutoscuolaVehicle.insuranceExpiresAt/revisionExpiresAt`) | Piano 014: codici dell'autoscuola, registro degli invii (vuoto finché non c'è un invio), dati per le esercitazioni |
 | `lib/portale/config-rules.ts` (puro), `lib/portale/config.ts` | Codici dell'autoscuola: formati dai WSDL (ufficio 2, operatore 4, CIA `X999`, provincia sigla), modo di pagamento; `savePortaleConfigAction` |
+| `lib/portale/preview.ts` (puro) | Forma comune delle anteprime (`PortalePreview`: gruppi, campi, righe di ciò che manca, invio spento) e aiuti condivisi |
+| `lib/portale/driving-lessons/build.ts`, `lib/portale/exam-booking/build.ts` (puri) | Esercitazioni di guida (`inserimentoEsercitazioniGuida`, ore obbligatorie B: 4 extraurbane, 1 autostrada, 1 notturna) e prenotazione dell'esame (teoria senza foglio rosa, guida con; requisiti: richiesta attiva, foglio rosa valido, 6 guide, un mese dal foglio rosa) |
+| `components/pages/Autoscuole/instructors-v2/DataTab.tsx`, `vehicles-v2/VehicleDetails.tsx` | Scheda «Dati» dell'istruttore (nome e cognome, solo col Gestionale) e riga «Scadenze» del veicolo |
 | `lib/portale/exam-request/build.ts` (puro), `load.ts` | Richiesta d'esame dal fascicolo, campo per campo come andrà sul Portale (WSDL `DatiRichiestaEsameInserimento*`), controllo «pronto per il Portale», invio sempre spento in questo lotto |
 | `app/api/students/[studentUserId]/portale-pratica/route.ts` | GET della richiesta d'esame (segreteria, Gestionale acceso) |
 | `components/students-v2/ProfilePortalePratica.tsx`, `pratica.module.css` | Allievi v2 › Fascicolo: «Pratica sul Portale» (card, righe di ciò che manca, anteprima con «Invia al Portale» spento) |
@@ -31,6 +34,9 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 - Nella tab Fascicolo di Allievi v2, sotto «Dati» e «Documenti e firme»: card «Richiesta d'esame · Patente X» con stato e campi compilati, poi una riga per ogni cosa che manca (prima ciò che blocca; si apre la voce del fascicolo o le Impostazioni › Portale).
 - L'anteprima mostra i gruppi Pratica, Richiedente, Residenza, Certificato medico, Patente e «Controlli di Reglo» (documento d'identità: non va sul Portale). Strada: con protocollo del certificato medico = `…CertificatoMedico…` (solo CF + protocollo + codici + categorie + residenza), senza = strada completa (servono codice del medico e validità, che oggi non raccogliamo).
 - «Invia al Portale» è sempre spento e dice perché. Nessun invio in questo lotto.
+- Tre pratiche nella stessa sezione (GET `portale-pratica` → `{ previews }`): richiesta d'esame, esercitazioni di guida (solo B), prenotazione dell'esame. Protagonista la prima non fatta e già a questo passo (card + righe); le altre in righe calme. Stesso foglio per tutte.
+- Le righe «Impostazioni» portano a `?tab=settings&pane=portale&sub=codici` (pannello dei codici aperto, anche prima del consenso: i codici non sono credenziali), `pane=instructors`, `pane=vehicles`.
+- Dati di prova su dev: `scripts/gestionale/reg882-dati-guide.ts seed|cleanup` (istruttore, veicolo, foglio rosa e 5 guide per Giulia in «Fascicolo Prova»).
 - Le etichette sono quelle dei WSDL (🟡): si tarano in W0 sul form vero.
 - Test: `tests/unit/portale/{config-rules,exam-request,reading}.test.ts`, fixture finte in `tests/unit/portale/fixtures/`.
 
