@@ -8,7 +8,7 @@
  * `~/Developer/reglo/plans/gestionale/012-informativa-portale.md` (stesso testo).
  */
 
-export const PORTALE_CONSENT_VERSION = "2026-12-21.1";
+export const PORTALE_CONSENT_VERSION = "2026-12-21.2";
 
 export type ConsentSection = { title: string; paragraphs: string[]; bullets?: string[] };
 
@@ -21,7 +21,7 @@ export const PORTALE_CONSENT_INTRO =
 export const PORTALE_CONSENT_SUMMARY: { title: string; text: string }[] = [
   { title: "Solo lettura", text: "Reglo legge. Non invia pratiche, non prenota, non paga, non cambia dati." },
   { title: "Cosa legge", text: "Avvisi degli uffici e, con il PIN, pratiche, foglio rosa ed esami degli allievi." },
-  { title: "Credenziali cifrate", text: "Nessuno le vede in chiaro. I dati restano su server nell'Unione europea." },
+  { title: "Credenziali cifrate", text: "Nessuno le vede in chiaro, nemmeno in Reglo." },
   { title: "Revoca quando vuoi", text: "Cancelliamo subito credenziali e dati letti dal Portale." },
 ];
 
@@ -62,7 +62,7 @@ export const PORTALE_CONSENT_SECTIONS: ConsentSection[] = [
   {
     title: "5. Dove e per quanto",
     paragraphs: [
-      "I dati stanno su server nell'Unione europea (Francoforte, Germania), presso fornitori di hosting e database che agiscono come sub-responsabili di Reglo.",
+      "Credenziali e dati letti stanno nel database di Reglo, presso fornitori di hosting e database che agiscono come sub-responsabili di Reglo.",
       "Credenziali e dati letti restano finché l'autorizzazione è attiva: a ogni lettura i dati nuovi sostituiscono i precedenti. Alla revoca, o alla fine del contratto, si cancellano subito.",
       "La registrazione di questa autorizzazione (chi l'ha data, quando e con quale testo) si conserva per 10 anni dalla revoca, per poter dimostrare che gli accessi erano autorizzati.",
     ],
