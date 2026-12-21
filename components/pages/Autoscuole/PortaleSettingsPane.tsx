@@ -77,7 +77,9 @@ export function PortaleSettingsPane() {
   };
 
   // Su credenziali già salvate password e PIN vuoti = restano quelli di prima.
-  const canSave = username.trim().length > 0 && (configured || password.length > 0) && !saving;
+  // «Salva» spento finché non cambia niente.
+  const changed = username.trim() !== (status?.username ?? "") || password.length > 0 || pin.length > 0;
+  const canSave = username.trim().length > 0 && (configured || password.length > 0) && changed && !saving;
 
   const save = async () => {
     setSaving(true);
@@ -112,7 +114,8 @@ export function PortaleSettingsPane() {
   };
 
   return (
-    <div data-testid="portale-settings-pane">
+    // Fuori da `.root` dell'Agenda i token del kit non ci sono: il bottone nero li vuole.
+    <div data-testid="portale-settings-pane" style={{ "--ink": "#222222", "--fill": "#f2f2f2", "--r": "var(--radius)" } as React.CSSProperties}>
       {error ? (
         <p className="mt-2 border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">{error}</p>
       ) : !status ? (
