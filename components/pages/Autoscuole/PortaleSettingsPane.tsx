@@ -6,8 +6,11 @@ import {
   acceptPortaleConsentAction,
   removePortaleCredentials,
   revokePortaleConsentAction,
+  savePortaleConfigAction,
   savePortaleCredentials,
 } from "@/lib/actions/portale.actions";
+import { missingPortaleCodes, PAYMENT_MODE_LABEL, type PortalePaymentMode } from "@/lib/portale/config-rules";
+import { DragSegmented } from "@/components/ui/drag-segmented";
 import {
   PORTALE_CONSENT_CTA_TEXT,
   PORTALE_CONSENT_INTRO,
@@ -78,6 +81,12 @@ export function PortaleSettingsPane() {
   const [pin, setPin] = React.useState("");
   const [saving, setSaving] = React.useState(false);
 
+  // Piano 014: codici dell'autoscuola per le pratiche.
+  const [codesOpen, setCodesOpen] = React.useState(false);
+  const [codes, setCodes] = React.useState({ officeCode: "", operatorCode: "", ciaProvince: "", ciaCode: "" });
+  const [payMode, setPayMode] = React.useState<PortalePaymentMode>("decurtazione");
+  const [savingCodes, setSavingCodes] = React.useState(false);
+
   const [removeOpen, setRemoveOpen] = React.useState(false);
   const [removing, setRemoving] = React.useState(false);
 
@@ -136,6 +145,38 @@ export function PortaleSettingsPane() {
     setStatus(res.data);
     setEditOpen(false);
     toast.success({ description: "Credenziali salvate." });
+  };
+
+  const openCodes = () => {
+    const c = status?.config;
+    setCodes({
+      officeCode: c?.officeCode ?? "",
+      operatorCode: c?.operatorCode ?? "",
+      ciaProvince: c?.ciaProvince ?? "",
+      ciaCode: c?.ciaCode ?? "",
+    });
+    setPayMode(c?.paymentMode ?? "decurtazione");
+    setCodesOpen(true);
+  };
+  const codesChanged =
+    !!status &&
+    (codes.officeCode.trim().toUpperCase() !== (status.config.officeCode ?? "") ||
+      codes.operatorCode.trim().toUpperCase() !== (status.config.operatorCode ?? "") ||
+      codes.ciaProvince.trim().toUpperCase() !== (status.config.ciaProvince ?? "") ||
+      codes.ciaCode.trim().toUpperCase() !== (status.config.ciaCode ?? "") ||
+      payMode !== status.config.paymentMode);
+
+  const saveCodes = async () => {
+    setSavingCodes(true);
+    const res = await savePortaleConfigAction({ ...codes, paymentMode: payMode });
+    setSavingCodes(false);
+    if (!res.success) {
+      toast.error({ description: res.message });
+      return;
+    }
+    setStatus(res.data);
+    setCodesOpen(false);
+    toast.success({ description: "Codici salvati." });
   };
 
   const accept = async () => {
@@ -341,6 +382,27 @@ export function PortaleSettingsPane() {
         </section>
       )}
 
+
+      {status?.consent ? (
+        <div className={`mt-12 ${FADE}`} data-testid="portale-codes">
+          <SectionHead title="Codici dell'autoscuola" sub="Vanno in ogni pratica inviata al Portale." />
+          <SettingRow
+            testId="portale-codes-row"
+            title={
+              missingPortaleCodes(status.config).length === 0
+                ? `Ufficio ${status.config.officeCode} · operatore ${status.config.operatorCode} · CIA ${status.config.ciaProvince} ${status.config.ciaCode}`
+                : "Da inserire"
+            }
+            sub={
+              missingPortaleCodes(status.config).length === 0
+                ? status.config.paymentMode === "pagopa" ? "Diritti con pagoPA." : "Diritti con il credito prepagato."
+                : `Mancano: ${missingPortaleCodes(status.config).join(", ")}. Col PIN Reglo li legge dal Portale.`
+            }
+            right={<RowLink onClick={openCodes}>{missingPortaleCodes(status.config).length === 0 ? "Modifica" : "Inserisci"}</RowLink>}
+          />
+        </div>
+      ) : null}
+
       {/* ── Pannello credenziali ── */}
       <SettingsSidePanel
         open={editOpen}
@@ -415,6 +477,67 @@ export function PortaleSettingsPane() {
           {/* invio con Enter */}
           <button type="submit" hidden aria-hidden tabIndex={-1} />
         </form>
+      </SettingsSidePanel>
+
+
+      {/* ── Piano 014: codici dell'autoscuola ── */}
+      <SettingsSidePanel
+        open={codesOpen}
+        onClose={() => !savingCodes && setCodesOpen(false)}
+        contentKey="portale-codes"
+        footer={
+          <Btn
+            variant="primary"
+            size="lg"
+            block
+            disabled={!codesChanged || savingCodes}
+            loading={savingCodes}
+            onClick={() => void saveCodes()}
+            data-testid="portale-codes-save"
+          >
+            Salva
+          </Btn>
+        }
+      >
+        <div className="mb-6">
+          <PanelTitle title="Codici dell'autoscuola" sub="Li trovi sul Portale, nel profilo dell'utenza. Col PIN li legge Reglo." />
+        </div>
+        <div className="grid grid-cols-2 gap-x-4">
+          {(
+            [
+              ["officeCode", "Ufficio operativo", "2 caratteri", 2],
+              ["operatorCode", "Codice operatore", "4 caratteri", 4],
+              ["ciaProvince", "Provincia del CIA", "Es. TO", 2],
+              ["ciaCode", "Codice CIA", "Es. X123", 4],
+            ] as const
+          ).map(([k, label, ph, max], i) => (
+            <div key={k} className={i > 1 ? "mt-5" : undefined}>
+              <label className={FIELD_LABEL} htmlFor={`portale-${k}`}>
+                {label}
+              </label>
+              <FieldInput
+                id={`portale-${k}`}
+                value={codes[k]}
+                maxLength={max}
+                placeholder={ph}
+                autoComplete="off"
+                spellCheck={false}
+                autoCapitalize="characters"
+                onChange={(e) => setCodes((c) => ({ ...c, [k]: e.target.value.toUpperCase() }))}
+                data-testid={`portale-${k}`}
+              />
+            </div>
+          ))}
+        </div>
+        <div className={`${FIELD_LABEL} mt-7`}>Diritti della Motorizzazione</div>
+        <DragSegmented
+          value={payMode}
+          options={[
+            { value: "decurtazione", label: PAYMENT_MODE_LABEL.decurtazione },
+            { value: "pagopa", label: PAYMENT_MODE_LABEL.pagopa },
+          ]}
+          onChange={setPayMode}
+        />
       </SettingsSidePanel>
 
       {/* ── REG-983: informativa completa ── */}

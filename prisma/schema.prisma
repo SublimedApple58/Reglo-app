@@ -325,6 +325,8 @@ model Company {
   integrationConnections               IntegrationConnection[]
   portaleCredential                    PortaleCredential?
   portaleConsents                      PortaleConsent[]
+  portaleConfig                        PortaleConfig?
+  portaleSubmissions                   PortaleSubmission[]
   autoscuolaCases                      AutoscuolaCase[]
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
@@ -647,6 +649,54 @@ model PortaleConsent {
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   @@index([companyId, acceptedAt])
+}
+
+/// Codici dell'autoscuola per le pratiche sul Portale (REG-882, piano 014). Una
+/// riga per autoscuola. Tipi dai WSDL Richiesta Patenti: ufficio operativo 2
+/// caratteri, codice operatore 4, codice CIA `X999`. Col PIN si leggono dal Portale.
+model PortaleConfig {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId    String   @unique @db.Uuid
+  officeCode   String?
+  operatorCode String?
+  ciaProvince  String?
+  ciaCode      String?
+  /// `decurtazione` (credito prepagato) | `pagopa`.
+  paymentMode  String   @default("decurtazione")
+  updatedById  String?  @db.Uuid
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+/// Registro degli invii al Portale (REG-882, piano 014). Una riga per tentativo:
+/// chi ha confermato, cosa (impronta dei dati), esito. I dati inviati NON si
+/// salvano in chiaro: solo l'impronta e i campi mostrati senza dati sanitari.
+model PortaleSubmission {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId      String    @db.Uuid
+  caseId         String?   @db.Uuid
+  /// `exam_request` | `driving_lessons` | `exam_booking`.
+  kind           String
+  /// `dry_run` (compila senza inviare) | `real`.
+  mode           String    @default("dry_run")
+  /// `pending` | `sent` | `rejected` | `unknown` | `stopped`.
+  status         String    @default("pending")
+  dataHash       String
+  preview        Json?
+  confirmedById  String?   @db.Uuid
+  startedAt      DateTime  @default(now())
+  finishedAt     DateTime?
+  marcaOperativa String?
+  errorCode      String?
+  errorMessage   String?
+  receiptKey     String?
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, startedAt])
+  @@index([caseId])
 }
 
 model PortaleCredential {
@@ -1158,6 +1208,9 @@ model AutoscuolaInstructor {
   companyId      String   @db.Uuid
   userId         String?  @db.Uuid
   name           String
+  /// Nome e cognome separati per le esercitazioni sul Portale (REG-882): null = ricavati da `name`.
+  firstName      String?
+  lastName       String?
   phone          String?
   /// Owner-picked display color (hex, e.g. "#0EA5E9") for avatars/agenda.
   /// Null = automatic (positional palette fallback on the clients).
@@ -1220,30 +1273,33 @@ model AutoscuolaInstructorBlock {
 }
 
 model AutoscuolaVehicle {
-  id                            String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  companyId                     String   @db.Uuid
+  id                            String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId                     String    @db.Uuid
   name                          String
   plate                         String?
   /// active | inactive | maintenance. "maintenance" (fermo temporaneo) is
   /// excluded from matching like inactive, but KEEPS its assignment/pool and
   /// does not cancel existing appointments.
-  status                        String   @default("active")
+  status                        String    @default("active")
   /// EXCLUSIVE owner of this vehicle (was the 1:1 "fixed" instructor). When set,
   /// the vehicle is reserved to this instructor and hidden from others' pool.
   /// No longer unique: an instructor may own several exclusive vehicles.
-  assignedInstructorId          String?  @db.Uuid
-  followsInstructorAvailability Boolean  @default(true)
+  assignedInstructorId          String?   @db.Uuid
+  followsInstructorAvailability Boolean   @default(true)
   /// License category this vehicle serves — the vehicle's OWN category, i.e. the
   /// motrice, never the trailer (see LICENSE_CATEGORIES in lib/autoscuole/license.ts).
   /// A CE course runs on a C truck: the hierarchy lives in licenseCategoryEligible.
-  licenseCategory               String   @default("B")
+  licenseCategory               String    @default("B")
   /// Transmission: manual | automatic.
-  transmission                  String   @default("manual")
+  transmission                  String    @default("manual")
   /// Colore carrozzeria per Reglo Road (REG-638): chiave della palette in
   /// lib/autoscuole/road/car-colors.ts. Null = tinta dell'istruttore della guida.
   color                         String?
-  createdAt                     DateTime @default(now()) @db.Timestamp(6)
-  updatedAt                     DateTime @updatedAt
+  /// Scadenze per le esercitazioni sul Portale (REG-882): evitano EP7763/EP7764.
+  insuranceExpiresAt            DateTime? @db.Date
+  revisionExpiresAt             DateTime? @db.Date
+  createdAt                     DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt                     DateTime  @updatedAt
 
   company                        Company                                @relation(fields: [companyId], references: [id], onDelete: Cascade)
   appointments                   AutoscuolaAppointment[]

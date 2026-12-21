@@ -8,6 +8,7 @@ import {
   getPortaleCredentialStatus,
   savePortaleCredential,
 } from "@/lib/portale/credentials";
+import { savePortaleConfig } from "@/lib/portale/config";
 import { acceptPortaleConsent, hasActivePortaleConsent, revokePortaleConsent } from "@/lib/portale/consent";
 import { requireGestionaleAccess } from "@/lib/service-access";
 
@@ -87,5 +88,24 @@ export async function revokePortaleConsentAction() {
     return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
   } catch {
     return fail("Impossibile revocare il consenso.");
+  }
+}
+
+/** Codici dell'autoscuola per le pratiche (piano 014). Solo titolare, solo dopo il consenso. */
+export async function savePortaleConfigAction(input: {
+  officeCode?: string | null;
+  operatorCode?: string | null;
+  ciaProvince?: string | null;
+  ciaCode?: string | null;
+  paymentMode?: string | null;
+}) {
+  try {
+    const context = await requireOwnerWithGestionale();
+    if (!(await hasActivePortaleConsent(context.company.id))) return fail("Prima serve il tuo consenso.");
+    const res = await savePortaleConfig(context.company.id, context.membership.userId, input);
+    if (!res.ok) return fail(res.message);
+    return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
+  } catch {
+    return fail("Impossibile salvare i codici.");
   }
 }

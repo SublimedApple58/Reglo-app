@@ -6,6 +6,8 @@ import { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
 import { getActivePortaleConsent, type PortaleConsentStatus } from "@/lib/portale/consent";
+import { getPortaleConfig } from "@/lib/portale/config";
+import type { PortaleConfigView } from "@/lib/portale/config-rules";
 import { parsePortaleSnapshot, type PortaleSnapshot } from "@/lib/portale/snapshot";
 
 /**
@@ -54,10 +56,13 @@ export type PortaleCredentialStatus = {
   snapshotAt: string | null;
   /** REG-983: autorizzazione attiva del titolare (null = da chiedere prima di tutto). */
   consent: PortaleConsentStatus;
+  /** Codici dell'autoscuola per le pratiche (piano 014). */
+  config: PortaleConfigView;
 };
 
 export async function getPortaleCredentialStatus(companyId: string): Promise<PortaleCredentialStatus> {
   const consentP = getActivePortaleConsent(companyId);
+  const configP = getPortaleConfig(companyId);
   const row = await prisma.portaleCredential.findUnique({
     where: { companyId },
     select: {
@@ -82,6 +87,7 @@ export async function getPortaleCredentialStatus(companyId: string): Promise<Por
     snapshot: parsePortaleSnapshot(row?.snapshot),
     snapshotAt: row?.snapshotAt?.toISOString() ?? null,
     consent: await consentP,
+    config: await configP,
   };
 }
 
