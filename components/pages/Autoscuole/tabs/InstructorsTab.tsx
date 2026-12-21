@@ -25,6 +25,7 @@ import { SpecialDays } from "@/components/pages/Autoscuole/instructors-v2/Specia
 import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/AbsenceTab";
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
+import { InstructorDataTab } from "@/components/pages/Autoscuole/instructors-v2/DataTab";
 import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -37,6 +38,8 @@ export type InstructorDetail = {
   settings?: unknown;
   color?: string | null;
   inviteCode?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
   _count?: { assignedStudents: number };
 };
 
@@ -74,9 +77,11 @@ interface InstructorsTabProps {
   refreshAgenda: () => void;
   /** Notifica il parent quando si entra/esce dal dettaglio (nasconde il titolo pane). */
   onDetailOpenChange?: (open: boolean) => void;
+  /** Piano 014: col Gestionale acceso c'è la scheda «Dati» (nome e cognome per il Portale). */
+  gestionaleEnabled?: boolean;
 }
 
-type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice";
+type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice" | "dati";
 
 const LIST_COLS = "md:grid-cols-[1.5fr_1.1fr_1fr_24px]";
 
@@ -136,6 +141,7 @@ export default function InstructorsTab({
   setInstructorWeeklyAvailability,
   refreshAgenda,
   onDetailOpenChange,
+  gestionaleEnabled = false,
 }: InstructorsTabProps) {
   const toast = useFeedbackToast();
   const overview = useInstructorsOverview();
@@ -194,9 +200,11 @@ export default function InstructorsTab({
         { key: "autonoma" as const, label: "Gestione autonoma" },
         // Chiave e card QR hanno senso solo per chi gestisce i propri allievi.
         ...(selected.autonomousMode ? [{ key: "codice" as const, label: "Codice" }] : []),
+        ...(gestionaleEnabled ? [{ key: "dati" as const, label: "Dati" }] : []),
       ]
     : [];
-  const activeTab: DetailTab = selected && tab === "codice" && !selected.autonomousMode ? "disp" : tab;
+  const activeTab: DetailTab =
+    selected && ((tab === "codice" && !selected.autonomousMode) || (tab === "dati" && !gestionaleEnabled)) ? "disp" : tab;
 
   return (
     <div data-testid="instructors-pane">
@@ -258,6 +266,13 @@ export default function InstructorsTab({
           {activeTab === "malattia" && <AbsenceTab kind="sick_leave" instructorId={selected.id} refreshAgenda={refreshAgenda} toast={toast} />}
           {activeTab === "ferie" && <AbsenceTab kind="ferie" instructorId={selected.id} refreshAgenda={refreshAgenda} toast={toast} />}
           {activeTab === "codice" && <CodiceTab instructorId={selected.id} />}
+          {activeTab === "dati" && (
+            <InstructorDataTab
+              instructor={selected}
+              toast={toast}
+              onSaved={(patch) => setInstructors((prev) => prev.map((i) => (i.id === selected.id ? { ...i, ...patch } : i)))}
+            />
+          )}
           {activeTab === "autonoma" && (
             <AutonomaTab
               key={selected.id}

@@ -184,7 +184,7 @@ function SettingsPaneSkeleton() {
 }
 
 type ResourceOption = { id: string; name: string };
-type InstructorDetail = { id: string; name: string; status: string; autonomousMode?: boolean; settings?: unknown; color?: string | null; inviteCode?: string | null; _count?: { assignedStudents: number } };
+type InstructorDetail = { id: string; name: string; status: string; autonomousMode?: boolean; settings?: unknown; color?: string | null; inviteCode?: string | null; firstName?: string | null; lastName?: string | null; _count?: { assignedStudents: number } };
 type VehicleDetail = {
   id: string;
   name: string;
@@ -196,6 +196,8 @@ type VehicleDetail = {
   licenseCategory: string;
   transmission: string;
   color?: string | null;
+  insuranceExpiresAt?: Date | string | null;
+  revisionExpiresAt?: Date | string | null;
 };
 
 type VehicleUsageMode = "open" | "pool" | "exclusive";
@@ -1625,6 +1627,8 @@ export function AutoscuoleResourcesPage({
       licenseCategory: res.data.licenseCategory ?? "B",
       transmission: res.data.transmission ?? "manual",
       color: res.data.color ?? null,
+      insuranceExpiresAt: res.data.insuranceExpiresAt ?? null,
+      revisionExpiresAt: res.data.revisionExpiresAt ?? null,
     };
     setVehicles((prev) => prev.map((v) => (v.id === editVehicle.id ? { ...v, ...next } : v)));
     setEditVehicle((prev) => (prev ? { ...prev, ...next } : prev));
@@ -1911,6 +1915,7 @@ export function AutoscuoleResourcesPage({
             setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
             refreshAgenda={() => loadAvailability(date)}
             onDetailOpenChange={setInstructorsDetailOpen}
+            gestionaleEnabled={gestionaleEnabled}
           />
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "bookings"} eager={mountAllPanes}>

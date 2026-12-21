@@ -7,6 +7,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { PROTO_INPUT, PROTO_SELECT_TRIGGER } from "@/components/ui/proto-styles";
+import { DatePickerInput } from "@/components/ui/date-picker";
 import { LicenseCategorySelectItems } from "@/components/pages/Autoscuole/LicenseCategorySelectItems";
 import { VehicleColorField } from "@/components/pages/Autoscuole/road/VehicleColorField";
 import { TRANSMISSIONS, TRANSMISSION_LABELS, type Transmission } from "@/lib/autoscuole/license";
@@ -25,7 +26,18 @@ export type VehicleLike = {
   licenseCategory: string;
   transmission: string;
   color?: string | null;
+  /** Piano 014: date (`@db.Date`), arrivano come Date o stringa ISO. */
+  insuranceExpiresAt?: Date | string | null;
+  revisionExpiresAt?: Date | string | null;
 };
+
+/** Date del DB (mezzanotte UTC) → `AAAA-MM-GG`. */
+export const ymdOf = (v: Date | string | null | undefined) => {
+  if (!v) return "";
+  const d = typeof v === "string" ? new Date(v) : v;
+  return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+};
+const italianDay = (ymd: string) => (ymd ? ymd.split("-").reverse().join("/") : "");
 
 export type VehiclePatch = {
   name?: string;
@@ -37,10 +49,12 @@ export type VehiclePatch = {
   poolInstructorIds?: string[];
   followsInstructorAvailability?: boolean;
   status?: "active" | "maintenance";
+  insuranceExpiresAt?: string | null;
+  revisionExpiresAt?: string | null;
 };
 
 type Usage = "open" | "pool" | "exclusive";
-type RowKey = "name" | "plate" | "license" | "color" | "usage" | "status";
+type RowKey = "name" | "plate" | "license" | "color" | "usage" | "status" | "expiry";
 
 const usageOf = (v: VehicleLike): Usage => (v.assignedInstructorId ? "exclusive" : v.poolInstructorIds.length ? "pool" : "open");
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
@@ -86,6 +100,8 @@ export function VehicleDetails({
   const [pickOpen, setPickOpen] = React.useState(false);
   const [pool, setPool] = React.useState<string[]>(vehicle.poolInstructorIds);
   const [status, setStatus] = React.useState<"active" | "maintenance">(vehicle.status === "maintenance" ? "maintenance" : "active");
+  const [insurance, setInsurance] = React.useState(ymdOf(vehicle.insuranceExpiresAt));
+  const [revision, setRevision] = React.useState(ymdOf(vehicle.revisionExpiresAt));
 
   const active = instructors.filter((i) => i.status !== "inactive");
   const nameOf = (id: string | null | undefined) => instructors.find((i) => i.id === id)?.name ?? "";
@@ -101,6 +117,8 @@ export function VehicleDetails({
     setPickOpen(!vehicle.assignedInstructorId);
     setPool(vehicle.poolInstructorIds);
     setStatus(vehicle.status === "maintenance" ? "maintenance" : "active");
+    setInsurance(ymdOf(vehicle.insuranceExpiresAt));
+    setRevision(ymdOf(vehicle.revisionExpiresAt));
     setError(null);
   };
 
@@ -133,12 +151,20 @@ export function VehicleDetails({
           usage === "exclusive" ? (vehicle.assignedInstructorId ? vehicle.followsInstructorAvailability : true) : false,
       };
     } else if (editing === "status") patch = { status };
+    else if (editing === "expiry") patch = { insuranceExpiresAt: insurance || null, revisionExpiresAt: revision || null };
     if (!patch) return;
     setSaving(true);
     const ok = await save(patch);
     setSaving(false);
     if (ok) setEditing(null);
   };
+
+  const insNow = ymdOf(vehicle.insuranceExpiresAt);
+  const revNow = ymdOf(vehicle.revisionExpiresAt);
+  const expiryValue =
+    insNow || revNow
+      ? [insNow ? `Assicurazione ${italianDay(insNow)}` : "Assicurazione da inserire", revNow ? `revisione ${italianDay(revNow)}` : "revisione da inserire"].join(" · ")
+      : "Da inserire";
 
   const colorLabel = CAR_COLORS.find((c) => c.key === vehicle.color);
   const usageNow = usageOf(vehicle);
@@ -294,6 +320,22 @@ export function VehicleDetails({
         "Targa",
         vehicle.plate || "Non inserita",
         <input value={plate} onChange={(e) => setPlate(e.target.value.toUpperCase())} placeholder="es. AB123CD" className={PROTO_INPUT} autoFocus />,
+      )}
+      {row(
+        "expiry",
+        "Scadenze",
+        expiryValue,
+        <div className="grid gap-3 sm:grid-cols-2" data-testid="vehicle-expiry">
+          <div>
+            <div className="mb-2 text-[14px] text-[#222222]">Assicurazione</div>
+            <DatePickerInput value={insurance} onChange={setInsurance} placeholder="Scade il" />
+          </div>
+          <div>
+            <div className="mb-2 text-[14px] text-[#222222]">Revisione</div>
+            <DatePickerInput value={revision} onChange={setRevision} placeholder="Scade il" />
+          </div>
+        </div>,
+        "Servono per le guide registrate sul Portale.",
       )}
       {row(
         "license",
