@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { useSearchParams } from "next/navigation";
 
 import {
   acceptPortaleConsentAction,
@@ -26,6 +27,7 @@ import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, FieldInput, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { SettingsPaneActiveContext, writeSettingsUrl } from "@/components/pages/Autoscuole/settings/settings-url";
 
 /** «oggi alle 21:04», «ieri alle 9:10», «il 12 dic alle 8:00». */
 function when(iso: string) {
@@ -178,6 +180,23 @@ export function PortaleSettingsPane() {
     setCodesOpen(false);
     toast.success({ description: "Codici salvati." });
   };
+
+  // Piano 014: dal fascicolo si arriva con `&sub=codici` e si apre subito il
+  // pannello dei codici; senza consenso si apre appena lo si dà.
+  const paneActive = React.useContext(SettingsPaneActiveContext);
+  const searchParams = useSearchParams();
+  const wantCodes = React.useRef(false);
+  React.useEffect(() => {
+    if (!paneActive || searchParams?.get("sub") !== "codici") return;
+    wantCodes.current = true;
+    writeSettingsUrl({ sub: null }, "replace");
+  }, [paneActive, searchParams]);
+  React.useEffect(() => {
+    if (!wantCodes.current || !status?.consent) return;
+    wantCodes.current = false;
+    openCodes();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [status, paneActive, searchParams]);
 
   const accept = async () => {
     setAccepting(true);

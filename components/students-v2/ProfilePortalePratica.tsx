@@ -75,7 +75,7 @@ export function PortalePratica({
 
   const goSettings = () => {
     const locale = pathname?.split("/")[1] || "it";
-    router.push(`/${locale}/user/autoscuole?tab=settings&pane=portale`);
+    router.push(`/${locale}/user/autoscuole?tab=settings&pane=portale&sub=codici`);
   };
   const fix = (key: string | undefined) => {
     if (!key) return undefined;
