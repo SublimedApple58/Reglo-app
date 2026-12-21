@@ -241,6 +241,12 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - ← **Tutte le Fasi del gestionale** (fascicolo, cassa, Motorizzazione): ogni route/action/job parte da `requireGestionaleAccess()` / `isGestionaleEnabled()`
 - → **Allievi già iscritti (REG-872)**: l'accensione scrive `gestionaleSince` (una volta) e gira in transazione con `applyGestionaleSwitchOn` (conversione delle pratiche); la card ha anche la scelta `gestionaleExistingStudents`
 
+### Portale dell'Automobilista (REG-882, REG-983)
+- ← **Modulo Gestionale**: pane, route e azioni solo a Gestionale acceso (`requireGestionaleAccess`), solo titolare
+- → **Impostazioni** (`AutoscuoleResourcesPage`): pane «Portale dell'Automobilista»; a Gestionale spento messaggio al posto del vuoto
+- → **Consenso (REG-983)**: senza consenso attivo niente credenziali e niente lettore; la revoca cancella `PortaleCredential` (credenziali + lettura)
+- → **Pratiche (REG-847)** e **Motorizzazione (piano 003)**: domani i dati letti (pratiche, foglio rosa, esami) andranno confrontati con `AutoscuolaCase`; la scrittura è solo pianificata (plans/gestionale/013)
+
 ### Allievi già iscritti all'accensione del Gestionale (REG-872)
 - ← **Backoffice** (`updateCompanyService`, `BackofficeGestionaleCard`): scrive `gestionaleSince` e la scelta; unico posto dove si cambia
 - ← **Web app titolare** (`AutoscuoleShell` → `ExistingStudentsDialog` → `chooseExistingStudentsMode`): la scelta, una volta sola, solo se manca
