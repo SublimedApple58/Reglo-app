@@ -323,6 +323,7 @@ model Company {
   activeUsers                          User[]                                 @relation("UserActiveCompany")
   invites                              CompanyInvite[]
   integrationConnections               IntegrationConnection[]
+  portaleCredential                    PortaleCredential?
   autoscuolaCases                      AutoscuolaCase[]
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
@@ -621,6 +622,31 @@ model IntegrationConnection {
 
   @@unique([companyId, provider])
   @@index([provider])
+}
+
+/// Credenziali del Portale dell'Automobilista di un'autoscuola (REG-882, piano
+/// gestionale 011 passo 1). Una per autoscuola, le inserisce il titolare.
+/// Password e PIN sono cifrati insieme (AES-256-GCM, chiave
+/// `PORTALE_CREDENTIALS_KEY`, separata da quella delle integrazioni) e si
+/// decifrano solo nel lettore del Portale: non tornano mai al client né nei log.
+/// `lastCheck*` = esito dell'ultimo accesso del lettore (sola lettura).
+model PortaleCredential {
+  id               String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId        String    @unique @db.Uuid
+  username         String
+  secretCiphertext String
+  secretIv         String
+  secretTag        String
+  keyVersion       Int       @default(1)
+  hasPin           Boolean   @default(false)
+  lastCheckAt      DateTime?
+  lastCheckOk      Boolean?
+  lastCheckError   String?
+  updatedById      String?   @db.Uuid
+  createdAt        DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt        DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }
 
 /// La pratica dell'allievo (REG-847, gestionale T-1.5). **Una per percorso
