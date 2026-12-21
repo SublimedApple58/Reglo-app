@@ -27,13 +27,14 @@ NodeModule._resolveFilename = function (request: string, ...rest: unknown[]) {
 
 require("dotenv").config({ path: nodePath.join(REPO_ROOT, ".env.local"), override: false });
 
-const AUTOSCUOLA_REGLO_DEV = "0e94696b-91cf-48c7-8fde-7759b40181c9";
+// Demo 24/12: «Reglo srl» su dev (Tiziano entra con questa).
+const DEFAULT_COMPANY_DEV = "d1c62f9b-7120-4dc9-b599-852261194653";
 
 async function main() {
   const args = process.argv.slice(2);
   const mode = args.includes("--login") ? "login" : "dry-run";
   const i = args.indexOf("--company");
-  const companyId = i >= 0 ? args[i + 1] : AUTOSCUOLA_REGLO_DEV;
+  const companyId = i >= 0 ? args[i + 1] : DEFAULT_COMPANY_DEV;
 
   const { runPortaleReader } = require("../../lib/portale/reader");
   const { prisma } = require("../../db/prisma");
