@@ -11,7 +11,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
+import { registerInstructorColors, Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { AgendaFilters, AgendaMenu, blockDetailsMask, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
@@ -91,6 +91,7 @@ export function AgendaV3Page() {
   }, [dataFromKey]);
   const { week, settings, outsideIds, reloadAfterChange } = useAgendaWeek(dataFrom);
   const data = week?.boot ?? null;
+  if (data) registerInstructorColors(data.instructors);
   const nameOrder = useStudentNameOrder();
   const lastColumns = React.useRef<Column[]>([]);
   const fullModel = React.useMemo(

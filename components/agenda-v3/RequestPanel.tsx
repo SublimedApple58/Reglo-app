@@ -15,7 +15,7 @@ import {
   rejectConsorzioGuideRequest,
   type ConsorzioGuideRequestDetail,
 } from "@/lib/actions/consorzio.actions";
-import { Btn, Face, Row, Rows, Sheet, styles as s } from "./kit";
+import { Btn, Face, Row, Rows, Sheet, styles as s, instructorColor } from "./kit";
 import type { Slot } from "./Grid";
 import { slotLabel } from "./NewOthers";
 import { fail, type PanelContent } from "./panel-kit";
@@ -81,7 +81,7 @@ export function useRequest(c: RequestCtx | null): PanelContent | null {
           <p className={s.who}>Trascina la bozza per cambiare orario.</p>
         </div>
         <Rows>
-          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }}>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }}>
             {c.instructorName(slot.instructorId)}
           </Row>
           {req.vehicleName && <Row k="Veicolo">{req.vehicleName}</Row>}

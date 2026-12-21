@@ -298,7 +298,7 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
         <>
           <h2 className={s.ptitle}>Istruttore</h2>
           <div className={s.sec} style={{ marginTop: 16 }}>
-            <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))} value={curInstructorId ?? ""} onPick={(v) => done({ instructorId: v })} />
+            <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))} value={curInstructorId ?? ""} onPick={(v) => done({ instructorId: v })} />
           </div>
         </>
       );
@@ -808,7 +808,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
           <h2 className={s.ptitle}>Accompagna</h2>
           <div className={s.sec} style={{ marginTop: 16 }}>
             <PickList
-              items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+              items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
               value={curInstructorId ?? ""}
               onPick={(v) => {
                 setInstructorId(v);
@@ -826,7 +826,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
             {boot.instructors
               .filter((i) => i.id !== curInstructorId)
               .map((i) => (
-                <Check key={i.id} face={{ name: i.name }} checked={curCo.includes(i.id)} onChange={(on) => setCoIds(on ? [...curCo, i.id] : curCo.filter((x) => x !== i.id))}>
+                <Check key={i.id} face={{ name: i.name, color: i.color }} checked={curCo.includes(i.id)} onChange={(on) => setCoIds(on ? [...curCo, i.id] : curCo.filter((x) => x !== i.id))}>
                   {i.name}
                 </Check>
               ))}

@@ -81,7 +81,7 @@ export function PickList<T extends string | null>({
   value,
   onPick,
 }: {
-  items: { value: T; label: string; sub?: string; face?: boolean }[];
+  items: { value: T; label: string; sub?: string; face?: boolean; color?: string | null }[];
   value: T;
   onPick: (v: T) => void;
 }) {
@@ -89,7 +89,7 @@ export function PickList<T extends string | null>({
     <div className={s.list}>
       {items.map((it) => (
         <button key={String(it.value)} type="button" className={cn(s.it, it.value === value && s.itOn)} onClick={() => onPick(it.value)}>
-          {it.face && <Face name={it.label} />}
+          {it.face && <Face name={it.label} color={it.color} />}
           <span className={s.grow}>
             {it.label}
             {it.sub && <small>{it.sub}</small>}

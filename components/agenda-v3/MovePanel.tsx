@@ -26,7 +26,7 @@ import {
   updateGroupLesson,
   updateInstructorBlock,
 } from "@/lib/actions/autoscuole.actions";
-import { Btn, FieldButton, Row, Rows, Switch, styles as s } from "./kit";
+import { Btn, FieldButton, Row, Rows, Switch, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import { sameSlot, type BlockHit, type Slot } from "./Grid";
 import { Back, DAY_LONG, MONTHS, PickList, fail, firstName, pad, type Boot, type PanelContent } from "./panel-kit";
@@ -186,7 +186,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>Istruttore</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
           <PickList
-            items={ids.map((id) => ({ value: id, label: m.instructorName(id), face: true }))}
+            items={ids.map((id) => ({ value: id, label: m.instructorName(id), face: true, color: instructorColor(id) }))}
             value={to.instructorId}
             onPick={(id) => {
               m.onTo({ ...to, instructorId: id });
@@ -211,7 +211,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
         <Rows>
           <Row
             k="Istruttore"
-            face={{ name: m.instructorName(to.instructorId) }}
+            face={{ name: m.instructorName(to.instructorId), color: instructorColor(to.instructorId) }}
             onClick={canPickInstructor ? () => setSub("istruttore") : undefined}
           >
             {m.instructorName(to.instructorId)}
@@ -237,7 +237,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
             <span className={s.num}>{slotLabel(to)}</span>
           </Row>
           {insChanged && (
-            <Row k="Istruttore" face={{ name: m.instructorName(to.instructorId) }}>
+            <Row k="Istruttore" face={{ name: m.instructorName(to.instructorId), color: instructorColor(to.instructorId) }}>
               {m.instructorName(to.instructorId)}
             </Row>
           )}

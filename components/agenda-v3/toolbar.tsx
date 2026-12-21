@@ -218,7 +218,7 @@ export function AgendaFilters({
 }: {
   value: Filters;
   onChange: (f: Filters) => void;
-  instructors: { id: string; name: string }[];
+  instructors: { id: string; name: string; color?: string | null }[];
   vehicles: { id: string; name: string }[];
   countFor: (f: Filters) => number;
   /** Default dell'autoscuola per le righe dentro i blocchi. */
@@ -229,11 +229,11 @@ export function AgendaFilters({
   const [draft, setDraft] = React.useState<Filters>(value);
   const f = value;
 
-  const insOpts = instructors.map((i) => ({ value: i.id, label: i.name, face: true }));
+  const insOpts = instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }));
   const vehOpts = vehicles.map((v) => ({ value: v.id, label: v.name }));
   const typeOpts = TYPE_FILTERS.map((t) => ({ value: t.label, label: t.label }));
   const stateOpts = STATE_FILTERS.map((t) => ({ value: t.label, label: t.label }));
-  const optsOf: Record<ListKey, { value: string; label: string; face?: boolean }[]> = {
+  const optsOf: Record<ListKey, { value: string; label: string; face?: boolean; color?: string | null }[]> = {
     offIns: insOpts,
     offVeh: vehOpts,
     offTypes: typeOpts,

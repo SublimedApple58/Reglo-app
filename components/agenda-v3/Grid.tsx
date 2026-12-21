@@ -660,7 +660,7 @@ const WeekView = React.memo(function WeekView({
               <div className={s.subs}>
                 {cols.map((c) => (
                   <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
-                    <Face name={c.name} />
+                    <Face name={c.name} color={c.color} />
                     <span className={s.ihName}>{firstName(c.name)}</span>
                   </button>
                 ))}
@@ -718,7 +718,7 @@ const DayView = React.memo(function DayView({
         <div className={s.corner} />
         {cols.map((c) => (
           <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
-            <Face name={c.name} />
+            <Face name={c.name} color={c.color} />
             <span className={s.ihName}>{c.name}</span>
           </button>
         ))}
@@ -770,7 +770,7 @@ const OneView = React.memo(function OneView({
         <div className={s.dg}>
           <div className={s.dl}>
             <span className={s.stick}>
-              {col && <Face name={col.name} />}
+              {col && <Face name={col.name} color={col.color} />}
               <b>{col?.name ?? ""}</b>
               <TextLink onClick={onAll}>Tutti gli istruttori</TextLink>
             </span>

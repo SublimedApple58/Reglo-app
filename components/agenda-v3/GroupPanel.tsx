@@ -279,7 +279,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
   } else if (sub?.k === "istruttore") {
     body = page(
       "Istruttore",
-      <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))} value={insId ?? ""} onPick={(id) => void update("ins", { instructorId: id })} />,
+      <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))} value={insId ?? ""} onPick={(id) => void update("ins", { instructorId: id })} />,
     );
   } else if (sub?.k === "veicolo") {
     body = page("Veicolo", <PickList items={cars.map((v) => ({ value: v.id, label: v.name }))} value={data?.vehicleId ?? ""} onPick={(id) => void update("veh", { vehicleId: id })} />);

@@ -86,7 +86,7 @@ export type GridBlock = {
 };
 
 export type DayInfo = { ymd: string; date: Date; note: string | null; holiday: string | null };
-export type Column = { id: string; name: string };
+export type Column = { id: string; name: string; color?: string | null };
 
 export type WeekModel = {
   columns: Column[];
@@ -429,14 +429,15 @@ export function buildWeekModel(
   const source = availability.length
     ? availability.map((r) => ({ id: r.instructorId, name: r.instructorName }))
     : boot.instructors.map((i) => ({ id: i.id, name: i.name }));
-  for (const c of source) byId.set(c.id, c);
+  const colorOf = new Map(boot.instructors.map((i) => [i.id, i.color ?? null]));
+  for (const c of source) byId.set(c.id, { ...c, color: colorOf.get(c.id) ?? null });
   for (const cell of cells.keys()) {
     const id = cell.split("|")[0];
     if (!byId.has(id)) {
       const found =
         boot.instructors.find((i) => i.id === id) ??
         boot.appointments.flatMap((a) => [a.instructor, ...(a.coInstructors ?? [])]).find((x) => x?.id === id);
-      byId.set(id, { id, name: found?.name ?? "Istruttore" });
+      byId.set(id, { id, name: found?.name ?? "Istruttore", color: colorOf.get(id) ?? null });
     }
   }
   const columns = [...byId.values()].sort(agendaInstructorComparator(settings?.agendaInstructorOrder ?? []));

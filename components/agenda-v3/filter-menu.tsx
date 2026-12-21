@@ -142,7 +142,7 @@ export function FilterDialog({
   );
 }
 
-export type FilterOption = { value: string; label: string; face?: boolean };
+export type FilterOption = { value: string; label: string; face?: boolean; color?: string | null };
 
 /**
  * Elenco a caselle. `selected` vuoto = «Tutti» (nessun filtro), come in prod:
@@ -166,7 +166,7 @@ export function FilterChecklist({
         {allLabel}
       </Check>
       {options.map((o) => (
-        <Check key={o.value} face={o.face ? { name: o.label } : undefined} checked={selected.includes(o.value)} onChange={() => flip(o.value)}>
+        <Check key={o.value} face={o.face ? { name: o.label, color: o.color } : undefined} checked={selected.includes(o.value)} onChange={() => flip(o.value)}>
           {o.label}
         </Check>
       ))}

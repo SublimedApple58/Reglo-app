@@ -22,7 +22,7 @@ import { resolveGroupPrefilledLocation } from "@/lib/autoscuole/location-for-lic
 import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { Btn, Check, Choice, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, styles as s } from "./kit";
+import { Btn, Check, Choice, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
@@ -203,7 +203,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>Istruttore</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
           <PickList
-            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
             value={slot.instructorId}
             onPick={(id) => {
               c.onSlot({ ...slot, instructorId: id });
@@ -236,7 +236,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
           <Row k="Allievi" onClick={() => setSub("allievi")}>
             {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
           </Row>
-          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
           </Row>
         </Rows>
@@ -328,7 +328,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>Istruttore</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
           <PickList
-            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
             value={slot.instructorId}
             onPick={(id) => {
               c.onSlot({ ...slot, instructorId: id });
@@ -348,7 +348,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         </div>
         <When c={c} durations={[15, 30, 60, 120]} onOpen={() => setSub("quando")} />
         <Rows>
-          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
           </Row>
         </Rows>
@@ -512,7 +512,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   else if (sub === "istruttore")
     body = pick(
       "Istruttore",
-      <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))} value={ins} onPick={close((id: string) => c.onSlot({ ...slot, instructorId: id }))} />,
+      <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))} value={ins} onPick={close((id: string) => c.onSlot({ ...slot, instructorId: id }))} />,
     );
   else if (sub === "veicolo")
     body = pick("Veicolo", <PickList items={cars.map((v) => ({ value: v.id, label: v.name }))} value={vehicleId} onPick={close(setVehicleId)} />);
@@ -611,7 +611,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
         )}
         <When c={c} durations={[60, 120, 180, 240]} availability onOpen={() => setSub("quando")} />
         <Rows>
-          <Row k="Istruttore" face={{ name: c.instructorName(ins) }} onClick={() => setSub("istruttore")}>
+          <Row k="Istruttore" face={{ name: c.instructorName(ins), color: instructorColor(ins) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(ins)}
           </Row>
           {c.vehiclesEnabled && !isMoto && (

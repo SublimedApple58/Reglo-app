@@ -130,8 +130,31 @@ export const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-export function Face({ name, src, size, className }: { name: string; src?: string | null; size?: number; className?: string }) {
-  const tone = avatarTone(name);
+/* Colori degli istruttori scelti in Aspetto, per id: li registra la pagina Agenda quando arrivano i dati. */
+const INSTRUCTOR_COLORS = new Map<string, string>();
+export function registerInstructorColors(list: { id: string; color?: string | null }[]) {
+  INSTRUCTOR_COLORS.clear();
+  for (const i of list) if (i.color) INSTRUCTOR_COLORS.set(i.id, i.color);
+}
+export const instructorColor = (id: string | null | undefined) => (id ? INSTRUCTOR_COLORS.get(id) ?? null : null);
+
+/** Testo nero o bianco sopra un colore pieno, quello col contrasto migliore. */
+function inkOn(hex: string) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return "#fff";
+  const n = parseInt(m[1], 16);
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
+  // contrasto col nero (#222) contro il bianco: vince il maggiore
+  return (L + 0.05) / 0.0262 >= 1.05 / (L + 0.05) ? "#222222" : "#ffffff";
+}
+
+/** `color`: colore scelto in Impostazioni → Aspetto (istruttori), mostrato pieno. */
+export function Face({ name, src, size, className, color }: { name: string; src?: string | null; size?: number; className?: string; color?: string | null }) {
+  const tone = color ? { bg: color, fg: inkOn(color) } : avatarTone(name);
   const st: React.CSSProperties = {
     ...(size ? { width: size, height: size, fontSize: Math.round(size * 0.375) } : null),
     ...(src ? null : { background: tone.bg, color: tone.fg }),
@@ -158,14 +181,14 @@ export function Row({
   wrap?: boolean;
   k: React.ReactNode;
   children: React.ReactNode;
-  face?: { name: string; src?: string | null };
+  face?: { name: string; src?: string | null; color?: string | null };
   sub?: React.ReactNode;
   onClick?: () => void;
 }) {
   const inner = (
     <>
       <span className={s.k}>{k}</span>
-      {face && <Face name={face.name} src={face.src} />}
+      {face && <Face name={face.name} src={face.src} color={face.color} />}
       <span className={cn(s.v, wrap && s.vWrap)}>
         {children}
         {sub && <small className={s.small}>{sub}</small>}
@@ -255,7 +278,7 @@ export function Check({
   checked: boolean;
   onChange: (v: boolean) => void;
   children: React.ReactNode;
-  face?: { name: string; src?: string | null };
+  face?: { name: string; src?: string | null; color?: string | null };
   /** Casella a sinistra del testo (Impostazioni › canali dei promemoria). */
   leading?: boolean;
 }) {
@@ -266,7 +289,7 @@ export function Check({
   );
   return (
     <button type="button" role="checkbox" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
-      {face && <Face name={face.name} src={face.src} />}
+      {face && <Face name={face.name} src={face.src} color={face.color} />}
       {leading && box}
       <span className={s.grow}>{children}</span>
       {!leading && box}

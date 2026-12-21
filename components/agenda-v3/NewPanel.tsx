@@ -25,7 +25,7 @@ import { resolvePrefilledLocation } from "@/lib/autoscuole/location-for-license"
 import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, TypeFade, styles as s } from "./kit";
+import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, TypeFade, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
@@ -418,7 +418,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
   } else if (sub === "istruttore") {
     body = pick(
       <PickList
-        items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true }))}
+        items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
         value={slot.instructorId}
         onPick={(id) => {
           c.onSeed({ ...seed, slot: { ...slot, instructorId: id } });
@@ -543,7 +543,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
         </div>
         <Rows>
-          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
           </Row>
           {vehiclesEnabled && (
