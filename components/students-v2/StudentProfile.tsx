@@ -61,6 +61,7 @@ import { cn } from "@/lib/utils";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import type { Student, StudentsBoot } from "./model";
 import { FascicoloTab, loadFascicolo } from "./ProfileFascicolo";
+import { loadPratica } from "./ProfilePortalePratica";
 import { GuidesTab, type Lesson } from "./ProfileGuides";
 import { QuizTab, loadQuiz } from "./ProfileQuiz";
 import { patchProfile, useStudentProfile } from "./profile-cache";
@@ -668,7 +669,10 @@ export function StudentProfile({
   // i dati delle tab partono subito, in parallelo: aprendole ci sono già
   React.useEffect(() => {
     void loadQuiz(studentId);
-    if (gestionale) void loadFascicolo(studentId);
+    if (gestionale) {
+      void loadFascicolo(studentId);
+      void loadPratica(studentId);
+    }
   }, [studentId, gestionale]);
   const [panelHost, setPanelHost] = React.useState<HTMLDivElement | null>(null);
   const patchLesson = React.useCallback(

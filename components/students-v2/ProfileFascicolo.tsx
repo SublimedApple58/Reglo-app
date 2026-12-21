@@ -21,6 +21,7 @@ import { EntryBody } from "@/components/pages/Autoscuole/fascicolo/FascicoloEntr
 import { SkBar } from "@/components/ui/skeleton-v2";
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
+import { PortalePratica } from "./ProfilePortalePratica";
 import t from "./tabs.module.css";
 
 const cache = new Map<string, { data?: StaffFascicolo | null; inflight?: Promise<StaffFascicolo | null> }>();
@@ -128,6 +129,13 @@ export function FascicoloTab({
           {[...sections.documents, ...sections.signatures].map(row)}
         </section>
       </div>
+
+      <PortalePratica
+        studentId={studentId}
+        reloadKey={view}
+        entryKeys={Object.keys(view.entries)}
+        onOpenEntry={(key) => setOpenKey(key)}
+      />
 
       {(view.revokedLine || view.canRevoke) && (
         <div className={t.foot}>
