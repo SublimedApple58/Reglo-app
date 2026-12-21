@@ -65,4 +65,27 @@ await dialog.evaluate((el) => {
 });
 await page.waitForTimeout(400);
 await dialog.screenshot({ path: `${OUT}/${TAG}-anteprima-2.png` });
+
+// Le altre pratiche (righe calme): stessa anteprima, una per una.
+const rows = await page.locator('[data-testid^="portale-pratica-row-"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-testid")));
+for (const id of rows) {
+  await page.keyboard.press("Escape");
+  await sheet.waitFor({ state: "detached", timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(500);
+  await page.getByTestId(id).click();
+  await sheet.waitFor();
+  await page.waitForTimeout(700);
+  const kind = id.replace("portale-pratica-row-", "");
+  const d = page.locator('section[role="dialog"]').filter({ has: sheet });
+  await d.screenshot({ path: `${OUT}/${TAG}-${kind}.png` });
+  const scrolled = await d.evaluate((el) => {
+    let moved = false;
+    for (const x of el.querySelectorAll("div")) if (x.scrollHeight > x.clientHeight + 20) { x.scrollTop = x.scrollHeight; moved = true; }
+    return moved;
+  });
+  if (scrolled) {
+    await page.waitForTimeout(400);
+    await d.screenshot({ path: `${OUT}/${TAG}-${kind}-2.png` });
+  }
+}
 await browser.close();

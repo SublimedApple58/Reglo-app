@@ -50,7 +50,7 @@ export function regloStatusFor(s: MinistryStatus | null): string | null {
   return "to_fix"; // annullata: da rifare, il credito si recupera
 }
 
-const STATUS_LABEL: Record<MinistryStatus, string> = {
+export const MINISTRY_STATUS_LABEL: Record<MinistryStatus, string> = {
   ATTIVO: "Attiva",
   BLOCCATO_REVERSIBILE: "Bloccata dall'ufficio",
   BLOCCATO_NON_REVERSIBILE: "Bloccata dall'ufficio",
@@ -153,7 +153,7 @@ export function sectionsFromReading(reading: PortaleReading): PortaleSection[] {
       rows: reading.requests.map((r, i) => ({
         id: r.marcaOperativa ?? r.protocollo ?? `r${i}`,
         title: name(r),
-        sub: [r.status ? STATUS_LABEL[r.status] : r.statusRaw, r.marcaOperativa ? `marca ${r.marcaOperativa}` : null, r.insertedAt ? `inserita il ${italian(r.insertedAt)}` : null]
+        sub: [r.status ? MINISTRY_STATUS_LABEL[r.status] : r.statusRaw, r.marcaOperativa ? `marca ${r.marcaOperativa}` : null, r.insertedAt ? `inserita il ${italian(r.insertedAt)}` : null]
           .filter(Boolean)
           .join(" · "),
       })),

@@ -7,9 +7,40 @@ import { getComune, getStatoEstero } from "@/lib/geo/italian-places";
 import { getPortaleConfig } from "@/lib/portale/config";
 import { hasActivePortaleConsent } from "@/lib/portale/consent";
 
-import { buildExamRequest, type ExamRequestPreview } from "./build";
+import { buildDrivingLessons, lessonsApply, type DoneLesson, type LessonKind } from "@/lib/portale/driving-lessons/build";
+import { buildExamBooking } from "@/lib/portale/exam-booking/build";
+import type { PortalePreview } from "@/lib/portale/preview";
+import { parsePortaleSnapshot } from "@/lib/portale/snapshot";
+
+import { buildExamRequest } from "./build";
 
 const day = (d: Date | null | undefined) => (d ? d.toISOString().slice(0, 10) : null);
+
+// Le guide stanno in UTC: data e ora come le vede l'autoscuola.
+const ROME = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Rome",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+const rome = (d: Date) => {
+  const p = Object.fromEntries(ROME.formatToParts(d).map((x) => [x.type, x.value]));
+  return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
+};
+const romeIso = (d: Date | null | undefined) => {
+  if (!d) return null;
+  const r = rome(d);
+  return `${r.date}T${r.time}`;
+};
+const LESSON_KINDS: LessonKind[] = ["extraurbano", "autostrada", "notturna"];
+
+export type PortalePreviews = {
+  /** Richiesta d'esame, esercitazioni (solo B), prenotazione: nell'ordine della pratica. */
+  previews: PortalePreview[];
+};
 
 const IDENTITY_LABELS: Record<string, string> = {
   identity_card: "Carta d'identità",
@@ -23,7 +54,7 @@ const IDENTITY_LABELS: Record<string, string> = {
  * Sola lettura: legge fascicolo, pratica del percorso attivo, codici
  * dell'autoscuola e stato del collegamento. Null = nessuna pratica aperta.
  */
-export async function loadExamRequest(companyId: string, studentId: string): Promise<ExamRequestPreview | null> {
+export async function loadPortalePreviews(companyId: string, studentId: string): Promise<PortalePreviews | null> {
   const [member, user, config, consent, credential, identity, obtained] = await Promise.all([
     prisma.companyMember.findFirst({
       where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
@@ -53,7 +84,7 @@ export async function loadExamRequest(companyId: string, studentId: string): Pro
     }),
     getPortaleConfig(companyId),
     hasActivePortaleConsent(companyId),
-    prisma.portaleCredential.findUnique({ where: { companyId }, select: { hasPin: true } }),
+    prisma.portaleCredential.findUnique({ where: { companyId }, select: { hasPin: true, snapshot: true } }),
     prisma.autoscuolaDocument.findFirst({
       where: { companyId, studentId, kind: "identity", holder: "student" },
       select: { documentType: true, number: true, expiresAt: true },
@@ -83,6 +114,11 @@ export async function loadExamRequest(companyId: string, studentId: string): Pro
       medicalRestrictions: true,
       marcaOperativa: true,
       ministryStatus: true,
+      pinkSheetIssuedAt: true,
+      pinkSheetExpiresAt: true,
+      pinkSheetStatino: true,
+      theoryExamAt: true,
+      drivingExamAt: true,
       licensePath: { select: { licenseCategory: true, transmission: true } },
     },
   });
@@ -92,8 +128,55 @@ export async function loadExamRequest(companyId: string, studentId: string): Pro
   const comuneNascita = user.birthMunicipalityCode ? getComune(user.birthMunicipalityCode, { data: birthDate }) ?? getComune(user.birthMunicipalityCode) : null;
   const comuneResidenza = user.residenceMunicipalityCode ? getComune(user.residenceMunicipalityCode) : null;
 
-  return buildExamRequest({
-    today: romeToday(),
+  const today = romeToday();
+  const portale = { consent, configured: Boolean(credential), hasPin: credential?.hasPin ?? false };
+  const category = kase.licensePath?.licenseCategory ?? kase.category;
+  const pinkSheet = kase.pinkSheetIssuedAt
+    ? { issuedAt: day(kase.pinkSheetIssuedAt), expiresAt: day(kase.pinkSheetExpiresAt), statino: kase.pinkSheetStatino }
+    : null;
+
+  // Guide fatte dopo il foglio rosa, coi tipi delle ore obbligatorie.
+  const lessonRows = kase.pinkSheetIssuedAt
+    ? await prisma.autoscuolaAppointment.findMany({
+        where: {
+          companyId,
+          studentId,
+          status: "completed",
+          startsAt: { gte: kase.pinkSheetIssuedAt },
+          OR: [{ type: { in: LESSON_KINDS } }, { types: { hasSome: LESSON_KINDS } }],
+        },
+        orderBy: { startsAt: "asc" },
+        select: {
+          id: true,
+          type: true,
+          types: true,
+          startsAt: true,
+          endsAt: true,
+          vehicle: { select: { plate: true } },
+          instructor: { select: { name: true, firstName: true, lastName: true } },
+        },
+      })
+    : [];
+  const lessons: DoneLesson[] = lessonRows.map((a) => {
+    const kind = (LESSON_KINDS.find((k) => a.types.includes(k)) ?? a.type) as LessonKind;
+    const start = rome(a.startsAt);
+    return {
+      id: a.id,
+      kind,
+      date: start.date,
+      startTime: start.time,
+      minutes: a.endsAt ? Math.round((a.endsAt.getTime() - a.startsAt.getTime()) / 60000) : 60,
+      plate: a.vehicle?.plate ?? null,
+      instructor: a.instructor,
+    };
+  });
+  const lessonsDone = Object.fromEntries(LESSON_KINDS.map((k) => [k, lessons.filter((l) => l.kind === k).length])) as Record<
+    LessonKind,
+    number
+  >;
+
+  const request = buildExamRequest({
+    today,
     student: {
       firstName: user.firstName,
       lastName: user.lastName,
@@ -122,7 +205,7 @@ export async function loadExamRequest(companyId: string, studentId: string): Pro
     },
     practice: {
       caseId: kase.id,
-      category: kase.licensePath?.licenseCategory ?? kase.category,
+      category,
       transmission: kase.licensePath?.transmission ?? null,
       enrolledAt: day(kase.enrolledAt),
       medicalProtocol: kase.medicalProtocol,
@@ -143,6 +226,39 @@ export async function loadExamRequest(companyId: string, studentId: string): Pro
         }
       : null,
     codes: config,
-    portale: { consent, configured: Boolean(credential), hasPin: credential?.hasPin ?? false },
+    portale,
   });
+
+  const previews: PortalePreview[] = [request];
+  if (lessonsApply(category)) {
+    previews.push(
+      buildDrivingLessons({
+        today,
+        caseId: kase.id,
+        category,
+        marcaOperativa: kase.marcaOperativa,
+        pinkSheet,
+        lessons,
+        codes: config,
+        portale,
+      }),
+    );
+  }
+  previews.push(
+    buildExamBooking({
+      today,
+      caseId: kase.id,
+      category,
+      student: { firstName: user.firstName, lastName: user.lastName, taxCode: user.taxCode },
+      marcaOperativa: kase.marcaOperativa,
+      ministryStatus: kase.ministryStatus,
+      pinkSheet,
+      theoryExamAt: romeIso(kase.theoryExamAt),
+      drivingExamAt: romeIso(kase.drivingExamAt),
+      lessonsDone,
+      offices: (parsePortaleSnapshot(credential?.snapshot)?.offices ?? []).map((o) => o.name),
+      portale,
+    }),
+  );
+  return { previews };
 }

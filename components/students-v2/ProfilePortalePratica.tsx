@@ -3,10 +3,11 @@
 /**
  * Allievi v2, tab Fascicolo: «Pratica sul Portale» (REG-882, piano 014).
  *
- * Una card con la richiesta d'esame (porta al foglio rosa) e, sotto, in righe
- * calme, ciò che manca per inviarla (controllo «pronto per il Portale»). La card
- * apre l'anteprima: gli stessi campi della pratica sul Portale, già compilati
- * con i dati del fascicolo, ciò che manca col bordo nero. «Invia al Portale»
+ * Tre pratiche: richiesta d'esame (porta al foglio rosa), esercitazioni di
+ * guida (solo B), prenotazione dell'esame. Una sola è protagonista: quella a
+ * cui tocca adesso, in card con sotto le righe di ciò che manca. Le altre
+ * scendono a righe calme. Ognuna apre la sua anteprima: i campi come andranno
+ * sul Portale, già compilati, ciò che manca col bordo nero. «Invia al Portale»
  * resta spento e dice perché: in questo lotto non parte nessun invio.
  *
  * Dati da una GET avviata all'apertura della scheda (`loadPratica`, in cache per
@@ -18,12 +19,14 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { Btn, Sheet } from "@/components/agenda-v3/kit";
 import { SkBar } from "@/components/ui/skeleton-v2";
-import type { ExamIssue, ExamRequestPreview } from "@/lib/portale/exam-request/build";
+import { IcoChevR } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import type { PortalePreview, PreviewIssue } from "@/lib/portale/preview";
 import { cn } from "@/lib/utils";
 
 import p from "./pratica.module.css";
 
-const cache = new Map<string, { data?: ExamRequestPreview | null; inflight?: Promise<ExamRequestPreview | null> }>();
+type Previews = PortalePreview[];
+const cache = new Map<string, { data?: Previews | null; inflight?: Promise<Previews | null> }>();
 
 export function loadPratica(studentId: string, force = false) {
   const e = cache.get(studentId) ?? {};
@@ -31,7 +34,7 @@ export function loadPratica(studentId: string, force = false) {
   if (e.inflight && !force) return e.inflight;
   e.inflight = fetch(`/api/students/${studentId}/portale-pratica`, { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : null))
-    .then((r: { pratica?: ExamRequestPreview | null } | null) => (e.data = r?.pratica ?? null))
+    .then((r: { previews?: Previews | null } | null) => (e.data = r?.previews?.length ? r.previews : null))
     .catch(() => (e.data = null))
     .finally(() => {
       e.inflight = undefined;
@@ -39,7 +42,7 @@ export function loadPratica(studentId: string, force = false) {
   return e.inflight;
 }
 
-const OWNER_LABEL: Record<ExamIssue["owner"], string> = {
+const OWNER_LABEL: Record<PreviewIssue["owner"], string> = {
   student: "Dal fascicolo",
   office: "Segreteria",
   owner: "Impostazioni",
@@ -58,8 +61,10 @@ export function PortalePratica({
   /** Voci del fascicolo che esistono: una riga si apre solo se la sua voce c'è. */
   entryKeys: string[];
 }) {
-  const [data, setData] = React.useState<ExamRequestPreview | null | undefined>(() => cache.get(studentId)?.data);
-  const [open, setOpen] = React.useState(false);
+  const [data, setData] = React.useState<Previews | null | undefined>(() => cache.get(studentId)?.data);
+  // Il foglio resta montato: si cambia solo cosa mostra.
+  const [openKind, setOpenKind] = React.useState<PortalePreview["kind"] | null>(null);
+  const [shownKind, setShownKind] = React.useState<PortalePreview["kind"]>("exam_request");
   const first = React.useRef(true);
   const router = useRouter();
   const pathname = usePathname();
@@ -73,13 +78,14 @@ export function PortalePratica({
     };
   }, [studentId, reloadKey]);
 
-  const goSettings = () => {
+  const goPane = (pane: string) => {
     const locale = pathname?.split("/")[1] || "it";
-    router.push(`/${locale}/user/autoscuole?tab=settings&pane=portale&sub=codici`);
+    router.push(`/${locale}/user/autoscuole?tab=settings&pane=${pane}`);
   };
   const fix = (key: string | undefined) => {
     if (!key) return undefined;
-    if (key === "settings") return goSettings;
+    if (key === "settings") return () => goPane("portale&sub=codici");
+    if (key === "instructors" || key === "vehicles") return () => goPane(key);
     if (entryKeys.includes(key)) return () => onOpenEntry(key);
     return undefined;
   };
@@ -103,16 +109,18 @@ export function PortalePratica({
   // Nessuna pratica aperta (allievo senza percorso): la sezione non c'è.
   if (data === null) return null;
 
-  const blocking = data.issues.filter((i) => i.blocking);
-  const warnings = data.issues.filter((i) => !i.blocking);
-  const pct = data.total ? Math.round((data.filled / data.total) * 100) : 0;
-  const status = data.sent
-    ? `Inviata · marca operativa ${data.sent.marcaOperativa}`
-    : data.ready
-      ? "Pronta per il Portale"
-      : blocking.length === 1
-        ? "Manca un dato per inviarla"
-        : `Mancano ${blocking.length} dati per inviarla`;
+  // Protagonista: la prima pratica non ancora fatta e già a questo passo.
+  const lead = data.find((d) => !d.sent && !d.waiting) ?? data[0];
+  const rest = data.filter((d) => d !== lead);
+  const show = (kind: PortalePreview["kind"]) => {
+    setShownKind(kind);
+    setOpenKind(kind);
+  };
+  const shown = data.find((d) => d.kind === shownKind) ?? lead;
+
+  const blocking = lead.issues.filter((i) => i.blocking);
+  const warnings = lead.issues.filter((i) => !i.blocking);
+  const pct = lead.total ? Math.round((lead.filled / lead.total) * 100) : 0;
 
   return (
     <section className={p.section} data-testid="portale-pratica">
@@ -121,24 +129,25 @@ export function PortalePratica({
         role="button"
         tabIndex={0}
         className={p.card}
-        onClick={() => setOpen(true)}
+        onClick={() => show(lead.kind)}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            setOpen(true);
+            show(lead.kind);
           }
         }}
         data-testid="portale-pratica-card"
+        data-kind={lead.kind}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/3d/esame-3d.png" alt="" />
+        <img src={lead.icon} alt="" />
         <div className={p.cardText}>
-          <b>Richiesta d&apos;esame · Patente {data.category || "—"}</b>
+          <b>{lead.cardTitle}</b>
           <span>
-            {status}
-            {data.sent ? "" : ` · ${data.filled} campi su ${data.total}`}
+            {statusOf(lead)}
+            {lead.sent || lead.waiting ? "" : ` · ${lead.filled} campi su ${lead.total}`}
           </span>
-          {!data.sent && (
+          {!lead.sent && !lead.waiting && (
             <div className={p.meter} aria-hidden>
               <i style={{ width: `${pct}%` }} />
             </div>
@@ -149,7 +158,7 @@ export function PortalePratica({
         </Btn>
       </div>
 
-      {data.issues.length > 0 && (
+      {lead.issues.length > 0 && (
         <div className={p.checks} data-testid="portale-pratica-checks">
           {[...blocking, ...warnings].map((i) => {
             const onClick = fix(i.fix);
@@ -169,12 +178,48 @@ export function PortalePratica({
         </div>
       )}
 
-      <PraticaSheet data={data} open={open} onClose={() => setOpen(false)} />
+      {rest.length > 0 && (
+        <div className={p.more} data-testid="portale-pratica-more">
+          {rest.map((d) => (
+            <button key={d.kind} type="button" className={p.row} onClick={() => show(d.kind)} data-testid={`portale-pratica-row-${d.kind}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={d.icon} alt="" />
+              <div>
+                <b>{d.cardTitle}</b>
+                <span>{statusOf(d)}</span>
+              </div>
+              <IcoChevR size={18} />
+            </button>
+          ))}
+        </div>
+      )}
+
+      <PraticaSheet data={shown} open={openKind !== null} onClose={() => setOpenKind(null)} />
     </section>
   );
 }
 
-function PraticaSheet({ data, open, onClose }: { data: ExamRequestPreview; open: boolean; onClose: () => void }) {
+/** Una frase sola: fatta, in attesa del passo prima, pronta, o quanti dati mancano. */
+function statusOf(d: PortalePreview) {
+  if (d.sent) return d.sent.label;
+  if (d.waiting) return d.waiting;
+  const n = d.issues.filter((i) => i.blocking).length;
+  if (d.ready || n === 0) return "Pronta per il Portale";
+  return n === 1 ? "Manca un dato per inviarla" : `Mancano ${n} dati per inviarla`;
+}
+
+function PraticaSheet({ data, open, onClose }: { data: PortalePreview; open: boolean; onClose: () => void }) {
+  // Il foglio è uno per tutte le pratiche: a ogni apertura si riparte dall'alto.
+  const body = React.useRef<HTMLDivElement>(null);
+  React.useLayoutEffect(() => {
+    if (!open) return;
+    for (let el = body.current?.parentElement; el; el = el.parentElement) {
+      if (el.scrollHeight > el.clientHeight + 1 && getComputedStyle(el).overflowY !== "visible") {
+        el.scrollTop = 0;
+        break;
+      }
+    }
+  }, [open, data.kind]);
   return (
     <Sheet
       open={open}
@@ -189,21 +234,18 @@ function PraticaSheet({ data, open, onClose }: { data: ExamRequestPreview; open:
         </div>
       }
     >
-      <div data-testid="portale-pratica-sheet">
+      <div ref={body} data-testid="portale-pratica-sheet" data-kind={data.kind} className={p.sheetBody}>
         <div className={p.sheetHead}>
-          <h2>Richiesta d&apos;esame</h2>
+          <h2>{data.title}</h2>
           <p>
-            Patente {data.category || "—"} ·{" "}
-            {data.variant === "medical_online" ? "con il certificato medico online" : "senza certificato medico online"}
-            {" · "}
-            {data.filled} campi su {data.total}
+            {data.subtitle} · {data.filled} campi su {data.total}
           </p>
         </div>
         {data.groups.map((g) => (
           <section key={g.key} className={p.group}>
             <h3>{g.title}</h3>
             {g.note && <p>{g.note}</p>}
-            <div className={p.grid}>
+            <div className={cn(p.grid, g.key.startsWith("lesson:") && p.grid3)}>
               {g.fields.map((f) => {
                 const missing = f.state === "missing" || f.state === "invalid";
                 return (

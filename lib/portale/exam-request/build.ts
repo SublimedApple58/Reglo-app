@@ -15,60 +15,31 @@
  * Le etichette sono quelle del form web 🟡: si tarano in W0 col PIN.
  */
 
+import {
+  field,
+  issuesOf,
+  italianDate,
+  ministryStatusLabel,
+  officeField,
+  operatorField,
+  sendReason,
+  up,
+  type FieldOwner,
+  type PortalePreview,
+  type PreviewCodes,
+  type PreviewField,
+  type PreviewGroup,
+  type PreviewIssue,
+  type PreviewPortale,
+} from "@/lib/portale/preview";
+
 export type ExamRequestVariant = "medical_online" | "full";
-
-/** Chi deve agire perché il campo vada a posto. */
-export type FieldOwner = "student" | "office" | "owner";
-
-export type ExamFieldState = "ok" | "missing" | "invalid" | "warning";
-
-export type ExamField = {
-  key: string;
-  label: string;
-  /** Come andrà scritto sul Portale; null = vuoto. */
-  value: string | null;
-  state: ExamFieldState;
-  /** Una riga corta sotto il valore, solo se serve («Max 34 caratteri: 41»). */
-  note?: string;
-  /** Voce del fascicolo da aprire per sistemarlo (`personal`, `residence`, `medical`, `identity`, `photo`) o `settings` (impostazioni Portale). */
-  fix?: string;
-  owner?: FieldOwner;
-};
-
-export type ExamGroup = {
-  key: "practice" | "applicant" | "residence" | "medical" | "license" | "checks";
-  title: string;
-  /** Sotto il titolo, solo quando cambia il senso del gruppo. */
-  note?: string;
-  fields: ExamField[];
-};
-
-/** Una riga del controllo «pronto per il Portale». */
-export type ExamIssue = {
-  key: string;
-  /** Frase corta: «Manca il protocollo del certificato medico». */
-  text: string;
-  owner: FieldOwner;
-  fix?: string;
-  blocking: boolean;
-};
-
-export type ExamRequestPreview = {
-  caseId: string;
-  category: string;
-  variant: ExamRequestVariant;
-  /** Servizio del Ministero che corrisponde (per il registro degli invii). */
-  service: string;
-  groups: ExamGroup[];
-  issues: ExamIssue[];
-  /** Campi compilati su campi che vanno sul Portale. */
-  filled: number;
-  total: number;
-  ready: boolean;
-  /** Già sul Portale: marca operativa e stato letti o inviati. */
-  sent: { marcaOperativa: string; status: string | null } | null;
-  send: { enabled: boolean; reason: string };
-};
+export type { FieldOwner };
+export type ExamFieldState = PreviewField["state"];
+export type ExamField = PreviewField;
+export type ExamGroup = PreviewGroup;
+export type ExamIssue = PreviewIssue;
+export type ExamRequestPreview = PortalePreview & { variant: ExamRequestVariant };
 
 export type ExamRequestInput = {
   today: string; // YYYY-MM-DD
@@ -107,36 +78,13 @@ export type ExamRequestInput = {
   };
   previousLicenses: Array<{ category: string; number: string | null }>;
   identity: { label: string; number: string | null; expiresAt: string | null } | null;
-  codes: {
-    officeCode: string | null;
-    operatorCode: string | null;
-    ciaProvince: string | null;
-    ciaCode: string | null;
-    paymentMode: "decurtazione" | "pagopa";
-  };
-  portale: { consent: boolean; configured: boolean; hasPin: boolean };
+  codes: PreviewCodes;
+  portale: PreviewPortale;
 };
 
-const italianDate = (iso: string | null) => (iso ? iso.slice(0, 10).split("-").reverse().join("/") : null);
-const up = (v: string | null) => (v ? v.trim().toUpperCase() : null);
 
 /** Categorie che il WSDL conosce (ElencoCategorieInputType). */
 const WSDL_CATEGORIES = ["AM", "A1", "A2", "A", "B1", "B", "C1", "C", "D1", "D", "BE", "C1E", "CE", "D1E", "DE"];
-
-function field(
-  key: string,
-  label: string,
-  value: string | null,
-  opts: { required?: boolean; max?: number; pattern?: RegExp; patternNote?: string; fix?: string; owner?: FieldOwner } = {},
-): ExamField {
-  const base = { key, label, value, fix: opts.fix, owner: opts.owner };
-  if (!value) return { ...base, state: opts.required === false ? "ok" : "missing" };
-  if (opts.max && value.length > opts.max) {
-    return { ...base, state: "invalid", note: `Il Portale accetta al massimo ${opts.max} caratteri: qui sono ${value.length}.` };
-  }
-  if (opts.pattern && !opts.pattern.test(value)) return { ...base, state: "invalid", note: opts.patternNote };
-  return { ...base, state: "ok" };
-}
 
 /** Testo corto di ciò che manca, per le righe del controllo. */
 const MISSING_TEXT: Record<string, string> = {
@@ -180,8 +128,8 @@ export function buildExamRequest(input: ExamRequestInput): ExamRequestPreview {
     key: "practice",
     title: "Pratica",
     fields: [
-      field("officeCode", "Ufficio operativo", c.officeCode, { pattern: /^[A-Z0-9]{2}$/, fix: "settings", owner: "owner" }),
-      field("operatorCode", "Codice operatore", c.operatorCode, { pattern: /^[A-Z0-9]{4}$/, fix: "settings", owner: "owner" }),
+      officeField(c),
+      operatorField(c),
       field("cia", "Codice CIA", c.ciaProvince && c.ciaCode ? `${c.ciaProvince} ${c.ciaCode}` : null, {
         fix: "settings",
         owner: "owner",
@@ -341,48 +289,25 @@ export function buildExamRequest(input: ExamRequestInput): ExamRequestPreview {
   // Senza certificato online foto e firma vanno sul Portale; con, servono solo a noi.
   const blockingKeys = new Set([...sentKeys, "identity", "medicalVisitAt"]);
 
-  const issues: ExamIssue[] = [];
-  const seen = new Set<string>();
-  for (const g of groups) {
-    for (const f of g.fields) {
-      if (f.state === "ok") continue;
-      const groupKey = f.key.startsWith("residence") ? "residence" : f.key.startsWith("birth") ? "birthPlace" : f.key;
-      if (seen.has(groupKey)) continue;
-      seen.add(groupKey);
-      const text =
-        f.state === "missing"
-          ? (MISSING_TEXT[groupKey] ?? `Manca: ${f.label.toLowerCase()}`)
-          : `${f.label}: ${f.note ?? "da controllare"}`;
-      issues.push({
-        key: f.key,
-        text,
-        owner: f.owner ?? "office",
-        fix: f.fix,
-        blocking: f.state !== "warning" && blockingKeys.has(f.key),
-      });
-    }
-  }
-  // Prima ciò che blocca, poi gli avvisi; dentro, l'ordine del form.
-  issues.sort((a, b) => Number(b.blocking) - Number(a.blocking));
+  const issues = issuesOf(groups, (f) => blockingKeys.has(f.key), MISSING_TEXT);
 
   const counted = groups.filter((g) => g.key !== "checks").flatMap((g) => g.fields.filter((f) => sentKeys.has(f.key)));
   const filled = counted.filter((f) => f.state === "ok" || f.state === "warning").length;
   const ready = !issues.some((i) => i.blocking);
 
-  const sent = p.marcaOperativa ? { marcaOperativa: p.marcaOperativa, status: p.ministryStatus } : null;
-  const reason = sent
-    ? "Già inviata al Portale."
-    : !input.portale.consent || !input.portale.configured
-      ? "Si attiva quando colleghi il Portale."
-      : !input.portale.hasPin
-        ? "Si attiva con il PIN del Portale."
-        : !ready
-          ? "Si attiva quando la pratica è completa."
-          : "L'invio dal robot arriva dopo la prova sul Portale.";
+  const sent = p.marcaOperativa
+    ? { label: `Inviata · marca operativa ${p.marcaOperativa}${ministryStatusLabel(p.ministryStatus) ? ` · ${ministryStatusLabel(p.ministryStatus)}` : ""}` }
+    : null;
+  const reason = sendReason({ sent: Boolean(sent), portale: input.portale, ready });
 
   return {
+    kind: "exam_request",
     caseId: p.caseId,
     category,
+    cardTitle: `Richiesta d'esame · Patente ${category || "—"}`,
+    title: "Richiesta d'esame",
+    subtitle: `Patente ${category || "—"} · ${variant === "medical_online" ? "con il certificato medico online" : "senza certificato medico online"}`,
+    icon: "/images/3d/esame-3d.png",
     variant,
     service,
     groups,

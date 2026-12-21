@@ -101,7 +101,7 @@ describe("richiesta d'esame dal fascicolo", () => {
     input.practice.marcaOperativa = "EATO123456";
     input.practice.ministryStatus = "ATTIVO";
     const r = buildExamRequest(input);
-    expect(r.sent).toEqual({ marcaOperativa: "EATO123456", status: "ATTIVO" });
+    expect(r.sent?.label).toBe("Inviata · marca operativa EATO123456 · Attiva");
     expect(r.send.reason).toBe("Già inviata al Portale.");
   });
 });
