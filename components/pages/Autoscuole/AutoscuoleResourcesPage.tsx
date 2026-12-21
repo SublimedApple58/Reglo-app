@@ -2046,11 +2046,16 @@ export function AutoscuoleResourcesPage({
             <SalaQuizSettingsPane />
           </KeepAlivePane>
         )}
-        {gestionaleEnabled && (
-          <KeepAlivePane active={configTab === "portale"}>
+        <KeepAlivePane active={configTab === "portale"}>
+          {gestionaleEnabled ? (
             <PortaleSettingsPane />
-          </KeepAlivePane>
-        )}
+          ) : (
+            // Aperta da link con il Gestionale spento: mai una pagina vuota.
+            <p data-testid="portale-gestionale-off" className="mt-2 border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">
+              Il Portale dell&apos;Automobilista si collega dal Gestionale, che per {company?.name ?? "questa autoscuola"} non è attivo.
+            </p>
+          )}
+        </KeepAlivePane>
         <KeepAlivePane active={configTab === "voice"} eager={mountAllPanes}>
           <VoiceSettingsPane />
         </KeepAlivePane>

@@ -13,7 +13,7 @@ export async function GET() {
   const { denied, context } = await guardGestionaleRoute();
   if (denied) return denied;
   if (!isOwner(context.membership.autoscuolaRole)) {
-    return NextResponse.json({ error: "Operazione non consentita." }, { status: 403 });
+    return NextResponse.json({ error: "Solo il titolare può collegare il Portale dell'Automobilista." }, { status: 403 });
   }
   const data = await getPortaleCredentialStatus(context.company.id);
   return NextResponse.json({ data }, { headers: { "Cache-Control": "no-store" } });
