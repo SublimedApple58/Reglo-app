@@ -55,6 +55,9 @@ export type StudentQuizDetail = {
     chapterNumber: number;
     description: string;
     correctRate: number;
+    /** Copertina del primo tema del capitolo (scheda allievo v2). */
+    coverUrl?: string | null;
+    coverScene?: string | null;
   }>;
   mostWrongQuestions: Array<{
     id: string;

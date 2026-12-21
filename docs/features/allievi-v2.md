@@ -17,7 +17,7 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 | `profile-model.ts`, `profile-cache.ts` | Dati della scheda dalla GET `/api/autoscuole/students/[id]/profile`, cache per allievo, prefetch al passaggio sulla riga |
 | `ProfileGuides.tsx` | Tab Guide: filtri con conteggi, righe per mese, guida aperta (presenza e pagamento scrivono subito, nota e tipo con «Salva»), esame (Promossa / Bocciata) |
 | `ProfileFascicolo.tsx` | Tab Fascicolo: card in evidenza, Dati, Documenti e firme, «Dai il via», «Blocca l'app»; la voce usa `EntryBody` di `FascicoloEntryDialog` |
-| `ProfileQuiz.tsx` | Tab Quiz dalla GET `/api/autoscuole/students/[id]/quiz` (dettaglio e sala quiz) |
+| `ProfileQuiz.tsx` | Tab Quiz dalla GET `/api/autoscuole/students/[id]/quiz` (dettaglio e sala quiz). Dal 21/12/2026: preparazione alla teoria protagonista (barra lime), simulazioni e domande in righe; «Da rivedere» = card in griglia con la copertina del capitolo (`chapterCovers` in `quiz-theory-service.ts`: primo tema del capitolo, `coverUrl` o `coverScene`, mostrati con `QuizFigure`/`SceneStill` come in sala quiz), nome, percentuale e barra lime sottile |
 | `sheets.tsx` | Fogli nel pannello unico: Nuovo allievo (+ Benvenuto WhatsApp), Nuovo percorso, Chiave di accesso, Ex allievo |
 | `AffiliateProfile.tsx` | Scheda ridotta della consorziata (Percorso, Contatti) dalla GET `/api/autoscuole/students/affiliate` |
 | `*.module.css` | Stili (token dell'Agenda v3, ombre delle card di Airbnb) |

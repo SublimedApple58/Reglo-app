@@ -1,5 +1,6 @@
 "use server";
 
+import { chapterCovers } from "@/lib/autoscuole/quiz-theory-service";
 import { prisma } from "@/db/prisma";
 import { formatError } from "@/lib/utils";
 import { AppBlockedError, assertStudentAppNotBlocked } from "@/lib/autoscuole/fascicolo/app-block";
@@ -417,6 +418,9 @@ export async function getQuizStudentDetailForStaff(studentId: string) {
         description: chapter.description,
         correctRate: chapter.correctRate ?? 0,
       }));
+    // copertine dei capitoli da rivedere (scheda allievo v2 › Quiz); se mancano, la card resta senza foto
+    const covers = await chapterCovers(membership.companyId, weakChapters.map((c) => c.chapterNumber)).catch(() => null);
+    for (const c of weakChapters) Object.assign(c, covers?.get(c.chapterNumber) ?? { coverUrl: null, coverScene: null });
 
     // ── Domande più sbagliate ──
     const wrongRanked = questionStats

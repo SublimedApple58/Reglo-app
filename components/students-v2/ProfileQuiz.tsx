@@ -2,9 +2,10 @@
 
 /**
  * Allievi v2, scheda allievo: tab «Quiz» (piano plans/ui/003-allievi-v2.md,
- * fase 5). Anteprima `q-quiz`: tre card in cima (prontezza, simulazioni,
- * domande fatte), poi «Da rivedere» e «Ultime simulazioni»; «In sala quiz»
- * apre il pannello con codice e schede (solo titolare).
+ * fase 5; rifatta nel piano 005 il 21/12/2026): in cima la preparazione alla
+ * teoria come unico protagonista, simulazioni e domande in righe calme; «Da
+ * rivedere» = card con la copertina del capitolo (come in sala quiz), poi le
+ * simulazioni e «In sala quiz» (pannello con codice e schede, solo titolare).
  *
  * Una GET (`/api/autoscuole/students/[id]/quiz`, dettaglio e sala quiz in
  * parallelo sul server), avviata quando la scheda si apre e tenuta in cache
@@ -15,7 +16,9 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { Btn, SidePanel, TextLink, styles as kit } from "@/components/agenda-v3/kit";
 import type { StudentQuizDetail } from "@/components/pages/Autoscuole/StudentQuizPanel";
-import { SkBar } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
+import { SceneStill } from "@/components/aula-v2/Scene";
+import { QuizFigure } from "@/components/sala-quiz/QuizFigure";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { regenerateStudentQuizCode, regenerateStudentSchede } from "@/lib/actions/sala-quiz.actions";
 import { cn } from "@/lib/utils";
@@ -125,50 +128,70 @@ export function QuizTab({
   const showSala = Boolean(data?.sala?.code);
   const salaSessions = d.recentSessions.filter((s) => s.mode === "AULA").length;
 
+  const ready = d.readinessScore;
   return (
-    <div className={t.pane}>
-      <div className={cn(t.cards, t.cards3)}>
-        <div className={t.card}>
-          <b className={t.big}>{d.readinessScore}%</b>
+    <div className={cn(t.pane, t.qzFade)}>
+      {/* un solo protagonista: la preparazione; gli altri numeri in righe calme */}
+      <div className={t.qzHero}>
+        <div className={t.qzHeroTop}>
+          <b className={t.qzBig}>{ready}%</b>
           <span>Preparazione alla teoria</span>
         </div>
-        <div className={t.card}>
-          <b className={t.big}>{n(d.examsTaken)}</b>
-          <span>
-            {d.examsTaken === 1 ? "Simulazione" : "Simulazioni"} · {d.examsPassed} {d.examsPassed === 1 ? "passata" : "passate"}
-          </span>
+        <span className={t.qzBar} aria-hidden>
+          <i style={{ transform: `scaleX(${Math.min(100, Math.max(0, ready)) / 100})` }} />
+        </span>
+      </div>
+      <div className={t.qzRows}>
+        <div className={t.qzRow}>
+          <span>Simulazioni d&apos;esame</span>
+          <b>
+            {n(d.examsTaken)} · {d.examsPassed} {d.examsPassed === 1 ? "passata" : "passate"}
+          </b>
         </div>
-        <div className={t.card}>
-          <b className={t.big}>{n(d.coverage.attemptedCount)}</b>
-          <span>Domande fatte su {n(d.coverage.totalQuestions)}</span>
+        <div className={t.qzRow}>
+          <span>Domande fatte</span>
+          <b>
+            {n(d.coverage.attemptedCount)} di {n(d.coverage.totalQuestions)}
+          </b>
         </div>
       </div>
 
       {d.totalSessions === 0 ? (
-        <p className={t.empty}>{firstName} non ha ancora fatto quiz.</p>
+        <div className={t.qzEmpty}>
+          <b>Ancora nessun quiz</b>
+          <span>Quando {firstName} inizia a esercitarsi, qui trovi gli argomenti da rivedere e le simulazioni.</span>
+        </div>
       ) : (
-        <div className={t.cols} style={{ marginTop: 16 }}>
-          <section>
-            <h3 className={t.colTitle}>Da rivedere</h3>
-            {weak.length ? (
-              weak.map((c) => {
+        <>
+          <h3 className={t.qzTitle}>Da rivedere</h3>
+          {weak.length ? (
+            <div className={t.qzGrid}>
+              {weak.map((c) => {
                 const pct = Math.round(c.correctRate);
                 return (
-                  <div key={c.chapterNumber} className={t.topic}>
-                    <span>{c.description}</span>
-                    <span className={t.bar}>
-                      <i style={{ width: `${pct}%` }} />
+                  <div key={c.chapterNumber} className={t.qzCard}>
+                    <div className={t.qzPhoto}>
+                      {c.coverUrl ? (
+                        <QuizFigure src={c.coverUrl} className={t.qzFig} />
+                      ) : c.coverScene ? (
+                        <SceneStill sceneKey={c.coverScene} />
+                      ) : null}
+                    </div>
+                    <div className={t.qzName}>{c.description}</div>
+                    <div className={t.qzPct}>{pct}% di risposte giuste</div>
+                    <span className={t.qzThin} aria-hidden>
+                      <i style={{ transform: `scaleX(${pct / 100})` }} />
                     </span>
-                    <span className={t.pct}>{pct}%</span>
                   </div>
                 );
-              })
-            ) : (
-              <p className={t.empty}>Nessun argomento indietro.</p>
-            )}
-          </section>
-          <section>
-            <h3 className={t.colTitle}>Ultime simulazioni</h3>
+              })}
+            </div>
+          ) : (
+            <p className={t.empty}>Nessun argomento indietro: {firstName} va bene su tutto.</p>
+          )}
+
+          <h3 className={t.qzTitle}>Simulazioni</h3>
+          <div>
             {exams.map((s) => {
               const min = minutes(s.startedAt, s.completedAt);
               return (
@@ -186,7 +209,13 @@ export function QuizTab({
                 </div>
               );
             })}
-            {!exams.length && <p className={t.empty}>Nessuna simulazione d&apos;esame.</p>}
+            {!exams.length && (
+              <div className={t.sess}>
+                <span>
+                  <b>Nessuna simulazione d&apos;esame</b>
+                </span>
+              </div>
+            )}
             {showSala && (
               <div className={t.sess}>
                 <span>
@@ -198,8 +227,8 @@ export function QuizTab({
                 <TextLink onClick={() => setSala(true)}>Vedi</TextLink>
               </div>
             )}
-          </section>
-        </div>
+          </div>
+        </>
       )}
 
       {host &&
@@ -300,28 +329,36 @@ function SalaPanel({ open, onClose, studentId, sala, onChanged }: { open: boolea
 
 function QuizSkeleton() {
   return (
-    <div aria-hidden>
-      <div className={cn(t.cards, t.cards3)}>
-        {[0, 1, 2].map((i) => (
-          <div key={i} className={t.card}>
-            <SkBar w={90} h={34} />
-            <span style={{ marginTop: 10 }}>
-              <SkBar w={140} h={12} />
-            </span>
+    <div aria-hidden className={t.pane}>
+      <div className={t.qzHero}>
+        <div className={t.qzHeroTop}>
+          <SkBar w={110} h={44} />
+          <SkBar w={170} h={14} />
+        </div>
+        <SkBar w="100%" h={8} />
+      </div>
+      <div className={t.qzRows}>
+        {[0, 1].map((i) => (
+          <div key={i} className={t.qzRow}>
+            <SkBar w={150} h={14} />
+            <SkBar w={90} h={14} />
           </div>
         ))}
       </div>
-      <div className={t.cols} style={{ marginTop: 16 }}>
-        {[0, 1].map((c) => (
-          <section key={c}>
-            <SkBar w={140} h={20} />
-            {[0, 1, 2].map((i) => (
-              <div key={i} className={t.sess}>
-                <SkBar w={180} h={14} />
-                <SkBar w={60} h={14} />
-              </div>
-            ))}
-          </section>
+      <div className={t.qzTitle}>
+        <SkBar w={130} h={22} />
+      </div>
+      <div className={t.qzGrid}>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className={t.qzCard}>
+            <SkBlock className={t.qzPhoto} />
+            <div className={t.qzName}>
+              <SkBar w="70%" h={14} />
+            </div>
+            <div className={t.qzPct}>
+              <SkBar w="45%" h={12} />
+            </div>
+          </div>
         ))}
       </div>
     </div>
