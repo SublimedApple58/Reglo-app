@@ -19,7 +19,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, IcoDots, Menu, MenuItem } from "@/components/agenda-v3/kit";
-import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevR, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton, FloatingField } from "@/components/pages/Autoscuole/settings-v2/AddButton";
 import { cn } from "@/lib/utils";
@@ -104,7 +104,7 @@ function ItemRow({
       dragControls={controls}
       onDragEnd={onDragEnd}
       data-testid="evaluation-item-row"
-      className="relative list-none border-b border-[#ebebeb] bg-white"
+      className="relative list-none rounded-[14px] bg-white transition-colors duration-150 ease-v2 hover:bg-tile"
       whileDrag={{ scale: 1.01, boxShadow: "0 6px 16px rgba(0,0,0,0.12)", zIndex: 1 }}
     >
       <div className="flex items-center gap-4 py-4">
@@ -119,11 +119,16 @@ function ItemRow({
         >
           <IcoGrip />
         </button>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[16px] leading-5 text-[#222222]">{item.label}</div>
-          <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]">{item.scaleMax} stelline</div>
-        </div>
-        <RowLink onClick={onEdit}>Modifica</RowLink>
+        {/* riga del mobile: il tocco sul testo apre la voce, chevron a destra */}
+        <button type="button" onClick={onEdit} className="-my-2 flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-[12px] py-2 text-left">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[16px] leading-5 text-ink">{item.label}</span>
+            <span className="mt-0.5 block text-[14px] leading-[18px] text-ink-2">{item.scaleMax} stelline</span>
+          </span>
+          <span className="shrink-0 text-ink-2">
+            <IcoChevR size={20} />
+          </span>
+        </button>
         <button
           type="button"
           aria-label={`Altre azioni per ${item.label}`}

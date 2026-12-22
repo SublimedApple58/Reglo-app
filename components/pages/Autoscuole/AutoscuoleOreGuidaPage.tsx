@@ -217,6 +217,8 @@ function AutoscuoleOreGuidaPageInner() {
   const entries = React.useMemo(() => data ?? [], [data]);
   const label = periodLabel(range, preset);
   const teamTotalMinutes = entries.reduce((sum, e) => sum + e.total.totalMinutes, 0);
+  const teamGuides = entries.reduce((sum, e) => sum + e.total.appointmentCount, 0);
+  const teamOutsideMinutes = entries.reduce((sum, e) => sum + e.total.outsideWorkingHoursMinutes, 0);
   const teamTheoryMinutes = entries.reduce((sum, e) => sum + e.total.theoryMinutes, 0);
   const lateList = entries.filter((e) => e.total.lateCancellationMinutes > 0);
   const teamOccupancy = React.useMemo(
@@ -320,13 +322,32 @@ function AutoscuoleOreGuidaPageInner() {
                 />
               </div>
             )}
-            <span className="ml-auto whitespace-nowrap text-[15px] text-[#222222]">
-              Totale {formatMinutesAsHours(teamTotalMinutes)}
-              {teamTheoryMinutes > 0 ? (
-                <span className="text-[#6a6a6a]"> · Teoria {formatMinutesAsHours(teamTheoryMinutes)}</span>
-              ) : null}
-            </span>
           </div>
+
+          {/* Come «Ore di guida» del mobile: il totale grande, la riga sotto, poi la striscia grigia dei numeri. */}
+          {data !== null ? (
+            <div className="v2-fade mb-6">
+              <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
+                {hoursHero(teamTotalMinutes).value}
+                <span className="text-[24px] tracking-[-0.5px]">{` ${hoursHero(teamTotalMinutes).unit}`}</span>
+              </div>
+              <div className="mt-1 text-[16px] leading-[22px] text-ink-2">
+                {`${teamGuides} ${teamGuides === 1 ? "guida" : "guide"} · ${label.toLowerCase()}`}
+                {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
+              </div>
+              <div className="mt-6 grid max-w-[560px] grid-cols-2 rounded-card bg-[#f7f7f7] py-4">
+                {[
+                  { v: formatMinutesAsHours(Math.max(teamTotalMinutes - teamOutsideMinutes, 0)), l: "Negli orari" },
+                  { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
+                ].map((st, i) => (
+                  <div key={st.l} className={i > 0 ? "border-l border-[#dddddd] px-5" : "px-5"}>
+                    <div className="text-[20px] font-semibold leading-6 tabular-nums text-ink">{st.v}</div>
+                    <div className="mt-0.5 text-[13px] leading-4 text-ink-2">{st.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           {entries.length > 0 && <AgendaOccupancyBand occupancy={teamOccupancy} meta={meta} />}
 
@@ -648,4 +669,11 @@ function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] })
       </div>
     </div>
   );
+}
+
+/** Totale grande del mobile: «11 h 30» → valore e unità separati («11,5» «h»). */
+function hoursHero(minutes: number): { value: string; unit: string } {
+  if (minutes < 60) return { value: String(minutes), unit: "min" };
+  const h = Math.round((minutes / 60) * 10) / 10;
+  return { value: String(h).replace(".", ","), unit: "h" };
 }

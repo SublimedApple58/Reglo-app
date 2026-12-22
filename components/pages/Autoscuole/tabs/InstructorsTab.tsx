@@ -78,7 +78,6 @@ interface InstructorsTabProps {
 
 type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice";
 
-const LIST_COLS = "md:grid-cols-[1.5fr_1.1fr_1fr_24px]";
 
 /** Riga della lista (tavola 1): avatar, nome ed email, settimana tipo, assenze. */
 function InstructorRow({
@@ -96,31 +95,22 @@ function InstructorRow({
 }) {
   const photo = useInstructorPhotoUrl(instructor.id);
   return (
+    // Riga dell'elenco del mobile: volto 48, nome, sotto settimana e assenze; niente fili né colonne.
     <button
       type="button"
       onClick={onOpen}
       data-testid="instructor-row"
-      className={cn(
-        "grid min-h-[76px] w-full cursor-pointer grid-cols-[1fr_24px] items-center gap-x-4 border-b border-[#ebebeb] py-3 text-left transition-colors duration-150 hover:bg-[#f7f7f7]",
-        LIST_COLS,
-      )}
+      className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
     >
-      <div className="flex min-w-0 items-center gap-4">
-        <NameAvatar name={instructor.name} src={photo} size={44} />
-        <div className="min-w-0">
-          <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{instructor.name}</div>
-          <div className="mt-0.5 truncate text-[14px] leading-[18px] text-[#6a6a6a] md:hidden">
-            <span className={week.todo ? "font-semibold text-[#222222]" : undefined}>{week.text}</span>
-            {absence ? ` · ${absence}` : ""}
-          </div>
-          <div className="mt-0.5 hidden truncate text-[14px] leading-[18px] text-[#6a6a6a] md:block">{email ?? " "}</div>
+      <NameAvatar name={instructor.name} src={photo} size={48} />
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-[16px] leading-5 text-ink">{instructor.name}</div>
+        <div className="mt-0.5 truncate text-[14px] leading-[18px] text-ink-2">
+          <span className={week.todo ? "text-ink" : undefined}>{week.text}</span>
+          {absence ? ` · ${absence}` : email ? ` · ${email}` : ""}
         </div>
       </div>
-      <div className={cn("hidden min-w-0 pr-4 text-[14px] leading-5 tabular-nums md:block", week.todo ? "font-semibold text-[#222222]" : "text-[#6a6a6a]")}>
-        {week.text}
-      </div>
-      <div className="hidden min-w-0 pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">{absence}</div>
-      <span className="justify-self-end text-[#222222]">
+      <span className="text-ink-2">
         <IcoChevR size={20} />
       </span>
     </button>
@@ -203,8 +193,13 @@ export default function InstructorsTab({
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
       {/* Lista: resta montata sotto il dettaglio, così il ritorno è immediato e la ricerca resta com'era. */}
       <div className={selected ? "hidden" : undefined}>
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">Istruttori</h2>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Istruttori</h2>
+            <p className="mt-1 text-[15px] leading-5 text-ink-2">
+              {instructors.length === 1 ? "1 istruttore" : `${instructors.length} istruttori`} nell&apos;autoscuola
+            </p>
+          </div>
           <div className="flex items-center gap-3">
             <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
             <PrimaryButton onClick={() => setAdding(true)} testId="add-instructor">
@@ -213,12 +208,6 @@ export default function InstructorsTab({
               <span className="sm:hidden">Aggiungi</span>
             </PrimaryButton>
           </div>
-        </div>
-        <div className={cn("hidden h-11 items-center border-b border-[#ebebeb] text-[14px] text-[#6a6a6a] md:grid", LIST_COLS)}>
-          <span>Istruttore</span>
-          <span>Settimana tipo</span>
-          <span>Assenze</span>
-          <span />
         </div>
         {shown.map((instructor) => (
           <InstructorRow

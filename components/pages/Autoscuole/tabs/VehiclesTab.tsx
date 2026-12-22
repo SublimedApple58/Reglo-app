@@ -81,7 +81,6 @@ export type VehiclesTabProps = {
   availabilityEditor: React.ReactNode;
 };
 
-const LIST_COLS = "md:grid-cols-[1.4fr_.75fr_1.15fr_1.2fr_24px]";
 
 /** Miniatura: l'auto 3D di Reglo Road del colore del veicolo, la moto a linea. */
 function VehicleThumb({ vehicle, big, tint }: { vehicle: VehicleDetail; big?: boolean; tint?: string | null }) {
@@ -94,11 +93,7 @@ function VehicleThumb({ vehicle, big, tint }: { vehicle: VehicleDetail; big?: bo
       )}
     >
       {moto ? (
-        <svg width={big ? 44 : 28} height={big ? 44 : 28} viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <circle cx="5.5" cy="17" r="3" />
-          <circle cx="18.5" cy="17" r="3" />
-          <path d="M5.5 17 9 10h5l4.5 7M14 10l-1.5-3H10M9 10l3 7" />
-        </svg>
+        <img src="/images/v2/3d/moto@3x.png" alt="" className={big ? "w-[64px]" : "w-[40px]"} />
       ) : (
         <img src={roadCarImages(vehicle.color ?? nearestCarColor(tint)).threeQuarter} alt="" className={big ? "w-[104px]" : "w-[60px]"} />
       )}
@@ -164,8 +159,15 @@ export default function VehiclesTab({
     <div>
       {/* Lista: resta montata sotto il dettaglio (ritorno immediato). */}
       <div className={detailVehicle ? "hidden" : undefined}>
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">Veicoli</h2>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
+            {vehiclesEnabled ? (
+              <p className="mt-1 text-[15px] leading-5 text-ink-2">
+                {vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`} nell&apos;autoscuola
+              </p>
+            ) : null}
+          </div>
           {vehiclesEnabled ? (
             <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
               <IcoPlus size={16} />
@@ -176,13 +178,7 @@ export default function VehiclesTab({
 
         {vehiclesEnabled ? (
           <div className="mb-12">
-            <div className={cn("hidden h-11 items-center border-b border-[#ebebeb] text-[14px] text-[#6a6a6a] md:grid", LIST_COLS)}>
-              <span>Veicolo</span>
-              <span>Patente</span>
-              <span>Uso</span>
-              <span>Orari</span>
-              <span />
-            </div>
+            {/* Righe del mobile (`VehiclesScreen`): foto, nome, sotto targa, patente e uso; niente colonne. */}
             {vehicles.map((vehicle) => {
               const hours = hoursText(vehicle);
               return (
@@ -191,38 +187,26 @@ export default function VehiclesTab({
                   key={vehicle.id}
                   data-testid="vehicle-card"
                   onClick={() => openDetail(vehicle, "disp")}
-                  className={cn(
-                    "grid min-h-[76px] w-full cursor-pointer grid-cols-[1fr_24px] items-center gap-x-4 border-b border-[#ebebeb] py-3 text-left transition-colors duration-150 hover:bg-[#f7f7f7]",
-                    LIST_COLS,
-                  )}
+                  className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
                 >
-                  <div className={cn("flex min-w-0 items-center gap-4", vehicle.status === "inactive" && "opacity-50")}>
+                  <div className={cn("flex min-w-0 flex-1 items-center gap-4", vehicle.status === "inactive" && "opacity-50")}>
                     <VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />
                     <div className="min-w-0">
-                      <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{vehicle.name}</div>
-                      <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-[#6a6a6a]">
-                        <span className="hidden md:inline">{vehicle.plate ?? ""}</span>
-                        <span className="md:hidden">
-                          {[vehicle.plate, `${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`, hours.text].filter(Boolean).join(" · ")}
-                        </span>
+                      <div className="truncate text-[16px] leading-5 text-ink">{vehicle.name}</div>
+                      <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">
+                        {[vehicle.plate, `${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`, usageText(vehicle)].filter(Boolean).join(" · ")}
+                        {hours.strong ? <span className="text-ink">{` · ${hours.text}`}</span> : null}
                       </div>
                     </div>
                   </div>
-                  <div className="hidden min-w-0 pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">
-                    {vehicle.licenseCategory} · {transmissionLabel(vehicle.transmission)}
-                  </div>
-                  <div className="hidden min-w-0 truncate pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">{usageText(vehicle)}</div>
-                  <div className={cn("hidden min-w-0 truncate whitespace-nowrap pr-2 text-[14px] leading-5 tabular-nums md:block", hours.strong ? "font-semibold text-[#222222]" : "text-[#6a6a6a]")}>
-                    {hours.text}
-                  </div>
-                  <span className="justify-self-end text-[#222222]">
+                  <span className="text-ink-2">
                     <IcoChevR size={20} />
                   </span>
                 </button>
               );
             })}
             {!vehicles.length ? (
-              <div className="border-b border-[#ebebeb] py-6">
+              <div className="py-6">
                 <div className="text-[16px] text-[#222222]">Nessun veicolo</div>
                 <div className="mt-1 text-[14px] text-[#6a6a6a]">Aggiungi le auto e le moto dell&apos;autoscuola per assegnarle alle guide.</div>
               </div>

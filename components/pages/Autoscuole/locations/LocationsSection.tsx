@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Skeleton } from "@/components/ui/skeleton";
 import { IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevR, OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { getAutoscuolaSettings, updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import {
   locationsByLicenseEnabled,
@@ -342,10 +342,10 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
 
   return (
     <FadeIn>
-      {/* ── Sede: foto a sinistra, righe a destra (a 390 px la foto sta sopra) ── */}
+      {/* ── Sede: copertina larga in alto e righe sotto, come la «Sede principale» del mobile ── */}
       <section className="mt-2">
-        <SectionHead title="Sede" />
-        <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
+        <SectionHead title="Sede principale" />
+        <div className="mt-4 flex flex-col gap-4">
           <SedeCoverCard
             name={sede.name}
             coverPhotoUrl={sede.coverPhotoUrl ?? null}
@@ -373,7 +373,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
       {/* ── Luoghi guida: righe di solo testo ── */}
       <section className="mt-12">
         <SectionHead
-          title="Luoghi guida"
+          title="Altri luoghi"
           sub="Dove le guide possono partire, oltre alla sede."
           action={
             <OutlineButton onClick={() => setEditing({ mode: "custom" })}>
@@ -383,7 +383,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
           }
         />
         {customs.length === 0 ? (
-          <p className="border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">
+          <p className="py-5 text-[14px] leading-5 text-[#6a6a6a]">
             Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
           </p>
         ) : (
@@ -391,10 +391,15 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
             <div
               key={loc.id}
               data-testid={`location-row-${loc.id}`}
-              className="flex items-center gap-4 border-b border-[#ebebeb] py-5"
+              className="-mx-3 flex items-center gap-2 rounded-[14px] px-3 py-3.5 transition-colors duration-150 ease-v2 hover:bg-tile"
             >
+              <button
+                type="button"
+                onClick={() => setEditing({ mode: "custom", initial: editInitial(loc) })}
+                className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-left"
+              >
               <div className="min-w-0 flex-1">
-                <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{loc.name}</div>
+                <div className="truncate text-[16px] leading-5 text-ink">{loc.name}</div>
                 <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a] [overflow-wrap:anywhere]">
                   {addressLabel(loc)}
                 </div>
@@ -404,7 +409,8 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
                   </div>
                 ) : null}
               </div>
-              <RowLink onClick={() => setEditing({ mode: "custom", initial: editInitial(loc) })}>Modifica</RowLink>
+                <span className="shrink-0 text-ink-2"><IcoChevR size={20} /></span>
+              </button>
               <button
                 type="button"
                 aria-label={`Altre azioni per ${loc.name}`}
