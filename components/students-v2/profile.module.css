@@ -805,3 +805,82 @@
 .links a:hover {
   background: #e8e8e8;
 }
+
+/* ── Piano ui/009: struttura da desktop ─────────────────────────────────────
+   Le tessere diventano righe «voce · valore · Modifica» (Info personali di
+   Airbnb) che aprono il pannello laterale; «Da pagare» è una striscia. */
+.tileAct {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    border-top: 1px solid var(--line);
+  }
+  .tile {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 24px;
+    min-height: 72px;
+    padding: 16px 0;
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .tile:hover {
+    box-shadow: none;
+  }
+  .tile:active {
+    transform: none;
+  }
+  .tile .tileIc {
+    display: none;
+  }
+  .tile h3 {
+    margin: 0;
+    font-size: 16px;
+    line-height: 20px;
+    font-weight: 400;
+    letter-spacing: 0;
+  }
+  .tile .tileSub {
+    margin: 0;
+    font-size: 16px;
+    line-height: 20px;
+  }
+  .tileAct {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 12px;
+    background: #f2f2f2;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink, #222222);
+    transition: background-color 200ms var(--ease, ease);
+  }
+  .tile:hover .tileAct {
+    background: #e8e8e8;
+  }
+  .hero {
+    padding: 12px 16px 12px 20px;
+    gap: 16px;
+    border-radius: var(--r-card);
+    min-height: 80px;
+  }
+  .heroArt {
+    width: 56px;
+    height: 56px;
+  }
+  .heroTx h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .heroTx p {
+    font-size: 14px;
+  }
+}

@@ -1686,6 +1686,10 @@ export function StudentProfile({
                 <TileIcon src={t.icon} />
                 <h3>{t.title}</h3>
                 <div className={p.tileSub}>{sub(t.text)}</div>
+                {/* sul desktop (piano ui/009) la tessera è una riga «voce · valore · Modifica», come le Info personali di Airbnb */}
+                <span className={p.tileAct} aria-hidden>
+                  Modifica
+                </span>
               </button>
             ))}
           </div>
