@@ -235,9 +235,11 @@ function AutoscuoleOreGuidaPageInner() {
       minutes: entries.reduce((sum, e) => sum + (e.buckets[i]?.totalMinutes ?? 0), 0),
     }));
   }, [entries]);
-  const barFullMinutes = React.useMemo(() => {
-    const max = Math.max(0, ...entries.flatMap((e) => e.buckets.map((b) => b.totalMinutes)));
-    return max > 0 ? max : 60;
+  // i bucket sono giorni o settimane (lunedì): due date consecutive a 7 giorni = settimane
+  const teamWeekly = React.useMemo(() => {
+    const b = entries[0]?.buckets ?? [];
+    if (b.length < 2) return false;
+    return (Date.parse(b[1].startDate) - Date.parse(b[0].startDate)) / 86_400_000 >= 6;
   }, [entries]);
 
   const handleExport = () => {
@@ -365,7 +367,7 @@ function AutoscuoleOreGuidaPageInner() {
                 ))}
               </div>
               </div>
-              {teamTotalMinutes > 0 && teamBuckets.length > 0 ? <DayByDay buckets={teamBuckets} /> : null}
+              {teamTotalMinutes > 0 && teamBuckets.length > 0 ? <DayByDay buckets={teamBuckets} weekly={teamWeekly} /> : null}
             </div>
           ) : null}
 
@@ -382,7 +384,7 @@ function AutoscuoleOreGuidaPageInner() {
               {/* Righe del mobile su due elenchi: volto, nome, UNA riga (svolte · in agenda), barre piccole a destra */}
               <div className={cn("grid grid-cols-1 gap-x-12 transition-opacity md:grid-cols-2", loading && "opacity-60")}>
                 {entries.map((entry) => (
-                  <InstructorHoursCard key={entry.instructorId} entry={entry} barFullMinutes={barFullMinutes} />
+                  <InstructorHoursCard key={entry.instructorId} entry={entry} />
                 ))}
               </div>
               {lateList.length > 0 && (
@@ -417,12 +419,12 @@ function HoursCardSkeleton() {
 
 
 /** «Giorno per giorno» del mobile: barre nere piene, giorni sotto; i giorni vuoti restano senza barra. */
-function DayByDay({ buckets }: { buckets: Array<{ key: string; label: string; minutes: number }> }) {
+function DayByDay({ buckets, weekly }: { buckets: Array<{ key: string; label: string; minutes: number }>; weekly: boolean }) {
   const max = Math.max(60, ...buckets.map((b) => b.minutes));
   const every = buckets.length <= 7 ? 1 : Math.ceil(buckets.length / 7);
   return (
     <div className="w-full max-w-[520px] lg:w-[46%]">
-      <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">Giorno per giorno</div>
+      <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">{weekly ? "Settimana per settimana" : "Giorno per giorno"}</div>
       <div className="mt-5 flex h-[132px] items-end gap-2 border-b border-[#ebebeb]">
         {buckets.map((b) => (
           <div
@@ -444,8 +446,8 @@ function DayByDay({ buckets }: { buckets: Array<{ key: string; label: string; mi
   );
 }
 
-/** Riga istruttore: volto, nome, svolte · in agenda, barre del periodo piccole a destra. */
-function InstructorHoursCard({ entry, barFullMinutes }: { entry: InstructorHoursRange; barFullMinutes: number }) {
+/** Riga istruttore come il mobile: volto, nome, svolte · in agenda. Il grafico sta in cima, per tutta l'autoscuola. */
+function InstructorHoursCard({ entry }: { entry: InstructorHoursRange }) {
   const occ = entry.occupancy;
   const line = [
     `Svolte ${formatMinutesAsHours(entry.total.totalMinutes)}`,
@@ -461,20 +463,6 @@ function InstructorHoursCard({ entry, barFullMinutes }: { entry: InstructorHours
         <div className="truncate text-[16px] leading-5 text-ink">{entry.instructorName}</div>
         <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">{line}</div>
       </div>
-      {entry.total.totalMinutes > 0 ? (
-      <div className="flex h-8 w-[120px] shrink-0 items-end gap-[3px]" aria-hidden>
-        {entry.buckets.map((bucket) => (
-          <div
-            key={bucket.key}
-            title={bucket.totalMinutes > 0 ? `${bucket.label}: ${formatMinutesAsHours(bucket.totalMinutes)}` : undefined}
-            className={cn("min-w-[2px] flex-1 rounded-t-[2px]", bucket.totalMinutes > 0 ? "bg-ink" : "bg-transparent")}
-            style={{
-              height: `${bucket.totalMinutes <= 0 ? 0 : Math.min(32, Math.max(4, Math.round((bucket.totalMinutes / barFullMinutes) * 32)))}px`,
-            }}
-          />
-        ))}
-      </div>
-      ) : null}
     </div>
   );
 }
