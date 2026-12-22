@@ -6,6 +6,7 @@ import { auth } from '@/auth';
 import Shell from '../auth-shell';
 import { MARKETING_HOME_URL } from '../marketing-links';
 import SignUpForm from './sign-up-form';
+import { Icon3D } from '@/components/ui/v2/icon-3d';
 
 export const metadata: Metadata = {
   title: 'Crea il tuo account',
@@ -34,6 +35,8 @@ const SignUpPage = async (props: {
 
   return (
     <Shell locale={locale}>
+      {/* icona 3D del benvenuto del mobile, sopra il titolo */}
+      <Icon3D name="penna" size={72} className="mb-6" />
       <h1 className="mb-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Crea il tuo account
       </h1>

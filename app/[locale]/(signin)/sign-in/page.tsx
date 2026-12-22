@@ -7,6 +7,7 @@ import Shell from '../auth-shell';
 import { MARKETING_HOME_URL } from '../marketing-links';
 import { prisma } from '@/db/prisma';
 import { signOutUser } from '@/lib/actions/user.actions';
+import { Icon3D } from '@/components/ui/v2/icon-3d';
 
 export const metadata: Metadata = {
   title: 'Accedi',
@@ -100,6 +101,8 @@ const SignInPage = async (props: {
 
   return (
     <Shell locale={locale}>
+      {/* icona 3D del benvenuto del mobile, sopra il titolo */}
+      <Icon3D name="chiavi" size={72} className="mb-6" />
       <h1 className="mb-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Bentornato su Reglo
       </h1>

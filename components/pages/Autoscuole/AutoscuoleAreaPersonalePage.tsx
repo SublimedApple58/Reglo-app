@@ -12,6 +12,7 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { SkCard, SkListRows, SkSectionTitle } from "@/components/ui/skeleton-v2";
 import { LineIcon } from "@/components/ui/line-icon";
+import { Icon3D } from "@/components/ui/v2/icon-3d";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { EmptyState, ListRow, ListSection } from "@/components/ui/v2";
 import { Input } from "@/components/ui/input";
@@ -471,12 +472,14 @@ export function AbbonamentoPane() {
     <div className="v2-fade">
       {/* Protagonista: il piano, card 24 con ombra card del mobile */}
       <div className="max-w-[560px] rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
+        {/* testata della `RowCard` del mobile: icona 3D, titolo e riga, comando secondario vero */}
+        <div className="flex items-center gap-4">
+          <Icon3D name="certificato" size={56} />
+          <div className="min-w-0 flex-1">
             <div className="text-t-title text-ink">Il tuo piano</div>
-            <div className="mt-1 text-t-meta text-ink-2">{plan ? renewLabel : "Lo attiva il team Reglo"}</div>
+            <div className="mt-0.5 text-t-meta text-ink-2">{plan ? renewLabel : "Lo attiva il team Reglo"}</div>
           </div>
-          <Button type="button" variant="link" onClick={() => router.push("/user/autoscuole/assistenza")}>
+          <Button type="button" variant="secondary" size="sm" onClick={() => router.push("/user/autoscuole/assistenza")}>
             Gestisci
           </Button>
         </div>
