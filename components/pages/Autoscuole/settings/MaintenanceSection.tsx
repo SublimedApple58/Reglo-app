@@ -72,7 +72,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="shrink-0 cursor-pointer whitespace-nowrap text-base font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
+            className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
           >
             Attiva
           </button>
@@ -158,7 +158,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
                 setOpen(false);
                 reset();
               }}
-              className="h-12 px-5 text-[16px] underline underline-offset-2"
+              className="h-12 px-5 text-[16px]"
             >
               Annulla
             </Button>

@@ -1805,7 +1805,8 @@ export function AutoscuoleResourcesPage({
                         label={pane.label}
                         onClick={() => goToPane(pane.key)}
                         aria-current={configTab === pane.key ? "page" : undefined}
-                        className={cn("min-h-[60px] py-4", configTab === pane.key && "bg-tile font-medium")}
+                        chevron={false}
+                        className={cn("min-h-[56px] py-3.5", configTab === pane.key && "bg-tile font-medium")}
                       />
                     ))}
                   </ListSection>

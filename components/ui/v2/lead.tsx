@@ -53,16 +53,17 @@ export function LeadCard({
     <Tag
       {...(onClick ? { type: "button" as const, onClick } : {})}
       className={cn(
-        "flex min-h-[168px] w-full items-center gap-6 rounded-hero bg-white px-8 py-7 text-left shadow-[var(--shadow-v2-card)] transition-[box-shadow,transform] duration-200 ease-v2",
+        // piano ui/009: sul desktop è una striscia sopra il contenuto, non una card grande
+        "flex min-h-[168px] w-full items-center gap-6 rounded-hero bg-white px-8 py-7 text-left shadow-[var(--shadow-v2-card)] transition-[box-shadow,transform] duration-200 ease-v2 lg:min-h-[80px] lg:gap-4 lg:rounded-card lg:py-3 lg:pl-5 lg:pr-4",
         onClick && "cursor-pointer hover:shadow-[var(--shadow-v2-card-hover)] active:scale-[0.99]",
         className,
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- icone 3D statiche, stessi file del mobile */}
-      <img src={art} alt="" draggable={false} className="size-[96px] shrink-0 select-none object-contain" />
+      <img src={art} alt="" draggable={false} className="size-[96px] shrink-0 select-none object-contain lg:size-14" />
       <span className="flex min-w-0 flex-1 flex-col">
-        <span className="text-[25px] font-semibold leading-[30px] tracking-[-0.4px] text-ink">{title}</span>
-        {sub ? <span className="mt-1 text-[16px] leading-[22px] text-ink-2">{sub}</span> : null}
+        <span className="text-[25px] font-semibold leading-[30px] tracking-[-0.4px] text-ink lg:text-[18px] lg:leading-6 lg:tracking-[-0.2px]">{title}</span>
+        {sub ? <span className="mt-1 text-[16px] leading-[22px] text-ink-2 lg:mt-0.5 lg:text-[14px] lg:leading-[18px]">{sub}</span> : null}
         {children}
       </span>
       {cta ? (
@@ -78,7 +79,7 @@ export function LeadCard({
               : undefined
           }
           className={cn(
-            "inline-flex h-12 shrink-0 cursor-pointer items-center rounded-[12px] px-[22px] text-[16px] font-semibold transition-colors duration-200",
+            "inline-flex h-12 shrink-0 cursor-pointer items-center rounded-[12px] px-[22px] text-[16px] font-semibold transition-colors duration-200 lg:h-10 lg:px-4 lg:text-[14px]",
             ctaVariant === "primary" ? "bg-ink text-white hover:bg-black" : "bg-[#f2f2f2] text-ink hover:bg-[#ebebeb]",
           )}
         >
