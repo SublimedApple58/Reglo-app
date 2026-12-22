@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 /**
  * Top nav del redesign Airbnb: tab centrali con icona 3D sopra la label e
  * underline nera sull'attiva (stile tri-tab category picker). Icone 3D del set
- * mobile (`public/images/v2/3d`, Tiziano 22/12/2026): agenda, persone, auto, telefono. Dashboard non
+ * mobile (`public/images/v2/3d`, Tiziano 22/12/2026): agenda, persone, telefono; Road = lo spillo (l'auto rossa è solo dei veicoli). Dashboard non
  * esiste più: la landing è l'Agenda. Configurazione/Pagamenti/Utenti vivono
  * nel menu hamburger della shell.
  */
@@ -21,7 +21,7 @@ const navItems = [
   { label: "Agenda", tab: "agenda", icon: "/images/v2/3d/agenda@3x.png" },
   { label: "Allievi", tab: "students", icon: "/images/v2/3d/persone@3x.png" },
   // Reglo Road (REG-638): solo se il modulo è acceso dal backoffice.
-  { label: "Road", tab: "road", icon: "/images/v2/3d/auto@3x.png" },
+  { label: "Road", tab: "road", icon: "/images/nav/road-3d.png" },
   { label: "Segretaria", tab: "voice", icon: "/images/v2/3d/telefono@3x.png" },
 ] as const;
 
