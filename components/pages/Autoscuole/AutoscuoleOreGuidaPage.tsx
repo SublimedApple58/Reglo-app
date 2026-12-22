@@ -4,8 +4,6 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/v2";
 import { IconDownload } from "@tabler/icons-react";
 import React from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { useAtomValue } from "jotai";
@@ -178,7 +176,6 @@ export function AutoscuoleOreGuidaPage() {
 
 function AutoscuoleOreGuidaPageInner() {
 
-  const router = useRouter();
   const [preset, setPreset] = React.useState<PresetKey>("settimana");
   const [range, setRange] = React.useState<Range>(() => presetRange("settimana"));
   const [data, setData] = React.useState<InstructorHoursRange[] | null>(null);
@@ -218,8 +215,6 @@ function AutoscuoleOreGuidaPageInner() {
   const teamTotalMinutes = entries.reduce((sum, e) => sum + e.total.totalMinutes, 0);
   const teamGuides = entries.reduce((sum, e) => sum + e.total.appointmentCount, 0);
   const teamOutsideMinutes = entries.reduce((sum, e) => sum + e.total.outsideWorkingHoursMinutes, 0);
-  const teamTheoryMinutes = entries.reduce((sum, e) => sum + e.total.theoryMinutes, 0);
-  const lateList = entries.filter((e) => e.total.lateCancellationMinutes > 0);
   const teamOccupancy = React.useMemo(
     () => sumOccupancy(entries.map((e) => e.occupancy)),
     [entries],
@@ -252,30 +247,10 @@ function AutoscuoleOreGuidaPageInner() {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white"
+      // Piano ui/009: sotto la testata della web app, niente «Fatto» da foglio del telefono.
+      className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
       data-testid="autoscuole-ore-guida-page"
     >
-      {/* ── Header overlay ── */}
-      <div className="h-[72px] shrink-0 border-b border-[#dddddd]">
-        {/* Stesso container della top bar principale: logo sempre nello stesso punto */}
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-10">
-          <Image
-            src="/images/nav/logo-reglo-tight.png"
-            alt="Reglo"
-            width={30}
-            height={30}
-            className="select-none object-contain"
-          />
-          <button
-            type="button"
-            onClick={() => router.push("/user/autoscuole")}
-            className="cursor-pointer select-none rounded-[var(--radius)] bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
-          >
-            Fatto
-          </button>
-        </div>
-      </div>
-
       {/* ── Contenuto ── */}
       <div className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-10">
@@ -334,37 +309,30 @@ function AutoscuoleOreGuidaPageInner() {
             )}
           </div>
 
-          {/* Come «Ore di guida» del mobile, senza card: il totale grande = guide SVOLTE (presenza segnata),
-              sotto la striscia grigia con quanto dell'agenda è preso (anche le guide da segnare) e il fuori orario. */}
+          {/* Piano ui/009: cruscotto da desktop. Numeri in riga (senza card), grafico largo, tabella istruttori. */}
           {data !== null ? (
-            <div className="v2-enter mb-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
-              <div className="min-w-0">
-              <div className="min-w-0">
-                <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
-                  {hoursHero(teamTotalMinutes).value}
-                  <span className="text-[24px] tracking-[-0.5px]">{` ${hoursHero(teamTotalMinutes).unit}`}</span>
-                </div>
-                <div className="mt-1 text-[16px] leading-[22px] text-ink-2">
-                  {`Svolte · ${teamGuides === 1 ? "1 guida" : `${teamGuides} guide`} · ${label.toLowerCase()}`}
-                  {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
-                </div>
-              </div>
-              <div className="mt-6 grid max-w-[560px] grid-cols-2 rounded-card bg-[#f7f7f7] py-4">
+            <div className="v2-enter mb-12">
+              <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
                 {[
+                  { v: formatMinutesAsHours(teamTotalMinutes), l: "Svolte" },
+                  { v: String(teamGuides), l: teamGuides === 1 ? "Guida" : "Guide" },
                   {
                     v: teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null ? formatMinutesAsHours(teamOccupancy.busyMinutes) : "—",
                     l: "In agenda",
                   },
                   { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
                 ].map((st, i) => (
-                  <div key={st.l} className={i > 0 ? "border-l border-[#dddddd] px-5" : "px-5"}>
-                    <div className="text-[20px] font-semibold leading-6 tabular-nums text-ink">{st.v}</div>
-                    <div className="mt-0.5 text-[13px] leading-4 text-ink-2">{st.l}</div>
+                  <div key={st.l} className={cn("px-0 md:px-8", i > 0 && "md:border-l md:border-[#ebebeb]", i === 0 && "md:pl-0")}>
+                    <div className={cn("font-semibold tabular-nums text-ink", i === 0 ? "text-[40px] leading-[48px] tracking-[-1px]" : "text-[28px] leading-[48px] tracking-[-0.6px]")}>{st.v}</div>
+                    <div className="mt-0.5 text-[14px] leading-[18px] text-ink-2">{st.l}</div>
                   </div>
                 ))}
               </div>
-              </div>
-              {teamTotalMinutes > 0 && teamBuckets.length > 0 ? <DayByDay buckets={teamBuckets} weekly={teamWeekly} /> : null}
+              {teamTotalMinutes > 0 && teamBuckets.length > 0 ? (
+                <div className="mt-12">
+                  <DayByDay buckets={teamBuckets} weekly={teamWeekly} />
+                </div>
+              ) : null}
             </div>
           ) : null}
 
@@ -378,17 +346,12 @@ function AutoscuoleOreGuidaPageInner() {
             <EmptyState icon="persone" title="Nessun istruttore" text="Quando aggiungi un istruttore, qui trovi le sue ore." />
           ) : (
             <FadeIn>
-              {/* Righe del mobile su due elenchi: volto, nome, UNA riga (svolte · in agenda), barre piccole a destra */}
-              <div className={cn("grid grid-cols-1 gap-x-12 transition-opacity md:grid-cols-2", loading && "opacity-60")}>
+              <HoursTable entries={entries} dimmed={loading} />
+              <div className={cn("md:hidden", loading && "opacity-60")}>
                 {entries.map((entry) => (
                   <InstructorHoursCard key={entry.instructorId} entry={entry} />
                 ))}
               </div>
-              {lateList.length > 0 && (
-                <div className="mt-10 max-w-[560px]">
-                  <LateCancellationsCard entries={lateList} />
-                </div>
-              )}
             </FadeIn>
           )}
         </div>
@@ -420,15 +383,15 @@ function DayByDay({ buckets, weekly }: { buckets: Array<{ key: string; label: st
   const max = Math.max(60, ...buckets.map((b) => b.minutes));
   const every = buckets.length <= 7 ? 1 : Math.ceil(buckets.length / 7);
   return (
-    <div className="w-full max-w-[520px] lg:w-[46%]">
+    <div className="w-full">
       <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">{weekly ? "Settimana per settimana" : "Giorno per giorno"}</div>
-      <div className="mt-5 flex h-[132px] items-end gap-2 border-b border-[#ebebeb]">
+      <div className="mt-5 flex h-[180px] items-end gap-2 border-b border-[#ebebeb]">
         {buckets.map((b) => (
           <div
             key={b.key}
             title={b.minutes > 0 ? `${b.label}: ${formatMinutesAsHours(b.minutes)}` : undefined}
             className="min-w-[3px] flex-1 rounded-t-[6px] bg-ink transition-[height] duration-300 ease-v2"
-            style={{ height: b.minutes > 0 ? `${Math.max(6, Math.round((b.minutes / max) * 132))}px` : 0 }}
+            style={{ height: b.minutes > 0 ? `${Math.max(6, Math.round((b.minutes / max) * 180))}px` : 0 }}
           />
         ))}
       </div>
@@ -464,61 +427,88 @@ function InstructorHoursCard({ entry }: { entry: InstructorHoursRange }) {
   );
 }
 
-/** Card "Cancellazioni tardive" del proto: ore del periodo per istruttore, in rosso. */
-function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] }) {
-  const [infoOpen, setInfoOpen] = React.useState(false);
-  return (
-    <div className="flex flex-col rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)]">
-      <div className="mb-4 flex items-center gap-1.5">
-        <span className="text-base font-semibold text-[#222222]">Cancellazioni tardive</span>
-        <span
-          className="relative inline-flex items-center"
-          onMouseEnter={() => setInfoOpen(true)}
-          onMouseLeave={() => setInfoOpen(false)}
-          onClick={() => setInfoOpen((prev) => !prev)}
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            className="flex-none cursor-pointer"
-          >
-            <circle cx="7" cy="7" r="6" stroke="#b0b0b0" strokeWidth="1.2" />
-            <path d="M7 6.2v3.3" stroke="#b0b0b0" strokeWidth="1.4" strokeLinecap="round" />
-            <circle cx="7" cy="4.2" r="0.85" fill="#b0b0b0" />
-          </svg>
-          {infoOpen && (
-            <div className="absolute bottom-[calc(100%+8px)] left-1/2 z-[300] w-[235px] -translate-x-1/2 rounded-[8px] bg-[#222222] px-[11px] py-[9px] text-[11.5px] font-normal leading-[1.45] text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)]">
-              <b className="font-semibold">Cancellazioni tardive:</b> non dipende dagli istruttori,
-              sono gli allievi che annullano la guida oltre il preavviso.
-              <span className="absolute left-1/2 top-full -translate-x-1/2 border-[5px] border-transparent border-t-[#222222]" />
-            </div>
-          )}
-        </span>
-      </div>
-      <div>
-        {entries.map((entry) => (
-          <div
-            key={entry.instructorId}
-            className="flex items-center justify-between gap-3 border-t border-[#ebebeb] py-[11px] first:border-t-0"
-          >
-            <span className="min-w-0 truncate text-sm font-semibold text-[#222222]">
-              {entry.instructorName}
-            </span>
-            <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-[#c0444a]">
-              {formatMinutesAsHours(entry.total.lateCancellationMinutes)}
-            </span>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+type SortKey = "name" | "done" | "guides" | "agenda" | "outside" | "theory" | "late";
 
-/** Totale grande del mobile: «11 h 30» → valore e unità separati («11,5» «h»). */
-function hoursHero(minutes: number): { value: string; unit: string } {
-  if (minutes > 0 && minutes < 60) return { value: String(minutes), unit: "min" };
-  const h = Math.round((minutes / 60) * 10) / 10;
-  return { value: String(h).replace(".", ","), unit: "h" };
+/** Tabella istruttori del cruscotto: colonne ordinabili al tocco dell'intestazione. */
+function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimmed: boolean }) {
+  const [sort, setSort] = React.useState<{ key: SortKey; dir: 1 | -1 }>({ key: "done", dir: -1 });
+  const value = (e: InstructorHoursRange, k: SortKey): number | string => {
+    switch (k) {
+      case "name":
+        return e.instructorName.toLocaleLowerCase("it");
+      case "done":
+        return e.total.totalMinutes;
+      case "guides":
+        return e.total.appointmentCount;
+      case "agenda":
+        return e.occupancy.availableMinutes > 0 ? e.occupancy.ratio : -1;
+      case "outside":
+        return e.total.outsideWorkingHoursMinutes;
+      case "theory":
+        return e.total.theoryMinutes;
+      case "late":
+        return e.total.lateCancellationMinutes;
+    }
+  };
+  const rows = [...entries].sort((a, b) => {
+    const x = value(a, sort.key);
+    const y = value(b, sort.key);
+    return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
+  });
+  const showTheory = entries.some((e) => e.total.theoryMinutes > 0);
+  const showLate = entries.some((e) => e.total.lateCancellationMinutes > 0);
+  const cols: Array<{ k: SortKey; l: string; right?: boolean }> = [
+    { k: "name", l: "Istruttore" },
+    { k: "done", l: "Svolte", right: true },
+    { k: "guides", l: "Guide", right: true },
+    { k: "agenda", l: "In agenda", right: true },
+    { k: "outside", l: "Fuori orario", right: true },
+    ...(showTheory ? [{ k: "theory" as const, l: "Teoria", right: true }] : []),
+    ...(showLate ? [{ k: "late" as const, l: "Annullate tardi", right: true }] : []),
+  ];
+  const toggle = (k: SortKey) => setSort((cur) => (cur.key === k ? { key: k, dir: cur.dir === 1 ? -1 : 1 } : { key: k, dir: k === "name" ? 1 : -1 }));
+  const h = (m: number) => (m > 0 ? formatMinutesAsHours(m) : "—");
+  return (
+    <table className={cn("hidden w-full border-collapse text-left transition-opacity md:table", dimmed && "opacity-60")} data-testid="ore-guida-table">
+      <thead>
+        <tr className="border-b border-[#ebebeb]">
+          {cols.map((c) => (
+            <th key={c.k} className={cn("py-3 font-normal", c.right ? "pl-4 text-right" : "pr-4")} aria-sort={sort.key === c.k ? (sort.dir === 1 ? "ascending" : "descending") : undefined}>
+              <button
+                type="button"
+                onClick={() => toggle(c.k)}
+                className={cn(
+                  "inline-flex cursor-pointer items-center gap-1 text-[14px] leading-[18px] transition-colors duration-150 hover:text-ink",
+                  sort.key === c.k ? "text-ink" : "text-ink-2",
+                )}
+              >
+                {c.l}
+                <span className={cn("inline-block w-3 text-[10px] transition-opacity duration-150", sort.key === c.k ? "opacity-100" : "opacity-0")}>
+                  {sort.dir === 1 ? "▲" : "▼"}
+                </span>
+              </button>
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((e) => (
+          <tr key={e.instructorId} className="border-b border-[#ebebeb] text-[16px] leading-5 text-ink">
+            <td className="py-3 pr-4">
+              <span className="flex items-center gap-3">
+                <NameAvatar name={e.instructorName} size={40} />
+                <span className="truncate">{e.instructorName}</span>
+              </span>
+            </td>
+            <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.totalMinutes)}</td>
+            <td className="py-3 pl-4 text-right tabular-nums">{e.total.appointmentCount || "—"}</td>
+            <td className="py-3 pl-4 text-right tabular-nums">{e.occupancy.availableMinutes > 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : "—"}</td>
+            <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.outsideWorkingHoursMinutes)}</td>
+            {showTheory ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.theoryMinutes)}</td> : null}
+            {showLate ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.lateCancellationMinutes)}</td> : null}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
 }
