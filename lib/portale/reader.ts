@@ -7,6 +7,7 @@ import path from "path";
 import type { BrowserContext, Page, Route } from "@playwright/test";
 
 import { getPortaleCredentialStatus, loadPortaleSecretForReader, recordPortaleCheck } from "@/lib/portale/credentials";
+import { classifyPortaleAuthText, PORTALE_AUTH_FAILURE_LABEL } from "@/lib/portale/login-outcome";
 
 /**
  * Lettore del Portale dell'Automobilista, SOLO LETTURA (REG-882, piano
@@ -37,6 +38,12 @@ const SEL = {
 };
 
 const NAV_TIMEOUT_MS = 45_000;
+/** Attesa della risposta dopo l'invio di login o PIN (22/12: il login è rimasto senza risposta oltre 45 s). */
+export const AUTH_WAIT_MS = 90_000;
+
+async function visibleText(page: Page) {
+  return page.evaluate(() => (document.body?.innerText ?? "").slice(0, 4000)).catch(() => "");
+}
 
 /** User agent di un Chrome desktop normale (stessa versione del Chromium di Playwright), mai «HeadlessChrome». */
 const DESKTOP_UA =
@@ -64,7 +71,11 @@ export async function detectFirewallBlock(page: Page, status: number | null): Pr
 export type PortaleRunMode = "dry-run" | "login";
 
 /** Esito del form PIN (accesso alle app «Richiesta patenti» / «Prenotazione esame»). */
-export type PortalePinResult = { ok: boolean; outcome: "pin-ok" | "pin-rejected" | "pin-form-missing" | "pin-unavailable" | "pin-already-used"; message: string | null };
+export type PortalePinResult = {
+  ok: boolean;
+  outcome: "pin-ok" | "pin-rejected" | "pin-locked" | "account-locked" | "pin-timeout" | "pin-form-missing" | "pin-unavailable" | "pin-already-used";
+  message: string | null;
+};
 
 export type PortaleAfterLoginHelpers = {
   /**
@@ -80,7 +91,7 @@ export type PortaleAfterLoginHelpers = {
 export type PortaleRunResult = {
   mode: PortaleRunMode;
   ok: boolean;
-  /** login-page-ready | logged-in | credentials-rejected | unknown-step | refused | error */
+  /** login-page-ready | logged-in | credentials-rejected | account-locked | password-expired | login-timeout | unknown-step | firewall-blocked | refused | error */
   outcome: string;
   message: string | null;
   finalUrl: string | null;
@@ -290,12 +301,21 @@ export async function runPortaleReader(opts: {
     secret = null;
 
     loginPostArmed = true;
-    const [nav] = await Promise.all([
-      page.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null),
-      page.click(SEL.submit),
-    ]);
+    // Un solo clic; la risposta si aspetta fino a 90 s. Il clic non aspetta la
+    // navigazione (noWaitAfter): un Portale lento non deve far scadere il clic.
+    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: AUTH_WAIT_MS }).catch(() => null);
+    await page.click(SEL.submit, { noWaitAfter: true, timeout: 15_000 });
+    const nav = await navP;
     loginPostArmed = false;
-    await page.waitForLoadState("load").catch(() => null);
+    if (!nav) {
+      // Nessuna risposta: esito sconosciuto. Si svuota la password e ci si ferma.
+      await page.fill(SEL.password, "").catch(() => null);
+      result.outcome = loginPostUsed ? "login-timeout" : "error";
+      result.message = loginPostUsed ? PORTALE_AUTH_FAILURE_LABEL.timeout : "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
+      if (loginPostUsed) await recordPortaleCheck(companyId, false, result.message);
+      return result;
+    }
+    await page.waitForLoadState("load", { timeout: AUTH_WAIT_MS }).catch(() => null);
     await page.waitForTimeout(1500);
 
     result.finalUrl = stripQuery(page.url());
@@ -326,6 +346,14 @@ export async function runPortaleReader(opts: {
     }
 
     const errorText = await readVisibleError(page);
+    // Utenza bloccata, password scaduta, credenziali errate: stop, nessun nuovo tentativo.
+    const failure = classifyPortaleAuthText(`${errorText ?? ""} ${await visibleText(page)}`, "login");
+    if (failure && failure !== "pin-locked" && failure !== "pin-rejected") {
+      result.outcome = failure;
+      result.message = errorText ? `${PORTALE_AUTH_FAILURE_LABEL[failure]} («${errorText}»)` : PORTALE_AUTH_FAILURE_LABEL[failure];
+      await recordPortaleCheck(companyId, false, result.message);
+      return result;
+    }
     if (passwordStillThere) {
       // Siamo ancora sul form di login: credenziali respinte (o altro errore del Portale).
       result.outcome = "credentials-rejected";
@@ -386,16 +414,26 @@ export async function runPortaleReader(opts: {
         await field.fill("").catch(() => null);
         return { ok: false, outcome: "pin-form-missing", message: "Bottone «Conferma» del PIN non trovato." };
       }
-      await Promise.all([p.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null), submit.click()]);
-      await p.waitForLoadState("load").catch(() => null);
-      await p.waitForTimeout(2000);
+      const navP = p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: AUTH_WAIT_MS }).catch(() => null);
+      await submit.click({ noWaitAfter: true, timeout: 15_000 });
+      const nav = await navP;
       pinPostPermit = null;
-      const stillPin = await p.$("input[name='loginView.pin']").then((h) => Boolean(h));
-      if (stillPin) {
+      if (!nav) {
         await p.fill("input[name='loginView.pin']", "").catch(() => null);
-        const err = (await readVisibleError(p)) ?? "Il Portale non ha accettato il PIN.";
-        await recordPortaleCheck(companyId, false, `PIN: ${err}`);
-        return { ok: false, outcome: "pin-rejected", message: err };
+        await recordPortaleCheck(companyId, false, `PIN: ${PORTALE_AUTH_FAILURE_LABEL.timeout}`);
+        return { ok: false, outcome: "pin-timeout", message: PORTALE_AUTH_FAILURE_LABEL.timeout };
+      }
+      await p.waitForLoadState("load", { timeout: AUTH_WAIT_MS }).catch(() => null);
+      await p.waitForTimeout(2000);
+      const stillPin = await p.$("input[name='loginView.pin']").then((h) => Boolean(h));
+      if (stillPin) await p.fill("input[name='loginView.pin']", "").catch(() => null);
+      const err = await readVisibleError(p);
+      const failure = classifyPortaleAuthText(`${err ?? ""} ${await visibleText(p)}`, "pin");
+      if (failure || stillPin) {
+        const outcome = failure === "pin-locked" || failure === "account-locked" ? failure : "pin-rejected";
+        const message = err ?? PORTALE_AUTH_FAILURE_LABEL[outcome];
+        await recordPortaleCheck(companyId, false, `PIN: ${message}`);
+        return { ok: false, outcome, message };
       }
       return { ok: true, outcome: "pin-ok", message: null };
     };
