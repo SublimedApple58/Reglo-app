@@ -5784,10 +5784,11 @@ export async function rescheduleAutoscuolaAppointment(
     }
 
     const currentStatus = normalizeStatus(appointment.status);
-    // Owner/admin can also re-time guides that already happened (checked_in /
-    // completed / no_show): it's a record fix, not a real move. Cancelled
-    // stays frozen for everyone; instructors keep the strict set.
-    const allowedStatuses = isOwnerOrAdminActor
+    // Owner/admin and the guide's OWN instructor can also re-time guides that
+    // already happened (checked_in / completed / no_show): it's a record fix,
+    // not a real move. The instructor-ownership check right below rejects any
+    // guide that isn't theirs. Cancelled stays frozen for everyone.
+    const allowedStatuses = isOwnerOrAdminActor || isInstructorActor
       ? new Set([...RESCHEDULE_ALLOWED_STATUSES, "checked_in", "completed", "no_show"])
       : RESCHEDULE_ALLOWED_STATUSES;
     if (!allowedStatuses.has(currentStatus)) {
@@ -5857,10 +5858,11 @@ export async function rescheduleAutoscuolaAppointment(
       return { success: false, message: "Orario di inizio non valido." };
     }
     // A guide that already lives in the past (or is concluded) may be re-timed
-    // to another past slot by owner/admin — record fix. What stays forbidden
-    // is dragging a FUTURE guide into the past.
+    // to another past slot by owner/admin or by its own instructor (ownership
+    // verified above) — record fix. What stays forbidden is dragging a FUTURE
+    // guide into the past.
     const isRecordFix =
-      isOwnerOrAdminActor &&
+      (isOwnerOrAdminActor || isInstructorActor) &&
       (appointment.startsAt.getTime() < Date.now() ||
         ["checked_in", "completed", "no_show"].includes(currentStatus));
     if (newStart.getTime() < Date.now() && !isRecordFix) {
@@ -5893,7 +5895,8 @@ export async function rescheduleAutoscuolaAppointment(
     const serviceLimits = (autoscuolaService?.limits ?? {}) as Record<string, unknown>;
 
     // Lesson policy window (instructor/student paths only; owner bypass matches create).
-    if (!isOwnerOrAdminActor) {
+    // A record fix on a guide already done isn't a booking: no window check.
+    if (!isOwnerOrAdminActor && !isRecordFix) {
       const lessonPolicy = await getLessonPolicyForCompany(companyId);
       if (lessonPolicy.lessonPolicyEnabled) {
         const types = (appointment.types?.length
