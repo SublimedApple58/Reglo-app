@@ -7,7 +7,12 @@ import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
 import { FadeIn } from "@/components/ui/fade-in";
-import { PageHeader } from "@/components/ui/page-header";
+import { ExpandingSearch } from "@/components/ui/expanding-search";
+import { LineIcon } from "@/components/ui/line-icon";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { EmptyState } from "@/components/ui/v2";
+import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR } from "@/components/ui/v2/menu";
+import { IconCheck, IconChevronLeft, IconChevronRight, IconDots, IconPlus, IconSortAZ } from "@tabler/icons-react";
 import { DetailPanel } from "@/components/ui/detail-panel";
 import { AdminUsersInviteDialog } from "@/components/pages/AdminUsers/AdminUsersInviteDialog";
 import { AdminUsersCreateDialog } from "@/components/pages/AdminUsers/AdminUsersCreateDialog";
@@ -231,6 +236,15 @@ export function AdminUsersPage({
     });
   };
 
+  // Ricerca mentre si scrive (350 ms dopo l'ultimo tasto), come le liste v2
+  const submitRef = React.useRef(submitSearch);
+  submitRef.current = submitSearch;
+  React.useEffect(() => {
+    if (searchValue.trim() === (initialQuery ?? "").trim()) return;
+    const t = window.setTimeout(() => submitRef.current(), 350);
+    return () => window.clearTimeout(t);
+  }, [searchValue, initialQuery]);
+
   const closeSearch = () => {
     setSearchOpen(false);
     setSearchValue("");
@@ -279,254 +293,166 @@ export function AdminUsersPage({
 
   return (
     <div className="w-full" data-testid="admin-users-page">
-      <FadeIn className="mx-auto max-w-7xl space-y-5">
-        <PageHeader
-          title="Utenti"
-          subtitle={`Sono registrati in autoscuola un totale di ${total} ${total === 1 ? "utente" : "utenti"}`}
-        />
+      <FadeIn className="mx-auto max-w-[1280px] lg:px-10">
+        {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
+        <div className="flex min-h-12 items-center gap-3">
+          <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
+          <ExpandingSearch
+            value={searchValue}
+            onChange={setSearchValue}
+            open={searchOpen}
+            onOpenChange={(o) => {
+              setSearchOpen(o);
+              if (!o && !searchValue && initialQuery) closeSearch();
+            }}
+            placeholder="Cerca per nome o email"
+            ariaLabel="Cerca utenti"
+          />
+          <Button type="button" variant="secondary" onClick={toggleSort} aria-pressed={sort === "name"}>
+            <IconSortAZ aria-hidden size={20} stroke={1.6} />
+            {sort === "name" ? "A-Z" : "Più recenti"}
+          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button type="button" variant="secondary">
+                <LineIcon name="sliders" size={20} />
+                {roleFilter ? ROLE_LABELS[roleFilter] : "Filtri"}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[240px]")}>
+              {ROLE_OPTIONS.map((role) => (
+                <DropdownMenuItem
+                  key={role}
+                  onClick={() => setRoleFilter(roleFilter === role ? null : role)}
+                  className={cn(MENU_ITEM, roleFilter === role && "font-medium")}
+                >
+                  <span className="flex-1">{ROLE_LABELS[role]}</span>
+                  {roleFilter === role && <IconCheck aria-hidden size={20} stroke={1.8} />}
+                </DropdownMenuItem>
+              ))}
+              {roleFilter && (
+                <>
+                  <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                  <DropdownMenuItem onClick={() => setRoleFilter(null)} className={MENU_ITEM}>
+                    Tutti i ruoli
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+          {isAdmin && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button
+                  type="button"
+                  aria-label="Altre azioni"
+                  className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius)] text-ink shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#222222]"
+                >
+                  <IconDots aria-hidden size={22} stroke={1.6} />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[260px]")}>
+                <DropdownMenuItem onClick={() => setInviteOpen(true)} className={MENU_ITEM}>
+                  <LineIcon name="mail" size={22} />
+                  Invita utente
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setPushOpen(true)} className={MENU_ITEM}>
+                  <LineIcon name="bell" size={22} />
+                  Invia notifica push
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                <DropdownMenuItem onClick={() => setClearPushOpen(true)} className={cn(MENU_ITEM, "text-danger [&_svg]:text-danger")}>
+                  <LineIcon name="trash" size={22} />
+                  Reset push token
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {isAdmin && (
+            <Button type="button" onClick={() => setCreateOpen(true)}>
+              <IconPlus aria-hidden size={20} stroke={1.8} />
+              Crea utente
+            </Button>
+          )}
+        </div>
+        <p className="mt-1 text-t-meta tabular-nums text-ink-2">
+          {total} {total === 1 ? "utente" : "utenti"} nell&apos;autoscuola
+        </p>
 
-        {/* Toolbar */}
-        <div className="relative flex min-h-[42px] flex-nowrap items-center gap-2.5">
-          {/* Pagination */}
-          <div className="flex shrink-0 select-none items-center gap-2 text-[13px] font-medium text-[#929292]">
+        {/* Intestazione delle colonne, come la tabella Allievi */}
+        <div className="mt-8 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_24px] items-center gap-6 border-b border-line pb-3 text-[14px] text-ink-2 max-lg:hidden">
+          <span className="pl-14">Utente</span>
+          <span>Email</span>
+          <span>Ruolo</span>
+          <span />
+        </div>
+
+        {/* Righe — restano visibili (attenuate) durante il refetch */}
+        <div className={cn("transition-opacity duration-200 ease-v2", isRefetching && "pointer-events-none opacity-60")}>
+          {users.length ? (
+            users.map((user) => {
+              const role = user.autoscuolaRole ?? "STUDENT";
+              const lic = role === "STUDENT" ? licenseLabelOf(user) : null;
+              return (
+                <button
+                  key={user.id}
+                  type="button"
+                  onClick={() => openDetail(user)}
+                  className="group relative grid min-h-[76px] w-full cursor-pointer grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_24px] items-center gap-6 border-b border-line py-3 text-left before:absolute before:-inset-x-4 before:inset-y-0 before:-z-0 before:rounded-[var(--radius)] before:bg-tile before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100 max-lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_24px]"
+                >
+                  <span className="relative flex min-w-0 items-center gap-4">
+                    <UserPhotoCircle userId={user.id} size={40}>
+                      <NameAvatar name={user.name} size={40} />
+                    </UserPhotoCircle>
+                    <span className="min-w-0">
+                      <span className="block truncate text-[16px] leading-5 text-ink">{user.name}</span>
+                      <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2 lg:hidden">{user.email}</span>
+                    </span>
+                  </span>
+                  <span className="relative truncate text-[15px] text-ink-2 max-lg:hidden">{user.email}</span>
+                  <span className="relative min-w-0">
+                    <span className="block truncate text-[15px] text-ink">{ROLE_LABELS[role]}</span>
+                    {user.status === "invited" ? (
+                      <span className="mt-0.5 block text-[14px] leading-[18px] text-ink">Invito da accettare</span>
+                    ) : lic ? (
+                      <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">{lic}</span>
+                    ) : null}
+                  </span>
+                  <IconChevronRight aria-hidden size={20} stroke={1.6} className="relative text-ink-3" />
+                </button>
+              );
+            })
+          ) : (
+            <EmptyState icon="persone" title="Nessun utente" text={initialQuery ? `Nessun risultato per «${initialQuery}».` : undefined} />
+          )}
+        </div>
+
+        {/* Pagine: in fondo, come una tabella di Airbnb */}
+        {totalPages > 1 && (
+          <div className="mt-8 flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => goToPage(page - 1)}
               disabled={page <= 1}
               aria-label="Pagina precedente"
-              className="cursor-pointer px-0.5 text-[#929292] transition-colors hover:text-foreground disabled:cursor-default disabled:opacity-40"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile disabled:cursor-default disabled:text-ink-off disabled:hover:bg-transparent"
             >
-              <ChevronLeft className="size-4" strokeWidth={1.8} />
+              <IconChevronLeft aria-hidden size={20} stroke={1.6} />
             </button>
-            <span>
-              {String(page).padStart(2, "0")} / {Math.max(totalPages, 1)}
+            <span className="text-t-meta tabular-nums text-ink">
+              {page} di {Math.max(totalPages, 1)}
             </span>
             <button
               type="button"
               onClick={() => goToPage(page + 1)}
               disabled={page >= totalPages}
               aria-label="Pagina successiva"
-              className="cursor-pointer px-0.5 text-[#929292] transition-colors hover:text-navy-900 disabled:cursor-default disabled:opacity-40"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile disabled:cursor-default disabled:text-ink-off disabled:hover:bg-transparent"
             >
-              <ChevronRight className="size-4" strokeWidth={1.8} />
+              <IconChevronRight aria-hidden size={20} stroke={1.6} />
             </button>
           </div>
-
-          <div className="flex-1" />
-
-          {/* Ordina A-Z */}
-          <button
-            type="button"
-            onClick={toggleSort}
-            title={sort === "name" ? "Ordina per più recenti" : "Ordina A-Z"}
-            aria-pressed={sort === "name"}
-            className={cn(
-              "relative flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 rounded-full px-3 transition-colors hover:bg-[#f0f0f0]",
-              sort === "name" && "bg-[#f0f0f0]",
-            )}
-          >
-            <ArrowDownAZ className="size-4 text-[#888888]" strokeWidth={1.7} />
-            <span className="text-[13px] font-medium text-[#555555]">A-Z</span>
-            {sort === "name" && (
-              <span className="absolute right-0.5 top-0.5 h-[7px] w-[7px] rounded-full bg-navy-900" />
-            )}
-          </button>
-
-          {/* Filtri ruolo */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="relative flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 rounded-full px-3 transition-colors hover:bg-[#f0f0f0]"
-              >
-                <ListFilter className="size-4 text-[#888888]" strokeWidth={1.7} />
-                <span className="text-[13px] font-medium text-[#555555]">Filtri</span>
-                {roleFilter && (
-                  <span className="absolute right-0.5 top-0.5 h-[7px] w-[7px] rounded-full bg-navy-900" />
-                )}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[190px]">
-              {ROLE_OPTIONS.map((role) => (
-                <DropdownMenuItem
-                  key={role}
-                  onClick={() => setRoleFilter(roleFilter === role ? null : role)}
-                  className="flex items-center justify-between text-[13px] font-medium"
-                >
-                  {ROLE_LABELS[role]}
-                  {roleFilter === role && (
-                    <span className="h-[7px] w-[7px] rounded-full bg-navy-900" />
-                  )}
-                </DropdownMenuItem>
-              ))}
-              {roleFilter && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={() => setRoleFilter(null)}
-                    className="text-[13px] font-medium text-navy-900"
-                  >
-                    Rimuovi filtri
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* Crea utente */}
-          {isAdmin && (
-            <button
-              type="button"
-              title="Crea utente"
-              onClick={() => setCreateOpen(true)}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#929292] transition-colors hover:text-foreground"
-            >
-              <UserPlus className="size-[21px]" strokeWidth={1.9} />
-            </button>
-          )}
-
-          {/* Search: icona → pillola espansa */}
-          {!searchOpen ? (
-            <button
-              type="button"
-              title="Cerca utenti"
-              onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#929292] transition-colors hover:text-foreground"
-            >
-              <Search className="size-[19px]" strokeWidth={1.7} />
-            </button>
-          ) : (
-            <div className="absolute right-0 top-1/2 z-[5] flex -translate-y-1/2 items-center gap-3 bg-white pl-4">
-              <div className="flex min-w-[200px] max-w-[280px] items-center gap-2 rounded-[50px] border-[1.5px] border-[#222222] bg-white px-3.5 py-[9px]">
-                <Search className="size-[15px] shrink-0 text-[#929292]" strokeWidth={1.6} />
-                <input
-                  autoFocus
-                  placeholder="Cerca utenti"
-                  value={searchValue}
-                  onChange={(e) => setSearchValue(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") submitSearch();
-                    if (e.key === "Escape") closeSearch();
-                  }}
-                  className="min-w-0 flex-1 border-none bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-[#929292]"
-                />
-              </div>
-              <button
-                type="button"
-                onClick={closeSearch}
-                className="shrink-0 cursor-pointer select-none text-sm font-semibold text-foreground hover:underline"
-              >
-                Annulla
-              </button>
-            </div>
-          )}
-
-          {/* Altre azioni admin */}
-          {isAdmin && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  title="Altre azioni"
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#929292] transition-colors hover:text-foreground"
-                >
-                  <MoreHorizontal className="size-[21px]" strokeWidth={1.9} />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[210px]">
-                <DropdownMenuItem
-                  onClick={() => setInviteOpen(true)}
-                  className="gap-2.5 text-[13px] font-medium"
-                >
-                  <MailPlus className="size-4 text-[#6a6a6a]" strokeWidth={1.7} />
-                  Invita utente
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setPushOpen(true)}
-                  className="gap-2.5 text-[13px] font-medium"
-                >
-                  <Bell className="size-4 text-[#6a6a6a]" strokeWidth={1.7} />
-                  Invia notifica push
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setClearPushOpen(true)}
-                  className="gap-2.5 text-[13px] font-medium text-[#c13515]"
-                >
-                  <Trash2 className="size-4" strokeWidth={1.7} />
-                  Reset push token
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-        </div>
-
-        {/* Rows — restano visibili (attenuate) durante il refetch */}
-        <div
-          className={cn(
-            "border-t border-[#f0f0f0] transition-opacity duration-200",
-            isRefetching && "pointer-events-none opacity-60",
-          )}
-        >
-          {users.length ? (
-            users.map((user) => (
-              <div
-                key={user.id}
-                className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1.6fr)_150px_100px_100px] items-center gap-3 border-b border-[#f0f0f0] py-3.5 transition-colors hover:bg-[#fafafa] max-lg:grid-cols-[minmax(0,1.5fr)_110px_100px]"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <UserPhotoCircle userId={user.id} size={36}>
-                    <div
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                      style={{ backgroundColor: avatarTone(user.name).bg, color: avatarTone(user.name).fg }}
-                    >
-                      <span className="text-xs font-medium">{initialsOf(user.name)}</span>
-                    </div>
-                  </UserPhotoCircle>
-                  <div className="min-w-0">
-                    <div className="overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-foreground">
-                      {user.name}
-                    </div>
-                    <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-medium text-[#929292] lg:hidden">
-                      {user.email}
-                    </div>
-                  </div>
-                </div>
-                <div className="overflow-hidden text-ellipsis whitespace-nowrap pr-3 text-[13px] font-medium text-[#6a6a6a] max-lg:hidden">
-                  {user.email}
-                </div>
-                <div className="flex min-w-0 flex-col items-start gap-1">
-                  <RolePill role={user.autoscuolaRole ?? "STUDENT"} />
-                  {(user.autoscuolaRole ?? "STUDENT") === "STUDENT" && licenseLabelOf(user) && (
-                    <span className="max-w-full truncate text-[11px] font-medium text-[#929292]">
-                      {licenseLabelOf(user)}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center">
-                  <StatusPill status={user.status} />
-                </div>
-                <div className="flex justify-end">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => openDetail(user)}
-                    className="select-none text-[13px] font-medium"
-                  >
-                    Dettaglio
-                  </Button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="py-16 text-center">
-              <Search className="mx-auto mb-3 size-8 text-[#dddddd]" strokeWidth={2} />
-              <div className="mb-1 text-sm font-semibold text-foreground">Nessun risultato</div>
-              <div className="text-[13px] font-medium text-[#929292]">Nessun utente trovato</div>
-            </div>
-          )}
-        </div>
+        )}
       </FadeIn>
 
       {/* ── Detail panel utente ── */}

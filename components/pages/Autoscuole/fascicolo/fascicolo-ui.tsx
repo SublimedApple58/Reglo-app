@@ -43,7 +43,7 @@ export function FascicoloLeadCard({
   testId?: string;
 }) {
   return (
-    <div data-testid={testId} className="rounded-[18px] bg-white p-[22px] shadow-clay-raise">
+    <div data-testid={testId} className="rounded-card bg-white p-[22px] shadow-[var(--shadow-v2-card)]">
       <div className="flex items-center gap-[18px]">
         <img
           src={icon === "chiave" ? "/images/3d/chiave-3d.png" : "/images/3d/cartellina.png"}

@@ -1,5 +1,6 @@
 "use client";
 
+import { LineIcon } from "@/components/ui/line-icon";
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -10,8 +11,6 @@ import {
   ChevronRight,
   Clock,
   IdCard,
-  MessageCircle,
-  Phone,
   Plus,
   Send,
   Settings,
@@ -98,7 +97,7 @@ const FAQS: Faq[] = [
 /** Card "Percorso" sotto la risposta automatica (proto aiPathCard). */
 function FaqPathCard({ path }: { path: Faq["path"] }) {
   return (
-    <div className="mt-2 rounded-[var(--radius)] border border-[#ececec] bg-white px-[17px] py-[15px] ">
+    <div className="mt-2 rounded-card bg-white px-[17px] py-[15px] shadow-[var(--shadow-v2-card)]">
       <div className="mb-[13px] flex items-center gap-[7px]">
         <span className="text-[14px] font-medium text-foreground">{path.title}</span>
       </div>
@@ -133,10 +132,10 @@ function ContactCards() {
         href={SUPPORT_WHATSAPP}
         target="_blank"
         rel="noreferrer"
-        className="flex cursor-pointer items-center gap-3 rounded-[var(--radius)] border border-[#e6e6e6] bg-white px-4 py-3.5 transition-colors duration-200 hover:border-[#222222]"
+        className="flex cursor-pointer items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-[var(--shadow-v2-card)] transition-shadow duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)]"
       >
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[#f3f3f3]">
-          <MessageCircle className="size-5 text-foreground" strokeWidth={1.7} />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fill text-ink">
+          <LineIcon name="chatDots" size={22} />
         </div>
         <div className="min-w-0">
           <div className="text-[15px] font-medium text-foreground">Inviaci un messaggio</div>
@@ -147,10 +146,10 @@ function ContactCards() {
       </a>
       <a
         href={`tel:${SUPPORT_PHONE.replace(/\s/g, "")}`}
-        className="flex cursor-pointer items-center gap-3 rounded-[var(--radius)] border border-[#e6e6e6] bg-white px-4 py-3.5 transition-colors duration-200 hover:border-[#222222]"
+        className="flex cursor-pointer items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-[var(--shadow-v2-card)] transition-shadow duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)]"
       >
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius)] bg-[#f3f3f3]">
-          <Phone className="size-5 text-foreground" strokeWidth={1.7} />
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fill text-ink">
+          <LineIcon name="phone" size={22} />
         </div>
         <div className="min-w-0">
           <div className="text-[15px] font-medium text-foreground">Chiama</div>

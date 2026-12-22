@@ -287,7 +287,7 @@ export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => v
  * semitrasparente), e gli stili dei marker HTML (`.road-*`).
  */
 export const ROAD_MAP_BOX_CLASS = cn(
-  "relative overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-[#f7f7f7]",
+  "relative overflow-hidden rounded-card bg-[#f7f7f7]",
   "[&_.maplibregl-ctrl-attrib]:!m-2 [&_.maplibregl-ctrl-attrib]:!rounded-[10px] [&_.maplibregl-ctrl-attrib]:!bg-white/80",
   "[&_.maplibregl-ctrl-attrib]:!text-[10.5px] [&_.maplibregl-ctrl-attrib]:!leading-[16px] [&_.maplibregl-ctrl-attrib]:!text-[#555]",
   "[&_.maplibregl-ctrl-attrib_a]:!text-[#555]",

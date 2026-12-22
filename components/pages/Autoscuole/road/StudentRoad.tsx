@@ -126,7 +126,7 @@ export function StudentRoadCard({
   if (!items.length) {
     return (
       <section
-        className="flex items-stretch gap-4 rounded-[var(--radius)] bg-white p-3 shadow-clay-raise"
+        className="flex items-stretch gap-4 rounded-card bg-white p-3 shadow-[var(--shadow-v2-card)]"
         data-testid="student-road-card"
       >
         <RoadVoidArt />
@@ -157,7 +157,7 @@ export function StudentRoadCard({
   };
 
   return (
-    <section className="overflow-hidden rounded-[var(--radius)] bg-white shadow-clay-raise" data-testid="student-road-card">
+    <section className="overflow-hidden rounded-card bg-white shadow-[var(--shadow-v2-card)]" data-testid="student-road-card">
       <button
         type="button"
         onClick={toggle}
@@ -788,7 +788,7 @@ function LessonRouteMap({
 
   return (
     <div
-      className="relative h-[200px] overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-[#f7f7f7]"
+      className="relative h-[200px] overflow-hidden rounded-card bg-[#f7f7f7]"
       data-testid="lesson-road-map"
     >
       <RoadMarkerStyles />

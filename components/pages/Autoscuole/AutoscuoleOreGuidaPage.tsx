@@ -1,9 +1,12 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/v2";
+import { IconDownload } from "@tabler/icons-react";
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { useAtomValue } from "jotai";
 
@@ -267,20 +270,15 @@ function AutoscuoleOreGuidaPageInner() {
           {/* Titolo + totale team + export */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             {/* UI v2: niente contatori sotto il titolo; il totale sta nella barra del periodo. */}
-            <h1 className="text-2xl font-semibold tracking-[-0.3px] text-foreground">Ore guida</h1>
-            <button
-              type="button"
-              onClick={handleExport}
-              disabled={!entries.length}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius)] bg-white px-4 text-[14px] font-medium text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Download className="size-3.5" strokeWidth={2} />
+            <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Ore guida</h1>
+            <Button type="button" variant="secondary" onClick={handleExport} disabled={!entries.length}>
+              <IconDownload aria-hidden size={20} stroke={1.6} />
               Esporta
-            </button>
+            </Button>
           </div>
 
           {/* ── Filtro periodo ── */}
-          <div className="mb-6 mt-5 flex flex-wrap items-center gap-3 border-y border-[#f0f0f0] py-3">
+          <div className="mb-8 mt-6 flex flex-wrap items-center gap-3">
             <SegmentedControl value={preset} onChange={onPreset} options={PRESETS} />
             <div className="flex items-center gap-1">
               <button
@@ -333,20 +331,18 @@ function AutoscuoleOreGuidaPageInner() {
           {entries.length > 0 && <AgendaOccupancyBand occupancy={teamOccupancy} meta={meta} />}
 
           {data === null && loading ? (
-            <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {[0, 1, 2].map((i) => (
                 <HoursCardSkeleton key={i} />
               ))}
             </div>
           ) : !entries.length ? (
-            <div className="flex items-center justify-center rounded-[var(--radius)] border border-[#ebebeb] p-10 text-[15px] text-[#6a6a6a]">
-              Nessun istruttore trovato.
-            </div>
+            <EmptyState icon="persone" title="Nessun istruttore" text="Quando aggiungi un istruttore, qui trovi le sue ore." />
           ) : (
             <FadeIn>
               <div
                 className={cn(
-                  "grid gap-3.5 transition-opacity sm:grid-cols-2 xl:grid-cols-3",
+                  "grid gap-4 transition-opacity sm:grid-cols-2 xl:grid-cols-3",
                   loading && "opacity-60",
                 )}
               >
@@ -387,7 +383,7 @@ function AgendaOccupancyBand({
   const hasAvailability = occupancy.availableMinutes > 0;
 
   return (
-    <div className="mb-3.5 flex flex-col items-stretch gap-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white px-4 py-4 md:flex-row md:items-start md:gap-10 md:px-[22px] md:py-[18px]">
+    <div className="mb-6 flex flex-col items-stretch gap-4 rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)] md:flex-row md:items-start md:gap-10">
       <div className="md:w-[250px] md:flex-none">
         <div className="text-[15px] text-[#222222]">
           Agenda occupata
@@ -505,7 +501,7 @@ function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
 function HoursCardSkeleton() {
   const barHeights = [45, 70, 55, 90, 60, 30, 18];
   return (
-    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
+    <div className="flex flex-col rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)]">
       <Skeleton className="mb-3 h-5 w-36" />
       <Skeleton className="h-8 w-16" />
       <Skeleton className="mb-4 mt-2 h-3.5 w-28" />
@@ -548,7 +544,7 @@ function InstructorHoursCard({
 }) {
   const step = labelEvery(entry.buckets.length);
   return (
-    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
+    <div className="flex flex-col rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)]">
       <div className="mb-2 text-base font-semibold text-[#222222]">{entry.instructorName}</div>
       <div className="mb-4">
         <span className="text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
@@ -606,7 +602,7 @@ function InstructorHoursCard({
 function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] }) {
   const [infoOpen, setInfoOpen] = React.useState(false);
   return (
-    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
+    <div className="flex flex-col rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)]">
       <div className="mb-4 flex items-center gap-1.5">
         <span className="text-base font-semibold text-[#222222]">Cancellazioni tardive</span>
         <span

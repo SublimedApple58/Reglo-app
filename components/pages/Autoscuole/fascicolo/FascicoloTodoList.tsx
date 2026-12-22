@@ -85,7 +85,7 @@ export function FascicoloTodoList({
       transition={{ duration: 0.24, ease: EASE }}
     >
       {ready.length > 0 ? (
-        <div data-testid="fascicolo-todo-ready" className="rounded-[18px] bg-white p-5 shadow-clay-raise sm:p-[22px]">
+        <div data-testid="fascicolo-todo-ready" className="rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)] sm:p-[22px]">
           <div className="flex flex-col gap-[18px] sm:flex-row sm:items-center sm:gap-[22px]">
             <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-[22px]">
               <img
@@ -145,7 +145,7 @@ export function FascicoloTodoList({
       ) : null}
 
       {empty ? (
-        <div data-testid="fascicolo-todo-empty" className="rounded-[18px] bg-white p-5 shadow-clay-raise sm:p-[22px]">
+        <div data-testid="fascicolo-todo-empty" className="rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)] sm:p-[22px]">
           <div className="flex items-center gap-4 sm:gap-[22px]">
             <img src="/images/3d/cartellina.png" alt="" width={72} height={72} className="size-14 shrink-0 object-contain sm:size-[72px]" />
             <div className="min-w-0">
