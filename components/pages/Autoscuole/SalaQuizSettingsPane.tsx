@@ -32,6 +32,12 @@ function dayLabel(iso: string) {
   return `il ${new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(d).replace(/\.$/, "")}`;
 }
 
+/** In tabella: «Oggi», «Ieri», «12 dic». */
+const dayCell = (iso: string) => {
+  const t = dayLabel(iso).replace(/^il /, "");
+  return t.charAt(0).toUpperCase() + t.slice(1);
+};
+
 const quizCount = (n: number) => `${n === 1 ? "1 quiz" : `${n} quiz`} negli ultimi 7 giorni`;
 
 /**
@@ -198,10 +204,44 @@ export function SalaQuizSettingsPane() {
           </p>
         ) : (
           <div className={FADE}>
+            {/* Piano ui/009: sul desktop le postazioni sono una tabella; sul telefono restano righe. */}
+            <table className="hidden w-full border-collapse text-left md:table" data-testid="sala-quiz-stations-table">
+              <thead>
+                <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-[#6a6a6a]">
+                  <th className="py-3 pr-4 font-normal">Postazione</th>
+                  <th className="py-3 pr-4 font-normal">Quiz in 7 giorni</th>
+                  <th className="py-3 pr-4 font-normal">Ultimo uso</th>
+                  <th className="py-3 pr-4 font-normal">Collegata</th>
+                  <th className="py-3" aria-label="Azioni" />
+                </tr>
+              </thead>
+              <tbody>
+                {stations.map((st) => (
+                  <tr key={st.id} data-testid="sala-quiz-station-row" className="border-b border-[#ebebeb] text-[16px] leading-5 text-[#222222]">
+                    <td className="max-w-[240px] truncate py-4 pr-4">{st.name}</td>
+                    <td className="py-4 pr-4 tabular-nums">{st.quizzesThisWeek}</td>
+                    <td className="py-4 pr-4">{st.lastSeenAt ? dayCell(st.lastSeenAt) : "Mai"}</td>
+                    <td className="py-4 pr-4">{dayCell(st.createdAt)}</td>
+                    <td className="py-3 text-right">
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => {
+                          setRevokeFor(st);
+                          setRevokeOpen(true);
+                        }}
+                      >
+                        Scollega
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <div className="md:hidden">
             {stations.map((st) => (
               <SettingRow
                 key={st.id}
-                testId="sala-quiz-station-row"
                 title={<span className="block truncate">{st.name}</span>}
                 sub={quizCount(st.quizzesThisWeek)}
                 right={
@@ -218,6 +258,7 @@ export function SalaQuizSettingsPane() {
                 }
               />
             ))}
+            </div>
           </div>
         )}
       </section>
