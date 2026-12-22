@@ -72,7 +72,10 @@ const bump = (m: Record<string, number>, k: string) => {
 export function summarizeReading(r: CollectedReading, maskHeader: (h: string) => string, today = new Date()): ReadingSummary {
   const byStatus: Record<string, number> = {};
   let noStatus = 0;
-  for (const q of r.requests) (q.status ? bump(byStatus, q.status) : noStatus++);
+  for (const q of r.requests) {
+    if (q.status) bump(byStatus, q.status);
+    else noStatus++;
+  }
   const limit = new Date(today.getTime() + 60 * 86_400_000).toISOString().slice(0, 10);
   const now = today.toISOString().slice(0, 10);
   const byModule: Record<string, number> = {};
