@@ -49,6 +49,10 @@ export const IcoClock = ({ size = 18, className }: IconProps) =>
   stroke(size, className, <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, 1.8);
 export const IcoFilters = ({ size = 18, className }: IconProps) =>
   stroke(size, className, <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>, 1.8);
+export const IcoCone = ({ size = 12, className }: IconProps) =>
+  stroke(size, className, <><path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /><path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /><path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /><path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /></>, 1.8);
+export const IcoRoute = ({ size = 12, className }: IconProps) =>
+  stroke(size, className, <><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></>, 1.8);
 export const IcoDots = ({ size = 20, className }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
     <circle cx="5" cy="12" r="1.8" />

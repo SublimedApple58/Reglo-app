@@ -23,6 +23,7 @@ import {
   resolveColorOverride,
 } from "@/lib/autoscuole/agenda-color-criterion";
 import { agendaVehicleLabel } from "@/lib/autoscuole/agenda-vehicle-label";
+import { asMotoLessonType, type MotoLessonType } from "@/lib/autoscuole/moto-lesson-type";
 import { agendaInstructorComparator } from "@/lib/autoscuole/agenda-instructor-order";
 import { findCancelledLessonBlocks } from "@/lib/autoscuole/cancelled-lesson-blocks";
 import { isMotoLicenseCategory, licenseBlockTag } from "@/lib/autoscuole/license";
@@ -81,6 +82,10 @@ export type GridBlock = {
   vehicle?: string | null;
   people?: string | null;
   note?: string | null;
+  /** Allievi uno per riga (gruppi ed esami), per «Allievi» di Vista. */
+  peopleList?: string[];
+  /** Guide moto (singole e di gruppo): «birilli» / «strada», riga sempre visibile. */
+  motoType?: MotoLessonType | null;
   lane: number;
   lanes: number;
 };
@@ -299,7 +304,8 @@ export function buildWeekModel(
     }
   };
   const noteOf = (n: string | null | undefined) => n?.replace(/\s+/g, " ").trim() || null;
-  const namesOf = (rows: Appointment[]) => rows.map((r) => formatStudentName(r.student, nameOrder)).join(", ") || null;
+  const listOf = (rows: Appointment[]) => rows.map((r) => formatStudentName(r.student, nameOrder));
+  const namesOf = (rows: Appointment[]) => listOf(rows).join(", ") || null;
   const rangeLabel = (s: number, e: number, whole: boolean) => (whole ? "Tutto il giorno" : `${hm(s)} – ${hm(e)}`);
 
   /* guide, gruppi, esami (AAP regularAppointments / examGroups) */
@@ -338,6 +344,7 @@ export function buildWeekModel(
       appointmentIds: [a.id],
       vehicle: boot.vehiclesEnabled === false ? null : agendaVehicleLabel(a),
       note: noteOf(a.notes),
+      motoType: asMotoLessonType(a.motoLessonType),
     }));
   }
 
@@ -359,7 +366,9 @@ export function buildWeekModel(
       tint: moto ? GROUP_MOTO_TINT : GROUP_TINT,
       appointmentIds: rows.map((r) => r.id),
       people: namesOf(rows.filter((r) => !String(r.id).startsWith("gl-empty:"))),
+      peopleList: listOf(rows.filter((r) => !String(r.id).startsWith("gl-empty:"))),
       note: noteOf(rep.notes),
+      motoType: moto ? asMotoLessonType(rep.groupLessonMotoType) : null,
     }));
   }
 
@@ -388,6 +397,7 @@ export function buildWeekModel(
       tint: EXAM_TINT,
       appointmentIds: rows.map((r) => r.id),
       people: namesOf(real),
+      peopleList: listOf(real),
       note: noteOf(first.notes),
     }));
   }

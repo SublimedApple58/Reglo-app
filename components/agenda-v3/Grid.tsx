@@ -13,7 +13,8 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Face, TextLink, styles as s } from "./kit";
+import { Face, IcoCone, IcoRoute, TextLink, styles as s } from "./kit";
+import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
@@ -502,14 +503,31 @@ function NowLine({ h0, h1, now }: { h0: number; h1: number; now: Date }) {
 /* Righe in più nei blocchi: ogni riga 16 px, solo quelle che entrano intere. */
 let DETAILS = 0;
 const DETAIL_LINE = 16;
-function detailLines(b: GridBlock, room: number) {
-  const n = Math.floor(room / DETAIL_LINE);
-  if (n <= 0 || !DETAILS) return [];
-  const lines: string[] = [];
-  if (DETAILS & 1 && b.vehicle) lines.push(b.vehicle);
-  if (DETAILS & 2 && b.people) lines.push(b.people);
-  if (DETAILS & 4 && b.note) lines.push(b.note);
-  return lines.slice(0, n);
+type Line = { text: string; moto?: "birilli" | "strada" };
+function detailLines(b: GridBlock, room: number): Line[] {
+  let n = Math.floor(room / DETAIL_LINE);
+  if (n <= 0) return [];
+  const lines: Line[] = [];
+  // Birilli / Strada: sempre, sulle guide moto col tipo impostato
+  if (b.motoType) {
+    lines.push({ text: MOTO_LESSON_TYPE_LABELS[b.motoType], moto: b.motoType });
+    n -= 1;
+  }
+  if (!DETAILS || n <= 0) return lines;
+  const rest: Line[] = [];
+  if (DETAILS & 1 && b.vehicle) rest.push({ text: b.vehicle });
+  if (DETAILS & 2) {
+    const names = b.peopleList ?? (b.people ? [b.people] : []);
+    // un allievo per riga; se non entrano tutti, l'ultima riga è «+N altri» (la nota viene dopo)
+    const free = n - rest.length;
+    if (names.length <= free) rest.push(...names.map((text) => ({ text })));
+    else if (free > 0) {
+      const shown = names.slice(0, free - 1);
+      rest.push(...shown.map((text) => ({ text })), { text: `+${names.length - shown.length} ${names.length - shown.length === 1 ? "altro" : "altri"}` });
+    }
+  }
+  if (DETAILS & 4 && b.note) rest.push({ text: b.note });
+  return lines.concat(rest.slice(0, n));
 }
 
 // `H` e `D` non si leggono: ci sono perché il blocco si ridisegni quando cambiano altezza righe e righe in più
@@ -553,7 +571,10 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>}
       {!tiny && !short && detailLines(b, height - 3 - 12 - 18 - 17).map((line, i) => (
-        <div key={i} className={s.evD}>{line}</div>
+        <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
+          {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
+          {line.text}
+        </div>
       ))}
       {movable && <span className={s.rz} data-rz="1" />}
     </div>

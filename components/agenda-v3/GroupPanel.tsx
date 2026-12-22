@@ -24,6 +24,7 @@ import {
   removeGroupLessonParticipant,
   setGroupLessonParticipantMoto,
   setGroupLessonSeatOutcome,
+  updateAutoscuolaAppointmentDetails,
   updateGroupLesson,
 } from "@/lib/actions/autoscuole.actions";
 import { inviteToGroupLesson } from "@/lib/actions/autoscuole-availability.actions";
@@ -32,7 +33,7 @@ import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import { formatStoredName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { describeMotoSwap, firstStudentName } from "@/components/pages/Autoscuole/dialogs/GroupMotoPicker";
-import { Btn, Check, Face, FieldInput, IcoSearch, Row, Rows, Sheet, TextArea, styles as s } from "./kit";
+import { Btn, Check, Face, FieldInput, IcoSearch, Row, Rows, Sheet, TextArea, TextLink, styles as s } from "./kit";
 import type { BlockHit } from "./Grid";
 import { Back, PickList, endOf, fail, stamp, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
 
@@ -57,6 +58,8 @@ type Seat = {
   studentTransmission: string | null;
   outcomeBy: { name: string | null } | null;
   outcomeAt: string | null;
+  /** Nota del singolo allievo: sta sul suo posto (appuntamento). */
+  notes: string | null;
 };
 type Fleet = { id: string; name: string; licenseCategory: string | null; transmission: string | null };
 type GroupData = {
@@ -98,6 +101,8 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
   const [removeId, setRemoveId] = React.useState<string | null>(null);
   const [swap, setSwap] = React.useState<Swap | null>(null);
   const [note, setNote] = React.useState<string | undefined>(undefined);
+  // nota del singolo allievo: un posto alla volta, campo che si apre nella riga
+  const [seatNote, setSeatNote] = React.useState<string | null>(null);
   const [fleetDraft, setFleetDraft] = React.useState<string[] | null>(null);
   const [invitees, setInvitees] = React.useState<Array<{ id: string; name: string | null }> | null>(null);
   const [q, setQ] = React.useState("");
@@ -116,6 +121,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
     setErr(null);
     setSub(null);
     setNote(undefined);
+    setSeatNote(null);
     setInvited(null);
     if (!glId) return setData(null);
     setData(groupCache.get(glId) ?? null);
@@ -377,6 +383,18 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
                       {line && <small>{line}</small>}
                     </span>
                   </button>
+                  <SeatNote
+                    text={p.notes?.trim() || null}
+                    editing={seatNote === p.appointmentId}
+                    busy={busy === `nota:${p.appointmentId}`}
+                    onOpen={() => setSeatNote(p.appointmentId)}
+                    onCancel={() => setSeatNote(null)}
+                    onSave={(text) =>
+                      void run(`nota:${p.appointmentId}`, () =>
+                        updateAutoscuolaAppointmentDetails({ appointmentId: p.appointmentId, notes: text.trim() || null } as Parameters<typeof updateAutoscuolaAppointmentDetails>[0]),
+                      ).then((ok) => ok && setSeatNote(null))
+                    }
+                  />
                   {started && (
                     <SegmentedControl
                       fluid
@@ -577,4 +595,81 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
       </>
     ),
   };
+}
+
+
+/* Nota del singolo allievo, sotto il nome: «Aggiungi nota» o la nota in grigio;
+   il tocco apre il campo nella riga. Le due parti si scambiano con l'altezza che
+   scorre (grid 0fr → 1fr) e una dissolvenza: niente salti. */
+function SeatNote({
+  text,
+  editing,
+  busy,
+  onOpen,
+  onCancel,
+  onSave,
+}: {
+  text: string | null;
+  editing: boolean;
+  busy: boolean;
+  onOpen: () => void;
+  onCancel: () => void;
+  onSave: (text: string) => void;
+}) {
+  const area = React.useRef<HTMLTextAreaElement>(null);
+  // la bozza vive qui: si scrive senza aspettare il pannello
+  const [draft, setDraft] = React.useState(text ?? "");
+  React.useEffect(() => {
+    if (!editing) return;
+    setDraft(text ?? "");
+    const el = area.current;
+    if (!el) return;
+    el.focus({ preventScroll: true });
+    requestAnimationFrame(() => el.setSelectionRange(el.value.length, el.value.length));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [editing]);
+  const dirty = draft.trim() !== (text ?? "");
+  return (
+    <div className={s.snote}>
+      <div className={cn(s.fold, !editing && s.foldOn)} aria-hidden={editing}>
+        <div>
+          {text ? (
+            <button type="button" className={s.snoteText} tabIndex={editing ? -1 : 0} onClick={onOpen}>
+              {text}
+            </button>
+          ) : (
+            <TextLink className={s.snoteAdd} tabIndex={editing ? -1 : 0} onClick={onOpen}>
+              Aggiungi nota
+            </TextLink>
+          )}
+        </div>
+      </div>
+      <div className={cn(s.fold, editing && s.foldOn)} aria-hidden={!editing}>
+        <div>
+          <div className={s.snoteEdit}>
+            <TextArea
+              ref={area}
+              className={s.snoteArea}
+              value={draft}
+              placeholder="Nota per questo allievo"
+              tabIndex={editing ? 0 : -1}
+              onChange={(e) => setDraft(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") onCancel();
+                if (e.key === "Enter" && (e.metaKey || e.ctrlKey) && dirty) onSave(draft);
+              }}
+            />
+            <div className={s.snoteActs}>
+              <Btn variant="secondary" tabIndex={editing ? 0 : -1} onClick={onCancel} disabled={busy}>
+                Annulla
+              </Btn>
+              <Btn variant="primary" tabIndex={editing ? 0 : -1} disabled={!dirty} loading={busy} onClick={() => onSave(draft)}>
+                Salva
+              </Btn>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }

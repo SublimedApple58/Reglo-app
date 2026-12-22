@@ -979,7 +979,8 @@
   position: absolute;
   left: 0;
   right: 0;
-  background: repeating-linear-gradient(135deg, transparent 0 7px, #f3f3f3 7px 8px);
+  /* ore non disponibili: tratteggio neutro ben visibile, le ore libere restano bianche (Robatto, 22/12) */
+  background: repeating-linear-gradient(135deg, transparent 0 5px, #d9d9d9 5px 6px);
   pointer-events: none;
 }
 .ih {
@@ -1208,6 +1209,14 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+.evMoto {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.evMoto svg {
+  flex: none;
 }
 .short {
   padding-top: 5px;
@@ -1447,6 +1456,60 @@ button.it:active {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* nota del singolo allievo (gruppi): sotto il nome, allineata al testo */
+.snote {
+  padding-left: 50px;
+}
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 180ms var(--ease), opacity 180ms var(--ease);
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.foldOn {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.snoteAdd {
+  min-height: 32px;
+  font-size: 14px;
+}
+.snoteText {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink2);
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.snoteText:hover {
+  color: var(--ink);
+}
+.snoteEdit {
+  padding: 8px 2px 4px;
+}
+.snoteArea {
+  min-height: 72px;
+  font-size: 15px;
+}
+.snoteActs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
 }
 .segOut.segFull {
   width: 100%;
