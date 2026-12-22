@@ -323,11 +323,10 @@ function AutoscuoleOreGuidaPageInner() {
             )}
           </div>
 
-          {/* Gerarchia del mobile (piano ui/008): UNA protagonista. Il totale grande sono le guide SVOLTE
-              (presenza segnata); dentro la stessa card, con i filetti come `ProfileHeroCard`, quanto
-              dell'agenda è preso (anche le guide ancora da segnare) e il fuori orario. */}
+          {/* Come «Ore di guida» del mobile, senza card: il totale grande = guide SVOLTE (presenza segnata),
+              sotto la striscia grigia con quanto dell'agenda è preso (anche le guide da segnare) e il fuori orario. */}
           {data !== null ? (
-            <div className="v2-enter mb-10 flex flex-col gap-6 rounded-hero bg-white px-8 py-7 shadow-[var(--shadow-v2-card)] md:flex-row md:items-center md:justify-between">
+            <div className="v2-enter mb-10">
               <div className="min-w-0">
                 <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
                   {hoursHero(teamTotalMinutes).value}
@@ -338,7 +337,7 @@ function AutoscuoleOreGuidaPageInner() {
                   {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
                 </div>
               </div>
-              <div className="grid shrink-0 grid-cols-2">
+              <div className="mt-6 grid max-w-[560px] grid-cols-2 rounded-card bg-[#f7f7f7] py-4">
                 {[
                   {
                     v: teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null ? formatMinutesAsHours(teamOccupancy.busyMinutes) : "—",
@@ -349,8 +348,8 @@ function AutoscuoleOreGuidaPageInner() {
                   },
                   { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
                 ].map((st, i) => (
-                  <div key={st.l} className={i > 0 ? "border-l border-[#dddddd] pl-6 pr-2" : "pr-6"}>
-                    <div className="text-[22px] font-semibold leading-7 tabular-nums text-ink">{st.v}</div>
+                  <div key={st.l} className={i > 0 ? "border-l border-[#dddddd] px-5" : "px-5"}>
+                    <div className="text-[20px] font-semibold leading-6 tabular-nums text-ink">{st.v}</div>
                     <div className="mt-0.5 text-[13px] leading-4 text-ink-2">{st.l}</div>
                   </div>
                 ))}

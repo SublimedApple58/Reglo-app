@@ -379,11 +379,6 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
             <span className="block text-[22px] font-semibold leading-[28px] tracking-[-0.3px] text-ink">
               {!live ? <SkBar w={170} h={22} /> : sessions.length === 0 ? "Nessuna guida in corso" : sessions.length === 1 ? "1 auto in giro adesso" : `${sessions.length} auto in giro adesso`}
             </span>
-            <span className="mt-1 block text-[14px] leading-[1.4] text-ink-2">
-              {live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : <SkBar w={96} h={12} />}
-              {live && live.atBase.length ? ` · ${live.atBase.length === 1 ? "1 auto in sede" : `${live.atBase.length} in sede`}` : null}
-              {live && sessions.length === 0 ? " · le auto in Road compaiono qui e sulla mappa" : null}
-            </span>
           </span>
         </div>
         <div className="mb-2" />

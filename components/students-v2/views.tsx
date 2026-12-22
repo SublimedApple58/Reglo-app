@@ -195,7 +195,7 @@ function soonestExam(list: Student[]) {
 
 /**
  * La cosa più importante della pagina, come la card dell'esame in cima agli Allievi del mobile:
- * esame di teoria più vicino → pronti per l'esame → guide da pagare → allievi in guida.
+ * esame di teoria più vicino → pronti per l'esame → guide da pagare. Se non c'è niente di urgente, niente card.
  */
 export function StudentsLead({
   students,
@@ -239,16 +239,11 @@ export function StudentsLead({
         go: { kind: "view", view: "pratica" } as LeadTarget,
       };
     }
-    const driving = students.filter((st) => st.studentPhase === "PRATICA").length;
-    return {
-      art: "/images/v2/3d/persone@3x.png",
-      title: driving === 1 ? "1 allievo in guida" : `${driving} allievi in guida`,
-      sub: "Nessun esame vicino e niente da pagare",
-      cta: "Vedi la pratica",
-      go: { kind: "view", view: "pratica" } as LeadTarget,
-    };
+    // niente di urgente: niente card, solo le righe (Tiziano, 22/12/2026)
+    return null;
   }, [students, order]);
 
+  if (!lead) return null;
   return (
     <div className={s.lead}>
       <button type="button" className={s.leadMain} onClick={() => onGo(lead.go)}>

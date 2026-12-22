@@ -333,7 +333,7 @@ export function AdminUsersPage({
         </p>
 
         {/* Gerarchia del mobile (piano ui/008): protagonista, poi righe senza colonne */}
-        {!initialQuery ? (
+        {!initialQuery && users.some((u) => u.status === "invited") ? (
           <LeadRow className="mt-8 md:grid-cols-1 [&>*:first-child]:md:col-span-1">
             {users.filter((u) => u.status === "invited").length ? (
               <LeadCard
@@ -344,16 +344,7 @@ export function AdminUsersPage({
                 ctaVariant="secondary"
                 onClick={() => openDetail(users.filter((u) => u.status === "invited")[0])}
               />
-            ) : (
-              <LeadCard
-                art="/images/v2/3d/persone@3x.png"
-                title={`${total} ${total === 1 ? "utente" : "utenti"} con l’accesso`}
-                sub="Titolari, istruttori e allievi dell’autoscuola"
-                cta={isAdmin ? "Invita utente" : undefined}
-                ctaVariant="secondary"
-                onCta={() => setInviteOpen(true)}
-              />
-            )}
+            ) : null}
           </LeadRow>
         ) : null}
 

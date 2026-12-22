@@ -176,6 +176,8 @@ export default function VehiclesTab({
               (() => {
                 const noHours = vehicles.filter((v) => v.status === "active" && hoursText(v).text === "Orari da impostare");
                 const off = vehicles.filter((v) => v.status !== "active");
+                // la protagonista solo se c'è qualcosa da sapere (mezzi senza orari o fermi)
+                if (!noHours.length && !off.length) return null;
                 return (
                   <LeadRow className="mb-8">
                     {noHours.length ? (
@@ -196,16 +198,7 @@ export default function VehiclesTab({
                         ctaVariant="secondary"
                         onClick={() => openDetail(off[0], "dettagli")}
                       />
-                    ) : (
-                      <LeadCard
-                        art="/images/v2/3d/auto@3x.png"
-                        title={`${vehicles.length} ${vehicles.length === 1 ? "veicolo" : "veicoli"} in flotta`}
-                        sub="Tutti attivi e con gli orari"
-                        cta="Aggiungi veicolo"
-                        ctaVariant="secondary"
-                        onCta={openCreateVehicle}
-                      />
-                    )}
+                    ) : null}
                   </LeadRow>
                 );
               })()

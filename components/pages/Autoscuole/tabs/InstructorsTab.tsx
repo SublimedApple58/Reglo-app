@@ -212,8 +212,9 @@ export default function InstructorsTab({
           (() => {
             const missing = instructors.filter((i) => weekOf(i).todo);
             return (
+              // la protagonista solo se c'è qualcosa da fare: senza istruttori da sistemare, solo righe
+              missing.length ? (
               <LeadRow className="mb-8">
-                {missing.length ? (
                   <LeadCard
                     art="/images/v2/3d/agenda@3x.png"
                     title={missing.length === 1 ? `${missing[0].name} non ha ancora gli orari` : `${missing.length} istruttori senza orari`}
@@ -222,17 +223,8 @@ export default function InstructorsTab({
                     onClick={() => open(missing[0].id)}
                     onCta={() => open(missing[0].id)}
                   />
-                ) : (
-                  <LeadCard
-                    art="/images/v2/3d/persone@3x.png"
-                    title={instructors.length === 1 ? "1 istruttore al lavoro" : `${instructors.length} istruttori al lavoro`}
-                    sub="Tutti hanno la settimana tipo"
-                    cta="Aggiungi istruttore"
-                    ctaVariant="secondary"
-                    onCta={() => setAdding(true)}
-                  />
-                )}
               </LeadRow>
+              ) : null
             );
           })()
         ) : null}
