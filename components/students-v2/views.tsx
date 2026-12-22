@@ -16,6 +16,7 @@ import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.
 import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import { formatStoredName, formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { cn } from "@/lib/utils";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 
 import {
   contactOf,
@@ -78,7 +79,23 @@ export function PhaseList({
 }) {
   const [shown, setShown] = React.useState(PAGE);
   React.useEffect(() => setShown(PAGE), [phase]);
+  const desktop = useIsDesktop();
   if (!list.length) return <Empty title={emptyTitle} />;
+  if (desktop)
+    return (
+      <StudentsTable
+        phase={phase}
+        list={list}
+        order={order}
+        instructors={instructors}
+        selecting={selecting}
+        selected={selected}
+        onToggle={onToggle}
+        onOpen={onOpen}
+        shown={shown}
+        onMore={() => setShown((n) => n + PAGE)}
+      />
+    );
   const visible = list.slice(0, shown);
   return (
     <div className={cn(s.list, selecting && s.sel, s.fadeIn)}>
@@ -99,6 +116,146 @@ export function PhaseList({
         <div className={s.more}>
           <Btn variant="outline" onClick={() => setShown((n) => n + PAGE)}>
             Mostra altri {Math.min(PAGE, list.length - shown)}
+          </Btn>
+        </div>
+      )}
+    </div>
+  );
+}
+
+type SortCol = "name" | "path" | "progress" | "instructor" | "todo";
+
+/** Piano ui/009: sul desktop gli allievi sono una tabella con colonne ordinabili; sul telefono restano righe. */
+function StudentsTable({
+  phase,
+  list,
+  order,
+  instructors,
+  selecting,
+  selected,
+  onToggle,
+  onOpen,
+  shown,
+  onMore,
+}: {
+  phase: PhaseView;
+  list: Student[];
+  order: StudentNameOrder;
+  instructors: Map<string, string>;
+  selecting: boolean;
+  selected: ReadonlySet<string>;
+  onToggle: (id: string) => void;
+  onOpen: (id: string) => void;
+  shown: number;
+  onMore: () => void;
+}) {
+  const [sort, setSort] = React.useState<{ col: SortCol; dir: 1 | -1 } | null>(null);
+  const progressOf = (st: Student) =>
+    phase === "teoria" ? theoryOf(st).label : phase === "attesa" ? `Iscritto il ${dayMonth(st.createdAt)}` : hoursOf(st).label;
+  const progressKey = (st: Student): number | string =>
+    phase === "teoria" ? (st.theoryExamAt ? new Date(st.theoryExamAt).getTime() : Number.MAX_SAFE_INTEGER) : phase === "attesa" ? new Date(st.createdAt).getTime() : hoursOf(st).ratio;
+  const instructorOf = (st: Student) => (st.assignedInstructorId ? instructors.get(st.assignedInstructorId) ?? "" : "");
+  const key = (st: Student, col: SortCol): number | string => {
+    switch (col) {
+      case "name":
+        return nameOf(st, order).toLocaleLowerCase("it");
+      case "path":
+        return st.licenseCategory ? pathLabel(st) : "~";
+      case "progress":
+        return progressKey(st);
+      case "instructor":
+        return instructorOf(st).toLocaleLowerCase("it") || "~";
+      case "todo":
+        return urgentOf(st) ? 0 : 1;
+    }
+  };
+  const rows = sort
+    ? [...list].sort((a, b) => {
+        const x = key(a, sort.col);
+        const y = key(b, sort.col);
+        return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
+      })
+    : list;
+  const visible = rows.slice(0, shown);
+  const cols: Array<{ col: SortCol; label: string }> = [
+    { col: "name", label: "Allievo" },
+    { col: "path", label: "Patente" },
+    { col: "progress", label: phase === "teoria" ? "Esame di teoria" : phase === "attesa" ? "Iscrizione" : "Ore di guida" },
+    { col: "instructor", label: "Istruttore" },
+    { col: "todo", label: "Da fare" },
+  ];
+  const toggle = (col: SortCol) =>
+    setSort((cur) => (cur?.col === col ? { col, dir: cur.dir === 1 ? -1 : 1 } : { col, dir: 1 }));
+  return (
+    <div className={s.fadeIn}>
+      <table className="w-full table-fixed border-collapse text-left" data-testid="students-table">
+        <colgroup>
+          {selecting ? <col style={{ width: 48 }} /> : null}
+          <col style={{ width: "30%" }} />
+          <col style={{ width: "16%" }} />
+          <col style={{ width: "18%" }} />
+          <col style={{ width: "16%" }} />
+          <col />
+        </colgroup>
+        <thead>
+          <tr className="border-b border-[#ebebeb]">
+            {selecting ? <th aria-label="Selezione" /> : null}
+            {cols.map((c) => (
+              <th key={c.col} className="py-3 pr-4 font-normal" aria-sort={sort?.col === c.col ? (sort.dir === 1 ? "ascending" : "descending") : undefined}>
+                <button
+                  type="button"
+                  onClick={() => toggle(c.col)}
+                  className={cn(
+                    "inline-flex cursor-pointer items-center gap-1 text-[14px] leading-[18px] transition-colors duration-150 hover:text-ink",
+                    sort?.col === c.col ? "text-ink" : "text-ink-2",
+                  )}
+                >
+                  {c.label}
+                  <span className={cn("inline-block w-3 text-[10px] transition-opacity duration-150", sort?.col === c.col ? "opacity-100" : "opacity-0")}>
+                    {sort?.dir === -1 ? "▼" : "▲"}
+                  </span>
+                </button>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {visible.map((st) => {
+            const name = nameOf(st, order);
+            const todo = urgentOf(st);
+            const on = selected.has(st.id);
+            return (
+              <tr
+                key={st.id}
+                aria-selected={selecting ? on : undefined}
+                onPointerEnter={selecting ? undefined : () => prefetchProfile(st.id)}
+                onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
+                className="cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2 hover:bg-tile"
+              >
+                {selecting ? (
+                  <td className="py-3">
+                    <span className={cn(s.cb, on && s.cbOn)}>{on && <CheckMark />}</span>
+                  </td>
+                ) : null}
+                <td className="py-3 pr-4">
+                  <span className="flex min-w-0 items-center gap-3">
+                    <Face name={name} size={40} />
+                    <span className="truncate">{name}</span>
+                  </span>
+                </td>
+                <td className="truncate py-3 pr-4 text-ink-2">{st.licenseCategory ? pathLabel(st) : "—"}</td>
+                <td className="truncate py-3 pr-4 tabular-nums">{progressOf(st)}</td>
+                <td className="truncate py-3 pr-4 text-ink-2">{instructorOf(st) || "—"}</td>
+                <td className="truncate py-3 pr-4">{todo ?? ""}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {rows.length > shown && (
+        <div className={s.more}>
+          <Btn variant="outline" onClick={onMore}>
+            Mostra altri {Math.min(PAGE, rows.length - shown)}
           </Btn>
         </div>
       )}
