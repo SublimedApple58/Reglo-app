@@ -66,6 +66,8 @@ export type GridBlock = {
   titleShort: string;
   /** «08:00 – 09:00», «Tutto il giorno», «Orario da definire». */
   range: string;
+  /** Guida di un collega vista da un istruttore semplice: niente «Sposta» né trascinamento (il server la rifiuterebbe). */
+  locked?: boolean;
   /** Patente della guida («B», «A2»…), accanto all'orario. */
   license?: string | null;
   /** «08:00»: l'ora d'inizio, per i blocchi stretti. */
@@ -262,6 +264,8 @@ export function buildWeekModel(
   const { boot, availability } = week;
   const students = boot.students as Student[];
   const colorFor = makeColorer(settings, students);
+  // null = chi guarda sposta tutto (titolare, admin); altrimenti l'id del suo istruttore ("" = nessuno)
+  const moveOnly = boot.viewer?.moveOnlyInstructorId ?? null;
 
   /* giorni: 7 da lunedì; la vista sceglie quali mostrare */
   const holidays = new Map((boot.holidays ?? []).map((h) => [ymd(toDate(h.date)), h.label ?? "Festivo"]));
@@ -332,6 +336,8 @@ export function buildWeekModel(
     const start = toDate(a.startsAt);
     const end = endOf(a);
     const kind = kindForStatus(status);
+    // istruttore semplice: sposta solo le sue guide (rescheduleAutoscuolaAppointment, «Puoi spostare solo le tue guide»)
+    const locked = moveOnly != null && a.instructor?.id !== moveOnly;
     const color = USES_STATUS_TINT.has(status) ? null : colorFor(a, (end.getTime() - start.getTime()) / 60_000);
     count += 1;
     place(ids, start, end, (s, e, whole) => ({
@@ -349,6 +355,7 @@ export function buildWeekModel(
       note: noteOf(a.notes),
       motoType: asMotoLessonType(a.motoLessonType),
       license: colorFor.licenseTagFor(a),
+      locked,
     }));
   }
 
