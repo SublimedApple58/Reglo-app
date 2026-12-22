@@ -745,8 +745,20 @@ export function StudentProfile({
 
   /* ── card in evidenza: esame fissato, poi guide da pagare ─────────────── */
   const exam = reg?.nextExam ?? null;
+  const lessonsAll = (reg?.lessons as Lesson[] | undefined) ?? null;
+  const upcoming = lessonsAll
+    ? lessonsAll
+        .filter((l) => !l.cancelledAt && !l.cancellationKind && new Date(l.startsAt).getTime() > Date.now())
+        .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
+    : null;
+  const nextLesson = upcoming?.[0] ?? null;
+  const lessonLine = (l: Lesson) =>
+    [timeOf(l.startsAt), l.durationMinutes ? `${l.durationMinutes} min` : null, l.instructorName ? `con ${l.instructorName}` : null, l.vehicleName]
+      .filter(Boolean)
+      .join(" · ");
   const hero = exam ? (
     <div className={cn(p.hero, p.fade)}>
+      <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
       <div className={p.heroTx}>
         <h3>Esame {weekdayLong(exam.startsAt).replace(/^./, (c) => c.toLowerCase())}</h3>
         <p>{[timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ")}</p>
@@ -760,6 +772,7 @@ export function StudentProfile({
       const c = unpaidCard(unpaid, unit);
       return (
         <div className={cn(p.hero, p.fade)}>
+          <img src="/images/v2/3d/biglietto@3x.png" alt="" className={p.heroArt} draggable={false} />
           <div className={p.heroTx}>
             <h3>{c.title}</h3>
             <p>{c.when} · Pagamento in sede</p>
@@ -779,6 +792,29 @@ export function StudentProfile({
         </div>
       </div>
       <SkBar w={188} h={48} />
+    </div>
+  ) : nextLesson ? (
+    // nessun esame e niente da pagare: la protagonista è la prossima guida, come la card del mobile
+    <div className={cn(p.hero, p.fade)}>
+      <img src="/images/v2/3d/calendario@3x.png" alt="" className={p.heroArt} draggable={false} />
+      <div className={p.heroTx}>
+        <h3>Prossima guida {weekdayLong(nextLesson.startsAt).replace(/^./, (c) => c.toLowerCase())}</h3>
+        <p>{lessonLine(nextLesson)}</p>
+      </div>
+      <Btn variant="outline" className={p.heroBtn} onClick={() => go({ tab: "agenda", date: toYmd(nextLesson.startsAt) })}>
+        Apri in agenda
+      </Btn>
+    </div>
+  ) : upcoming && reg ? (
+    <div className={cn(p.hero, p.fade)}>
+      <img src="/images/v2/3d/agenda@3x.png" alt="" className={p.heroArt} draggable={false} />
+      <div className={p.heroTx}>
+        <h3>Nessuna guida in programma</h3>
+        <p>{firstName} non ha guide prenotate.</p>
+      </div>
+      <Btn variant="primary" size="lg" className={p.heroBtn} onClick={() => book("guida")}>
+        Prenota una guida
+      </Btn>
     </div>
   ) : null;
 
@@ -1666,6 +1702,30 @@ export function StudentProfile({
               </button>
             ))}
           </div>
+
+          {/* «Prossime guide» del mobile: righe semplici, il resto nella scheda Guide */}
+          {upcoming && upcoming.length > (exam || !(manual && unpaid.length > 0) ? 1 : 0) ? (
+            <section className={p.next}>
+              <h2 className={p.nextTitle}>Prossime guide</h2>
+              {upcoming.slice(exam || !(manual && unpaid.length > 0) ? 1 : 0, (exam || !(manual && unpaid.length > 0) ? 1 : 0) + 3).map((l) => (
+                <button key={l.id} type="button" className={p.nextRow} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })}>
+                  <span className={p.nextDay}>
+                    <b>{new Date(l.startsAt).getDate()}</b>
+                    <span>{new Date(l.startsAt).toLocaleDateString("it-IT", { month: "short" }).replace(".", "")}</span>
+                  </span>
+                  <span className={p.nextTx}>
+                    <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
+                    <span>{lessonLine(l)}</span>
+                  </span>
+                </button>
+              ))}
+              {showGuides && upcoming.length > 4 ? (
+                <Btn variant="secondary" className={p.nextAll} onClick={() => setTab("guide")}>
+                  Mostra tutte ({upcoming.length})
+                </Btn>
+              ) : null}
+            </section>
+          ) : null}
         </div>
 
         {visited.has("guide") && showGuides && (
