@@ -106,6 +106,11 @@ export type PortaleAfterLoginHelpers = {
    * PIN rifiutato = `recordPortaleCheck(false)`: il lettore non riparte da solo.
    */
   submitPin: (page: Page) => Promise<PortalePinResult>;
+  /**
+   * Arma UN POST verso l'action di un form d'invio. Funziona SOLO sul Portale
+   * finto: sul dominio vero del Portale non si arma mai (ritorna false).
+   */
+  armSubmit: (actionUrl: string) => boolean;
 };
 
 export type PortaleRunResult = {
@@ -234,6 +239,7 @@ export async function runPortaleReader(opts: {
   let loginPostUsed = false;
   // Form PIN: permesso armato su origin+path dell'action del form, consumato alla prima richiesta.
   let pinPostPermit: string | null = null;
+  let submitPostPermit: string | null = null;
   let pinSubmits = 0;
   let ssoHandoffUntil = 0;
   let ssoHandoffLeft = 0;
@@ -271,6 +277,11 @@ export async function runPortaleReader(opts: {
       try {
         const u = new URL(req.url());
         if (method === "POST" && isFirewallSensorPost(u, origin)) return route.continue();
+        if (method === "POST" && submitPostPermit && origin !== PORTALE_ORIGIN && `${u.origin}${u.pathname}` === submitPostPermit) {
+          submitPostPermit = null;
+          result.allowedPosts.push(`POST ${u.pathname} (invio, Portale finto)`);
+          return route.continue();
+        }
         if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
           pinPostPermit = null;
           result.allowedPosts.push(`POST ${u.pathname} (PIN)`);
@@ -474,7 +485,15 @@ export async function runPortaleReader(opts: {
     if (opts.afterLogin) {
       // Un errore durante l'esplorazione non cambia l'esito dell'accesso.
       try {
-        await opts.afterLogin(page, { submitPin });
+        const armSubmit = (actionUrl: string) => {
+          // Invio vero sul Portale: vietato. Solo il Portale finto in locale.
+          if (origin === PORTALE_ORIGIN) return false;
+          const t = new URL(actionUrl, page.url());
+          if (t.origin !== origin) return false;
+          submitPostPermit = `${t.origin}${t.pathname}`;
+          return true;
+        };
+        await opts.afterLogin(page, { submitPin, armSubmit });
       } catch (err) {
         result.message = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Esplorazione interrotta";
         if (/firewall|403|429/i.test(result.message)) result.outcome = "firewall-blocked";

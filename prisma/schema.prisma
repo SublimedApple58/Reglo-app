@@ -692,11 +692,21 @@ model PortaleSubmission {
   errorCode      String?
   errorMessage   String?
   receiptKey     String?
+  /// Passi del giro: [{ key, at }] (accesso, compilata, controllo, conferma).
+  steps          Json?
+  protocollo     String?
+  /// Stato della pratica sul Portale letto dalla ricevuta (es. ATTIVO).
+  portaleStatus  String?
+  /// Esito incerto chiarito con «Cerca sul Portale».
+  verifiedAt     DateTime?
+  /// Studente della pratica (per ritrovare gli invii dal fascicolo).
+  studentId      String?   @db.Uuid
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
   @@index([companyId, startedAt])
   @@index([caseId])
+  @@index([companyId, studentId])
 }
 
 model PortaleCredential {

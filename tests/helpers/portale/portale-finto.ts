@@ -11,6 +11,12 @@ import type { AddressInfo } from "net";
 
 export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "firewall";
 export type PinScenario = "ok" | "wrong" | "locked" | "hang";
+/** Esito della conferma di un invio: accettato, rifiutato con un messaggio, nessuna risposta (ma ricevuto). */
+export type SubmitScenario = "ok" | "reject" | "hang";
+export type FintoScenario = { login: LoginScenario; pin?: PinScenario; submit?: SubmitScenario };
+
+/** Messaggio di rifiuto del Portale finto (inventato, stile Struts). */
+export const FINTO_REJECT = "EP2104 - Certificato medico non trovato o non associato al codice fiscale indicato";
 
 export const FINTO_PIN = "000000";
 
@@ -52,6 +58,7 @@ const APP_HOME = page(
   "Richiesta patenti",
   `<h1>Richiesta patenti</h1>
   <a href="/RichiestaPatenti/ricerca.jsp">Ricerca richieste</a>
+  <a href="/RichiestaPatenti/inserimento.jsp">Inserimento richiesta</a>
   <a href="/RichiestaPatenti/annulla.jsp">Annulla richiesta</a>
   <table><thead><tr><th>Marca operativa</th><th>Protocollo</th><th>Stato</th><th>Cognome</th><th>Nome</th><th>Codice fiscale</th><th>Visita medica</th></tr></thead>
   <tbody>${FINTO_RICHIESTE.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}<td>SEGRETO-SANITARIO</td></tr>`).join("")}</tbody></table>
@@ -65,8 +72,13 @@ export type PortaleFinto = {
   close: () => Promise<void>;
 };
 
-export async function startPortaleFinto(sc: { login: LoginScenario; pin?: PinScenario }): Promise<PortaleFinto> {
+const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+export async function startPortaleFinto(initial: FintoScenario, listenPort = 0): Promise<PortaleFinto> {
+  const sc: FintoScenario = { ...initial };
   const hits: string[] = [];
+  /** Invii ricevuti (anche quelli a cui non si è risposto). */
+  const received: { tipo: string; cf: string; marca: string; protocollo: string }[] = [];
   const hanging: http.ServerResponse[] = [];
   let authed = false;
   let pinOk = false;
@@ -86,7 +98,15 @@ export async function startPortaleFinto(sc: { login: LoginScenario; pin?: PinSce
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
-      if (req.method === "GET" && path === "/web/portale-automobilista/loginspid") return send(200, LOGIN_FORM());
+      if (req.method === "POST" && path === "/__scenario") {
+        Object.assign(sc, JSON.parse(body || "{}"));
+        return send(200, JSON.stringify(sc), { "content-type": "application/json" });
+      }
+      if (req.method === "GET" && path === "/web/portale-automobilista/loginspid") {
+        authed = false;
+        pinOk = false;
+        return send(200, LOGIN_FORM());
+      }
       if (req.method === "POST" && path === "/SSO/SSOLogin/Login_initAction.action") {
         if (sc.login === "hang") return void hanging.push(res);
         if (sc.login === "firewall") return send(403, page("403 Forbidden", "<h1>403 Forbidden</h1><p>Transaction ID: 0000</p>"));
@@ -119,10 +139,54 @@ export async function startPortaleFinto(sc: { login: LoginScenario; pin?: PinSce
       if (path === "/RichiestaPatenti/index.jsp" && pinOk) return send(200, APP_HOME);
       if (path === "/RichiestaPatenti/ricerca.jsp" && pinOk)
         return send(200, page("Ricerca", `<form action="/RichiestaPatenti/cerca.action" method="post"><label for="cf">Codice fiscale</label><input id="cf" name="cf"><input type="submit" value="Cerca"></form>`));
+      if (path === "/RichiestaPatenti/inserimento.jsp" && pinOk) {
+        // Form generico: i campi li chiede chi compila (?campi=chiave|Etichetta,…). Sul Portale vero si mappano in W1.
+        const tipo = url.searchParams.get("tipo") ?? "exam_request";
+        const campi = (url.searchParams.get("campi") ?? "").split(",").filter(Boolean).map((c) => c.split("|"));
+        return send(
+          200,
+          page(
+            "Inserimento richiesta",
+            `<h1>Inserimento richiesta</h1><form id="ins" action="/RichiestaPatenti/conferma.action" method="post">
+            <input type="hidden" name="tipo" value="${esc(tipo)}">
+            ${campi.map(([k, l]) => `<label for="${esc(k)}">${esc(l ?? k)}</label><input id="${esc(k)}" name="${esc(k)}">`).join("")}
+            <input type="submit" value="Conferma"></form>`,
+          ),
+        );
+      }
+      if (req.method === "POST" && path === "/RichiestaPatenti/conferma.action" && pinOk) {
+        const f = new URLSearchParams(body);
+        const n = String(received.length + 1).padStart(5, "0");
+        const rec = { tipo: f.get("tipo") ?? "", cf: (f.get("taxCode") ?? "").toUpperCase(), marca: `26TOA${n}`, protocollo: `EATO0${n}` };
+        if (sc.submit === "reject") return send(200, page("Inserimento richiesta", `<div class="errorMessage">${FINTO_REJECT}</div>`));
+        received.push(rec);
+        if (sc.submit === "hang") return void hanging.push(res);
+        return send(
+          200,
+          page(
+            "Ricevuta",
+            `<h1>Richiesta inserita correttamente</h1><table><thead><tr><th>Marca operativa</th><th>Protocollo</th><th>Stato</th><th>Codice fiscale</th></tr></thead>
+            <tbody><tr><td>${rec.marca}</td><td>${rec.protocollo}</td><td>ATTIVO</td><td>${esc(rec.cf)}</td></tr></tbody></table>`,
+          ),
+        );
+      }
+      if (path === "/RichiestaPatenti/ricerca-cf.jsp" && pinOk) {
+        const cf = (url.searchParams.get("cf") ?? "").toUpperCase();
+        const rows = received.filter((r) => r.cf === cf);
+        return send(
+          200,
+          page(
+            "Ricerca richieste",
+            `<table><thead><tr><th>Marca operativa</th><th>Protocollo</th><th>Stato</th><th>Codice fiscale</th></tr></thead><tbody>${rows
+              .map((r) => `<tr><td>${r.marca}</td><td>${r.protocollo}</td><td>ATTIVO</td><td>${esc(r.cf)}</td></tr>`)
+              .join("")}</tbody></table>`,
+          ),
+        );
+      }
       return send(404, page("Non trovato", "<p>404</p>"));
     });
   });
-  await new Promise<void>((r) => server.listen(0, "127.0.0.1", () => r()));
+  await new Promise<void>((r) => server.listen(listenPort, "127.0.0.1", () => r()));
   const { port } = server.address() as AddressInfo;
   return {
     origin: `http://127.0.0.1:${port}`,
