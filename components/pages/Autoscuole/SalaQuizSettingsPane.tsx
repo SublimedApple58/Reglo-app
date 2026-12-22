@@ -10,6 +10,7 @@ import {
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
+import { Button } from "@/components/ui/button";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton } from "@/components/pages/Autoscuole/settings-v2/AddButton";
@@ -161,12 +162,12 @@ export function SalaQuizSettingsPane() {
           <div className="mt-0.5 text-[14px] leading-[18px] text-ink-2">Da aprire sul PC della sala, a schermo intero</div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <Btn variant="secondary" disabled={!url} onClick={copy}>
+          <Button variant="secondary" size="sm" disabled={!url} onClick={copy}>
             Copia indirizzo
-          </Btn>
-          <Btn variant="primary" disabled={!url} onClick={() => window.open(url, "_blank", "noopener,noreferrer")}>
+          </Button>
+          <Button size="sm" disabled={!url} onClick={() => window.open(url, "_blank", "noopener,noreferrer")}>
             Apri
-          </Btn>
+          </Button>
         </div>
       </div>
 
@@ -204,15 +205,16 @@ export function SalaQuizSettingsPane() {
                 title={<span className="block truncate">{st.name}</span>}
                 sub={quizCount(st.quizzesThisWeek)}
                 right={
-                  <Btn
+                  <Button
                     variant="secondary"
+                    size="sm"
                     onClick={() => {
                       setRevokeFor(st);
                       setRevokeOpen(true);
                     }}
                   >
                     Scollega
-                  </Btn>
+                  </Button>
                 }
               />
             ))}
@@ -230,9 +232,9 @@ export function SalaQuizSettingsPane() {
             sub={schede.regeneratedAt ? `Per chi si allena senza profilo · rigenerate ${dayLabel(schede.regeneratedAt)}` : "Per chi si allena senza profilo"}
             right={
               <span data-testid="sala-quiz-schede-regenerate">
-                <Btn variant="secondary" onClick={() => setSchedeOpen(true)}>
+                <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
                   Rigenera
-                </Btn>
+                </Button>
               </span>
             }
           />
