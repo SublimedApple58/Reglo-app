@@ -157,16 +157,13 @@ const StudentRow = React.memo(function StudentRow({
   );
 });
 
-/** La cosa urgente della riga: tutto ciò che `todoOf` segnala tranne le guide da pagare (stanno nella scheda e nella protagonista). */
+/** La cosa urgente della riga (blocco, mai entrato, pronto per l'esame); le guide da pagare stanno nella scheda e nella protagonista. */
 function urgentOf(st: Student): string | null {
-  const t = todoOf(st);
-  if (!t) return null;
-  if ((st.manualUnpaid ?? 0) > 0 && !st.bookingBlocked) {
-    if (st.neverAccessed) return "Non è mai entrato nell'app";
-    if (st.examReady && st.studentPhase === "PRATICA") return "Pronto per l'esame";
-    return null;
-  }
-  return t.label;
+  if (st.bookingBlocked)
+    return st.bookingBlockReason === "unpaid_threshold" ? "Bloccato per guide non pagate" : "Prenotazioni bloccate";
+  if (st.neverAccessed) return "Non è mai entrato nell'app";
+  if (st.examReady && st.studentPhase === "PRATICA") return "Pronto per l'esame";
+  return null;
 }
 
 /* ── Testa della lista: UNA card protagonista (gerarchia del mobile); i numeri stanno nelle capsule ── */

@@ -674,3 +674,36 @@
 .nextAll {
   margin-top: 12px;
 }
+
+/* ── piano ui/008: le sezioni della scheda come carosello di card piccole (Airbnb) ── */
+.tiles {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 12px;
+  margin: 0 -12px;
+  padding: 4px 12px 8px;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.tiles::-webkit-scrollbar {
+  display: none;
+}
+.tile {
+  flex: 0 0 176px;
+  scroll-snap-align: start;
+}
+.tileIc {
+  aspect-ratio: 1 / 1;
+  padding: 22%;
+}
+.tile h3 {
+  margin-top: 10px;
+  font-size: 15px;
+}
+.tileSub {
+  font-size: 13px;
+  line-height: 18px;
+  min-height: 18px;
+}

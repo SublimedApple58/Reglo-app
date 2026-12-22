@@ -216,7 +216,7 @@ export default function InstructorsTab({
                 {missing.length ? (
                   <LeadCard
                     art="/images/v2/3d/agenda@3x.png"
-                    title={missing.length === 1 ? `${missing[0].name.split(" ")[0]} non ha ancora gli orari` : `${missing.length} istruttori senza orari`}
+                    title={missing.length === 1 ? `${missing[0].name} non ha ancora gli orari` : `${missing.length} istruttori senza orari`}
                     sub="Senza la settimana tipo non ricevono prenotazioni"
                     cta="Imposta gli orari"
                     onClick={() => open(missing[0].id)}

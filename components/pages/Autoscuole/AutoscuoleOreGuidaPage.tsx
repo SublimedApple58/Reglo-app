@@ -14,13 +14,14 @@ import { companyAtom } from "@/atoms/company.store";
 import { isAffiliateWithoutReglo } from "@/lib/services";
 import { LockedSection, LOCKED_SECTIONS } from "./locked/LockedSection";
 import { FadeIn } from "@/components/ui/fade-in";
-import { Skeleton } from "@/components/ui/skeleton";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { cn } from "@/lib/utils";
 import type { InstructorHoursRange } from "@/lib/actions/autoscuole.actions";
 import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occupancy";
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
 
 /**
  * Ore guida — overlay standalone (proto `section-ore`): raggiungibile SOLO
@@ -160,8 +161,6 @@ const formatMeasuredUntil = (iso: string) => {
   return `il ${date.toLocaleDateString("it-IT", { day: "numeric", month: "short" })} alle ${time}`;
 };
 
-const BAR_MAX_HEIGHT = 52;
-const BAR_MIN_HEIGHT = 8;
 
 type Meta = { measuredUntil: string | null; partial: boolean };
 
@@ -360,8 +359,8 @@ function AutoscuoleOreGuidaPageInner() {
           ) : null}
 
           {data === null && loading ? (
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {[0, 1, 2].map((i) => (
+            <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
                 <HoursCardSkeleton key={i} />
               ))}
             </div>
@@ -369,22 +368,17 @@ function AutoscuoleOreGuidaPageInner() {
             <EmptyState icon="persone" title="Nessun istruttore" text="Quando aggiungi un istruttore, qui trovi le sue ore." />
           ) : (
             <FadeIn>
-              <div
-                className={cn(
-                  "grid gap-4 transition-opacity sm:grid-cols-2 xl:grid-cols-3",
-                  loading && "opacity-60",
-                )}
-              >
+              {/* Righe del mobile su due elenchi: volto, nome, UNA riga (svolte · in agenda), barre piccole a destra */}
+              <div className={cn("grid grid-cols-1 gap-x-12 transition-opacity md:grid-cols-2", loading && "opacity-60")}>
                 {entries.map((entry) => (
-                  <InstructorHoursCard
-                    key={entry.instructorId}
-                    entry={entry}
-                    periodLabel={label}
-                    barFullMinutes={barFullMinutes}
-                  />
+                  <InstructorHoursCard key={entry.instructorId} entry={entry} barFullMinutes={barFullMinutes} />
                 ))}
-                {lateList.length > 0 && <LateCancellationsCard entries={lateList} />}
               </div>
+              {lateList.length > 0 && (
+                <div className="mt-10 max-w-[560px]">
+                  <LateCancellationsCard entries={lateList} />
+                </div>
+              )}
             </FadeIn>
           )}
         </div>
@@ -394,150 +388,52 @@ function AutoscuoleOreGuidaPageInner() {
 }
 
 
-/** Riga "Agenda occupata" dentro la card del singolo istruttore. */
-function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
-  const percent = Math.round(occupancy.ratio * 100);
 
-  // Tre stati diversi, e vanno detti diversamente: chi non ha proprio fasce in
-  // agenda, chi le aveva ma se le è mangiate tutte fra ferie e malattia, e chi
-  // ha ore vere da riempire.
-  if (occupancy.availableMinutes <= 0) {
-    const allBlocked = occupancy.declaredMinutes > 0;
-    return (
-      <div className="mt-auto border-t border-[#ebebeb] pt-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[14px] text-[#6a6a6a]">Agenda occupata</span>
-          <span className="shrink-0 text-[14px] text-[#6a6a6a]">
-            {allBlocked ? "Non disponibile" : "Nessuna fascia"}
-          </span>
-        </div>
-        <div className="mt-1.5 text-[13px] text-[#6a6a6a]">
-          {allBlocked
-            ? "Le fasce del periodo sono coperte da ferie, malattia o blocchi."
-            : "Non ha fasce di disponibilità in agenda nel periodo."}
-        </div>
-      </div>
-    );
-  }
-
+function HoursCardSkeleton() {
   return (
-    <div className="mt-auto border-t border-[#ebebeb] pt-3">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[14px] text-[#6a6a6a]">Agenda occupata</span>
-        <span className="shrink-0 text-[14px] text-[#222222]">{percent}%</span>
+    <div className="flex min-h-[76px] items-center gap-4 py-3.5">
+      <SkCircle size={48} />
+      <div className="min-w-0 flex-1">
+        <SkBar w={140} h={14} />
+        <div className="mt-2">
+          <SkBar w={180} h={12} />
+        </div>
       </div>
-      <div className="mt-[7px] h-1.5 overflow-hidden rounded-full bg-[#f0f0f0]">
-        <span
-          className="block h-full bg-[#222222]"
-          style={{ width: `${Math.min(100, percent)}%` }}
-        />
-      </div>
-      <div className="mt-1.5 text-[13px] text-[#6a6a6a]">
-        {formatMinutesAsHours(occupancy.busyMinutes)} su{" "}
-        {formatMinutesAsHours(occupancy.availableMinutes)} disponibili
-        {occupancy.outsideMinutes > 0 &&
-          ` · ${formatMinutesAsHours(occupancy.outsideMinutes)} fuori fascia`}
-      </div>
+      <SkBar w={120} h={32} />
     </div>
   );
 }
 
-function HoursCardSkeleton() {
-  const barHeights = [45, 70, 55, 90, 60, 30, 18];
+
+/** Riga istruttore: volto, nome, svolte · in agenda, barre del periodo piccole a destra. */
+function InstructorHoursCard({ entry, barFullMinutes }: { entry: InstructorHoursRange; barFullMinutes: number }) {
+  const occ = entry.occupancy;
+  const line = [
+    `Svolte ${formatMinutesAsHours(entry.total.totalMinutes)}`,
+    occ.availableMinutes > 0 ? `In agenda ${Math.round(occ.ratio * 100)}%` : null,
+    entry.total.theoryMinutes > 0 ? `Teoria ${formatMinutesAsHours(entry.total.theoryMinutes)}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   return (
-    <div className="flex flex-col rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)]">
-      <Skeleton className="mb-3 h-5 w-36" />
-      <Skeleton className="h-8 w-16" />
-      <Skeleton className="mb-4 mt-2 h-3.5 w-28" />
-      <div className="mb-2 flex h-[52px] items-end gap-[3px]">
-        {barHeights.map((height, i) => (
-          <Skeleton
-            key={i}
-            className="flex-1 rounded-b-none rounded-t-[3px]"
-            style={{ height: `${height}%` }}
+    <div className="flex min-h-[76px] items-center gap-4 py-3.5">
+      <NameAvatar name={entry.instructorName} size={48} />
+      <div className="min-w-0 flex-1">
+        <div className="truncate text-[16px] leading-5 text-ink">{entry.instructorName}</div>
+        <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">{line}</div>
+      </div>
+      <div className="flex h-8 w-[120px] shrink-0 items-end gap-[3px]" aria-hidden>
+        {entry.buckets.map((bucket) => (
+          <div
+            key={bucket.key}
+            title={bucket.totalMinutes > 0 ? `${bucket.label}: ${formatMinutesAsHours(bucket.totalMinutes)}` : undefined}
+            className={cn("min-w-[2px] flex-1 rounded-t-[2px]", bucket.totalMinutes > 0 ? "bg-ink" : "bg-[#ebebeb]")}
+            style={{
+              height: `${bucket.totalMinutes <= 0 ? 3 : Math.min(32, Math.max(4, Math.round((bucket.totalMinutes / barFullMinutes) * 32)))}px`,
+            }}
           />
         ))}
       </div>
-      <div className="mt-3 border-t border-[#ebebeb] pt-3">
-        <div className="flex items-center justify-between">
-          <Skeleton className="h-4 w-28" />
-          <Skeleton className="h-4 w-8" />
-        </div>
-        <Skeleton className="mt-[7px] h-1.5 w-full rounded-full" />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Quante etichette stanno sotto le barre senza accavallarsi. Con sette bucket
- * ci stanno tutte; con tredici settimane no, e mostrarne una ogni tot è meglio
- * che stamparle tutte illeggibili.
- */
-const labelEvery = (count: number) => (count <= 7 ? 1 : Math.ceil(count / 7));
-
-/** Card istruttore: nome, totale del periodo, barre, riga "Agenda occupata". */
-function InstructorHoursCard({
-  entry,
-  periodLabel,
-  barFullMinutes,
-}: {
-  entry: InstructorHoursRange;
-  periodLabel: string;
-  barFullMinutes: number;
-}) {
-  const step = labelEvery(entry.buckets.length);
-  return (
-    <div className="flex flex-col rounded-card bg-white p-5 shadow-[var(--shadow-v2-card)]">
-      <div className="mb-2 text-base font-semibold text-[#222222]">{entry.instructorName}</div>
-      <div className="mb-4">
-        <span className="text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
-          {formatMinutesAsHours(entry.total.totalMinutes)}
-        </span>
-        <div className="mt-[5px] text-[14px] text-[#6a6a6a]">{periodLabel}</div>
-        {entry.total.theoryMinutes > 0 && (
-          <div className="mt-1 text-[14px] text-[#6a6a6a]">
-            Teoria · {formatMinutesAsHours(entry.total.theoryMinutes)}
-          </div>
-        )}
-      </div>
-      <div className="mb-2 flex h-[52px] items-end gap-[3px]">
-        {entry.buckets.map((bucket) => {
-          const height =
-            bucket.totalMinutes <= 0
-              ? 3
-              : Math.min(
-                  BAR_MAX_HEIGHT,
-                  Math.max(
-                    BAR_MIN_HEIGHT,
-                    Math.round((bucket.totalMinutes / barFullMinutes) * BAR_MAX_HEIGHT),
-                  ),
-                );
-          return (
-            <div
-              key={bucket.key}
-              title={
-                bucket.totalMinutes > 0
-                  ? `${bucket.label}: ${formatMinutesAsHours(bucket.totalMinutes)}`
-                  : undefined
-              }
-              className={cn(
-                "min-w-[2px] flex-1 rounded-t-[3px]",
-                bucket.totalMinutes > 0 ? "bg-[#222222]" : "bg-[#f7f7f7]",
-              )}
-              style={{ height: `${height}px` }}
-            />
-          );
-        })}
-      </div>
-      <div className="mb-3.5 flex text-[10px] font-medium text-[#c1c1c1]">
-        {entry.buckets.map((bucket, i) => (
-          <span key={bucket.key} className="min-w-0 flex-1 truncate text-center">
-            {i % step === 0 ? bucket.label : ""}
-          </span>
-        ))}
-      </div>
-      <InstructorOccupancyRow occupancy={entry.occupancy} />
     </div>
   );
 }
