@@ -50,10 +50,8 @@ export function VoiceInactiveState() {
         className="mb-5 select-none object-contain"
       />
       <div className="text-t-title text-ink">Segretaria</div>
-      <div className="mt-3 max-w-[460px] text-[15px] font-medium leading-[1.55] text-[#6a6a6a] [text-wrap:pretty]">
-        Il tuo assistente vocale che risponde alle chiamate al posto tuo, 24/7: dà risposte
-        immediate agli allievi, prende le richieste e alleggerisce la segreteria. L&apos;attivazione
-        avviene insieme al team Reglo.
+      <div className="mt-2 max-w-[460px] text-[16px] leading-[22px] text-ink-2 [text-wrap:pretty]">
+        Risponde al telefono al posto tuo, 24 ore su 24.
       </div>
       {sent ? (
         <div className="mt-6 flex flex-col items-center">
