@@ -27,7 +27,8 @@ import { classifyPortaleAuthText, PORTALE_AUTH_FAILURE_LABEL } from "@/lib/porta
  */
 
 export const PORTALE_ORIGIN = "https://www.ilportaledellautomobilista.it";
-export const LOGIN_PAGE_URL = `${PORTALE_ORIGIN}/web/portale-automobilista/loginspid`;
+export const LOGIN_PAGE_PATH = "/web/portale-automobilista/loginspid";
+export const LOGIN_PAGE_URL = `${PORTALE_ORIGIN}${LOGIN_PAGE_PATH}`;
 export const LOGIN_POST_PATH = "/SSO/SSOLogin/Login_initAction.action";
 export const DISPATCH_POST_PATH = "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action";
 
@@ -54,8 +55,8 @@ const DESKTOP_UA =
  * telemetria del browser, non toccano dati. Consentiti da Tiziano il 21/12.
  * Solo verso il dominio del Portale e solo su un percorso radice a forma di UUID.
  */
-function isFirewallSensorPost(u: URL) {
-  return u.origin === PORTALE_ORIGIN && /^\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u.pathname);
+function isFirewallSensorPost(u: URL, origin: string) {
+  return u.origin === origin && /^\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u.pathname);
 }
 
 /** Pagina di blocco del firewall (403 + «Transaction ID») o challenge: ci si ferma subito. */
@@ -66,6 +67,25 @@ export async function detectFirewallBlock(page: Page, status: number | null): Pr
     return `Blocco del firewall del Portale: «${text.replace(/\s+/g, " ").trim().slice(0, 120)}».`;
   }
   return null;
+}
+
+/** Accesso al DB del lettore: sostituibile solo nei test (Portale finto). */
+export type PortaleReaderDeps = {
+  getStatus: typeof getPortaleCredentialStatus;
+  loadSecret: typeof loadPortaleSecretForReader;
+  recordCheck: typeof recordPortaleCheck;
+};
+
+/**
+ * Origine del Portale: quella vera, oppure il Portale finto in locale
+ * (`http://127.0.0.1:<porta>`) e solo fuori produzione.
+ */
+function resolveOrigin(requested: string | undefined) {
+  if (!requested || requested === PORTALE_ORIGIN) return PORTALE_ORIGIN;
+  if (process.env.NODE_ENV === "production" || !/^http:\/\/127\.0\.0\.1:\d+$/.test(requested)) {
+    throw new Error("Origine del Portale non ammessa");
+  }
+  return requested;
 }
 
 export type PortaleRunMode = "dry-run" | "login";
@@ -150,12 +170,25 @@ export async function runPortaleReader(opts: {
    * per entrare in «Richiesta patenti» e «Prenotazione esame».
    */
   takeDispatchPermit?: () => boolean;
+  /** Attesa dopo l'invio di login/PIN (predefinita `AUTH_WAIT_MS`); più corta solo nei test. */
+  authWaitMs?: number;
+  /** Solo test: Portale finto su 127.0.0.1. */
+  origin?: string;
+  /** Solo test: credenziali ed esiti senza DB. */
+  deps?: PortaleReaderDeps;
   /** false = nessuno screenshot (W0: le pagine dopo il login hanno dati dell'autoscuola). */
   screenshots?: boolean;
   /** Profilo del browser persistente (cookie del firewall tra un giro e l'altro). Fuori dal repo. */
   profileDir?: string;
 }): Promise<PortaleRunResult> {
   const { companyId, mode } = opts;
+  const origin = resolveOrigin(opts.origin);
+  const authWait = opts.authWaitMs ?? AUTH_WAIT_MS;
+  const deps: PortaleReaderDeps = opts.deps ?? {
+    getStatus: getPortaleCredentialStatus,
+    loadSecret: loadPortaleSecretForReader,
+    recordCheck: recordPortaleCheck,
+  };
   const shotsDir = opts.shotsDir ?? path.join(os.tmpdir(), "reglo-portale");
   if (opts.screenshots !== false) fs.mkdirSync(shotsDir, { recursive: true });
 
@@ -176,7 +209,7 @@ export async function runPortaleReader(opts: {
   // nessun fallimento precedente non ancora corretto.
   let secret: Awaited<ReturnType<typeof loadPortaleSecretForReader>> = null;
   if (mode === "login") {
-    const status = await getPortaleCredentialStatus(companyId);
+    const status = await deps.getStatus(companyId);
     if (!status.configured) {
       return { ...result, outcome: "refused", message: "Credenziali del Portale non salvate." };
     }
@@ -190,7 +223,7 @@ export async function runPortaleReader(opts: {
         message: "L'ultimo accesso è fallito: nessun nuovo tentativo finché il titolare non risalva le credenziali.",
       };
     }
-    secret = await loadPortaleSecretForReader(companyId);
+    secret = await deps.loadSecret(companyId);
     if (!secret) return { ...result, outcome: "refused", message: "Credenziali del Portale non salvate." };
   }
 
@@ -231,13 +264,13 @@ export async function runPortaleReader(opts: {
       let isLoginPost = false;
       try {
         const u = new URL(req.url());
-        isLoginPost = method === "POST" && u.origin === PORTALE_ORIGIN && u.pathname === LOGIN_POST_PATH;
+        isLoginPost = method === "POST" && u.origin === origin && u.pathname === LOGIN_POST_PATH;
       } catch {
         isLoginPost = false;
       }
       try {
         const u = new URL(req.url());
-        if (method === "POST" && isFirewallSensorPost(u)) return route.continue();
+        if (method === "POST" && isFirewallSensorPost(u, origin)) return route.continue();
         if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
           pinPostPermit = null;
           result.allowedPosts.push(`POST ${u.pathname} (PIN)`);
@@ -245,7 +278,7 @@ export async function runPortaleReader(opts: {
         }
         if (
           method === "POST" &&
-          u.origin === PORTALE_ORIGIN &&
+          u.origin === origin &&
           req.isNavigationRequest() &&
           Date.now() < ssoHandoffUntil &&
           ssoHandoffLeft > 0
@@ -256,7 +289,7 @@ export async function runPortaleReader(opts: {
         }
         if (
           method === "POST" &&
-          u.origin === PORTALE_ORIGIN &&
+          u.origin === origin &&
           u.pathname === DISPATCH_POST_PATH &&
           opts.takeDispatchPermit?.()
         ) {
@@ -275,7 +308,7 @@ export async function runPortaleReader(opts: {
       return route.abort("blockedbyclient");
     });
 
-    const first = await page.goto(LOGIN_PAGE_URL, { waitUntil: "domcontentloaded" });
+    const first = await page.goto(`${origin}${LOGIN_PAGE_PATH}`, { waitUntil: "domcontentloaded" });
     const blockedAtStart = await detectFirewallBlock(page, first?.status() ?? null);
     if (blockedAtStart) return { ...result, outcome: "firewall-blocked", message: blockedAtStart };
     await page.waitForSelector(SEL.password, { state: "visible" });
@@ -303,19 +336,19 @@ export async function runPortaleReader(opts: {
     loginPostArmed = true;
     // Un solo clic; la risposta si aspetta fino a 90 s. Il clic non aspetta la
     // navigazione (noWaitAfter): un Portale lento non deve far scadere il clic.
-    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: AUTH_WAIT_MS }).catch(() => null);
+    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: authWait }).catch(() => null);
     await page.click(SEL.submit, { noWaitAfter: true, timeout: 15_000 });
     const nav = await navP;
     loginPostArmed = false;
     if (!nav) {
-      // Nessuna risposta: esito sconosciuto. Si svuota la password e ci si ferma.
-      await page.fill(SEL.password, "").catch(() => null);
+      // Nessuna risposta: esito sconosciuto. Si svuota la password (senza aspettare la pagina) e ci si ferma.
+      await page.fill(SEL.password, "", { timeout: 5_000 }).catch(() => null);
       result.outcome = loginPostUsed ? "login-timeout" : "error";
       result.message = loginPostUsed ? PORTALE_AUTH_FAILURE_LABEL.timeout : "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
-      if (loginPostUsed) await recordPortaleCheck(companyId, false, result.message);
+      if (loginPostUsed) await deps.recordCheck(companyId, false, result.message);
       return result;
     }
-    await page.waitForLoadState("load", { timeout: AUTH_WAIT_MS }).catch(() => null);
+    await page.waitForLoadState("load", { timeout: authWait }).catch(() => null);
     await page.waitForTimeout(1500);
 
     result.finalUrl = stripQuery(page.url());
@@ -341,7 +374,7 @@ export async function runPortaleReader(opts: {
     if (!loginPostUsed) {
       result.outcome = "error";
       result.message = "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
-      await recordPortaleCheck(companyId, false, result.message);
+      await deps.recordCheck(companyId, false, result.message);
       return result;
     }
 
@@ -351,14 +384,14 @@ export async function runPortaleReader(opts: {
     if (failure && failure !== "pin-locked" && failure !== "pin-rejected") {
       result.outcome = failure;
       result.message = errorText ? `${PORTALE_AUTH_FAILURE_LABEL[failure]} («${errorText}»)` : PORTALE_AUTH_FAILURE_LABEL[failure];
-      await recordPortaleCheck(companyId, false, result.message);
+      await deps.recordCheck(companyId, false, result.message);
       return result;
     }
     if (passwordStillThere) {
       // Siamo ancora sul form di login: credenziali respinte (o altro errore del Portale).
       result.outcome = "credentials-rejected";
       result.message = errorText ?? "Il Portale ha rifiutato l'accesso.";
-      await recordPortaleCheck(companyId, false, result.message);
+      await deps.recordCheck(companyId, false, result.message);
       return result;
     }
 
@@ -369,7 +402,7 @@ export async function runPortaleReader(opts: {
     if (asksSecondFactor) {
       result.outcome = "unknown-step";
       result.message = "Dopo il login il Portale chiede un altro codice (PIN/OTP): fermo qui.";
-      await recordPortaleCheck(companyId, false, result.message);
+      await deps.recordCheck(companyId, false, result.message);
       return result;
     }
 
@@ -384,7 +417,7 @@ export async function runPortaleReader(opts: {
     result.ok = true;
     result.outcome = "logged-in";
     result.message = errorText;
-    await recordPortaleCheck(companyId, true, null);
+    await deps.recordCheck(companyId, true, null);
     const submitPin = async (p: Page): Promise<PortalePinResult> => {
       if (pinSubmits >= (opts.maxPinSubmits ?? 1)) {
         return { ok: false, outcome: "pin-already-used", message: "Form PIN già inviato in questo giro: niente altri invii." };
@@ -397,7 +430,7 @@ export async function runPortaleReader(opts: {
       });
       if (!action) return { ok: false, outcome: "pin-form-missing", message: "Il campo PIN non sta in un form." };
       const target = new URL(action, p.url());
-      if (target.origin !== PORTALE_ORIGIN) return { ok: false, outcome: "pin-form-missing", message: "Il form PIN punta fuori dal Portale: fermo." };
+      if (target.origin !== origin) return { ok: false, outcome: "pin-form-missing", message: "Il form PIN punta fuori dal Portale: fermo." };
       let pin = opts.pinProvider?.() ?? null;
       if (!pin) return { ok: false, outcome: "pin-unavailable", message: "PIN non disponibile." };
       pinSubmits++;
@@ -414,16 +447,16 @@ export async function runPortaleReader(opts: {
         await field.fill("").catch(() => null);
         return { ok: false, outcome: "pin-form-missing", message: "Bottone «Conferma» del PIN non trovato." };
       }
-      const navP = p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: AUTH_WAIT_MS }).catch(() => null);
+      const navP = p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: authWait }).catch(() => null);
       await submit.click({ noWaitAfter: true, timeout: 15_000 });
       const nav = await navP;
       pinPostPermit = null;
       if (!nav) {
-        await p.fill("input[name='loginView.pin']", "").catch(() => null);
-        await recordPortaleCheck(companyId, false, `PIN: ${PORTALE_AUTH_FAILURE_LABEL.timeout}`);
+        await p.fill("input[name='loginView.pin']", "", { timeout: 5_000 }).catch(() => null);
+        await deps.recordCheck(companyId, false, `PIN: ${PORTALE_AUTH_FAILURE_LABEL.timeout}`);
         return { ok: false, outcome: "pin-timeout", message: PORTALE_AUTH_FAILURE_LABEL.timeout };
       }
-      await p.waitForLoadState("load", { timeout: AUTH_WAIT_MS }).catch(() => null);
+      await p.waitForLoadState("load", { timeout: authWait }).catch(() => null);
       await p.waitForTimeout(2000);
       const stillPin = await p.$("input[name='loginView.pin']").then((h) => Boolean(h));
       if (stillPin) await p.fill("input[name='loginView.pin']", "").catch(() => null);
@@ -432,7 +465,7 @@ export async function runPortaleReader(opts: {
       if (failure || stillPin) {
         const outcome = failure === "pin-locked" || failure === "account-locked" ? failure : "pin-rejected";
         const message = err ?? PORTALE_AUTH_FAILURE_LABEL[outcome];
-        await recordPortaleCheck(companyId, false, `PIN: ${message}`);
+        await deps.recordCheck(companyId, false, `PIN: ${message}`);
         return { ok: false, outcome, message };
       }
       return { ok: true, outcome: "pin-ok", message: null };
@@ -453,7 +486,7 @@ export async function runPortaleReader(opts: {
     result.outcome = "error";
     result.message = msg;
     // Un errore tecnico prima dell'invio non è un esito di accesso: lo registro solo se il login è partito.
-    if (mode === "login" && loginPostUsed) await recordPortaleCheck(companyId, false, msg).catch(() => null);
+    if (mode === "login" && loginPostUsed) await deps.recordCheck(companyId, false, msg).catch(() => null);
     return result;
   } finally {
     await context?.close().catch(() => null);
