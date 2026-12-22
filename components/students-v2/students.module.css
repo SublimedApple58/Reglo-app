@@ -18,6 +18,9 @@
   --field: #b0b0b0;
   --bg: #ffffff;
   --r: var(--radius);
+  /* raggi del mobile v2: card 20, protagonista 24 (piano ui/006) */
+  --r-card: 20px;
+  --r-hero: 24px;
   --danger: #c13515;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   color: var(--ink);
@@ -659,9 +662,8 @@ button.trow:hover::before,
   margin: 4px 0 16px;
 }
 .keyCard {
-  border-radius: var(--r);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-v2-card);
   min-height: 128px;
   padding: 24px;
   display: flex;
@@ -753,9 +755,8 @@ button.trow:hover::before,
   color: var(--ink2);
 }
 .exCard {
-  border-radius: var(--r);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-v2-card);
   padding: 20px 24px 24px;
   margin-bottom: 24px;
 }

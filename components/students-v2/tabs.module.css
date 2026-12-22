@@ -37,9 +37,8 @@
   color: inherit;
   text-align: left;
   background: var(--bg);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  border-radius: var(--r);
+  box-shadow: var(--shadow-v2-card);
+  border-radius: var(--r-card);
   padding: 18px 22px;
   min-width: 0;
   transition: box-shadow 200ms var(--ease);
@@ -48,7 +47,7 @@ button.card {
   cursor: pointer;
 }
 button.card:hover {
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--shadow-v2-card-hover);
 }
 .card b {
   display: block;
@@ -81,9 +80,8 @@ button.card:hover {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  border-radius: var(--r);
+  box-shadow: var(--shadow-v2-card);
+  border-radius: var(--r-hero);
   padding: 22px 28px;
   margin-bottom: 40px;
 }
@@ -135,10 +133,14 @@ button.card:hover {
 
 /* ── guide per mese ──────────────────────────────────────────────────────── */
 
+/* titolo del mese come i titoli di sezione del mobile (18/600) */
 .month {
-  font-size: 14px;
-  color: var(--ink2);
-  margin: 28px 0 4px;
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--ink);
+  margin: 32px 0 4px;
 }
 .lesson {
   display: grid;
@@ -394,9 +396,8 @@ button.card:hover {
 }
 .flat {
   margin-top: 28px;
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  border-radius: 20px;
+  box-shadow: var(--shadow-v2-card);
+  border-radius: var(--r-card);
   padding: 22px 24px;
 }
 .flat h3 {
@@ -495,9 +496,8 @@ button.card:hover {
 }
 .qzHero {
   padding: 24px;
-  border-radius: var(--radius);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  border: 1px solid rgba(0, 0, 0, 0.04);
+  border-radius: var(--r-hero);
+  box-shadow: var(--shadow-v2-card);
   background: #fff;
 }
 .qzHeroTop {
@@ -579,7 +579,7 @@ button.card:hover {
   place-items: center;
   aspect-ratio: 4 / 3;
   width: 100%;
-  border-radius: var(--radius);
+  border-radius: var(--r-card);
   background: #f7f7f7;
   overflow: hidden;
 }

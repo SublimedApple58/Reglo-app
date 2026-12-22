@@ -21,7 +21,8 @@ import { cn } from "@/lib/utils";
 
 import type { Student, StudentsBoot } from "./model";
 import { PHASE_LABEL, licenseLine } from "./profile-model";
-import { CATEGORY_ORDER, FactIcon, FitName, I, IcoBack, TILE_3D, TileIcon } from "./StudentProfile";
+import { CATEGORY_ORDER, FitName, IcoBack, TILE_3D, TileIcon } from "./StudentProfile";
+import { LineIcon } from "@/components/ui/line-icon";
 import { patchBoot } from "./students-cache";
 import p from "./profile.module.css";
 import s from "./students.module.css";
@@ -247,7 +248,7 @@ export function AffiliateProfile({
           </div>
           <div className={p.facts}>
             <div className={p.fact}>
-              <FactIcon>{I.call}</FactIcon>
+              <LineIcon name="phone" size={22} />
               <span>{row.phone || <span className={p.muted}>Nessun telefono</span>}</span>
             </div>
           </div>

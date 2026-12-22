@@ -234,9 +234,8 @@
 
 /* ombra corta e morbida delle card di Airbnb (Tiziano, 20/12: «qualcosa con ombra»), bordo appena accennato */
 .hero {
-  border-radius: var(--r);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r-hero);
+  box-shadow: var(--shadow-v2-card);
   padding: 24px 28px;
   display: flex;
   align-items: center;
@@ -273,9 +272,8 @@
   color: inherit;
   text-align: left;
   background: var(--bg);
-  border-radius: var(--r);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-v2-card);
   padding: 20px 20px 18px;
   min-height: 156px;
   display: flex;
@@ -284,7 +282,7 @@
   transition: box-shadow 200ms var(--ease), transform 150ms var(--ease);
 }
 .tile:hover {
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+  box-shadow: var(--shadow-v2-card-hover);
 }
 .tile:active {
   transform: scale(0.99);

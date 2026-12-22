@@ -12,6 +12,7 @@
  * per allievo: tornando sulla tab i dati ci sono già.
  */
 
+import { EmptyState } from "@/components/ui/v2";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { Btn, SidePanel, TextLink, styles as kit } from "@/components/agenda-v3/kit";
@@ -156,10 +157,12 @@ export function QuizTab({
       </div>
 
       {d.totalSessions === 0 ? (
-        <div className={t.qzEmpty}>
-          <b>Ancora nessun quiz</b>
-          <span>Quando {firstName} inizia a esercitarsi, qui trovi gli argomenti da rivedere e le simulazioni.</span>
-        </div>
+        <EmptyState
+          icon="libri"
+          className="mt-6"
+          title="Ancora nessun quiz"
+          text={`Quando ${firstName} inizia a esercitarsi, qui trovi gli argomenti da rivedere e le simulazioni.`}
+        />
       ) : (
         <>
           <h3 className={t.qzTitle}>Da rivedere</h3>

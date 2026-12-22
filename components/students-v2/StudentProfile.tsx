@@ -17,6 +17,7 @@
  * scheda, in parallelo. «Avvia un nuovo percorso» apre ancora il dialogo di oggi (fase 6).
  */
 
+import { LineIcon } from "@/components/ui/line-icon";
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -93,17 +94,18 @@ import s from "./students.module.css";
 /* ── icone (dall'anteprima: tessere tratto 1,5 a 32, fatti 1,6 a 22) ───── */
 
 /*
- * Tessere: icone 3D della web app (Tiziano, 20/12: «equilibrio» come Aula e la
- * sala quiz, 3D sulle card principali, a linea i livelli secondari). Già in
- * `public/images`, PNG trasparenti; misura fissa, quindi niente salti.
+ * Tessere: icone 3D del set del mobile (piano ui/006, un concetto = una
+ * icona su web e app): `ripasso`, `calendario`, `biglietto`, `telefono`,
+ * `cartellino`. «Luoghi» tiene lo spillo rosso della web app: nel set del
+ * mobile lo spillo è un glifo piatto. PNG trasparenti a misura fissa.
  */
 export const TILE_3D = {
-  percorso: "/images/3d/aula-presentazioni-3d.png",
-  prenotazioni: "/images/nav/agenda-3d.png",
-  crediti: "/images/3d/salvadanaio-ambra.png",
+  percorso: "/images/v2/3d/ripasso@2x.png",
+  prenotazioni: "/images/v2/3d/calendario@2x.png",
+  crediti: "/images/v2/3d/biglietto@2x.png",
   luoghi: "/images/nav/road-3d.png",
-  contatti: "/images/3d/contatti-telefono-3d.png",
-  documenti: "/images/3d/cartellina.png",
+  contatti: "/images/v2/3d/telefono@2x.png",
+  documenti: "/images/v2/3d/cartellino@2x.png",
 } as const;
 /** Dalla lista, prima di aprire una scheda: le icone sono già in cache al primo disegno. */
 export function warmTileIcons() {
@@ -1598,11 +1600,11 @@ export function StudentProfile({
         </div>
         <div className={p.facts}>
           <div className={p.fact}>
-            <FactIcon>{I.mail}</FactIcon>
+            <LineIcon name="mail" size={22} />
             <span>{person ? person.email || <span className={p.muted}>Nessuna email</span> : <SkBar w={180} h={12} />}</span>
           </div>
           <div className={p.fact}>
-            <FactIcon>{I.call}</FactIcon>
+            <LineIcon name="phone" size={22} />
             {person ? (
               (reg?.student.phone ?? row?.phone) ? (
                 <span>{reg?.student.phone ?? row?.phone}</span>
@@ -1624,7 +1626,7 @@ export function StudentProfile({
           </div>
           {locations.length > 0 && (
             <div className={p.fact}>
-              <FactIcon>{I.pin}</FactIcon>
+              <LineIcon name="pin" size={22} />
               <span>{placeName ?? (row?.locationIds?.length ? `${row.locationIds.length} luoghi` : "Sede dell'autoscuola")}</span>
             </div>
           )}
