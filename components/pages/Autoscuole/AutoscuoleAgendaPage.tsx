@@ -371,6 +371,10 @@ export type AgendaBootstrapPayload = {
   lastVehicleByInstructor?: Array<{ instructorId: string; vehicleId: string }>;
   vehiclesEnabled?: boolean;
   followCarRules?: Record<string, { enabled: boolean }>;
+  /** Agenda v3: durate prenotabili (autoscuola + istruttori in gestione autonoma). */
+  bookingDurations?: { company: number[]; byInstructor: Record<string, number[]> };
+  /** Chi guarda: l'istruttore semplice sposta solo le sue guide (null = tutte, "" = nessuna). */
+  viewer?: { moveOnlyInstructorId: string | null };
   groupLessonsEnabled?: boolean;
   holidays?: Array<{ date: string; label: string | null }>;
   /** REG-632: note del giorno, solo per l'ufficio. */
@@ -4206,9 +4210,9 @@ export function AutoscuoleAgendaPage({
             />
           )}
           {tabs}
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-3 md:flex-nowrap md:gap-3">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-3 md:justify-end md:gap-3">
           {/* Date nav */}
-          <div className="flex w-full min-w-0 items-center gap-1 md:w-auto">
+          <div className="flex w-full min-w-0 items-center gap-1 md:w-auto md:shrink-0">
             <button type="button"
               className="flex size-10 shrink-0 cursor-pointer md:size-[30px] items-center justify-center rounded-full text-[#555] transition-colors hover:bg-[#f2f2f2]"
               onClick={() => viewMode === "week" ? setWeekStart((prev) => addDays(prev, -7)) : setDayFocus((prev) => addDays(prev, -1))}>

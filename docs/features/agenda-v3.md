@@ -24,7 +24,7 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 | `panel-kit.tsx`, `kit.tsx`, `agenda.module.css` | Pezzi comuni e token (Aula/sala quiz) |
 
 ## Regole
-- Nessuna azione nuova lato server: la v3 usa le stesse server action dell'Agenda di prima. Le aggiunte del 20/12:
+- Nessuna azione nuova lato server (eccetto la correzione delle guide passate per l'istruttore, sotto): la v3 usa le stesse server action dell'Agenda di prima. Le aggiunte del 20/12:
   - `notifyStudent` facoltativo su `annulAutoscuolaAppointment` e `rescheduleAutoscuolaAppointment`;
   - `instructorId` su `rescheduleAutoscuolaAppointment` (non per gruppi ed esami);
   - numeri al posto dei Decimal in `updateAutoscuolaAppointmentDetails`.
@@ -41,3 +41,9 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
   - ore non disponibili: tratteggio grigio neutro (`.off`), le ore libere restano bianche;
   - default di Vista per autoscuola: `limits.agendaBlockDetails` (acceso per Macchiavello e Robatto), accende veicolo, allievi e note; la scelta del singolo utente vince.
 - Gruppi, nota per allievo (`GroupPanel`, `SeatNote`): sotto ogni partecipante «Aggiungi nota» o la nota in grigio; il tocco apre il campo nella riga (altezza che scorre, 180 ms) e «Salva» scrive `notes` sul posto con `updateAutoscuolaAppointmentDetails`, come il vecchio `GroupLessonManageDialog`.
+- Fix New Drive (22/12/2026):
+  - durate di «Nuova guida» e «Gruppo» = quelle configurate (`lessonDurations` in `panel-kit`: istruttore autonomo → `bookingSlotDurations` dell'autoscuola → `BOOKABLE_LESSON_DURATIONS`), dal campo `bookingDurations` del bootstrap; una durata fuori lista compare in fondo già scelta (`durationOptions`);
+  - «Sposta»: Giorno, Inizio e Fine in vista nel pannello (`WhenFields`); se il giorno esce dalla settimana visibile l'agenda ci va (`setAnchor`);
+  - blocchi: seconda riga sempre «inizio – fine · patente» (`GridBlock.license`); nelle colonne strette della Settimana a più istruttori forma compatta «9:00–9:50 · B», troncata coi puntini;
+  - `rescheduleAutoscuolaAppointment`: anche l'istruttore corregge orario e durata delle SUE guide passate o già fatte (presente/completata/assente), come il titolare (correzione dello storico, nessun avviso all'allievo, niente controllo di fascia oraria). Le guide dei colleghi restano rifiutate.
+- Guide dei colleghi (23/12/2026): per l'istruttore semplice (`INSTRUCTOR`, non admin) le guide di un altro istruttore non hanno «Sposta» né trascinamento o allungamento (`GridBlock.locked`, `BlockHit.locked`), come rifiuta `rescheduleAutoscuolaAppointment`. Il dato arriva da `viewer.moveOnlyInstructorId` della rotta bootstrap, calcolato fuori dalla cache (che è per autoscuola). Titolare e titolare-istruttore invariati; gruppi, esami ed eventi non cambiano.

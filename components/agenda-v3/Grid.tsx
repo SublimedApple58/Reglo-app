@@ -88,6 +88,8 @@ export type BlockHit = {
   startMin: number;
   endMin: number;
   title: string;
+  /** Guida di un collega per l'istruttore semplice: niente «Sposta». */
+  locked?: boolean;
 };
 
 /** Un posto nella griglia: istruttore, giorno (AAAA-MM-GG), minuti. */
@@ -113,6 +115,7 @@ function hitOf(el: HTMLElement): BlockHit {
     startMin: Number(el.dataset.s ?? 0),
     endMin: Number(el.dataset.e ?? 0),
     title: el.dataset.t ?? "",
+    locked: el.dataset.locked === "1",
   };
 }
 
@@ -538,7 +541,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // sotto i 26 px non ci stanno due righe: solo il titolo, centrato, mai lettere tagliate a metà
   const tiny = height - 3 < 26;
   // spostabile: tipi che hanno un'azione per farlo, con un orario vero dentro un solo giorno
-  const movable = MOVABLE.has(b.kind) && b.startMin > 0 && b.endMin < 24 * 60 && b.startLabel !== "Orario da definire";
+  const movable = !b.locked && MOVABLE.has(b.kind) && b.startMin > 0 && b.endMin < 24 * 60 && b.startLabel !== "Orario da definire";
   const lanes = b.lanes > 1;
   const style: React.CSSProperties = {
     top: top + 1,
@@ -564,12 +567,13 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       data-e={b.endMin}
       data-t={b.title}
       data-move={movable ? "1" : undefined}
+      data-locked={b.locked ? "1" : undefined}
       role="button"
       tabIndex={-1}
-      title={`${b.title} · ${b.range}`}
+      title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
-      {!tiny && <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>}
+      {!tiny && <div className={cn(s.evS, !compact && s.num)}>{timeLine(b, compact)}</div>}
       {!tiny && !short && detailLines(b, height - 3 - 12 - 18 - 17).map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
@@ -580,6 +584,12 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     </div>
   );
 });
+
+/** Riga dell'orario: sempre inizio – fine e patente; nelle colonne strette senza spazi né zero iniziale («9:00–9:50 · B»). */
+function timeLine(b: GridBlock, compact: boolean) {
+  const range = compact ? b.range.replace(" – ", "–").replace(/(^|–)0(\d:)/g, "$1$2") : b.range;
+  return b.license ? `${range}${compact ? "\u2009·\u2009" : " · "}${b.license}` : range;
+}
 
 const Col = React.memo(function Col({
   model,

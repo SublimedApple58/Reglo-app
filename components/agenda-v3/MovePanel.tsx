@@ -202,10 +202,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>{noun.short === "Sposta" ? `Sposta ${noun.the}` : noun.short}</h2>
         <p className={s.psub}>Trascinala nell&apos;agenda o scegli qui.</p>
         <div className={s.sec} style={{ marginTop: 24 }}>
-          <p className={s.lbl}>Nuovo orario</p>
-          <FieldButton focus={!changed} onClick={() => setSub("quando")}>
-            <span className={s.num}>{slotLabel(to, true)}</span>
-          </FieldButton>
+          <WhenFields slot={to} onPick={(x) => m.onTo(x)} />
           {warn}
         </div>
         <Rows>
@@ -254,15 +251,25 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
 
 /** Sotto-vista «Nuovo orario» / «Quando»: giorno sul calendario, inizio e fine a quarti d'ora. */
 export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario" }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string }) {
-  const dur = slot.endMin - slot.startMin;
   return (
     <>
       <Back onClick={onBack} />
       <h2 className={s.ptitle}>{title}</h2>
       <div className={s.sec} style={{ marginTop: 20 }}>
-        <DatePicker value={slot.day} onChange={(v) => onPick({ ...slot, day: v.slice(0, 10) })} />
+        <WhenFields slot={slot} onPick={onPick} />
       </div>
-      <div className={s.sec}>
+    </>
+  );
+}
+
+/** Giorno, Inizio e Fine in linea (pannello «Sposta» e sotto-vista «Quando»). */
+export function WhenFields({ slot, onPick }: { slot: Slot; onPick: (x: Slot) => void }) {
+  const dur = slot.endMin - slot.startMin;
+  return (
+    <>
+      <p className={s.lbl}>Giorno</p>
+      <DatePicker value={slot.day} onChange={(v) => onPick({ ...slot, day: v.slice(0, 10) })} />
+      <div style={{ marginTop: 16 }}>
         <div className={s.footRow}>
           <div style={{ flex: 1 }}>
             <p className={s.lbl}>Inizio</p>

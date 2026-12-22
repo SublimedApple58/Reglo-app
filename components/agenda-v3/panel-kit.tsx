@@ -7,6 +7,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
 import { Face, IcoPrev, TextLink, styles as s } from "./kit";
 
@@ -62,6 +63,18 @@ export const STATUS_NOTE: Record<string, string> = {
 };
 
 export const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+/** Durate della «Nuova guida»: quelle dell'istruttore in gestione autonoma, poi dell'autoscuola, poi tutte. */
+export const lessonDurations = (boot: Boot | null, instructorId: string): number[] => {
+  const d = boot?.bookingDurations;
+  const own = d?.byInstructor?.[instructorId];
+  if (own?.length) return own;
+  if (d?.company?.length) return d.company;
+  return [...BOOKABLE_LESSON_DURATIONS];
+};
+export const durLabel = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : m === 60 ? "1 ora" : `${m / 60} ore`);
+/** Opzioni del segmentato durate: una durata fuori lista compare in fondo, già scelta («personalizzata»). */
+export const durationOptions = (list: number[], dur: number) =>
+  (list.includes(dur) || dur <= 0 ? list : [...list, dur]).map((m) => ({ value: String(m), label: durLabel(m) }));
 export const fail = (r: { success: boolean; message?: string }) => (r.success ? null : r.message ?? "Non è andata. Riprova.");
 
 /* ── pezzi comuni ─────────────────────────────────────────────────────── */

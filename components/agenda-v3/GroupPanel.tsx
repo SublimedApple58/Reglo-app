@@ -43,7 +43,7 @@ export type GroupCtx = {
   nameOrder: StudentNameOrder;
   onChanged: () => Promise<void> | void;
   onClose: () => void;
-  onMove: () => void;
+  onMove: (() => void) | null;
   vehiclesEnabled: boolean;
 };
 
@@ -351,7 +351,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>{moto ? "Guida di gruppo moto" : "Guida di gruppo"}</h2>
         <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
         <div className={s.acts}>
-          <Btn variant="secondary" onClick={ctx.onMove}>
+          <Btn variant="secondary" onClick={ctx.onMove ?? undefined}>
             Sposta
           </Btn>
           <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
