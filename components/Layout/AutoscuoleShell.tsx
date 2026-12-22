@@ -374,7 +374,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     ))}
                   <DropdownMenuItem onClick={() => router.push("/user/autoscuole/assistenza")} className={MENU_ITEM}>
                     <LineIcon name="chatDots" size={22} />
-                    <span className="flex-1">Centro assistenza</span>
+                    <span className="flex-1 text-left">Centro assistenza</span>
                     {supportUnread > 0 && (
                       <span className="text-t-meta tabular-nums text-ink">
                         {supportUnread > 9 ? "9+" : supportUnread} da leggere

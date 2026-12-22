@@ -7,7 +7,7 @@
  * `Separator` (Radix), così tutti i menu della testata sono uguali.
  */
 export const MENU_CARD =
-  "rounded-[16px] border-0 bg-white px-0 py-2 shadow-[var(--shadow-menu)]";
+  "rounded-[16px] border-0 bg-white px-0 py-2 text-left shadow-[var(--shadow-menu)]";
 export const MENU_ITEM =
   "h-12 cursor-pointer gap-3 rounded-none px-[18px] py-0 text-[16px] font-normal leading-5 text-ink focus:bg-tile data-[highlighted]:bg-tile [&_svg]:size-auto";
 export const MENU_SEPARATOR = "my-1.5 h-px bg-line";
