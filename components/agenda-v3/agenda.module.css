@@ -1233,7 +1233,7 @@
   margin-left: 6px;
 }
 .wkv .ev {
-  padding: 6px 8px;
+  padding: 6px 6px;
 }
 .kAssente {
   background: var(--fill) !important;
@@ -1252,8 +1252,8 @@
 .wkv .evN {
   font-size: 13px;
 }
-.wkv .short .evS {
-  display: none;
+.wkv .evS {
+  font-size: 12px;
 }
 /* blocchi bassi (es. pausa di 15 min): una sola riga centrata, testo più piccolo */
 .ev.tiny {
