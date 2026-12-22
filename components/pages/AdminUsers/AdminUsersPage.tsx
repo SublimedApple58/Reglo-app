@@ -59,7 +59,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { LeadCard, LeadRow } from "@/components/ui/v2";
 import {
   Select,
   SelectContent,
@@ -330,26 +329,55 @@ export function AdminUsersPage({
         </div>
         <p className="mt-1 text-t-meta tabular-nums text-ink-2">
           {total} {total === 1 ? "utente" : "utenti"} nell&apos;autoscuola
+          {(() => {
+            const n = users.filter((u) => u.status === "invited").length;
+            return n ? <span className="text-ink">{` · ${n === 1 ? "1 invito da accettare" : `${n} inviti da accettare`}`}</span> : null;
+          })()}
         </p>
 
-        {/* Gerarchia del mobile (piano ui/008): protagonista, poi righe senza colonne */}
-        {!initialQuery && users.some((u) => u.status === "invited") ? (
-          <LeadRow className="mt-8 md:grid-cols-1 [&>*:first-child]:md:col-span-1">
-            {users.filter((u) => u.status === "invited").length ? (
-              <LeadCard
-                art="/images/v2/3d/busta@3x.png"
-                title={users.filter((u) => u.status === "invited").length === 1 ? `${users.filter((u) => u.status === "invited")[0].name} non ha ancora accettato l’invito` : `${users.filter((u) => u.status === "invited").length} inviti da accettare`}
-                sub="Chi non accetta non può entrare in Reglo"
-                cta="Apri"
-                ctaVariant="secondary"
-                onClick={() => openDetail(users.filter((u) => u.status === "invited")[0])}
-              />
-            ) : null}
-          </LeadRow>
+        {/* Piano ui/009: sul desktop una tabella (gli inviti in cima), sul telefono le righe. */}
+        {users.length ? (
+          <table className={cn("mt-8 hidden w-full border-collapse text-left transition-opacity duration-200 ease-v2 lg:table", isRefetching && "pointer-events-none opacity-60")} data-testid="admin-users-table">
+            <thead>
+              <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
+                <th className="py-3 pr-4 font-normal">Utente</th>
+                <th className="py-3 pr-4 font-normal">Ruolo</th>
+                <th className="py-3 pr-4 font-normal">Patente</th>
+                <th className="py-3 font-normal">Stato</th>
+              </tr>
+            </thead>
+            <tbody>
+              {[...users.filter((u) => u.status === "invited"), ...users.filter((u) => u.status !== "invited")].map((user) => {
+                const role = user.autoscuolaRole ?? "STUDENT";
+                const lic = role === "STUDENT" ? licenseLabelOf(user) : null;
+                return (
+                  <tr
+                    key={user.id}
+                    onClick={() => openDetail(user)}
+                    className="cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2 hover:bg-tile"
+                  >
+                    <td className="py-3 pr-4">
+                      <span className="flex items-center gap-3">
+                        <UserPhotoCircle userId={user.id} size={40}>
+                          <NameAvatar name={user.name} size={40} />
+                        </UserPhotoCircle>
+                        <span className="truncate">{user.name}</span>
+                      </span>
+                    </td>
+                    <td className="py-3 pr-4">{ROLE_LABELS[role]}</td>
+                    <td className="py-3 pr-4 text-ink-2">{lic ?? "—"}</td>
+                    <td className={cn("py-3", user.status === "invited" ? "text-ink" : "text-ink-2")}>
+                      {user.status === "invited" ? "Invito da accettare" : "Attivo"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         ) : null}
 
         {/* Righe — restano visibili (attenuate) durante il refetch */}
-        <div className={cn("mt-6 grid grid-cols-1 gap-x-12 transition-opacity duration-200 ease-v2 lg:grid-cols-2", isRefetching && "pointer-events-none opacity-60")}>
+        <div className={cn("mt-6 grid grid-cols-1 gap-x-12 transition-opacity duration-200 ease-v2", users.length && "lg:hidden", isRefetching && "pointer-events-none opacity-60")}>
           {users.length ? (
             users.map((user) => {
               const role = user.autoscuolaRole ?? "STUDENT";
