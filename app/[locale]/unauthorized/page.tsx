@@ -3,6 +3,7 @@ import AuthShell from '../(signin)/auth-shell';
 import { auth } from '@/auth';
 import { getActiveCompanyContext } from '@/lib/company-context';
 import { signOutUser } from '@/lib/actions/user.actions';
+import { Icon3D } from '@/components/ui/v2/icon-3d';
 
 export const metadata: Metadata = {
   title: 'Accesso riservato',
@@ -33,6 +34,7 @@ export default async function UnauthorizedPage(props: { params: Promise<{ locale
   // niente riquadro grigio per il rimando all'app, niente grassetti nel testo.
   return (
     <AuthShell locale={locale} withPanel={false}>
+      <Icon3D name="telefono" size={72} className="mb-6" />
       <h1 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Accesso riservato
       </h1>
