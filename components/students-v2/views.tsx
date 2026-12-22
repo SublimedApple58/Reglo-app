@@ -53,12 +53,6 @@ export function Empty({ title, sub }: { title: string; sub?: string }) {
 
 /* ── lista di una fase ──────────────────────────────────────────────────── */
 
-const HEAD_THIRD: Record<PhaseView, string> = {
-  attesa: "Iscrizione",
-  teoria: "Esame di teoria",
-  pratica: "Ore di guida",
-  patentati: "Ore di guida",
-};
 
 export function PhaseList({
   phase,
@@ -87,15 +81,6 @@ export function PhaseList({
   const visible = list.slice(0, shown);
   return (
     <div className={cn(s.list, selecting && s.sel, s.fadeIn)}>
-      <div className={cn(s.lrow, s.lrowHead)} role="presentation">
-        {selecting && <span />}
-        <span />
-        <span>Allievo</span>
-        <span>Contatti</span>
-        <span>{HEAD_THIRD[phase]}</span>
-        <span>Da fare</span>
-        <span />
-      </div>
       {visible.map((st) => (
         <StudentRow
           key={st.id}
@@ -140,32 +125,11 @@ const StudentRow = React.memo(function StudentRow({
   onOpen: (id: string) => void;
 }) {
   const name = nameOf(st, order);
-  const sub = rowSub(st, instructors);
   const todo = todoOf(st);
-  const third =
-    phase === "teoria" ? (
-      (() => {
-        const t = theoryOf(st);
-        return <span className={cn(s.state, t.strong && s.strong)}>{t.label}</span>;
-      })()
-    ) : phase === "attesa" ? (
-      <span className={s.state}>Iscritto il {dayMonth(st.createdAt)}</span>
-    ) : (
-      (() => {
-        const h = hoursOf(st);
-        return (
-          <span className={cn(s.hrs, s.num)}>
-            {h.label}
-            {/* senza obbligo (consorziata) la barra non ha niente da riempire */}
-            {h.goal && (
-              <span className={s.bar}>
-                <i style={{ width: `${Math.round(h.ratio * 100)}%` }} />
-              </span>
-            )}
-          </span>
-        );
-      })()
-    );
+  // Riga del mobile: volto, nome e UNA riga (patente · istruttore · avanzamento), più la cosa da fare in nero.
+  const progress =
+    phase === "teoria" ? theoryOf(st).label : phase === "attesa" ? `Iscritto il ${dayMonth(st.createdAt)}` : hoursOf(st).label;
+  const line = [rowSub(st, instructors), progress].filter(Boolean).join(" · ");
   return (
     <button
       type="button"
@@ -181,23 +145,129 @@ const StudentRow = React.memo(function StudentRow({
           {name}
         </span>
         <span className={s.sub} style={{ display: "block" }}>
-          {todo ? (
-            <>
-              <span className={cn(s.mobileOnly, todo.strong && s.mobileTodo)}>{todo.label}</span>
-              <span className={s.desktopSub}>{sub || " "}</span>
-            </>
-          ) : (
-            sub || " "
-          )}
+          {todo ? <span className={cn(todo.strong && s.subTodo)}>{todo.label}</span> : null}
+          {todo && line ? " · " : null}
+          {line || (todo ? null : " ")}
         </span>
       </span>
-      <span className={s.contact}>{contactOf(st) || "—"}</span>
-      {third}
-      <span className={cn(s.state, todo?.strong && s.strong)}>{todo?.label ?? "—"}</span>
       <IcoChev className={s.chev} />
     </button>
   );
 });
+
+/* ── Testa della lista: la card protagonista e due secondarie (gerarchia del mobile) ── */
+
+export type LeadTarget = { kind: "student"; id: string } | { kind: "view"; view: string };
+
+function examWhen(at: Date) {
+  const now = new Date();
+  const a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const b = new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime();
+  const days = Math.round((b - a) / 86_400_000);
+  if (days <= 0) return "oggi";
+  if (days === 1) return "domani";
+  return "il " + at.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+}
+
+function soonestExam(list: Student[]) {
+  const now = Date.now();
+  let best: { st: Student; at: Date } | null = null;
+  for (const st of list) {
+    if (!st.theoryExamAt) continue;
+    const at = new Date(st.theoryExamAt);
+    const d = at.getTime() - now;
+    if (Number.isNaN(d) || d < -12 * 3_600_000 || d > 30 * 86_400_000) continue;
+    if (!best || at < best.at) best = { st, at };
+  }
+  return best;
+}
+
+/**
+ * La cosa più importante della pagina, come la card dell'esame in cima agli Allievi del mobile:
+ * esame di teoria più vicino → pronti per l'esame → guide da pagare → allievi in guida.
+ */
+export function StudentsLead({
+  students,
+  order,
+  side,
+  onGo,
+}: {
+  students: Student[];
+  order: StudentNameOrder;
+  /** le due card secondarie: le prime fasi «da guardare» della pagina (oggi, in attesa, tardive, teoria) */
+  side: Array<{ v: string; label: string; n: number | null }>;
+  onGo: (t: LeadTarget) => void;
+}) {
+  const lead = React.useMemo(() => {
+    const exam = soonestExam(students);
+    if (exam) {
+      const first = nameOf(exam.st, order).split(" ")[0];
+      return {
+        art: "/images/3d/esame-3d.png",
+        title: `${first} all’esame di teoria ${examWhen(exam.at)}`,
+        sub: [rowSub(exam.st, new Map()), "esame di teoria"].filter(Boolean).join(" · "),
+        cta: "Apri la scheda",
+        go: { kind: "student", id: exam.st.id } as LeadTarget,
+      };
+    }
+    const ready = students.filter((st) => st.examReady && st.studentPhase === "PRATICA");
+    if (ready.length) {
+      return {
+        art: "/images/v2/3d/certificato@3x.png",
+        title: ready.length === 1 ? `${nameOf(ready[0], order)} è pronto per l’esame` : `${ready.length} allievi pronti per l’esame`,
+        sub: "Hanno finito le ore obbligatorie di guida",
+        cta: ready.length === 1 ? "Apri la scheda" : "Vedi la pratica",
+        go: (ready.length === 1 ? { kind: "student", id: ready[0].id } : { kind: "view", view: "pratica" }) as LeadTarget,
+      };
+    }
+    const unpaid = students.filter((st) => (st.manualUnpaid ?? 0) > 0);
+    const n = unpaid.reduce((sum, st) => sum + (st.manualUnpaid ?? 0), 0);
+    if (n) {
+      return {
+        art: "/images/v2/3d/biglietto@3x.png",
+        title: n === 1 ? "1 guida da pagare" : `${n} guide da pagare`,
+        sub: unpaid.length === 1 ? `Di ${nameOf(unpaid[0], order)}` : `Di ${unpaid.length} allievi`,
+        cta: "Vedi chi",
+        go: { kind: "view", view: "pratica" } as LeadTarget,
+      };
+    }
+    const driving = students.filter((st) => st.studentPhase === "PRATICA").length;
+    return {
+      art: "/images/v2/3d/persone@3x.png",
+      title: driving === 1 ? "1 allievo in guida" : `${driving} allievi in guida`,
+      sub: "Nessun esame vicino e niente da pagare",
+      cta: "Vedi la pratica",
+      go: { kind: "view", view: "pratica" } as LeadTarget,
+    };
+  }, [students, order]);
+
+  const SIDE_ART: Record<string, string> = {
+    oggi: "/images/v2/3d/calendario@3x.png",
+    attesa: "/images/v2/3d/clessidra@3x.png",
+    tardive: "/images/v2/3d/barriera@3x.png",
+    teoria: "/images/v2/3d/libri@3x.png",
+  };
+
+  return (
+    <div className={s.lead}>
+      <button type="button" className={s.leadMain} onClick={() => onGo(lead.go)}>
+        <img src={lead.art} alt="" className={s.leadArt} draggable={false} />
+        <span className={s.leadTx}>
+          <span className={s.leadTitle}>{lead.title}</span>
+          <span className={s.leadSub}>{lead.sub}</span>
+        </span>
+        <span className={s.leadCta}>{lead.cta}</span>
+      </button>
+      {side.slice(0, 2).map((c) => (
+        <button key={c.v} type="button" className={s.leadSide} onClick={() => onGo({ kind: "view", view: c.v })}>
+          <img src={SIDE_ART[c.v] ?? SIDE_ART.oggi} alt="" className={s.leadSideArt} draggable={false} />
+          <span className={cn(s.leadN, s.num)}>{c.n === null ? <SkBar w={28} h={24} /> : c.n}</span>
+          <span className={s.leadSideLabel}>{c.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
 
 /* ── In attesa: licenze quiz ────────────────────────────────────────────── */
 
@@ -624,30 +694,12 @@ export function FormerView({
 export function ListSkeleton() {
   return (
     <div className={s.list} aria-busy="true" aria-label="Caricamento degli allievi">
-      <div className={cn(s.lrow, s.lrowHead)}>
-        <span />
-        <span>Allievo</span>
-        <span>Contatti</span>
-        <span>Ore di guida</span>
-        <span>Da fare</span>
-        <span />
-      </div>
-      {Array.from({ length: 9 }).map((_, i) => (
+      {Array.from({ length: 10 }).map((_, i) => (
         <div key={i} className={s.lrow} style={{ cursor: "default" }}>
           <SkCircle size={48} />
           <span>
             <SkBar w={[140, 120, 160, 132][i % 4]} h={14} />
             <SkBar w={[180, 150, 200, 170][i % 4]} h={12} style={{ marginTop: 8 }} />
-          </span>
-          <span className={s.contact}>
-            <SkBar w={150} h={12} />
-          </span>
-          <span className={s.hrs}>
-            <SkBar w={60} h={12} />
-            <SkBar w={120} h={6} />
-          </span>
-          <span className={s.state}>
-            <SkBar w={i % 3 === 0 ? 130 : 16} h={12} />
           </span>
           <span />
         </div>

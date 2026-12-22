@@ -160,7 +160,7 @@
 
 .lrow {
   display: grid;
-  grid-template-columns: 48px minmax(0, 1.4fr) minmax(0, 1fr) 150px minmax(0, 1fr) 16px;
+  grid-template-columns: 48px minmax(0, 1fr) 16px;
   align-items: center;
   gap: 16px;
   height: 76px;
@@ -190,12 +190,139 @@
 .lrow:hover::before {
   opacity: 1;
 }
+/* righe del mobile su due elenchi affiancati (piano ui/008): niente colonne-tabella */
 .list {
   position: relative;
   isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+}
+.list > .more {
+  grid-column: 1 / -1;
+}
+.subTodo {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ── testa: protagonista + due secondarie ─────────────────────────────── */
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 28px 0 8px;
+  animation: leadIn 260ms var(--ease) both;
+}
+@keyframes leadIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.leadMain,
+.leadSide {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  border: 0;
+  cursor: pointer;
+  transition: box-shadow 200ms var(--ease), transform 160ms var(--ease), background-color 200ms var(--ease);
+}
+.leadMain {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-height: 176px;
+  padding: 28px 32px;
+  background: #fff;
+  border-radius: var(--r-hero);
+  box-shadow: var(--shadow-v2-card);
+}
+.leadMain:hover {
+  box-shadow: var(--shadow-v2-card-hover);
+}
+.leadMain:active,
+.leadSide:active {
+  transform: scale(0.99);
+}
+.leadArt {
+  width: 104px;
+  height: 104px;
+  object-fit: contain;
+  flex: none;
+}
+.leadTx {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.leadTitle {
+  font-size: 25px;
+  line-height: 30px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.leadSub {
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink2);
+  margin-top: 4px;
+}
+.leadCta {
+  flex: none;
+  height: 48px;
+  padding: 0 22px;
+  border-radius: 12px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+}
+.leadSide {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 176px;
+  padding: 20px 22px;
+  background: #f7f7f7;
+  border-radius: var(--r-card);
+  position: relative;
+}
+.leadSide:hover {
+  background: #efefef;
+}
+.leadSideArt {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+.leadN {
+  font-size: 32px;
+  line-height: 38px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+}
+.leadSideLabel {
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink2);
+  margin-top: 2px;
+}
+@media (max-width: 1100px) {
+  .lead {
+    grid-template-columns: 1fr 1fr;
+  }
+  .leadMain {
+    grid-column: 1 / -1;
+  }
 }
 .sel .lrow {
-  grid-template-columns: 24px 48px minmax(0, 1.4fr) minmax(0, 1fr) 150px minmax(0, 1fr) 16px;
+  grid-template-columns: 24px 48px minmax(0, 1fr) 16px;
 }
 /* Il mobile non ha intestazioni di colonna: le righe si leggono da sole. */
 .lrowHead {
@@ -618,6 +745,14 @@ button.trow:hover::before,
   }
   .bulk > span {
     margin-right: auto;
+  }
+}
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+  .leadMain {
+    flex-wrap: wrap;
   }
 }
 @media (min-width: 761px) {

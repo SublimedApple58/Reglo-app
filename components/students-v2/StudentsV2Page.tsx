@@ -56,7 +56,7 @@ import { AffiliateProfile } from "./AffiliateProfile";
 import { StudentProfile, warmTileIcons } from "./StudentProfile";
 import { lastTabs, patchBoot, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, LateView, ListSkeleton, PhaseList, SeatsBar, TodayView } from "./views";
+import { AwaitingList, FormerView, LateView, ListSkeleton, PhaseList, SeatsBar, StudentsLead, TodayView } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -495,6 +495,16 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           </Btn>
         </div>
       )}
+
+      {/* gerarchia del mobile: prima la cosa più importante, poi le fasi e le righe */}
+      {!selecting && !query.trim() && boot ? (
+        <StudentsLead
+          students={boot.students}
+          order={order}
+          side={shownTabs.filter((t) => ["oggi", "attesa", "tardive", "teoria"].includes(t.v))}
+          onGo={(t) => (t.kind === "student" ? openStudent(t.id) : setView(t.view as View))}
+        />
+      ) : null}
 
       <nav className={s.phases} aria-label="Fasi">
         {shownTabs.map((t) => (
