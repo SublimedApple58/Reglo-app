@@ -19,7 +19,7 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
-import { Plus, ChevronLeft, ChevronRight, FileText, Monitor, Route, X, type LucideIcon } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
@@ -27,21 +27,7 @@ import {
   isAffiliateWithoutReglo, isConsortium, isRoadEnabled, isSecretaryOnly, isTheoryEnabled } from "@/lib/services";
 import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedSettingsPane";
 
-import {
-  BellProtoIcon,
-  CalendarProtoIcon,
-  CardProtoIcon,
-  CarProtoIcon,
-  FoldedMapIcon,
-  NotepadProtoIcon,
-  PaletteProtoIcon,
-  PhoneProtoIcon,
-  UserProtoIcon,
-  UserRoundProtoIcon,
-  UsersProtoIcon,
-  type ProtoIcon,
-  StarProtoIcon,
-} from "@/components/ui/proto-icons";
+import { LineIcon, type LineIconName } from "@/components/ui/line-icon";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
 import { settingsReturnUrl } from "@/lib/ui/settings-return";
 import {
@@ -358,34 +344,34 @@ const PANES_NEEDING_RESOURCES: ConfigPane[] = ["instructors", "vehicles", "aspet
 // Icone 1:1 dal proto (components/ui/proto-icons.tsx): lucide ha varianti
 // diverse dagli SVG del proto per quasi tutte le voci della sidebar.
 const CONFIG_PANE_GROUPS: Array<
-  Array<{ key: ConfigPane; label: string; icon: LucideIcon | ProtoIcon; badge?: string }>
+  Array<{ key: ConfigPane; label: string; icon: LineIconName }>
 > = [
   // Piano 004: l'Area personale è dentro le Impostazioni (Tiziano, 20/12/2026):
   // «Il tuo profilo» in testa, Abbonamento e Contratto in fondo, come su Airbnb.
   [
-    { key: "profilo", label: "Il tuo profilo", icon: UserProtoIcon },
-    { key: "business", label: "Informazioni aziendali", icon: UserRoundProtoIcon },
-    { key: "locations", label: "Sede e luoghi", icon: FoldedMapIcon },
+    { key: "profilo", label: "Il tuo profilo", icon: "person" },
+    { key: "business", label: "Informazioni aziendali", icon: "info" },
+    { key: "locations", label: "Sede e luoghi", icon: "pin" },
   ],
   [
-    { key: "bookings", label: "Prenotazioni e allievi", icon: CalendarProtoIcon },
-    { key: "policy", label: "Policy tipi guida", icon: NotepadProtoIcon },
-    { key: "evaluation", label: "Pagellino", icon: StarProtoIcon },
+    { key: "bookings", label: "Prenotazioni e allievi", icon: "calendar" },
+    { key: "policy", label: "Policy tipi guida", icon: "sliders" },
+    { key: "evaluation", label: "Pagellino", icon: "clipboard" },
     // REG-638: solo con il modulo Road acceso (filtrata in `paneGroups`).
-    { key: "road", label: "Reglo Road", icon: Route },
+    { key: "road", label: "Reglo Road", icon: "flag" },
     // REG-975: solo con il modulo Teoria acceso (filtrata in `paneGroups`).
-    { key: "salaQuiz", label: "Sala quiz", icon: Monitor },
-    { key: "reminders", label: "Promemoria e notifiche", icon: BellProtoIcon },
+    { key: "salaQuiz", label: "Sala quiz", icon: "chart" },
+    { key: "reminders", label: "Promemoria e notifiche", icon: "bell" },
   ],
   [
-    { key: "instructors", label: "Istruttori", icon: UsersProtoIcon },
-    { key: "vehicles", label: "Veicoli", icon: CarProtoIcon },
-    { key: "aspetto", label: "Aspetto", icon: PaletteProtoIcon },
+    { key: "instructors", label: "Istruttori", icon: "people" },
+    { key: "vehicles", label: "Veicoli", icon: "car" },
+    { key: "aspetto", label: "Aspetto", icon: "palette" },
   ],
-  [{ key: "voice", label: "Segretaria", icon: PhoneProtoIcon }],
+  [{ key: "voice", label: "Segretaria", icon: "phone" }],
   [
-    { key: "abbonamento", label: "Abbonamento", icon: CardProtoIcon },
-    { key: "documenti", label: "Contratto e fattura", icon: FileText },
+    { key: "abbonamento", label: "Abbonamento", icon: "card" },
+    { key: "documenti", label: "Contratto e fattura", icon: "document" },
   ],
 ];
 
@@ -415,7 +401,7 @@ const AFFILIATE_OPEN_PANES: ConfigPane[] = ["business", ...PERSONAL_PANES];
 const CONSORZIO_BILLING_PANE = {
   key: "consorzioBilling" as ConfigPane,
   label: "Fatturazione e pagamenti",
-  icon: CardProtoIcon,
+  icon: "wallet" as LineIconName,
 };
 
 /**
@@ -1796,7 +1782,7 @@ export function AutoscuoleResourcesPage({
         <button
           type="button"
           onClick={() => router.push(settingsReturnUrl() ?? `${pathname}?tab=agenda`)}
-          className="h-10 cursor-pointer select-none rounded-[var(--radius)] bg-[#f7f7f7] px-4 text-[14px] font-medium text-foreground transition-colors duration-200 hover:bg-[#ebebeb]"
+          className="h-10 cursor-pointer select-none rounded-[var(--radius)] bg-fill px-4 text-[14px] font-semibold text-ink transition-colors duration-200 ease-v2 hover:bg-fill-pressed"
         >
           Fatto
         </button>
@@ -1817,7 +1803,7 @@ export function AutoscuoleResourcesPage({
               value={configTab}
               onChange={goToPane}
             />
-            <h1 className="mb-8 hidden whitespace-nowrap text-[28px] font-semibold leading-8 tracking-[-0.6px] text-foreground lg:block">
+            <h1 className="mb-8 hidden whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">
               Impostazioni dell&apos;account
             </h1>
             <nav className="hidden lg:flex lg:flex-col lg:gap-0.5">
@@ -1837,17 +1823,12 @@ export function AutoscuoleResourcesPage({
                         type="button"
                         onClick={() => goToPane(pane.key)}
                         className={cn(
-                          "flex shrink-0 cursor-pointer select-none items-center gap-3 whitespace-nowrap rounded-[var(--radius)] px-4 py-2.5 text-[14px] text-[#222222] transition-colors duration-200 lg:h-14 lg:gap-4 lg:py-0 lg:text-[16px]",
-                          active ? "bg-[#f7f7f7] font-semibold" : "font-normal hover:bg-[#f7f7f7]",
+                          "flex shrink-0 cursor-pointer select-none items-center gap-3 whitespace-nowrap rounded-[var(--radius)] px-4 py-2.5 text-[14px] text-ink transition-colors duration-200 ease-v2 lg:h-14 lg:gap-4 lg:py-0 lg:text-[16px]",
+                          active ? "bg-tile font-semibold" : "font-normal hover:bg-tile",
                         )}
                       >
-                        <pane.icon className="size-5 shrink-0 lg:size-6" strokeWidth={1.6} />
+                        <LineIcon name={pane.icon} size={24} className="shrink-0" />
                         {pane.label}
-                        {"badge" in pane && pane.badge ? (
-                          <span className="-ml-1 grid h-5 place-items-center rounded-[10px] bg-[#222222] px-2 text-[11px] font-semibold text-white lg:-ml-2">
-                            {pane.badge}
-                          </span>
-                        ) : null}
                       </button>
                     );
                   })}
