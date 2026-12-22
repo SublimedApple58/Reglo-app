@@ -66,6 +66,8 @@ export type GridBlock = {
   titleShort: string;
   /** «08:00 – 09:00», «Tutto il giorno», «Orario da definire». */
   range: string;
+  /** Patente della guida («B», «A2»…), accanto all'orario. */
+  license?: string | null;
   /** «08:00»: l'ora d'inizio, per i blocchi stretti. */
   startLabel: string;
   /** Minuti dalla mezzanotte, già tagliati sul giorno. */
@@ -196,7 +198,7 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
   const exceptions = settings?.agendaColorExceptions ?? {};
   const marker = settings?.automaticLessonMarker ? settings.automaticLessonMarkerColor ?? "#111111" : null;
 
-  return (a: Appointment, minutes: number): { tint: string; ring?: string } => {
+  const colorOf = (a: Appointment, minutes: number): { tint: string; ring?: string } => {
     const automatic = a.vehicle?.transmission === "automatic" || a.student?.transmission === "automatic";
     const f = flags.get(a.student.id);
     let tint: string | null = null;
@@ -218,6 +220,7 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
     }
     return { tint, ring: marker && automatic ? marker : undefined };
   };
+  return Object.assign(colorOf, { licenseTagFor });
 }
 
 /* ── corsie: i blocchi che si sovrappongono si affiancano ─────────────── */
@@ -345,6 +348,7 @@ export function buildWeekModel(
       vehicle: boot.vehiclesEnabled === false ? null : agendaVehicleLabel(a),
       note: noteOf(a.notes),
       motoType: asMotoLessonType(a.motoLessonType),
+      license: colorFor.licenseTagFor(a),
     }));
   }
 

@@ -1220,6 +1220,10 @@
 }
 .short {
   padding-top: 5px;
+  /* nome e orario su una riga: se non entrano, i puntini in fondo */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .short .evN {
   display: inline;

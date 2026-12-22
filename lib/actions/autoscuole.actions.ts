@@ -245,6 +245,7 @@ import {
   validateLessonTypes,
   normalizeLessonType as normalizeLessonTypeFromPolicy,
   parseLessonPolicyFromLimits,
+  normalizeBookingSlotDurations,
 } from "@/lib/autoscuole/lesson-policy";
 import {
   mandatoryLessonIds,
@@ -1695,6 +1696,22 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
     const agendaFollowCarRules = parseFollowCarRulesFromLimits(
       agendaLimits as Record<string, unknown>,
     );
+    // Agenda v3: durate della «Nuova guida» = quelle prenotabili dell'autoscuola,
+    // o dell'istruttore in gestione autonoma (stessa cascata di
+    // resolveEffectiveBookingSettings). Lista vuota = non configurate.
+    const agendaBookingDurations = {
+      company: normalizeBookingSlotDurations(
+        (agendaLimits as Record<string, unknown>).bookingSlotDurations,
+        [],
+      ),
+      byInstructor: Object.fromEntries(
+        instructors.flatMap((ins) => {
+          if (!ins.autonomousMode) return [];
+          const own = parseInstructorSettings(ins.settings).bookingSlotDurations;
+          return own?.length ? [[ins.id, own] as const] : [];
+        }),
+      ) as Record<string, number[]>,
+    };
 
     // Grid color flags (mandatoryLesson / examNextDay) — same annotation as
     // getAutoscuolaAppointmentsFiltered; the mobile grid reads agenda data
@@ -1924,6 +1941,7 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
         vehiclesEnabled: agendaVehiclesEnabled,
         groupLessonsEnabled: agendaGroupLessonsEnabled,
         followCarRules: agendaFollowCarRules,
+        bookingDurations: agendaBookingDurations,
         instructorBlocks,
         holidays: holidays.map((h) => ({
           date: h.date.toISOString(),

@@ -165,6 +165,15 @@ export function AgendaV3Page() {
       setPanel({ mode: "request", req: r.data, slot });
     });
   }, [firstInstructor, oneId]);
+  // «Sposta» su un giorno fuori dalla settimana in vista: l'agenda ci va, così la bozza si vede dove arriva
+  const moveDay = panel?.mode === "move" ? panel.to.day : null;
+  React.useEffect(() => {
+    if (!moveDay) return;
+    if (view === "day" ? moveDay === ymd(anchor) : weekDays.some((d) => d.ymd === moveDay)) return;
+    const [y, m, d] = moveDay.split("-").map(Number);
+    setAnchor(new Date(y, m - 1, d));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo quando cambia il giorno scelto
+  }, [moveDay]);
   const draft = React.useMemo<Draft | null>(() => {
     if (panel?.mode === "move") {
       const k = panel.hit.kind;

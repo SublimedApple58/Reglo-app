@@ -566,10 +566,10 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       data-move={movable ? "1" : undefined}
       role="button"
       tabIndex={-1}
-      title={`${b.title} · ${b.range}`}
+      title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
-      {!tiny && <div className={cn(s.evS, s.num)}>{compact || short ? b.startLabel : b.range}</div>}
+      {!tiny && <div className={cn(s.evS, s.num)}>{b.license ? `${b.range} · ${b.license}` : b.range}</div>}
       {!tiny && !short && detailLines(b, height - 3 - 12 - 18 - 17).map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}

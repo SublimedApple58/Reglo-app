@@ -27,7 +27,7 @@ import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { loadLocations, useOnce, type Location } from "./detail-data";
-import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, fail, type Boot, type PanelContent } from "./panel-kit";
+import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
   boot: Boot;
@@ -50,7 +50,6 @@ export const slotLabel = (x: Slot) => {
   const d = dateOf(x.day, 0);
   return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${hm(x.startMin)} – ${hm(x.endMin)}`;
 };
-const durLabel = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : m === 60 ? "1 ora" : `${m / 60} ore`);
 
 /** «Quando»: campo che apre calendario e orari, più le durate tipiche. */
 function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; durations: number[]; onOpen: () => void; availability?: boolean }) {
@@ -66,9 +65,9 @@ function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; dur
         <SegmentedControl
           fluid
           className={s.segLg}
-          value={durations.includes(dur) ? String(dur) : null}
+          value={String(dur)}
           onChange={(v) => c.onSlot({ ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) })}
-          options={durations.map((m) => ({ value: String(m), label: durLabel(m) }))}
+          options={durationOptions(durations, dur)}
         />
       </div>
       {availability && c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
@@ -231,7 +230,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     body = (
       <>
         {c.head}
-        <When c={c} durations={[30, 60, 90, 120]} onOpen={() => setSub("quando")} />
+        <When c={c} durations={lessonDurations(c.boot, slot.instructorId)} onOpen={() => setSub("quando")} />
         <Rows>
           <Row k="Allievi" onClick={() => setSub("allievi")}>
             {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
