@@ -636,6 +636,8 @@
   inset: 0;
   z-index: 61;
   display: grid;
+  /* La colonna non supera lo schermo: a 390 px i fogli larghi (760) si stringono. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 24px;
   pointer-events: none;

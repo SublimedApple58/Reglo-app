@@ -36,21 +36,33 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 | `lib/portale/reading/collect.ts` (puro) | Tabelle → lettura in memoria → riepilogo di numeri |
 | `scripts/gestionale/reg882-portale-w0.ts` | Ricognizione W0: un login, PIN dal Portachiavi, solo GET sicuri, esce solo struttura e numeri |
 | `tests/helpers/portale/portale-finto.ts`, `tests/integration/portale/reader-finto.test.ts` | Portale finto locale (REG-987) e lettore provato contro di lui: login, PIN, firewall, errori, POST bloccati |
+| `lib/portale/submit/target.ts` (puro) | Unica destinazione degli invii: `PORTALE_FINTO_ORIGIN` su `http://127.0.0.1:<porta>`, mai in produzione/Vercel, dominio vero rifiutato |
+| `lib/portale/submit/run.ts`, `hash.ts`, `view.ts` (puro), `state.ts` | Giro d'invio sul Portale finto (accesso, form, controllo dei valori, conferma, ricevuta), «Cerca sul Portale» dopo un esito incerto, frasi e passi per la UI, bottone acceso solo col Portale finto |
+| `app/api/students/[studentUserId]/portale-pratica/{invio,verifica,ricevuta}/route.ts` | Avvio dell'invio (solo titolare, uno alla volta per autoscuola, 409 senza Portale finto), ricerca dopo esito incerto, cattura della ricevuta finta |
+| `scripts/gestionale/portale-finto.ts`, `reg882-dati-invio.ts`, `reg882-catture-invio.mjs` | Portale finto su :3883, dati di prova su «Fascicolo Prova» (seed/reset/cleanup), prova dalla UI dei 4 esiti con catture |
 | `lib/portale/reading/parse.ts` (puro), `map.ts` (puro), `apply.ts` | Lettore col PIN: tabelle estratte dalla pagina (`TABLE_EXTRACTOR`) → richieste, fogli rosa, esercitazioni, prenotazioni; abbinamento alle pratiche (marca → CF → nome unico); `applyPortaleReading` scrive pratiche e `snapshot.sections`. Colonne sanitarie mai lette |
 
 ## Pratica sul Portale (piano 014, lotto pre-PIN)
 - Nella tab Fascicolo di Allievi v2, sotto «Dati» e «Documenti e firme»: card «Richiesta d'esame · Patente X» con stato e campi compilati, poi una riga per ogni cosa che manca (prima ciò che blocca; si apre la voce del fascicolo o le Impostazioni › Portale).
 - L'anteprima mostra i gruppi Pratica, Richiedente, Residenza, Certificato medico, Patente e «Controlli di Reglo» (documento d'identità: non va sul Portale). Strada: con protocollo del certificato medico = `…CertificatoMedico…` (solo CF + protocollo + codici + categorie + residenza), senza = strada completa (servono codice del medico e validità, che oggi non raccogliamo).
-- «Invia al Portale» è sempre spento e dice perché. Nessun invio in questo lotto.
+- «Invia al Portale» è spento e dice perché, tranne in locale col Portale finto acceso (`PORTALE_FINTO_ORIGIN`): lì parte il flusso d'invio (vedi sotto). Mai verso il Portale vero.
 - Tre pratiche nella stessa sezione (GET `portale-pratica` → `{ previews }`): richiesta d'esame, esercitazioni di guida (solo B), prenotazione dell'esame. Protagonista la prima non fatta e già a questo passo (card + righe); le altre in righe calme. Stesso foglio per tutte.
 - Le righe «Impostazioni» portano a `?tab=settings&pane=portale&sub=codici` (pannello dei codici aperto, anche prima del consenso: i codici non sono credenziali), `pane=instructors`, `pane=vehicles`.
 - Dati di prova su dev: `scripts/gestionale/reg882-dati-guide.ts seed|cleanup` (istruttore, veicolo, foglio rosa e 5 guide per Giulia in «Fascicolo Prova»).
 - Le etichette sono quelle dei WSDL (🟡): si tarano in W0 sul form vero.
 - Test: `tests/unit/portale/{config-rules,exam-request,reading}.test.ts`, fixture finte in `tests/unit/portale/fixtures/`.
 
+## Invio nel fascicolo (piano 013 I1–I4, SOLO Portale finto)
+- Registro `PortaleSubmission` (migrazione additiva `20261222180000_reg882_portale_submission_steps`, finora solo dev): `pending` → `sent` | `rejected` | `unknown` | `stopped`; `void` = verificato non arrivato. `unknown` non si rimanda mai da solo.
+- Foglio della pratica con 8 stati (tavola approvata da Hiro per il locale, ok finale di Tiziano al rientro): pronta col costo accanto al bottone, conferma in una finestra sopra il foglio, invio in corso coi passi veri (lettura ogni 0,7 s, si può chiudere), ricevuta, «Da correggere» (testo del Portale + frase nostra + campo), «Invio da verificare» + «Cerca sul Portale», «Accesso al Portale fermo». Cambio di stato = dissolvenza del solo contenuto (180 ms); tre puntini sul bottone occupato.
+- Un rifiuto o un fermo valgono finché non cambiano i dati della pratica (impronta `dataHash`).
+- Prova in locale: `PORTALE_FINTO_ORIGIN=http://127.0.0.1:3883` sul dev server + `scripts/gestionale/portale-finto.ts`, scenari con `POST /__scenario` (`submit: ok|reject|hang`, `pin: wrong`, `delay`).
+- Kit: `.sheetWrap` con colonna `minmax(0, 1fr)`, così i fogli larghi (760) si stringono a 390 px.
+- Test: `tests/unit/portale/{submit-view,submit-state}.test.ts`, `tests/integration/portale/submit-finto.test.ts`.
+
 ## Stato (22/12/2026)
 - W0 ferma: due giri senza PIN inviato (16:58 timeout ricaricando la home dopo un login riuscito; 17:15 nessuna risposta al login entro 45 s). `lastCheckOk=false` lasciato così finché Tiziano non verifica l'utenza dal browser. Lo snapshot del 21/12 è stato cancellato da dev.
-- Offline fatti O1 (stop espliciti, 90 s), O2 (Portale finto), O3 (lettura in memoria). Anteprima del flusso d'invio in `/tmp/hiro-anteprime/reg-882/invio/` (da approvare).
+- Offline fatti O1 (stop espliciti, 90 s), O2 (Portale finto), O3 (lettura in memoria). Invio nel fascicolo I1–I3 fatto contro il Portale finto (sopra); tavola in `/tmp/hiro-anteprime/reg-882/invio/`.
 
 ## Stato (21/12/2026)
 - Login riuscito su «Reglo srl» (dev). Senza PIN si leggono solo utenza, uffici di Torino e avvisi della Motorizzazione (nessuno). Pratiche ed esami chiedono il PIN (pagina «SSO - Pin Validation»).

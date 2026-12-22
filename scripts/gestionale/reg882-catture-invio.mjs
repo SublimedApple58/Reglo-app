@@ -23,7 +23,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const scenario = (sc) => fetch(`${FINTO}/__scenario`, { method: "POST", body: JSON.stringify(sc) }).then((r) => r.json());
 
 const browser = await chromium.launch({ headless: true });
-const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1 });
+const W = Number(process.env.WIDTH || 1440);
+const context = await browser.newContext({ viewport: { width: W, height: W < 600 ? 844 : 1000 }, deviceScaleFactor: 1 });
 await context.addInitScript(() => {
   try {
     window.localStorage.setItem("reglo-news-seen:agenda-pausa-2026-07", "1");
@@ -44,7 +45,11 @@ const sheetBox = async () => {
 const shot = async (name) => {
   await page.waitForTimeout(450);
   const b = await sheetBox();
-  await page.screenshot({ path: `${OUT}/${name}.png`, clip: { x: b.x - 24, y: b.y - 24, width: b.width + 48, height: b.height + 48 } });
+  if (W < 600) {
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    console.log("larghezza in più", name, Math.round(b.width), over);
+    await page.screenshot({ path: `${OUT}/${name}.png` });
+  } else await page.screenshot({ path: `${OUT}/${name}.png`, clip: { x: b.x - 24, y: b.y - 24, width: b.width + 48, height: b.height + 48 } });
   console.log("cattura", name);
 };
 const view = (v) => page.waitForSelector(`[data-testid="portale-pratica-sheet"][data-view="${v}"]`, { timeout: 60_000 });
@@ -73,7 +78,8 @@ await page.waitForSelector('[role="alertdialog"]');
 await page.waitForTimeout(400);
 {
   const b = await sheetBox();
-  await page.screenshot({ path: `${OUT}/2-conferma.png`, clip: { x: b.x - 24, y: b.y - 24, width: b.width + 48, height: b.height + 48 } });
+  if (W < 600) await page.screenshot({ path: `${OUT}/2-conferma.png` });
+  else await page.screenshot({ path: `${OUT}/2-conferma.png`, clip: { x: b.x - 24, y: b.y - 24, width: b.width + 48, height: b.height + 48 } });
   console.log("cattura 2-conferma");
 }
 await page.getByTestId("portale-pratica-confirm").click();
