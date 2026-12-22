@@ -373,6 +373,8 @@ export type AgendaBootstrapPayload = {
   followCarRules?: Record<string, { enabled: boolean }>;
   /** Agenda v3: durate prenotabili (autoscuola + istruttori in gestione autonoma). */
   bookingDurations?: { company: number[]; byInstructor: Record<string, number[]> };
+  /** Chi guarda: l'istruttore semplice sposta solo le sue guide (null = tutte, "" = nessuna). */
+  viewer?: { moveOnlyInstructorId: string | null };
   groupLessonsEnabled?: boolean;
   holidays?: Array<{ date: string; label: string | null }>;
   /** REG-632: note del giorno, solo per l'ufficio. */

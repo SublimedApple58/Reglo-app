@@ -139,7 +139,7 @@ type Ctx = {
   onClose: () => void;
   vehiclesEnabled: boolean;
   /** «Sposta»: la bozza nasce sopra il blocco e il pannello diventa «Sposta la guida». */
-  onMove: () => void;
+  onMove: (() => void) | null;
   /** «Assegna sostituto» e simili: il pannello diventa «Nuova guida» già compilato. */
   onNew: (seed: NewSeed) => void;
 };
@@ -426,9 +426,11 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
       {(STATUS_NOTE[status] || cancelled) && <p className={s.psub}>{cancelled ? "Guida annullata" : STATUS_NOTE[status]}</p>}
       {canCancel && (
         <div className={s.acts}>
-          <Btn variant="secondary" onClick={ctx.onMove}>
-            Sposta
-          </Btn>
+          {ctx.onMove && (
+            <Btn variant="secondary" onClick={ctx.onMove ?? undefined}>
+              Sposta
+            </Btn>
+          )}
           <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
             {past ? "Rimuovi dallo storico" : "Annulla guida"}
           </Btn>
@@ -913,7 +915,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
       <h2 className={s.ptitle}>{title}</h2>
       <p className={cn(s.psub, s.num)}>{hasTime ? whenLabel(start, end) : `${DAY_LONG[start.getDay()]} ${start.getDate()} ${MONTHS[start.getMonth()]}, orario da definire`}</p>
       <div className={s.acts}>
-        <Btn variant="secondary" onClick={ctx.onMove}>
+        <Btn variant="secondary" onClick={ctx.onMove ?? undefined}>
           Sposta
         </Btn>
         <Btn variant="secondary" disabled title="Arriva col menu «…» (fase 7)">
@@ -1170,7 +1172,7 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
       <div className={s.acts}>
         {/* ferie e malattie di uno o più giorni interi non si spostano */}
         {ctx.hit.startMin > 0 && ctx.hit.endMin < 24 * 60 && sameDay(toDate(b.startsAt), new Date(toDate(b.endsAt).getTime() - 1)) && (
-          <Btn variant="secondary" onClick={ctx.onMove}>
+          <Btn variant="secondary" onClick={ctx.onMove ?? undefined}>
             Sposta
           </Btn>
         )}
@@ -1318,7 +1320,7 @@ export function AgendaPanel({
             onChanged,
             onClose,
             vehiclesEnabled,
-            onMove: () => setState({ mode: "move", hit, to: { instructorId: hit.instructorId, day: hit.day, startMin: hit.startMin, endMin: hit.endMin }, via: "panel" }),
+            onMove: hit.locked ? null : () => setState({ mode: "move", hit, to: { instructorId: hit.instructorId, day: hit.day, startMin: hit.startMin, endMin: hit.endMin }, via: "panel" }),
             onNew: (seed) => setState({ mode: "new", seed }),
           }
         : null,
