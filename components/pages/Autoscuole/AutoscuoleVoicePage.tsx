@@ -482,8 +482,8 @@ function AutoscuoleVoicePageInner() {
     <PageWrapper title="Segretaria" subTitle="Assistente vocale AI inbound" hideHero>
       <div className="relative w-full" data-testid="autoscuole-voice-page">
         <div className="mx-auto max-w-7xl space-y-5">
-          {/* Header: rende subito, skeleton solo sotto */}
-          <PageHeader
+          {/* Header: rende subito, skeleton solo sotto. Spenta, il titolo sta nella colonna di sinistra (piano ui/009). */}
+          {loading || voiceFeatureEnabled ? <PageHeader
             title="Segretaria"
             actions={
               loading ? (
@@ -501,7 +501,7 @@ function AutoscuoleVoicePageInner() {
                 </Button>
               ) : undefined
             }
-          />
+          /> : null}
 
           {loading ? (
             <VoicePageSkeleton />

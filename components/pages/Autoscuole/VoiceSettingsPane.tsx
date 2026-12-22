@@ -396,7 +396,7 @@ export function VoiceSettingsPane() {
   if (loading) return <PaneSkeleton />;
 
   if (!voiceFeatureEnabled) {
-    return <VoiceInactiveState />;
+    return <VoiceInactiveState hideTitle />;
   }
 
   const lineaAttiva = voiceAssistantEnabled;
