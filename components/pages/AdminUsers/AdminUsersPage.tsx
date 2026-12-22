@@ -59,6 +59,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { LeadCard, LeadRow } from "@/components/ui/v2";
 import {
   Select,
   SelectContent,
@@ -331,16 +332,33 @@ export function AdminUsersPage({
           {total} {total === 1 ? "utente" : "utenti"} nell&apos;autoscuola
         </p>
 
-        {/* Intestazione delle colonne, come la tabella Allievi */}
-        <div className="mt-8 grid grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_24px] items-center gap-6 border-b border-line pb-3 text-[14px] text-ink-2 max-lg:hidden">
-          <span className="pl-14">Utente</span>
-          <span>Email</span>
-          <span>Ruolo</span>
-          <span />
-        </div>
+        {/* Gerarchia del mobile (piano ui/008): protagonista, poi righe senza colonne */}
+        {!initialQuery ? (
+          <LeadRow className="mt-8 md:grid-cols-1 [&>*:first-child]:md:col-span-1">
+            {users.filter((u) => u.status === "invited").length ? (
+              <LeadCard
+                art="/images/v2/3d/busta@3x.png"
+                title={users.filter((u) => u.status === "invited").length === 1 ? `${users.filter((u) => u.status === "invited")[0].name} non ha ancora accettato l’invito` : `${users.filter((u) => u.status === "invited").length} inviti da accettare`}
+                sub="Chi non accetta non può entrare in Reglo"
+                cta="Apri"
+                ctaVariant="secondary"
+                onClick={() => openDetail(users.filter((u) => u.status === "invited")[0])}
+              />
+            ) : (
+              <LeadCard
+                art="/images/v2/3d/persone@3x.png"
+                title={`${total} ${total === 1 ? "utente" : "utenti"} con l’accesso`}
+                sub="Titolari, istruttori e allievi dell’autoscuola"
+                cta={isAdmin ? "Invita utente" : undefined}
+                ctaVariant="secondary"
+                onCta={() => setInviteOpen(true)}
+              />
+            )}
+          </LeadRow>
+        ) : null}
 
         {/* Righe — restano visibili (attenuate) durante il refetch */}
-        <div className={cn("transition-opacity duration-200 ease-v2", isRefetching && "pointer-events-none opacity-60")}>
+        <div className={cn("mt-6 grid grid-cols-1 gap-x-12 transition-opacity duration-200 ease-v2 lg:grid-cols-2", isRefetching && "pointer-events-none opacity-60")}>
           {users.length ? (
             users.map((user) => {
               const role = user.autoscuolaRole ?? "STUDENT";
@@ -350,27 +368,20 @@ export function AdminUsersPage({
                   key={user.id}
                   type="button"
                   onClick={() => openDetail(user)}
-                  className="group relative grid min-h-[76px] w-full cursor-pointer grid-cols-[minmax(0,1.4fr)_minmax(0,1.4fr)_minmax(0,1fr)_24px] items-center gap-6 border-b border-line py-3 text-left before:absolute before:-inset-x-4 before:inset-y-0 before:-z-0 before:rounded-[var(--radius)] before:bg-tile before:opacity-0 before:transition-opacity before:duration-200 hover:before:opacity-100 max-lg:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_24px]"
+                  className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
                 >
-                  <span className="relative flex min-w-0 items-center gap-4">
-                    <UserPhotoCircle userId={user.id} size={40}>
-                      <NameAvatar name={user.name} size={40} />
-                    </UserPhotoCircle>
-                    <span className="min-w-0">
-                      <span className="block truncate text-[16px] leading-5 text-ink">{user.name}</span>
-                      <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2 lg:hidden">{user.email}</span>
+                  <UserPhotoCircle userId={user.id} size={48}>
+                    <NameAvatar name={user.name} size={48} />
+                  </UserPhotoCircle>
+                  {/* riga del mobile: nome e UNA riga (ruolo · patente, o l'invito in nero); l'email sta nel dettaglio */}
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[16px] leading-5 text-ink">{user.name}</span>
+                    <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">
+                      {ROLE_LABELS[role]}
+                      {user.status === "invited" ? <span className="text-ink"> · Invito da accettare</span> : lic ? ` · ${lic}` : null}
                     </span>
                   </span>
-                  <span className="relative truncate text-[15px] text-ink-2 max-lg:hidden">{user.email}</span>
-                  <span className="relative min-w-0">
-                    <span className="block truncate text-[15px] text-ink">{ROLE_LABELS[role]}</span>
-                    {user.status === "invited" ? (
-                      <span className="mt-0.5 block text-[14px] leading-[18px] text-ink">Invito da accettare</span>
-                    ) : lic ? (
-                      <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">{lic}</span>
-                    ) : null}
-                  </span>
-                  <IconChevronRight aria-hidden size={20} stroke={1.6} className="relative text-ink-3" />
+                  <IconChevronRight aria-hidden size={20} stroke={1.6} className="text-ink-3" />
                 </button>
               );
             })
