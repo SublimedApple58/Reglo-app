@@ -108,6 +108,14 @@
 
 **Testata (fase 2).** Logo + nome dell'autoscuola (tendina «Le tue autoscuole» con `NameAvatar` 32 e la spunta), tab al centro, campanella (tondo #F2F2F2 40 con `LineIcon bell`) e il bottone del menu come Airbnb (capsula bianca 40 col filo #DDD: hamburger + volto 32, ombra card al passaggio). Notifiche = inbox del mobile: righe per giorno («Oggi», «Ieri», «Lunedì 26 ottobre»), volto 48, titolo 16/600 da leggere e 400 grigio letto, riga 14/18, ora a destra; vuoto con l'aeroplanino 96. Area personale (Impostazioni → «Il tuo profilo») = tab «Tu» del mobile: card protagonista col volto 104 e il tondino lime della fotocamera, poi `ListSection` «Account»; password in un dialog.
 
+**Pagine elenco (fase 4).** Testata come Allievi: titolo 32/600 a sinistra, poi `ExpandingSearch` (la ricerca parte da sola 350 ms dopo l'ultimo tasto), bottoni secondari col filo (ordine, filtri con `LineIcon sliders`), «…» quadrato 48 col filo e la CTA nera; il conteggio sta in una riga 14 grigia sotto il titolo. Righe intere cliccabili alte 76 con volto 40, nome 16/400, chevron a destra e tinta `tile` al passaggio (niente bottoni «Dettaglio», niente pillole di ruolo o stato: il ruolo è testo, «Invito da accettare» è l'unica riga in nero); pagine in fondo, «1 di 3» tra due frecce nude. Vuoto = `EmptyState`. Esempio: `components/pages/AdminUsers/AdminUsersPage.tsx`.
+
+**Impostazioni (fase 5).** Barra laterale con le icone `LineIcon` 24 (stesse del tab «Tu» del mobile: person, info, pin, calendar, sliders, clipboard, flag, chart, bell, people, car, palette, phone, card, document; consorzio wallet), voce accesa su `tile` a 600, titolo 32/600. Le righe dentro le sezioni restano a filo #EBEBEB (impostazioni dell'account di Airbnb).
+
+**Accesso e pagine esterne (fase 6).** Foto raggio 24, card della recensione 20 con `--shadow-float`; stati finali (invito scaduto, link genitore non valido, maggiorenne, accesso riservato) con un'icona 3D del set mobile sopra il titolo (busta, torta, telefono).
+
+**Agenda (fase 7).** Solo il menu «…» allineato al `RegloMenu` (righe 48 a filo, padding 18, `--shadow-menu`); griglia, blocchi e pannelli restano quelli dell'Agenda v3 (fix Robatto intatti).
+
 ### 0.2 UI v2 «come Airbnb» (piano `plans/ui/001-web-ui-v2-airbnb.md`, dicembre 2026)
 
 > **Vince su tutto ciò che segue in questo documento** (§2 colori, §3 pesi, §4
