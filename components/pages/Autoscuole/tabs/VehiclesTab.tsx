@@ -159,7 +159,7 @@ export default function VehiclesTab({
   return (
     <div>
       {/* Lista: resta montata sotto il dettaglio (ritorno immediato). */}
-      <div className={detailVehicle ? "hidden" : undefined}>
+      <div className={detailVehicle ? "hidden" : "v2-fade"}>
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
@@ -336,7 +336,7 @@ export default function VehiclesTab({
       </div>
 
       {detailView && detailVehicle ? (
-        <div data-testid="vehicle-detail">
+        <div data-testid="vehicle-detail" className="v2-enter-fast">
           <button
             type="button"
             onClick={closeDetail}

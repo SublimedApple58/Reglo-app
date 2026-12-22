@@ -193,7 +193,7 @@ export default function InstructorsTab({
     <div data-testid="instructors-pane">
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
       {/* Lista: resta montata sotto il dettaglio, così il ritorno è immediato e la ricerca resta com'era. */}
-      <div className={selected ? "hidden" : undefined}>
+      <div className={selected ? "hidden" : "v2-fade"}>
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Istruttori</h2>
@@ -318,7 +318,7 @@ function InstructorDetailView({
 }) {
   const photo = useInstructorPhotoUrl(instructor.id);
   return (
-    <div data-testid="instructor-detail">
+    <div data-testid="instructor-detail" className="v2-enter-fast">
       <button
         type="button"
         onClick={onBack}

@@ -24,10 +24,17 @@ Tutte le funzioni restano: filtri, ricerca, azioni, selezione.
 7. **Giro finale** sulle tavole PRIMA | DOPO | MOBILE.
 
 ## Stato
-- **Fatto**: —
-- **In corso**: Blocco 1 — Allievi.
-- **Prossimo passo**: card protagonista e secondarie sopra le fasi, righe a due colonne senza colonne tecniche.
+- **Fatto**:
+  - Blocco 1 Allievi (staging success): protagonista (esame di teoria vicino → pronti per l'esame → guide da pagare → in guida) + due secondarie (Da fare oggi, In attesa o altre fasi), righe a UNA riga su due elenchi, via email/barre/«da fare» in colonna; skeleton uguale. Tavola `giro2/1-allievi.png`.
+  - Blocco 2 scheda allievo: protagonista sempre presente con icona 3D (esame, da pagare, prossima guida, nessuna guida → «Prenota una guida»), «Prossime guide» a righe con la data in tessera.
+  - Blocco 3 Istruttori e Veicoli: `LeadCard`/`SideCard` nuovi in `components/ui/v2/lead.tsx`; protagonista (chi è senza orari / mezzi fermi / riepilogo), secondarie (ferie-malattia, gestione autonoma; auto, moto), righe su due elenchi; dettaglio che entra con zoom 0,98 + dissolvenza, lista che torna in dissolvenza.
+  - Blocco 4 Ore guida: protagonista col totale 56, secondarie «agenda occupata» e «fuori orario», via la banda.
+  - Blocco 5 Road: protagonista «in giro adesso» con l'icona 3D, secondarie «auto in sede» e «segnalazioni».
+  - Blocco 6 Utenti: protagonista (inviti da accettare o totale), righe a una riga su due elenchi, email nel dettaglio. Segretaria (momento a tutta pagina), Sala quiz e Quiz dell'allievo avevano già protagonista e card del mobile: invariati.
+- **In corso**: deploy e tavole PRIMA | DOPO | MOBILE dei blocchi 2–6.
+- **Prossimo passo**: giro finale sulle tavole `giro2/`; rifare ciò che sembra ancora il PRIMA.
 - **Decisioni**:
-  - Righe su due colonne a 1440 (stessa riga del mobile, due elenchi affiancati), così la pagina non sembra una tabella né un telefono allargato.
-  - Protagonista Allievi, in ordine: esame di teoria più vicino nei prossimi 30 giorni → allievi pronti per l'esame → guide da pagare → allievi in guida.
-- **File toccati**: —
+  - Righe su due elenchi affiancati a 1440, così la pagina non sembra una tabella né un telefono allargato.
+  - Protagonista Allievi in ordine: esame di teoria nei prossimi 30 giorni → pronti per l'esame → guide da pagare → allievi in guida.
+  - Blocchi 2–6 pubblicati insieme: Vercel impiega ~15 minuti per deploy di staging.
+- **File toccati**: `students-v2/{views,StudentsV2Page,StudentProfile}.tsx`, `students-v2/{students,profile}.module.css`, `ui/v2/{lead.tsx,index.ts}`, `tabs/{Instructors,Vehicles}Tab.tsx`, `AutoscuoleOreGuidaPage.tsx`, `road/RoadLiveView.tsx`, `AdminUsers/AdminUsersPage.tsx`.
