@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { X } from "lucide-react"
+import { CloseGlyph } from "@/components/ui/v2/close-glyph"
 
 import { cn } from "@/lib/utils"
 
@@ -42,16 +42,16 @@ const DialogContent = React.forwardRef<
       ref={ref}
       className={cn(
         // `reglo-dialog`: sotto 640px diventa uno sheet dal basso (globals.css, design-system §8b)
-        "reglo-dialog fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5 border-0 bg-white p-6 shadow-clay-overlay rounded-[var(--radius)] duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
+        "reglo-dialog fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5 border-0 bg-white p-6 shadow-clay-overlay rounded-card duration-200 ease-v2 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[state=closed]:slide-out-to-left-1/2 data-[state=closed]:slide-out-to-top-[48%] data-[state=open]:slide-in-from-left-1/2 data-[state=open]:slide-in-from-top-[48%]",
         className
       )}
       {...props}
     >
       {children}
       {/* UI v2: X nuda come nei dialog di Airbnb; al passaggio un tondo grigio tenue */}
-      <DialogPrimitive.Close className="reglo-focus-ring absolute right-2.5 top-2.5 flex size-11 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-out hover:bg-[#f7f7f7] active:scale-[0.92] disabled:pointer-events-none">
-        <X className="size-4 text-[#222222]" strokeWidth={2} />
-        <span className="sr-only">Close</span>
+      <DialogPrimitive.Close className="reglo-focus-ring absolute right-2.5 top-2.5 flex size-11 cursor-pointer items-center justify-center rounded-full bg-transparent transition-[transform,background-color] duration-200 ease-v2 hover:bg-[#f7f7f7] active:scale-[0.92] disabled:pointer-events-none">
+        <CloseGlyph className="text-[#222222]" />
+        <span className="sr-only">Chiudi</span>
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>
@@ -64,7 +64,7 @@ const DialogHeader = ({
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
     className={cn(
-      "-mx-6 -mt-6 mb-1 flex min-h-16 flex-col justify-center space-y-1 border-b border-[#ebebeb] px-14 py-4 text-center",
+      "-mx-6 -mt-6 mb-1 flex min-h-[60px] flex-col justify-center space-y-1 border-b border-[#ebebeb] px-14 py-4 text-center",
       className
     )}
     {...props}

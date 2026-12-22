@@ -219,7 +219,7 @@ export function LocationPanel({
             {searching ? <LoadingDots className="shrink-0 scale-[0.6] text-[#a8a8a8]" /> : null}
           </label>
           {showSuggestions ? (
-            <div className="absolute inset-x-0 top-full z-10 mt-2 animate-[settings-fade_150ms_ease-out] overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-white shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+            <div className="absolute inset-x-0 top-full z-10 mt-2 animate-[settings-fade_150ms_ease-out] overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-white shadow-[var(--shadow-v2-card)]">
               {suggestions.map((s) => (
                 <button
                   key={s.placeId}

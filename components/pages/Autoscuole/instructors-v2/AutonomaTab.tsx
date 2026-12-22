@@ -1310,7 +1310,7 @@ function ParcoAllievi({
       {detail && (
         <div
           key={detail.id}
-          className="absolute bottom-10 left-1/2 z-20 w-[360px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius)] border border-black/[0.04] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] animate-in fade-in duration-200"
+          className="absolute bottom-10 left-1/2 z-20 w-[360px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius)] border border-black/[0.04] bg-white p-6 shadow-[var(--shadow-v2-card)] animate-in fade-in duration-200"
         >
           <div className="flex items-center gap-4">
             <StudentAvatar student={detail} size={56} />

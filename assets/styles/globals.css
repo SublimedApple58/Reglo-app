@@ -70,6 +70,78 @@
   --radius-3xl: var(--radius);
   --radius-pill: 9999px;
   --radius-card-primary: var(--radius);
+  /* Specchio del mobile v2 (piano ui/006, 22/12/2026; reglo-mobile src/theme/v2.ts):
+     12 = controlli, CTA, campi, miniature (`--radius`); 20 = card, righe-card,
+     foto, pannelli e dialog (`V2_RADIUS`); 24 = protagonista e card a filo
+     (`V2_RADIUS_HERO`). Classi: rounded-card, rounded-hero. */
+  --radius-card: 20px;
+  --radius-hero: 24px;
+
+  /* Tipografia v2 = `V2_TYPE` del mobile (stesse misure in px). Classi
+     text-t-*: portano corpo, interlinea, spaziatura e peso; il colore resta a
+     parte (text-ink, text-ink-2). 400 per il testo, 600 per i titoli. */
+  --text-t-large: 29.5px;
+  --text-t-large--line-height: 36px;
+  --text-t-large--letter-spacing: -0.8px;
+  --text-t-large--font-weight: 700;
+  --text-t-title: 25px;
+  --text-t-title--line-height: 30px;
+  --text-t-title--letter-spacing: -0.5px;
+  --text-t-title--font-weight: 600;
+  --text-t-step: 26px;
+  --text-t-step--line-height: 31px;
+  --text-t-step--letter-spacing: -0.5px;
+  --text-t-step--font-weight: 600;
+  --text-t-section: 18px;
+  --text-t-section--line-height: 24px;
+  --text-t-section--letter-spacing: -0.2px;
+  --text-t-section--font-weight: 600;
+  --text-t-stat: 20px;
+  --text-t-stat--line-height: 24px;
+  --text-t-stat--letter-spacing: -0.3px;
+  --text-t-stat--font-weight: 600;
+  --text-t-subhead: 16px;
+  --text-t-subhead--line-height: 20px;
+  --text-t-subhead--letter-spacing: -0.2px;
+  --text-t-subhead--font-weight: 600;
+  --text-t-row: 16px;
+  --text-t-row--line-height: 20px;
+  --text-t-row--letter-spacing: -0.2px;
+  --text-t-row--font-weight: 600;
+  --text-t-body: 16px;
+  --text-t-body--line-height: 24px;
+  --text-t-body--letter-spacing: -0.2px;
+  --text-t-body--font-weight: 400;
+  --text-t-callout: 16px;
+  --text-t-callout--line-height: 22px;
+  --text-t-callout--letter-spacing: -0.2px;
+  --text-t-callout--font-weight: 400;
+  --text-t-strong: 14px;
+  --text-t-strong--line-height: 19px;
+  --text-t-strong--letter-spacing: -0.3px;
+  --text-t-strong--font-weight: 600;
+  --text-t-meta: 14px;
+  --text-t-meta--line-height: 18px;
+  --text-t-meta--letter-spacing: -0.1px;
+  --text-t-meta--font-weight: 400;
+  --text-t-caption: 13px;
+  --text-t-caption--line-height: 19px;
+  --text-t-caption--font-weight: 600;
+  --text-t-foot: 13px;
+  --text-t-foot--line-height: 19px;
+  --text-t-foot--letter-spacing: -0.3px;
+  --text-t-foot--font-weight: 400;
+  --text-t-btn: 16px;
+  --text-t-btn--line-height: 20px;
+  --text-t-btn--letter-spacing: -0.2px;
+  --text-t-btn--font-weight: 600;
+  --text-t-btn-sm: 14px;
+  --text-t-btn-sm--line-height: 18px;
+  --text-t-btn-sm--letter-spacing: -0.1px;
+  --text-t-btn-sm--font-weight: 600;
+
+  /* Movimento v2 = `V2_MOTION` del mobile: una curva sola, senza overshoot. */
+  --ease-v2: cubic-bezier(0.2, 0, 0, 1);
 
   /* Brand — UN solo token (--brand, il lime di Aula); le tinte sono calcolate. */
   --color-brand: var(--brand);
@@ -83,10 +155,25 @@
   --color-fill-pressed: #e8e8e8;
   --color-line: #ebebeb;
   --color-line-strong: #dddddd;
+  --color-ink-off: #b0b0b0;
+  --color-danger: #c13515;
+  --color-danger-soft: #fff1ee;
+  --color-tile: #f7f7f7;
+
+  /* Ombre v2 = `V2_SHADOW` del mobile. UNA per componente e solo dove serve
+     profondità: `v2-card` le card bianche vere (toccabili o protagonista),
+     `float` ciò che sta sopra il contenuto (barra fissa, elemento trascinato,
+     popover), `fab` i pulsanti flottanti, `thumb` il cursore del segmentato e
+     il pallino dell'interruttore. Le righe NON hanno ombra. */
+  --shadow-v2-card: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.11);
+  --shadow-v2-card-hover: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 28px rgba(0, 0, 0, 0.15);
+  --shadow-float: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-fab: 0 2px 4px rgba(0, 0, 0, 0.08), 0 6px 16px rgba(0, 0, 0, 0.18);
+  --shadow-thumb: 0 1px 2px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.06);
 
   /* Shadows — redesign Airbnb: liste senza ombra, elevazione solo su pannelli/overlay */
   --shadow-card: 0 0 0 1px #ebebeb;
-  --shadow-card-primary: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px, rgba(0, 0, 0, 0.1) 0 4px 8px;
+  --shadow-card-primary: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.11);
   --shadow-panel: rgba(0, 0, 0, 0.02) 0 0 0 1px, rgba(0, 0, 0, 0.04) 0 2px 6px 0, rgba(0, 0, 0, 0.1) 0 4px 8px 0;
   --shadow-cta: none;
   --shadow-accent: none;
@@ -674,4 +761,52 @@ html[data-crossfade]::view-transition-old(root),
 html[data-crossfade]::view-transition-new(root) {
   animation-duration: 200ms;
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Entrata a cascata v2 (= `V2_MOTION.enter` + `V2_CASCADE` del mobile): ogni
+   blocco parte trasparente a scala 0,95 e arriva alla misura vera in 280 ms,
+   senza rimbalzo. `--i` = posizione del blocco (ritardo 50 ms, fermo dopo 8).
+   `.v2-enter-fast` quando i dati erano già in cache (200 ms, scala 0,98). Mai
+   spenta da «Riduci movimento». */
+@keyframes v2-enter {
+  from {
+    opacity: 0;
+    transform: scale(var(--v2-enter-scale, 0.95));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.v2-enter {
+  animation: v2-enter 280ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 50ms);
+}
+.v2-enter-fast {
+  --v2-enter-scale: 0.98;
+  animation: v2-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
+  animation-delay: calc(min(var(--i, 0), 8) * 30ms);
+}
+@keyframes v2-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.v2-fade {
+  animation: v2-fade 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+/* Respiro dello skeleton v2 (= `SkeletonPulse` del mobile): gli ossi grigi
+   #F2F2F2 respirano in opacità 1 → 0,55 in 700 ms, niente luccichio che corre. */
+@keyframes v2-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
 }

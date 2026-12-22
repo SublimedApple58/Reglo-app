@@ -274,7 +274,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               {places.searching && <LoadingDots className="shrink-0 scale-[0.6] text-[#6a6a6a]" />}
             </div>
             {places.suggestions.length > 0 && (
-              <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-[var(--radius)] bg-white py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)] animate-in fade-in-0 duration-200">
+              <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-[var(--radius)] bg-white py-2 shadow-[var(--shadow-v2-card)] animate-in fade-in-0 duration-200">
                 {places.suggestions.map((s) => (
                   <button
                     key={s.placeId}

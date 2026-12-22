@@ -3,7 +3,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
-const EASE = "cubic-bezier(.33,1,.68,1)";
+const EASE = "cubic-bezier(0.2,0,0,1)"; // = V2_EASE del mobile
 
 export type SegmentedOption<T extends string> = {
   value: T;
@@ -87,7 +87,7 @@ export function SegmentedControl<T extends string>({
       ref={track}
       role="tablist"
       className={cn(
-        "relative inline-flex shrink-0 touch-none select-none rounded-[var(--radius)] bg-[#f2f2f2] p-[3px]",
+        "relative inline-flex shrink-0 touch-none select-none rounded-full bg-[#f2f2f2] p-[2px]",
         fluid && "flex w-full",
         className,
       )}
@@ -118,7 +118,7 @@ export function SegmentedControl<T extends string>({
       {ind && (
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-[3px] top-[3px] rounded-[9px] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.14),0_0_0_0.5px_rgba(0,0,0,0.05)]"
+          className="pointer-events-none absolute bottom-[2px] top-[2px] rounded-full bg-white shadow-[var(--shadow-thumb),0_0_0_0.5px_rgba(0,0,0,0.04)]"
           style={{
             left: 0,
             width: ind.width,
@@ -126,7 +126,7 @@ export function SegmentedControl<T extends string>({
             opacity: empty ? 0 : 1,
             transition:
               drag === null
-                ? `transform 250ms ${EASE}, width 250ms ${EASE}, opacity 200ms ${EASE}`
+                ? `transform 220ms ${EASE}, width 220ms ${EASE}, opacity 200ms ${EASE}`
                 : `width 150ms ${EASE}`,
           }}
         />
@@ -147,10 +147,10 @@ export function SegmentedControl<T extends string>({
               if (e.detail === 0 && opt.value !== value) onChange(opt.value);
             }}
             className={cn(
-              "relative z-[1] flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] transition-colors duration-200 ease-out",
-              sm ? "h-8 px-3 text-[13px]" : "h-9 px-4 text-[14px]",
+              "relative z-[1] flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full transition-colors duration-200 ease-v2",
+              sm ? "h-8 px-3 text-[13px]" : "h-9 px-4 text-[14px] tracking-[-0.1px]",
               fluid && "flex-1",
-              on ? "font-medium text-[#222222]" : "font-normal text-[#6a6a6a] hover:text-[#222222]",
+              on ? "font-semibold text-[#222222]" : "font-normal text-[#6a6a6a] hover:text-[#222222]",
             )}
           >
             {opt.icon}

@@ -39,7 +39,7 @@ export const FADE = "animate-[settings-fade_200ms_cubic-bezier(0.2,0,0,1)_both]"
 
 /** Card in evidenza (Airbnb): ombra corta e morbida, filo appena accennato. */
 export const ROAD_CARD =
-  "rounded-[var(--radius)] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)]";
+  "rounded-[var(--radius)] bg-white shadow-[var(--shadow-v2-card)]";
 
 /** Ciò che galleggia sulla mappa (card della guida, mirino, tratto). */
 export const ROAD_FLOAT =

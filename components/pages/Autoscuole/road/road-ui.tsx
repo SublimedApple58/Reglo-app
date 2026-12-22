@@ -260,7 +260,7 @@ export function RoadStatusChip({ kind }: { kind: RoadStatusKind }) {
 /** Zoom +/− in basso a destra, sopra l'attribuzione della mappa. */
 export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => void }) {
   return (
-    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)]">
+    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[var(--shadow-v2-card)]">
       <button
         type="button"
         aria-label="Avvicina"

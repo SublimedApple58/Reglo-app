@@ -320,7 +320,7 @@ function ScaledCard({
     <div
       aria-hidden={current ? undefined : true}
       className={cn(
-        "absolute left-0 top-0 overflow-hidden rounded-[14px] shadow-[0_6px_16px_rgba(0,0,0,0.12)]",
+        "absolute left-0 top-0 overflow-hidden rounded-[14px] shadow-[var(--shadow-v2-card)]",
         !current && "pointer-events-none",
       )}
       style={{

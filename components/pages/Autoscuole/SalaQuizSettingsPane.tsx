@@ -148,7 +148,7 @@ export function SalaQuizSettingsPane() {
       {/* ── Card in evidenza: l'indirizzo da aprire sul PC ── */}
       <div
         data-testid="sala-quiz-address"
-        className="mt-2 flex flex-col gap-5 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+        className="mt-2 flex flex-col gap-5 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] bg-white p-6 shadow-[var(--shadow-v2-card)] sm:flex-row sm:items-center sm:gap-7 sm:p-7"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/images/3d/aula-quiz-classe-3d.png" alt="" width={96} height={96} className="size-24 shrink-0 object-contain" />

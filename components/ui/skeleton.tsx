@@ -1,16 +1,16 @@
 import { cn } from "@/lib/utils";
 
 /**
- * Skeleton "vivo": base neutra + sweep di luce (shimmer) invece del semplice
- * pulse. Drop-in: stessa API di prima, si dimensiona con className.
+ * Skeleton v2: osso grigio #F2F2F2 che respira come il mobile (`SkeletonPulse`).
+ * Drop-in: stessa API di prima, si dimensiona con className. Per le forme
+ * vere usa `skeleton-v2.tsx`.
  */
 function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="skeleton"
       className={cn(
-        "relative overflow-hidden rounded-[8px] bg-[#f2f2f2]",
-        "after:absolute after:inset-0 after:-translate-x-full after:animate-[skeleton-shimmer_1.6s_ease-in-out_infinite] after:bg-gradient-to-r after:from-transparent after:via-white/70 after:to-transparent",
+        "rounded-[8px] bg-[#f2f2f2] animate-[v2-pulse_1.4s_ease-in-out_infinite]",
         className,
       )}
       {...props}

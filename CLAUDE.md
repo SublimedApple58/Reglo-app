@@ -52,8 +52,8 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
 - Zod for input validation, `formatError()` for error responses
 - Kebab-case file names, PascalCase component exports
 - Short imperative commit messages, single-change scope
-- UI: Radix UI + Tailwind CSS 4 + CVA. Colori (UI v2, dic 2026): bianco e neutri, testo e CTA `#222222`, lime `--brand` (#C8F169) solo come brand; niente rosa, giallo, navy o blu nell'interfaccia (restano i colori che sono dati). Raggio unico `--radius` 12px. Regole complete in `docs/design-system.md` §0.2
-- Icons: `@tabler/icons-react` and `lucide-react`
+- UI: Radix UI + Tailwind CSS 4 + CVA. Colori (UI v2, dic 2026): bianco e neutri, testo e CTA `#222222`, lime `--brand` (#C8F169) solo come brand; niente rosa, giallo, navy o blu nell'interfaccia (restano i colori che sono dati). Raggi come il mobile: `--radius` 12 per controlli, `rounded-card` 20 per card e dialog, `rounded-hero` 24 per la protagonista. Regole complete in `docs/design-system.md` §0.3 e §0.2
+- Icons: set a linea del mobile `components/ui/line-icon.tsx` (prima scelta), poi `@tabler/icons-react` con `stroke={1.6}`; icone 3D solo `components/ui/v2/icon-3d.tsx` (stessi file del mobile)
 - Env: `.env.dev`, `.env.staging`, `.env.prod` via `DOTENV_CONFIG_PATH`. Never commit `.env.*`. Staging = isolated DB + `APP_ENV=staging` (external sends no-op). See `docs/architecture/environments.md`.
 - Run `pnpm lint` before PRs
 - **«RIDUCI MOVIMENTO» NON SPEGNE NIENTE (regola fissa di Tiziano, 2026-10-25)**: in tutto lo sviluppo `prefers-reduced-motion` non deve mai spegnere né ridurre animazioni e transizioni. Niente `useReducedMotion()` per decidere se animare, niente `MotionConfig reducedMotion="user"`, niente media query `prefers-reduced-motion` che azzerino `animation`/`transition`, niente `motion-reduce:`. Dettagli e codice vecchio da allineare in `docs/design-system.md` §6.
@@ -65,7 +65,7 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
   - ricerca nelle barre delle pagine = sempre `ExpandingSearch` (bottone con la lente che si allarga), mai un campo sempre aperto; nelle viste di scelta il campo resta aperto;
   - caricamenti = skeleton unico `components/ui/skeleton-v2.tsx`, subito, con l'impalcatura vera e dissolvenza di 200 ms senza spostamenti;
   - nel client, dati da GET in parallelo e avviati presto, non da server action (Next le mette in fila);
-  - tessere e card in evidenza con l'ombra corta e morbida delle card di Airbnb (`0 6px 16px rgba(0,0,0,0.12)`, bordo 1 px `rgba(0,0,0,0.04)`, raggio `--radius`); all'hover l'ombra cresce appena (200 ms). Icone 3D della web app sulle card principali, a linea nei livelli secondari (righe, contatti): l'equilibrio di Aula e della sala quiz (Tiziano, 20/12/2026);
+  - tessere e card in evidenza con l'ombra delle card del mobile v2 (`shadow-[var(--shadow-v2-card)]` = `V2_SHADOW.card`, raggio `rounded-card` 20, protagonista `rounded-hero` 24); all'hover `--shadow-v2-card-hover` (200 ms). Token e componenti specchio del mobile in `docs/design-system.md` §0.3 (`components/ui/v2/`). Icone 3D della web app sulle card principali, a linea nei livelli secondari (righe, contatti): l'equilibrio di Aula e della sala quiz (Tiziano, 20/12/2026);
   - anteprime HTML: niente note di debug sulla tavola, barra in alto col solo simbolo (senza la scritta «Reglo»).
   - una sezione v2 arriva su staging già PREDEFINITA, senza parametri nell'URL, con lo stesso interruttore dell'Agenda v3 (consorzi e affiliate esclusi, `?v2=0`/`?v3=0` riapre la vecchia);
   - selettori che cambiano il modulo (tipo, tab): stesso componente sempre montato nella stessa posizione per tutti i rami, l'indicatore scorre al tocco e il contenuto arriva dopo in dissolvenza; mai un ramo che lo rimonta.

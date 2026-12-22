@@ -75,6 +75,35 @@
   spiegazione), marcato `data-scroll-ok`; l'e2e controlla che nient'altro
   scorra.
 
+### 0.3 Specchio dell'app mobile v2 (piano `plans/ui/006-web-specchio-mobile.md`, 22/12/2026)
+
+> **Vince su §0.2 dove le due differiscono.** La web app è lo specchio
+> dell'app mobile v2 (modello: app allievo). I valori vengono da
+> `reglo-mobile/src/theme/v2.ts` e `src/components/v2/*`: se cambi un token
+> qui, cambialo anche lì (e viceversa).
+
+**Token** (`assets/styles/globals.css`, `@theme`):
+| Cosa | Web | Mobile |
+|---|---|---|
+| Colori | `text-ink` #222, `text-ink-2` #6A6A6A, `text-ink-3` #929292, `text-ink-off` #B0B0B0, `bg-fill` #F2F2F2, `bg-fill-pressed` #E8E8E8, `bg-tile` #F7F7F7, `bg-line` #EBEBEB, `line-strong` #DDDDDD, `text-danger` #C13515, `bg-danger-soft` #FFF1EE, brand `bg-brand`/`text-brand-on`/`brand-soft`/`brand-edge` | `V2.*` |
+| Raggi | `rounded-[var(--radius)]` 12 (CTA, bottoni, campi, miniature) · `rounded-card` 20 (card, righe-card, foto, dialog, drawer) · `rounded-hero` 24 (protagonista, card a filo) · `rounded-full` (avatar, segmentato, bottone `pill`) | `V2_RADIUS_SMALL`, `V2_RADIUS`, `V2_RADIUS_HERO` |
+| Ombre | `shadow-[var(--shadow-v2-card)]` (+ `-hover`), `--shadow-float`, `--shadow-fab`, `--shadow-thumb`. Le righe non hanno ombra. `--shadow-card-primary` = card | `V2_SHADOW` |
+| Testi | `text-t-large` 29.5/700 · `text-t-title` 25/600 · `text-t-step` 26/600 · `text-t-section` 18/600 · `text-t-stat` 20/600 · `text-t-subhead` 16/600 · `text-t-row` 16/600 · `text-t-body` 16/400 · `text-t-callout` 16/400 (22) · `text-t-strong` 14/600 · `text-t-meta` 14/400 · `text-t-caption` 13/600 · `text-t-foot` 13/400 · `text-t-btn` 16/600 · `text-t-btn-sm` 14/600 (portano interlinea, spaziatura e peso; colore a parte) | `V2_TYPE` |
+| Movimento | curva `ease-v2` = `cubic-bezier(0.2,0,0,1)`; press 160, segmento 220, dissolvenza 200 (`.v2-fade`), entrata a cascata `.v2-enter` (280 ms da scala 0,95, `--i` = posizione, 50 ms fra i blocchi, ferma dopo 8) e `.v2-enter-fast` (dati in cache) | `V2_MOTION`, `V2_CASCADE` |
+
+**Componenti** (`components/ui/v2/`, indice `index.ts`):
+- `Icon3D` — gli stessi PNG del mobile (`public/images/v2/3d`, @2x/@3x): un concetto = una icona. Piccola nella riga-card, grande (170) nei momenti.
+- `LineIcon` (`components/ui/line-icon.tsx`) — il set a linea del mobile copiato 1:1 (tratto 1,6). Per i comandi senza equivalente Tabler con `stroke={1.6}`.
+- `Surface` — card a toni `hero` (24, p 24, ombra), `white` (20, p 8, ombra), `fill` (#F2F2F2 piatta), `outline` (filo #DDD, dentro dialog/drawer).
+- `RowCard` / `RowCardStack` — riga-card: miniatura 64 (3D 40 nel quadratino #F7F7F7), titolo 14/600, una riga 13 grigia, chevron se si apre, `suggestion`, `selected`, `off`.
+- `ListSection` / `ListRow` — righe del Profilo: alte 72, filo #EBEBEB, icona a linea 24, voce 16/400, valore a destra, chevron grigio; `detail` = righe del dettaglio senza fili.
+- `EmptyState` (3D 72, titolo 18/600, riga 16 grigia) e `Moment` (3D 170, titolo 25/600, CTA 48 + secondario).
+- `CloseGlyph` — la X nuda del mobile (12 × 12, tratto 1,5) in dialog e sheet.
+- Skeleton (`skeleton-v2.tsx`): ossi #F2F2F2 che **respirano** (opacità 1 → 0,55, come `SkeletonPulse`), niente luccichio; forme `SkSectionTitle`, `SkListRows`, `SkRowCards`, `SkCard`, `SkText`.
+- `Button`: CTA 48 (16/600), `size="sm"` 40 (14/600), `size="pill"` 40 a capsula; secondaria grigia nelle misure piccole e **bianca col filo #DDD alla misura CTA**; `destructive` bianca con filo e testo #C13515; spento #F2F2F2 con testo #B0B0B0; al tocco 0,97.
+- `SegmentedControl`: capsula alta 40, binario #F2F2F2, cursore bianco con `--shadow-thumb`, voce accesa 600, scorrimento 220 ms.
+- Dialog e alert: raggio 20, testata 60 con titolo 16/600 centrato e filo, piede con filo e CTA (= `FormSheet`).
+
 ### 0.2 UI v2 «come Airbnb» (piano `plans/ui/001-web-ui-v2-airbnb.md`, dicembre 2026)
 
 > **Vince su tutto ciò che segue in questo documento** (§2 colori, §3 pesi, §4

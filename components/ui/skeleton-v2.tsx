@@ -14,11 +14,13 @@ import { cn } from "@/lib/utils";
  * - se i dati ci sono già, niente skeleton: il contenuto si mostra e basta.
  *
  * Pezzi: `SkBar` (riga di testo), `SkCircle` (avatar), `SkBlock` (blocco
- * pieno) e `SkeletonSwap` (lo scambio skeleton → contenuto).
+ * pieno) e `SkeletonSwap` (lo scambio skeleton → contenuto). Forme pronte che
+ * ricalcano i componenti v2 (`components/ui/v2`): `SkSectionTitle`,
+ * `SkListRows` (ListRow), `SkRowCards` (RowCard), `SkCard` (Surface).
  */
 
-const SHIMMER =
-  "relative overflow-hidden bg-[#f2f2f2] after:absolute after:inset-0 after:-translate-x-full after:animate-[skeleton-shimmer_1.6s_ease-in-out_infinite] after:bg-gradient-to-r after:from-transparent after:via-white/70 after:to-transparent";
+// Respiro come il mobile (`SkeletonPulse`): opacità 1 → 0,55 in 700 ms, niente luccichio.
+const SHIMMER = "block bg-[#f2f2f2] animate-[v2-pulse_1.4s_ease-in-out_infinite]";
 
 /**
  * Riga di testo fantasma. Con `text` la barra è larga esattamente quanto quel
@@ -39,11 +41,11 @@ export function SkBar({
 }) {
   if (text)
     return (
-      <span aria-hidden className={cn(SHIMMER, "inline-block overflow-hidden whitespace-nowrap rounded-full text-transparent", className)} style={{ height: h, lineHeight: `${h}px`, ...style }}>
+      <span aria-hidden className={cn(SHIMMER, "inline-block overflow-hidden whitespace-nowrap text-transparent", className)} style={{ height: h, borderRadius: Math.min(6, h / 2), lineHeight: `${h}px`, ...style }}>
         {text}
       </span>
     );
-  return <span aria-hidden className={cn(SHIMMER, "block rounded-full", className)} style={{ width: w, height: h, ...style }} />;
+  return <span aria-hidden className={cn(SHIMMER, "block", className)} style={{ width: w, height: h, borderRadius: Math.min(6, h / 2), ...style }} />;
 }
 
 export function SkCircle({ size = 40, className }: { size?: number; className?: string }) {
@@ -114,4 +116,62 @@ export function SkeletonSwap({
       )}
     </div>
   );
+}
+
+/** Una riga di testo alta quanto la riga vera (`line`), l'osso al centro alto `h`. */
+export function SkText({ w, line, h, className }: { w: number | string; line: number; h: number; className?: string }) {
+  return (
+    <span aria-hidden className={cn("flex items-center", className)} style={{ height: line }}>
+      <SkBar w={w} h={h} />
+    </span>
+  );
+}
+
+/** Titolo di sezione 18/24 (`text-t-section`). */
+export function SkSectionTitle({ w = 232, className }: { w?: number | string; className?: string }) {
+  return <SkText w={w} line={24} h={16} className={className} />;
+}
+
+const ROW_WIDTHS = ["48%", "56%", "40%", "52%", "44%", "58%"] as const;
+
+/** `n` righe come `ListRow` (alte 72, filo fra le righe), con icona 24, avatar o niente davanti. */
+export function SkListRows({ n = 5, lead = "icon", sub = false, className }: { n?: number; lead?: "icon" | "avatar" | "none"; sub?: boolean; className?: string }) {
+  return (
+    <div aria-hidden className={className}>
+      {Array.from({ length: n }, (_, i) => (
+        <React.Fragment key={i}>
+          {i > 0 ? <div className="h-px bg-line" /> : null}
+          <div className="flex min-h-[72px] items-center gap-[13px] py-5">
+            {lead === "icon" ? <SkBlock className="size-6 rounded-[6px]" /> : lead === "avatar" ? <SkCircle size={48} /> : null}
+            <span className="flex min-w-0 flex-1 flex-col gap-2">
+              <SkBar w={ROW_WIDTHS[i % ROW_WIDTHS.length]} h={14} />
+              {sub ? <SkBar w="34%" h={11} /> : null}
+            </span>
+          </div>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+
+/** `n` righe-card come `RowCard` (alte 80, raggio 20, ombra card, miniatura 64), 12 fra l'una e l'altra. */
+export function SkRowCards({ n = 3, className }: { n?: number; className?: string }) {
+  return (
+    <div aria-hidden className={cn("flex flex-col gap-3", className)}>
+      {Array.from({ length: n }, (_, i) => (
+        <div key={i} className="flex min-h-[80px] items-center gap-3 rounded-card bg-white p-2 shadow-[var(--shadow-v2-card)]">
+          <SkBlock className="size-16" />
+          <span className="flex min-w-0 flex-1 flex-col gap-2">
+            <SkBar w={ROW_WIDTHS[i % ROW_WIDTHS.length]} h={13} />
+            <SkBar w="38%" h={11} />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Una card intera (protagonista, mappa, copertina): un osso solo col raggio delle card. */
+export function SkCard({ h, hero, className }: { h: number; hero?: boolean; className?: string }) {
+  return <SkBlock className={cn(hero ? "rounded-hero" : "rounded-card", className)} style={{ height: h }} />;
 }

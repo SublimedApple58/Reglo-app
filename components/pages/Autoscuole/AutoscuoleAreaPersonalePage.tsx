@@ -603,7 +603,7 @@ export function AbbonamentoPane() {
         ) : (
           <>
             {!plan ? (
-              <div className="rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+              <div className="rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[var(--shadow-v2-card)]">
                 <div className="text-[18px] font-semibold leading-6 tracking-[-0.3px] text-foreground">Il tuo piano</div>
                 <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
                   Il dettaglio del piano, con il riepilogo delle voci e il totale, sarà
@@ -611,7 +611,7 @@ export function AbbonamentoPane() {
                 </div>
               </div>
             ) : (
-              <div className="rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+              <div className="rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[var(--shadow-v2-card)]">
                 <div className="flex items-start justify-between gap-4 border-b border-[#ebebeb] pb-5">
                   <div className="min-w-0">
                     <div className="text-[18px] font-semibold leading-6 tracking-[-0.3px] text-foreground">Il tuo piano</div>
@@ -661,7 +661,7 @@ export function AbbonamentoPane() {
 
             {/* ── Acquisti una tantum: registro degli acquisti licenze ── */}
             {purchases.length > 0 && (
-              <div className="mt-6 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
+              <div className="mt-6 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] p-6 shadow-[var(--shadow-v2-card)]">
                 <div className="border-b border-[#ebebeb] pb-5">
                   <div className="text-[18px] font-semibold leading-6 tracking-[-0.3px] text-foreground">Acquisti una tantum</div>
                   <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
