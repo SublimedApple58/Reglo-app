@@ -251,7 +251,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               type="button"
               onClick={change}
               disabled={saving}
-              className="shrink-0 cursor-pointer select-none px-1.5 py-1 text-[15px] font-semibold text-[#222222] underline underline-offset-2"
+              className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8] select-none"
             >
               Cambia
             </button>

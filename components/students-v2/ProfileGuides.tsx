@@ -852,7 +852,7 @@ function useLessonPanel({
             )}
             {canCover && (
               <div className={t.flatLink}>
-                <TextLink onClick={() => void cover()} disabled={busy === "credit"}>
+                <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => void cover()} disabled={busy === "credit"}>
                   Copri con un credito ({availableCredits})
                 </TextLink>
               </div>

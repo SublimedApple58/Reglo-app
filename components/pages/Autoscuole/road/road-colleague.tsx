@@ -83,7 +83,7 @@ export function useRoadColleagueConfirm({
       narrow
       footer={
         <>
-          <TextLink onClick={() => answer(false)}>Annulla</TextLink>
+          <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => answer(false)}>Annulla</TextLink>
           <Btn variant="primary" onClick={() => answer(true)}>
             Modifica
           </Btn>

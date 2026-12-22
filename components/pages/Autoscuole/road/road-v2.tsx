@@ -261,7 +261,7 @@ export function RoadFiltersSheet({
       title="Filtri"
       footer={
         <>
-          <TextLink onClick={onClear} disabled={!active} className={cn(!active && "cursor-default opacity-40")}>
+          <TextLink onClick={onClear} disabled={!active} className={cn("!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]", !active && "cursor-default opacity-40")}>
             Cancella tutto
           </TextLink>
           <Btn variant="primary" onClick={onClose} data-testid="road-filters-done">

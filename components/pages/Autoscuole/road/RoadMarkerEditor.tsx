@@ -214,7 +214,7 @@ export function RoadMarkerEditor({
             ) : null}
 
             <div className={cn("flex justify-start", signature ? "mt-3" : "mt-8")}>
-              <TextLink onClick={() => setConfirm(true)} disabled={Boolean(busy)} className="!text-[#c13515]">
+              <TextLink onClick={() => setConfirm(true)} disabled={Boolean(busy)} className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8] !text-[#c13515]">
                 Elimina segnalazione
               </TextLink>
             </div>
@@ -228,7 +228,7 @@ export function RoadMarkerEditor({
         narrow
         footer={
           <>
-            <TextLink onClick={() => setConfirm(false)}>Annulla</TextLink>
+            <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => setConfirm(false)}>Annulla</TextLink>
             <Btn
               variant="primary"
               loading={busy === "remove"}

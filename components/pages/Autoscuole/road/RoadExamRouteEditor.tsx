@@ -649,7 +649,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                     <button
                       type="button"
                       onClick={() => void runSnap()}
-                      className="shrink-0 cursor-pointer font-semibold text-[#222222] underline underline-offset-2"
+                      className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
                     >
                       Riprova
                     </button>

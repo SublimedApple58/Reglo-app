@@ -683,7 +683,7 @@ export function LessonRoadSection({
           href={href}
           onClick={onClick}
           data-testid="lesson-road-open"
-          className="ml-auto inline-flex min-h-11 items-center whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2"
+          className="ml-auto inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
         >
           Apri in Road
         </Link>

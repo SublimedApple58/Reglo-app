@@ -153,7 +153,7 @@ export function RoadExamRoutesSection() {
 
           {archived.length ? (
             <div className="mt-6">
-              <TextLink onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived}>
+              <TextLink className="!font-normal !no-underline" onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived}>
                 {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
               </TextLink>
               {showArchived ? (

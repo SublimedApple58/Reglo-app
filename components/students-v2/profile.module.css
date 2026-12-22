@@ -187,15 +187,21 @@
 }
 .inline {
   font: inherit;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  background: #f2f2f2;
+  color: var(--ink, #222222);
   border: 0;
-  padding: 0;
-  margin-left: 4px;
-  color: var(--ink);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
+  transition: background-color 200ms var(--ease, ease), transform 200ms var(--ease, ease);
+  margin-left: 6px;
 }
 
 /* ── colonna destra ─────────────────────────────────────────────────────── */
@@ -487,10 +493,21 @@
   font-size: 15px;
 }
 .links a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  background: #f2f2f2;
+  color: var(--ink, #222222);
+  border: 0;
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease, ease), transform 200ms var(--ease, ease);
 }
 .msg {
   background: var(--hover);
@@ -782,4 +799,9 @@
   .tiles {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.inline:hover,
+.links a:hover {
+  background: #e8e8e8;
 }

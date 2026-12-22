@@ -225,7 +225,7 @@ export function QuizTab({
                     {salaSessions ? `${salaSessions} ${salaSessions === 1 ? "sessione" : "sessioni"} in sede` : "Codice e schede"}
                   </small>
                 </span>
-                <TextLink onClick={() => setSala(true)}>Vedi</TextLink>
+                <TextLink className="!font-normal !no-underline" onClick={() => setSala(true)}>Vedi</TextLink>
               </div>
             )}
           </div>

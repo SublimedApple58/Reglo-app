@@ -912,7 +912,7 @@ export function StudentProfile({
                         {pathLabel(cp)}
                         <small>{cp.closedAt ? `Chiuso il ${dayMonthLong(String(cp.closedAt))}` : "Chiuso"}</small>
                       </span>
-                      <TextLink onClick={() => setTab("guide")}>Vedi guide</TextLink>
+                      <TextLink className="!font-normal !no-underline" onClick={() => setTab("guide")}>Vedi guide</TextLink>
                     </div>
                   ))}
                 </>
@@ -1341,7 +1341,7 @@ export function StudentProfile({
                             {on && primaryId === l.id && <small className={kit.small}>Principale</small>}
                           </Check>
                         </div>
-                        {on && primaryId !== l.id && <TextLink onClick={() => void setPrimary(l.id)}>Rendi principale</TextLink>}
+                        {on && primaryId !== l.id && <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => void setPrimary(l.id)}>Rendi principale</TextLink>}
                       </div>
                     );
                   })}
