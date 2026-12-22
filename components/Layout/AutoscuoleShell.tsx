@@ -1,6 +1,5 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -8,20 +7,11 @@ import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { rememberAppUrl } from "@/lib/ui/settings-return";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
-import { Plus, Check, Menu } from "lucide-react";
+import { IconCheck, IconChevronDown, IconKey, IconMenu2, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
 
-// Icone del menu hamburger 1:1 dal proto (user-menu-dropdown)
-import {
-  BellProtoIcon,
-  ClockProtoIcon,
-  KeyProtoIcon,
-  GearProtoIcon,
-  HelpCircleProtoIcon,
-  LogoutProtoIcon,
-  StarProtoIcon,
-  UserProtoIcon,
-  UsersProtoIcon,
-} from "@/components/ui/proto-icons";
+import { LineIcon } from "@/components/ui/line-icon";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR, MENU_TITLE, MENU_TRANSITION } from "@/components/ui/v2/menu";
 
 import { companyAtom, companyListAtom, companyRefreshAtom } from "@/atoms/company.store";
 import { userSessionAtom } from "@/atoms/user.store";
@@ -69,14 +59,6 @@ const SHOW_NOVITA = true;
 // Annuncio "Richieste agenda in pausa": compare una volta al primo accesso web
 // (titolari/segretarie). Bumpando questa chiave si ri-mostra a tutti.
 const AGENDA_PAUSE_NEWS_KEY = "reglo-news-seen:agenda-pausa-2026-07";
-
-function companyInitials(name: string | null | undefined) {
-  const trimmed = (name ?? "").trim();
-  if (!trimmed) return "R";
-  const words = trimmed.split(/\s+/).filter(Boolean);
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-}
 
 export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   const company = useAtomValue(companyAtom);
@@ -224,8 +206,6 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     [existingStudentsKey],
   );
 
-  const initials = companyInitials(company?.name);
-
   // Reglo Aula: spazio a parte (non una tab), dal menu. Stesso gate delle
   // azioni (`lib/aula/access.ts`): `aulaEnabled` + titolare/istruttore.
   const locale = useLocale();
@@ -242,8 +222,8 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      {/* Top nav 84px — logo sx, tri-tab centrale, avatar + hamburger dx */}
-      <header className="sticky top-0 z-30 h-16 w-full border-b border-[#EBEBEB] bg-white md:h-[84px]">
+      {/* Testata 84 px — logo e autoscuola a sinistra, tab al centro, campanella e menu a destra */}
+      <header className="sticky top-0 z-30 h-16 w-full border-b border-line bg-white md:h-[84px]">
         <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-stretch px-4 md:grid-cols-[1fr_auto_1fr] lg:px-10">
           {/* Logo */}
           <div className="flex items-center">
@@ -257,83 +237,43 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               />
             </Link>
             {/* Nome dell'autoscuola → cambio autoscuola */}
-            <DropdownMenu>
+            <DropdownMenu animateOnHover={false}>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="ml-3.5 hidden h-[22px] max-w-[260px] cursor-pointer items-center truncate border-l border-[#DDDDDD] pl-4 text-[16px] font-normal text-[#6a6a6a] transition-colors hover:text-[#222222] md:flex"
+                  className="group ml-3.5 hidden h-[22px] max-w-[280px] cursor-pointer items-center gap-1 border-l border-line-strong pl-4 text-[16px] font-normal text-ink-2 transition-colors duration-200 ease-v2 hover:text-ink md:flex"
                 >
-                  {company?.name ?? "Autoscuola"}
+                  <span className="truncate">{company?.name ?? "Autoscuola"}</span>
+                  <IconChevronDown aria-hidden size={16} stroke={1.6} className="flex-none transition-transform duration-200 ease-v2 group-data-[state=open]:rotate-180" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                align="end"
-                sideOffset={10}
-                className="w-72 rounded-xl border-border p-4 text-center shadow-dropdown"
+                align="start"
+                sideOffset={14}
+                transition={MENU_TRANSITION}
+                className={cn(MENU_CARD, "w-80 origin-top-left")}
               >
-                <div className="mx-auto mb-2.5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full" style={company?.logoUrl ? undefined : { background: avatarTone(company?.name).bg, color: avatarTone(company?.name).fg }}>
-                  {company?.logoUrl ? (
-                    <Image
-                      src={company.logoUrl}
-                      alt={company.name ?? "Autoscuola"}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-xl font-medium tracking-[-0.5px]">{initials}</span>
-                  )}
-                </div>
-                <div className="mb-3 text-[17px] font-semibold text-foreground">
-                  {company?.name ?? "Reglo"}
-                </div>
-                <div className="-mx-2 mb-3 border-t border-[#ededed]" />
-                <div className="mb-2 text-left text-[14px] font-normal text-[#6a6a6a]">
-                  Le tue autoscuole
-                </div>
-                <div className="flex flex-col gap-1">
-                  {companyList.map((entry) => (
-                    <DropdownMenuItem
-                      key={entry.id}
-                      onClick={() => handleCompanySwitch(entry.id)}
-                      className="cursor-pointer gap-3 rounded-lg p-2"
-                    >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full" style={entry.logoUrl ? undefined : { background: avatarTone(entry.name).bg, color: avatarTone(entry.name).fg }}>
-                        {entry.logoUrl ? (
-                          <Image
-                            src={entry.logoUrl}
-                            alt={entry.name}
-                            width={36}
-                            height={36}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span className="text-xs font-medium">
-                            {companyInitials(entry.name)}
-                          </span>
-                        )}
-                      </div>
-                      <span className="flex-1 truncate text-left text-[15px] font-normal">
-                        {entry.name}
-                      </span>
-                      {entry.id === company?.id && <Check className="h-4 w-4 text-foreground" />}
-                    </DropdownMenuItem>
-                  ))}
+                <div className={MENU_TITLE}>Le tue autoscuole</div>
+                {companyList.map((entry) => (
                   <DropdownMenuItem
-                    className="cursor-pointer gap-3 rounded-lg p-2"
-                    onClick={() => router.push("/select-company")}
+                    key={entry.id}
+                    onClick={() => handleCompanySwitch(entry.id)}
+                    className={cn(MENU_ITEM, "h-14")}
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDDDDD] bg-white">
-                      <Plus className="h-4 w-4 text-foreground" />
-                    </div>
-                    <span className="flex-1 truncate text-left text-[15px] font-normal text-[#6a6a6a]">
-                      Nuova autoscuola
+                    <NameAvatar name={entry.name} src={entry.logoUrl} size={32} />
+                    <span className={cn("flex-1 truncate text-left", entry.id === company?.id && "font-medium")}>
+                      {entry.name}
                     </span>
+                    {entry.id === company?.id && <IconCheck aria-hidden size={20} stroke={1.8} className="flex-none text-ink" />}
                   </DropdownMenuItem>
-                </div>
+                ))}
+                <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                <DropdownMenuItem className={MENU_ITEM} onClick={() => router.push("/select-company")}>
+                  <IconPlus aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                  <span className="flex-1 truncate text-left">Nuova autoscuola</span>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-
           </div>
 
           {/* Tab centrali */}
@@ -341,11 +281,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
             {shellActive && <AutoscuoleNav />}
           </div>
 
-          {/* Avatar sede + hamburger */}
+          {/* Campanella + menu */}
           <div className="flex items-center justify-end gap-3">
-            {/* Campanella notifiche titolare (annullamenti allievi) */}
+            {/* Campanella notifiche titolare (annullamenti allievi, consorzio) */}
             {shellActive && <OwnerNotificationsBell />}
-            {/* Hamburger → menu sezioni secondarie.
+            {/* Menu → sezioni secondarie.
 
                 `modal={false}` non è un dettaglio: da modale, Radix mette
                 `pointer-events: none` sul body e lascia vivo solo il proprio
@@ -356,27 +296,30 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
             {session ? (
               <DropdownMenu
                 modal={false}
+                animateOnHover={false}
                 onOpenChange={(open) => {
                   if (open && aulaVisible) router.prefetch(aulaHref);
                 }}
               >
                 <DropdownMenuTrigger asChild>
+                  {/* Tondo della testata di Airbnb: hamburger + volto, filo che si scurisce col passaggio */}
                   <button
                     type="button"
-                    className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[15px] font-medium transition-[filter] hover:brightness-95"
-                    style={{ background: avatarTone(company?.name).bg, color: avatarTone(company?.name).fg }}
+                    className="relative flex h-10 shrink-0 cursor-pointer items-center gap-2.5 rounded-full bg-white pl-3.5 pr-1 shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,transform] duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#dddddd,var(--shadow-v2-card)] active:scale-[0.97] data-[state=open]:shadow-[inset_0_0_0_1px_#dddddd,var(--shadow-v2-card)]"
                     aria-label="Menu"
                   >
-                    {initials}
+                    <IconMenu2 aria-hidden size={18} stroke={1.8} className="text-ink" />
+                    <NameAvatar name={company?.name} src={company?.logoUrl} size={32} />
                     {supportUnread > 0 && (
-                      <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#222222]" />
+                      <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-ink ring-2 ring-white" />
                     )}
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
                   sideOffset={10}
-                  className="w-72 rounded-xl border-border p-2 shadow-dropdown"
+                  transition={MENU_TRANSITION}
+                  className={cn(MENU_CARD, "w-[300px] origin-top-right")}
                 >
                   {aulaVisible ? (
                     <>
@@ -385,107 +328,68 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                           rememberAulaReturn();
                           crossfadeTo(() => router.push(aulaHref));
                         }}
-                        className="cursor-pointer gap-3 rounded-lg px-3 py-2"
+                        className={cn(MENU_ITEM, "font-medium")}
                       >
-                        <Image
-                          src="/images/nav/aula-3d.png"
-                          alt=""
-                          width={28}
-                          height={28}
-                          className="-my-0.5 block h-7 w-7 object-contain"
-                        />
-                        <span className="text-[15px] font-normal">Reglo Aula</span>
+                        <IconSchool aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                        <span>Reglo Aula</span>
                       </DropdownMenuItem>
-                      <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
+                      <DropdownMenuSeparator className={MENU_SEPARATOR} />
                     </>
                   ) : null}
-                  <DropdownMenuItem
-                    onClick={() => router.push("/user/autoscuole?tab=settings")}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                  >
-                    <GearProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-normal">Impostazioni dell&apos;account</span>
+                  <DropdownMenuItem onClick={() => router.push("/user/autoscuole?tab=settings")} className={MENU_ITEM}>
+                    <LineIcon name="sliders" size={22} />
+                    <span>Impostazioni dell&apos;account</span>
                   </DropdownMenuItem>
                   {affiliateReduced ? (
-                    <LockedMenuItem
-                      feature="utenti"
-                      icon={<UsersProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                    />
+                    <LockedMenuItem feature="utenti" icon={<LineIcon name="people" size={22} />} />
                   ) : (
-                    <DropdownMenuItem
-                      onClick={() => router.push("/admin/users")}
-                      className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                    >
-                      <UsersProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                      <span className="text-[15px] font-normal">Utenti</span>
+                    <DropdownMenuItem onClick={() => router.push("/admin/users")} className={MENU_ITEM}>
+                      <LineIcon name="people" size={22} />
+                      <span>Utenti</span>
                     </DropdownMenuItem>
                   )}
                   {/* "Chiave di accesso" esiste solo nella vista ridotta: la
                       funzione non c'è ancora nell'app, nel prototipo è una
                       voce bloccata e Tiziano ha chiesto di tenerla (25/09). */}
                   {affiliateReduced ? (
-                    <LockedMenuItem
-                      feature="chiave"
-                      icon={<KeyProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                    />
+                    <LockedMenuItem feature="chiave" icon={<IconKey aria-hidden size={22} stroke={1.6} />} />
                   ) : null}
                   {!secretaryOnly &&
                     (affiliateReduced ? (
-                      <LockedMenuItem
-                        feature="oreGuida"
-                        icon={<ClockProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                      />
+                      <LockedMenuItem feature="oreGuida" icon={<LineIcon name="clock" size={22} />} />
                     ) : (
-                      <DropdownMenuItem
-                        onClick={() => router.push("/user/autoscuole/ore-guida")}
-                        className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                      >
-                        <ClockProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        <span className="text-[15px] font-normal">Ore guida</span>
+                      <DropdownMenuItem onClick={() => router.push("/user/autoscuole/ore-guida")} className={MENU_ITEM}>
+                        <LineIcon name="clock" size={22} />
+                        <span>Ore guida</span>
                       </DropdownMenuItem>
                     ))}
                   {!secretaryOnly &&
                     (affiliateReduced ? (
-                      <LockedMenuItem
-                        feature="comunicato"
-                        icon={<BellProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                      />
+                      <LockedMenuItem feature="comunicato" icon={<LineIcon name="bell" size={22} />} />
                     ) : (
-                      <DropdownMenuItem
-                        onClick={() => setComunicatoOpen(true)}
-                        className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                      >
-                        <BellProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        <span className="text-[15px] font-normal">Invia comunicato</span>
+                      <DropdownMenuItem onClick={() => setComunicatoOpen(true)} className={MENU_ITEM}>
+                        <LineIcon name="bell" size={22} />
+                        <span>Invia comunicato</span>
                       </DropdownMenuItem>
                     ))}
-                  <DropdownMenuItem
-                    onClick={() => router.push("/user/autoscuole/assistenza")}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                  >
-                    <HelpCircleProtoIcon className="h-[18px] w-[18px]" />
-                    <span className="text-[15px] font-normal">Centro assistenza</span>
+                  <DropdownMenuItem onClick={() => router.push("/user/autoscuole/assistenza")} className={MENU_ITEM}>
+                    <LineIcon name="chatDots" size={22} />
+                    <span className="flex-1">Centro assistenza</span>
                     {supportUnread > 0 && (
-                      <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[12px] font-semibold text-[#222222]">
-                        {supportUnread > 9 ? "9+" : supportUnread}
+                      <span className="text-t-meta tabular-nums text-ink">
+                        {supportUnread > 9 ? "9+" : supportUnread} da leggere
                       </span>
                     )}
                   </DropdownMenuItem>
                   {affiliateReduced ? (
-                    <LockedMenuItem
-                      feature="feedback"
-                      icon={<StarProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                    />
+                    <LockedMenuItem feature="feedback" icon={<IconStar aria-hidden size={22} stroke={1.6} />} />
                   ) : (
-                    <DropdownMenuItem
-                      onClick={() => setFeedbackOpen(true)}
-                      className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                    >
-                      <StarProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                      <span className="text-[15px] font-normal">Lascia un feedback</span>
+                    <DropdownMenuItem onClick={() => setFeedbackOpen(true)} className={MENU_ITEM}>
+                      <IconStar aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                      <span>Lascia un feedback</span>
                     </DropdownMenuItem>
                   )}
-                  <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
+                  <DropdownMenuSeparator className={MENU_SEPARATOR} />
                   {/*
                     Teaser di chiusura del menu. **Sono due, e si scambiano.**
 
@@ -501,32 +405,27 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       href={ATTIVA_REGLO_URL}
                       target="_blank"
                       rel="noreferrer"
-                      className="flex cursor-pointer items-center justify-between gap-3.5 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#f7f7f7]"
+                      className="flex cursor-pointer items-center justify-between gap-3.5 px-[18px] py-3 text-left transition-colors duration-200 ease-v2 hover:bg-tile"
                     >
                       <div className="min-w-0 flex-1 text-left">
-                        <div className="mb-1 whitespace-nowrap text-[15px] font-semibold text-foreground">
-                          Dai un boost all&apos;autoscuola!
-                        </div>
-                        <div className="text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
-                          Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai
-                          perdendo.
+                        <div className="text-t-row text-ink">Dai un boost all&apos;autoscuola!</div>
+                        <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">
+                          Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai perdendo.
                         </div>
                       </div>
                       <Image
                         src="/images/menu/dai-un-boost.png"
                         alt=""
-                        width={72}
-                        height={72}
-                        className="h-[72px] w-[72px] shrink-0 self-center object-contain"
+                        width={64}
+                        height={64}
+                        className="size-16 shrink-0 self-center object-contain"
                       />
                     </a>
                   ) : (
-                    <div className="flex cursor-default items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left">
+                    <div className="flex cursor-default items-center justify-between gap-3 px-[18px] py-3 text-left">
                       <div className="min-w-0 flex-1 text-left">
-                        <div className="mb-0.5 text-[15px] font-semibold text-foreground">
-                          Inizia a guadagnare
-                        </div>
-                        <div className="text-[13px] font-normal leading-snug text-[#6a6a6a]">
+                        <div className="text-t-row text-ink">Inizia a guadagnare</div>
+                        <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">
                           Fai conoscere Reglo ad un&apos;altra autoscuola e ricevi il 10%.
                         </div>
                       </div>
@@ -535,55 +434,32 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                         alt=""
                         width={64}
                         height={64}
-                        className="h-16 w-16 shrink-0 object-contain"
+                        className="size-16 shrink-0 object-contain"
                       />
                     </div>
                   )}
-                  {/* Novità: timeline changelog — nascosta temporaneamente (2026-07-12,
-                      richiesta utente); per riattivarla rimetti SHOW_NOVITA a true. */}
+                  {/* Novità: elenco delle ultime uscite, la più recente in nero. */}
                   {SHOW_NOVITA && (
-                  <>
-                  <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
-                  <div className="px-3 pb-1 pt-1.5">
-                    <div className="mb-2.5 text-left text-[14px] font-normal text-[#6a6a6a]">
-                      Novità
-                    </div>
-                    <div className="relative flex flex-col">
-                      <div className="absolute bottom-[15px] left-[6px] top-[15px] w-0 border-l-[1.5px] border-dotted border-[#d4d4d4]" />
+                    <>
+                      <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                      <div className={MENU_TITLE}>Novità</div>
                       {NOVITA_ENTRIES.map((item) => (
                         <DropdownMenuItem
                           key={item.key}
                           onClick={() =>
-                            item.key === "agenda-pausa"
-                              ? setAgendaNewsView("splash")
-                              : setNovitaEntry(item.key)
+                            item.key === "agenda-pausa" ? setAgendaNewsView("splash") : setNovitaEntry(item.key)
                           }
-                          className="-mx-1.5 flex cursor-pointer items-start gap-3 rounded-[9px] px-1.5 py-[7px]"
+                          className={cn(MENU_ITEM, "h-auto min-h-10 py-2 text-[14px] leading-[18px]", !item.latest && "text-ink-2")}
                         >
-                          <span
-                            className={cn(
-                              "relative z-[1] mt-0.5 h-[13px] w-[13px] shrink-0 rounded-full border-2",
-                              item.latest
-                                ? "border-brand bg-brand"
-                                : "border-[#c4c4c4] bg-white",
-                            )}
-                          />
-                          <span className="text-left text-[14px] font-normal leading-tight text-foreground">
-                            {item.title}
-                          </span>
+                          <span className="text-left">{item.title}</span>
                         </DropdownMenuItem>
                       ))}
-                    </div>
-                  </div>
-                  </>
+                    </>
                   )}
-                  <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
-                  <DropdownMenuItem
-                    onClick={() => signOutUser()}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                  >
-                    <LogoutProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-normal">Esci</span>
+                  <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                  <DropdownMenuItem onClick={() => signOutUser()} className={MENU_ITEM}>
+                    <LineIcon name="logout" size={22} />
+                    <span>Esci</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>

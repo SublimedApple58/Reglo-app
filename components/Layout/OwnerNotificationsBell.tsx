@@ -1,14 +1,17 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 import * as Popover from "@radix-ui/react-popover";
-import { Check, CheckCheck, Clock, Trash, X } from "lucide-react";
+import { IconChecks } from "@tabler/icons-react";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { LineIcon } from "@/components/ui/line-icon";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { SkListRows, SkSectionTitle } from "@/components/ui/skeleton-v2";
+import { cn } from "@/lib/utils";
 
 type NotificationItem = {
   id: string;
@@ -55,13 +58,6 @@ function relativeTime(iso: string): string {
   return `${days} giorni fa`;
 }
 
-function initialsOf(name: string | null): string {
-  const t = (name ?? "").trim();
-  if (!t) return "·";
-  const w = t.split(/\s+/).filter(Boolean);
-  return ((w[0]?.[0] ?? "") + (w[1]?.[0] ?? "")).toUpperCase() || "·";
-}
-
 export function OwnerNotificationsBell() {
   const toast = useFeedbackToast();
   const router = useRouter();
@@ -69,6 +65,7 @@ export function OwnerNotificationsBell() {
   const [items, setItems] = React.useState<NotificationItem[]>([]);
   const [unread, setUnread] = React.useState(0);
   const [open, setOpen] = React.useState(false);
+  const [loaded, setLoaded] = React.useState(false);
   // Hidden for non-owners (endpoint replies 403) — the bell is titolare-only.
   const [hidden, setHidden] = React.useState(false);
   // Seen notification ids, to toast only genuinely new arrivals (skip first load).
@@ -86,6 +83,7 @@ export function OwnerNotificationsBell() {
       const next: NotificationItem[] = payload.data.items ?? [];
       setItems(next);
       setUnread(payload.data.unreadCount ?? 0);
+      setLoaded(true);
 
       // Toast on new arrivals (only after the first successful load).
       if (seenRef.current === null) {
@@ -164,6 +162,8 @@ export function OwnerNotificationsBell() {
 
   if (hidden) return null;
 
+  const groups = groupByDay(items);
+
   return (
     <Popover.Root
       open={open}
@@ -178,15 +178,13 @@ export function OwnerNotificationsBell() {
         <button
           type="button"
           aria-label="Notifiche"
-          // come i tondi della testata di Airbnb: cerchio grigio chiaro da 40 px, icona a linea da 18,
-          // e il numero in un tondo nero sul bordo, con l'anello bianco che lo stacca
-          className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#F2F2F2] transition-colors hover:bg-[#EBEBEB] active:scale-[0.96]"
+          // tondo della testata di Airbnb: 40 px grigio tenue, campanella a linea del mobile,
+          // il numero in un tondo nero sul bordo con l'anello bianco che lo stacca
+          className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-fill text-ink transition-[background-color,transform] duration-200 ease-v2 hover:bg-fill-pressed active:scale-[0.96]"
         >
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9M10 20a2 2 0 0 0 4 0" />
-          </svg>
+          <LineIcon name="bell" size={20} />
           {unread > 0 && (
-            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#222222] px-1.5 text-[11px] font-semibold leading-none text-white ring-2 ring-white">
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-semibold leading-none text-white ring-2 ring-white">
               {unread > 9 ? "9+" : unread}
             </span>
           )}
@@ -196,221 +194,191 @@ export function OwnerNotificationsBell() {
         <Popover.Content
           align="end"
           sideOffset={10}
-          className="z-50 w-[400px] overflow-hidden rounded-xl bg-white shadow-dropdown"
+          className="v2-pop z-50 w-[420px] overflow-hidden rounded-card bg-white shadow-[var(--shadow-float)]"
         >
-          <div className="flex items-center justify-between px-5 pb-3.5 pt-4">
-            <span className="text-[18px] font-semibold tracking-[-0.3px] text-foreground">
-              Notifiche
-            </span>
+          {/* Testata dell'inbox del mobile: titolo e, a destra, i comandi nudi */}
+          <div className="flex h-[60px] items-center justify-between pl-6 pr-3">
+            <span className="text-t-section text-ink">Notifiche</span>
             {items.length > 0 && (
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center">
                 <button
                   type="button"
                   onClick={markAllRead}
                   disabled={unread === 0}
                   title="Segna tutte come lette"
                   aria-label="Segna tutte come lette"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#F7F7F7] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-[background-color,opacity] duration-200 ease-v2 hover:bg-tile disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent"
                 >
-                  <CheckCheck className="h-[17px] w-[17px]" strokeWidth={2} />
+                  <IconChecks size={22} stroke={1.6} />
                 </button>
                 <button
                   type="button"
                   onClick={deleteAll}
                   title="Cancella tutte"
                   aria-label="Cancella tutte"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[#222222] transition-colors hover:bg-[#F7F7F7]"
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile"
                 >
-                  <Trash className="h-[14px] w-[14px]" strokeWidth={2} />
+                  <LineIcon name="trash" size={20} />
                 </button>
               </div>
             )}
           </div>
 
-          {items.length === 0 ? (
-            <div className="px-5 pb-10 pt-6 text-center">
-              <Image
-                src="/images/menu/bell-3d.png"
-                alt=""
-                width={46}
-                height={46}
-                className="mx-auto mb-3 block h-[46px] w-[46px] object-contain opacity-45 grayscale"
-              />
-              <p className="text-[16px] font-semibold text-foreground">Nessuna notifica</p>
-              <p className="mt-1 text-[14px] font-normal text-[#6a6a6a]">
-                Ti avvisiamo qui quando un allievo annulla una guida.
-              </p>
+          {!loaded ? (
+            <div aria-busy className="px-6 pb-4">
+              <SkSectionTitle w={70} className="mt-1" />
+              <SkListRows n={3} lead="avatar" sub />
             </div>
           ) : (
-            <div className="max-h-[420px] overflow-y-auto pb-1.5">
-              {items.map((n) => {
-                // Kind consorzio: "Richiesta guida" clickabile → agenda col
-                // ghost sullo slot richiesto (primo click-through della bell).
-                if (n.kind === "consortium_guide_request") {
-                  const requestId =
-                    typeof n.meta?.requestId === "string" ? n.meta.requestId : null;
-                  const schoolName =
-                    typeof n.meta?.schoolName === "string" ? n.meta.schoolName : null;
-                  return (
-                    <button
-                      key={n.id}
-                      type="button"
-                      onClick={() => {
-                        if (!requestId) return;
-                        setOpen(false);
-                        router.push(
-                          `/${locale}/user/autoscuole?tab=agenda&guideRequestId=${requestId}`,
-                        );
-                      }}
-                      className="relative flex w-full cursor-pointer items-center gap-3.5 px-5 py-3 text-left transition-colors hover:bg-[#f7f7f7]"
-                    >
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[#222222]">
-                        <Clock className="h-[19px] w-[19px]" strokeWidth={2} />
-                      </span>
-                      <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[15px] leading-[1.4] text-foreground">
-                          <span className="font-semibold">Richiesta guida</span>
-                          {n.studentName ? ` · ${n.studentName}` : ""}
-                        </p>
-                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
-                          {[schoolName, formatGuida(n.startsAt)].filter(Boolean).join(" · ")}
-                        </p>
-                      </div>
-                      {!n.read && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
-                      )}
-                    </button>
-                  );
-                }
-                // Il consorzio ha proposto un altro orario (REG-429 Fase 9):
-                // riga cliccabile come la richiesta, ma dal lato autoscuola →
-                // l'agenda apre il dialogo "accetta / rifiuta l'orario".
-                if (n.kind === "consortium_guide_proposed") {
-                  const requestId =
-                    typeof n.meta?.requestId === "string" ? n.meta.requestId : null;
-                  const consorzioName =
-                    typeof n.meta?.schoolName === "string" ? n.meta.schoolName : null;
-                  return (
-                    <button
-                      key={n.id}
-                      type="button"
-                      onClick={() => {
-                        if (!requestId) return;
-                        setOpen(false);
-                        router.push(
-                          `/${locale}/user/autoscuole?tab=agenda&guideRequestId=${requestId}`,
-                        );
-                      }}
-                      className="relative flex w-full cursor-pointer items-center gap-3.5 px-5 py-3 text-left transition-colors hover:bg-[#f7f7f7]"
-                    >
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#F2F2F2] text-[#222222]">
-                        <Clock className="h-[19px] w-[19px]" strokeWidth={2} />
-                      </span>
-                      <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[15px] leading-[1.4] text-foreground">
-                          <span className="font-semibold">Nuovo orario proposto</span>
-                          {n.studentName ? ` · ${n.studentName}` : ""}
-                        </p>
-                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
-                          {[consorzioName, formatGuida(n.startsAt)].filter(Boolean).join(" · ")}
-                        </p>
-                      </div>
-                      {!n.read && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
-                      )}
-                    </button>
-                  );
-                }
-                // Kind consorzio risolti: la richiesta accettata/rifiutata resta
-                // in inbox come esito, con icona verde/rossa (prototipo).
-                if (
-                  n.kind === "consortium_guide_accepted" ||
-                  n.kind === "consortium_guide_rejected"
-                ) {
-                  const accepted = n.kind === "consortium_guide_accepted";
-                  const schoolName =
-                    typeof n.meta?.schoolName === "string" ? n.meta.schoolName : null;
-                  return (
-                    <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                      <span
-                        className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full"
-                        style={{ background: "#F2F2F2", color: "#222222" }}
-                      >
-                        {accepted ? (
-                          <Check className="h-[19px] w-[19px]" strokeWidth={2.2} />
-                        ) : (
-                          <X className="h-[18px] w-[18px]" strokeWidth={2.2} />
-                        )}
-                      </span>
-                      <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[15px] leading-[1.4] text-foreground">
-                          <span className="font-semibold">
-                            {accepted ? "Guida accettata" : "Guida rifiutata"}
-                          </span>
-                          {n.studentName ? ` · ${n.studentName}` : ""}
-                        </p>
-                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
-                          {[schoolName, formatGuida(n.startsAt)].filter(Boolean).join(" · ")}
-                        </p>
-                      </div>
-                      {!n.read && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
-                      )}
-                    </div>
-                  );
-                }
-                // Risposta su WhatsApp (REG-500). Ramo esplicito: senza, il
-                // fallback qui sotto la mostrerebbe come "ha annullato una guida".
-                if (n.kind === "whatsapp_reply") {
-                  const text = typeof n.meta?.text === "string" ? n.meta.text : "";
-                  return (
-                    <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full text-[14px] font-medium" style={{ background: avatarTone(n.studentName).bg, color: avatarTone(n.studentName).fg }}>
-                        {initialsOf(n.studentName)}
-                      </span>
-                      <div className="min-w-0 flex-1 pr-4">
-                        <p className="text-[15px] leading-[1.4] text-foreground">
-                          <span className="font-semibold">
-                            {n.studentName ?? "Un allievo"}
-                          </span>{" "}
-                          ha risposto su WhatsApp
-                        </p>
-                        <p className="mt-0.5 truncate text-[14px] font-normal text-[#6a6a6a]">
-                          {text ? `“${text}”` : relativeTime(n.createdAt)}
-                        </p>
-                      </div>
-                      {!n.read && (
-                        <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
-                      )}
-                    </div>
-                  );
-                }
-                return (
-                  <div key={n.id} className="relative flex items-center gap-3.5 px-5 py-3">
-                    <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full text-[14px] font-medium" style={{ background: avatarTone(n.studentName).bg, color: avatarTone(n.studentName).fg }}>
-                      {initialsOf(n.studentName)}
-                    </span>
-                    <div className="min-w-0 flex-1 pr-4">
-                      <p className="text-[15px] leading-[1.4] text-foreground">
-                        <span className="font-semibold">
-                          {n.studentName ?? "Un allievo"}
-                        </span>{" "}
-                        ha annullato una guida
-                      </p>
-                      <p className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">
-                        {formatGuida(n.startsAt)} · {relativeTime(n.createdAt)}
-                      </p>
-                    </div>
-                    {!n.read && (
-                      <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
-                    )}
-                  </div>
-                );
-              })}
+            <div className="v2-fade">
+            {items.length === 0 ? (
+              <div className="flex flex-col items-center px-6 pb-12 pt-8 text-center">
+                <Image
+                  src="/images/settings/notifica-inviata.png"
+                  alt=""
+                  width={96}
+                  height={96}
+                  className="block size-24 object-contain"
+                />
+                <p className="mt-4 text-t-section text-ink">Nessuna notifica</p>
+              </div>
+            ) : (
+              <div className="max-h-[480px] overflow-y-auto px-6 pb-4">
+                {groups.map((g, gi) => (
+                  <section key={g.key} className={gi === 0 ? "pt-1" : "pt-6"}>
+                    <h3 className="mb-1 text-t-section text-ink">{g.title}</h3>
+                    {g.items.map((n) => (
+                      <NoticeRow
+                        key={n.id}
+                        n={n}
+                        onOpen={(requestId) => {
+                          setOpen(false);
+                          router.push(`/${locale}/user/autoscuole?tab=agenda&guideRequestId=${requestId}`);
+                        }}
+                      />
+                    ))}
+                  </section>
+                ))}
+              </div>
+            )}
             </div>
           )}
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
   );
+}
+
+/* ── Giorni (come l'inbox del mobile) ── */
+
+const dayKey = (d: Date) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+
+/** «Oggi», «Ieri», poi «Lunedì 26 ottobre». */
+function dayLabel(iso: string): string {
+  const d = new Date(iso);
+  const today = new Date();
+  const yesterday = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+  if (dayKey(d) === dayKey(today)) return "Oggi";
+  if (dayKey(d) === dayKey(yesterday)) return "Ieri";
+  const label = d.toLocaleDateString("it-IT", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    ...(d.getFullYear() !== today.getFullYear() ? { year: "numeric" as const } : null),
+  });
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+function groupByDay(list: NotificationItem[]) {
+  const groups: { key: string; title: string; items: NotificationItem[] }[] = [];
+  for (const item of list) {
+    const key = dayKey(new Date(item.createdAt));
+    const last = groups[groups.length - 1];
+    if (last && last.key === key) last.items.push(item);
+    else groups.push({ key, title: dayLabel(item.createdAt), items: [item] });
+  }
+  return groups;
+}
+
+/** Testo di ogni tipo: chi (volto), titolo, riga grigia e, se si apre, la richiesta. */
+function describe(n: NotificationItem): {
+  person: string | null;
+  title: string;
+  sub: string;
+  requestId: string | null;
+} {
+  const meta = n.meta ?? {};
+  const school = typeof meta.schoolName === "string" ? meta.schoolName : null;
+  const requestId = typeof meta.requestId === "string" ? meta.requestId : null;
+  const who = n.studentName ? ` · ${n.studentName}` : "";
+  const guide = formatGuida(n.startsAt);
+  switch (n.kind) {
+    // Kind consorzio: la richiesta e il nuovo orario aprono l'agenda sullo slot.
+    case "consortium_guide_request":
+      return { person: null, title: `Richiesta guida${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId };
+    case "consortium_guide_proposed":
+      return { person: null, title: `Nuovo orario proposto${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId };
+    case "consortium_guide_accepted":
+      return { person: null, title: `Guida accettata${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId: null };
+    case "consortium_guide_rejected":
+      return { person: null, title: `Guida rifiutata${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId: null };
+    // Risposta su WhatsApp (REG-500): ramo esplicito, sennò sembrerebbe un annullamento.
+    case "whatsapp_reply": {
+      const text = typeof meta.text === "string" ? meta.text : "";
+      return {
+        person: n.studentName ?? "",
+        title: `${n.studentName ?? "Un allievo"} ha risposto su WhatsApp`,
+        sub: text ? `“${text}”` : relativeTime(n.createdAt),
+        requestId: null,
+      };
+    }
+    default:
+      return {
+        person: n.studentName ?? "",
+        title: `${n.studentName ?? "Un allievo"} ha annullato una guida`,
+        sub: guide,
+        requestId: null,
+      };
+  }
+}
+
+/**
+ * Riga dell'inbox del mobile: alta almeno 72, volto 48 a sinistra, titolo
+ * 16/600 finché è da leggere (poi 400 grigio), riga grigia 14/18, ora a destra.
+ */
+function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (requestId: string) => void }) {
+  const d = describe(n);
+  const body = (
+    <>
+      {d.person !== null ? (
+        <NameAvatar name={d.person || "·"} size={48} className={cn("transition-opacity duration-300 ease-v2", n.read && "opacity-60")} />
+      ) : null}
+      <span className="min-w-0 flex-1">
+        <span
+          className={cn(
+            "line-clamp-2 text-[16px] leading-5 tracking-[-0.2px] transition-colors duration-300 ease-v2",
+            n.read ? "font-normal text-ink-2" : "font-semibold text-ink",
+          )}
+        >
+          {d.title}
+        </span>
+        {d.sub ? <span className="mt-[3px] line-clamp-2 text-[14px] leading-[18px] text-ink-2">{d.sub}</span> : null}
+      </span>
+      <span className="mt-0.5 self-start text-t-meta tabular-nums text-ink-2">{timeFmt.format(new Date(n.createdAt))}</span>
+    </>
+  );
+  const rowClass = "-mx-3 flex w-[calc(100%+24px)] items-center gap-4 rounded-[var(--radius)] px-3 py-3 text-left min-h-[72px]";
+  if (d.requestId) {
+    const requestId = d.requestId;
+    return (
+      <button
+        type="button"
+        onClick={() => onOpen(requestId)}
+        className={cn(rowClass, "cursor-pointer transition-colors duration-200 ease-v2 hover:bg-tile active:bg-fill")}
+      >
+        {body}
+      </button>
+    );
+  }
+  return <div className={rowClass}>{body}</div>;
 }

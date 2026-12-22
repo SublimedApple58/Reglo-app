@@ -103,6 +103,10 @@
 - `Button`: CTA 48 (16/600), `size="sm"` 40 (14/600), `size="pill"` 40 a capsula; secondaria grigia nelle misure piccole e **bianca col filo #DDD alla misura CTA**; `destructive` bianca con filo e testo #C13515; spento #F2F2F2 con testo #B0B0B0; al tocco 0,97.
 - `SegmentedControl`: capsula alta 40, binario #F2F2F2, cursore bianco con `--shadow-thumb`, voce accesa 600, scorrimento 220 ms.
 - Dialog e alert: raggio 20, testata 60 con titolo 16/600 centrato e filo, piede con filo e CTA (= `FormSheet`).
+- Menu a tendina (`components/ui/v2/menu.ts` = `RegloMenu` del mobile): `MENU_CARD` (raggio 16, ombra `--shadow-menu` 0/8/28 α.16, 8 sopra e sotto), `MENU_ITEM` (righe 48, 18 ai lati, icona a linea 22 + 12, voce 16/400, passaggio #F7F7F7 a tutta larghezza), `MENU_SEPARATOR` (filo #EBEBEB, 6 sopra e sotto), `MENU_TITLE` (13 grigio), `MENU_TRANSITION` (210 ms, curva v2). Su `DropdownMenu` di animate-ui passare `animateOnHover={false}` (niente evidenziatore che scivola).
+- Popover v2: classe `.v2-pop` sul `Popover.Content` di Radix (entra da 0,96 in 200 ms dall'angolo del bottone, esce in 150). Raggio 20, ombra `--shadow-float`.
+
+**Testata (fase 2).** Logo + nome dell'autoscuola (tendina «Le tue autoscuole» con `NameAvatar` 32 e la spunta), tab al centro, campanella (tondo #F2F2F2 40 con `LineIcon bell`) e il bottone del menu come Airbnb (capsula bianca 40 col filo #DDD: hamburger + volto 32, ombra card al passaggio). Notifiche = inbox del mobile: righe per giorno («Oggi», «Ieri», «Lunedì 26 ottobre»), volto 48, titolo 16/600 da leggere e 400 grigio letto, riga 14/18, ora a destra; vuoto con l'aeroplanino 96. Area personale (Impostazioni → «Il tuo profilo») = tab «Tu» del mobile: card protagonista col volto 104 e il tondino lime della fotocamera, poi `ListSection` «Account»; password in un dialog.
 
 ### 0.2 UI v2 «come Airbnb» (piano `plans/ui/001-web-ui-v2-airbnb.md`, dicembre 2026)
 
