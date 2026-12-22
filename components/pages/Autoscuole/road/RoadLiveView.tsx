@@ -42,7 +42,6 @@ import {
   RoadCarThumb,
 } from "./road-ui";
 import { Btn, IcoClose, IconBtn } from "@/components/agenda-v3/kit";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle, RowsSkeleton } from "./road-v2";
 
 const POLL_MS = 5000;
@@ -368,26 +367,23 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
       <RoadMarkerStyles />
       {/* ── colonna sinistra ── */}
       <div className="flex h-auto flex-col lg:h-[calc(100vh-300px)] lg:min-h-[520px]" data-testid="road-live-panel">
-        {/* Gerarchia del mobile (piano ui/008): protagonista «in giro adesso», due secondarie, poi righe */}
-        <div
-          className="flex min-h-[132px] items-center gap-5 rounded-hero bg-white px-6 py-5 shadow-[var(--shadow-v2-card)]"
-          data-testid="road-live-lead"
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica, stesso file del mobile */}
-          <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-[72px] shrink-0 object-contain" />
-          <span className="min-w-0">
-            <span className="block text-[22px] font-semibold leading-[28px] tracking-[-0.3px] text-ink">
-              {!live ? <SkBar w={170} h={22} /> : sessions.length === 0 ? "Nessuna guida in corso" : sessions.length === 1 ? "1 auto in giro adesso" : `${sessions.length} auto in giro adesso`}
-            </span>
-          </span>
+        {/* Piano ui/009: elenco da desktop accanto alla mappa, senza la card protagonista del telefono. */}
+        <div className="flex items-baseline justify-between gap-3" data-testid="road-live-lead">
+          <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">In giro adesso</h2>
+          {live && sessions.length ? <span className="text-[16px] tabular-nums text-ink-2">{sessions.length}</span> : null}
         </div>
-        <div className="mb-2" />
 
         <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
           {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} car /> : null}
           {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
-          {live && sessions.length === 0 ? <span data-testid="road-live-empty" hidden /> : null}
+          {live && sessions.length === 0 ? (
+            <div data-testid="road-live-empty" className={cn("flex min-h-[76px] items-center gap-4 border-b border-line py-3", FADE)}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica, stesso file del mobile */}
+              <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-12 shrink-0 object-contain" />
+              <span className="text-[16px] leading-5 text-ink">Nessuna guida in corso</span>
+            </div>
+          ) : null}
 
           {sessions.length ? (
             <div className={cn("pt-2", FADE)}>
