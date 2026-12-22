@@ -101,7 +101,7 @@ export const IcoCopy = ({ size = 18 }: { size?: number }) =>
 export const IcoChevL = ({ size = 18 }: { size?: number }) => svg(<path d="m15 18-6-6 6-6" />, size);
 export const IcoChevR = ({ size = 18 }: { size?: number }) => svg(<path d="m9 18 6-6-6-6" />, size);
 
-/** Comando a testo sottolineato delle righe (Modifica, Rimuovi…), coi tre puntini mentre lavora. */
+/** Comando delle righe (Modifica, Rimuovi…): bottone secondario grigio come il mobile (mai testo sottolineato, Tiziano 22/12/2026), coi tre puntini mentre lavora. */
 export function RowLink({
   children,
   onClick,
@@ -122,7 +122,7 @@ export function RowLink({
       disabled={busy || disabled}
       aria-busy={busy || undefined}
       className={cn(
-        "relative shrink-0 cursor-pointer whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2 disabled:cursor-default",
+        "relative inline-flex h-10 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold leading-[18px] text-[#222222] transition-[background-color,transform] duration-200 hover:bg-[#e8e8e8] active:scale-[0.97] disabled:cursor-default disabled:hover:bg-[#f2f2f2]",
         disabled && !busy && "opacity-40",
         className,
       )}

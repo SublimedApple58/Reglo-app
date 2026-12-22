@@ -634,7 +634,7 @@ function WelcomeRow({
                 // Il campo non perde il fuoco: cursore intatto.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insert(p.token)}
-                className="min-h-8 cursor-pointer text-[#222222] underline underline-offset-2 transition-transform duration-150 active:scale-[0.97]"
+                className="inline-flex h-8 cursor-pointer items-center rounded-[10px] bg-[#f2f2f2] px-3 text-[14px] font-semibold text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#e8e8e8] active:scale-[0.97]"
               >
                 {p.token === "{autoscuola}" && consortium ? "Consorzio" : p.short}
               </button>

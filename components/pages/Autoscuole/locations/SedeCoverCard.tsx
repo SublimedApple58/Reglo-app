@@ -134,7 +134,7 @@ export function SedeCoverCard({ name, coverPhotoUrl, onChange }: Props) {
           ) : (
             <span className="block text-[14px] leading-5 text-[#6a6a6a]">
               <ImageIcon className="mx-auto size-7 text-[#222222]" strokeWidth={1.5} />
-              <span className="mt-2 block text-[16px] font-semibold text-[#222222] underline underline-offset-2">
+              <span className="mt-2 block text-[16px] font-semibold text-[#222222]">
                 Carica una foto
               </span>
               <span className="mt-1 block">La copertina che gli istruttori vedono nell&apos;app</span>

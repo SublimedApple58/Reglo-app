@@ -326,7 +326,7 @@ export function RoadSettingsPane() {
             <Link
               href={`/${locale}/user/autoscuole/road?view=routes`}
               data-testid="road-settings-exam-routes-link"
-              className="shrink-0 whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2"
+              className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold leading-[18px] text-[#222222] transition-[background-color,transform] duration-200 hover:bg-[#e8e8e8] active:scale-[0.97]"
             >
               Apri in Road
             </Link>
