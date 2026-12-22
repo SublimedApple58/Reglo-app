@@ -69,7 +69,11 @@ async function main() {
   fs.mkdirSync(outDir, { recursive: true });
 
   const { runPortaleReader, detectFirewallBlock } = require("../../lib/portale/reader");
-  const { maskFrame, maskHref, collectRawFrameInBrowser } = require("../../lib/portale/structure");
+  const { maskFrame, maskHref, collectRawFrameInBrowser, isSafeLabel, isSafeHeader, shape } = require("../../lib/portale/structure");
+  const { TABLE_EXTRACTOR } = require("../../lib/portale/reading/parse");
+  const { emptyReading, addTables, summarizeReading } = require("../../lib/portale/reading/collect");
+  // Lettura SOLO in memoria: mai su DB né su file; esce solo il riepilogo di numeri.
+  const reading = emptyReading(new Date().toISOString());
   const { prisma } = require("../../db/prisma");
 
   const pages: any[] = [];
@@ -82,6 +86,10 @@ async function main() {
     for (const fr of page.frames()) {
       const raw = await fr.evaluate(collectRawFrameInBrowser).catch(() => null);
       if (raw) frames.push(maskFrame(raw));
+    }
+    for (const fr of page.frames()) {
+      const tables = await fr.evaluate(TABLE_EXTRACTOR).catch(() => []);
+      addTables(reading, tables);
     }
     const entry = { slug, status, url: maskHref(page.url()), frames };
     pages.push(entry);
@@ -195,7 +203,8 @@ async function main() {
     const { links: _l, screenshot: _s, ...rest } = res;
     void _l;
     void _s;
-    const summary = { outcome: rest.outcome, message: rest.message, allowed: rest.allowedPosts, blocked: [...new Set([...rest.blockedRequests.map(maskHref), ...blocked])] };
+    const masked = (h: string) => (isSafeLabel(h) || isSafeHeader(h) ? h : shape(h));
+    const summary = { reading: summarizeReading(reading, masked), outcome: rest.outcome, message: rest.message, allowed: rest.allowedPosts, blocked: [...new Set([...rest.blockedRequests.map(maskHref), ...blocked])] };
     fs.writeFileSync(nodePath.join(outDir, "esito.json"), JSON.stringify(summary, null, 2));
     log(JSON.stringify(summary, null, 2));
   } finally {

@@ -16,6 +16,11 @@ const asDate = (iso: string | undefined) => (iso ? new Date(iso.length === 10 ? 
  * col PIN (W0); qui niente parla col Portale.
  */
 export async function applyPortaleReading(companyId: string, reading: PortaleReading) {
+  // Regola di Tiziano (22/12): i dati veri dell'autoscuola pilota non finiscono
+  // nei DB dev o staging. La scrittura parte solo con l'interruttore esplicito.
+  if (process.env.PORTALE_APPLY_READING !== "1") {
+    throw new Error("Scrittura della lettura del Portale spenta (PORTALE_APPLY_READING).");
+  }
   const cases = await prisma.autoscuolaCase.findMany({
     where: { companyId, status: { not: "closed" } },
     select: {

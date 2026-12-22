@@ -3,6 +3,7 @@
  * Niente DB (deps finte), niente Internet.
  */
 import { runPortaleReader, type PortaleReaderDeps, type PortalePinResult } from "@/lib/portale/reader";
+import { addTables, emptyReading, summarizeReading } from "@/lib/portale/reading/collect";
 import { TABLE_EXTRACTOR, parseExamRequests } from "@/lib/portale/reading/parse";
 
 import { FINTO_PIN, startPortaleFinto, type LoginScenario, type PinScenario, type PortaleFinto } from "../../helpers/portale/portale-finto";
@@ -71,6 +72,8 @@ describe("lettore contro il Portale finto", () => {
     const rows = parseExamRequests(tables[0]);
     expect(rows.map((r) => r.status)).toEqual(["ATTIVO", "DA_PAGARE", "PAGAMENTO_DA_RIPETERE"]);
     expect(JSON.stringify(rows)).not.toContain("SEGRETO-SANITARIO");
+    const summary = summarizeReading(addTables(emptyReading(new Date().toISOString()), tables), (h) => h);
+    expect(summary).toMatchObject({ requests: 3, requestsByStatus: { ATTIVO: 1, DA_PAGARE: 1, PAGAMENTO_DA_RIPETERE: 1 }, unknownTables: [] });
   });
 
   it.each([
