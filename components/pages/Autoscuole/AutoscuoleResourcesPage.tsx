@@ -1780,36 +1780,16 @@ export function AutoscuoleResourcesPage({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white"
+      // Piano ui/009: sotto la testata della web app (niente «Fatto» da foglio del telefono).
+      className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
       data-testid="autoscuole-settings-page"
     >
       {tabs}
-      {/* ── Header overlay ── */}
-      <div className="h-[72px] shrink-0 border-b border-[#dddddd]">
-        {/* Header full-width: il logo si allinea alla sidebar ancorata a sinistra (Airbnb) */}
-        <div className="flex h-full items-center justify-between px-4 lg:px-10">
-        <Image
-          src="/images/nav/logo-reglo-tight.png"
-          alt="Reglo"
-          width={30}
-          height={30}
-          className="select-none object-contain"
-        />
-        <button
-          type="button"
-          onClick={() => router.push(settingsReturnUrl() ?? `${pathname}?tab=agenda`)}
-          className="h-10 cursor-pointer select-none rounded-[var(--radius)] bg-fill px-4 text-[14px] font-semibold text-ink transition-colors duration-200 ease-v2 hover:bg-fill-pressed"
-        >
-          Fatto
-        </button>
-        </div>
-      </div>
-
       {/* Layout Airbnb: sidebar ancorata al bordo sinistro (divider full-height),
           contenuto centrato nello spazio rimanente — regge ogni larghezza schermo. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* ── Sidebar ── */}
-          <div className="min-h-0 shrink-0 lg:w-[400px] lg:overflow-y-auto lg:border-r lg:border-[#ebebeb] lg:px-10 lg:py-12">
+          <div className="min-h-0 shrink-0 lg:w-[360px] lg:overflow-y-auto lg:border-r lg:border-[#ebebeb] lg:px-10 lg:py-12">
             {/* REG-778: sotto lg le sezioni sono una tab bar come le altre. */}
             <UnderlineTabs
               ariaLabel="Sezioni delle impostazioni"
@@ -1819,42 +1799,11 @@ export function AutoscuoleResourcesPage({
               value={configTab}
               onChange={goToPane}
             />
-            {/* Colonna «Tu» del mobile (piano ui/007): titolo, card del profilo
-                (= «Il tuo profilo»), poi le sezioni a righe con icona e chevron. */}
-            <h1 className="mb-6 hidden text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">Tu</h1>
-            {/* Card del Profilo mobile (`ProfileHeroCard`, card host di Airbnb): volto e nome a
-                sinistra, numeri a destra con un filo; la colonna è larga quanto il telefono. */}
-            <button
-              type="button"
-              onClick={() => goToPane("profilo")}
-              aria-current={configTab === "profilo" ? "page" : undefined}
-              aria-label="Il tuo profilo"
-              className="hidden min-h-[227px] w-full cursor-pointer items-center rounded-hero bg-white px-6 text-left shadow-[var(--shadow-v2-card)] transition-[box-shadow,transform] duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)] active:scale-[0.985] lg:flex"
-            >
-              <span className="flex w-[63%] flex-col items-center text-center">
-                <NameAvatar name={meName || "R"} src={meAvatar} size={96} className="text-[36px]" />
-                <span className="mt-3 max-w-full truncate text-[25px] font-semibold leading-[30px] tracking-[-0.4px] text-ink">{(meName || "Il tuo profilo").split(" ")[0]}</span>
-                {company?.name ? <span className="mt-0.5 max-w-full truncate text-[12px] leading-4 text-ink-2">{company.name}</span> : null}
-              </span>
-              <span className="flex flex-1 flex-col">
-                {[
-                  { value: hasLoadedOnce ? String(instructors.filter((i) => i.status === "active").length || instructors.length) : null, label: "Istruttori" },
-                  { value: hasLoadedOnce ? String(vehicles.filter((v) => v.status === "active").length || vehicles.length) : null, label: "Veicoli" },
-                ].map((st, i) => (
-                  <span key={st.label} className={cn("block py-3", i > 0 && "border-t border-[#dddddd]")}>
-                    {st.value === null ? (
-                      <SkBar w={40} h={22} />
-                    ) : (
-                      <span className="block text-[21px] font-semibold leading-[26px] tabular-nums text-ink">{st.value}</span>
-                    )}
-                    <span className="mt-0.5 block text-[12px] font-medium leading-4 text-ink">{st.label}</span>
-                  </span>
-                ))}
-              </span>
-            </button>
+            {/* Piano ui/009: navigazione laterale da desktop, senza la card del profilo del telefono. */}
+            <h1 className="mb-2 hidden text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">Impostazioni</h1>
             <nav className="hidden lg:block" aria-label="Sezioni">
               {paneGroups.map((group, groupIndex) => {
-                const rows = group.filter((pane) => pane.key !== "profilo");
+                const rows = group;
                 if (!rows.length) return null;
                 return (
                   <ListSection key={groupIndex} title={PANE_GROUP_TITLES[group[0]?.key] ?? null} className="mt-8">
