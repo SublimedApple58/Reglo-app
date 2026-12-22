@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 import type { InstructorHoursRange } from "@/lib/actions/autoscuole.actions";
 import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occupancy";
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
+import { LeadRow, SideCard } from "@/components/ui/v2";
 
 /**
  * Ore guida — overlay standalone (proto `section-ore`): raggiungibile SOLO
@@ -324,32 +325,41 @@ function AutoscuoleOreGuidaPageInner() {
             )}
           </div>
 
-          {/* Come «Ore di guida» del mobile: il totale grande, la riga sotto, poi la striscia grigia dei numeri. */}
+          {/* Gerarchia del mobile (piano ui/008): protagonista col totale grande, due secondarie
+              (agenda occupata, fuori orario), poi le card degli istruttori. */}
           {data !== null ? (
-            <div className="v2-fade mb-6">
-              <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
-                {hoursHero(teamTotalMinutes).value}
-                <span className="text-[24px] tracking-[-0.5px]">{` ${hoursHero(teamTotalMinutes).unit}`}</span>
+            <LeadRow className="mb-3">
+              <div className="flex min-h-[168px] flex-col justify-center rounded-hero bg-white px-8 py-7 shadow-[var(--shadow-v2-card)]">
+                <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
+                  {hoursHero(teamTotalMinutes).value}
+                  <span className="text-[24px] tracking-[-0.5px]">{` ${hoursHero(teamTotalMinutes).unit}`}</span>
+                </div>
+                <div className="mt-1 text-[16px] leading-[22px] text-ink-2">
+                  {`${teamGuides} ${teamGuides === 1 ? "guida fatta" : "guide fatte"} · ${label.toLowerCase()}`}
+                  {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
+                </div>
               </div>
-              <div className="mt-1 text-[16px] leading-[22px] text-ink-2">
-                {`${teamGuides} ${teamGuides === 1 ? "guida" : "guide"} · ${label.toLowerCase()}`}
-                {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
-              </div>
-              <div className="mt-6 grid max-w-[560px] grid-cols-2 rounded-card bg-[#f7f7f7] py-4">
-                {[
-                  { v: formatMinutesAsHours(Math.max(teamTotalMinutes - teamOutsideMinutes, 0)), l: "Negli orari" },
-                  { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
-                ].map((st, i) => (
-                  <div key={st.l} className={i > 0 ? "border-l border-[#dddddd] px-5" : "px-5"}>
-                    <div className="text-[20px] font-semibold leading-6 tabular-nums text-ink">{st.v}</div>
-                    <div className="mt-0.5 text-[13px] leading-4 text-ink-2">{st.l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+              <SideCard
+                art="/images/v2/3d/agenda@3x.png"
+                n={
+                  meta.measuredUntil === null || teamOccupancy.availableMinutes <= 0
+                    ? "—"
+                    : `${Math.round(teamOccupancy.ratio * 100)}%`
+                }
+                label={
+                  teamOccupancy.availableMinutes > 0
+                    ? `Agenda occupata · ${formatMinutesAsHours(teamOccupancy.busyMinutes)} su ${formatMinutesAsHours(teamOccupancy.availableMinutes)}`
+                    : "Agenda occupata"
+                }
+              />
+              <SideCard art="/images/v2/3d/clessidra@3x.png" n={formatMinutesAsHours(teamOutsideMinutes)} label="Fuori orario" />
+            </LeadRow>
           ) : null}
-
-          {entries.length > 0 && <AgendaOccupancyBand occupancy={teamOccupancy} meta={meta} />}
+          {data !== null && entries.length > 0 ? (
+            <p className="mb-8 text-[13px] leading-[1.5] text-ink-2">
+              Occupata = guide, esami e gruppi non annullati sulle ore già trascorse; disponibili = fasce in agenda meno ferie, malattia, teoria, blocchi e chiusure.
+            </p>
+          ) : null}
 
           {data === null && loading ? (
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -385,91 +395,6 @@ function AutoscuoleOreGuidaPageInner() {
   );
 }
 
-/**
- * Banda "Agenda occupata" (REG-444): quante delle ore che gli istruttori
- * dichiarano in agenda sono davvero prese. Il rapporto è sui TOTALI, non la
- * media dei rapporti, così un istruttore con due ore dichiarate non pesa come
- * uno che ne ha quaranta.
- */
-function AgendaOccupancyBand({
-  occupancy,
-  meta,
-}: {
-  occupancy: AgendaOccupancy;
-  meta: Meta;
-}) {
-  const freeMinutes = Math.max(0, occupancy.availableMinutes - occupancy.busyMinutes);
-  const percent = Math.round(occupancy.ratio * 100);
-  const notStarted = meta.measuredUntil === null;
-  const hasAvailability = occupancy.availableMinutes > 0;
-
-  return (
-    <div className="mb-6 flex flex-col items-stretch gap-4 rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)] md:flex-row md:items-start md:gap-10">
-      <div className="md:w-[250px] md:flex-none">
-        <div className="text-[15px] text-[#222222]">
-          Agenda occupata
-        </div>
-        <div className="mt-[7px] text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
-          {notStarted || !hasAvailability ? "—" : `${percent}%`}
-        </div>
-        <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
-          {notStarted
-            ? "Il periodo non è ancora iniziato"
-            : hasAvailability
-              ? `${formatMinutesAsHours(occupancy.busyMinutes)} occupate su ${formatMinutesAsHours(occupancy.availableMinutes)} disponibili`
-              : "Nessuna fascia di disponibilità in agenda nel periodo"}
-        </div>
-      </div>
-      {notStarted ? (
-        // Barra, legenda e spiegazioni su un periodo che deve ancora arrivare
-        // sarebbero solo rumore: non c'è niente da misurare, e basta dirlo.
-        <p className="min-w-0 flex-1 text-[14px] md:pt-2 leading-[1.5] text-[#6a6a6a]">
-          {"L'occupazione si misura sulle ore già trascorse. Scegli un periodo che è già cominciato per vedere quante delle ore dichiarate in agenda sono state occupate."}
-        </p>
-      ) : (
-      <div className="min-w-0 flex-1 md:pt-1">
-        <div className="flex h-2.5 overflow-hidden rounded-full bg-[#f0f0f0]">
-          <span
-            className="block h-full bg-[#222222]"
-            style={{ width: `${Math.min(100, percent)}%` }}
-          />
-        </div>
-        <div className="mt-[11px] flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#6a6a6a]">
-          <span>
-            <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#222222]" />
-            Occupate{" "}
-            <b className="font-normal text-[#222222]">
-              {formatMinutesAsHours(occupancy.busyMinutes)}
-            </b>
-          </span>
-          <span>
-            <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#ebebeb]" />
-            Libere <b className="font-normal text-[#222222]">{formatMinutesAsHours(freeMinutes)}</b>
-          </span>
-          {occupancy.outsideMinutes > 0 && (
-            <span>
-              <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] border border-dashed border-[#c4c4c4]" />
-              Fuori fascia{" "}
-              <b className="font-normal text-[#222222]">
-                {formatMinutesAsHours(occupancy.outsideMinutes)}
-              </b>
-            </span>
-          )}
-        </div>
-        <p className="mt-3.5 max-w-[700px] text-[13px] leading-[1.5] text-[#6a6a6a]">
-          Contano solo le ore già trascorse
-          {meta.partial && meta.measuredUntil
-            ? ` (fino a ${formatMeasuredUntil(meta.measuredUntil)})`
-            : ""}
-          . Occupate: guide, esami e guide di gruppo non annullati. Disponibili: le fasce in agenda
-          meno ferie, malattia, teoria, blocchi e chiusure.
-          {occupancy.outsideMinutes > 0 && " Le ore fuori fascia restano fuori dal rapporto."}
-        </p>
-        </div>
-      )}
-    </div>
-  );
-}
 
 /** Riga "Agenda occupata" dentro la card del singolo istruttore. */
 function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
