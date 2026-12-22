@@ -226,6 +226,15 @@ function AutoscuoleOreGuidaPageInner() {
   );
   // Scala comune a tutte le card: barre alte uguali vogliono dire ore uguali,
   // altrimenti l'istruttore fermo sembra pieno quanto quello che lavora.
+  // «Giorno per giorno» del mobile: le ore svolte di tutta l'autoscuola per giorno (o settimana) del periodo
+  const teamBuckets = React.useMemo(() => {
+    const first = entries[0]?.buckets ?? [];
+    return first.map((b, i) => ({
+      key: b.key,
+      label: b.label,
+      minutes: entries.reduce((sum, e) => sum + (e.buckets[i]?.totalMinutes ?? 0), 0),
+    }));
+  }, [entries]);
   const barFullMinutes = React.useMemo(() => {
     const max = Math.max(0, ...entries.flatMap((e) => e.buckets.map((b) => b.totalMinutes)));
     return max > 0 ? max : 60;
@@ -326,7 +335,8 @@ function AutoscuoleOreGuidaPageInner() {
           {/* Come «Ore di guida» del mobile, senza card: il totale grande = guide SVOLTE (presenza segnata),
               sotto la striscia grigia con quanto dell'agenda è preso (anche le guide da segnare) e il fuori orario. */}
           {data !== null ? (
-            <div className="v2-enter mb-10">
+            <div className="v2-enter mb-10 flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+              <div className="min-w-0">
               <div className="min-w-0">
                 <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
                   {hoursHero(teamTotalMinutes).value}
@@ -354,6 +364,8 @@ function AutoscuoleOreGuidaPageInner() {
                   </div>
                 ))}
               </div>
+              </div>
+              {teamTotalMinutes > 0 && teamBuckets.length > 0 ? <DayByDay buckets={teamBuckets} /> : null}
             </div>
           ) : null}
 
@@ -404,6 +416,34 @@ function HoursCardSkeleton() {
 }
 
 
+/** «Giorno per giorno» del mobile: barre nere piene, giorni sotto; i giorni vuoti restano senza barra. */
+function DayByDay({ buckets }: { buckets: Array<{ key: string; label: string; minutes: number }> }) {
+  const max = Math.max(60, ...buckets.map((b) => b.minutes));
+  const every = buckets.length <= 7 ? 1 : Math.ceil(buckets.length / 7);
+  return (
+    <div className="w-full max-w-[520px] lg:w-[46%]">
+      <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">Giorno per giorno</div>
+      <div className="mt-5 flex h-[132px] items-end gap-2 border-b border-[#ebebeb]">
+        {buckets.map((b) => (
+          <div
+            key={b.key}
+            title={b.minutes > 0 ? `${b.label}: ${formatMinutesAsHours(b.minutes)}` : undefined}
+            className="min-w-[3px] flex-1 rounded-t-[6px] bg-ink transition-[height] duration-300 ease-v2"
+            style={{ height: b.minutes > 0 ? `${Math.max(6, Math.round((b.minutes / max) * 132))}px` : 0 }}
+          />
+        ))}
+      </div>
+      <div className="mt-2 flex gap-2 text-[12px] text-ink-2">
+        {buckets.map((b, i) => (
+          <span key={b.key} className="min-w-0 flex-1 truncate text-center">
+            {i % every === 0 ? b.label : ""}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Riga istruttore: volto, nome, svolte · in agenda, barre del periodo piccole a destra. */
 function InstructorHoursCard({ entry, barFullMinutes }: { entry: InstructorHoursRange; barFullMinutes: number }) {
   const occ = entry.occupancy;
@@ -421,18 +461,20 @@ function InstructorHoursCard({ entry, barFullMinutes }: { entry: InstructorHours
         <div className="truncate text-[16px] leading-5 text-ink">{entry.instructorName}</div>
         <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">{line}</div>
       </div>
+      {entry.total.totalMinutes > 0 ? (
       <div className="flex h-8 w-[120px] shrink-0 items-end gap-[3px]" aria-hidden>
         {entry.buckets.map((bucket) => (
           <div
             key={bucket.key}
             title={bucket.totalMinutes > 0 ? `${bucket.label}: ${formatMinutesAsHours(bucket.totalMinutes)}` : undefined}
-            className={cn("min-w-[2px] flex-1 rounded-t-[2px]", bucket.totalMinutes > 0 ? "bg-ink" : "bg-[#ebebeb]")}
+            className={cn("min-w-[2px] flex-1 rounded-t-[2px]", bucket.totalMinutes > 0 ? "bg-ink" : "bg-transparent")}
             style={{
-              height: `${bucket.totalMinutes <= 0 ? 3 : Math.min(32, Math.max(4, Math.round((bucket.totalMinutes / barFullMinutes) * 32)))}px`,
+              height: `${bucket.totalMinutes <= 0 ? 0 : Math.min(32, Math.max(4, Math.round((bucket.totalMinutes / barFullMinutes) * 32)))}px`,
             }}
           />
         ))}
       </div>
+      ) : null}
     </div>
   );
 }

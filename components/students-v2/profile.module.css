@@ -675,35 +675,111 @@
   margin-top: 12px;
 }
 
-/* ── piano ui/008: le sezioni della scheda come carosello di card piccole (Airbnb) ── */
+/* ── piano ui/008: le sezioni della scheda come righe-card di Airbnb su 2 colonne ──
+   miniatura 3D nel quadratino grigio a sinistra, titolo e UNA riga sotto */
 .tiles {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-padding: 0 12px;
-  margin: 0 -12px;
-  padding: 4px 12px 8px;
-  scrollbar-width: none;
-  overscroll-behavior-x: contain;
-}
-.tiles::-webkit-scrollbar {
-  display: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
 }
 .tile {
-  flex: 0 0 176px;
-  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 16px;
+  align-content: center;
+  align-items: center;
+  min-height: 88px;
+  padding: 12px;
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow: var(--shadow-v2-card);
+  transition: box-shadow 200ms var(--ease), transform 200ms var(--ease);
+}
+.tile:hover {
+  box-shadow: var(--shadow-v2-card-hover);
+}
+.tile:hover .tileIc {
+  background-color: #efefef;
 }
 .tileIc {
-  aspect-ratio: 1 / 1;
-  padding: 22%;
+  grid-row: 1 / span 2;
+  width: 64px;
+  height: 64px;
+  aspect-ratio: auto;
+  padding: 10px;
+  border-radius: 14px;
 }
 .tile h3 {
-  margin-top: 10px;
-  font-size: 15px;
+  margin: 0;
+  align-self: end;
+  font-size: 16px;
+  line-height: 20px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tileSub {
-  font-size: 13px;
+  align-self: start;
+  font-size: 14px;
   line-height: 18px;
   min-height: 18px;
+  margin-top: 2px;
+}
+.nextEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  font-size: 16px;
+  color: var(--ink2);
+}
+.roadCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin-top: 32px;
+  padding: 12px 16px 12px 12px;
+  border: 0;
+  border-radius: var(--r-card);
+  background: #fff;
+  box-shadow: var(--shadow-v2-card);
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 200ms var(--ease);
+}
+.roadCard:hover {
+  box-shadow: var(--shadow-v2-card-hover);
+}
+.roadThumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  background: #f7f7f7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.roadThumb img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+.roadTitle {
+  font-weight: 600;
+}
+.roadChev {
+  margin-left: auto;
+  color: var(--ink);
+  flex: none;
+}
+@media (max-width: 640px) {
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

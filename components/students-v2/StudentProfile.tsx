@@ -22,7 +22,7 @@ import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { Back, PickList } from "@/components/agenda-v3/panel-kit";
-import { Btn, Check, Choice, Face, FieldInput, Row, Rows, SidePanel, Switch, TextLink, styles as kit } from "@/components/agenda-v3/kit";
+import { Btn, Check, Choice, Face, FieldInput, Row, Rows, SidePanel, Switch, TextLink, styles as kit, IcoChev } from "@/components/agenda-v3/kit";
 import {
   prefetchWhatsAppWelcomeContext,
   useWelcomeSettingsHref,
@@ -64,6 +64,7 @@ import type { Student, StudentsBoot } from "./model";
 import { FascicoloTab, loadFascicolo } from "./ProfileFascicolo";
 import { GuidesTab, type Lesson } from "./ProfileGuides";
 import { QuizTab, loadQuiz } from "./ProfileQuiz";
+import { useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import { patchProfile, useStudentProfile } from "./profile-cache";
 import {
   PHASE_LABEL,
@@ -751,7 +752,16 @@ export function StudentProfile({
         .filter((l) => !l.cancelledAt && !l.cancellationKind && new Date(l.startsAt).getTime() > Date.now())
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
     : null;
-  const nextLesson = upcoming?.[0] ?? null;
+  const roadData = useStudentRoad(studentId, phase !== "AWAITING" && phase !== "TEORIA").data;
+  const roadLine = (() => {
+    if (!roadData) return "";
+    const n = roadData.items.length;
+    if (!n) return "Nessuna guida registrata";
+    const worst = [...(roadData.hotspots ?? [])].sort((a, b) => b.errors - a.errors)[0];
+    return [n === 1 ? "1 guida registrata" : `${n} guide registrate`, worst ? `sbaglia su ${worst.label.toLowerCase()}` : null]
+      .filter(Boolean)
+      .join(" · ");
+  })();
   const lessonLine = (l: Lesson) =>
     [timeOf(l.startsAt), l.durationMinutes ? `${l.durationMinutes} min` : null, l.instructorName ? `con ${l.instructorName}` : null, l.vehicleName]
       .filter(Boolean)
@@ -792,29 +802,6 @@ export function StudentProfile({
         </div>
       </div>
       <SkBar w={188} h={48} />
-    </div>
-  ) : nextLesson ? (
-    // nessun esame e niente da pagare: la protagonista è la prossima guida, come la card del mobile
-    <div className={cn(p.hero, p.fade)}>
-      <img src="/images/v2/3d/calendario@3x.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Prossima guida {weekdayLong(nextLesson.startsAt).replace(/^./, (c) => c.toLowerCase())}</h3>
-        <p>{lessonLine(nextLesson)}</p>
-      </div>
-      <Btn variant="outline" className={p.heroBtn} onClick={() => go({ tab: "agenda", date: toYmd(nextLesson.startsAt) })}>
-        Apri in agenda
-      </Btn>
-    </div>
-  ) : upcoming && reg ? (
-    <div className={cn(p.hero, p.fade)}>
-      <img src="/images/v2/3d/agenda@3x.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Nessuna guida in programma</h3>
-        <p>{firstName} non ha guide prenotate.</p>
-      </div>
-      <Btn variant="primary" size="lg" className={p.heroBtn} onClick={() => book("guida")}>
-        Prenota una guida
-      </Btn>
     </div>
   ) : null;
 
@@ -1703,28 +1690,67 @@ export function StudentProfile({
             ))}
           </div>
 
-          {/* «Prossime guide» del mobile: righe semplici, il resto nella scheda Guide */}
-          {upcoming && upcoming.length > (exam || !(manual && unpaid.length > 0) ? 1 : 0) ? (
-            <section className={p.next}>
+          {/* «Prossime guide» del mobile, SEMPRE: righe semplici; vuota = una riga discreta con «Prenota una guida» */}
+          {reg ? (
+            <section className={cn(p.next, p.fade)}>
               <h2 className={p.nextTitle}>Prossime guide</h2>
-              {upcoming.slice(exam || !(manual && unpaid.length > 0) ? 1 : 0, (exam || !(manual && unpaid.length > 0) ? 1 : 0) + 3).map((l) => (
-                <button key={l.id} type="button" className={p.nextRow} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })}>
-                  <span className={p.nextDay}>
-                    <b>{new Date(l.startsAt).getDate()}</b>
-                    <span>{new Date(l.startsAt).toLocaleDateString("it-IT", { month: "short" }).replace(".", "")}</span>
-                  </span>
-                  <span className={p.nextTx}>
-                    <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
-                    <span>{lessonLine(l)}</span>
-                  </span>
-                </button>
-              ))}
-              {showGuides && upcoming.length > 4 ? (
+              {upcoming && upcoming.length ? (
+                upcoming.slice(0, 3).map((l) => (
+                  <button key={l.id} type="button" className={p.nextRow} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })}>
+                    <span className={p.nextDay}>
+                      <b>{new Date(l.startsAt).getDate()}</b>
+                      <span>{new Date(l.startsAt).toLocaleDateString("it-IT", { month: "short" }).replace(".", "")}</span>
+                    </span>
+                    <span className={p.nextTx}>
+                      <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
+                      <span>{lessonLine(l)}</span>
+                    </span>
+                  </button>
+                ))
+              ) : (
+                <div className={p.nextEmpty}>
+                  <span>Nessuna guida in programma</span>
+                  <Btn variant="secondary" onClick={() => book("guida")}>
+                    Prenota una guida
+                  </Btn>
+                </div>
+              )}
+              {showGuides && upcoming && upcoming.length > 3 ? (
                 <Btn variant="secondary" className={p.nextAll} onClick={() => setTab("guide")}>
                   Mostra tutte ({upcoming.length})
                 </Btn>
               ) : null}
             </section>
+          ) : (
+            <section className={p.next} aria-hidden>
+              <SkBar w={160} h={20} />
+              {[0, 1].map((i) => (
+                <div key={i} className={p.nextRow} style={{ cursor: "default" }}>
+                  <SkBar w={56} h={56} />
+                  <span className={p.nextTx}>
+                    <SkBar w={140} h={14} />
+                    <span style={{ marginTop: 8 }}>
+                      <SkBar w={200} h={12} />
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </section>
+          )}
+
+          {/* riga-card Road come nel mobile: apre le guide con «Dove sbaglia» */}
+          {showGuides ? (
+            <button type="button" className={p.roadCard} onClick={() => setTab("guide")}>
+              <span className={p.roadThumb}>
+                {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica */}
+                <img src="/images/nav/road-3d.png" alt="" draggable={false} />
+              </span>
+              <span className={p.nextTx}>
+                <span className={p.roadTitle}>Road</span>
+                <span>{roadData === null ? <SkBar w={160} h={12} /> : roadLine}</span>
+              </span>
+              <IcoChev className={p.roadChev} />
+            </button>
           ) : null}
         </div>
 
