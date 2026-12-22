@@ -13,13 +13,14 @@ export const dynamic = "force-dynamic";
  * main → Vercel). Works for BOTH iOS and Android.
  *
  * Versions are the marketing/app version (runtimeVersion policy is "appVersion",
- * so app version == runtimeVersion). Current floor: 2.4.2 on both platforms
- * (raised from 2.3.0 on 2026-11-07, once 2.4.2 was live on App Store and Play →
- * force every older user to update; before that: 2.2.0 → 2.3.0 on 2026-09-16).
+ * so app version == runtimeVersion). Current floor: 2.5.1 on both platforms
+ * (raised from 2.4.2 on 2026-12-22, once 2.5.1 was live on App Store and Play →
+ * force every older user to update; before that: 2.3.0 → 2.4.2 on 2026-11-07,
+ * 2.2.0 → 2.3.0 on 2026-09-16).
  */
 const MIN_SUPPORTED_VERSION = {
-  ios: "2.4.2",
-  android: "2.4.2",
+  ios: "2.5.1",
+  android: "2.5.1",
 } as const;
 
 export async function GET() {
