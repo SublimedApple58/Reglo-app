@@ -26,6 +26,7 @@ import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/Absence
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
 import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { LeadCard, LeadRow, SideCard } from "@/components/ui/v2";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -209,6 +210,39 @@ export default function InstructorsTab({
             </PrimaryButton>
           </div>
         </div>
+        {!q ? (
+          (() => {
+            const missing = instructors.filter((i) => weekOf(i).todo);
+            const absent = instructors.filter((i) => nextAbsenceLabel(overview, i.id)).length;
+            const autonomous = instructors.filter((i) => i.autonomousMode).length;
+            return (
+              <LeadRow className="mb-8 md:grid-cols-2 [&>*:first-child]:md:col-span-2">
+                {missing.length ? (
+                  <LeadCard
+                    art="/images/v2/3d/agenda@3x.png"
+                    title={missing.length === 1 ? `${missing[0].name.split(" ")[0]} non ha ancora gli orari` : `${missing.length} istruttori senza orari`}
+                    sub="Senza la settimana tipo non ricevono prenotazioni"
+                    cta="Imposta gli orari"
+                    onClick={() => open(missing[0].id)}
+                    onCta={() => open(missing[0].id)}
+                  />
+                ) : (
+                  <LeadCard
+                    art="/images/v2/3d/persone@3x.png"
+                    title={instructors.length === 1 ? "1 istruttore al lavoro" : `${instructors.length} istruttori al lavoro`}
+                    sub="Tutti hanno la settimana tipo"
+                    cta="Aggiungi istruttore"
+                    ctaVariant="secondary"
+                    onCta={() => setAdding(true)}
+                  />
+                )}
+                <SideCard art="/images/v2/3d/clessidra@3x.png" n={overview ? absent : null} label="In ferie o malattia" />
+                <SideCard art="/images/v2/3d/chiavi@3x.png" n={autonomous} label="In gestione autonoma" />
+              </LeadRow>
+            );
+          })()
+        ) : null}
+        <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
         {shown.map((instructor) => (
           <InstructorRow
             key={instructor.id}
@@ -219,6 +253,7 @@ export default function InstructorsTab({
             onOpen={() => open(instructor.id)}
           />
         ))}
+        </div>
         {q && !shown.length ? (
           <div className="py-6 text-[16px] text-[#6a6a6a]">Nessun istruttore per «{query.trim()}».</div>
         ) : null}

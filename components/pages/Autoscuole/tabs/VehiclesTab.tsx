@@ -25,6 +25,7 @@ import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { roadCarImages } from "@/lib/autoscuole/road/symbols";
 import { nearestCarColor } from "@/lib/autoscuole/road/car-colors";
 import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { LeadCard, LeadRow, SideCard } from "@/components/ui/v2";
 
 type VehicleDetail = {
   id: string;
@@ -178,7 +179,49 @@ export default function VehiclesTab({
 
         {vehiclesEnabled ? (
           <div className="mb-12">
+            {vehicles.length ? (
+              (() => {
+                const noHours = vehicles.filter((v) => v.status === "active" && hoursText(v).text === "Orari da impostare");
+                const off = vehicles.filter((v) => v.status !== "active");
+                const moto = vehicles.filter((v) => isMotoLicenseCategory(v.licenseCategory)).length;
+                return (
+                  <LeadRow className="mb-8 md:grid-cols-2 [&>*:first-child]:md:col-span-2">
+                    {noHours.length ? (
+                      <LeadCard
+                        art="/images/v2/3d/agenda@3x.png"
+                        title={noHours.length === 1 ? `${noHours[0].name} non ha gli orari` : `${noHours.length} veicoli senza orari`}
+                        sub="Senza orari non si possono prenotare guide su questi mezzi"
+                        cta="Imposta gli orari"
+                        onClick={() => openDetail(noHours[0], "disp")}
+                        onCta={() => openDetail(noHours[0], "disp")}
+                      />
+                    ) : off.length ? (
+                      <LeadCard
+                        art="/images/v2/3d/barriera@3x.png"
+                        title={off.length === 1 ? `${off[0].name} è fermo` : `${off.length} veicoli fermi`}
+                        sub="Disattivati o in manutenzione: non entrano nelle guide"
+                        cta="Apri"
+                        ctaVariant="secondary"
+                        onClick={() => openDetail(off[0], "dettagli")}
+                      />
+                    ) : (
+                      <LeadCard
+                        art="/images/v2/3d/auto@3x.png"
+                        title={`${vehicles.length} ${vehicles.length === 1 ? "veicolo" : "veicoli"} in flotta`}
+                        sub="Tutti attivi e con gli orari"
+                        cta="Aggiungi veicolo"
+                        ctaVariant="secondary"
+                        onCta={openCreateVehicle}
+                      />
+                    )}
+                    <SideCard art="/images/v2/3d/auto@3x.png" n={vehicles.length - moto} label="Auto" />
+                    <SideCard art="/images/v2/3d/moto@3x.png" n={moto} label="Moto" />
+                  </LeadRow>
+                );
+              })()
+            ) : null}
             {/* Righe del mobile (`VehiclesScreen`): foto, nome, sotto targa, patente e uso; niente colonne. */}
+            <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
             {vehicles.map((vehicle) => {
               const hours = hoursText(vehicle);
               return (
@@ -205,6 +248,7 @@ export default function VehiclesTab({
                 </button>
               );
             })}
+            </div>
             {!vehicles.length ? (
               <div className="py-6">
                 <div className="text-[16px] text-[#222222]">Nessun veicolo</div>
