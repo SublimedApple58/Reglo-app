@@ -48,6 +48,9 @@ if (r2EndpointPattern) {
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // REG-882: il lettore del Portale usa Playwright solo lato server e solo in
+  // locale (import dinamico): non va impacchettato.
+  serverExternalPackages: ["@playwright/test", "playwright", "playwright-core"],
   experimental: {
     // Le immagini slide di Reglo Aula passano per una server action come base64;
     // il default di 1MB è troppo basso per le foto. Rete di sicurezza: l'editor

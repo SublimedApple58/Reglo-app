@@ -15,17 +15,19 @@
  */
 
 import * as React from "react";
+import { createPortal } from "react-dom";
 import { usePathname, useRouter } from "next/navigation";
 
-import { Btn, Sheet } from "@/components/agenda-v3/kit";
+import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { IcoChevR } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import type { PortalePreview, PreviewIssue } from "@/lib/portale/preview";
+import type { PortalePreviewWithSubmission } from "@/lib/portale/submit/state";
 import { cn } from "@/lib/utils";
 
 import p from "./pratica.module.css";
 
-type Previews = PortalePreview[];
+type Previews = PortalePreviewWithSubmission[];
 const cache = new Map<string, { data?: Previews | null; inflight?: Promise<Previews | null> }>();
 
 export function loadPratica(studentId: string, force = false) {
@@ -78,6 +80,26 @@ export function PortalePratica({
     };
   }, [studentId, reloadKey]);
 
+  // Mentre un invio è in corso (o si sta cercando sul Portale) la pratica si rilegge in silenzio.
+  const [verifying, setVerifying] = React.useState<string | null>(null);
+  const busy = Boolean(data?.some((d) => d.submission?.status === "pending")) || verifying !== null;
+  React.useEffect(() => {
+    if (!busy) return;
+    let live = true;
+    const t = window.setInterval(() => {
+      void loadPratica(studentId, true).then((x) => {
+        if (!live) return;
+        setData(x);
+        if (verifying && x?.every((d) => d.submission?.id !== verifying || d.submission.status !== "unknown")) setVerifying(null);
+      });
+    }, 700);
+    return () => {
+      live = false;
+      window.clearInterval(t);
+    };
+  }, [busy, studentId, verifying]);
+  const refresh = React.useCallback(() => loadPratica(studentId, true).then((x) => setData(x)), [studentId]);
+
   const goPane = (pane: string) => {
     const locale = pathname?.split("/")[1] || "it";
     router.push(`/${locale}/user/autoscuole?tab=settings&pane=${pane}`);
@@ -110,7 +132,8 @@ export function PortalePratica({
   if (data === null) return null;
 
   // Protagonista: la prima pratica non ancora fatta e già a questo passo.
-  const lead = data.find((d) => !d.sent && !d.waiting) ?? data[0];
+  // Protagonista: la prossima pratica da fare; inviata la prima, passa alla successiva.
+  const lead = data.find((d) => !d.sent && !d.waiting) ?? data.find((d) => !d.sent) ?? data[0];
   const rest = data.filter((d) => d !== lead);
   const show = (kind: PortalePreview["kind"]) => {
     setShownKind(kind);
@@ -153,9 +176,9 @@ export function PortalePratica({
             </div>
           )}
         </div>
-        <Btn variant="secondary" tabIndex={-1}>
-          Vedi la pratica
-        </Btn>
+        <span className={p.cardChev}>
+          <IcoChevR size={18} />
+        </span>
       </div>
 
       {lead.issues.length > 0 && (
@@ -194,21 +217,106 @@ export function PortalePratica({
         </div>
       )}
 
-      <PraticaSheet data={shown} open={openKind !== null} onClose={() => setOpenKind(null)} />
+      <PraticaSheet
+        data={shown}
+        studentId={studentId}
+        open={openKind !== null}
+        onClose={() => setOpenKind(null)}
+        onRefresh={refresh}
+        verifying={verifying}
+        onVerify={(id) => setVerifying(id)}
+        onFix={(key) => {
+          const go = fix(key);
+          if (!go) return;
+          setOpenKind(null);
+          go();
+        }}
+        onSettings={() => goPane("portale")}
+      />
     </section>
   );
 }
 
+const SUB_STATUS: Record<string, string> = {
+  pending: "Invio in corso",
+  unknown: "Invio da verificare",
+  rejected: "Da correggere",
+  stopped: "Accesso al Portale fermo",
+};
+
 /** Una frase sola: fatta, in attesa del passo prima, pronta, o quanti dati mancano. */
-function statusOf(d: PortalePreview) {
+function statusOf(d: PortalePreviewWithSubmission) {
   if (d.sent) return d.sent.label;
+  const sub = d.submission?.status ? SUB_STATUS[d.submission.status] : null;
+  if (sub) return sub;
   if (d.waiting) return d.waiting;
   const n = d.issues.filter((i) => i.blocking).length;
   if (d.ready || n === 0) return "Pronta per il Portale";
   return n === 1 ? "Manca un dato per inviarla" : `Mancano ${n} dati per inviarla`;
 }
 
-function PraticaSheet({ data, open, onClose }: { data: PortalePreview; open: boolean; onClose: () => void }) {
+type View = "form" | "running" | "receipt" | "fix" | "verify" | "blocked";
+
+function viewOf(d: PortalePreviewWithSubmission): View {
+  switch (d.submission?.status) {
+    case "pending":
+      return "running";
+    case "sent":
+      return "receipt";
+    case "rejected":
+      return "fix";
+    case "unknown":
+      return "verify";
+    case "stopped":
+      return "blocked";
+    default:
+      return "form";
+  }
+}
+
+const KIND_OBJECT: Record<PortalePreview["kind"], string> = {
+  exam_request: "la richiesta d'esame",
+  driving_lessons: "le esercitazioni di guida",
+  exam_booking: "la prenotazione dell'esame",
+};
+const RECEIPT_TITLE: Record<PortalePreview["kind"], string> = {
+  exam_request: "Richiesta inviata",
+  driving_lessons: "Guide registrate",
+  exam_booking: "Esame prenotato",
+};
+
+const Check = () => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="M5 12l5 5 9-10" />
+  </svg>
+);
+
+function PraticaSheet({
+  data,
+  studentId,
+  open,
+  onClose,
+  onRefresh,
+  verifying,
+  onVerify,
+  onFix,
+  onSettings,
+}: {
+  data: PortalePreviewWithSubmission;
+  studentId: string;
+  open: boolean;
+  onClose: () => void;
+  onRefresh: () => Promise<unknown>;
+  verifying: string | null;
+  onVerify: (id: string) => void;
+  onFix: (key: string | undefined) => void;
+  onSettings: () => void;
+}) {
+  const view = viewOf(data);
+  const sub = data.submission;
+  const [confirm, setConfirm] = React.useState(false);
+  const [sending, setSending] = React.useState(false);
+
   // Il foglio è uno per tutte le pratiche: a ogni apertura si riparte dall'alto.
   const body = React.useRef<HTMLDivElement>(null);
   React.useLayoutEffect(() => {
@@ -219,47 +327,368 @@ function PraticaSheet({ data, open, onClose }: { data: PortalePreview; open: boo
         break;
       }
     }
-  }, [open, data.kind]);
-  return (
-    <Sheet
-      open={open}
-      onClose={onClose}
-      wide
-      footer={
-        <div className={p.foot}>
-          <p>{data.send.reason}</p>
-          <Btn variant="primary" size="lg" disabled data-testid="portale-pratica-send">
-            Invia al Portale
+  }, [open, data.kind, view]);
+
+  const send = async () => {
+    setSending(true);
+    const r = await fetch(`/api/students/${studentId}/portale-pratica/invio`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ kind: data.kind }),
+    }).catch(() => null);
+    await onRefresh();
+    setSending(false);
+    setConfirm(false);
+    if (!r?.ok) return;
+  };
+  const verify = async () => {
+    if (!sub) return;
+    onVerify(sub.id);
+    await fetch(`/api/students/${studentId}/portale-pratica/verifica`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ id: sub.id }),
+    }).catch(() => null);
+  };
+
+  const footer = (() => {
+    if (view === "running")
+      return (
+        <>
+          <p>Un invio alla volta per autoscuola.</p>
+          <Btn variant="primary" size="lg" loading className={p.dotsBtn} aria-label="Invio in corso">
+            <span />
           </Btn>
-        </div>
-      }
-    >
-      <div ref={body} data-testid="portale-pratica-sheet" data-kind={data.kind} className={p.sheetBody}>
-        <div className={p.sheetHead}>
-          <h2>{data.title}</h2>
+        </>
+      );
+    if (view === "receipt")
+      return (
+        <>
+          <p>{data.kind === "exam_request" ? "Il foglio rosa arriva dal Portale: lo leggiamo noi e lo trovi qui." : "Lo stato arriva dal Portale: lo leggiamo noi e lo trovi qui."}</p>
+          <Btn variant="primary" size="lg" onClick={onClose}>
+            Fatto
+          </Btn>
+        </>
+      );
+    if (view === "fix")
+      return (
+        <>
+          <p>Corretto il dato, la pratica torna pronta.</p>
+          <Btn variant="primary" size="lg" onClick={() => onFix(sub?.field?.fix ?? sub?.field?.key)}>
+            Apri il fascicolo
+          </Btn>
+        </>
+      );
+    if (view === "verify")
+      return (
+        <>
+          <p>Nessun nuovo invio finché non è chiaro.</p>
+          <Btn variant="primary" size="lg" loading={verifying === sub?.id} onClick={verify}>
+            Cerca sul Portale
+          </Btn>
+        </>
+      );
+    if (view === "blocked")
+      return (
+        <>
+          <p>Le altre pratiche aspettano lo stesso accesso.</p>
+          <Btn variant="primary" size="lg" onClick={onSettings}>
+            Apri le impostazioni
+          </Btn>
+        </>
+      );
+    return (
+      <>
+        {data.send.enabled && data.sendLine ? (
           <p>
-            {data.subtitle} · {data.filled} campi su {data.total}
+            <b className={p.footLead}>{data.sendLine.lead}</b>
+            {data.sendLine.rest}
           </p>
+        ) : (
+          <p>{data.send.reason}</p>
+        )}
+        <Btn variant="primary" size="lg" disabled={!data.send.enabled} onClick={() => setConfirm(true)} data-testid="portale-pratica-send">
+          Invia al Portale
+        </Btn>
+      </>
+    );
+  })();
+
+  return (
+    <>
+      <Sheet
+        open={open}
+        onClose={onClose}
+        wide
+        footer={
+          <div key={view} className={cn(p.foot, p.swap)}>
+            {footer}
+          </div>
+        }
+      >
+        <div ref={body} data-testid="portale-pratica-sheet" data-kind={data.kind} data-view={view}>
+          <div key={`${data.kind}:${view}`} className={p.sheetBody}>
+            {view === "form" && <FormView data={data} />}
+            {view === "running" && sub && <RunningView sub={sub} />}
+            {view === "receipt" && sub && <ReceiptView data={data} sub={sub} studentId={studentId} />}
+            {view === "fix" && sub && <FixView sub={sub} />}
+            {view === "verify" && sub && <VerifyView data={data} sub={sub} />}
+            {view === "blocked" && sub && <BlockedView data={data} sub={sub} />}
+          </div>
         </div>
-        {data.groups.map((g) => (
-          <section key={g.key} className={p.group}>
-            <h3>{g.title}</h3>
-            {g.note && <p>{g.note}</p>}
-            <div className={cn(p.grid, g.key.startsWith("lesson:") && p.grid3)}>
-              {g.fields.map((f) => {
-                const missing = f.state === "missing" || f.state === "invalid";
-                return (
-                  <div key={f.key} className={cn(p.field, missing && p.fieldMissing)} data-state={f.state}>
-                    <small>{f.label}</small>
-                    <b>{f.value ?? "Manca"}</b>
-                    {f.note && <span className={p.fieldNote}>{f.note}</span>}
-                  </div>
-                );
-              })}
-            </div>
-          </section>
+      </Sheet>
+      <ConfirmDialog
+        open={open && confirm}
+        title={`Inviare ${KIND_OBJECT[data.kind]}${data.studentName ? ` di ${data.studentName}` : ""}?`}
+        cost={data.kind === "exam_request" && data.sendLine?.lead.includes("€") ? data.sendLine.lead.replace("Parte ora e scala ", "") : null}
+        sending={sending}
+        onCancel={() => setConfirm(false)}
+        onSend={send}
+      />
+    </>
+  );
+}
+
+function FormView({ data }: { data: PortalePreviewWithSubmission }) {
+  return (
+    <>
+      <div className={p.sheetHead}>
+        <h2>{data.title}</h2>
+        <p>
+          {data.subtitle} · {data.filled} campi su {data.total}
+        </p>
+      </div>
+      {data.groups.map((g) => (
+        <section key={g.key} className={p.group}>
+          <h3>{g.title}</h3>
+          {g.note && <p>{g.note}</p>}
+          <div className={cn(p.grid, g.key.startsWith("lesson:") && p.grid3)}>
+            {g.fields.map((f) => {
+              const missing = f.state === "missing" || f.state === "invalid";
+              return (
+                <div key={f.key} className={cn(p.field, missing && p.fieldMissing)} data-state={f.state}>
+                  <small>{f.label}</small>
+                  <b>{f.value ?? "Manca"}</b>
+                  {f.note && <span className={p.fieldNote}>{f.note}</span>}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </>
+  );
+}
+
+type Sub = NonNullable<PortalePreviewWithSubmission["submission"]>;
+
+function RunningView({ sub }: { sub: Sub }) {
+  const done = sub.steps.filter((s) => s.at).length;
+  const current = sub.steps.findIndex((s) => !s.at);
+  return (
+    <>
+      <div className={p.sheetHead}>
+        <h2>Invio in corso</h2>
+        <p>Puoi chiudere: l&apos;invio continua e il risultato arriva nel fascicolo.</p>
+      </div>
+      <div className={p.progress} aria-hidden>
+        <i style={{ transform: `scaleX(${Math.max(0.08, (done + 0.5) / sub.steps.length)})` }} />
+      </div>
+      <div className={p.steps}>
+        {sub.steps.map((s, i) => (
+          <div key={s.key} className={cn(p.step, i > current && current >= 0 && p.stepWait)}>
+            <span className={p.stepGlyph}>
+              {s.at ? <Check /> : i === current ? <span className={p.ring} /> : <i className={p.dot} />}
+            </span>
+            {s.label}
+            <span>{s.at ?? ""}</span>
+          </div>
         ))}
       </div>
-    </Sheet>
+    </>
+  );
+}
+
+const romeDateTime = (iso: string) => {
+  const f = new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date(iso));
+  const g = Object.fromEntries(f.map((x) => [x.type, x.value]));
+  return { date: `${g.day}/${g.month}/${g.year}`, time: `${g.hour}:${g.minute}` };
+};
+
+function ReceiptView({ data, sub, studentId }: { data: PortalePreviewWithSubmission; sub: Sub; studentId: string }) {
+  const at = romeDateTime(sub.finishedAt ?? sub.startedAt);
+  return (
+    <>
+      <div className={p.hero}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={data.icon} alt="" />
+        <div className={p.sheetHead}>
+          <h2>{RECEIPT_TITLE[data.kind]}</h2>
+          <p>
+            Il Portale l&apos;ha accettata alle {at.time} del {at.date}.
+          </p>
+        </div>
+      </div>
+      <div className={p.kv}>
+        {sub.marcaOperativa && <Row k="Marca operativa" v={sub.marcaOperativa} />}
+        {sub.protocollo && <Row k="Protocollo" v={sub.protocollo} />}
+        {sub.portaleStatusLabel && <Row k="Stato sul Portale" v={sub.portaleStatusLabel} />}
+        {sub.paid && <Row k="Pagata" v={sub.paid} />}
+        {sub.confirmedByName && <Row k="Inviata da" v={sub.confirmedByName} />}
+        {sub.hasReceipt && (
+          <a className={cn(p.kvRow, p.kvLink)} href={`/api/students/${studentId}/portale-pratica/ricevuta?id=${sub.id}`} target="_blank" rel="noreferrer">
+            <span>Ricevuta del Portale</span>
+            <IcoChevR size={16} />
+          </a>
+        )}
+      </div>
+    </>
+  );
+}
+
+function Row({ k, v }: { k: string; v: string }) {
+  return (
+    <div className={p.kvRow}>
+      <span>{k}</span>
+      <span>{v}</span>
+    </div>
+  );
+}
+
+function Msg({ label, text }: { label: string; text: string }) {
+  return (
+    <div className={p.msg}>
+      <small>{label}</small>
+      <p>{text}</p>
+    </div>
+  );
+}
+
+function FixView({ sub }: { sub: Sub }) {
+  return (
+    <>
+      <div className={p.sheetHead}>
+        <h2>Da correggere</h2>
+        <p>Il Portale non ha accettato la richiesta. Non è partito nessun pagamento.</p>
+      </div>
+      {sub.meaning && <Msg label="Cosa significa" text={sub.meaning} />}
+      {sub.portaleText && <Msg label="Testo del Portale" text={sub.portaleText.replace(/^([A-Z]{2}\d{3,5})\s*-\s*/, "$1 — ")} />}
+      {sub.field && (
+        <section className={p.group}>
+          <h3>Campo da correggere</h3>
+          <div className={p.grid}>
+            <div className={cn(p.field, p.fieldMissing)}>
+              <small>{sub.field.label}</small>
+              <b>{sub.field.value ?? "Manca"}</b>
+              <span className={p.fieldNote}>{sub.field.note}</span>
+            </div>
+          </div>
+        </section>
+      )}
+    </>
+  );
+}
+
+function VerifyView({ data, sub }: { data: PortalePreviewWithSubmission; sub: Sub }) {
+  const at = romeDateTime(sub.startedAt);
+  const last = [...sub.steps].reverse().find((s) => s.at);
+  const seen = last ? sub.steps[sub.steps.indexOf(last) + 1] ?? last : null;
+  return (
+    <>
+      <div className={p.sheetHead}>
+        <h2>Invio da verificare</h2>
+        <p>Non sappiamo se la richiesta è arrivata. Per non pagarla due volte, Reglo non la rimanda da sola.</p>
+      </div>
+      <div className={p.kv}>
+        <Row k="Inviata" v={`${at.date} alle ${at.time}`} />
+        {seen && <Row k="Ultimo passo visto" v={seen.key === "confirm" ? "Conferma" : seen.label} />}
+        {data.kind === "exam_request" && sub.paid && <Row k="Pagamento" v="Forse scalato" />}
+      </div>
+      <Msg label="Cosa facciamo" text="Cerchiamo la richiesta sul Portale per codice fiscale. Se c'è la colleghiamo, se non c'è la pratica torna pronta." />
+    </>
+  );
+}
+
+function BlockedView({ data, sub }: { data: PortalePreviewWithSubmission; sub: Sub }) {
+  return (
+    <>
+      <div className={p.sheetHead}>
+        <h2>Accesso al Portale fermo</h2>
+        <p>{sub.meaning} Ci siamo fermati al primo errore per non bloccare l&apos;utenza.</p>
+      </div>
+      {sub.todo && <Msg label="Cosa fare" text={sub.todo} />}
+      <div className={p.kv}>
+        <Row k={data.title} v="Non inviata" />
+      </div>
+    </>
+  );
+}
+
+function ConfirmDialog({
+  open,
+  title,
+  cost,
+  sending,
+  onCancel,
+  onSend,
+}: {
+  open: boolean;
+  title: string;
+  cost: string | null;
+  sending: boolean;
+  onCancel: () => void;
+  onSend: () => void;
+}) {
+  const [host, setHost] = React.useState<HTMLElement | null>(null);
+  React.useEffect(() => setHost(document.body), []);
+  // Esc chiude il dialog, non il foglio sotto.
+  React.useEffect(() => {
+    if (!open) return;
+    const h = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      e.stopImmediatePropagation();
+      if (!sending) onCancel();
+    };
+    window.addEventListener("keydown", h, true);
+    return () => window.removeEventListener("keydown", h, true);
+  }, [open, sending, onCancel]);
+  if (!host) return null;
+  return createPortal(
+    <div className={cn(kit.layer, p.dlgLayer, open && p.dlgOpen)} aria-hidden={!open}>
+      <div className={p.dlgScrim} onClick={() => !sending && onCancel()} />
+      <div role="alertdialog" aria-modal="true" aria-label={title} className={p.dlg}>
+        <h4>{title}</h4>
+        <ul>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+            Reglo entra sul Portale e compila la richiesta con questi dati.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            Prima di confermare ricontrolla che il Portale mostri gli stessi valori.
+          </li>
+          <li>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+              <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+            </svg>
+            {cost ? `Scala ${cost} dal credito. Da Reglo non si annulla.` : "Da Reglo non si annulla."}
+          </li>
+        </ul>
+        <div className={p.dlgActs}>
+          <Btn variant="outline" size="lg" className={p.dlgCancel} onClick={onCancel} disabled={sending}>
+            Annulla
+          </Btn>
+          <Btn variant="primary" size="lg" loading={sending} onClick={onSend} data-testid="portale-pratica-confirm">
+            Invia
+          </Btn>
+        </div>
+      </div>
+    </div>,
+    host,
   );
 }

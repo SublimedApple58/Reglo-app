@@ -294,3 +294,262 @@
 .sheetBody {
   animation: in 180ms var(--ease) both;
 }
+
+/* ── Invio al Portale (REG-882, tavola invio-1440, solo Portale finto in locale) ── */
+
+/* Cambio di stato: sfuma solo il contenuto (corpo e piede), il foglio resta fermo. */
+.swap {
+  animation: in 180ms var(--ease) both;
+}
+.footLead {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* Tre puntini su nero: il bottone occupato non diventa grigio. */
+.foot button[aria-busy="true"],
+.dlg button[aria-busy="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+.dotsBtn {
+  min-width: 72px;
+  padding: 0 20px;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  margin-top: 18px;
+  overflow: hidden;
+}
+.progress > i {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--ink);
+  transform-origin: left;
+  transition: transform 420ms var(--ease);
+}
+.steps {
+  margin-top: 28px;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  color: var(--ink);
+  transition: color 200ms ease;
+}
+.step > span:last-child {
+  margin-left: auto;
+  font-size: 14px;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.stepWait {
+  color: var(--ink3);
+}
+.stepGlyph {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.stepGlyph svg {
+  animation: pop 220ms var(--ease) both;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.ring {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--line-strong);
+  border-top-color: var(--ink);
+  animation: spin 800ms linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.hero {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-top: 8px;
+}
+.hero img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex: none;
+}
+.kv {
+  margin-top: 24px;
+}
+.kvRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.kvRow > span:first-child {
+  color: var(--ink2);
+}
+.kvRow > span:last-child {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.kvLink {
+  cursor: pointer;
+  transition: background-color 150ms ease, padding 150ms var(--ease);
+}
+.kvLink > span:first-child {
+  color: var(--ink);
+}
+.kvLink:hover {
+  background: var(--hover);
+  border-radius: var(--r);
+  padding: 0 16px;
+  margin: 0 -16px;
+  border-bottom-color: transparent;
+}
+.msg {
+  margin-top: 24px;
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  padding: 16px 18px;
+}
+.msg + .msg {
+  margin-top: 12px;
+}
+.msg small {
+  display: block;
+  font-size: 12px;
+  color: var(--ink2);
+  margin-bottom: 4px;
+}
+.msg p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 21px;
+  color: var(--ink);
+}
+
+/* Dialog di conferma sopra il foglio. */
+.dlgLayer {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  pointer-events: none;
+}
+.dlgScrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transition: opacity 200ms var(--ease);
+}
+.dlg {
+  position: relative;
+  width: 440px;
+  max-width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  padding: 28px 28px 24px;
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 200ms var(--ease), transform 240ms var(--ease);
+}
+.dlgOpen {
+  pointer-events: auto;
+}
+.dlgOpen .dlgScrim {
+  opacity: 1;
+}
+.dlgOpen .dlg {
+  opacity: 1;
+  transform: none;
+}
+.dlg h4 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  line-height: 28px;
+}
+.dlg ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dlg li {
+  display: flex;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 21px;
+  border-bottom: 1px solid var(--line);
+}
+.dlg li:last-child {
+  border-bottom: 0;
+}
+.dlg li svg {
+  flex: none;
+  margin-top: 2px;
+}
+.dlgActs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+@media (max-width: 640px) {
+  .foot {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .foot button {
+    width: 100%;
+  }
+  .dlgActs > * {
+    flex: 1;
+  }
+  .hero img {
+    width: 56px;
+    height: 56px;
+  }
+}
+.dlgCancel {
+  box-shadow: inset 0 0 0 1px var(--ink) !important;
+}
+.cardChev {
+  flex: none;
+  color: var(--ink);
+}

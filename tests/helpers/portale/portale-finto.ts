@@ -13,7 +13,7 @@ export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "fi
 export type PinScenario = "ok" | "wrong" | "locked" | "hang";
 /** Esito della conferma di un invio: accettato, rifiutato con un messaggio, nessuna risposta (ma ricevuto). */
 export type SubmitScenario = "ok" | "reject" | "hang";
-export type FintoScenario = { login: LoginScenario; pin?: PinScenario; submit?: SubmitScenario };
+export type FintoScenario = { login: LoginScenario; pin?: PinScenario; submit?: SubmitScenario; /** ms di attesa sulle pagine dell'app (per vedere i passi). */ delay?: number };
 
 /** Messaggio di rifiuto del Portale finto (inventato, stile Struts). */
 export const FINTO_REJECT = "EP2104 - Certificato medico non trovato o non associato al codice fiscale indicato";
@@ -98,6 +98,13 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
     let body = "";
     req.on("data", (c) => (body += c));
     req.on("end", () => {
+      if (sc.delay && path.startsWith("/RichiestaPatenti/") && path !== "/__scenario") {
+        const d = sc.delay;
+        return void setTimeout(() => handle(), d);
+      }
+      handle();
+    });
+    const handle = () => {
       if (req.method === "POST" && path === "/__scenario") {
         Object.assign(sc, JSON.parse(body || "{}"));
         return send(200, JSON.stringify(sc), { "content-type": "application/json" });
@@ -184,7 +191,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         );
       }
       return send(404, page("Non trovato", "<p>404</p>"));
-    });
+    };
   });
   await new Promise<void>((r) => server.listen(listenPort, "127.0.0.1", () => r()));
   const { port } = server.address() as AddressInfo;

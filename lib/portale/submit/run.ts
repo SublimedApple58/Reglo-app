@@ -1,6 +1,8 @@
 import "server-only";
 
-import crypto from "crypto";
+import fs from "fs";
+import os from "os";
+import path from "path";
 
 import type { Page } from "@playwright/test";
 
@@ -32,14 +34,13 @@ const FINTO_DEPS: PortaleReaderDeps = {
   loadSecret: (async () => ({ username: "reglo-finto", password: "reglo-finto" })) as unknown as PortaleReaderDeps["loadSecret"],
   recordCheck: async () => undefined,
 };
+/** Ricevute del Portale finto: cartella temporanea, mai nel repo. */
+export const FINTO_RECEIPTS_DIR = path.join(os.tmpdir(), "reglo-portale-finto-ricevute");
 const FINTO_PIN = () => process.env.PORTALE_FINTO_PIN ?? "000000";
 /** Attesa della ricevuta dopo «Conferma» sul Portale finto. */
 const CONFIRM_WAIT_MS = Number(process.env.PORTALE_FINTO_CONFIRM_WAIT_MS ?? 12_000);
 
-export function previewHash(preview: PortalePreview) {
-  const values = preview.groups.flatMap((g) => g.fields.map((f) => `${g.key}.${f.key}=${f.value ?? ""}`));
-  return crypto.createHash("sha256").update(values.join("\n")).digest("hex");
-}
+export { previewHash } from "./hash";
 
 /** Campi che vanno sul form: valorizzati, senza i «Controlli di Reglo». */
 function formFields(preview: PortalePreview) {
@@ -152,9 +153,13 @@ export async function runPortaleSubmission(submissionId: string) {
         return;
       }
       await setStep(submissionId, steps, "confirm");
+      // Ricevuta: cattura della pagina del Portale finto (dati di prova), fuori dal repo.
+      const receiptPath = path.join(FINTO_RECEIPTS_DIR, `${submissionId}.png`);
+      fs.mkdirSync(FINTO_RECEIPTS_DIR, { recursive: true });
+      const shot = await page.screenshot({ path: receiptPath, fullPage: true }).then(() => true).catch(() => false);
       outcome = {
         status: "sent",
-        data: { marcaOperativa: row.marcaOperativa, protocollo: row.protocollo, portaleStatus: row.status },
+        data: { marcaOperativa: row.marcaOperativa, protocollo: row.protocollo, portaleStatus: row.status, receiptKey: shot ? `finto/${submissionId}.png` : null },
       };
     },
   });

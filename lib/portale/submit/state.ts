@@ -3,12 +3,15 @@ import "server-only";
 import { prisma } from "@/db/prisma";
 import type { PortalePreview } from "@/lib/portale/preview";
 
+import { previewHash } from "./hash";
 import { portaleSubmitOrigin } from "./target";
 import { sendLine, sentLabel, submissionView, type PortaleSubmissionView } from "./view";
 
 export type PortalePreviewWithSubmission = PortalePreview & {
-  submission: PortaleSubmissionView | null;
+  submission: (PortaleSubmissionView & { paid: string | null; hasReceipt: boolean }) | null;
   sendLine: { lead: string; rest: string } | null;
+  /** «Giulia Ferri», per la domanda di conferma. */
+  studentName: string | null;
 };
 
 /**
@@ -32,15 +35,21 @@ export async function withSubmissions(
   const userIds = [...new Set([...latest.values()].map((r) => r.confirmedById).filter((x): x is string => Boolean(x)))];
   const [users, student] = await Promise.all([
     userIds.length ? prisma.user.findMany({ where: { id: { in: userIds } }, select: { id: true, name: true } }) : [],
-    prisma.user.findUnique({ where: { id: studentId }, select: { firstName: true } }),
+    prisma.user.findUnique({ where: { id: studentId }, select: { firstName: true, lastName: true } }),
   ]);
+  const cap = (v: string | null | undefined) => (v ? v.toLowerCase().replace(/(^|[\s'-])\S/g, (c) => c.toUpperCase()) : "");
+  const studentName = [cap(student?.firstName), cap(student?.lastName)].filter(Boolean).join(" ") || null;
   const names = new Map(users.map((u) => [u.id, u.name && u.name !== "NO_NAME" ? u.name : null]));
 
   return previews.map((p) => {
-    const row = latest.get(p.kind);
-    const submission = row
+    let row = latest.get(p.kind);
+    // Un rifiuto o un fermo valgono finché i dati della pratica non cambiano.
+    if (row && (row.status === "rejected" || row.status === "stopped") && row.dataHash !== previewHash(p)) row = undefined;
+    const view = row
       ? submissionView({ ...row, confirmedByName: row.confirmedById ? (names.get(row.confirmedById) ?? null) : null }, p, student?.firstName ?? null)
       : null;
+    const paid = p.kind === "exam_request" ? (paymentMode === "pagopa" ? "pagoPA" : "€ 26,20 dal credito") : null;
+    const submission = view && row ? { ...view, paid, hasReceipt: Boolean(row.receiptKey) } : null;
     const sentHere = submission?.status === "sent";
     const canSend = Boolean(target) && p.ready && !p.sent && !sentHere && !(submission && ["pending", "unknown"].includes(submission.status));
     return {
@@ -49,6 +58,7 @@ export async function withSubmissions(
       send: canSend ? { enabled: true, reason: "" } : p.send,
       sendLine: canSend ? sendLine(p.kind, paymentMode) : null,
       submission,
+      studentName,
     };
   });
 }

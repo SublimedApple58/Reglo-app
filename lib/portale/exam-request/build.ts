@@ -150,7 +150,6 @@ export function buildExamRequest(input: ExamRequestInput): ExamRequestPreview {
   const applicant: ExamGroup = {
     key: "applicant",
     title: "Richiedente",
-    note: full ? undefined : "Con il certificato online il Portale li prende dal medico: Reglo li confronta.",
     fields: [
       field("lastName", "Cognome", up(s.lastName), { max: 35, fix: "personal", owner: "student" }),
       field("firstName", "Nome", up(s.firstName), { max: 35, fix: "personal", owner: "student" }),
