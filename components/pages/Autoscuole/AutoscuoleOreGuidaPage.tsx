@@ -353,10 +353,7 @@ function AutoscuoleOreGuidaPageInner() {
                 {[
                   {
                     v: teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null ? formatMinutesAsHours(teamOccupancy.busyMinutes) : "—",
-                    l:
-                      teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null
-                        ? `In agenda · ${Math.round(teamOccupancy.ratio * 100)}% di ${formatMinutesAsHours(teamOccupancy.availableMinutes)}`
-                        : "In agenda",
+                    l: "In agenda",
                   },
                   { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
                 ].map((st, i) => (
