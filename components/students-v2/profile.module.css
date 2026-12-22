@@ -303,6 +303,16 @@
   transition: transform 150ms var(--ease);
 }
 .tile:hover .tileIc {
+  background-color: #efefef;
+}
+.tile:active {
+  transform: scale(0.99);
+}
+.tile:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.tileIc {
   display: block;
   width: 100%;
   height: auto;
@@ -314,20 +324,6 @@
   border-radius: var(--r-card);
   user-select: none;
   transition: background-color 200ms var(--ease);
-}
-.tile:active {
-  transform: scale(0.99);
-}
-.tile:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-.tileIc {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  margin: -4px 0 auto -4px;
-  user-select: none;
 }
 .tile h3 {
   margin: 12px 0 0;
