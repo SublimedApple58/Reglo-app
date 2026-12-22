@@ -1803,7 +1803,7 @@ export function AutoscuoleResourcesPage({
               value={configTab}
               onChange={goToPane}
             />
-            <h1 className="mb-8 hidden whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">
+            <h1 className="mb-8 hidden whitespace-nowrap text-[28px] font-semibold leading-8 tracking-[-0.6px] text-ink lg:block">
               Impostazioni dell&apos;account
             </h1>
             <nav className="hidden lg:flex lg:flex-col lg:gap-0.5">
