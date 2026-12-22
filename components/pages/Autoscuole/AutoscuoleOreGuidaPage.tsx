@@ -335,10 +335,9 @@ function AutoscuoleOreGuidaPageInner() {
                   <span className="text-[24px] tracking-[-0.5px]">{` ${hoursHero(teamTotalMinutes).unit}`}</span>
                 </div>
                 <div className="mt-1 text-[16px] leading-[22px] text-ink-2">
-                  {`${teamGuides === 1 ? "1 guida fatta" : `${teamGuides} guide fatte`} · ${label.toLowerCase()}`}
+                  {`Svolte · ${teamGuides === 1 ? "1 guida" : `${teamGuides} guide`} · ${label.toLowerCase()}`}
                   {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
                 </div>
-                <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">Contano le guide con la presenza segnata</div>
               </div>
               <div className="grid shrink-0 grid-cols-2">
                 {[
