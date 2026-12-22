@@ -27,6 +27,7 @@ import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
 import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LeadCard, LeadRow } from "@/components/ui/v2";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -86,11 +87,13 @@ function InstructorRow({
   week,
   absence,
   onOpen,
+  current,
 }: {
   instructor: InstructorDetail;
   week: { text: string; todo: boolean };
   absence: string;
   onOpen: () => void;
+  current?: boolean;
 }) {
   const photo = useInstructorPhotoUrl(instructor.id);
   return (
@@ -99,7 +102,11 @@ function InstructorRow({
       type="button"
       onClick={onOpen}
       data-testid="instructor-row"
-      className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
+      aria-current={current || undefined}
+      className={cn(
+        "-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]",
+        current && "bg-tile",
+      )}
     >
       <NameAvatar name={instructor.name} src={photo} size={48} />
       <div className="min-w-0 flex-1">
@@ -109,11 +116,17 @@ function InstructorRow({
           {absence ? ` · ${absence}` : ""}
         </div>
       </div>
-      <span className="text-ink-2">
+      <span className="text-ink-2 lg:hidden">
         <IcoChevR size={20} />
       </span>
     </button>
   );
+}
+
+/** Vero se all'istruttore mancano gli orari (stessa regola di `weekOf`). */
+function weekOfPlain(i: InstructorDetail, weekly: Record<string, WeeklyAvailability>) {
+  const publication = ((i.settings ?? {}) as Record<string, unknown>).availabilityMode === "publication";
+  return !publication && !weeklySummary(weekly[i.id]);
 }
 
 // ── Componente principale ──────────────────────────────────────────────────────
@@ -133,7 +146,8 @@ export default function InstructorsTab({
   const [query, setQuery] = React.useState("");
   const [adding, setAdding] = React.useState(false);
 
-  const selected = instructors.find((i) => i.id === selectedId) ?? null;
+  const desktop = useIsDesktop();
+  const picked = instructors.find((i) => i.id === selectedId) ?? null;
 
   const reloadInstructors = React.useCallback(async () => {
     const res = await getAutoscuolaInstructors();
@@ -144,6 +158,8 @@ export default function InstructorsTab({
   const shown = q
     ? instructors.filter((i) => i.name.toLowerCase().includes(q) || (overview?.emails[i.id] ?? "").toLowerCase().includes(q))
     : instructors;
+  // Piano ui/009: sul desktop elenco a sinistra e scheda a destra, sempre una aperta (la prima da sistemare).
+  const selected = picked ?? (desktop ? instructors.find((i) => weekOfPlain(i, instructorWeeklyAvailability)) ?? shown[0] ?? null : null);
 
   const weekOf = (i: InstructorDetail) => {
     const publication = ((i.settings ?? {}) as Record<string, unknown>).availabilityMode === "publication";
@@ -191,7 +207,7 @@ export default function InstructorsTab({
     <div data-testid="instructors-pane">
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
       {/* Lista: resta montata sotto il dettaglio, così il ritorno è immediato e la ricerca resta com'era. */}
-      <div className={selected ? "hidden" : "v2-fade"}>
+      <div className={picked ? "hidden lg:block" : "v2-fade"}>
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Istruttori</h2>
@@ -228,7 +244,10 @@ export default function InstructorsTab({
             );
           })()
         ) : null}
-        <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
+      </div>
+      <div className="lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12">
+      <div className={cn(picked ? "hidden lg:block" : "v2-fade", "lg:sticky lg:top-0")}>
+        <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-1">
         {shown.map((instructor) => (
           <InstructorRow
             key={instructor.id}
@@ -236,6 +255,7 @@ export default function InstructorsTab({
             week={weekOf(instructor)}
             absence={nextAbsenceLabel(overview, instructor.id)}
             onOpen={() => open(instructor.id)}
+            current={desktop && selected?.id === instructor.id}
           />
         ))}
         </div>
@@ -279,6 +299,7 @@ export default function InstructorsTab({
           )}
         </InstructorDetailView>
       ) : null}
+      </div>
     </div>
   );
 }
@@ -303,11 +324,11 @@ function InstructorDetailView({
 }) {
   const photo = useInstructorPhotoUrl(instructor.id);
   return (
-    <div data-testid="instructor-detail" className="v2-enter-fast">
+    <div data-testid="instructor-detail" className="v2-enter-fast min-w-0 lg:[animation-name:v2-fade]">
       <button
         type="button"
         onClick={onBack}
-        className="-ml-1 mb-6 inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+        className="-ml-1 mb-6 lg:hidden inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
         <IcoChevL size={16} />
         Istruttori

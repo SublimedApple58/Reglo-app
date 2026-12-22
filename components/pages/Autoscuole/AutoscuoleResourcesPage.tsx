@@ -16,7 +16,7 @@ import {
 import type { ChannelKey } from "@/components/pages/Autoscuole/settings/ChannelToggles";
 import { invalidateWhatsAppWelcomeContext } from "@/components/pages/Autoscuole/StudentWhatsAppButton";
 import Image from "next/image";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
 import { Plus, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -28,12 +28,8 @@ import {
 import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedSettingsPane";
 
 import { type LineIconName } from "@/components/ui/line-icon";
-import { NameAvatar } from "@/components/ui/name-avatar";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import { ListRow, ListSection } from "@/components/ui/v2";
-import { userAvatarUrlAtom, userSessionAtom } from "@/atoms/user.store";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
-import { settingsReturnUrl } from "@/lib/ui/settings-return";
 import {
   AbbonamentoPane,
   DocumentiPane,
@@ -477,13 +473,8 @@ export function AutoscuoleResourcesPage({
   tabs?: React.ReactNode;
 } = {}) {
   const toast = useFeedbackToast();
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const company = useAtomValue(companyAtom);
-  const meSession = useAtomValue(userSessionAtom);
-  const meAvatar = useAtomValue(userAvatarUrlAtom);
-  const meName = meSession?.user?.name ?? "";
   // Modalità "solo Segretaria": l'overlay Impostazioni mostra solo il pane
   // Segretaria (niente Prenotazioni/Istruttori/Veicoli/…).
   const secretaryOnly = isSecretaryOnly(company?.services ?? null);
@@ -1825,7 +1816,8 @@ export function AutoscuoleResourcesPage({
 
           {/* ── Content ── */}
           <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
-            <div className="mx-auto w-full max-w-[860px] px-6 py-8 lg:px-8 lg:py-12">
+            {/* Piano ui/009: Istruttori e Veicoli hanno elenco e scheda affiancati, quindi più larghi. */}
+            <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:py-12", configTab === "instructors" || configTab === "vehicles" ? "max-w-[1120px]" : "max-w-[860px]")}>
             {/* Istruttori e Veicoli v2 disegnano da sé la testata (titolo + ricerca e CTA). */}
             {!(configTab === "instructors" && (instructorsDetailOpen || !paneLocked)) &&
               !(configTab === "vehicles" && (vehicleDetail !== null || !paneLocked)) && (

@@ -2,7 +2,9 @@
 
 /* eslint-disable @next/next/no-img-element */
 import { AnimatePresence, motion } from "motion/react";
+import React from "react";
 import { cn } from "@/lib/utils";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { InlineToggle } from "@/components/ui/inline-toggle";
 import {
   Select,
@@ -134,6 +136,22 @@ export default function VehiclesTab({
   };
 
   const detailVehicle = detailView ? vehicles.find((v) => v.id === detailView.vehicleId) ?? null : null;
+  // Piano ui/009: sul desktop elenco a sinistra, a destra il veicolo scelto oppure le opzioni del modulo.
+  const desktop = useIsDesktop();
+  const [showOptions, setShowOptions] = React.useState(false);
+  const firstVehicle = vehicles.find((v) => hoursText(v).strong) ?? vehicles[0] ?? null;
+  React.useEffect(() => {
+    if (desktop && vehiclesEnabled && !detailView && !showOptions && firstVehicle) openDetail(firstVehicle, "disp");
+  }, [desktop, vehiclesEnabled, detailView, showOptions, firstVehicle, openDetail]);
+  const pick = (v: VehicleDetail, tab: "disp" | "dettagli") => {
+    setShowOptions(false);
+    openDetail(v, tab);
+  };
+  const pickOptions = () => {
+    setShowOptions(true);
+    closeDetail();
+  };
+  const rightPane = desktop && (showOptions || !detailVehicle || !vehiclesEnabled) ? "options" : detailVehicle ? "detail" : null;
   const TABS = [
     { key: "disp" as const, label: "Disponibilità" },
     { key: "dettagli" as const, label: "Dettagli" },
@@ -149,99 +167,7 @@ export default function VehiclesTab({
     </div>
   );
 
-  return (
-    <div>
-      {/* Lista: resta montata sotto il dettaglio (ritorno immediato). */}
-      <div className={detailVehicle ? "hidden" : "v2-fade"}>
-        <div className="mb-6 flex items-center justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
-            {vehiclesEnabled ? (
-              <p className="mt-1 text-[15px] leading-5 text-ink-2">
-                {vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`} nell&apos;autoscuola
-              </p>
-            ) : null}
-          </div>
-          {vehiclesEnabled ? (
-            <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
-              <IcoPlus size={16} />
-              Aggiungi veicolo
-            </PrimaryButton>
-          ) : null}
-        </div>
-
-        {vehiclesEnabled ? (
-          <div className="mb-12">
-            {vehicles.length ? (
-              (() => {
-                const noHours = vehicles.filter((v) => v.status === "active" && hoursText(v).text === "Orari da impostare");
-                const off = vehicles.filter((v) => v.status !== "active");
-                // la protagonista solo se c'è qualcosa da sapere (mezzi senza orari o fermi)
-                if (!noHours.length && !off.length) return null;
-                return (
-                  <LeadRow className="mb-8">
-                    {noHours.length ? (
-                      <LeadCard
-                        art="/images/v2/3d/agenda@3x.png"
-                        title={noHours.length === 1 ? `${noHours[0].name} non ha gli orari` : `${noHours.length} veicoli senza orari`}
-                        sub="Senza orari non si possono prenotare guide su questi mezzi"
-                        cta="Imposta gli orari"
-                        onClick={() => openDetail(noHours[0], "disp")}
-                        onCta={() => openDetail(noHours[0], "disp")}
-                      />
-                    ) : off.length ? (
-                      <LeadCard
-                        art="/images/v2/3d/barriera@3x.png"
-                        title={off.length === 1 ? `${off[0].name} è fermo` : `${off.length} veicoli fermi`}
-                        sub="Disattivati o in manutenzione: non entrano nelle guide"
-                        cta="Apri"
-                        ctaVariant="secondary"
-                        onClick={() => openDetail(off[0], "dettagli")}
-                      />
-                    ) : null}
-                  </LeadRow>
-                );
-              })()
-            ) : null}
-            {/* Righe del mobile (`VehiclesScreen`): foto, nome, sotto targa, patente e uso; niente colonne. */}
-            <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2">
-            {vehicles.map((vehicle) => {
-              const hours = hoursText(vehicle);
-              return (
-                <button
-                  type="button"
-                  key={vehicle.id}
-                  data-testid="vehicle-card"
-                  onClick={() => openDetail(vehicle, "disp")}
-                  className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
-                >
-                  <div className={cn("flex min-w-0 flex-1 items-center gap-4", vehicle.status === "inactive" && "opacity-50")}>
-                    <VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />
-                    <div className="min-w-0">
-                      <div className="truncate text-[16px] leading-5 text-ink">{vehicle.name}</div>
-                      <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">
-                        {/* 2-3 informazioni come il mobile: lo stato urgente prende il posto della targa; l'uso sta nel dettaglio */}
-                        {hours.strong ? <span className="text-ink">{hours.text}</span> : vehicle.plate}
-                        {`${hours.strong || vehicle.plate ? " · " : ""}${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="text-ink-2">
-                    <IcoChevR size={20} />
-                  </span>
-                </button>
-              );
-            })}
-            </div>
-            {!vehicles.length ? (
-              <div className="py-6">
-                <div className="text-[16px] text-[#222222]">Nessun veicolo</div>
-                <div className="mt-1 text-[14px] text-[#6a6a6a]">Aggiungi le auto e le moto dell&apos;autoscuola per assegnarle alle guide.</div>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
+  const optionsSection = (
         <section>
           {vehiclesEnabled ? <h3 className="mb-2 text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-[#222222]">Opzioni</h3> : null}
           {toggleRow(
@@ -317,24 +243,23 @@ export default function VehiclesTab({
             </>
           ) : null}
         </section>
-      </div>
-
-      {detailView && detailVehicle ? (
-        <div data-testid="vehicle-detail" className="v2-enter-fast">
+  );
+  const detailBlock = (dv: VehicleDetail, dview: { vehicleId: string; tab: "disp" | "dettagli" }) => (
+        <div data-testid="vehicle-detail" className="v2-enter-fast min-w-0 lg:[animation-name:v2-fade]">
           <button
             type="button"
             onClick={closeDetail}
-            className="-ml-1 mb-6 inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+            className="-ml-1 mb-6 inline-flex lg:hidden h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
           >
             <IcoChevL size={16} />
             Veicoli
           </button>
           <div className="mb-8 flex items-center gap-6">
-            <VehicleThumb vehicle={detailVehicle} big tint={tintOf(detailVehicle)} />
+            <VehicleThumb vehicle={dv} big tint={tintOf(dv)} />
             <div className="min-w-0">
-              <h2 className="truncate text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">{detailVehicle.name}</h2>
+              <h2 className="truncate text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">{dv.name}</h2>
               <div className="mt-1.5 truncate text-[16px] tabular-nums text-[#6a6a6a]">
-                {[detailVehicle.plate, detailVehicle.licenseCategory, transmissionLabel(detailVehicle.transmission)].filter(Boolean).join(" · ")}
+                {[dv.plate, dv.licenseCategory, transmissionLabel(dv.transmission)].filter(Boolean).join(" · ")}
               </div>
             </div>
           </div>
@@ -342,15 +267,134 @@ export default function VehiclesTab({
             size="lg"
             className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0"
             items={TABS}
-            value={detailView.tab}
+            value={dview.tab}
             onChange={setDetailTab}
-            ariaLabel={detailVehicle.name}
+            ariaLabel={dv.name}
           />
-          <div key={detailView.tab} className="animate-[settings-fade_200ms_ease-out]">
-            {detailView.tab === "disp" ? <div className="pt-8">{availabilityEditor}</div> : detailsForm}
+          <div key={dview.tab} className="animate-[settings-fade_200ms_ease-out]">
+            {dview.tab === "disp" ? <div className="pt-8">{availabilityEditor}</div> : detailsForm}
           </div>
         </div>
-      ) : null}
+  );
+
+  return (
+    <div>
+      {/* Lista: resta montata sotto il dettaglio (ritorno immediato). */}
+      <div className={detailVehicle && !desktop ? "hidden" : "v2-fade"}>
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
+            {vehiclesEnabled ? (
+              <p className="mt-1 text-[15px] leading-5 text-ink-2">
+                {vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`} nell&apos;autoscuola
+              </p>
+            ) : null}
+          </div>
+          {vehiclesEnabled ? (
+            <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
+              <IcoPlus size={16} />
+              Aggiungi veicolo
+            </PrimaryButton>
+          ) : null}
+        </div>
+
+        {vehiclesEnabled ? (
+          <div className="mb-12">
+            {vehicles.length ? (
+              (() => {
+                const noHours = vehicles.filter((v) => v.status === "active" && hoursText(v).text === "Orari da impostare");
+                const off = vehicles.filter((v) => v.status !== "active");
+                // la protagonista solo se c'è qualcosa da sapere (mezzi senza orari o fermi)
+                if (!noHours.length && !off.length) return null;
+                return (
+                  <LeadRow className="mb-8">
+                    {noHours.length ? (
+                      <LeadCard
+                        art="/images/v2/3d/agenda@3x.png"
+                        title={noHours.length === 1 ? `${noHours[0].name} non ha gli orari` : `${noHours.length} veicoli senza orari`}
+                        sub="Senza orari non si possono prenotare guide su questi mezzi"
+                        cta="Imposta gli orari"
+                        onClick={() => pick(noHours[0], "disp")}
+                        onCta={() => pick(noHours[0], "disp")}
+                      />
+                    ) : off.length ? (
+                      <LeadCard
+                        art="/images/v2/3d/barriera@3x.png"
+                        title={off.length === 1 ? `${off[0].name} è fermo` : `${off.length} veicoli fermi`}
+                        sub="Disattivati o in manutenzione: non entrano nelle guide"
+                        cta="Apri"
+                        ctaVariant="secondary"
+                        onClick={() => pick(off[0], "dettagli")}
+                      />
+                    ) : null}
+                  </LeadRow>
+                );
+              })()
+            ) : null}
+            {/* Righe del mobile (`VehiclesScreen`): foto, nome, sotto targa, patente e uso; niente colonne. */}
+            <div className="lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12">
+            <div className="lg:sticky lg:top-0">
+            <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-1">
+            {vehicles.map((vehicle) => {
+              const hours = hoursText(vehicle);
+              return (
+                <button
+                  type="button"
+                  key={vehicle.id}
+                  data-testid="vehicle-card"
+                  onClick={() => pick(vehicle, "disp")}
+                  aria-current={(desktop && detailVehicle?.id === vehicle.id) || undefined}
+                  className={cn(
+                    "-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]",
+                    desktop && rightPane === "detail" && detailVehicle?.id === vehicle.id && "bg-tile",
+                  )}
+                >
+                  <div className={cn("flex min-w-0 flex-1 items-center gap-4", vehicle.status === "inactive" && "opacity-50")}>
+                    <VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />
+                    <div className="min-w-0">
+                      <div className="truncate text-[16px] leading-5 text-ink">{vehicle.name}</div>
+                      <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">
+                        {/* 2-3 informazioni come il mobile: lo stato urgente prende il posto della targa; l'uso sta nel dettaglio */}
+                        {hours.strong ? <span className="text-ink">{hours.text}</span> : vehicle.plate}
+                        {`${hours.strong || vehicle.plate ? " · " : ""}${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="text-ink-2 lg:hidden">
+                    <IcoChevR size={20} />
+                  </span>
+                </button>
+              );
+            })}
+            </div>
+            {/* Sul desktop le opzioni del modulo sono una voce dell'elenco. */}
+            <button
+              type="button"
+              onClick={pickOptions}
+              aria-current={rightPane === "options" || undefined}
+              className={cn(
+                "-mx-3 mt-2 hidden min-h-[60px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] border-t border-line px-3 py-3 text-left text-[16px] text-ink transition-colors duration-150 ease-v2 hover:bg-tile lg:flex",
+                rightPane === "options" && "bg-tile",
+              )}
+            >
+              Opzioni dei veicoli
+            </button>
+            </div>
+            {desktop && rightPane === "detail" && detailVehicle && detailView ? detailBlock(detailVehicle, detailView) : rightPane === "options" ? <div className="v2-fade min-w-0">{optionsSection}</div> : null}
+            </div>
+            {!vehicles.length ? (
+              <div className="py-6">
+                <div className="text-[16px] text-[#222222]">Nessun veicolo</div>
+                <div className="mt-1 text-[14px] text-[#6a6a6a]">Aggiungi le auto e le moto dell&apos;autoscuola per assegnarle alle guide.</div>
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+
+        {desktop && vehiclesEnabled && vehicles.length ? null : optionsSection}
+      </div>
+
+      {!desktop && detailView && detailVehicle ? detailBlock(detailVehicle, detailView) : null}
     </div>
   );
 }
