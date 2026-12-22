@@ -1,6 +1,5 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAtomValue } from "jotai";
@@ -10,7 +9,7 @@ import { FadeIn } from "@/components/ui/fade-in";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { EmptyState } from "@/components/ui/v2";
+import { CloseGlyph, EmptyState } from "@/components/ui/v2";
 import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR } from "@/components/ui/v2/menu";
 import { IconCheck, IconChevronLeft, IconChevronRight, IconDots, IconPlus, IconSortAZ } from "@tabler/icons-react";
 import { DetailPanel } from "@/components/ui/detail-panel";
@@ -30,19 +29,7 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { UserPhotoCircle } from "@/components/ui/user-photo";
 import { cn } from "@/lib/utils";
-import {
-  ArrowDownAZ,
-  Bell,
-  ChevronLeft,
-  ChevronRight,
-  ListFilter,
-  MailPlus,
-  MoreHorizontal,
-  Search,
-  Trash2,
-  UserPlus,
-  X,
-} from "lucide-react";
+import { Bell } from "lucide-react";
 import { TRANSMISSION_LABELS, type Transmission } from "@/lib/autoscuole/license";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -118,44 +105,9 @@ const ROLE_OPTIONS: AutoscuolaRole[] = [
   "STUDENT",
 ];
 
-const AVATAR_COLORS = ["#222222", "#3f3f3f", "#6a6a6a", "#460479", "#428bff", "#1a7f50", "#c13515", "#b45309"];
 
 
 
-const initialsOf = (name: string) => {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return "U";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
-};
-
-function RolePill({ role }: { role: AutoscuolaRole }) {
-  const isStudent = role === "STUDENT";
-  return (
-    <span
-      className={cn(
-        "whitespace-nowrap rounded-[20px] border px-2.5 py-[3px] text-xs font-semibold",
-        isStudent
-          ? "border-[#e5e5e5] bg-[#f7f7f7] text-[#6a6a6a]"
-          : "border-[#d4d4d4] bg-[#f0f0f0] text-navy-900",
-      )}
-    >
-      {ROLE_LABELS[role]}
-    </span>
-  );
-}
-
-function StatusPill({ status }: { status: "active" | "invited" }) {
-  return status === "active" ? (
-    <span className="whitespace-nowrap rounded-[20px] border border-[#c5e8d4] bg-[#f0faf4] px-2.5 py-[3px] text-xs font-semibold text-[#1a7f50]">
-      Attivo
-    </span>
-  ) : (
-    <span className="whitespace-nowrap rounded-[20px] border border-[#f0e060] bg-[#fffce0] px-2.5 py-[3px] text-xs font-semibold text-[#7a6a00]">
-      Invitato
-    </span>
-  );
-}
 
 const panelInputClass =
   "w-full rounded-[14px] border-0 bg-white px-3.5 py-2.5 text-sm font-medium text-foreground shadow-clay-sink outline-none transition focus:shadow-clay-focus";
@@ -701,31 +653,25 @@ function UserDetailPanelContent({
   return (
     <div>
       {/* Header centrato come il panel Allievi */}
-      <div className="border-b border-[#dddddd] px-6 pb-5 pt-6">
+      <div className="border-b border-line px-6 pb-6 pt-6">
         <div className="relative flex flex-col items-center pt-2 text-center">
           <button
             type="button"
             onClick={onClose}
             aria-label="Chiudi"
-            className="absolute right-0 top-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f2f2f2]"
+            className="absolute -right-2 -top-2 flex size-10 cursor-pointer items-center justify-center text-ink transition-opacity duration-200 ease-v2 hover:opacity-60"
           >
-            <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
+            <CloseGlyph size={14} />
           </button>
           <UserPhotoCircle userId={user.id} size={64}>
-            <div
-              className="flex h-16 w-16 items-center justify-center rounded-full"
-              style={{ backgroundColor: avatarTone(user.name).bg, color: avatarTone(user.name).fg }}
-            >
-              <span className="text-lg font-medium">{initialsOf(user.name)}</span>
-            </div>
+            <NameAvatar name={user.name} size={64} />
           </UserPhotoCircle>
           <div className="mt-3">
-            <div className="text-lg font-bold tracking-[-0.2px] text-foreground">{user.name}</div>
-            <div className="mt-0.5 text-[13px] font-medium text-[#929292]">{user.email}</div>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5">
-            <RolePill role={user.autoscuolaRole ?? "STUDENT"} />
-            <StatusPill status={user.status} />
+            <div className="text-t-title text-ink">{user.name}</div>
+            <div className="mt-1 text-[14px] leading-[18px] text-ink-2">
+              {ROLE_LABELS[user.autoscuolaRole ?? "STUDENT"]}
+              {user.status === "invited" ? <span className="text-ink"> · Invito da accettare</span> : null}
+            </div>
           </div>
         </div>
       </div>
@@ -766,7 +712,7 @@ function UserDetailPanelContent({
           <>
             {/* Anagrafica */}
             <div>
-              <div className="mb-4 text-xs font-semibold text-[#929292]">Anagrafica</div>
+              <div className="mb-4 text-t-section text-ink">Anagrafica</div>
               <div className="space-y-4">
                 <div>
                   <div className="mb-1.5 text-[13px] font-semibold text-foreground">Nome e cognome</div>
@@ -827,7 +773,7 @@ function UserDetailPanelContent({
             {/* Azioni */}
             {isAdmin && (
               <div className="border-t border-[#f2f2f2] pt-6">
-                <div className="mb-4 text-xs font-semibold text-[#929292]">Azioni</div>
+                <div className="mb-4 text-t-section text-ink">Azioni</div>
                 <div className="space-y-3.5">
                   <button
                     type="button"

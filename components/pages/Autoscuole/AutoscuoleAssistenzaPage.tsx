@@ -97,7 +97,7 @@ const FAQS: Faq[] = [
 /** Card "Percorso" sotto la risposta automatica (proto aiPathCard). */
 function FaqPathCard({ path }: { path: Faq["path"] }) {
   return (
-    <div className="mt-2 rounded-card bg-white px-[17px] py-[15px] shadow-[var(--shadow-v2-card)]">
+    <div className="mt-2 rounded-card bg-white px-[17px] py-[15px] shadow-[inset_0_0_0_1px_var(--color-line)]">
       <div className="mb-[13px] flex items-center gap-[7px]">
         <span className="text-[14px] font-medium text-foreground">{path.title}</span>
       </div>
@@ -108,7 +108,7 @@ function FaqPathCard({ path }: { path: Faq["path"] }) {
               <ChevronRight className="mt-[13px] size-[13px] shrink-0 text-[#d4d4d4]" strokeWidth={2.4} />
             )}
             <div className="flex w-[66px] flex-col items-center gap-[7px]">
-              <div className="flex size-[38px] shrink-0 items-center justify-center rounded-[var(--radius)] bg-[#f0f0f0]">
+              <div className="flex size-[38px] shrink-0 items-center justify-center rounded-full bg-fill">
                 <step.icon className="size-[18px] text-[#222222]" strokeWidth={1.8} />
               </div>
               <div className="text-center text-[11px] font-semibold leading-[1.25] text-[#444444]">
@@ -132,7 +132,7 @@ function ContactCards() {
         href={SUPPORT_WHATSAPP}
         target="_blank"
         rel="noreferrer"
-        className="flex cursor-pointer items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-[var(--shadow-v2-card)] transition-shadow duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)]"
+        className="flex cursor-pointer items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#222222]"
       >
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fill text-ink">
           <LineIcon name="chatDots" size={22} />
@@ -146,7 +146,7 @@ function ContactCards() {
       </a>
       <a
         href={`tel:${SUPPORT_PHONE.replace(/\s/g, "")}`}
-        className="flex cursor-pointer items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-[var(--shadow-v2-card)] transition-shadow duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)]"
+        className="flex cursor-pointer items-center gap-3 rounded-card bg-white px-4 py-3.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#222222]"
       >
         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-fill text-ink">
           <LineIcon name="phone" size={22} />
@@ -348,7 +348,7 @@ export function AutoscuoleAssistenzaPage() {
                   <AssistantAvatar size={30} />
                   <div className="flex max-w-[560px] flex-col">
                     <div className="mb-1 ml-1 text-xs text-[#6a6a6a]">Team Reglo</div>
-                    <div className="rounded-[var(--radius)] border border-[#ececec] bg-white px-4 py-3 text-[15px] leading-relaxed text-[#333333]">
+                    <div className="rounded-card bg-tile px-4 py-3 text-[15px] leading-relaxed text-ink">
                       {WELCOME_TEXT}
                     </div>
                     <ContactCards />
@@ -389,9 +389,9 @@ export function AutoscuoleAssistenzaPage() {
                           </div>
                           <div
                             className={cn(
-                              "whitespace-pre-wrap rounded-[var(--radius)] px-4 py-3 text-[15px] leading-relaxed",
+                              "whitespace-pre-wrap rounded-card px-4 py-3 text-[15px] leading-relaxed",
                               msg.sender === "reglo"
-                                ? "border border-[#ececec] bg-white text-[#333333]"
+                                ? "bg-tile text-ink"
                                 : "bg-[#222222] text-white",
                             )}
                           >
@@ -407,7 +407,7 @@ export function AutoscuoleAssistenzaPage() {
                 {faqLog.map((faq, i) => (
                   <React.Fragment key={`faq-${i}`}>
                     <div className="flex justify-end">
-                      <div className="max-w-[560px] rounded-[var(--radius)] bg-[#222222] px-4 py-3 text-[15px] leading-relaxed text-white">
+                      <div className="max-w-[560px] rounded-card bg-[#222222] px-4 py-3 text-[15px] leading-relaxed text-white">
                         {faq.question}
                       </div>
                     </div>
@@ -417,7 +417,7 @@ export function AutoscuoleAssistenzaPage() {
                         <div className="mb-1 ml-1 text-xs text-[#6a6a6a]">
                           Assistente Reglo · Risposta automatica
                         </div>
-                        <div className="rounded-[var(--radius)] border border-[#ececec] bg-white px-4 py-3 text-[15px] leading-relaxed text-[#333333]">
+                        <div className="rounded-card bg-tile px-4 py-3 text-[15px] leading-relaxed text-ink">
                           {faq.answer}
                         </div>
                         <FaqPathCard path={faq.path} />

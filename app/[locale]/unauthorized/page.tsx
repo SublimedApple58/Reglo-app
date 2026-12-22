@@ -34,7 +34,7 @@ export default async function UnauthorizedPage(props: { params: Promise<{ locale
   // niente riquadro grigio per il rimando all'app, niente grassetti nel testo.
   return (
     <AuthShell locale={locale} withPanel={false}>
-      <Icon3D name="telefono" size={72} className="mb-6" />
+      <Icon3D name="chiavi" size={72} className="mb-6" />
       <h1 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Accesso riservato
       </h1>
@@ -58,7 +58,7 @@ export default async function UnauthorizedPage(props: { params: Promise<{ locale
       </form>
 
       {displayName && (
-        <p className="mt-5 w-full text-center text-[14px] font-normal text-[#6a6a6a]">
+        <p className="mt-5 w-full text-[14px] font-normal text-[#6a6a6a]">
           Sei entrato come {displayName}
         </p>
       )}
