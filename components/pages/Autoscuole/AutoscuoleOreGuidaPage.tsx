@@ -673,7 +673,7 @@ function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] })
 
 /** Totale grande del mobile: «11 h 30» → valore e unità separati («11,5» «h»). */
 function hoursHero(minutes: number): { value: string; unit: string } {
-  if (minutes < 60) return { value: String(minutes), unit: "min" };
+  if (minutes > 0 && minutes < 60) return { value: String(minutes), unit: "min" };
   const h = Math.round((minutes / 60) * 10) / 10;
   return { value: String(h).replace(".", ","), unit: "h" };
 }

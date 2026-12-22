@@ -95,7 +95,7 @@ export function SedeCoverCard({ name, coverPhotoUrl, onChange }: Props) {
   };
 
   // Copertina della sede del mobile (`LocationsScreen`): larga quanto la colonna, raggio delle card.
-  const frame = "relative aspect-[3/2] w-full overflow-hidden rounded-card bg-[#f7f7f7] sm:aspect-[16/7]";
+  const frame = "relative aspect-[3/2] w-full overflow-hidden rounded-card bg-[#f7f7f7] sm:aspect-auto sm:h-[300px]";
 
   return (
     <div className="w-full" data-testid="sede-cover-card">

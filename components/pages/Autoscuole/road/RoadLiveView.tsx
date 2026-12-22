@@ -372,7 +372,8 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
           title="In giro adesso"
           aside={live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : <SkBar w={96} h={12} />}
         />
-        <div className="mt-4 grid grid-cols-3 border-b border-[#ebebeb] pb-5">
+        {/* striscia dei numeri del mobile (`StatBox`): card grigia, filetti fra le colonne */}
+        <div className="mt-4 mb-2 grid grid-cols-3 rounded-card bg-[#f7f7f7] px-1 py-4">
           <Kpi value={live ? sessions.length : null} label="auto in guida" />
           <Kpi value={live ? live.atBase.length : null} label="auto in sede" divided />
           <Kpi value={live ? markerTotal : null} label="segnalazioni" divided />
@@ -444,9 +445,9 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
           {live && live.atBase.length ? (
             <div className={FADE}>
               <RoadSectionTitle title="In sede" className="mt-6" />
-              <div className="mt-2 border-t border-[#ebebeb]">
+              <div className="mt-2">
                 {live.atBase.map((v) => (
-                  <div key={v.id} className="flex min-h-[72px] items-center gap-3 border-b border-[#ebebeb] py-2">
+                  <div key={v.id} className="flex min-h-[76px] items-center gap-4 py-3">
                     <RoadCarThumb color={v.carColor} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-[16px] text-[#222222]">{v.name}</span>
@@ -516,11 +517,11 @@ function LegendChip({ children }: { children: React.ReactNode }) {
 
 function Kpi({ value, label, divided }: { value: number | null; label: string; divided?: boolean }) {
   return (
-    <div className={cn(divided && "border-l border-[#ebebeb] pl-4")}>
-      <b className="block text-[26px] font-semibold tabular-nums leading-8 tracking-[-0.6px] text-[#222222]">
+    <div className={cn("px-4", divided && "border-l border-[#dddddd]")}>
+      <b className="block text-[20px] font-semibold tabular-nums leading-6 text-[#222222]">
         {value ?? <SkBar w={24} h={20} className="my-1.5" />}
       </b>
-      <span className="text-[14px] text-[#6a6a6a]">{label}</span>
+      <span className="mt-0.5 block text-[13px] leading-4 text-[#6a6a6a]">{label}</span>
     </div>
   );
 }
@@ -588,7 +589,7 @@ function SelectedCard({
         <Stat value={String(s.markerCount)} label="segnalazioni" divided />
       </div>
       {s.recentMarkers.slice(0, 2).map((m) => (
-        <div key={m.id} className="flex items-center gap-3 border-b border-[#ebebeb] py-3">
+        <div key={m.id} className="flex items-center gap-4 py-3">
           <SymbolTile kind={m.kind} sentiment={m.sentiment} />
           <div className="min-w-0 flex-1">
             <span className="block truncate text-[16px] text-[#222222]">{m.label}</span>
