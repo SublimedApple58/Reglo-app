@@ -116,6 +116,15 @@
 
 **Agenda (fase 7).** Solo il menu «…» allineato al `RegloMenu` (righe 48 a filo, padding 18, `--shadow-menu`); griglia, blocchi e pannelli restano quelli dell'Agenda v3 (fix Robatto intatti).
 
+**Web come il mobile (piano ui/007, 22/12/2026).** La web app usa gli stessi pezzi dell'app v2, in grande:
+- **Schede di sezione** = capsule `FilterPills` del mobile (`UnderlineTabs` senza `fill`): alte 40, raggio 20, spente `#F0F0F0`, accesa `#222222` col testo bianco 600, colore in 200 ms. La linea sotto resta solo per le schede a larghezza uguale (`fill`, drawer).
+- **Elenchi** (allievi, istruttori, veicoli, luoghi, voci del pagellino) = righe del mobile: volto 48 o foto, nome 16/400, sotto 14 grigia, chevron; niente intestazioni di colonna né fili fra le righe; hover `bg-tile` a raggio 14 oltre i bordi. Sotto il titolo grande una riga grigia «N … nell'autoscuola».
+- **Identità** (colonna «Tu», scheda allievo) = `ProfileHeroCard`: card bianca raggio 24 con l'ombra delle card, volto 96 e nome 25/600 a sinistra, numeri 21/600 con etichetta 12/500 a destra separati da filetti `#DDDDDD`.
+- **Numeri** (Road, Ore guida) = `StatBox`: card `#F7F7F7` raggio 20, colonne con filetto, numero 20/600 ed etichetta 13 grigia. Il totale protagonista è 56/600 con l'unità a 24.
+- **Tessere** (scheda allievo) = riquadro `#F7F7F7` raggio 20 con l'icona 3D al centro e didascalia sotto (16/600 + 15 grigia).
+- **Accesso** = icona 3D del benvenuto sopra il titolo (chiavi, penna, busta).
+Le tavole affiancate mobile | web stanno in `/tmp/hiro-anteprime/web-come-mobile/`.
+
 ### 0.2 UI v2 «come Airbnb» (piano `plans/ui/001-web-ui-v2-airbnb.md`, dicembre 2026)
 
 > **Vince su tutto ciò che segue in questo documento** (§2 colori, §3 pesi, §4
