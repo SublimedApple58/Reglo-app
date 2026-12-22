@@ -6,7 +6,10 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 - **Solo lettura.** La rete del lettore lascia passare GET/HEAD; POST ammessi: login (una volta, armato prima del clic), sensore del firewall (`/<uuid>` del dominio del Portale), passaggio SSO `DispatcherEntry_executeDispatch` (una volta per apertura di un'applicazione, se chi esplora lo concede). Tutto il resto è bloccato e annotato.
 - **Un login per giro**, nessun retry; al primo 403/challenge del firewall ci si ferma (`firewall-blocked`, non conta come credenziali errate). Credenziali respinte → `lastCheckOk=false` e il lettore non riparte finché il titolare non risalva.
 - **Consenso prima di tutto (REG-983)**: senza consenso attivo (versione corrente del testo) niente salvataggio credenziali e il lettore rifiuta. La revoca cancella credenziali e dati letti nella stessa transazione.
-- Password e PIN: AES-256-GCM con `PORTALE_CREDENTIALS_KEY` (env, mai committata), mai nei log, mai verso il client.
+- **PIN dell'utenza (dal 22/12, regola di Tiziano): mai nel DB, in file, log o output.** In locale sta solo nel Portachiavi di macOS (servizio `reglo-portale-pin-reg882`); il lettore lo riceve da `pinProvider` al momento dell'invio del form PIN e non lo conserva. Un solo invio del form PIN per app, POST ammesso solo verso l'action di quel form.
+- **Stop espliciti (O1):** dopo login e PIN si aspetta fino a 90 s (`AUTH_WAIT_MS`); `credentials-rejected`, `account-locked`, `password-expired`, `login-timeout`, `pin-rejected`, `pin-locked`, `pin-timeout` → `lastCheckOk=false` e nessun nuovo tentativo (`lib/portale/login-outcome.ts`).
+- **Dati dell'autoscuola pilota mai su dev/staging:** la lettura col PIN resta in memoria (`lib/portale/reading/collect.ts` → riepilogo di soli numeri); `applyPortaleReading` rifiuta senza `PORTALE_APPLY_READING=1`. La ricognizione esporta solo la struttura mascherata (`lib/portale/structure.ts`: etichette, nomi dei campi, righe contate, forma dei valori).
+- Password (e PIN, se un giorno lo si salverà): AES-256-GCM con `PORTALE_CREDENTIALS_KEY` (env, mai committata), mai nei log, mai verso il client.
 
 ## File
 | File | Ruolo |
@@ -28,6 +31,11 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 | `lib/portale/exam-request/build.ts` (puro), `load.ts` | Richiesta d'esame dal fascicolo, campo per campo come andrà sul Portale (WSDL `DatiRichiestaEsameInserimento*`), controllo «pronto per il Portale», invio sempre spento in questo lotto |
 | `app/api/students/[studentUserId]/portale-pratica/route.ts` | GET della richiesta d'esame (segreteria, Gestionale acceso) |
 | `components/students-v2/ProfilePortalePratica.tsx`, `pratica.module.css` | Allievi v2 › Fascicolo: «Pratica sul Portale» (card, righe di ciò che manca, anteprima con «Invia al Portale» spento) |
+| `lib/portale/login-outcome.ts` (puro) | Classifica il testo dopo login/PIN: credenziali errate, utenza bloccata, password scaduta, PIN errato/bloccato |
+| `lib/portale/structure.ts` (puro) | Struttura delle pagine senza dati personali (W0) |
+| `lib/portale/reading/collect.ts` (puro) | Tabelle → lettura in memoria → riepilogo di numeri |
+| `scripts/gestionale/reg882-portale-w0.ts` | Ricognizione W0: un login, PIN dal Portachiavi, solo GET sicuri, esce solo struttura e numeri |
+| `tests/helpers/portale/portale-finto.ts`, `tests/integration/portale/reader-finto.test.ts` | Portale finto locale (REG-987) e lettore provato contro di lui: login, PIN, firewall, errori, POST bloccati |
 | `lib/portale/reading/parse.ts` (puro), `map.ts` (puro), `apply.ts` | Lettore col PIN: tabelle estratte dalla pagina (`TABLE_EXTRACTOR`) → richieste, fogli rosa, esercitazioni, prenotazioni; abbinamento alle pratiche (marca → CF → nome unico); `applyPortaleReading` scrive pratiche e `snapshot.sections`. Colonne sanitarie mai lette |
 
 ## Pratica sul Portale (piano 014, lotto pre-PIN)
@@ -39,6 +47,10 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 - Dati di prova su dev: `scripts/gestionale/reg882-dati-guide.ts seed|cleanup` (istruttore, veicolo, foglio rosa e 5 guide per Giulia in «Fascicolo Prova»).
 - Le etichette sono quelle dei WSDL (🟡): si tarano in W0 sul form vero.
 - Test: `tests/unit/portale/{config-rules,exam-request,reading}.test.ts`, fixture finte in `tests/unit/portale/fixtures/`.
+
+## Stato (22/12/2026)
+- W0 ferma: due giri senza PIN inviato (16:58 timeout ricaricando la home dopo un login riuscito; 17:15 nessuna risposta al login entro 45 s). `lastCheckOk=false` lasciato così finché Tiziano non verifica l'utenza dal browser. Lo snapshot del 21/12 è stato cancellato da dev.
+- Offline fatti O1 (stop espliciti, 90 s), O2 (Portale finto), O3 (lettura in memoria). Anteprima del flusso d'invio in `/tmp/hiro-anteprime/reg-882/invio/` (da approvare).
 
 ## Stato (21/12/2026)
 - Login riuscito su «Reglo srl» (dev). Senza PIN si leggono solo utenza, uffici di Torino e avvisi della Motorizzazione (nessuno). Pratiche ed esami chiedono il PIN (pagina «SSO - Pin Validation»).
