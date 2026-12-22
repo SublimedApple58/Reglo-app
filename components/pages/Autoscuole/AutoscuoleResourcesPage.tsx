@@ -29,6 +29,7 @@ import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedS
 
 import { type LineIconName } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
+import { SkBar } from "@/components/ui/skeleton-v2";
 import { ListRow, ListSection } from "@/components/ui/v2";
 import { userAvatarUrlAtom, userSessionAtom } from "@/atoms/user.store";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
@@ -1821,18 +1822,35 @@ export function AutoscuoleResourcesPage({
             {/* Colonna «Tu» del mobile (piano ui/007): titolo, card del profilo
                 (= «Il tuo profilo»), poi le sezioni a righe con icona e chevron. */}
             <h1 className="mb-6 hidden text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">Tu</h1>
+            {/* Card del Profilo mobile (`ProfileHeroCard`, card host di Airbnb): volto e nome a
+                sinistra, numeri a destra con un filo; la colonna è larga quanto il telefono. */}
             <button
               type="button"
               onClick={() => goToPane("profilo")}
               aria-current={configTab === "profilo" ? "page" : undefined}
-              className={cn(
-                "hidden w-full cursor-pointer flex-col items-center rounded-hero bg-white px-6 pb-7 pt-7 text-center shadow-[var(--shadow-v2-card)] transition-shadow duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)] lg:flex",
-                configTab === "profilo" && "shadow-[var(--shadow-v2-card),inset_0_0_0_2px_#222222] hover:shadow-[var(--shadow-v2-card-hover),inset_0_0_0_2px_#222222]",
-              )}
+              aria-label="Il tuo profilo"
+              className="hidden min-h-[227px] w-full cursor-pointer items-center rounded-hero bg-white px-6 text-left shadow-[var(--shadow-v2-card)] transition-[box-shadow,transform] duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)] active:scale-[0.985] lg:flex"
             >
-              <NameAvatar name={meName || "R"} src={meAvatar} size={88} className="text-[32px]" />
-              <span className="mt-3 max-w-full truncate text-t-title text-ink">{(meName || "Il tuo profilo").split(" ")[0]}</span>
-              {company?.name ? <span className="mt-0.5 max-w-full truncate text-[13px] leading-4 text-ink-2">{company.name}</span> : null}
+              <span className="flex w-[63%] flex-col items-center text-center">
+                <NameAvatar name={meName || "R"} src={meAvatar} size={96} className="text-[36px]" />
+                <span className="mt-3 max-w-full truncate text-[25px] font-semibold leading-[30px] tracking-[-0.4px] text-ink">{(meName || "Il tuo profilo").split(" ")[0]}</span>
+                {company?.name ? <span className="mt-0.5 max-w-full truncate text-[12px] leading-4 text-ink-2">{company.name}</span> : null}
+              </span>
+              <span className="flex flex-1 flex-col">
+                {[
+                  { value: hasLoadedOnce ? String(instructors.filter((i) => i.status === "active").length || instructors.length) : null, label: "Istruttori" },
+                  { value: hasLoadedOnce ? String(vehicles.filter((v) => v.status === "active").length || vehicles.length) : null, label: "Veicoli" },
+                ].map((st, i) => (
+                  <span key={st.label} className={cn("block py-3", i > 0 && "border-t border-[#dddddd]")}>
+                    {st.value === null ? (
+                      <SkBar w={40} h={22} />
+                    ) : (
+                      <span className="block text-[21px] font-semibold leading-[26px] tabular-nums text-ink">{st.value}</span>
+                    )}
+                    <span className="mt-0.5 block text-[12px] font-medium leading-4 text-ink">{st.label}</span>
+                  </span>
+                ))}
+              </span>
             </button>
             <nav className="hidden lg:block" aria-label="Sezioni">
               {paneGroups.map((group, groupIndex) => {
