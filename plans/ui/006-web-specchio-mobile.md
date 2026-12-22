@@ -28,12 +28,17 @@ La web app delle autoscuole deve sembrare lo stesso prodotto dell'app mobile v2 
 8. **Rifinitura** (giro su tutte le pagine a 1440, coerenza, doc) e ship finale.
 
 ## Stato
-- **Fatto**: ricognizione, piano.
-- **In corso**: Fase 1 (fondamenta).
-- **Prossimo passo**: token v2 in `assets/styles/globals.css` e `tailwind.config.ts`, poi `components/ui/line-icon.tsx`.
+- **Fatto**: ricognizione, piano. **Fase 1 (fondamenta)** — commit `6077ce9d`, su STAGING il 22/12: token v2 in `globals.css` (`rounded-card` 20, `rounded-hero` 24, colori `ink-off`/`danger`/`danger-soft`/`tile`, ombre `--shadow-v2-card(-hover)`/`float`/`fab`/`thumb`, `--shadow-card-primary` = card del mobile, testi `text-t-*` = `V2_TYPE`, curva `ease-v2`, `.v2-enter`/`.v2-enter-fast`/`.v2-fade`, respiro `v2-pulse`); `LineIcon` copiato 1:1; 36 icone 3D del mobile in `public/images/v2/3d` (@2x/@3x); `components/ui/v2/` (Icon3D, Surface, RowCard, ListSection/ListRow, EmptyState, Moment, CloseGlyph, Pressable); skeleton che respira (niente luccichio) + forme `SkListRows`/`SkRowCards`/`SkCard`/`SkSectionTitle`; Button (40 `sm`, `pill`, secondaria bianca col filo alla misura CTA, destructive a filo rosso, spento #F2F2F2/#B0B0B0, 0,97); segmentato a capsula come il mobile; dialog/alert raggio 20 e testata 60; drawer raggio 20; X nuda = `CloseGlyph`; stati di pagina senza riquadri; ombre «0 6px 16px» delle tessere → card del mobile. Doc: design system §0.3, CLAUDE.md. tsc pulito, lint pulito, unit 2810/2810.
+- **In corso**: —
+- **Prossimo passo**: Fase 2 — shell (header, menu utente, notifiche) e area personale col linguaggio del Profilo mobile (`ListSection`/`ListRow`, `Surface hero`), usando i componenti v2.
 - **Decisioni**:
   - Raggi come il mobile: `--radius` resta 12 (controlli, CTA, campi, miniature); nuovi `--radius-card` 20 (card, righe-card, pannelli, dialog) e `--radius-hero` 24 (protagonista, card a filo nei fogli).
   - Ombre: i nomi `--shadow-card*` passano ai valori `V2_SHADOW.card`; aggiunti `--shadow-float`, `--shadow-fab`, `--shadow-thumb`.
   - Icone: il set a linea del mobile (`LineIcon`) portato identico in `components/ui/line-icon.tsx`; Tabler resta per i comandi senza equivalente, con tratto 1,6 come il mobile.
   - Icone 3D: si copiano i file del mobile (stesso set), niente icone nuove.
-- **File toccati**: `plans/ui/006-web-specchio-mobile.md`.
+  - Skeleton: respiro in opacità come il mobile, il luccichio è tolto ovunque (`skeleton.tsx` e `skeleton-v2.tsx`).
+  - Segmentato a capsula (mobile §1.4: «capsula» per segmentato e interruttore), voce accesa 600.
+  - Dialog = FormSheet: raggio 20, testata 60; menu a tendina restano 12.
+  - I `rounded-2xl/3xl` esistenti NON sono rimappati a livello di token (li usa anche il backoffice, fuori perimetro): si passa a `rounded-card`/`rounded-hero` pagina per pagina.
+- **Strumenti**: sessione staging `E2E_BASE_URL=https://staging.reglo.it E2E_COMPANY_ID=655e408a-… npx playwright test --project=setup` → `tests/e2e/.auth/owner.json`; catture con lo script nello scratchpad della sessione (1440 × 900, header company, «Novità» segnata vista).
+- **File toccati**: `assets/styles/globals.css`, `components/ui/{button,dialog,alert-dialog,drawer,sheet,segmented-control,skeleton,skeleton-v2,page-states,line-icon}.tsx`, `components/ui/v2/*`, `public/images/v2/3d/*`, 8 file con l'ombra delle tessere in `components/pages/Autoscuole`, `docs/design-system.md`, `CLAUDE.md`, questo piano.
