@@ -56,15 +56,23 @@
 /* Identità senza scatola (piano 005, 20/12/2026: la card stretta «metteva ansia»):
    avatar, nome e patente in colonna con respiro, poi un riepilogo leggero a righe. */
 .idc {
-  display: flex;
-  flex-direction: column;
-  background: none;
+  /* `ProfileHeroCard` del mobile (card host di Airbnb, 342 × 227 a 390): volto e nome
+     a sinistra, numeri a destra separati da filetti. */
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border-radius: var(--r-hero);
+  box-shadow: var(--shadow-v2-card);
+  padding: 28px 24px;
+  min-height: 227px;
 }
 .idLeft {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
+  align-items: center;
+  text-align: center;
   min-width: 0;
 }
 .avatar {
@@ -72,11 +80,12 @@
   border-radius: 50%;
 }
 .name {
-  font-size: 32px;
-  line-height: 36px;
+  font-size: 25px;
+  line-height: 30px;
   font-weight: 600;
-  letter-spacing: -0.6px;
-  margin-top: 20px;
+  letter-spacing: -0.4px;
+  margin-top: 12px;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
 .nameFit {
@@ -87,45 +96,49 @@
   overflow-wrap: normal;
 }
 .lic {
-  font-size: 16px;
-  line-height: 20px;
+  font-size: 13px;
+  line-height: 16px;
   color: var(--ink2);
-  margin-top: 6px;
+  margin-top: 2px;
 }
 .flag {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
-  margin-top: 12px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
 }
 .stats {
   display: flex;
   flex-direction: column;
-  margin-top: 28px;
-  border-top: 1px solid var(--line);
+  min-width: 0;
 }
 .st {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  padding: 12px 0;
+  min-width: 0;
+}
+.st + .st {
+  border-top: 1px solid #dddddd;
 }
 .st b {
   display: block;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 26px;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .st > span {
-  font-size: 16px;
-  line-height: 20px;
-  color: var(--ink2);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 2px;
 }
 
 .acts {
@@ -145,18 +158,20 @@
 }
 
 .facts {
-  margin-top: 32px;
+  /* righe di dettaglio del mobile (`ListSection detail`): icona, testo, filetto */
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
   font-size: 16px;
 }
 .fact {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
   min-width: 0;
-  min-height: 22px;
+  min-height: 60px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
 }
 .fact svg {
   flex: none;
@@ -189,47 +204,52 @@
   min-width: 0;
 }
 .tabs {
+  /* come `FilterPills` del mobile: capsule 40, accesa nera */
   display: flex;
-  gap: 32px;
-  border-bottom: 1px solid var(--line);
+  gap: 8px;
   margin: 44px 0 32px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .tab {
   font: inherit;
-  font-size: 16px;
-  color: var(--ink2);
-  background: none;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ink);
+  background: #f0f0f0;
   border: 0;
-  padding: 0 0 16px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 20px;
   position: relative;
-  display: flex;
-  gap: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   white-space: nowrap;
   cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    transform 160ms var(--ease);
 }
 .tab .n {
-  color: var(--ink3);
-}
-.tab:hover {
-  color: var(--ink);
-}
-.tabOn {
-  color: var(--ink);
-  font-weight: 500;
-}
-.tabOn .n {
   color: var(--ink2);
 }
-.tabOn::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
+.tab:hover {
+  background: #e6e6e6;
+}
+.tab:active {
+  transform: scale(0.96);
+}
+.tabOn,
+.tabOn:hover {
   background: var(--ink);
+  color: #fff;
+  font-weight: 600;
+}
+.tabOn .n {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 /* ombra corta e morbida delle card di Airbnb (Tiziano, 20/12: «qualcosa con ombra»), bordo appena accennato */
@@ -268,21 +288,32 @@
   gap: 16px;
 }
 .tile {
+  /* tessere di «Allenati» / «Tutti gli argomenti» del mobile: riquadro grigio
+     con l'icona 3D al centro, didascalia sotto */
   font: inherit;
   color: inherit;
   text-align: left;
-  background: var(--bg);
+  background: none;
+  border: 0;
   border-radius: var(--r-card);
-  box-shadow: var(--shadow-v2-card);
-  padding: 20px 20px 18px;
-  min-height: 156px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   cursor: pointer;
-  transition: box-shadow 200ms var(--ease), transform 150ms var(--ease);
+  transition: transform 150ms var(--ease);
 }
-.tile:hover {
-  box-shadow: var(--shadow-v2-card-hover);
+.tile:hover .tileIc {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  padding: 18% 26%;
+  margin: 0;
+  background: #f7f7f7;
+  border-radius: var(--r-card);
+  user-select: none;
+  transition: background-color 200ms var(--ease);
 }
 .tile:active {
   transform: scale(0.99);
@@ -299,8 +330,8 @@
   user-select: none;
 }
 .tile h3 {
-  margin: 14px 0 0;
-  font-size: 18px;
+  margin: 12px 0 0;
+  font-size: 16px;
   font-weight: 600;
   letter-spacing: -0.3px;
 }
@@ -553,20 +584,12 @@
     margin-top: 14px;
   }
   .tiles {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .tile {
-    min-height: 0;
-    padding: 18px 20px 16px;
-  }
-  .tileIc {
-    width: 48px;
-    height: 48px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 12px;
   }
   .tile h3 {
-    font-size: 17px;
-    margin-top: 14px;
+    font-size: 15px;
+    margin-top: 10px;
   }
   .tileSub {
     font-size: 14px;

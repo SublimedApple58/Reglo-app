@@ -1570,7 +1570,7 @@ export function StudentProfile({
         </button>
         <div className={p.idc}>
           <div className={p.idLeft}>
-            {person ? <Face name={name} src={photoUrl} size={88} className={p.avatar} /> : <SkCircle size={88} />}
+            {person ? <Face name={name} src={photoUrl} size={96} className={p.avatar} /> : <SkCircle size={96} />}
             {person ? <FitName text={name} /> : <div className={p.name}><SkBar w={160} h={24} /></div>}
             <div className={p.lic}>{person ? licenseLine(license) : <SkBar w={120} h={12} />}</div>
             {flag && (

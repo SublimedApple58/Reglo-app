@@ -175,7 +175,7 @@ const StudentRow = React.memo(function StudentRow({
       onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
     >
       {selecting && <span className={cn(s.cb, on && s.cbOn)}>{on && <CheckMark />}</span>}
-      <Face name={name} size={40} />
+      <Face name={name} size={48} />
       <span style={{ minWidth: 0 }}>
         <span className={s.nm} style={{ display: "block" }}>
           {name}
@@ -256,7 +256,7 @@ export function AwaitingList({
             onClick={() => onOpen(st.id)}
             onKeyDown={(e) => (e.key === "Enter" ? onOpen(st.id) : undefined)}
           >
-            <Face name={name} size={40} />
+            <Face name={name} size={48} />
             <span style={{ minWidth: 0 }}>
               <span className={s.nm} style={{ display: "block" }}>
                 {name}
@@ -327,7 +327,7 @@ export function TodayView({
     const name = nm(p);
     const body = (
       <>
-        <Face name={name} size={40} />
+        <Face name={name} size={48} />
         <span style={{ minWidth: 0 }}>
           <span className={s.nm} style={{ display: "block" }}>
             {name}
@@ -475,7 +475,7 @@ export function LateView({
             onClick={() => onOpen(c.studentId)}
             onKeyDown={(e) => (e.key === "Enter" ? onOpen(c.studentId) : undefined)}
           >
-            <Face name={name} size={40} />
+            <Face name={name} size={48} />
             <span style={{ minWidth: 0 }}>
               <span className={s.nm} style={{ display: "block" }}>
                 {name}
@@ -514,7 +514,7 @@ export function LateView({
                 style={{ gridTemplateColumns: "40px minmax(0,1fr) auto", width: "100%", textAlign: "left" }}
                 onClick={() => onOpen(c.studentId)}
               >
-                <Face name={name} size={40} />
+                <Face name={name} size={48} />
                 <span style={{ minWidth: 0 }}>
                   <span className={s.nm} style={{ display: "block" }}>
                     {name}
@@ -587,7 +587,7 @@ export function FormerView({
             onClick={() => onOpen(r.userId, !name)}
           >
             {name ? (
-              <Face name={name} size={40} />
+              <Face name={name} size={48} />
             ) : (
               <span className={s.cb} style={{ width: 40, height: 40, borderRadius: 20, boxShadow: "none", background: "#f2f2f2", color: "#6a6a6a" }}>
                 ?
@@ -634,7 +634,7 @@ export function ListSkeleton() {
       </div>
       {Array.from({ length: 9 }).map((_, i) => (
         <div key={i} className={s.lrow} style={{ cursor: "default" }}>
-          <SkCircle size={40} />
+          <SkCircle size={48} />
           <span>
             <SkBar w={[140, 120, 160, 132][i % 4]} h={14} />
             <SkBar w={[180, 150, 200, 170][i % 4]} h={12} style={{ marginTop: 8 }} />
@@ -664,7 +664,7 @@ function GroupSkeleton() {
       </div>
       {Array.from({ length: 4 }).map((_, i) => (
         <div key={i} className={s.trow}>
-          <SkCircle size={40} />
+          <SkCircle size={48} />
           <span>
             <SkBar w={140} h={14} />
             <SkBar w={200} h={12} style={{ marginTop: 8 }} />
