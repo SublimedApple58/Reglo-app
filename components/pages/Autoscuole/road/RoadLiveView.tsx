@@ -44,6 +44,7 @@ import {
 import { Btn, IcoClose, IconBtn } from "@/components/agenda-v3/kit";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle, RowsSkeleton } from "./road-v2";
+import { SideCard } from "@/components/ui/v2";
 
 const POLL_MS = 5000;
 const MOVE_MS = 1000;
@@ -368,29 +369,33 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
       <RoadMarkerStyles />
       {/* ── colonna sinistra ── */}
       <div className="flex h-auto flex-col lg:h-[calc(100vh-300px)] lg:min-h-[520px]" data-testid="road-live-panel">
-        <RoadSectionTitle
-          title="In giro adesso"
-          aside={live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : <SkBar w={96} h={12} />}
-        />
-        {/* striscia dei numeri del mobile (`StatBox`): card grigia, filetti fra le colonne */}
-        <div className="mt-4 mb-2 grid grid-cols-3 rounded-card bg-[#f7f7f7] px-1 py-4">
-          <Kpi value={live ? sessions.length : null} label="auto in guida" />
-          <Kpi value={live ? live.atBase.length : null} label="auto in sede" divided />
-          <Kpi value={live ? markerTotal : null} label="segnalazioni" divided />
+        {/* Gerarchia del mobile (piano ui/008): protagonista «in giro adesso», due secondarie, poi righe */}
+        <div
+          className="flex min-h-[132px] items-center gap-5 rounded-hero bg-white px-6 py-5 shadow-[var(--shadow-v2-card)]"
+          data-testid="road-live-lead"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica, stesso file del mobile */}
+          <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-[72px] shrink-0 object-contain" />
+          <span className="min-w-0">
+            <span className="block text-[22px] font-semibold leading-[28px] tracking-[-0.3px] text-ink">
+              {!live ? <SkBar w={170} h={22} /> : sessions.length === 0 ? "Nessuna guida in corso" : sessions.length === 1 ? "1 auto in giro adesso" : `${sessions.length} auto in giro adesso`}
+            </span>
+            <span className="mt-1 block text-[14px] leading-[1.4] text-ink-2">
+              {live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : <SkBar w={96} h={12} />}
+              {live && sessions.length === 0 ? " · le auto in Road compaiono qui e sulla mappa" : null}
+            </span>
+          </span>
+        </div>
+        <div className="mt-3 mb-2 grid grid-cols-2 gap-3">
+          <SideCard className="min-h-[112px]" art="/images/v2/3d/auto@3x.png" n={live ? live.atBase.length : null} label="Auto in sede" />
+          <SideCard className="min-h-[112px]" art="/images/v2/3d/pin@3x.png" n={live ? markerTotal : null} label="Segnalazioni" />
         </div>
 
         <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
           {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} car /> : null}
           {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
-          {live && sessions.length === 0 ? (
-            <div className={cn("py-6", FADE)} data-testid="road-live-empty">
-              <p className="text-[16px] text-[#222222]">Nessuna guida in corso</p>
-              <p className="mt-1 text-[14px] leading-[1.45] text-[#6a6a6a]">
-                Quando un istruttore entra in Road, la sua auto compare qui e sulla mappa.
-              </p>
-            </div>
-          ) : null}
+          {live && sessions.length === 0 ? <span data-testid="road-live-empty" hidden /> : null}
 
           {sessions.length ? (
             <div className={cn("pt-2", FADE)}>
@@ -515,16 +520,6 @@ function LegendChip({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Kpi({ value, label, divided }: { value: number | null; label: string; divided?: boolean }) {
-  return (
-    <div className={cn("px-4", divided && "border-l border-[#dddddd]")}>
-      <b className="block text-[20px] font-semibold tabular-nums leading-6 text-[#222222]">
-        {value ?? <SkBar w={24} h={20} className="my-1.5" />}
-      </b>
-      <span className="mt-0.5 block text-[13px] leading-4 text-[#6a6a6a]">{label}</span>
-    </div>
-  );
-}
 
 function SelectedCard({
   s,
