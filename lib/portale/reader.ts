@@ -63,6 +63,20 @@ export async function detectFirewallBlock(page: Page, status: number | null): Pr
 
 export type PortaleRunMode = "dry-run" | "login";
 
+/** Esito del form PIN (accesso alle app «Richiesta patenti» / «Prenotazione esame»). */
+export type PortalePinResult = { ok: boolean; outcome: "pin-ok" | "pin-rejected" | "pin-form-missing" | "pin-unavailable" | "pin-already-used"; message: string | null };
+
+export type PortaleAfterLoginHelpers = {
+  /**
+   * Compila e invia UNA volta il form PIN della pagina «SSO - Pin Validation»
+   * (campo `loginView.pin`). Il POST passa solo verso l'action di quel form e
+   * una volta sola; dopo, per 20 secondi, passano al massimo 2 POST di
+   * navigazione del passaggio SSO verso l'app (pagina che si invia da sola).
+   * PIN rifiutato = `recordPortaleCheck(false)`: il lettore non riparte da solo.
+   */
+  submitPin: (page: Page) => Promise<PortalePinResult>;
+};
+
 export type PortaleRunResult = {
   mode: PortaleRunMode;
   ok: boolean;
@@ -109,7 +123,15 @@ export async function runPortaleReader(opts: {
   mode: PortaleRunMode;
   shotsDir?: string;
   /** Dopo un accesso riuscito, nella stessa sessione (un solo login per giro). Solo navigazione GET. */
-  afterLogin?: (page: Page) => Promise<void>;
+  afterLogin?: (page: Page, helpers: PortaleAfterLoginHelpers) => Promise<void>;
+  /**
+   * Fonte del PIN, letta solo al momento dell'invio e mai conservata (in locale:
+   * Portachiavi di macOS, vedi `scripts/gestionale/reg882-portale-w0.ts`).
+   * Senza fonte il form PIN non si tocca.
+   */
+  pinProvider?: () => string | null;
+  /** Quanti invii del form PIN in questo giro (uno per app). Predefinito 1. */
+  maxPinSubmits?: number;
   /**
    * POST di passaggio SSO verso un'applicazione del Portale
    * (`DISPATCH_POST_PATH`): passa solo se questa funzione dice sì (una volta
@@ -117,12 +139,14 @@ export async function runPortaleReader(opts: {
    * per entrare in «Richiesta patenti» e «Prenotazione esame».
    */
   takeDispatchPermit?: () => boolean;
+  /** false = nessuno screenshot (W0: le pagine dopo il login hanno dati dell'autoscuola). */
+  screenshots?: boolean;
   /** Profilo del browser persistente (cookie del firewall tra un giro e l'altro). Fuori dal repo. */
   profileDir?: string;
 }): Promise<PortaleRunResult> {
   const { companyId, mode } = opts;
   const shotsDir = opts.shotsDir ?? path.join(os.tmpdir(), "reglo-portale");
-  fs.mkdirSync(shotsDir, { recursive: true });
+  if (opts.screenshots !== false) fs.mkdirSync(shotsDir, { recursive: true });
 
   const result: PortaleRunResult = {
     mode,
@@ -164,6 +188,11 @@ export async function runPortaleReader(opts: {
   let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null;
   let loginPostArmed = false;
   let loginPostUsed = false;
+  // Form PIN: permesso armato su origin+path dell'action del form, consumato alla prima richiesta.
+  let pinPostPermit: string | null = null;
+  let pinSubmits = 0;
+  let ssoHandoffUntil = 0;
+  let ssoHandoffLeft = 0;
 
   try {
     const ctxOpts = { locale: "it-IT", userAgent: DESKTOP_UA, viewport: { width: 1280, height: 800 }, timezoneId: "Europe/Rome" };
@@ -198,6 +227,22 @@ export async function runPortaleReader(opts: {
       try {
         const u = new URL(req.url());
         if (method === "POST" && isFirewallSensorPost(u)) return route.continue();
+        if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
+          pinPostPermit = null;
+          result.allowedPosts.push(`POST ${u.pathname} (PIN)`);
+          return route.continue();
+        }
+        if (
+          method === "POST" &&
+          u.origin === PORTALE_ORIGIN &&
+          req.isNavigationRequest() &&
+          Date.now() < ssoHandoffUntil &&
+          ssoHandoffLeft > 0
+        ) {
+          ssoHandoffLeft--;
+          result.allowedPosts.push(`POST ${u.pathname} (passaggio dopo il PIN)`);
+          return route.continue();
+        }
         if (
           method === "POST" &&
           u.origin === PORTALE_ORIGIN &&
@@ -259,9 +304,11 @@ export async function runPortaleReader(opts: {
     // Se il campo password è ancora lì lo svuoto prima di qualsiasi screenshot.
     const passwordStillThere = await page.$(SEL.password).then((h) => Boolean(h));
     if (passwordStillThere) await page.fill(SEL.password, "").catch(() => null);
-    const shot = path.join(shotsDir, `login-${Date.now()}.png`);
-    await page.screenshot({ path: shot }).catch(() => null);
-    result.screenshot = shot;
+    if (opts.screenshots !== false) {
+      const shot = path.join(shotsDir, `login-${Date.now()}.png`);
+      await page.screenshot({ path: shot }).catch(() => null);
+      result.screenshot = shot;
+    }
 
     // Blocco del firewall dopo l'invio: non è un errore di credenziali, non si registra come accesso fallito.
     const blockedAfterLogin = await detectFirewallBlock(page, nav?.status() ?? null);
@@ -310,10 +357,53 @@ export async function runPortaleReader(opts: {
     result.outcome = "logged-in";
     result.message = errorText;
     await recordPortaleCheck(companyId, true, null);
+    const submitPin = async (p: Page): Promise<PortalePinResult> => {
+      if (pinSubmits >= (opts.maxPinSubmits ?? 1)) {
+        return { ok: false, outcome: "pin-already-used", message: "Form PIN già inviato in questo giro: niente altri invii." };
+      }
+      const field = await p.$("input[name='loginView.pin']");
+      if (!field) return { ok: false, outcome: "pin-form-missing", message: "La pagina non ha il campo PIN atteso." };
+      const action = await field.evaluate((el) => {
+        const f = (el as HTMLInputElement).form;
+        return f ? f.action : null;
+      });
+      if (!action) return { ok: false, outcome: "pin-form-missing", message: "Il campo PIN non sta in un form." };
+      const target = new URL(action, p.url());
+      if (target.origin !== PORTALE_ORIGIN) return { ok: false, outcome: "pin-form-missing", message: "Il form PIN punta fuori dal Portale: fermo." };
+      let pin = opts.pinProvider?.() ?? null;
+      if (!pin) return { ok: false, outcome: "pin-unavailable", message: "PIN non disponibile." };
+      pinSubmits++;
+      await field.fill(pin);
+      pin = null;
+      pinPostPermit = `${target.origin}${target.pathname}`;
+      ssoHandoffUntil = Date.now() + 20_000;
+      ssoHandoffLeft = 2;
+      const submit =
+        (await p.$("input[type='submit'][name*='Pin_executePinValidation'], button[name*='Pin_executePinValidation']")) ??
+        (await p.$("form input[type='submit'], form button[type='submit']"));
+      if (!submit) {
+        pinPostPermit = null;
+        await field.fill("").catch(() => null);
+        return { ok: false, outcome: "pin-form-missing", message: "Bottone «Conferma» del PIN non trovato." };
+      }
+      await Promise.all([p.waitForNavigation({ waitUntil: "domcontentloaded" }).catch(() => null), submit.click()]);
+      await p.waitForLoadState("load").catch(() => null);
+      await p.waitForTimeout(2000);
+      pinPostPermit = null;
+      const stillPin = await p.$("input[name='loginView.pin']").then((h) => Boolean(h));
+      if (stillPin) {
+        await p.fill("input[name='loginView.pin']", "").catch(() => null);
+        const err = (await readVisibleError(p)) ?? "Il Portale non ha accettato il PIN.";
+        await recordPortaleCheck(companyId, false, `PIN: ${err}`);
+        return { ok: false, outcome: "pin-rejected", message: err };
+      }
+      return { ok: true, outcome: "pin-ok", message: null };
+    };
+
     if (opts.afterLogin) {
       // Un errore durante l'esplorazione non cambia l'esito dell'accesso.
       try {
-        await opts.afterLogin(page);
+        await opts.afterLogin(page, { submitPin });
       } catch (err) {
         result.message = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Esplorazione interrotta";
         if (/firewall|403|429/i.test(result.message)) result.outcome = "firewall-blocked";
