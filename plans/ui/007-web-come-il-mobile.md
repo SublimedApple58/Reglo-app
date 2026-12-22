@@ -41,10 +41,14 @@ Priorità: fluidità, esperienza, Airbnb; animazioni web più libere. Agenda: di
 8. **Giro finale** sulle tavole: ciò che non sembra lo stesso prodotto si rifà. Staging.
 
 ## Stato
-- **Fatto**: piano; tab centrali con le icone 3D del set mobile (Road = spillo), su staging (deploy success). Simulatore spento.
-- **In corso**: Blocco A.
-- **Prossimo passo**: Blocco A — rifare «Il tuo profilo» e la barra delle Impostazioni con la testata e la card profilo del mobile.
+- **Fatto**:
+  - piano; tab centrali con le icone 3D del set mobile (Road = spillo). Simulatore spento.
+  - **Blocco A — Tu** (staging, deploy staging success): colonna «Tu» con titolo, card profilo orizzontale come `ProfileHeroCard` (volto e nome, istruttori e veicoli), sezioni a righe; «Il tuo profilo» a sezioni «Contatti» (foto, nome, email, password) e «Autoscuola»; «Segretaria» senza AI. Tavola `web-come-mobile/A-tu.png`.
+  - **Blocco B — Allievi** (staging, deploy staging success): fasi a capsula come `FilterPills`, righe senza fili né intestazioni con volto 48; scheda con card d'identità `ProfileHeroCard`, righe di dettaglio, schede a capsula, tessere grigie con l'icona 3D e la didascalia sotto. Tavole `B-allievi.png`, `B-scheda.png` (mobile ricostruito dal codice: non c'erano catture della lista istruttore).
+- **In corso**: Blocco C — Risorse.
+- **Prossimo passo**: Blocco C — Istruttori, Veicoli, Luoghi, Ore guida, Pagellino e Aspetto come le schermate del mobile (titolo grande, righe con volto o icona, card), tavole, staging.
 - **Decisioni**:
-  - Niente build, export o simulatore per i riferimenti (disco pieno il 22/12): solo catture esistenti e codice.
+  - Niente build, export o simulatore per i riferimenti (disco pieno il 22/12): solo catture esistenti e codice. Dove manca una cattura, il mobile si ricostruisce in HTML dal codice (`web-come-mobile/ref/`) e la tavola lo dice.
   - Nome: «Segretaria» ovunque (tab, pagina, menu); «AI» tolto dal titolo, resta nella descrizione.
-- **File toccati**: —
+  - Deploy verificato = deployment Vercel dell'ambiente **staging** per lo sha (non lo stato del commit, che segna la preview).
+- **File toccati**: `AutoscuoleResourcesPage.tsx`, `AutoscuoleAreaPersonalePage.tsx`, `AutoscuoleVoicePage.tsx`, `VoiceInactiveState.tsx`, `students-v2/{students,profile}.module.css`, `students-v2/{views,StudentProfile}.tsx`.
