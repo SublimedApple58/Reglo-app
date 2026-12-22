@@ -31,7 +31,7 @@ import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
-import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, fail, type Boot, type PanelContent } from "./panel-kit";
+import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type NewType = "guida" | "gruppo" | "esame" | "blocco";
 export type NewSeed = {
@@ -56,8 +56,6 @@ export type NewCtx = {
 
 export const NEW_TITLE: Record<NewType, string> = { guida: "Nuova guida", gruppo: "Nuova guida di gruppo", esame: "Nuovo esame", blocco: "Nuovo blocco" };
 
-const DURATIONS = [30, 60, 90, 120] as const;
-const durLabel = (m: number) => (m === 30 ? "30 min" : m === 60 ? "1 ora" : m === 90 ? "1 h 30" : `${m / 60} ore`);
 const dateOf = (day: string, min: number) => {
   const [y, m, d] = day.split("-").map(Number);
   return new Date(y, m - 1, d, Math.floor(min / 60), min % 60);
@@ -535,9 +533,9 @@ export function useNew(c: NewCtx | null): PanelContent | null {
             <SegmentedControl
               fluid
               className={s.segLg}
-              value={(DURATIONS as readonly number[]).includes(dur) ? String(dur) : null}
+              value={String(dur)}
               onChange={(v) => c.onSeed({ ...seed, slot: { ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) } })}
-              options={DURATIONS.map((m) => ({ value: String(m), label: durLabel(m) }))}
+              options={durationOptions(lessonDurations(boot, slot.instructorId), dur)}
             />
           </div>
           {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
