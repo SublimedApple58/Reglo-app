@@ -501,7 +501,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         <StudentsLead
           students={boot.students}
           order={order}
-          side={shownTabs.filter((t) => ["oggi", "attesa", "tardive", "teoria"].includes(t.v))}
           onGo={(t) => (t.kind === "student" ? openStudent(t.id) : setView(t.view as View))}
         />
       ) : null}

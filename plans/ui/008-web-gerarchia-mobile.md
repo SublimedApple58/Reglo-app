@@ -31,10 +31,12 @@ Tutte le funzioni restano: filtri, ricerca, azioni, selezione.
   - Blocco 4 Ore guida: protagonista col totale 56, secondarie «agenda occupata» e «fuori orario», via la banda.
   - Blocco 5 Road: protagonista «in giro adesso» con l'icona 3D, secondarie «auto in sede» e «segnalazioni».
   - Blocco 6 Utenti: protagonista (inviti da accettare o totale), righe a una riga su due elenchi, email nel dettaglio. Segretaria (momento a tutta pagina), Sala quiz e Quiz dell'allievo avevano già protagonista e card del mobile: invariati.
-- **In corso**: deploy e tavole PRIMA | DOPO | MOBILE dei blocchi 2–6.
+  - Correzioni di Tiziano (22/12, valgono per tutto il giro): niente card fatte solo di numero + icona (tolte le secondarie su Allievi, Istruttori, Veicoli, Road; su Ore guida le misure stanno dentro la protagonista); righe a peso regolare con 2-3 informazioni (la cosa urgente prende il posto della patente/targa; istruttore, guide da pagare, uso del veicolo ed email nel dettaglio). Ore guida: il totale grande = guide con la presenza segnata, «In agenda» = tutto il non annullato (spiega 0 h contro 11h 30m su staging).
+- **In corso**: deploy delle correzioni e tavole PRIMA | DOPO | MOBILE di tutti i blocchi.
 - **Prossimo passo**: giro finale sulle tavole `giro2/`; rifare ciò che sembra ancora il PRIMA.
 - **Decisioni**:
   - Righe su due elenchi affiancati a 1440, così la pagina non sembra una tabella né un telefono allargato.
   - Protagonista Allievi in ordine: esame di teoria nei prossimi 30 giorni → pronti per l'esame → guide da pagare → allievi in guida.
+  - Card secondarie tolte e non trasformate: le capsule del mobile restano il filtro con i numeri, una card doppione no; `SideCard` tolta dal kit.
   - Blocchi 2–6 pubblicati insieme: Vercel impiega ~15 minuti per deploy di staging.
 - **File toccati**: `students-v2/{views,StudentsV2Page,StudentProfile}.tsx`, `students-v2/{students,profile}.module.css`, `ui/v2/{lead.tsx,index.ts}`, `tabs/{Instructors,Vehicles}Tab.tsx`, `AutoscuoleOreGuidaPage.tsx`, `road/RoadLiveView.tsx`, `AdminUsers/AdminUsersPage.tsx`.

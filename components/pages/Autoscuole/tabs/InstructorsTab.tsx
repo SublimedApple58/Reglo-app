@@ -26,7 +26,7 @@ import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/Absence
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
 import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { LeadCard, LeadRow, SideCard } from "@/components/ui/v2";
+import { LeadCard, LeadRow } from "@/components/ui/v2";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -80,16 +80,14 @@ interface InstructorsTabProps {
 type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice";
 
 
-/** Riga della lista (tavola 1): avatar, nome ed email, settimana tipo, assenze. */
+/** Riga della lista: avatar, nome, sotto settimana tipo e assenza (l’email sta nella scheda). */
 function InstructorRow({
   instructor,
-  email,
   week,
   absence,
   onOpen,
 }: {
   instructor: InstructorDetail;
-  email: string | null | undefined;
   week: { text: string; todo: boolean };
   absence: string;
   onOpen: () => void;
@@ -108,7 +106,7 @@ function InstructorRow({
         <div className="truncate text-[16px] leading-5 text-ink">{instructor.name}</div>
         <div className="mt-0.5 truncate text-[14px] leading-[18px] text-ink-2">
           <span className={week.todo ? "text-ink" : undefined}>{week.text}</span>
-          {absence ? ` · ${absence}` : email ? ` · ${email}` : ""}
+          {absence ? ` · ${absence}` : ""}
         </div>
       </div>
       <span className="text-ink-2">
@@ -213,10 +211,8 @@ export default function InstructorsTab({
         {!q ? (
           (() => {
             const missing = instructors.filter((i) => weekOf(i).todo);
-            const absent = instructors.filter((i) => nextAbsenceLabel(overview, i.id)).length;
-            const autonomous = instructors.filter((i) => i.autonomousMode).length;
             return (
-              <LeadRow className="mb-8 md:grid-cols-2 [&>*:first-child]:md:col-span-2">
+              <LeadRow className="mb-8">
                 {missing.length ? (
                   <LeadCard
                     art="/images/v2/3d/agenda@3x.png"
@@ -236,8 +232,6 @@ export default function InstructorsTab({
                     onCta={() => setAdding(true)}
                   />
                 )}
-                <SideCard art="/images/v2/3d/clessidra@3x.png" n={overview ? absent : null} label="In ferie o malattia" />
-                <SideCard art="/images/v2/3d/chiavi@3x.png" n={autonomous} label="In gestione autonoma" />
               </LeadRow>
             );
           })()
@@ -247,7 +241,6 @@ export default function InstructorsTab({
           <InstructorRow
             key={instructor.id}
             instructor={instructor}
-            email={overview?.emails[instructor.id]}
             week={weekOf(instructor)}
             absence={nextAbsenceLabel(overview, instructor.id)}
             onOpen={() => open(instructor.id)}

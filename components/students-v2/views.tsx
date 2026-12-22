@@ -11,6 +11,7 @@ import * as React from "react";
 
 import { Btn, Face, IcoChev, IcoDots, IcoFilters, IcoPlus, IconBtn } from "@/components/agenda-v3/kit";
 import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
 import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import { formatStoredName, formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
@@ -125,11 +126,12 @@ const StudentRow = React.memo(function StudentRow({
   onOpen: (id: string) => void;
 }) {
   const name = nameOf(st, order);
-  const todo = todoOf(st);
-  // Riga del mobile: volto, nome e UNA riga (patente · istruttore · avanzamento), più la cosa da fare in nero.
+  const todo = urgentOf(st);
+  // Riga del mobile: volto, nome e UNA riga corta (2-3 informazioni). Se c'è una cosa urgente prende il posto
+  // della patente, in nero a peso regolare; istruttore e guide da pagare stanno nella scheda.
   const progress =
     phase === "teoria" ? theoryOf(st).label : phase === "attesa" ? `Iscritto il ${dayMonth(st.createdAt)}` : hoursOf(st).label;
-  const line = [rowSub(st, instructors), progress].filter(Boolean).join(" · ");
+  const line = [todo ? null : st.licenseCategory ? pathLabel(st) : null, progress].filter(Boolean).join(" · ");
   return (
     <button
       type="button"
@@ -145,7 +147,7 @@ const StudentRow = React.memo(function StudentRow({
           {name}
         </span>
         <span className={s.sub} style={{ display: "block" }}>
-          {todo ? <span className={cn(todo.strong && s.subTodo)}>{todo.label}</span> : null}
+          {todo ? <span className={s.subTodo}>{todo}</span> : null}
           {todo && line ? " · " : null}
           {line || (todo ? null : " ")}
         </span>
@@ -155,7 +157,19 @@ const StudentRow = React.memo(function StudentRow({
   );
 });
 
-/* ── Testa della lista: la card protagonista e due secondarie (gerarchia del mobile) ── */
+/** La cosa urgente della riga: tutto ciò che `todoOf` segnala tranne le guide da pagare (stanno nella scheda e nella protagonista). */
+function urgentOf(st: Student): string | null {
+  const t = todoOf(st);
+  if (!t) return null;
+  if ((st.manualUnpaid ?? 0) > 0 && !st.bookingBlocked) {
+    if (st.neverAccessed) return "Non è mai entrato nell'app";
+    if (st.examReady && st.studentPhase === "PRATICA") return "Pronto per l'esame";
+    return null;
+  }
+  return t.label;
+}
+
+/* ── Testa della lista: UNA card protagonista (gerarchia del mobile); i numeri stanno nelle capsule ── */
 
 export type LeadTarget = { kind: "student"; id: string } | { kind: "view"; view: string };
 
@@ -189,13 +203,10 @@ function soonestExam(list: Student[]) {
 export function StudentsLead({
   students,
   order,
-  side,
   onGo,
 }: {
   students: Student[];
   order: StudentNameOrder;
-  /** le due card secondarie: le prime fasi «da guardare» della pagina (oggi, in attesa, tardive, teoria) */
-  side: Array<{ v: string; label: string; n: number | null }>;
   onGo: (t: LeadTarget) => void;
 }) {
   const lead = React.useMemo(() => {
@@ -241,13 +252,6 @@ export function StudentsLead({
     };
   }, [students, order]);
 
-  const SIDE_ART: Record<string, string> = {
-    oggi: "/images/v2/3d/calendario@3x.png",
-    attesa: "/images/v2/3d/clessidra@3x.png",
-    tardive: "/images/v2/3d/barriera@3x.png",
-    teoria: "/images/v2/3d/libri@3x.png",
-  };
-
   return (
     <div className={s.lead}>
       <button type="button" className={s.leadMain} onClick={() => onGo(lead.go)}>
@@ -258,13 +262,6 @@ export function StudentsLead({
         </span>
         <span className={s.leadCta}>{lead.cta}</span>
       </button>
-      {side.slice(0, 2).map((c) => (
-        <button key={c.v} type="button" className={s.leadSide} onClick={() => onGo({ kind: "view", view: c.v })}>
-          <img src={SIDE_ART[c.v] ?? SIDE_ART.oggi} alt="" className={s.leadSideArt} draggable={false} />
-          <span className={cn(s.leadN, s.num)}>{c.n === null ? <SkBar w={28} h={24} /> : c.n}</span>
-          <span className={s.leadSideLabel}>{c.label}</span>
-        </button>
-      ))}
     </div>
   );
 }

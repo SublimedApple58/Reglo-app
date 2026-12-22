@@ -25,7 +25,7 @@ import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { roadCarImages } from "@/lib/autoscuole/road/symbols";
 import { nearestCarColor } from "@/lib/autoscuole/road/car-colors";
 import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { LeadCard, LeadRow, SideCard } from "@/components/ui/v2";
+import { LeadCard, LeadRow } from "@/components/ui/v2";
 
 type VehicleDetail = {
   id: string;
@@ -123,15 +123,8 @@ export default function VehiclesTab({
   availabilityEditor,
 }: VehiclesTabProps) {
 
-  const nameOf = (id: string) => instructors.find((i) => i.id === id)?.name ?? "";
   // Senza colore proprio l'auto prende la tinta del suo istruttore, come su Reglo Road.
   const tintOf = (v: VehicleDetail) => instructors.find((i) => i.id === v.assignedInstructorId)?.color ?? null;
-  const usageText = (v: VehicleDetail) =>
-    v.assignedInstructorId
-      ? `Esclusivo · ${nameOf(v.assignedInstructorId) || "istruttore"}`
-      : v.poolInstructorIds.length
-        ? `Pool · ${v.poolInstructorIds.length} ${v.poolInstructorIds.length === 1 ? "istruttore" : "istruttori"}`
-        : "Aperto";
   const hoursText = (v: VehicleDetail): { text: string; strong: boolean } => {
     if (v.status === "inactive") return { text: "Disattivato", strong: true };
     if (v.status === "maintenance") return { text: "In manutenzione", strong: true };
@@ -183,9 +176,8 @@ export default function VehiclesTab({
               (() => {
                 const noHours = vehicles.filter((v) => v.status === "active" && hoursText(v).text === "Orari da impostare");
                 const off = vehicles.filter((v) => v.status !== "active");
-                const moto = vehicles.filter((v) => isMotoLicenseCategory(v.licenseCategory)).length;
                 return (
-                  <LeadRow className="mb-8 md:grid-cols-2 [&>*:first-child]:md:col-span-2">
+                  <LeadRow className="mb-8">
                     {noHours.length ? (
                       <LeadCard
                         art="/images/v2/3d/agenda@3x.png"
@@ -214,8 +206,6 @@ export default function VehiclesTab({
                         onCta={openCreateVehicle}
                       />
                     )}
-                    <SideCard art="/images/v2/3d/auto@3x.png" n={vehicles.length - moto} label="Auto" />
-                    <SideCard art="/images/v2/3d/moto@3x.png" n={moto} label="Moto" />
                   </LeadRow>
                 );
               })()
@@ -237,8 +227,9 @@ export default function VehiclesTab({
                     <div className="min-w-0">
                       <div className="truncate text-[16px] leading-5 text-ink">{vehicle.name}</div>
                       <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">
-                        {[vehicle.plate, `${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`, usageText(vehicle)].filter(Boolean).join(" · ")}
-                        {hours.strong ? <span className="text-ink">{` · ${hours.text}`}</span> : null}
+                        {/* 2-3 informazioni come il mobile: lo stato urgente prende il posto della targa; l'uso sta nel dettaglio */}
+                        {hours.strong ? <span className="text-ink">{hours.text}</span> : vehicle.plate}
+                        {`${hours.strong || vehicle.plate ? " · " : ""}${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`}
                       </div>
                     </div>
                   </div>

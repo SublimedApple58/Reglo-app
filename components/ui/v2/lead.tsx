@@ -3,12 +3,12 @@
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
-import { SkBar } from "@/components/ui/skeleton-v2";
 
 /**
  * Gerarchia delle pagine del mobile (piano ui/008): UNA card protagonista
- * grande con la cosa più importante, poi al massimo due card secondarie, poi
- * righe. `LeadRow` le mette in fila (protagonista larga, secondarie strette).
+ * grande con la cosa più importante, poi capsule e righe. Niente card fatte
+ * solo di un numero e un'icona (Tiziano, 22/12/2026): i numeri stanno nelle
+ * capsule o dentro la protagonista.
  */
 
 type Art = string;
@@ -85,40 +85,6 @@ export function LeadCard({
           {cta}
         </span>
       ) : null}
-    </Tag>
-  );
-}
-
-/** Secondaria: tessera grigia 20, numero grande in basso, icona 3D in alto a destra. */
-export function SideCard({
-  art,
-  n,
-  label,
-  onClick,
-  className,
-}: {
-  art: Art;
-  n: React.ReactNode | null;
-  label: React.ReactNode;
-  onClick?: () => void;
-  className?: string;
-}) {
-  const Tag = onClick ? "button" : "div";
-  return (
-    <Tag
-      {...(onClick ? { type: "button" as const, onClick } : {})}
-      className={cn(
-        "relative flex min-h-[168px] w-full flex-col justify-end rounded-card bg-[#f7f7f7] px-[22px] py-5 text-left transition-[background-color,transform] duration-200 ease-v2",
-        onClick && "cursor-pointer hover:bg-[#efefef] active:scale-[0.99]",
-        className,
-      )}
-    >
-      {/* eslint-disable-next-line @next/next/no-img-element -- icone 3D statiche */}
-      <img src={art} alt="" draggable={false} className="absolute right-4 top-4 size-16 select-none object-contain" />
-      <span className="text-[32px] font-semibold leading-[38px] tracking-[-0.6px] tabular-nums text-ink">
-        {n === null ? <SkBar w={32} h={26} /> : n}
-      </span>
-      <span className="mt-0.5 text-[15px] leading-5 text-ink-2">{label}</span>
     </Tag>
   );
 }

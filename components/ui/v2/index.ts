@@ -12,4 +12,4 @@ export { ListSection, ListRow } from "./list";
 export { EmptyState, Moment } from "./empty-state";
 export { CloseGlyph } from "./close-glyph";
 export { Pressable } from "./pressable";
-export { LeadRow, LeadCard, SideCard } from "./lead";
+export { LeadRow, LeadCard } from "./lead";

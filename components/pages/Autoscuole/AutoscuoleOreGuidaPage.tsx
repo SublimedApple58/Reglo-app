@@ -21,7 +21,6 @@ import { cn } from "@/lib/utils";
 import type { InstructorHoursRange } from "@/lib/actions/autoscuole.actions";
 import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occupancy";
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
-import { LeadRow, SideCard } from "@/components/ui/v2";
 
 /**
  * Ore guida — overlay standalone (proto `section-ore`): raggiungibile SOLO
@@ -325,40 +324,40 @@ function AutoscuoleOreGuidaPageInner() {
             )}
           </div>
 
-          {/* Gerarchia del mobile (piano ui/008): protagonista col totale grande, due secondarie
-              (agenda occupata, fuori orario), poi le card degli istruttori. */}
+          {/* Gerarchia del mobile (piano ui/008): UNA protagonista. Il totale grande sono le guide SVOLTE
+              (presenza segnata); dentro la stessa card, con i filetti come `ProfileHeroCard`, quanto
+              dell'agenda è preso (anche le guide ancora da segnare) e il fuori orario. */}
           {data !== null ? (
-            <LeadRow className="mb-3">
-              <div className="flex min-h-[168px] flex-col justify-center rounded-hero bg-white px-8 py-7 shadow-[var(--shadow-v2-card)]">
+            <div className="v2-enter mb-10 flex flex-col gap-6 rounded-hero bg-white px-8 py-7 shadow-[var(--shadow-v2-card)] md:flex-row md:items-center md:justify-between">
+              <div className="min-w-0">
                 <div className="text-[56px] font-semibold leading-[64px] tracking-[-1.5px] tabular-nums text-ink">
                   {hoursHero(teamTotalMinutes).value}
                   <span className="text-[24px] tracking-[-0.5px]">{` ${hoursHero(teamTotalMinutes).unit}`}</span>
                 </div>
                 <div className="mt-1 text-[16px] leading-[22px] text-ink-2">
-                  {`${teamGuides} ${teamGuides === 1 ? "guida fatta" : "guide fatte"} · ${label.toLowerCase()}`}
+                  {`${teamGuides === 1 ? "1 guida fatta" : `${teamGuides} guide fatte`} · ${label.toLowerCase()}`}
                   {teamTheoryMinutes > 0 ? ` · lezione teorica ${formatMinutesAsHours(teamTheoryMinutes)}` : ""}
                 </div>
+                <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">Contano le guide con la presenza segnata</div>
               </div>
-              <SideCard
-                art="/images/v2/3d/agenda@3x.png"
-                n={
-                  meta.measuredUntil === null || teamOccupancy.availableMinutes <= 0
-                    ? "—"
-                    : `${Math.round(teamOccupancy.ratio * 100)}%`
-                }
-                label={
-                  teamOccupancy.availableMinutes > 0
-                    ? `Agenda occupata · ${formatMinutesAsHours(teamOccupancy.busyMinutes)} su ${formatMinutesAsHours(teamOccupancy.availableMinutes)}`
-                    : "Agenda occupata"
-                }
-              />
-              <SideCard art="/images/v2/3d/clessidra@3x.png" n={formatMinutesAsHours(teamOutsideMinutes)} label="Fuori orario" />
-            </LeadRow>
-          ) : null}
-          {data !== null && entries.length > 0 ? (
-            <p className="mb-8 text-[13px] leading-[1.5] text-ink-2">
-              Occupata = guide, esami e gruppi non annullati sulle ore già trascorse; disponibili = fasce in agenda meno ferie, malattia, teoria, blocchi e chiusure.
-            </p>
+              <div className="grid shrink-0 grid-cols-2">
+                {[
+                  {
+                    v: teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null ? formatMinutesAsHours(teamOccupancy.busyMinutes) : "—",
+                    l:
+                      teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null
+                        ? `In agenda · ${Math.round(teamOccupancy.ratio * 100)}% di ${formatMinutesAsHours(teamOccupancy.availableMinutes)}`
+                        : "In agenda",
+                  },
+                  { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
+                ].map((st, i) => (
+                  <div key={st.l} className={i > 0 ? "border-l border-[#dddddd] pl-6 pr-2" : "pr-6"}>
+                    <div className="text-[22px] font-semibold leading-7 tabular-nums text-ink">{st.v}</div>
+                    <div className="mt-0.5 text-[13px] leading-4 text-ink-2">{st.l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
           ) : null}
 
           {data === null && loading ? (

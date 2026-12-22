@@ -44,7 +44,6 @@ import {
 import { Btn, IcoClose, IconBtn } from "@/components/agenda-v3/kit";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle, RowsSkeleton } from "./road-v2";
-import { SideCard } from "@/components/ui/v2";
 
 const POLL_MS = 5000;
 const MOVE_MS = 1000;
@@ -382,14 +381,12 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
             </span>
             <span className="mt-1 block text-[14px] leading-[1.4] text-ink-2">
               {live ? `${shortDay(live.now)} · ${hhmm(live.now)}` : <SkBar w={96} h={12} />}
+              {live && live.atBase.length ? ` · ${live.atBase.length === 1 ? "1 auto in sede" : `${live.atBase.length} in sede`}` : null}
               {live && sessions.length === 0 ? " · le auto in Road compaiono qui e sulla mappa" : null}
             </span>
           </span>
         </div>
-        <div className="mt-3 mb-2 grid grid-cols-2 gap-3">
-          <SideCard className="min-h-[112px]" art="/images/v2/3d/auto@3x.png" n={live ? live.atBase.length : null} label="Auto in sede" />
-          <SideCard className="min-h-[112px]" art="/images/v2/3d/pin@3x.png" n={live ? markerTotal : null} label="Segnalazioni" />
-        </div>
+        <div className="mb-2" />
 
         <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
           {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} car /> : null}

@@ -203,13 +203,13 @@
 }
 .subTodo {
   color: var(--ink);
-  font-weight: 500;
+  font-weight: 400;
 }
 
 /* ── testa: protagonista + due secondarie ─────────────────────────────── */
 .lead {
   display: grid;
-  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
   margin: 28px 0 8px;
   animation: leadIn 260ms var(--ease) both;
