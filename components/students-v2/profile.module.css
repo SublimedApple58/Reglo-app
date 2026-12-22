@@ -201,7 +201,7 @@
   align-items: center;
   cursor: pointer;
   transition: background-color 200ms var(--ease, ease), transform 200ms var(--ease, ease);
-  margin-left: 6px;
+  margin-left: 12px;
 }
 
 /* ── colonna destra ─────────────────────────────────────────────────────── */

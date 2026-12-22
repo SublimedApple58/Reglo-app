@@ -1633,7 +1633,7 @@ export function StudentProfile({
                 <span>{reg?.student.phone ?? row?.phone}</span>
               ) : (
                 <span>
-                  <span className={p.muted}>Nessun telefono ·</span>
+                  <span className={p.muted}>Nessun telefono</span>
                   <button type="button" className={p.inline} onClick={() => reg && open("telefono")}>
                     Aggiungi
                   </button>
