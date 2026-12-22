@@ -27,7 +27,10 @@ import {
   isAffiliateWithoutReglo, isConsortium, isRoadEnabled, isSecretaryOnly, isTheoryEnabled } from "@/lib/services";
 import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedSettingsPane";
 
-import { LineIcon, type LineIconName } from "@/components/ui/line-icon";
+import { type LineIconName } from "@/components/ui/line-icon";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { ListRow, ListSection } from "@/components/ui/v2";
+import { userAvatarUrlAtom, userSessionAtom } from "@/atoms/user.store";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
 import { settingsReturnUrl } from "@/lib/ui/settings-return";
 import {
@@ -375,6 +378,15 @@ const CONFIG_PANE_GROUPS: Array<
   ],
 ];
 
+/** Titoli delle sezioni della colonna «Tu» (come le sezioni del Profilo mobile). */
+const PANE_GROUP_TITLES: Partial<Record<ConfigPane, string>> = {
+  profilo: "Autoscuola",
+  bookings: "Guide e allievi",
+  instructors: "Staff e veicoli",
+  voice: "Servizi",
+  abbonamento: "Piano",
+};
+
 /** Voci personali (ex Area personale): ci sono per tutti, anche in modalità
  *  «solo Segretaria» e per la consorziata senza Reglo. */
 const PERSONAL_PANES: ConfigPane[] = ["profilo", "abbonamento", "documenti"];
@@ -455,7 +467,7 @@ const CONFIG_PANE_TITLES: Record<ConfigPane, string> = {
   instructors: "Istruttori",
   vehicles: "Veicoli",
   aspetto: "Aspetto",
-  voice: "Segretaria AI",
+  voice: "Segretaria",
 };
 
 export function AutoscuoleResourcesPage({
@@ -468,6 +480,9 @@ export function AutoscuoleResourcesPage({
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const company = useAtomValue(companyAtom);
+  const meSession = useAtomValue(userSessionAtom);
+  const meAvatar = useAtomValue(userAvatarUrlAtom);
+  const meName = meSession?.user?.name ?? "";
   // Modalità "solo Segretaria": l'overlay Impostazioni mostra solo il pane
   // Segretaria (niente Prenotazioni/Istruttori/Veicoli/…).
   const secretaryOnly = isSecretaryOnly(company?.services ?? null);
@@ -1803,37 +1818,41 @@ export function AutoscuoleResourcesPage({
               value={configTab}
               onChange={goToPane}
             />
-            <h1 className="mb-8 hidden whitespace-nowrap text-[28px] font-semibold leading-8 tracking-[-0.6px] text-ink lg:block">
-              Impostazioni dell&apos;account
-            </h1>
-            <nav className="hidden lg:flex lg:flex-col lg:gap-0.5">
-              {paneGroups.map((group, groupIndex) => (
-                <React.Fragment key={groupIndex}>
-                  {groupIndex > 0 && <div className="my-2 hidden h-px bg-[#ebebeb] lg:mx-4 lg:block" />}
-                  {group.map((pane) => {
-                    const active = configTab === pane.key;
-                    // Consorziata senza Reglo: nel menu le voci restano
-                    // **normali**, nere e cliccabili — nel prototipo il blocco
-                    // si vede solo aprendo la sezione, non sulla voce. Il
-                    // lucchetto qui faceva sembrare mezza app spenta prima
-                    // ancora di guardarla (REG-429).
-                    return (
-                      <button
+            {/* Colonna «Tu» del mobile (piano ui/007): titolo, card del profilo
+                (= «Il tuo profilo»), poi le sezioni a righe con icona e chevron. */}
+            <h1 className="mb-6 hidden text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">Tu</h1>
+            <button
+              type="button"
+              onClick={() => goToPane("profilo")}
+              aria-current={configTab === "profilo" ? "page" : undefined}
+              className={cn(
+                "hidden w-full cursor-pointer flex-col items-center rounded-hero bg-white px-6 pb-7 pt-7 text-center shadow-[var(--shadow-v2-card)] transition-shadow duration-200 ease-v2 hover:shadow-[var(--shadow-v2-card-hover)] lg:flex",
+                configTab === "profilo" && "shadow-[var(--shadow-v2-card),inset_0_0_0_2px_#222222] hover:shadow-[var(--shadow-v2-card-hover),inset_0_0_0_2px_#222222]",
+              )}
+            >
+              <NameAvatar name={meName || "R"} src={meAvatar} size={88} className="text-[32px]" />
+              <span className="mt-3 max-w-full truncate text-t-title text-ink">{(meName || "Il tuo profilo").split(" ")[0]}</span>
+              {company?.name ? <span className="mt-0.5 max-w-full truncate text-[13px] leading-4 text-ink-2">{company.name}</span> : null}
+            </button>
+            <nav className="hidden lg:block" aria-label="Sezioni">
+              {paneGroups.map((group, groupIndex) => {
+                const rows = group.filter((pane) => pane.key !== "profilo");
+                if (!rows.length) return null;
+                return (
+                  <ListSection key={groupIndex} title={PANE_GROUP_TITLES[group[0]?.key] ?? null} className="mt-8">
+                    {rows.map((pane) => (
+                      <ListRow
                         key={pane.key}
-                        type="button"
+                        icon={pane.icon}
+                        label={pane.label}
                         onClick={() => goToPane(pane.key)}
-                        className={cn(
-                          "flex shrink-0 cursor-pointer select-none items-center gap-3 whitespace-nowrap rounded-[var(--radius)] px-4 py-2.5 text-[14px] text-ink transition-colors duration-200 ease-v2 lg:h-14 lg:gap-4 lg:py-0 lg:text-[16px]",
-                          active ? "bg-tile font-semibold" : "font-normal hover:bg-tile",
-                        )}
-                      >
-                        <LineIcon name={pane.icon} size={24} className="shrink-0" />
-                        {pane.label}
-                      </button>
-                    );
-                  })}
-                </React.Fragment>
-              ))}
+                        aria-current={configTab === pane.key ? "page" : undefined}
+                        className={cn("min-h-[60px] py-4", configTab === pane.key && "bg-tile font-medium")}
+                      />
+                    ))}
+                  </ListSection>
+                );
+              })}
             </nav>
           </div>
 

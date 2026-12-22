@@ -172,24 +172,22 @@ export function ProfiloPane() {
         className="hidden"
         onChange={handleAvatarChange}
       />
-      {/* Card protagonista: misure del Profilo di Airbnb a 390 (342 × 227, volto 102) */}
-      <div className="v2-enter flex w-full max-w-[400px] flex-col items-center rounded-hero bg-white px-6 pb-9 pt-9 shadow-[var(--shadow-v2-card)]">
-        <button
-          type="button"
+      {/* La card del profilo sta in testa alla colonna «Tu»: qui le sezioni del Profilo mobile. */}
+      <ListSection title="Contatti" first className="v2-enter">
+        <ListRow
+          leading={
+            <span className="relative block size-12 shrink-0">
+              <NameAvatar name={name || "R"} src={avatarUrl} size={48} />
+              <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-brand text-brand-on shadow-[var(--shadow-thumb)]">
+                {uploading ? <LoadingDots className="scale-[0.4] text-brand-on" /> : <IconCamera aria-hidden size={11} stroke={2} />}
+              </span>
+            </span>
+          }
+          label="Foto profilo"
+          sub="La vedono allievi e istruttori nell'app"
           onClick={() => fileInputRef.current?.click()}
-          className="relative size-[104px] cursor-pointer rounded-full outline-none transition-transform duration-200 ease-v2 focus-visible:ring-2 focus-visible:ring-ink active:scale-[0.97]"
-          aria-label="Cambia foto profilo"
-        >
-          <NameAvatar name={name || "R"} src={avatarUrl} size={104} className="text-[38px]" />
-          <span className="absolute bottom-0 right-0 flex size-8 items-center justify-center rounded-full bg-brand text-brand-on shadow-[var(--shadow-thumb)]">
-            {uploading ? <LoadingDots className="scale-[0.55] text-brand-on" /> : <IconCamera aria-hidden size={16} stroke={1.8} />}
-          </span>
-        </button>
-        <div className="mt-3 max-w-full truncate text-t-title text-ink">{name.split(" ")[0] || "Il tuo profilo"}</div>
-        {company?.name ? <div className="mt-0.5 max-w-full truncate text-[13px] leading-4 text-ink-2">{company.name}</div> : null}
-      </div>
-
-      <ListSection title="Account" className="v2-enter [--i:1]">
+          disabled={uploading}
+        />
         <ListRow icon="person" label="Nome" value={name || "—"} valueEmpty={!name} />
         <ListRow icon="mail" label="Email" value={email || "—"} valueEmpty={!email} />
         <ListRow
@@ -202,6 +200,11 @@ export function ProfiloPane() {
           disabled={resetRequesting || !email}
         />
       </ListSection>
+      {company?.name ? (
+        <ListSection title="Autoscuola" className="v2-enter [--i:1]">
+          <ListRow icon="home" label="Autoscuola" value={company.name} />
+        </ListSection>
+      ) : null}
 
       <Dialog open={resetOpen} onOpenChange={(next) => (next ? setResetOpen(true) : cancelReset())}>
         <DialogContent className="max-w-[520px]">
@@ -438,7 +441,7 @@ export function AbbonamentoPane() {
           ? {
               key: "voice",
               icon: "phone" as const,
-              label: "Segretaria AI",
+              label: "Segretaria",
               detail: "Risponde al telefono per te",
               amount: formatEuroCents(plan.voicePriceCents),
             }

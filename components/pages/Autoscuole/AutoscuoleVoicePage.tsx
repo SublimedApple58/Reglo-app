@@ -479,12 +479,12 @@ function AutoscuoleVoicePageInner() {
     "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[20px] px-4 py-[7px] text-[13px] font-semibold transition-colors";
 
   return (
-    <PageWrapper title="Segretaria AI" subTitle="Assistente vocale AI inbound" hideHero>
+    <PageWrapper title="Segretaria" subTitle="Assistente vocale AI inbound" hideHero>
       <div className="relative w-full" data-testid="autoscuole-voice-page">
         <div className="mx-auto max-w-7xl space-y-5">
           {/* Header: rende subito, skeleton solo sotto */}
           <PageHeader
-            title="Segretaria AI"
+            title="Segretaria"
             actions={
               loading ? (
                 <Skeleton className="h-10 w-[150px] rounded-3xl" />
