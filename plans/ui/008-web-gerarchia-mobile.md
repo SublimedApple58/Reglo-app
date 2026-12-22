@@ -34,8 +34,9 @@ Tutte le funzioni restano: filtri, ricerca, azioni, selezione.
   - Correzioni di Tiziano (22/12, valgono per tutto il giro): niente card fatte solo di numero + icona (tolte le secondarie su Allievi, Istruttori, Veicoli, Road; su Ore guida le misure stanno dentro la protagonista); righe a peso regolare con 2-3 informazioni (la cosa urgente prende il posto della patente/targa; istruttore, guide da pagare, uso del veicolo ed email nel dettaglio). Ore guida: il totale grande è etichettato «Svolte» (guide con la presenza segnata), la seconda misura «In agenda» (tutto il non annullato): così si capisce 0 h contro 11h 30m su staging, senza didascalie di servizio (Tiziano le odia).
   - Giro finale: scheda allievo con le sezioni in carosello di card piccole, Ore guida a righe con le barre piccole, nome intero nella protagonista Istruttori.
   - Regola di Tiziano (22/12): la card protagonista esiste SOLO se c'è qualcosa da fare o da sapere (esame vicino, pronti, da pagare; istruttori o mezzi senza orari, mezzi fermi; inviti da accettare). Senza niente di urgente: niente card, solo righe. Ore guida: totale e striscia senza card, come il mobile. Road: «Nessuna guida in corso» senza riga di servizio.
-- **In corso**: deploy delle correzioni e tavole di Allievi, scheda, Istruttori, Ore guida, Utenti, Road.
-- **Prossimo passo**: giro finale sulle tavole `giro2/`; rifare ciò che sembra ancora il PRIMA.
+  - Blocco 7 giro finale (staging success, commit 07c24b0a): tavole `giro2/1-allievi, 2-scheda, 3-istruttori, 3-veicoli, 4-ore, 5-road, 6-utenti.png` riguardate, nessuna sembra più il PRIMA.
+- **In corso**: —
+- **Prossimo passo**: piano chiuso su staging; aspettare il giro di Tiziano sulle tavole. Produzione solo col suo ok. Strumenti temporanei `*.tmp.*` nella radice del worktree da cancellare a fine lavori (non committati).
 - **Decisioni**:
   - Righe su due elenchi affiancati a 1440, così la pagina non sembra una tabella né un telefono allargato.
   - Protagonista Allievi in ordine: esame di teoria nei prossimi 30 giorni → pronti per l'esame → guide da pagare → allievi in guida.
