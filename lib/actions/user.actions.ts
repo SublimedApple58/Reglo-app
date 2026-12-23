@@ -603,7 +603,10 @@ export async function createCompanyUser(input: {
 }) {
   try {
     const session = await auth();
-    const callerId = session?.user?.id;
+    // App mobile (POST /api/autoscuole/company-users, piano mobile titolare/001): niente cookie di sessione, l'utente
+    // arriva dal token dell'app, verificato dal contesto della company (lo stesso di tutte le rotte mobile).
+    const callerId =
+      session?.user?.id ?? (await getActiveCompanyContext().catch(() => null))?.membership.userId ?? null;
     if (!callerId) throw new Error('Non autenticato.');
 
     const membership = await prisma.companyMember.findFirst({
