@@ -81,7 +81,8 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - CTA delle protagoniste solo azioni vere (23/12, Tiziano): scheda allievo (guide da pagare: solo segnalazione), lista Allievi, Veicoli, Segretaria, Sala quiz. Senza protagonista le pill stanno all'altezza dell'avatar.
   - Due difetti sistemati (23/12, via di Tiziano, `2b7248bb`): apertura delle Impostazioni con skeleton al clic (copertura del guscio) e una sola dissolvenza; data dell'esame di teoria del foglio Fase salvata davvero, con errore vero se rifiutata.
   - Fase 21 (23/12): principi di Allievi sulle altre sezioni, Segretaria esclusa. **Road**: Oggi, Storico e Percorsi a righe (`LessonItem`, miniatura vera, gruppi a sinistra con `RoadGroup`), via i fili, «Libera» solo con un orario, dettaglio senza doppioni. **Istruttori/Veicoli**: via la card «Imposta gli orari» (era un rimando), conseguenza sulla riga «Settimana tipo»; resta la card solo per riattivare l'unico mezzo fermo. **Sala quiz**: postazioni a righe. **Ore guida**: numeri senza fili, «Fuori orario» solo se c'è, intestazioni a filo dei numeri. **Utenti**: comandi solo icona, filtri come pill nere, colonne Stato e Patente solo se servono, pannello coi campi v2. **Notifiche**: volti vivi anche da lette, icona per il consorzio.
-- **In corso**: fase 21, verifica su staging e catture per Hiro.
+  - Fase 21 e i due difetti: su staging `26b5790b`, deploy verificato, e2e Allievi e Road 7/7.
+- **In corso**: niente.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
