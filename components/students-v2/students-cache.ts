@@ -151,3 +151,20 @@ export function lastTabs(): TabStub[] {
   }
   return [{ v: "pratica", label: "Pratica" }];
 }
+
+/* La card in cima c'era all'ultima visita? Lo skeleton la disegna solo se sì: all'arrivo non si sposta niente. */
+const LEAD_KEY = "reglo-students-v2-lead";
+export function rememberLead(has: boolean) {
+  try {
+    window.localStorage.setItem(LEAD_KEY, has ? "1" : "0");
+  } catch {
+    /* solo una comodità */
+  }
+}
+export function lastLead(): boolean {
+  try {
+    return window.localStorage.getItem(LEAD_KEY) === "1";
+  } catch {
+    return false;
+  }
+}

@@ -9,7 +9,8 @@
 
 import * as React from "react";
 
-import { Btn, Choice, FieldInput, IcoFilters, IcoPrev, IcoSearch, IconBtn, Row, Rows, Sheet, TextLink } from "@/components/agenda-v3/kit";
+import { FilterIconButton } from "@/components/agenda-v3/filter-menu";
+import { Btn, Choice, FieldInput, IcoPrev, IcoSearch, IconBtn, Row, Rows, Sheet, TextLink } from "@/components/agenda-v3/kit";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SkBar, SkBlock, SkCircle } from "@/components/ui/skeleton-v2";
 import { cn } from "@/lib/utils";
@@ -78,19 +79,9 @@ export function RoadToolbar({ left, right, className }: { left?: React.ReactNode
   );
 }
 
-/** «Filtri» come in Allievi: bottone con il filo, il numero dei filtri attivi accanto. */
+/** «Filtri» come in Allievi e in Agenda: solo icona, stato attivo in lime col numero dei filtri. */
 export function FilterButton({ count, onClick, onHover }: { count: number; onClick: () => void; onHover?: () => void }) {
-  return (
-    <Btn variant="outline" onClick={onClick} onPointerEnter={onHover} data-testid="road-filters" className="relative !h-12 !px-5 !font-medium max-sm:!w-12 max-sm:!px-0">
-      <IcoFilters />
-      <span className="max-sm:hidden">Filtri</span>
-      {count > 0 ? (
-        <span className="inline-grid h-5 min-w-5 place-items-center rounded-[10px] bg-[#222222] px-1.5 text-[12px] font-semibold text-white max-sm:absolute max-sm:-right-1 max-sm:-top-1">
-          {count}
-        </span>
-      ) : null}
-    </Btn>
-  );
+  return <FilterIconButton count={count} onClick={onClick} onPointerEnter={onHover} data-testid="road-filters" />;
 }
 
 /** Stato vuoto centrato: titolo, una riga corta, al più un comando. */

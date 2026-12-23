@@ -1656,18 +1656,34 @@ button.seatHead {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.fdot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #222;
-  box-shadow: 0 0 0 2px #fff;
-}
+/* «Filtri» = bottone solo icona come la lente (review Tiziano 23/12/2026).
+   Con filtri attivi si vede: fondo lime tenue, icona e numero nel verde del
+   brand (il lime non tocca mai il nero). */
 .fbtn {
   position: relative;
+}
+.fbtnOn,
+.fbtnOn:hover {
+  background: var(--brand-soft);
+  color: var(--brand-on);
+}
+.fbadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--brand-on);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
 }
 .flist {
   display: flex;

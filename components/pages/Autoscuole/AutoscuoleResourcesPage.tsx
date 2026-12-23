@@ -134,7 +134,7 @@ import { type CarColorKey, isCarColorKey } from "@/lib/autoscuole/road/car-color
 import { VehicleColorField } from "@/components/pages/Autoscuole/road/VehicleColorField";
 import { prefetchInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
 import { VehicleDetails, type VehiclePatch } from "@/components/pages/Autoscuole/vehicles-v2/VehicleDetails";
-import { Skeleton } from "@/components/ui/skeleton";
+import { SkBar, SkBlock, SkText } from "@/components/ui/skeleton-v2";
 import { FadeIn } from "@/components/ui/fade-in";
 
 /**
@@ -143,23 +143,19 @@ import { FadeIn } from "@/components/ui/fade-in";
  * liste reali delle pane (header/sidebar/titolo restano visibili).
  */
 function SettingsPaneSkeleton() {
+  // Sistema unico v2 (review 23/12/2026): stesse ossa e stesso respiro di tutte le sezioni, righe alte
+  // come quelle vere e l'interruttore 48 × 32 del Toggle.
   return (
-    <div className="max-w-[640px]">
-      <Skeleton className="mb-8 h-4 w-[420px] max-w-full" />
+    <div aria-busy="true" className="max-w-[640px]">
+      <SkText w={420} line={20} h={13} className="mb-8 max-w-full" />
       <div className="flex flex-col">
         {[0, 1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className={cn(
-              "flex items-start justify-between gap-6 py-5",
-              i < 4 && "border-b border-[#ebebeb]",
-            )}
-          >
-            <div className="min-w-0 flex-1">
-              <Skeleton className="h-4 w-44 max-w-full" />
-              <Skeleton className="mt-2.5 h-3.5 w-72 max-w-full" />
+          <div key={i} className={cn("flex items-center justify-between gap-6 py-5", i < 4 && "border-b border-[#ebebeb]")}>
+            <div className="flex min-w-0 flex-1 flex-col gap-2.5">
+              <SkBar w={[176, 152, 200, 168, 140][i]} h={14} />
+              <SkBar w={[288, 240, 260, 300, 220][i]} h={11} />
             </div>
-            <Skeleton className="mt-0.5 h-5 w-9 shrink-0 rounded-full" />
+            <SkBlock className="h-8 w-12 shrink-0 !rounded-full" />
           </div>
         ))}
       </div>

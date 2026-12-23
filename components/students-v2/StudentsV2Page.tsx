@@ -22,13 +22,14 @@ import { useAtomValue } from "jotai";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { companyAtom } from "@/atoms/company.store";
-import { Btn, IcoDots, IcoFilters, IcoPlus, IconBtn, Menu, MenuItem, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn, IcoPlus, SidePanel } from "@/components/agenda-v3/kit";
 import { BlockAppDialog } from "@/components/pages/Autoscuole/fascicolo/BlockAppDialog";
 import { GiveGoDialog } from "@/components/pages/Autoscuole/fascicolo/GiveGoDialog";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { SkBar } from "@/components/ui/skeleton-v2";
+import { CloseGlyph } from "@/components/ui/v2/close-glyph";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import { resolveLateCancellation, setStudentsBookingBlock } from "@/lib/actions/autoscuole.actions";
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { blockUntilDateToInstant } from "@/lib/autoscuole/booking-block";
@@ -54,9 +55,9 @@ import { loadProfile } from "./profile-cache";
 import { prefetchFormer, prefetchInvite, useFormer, useInvite, useNewStudent } from "./sheets";
 import { AffiliateProfile } from "./AffiliateProfile";
 import { StudentProfile, warmTileIcons } from "./StudentProfile";
-import { lastTabs, patchBoot, rememberTabs, useStudentsData } from "./students-cache";
+import { lastLead, lastTabs, patchBoot, rememberLead, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, LateView, ListSkeleton, PhaseList, SeatsBar, StudentsLead, TodayView } from "./views";
+import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, SeatsBar, StudentsBodySkeleton, StudentsLead, TodayView, type LeadFilter } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -67,7 +68,13 @@ const EMPTY_TITLES: Record<PhaseView, string> = {
   patentati: "Nessun patentato",
 };
 
-type Panel = { kind: "bulk" } | { kind: "new" } | { kind: "invite" } | { kind: "former"; userId: string; assignName: boolean } | null;
+type Panel =
+  | { kind: "bulk" }
+  | { kind: "new" }
+  | { kind: "invite" }
+  | { kind: "former"; userId: string; assignName: boolean }
+  | { kind: "late"; id: string }
+  | null;
 
 export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = {}) {
   const company = useAtomValue(companyAtom);
@@ -146,27 +153,32 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, boot?.lateDecided?.length, former.length, late.length, view]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
   const [stubTabs] = React.useState(lastTabs);
+  const [stubLead] = React.useState(lastLead);
   React.useEffect(() => {
-    if (boot) rememberTabs(tabs.filter((t) => t.v !== "tardive" || late.length > 0));
+    if (!boot) return;
+    rememberTabs(tabs.filter((t) => t.v !== "tardive" || late.length > 0));
+    rememberLead(hasLead(boot.students));
   }, [boot, tabs, late.length]);
-  const shownTabs = boot ? tabs : stubTabs.map((t) => ({ ...t, v: t.v as View, n: null }));
   // una fase che sparisce (es. Patentati vuota) riporta alla Pratica
   React.useEffect(() => {
     if (boot && !tabs.some((t) => t.v === view)) setView("pratica");
   }, [boot, tabs, view]);
 
   /* ── selezione e azioni di massa ───────────────────────────────────────── */
-  const [selecting, setSelecting] = React.useState(false);
+  // review 23/12/2026: niente modalità «Seleziona» nei tre puntini. La casella compare passando
+  // sulla riga (sul telefono si tocca il volto); dalla prima scelta sale la barra delle azioni.
   const [selected, setSelected] = React.useState<ReadonlySet<string>>(new Set());
+  const canSelect = isPhaseView(view) && SELECTABLE.has(view) && !affiliate;
   const selectable = React.useMemo(() => (isPhaseView(view) && SELECTABLE.has(view) ? groups[view] : []), [view, groups]);
   const selectedList = React.useMemo(() => selectable.filter((st) => selected.has(st.id)), [selectable, selected]);
-  const endSelection = React.useCallback(() => {
-    setSelecting(false);
-    setSelected(new Set());
-  }, []);
+  const endSelection = React.useCallback(() => setSelected(new Set()), []);
+  React.useEffect(() => endSelection(), [view, endSelection]);
   React.useEffect(() => {
-    if (!SELECTABLE.has(view)) endSelection();
-  }, [view, endSelection]);
+    if (!selected.size) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && endSelection();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected.size, endSelection]);
   const toggle = React.useCallback((id: string) => {
     setSelected((prev) => {
       const next = new Set(prev);
@@ -293,6 +305,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       }
       toast.success({ description: res.message ?? "Fatto." });
       patchBoot(companyId, (b) => ({ ...b, late: b.late.filter((c) => c.id !== id) }));
+      setPanel((p) => (p?.kind === "late" && p.id === id ? null : p));
     },
     [companyId, resolving, toast],
   );
@@ -300,8 +313,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const [giveGo, setGiveGo] = React.useState<TodoPerson[] | null>(null);
   const [blocking, setBlocking] = React.useState<TodoPerson | null>(null);
 
-  const [menuOpen, setMenuOpen] = React.useState(false);
-  const moreRef = React.useRef<HTMLButtonElement>(null);
 
   /* ── fogli della fase 6 (sheets.tsx) ───────────────────────────────────── */
   const closePanel = React.useCallback(() => setPanel(null), []);
@@ -335,6 +346,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     const found = deferredQuery.trim() ? list.filter((st) => matchesQuery(st, deferredQuery)) : list;
     return isPhaseView(view) ? byPhase(found, sort, order)[view].length : found.length;
   };
+  const openLate = panel?.kind === "late" ? late.find((c) => c.id === panel.id) ?? null : null;
   const panelContent =
     panel?.kind === "bulk"
         ? bulkBlockPanel({
@@ -352,14 +364,33 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             ? inviteSheet
             : panel?.kind === "former"
               ? formerSheet
-              : null;
+              : panel?.kind === "late" && openLate
+                ? lateDetailPanel({
+                    c: openLate,
+                    order,
+                    busy: resolving === openLate.id,
+                    onResolve: (a) => void resolve(openLate.id, a),
+                    onOpenStudent: () => {
+                      setPanel(null);
+                      openStudent(openLate.studentId, "lessons");
+                    },
+                  })
+                : null;
   // in chiusura il pannello tiene l'ultimo contenuto fino a fine scorrimento
   const lastPanel = React.useRef(panelContent);
   if (panelContent) lastPanel.current = panelContent;
   const shownPanel = panelContent ?? lastPanel.current;
 
+  /* ── la card in cima come filtro (pronti, da pagare): accesa porta alla Pratica ── */
+  const leadOnly: LeadFilter | null = filters.onlyReady ? "ready" : filters.onlyUnpaid ? "unpaid" : null;
+  const setLeadOnly = React.useCallback((only: LeadFilter | null) => {
+    setFilters((f) => ({ ...f, onlyReady: only === "ready", onlyUnpaid: only === "unpaid" }));
+    if (only) setView("pratica");
+  }, []);
+
   /* ── disegno ───────────────────────────────────────────────────────────── */
-  const ready = Boolean(boot);
+  // un solo «pronto» per la pagina: dati degli allievi e, col Gestionale, le cose da fare (il numero in «Da fare oggi»)
+  const pageReady = Boolean(boot) && (!gestionale || todo !== null || todoFailed);
   const nFilters = filterCount(filters);
   const body = (() => {
     if (!boot) {
@@ -373,7 +404,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             </Btn>
           </div>
         );
-      return <ListSkeleton />;
+      return null;
     }
     switch (view) {
       case "oggi":
@@ -389,7 +420,16 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           />
         );
       case "tardive":
-        return <LateView items={late} decided={boot.lateDecided ?? []} order={order} busy={resolving} onResolve={(id, a) => void resolve(id, a)} onOpen={(id) => openStudent(id, "lessons")} />;
+        return (
+          <LateView
+            items={late}
+            decided={boot.lateDecided ?? []}
+            order={order}
+            openId={panel?.kind === "late" ? panel.id : null}
+            onDetail={(c) => setPanel({ kind: "late", id: c.id })}
+            onOpen={(id) => openStudent(id, "lessons")}
+          />
+        );
       case "ex":
         return <FormerView
             rows={former}
@@ -414,9 +454,10 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
               list={groups[view]}
               order={order}
               instructors={instructorMap}
-              selecting={selecting}
+              canSelect={canSelect}
               selected={selected}
               onToggle={toggle}
+              onToggleAll={(ids) => setSelected(new Set(ids ?? []))}
               onOpen={openStudent}
               emptyTitle={query.trim() || nFilters ? "Nessun allievo con questi criteri" : EMPTY_TITLES[view]}
             />
@@ -447,89 +488,77 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       )}
       {/* nascosta, non smontata: tornando è com'era; riappare in dissolvenza */}
       <div hidden={Boolean(profileId)} className={s.listWrap}>
-      {selecting ? (
-        <div className={s.head}>
-          <h1 className={cn(s.title, s.num)}>{selected.size === 1 ? "1 selezionato" : `${selected.size} selezionati`}</h1>
-          {selectable.length > selected.size && (
-            <button type="button" className={s.link} style={{ marginRight: 12 }} onClick={() => setSelected(new Set(selectable.map((st) => st.id)))}>
-              Seleziona tutti i {selectable.length}
-            </button>
-          )}
-          <Btn variant="secondary" className={s.headBtn} onClick={endSelection}>
-            Fine
-          </Btn>
-        </div>
-      ) : (
-        <div className={s.head}>
-          <h1 className={s.title}>Allievi</h1>
-          <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca per nome, email o telefono" ariaLabel="Cerca allievo" />
-          <StudentFilters
-            filters={filters}
-            onFilters={setFilters}
-            sort={sort}
-            onSort={setSort}
-            licenses={licenses}
-            instructors={(boot?.instructors ?? []).map((i) => ({ value: i.id, label: i.name }))}
-            locations={(boot?.locations ?? []).map((l) => ({ value: l.id, label: l.name }))}
-            countFor={countFor}
+      <div className={s.head}>
+        <h1 className={s.title}>Allievi</h1>
+        <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca per nome, email o telefono" ariaLabel="Cerca allievo" />
+        <StudentFilters
+          filters={filters}
+          onFilters={setFilters}
+          sort={sort}
+          onSort={setSort}
+          licenses={licenses}
+          instructors={(boot?.instructors ?? []).map((i) => ({ value: i.id, label: i.name }))}
+          locations={(boot?.locations ?? []).map((l) => ({ value: l.id, label: l.name }))}
+          countFor={countFor}
+        />
+        {/* la chiave di accesso in vista, non più dietro i tre puntini (review 23/12/2026) */}
+        {!affiliate && (
+          <Btn
+            variant="outline"
             className={s.headBtn}
-            labelClassName={s.label}
-          />
-          {!affiliate && (
-          <IconBtn
-            label="Altro"
-            ref={moreRef}
-            className={s.headIcon}
+            aria-label="Chiave di accesso"
             onPointerEnter={() => void prefetchInvite()}
             onClick={() => {
               void prefetchInvite();
-              setMenuOpen((o) => !o);
+              setPanel({ kind: "invite" });
             }}
           >
-            <IcoDots />
-          </IconBtn>
-          )}
-          <Btn variant="primary" className={s.headBtn} aria-label="Nuovo allievo" onClick={openNew}>
-            <IcoPlus />
-            <span className={s.label}>Nuovo allievo</span>
+            <IcoKey />
+            <span className={s.label}>Chiave di accesso</span>
           </Btn>
-        </div>
-      )}
+        )}
+        <Btn variant="primary" className={s.headBtn} aria-label="Nuovo allievo" onClick={openNew}>
+          <IcoPlus />
+          <span className={s.label}>Nuovo allievo</span>
+        </Btn>
+      </div>
 
-      {/* gerarchia del mobile: prima la cosa più importante, poi le fasi e le righe */}
-      {!selecting && !query.trim() && boot ? (
-        <StudentsLead
-          students={boot.students}
-          order={order}
-          onGo={(t) => {
-            if (t.kind === "student") return openStudent(t.id);
-            // la card porta alla Pratica già filtrata: «Vedi la pratica» → solo i pronti, «Vedi chi» → solo chi ha guide da pagare
-            setView(t.view as View);
-            if (t.only) setFilters((f) => ({ ...f, onlyReady: t.only === "ready", onlyUnpaid: t.only === "unpaid" }));
-          }}
-        />
-      ) : null}
+      {/* tutto ciò che dipende dai dati entra INSIEME, sopra lo skeleton della stessa forma */}
+      <Reveal ready={pageReady} skeleton={<StudentsBodySkeleton tabs={stubTabs} lead={stubLead} />}>
+        {/* gerarchia del mobile: prima la cosa più importante, poi le fasi e le righe */}
+        {boot && (!query.trim() || leadOnly) ? (
+          <StudentsLead students={boot.students} order={order} only={leadOnly} onOpen={(id) => openStudent(id)} onFilter={setLeadOnly} />
+        ) : null}
 
-      <nav className={s.phases} aria-label="Fasi">
-        {shownTabs.map((t) => (
-          <button
-            key={t.v}
-            type="button"
-            className={cn(s.phx, t.v === view && s.on, t.right && s.phRight)}
-            aria-current={t.v === view ? "page" : undefined}
-            onClick={() => setView(t.v)}
-          >
-            {t.label}
-            {ready && t.n != null ? <span className={s.num}>{t.n}</span> : <SkBar w={14} h={12} style={{ alignSelf: "center" }} />}
+        <nav className={s.phases} aria-label="Fasi">
+          {tabs.map((t) => (
+            <button
+              key={t.v}
+              type="button"
+              className={cn(s.phx, t.v === view && s.on, t.right && s.phRight)}
+              aria-current={t.v === view ? "page" : undefined}
+              onClick={() => setView(t.v)}
+            >
+              {t.label}
+              {t.n != null ? <span className={s.num}>{t.n}</span> : null}
+            </button>
+          ))}
+        </nav>
+
+        {/* la chiave cambia solo con la vista: sfuma il contenuto, mai la pagina */}
+        <div key={view}>{body}</div>
+      </Reveal>
+
+      <div className={cn(s.bulk, selected.size > 0 && s.bulkOpen)} aria-hidden={selected.size === 0}>
+        <button type="button" className={s.bulkX} aria-label="Togli la selezione" onClick={endSelection}>
+          <CloseGlyph />
+        </button>
+        <span className={s.num}>{selectedList.length === 1 ? "1 selezionato" : `${selectedList.length} selezionati`}</span>
+        {selectable.length > selected.size && (
+          <button type="button" className={s.bulkBtn} onClick={() => setSelected(new Set(selectable.map((st) => st.id)))}>
+            Tutti i {selectable.length}
           </button>
-        ))}
-      </nav>
-
-      {/* la chiave cambia solo con la vista: sfuma il contenuto, mai la pagina */}
-      <div key={view}>{body}</div>
-
-      <div className={cn(s.bulk, selecting && selected.size > 0 && s.bulkOpen)} aria-hidden={!(selecting && selected.size > 0)}>
-        <span className={s.num}>{selectedList.length === 1 ? "1 allievo" : `${selectedList.length} allievi`}</span>
+        )}
         <button
           type="button"
           className={s.bulkBtn}
@@ -556,27 +585,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       <SidePanel open={panel !== null} onClose={() => setPanel(null)} contentKey={shownPanel?.key ?? "none"} footer={shownPanel?.footer}>
         {shownPanel?.body}
       </SidePanel>
-
-      <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={moreRef}>
-        {SELECTABLE.has(view) && selectable.length > 0 && (
-          <MenuItem
-            onClick={() => {
-              setMenuOpen(false);
-              setSelecting(true);
-            }}
-          >
-            Seleziona allievi
-          </MenuItem>
-        )}
-        <MenuItem
-          onClick={() => {
-            setMenuOpen(false);
-            setPanel({ kind: "invite" });
-          }}
-        >
-          Chiave di accesso
-        </MenuItem>
-      </Menu>
 
       {gestionale && (
         <>

@@ -288,6 +288,67 @@
   display: inline-flex;
   align-items: center;
 }
+.leadFilter {
+  position: relative;
+  cursor: pointer;
+}
+.leadHit {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: inherit;
+  cursor: pointer;
+}
+.leadPick {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin-right: 8px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--field, #b0b0b0);
+  pointer-events: none;
+}
+/* filtro acceso: la card diventa lo stato del filtro (fondo lime tenue, testi nel verde del brand) */
+.leadOn,
+.leadOn:hover {
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 2px var(--brand-edge);
+}
+.leadOn .leadTitle,
+.leadOn .leadSub {
+  color: var(--brand-on);
+}
+.leadTitle,
+.leadSub {
+  transition: color 200ms var(--ease);
+}
+.leadClear {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: #fff;
+  color: var(--brand-on);
+  cursor: pointer;
+  transition: transform 160ms var(--ease), background-color 200ms var(--ease);
+}
+.leadClear:hover {
+  background: #fbfff2;
+}
+.leadClear:active {
+  transform: scale(0.92);
+}
+.leadArt,
+.leadTx {
+  pointer-events: none;
+}
 .leadSide {
   display: flex;
   flex-direction: column;
@@ -409,8 +470,52 @@
   transition: background-color 120ms var(--ease), box-shadow 120ms var(--ease);
 }
 .cbOn {
-  background: var(--ink);
+  /* selezione = accento lime (review 23/12/2026): lime pieno, spunta nel verde del brand */
+  background: var(--brand);
+  color: var(--brand-on);
   box-shadow: none;
+}
+.cbBtn {
+  border: 0;
+  padding: 0;
+  background: #fff;
+  cursor: pointer;
+  transition:
+    background-color 120ms var(--ease),
+    box-shadow 120ms var(--ease),
+    opacity 150ms var(--ease);
+}
+.cbBtn.cbOn {
+  background: var(--brand);
+}
+.cbDash {
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--brand-on);
+}
+.cbFace {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.faceSel {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+}
+.lrowOn::before {
+  opacity: 1;
+  background: var(--brand-soft);
+}
+/* pallino di stato positivo (pronto per l'esame): lime pieno, mai accanto al nero pieno */
+.okDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand-edge);
+  flex: none;
 }
 
 .more {
@@ -615,6 +720,22 @@ button.trow:hover::before,
 }
 .bulkPrimary:hover {
   background: #f2f2f2;
+}
+.bulkX {
+  width: 36px;
+  height: 36px;
+  margin-left: -14px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.bulkX:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 .bulkBtn:disabled {
   opacity: 0.4;

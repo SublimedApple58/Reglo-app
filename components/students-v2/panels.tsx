@@ -35,7 +35,6 @@ export function StudentFilters({
   instructors,
   locations,
   countFor,
-  labelClassName,
   className,
 }: {
   filters: ListFilters;
@@ -46,7 +45,6 @@ export function StudentFilters({
   instructors: Option[];
   locations: Option[];
   countFor: (f: ListFilters) => number;
-  labelClassName?: string;
   className?: string;
 }) {
   const [open, setOpen] = React.useState(false);
@@ -107,7 +105,7 @@ export function StudentFilters({
 
   return (
     <>
-      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onFilters(NO_FILTERS)} className={className} labelClassName={labelClassName} />
+      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onFilters(NO_FILTERS)} className={className} />
       <FilterDialog
         open={open}
         onClose={() => setOpen(false)}

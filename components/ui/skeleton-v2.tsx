@@ -175,3 +175,120 @@ export function SkRowCards({ n = 3, className }: { n?: number; className?: strin
 export function SkCard({ h, hero, className }: { h: number; hero?: boolean; className?: string }) {
   return <SkBlock className={cn(hero ? "rounded-hero" : "rounded-card", className)} style={{ height: h }} />;
 }
+
+/**
+ * Lo scambio di PAGINA (review Tiziano 23/12/2026): lo skeleton completo della
+ * sezione resta finché TUTTI i dati non ci sono; poi il contenuto entra intero
+ * con una dissolvenza di 200 ms mentre lo skeleton sfuma via nello stesso
+ * punto. Niente pezzi a scaglioni: un solo `ready` per tutta la sezione.
+ *
+ * Skeleton e contenuto stanno nella stessa cella di griglia (uno sopra
+ * l'altro), quindi l'altezza non salta durante lo scambio. Se i dati ci sono
+ * già al primo disegno, niente skeleton e niente dissolvenza.
+ */
+export function Reveal({
+  ready,
+  skeleton,
+  children,
+  className,
+}: {
+  ready: boolean;
+  skeleton: React.ReactNode;
+  /** Si disegna solo a dati pronti. */
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const [skel, setSkel] = React.useState(!ready);
+  const instant = React.useRef(ready);
+  React.useEffect(() => {
+    if (!ready) {
+      setSkel(true);
+      return;
+    }
+    if (!skel) return;
+    const t = window.setTimeout(() => setSkel(false), SKELETON_FADE_MS + 40);
+    return () => window.clearTimeout(t);
+  }, [ready, skel]);
+  return (
+    <div className={cn("grid grid-cols-[minmax(0,1fr)]", className)}>
+      {ready ? (
+        <div style={{ gridArea: "1 / 1", animation: instant.current ? undefined : `v2-fade ${SKELETON_FADE_MS}ms cubic-bezier(0.2,0,0,1) both` }}>
+          {children}
+        </div>
+      ) : null}
+      {skel ? (
+        <div
+          aria-hidden
+          aria-busy={!ready}
+          className="pointer-events-none"
+          style={{ gridArea: "1 / 1", opacity: ready ? 0 : 1, transition: `opacity ${SKELETON_FADE_MS}ms cubic-bezier(0.2,0,0,1)` }}
+        >
+          {skeleton}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Tabella fantasma con le misure delle tabelle v2 (intestazione 14/18 con
+ * py-3, righe alte 64 con l'avatar 40 e il filo #ebebeb): `cols` sono le
+ * larghezze delle colonne vere, la prima può avere l'avatar.
+ */
+export function SkTable({
+  cols,
+  rows = 8,
+  avatar = true,
+  lead,
+  className,
+}: {
+  cols: Array<number | string>;
+  rows?: number;
+  avatar?: boolean;
+  /** Larghezza della colonna davanti (es. la casella di selezione), vuota. */
+  lead?: number;
+  className?: string;
+}) {
+  const widths = ["62%", "48%", "56%", "40%", "52%"];
+  return (
+    <table aria-hidden className={cn("w-full table-fixed border-collapse", className)}>
+      <colgroup>
+        {lead ? <col style={{ width: lead }} /> : null}
+        {cols.map((w, i) => (
+          <col key={i} style={{ width: w }} />
+        ))}
+      </colgroup>
+      <thead>
+        <tr className="border-b border-[#ebebeb]">
+          {lead ? <th /> : null}
+          {cols.map((_, i) => (
+            <th key={i} className="py-3 pr-4 font-normal">
+              <SkText w={[56, 52, 72, 64, 48][i % 5]} line={18} h={11} />
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {Array.from({ length: rows }, (_, r) => (
+          <tr key={r} className="border-b border-[#ebebeb]">
+            {lead ? <td /> : null}
+            {cols.map((_, i) => (
+              <td key={i} className="py-3 pr-4">
+                {i === 0 && avatar ? (
+                  <span className="flex items-center gap-3">
+                    <SkCircle size={40} />
+                    <SkBar w={[132, 116, 148, 124][r % 4]} h={13} />
+                  </span>
+                ) : (
+                  <span className="flex h-10 items-center">
+                    <SkBar w={widths[(r + i) % widths.length]} h={12} />
+                  </span>
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
