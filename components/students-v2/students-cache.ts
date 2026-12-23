@@ -168,3 +168,21 @@ export function lastLead(): boolean {
     return false;
   }
 }
+
+/* Le capsule-filtro (pronti, da pagare) dell'ultima visita, per disegnarle anche nello skeleton. */
+const QUICK_KEY = "reglo-students-v2-quick";
+export function rememberQuick(labels: string[]) {
+  try {
+    window.localStorage.setItem(QUICK_KEY, JSON.stringify(labels));
+  } catch {
+    /* solo una comodità */
+  }
+}
+export function lastQuick(): string[] {
+  try {
+    const raw = JSON.parse(window.localStorage.getItem(QUICK_KEY) ?? "[]") as unknown;
+    return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string").slice(0, 2) : [];
+  } catch {
+    return [];
+  }
+}

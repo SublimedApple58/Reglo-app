@@ -55,9 +55,9 @@ import { loadProfile } from "./profile-cache";
 import { prefetchFormer, prefetchInvite, useFormer, useInvite, useNewStudent } from "./sheets";
 import { AffiliateProfile } from "./AffiliateProfile";
 import { StudentProfile, warmTileIcons } from "./StudentProfile";
-import { lastLead, lastTabs, patchBoot, rememberLead, rememberTabs, useStudentsData } from "./students-cache";
+import { patchBoot, rememberLead, rememberQuick, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, QuickFilterPill, quickCounts, SeatsBar, StudentsBodySkeleton, StudentsLead, TodayView, type LeadFilter } from "./views";
+import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, QuickFilterPill, quickCounts, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView, type LeadFilter } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -92,11 +92,19 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   /* ── filtri salvati per autoscuola (come la lista di oggi, REG-841) ───── */
   const [filters, setFilters] = React.useState<ListFilters>(NO_FILTERS);
   const filtersFor = React.useRef<string | null>(null);
-  // icone 3D delle tessere: in cache prima che si apra una scheda
+  // icone 3D delle tessere: in cache prima che si apra una scheda, ma solo a pagina ferma
+  // (mai durante il caricamento: decodificare immagini lì dava le botte di lag)
+  const warmed = React.useRef(false);
   React.useEffect(() => {
-    const t = window.setTimeout(warmTileIcons, 600);
+    if (!boot || warmed.current) return;
+    warmed.current = true;
+    const idle = (cb: () => void) => {
+      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(cb, { timeout: 4000 });
+      else globalThis.setTimeout(cb, 1500);
+    };
+    const t = window.setTimeout(() => idle(warmTileIcons), 1200);
     return () => window.clearTimeout(t);
-  }, []);
+  }, [boot]);
   React.useEffect(() => {
     if (!companyId) return;
     let saved = parseStudentFilters(null);
@@ -152,13 +160,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     return t;
   }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, boot?.lateDecided?.length, former.length, late.length, view]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
-  const [stubTabs] = React.useState(lastTabs);
-  const [stubLead] = React.useState(lastLead);
-  React.useEffect(() => {
-    if (!boot) return;
-    rememberTabs(tabs.filter((t) => t.v !== "tardive" || late.length > 0));
-    rememberLead(hasLead(boot.students));
-  }, [boot, tabs, late.length]);
+  const [skMem] = React.useState(skMemory);
   // una fase che sparisce (es. Patentati vuota) riporta alla Pratica
   React.useEffect(() => {
     if (boot && !tabs.some((t) => t.v === view)) setView("pratica");
@@ -253,6 +255,11 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   }, [pathname]);
   // in cima all'apertura, lo scorrimento di prima al ritorno (prima del disegno)
   const wasProfile = React.useRef(profileId);
+  // la lista riappare in dissolvenza solo tornando dalla scheda, mai alla prima apertura (ci pensa Reveal)
+  const [backFromProfile, setBackFromProfile] = React.useState(false);
+  React.useEffect(() => {
+    if (profileId) setBackFromProfile(true);
+  }, [profileId]);
   React.useLayoutEffect(() => {
     if (wasProfile.current === profileId) return;
     if (profileId && !wasProfile.current) window.scrollTo(0, 0);
@@ -383,6 +390,13 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
 
   /* ── la card in cima come filtro (pronti, da pagare): accesa porta alla Pratica ── */
   const quick = React.useMemo(() => quickCounts(boot?.students ?? []), [boot?.students]);
+  // quello che lo skeleton della prossima apertura deve ricordare
+  React.useEffect(() => {
+    if (!boot) return;
+    rememberTabs(tabs.filter((t) => t.v !== "tardive" || late.length > 0));
+    rememberLead(hasLead(boot.students));
+    rememberQuick([quick.ready > 0 ? "Pronti per l'esame" : null, quick.unpaid > 0 ? "Guide da pagare" : null].filter((x): x is string => x !== null));
+  }, [boot, tabs, late.length, quick]);
   const leadOnly: LeadFilter | null = filters.onlyReady ? "ready" : filters.onlyUnpaid ? "unpaid" : null;
   const setLeadOnly = React.useCallback((only: LeadFilter | null) => {
     setFilters((f) => ({ ...f, onlyReady: only === "ready", onlyUnpaid: only === "unpaid" }));
@@ -501,7 +515,9 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         />
       )}
       {/* nascosta, non smontata: tornando è com'era; riappare in dissolvenza */}
-      <div hidden={Boolean(profileId)} className={s.listWrap}>
+      <div hidden={Boolean(profileId)} className={cn(backFromProfile && s.listWrap)}>
+      {/* UNO skeleton totale (testata compresa) e UN solo passaggio quando i dati ci sono TUTTI */}
+      <Reveal ready={pageReady} skeleton={<StudentsSkeleton mem={skMem} />}>
       <div className={s.head}>
         <h1 className={s.title}>Allievi</h1>
         <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca per nome, email o telefono" ariaLabel="Cerca allievo" />
@@ -534,8 +550,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         </Btn>
       </div>
 
-      {/* tutto ciò che dipende dai dati entra INSIEME, sopra lo skeleton della stessa forma */}
-      <Reveal ready={pageReady} skeleton={<StudentsBodySkeleton tabs={stubTabs} lead={stubLead} />}>
         {/* gerarchia del mobile: prima la cosa più importante, poi le fasi e le righe */}
         {boot && !query.trim() && !leadOnly ? <StudentsLead students={boot.students} order={order} onOpen={(id) => openStudent(id)} /> : null}
 

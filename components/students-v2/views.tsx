@@ -11,7 +11,7 @@ import * as React from "react";
 
 import { Btn, Face, IcoChev, IcoPlus, Row, Rows } from "@/components/agenda-v3/kit";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
-import { SkBar, SkBlock, SkCircle, SkTable, SkText } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock, SkCircle, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
 import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
@@ -34,7 +34,7 @@ import {
   type Student,
 } from "./model";
 import { prefetchProfile } from "./profile-cache";
-import { lastLead, lastTabs, type TabStub } from "./students-cache";
+import { lastLead, lastQuick, lastTabs, type TabStub } from "./students-cache";
 import s from "./students.module.css";
 
 const PAGE = 50;
@@ -1191,11 +1191,53 @@ function GroupSkeleton() {
   );
 }
 
-/** Card in cima, capsule delle fasi e righe: lo skeleton di tutto ciò che sta sotto la testata. */
-export function StudentsBodySkeleton({ tabs, lead }: { tabs: TabStub[]; lead: boolean }) {
+/** Quello che lo skeleton ricorda dell'ultima visita: fasi, card in cima, capsule-filtro. */
+export type SkMemory = { tabs: TabStub[]; lead: boolean; quick: string[] };
+export const SK_DEFAULT: SkMemory = { tabs: [{ v: "pratica", label: "Pratica" }], lead: false, quick: [] };
+export function skMemory(): SkMemory {
+  return { tabs: lastTabs(), lead: lastLead(), quick: lastQuick() };
+}
+
+/** Capsula fantasma larga quanto la vera: stesso testo (trasparente) dentro la stessa classe. */
+function SkPill({ label, right, outline }: { label: string; right?: boolean; outline?: boolean }) {
   return (
-    <div aria-busy="true" aria-label="Caricamento degli allievi">
-      {lead ? (
+    <span
+      aria-hidden
+      className={cn(s.phx, right && s.phRight, "animate-[v2-pulse_1.4s_ease-in-out_infinite] [animation-delay:var(--sk-sync,0ms)]")}
+      style={{ color: "transparent", background: "#f2f2f2", boxShadow: outline ? "none" : undefined, cursor: "default" }}
+    >
+      {label}
+      <span className={s.num}>00</span>
+    </span>
+  );
+}
+
+/** Bottone solo icona fantasma (lente, filtri, chiave): l'icona al suo posto, un osso tondo da 22. */
+const SkIcon = () => (
+  <span aria-hidden style={{ width: 44, height: 44, flex: "none", display: "grid", placeItems: "center" }}>
+    <SkCircle size={22} />
+  </span>
+);
+
+/**
+ * LO skeleton della pagina Allievi (review 1b): testata, capsule, card in cima se c'era, tabella con le
+ * colonne vere. Lo stesso componente fa da fallback del codice e da skeleton della pagina, col respiro
+ * agganciato all'orologio: tra i due non si vede il cambio.
+ */
+export function StudentsSkeleton({ mem }: { mem: SkMemory }) {
+  const sync = useSkSync();
+  return (
+    <div aria-busy="true" aria-label="Caricamento degli allievi" style={sync}>
+      <div className={s.head}>
+        <span className={s.title} style={{ display: "flex", alignItems: "center", height: 38 }}>
+          <SkBar text="Allievi" h={30} style={{ fontSize: 32, letterSpacing: "-0.6px" }} />
+        </span>
+        <SkIcon />
+        <SkIcon />
+        <SkIcon />
+        <SkBlock className={cn(s.headBtn, "w-[150px] max-[760px]:w-11")} />
+      </div>
+      {mem.lead ? (
         <div className={s.lead} style={{ animation: "none" }}>
           <div className={s.leadMain} style={{ boxShadow: "none", background: "#fff", outline: "1px solid #ebebeb", cursor: "default" }}>
             <SkBlock className={cn(s.leadArt, "rounded-[16px]")} />
@@ -1207,12 +1249,15 @@ export function StudentsBodySkeleton({ tabs, lead }: { tabs: TabStub[]; lead: bo
         </div>
       ) : null}
       <div className={s.phases}>
-        {tabs.map((t) => (
-          <span key={t.v} className={cn(s.phx, t.v === "pratica" && s.on, t.right && s.phRight)}>
-            {t.label}
-            {/* il numero arriva coi dati: al suo posto un osso visibile sulla capsula (grigia o nera) */}
-            <span aria-hidden style={{ width: 16, height: 12, borderRadius: 6, alignSelf: "center", background: t.v === "pratica" ? "rgba(255,255,255,0.28)" : "rgba(0,0,0,0.08)" }} />
-          </span>
+        {mem.tabs.filter((t) => !t.right).map((t) => (
+          <SkPill key={t.v} label={t.label} />
+        ))}
+        {mem.quick.length ? <span aria-hidden className={s.qfSep} /> : null}
+        {mem.quick.map((q) => (
+          <SkPill key={q} label={q} outline />
+        ))}
+        {mem.tabs.filter((t) => t.right).map((t) => (
+          <SkPill key={t.v} label={t.label} right />
         ))}
       </div>
       <ListSkeleton />
@@ -1220,26 +1265,14 @@ export function StudentsBodySkeleton({ tabs, lead }: { tabs: TabStub[]; lead: bo
   );
 }
 
-/** Mentre arriva il codice della pagina: la stessa testata e lo stesso skeleton della pagina vera. */
+/** Mentre arriva il codice della pagina: lo stesso skeleton che la pagina mostra mentre arrivano i dati. */
 export function StudentsPageSkeleton() {
   // sul server (il fallback di next/dynamic si disegna anche lì) niente localStorage
-  const [mem, setMem] = React.useState<{ tabs: TabStub[]; lead: boolean }>({ tabs: [{ v: "pratica", label: "Pratica" }], lead: false });
-  React.useEffect(() => setMem({ tabs: lastTabs(), lead: lastLead() }), []);
+  const [mem, setMem] = React.useState<SkMemory>(SK_DEFAULT);
+  React.useLayoutEffect(() => setMem(skMemory()), []);
   return (
     <div className={s.root} aria-busy="true">
-      <div className={s.listWrap} style={{ animation: "none" }}>
-        <div className={s.head}>
-          <h1 className={s.title}>Allievi</h1>
-          <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
-          <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
-          <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
-          <Btn variant="primary" className={s.headBtn} tabIndex={-1}>
-            <IcoPlus />
-            <span className={s.label}>Nuovo allievo</span>
-          </Btn>
-        </div>
-        <StudentsBodySkeleton tabs={mem.tabs} lead={mem.lead} />
-      </div>
+      <StudentsSkeleton mem={mem} />
     </div>
   );
 }

@@ -20,7 +20,15 @@ import { cn } from "@/lib/utils";
  */
 
 // Respiro come il mobile (`SkeletonPulse`): opacità 1 → 0,55 in 700 ms, niente luccichio.
-const SHIMMER = "block bg-[#f2f2f2] animate-[v2-pulse_1.4s_ease-in-out_infinite]";
+// Il respiro è agganciato all'orologio della pagina (`--sk-sync`, vedi `useSkSync`): se uno skeleton
+// ne sostituisce un altro identico (fallback del codice → pagina) il respiro continua, non riparte.
+const SHIMMER = "block bg-[#f2f2f2] animate-[v2-pulse_1.4s_ease-in-out_infinite] [animation-delay:var(--sk-sync,0ms)]";
+
+/** Stile da mettere sulla radice di uno skeleton: il respiro riprende dalla fase dell'orologio della pagina. */
+export function useSkSync(): React.CSSProperties {
+  const [delay] = React.useState(() => (typeof performance === "undefined" ? 0 : -Math.round(performance.now() % 1400)));
+  return { ["--sk-sync" as string]: `${delay}ms` };
+}
 
 /**
  * Riga di testo fantasma. Con `text` la barra è larga esattamente quanto quel
@@ -177,10 +185,11 @@ export function SkCard({ h, hero, className }: { h: number; hero?: boolean; clas
 }
 
 /**
- * Lo scambio di PAGINA (review Tiziano 23/12/2026): lo skeleton completo della
- * sezione resta finché TUTTI i dati non ci sono; poi il contenuto entra intero
- * con una dissolvenza di 200 ms mentre lo skeleton sfuma via nello stesso
- * punto. Niente pezzi a scaglioni: un solo `ready` per tutta la sezione.
+ * Lo scambio di PAGINA (review Tiziano 23/12/2026): lo skeleton TOTALE della
+ * sezione (testata compresa) resta finché TUTTI i dati non ci sono; poi UN solo
+ * passaggio: il contenuto entra in 240 ms (opacità + 4 px in su, curva morbida,
+ * niente rimbalzo; le prime 8 righe in cascata da 35 ms) mentre lo skeleton
+ * sfuma via nello stesso punto. Niente pezzi a scaglioni: un solo `ready` per tutta la sezione.
  *
  * Skeleton e contenuto stanno nella stessa cella di griglia (uno sopra
  * l'altro), quindi l'altezza non salta durante lo scambio. Se i dati ci sono
@@ -199,6 +208,9 @@ export function Reveal({
   className?: string;
 }) {
   const [skel, setSkel] = React.useState(!ready);
+  // `entering`: durante l'ingresso il contenuto ha `data-reveal`, che spegne le dissolvenze interne
+  // (una sola dissolvenza per la pagina) e dà la cascata leggerissima alle prime 8 righe.
+  const [entering, setEntering] = React.useState(false);
   const instant = React.useRef(ready);
   React.useEffect(() => {
     if (!ready) {
@@ -206,13 +218,21 @@ export function Reveal({
       return;
     }
     if (!skel) return;
-    const t = window.setTimeout(() => setSkel(false), SKELETON_FADE_MS + 40);
-    return () => window.clearTimeout(t);
+    setEntering(true);
+    const t = window.setTimeout(() => setSkel(false), REVEAL_MS + 40);
+    const u = window.setTimeout(() => setEntering(false), REVEAL_MS + 8 * 35 + 80);
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(u);
+    };
   }, [ready, skel]);
   return (
     <div className={cn("grid grid-cols-[minmax(0,1fr)]", className)}>
       {ready ? (
-        <div style={{ gridArea: "1 / 1", animation: instant.current ? undefined : `v2-fade ${SKELETON_FADE_MS}ms cubic-bezier(0.2,0,0,1) both` }}>
+        <div
+          data-reveal={entering ? "" : undefined}
+          style={{ gridArea: "1 / 1", animation: instant.current ? undefined : `v2-reveal ${REVEAL_MS}ms cubic-bezier(0.25,0.1,0.25,1) both` }}
+        >
           {children}
         </div>
       ) : null}
@@ -221,7 +241,7 @@ export function Reveal({
           aria-hidden
           aria-busy={!ready}
           className="pointer-events-none"
-          style={{ gridArea: "1 / 1", opacity: ready ? 0 : 1, transition: `opacity ${SKELETON_FADE_MS}ms cubic-bezier(0.2,0,0,1)` }}
+          style={{ gridArea: "1 / 1", opacity: ready ? 0 : 1, transition: `opacity ${REVEAL_MS}ms cubic-bezier(0.25,0.1,0.25,1)` }}
         >
           {skeleton}
         </div>
@@ -229,6 +249,9 @@ export function Reveal({
     </div>
   );
 }
+
+/** Durata dello scambio skeleton → contenuto di una pagina intera. */
+export const REVEAL_MS = 240;
 
 /**
  * Tabella fantasma con le misure delle tabelle v2 (intestazione 14/18 con
