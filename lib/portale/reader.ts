@@ -174,24 +174,16 @@ async function readVisibleError(page: Page): Promise<string | null> {
   return text ? text.slice(0, 300) : null;
 }
 
-export async function runPortaleReader(opts: {
+/** Opzioni comuni del browser del Portale (giro singolo e sessione persistente). */
+export type PortaleBrowserOptions = {
   companyId: string;
-  mode: PortaleRunMode;
-  shotsDir?: string;
-  /** Dopo un accesso riuscito, nella stessa sessione (un solo login per giro). Solo navigazione GET. */
-  afterLogin?: (page: Page, helpers: PortaleAfterLoginHelpers) => Promise<void>;
-  /**
-   * Fonte del PIN, letta solo al momento dell'invio e mai conservata (in locale:
-   * Portachiavi di macOS, vedi `scripts/gestionale/reg882-portale-w0.ts`).
-   * Senza fonte il form PIN non si tocca.
-   */
+  /** Fonte del PIN, letta solo al momento dell'invio e mai conservata. Senza fonte il form PIN non si tocca. */
   pinProvider?: () => string | null;
-  /** Quanti invii del form PIN in questo giro (uno per app). Predefinito 1. */
+  /** Quanti invii del form PIN prima di `resetPinBudget` (uno per app). Predefinito 1. */
   maxPinSubmits?: number;
   /**
-   * POST di passaggio SSO verso un'applicazione del Portale
-   * (`DISPATCH_POST_PATH`): passa solo se questa funzione dice sì (una volta
-   * per apertura, la decide chi esplora). Consentito da Tiziano il 21/12 solo
+   * POST di passaggio SSO verso un'applicazione del Portale (`DISPATCH_POST_PATH`):
+   * passa solo se questa funzione dice sì. Consentito da Tiziano il 21/12 solo
    * per entrare in «Richiesta patenti» e «Prenotazione esame».
    */
   takeDispatchPermit?: () => boolean;
@@ -201,12 +193,58 @@ export async function runPortaleReader(opts: {
   origin?: string;
   /** Solo test: credenziali ed esiti senza DB. */
   deps?: PortaleReaderDeps;
-  /** false = nessuno screenshot (W0: le pagine dopo il login hanno dati dell'autoscuola). */
+  /** false = nessuno screenshot (le pagine dopo il login hanno dati dell'autoscuola). */
   screenshots?: boolean;
+  shotsDir?: string;
   /** Profilo del browser persistente (cookie del firewall tra un giro e l'altro). Fuori dal repo. */
   profileDir?: string;
-}): Promise<PortaleRunResult> {
-  const { companyId, mode } = opts;
+  /** Stato della sessione da riprendere (cookie + storage, da `PortaleSessionStore`). Alternativo a `profileDir`. */
+  storageState?: PortaleStorageState | null;
+};
+
+/** Stato del browser (cookie e storage) come lo dà Playwright: dato sensibile, mai in chiaro fuori dallo store. */
+export type PortaleStorageState = Awaited<ReturnType<BrowserContext["storageState"]>>;
+
+export type PortaleLoginResult = Pick<PortaleRunResult, "ok" | "outcome" | "message" | "finalUrl" | "title" | "screenshot" | "links"> & {
+  /** Pagina «Accesso ai servizi» vista dopo il login (origine + percorso): è la pagina del controllo leggero. */
+  servicesUrl: string | null;
+};
+
+/** Esito del controllo leggero (UNA GET) della sessione. */
+export type PortaleProbe = {
+  /** viva | scaduta | bloccata (firewall/4xx-5xx: ci si ferma) */
+  state: "viva" | "scaduta" | "bloccata";
+  status: number | null;
+  message: string | null;
+};
+
+export type PortaleBrowser = {
+  page: Page;
+  origin: string;
+  blockedRequests: string[];
+  allowedPosts: string[];
+  /** Apre la pagina di login e controlla il form (nessun POST). */
+  openLoginPage: () => Promise<{ ok: true } | { ok: false; outcome: string; message: string }>;
+  /** UN invio del form di login con le credenziali date (che poi si dimenticano). */
+  login: (secret: { username: string; password: string }) => Promise<PortaleLoginResult>;
+  /** UNA GET verso `url` per sapere se la sessione è ancora viva. Nessun login. */
+  probe: (url: string) => Promise<PortaleProbe>;
+  helpers: PortaleAfterLoginHelpers;
+  /** Nuova operazione: il PIN si può rimandare (una volta) se il Portale lo richiede. */
+  resetPinBudget: () => void;
+  /** Stato attuale della sessione (cookie + storage) da passare allo store. */
+  storageState: () => Promise<PortaleStorageState>;
+  close: () => Promise<void>;
+};
+
+const ctxOptions = { locale: "it-IT", userAgent: DESKTOP_UA, viewport: { width: 1280, height: 800 }, timezoneId: "Europe/Rome" };
+
+/**
+ * Apre il browser del Portale con la guardia di rete (vedi in cima al file).
+ * Non fa login: lo fa `login`, una volta, quando lo chiede chi lo usa.
+ */
+export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<PortaleBrowser> {
+  const { companyId } = opts;
   const origin = resolveOrigin(opts.origin);
   const authWait = opts.authWaitMs ?? AUTH_WAIT_MS;
   const deps: PortaleReaderDeps = opts.deps ?? {
@@ -217,6 +255,332 @@ export async function runPortaleReader(opts: {
   const shotsDir = opts.shotsDir ?? path.join(os.tmpdir(), "reglo-portale");
   if (opts.screenshots !== false) fs.mkdirSync(shotsDir, { recursive: true });
 
+  const blockedRequests: string[] = [];
+  const allowedPosts: string[] = [];
+  let loginPostArmed = false;
+  let loginPostUsed = false;
+  // Form PIN: permesso armato su origin+path dell'action del form, consumato alla prima richiesta.
+  let pinPostPermit: string | null = null;
+  let submitPostPermit: string | null = null;
+  let searchPostPermit: { target: string; submit: string } | null = null;
+  let pinSubmits = 0;
+  let ssoHandoffUntil = 0;
+  let ssoHandoffLeft = 0;
+
+  const { chromium } = await import("@playwright/test");
+  let context: BrowserContext;
+  let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null;
+  if (opts.profileDir) {
+    fs.mkdirSync(opts.profileDir, { recursive: true });
+    context = await chromium.launchPersistentContext(opts.profileDir, { headless: true, ...ctxOptions });
+  } else {
+    browser = await chromium.launch({ headless: true });
+    context = await browser.newContext({ ...ctxOptions, ...(opts.storageState ? { storageState: opts.storageState } : {}) });
+  }
+  const page = context.pages()[0] ?? (await context.newPage());
+  page.setDefaultTimeout(NAV_TIMEOUT_MS);
+
+  await context.route("**/*", (route: Route) => {
+    const req = route.request();
+    const method = req.method().toUpperCase();
+    if (method === "GET" || method === "HEAD") {
+      // Mai uscire dalla sessione o seguire link di disconnessione.
+      if (/logout|logoff|signout|esci/i.test(stripQuery(req.url()))) {
+        blockedRequests.push(`${method} ${stripQuery(req.url())}`);
+        return route.abort("blockedbyclient");
+      }
+      return route.continue();
+    }
+    let isLoginPost = false;
+    try {
+      const u = new URL(req.url());
+      isLoginPost = method === "POST" && u.origin === origin && u.pathname === LOGIN_POST_PATH;
+    } catch {
+      isLoginPost = false;
+    }
+    try {
+      const u = new URL(req.url());
+      if (method === "POST" && isFirewallSensorPost(u, origin)) return route.continue();
+      if (method === "POST" && submitPostPermit && origin !== PORTALE_ORIGIN && `${u.origin}${u.pathname}` === submitPostPermit) {
+        submitPostPermit = null;
+        allowedPosts.push(`POST ${u.pathname} (invio, Portale finto)`);
+        return route.continue();
+      }
+      if (method === "POST" && searchPostPermit && req.isNavigationRequest() && `${u.origin}${u.pathname}` === searchPostPermit.target) {
+        const permit = searchPostPermit;
+        searchPostPermit = null;
+        const keys = postActionKeys(req.postData(), req.headers()["content-type"] ?? null);
+        if (keys.length === 1 && keys[0] === permit.submit) {
+          allowedPosts.push(`POST ${u.pathname} (ricerca ${permit.submit})`);
+          return route.continue();
+        }
+      }
+      if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
+        pinPostPermit = null;
+        allowedPosts.push(`POST ${u.pathname} (PIN)`);
+        return route.continue();
+      }
+      if (method === "POST" && u.origin === origin && req.isNavigationRequest() && Date.now() < ssoHandoffUntil && ssoHandoffLeft > 0) {
+        ssoHandoffLeft--;
+        allowedPosts.push(`POST ${u.pathname} (passaggio dopo il PIN)`);
+        return route.continue();
+      }
+      if (method === "POST" && u.origin === origin && u.pathname === DISPATCH_POST_PATH && opts.takeDispatchPermit?.()) {
+        allowedPosts.push(`POST ${DISPATCH_POST_PATH}`);
+        return route.continue();
+      }
+    } catch {
+      /* URL non valido: si blocca sotto */
+    }
+    if (isLoginPost && loginPostArmed && !loginPostUsed) {
+      loginPostUsed = true;
+      loginPostArmed = false;
+      return route.continue();
+    }
+    blockedRequests.push(`${method} ${stripQuery(req.url())}`);
+    return route.abort("blockedbyclient");
+  });
+
+  const openLoginPage: PortaleBrowser["openLoginPage"] = async () => {
+    const first = await page.goto(`${origin}${LOGIN_PAGE_PATH}`, { waitUntil: "domcontentloaded" });
+    const blocked = await detectFirewallBlock(page, first?.status() ?? null);
+    if (blocked) return { ok: false, outcome: "firewall-blocked", message: blocked };
+    await page.waitForSelector(SEL.password, { state: "visible" });
+    await page.waitForSelector(SEL.username, { state: "visible" });
+    await page.waitForSelector(SEL.submit, { state: "visible" });
+    return { ok: true };
+  };
+
+  const login: PortaleBrowser["login"] = async (secretIn) => {
+    let secret: typeof secretIn | null = secretIn;
+    const r: PortaleLoginResult = { ok: false, outcome: "error", message: null, finalUrl: null, title: null, screenshot: null, links: [], servicesUrl: null };
+    loginPostUsed = false;
+    try {
+      const opened = await openLoginPage();
+      if (!opened.ok) return { ...r, outcome: opened.outcome, message: opened.message };
+
+      await page.fill(SEL.username, secret.username);
+      await page.fill(SEL.password, secret.password);
+      secret = null;
+
+      loginPostArmed = true;
+      // Un solo clic; la risposta si aspetta fino a 90 s. Il clic non aspetta la navigazione (noWaitAfter).
+      const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: authWait }).catch(() => null);
+      await page.click(SEL.submit, { noWaitAfter: true, timeout: 15_000 });
+      const nav = await navP;
+      loginPostArmed = false;
+      if (!nav) {
+        // Nessuna risposta: esito sconosciuto. Si svuota la password e ci si ferma.
+        await page.fill(SEL.password, "", { timeout: 5_000 }).catch(() => null);
+        r.outcome = loginPostUsed ? "login-timeout" : "error";
+        r.message = loginPostUsed ? PORTALE_AUTH_FAILURE_LABEL.timeout : "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
+        if (loginPostUsed) await deps.recordCheck(companyId, false, r.message);
+        return r;
+      }
+      await page.waitForLoadState("load", { timeout: authWait }).catch(() => null);
+      await page.waitForTimeout(1500);
+
+      r.finalUrl = stripQuery(page.url());
+      r.title = await page.title().catch(() => null);
+
+      // Se il campo password è ancora lì lo svuoto prima di qualsiasi screenshot.
+      const passwordStillThere = await page.$(SEL.password).then((h) => Boolean(h));
+      if (passwordStillThere) await page.fill(SEL.password, "").catch(() => null);
+      if (opts.screenshots !== false) {
+        const shot = path.join(shotsDir, `login-${Date.now()}.png`);
+        await page.screenshot({ path: shot }).catch(() => null);
+        r.screenshot = shot;
+      }
+
+      // Blocco del firewall dopo l'invio: non è un errore di credenziali.
+      const blockedAfterLogin = await detectFirewallBlock(page, nav.status());
+      if (blockedAfterLogin) return { ...r, outcome: "firewall-blocked", message: blockedAfterLogin };
+
+      if (!loginPostUsed) {
+        r.outcome = "error";
+        r.message = "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
+        await deps.recordCheck(companyId, false, r.message);
+        return r;
+      }
+
+      const errorText = await readVisibleError(page);
+      // Utenza bloccata, password scaduta, credenziali errate: stop, nessun nuovo tentativo.
+      const failure = classifyPortaleAuthText(`${errorText ?? ""} ${await visibleText(page)}`, "login");
+      if (failure && failure !== "pin-locked" && failure !== "pin-rejected") {
+        r.outcome = failure;
+        r.message = errorText ? `${PORTALE_AUTH_FAILURE_LABEL[failure]} («${errorText}»)` : PORTALE_AUTH_FAILURE_LABEL[failure];
+        await deps.recordCheck(companyId, false, r.message);
+        return r;
+      }
+      if (passwordStillThere) {
+        r.outcome = "credentials-rejected";
+        r.message = errorText ?? "Il Portale ha rifiutato l'accesso.";
+        await deps.recordCheck(companyId, false, r.message);
+        return r;
+      }
+
+      // Fuori dal form. Una pagina che chiede PIN/OTP o altro non si tocca: ci si ferma.
+      const asksSecondFactor = await page
+        .$$eval("input[type='password'], input[name*='pin' i], input[name*='otp' i]", (els) => els.length > 0)
+        .catch(() => false);
+      if (asksSecondFactor) {
+        r.outcome = "unknown-step";
+        r.message = "Dopo il login il Portale chiede un altro codice (PIN/OTP): fermo qui.";
+        await deps.recordCheck(companyId, false, r.message);
+        return r;
+      }
+
+      r.links = await page
+        .$$eval("a[href]", (els) =>
+          els
+            .filter((e) => (e as HTMLElement).offsetParent !== null)
+            .map((e) => ({ text: (e.textContent ?? "").replace(/\s+/g, " ").trim(), href: (e as HTMLAnchorElement).href.split("?")[0] }))
+            .filter((l) => l.text),
+        )
+        .catch(() => []);
+      const servizi = r.links.find((l) => l.text === "Accesso ai servizi");
+      r.servicesUrl = servizi && new URL(servizi.href).origin === origin ? servizi.href : r.finalUrl;
+      r.ok = true;
+      r.outcome = "logged-in";
+      r.message = errorText;
+      await deps.recordCheck(companyId, true, null);
+      return r;
+    } catch (err) {
+      const msg = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Errore sconosciuto";
+      // Un errore tecnico prima dell'invio non è un esito di accesso: lo registro solo se il login è partito.
+      if (loginPostUsed) await deps.recordCheck(companyId, false, msg).catch(() => null);
+      return { ...r, outcome: "error", message: msg };
+    } finally {
+      secret = null;
+      loginPostArmed = false;
+    }
+  };
+
+  const probe: PortaleBrowser["probe"] = async (url) => {
+    const u = new URL(url);
+    if (u.origin !== origin) return { state: "bloccata", status: null, message: "Pagina del controllo fuori dal Portale." };
+    const res = await page.goto(url, { waitUntil: "domcontentloaded" }).catch((e: unknown) => e as Error);
+    if (res instanceof Error) return { state: "bloccata", status: null, message: res.message.split("\n")[0].slice(0, 200) };
+    const status = res?.status() ?? null;
+    const blocked = await detectFirewallBlock(page, status);
+    if (blocked) return { state: "bloccata", status, message: blocked };
+    const here = new URL(page.url());
+    const loginForm = await page.$(SEL.password).then((h) => Boolean(h));
+    if (loginForm || here.pathname === LOGIN_PAGE_PATH || here.pathname === LOGIN_POST_PATH) return { state: "scaduta", status, message: null };
+    if (status !== null && status >= 400) return { state: "bloccata", status, message: `Il Portale ha risposto ${status}.` };
+    if (here.origin !== origin) return { state: "bloccata", status, message: "Il controllo è finito fuori dal Portale." };
+    return { state: "viva", status, message: null };
+  };
+
+  const submitPin = async (p: Page): Promise<PortalePinResult> => {
+    if (pinSubmits >= (opts.maxPinSubmits ?? 1)) {
+      return { ok: false, outcome: "pin-already-used", message: "Form PIN già inviato in questo giro: niente altri invii." };
+    }
+    const field = await p.$("input[name='loginView.pin']");
+    if (!field) return { ok: false, outcome: "pin-form-missing", message: "La pagina non ha il campo PIN atteso." };
+    const action = await field.evaluate((el) => {
+      const f = (el as HTMLInputElement).form;
+      return f ? f.action : null;
+    });
+    if (!action) return { ok: false, outcome: "pin-form-missing", message: "Il campo PIN non sta in un form." };
+    const target = new URL(action, p.url());
+    if (target.origin !== origin) return { ok: false, outcome: "pin-form-missing", message: "Il form PIN punta fuori dal Portale: fermo." };
+    let pin = opts.pinProvider?.() ?? null;
+    if (!pin) return { ok: false, outcome: "pin-unavailable", message: "PIN non disponibile." };
+    pinSubmits++;
+    await field.fill(pin);
+    pin = null;
+    pinPostPermit = `${target.origin}${target.pathname}`;
+    ssoHandoffUntil = Date.now() + 20_000;
+    ssoHandoffLeft = 2;
+    const submit =
+      (await p.$("input[type='submit'][name*='Pin_executePinValidation'], button[name*='Pin_executePinValidation']")) ??
+      (await p.$("form input[type='submit'], form button[type='submit']"));
+    if (!submit) {
+      pinPostPermit = null;
+      await field.fill("").catch(() => null);
+      return { ok: false, outcome: "pin-form-missing", message: "Bottone «Conferma» del PIN non trovato." };
+    }
+    const navP = p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: authWait }).catch(() => null);
+    await submit.click({ noWaitAfter: true, timeout: 15_000 });
+    const nav = await navP;
+    pinPostPermit = null;
+    if (!nav) {
+      await p.fill("input[name='loginView.pin']", "", { timeout: 5_000 }).catch(() => null);
+      await deps.recordCheck(companyId, false, `PIN: ${PORTALE_AUTH_FAILURE_LABEL.timeout}`);
+      return { ok: false, outcome: "pin-timeout", message: PORTALE_AUTH_FAILURE_LABEL.timeout };
+    }
+    await p.waitForLoadState("load", { timeout: authWait }).catch(() => null);
+    await p.waitForTimeout(2000);
+    const stillPin = await p.$("input[name='loginView.pin']").then((h) => Boolean(h));
+    if (stillPin) await p.fill("input[name='loginView.pin']", "").catch(() => null);
+    const err = await readVisibleError(p);
+    const failure = classifyPortaleAuthText(`${err ?? ""} ${await visibleText(p)}`, "pin");
+    if (failure || stillPin) {
+      const outcome = failure === "pin-locked" || failure === "account-locked" ? failure : "pin-rejected";
+      const message = err ?? PORTALE_AUTH_FAILURE_LABEL[outcome];
+      await deps.recordCheck(companyId, false, `PIN: ${message}`);
+      return { ok: false, outcome, message };
+    }
+    return { ok: true, outcome: "pin-ok", message: null };
+  };
+
+  const helpers: PortaleAfterLoginHelpers = {
+    submitPin,
+    armSubmit: (actionUrl: string) => {
+      // Invio vero sul Portale: vietato. Solo il Portale finto in locale.
+      if (origin === PORTALE_ORIGIN) return false;
+      const t = new URL(actionUrl, page.url());
+      if (t.origin !== origin) return false;
+      submitPostPermit = `${t.origin}${t.pathname}`;
+      return true;
+    },
+    armSearch: (actionUrl: string, submitName: string) => {
+      if (!SEARCH_SUBMIT.test(submitName)) return false;
+      const t = new URL(actionUrl, page.url());
+      if (t.origin !== origin || t.search) return false;
+      searchPostPermit = { target: `${t.origin}${t.pathname}`, submit: submitName };
+      return true;
+    },
+  };
+
+  return {
+    page,
+    origin,
+    blockedRequests,
+    allowedPosts,
+    openLoginPage,
+    login,
+    probe,
+    helpers,
+    resetPinBudget: () => {
+      pinSubmits = 0;
+      submitPostPermit = null;
+      searchPostPermit = null;
+    },
+    storageState: () => context.storageState(),
+    close: async () => {
+      await context.close().catch(() => null);
+      await browser?.close().catch(() => null);
+    },
+  };
+}
+
+/** Giro singolo: apre, UN login, `afterLogin`, chiude. Per i giri ripetuti c'è `PortaleSession` (session.ts). */
+export async function runPortaleReader(
+  opts: PortaleBrowserOptions & {
+    mode: PortaleRunMode;
+    /** Dopo un accesso riuscito, nella stessa sessione (un solo login per giro). */
+    afterLogin?: (page: Page, helpers: PortaleAfterLoginHelpers) => Promise<void>;
+  },
+): Promise<PortaleRunResult> {
+  const { companyId, mode } = opts;
+  resolveOrigin(opts.origin);
+  const deps: PortaleReaderDeps = opts.deps ?? {
+    getStatus: getPortaleCredentialStatus,
+    loadSecret: loadPortaleSecretForReader,
+    recordCheck: recordPortaleCheck,
+  };
   const result: PortaleRunResult = {
     mode,
     ok: false,
@@ -232,320 +596,63 @@ export async function runPortaleReader(opts: {
 
   // Prima di aprire il browser: in modalità login servono credenziali salvate e
   // nessun fallimento precedente non ancora corretto.
-  let secret: Awaited<ReturnType<typeof loadPortaleSecretForReader>> = null;
-  if (mode === "login") {
-    const status = await deps.getStatus(companyId);
-    if (!status.configured) {
-      return { ...result, outcome: "refused", message: "Credenziali del Portale non salvate." };
-    }
-    if (!status.consent) {
-      return { ...result, outcome: "refused", message: "Manca il consenso del titolare (REG-983)." };
-    }
-    if (status.lastCheckOk === false) {
-      return {
-        ...result,
-        outcome: "refused",
-        message: "L'ultimo accesso è fallito: nessun nuovo tentativo finché il titolare non risalva le credenziali.",
-      };
-    }
-    secret = await deps.loadSecret(companyId);
-    if (!secret) return { ...result, outcome: "refused", message: "Credenziali del Portale non salvate." };
-  }
+  const pre = mode === "login" ? await loginPrecheck(companyId, deps) : null;
+  if (pre && !pre.ok) return { ...result, outcome: "refused", message: pre.message };
 
-  const { chromium } = await import("@playwright/test");
-  let context: BrowserContext | null = null;
-  let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null;
-  let loginPostArmed = false;
-  let loginPostUsed = false;
-  // Form PIN: permesso armato su origin+path dell'action del form, consumato alla prima richiesta.
-  let pinPostPermit: string | null = null;
-  let submitPostPermit: string | null = null;
-  let searchPostPermit: { target: string; submit: string } | null = null;
-  let pinSubmits = 0;
-  let ssoHandoffUntil = 0;
-  let ssoHandoffLeft = 0;
-
+  let b: PortaleBrowser | null = null;
   try {
-    const ctxOpts = { locale: "it-IT", userAgent: DESKTOP_UA, viewport: { width: 1280, height: 800 }, timezoneId: "Europe/Rome" };
-    if (opts.profileDir) {
-      fs.mkdirSync(opts.profileDir, { recursive: true });
-      context = await chromium.launchPersistentContext(opts.profileDir, { headless: true, ...ctxOpts });
-    } else {
-      browser = await chromium.launch({ headless: true });
-      context = await browser.newContext(ctxOpts);
-    }
-    const page = context.pages()[0] ?? (await context.newPage());
-    page.setDefaultTimeout(NAV_TIMEOUT_MS);
-
-    await context.route("**/*", (route: Route) => {
-      const req = route.request();
-      const method = req.method().toUpperCase();
-      if (method === "GET" || method === "HEAD") {
-        // Mai uscire dalla sessione o seguire link di disconnessione.
-        if (/logout|logoff|signout|esci/i.test(stripQuery(req.url()))) {
-          result.blockedRequests.push(`${method} ${stripQuery(req.url())}`);
-          return route.abort("blockedbyclient");
-        }
-        return route.continue();
-      }
-      let isLoginPost = false;
-      try {
-        const u = new URL(req.url());
-        isLoginPost = method === "POST" && u.origin === origin && u.pathname === LOGIN_POST_PATH;
-      } catch {
-        isLoginPost = false;
-      }
-      try {
-        const u = new URL(req.url());
-        if (method === "POST" && isFirewallSensorPost(u, origin)) return route.continue();
-        if (method === "POST" && submitPostPermit && origin !== PORTALE_ORIGIN && `${u.origin}${u.pathname}` === submitPostPermit) {
-          submitPostPermit = null;
-          result.allowedPosts.push(`POST ${u.pathname} (invio, Portale finto)`);
-          return route.continue();
-        }
-        if (method === "POST" && searchPostPermit && req.isNavigationRequest() && `${u.origin}${u.pathname}` === searchPostPermit.target) {
-          const permit = searchPostPermit;
-          searchPostPermit = null;
-          const keys = postActionKeys(req.postData(), req.headers()["content-type"] ?? null);
-          if (keys.length === 1 && keys[0] === permit.submit) {
-            result.allowedPosts.push(`POST ${u.pathname} (ricerca ${permit.submit})`);
-            return route.continue();
-          }
-        }
-        if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
-          pinPostPermit = null;
-          result.allowedPosts.push(`POST ${u.pathname} (PIN)`);
-          return route.continue();
-        }
-        if (
-          method === "POST" &&
-          u.origin === origin &&
-          req.isNavigationRequest() &&
-          Date.now() < ssoHandoffUntil &&
-          ssoHandoffLeft > 0
-        ) {
-          ssoHandoffLeft--;
-          result.allowedPosts.push(`POST ${u.pathname} (passaggio dopo il PIN)`);
-          return route.continue();
-        }
-        if (
-          method === "POST" &&
-          u.origin === origin &&
-          u.pathname === DISPATCH_POST_PATH &&
-          opts.takeDispatchPermit?.()
-        ) {
-          result.allowedPosts.push(`POST ${DISPATCH_POST_PATH}`);
-          return route.continue();
-        }
-      } catch {
-        /* URL non valido: si blocca sotto */
-      }
-      if (isLoginPost && loginPostArmed && !loginPostUsed) {
-        loginPostUsed = true;
-        loginPostArmed = false;
-        return route.continue();
-      }
-      result.blockedRequests.push(`${method} ${stripQuery(req.url())}`);
-      return route.abort("blockedbyclient");
-    });
-
-    const first = await page.goto(`${origin}${LOGIN_PAGE_PATH}`, { waitUntil: "domcontentloaded" });
-    const blockedAtStart = await detectFirewallBlock(page, first?.status() ?? null);
-    if (blockedAtStart) return { ...result, outcome: "firewall-blocked", message: blockedAtStart };
-    await page.waitForSelector(SEL.password, { state: "visible" });
-    await page.waitForSelector(SEL.username, { state: "visible" });
-    await page.waitForSelector(SEL.submit, { state: "visible" });
-
+    b = await openPortaleBrowser({ ...opts, deps });
+    result.blockedRequests = b.blockedRequests;
+    result.allowedPosts = b.allowedPosts;
     if (mode === "dry-run") {
+      const opened = await b.openLoginPage();
+      if (!opened.ok) return { ...result, outcome: opened.outcome, message: opened.message };
+      const shotsDir = opts.shotsDir ?? path.join(os.tmpdir(), "reglo-portale");
+      fs.mkdirSync(shotsDir, { recursive: true });
       const shot = path.join(shotsDir, `dry-run-${Date.now()}.png`);
-      await page.screenshot({ path: shot });
-      return {
-        ...result,
-        ok: true,
-        outcome: "login-page-ready",
-        finalUrl: page.url(),
-        title: await page.title(),
-        screenshot: shot,
-      };
+      await b.page.screenshot({ path: shot });
+      return { ...result, ok: true, outcome: "login-page-ready", finalUrl: b.page.url(), title: await b.page.title(), screenshot: shot };
     }
-
-    // ---- Login: un solo invio ----
-    await page.fill(SEL.username, secret!.username);
-    await page.fill(SEL.password, secret!.password);
-    secret = null;
-
-    loginPostArmed = true;
-    // Un solo clic; la risposta si aspetta fino a 90 s. Il clic non aspetta la
-    // navigazione (noWaitAfter): un Portale lento non deve far scadere il clic.
-    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: authWait }).catch(() => null);
-    await page.click(SEL.submit, { noWaitAfter: true, timeout: 15_000 });
-    const nav = await navP;
-    loginPostArmed = false;
-    if (!nav) {
-      // Nessuna risposta: esito sconosciuto. Si svuota la password (senza aspettare la pagina) e ci si ferma.
-      await page.fill(SEL.password, "", { timeout: 5_000 }).catch(() => null);
-      result.outcome = loginPostUsed ? "login-timeout" : "error";
-      result.message = loginPostUsed ? PORTALE_AUTH_FAILURE_LABEL.timeout : "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
-      if (loginPostUsed) await deps.recordCheck(companyId, false, result.message);
-      return result;
-    }
-    await page.waitForLoadState("load", { timeout: authWait }).catch(() => null);
-    await page.waitForTimeout(1500);
-
-    result.finalUrl = stripQuery(page.url());
-    result.title = await page.title().catch(() => null);
-
-    // Se il campo password è ancora lì lo svuoto prima di qualsiasi screenshot.
-    const passwordStillThere = await page.$(SEL.password).then((h) => Boolean(h));
-    if (passwordStillThere) await page.fill(SEL.password, "").catch(() => null);
-    if (opts.screenshots !== false) {
-      const shot = path.join(shotsDir, `login-${Date.now()}.png`);
-      await page.screenshot({ path: shot }).catch(() => null);
-      result.screenshot = shot;
-    }
-
-    // Blocco del firewall dopo l'invio: non è un errore di credenziali, non si registra come accesso fallito.
-    const blockedAfterLogin = await detectFirewallBlock(page, nav?.status() ?? null);
-    if (blockedAfterLogin) {
-      result.outcome = "firewall-blocked";
-      result.message = blockedAfterLogin;
-      return result;
-    }
-
-    if (!loginPostUsed) {
-      result.outcome = "error";
-      result.message = "Il form di login non ha inviato la richiesta attesa: nessun accesso fatto.";
-      await deps.recordCheck(companyId, false, result.message);
-      return result;
-    }
-
-    const errorText = await readVisibleError(page);
-    // Utenza bloccata, password scaduta, credenziali errate: stop, nessun nuovo tentativo.
-    const failure = classifyPortaleAuthText(`${errorText ?? ""} ${await visibleText(page)}`, "login");
-    if (failure && failure !== "pin-locked" && failure !== "pin-rejected") {
-      result.outcome = failure;
-      result.message = errorText ? `${PORTALE_AUTH_FAILURE_LABEL[failure]} («${errorText}»)` : PORTALE_AUTH_FAILURE_LABEL[failure];
-      await deps.recordCheck(companyId, false, result.message);
-      return result;
-    }
-    if (passwordStillThere) {
-      // Siamo ancora sul form di login: credenziali respinte (o altro errore del Portale).
-      result.outcome = "credentials-rejected";
-      result.message = errorText ?? "Il Portale ha rifiutato l'accesso.";
-      await deps.recordCheck(companyId, false, result.message);
-      return result;
-    }
-
-    // Fuori dal form. Una pagina che chiede PIN/OTP o altro non si tocca: ci si ferma.
-    const asksSecondFactor = await page
-      .$$eval("input[type='password'], input[name*='pin' i], input[name*='otp' i]", (els) => els.length > 0)
-      .catch(() => false);
-    if (asksSecondFactor) {
-      result.outcome = "unknown-step";
-      result.message = "Dopo il login il Portale chiede un altro codice (PIN/OTP): fermo qui.";
-      await deps.recordCheck(companyId, false, result.message);
-      return result;
-    }
-
-    result.links = await page
-      .$$eval("a[href]", (els) =>
-        els
-          .filter((e) => (e as HTMLElement).offsetParent !== null)
-          .map((e) => ({ text: (e.textContent ?? "").replace(/\s+/g, " ").trim(), href: (e as HTMLAnchorElement).href.split("?")[0] }))
-          .filter((l) => l.text),
-      )
-      .catch(() => []);
-    result.ok = true;
-    result.outcome = "logged-in";
-    result.message = errorText;
-    await deps.recordCheck(companyId, true, null);
-    const submitPin = async (p: Page): Promise<PortalePinResult> => {
-      if (pinSubmits >= (opts.maxPinSubmits ?? 1)) {
-        return { ok: false, outcome: "pin-already-used", message: "Form PIN già inviato in questo giro: niente altri invii." };
-      }
-      const field = await p.$("input[name='loginView.pin']");
-      if (!field) return { ok: false, outcome: "pin-form-missing", message: "La pagina non ha il campo PIN atteso." };
-      const action = await field.evaluate((el) => {
-        const f = (el as HTMLInputElement).form;
-        return f ? f.action : null;
-      });
-      if (!action) return { ok: false, outcome: "pin-form-missing", message: "Il campo PIN non sta in un form." };
-      const target = new URL(action, p.url());
-      if (target.origin !== origin) return { ok: false, outcome: "pin-form-missing", message: "Il form PIN punta fuori dal Portale: fermo." };
-      let pin = opts.pinProvider?.() ?? null;
-      if (!pin) return { ok: false, outcome: "pin-unavailable", message: "PIN non disponibile." };
-      pinSubmits++;
-      await field.fill(pin);
-      pin = null;
-      pinPostPermit = `${target.origin}${target.pathname}`;
-      ssoHandoffUntil = Date.now() + 20_000;
-      ssoHandoffLeft = 2;
-      const submit =
-        (await p.$("input[type='submit'][name*='Pin_executePinValidation'], button[name*='Pin_executePinValidation']")) ??
-        (await p.$("form input[type='submit'], form button[type='submit']"));
-      if (!submit) {
-        pinPostPermit = null;
-        await field.fill("").catch(() => null);
-        return { ok: false, outcome: "pin-form-missing", message: "Bottone «Conferma» del PIN non trovato." };
-      }
-      const navP = p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: authWait }).catch(() => null);
-      await submit.click({ noWaitAfter: true, timeout: 15_000 });
-      const nav = await navP;
-      pinPostPermit = null;
-      if (!nav) {
-        await p.fill("input[name='loginView.pin']", "", { timeout: 5_000 }).catch(() => null);
-        await deps.recordCheck(companyId, false, `PIN: ${PORTALE_AUTH_FAILURE_LABEL.timeout}`);
-        return { ok: false, outcome: "pin-timeout", message: PORTALE_AUTH_FAILURE_LABEL.timeout };
-      }
-      await p.waitForLoadState("load", { timeout: authWait }).catch(() => null);
-      await p.waitForTimeout(2000);
-      const stillPin = await p.$("input[name='loginView.pin']").then((h) => Boolean(h));
-      if (stillPin) await p.fill("input[name='loginView.pin']", "").catch(() => null);
-      const err = await readVisibleError(p);
-      const failure = classifyPortaleAuthText(`${err ?? ""} ${await visibleText(p)}`, "pin");
-      if (failure || stillPin) {
-        const outcome = failure === "pin-locked" || failure === "account-locked" ? failure : "pin-rejected";
-        const message = err ?? PORTALE_AUTH_FAILURE_LABEL[outcome];
-        await deps.recordCheck(companyId, false, `PIN: ${message}`);
-        return { ok: false, outcome, message };
-      }
-      return { ok: true, outcome: "pin-ok", message: null };
-    };
-
-    if (opts.afterLogin) {
-      // Un errore durante l'esplorazione non cambia l'esito dell'accesso.
-      try {
-        const armSubmit = (actionUrl: string) => {
-          // Invio vero sul Portale: vietato. Solo il Portale finto in locale.
-          if (origin === PORTALE_ORIGIN) return false;
-          const t = new URL(actionUrl, page.url());
-          if (t.origin !== origin) return false;
-          submitPostPermit = `${t.origin}${t.pathname}`;
-          return true;
-        };
-        const armSearch = (actionUrl: string, submitName: string) => {
-          if (!SEARCH_SUBMIT.test(submitName)) return false;
-          const t = new URL(actionUrl, page.url());
-          if (t.origin !== origin || t.search) return false;
-          searchPostPermit = { target: `${t.origin}${t.pathname}`, submit: submitName };
-          return true;
-        };
-        await opts.afterLogin(page, { submitPin, armSubmit, armSearch });
-      } catch (err) {
-        result.message = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Esplorazione interrotta";
-        if (/firewall|403|429/i.test(result.message)) result.outcome = "firewall-blocked";
-      }
+    const secret = pre && pre.ok ? pre.secret : null;
+    const login = await b.login(secret!);
+    Object.assign(result, {
+      ok: login.ok,
+      outcome: login.outcome,
+      message: login.message,
+      finalUrl: login.finalUrl,
+      title: login.title,
+      screenshot: login.screenshot,
+      links: login.links,
+    });
+    if (!login.ok || !opts.afterLogin) return result;
+    // Un errore durante l'esplorazione non cambia l'esito dell'accesso.
+    try {
+      await opts.afterLogin(b.page, b.helpers);
+    } catch (err) {
+      result.message = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Esplorazione interrotta";
+      if (/firewall|403|429/i.test(result.message)) result.outcome = "firewall-blocked";
     }
     return result;
   } catch (err) {
     const msg = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Errore sconosciuto";
-    result.outcome = "error";
-    result.message = msg;
-    // Un errore tecnico prima dell'invio non è un esito di accesso: lo registro solo se il login è partito.
-    if (mode === "login" && loginPostUsed) await deps.recordCheck(companyId, false, msg).catch(() => null);
-    return result;
+    return { ...result, ok: false, outcome: "error", message: msg };
   } finally {
-    await context?.close().catch(() => null);
-    await browser?.close().catch(() => null);
+    await b?.close();
   }
+}
+
+/** Controlli prima di un login: credenziali, consenso, nessun fallimento precedente non corretto. */
+export async function loginPrecheck(
+  companyId: string,
+  deps: PortaleReaderDeps,
+): Promise<{ ok: true; secret: { username: string; password: string } } | { ok: false; message: string }> {
+  const status = await deps.getStatus(companyId);
+  if (!status.configured) return { ok: false, message: "Credenziali del Portale non salvate." };
+  if (!status.consent) return { ok: false, message: "Manca il consenso del titolare (REG-983)." };
+  if (status.lastCheckOk === false) {
+    return { ok: false, message: "L'ultimo accesso è fallito: nessun nuovo tentativo finché il titolare non risalva le credenziali." };
+  }
+  const secret = await deps.loadSecret(companyId);
+  if (!secret) return { ok: false, message: "Credenziali del Portale non salvate." };
+  return { ok: true, secret };
 }

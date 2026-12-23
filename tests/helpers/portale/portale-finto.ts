@@ -25,6 +25,10 @@ export type FintoScenario = {
   submit?: SubmitScenario;
   /** ms di attesa sulle pagine dell'app (per vedere i passi). */ delay?: number;
   supe?: SupeScenario;
+  /** Sessione: scade dopo tanti ms senza richieste (predefinito: mai). */
+  sessionIdleMs?: number;
+  /** Sessione: scade comunque dopo tanti ms dal login (predefinito: mai). */
+  sessionMaxMs?: number;
 };
 
 /** Messaggio di rifiuto del Portale finto (inventato, stile Struts). */
@@ -117,6 +121,10 @@ export type PortaleFinto = {
   origin: string;
   /** Richieste ricevute dal server (metodo + percorso). */
   hits: string[];
+  /** Fa scadere tutte le sessioni aperte (come un Portale che chiude la sessione). */
+  expireSessions: () => void;
+  /** Login ricevuti (POST del form di login). */
+  logins: () => number;
   close: () => Promise<void>;
 };
 
@@ -128,8 +136,9 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   /** Invii ricevuti (anche quelli a cui non si è risposto). */
   const received: { tipo: string; cf: string; marca: string; protocollo: string }[] = [];
   const hanging: http.ServerResponse[] = [];
-  let authed = false;
-  let pinOk = false;
+  /** Sessioni per cookie, con scadenza (idle e massima). */
+  const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean }>();
+  let sessionSeq = 0;
 
   const server = http.createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://x");
@@ -139,8 +148,8 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       res.writeHead(status, { "content-type": "text/html; charset=utf-8", ...headers });
       res.end(html);
     };
-    const redirect = (to: string) => {
-      res.writeHead(302, { location: to });
+    const redirect = (to: string, headers: Record<string, string> = {}) => {
+      res.writeHead(302, { location: to, ...headers });
       res.end();
     };
     let body = "";
@@ -153,13 +162,24 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       handle();
     });
     const handle = () => {
+      const sid = /(?:^|;\s*)FINTOSESS=([^;]+)/.exec(req.headers.cookie ?? "")?.[1];
+      let sess = sid ? sessions.get(sid) : undefined;
+      const now = Date.now();
+      if (sess && ((sc.sessionIdleMs && now - sess.lastSeen > sc.sessionIdleMs) || (sc.sessionMaxMs && now - sess.created > sc.sessionMaxMs))) {
+        sessions.delete(sid!);
+        sess = undefined;
+      }
+      if (sess) sess.lastSeen = now;
+      const authed = Boolean(sess);
+      const pinOk = Boolean(sess?.pinOk);
       if (req.method === "POST" && path === "/__scenario") {
-        Object.assign(sc, JSON.parse(body || "{}"));
+        const next = JSON.parse(body || "{}");
+        if (next.expire) sessions.clear();
+        delete next.expire;
+        Object.assign(sc, next);
         return send(200, JSON.stringify(sc), { "content-type": "application/json" });
       }
       if (req.method === "GET" && path === "/web/portale-automobilista/loginspid") {
-        authed = false;
-        pinOk = false;
         return send(200, LOGIN_FORM());
       }
       if (req.method === "POST" && path === "/SSO/SSOLogin/Login_initAction.action") {
@@ -168,8 +188,9 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.login === "wrong") return send(200, LOGIN_FORM("Utente o password errati"));
         if (sc.login === "locked") return send(200, LOGIN_FORM("Utenza bloccata per troppi tentativi errati"));
         if (sc.login === "expired") return send(200, page("Cambio password", "<p>La password è scaduta: è necessario cambiare la password.</p>"));
-        authed = true;
-        return redirect("/web/portale-automobilista/homepage-professionista");
+        const id = `s${++sessionSeq}`;
+        sessions.set(id, { created: now, lastSeen: now, pinOk: false });
+        return redirect("/web/portale-automobilista/homepage-professionista", { "set-cookie": `FINTOSESS=${id}; Path=/; HttpOnly` });
       }
       if (!authed) return redirect("/web/portale-automobilista/loginspid");
       if (path === "/web/portale-automobilista/homepage-professionista")
@@ -196,7 +217,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.pin === "hang") return void hanging.push(res);
         if (sc.pin === "locked") return send(200, PIN_FORM("PIN bloccato: raggiunto il numero massimo di tentativi"));
         if (sc.pin === "wrong" || pin !== FINTO_PIN) return send(200, PIN_FORM("PIN errato"));
-        pinOk = true;
+        sess!.pinOk = true;
         return redirect("/RichiestaPatenti/index.jsp");
       }
       if (path === "/RichiestaPatenti/index.jsp" && pinOk)
@@ -301,6 +322,8 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   return {
     origin: `http://127.0.0.1:${port}`,
     hits,
+    expireSessions: () => sessions.clear(),
+    logins: () => hits.filter((h) => h === "POST /SSO/SSOLogin/Login_initAction.action").length,
     close: async () => {
       for (const r of hanging) r.destroy();
       server.closeAllConnections?.();
