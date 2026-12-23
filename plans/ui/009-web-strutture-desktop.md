@@ -46,7 +46,7 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
 8. **Una correzione è un principio.** Va applicata a tutte le schermate simili, senza che Tiziano debba ripeterla.
 
 ## Stato
-- **Fatto** (su staging, ultimo commit `e204b440`, deploy verificato il 23/12):
+- **Fatto** (su staging, ultimo commit di codice `0698089b`, deploy verificato il 23/12):
   - Fasi 1–9 (vedi sotto).
   - Fase 10: `--page-gutter`, `--shell-pad`, `--page-max` in `globals.css`, con le classi `.page-frame` (overlay) e `.page-in-shell` (pagine dentro la shell).
   - Fase 11: Segretaria accesa a due colonne, cattura dal dev locale.
