@@ -14,6 +14,8 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { avatarTone } from "@/lib/ui/avatar-tone";
 import { LoadingDots } from "@/components/ui/loading-dots";
+import { ToggleGlyph } from "@/components/ui/v2/toggle";
+import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import s from "./agenda.module.css";
 
 export { s as styles };
@@ -37,7 +39,8 @@ const stroke = (size: number, className: string | undefined, d: React.ReactNode,
     {d}
   </svg>
 );
-export const IcoClose = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="M6 6l12 12M18 6 6 18" />);
+/** La X nuda dei pannelli e dei fogli = `CloseX` del mobile (12 × 12, tratto 1,5). `size` resta per compatibilità. */
+export const IcoClose = ({ className }: IconProps) => <CloseGlyph className={className} />;
 export const IcoPrev = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="m15 18-6-6 6-6" />);
 export const IcoNext = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="m9 18 6-6-6-6" />);
 export const IcoChev = ({ size = 18, className }: IconProps) => stroke(size, cn(s.chev, className), <path d="m9 18 6-6-6-6" />);
@@ -267,7 +270,7 @@ export function Switch({ checked, onChange, children }: { checked: boolean; onCh
   return (
     <button type="button" role="switch" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
       <span className={s.grow}>{children}</span>
-      <span className={s.sw} />
+      <ToggleGlyph checked={checked} />
     </button>
   );
 }

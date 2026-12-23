@@ -8,7 +8,7 @@ import {
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
@@ -503,7 +503,7 @@ export function VoiceSettingsPane() {
             <SettingRow
               title="Saluto personalizzato"
               sub="Se lo spegni usa il saluto standard."
-              right={<InlineToggle checked={dGreetingOn} onChange={() => setDGreetingOn((v) => !v)} size="lg" />}
+              right={<Toggle checked={dGreetingOn} onChange={() => setDGreetingOn((v) => !v)} />}
             />
           </div>
           {dGreetingOn ? (
@@ -532,7 +532,7 @@ export function VoiceSettingsPane() {
             <SettingRow
               title="Trasferisci durante la chiamata"
               sub={phone ? `Al ${phone}.` : "Serve il numero di trasferimento."}
-              right={<InlineToggle checked={dTransferOn} onChange={() => setDTransferOn((v) => !v)} size="lg" />}
+              right={<Toggle checked={dTransferOn} onChange={() => setDTransferOn((v) => !v)} />}
             />
           </div>
           {dTransferOn ? (
@@ -581,7 +581,7 @@ export function VoiceSettingsPane() {
           title="Linea attiva"
           sub={voiceDisplayNumber ? `Risponde alle chiamate al ${voiceDisplayNumber}.` : "Risponde alle chiamate."}
           right={
-            <InlineToggle checked={!deactivateOpen} onChange={() => setDeactivateOpen(true)} size="lg" />
+            <Toggle checked={!deactivateOpen} onChange={() => setDeactivateOpen(true)} />
           }
         />
         <SettingRow
@@ -603,10 +603,9 @@ export function VoiceSettingsPane() {
           title="Rispondere alle domande"
           sub="Orari, prezzi e documenti, dalle informazioni dell'autoscuola."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("action-faq", voiceAllowedActions.includes("faq"))}
               onChange={() => toggleAction("faq")}
-              size="lg"
             />
           }
         />
@@ -615,10 +614,9 @@ export function VoiceSettingsPane() {
           title="Dare informazioni sulle lezioni"
           sub="Corsi, lezioni di teoria e guide."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("action-lesson_info", voiceAllowedActions.includes("lesson_info"))}
               onChange={() => toggleAction("lesson_info")}
-              size="lg"
             />
           }
         />
@@ -626,7 +624,7 @@ export function VoiceSettingsPane() {
           testId="voice-booking"
           title="Prenotare guide"
           sub="Fissa la guida direttamente in agenda."
-          right={<InlineToggle checked={shown("booking", voiceBookingEnabled)} onChange={toggleBooking} size="lg" />}
+          right={<Toggle checked={shown("booking", voiceBookingEnabled)} onChange={toggleBooking} />}
         />
       </section>
 
@@ -636,10 +634,9 @@ export function VoiceSettingsPane() {
           title="Avviso legale"
           sub="All'inizio dice che risponde un'intelligenza artificiale."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("legal", voiceLegalGreetingEnabled)}
               onChange={() => toggleFlag("legal", { voiceLegalGreetingEnabled: !voiceLegalGreetingEnabled })}
-              size="lg"
             />
           }
         />
@@ -672,10 +669,9 @@ export function VoiceSettingsPane() {
           title="Registra l'audio"
           sub="Salva la registrazione di ogni chiamata."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("recording", voiceRecordingEnabled)}
               onChange={() => toggleFlag("recording", { voiceRecordingEnabled: !voiceRecordingEnabled })}
-              size="lg"
             />
           }
         />
@@ -683,12 +679,11 @@ export function VoiceSettingsPane() {
           title="Trascrivi le chiamate"
           sub="Salva il testo della conversazione."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("transcription", voiceTranscriptionEnabled)}
               onChange={() =>
                 toggleFlag("transcription", { voiceTranscriptionEnabled: !voiceTranscriptionEnabled })
               }
-              size="lg"
             />
           }
         />

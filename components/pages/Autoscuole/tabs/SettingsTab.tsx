@@ -7,7 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Bell, ChevronDown, ClipboardList, MapPin } from "lucide-react";
 
 import { LocationsSection } from "@/components/pages/Autoscuole/locations/LocationsSection";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { cn } from "@/lib/utils";
 import { type ChannelKey } from "@/components/pages/Autoscuole/settings/ChannelToggles";
 import type { MessageChannelKey } from "@/lib/autoscuole/message-channels";
@@ -238,7 +238,7 @@ function PolicySwitch({
           <div className="mt-1 text-sm font-normal leading-[1.45] text-[#6a6a6a]">{description}</div>
         )}
       </div>
-      <InlineToggle checked={checked} onChange={onChange} size="lg" />
+      <Toggle checked={checked} onChange={onChange} />
     </div>
   );
 }

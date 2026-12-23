@@ -6,7 +6,7 @@ import { ChevronRight, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 import {
@@ -277,7 +277,7 @@ export function DetailSwitchRow({
       className={cn(rowBase, "cursor-pointer disabled:cursor-default", busy && "[&>span:last-child]:opacity-50")}
     >
       <RowText label={label} description={description} />
-      <InlineToggle checked={checked} size="lg" decorative />
+      <Toggle checked={checked} decorative />
     </button>
   );
 }

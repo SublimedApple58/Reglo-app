@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { deleteInstructorFerie, deleteInstructorSickLeave } from "@/lib/actions/autoscuole.actions";
 import { TimePickerInput } from "@/components/ui/time-picker";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { Btn, SidePanel } from "@/components/agenda-v3/kit";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";
@@ -295,7 +295,7 @@ export function AbsenceTab({
                     {kind === "ferie" ? "Le ferie iniziano" : "La malattia inizia"} a un orario del primo giorno.
                   </div>
                 </div>
-                <InlineToggle checked={half} onChange={() => setHalf((v) => !v)} size="lg" />
+                <Toggle checked={half} onChange={() => setHalf((v) => !v)} />
               </div>
               {half ? (
                 <div className="flex items-center gap-3 pt-5">

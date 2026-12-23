@@ -26,7 +26,6 @@ export function SegmentedControl<T extends string>({
   onChange,
   options,
   fluid,
-  size = "default",
   className,
 }: {
   /** Un valore assente dalle opzioni (es. `null`) = niente scelto, nessun cursore. */
@@ -34,6 +33,7 @@ export function SegmentedControl<T extends string>({
   onChange: (value: T) => void;
   options: Array<SegmentedOption<T>>;
   fluid?: boolean;
+  /** Ignorata: il segmentato ha una sola misura, come il mobile. */
   size?: "default" | "sm";
   className?: string;
 }) {
@@ -80,15 +80,15 @@ export function SegmentedControl<T extends string>({
     ind = { left: x - w / 2, width: w };
   }
   const visualIndex = drag !== null ? nearest(drag) : index;
-  const sm = size === "sm";
 
   return (
     <div
       ref={track}
       role="tablist"
       className={cn(
-        "relative inline-flex shrink-0 touch-none select-none rounded-full bg-[#f2f2f2] p-[2px]",
-        fluid && "flex w-full",
+        // come il mobile (§2.5): voci di pari larghezza, capsula alta 40
+        "relative inline-grid shrink-0 touch-none select-none auto-cols-fr grid-flow-col rounded-full bg-[#f2f2f2] p-[2px]",
+        fluid && "grid w-full",
         className,
       )}
       onPointerDown={(e) => {
@@ -148,8 +148,8 @@ export function SegmentedControl<T extends string>({
             }}
             className={cn(
               "relative z-[1] flex cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full transition-colors duration-200 ease-v2",
-              sm ? "h-8 px-3 text-[13px]" : "h-9 px-4 text-[14px] tracking-[-0.1px]",
-              fluid && "flex-1",
+              // §2.5: etichette 13, grigie #6A6A6A; quella scelta nera 600. Una sola misura (40).
+              "h-9 px-4 text-[13px] leading-[19px]",
               on ? "font-semibold text-[#222222]" : "font-normal text-[#6a6a6a] hover:text-[#222222]",
             )}
           >

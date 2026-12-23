@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ColorSwatchPicker } from "@/components/ui/color-swatch-picker";
 import { Btn } from "@/components/agenda-v3/kit";
@@ -200,9 +200,8 @@ export function AgendaColorPanel({
               <div key={exc.key} data-testid={`color-exception-${exc.key}`} className="border-b border-[#ebebeb] py-5">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[16px] leading-5 text-[#222222]">{exc.label}</span>
-                  <InlineToggle
+                  <Toggle
                     checked={enabled}
-                    size="lg"
                     onChange={() => setDraft((d) => ({ ...d, exceptions: { ...d.exceptions, [exc.key]: !enabled } }))}
                   />
                 </div>

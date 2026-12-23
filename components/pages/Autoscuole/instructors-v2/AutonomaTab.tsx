@@ -38,7 +38,7 @@ import {
 import { ExceptionsList, toExceptions } from "@/components/pages/Autoscuole/tabs/BookingsTab";
 import { updateAutoscuolaInstructor, type getAutoscuolaStudentsWithProgress } from "@/lib/actions/autoscuole.actions";
 import type { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { NameAvatar } from "@/components/ui/name-avatar";
@@ -637,7 +637,7 @@ export function AutonomaTab({
       <SettingRow
         title="Modalità autonoma"
         sub="L'istruttore gestisce da solo i suoi allievi e le sue regole di prenotazione dall'app."
-        right={<InlineToggle checked={autonomous} onChange={toggleAutonomous} size="lg" />}
+        right={<Toggle checked={autonomous} onChange={toggleAutonomous} />}
       />
 
       {/* Orario di lavoro: sempre visibile, anche a modalità spenta */}
@@ -715,10 +715,9 @@ export function AutonomaTab({
               title="Solo orari tondi"
               sub="Le guide iniziano solo allo scoccare dell'ora (16:00, 17:00)."
               right={
-                <InlineToggle
+                <Toggle
                   checked={settings.roundedHoursOnly === true}
                   onChange={() => saveSetting("roundedHoursOnly", settings.roundedHoursOnly !== true)}
-                  size="lg"
                 />
               }
             />

@@ -12,7 +12,7 @@ import {
 import React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { DatePickerInput } from "@/components/ui/date-picker";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { useAtomValue } from "jotai";
 import { SignupStartPhaseSection } from "@/components/pages/Autoscuole/settings/SignupStartPhaseSection";
@@ -212,7 +212,7 @@ function InfoTooltip({ text }: { text: string }) {
 
 /** Interruttore delle righe (stesso delle altre Impostazioni v2). */
 const Switch = ({ checked, onToggle }: { checked: boolean; onToggle: () => void }) => (
-  <InlineToggle checked={checked} onChange={onToggle} size="lg" />
+  <Toggle checked={checked} onChange={onToggle} />
 );
 
 /** Contatore − + che salva 600 ms dopo l'ultimo clic. */
@@ -386,7 +386,7 @@ export function ExceptionsList({
                   <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{row.description}</div>
                 ) : null}
               </div>
-              <InlineToggle checked={checked} onChange={toggle} size="lg" />
+              <Toggle checked={checked} onChange={toggle} />
             </div>
             <AnimatePresence initial={false}>
               {row.key === "lastMinute" && checked ? (

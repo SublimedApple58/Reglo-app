@@ -3,7 +3,7 @@
 import React from "react";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import {
   getAutoscuolaSettings,
@@ -123,10 +123,9 @@ function PaymentsSettingsPane({
         title="Crediti guida"
         sub="Le guide si pagano con i crediti che carichi all'allievo."
         right={
-          <InlineToggle
+          <Toggle
             checked={creditFlowEnabled}
             onChange={() => void save({ lessonCreditFlowEnabled: !creditFlowEnabled })}
-            size="lg"
           />
         }
       />
@@ -136,10 +135,9 @@ function PaymentsSettingsPane({
             title="Servono crediti per prenotare"
             sub="Senza crediti l'allievo non prenota. Se lo spegni, la guida resta da pagare."
             right={
-              <InlineToggle
+              <Toggle
                 checked={creditsRequired}
                 onChange={() => void save({ lessonCreditsRequired: !creditsRequired })}
-                size="lg"
               />
             }
           />

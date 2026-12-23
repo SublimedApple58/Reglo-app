@@ -88,9 +88,9 @@ export function UnderlineTabs<T extends string>({
               active ? "font-semibold text-foreground" : cn(size === "lg" ? "font-normal" : "font-medium", "text-[#6a6a6a] hover:text-foreground"),
             )
           : cn(
-              "relative flex h-10 shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[14px] leading-[18px] transition-[background-color,color,transform] duration-200 active:scale-[0.96]",
+              "relative flex h-10 shrink-0 cursor-pointer select-none items-center gap-1.5 whitespace-nowrap rounded-full px-4 text-[13px] font-medium leading-[18px] transition-[background-color,color] duration-200",
               EASE,
-              active ? "bg-[#222222] font-semibold text-white" : "bg-[#f0f0f0] font-medium text-[#222222] hover:bg-[#e6e6e6]",
+              active ? "bg-[#222222] text-white" : "bg-[#f0f0f0] text-[#222222] hover:bg-[#e6e6e6]",
             );
         const bar = !fill ? null : (
           <span

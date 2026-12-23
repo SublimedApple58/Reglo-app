@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "motion/react";
 import React from "react";
 import { cn } from "@/lib/utils";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import {
   Select,
   SelectContent,
@@ -26,8 +26,9 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { roadCarImages } from "@/lib/autoscuole/road/symbols";
 import { nearestCarColor } from "@/lib/autoscuole/road/car-colors";
-import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LeadCard, LeadRow } from "@/components/ui/v2";
+import { BackGlyph } from "@/components/ui/v2/close-glyph";
 
 type VehicleDetail = {
   id: string;
@@ -163,7 +164,7 @@ export default function VehiclesTab({
         <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
         <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{description}</div>
       </div>
-      <InlineToggle checked={checked} onChange={onToggle} size="lg" />
+      <Toggle checked={checked} onChange={onToggle} />
     </div>
   );
 
@@ -251,7 +252,7 @@ export default function VehiclesTab({
             onClick={closeDetail}
             className="-ml-1 mb-6 inline-flex lg:hidden h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
           >
-            <IcoChevL size={16} />
+            <BackGlyph />
             Veicoli
           </button>
           <div className="mb-8 flex items-center gap-6">

@@ -14,7 +14,7 @@ import {
   MAX_EVALUATION_LABEL_LENGTH,
   type EvaluationScale,
 } from "@/lib/autoscuole/evaluation-sheet";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
@@ -297,7 +297,7 @@ export function EvaluationSheetPane() {
             ? "A fine guida l'istruttore valuta le voci che la guida ha toccato."
             : "Spento: gli istruttori non valutano le guide. Le valutazioni già salvate restano leggibili."
         }
-        right={<InlineToggle checked={enabled} size="lg" onChange={() => void toggle()} />}
+        right={<Toggle checked={enabled} onChange={() => void toggle()} />}
       />
 
       <section className="mt-12">

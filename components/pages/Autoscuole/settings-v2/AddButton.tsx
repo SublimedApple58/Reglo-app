@@ -53,7 +53,7 @@ export function FloatingField({
   testId?: string;
 }) {
   return (
-    <label className="flex min-h-[56px] cursor-text flex-col justify-center rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 py-2 focus-within:border-[#222222] focus-within:shadow-[inset_0_0_0_1px_#222222]">
+    <label className="flex min-h-[58px] cursor-text flex-col justify-center rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 py-2 transition-[border-color,box-shadow] duration-[180ms] ease-v2 focus-within:border-[#222222] focus-within:shadow-[inset_0_0_0_1px_#222222]">
       <span className="text-[12px] leading-4 text-[#6a6a6a]">{label}</span>
       <input
         value={value}
@@ -69,7 +69,7 @@ export function FloatingField({
         autoFocus={autoFocus}
         autoComplete="off"
         data-testid={testId}
-        className="w-full border-0 bg-transparent p-0 text-[16px] leading-6 text-[#222222] outline-none placeholder:text-[#b0b0b0]"
+        className="w-full border-0 bg-transparent p-0 text-[16px] leading-6 text-[#222222] outline-none placeholder:text-[#929292]"
       />
     </label>
   );

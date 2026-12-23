@@ -21,7 +21,7 @@ import {
   STUDENT_NAME_ORDER_HINTS,
   type StudentNameOrder,
 } from "@/lib/autoscuole/student-name-order";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { INSTRUCTOR_COLOR_CHOICES } from "@/lib/autoscuole/instructor-colors";
 import { ColorSwatchPicker } from "@/components/ui/color-swatch-picker";
@@ -366,9 +366,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
           title="Guide con mezzi automatici"
           sub="Tengono il loro colore e hanno in più un bordo."
           right={
-            <InlineToggle
+            <Toggle
               checked={markerEnabled}
-              size="lg"
               onChange={() =>
                 void saveNow("marker", !markerEnabled, markerEnabled, setMarkerEnabled, { automaticLessonMarker: !markerEnabled }, (d) => d.automaticLessonMarker)
               }
@@ -398,9 +397,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
           title="Guide annullate non ancora sostituite"
           sub="Restano in agenda come blocco rigato finché qualcuno non prende l'orario."
           right={
-            <InlineToggle
+            <Toggle
               checked={cancelledBlocks}
-              size="lg"
               onChange={() =>
                 void saveNow("cancelled", !cancelledBlocks, cancelledBlocks, setCancelledBlocks, { cancelledLessonBlocks: !cancelledBlocks }, (d) => d.cancelledLessonBlocks)
               }
@@ -414,9 +412,8 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
             title="Veicolo nei blocchi"
             sub="Sotto il nome dell'allievo il mezzo della guida; per le moto anche l'auto al seguito."
             right={
-              <InlineToggle
+              <Toggle
                 checked={showVehicle}
-                size="lg"
                 onChange={() =>
                   void saveNow("vehicle", !showVehicle, showVehicle, setShowVehicle, { agendaShowVehicle: !showVehicle }, (d) => d.agendaShowVehicle)
                 }

@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { cn } from "@/lib/utils";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { formatStoredName } from "@/lib/autoscuole/student-name-order";
@@ -234,7 +234,7 @@ export function CancelAppointmentDialog({
                 </span>
               </div>
               <div className="mt-3 flex items-start gap-3 rounded-[12px] border border-[#ececf1] p-3">
-                <InlineToggle checked={refundCredit} onChange={() => setRefundCredit((v) => !v)} />
+                <Toggle checked={refundCredit} onChange={() => setRefundCredit((v) => !v)} />
                 <div>
                   <p className="text-[13.5px] font-semibold text-foreground">
                     Restituisci anche il credito a {student}

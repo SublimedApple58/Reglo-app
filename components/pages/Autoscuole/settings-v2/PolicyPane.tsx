@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { Btn } from "@/components/agenda-v3/kit";
@@ -96,10 +96,9 @@ export function PolicyPane({
         title="Regole per tipo di guida"
         sub={policyEnabled ? "Quali tipi sono obbligatori e in che orari si fanno." : "Spenta: ogni tipo si prenota a ogni ora e nessuno è obbligatorio."}
         right={
-          <InlineToggle
+          <Toggle
             checked={policyEnabled}
             onChange={() => setPolicyEnabled(!policyEnabled)}
-            size="lg"
           />
         }
       />
@@ -109,10 +108,9 @@ export function PolicyPane({
             title="Almeno una guida per tipo obbligatorio"
             sub="Prima dell'esame ogni allievo fa almeno una guida di ogni tipo obbligatorio."
             right={
-              <InlineToggle
+              <Toggle
                 checked={requiredTypesEnabled}
                 onChange={() => setRequiredTypesEnabled(!requiredTypesEnabled)}
-                size="lg"
               />
             }
           />
@@ -147,7 +145,7 @@ export function PolicyPane({
             <SettingRow
               title="Obbligatoria"
               sub="L'allievo deve farne almeno una prima dell'esame."
-              right={<InlineToggle checked={dRequired} onChange={() => setDRequired((v) => !v)} size="lg" />}
+              right={<Toggle checked={dRequired} onChange={() => setDRequired((v) => !v)} />}
             />
           </div>
           <div className="mt-6 text-[16px] leading-5 text-[#222222]">Quando si fa</div>

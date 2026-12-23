@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { FADE, SettingRow, Stepper } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
@@ -15,7 +15,7 @@ import {
   type LocationAvailabilitySettings,
 } from "@/lib/autoscuole/location-availability";
 
-/** Interruttore della riga: bottone `role="switch"` con l'etichetta, disegno di InlineToggle. */
+/** Interruttore della riga: bottone `role="switch"` con l'etichetta, disegno di Toggle. */
 export function RowSwitch({
   checked,
   label,
@@ -42,7 +42,7 @@ export function RowSwitch({
       }}
       className="shrink-0 cursor-pointer disabled:cursor-default aria-disabled:cursor-default"
     >
-      <InlineToggle checked={checked} size="lg" disabled={disabled} decorative />
+      <Toggle checked={checked} disabled={disabled} decorative />
     </button>
   );
 }

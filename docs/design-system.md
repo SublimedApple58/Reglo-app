@@ -160,7 +160,7 @@ semibold, righe 16 regolare con descrizione 14 `#6a6a6a`.
 | `Button` primario | pieno `#222`, testo bianco 600, alto 48 nei form |
 | `Button` secondario | grigio pieno `#F2F2F2`, testo `#222` |
 | `Button` outline | filo `#dddddd` su bianco |
-| Casella di scelta (`ToggleChip`, patenti, giorni) | bianca col raggio unico; spenta filo 1px `#dddddd` testo `#929292`; accesa filo **1,5px `#222`** testo `#222` |
+| Casella di scelta (patenti, giorni) | bianca col raggio unico; spenta filo 1px `#dddddd` testo `#929292`; accesa filo **1,5px `#222`** testo `#222` |
 | Segmentato (`SegmentedControl` unico, trascinabile) | binario `#F2F2F2`, indicatore bianco, niente bordo nero |
 | Interruttore | piatto, acceso `#222` |
 | X di dialog, sheet, drawer, popover | **nuda**, bersaglio 44, tondo `#F7F7F7` solo al passaggio |
@@ -408,7 +408,7 @@ da «Riduci movimento»).
 | `Button size="bare"` | nessuna misura: le decide chi lo usa (bottoni nati a mano convertiti in REG-774) | — |
 | `Input`, `Textarea`, `SelectTrigger`, `PROTO_*`, `SETTINGS_SELECT_TRIGGER` | bianco, `rounded-[14px]`, senza bordo | incavato `shadow-clay-sink`; focus/aperto `shadow-clay-focus` (bordo interno nero 1.5px) |
 | `Dialog`, `AlertDialog` | `rounded-clay`; sotto 640px foglio dal basso 28/28/0/0 | `shadow-clay-overlay`; X tonda bianca 36px `shadow-clay-raise-sm` |
-| `InlineToggle` | binario incavato che si riempie di `#111`, pallino bianco | `shadow-clay-sink` / `shadow-clay-thumb`; `decorative` = solo disegno dentro una riga `role="switch"` |
+| `Toggle` (`components/ui/v2/toggle.tsx`) | = `Toggle` del mobile (§2.4): binario 48 × 32 a capsula, acceso `#222`, spento `#DDDDDD`, pallino bianco 28 con `--shadow-thumb` e la spunta `#222` quando è acceso; 220 ms, solo transform/colore/opacità | `decorative` / `ToggleGlyph` = solo disegno dentro una riga `role="switch"`. È l'UNICO interruttore della web app (dic 2026): `InlineToggle` e lo `.sw` del kit dell'Agenda sono stati tolti |
 | `Checkbox` | 6px, nera piena | — |
 | `Card` | `rounded-clay`, senza bordo | `shadow-clay-raise` |
 | `SegmentedControl`, `SegmentedPill` | binario bianco incavato, cursore **nero** (come `ClaySegmented`) | `shadow-clay-sink` / `shadow-clay-ink-sm` (REG-776: l'ombra resta dentro il binario) |
@@ -422,7 +422,7 @@ fase «Teoria».
 **Restano fuori (di proposito)**: i `<button>`/`<input>` fatti a mano nelle
 pagine (chip di scelta, bottoni «Dettaglio», durate…), che si allineano quando
 si ridisegna la pagina (es. REG-775, drawer allievo). Le CTA nere e gli
-interruttori fatti a mano sono già stati portati su `Button`/`InlineToggle`.
+interruttori fatti a mano sono già stati portati su `Button`/`Toggle`.
 
 ### 4b-bis. Un raggio per ruolo (REG-776, 2026-11-24)
 
@@ -441,7 +441,7 @@ esclusa).
 | Ricerca nelle toolbar | capsula | `ExpandingSearch` |
 | Card selezionabile (1 fra 2–4) | 14px | `SELECTABLE_CARD` + `SELECTABLE_CARD_ON` (bordo interno nero) / `SELECTABLE_CARD_OFF` (in rilievo), in `components/ui/proto-styles.ts` |
 | Segmentato | capsula, cursore nero | `SegmentedPill` / `SegmentedControl`; `DurationField` usa lo stesso binario |
-| Chip di scelta | capsula; accesa nera | `ToggleChip` |
+| Chip di scelta | capsula; accesa nera | pill di filtro (`UnderlineTabs`); `ToggleChip` tolto (dic 2026, senza usi) |
 | Pannelli flottanti (`CreateEventPopover`) | `rounded-clay` | `shadow-clay-overlay`, come i `Dialog` |
 | Tab bar (navigazione fra viste o sezioni) | testo + linea nera sotto | `UnderlineTabs` (REG-778): una sola in tutta l'app, vedi sotto |
 
@@ -477,7 +477,7 @@ piatta**: primitivi in `components/pages/Autoscuole/student-detail-sheet.tsx`.
 | `DetailSections` | separa le sezioni con una fascia `#f7f7f7` alta 8px a tutta larghezza (salta i figli nulli) |
 | `DetailSection` | titolo 17/600 nero, nota a destra in grigio, nota sotto |
 | `DetailRow` | etichetta + sottotitolo grigio, valore grigio a destra; con `onClick` diventa bottone con › (apre un dialog) |
-| `DetailSwitchRow` | tutta la riga è `role="switch"`, `InlineToggle decorative`, salva subito |
+| `DetailSwitchRow` | tutta la riga è `role="switch"`, `Toggle decorative`, salva subito |
 | `DetailSelectRow` | riga che apre una `Select` Radix |
 | `DetailFigure`, `DetailProgress`, `DetailStats` | numero grande, barra nera, fila di numeri |
 | `PhoneRow`, `ClosedPathsSection`, `DetailBodySkeleton` | telefono modificabile, percorsi conclusi, skeleton a forma di sezioni |
@@ -580,7 +580,7 @@ rimbalzo. Mai animazioni lente.
 - `resource-card.tsx` — card per risorse (istruttori, veicoli)
 - `stat-metric.tsx` — metriche dashboard
 - `toggle-chip.tsx` — chip toggle (analogo SelectableChip mobile)
-- `inline-toggle.tsx` — interruttore clay (REG-774), `decorative` dentro righe `role="switch"`
+- `v2/toggle.tsx` — interruttore unico (`Toggle`, `ToggleGlyph`), identico al mobile v2 §2.4
 - `field-group.tsx` — form field grouping
 - `page-states.tsx` — empty, error, loading states
 - `page-skeleton.tsx` — full page skeleton

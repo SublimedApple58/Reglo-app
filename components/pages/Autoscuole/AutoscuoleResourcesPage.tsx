@@ -45,7 +45,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ToggleChip } from "@/components/ui/toggle-chip";
 import { FieldGroup } from "@/components/ui/field-group";
 import {
   LICENSE_CATEGORIES,
@@ -54,7 +53,7 @@ import {
   TRANSMISSION_LABELS,
   type LicenseCategory,
 } from "@/lib/autoscuole/license";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { LoadingDots } from "@/components/ui/loading-dots";

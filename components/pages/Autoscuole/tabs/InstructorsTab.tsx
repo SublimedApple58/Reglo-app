@@ -25,9 +25,10 @@ import { SpecialDays } from "@/components/pages/Autoscuole/instructors-v2/Specia
 import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/AbsenceTab";
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
-import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LeadCard, LeadRow } from "@/components/ui/v2";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
+import { BackGlyph } from "@/components/ui/v2/close-glyph";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -333,7 +334,7 @@ function InstructorDetailView({
         onClick={onBack}
         className="-ml-1 mb-6 lg:hidden inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
-        <IcoChevL size={16} />
+        <BackGlyph />
         Istruttori
       </button>
       <div className="mb-8 flex items-center gap-6">

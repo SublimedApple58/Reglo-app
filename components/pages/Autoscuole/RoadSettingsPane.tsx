@@ -15,7 +15,7 @@ import {
 } from "@/lib/autoscuole/road/catalog";
 import { CUSTOM_MARKER_SYMBOL, ROAD_BASE_SYMBOLS } from "@/lib/autoscuole/road/symbols";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
 import { Btn, IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
@@ -430,7 +430,7 @@ function PlanToggle({
       {saving ? <LoadingDots /> : null}
       <div data-testid={testId}>
         {plan ? (
-          <InlineToggle checked={plan[k]} onChange={onToggle} disabled={disabled || saving} size="lg" />
+          <Toggle checked={plan[k]} onChange={onToggle} disabled={disabled || saving} />
         ) : (
           <SkBlock className="h-[26px] w-11 !rounded-full" />
         )}

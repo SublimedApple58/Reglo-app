@@ -91,6 +91,7 @@ import {
 import { patchBoot } from "./students-cache";
 import p from "./profile.module.css";
 import s from "./students.module.css";
+import { BackGlyph } from "@/components/ui/v2/close-glyph";
 
 /* ── icone (dall'anteprima: tessere tratto 1,5 a 32, fatti 1,6 a 22) ───── */
 
@@ -167,11 +168,8 @@ export const I = {
   call: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
 };
 
-export const IcoBack = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m15 18-6-6 6-6" />
-  </svg>
-);
+/** La freccia «indietro» unica (`BackArrow` del mobile). */
+export const IcoBack = () => <BackGlyph />;
 const IcoTick = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m5 12 5 5 9-10" />

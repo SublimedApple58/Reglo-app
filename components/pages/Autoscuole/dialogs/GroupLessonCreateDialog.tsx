@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SELECTABLE_CARD, SELECTABLE_CARD_ON, SELECTABLE_CARD_OFF } from "@/components/ui/proto-styles";
 import { UserPhotoCircle } from "@/components/ui/user-photo";
@@ -946,7 +946,7 @@ export function GroupLessonCreateDialog({
                   Gli allievi idonei riceveranno una notifica e potranno iscriversi.
                 </div>
               </div>
-              <InlineToggle
+              <Toggle
                 checked={openInvites}
                 onChange={() => setOpenInvites((v) => !v)}
                 disabled={saving}

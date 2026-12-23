@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { cn } from "@/lib/utils";
 
 /** Select delle righe impostazione: stessa metrica di `Input` (48, testo 16, raggio unico). */
@@ -56,7 +56,7 @@ export function SettingRow({
           {description}
         </div>
       </div>
-      {control ?? <InlineToggle checked={Boolean(checked)} onChange={onToggle} size="lg" />}
+      {control ?? <Toggle checked={Boolean(checked)} onChange={onToggle} />}
     </div>
   );
 }

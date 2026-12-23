@@ -152,7 +152,7 @@ import {
   type AgendaColorExceptions,
   type AgendaColorOverrides,
 } from "@/lib/autoscuole/agenda-color-criterion";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { LockedToolbarTip } from "@/components/pages/Autoscuole/locked/LockedToolbarTip";
 import { LockedPlusItem, type PlusTipKey } from "@/components/pages/Autoscuole/locked/LockedPlusTip";
@@ -6418,7 +6418,7 @@ export function AutoscuoleAgendaPage({
                 <span className="truncate text-[10.5px] font-medium text-[#929292]">Più guide in una volta sola</span>
               </span>
             </span>
-            <InlineToggle checked={multiMode} size="sm" />
+            <Toggle checked={multiMode} />
           </div>
 
           {!multiMode && (
@@ -7793,7 +7793,7 @@ export function AutoscuoleAgendaPage({
             onClick={() => setExamForm((f) => ({ ...f, timeSet: !f.timeSet }))}
           >
             <span className="text-[13px] font-medium text-[#555555]">{examForm.timeSet ? "Orario specificato" : "Orario da definire"}</span>
-            <InlineToggle checked={examForm.timeSet} size="sm" />
+            <Toggle checked={examForm.timeSet} />
           </div>
           {examForm.timeSet && (
             <DurationField
@@ -8033,7 +8033,7 @@ export function AutoscuoleAgendaPage({
                 onClick={() => setBlockForm((f) => ({ ...f, recurring: !f.recurring }))}
               >
                 <span className="text-[13px] font-medium text-[#555555]">Evento ricorrente</span>
-                <InlineToggle checked={blockForm.recurring} size="sm" />
+                <Toggle checked={blockForm.recurring} />
               </div>
               {blockForm.recurring && (
                 <div className="flex items-center gap-2">

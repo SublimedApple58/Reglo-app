@@ -62,17 +62,19 @@
 
 /* ── Bottoni ─────────────────────────────────────────────────────────────── */
 
+/* = `Button` del mobile v2 (§2.3): medium/small alti 40 con 14/600, CTA (`lg`) alta 48 con 16/600. */
 .btn {
-  height: 44px;
+  height: 40px;
   border-radius: var(--r, var(--radius, 12px));
   font: inherit;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 14px;
+  letter-spacing: -0.1px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 0;
   cursor: pointer;
   white-space: nowrap;
@@ -88,9 +90,10 @@
   transform: scale(0.97);
 }
 .lg {
-  height: 56px;
-  font-size: 17px;
-  padding: 0 28px;
+  height: 48px;
+  font-size: 16px;
+  letter-spacing: -0.2px;
+  padding: 0 24px;
 }
 .block {
   width: 100%;
@@ -108,6 +111,15 @@
 .secondary:hover {
   background: var(--fill-pressed, #e8e8e8);
 }
+/* la secondaria alla misura CTA è bianca col filo, come «Scopri le ricompense» */
+.lg.secondary {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line-strong, #dddddd);
+}
+.lg.secondary:hover {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--ink, #222222);
+}
 .outline {
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line-strong, #dddddd);
@@ -120,8 +132,9 @@
 }
 .btn:disabled,
 .dim {
-  background: var(--line-strong, #dddddd);
-  color: var(--ink3, #929292);
+  background: var(--fill, #f2f2f2);
+  box-shadow: none;
+  color: #b0b0b0;
   cursor: default;
   transform: none;
 }
@@ -446,7 +459,7 @@
   font-size: 16px;
   color: var(--ink);
   text-align: left;
-  transition: box-shadow 200ms var(--ease);
+  transition: box-shadow 180ms var(--ease);
 }
 .field:hover {
   box-shadow: inset 0 0 0 1px var(--ink);
@@ -465,7 +478,7 @@
   color: var(--ink);
 }
 .field input::placeholder {
-  color: var(--ink2);
+  color: var(--ink3, #929292);
 }
 .grow {
   flex: 1;
@@ -537,33 +550,6 @@
 }
 .on .box svg {
   opacity: 1;
-}
-.sw {
-  width: 48px;
-  height: 30px;
-  border-radius: 15px;
-  background: var(--line-strong);
-  position: relative;
-  flex: none;
-  transition: background-color 220ms var(--ease);
-}
-.sw::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 220ms var(--ease);
-}
-.on .sw {
-  background: var(--ink);
-}
-.on .sw::after {
-  transform: translateX(18px);
 }
 .opt {
   display: flex;

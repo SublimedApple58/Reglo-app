@@ -17,7 +17,7 @@ import {
   Stepper,
   TIME_FIELD,
 } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SuccessOverlay } from "@/components/ui/success-overlay";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
@@ -340,8 +340,7 @@ export function RemindersPane({
             <SettingRow
               title={shown.reminder ? "Promemoria attivo" : "Avviso attivo"}
               right={
-                <InlineToggle
-                  size="lg"
+                <Toggle
                   checked={draft.active}
                   onChange={() =>
                     setDraft((d) =>
@@ -450,7 +449,7 @@ function EmptySlotRow({
       testId="empty-slot-row"
       title="Posti liberi per domani"
       sub="La sera prima, se ci sono guide libere."
-      right={<InlineToggle size="lg" checked={enabled} onChange={() => setEnabled((prev) => !prev)} />}
+      right={<Toggle checked={enabled} onChange={() => setEnabled((prev) => !prev)} />}
     >
       <SuccessOverlay
         open={sentOverlay}
