@@ -47,7 +47,7 @@ export async function acceptPortaleConsent(input: { companyId: string; userId: s
   });
 }
 
-/** Revoca: chiude ogni consenso aperto e cancella credenziali e dati letti, insieme. */
+/** Revoca: chiude ogni consenso aperto e cancella credenziali, dati letti e sessione salvata, insieme. */
 export async function revokePortaleConsent(input: { companyId: string; userId: string }) {
   await prisma.$transaction([
     prisma.portaleConsent.updateMany({
@@ -55,5 +55,7 @@ export async function revokePortaleConsent(input: { companyId: string; userId: s
       data: { revokedAt: new Date(), revokedById: input.userId },
     }),
     prisma.portaleCredential.deleteMany({ where: { companyId: input.companyId } }),
+    // Anche la sessione del worker (cookie cifrati): senza consenso non si entra più.
+    prisma.portaleSessionState.deleteMany({ where: { companyId: input.companyId } }),
   ]);
 }

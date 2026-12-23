@@ -324,6 +324,7 @@ model Company {
   invites                              CompanyInvite[]
   integrationConnections               IntegrationConnection[]
   portaleCredential                    PortaleCredential?
+  portaleSessionState                  PortaleSessionState?
   portaleConsents                      PortaleConsent[]
   portaleConfig                        PortaleConfig?
   portaleSubmissions                   PortaleSubmission[]
@@ -727,6 +728,22 @@ model PortaleCredential {
   updatedById      String?   @db.Uuid
   createdAt        DateTime  @default(now()) @db.Timestamp(6)
   updatedAt        DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+/// Stato della sessione del Portale dell'Automobilista tenuto dal worker
+/// (REG-882, piano 013 fase 2): cookie e storage del browser, SOLO cifrati
+/// AES-256-GCM con `PORTALE_SESSION_KEY` (AAD = autoscuola). Una riga per
+/// autoscuola, scade dopo 12 h. Vedi lib/portale/worker/session-store.ts.
+model PortaleSessionState {
+  companyId  String   @id @db.Uuid
+  ciphertext String
+  iv         String
+  tag        String
+  keyVersion Int      @default(1)
+  savedAt    DateTime @db.Timestamp(6)
+  updatedAt  DateTime @updatedAt
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 }

@@ -3,13 +3,18 @@
  * interno autenticato, coda per autoscuola, salute con ingresso nelle app.
  * Niente DB, niente Internet.
  */
+import crypto from "crypto";
+import fs from "fs";
 import http from "http";
 import type { AddressInfo } from "net";
+import os from "os";
+import path from "path";
 
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
-import { memoryStore } from "@/lib/portale/session";
+import { memoryStore, type PortaleSessionStore } from "@/lib/portale/session";
 import { createPortaleRuntime } from "@/lib/portale/worker/runtime";
 import { createPortaleWorker } from "@/lib/portale/worker/server";
+import { encryptedFileStore } from "@/lib/portale/worker/session-store";
 
 import { FINTO_PIN, startPortaleFinto, type PortaleFinto } from "../../helpers/portale/portale-finto";
 
@@ -28,23 +33,35 @@ let server: http.Server | null = null;
 let runtime: ReturnType<typeof createPortaleRuntime> | null = null;
 let base = "";
 
-async function setup(sc: Parameters<typeof startPortaleFinto>[0] = { login: "ok", pin: "ok", supe: "patenti-menu" }) {
+const SC = { login: "ok", pin: "ok", supe: "patenti-menu" } as const;
+
+async function setup(sc: Parameters<typeof startPortaleFinto>[0] = SC, store: PortaleSessionStore = memoryStore()) {
   finto = await startPortaleFinto(sc);
-  runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, today: () => new Date("2027-01-02T10:00:00Z") });
+  return listen(store);
+}
+
+/** Avvia (o RIAVVIA, sullo stesso Portale finto) il worker con questo store. */
+async function listen(store: PortaleSessionStore) {
+  runtime = createPortaleRuntime({ store, origin: finto!.origin, deps, authWaitMs: 3_000, pause: async () => undefined, today: () => new Date("2027-01-02T10:00:00Z") });
   const w = createPortaleWorker({ token: TOKEN, ...runtime });
   server = http.createServer((req, res) => void w.handler(req, res));
   await new Promise<void>((r) => server!.listen(0, "127.0.0.1", r));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-  return finto;
+  return finto!;
+}
+
+/** Spegne il worker (sessioni e browser chiusi) lasciando acceso il Portale finto. */
+async function stopWorker() {
+  await runtime?.closeAll();
+  await new Promise((r) => (server ? server.close(r) : r(null)));
+  server = null;
+  runtime = null;
 }
 
 afterEach(async () => {
-  await runtime?.closeAll();
-  await new Promise((r) => (server ? server.close(r) : r(null)));
+  await stopWorker();
   await finto?.close();
   finto = null;
-  server = null;
-  runtime = null;
   lastCheck = null;
 });
 
@@ -130,5 +147,37 @@ describe("worker del Portale (solo finto)", () => {
     expect(f.logins()).toBe(1);
     expect((await call("POST", "/sessioni/c1/riparti")).status).toBe(200);
     expect((await call("GET", "/stato")).json.sessioni).toEqual([]);
+  });
+
+  it("sessione cifrata su file: dopo il riavvio del worker la sessione si riusa, nel file niente cookie in chiaro", async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "reglo-portale-sessioni-"));
+    try {
+      const key = crypto.randomBytes(32);
+      const f = await setup(SC, encryptedFileStore(dir, { key }));
+      const j1 = await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+      expect((j1.esito as { login: string }).login).toBe("fatto");
+      const file = path.join(dir, "c1.sessione");
+      expect(fs.statSync(file).mode & 0o777).toBe(0o600);
+      expect(fs.readdirSync(dir)).toEqual(["c1.sessione"]);
+      const raw = fs.readFileSync(file, "utf8");
+      for (const v of ["FINTOSESS", "cookies", "127.0.0.1", "servicesUrl"]) expect(raw).not.toContain(v);
+
+      // Riavvio del worker con la stessa chiave: nessun login.
+      await stopWorker();
+      await listen(encryptedFileStore(dir, { key }));
+      const j2 = await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+      expect(j2.stato).toBe("fatto");
+      expect((j2.esito as { login: string }).login).toBe("riusata");
+      expect(f.logins()).toBe(1);
+
+      // Riavvio con un'altra chiave: lo stato non si apre = nessuna sessione, UN login.
+      await stopWorker();
+      await listen(encryptedFileStore(dir, { key: crypto.randomBytes(32) }));
+      const j3 = await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+      expect((j3.esito as { login: string }).login).toBe("fatto");
+      expect(f.logins()).toBe(2);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

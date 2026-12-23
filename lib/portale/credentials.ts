@@ -128,7 +128,11 @@ export async function savePortaleCredential(input: {
 }
 
 export async function deletePortaleCredential(companyId: string) {
-  await prisma.portaleCredential.deleteMany({ where: { companyId } });
+  // Tolte le credenziali, sparisce anche la sessione salvata dal worker (cookie cifrati).
+  await prisma.$transaction([
+    prisma.portaleCredential.deleteMany({ where: { companyId } }),
+    prisma.portaleSessionState.deleteMany({ where: { companyId } }),
+  ]);
 }
 
 function decryptRow(row: { secretCiphertext: string; secretIv: string; secretTag: string; keyVersion: number }): Secret {
