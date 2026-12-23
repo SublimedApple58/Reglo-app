@@ -22,7 +22,7 @@
  */
 import type { Frame, Page } from "@playwright/test";
 
-import { detectFirewallBlock, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { detectFirewallBlock, PUBLIC_HOME_PATH, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -325,6 +325,7 @@ function makePercorso(opts: PercorsoOpts) {
             log(`PIN ${step} ${pin.outcome}`);
             if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
           }
+          if (new URL(page.url()).pathname === PUBLIC_HOME_PATH) throw new Stop(`${step}: app scadute (l'ingresso rimanda alla home pubblica)`);
           await expectAt(page, origin, landing, null, step);
         };
 

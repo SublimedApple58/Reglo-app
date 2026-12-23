@@ -219,11 +219,27 @@ export type PortaleLoginResult = Pick<PortaleRunResult, "ok" | "outcome" | "mess
 
 /** Esito del controllo leggero (UNA GET) della sessione. */
 export type PortaleProbe = {
-  /** viva | scaduta | bloccata (firewall/4xx-5xx: ci si ferma) */
-  state: "viva" | "scaduta" | "bloccata";
+  /**
+   * viva | app-scaduta (il portale risponde ma l'ingresso nell'app rimanda alla
+   * home pubblica: sessione SSO viva ≠ app utilizzabili, Portale vero 23/12
+   * 18:56) | scaduta (form di login) | bloccata (firewall/4xx-5xx: ci si ferma)
+   */
+  state: "viva" | "app-scaduta" | "scaduta" | "bloccata";
   status: number | null;
   message: string | null;
+  /** Solo col controllo sull'app: entrata nell'app, o l'app chiede il PIN (SSO valida, PIN da dare nell'operazione). */
+  app?: "entrata" | "pin";
 };
+
+/** Un'app del Portale: voce in «Accesso ai servizi» e percorsi d'arrivo ammessi. */
+export type PortaleApp = { entry: string; landingPrefix: string };
+export const PORTALE_APPS = {
+  supe: { entry: "Sistema Unico Prenotazione Esame", landingPrefix: "/prenotazione/" },
+  patenti: { entry: "Richiesta patenti", landingPrefix: "/RichiestaPatenti/" },
+} as const satisfies Record<string, PortaleApp>;
+
+/** Home pubblica del Portale: ci rimanda l'ingresso nelle app quando la loro sessione è scaduta. */
+export const PUBLIC_HOME_PATH = "/web/portale-automobilista/home";
 
 export type PortaleBrowser = {
   page: Page;
@@ -236,6 +252,12 @@ export type PortaleBrowser = {
   login: (secret: { username: string; password: string }) => Promise<PortaleLoginResult>;
   /** UNA GET verso `url` per sapere se la sessione è ancora viva. Nessun login. */
   probe: (url: string) => Promise<PortaleProbe>;
+  /**
+   * Controllo AFFIDABILE: la pagina dei servizi E l'ingresso in un'app (GET
+   * della voce + UN passaggio SSO). Non invia mai il PIN: se l'app lo chiede
+   * la sessione è viva con `app: "pin"`.
+   */
+  probeApp: (servicesUrl: string, app: PortaleApp) => Promise<PortaleProbe>;
   helpers: PortaleAfterLoginHelpers;
   /** Nuova operazione: il PIN si può rimandare (una volta) se il Portale lo richiede. */
   resetPinBudget: () => void;
@@ -486,6 +508,42 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
     return { state: "viva", status, message: null };
   };
 
+  const probeApp: PortaleBrowser["probeApp"] = async (servicesUrl, app) => {
+    const base = await probe(servicesUrl);
+    if (base.state !== "viva") return base;
+    const href = await page
+      .$$eval(
+        "a[href]",
+        (els, want) => {
+          const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === want);
+          return a ? (a as HTMLAnchorElement).href : null;
+        },
+        app.entry,
+      )
+      .catch(() => null);
+    if (!href || new URL(href).origin !== origin) return { state: "app-scaduta", status: base.status, message: `Voce «${app.entry}» non trovata nei servizi.` };
+    opDispatch = 1;
+    const res = await page.goto(href, { waitUntil: "domcontentloaded" }).catch((e: unknown) => e as Error);
+    await page.waitForLoadState("load").catch(() => null);
+    await page.waitForTimeout(1_000);
+    opDispatch = 0;
+    if (res instanceof Error) return { state: "bloccata", status: null, message: res.message.split("\n")[0].slice(0, 200) };
+    const status = res?.status() ?? null;
+    const blocked = await detectFirewallBlock(page, status);
+    if (blocked) return { state: "bloccata", status, message: blocked };
+    const here = new URL(page.url());
+    if (await page.$(SEL.password).then((h) => Boolean(h))) return { state: "scaduta", status, message: null };
+    if (here.origin !== origin) return { state: "bloccata", status, message: "L'ingresso nell'app è finito fuori dal Portale." };
+    if (await page.$("input[name='loginView.pin']").then((h) => Boolean(h))) return { state: "viva", status, message: null, app: "pin" };
+    if (here.pathname.startsWith(app.landingPrefix)) return { state: "viva", status, message: null, app: "entrata" };
+    if (status !== null && status >= 400) return { state: "bloccata", status, message: `Il Portale ha risposto ${status}.` };
+    return {
+      state: "app-scaduta",
+      status,
+      message: here.pathname === PUBLIC_HOME_PATH ? "L'ingresso nell'app rimanda alla home pubblica." : `L'ingresso nell'app è arrivato a ${here.pathname}.`,
+    };
+  };
+
   const submitPin = async (p: Page): Promise<PortalePinResult> => {
     if (pinSubmits >= (opts.maxPinSubmits ?? 1)) {
       return { ok: false, outcome: "pin-already-used", message: "Form PIN già inviato in questo giro: niente altri invii." };
@@ -569,6 +627,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
     openLoginPage,
     login,
     probe,
+    probeApp,
     helpers,
     resetPinBudget: () => {
       opDispatch = 0;

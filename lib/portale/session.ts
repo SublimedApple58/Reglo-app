@@ -9,6 +9,8 @@ import { getPortaleCredentialStatus, loadPortaleSecretForReader, recordPortaleCh
 import {
   loginPrecheck,
   openPortaleBrowser,
+  PORTALE_APPS,
+  type PortaleApp,
   type PortaleAfterLoginHelpers,
   type PortaleBrowser,
   type PortaleBrowserOptions,
@@ -96,6 +98,8 @@ export type PortaleOpResult<T> = {
   /** riusata = sessione viva, nessun login; fatto = UN login in questa operazione; nessuno = fermi prima */
   login: "riusata" | "fatto" | "nessuno";
   probe: PortaleProbe | null;
+  /** Esito del secondo ingresso nell'app quando il primo controllo ha dato «app-scaduta». */
+  rientro?: PortaleProbe["state"];
   value?: T;
   /** Motivo dello stop (sessione ferma, login fallito, blocco, errore dell'operazione). */
   error?: string;
@@ -106,6 +110,13 @@ export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState" |
   store: PortaleSessionStore;
   /** Una sessione rifatta che muore di nuovo prima di questo intervallo ferma tutto (niente raffiche). Predefinito 10 min. */
   minLoginGapMs?: number;
+  /**
+   * App su cui si fa il controllo (predefinita SUPE): il controllo entra davvero
+   * nell'app, perché «servizi raggiungibili» non vuol dire «app utilizzabili»
+   * (Portale vero 23/12 18:56). `null` = solo la pagina dei servizi (vecchio
+   * controllo leggero, NON affidabile: solo per i test).
+   */
+  app?: PortaleApp | null;
   now?: () => number;
   log?: (line: string) => void;
 };
@@ -164,15 +175,19 @@ export class PortaleSession {
     this.log(`sessione ferma: ${reason}`);
   }
 
-  /** UNA GET leggera, senza login. In coda come ogni altra cosa. */
+  private check(b: PortaleBrowser, url: string) {
+    return this.opts.app === null ? b.probe(url) : b.probeApp(url, this.opts.app ?? PORTALE_APPS.supe);
+  }
+
+  /** Controllo (servizi + ingresso nell'app), senza login e senza rientro. In coda come ogni altra cosa. */
   probe(): Promise<PortaleProbe | { state: "nessuna"; status: null; message: string }> {
     return this.enqueue(async () => {
       if (this.stopped) return { state: "nessuna" as const, status: null, message: this.stopped };
       const b = await this.ensureBrowser();
       if (!this.servicesUrl) return { state: "nessuna" as const, status: null, message: "Nessuna sessione salvata." };
       this.stats.probes++;
-      const p = await b.probe(this.servicesUrl);
-      this.log(`controllo: ${p.state}${p.status ? ` (${p.status})` : ""}`);
+      const p = await this.check(b, this.servicesUrl);
+      this.log(`controllo: ${p.state}${p.app ? `/${p.app}` : ""}${p.status ? ` (${p.status})` : ""}`);
       if (p.state === "bloccata") this.stop(p.message ?? "controllo bloccato");
       if (p.state === "viva") await this.persist();
       if (p.state === "scaduta") {
@@ -191,25 +206,39 @@ export class PortaleSession {
       b.resetPinBudget();
       this.stats.ops++;
       let probe: PortaleProbe | null = null;
+      let rientro: PortaleProbe["state"] | undefined;
       let login: PortaleOpResult<T>["login"] = "riusata";
       if (this.servicesUrl) {
         this.stats.probes++;
-        probe = await b.probe(this.servicesUrl);
-        this.log(`${name}: controllo ${probe.state}`);
+        probe = await this.check(b, this.servicesUrl);
+        this.log(`${name}: controllo ${probe.state}${probe.app ? `/${probe.app}` : ""}`);
         if (probe.state === "bloccata") {
           this.stop(probe.message ?? "controllo bloccato");
           return { ok: false, login: "nessuno" as const, probe, error: this.stopped! };
         }
+        // App scadute con la sessione SSO viva: UN nuovo ingresso nell'app (non il login completo).
+        if (probe.state === "app-scaduta") {
+          this.stats.probes++;
+          const again = await this.check(b, this.servicesUrl);
+          rientro = again.state;
+          this.log(`${name}: rientro nell'app ${again.state}${again.app ? `/${again.app}` : ""}`);
+          if (again.state === "bloccata") {
+            this.stop(again.message ?? "rientro bloccato");
+            return { ok: false, login: "nessuno" as const, probe, rientro, error: this.stopped! };
+          }
+          if (again.state === "viva") probe = again;
+        }
       }
-      if (!probe || probe.state === "scaduta") {
+      if (!probe || probe.state !== "viva") {
         // Solo sessione già aperta: niente login, ci si ferma qui (la sessione non diventa «ferma»).
         if (runOpts.noLogin) {
-          this.log(`${name}: sessione ${probe ? "scaduta" : "assente"}, niente login (richiesto)`);
-          return { ok: false, login: "nessuno" as const, probe, error: probe ? "Sessione scaduta: niente login." : "Nessuna sessione salvata: niente login." };
+          this.log(`${name}: sessione ${probe ? probe.state : "assente"}, niente login (richiesto)`);
+          const error = !probe ? "Nessuna sessione salvata: niente login." : probe.state === "app-scaduta" ? "App scadute anche dopo il rientro: niente login." : "Sessione scaduta: niente login.";
+          return { ok: false, login: "nessuno" as const, probe, rientro, error };
         }
         if (this.lastLoginMs !== null && this.now() - this.lastLoginMs < (this.opts.minLoginGapMs ?? 10 * 60_000)) {
           this.stop("La sessione è scaduta poco dopo il login: niente nuovo login (mai raffiche).");
-          return { ok: false, login: "nessuno" as const, probe, error: this.stopped! };
+          return { ok: false, login: "nessuno" as const, probe, rientro, error: this.stopped! };
         }
         const pre = await loginPrecheck(this.opts.companyId, this.deps);
         if (!pre.ok) {
@@ -233,11 +262,11 @@ export class PortaleSession {
       try {
         const value = await op(b.page, b.helpers);
         await this.persist();
-        return { ok: true, login, probe, value };
+        return { ok: true, login, probe, rientro, value };
       } catch (err) {
         const msg = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Operazione interrotta";
         if (/firewall|403|429/i.test(msg)) this.stop(msg);
-        return { ok: false, login, probe, error: msg };
+        return { ok: false, login, probe, rientro, error: msg };
       }
     });
   }

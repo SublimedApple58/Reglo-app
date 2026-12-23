@@ -38,7 +38,7 @@ async function setup(over: Partial<ConstructorParameters<typeof PortaleSession>[
 const leggiServizi = async (page: import("@playwright/test").Page) => (await page.title()) as string;
 
 describe("sessione persistente", () => {
-  it("un login, poi le operazioni riusano la sessione con una sola GET di controllo", async () => {
+  it("un login, poi le operazioni riusano la sessione; il controllo entra nell'app (un passaggio SSO), nessun altro POST", async () => {
     const { s, f, store } = await setup();
     const a = await s.run("uno", leggiServizi);
     const b = await s.run("due", leggiServizi);
@@ -47,8 +47,13 @@ describe("sessione persistente", () => {
     expect(f.logins()).toBe(1);
     expect(b.probe?.state).toBe("viva");
     expect(store.data.get("c1")?.servicesUrl).toMatch(/accesso-ai-servizi$/);
-    // Nessun POST oltre al login.
-    expect(f.hits.filter((h) => h.startsWith("POST "))).toEqual(["POST /SSO/SSOLogin/Login_initAction.action"]);
+    // Oltre al login, solo il passaggio SSO del controllo nell'app (uno per controllo); mai il PIN.
+    expect(f.hits.filter((h) => h.startsWith("POST "))).toEqual([
+      "POST /SSO/SSOLogin/Login_initAction.action",
+      "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action",
+      "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action",
+    ]);
+    expect(b.probe).toMatchObject({ state: "viva", app: "pin" });
   });
 
   it("sessione scaduta: UN login e si prosegue; scaduta di nuovo subito: stop, niente raffiche", async () => {
@@ -132,3 +137,54 @@ describe("sessione persistente", () => {
     expect(f.hits.filter((h) => h === "POST /SSO/SSOLogin/Pin_executePinValidation.action")).toHaveLength(1);
   });
 });
+
+describe("controllo affidabile: SSO viva ≠ app utilizzabili (Portale vero 23/12 18:56)", () => {
+  it("il vecchio controllo leggero dice «viva» con le app scadute, quello nuovo «app-scaduta»", async () => {
+    const { s, f, store } = await setup();
+    await s.run("uno", leggiServizi);
+    f.expireApps();
+    // Stessa sessione salvata, in un secondo browser col vecchio controllo (solo la pagina dei servizi).
+    const leggero = new PortaleSession({ companyId: "c1", origin: f.origin, deps, store, screenshots: false, app: null });
+    opened.push(leggero);
+    expect(await leggero.probe()).toMatchObject({ state: "viva" });
+    expect(await s.probe()).toMatchObject({ state: "app-scaduta", message: expect.stringMatching(/home pubblica/) });
+  });
+
+  it("app scadute, il rientro funziona: nessun login", async () => {
+    const { s, f } = await setup();
+    await s.run("uno", leggiServizi);
+    f.expireApps(1);
+    const r = await s.run("due", leggiServizi);
+    expect(r).toMatchObject({ ok: true, login: "riusata", probe: { state: "viva" }, rientro: "viva" });
+    expect(f.logins()).toBe(1);
+  });
+
+  it("app scadute anche al rientro: UN login e si prosegue", async () => {
+    const { s, f, tick } = await setup();
+    await s.run("uno", leggiServizi);
+    tick(30 * 60_000);
+    f.expireApps();
+    const r = await s.run("due", leggiServizi);
+    expect(r).toMatchObject({ ok: true, login: "fatto", probe: { state: "app-scaduta" }, rientro: "app-scaduta" });
+    expect(f.logins()).toBe(2);
+  });
+
+  it("app scadute e niente login permesso: si ferma dopo il rientro, nessun login", async () => {
+    const { s, f } = await setup();
+    await s.run("uno", leggiServizi);
+    f.expireApps();
+    const r = await s.run("due", leggiServizi, { noLogin: true });
+    expect(r).toMatchObject({ ok: false, login: "nessuno", rientro: "app-scaduta", error: expect.stringMatching(/App scadute/) });
+    expect(f.logins()).toBe(1);
+  });
+
+  it("app scadute subito dopo un login: niente secondo login (mai raffiche)", async () => {
+    const { s, f } = await setup();
+    await s.run("uno", leggiServizi);
+    f.expireApps();
+    const r = await s.run("due", leggiServizi);
+    expect(r).toMatchObject({ ok: false, login: "nessuno", error: expect.stringMatching(/raffiche/) });
+    expect(f.logins()).toBe(1);
+  });
+});
+

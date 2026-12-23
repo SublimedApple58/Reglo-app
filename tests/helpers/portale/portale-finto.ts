@@ -125,6 +125,8 @@ const SEDUTE_ROWS = [
   ["", "", "XY", "14/01/2027", "07/01/2027", "QUIZ", "N", "TO", "12", "3", "1", "", "2", "30", "30", "6", "6", "SEDE DI PROVA 2", "CHIUSA"],
 ];
 
+export const PUBLIC_HOME = "/web/portale-automobilista/home";
+
 const SEARCH_FORM = (id: string, action: string, dates: [string, string], submit: string, clear: string, readonly = false) =>
   `<form id="${id}" name="${id}" method="post" action="${action}">
     <input type="hidden" name="struts.token.name" value="token"><input type="hidden" name="token" value="FINTO">
@@ -138,6 +140,11 @@ export type PortaleFinto = {
   hits: string[];
   /** Fa scadere tutte le sessioni aperte (come un Portale che chiude la sessione). */
   expireSessions: () => void;
+  /**
+   * Sessione SSO viva ma app scadute: i prossimi `failedEntries` ingressi
+   * nelle app rimandano alla home pubblica (predefinito: tutti, fino a un login).
+   */
+  expireApps: (failedEntries?: number) => void;
   /** Login ricevuti (POST del form di login). */
   logins: () => number;
   close: () => Promise<void>;
@@ -152,7 +159,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   const received: { tipo: string; cf: string; marca: string; protocollo: string }[] = [];
   const hanging: http.ServerResponse[] = [];
   /** Sessioni per cookie, con scadenza (idle e massima). */
-  const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean }>();
+  const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean; appsDead?: number }>();
   let sessionSeq = 0;
 
   const server = http.createServer((req, res) => {
@@ -209,6 +216,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         sessions.set(id, { created: now, lastSeen: now, pinOk: false });
         return redirect("/web/portale-automobilista/homepage-professionista", { "set-cookie": `FINTOSESS=${id}; Path=/; HttpOnly` });
       }
+      if (path === PUBLIC_HOME) return send(200, page("Il Portale dell'Automobilista", "<h1>Home</h1>"));
       if (!authed) return redirect("/web/portale-automobilista/loginspid");
       if (path === "/web/portale-automobilista/homepage-professionista")
         return send(200, page("Home", `<h1>Benvenuto</h1><a href="/web/portale-automobilista/accesso-ai-servizi">Accesso ai servizi</a>`));
@@ -225,6 +233,11 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
           page("Passaggio", `<form id="d" method="post" action="/SSO/SSOLogin/DispatcherEntry_executeDispatch.action"><input type="hidden" name="app" value="patenti"></form><script>document.getElementById("d").submit()</script>`),
         );
       if (req.method === "POST" && path === "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action") {
+        // Portale vero 23/12 18:56: «Accesso ai servizi» risponde ma l'ingresso nell'app rimanda alla home pubblica.
+        if (sess!.appsDead && sess!.appsDead > 0) {
+          sess!.appsDead--;
+          return redirect(PUBLIC_HOME);
+        }
         const app = new URLSearchParams(body).get("app");
         if (app === "supe" && pinOk) return redirect(SUPE.menu);
         return pinOk ? redirect(PATENTI_LANDING()) : send(200, PIN_FORM());
@@ -342,6 +355,12 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
     origin: `http://127.0.0.1:${port}`,
     hits,
     expireSessions: () => sessions.clear(),
+    expireApps: (failedEntries = Infinity) => {
+      for (const x of sessions.values()) {
+        x.appsDead = failedEntries;
+        x.pinOk = false;
+      }
+    },
     logins: () => hits.filter((h) => h === "POST /SSO/SSOLogin/Login_initAction.action").length,
     close: async () => {
       for (const r of hanging) r.destroy();
