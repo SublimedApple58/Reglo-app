@@ -79,7 +79,7 @@ export function SkBlock({ className, style }: { className?: string; style?: Reac
   return <span aria-hidden className={cn(SHIMMER, "block rounded-[var(--radius)]", className)} style={style} />;
 }
 
-export const SKELETON_FADE_MS = 200;
+export const SKELETON_FADE_MS = 240;
 
 /**
  * Scambio skeleton → contenuto, fermo nello stesso riquadro.
