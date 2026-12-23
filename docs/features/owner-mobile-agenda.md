@@ -108,3 +108,17 @@ action; la company è sempre quella della sessione o del token dell'app). Solo c
   Il controllo «solo gli admin della company» è invariato.
 - `POST /api/autoscuole/late-cancellations/:id` `{ action: "charge" | "dismiss" }` → `resolveLateCancellation`.
   L'elenco da decidere l'app lo legge da `GET /api/autoscuole/students/bootstrap` (`late`), già esistente.
+
+## Comunicato e campanella del titolare nell'app (piano mobile titolare/001 fase 4, 23/12/2026)
+
+- `POST /api/autoscuole/broadcast` (`app/api/autoscuole/broadcast/route.ts`): «Invia comunicato» dell'app, la stessa
+  push del `ComunicatoDialog` del web → `sendBroadcastPush` (solo titolare). Corpo `{ title (80), body (300),
+  role: "OWNER"|"INSTRUCTOR"|"STUDENT"|null, dryRun? }`. Con `dryRun: true` NON invia niente: torna `targeted` e
+  `counts` (`all`, `OWNER`, `INSTRUCTOR`, `STUDENT`, da un `groupBy` dei membri). L'app lo chiama all'apertura della
+  tab Tu per mostrare «Arriva a N persone» senza richieste al tocco. Come sul web, il filtro per ruolo è esatto
+  (`INSTRUCTOR_OWNER` sta solo in «Tutti»).
+- Recupero notifiche (`GET /api/autoscuole/notifications`): per il titolare, se l'app dichiara
+  `supports=student_cancellation`, le righe `AutoscuolaNotification` kind `student_cancellation` degli ultimi 14
+  giorni (le stesse della campanella web, `owner-notifications.md`) con id `student_cancellation_<id>` e
+  `{ appointmentId, startsAt, studentId, studentName, instructorName }`. Letto/non letto resta del telefono (non
+  tocca `readAt` del web).
