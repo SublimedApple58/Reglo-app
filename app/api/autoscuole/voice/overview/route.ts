@@ -19,6 +19,10 @@ export async function GET() {
       data: {
         featureEnabled: Boolean(settings.data.voiceFeatureEnabled),
         lineOn: Boolean(settings.data.voiceAssistantEnabled),
+        // per «Attiva linea» dalla pagina: numero pronto e a chi passare le chiamate
+        lineReady: settings.data.voiceProvisioningStatus === "ready" && Boolean(settings.data.voiceLineRef),
+        phoneNumber: settings.data.voiceDisplayNumber ?? null,
+        handoffPhone: settings.data.voiceHandoffPhone ?? null,
         tasks: tasks.success ? (tasks.data ?? []) : [],
       },
     },

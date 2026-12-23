@@ -23,6 +23,8 @@ import { Reveal, SkBar, SkBlock, SkCircle, SkGhost, useSkSync } from "@/componen
 import { LeadCard } from "@/components/ui/v2";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { cn } from "@/lib/utils";
+import { updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
+import { VoiceLineTutorialModal } from "./dialogs/VoiceLineTutorialModal";
 import { VoiceInactiveState } from "./VoiceInactiveState";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -330,7 +332,7 @@ export function AutoscuoleVoicePage() {
   return <AutoscuoleVoicePageInner />;
 }
 
-type Overview = { featureEnabled: boolean; lineOn: boolean; tasks: CallbackTask[] };
+type Overview = { featureEnabled: boolean; lineOn: boolean; lineReady: boolean; phoneNumber: string | null; handoffPhone: string | null; tasks: CallbackTask[] };
 /** L'ultima lettura, per autoscuola: tornando sulla pagina i dati ci sono già e si aggiornano sotto. */
 const lastOverview = new Map<string, Overview>();
 
@@ -368,6 +370,26 @@ function AutoscuoleVoicePageInner() {
     })();
     return () => ctrl.abort();
   }, [companyId]);
+
+  // «Attiva linea»: la stessa guida e la stessa scrittura delle Impostazioni
+  const [activateOpen, setActivateOpen] = React.useState(false);
+  const [activating, setActivating] = React.useState(false);
+  const activateLine = async (handoffPhone: string) => {
+    setActivating(true);
+    const res = await updateAutoscuolaSettings({ voiceAssistantEnabled: true, voiceHandoffPhone: handoffPhone }).catch(() => null);
+    setActivating(false);
+    if (!res?.success) {
+      toast.error({ description: res?.message ?? "Non sono riuscito ad attivare la linea. Riprova." });
+      return false;
+    }
+    setData((prev) => {
+      const next = prev && { ...prev, lineOn: true, handoffPhone };
+      if (next) lastOverview.set(companyId, next);
+      return next;
+    });
+    toast.success({ description: "Linea attivata: la segretaria risponde alle chiamate." });
+    return true;
+  };
 
   const tasks = data?.tasks ?? [];
   const current = tasks.find((t) => t.id === pickedId) ?? tasks[0] ?? null;
@@ -416,14 +438,22 @@ function AutoscuoleVoicePageInner() {
                   <LeadCard
                     className="mt-6"
                     art="/images/nav/segretaria-3d.png"
-                    title="La linea è spenta"
-                    sub="La segretaria non risponde alle chiamate"
-                    cta="Attiva linea"
+                    title={data.lineReady ? "La linea è spenta" : "Linea in configurazione"}
+                    sub={data.lineReady ? "La segretaria non risponde alle chiamate" : "Stiamo preparando il tuo numero"}
+                    cta={data.lineReady ? "Attiva linea" : undefined}
                     // con una chiamata aperta la primaria è «Chiama»
                     ctaVariant={tasks.length ? "secondary" : "primary"}
-                    onCta={openSettings}
+                    onCta={() => setActivateOpen(true)}
                   />
                 )}
+                <VoiceLineTutorialModal
+                  open={activateOpen}
+                  onClose={() => setActivateOpen(false)}
+                  phoneNumber={data.phoneNumber ?? ""}
+                  initialHandoff={data.handoffPhone ?? ""}
+                  activating={activating}
+                  onActivate={activateLine}
+                />
 
                 {current ? (
                   <div className={cn(data.lineOn ? "mt-6" : "mt-10", COLS)}>

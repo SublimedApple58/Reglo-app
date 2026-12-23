@@ -166,15 +166,14 @@ export function SalaQuizSettingsPane() {
         </span>
         <div className="min-w-0 flex-1">
           <div className="min-h-5 truncate text-[16px] font-semibold leading-5 text-ink">
-            {displayUrl}
+            <a href={url || undefined} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              {displayUrl}
+            </a>
           </div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
-          <Button variant="secondary" size="sm" disabled={!url} onClick={copy}>
+          <Button size="sm" disabled={!url} onClick={copy}>
             Copia indirizzo
-          </Button>
-          <Button size="sm" disabled={!url} onClick={() => window.open(url, "_blank", "noopener,noreferrer")}>
-            Apri
           </Button>
         </div>
       </div>

@@ -9,6 +9,9 @@
  * - fase: `updateStudentPhase`; data della teoria: serve una pratica dove scriverla;
  * - pronto per l'esame: solo in Pratica; esito: `canRecordExamOutcome`.
  * Tabella approvata da Tiziano il 23/12/2026: vince la prima riga vera.
+ * La CTA della protagonista è sempre un'azione vera (`HeroAction`), mai un
+ * «Vedi…» o un redirect: quelli stanno nei passi. Senza niente da dire né da
+ * fare la protagonista non c'è.
  */
 
 import type { QuizCtx } from "./model";
@@ -35,6 +38,8 @@ export type SituationInput = {
   manualBlock: boolean;
   /** Prenotazioni ferme per guide non pagate (`unpaid_threshold`): si sblocca pagando. */
   unpaidBlock: boolean;
+  /** Ci sono guide che il server lascia segnare pagate a mano. */
+  canMarkPaid: boolean;
   hasNextExam: boolean;
   /** Esame di guida passato, senza esito e senza guide dopo. */
   examToRecord: boolean;
@@ -64,11 +69,13 @@ export type HeroKind =
   | "no-lesson"
   | "licensed";
 
-export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz" | "unpaid";
-export type StepKind = "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
+export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz" | "pay";
+/** Navigazioni: solo nei passi. */
+export type HeroAction = Exclude<SituationAction, "entry" | "agenda" | "dossier" | "quiz">;
+export type StepKind = "review" | "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
 
 export type Situation = {
-  hero: { kind: HeroKind; action: SituationAction | null };
+  hero: { kind: HeroKind; action: HeroAction | null } | null;
   steps: Array<{ kind: StepKind; action: SituationAction | null }>;
   /** Può guidare: «Prenota guida» e «Prossime guide». */
   drives: boolean;
@@ -90,17 +97,20 @@ export function studentSituation(i: SituationInput): Situation {
   const canGrantSeat = theoryOn && seats && !i.hasSeat && !waits && (i.phase === "AWAITING" || i.phase === "TEORIA");
   const drives = i.phase === "PRATICA" && !waits;
   const canDate = theoryOn && (i.gestionale || i.hasCase) && (i.hasSeat || seats);
-  const toPractice: SituationAction | null = practiceOn ? "to-practice" : null;
+  const toPractice: HeroAction | null = practiceOn ? "to-practice" : null;
 
   // «Dai il via» resterebbe spento: chi parte da Teoria vuole una licenza e non ce ne sono
   const goStuck = i.phase === "AWAITING" && theoryOn && i.quiz?.signupStartPhase === "TEORIA" && !seats;
-  const goAction: SituationAction | null = goStuck ? toPractice : "go";
+  const goAction: HeroAction | null = goStuck ? toPractice : "go";
+
+  const pay: HeroAction | null = i.canMarkPaid ? "pay" : null;
 
   const steps: Situation["steps"] = [];
   let hero: Situation["hero"];
 
   if (dossier?.lead === "review") {
-    hero = { kind: "review", action: "entry" };
+    hero = { kind: "review", action: null };
+    steps.push({ kind: "review", action: "entry" });
     if (dossier.awaitingGo) steps.push({ kind: "missing", action: "dossier" }, { kind: "go", action: goAction });
   } else if (dossier?.awaitingGo) {
     hero = { kind: "go", action: goAction };
@@ -117,7 +127,8 @@ export function studentSituation(i: SituationInput): Situation {
       hero = { kind: "no-seats", action: toPractice };
       steps.push({ kind: "more-seats", action: null });
     } else {
-      hero = { kind: "awaiting", action: waits ? "dossier" : toPractice };
+      // fascicolo non letto, o licenze e fasi non lette: niente da proporre, niente card
+      hero = !waits && toPractice ? { kind: "awaiting", action: toPractice } : null;
     }
   } else if (i.phase === "TEORIA") {
     const at = i.theoryExamAt ? new Date(i.theoryExamAt) : null;
@@ -137,8 +148,8 @@ export function studentSituation(i: SituationInput): Situation {
     hero = { kind: "licensed", action: null };
   } else {
     if (i.manualBlock) hero = { kind: "blocked", action: "unblock" };
-    else if (i.unpaidBlock) hero = { kind: "unpaid", action: "unpaid" };
-    else if (i.hasNextExam) hero = { kind: "exam", action: "agenda" };
+    else if (i.unpaidBlock) hero = { kind: "unpaid", action: pay };
+    else if (i.hasNextExam) hero = { kind: "exam", action: null };
     else if (i.examToRecord) hero = { kind: "exam-outcome", action: "outcome" };
     else if (i.examReady) hero = { kind: "ready", action: "book-exam" };
     else hero = { kind: i.hasUpcoming ? "lesson" : "no-lesson", action: "book" };
@@ -151,8 +162,8 @@ export function studentSituation(i: SituationInput): Situation {
     if (hero.kind === "lesson" || hero.kind === "no-lesson") steps.push({ kind: "ready", action: i.hoursDone ? "ready" : null });
   }
   // un blocco si vede sempre: se la protagonista è un'altra, è un passo
-  if (i.manualBlock && hero.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });
-  if (i.unpaidBlock && hero.kind !== "unpaid") steps.push({ kind: "unpaid", action: "unpaid" });
+  if (i.manualBlock && hero?.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });
+  if (i.unpaidBlock && hero?.kind !== "unpaid") steps.push({ kind: "unpaid", action: pay });
   if (dossier?.incomplete && !dossier.awaitingGo) steps.push({ kind: "dossier", action: "dossier" });
 
   return {

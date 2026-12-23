@@ -156,7 +156,7 @@ export function DialogFrame({ aside, lead, tabs, children, style }: { aside: Rea
       <div className={d.main}>
         <div className={d.layer}>
           {desktop && tabs ? (
-            <div className={d.lead}>
+            <div className={d.lead} data-bare={lead ? undefined : ""}>
               {lead}
               {tabs}
             </div>
@@ -260,7 +260,7 @@ export function TabsLayer<T extends string>({
       {asideIn ? (
         <div className={d.bar} />
       ) : (
-        <div className={d.lead}>
+        <div className={d.lead} data-bare={lead ? undefined : ""}>
           {lead}
           {pills}
         </div>

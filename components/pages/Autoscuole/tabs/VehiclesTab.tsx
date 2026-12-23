@@ -53,6 +53,7 @@ type VehicleWeeklyAvailability = {
 type AvailabilityRange = { start: Date; end: Date };
 
 export type VehiclesTabProps = {
+  onReactivate: (vehicleId: string) => Promise<void>;
   vehicles: VehicleDetail[];
   /** Nomi per la colonna «Uso» (Esclusivo · Marco Bianchi). */
   instructors: Array<{ id: string; name: string; color?: string | null }>;
@@ -109,6 +110,7 @@ function VehicleThumb({ vehicle, big, tint }: { vehicle: VehicleDetail; big?: bo
 const transmissionLabel = (t: string) => TRANSMISSION_LABELS[t as Transmission] ?? t;
 
 export default function VehiclesTab({
+  onReactivate,
   vehicles,
   instructors,
   vehicleWeeklyAvailability,
@@ -126,6 +128,7 @@ export default function VehiclesTab({
   detailsForm,
   availabilityEditor,
 }: VehiclesTabProps) {
+  const [reactivating, setReactivating] = React.useState(false);
 
   // Senza colore proprio l'auto prende la tinta del suo istruttore, come su Reglo Road.
   const tintOf = (v: VehicleDetail) => instructors.find((i) => i.id === v.assignedInstructorId)?.color ?? null;
@@ -325,9 +328,20 @@ export default function VehiclesTab({
                         art="/images/v2/3d/barriera@3x.png"
                         title={off.length === 1 ? `${off[0].name} è fermo` : `${off.length} veicoli fermi`}
                         sub="Disattivati o in manutenzione: non entrano nelle guide"
-                        cta="Apri"
-                        ctaVariant="secondary"
-                        onClick={() => pick(off[0], "dettagli")}
+                        // un mezzo solo si riattiva da qui; se sono di più si sceglie dalla lista
+                        {...(off.length === 1
+                          ? {
+                              cta: off[0].status === "maintenance" ? "Rimetti attivo" : "Riattiva",
+                              ctaVariant: "secondary" as const,
+                              ctaLoading: reactivating,
+                              onCta: async () => {
+                                setReactivating(true);
+                                await onReactivate(off[0].id);
+                                setReactivating(false);
+                              },
+                              onClick: () => pick(off[0], "dettagli"),
+                            }
+                          : {})}
                       />
                     ) : null}
                   </LeadRow>

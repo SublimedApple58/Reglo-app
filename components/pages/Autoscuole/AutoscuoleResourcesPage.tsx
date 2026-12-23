@@ -1611,25 +1611,21 @@ export function AutoscuoleResourcesPage({
     toast.success({ description: "Veicolo disattivato." });
   };
 
-  const handleReactivateVehicle = async () => {
-    if (!editVehicle) return;
-    setSavingEditVehicle(true);
-    const res = await updateAutoscuolaVehicle({
-      vehicleId: editVehicle.id,
-      status: "active",
-    });
-    setSavingEditVehicle(false);
+  const reactivateVehicle = async (id: string) => {
+    const res = await updateAutoscuolaVehicle({ vehicleId: id, status: "active" });
     if (!res.success || !res.data) {
       toast.error({ description: res.message ?? "Impossibile riattivare il veicolo." });
       return;
     }
-    setVehicles((prev) =>
-      prev.map((v) =>
-        v.id === editVehicle.id ? { ...v, status: "active" } : v,
-      ),
-    );
-    setEditVehicle((prev) => (prev ? { ...prev, status: "active" } : prev));
+    setVehicles((prev) => prev.map((v) => (v.id === id ? { ...v, status: "active" } : v)));
+    setEditVehicle((prev) => (prev?.id === id ? { ...prev, status: "active" } : prev));
     toast.success({ description: "Veicolo riattivato." });
+  };
+  const handleReactivateVehicle = async () => {
+    if (!editVehicle) return;
+    setSavingEditVehicle(true);
+    await reactivateVehicle(editVehicle.id);
+    setSavingEditVehicle(false);
   };
 
   const openAvailabilityDialog = (vehicle: VehicleDetail) => setAvailVehicle(vehicle);
@@ -1913,6 +1909,7 @@ export function AutoscuoleResourcesPage({
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "vehicles"} eager={mountAllPanes}>
           <VehiclesTab
+            onReactivate={reactivateVehicle}
             vehicles={vehicles}
             instructors={instructors}
             vehicleWeeklyAvailability={vehicleWeeklyAvailability}

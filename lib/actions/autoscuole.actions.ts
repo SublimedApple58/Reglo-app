@@ -13789,6 +13789,59 @@ export async function setManualPaymentStatus(
   }
 }
 
+const markLessonsPaidSchema = z.object({
+  appointmentIds: z.array(z.string().uuid()).min(1).max(200),
+});
+
+/**
+ * «Segna come pagate» dalla protagonista della scheda allievo: più guide in una
+ * scrittura sola, tutte o nessuna. Stesse regole di `setManualPaymentStatus`
+ * (permesso, pagamenti automatici esclusi, una riga di storico per guida).
+ */
+export async function markLessonsPaid(input: z.infer<typeof markLessonsPaidSchema>) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!canManageLessonPayments(membership)) {
+      return { success: false, message: "Operazione non consentita." };
+    }
+    const ids = [...new Set(markLessonsPaidSchema.parse(input).appointmentIds)];
+    const found = await prisma.autoscuolaAppointment.findMany({
+      where: { id: { in: ids }, companyId: membership.companyId },
+      select: { id: true, paymentRequired: true, manualPaymentStatus: true },
+    });
+    if (found.length !== ids.length) {
+      return { success: false, message: "Appuntamento non trovato." };
+    }
+    if (found.some((a) => a.paymentRequired && a.manualPaymentStatus == null)) {
+      return {
+        success: false,
+        message: "Una di queste guide usa pagamenti automatici. Usa la sezione Pagamenti.",
+      };
+    }
+    const changed = found.filter((a) => a.manualPaymentStatus !== "paid");
+    if (changed.length) {
+      await prisma.$transaction([
+        prisma.autoscuolaAppointment.updateMany({
+          where: { id: { in: changed.map((a) => a.id) }, companyId: membership.companyId },
+          data: { manualPaymentStatus: "paid" },
+        }),
+        prisma.autoscuolaAppointmentPaymentEvent.createMany({
+          data: changed.map((a) => ({
+            companyId: membership.companyId,
+            appointmentId: a.id,
+            fromStatus: a.manualPaymentStatus,
+            toStatus: "paid",
+            actorUserId: membership.userId,
+          })),
+        }),
+      ]);
+    }
+    return { success: true, data: { paid: ids } };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
+
 /**
  * "Copri con credito" dal dettaglio allievo: applica un credito guida a una guida
  * NON ancora coperta (tipicamente una guida di gruppo, che nasce `paymentRequired`

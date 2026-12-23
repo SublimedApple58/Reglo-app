@@ -76,10 +76,11 @@
     opacity 160ms linear 40ms;
 }
 
+/* la riga della X: centro a 48 px dal bordo, come la freccia e le pill senza protagonista */
 .x {
   position: absolute;
-  top: 16px;
-  right: 16px;
+  top: 26px;
+  right: 26px;
   z-index: 5;
 }
 .fill {
@@ -236,17 +237,21 @@
 }
 .bar {
   flex: none;
-  height: 72px;
+  height: 96px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   /* a destra il posto della X */
-  padding: 0 64px 0 32px;
+  padding: 0 80px 0 32px;
 }
 /* la protagonista e, sotto, le pill: ferme sopra le viste; in alto la riga della X */
 .lead {
   flex: none;
-  padding: 72px 48px 0;
+  padding: 84px 48px 0;
+}
+/* senza protagonista le pill salgono sulla riga della X */
+.lead[data-bare] {
+  padding: 26px 96px 0 48px;
 }
 .panes {
   position: relative;

@@ -11,6 +11,7 @@ const base: SituationInput = {
   theoryExamAt: null,
   manualBlock: false,
   unpaidBlock: false,
+  canMarkPaid: true,
   hasNextExam: false,
   examToRecord: false,
   examReady: false,
@@ -35,13 +36,31 @@ describe("il punto della situazione dell'allievo", () => {
 
   it("un documento da controllare viene prima del via", () => {
     const s = run({ phase: "AWAITING", gestionale: true, dossier: { ...dossier, lead: "review" } });
-    expect(s.hero.kind).toBe("review");
-    expect(kinds(s)).toEqual(["missing", "go"]);
+    expect(s.hero).toEqual({ kind: "review", action: null });
+    expect(kinds(s)).toEqual(["review", "missing", "go"]);
   });
 
   it("chi parte da Teoria senza licenze libere: il via resterebbe spento, si propone il Foglio rosa", () => {
     const s = run({ phase: "AWAITING", gestionale: true, dossier, quiz: { ...quiz, available: 0, signupStartPhase: "TEORIA" } });
     expect(s.hero).toEqual({ kind: "go", action: "to-practice" });
+  });
+
+  it("la protagonista non naviga mai: solo azioni vere o nessuna CTA", () => {
+    const nav = ["entry", "agenda", "dossier", "quiz"];
+    const bools = [true, false];
+    for (const phase of ["AWAITING", "TEORIA", "PRATICA", "PATENTATO"] as const)
+      for (const lead of [null, "review", "go", "missing", "complete"] as const)
+        for (const available of [0, 3])
+          for (const unpaidBlock of bools)
+            for (const hasNextExam of bools)
+              for (const canMarkPaid of bools) {
+                const d = lead && { lead, awaitingGo: lead === "go", revoked: false, incomplete: lead === "missing" };
+                const s = run({ phase, gestionale: true, dossier: d, quiz: { ...quiz, available }, unpaidBlock, hasNextExam, canMarkPaid });
+                expect(nav).not.toContain(s.hero?.action);
+              }
+    expect(run({ hasNextExam: true }).hero).toEqual({ kind: "exam", action: null });
+    expect(run({ unpaidBlock: true, canMarkPaid: false }).hero).toEqual({ kind: "unpaid", action: null });
+    expect(run({ phase: "AWAITING", gestionale: true, dossier: null }).hero).toBeNull();
   });
 
   it("fascicolo non letto: niente licenza a chi è In attesa", () => {
@@ -51,8 +70,8 @@ describe("il punto della situazione dell'allievo", () => {
   it("In attesa: licenza se ce n'è una libera, altrimenti Foglio rosa", () => {
     expect(run({ phase: "AWAITING" }).hero).toEqual({ kind: "awaiting", action: "seat" });
     expect(run({ phase: "AWAITING", quiz: { ...quiz, available: 0 } }).hero).toEqual({ kind: "no-seats", action: "to-practice" });
-    expect(run({ phase: "AWAITING", hasSeat: true }).hero.action).toBe("to-theory");
-    expect(run({ phase: "AWAITING", quiz: null }).hero.action).toBeNull();
+    expect(run({ phase: "AWAITING", hasSeat: true }).hero?.action).toBe("to-theory");
+    expect(run({ phase: "AWAITING", quiz: null }).hero).toBeNull();
   });
 
   it("la licenza non si propone mai in Foglio rosa o a un patentato", () => {
@@ -64,7 +83,7 @@ describe("il punto della situazione dell'allievo", () => {
     const t = { phase: "TEORIA" as const, hasSeat: true };
     expect(run(t).hero).toEqual({ kind: "theory-date", action: "theory-date" });
     expect(run({ ...t, theoryExamAt: "2027-01-12T00:00:00Z" }).hero).toEqual({ kind: "theory-exam", action: null });
-    expect(run({ ...t, theoryExamAt: "2026-12-23T00:00:00Z" }).hero.kind).toBe("theory-exam");
+    expect(run({ ...t, theoryExamAt: "2026-12-23T00:00:00Z" }).hero?.kind).toBe("theory-exam");
     expect(run({ ...t, theoryExamAt: "2026-12-10T00:00:00Z" }).hero).toEqual({ kind: "theory-done", action: "to-practice" });
     // senza pratica e senza Gestionale il backend non saprebbe dove scrivere la data
     expect(run({ ...t, hasCase: false }).hero).toEqual({ kind: "theory", action: null });
@@ -73,9 +92,9 @@ describe("il punto della situazione dell'allievo", () => {
 
   it("Foglio rosa: blocco, esame, esito, pronto, guide, in quest'ordine", () => {
     const all = { manualBlock: true, hasNextExam: true, examToRecord: true, examReady: true, hasUpcoming: true };
-    expect(run(all).hero.kind).toBe("blocked");
-    expect(run({ ...all, manualBlock: false }).hero.kind).toBe("exam");
-    expect(run({ ...all, manualBlock: false, hasNextExam: false }).hero.kind).toBe("exam-outcome");
+    expect(run(all).hero?.kind).toBe("blocked");
+    expect(run({ ...all, manualBlock: false }).hero?.kind).toBe("exam");
+    expect(run({ ...all, manualBlock: false, hasNextExam: false }).hero?.kind).toBe("exam-outcome");
     expect(run({ examReady: true }).hero).toEqual({ kind: "ready", action: "book-exam" });
     expect(run({ hasUpcoming: true }).hero).toEqual({ kind: "lesson", action: "book" });
     expect(run({}).hero).toEqual({ kind: "no-lesson", action: "book" });
@@ -84,7 +103,7 @@ describe("il punto della situazione dell'allievo", () => {
 
   it("il blocco per guide non pagate sta sopra l'esame, che scende nei passi", () => {
     const s = run({ unpaidBlock: true, examReady: true });
-    expect(s.hero).toEqual({ kind: "unpaid", action: "unpaid" });
+    expect(s.hero).toEqual({ kind: "unpaid", action: "pay" });
     expect(s.steps).toEqual([{ kind: "book-exam", action: "book-exam" }]);
     expect(run({ unpaidBlock: true, hasNextExam: true }).steps).toEqual([{ kind: "exam", action: "agenda" }]);
   });
@@ -106,7 +125,7 @@ describe("il punto della situazione dell'allievo", () => {
 
   it("ha il via ma manca qualcosa: il fascicolo è un passo secondario", () => {
     const s = run({ gestionale: true, dossier: { ...dossier, lead: "missing", awaitingGo: false, incomplete: true } });
-    expect(s.hero.kind).toBe("no-lesson");
+    expect(s.hero?.kind).toBe("no-lesson");
     expect(kinds(s)).toContain("dossier");
   });
 });

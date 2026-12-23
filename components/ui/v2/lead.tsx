@@ -2,6 +2,7 @@
 
 import * as React from "react";
 
+import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
 
 /**
@@ -26,13 +27,15 @@ export function LeadRow({ children, className }: { children: React.ReactNode; cl
   );
 }
 
-/** Protagonista: card bianca 24 con l'ombra delle card, icona 3D, titolo 25/600, riga grigia, CTA a destra. */
+/** Protagonista: card bianca 24 con l'ombra delle card, icona 3D, titolo 25/600, riga grigia, CTA a destra.
+ * La CTA è un'azione vera (Tiziano, 23/12/2026): mai «Apri», «Vedi» o un redirect, piuttosto niente CTA. */
 export function LeadCard({
   art,
   title,
   sub,
   cta,
   ctaVariant = "primary",
+  ctaLoading = false,
   onClick,
   onCta,
   className,
@@ -43,6 +46,7 @@ export function LeadCard({
   sub?: React.ReactNode;
   cta?: React.ReactNode;
   ctaVariant?: "primary" | "secondary";
+  ctaLoading?: boolean;
   onClick?: () => void;
   onCta?: () => void;
   className?: string;
@@ -75,16 +79,32 @@ export function LeadCard({
             onCta
               ? (e) => {
                   e.stopPropagation();
-                  onCta();
+                  if (!ctaLoading) onCta();
                 }
               : undefined
           }
+          onKeyDown={
+            onCta
+              ? (e) => {
+                  if (e.key !== "Enter" && e.key !== " ") return;
+                  e.preventDefault();
+                  e.stopPropagation();
+                  if (!ctaLoading) onCta();
+                }
+              : undefined
+          }
+          aria-busy={ctaLoading || undefined}
           className={cn(
-            "inline-flex h-12 shrink-0 cursor-pointer items-center rounded-[12px] px-[22px] text-[16px] font-semibold transition-colors duration-200 max-sm:basis-full max-sm:justify-center lg:h-10 lg:px-4 lg:text-[14px]",
+            "relative inline-flex h-12 shrink-0 cursor-pointer items-center rounded-[12px] px-[22px] text-[16px] font-semibold transition-colors duration-200 max-sm:basis-full max-sm:justify-center lg:h-10 lg:px-4 lg:text-[14px]",
             ctaVariant === "primary" ? "bg-brand text-brand-on hover:bg-brand-hover" : "bg-[#f2f2f2] text-ink hover:bg-[#ebebeb]",
           )}
         >
-          {cta}
+          <span className={ctaLoading ? "invisible" : undefined}>{cta}</span>
+          {ctaLoading ? (
+            <span className="absolute inset-0 grid place-items-center">
+              <LoadingDots className="scale-[0.85]" />
+            </span>
+          ) : null}
         </span>
       ) : null}
     </Tag>

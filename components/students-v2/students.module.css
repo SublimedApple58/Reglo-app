@@ -271,19 +271,6 @@
   color: var(--ink2);
   margin-top: 4px;
 }
-.leadCta {
-  flex: none;
-  height: 48px;
-  padding: 0 22px;
-  border-radius: 12px;
-  /* secondaria: la primaria della pagina è «Nuovo allievo» */
-  background: #f2f2f2;
-  color: var(--ink);
-  font-size: 16px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-}
 .leadSide {
   display: flex;
   flex-direction: column;
@@ -985,10 +972,5 @@ button.trow:hover::before,
     font-size: 14px;
     line-height: 18px;
     margin-top: 2px;
-  }
-  .leadCta {
-    height: 40px;
-    padding: 0 16px;
-    font-size: 14px;
   }
 }

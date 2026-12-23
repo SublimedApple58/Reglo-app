@@ -491,7 +491,6 @@ export function StudentsLead({ students, order, onOpen }: { students: Student[];
           <span className={s.leadTitle}>{`${first} all’esame di teoria ${examWhen(exam.at)}`}</span>
           <span className={s.leadSub}>{[rowSub(exam.st, new Map()), "esame di teoria"].filter(Boolean).join(" · ")}</span>
         </span>
-        <span className={s.leadCta}>Apri la scheda</span>
       </button>
     </div>
   );

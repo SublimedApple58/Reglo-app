@@ -25,12 +25,13 @@ import { paymentTrailSummary } from "@/components/pages/Autoscuole/LessonPayment
 import { StudentRoadLink, type LessonRoadSection, type useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import { RouteCover } from "@/components/pages/Autoscuole/road/RouteCover";
 import { hasRoute } from "@/components/pages/Autoscuole/road/RouteTile";
-import { LessonItem } from "@/components/ui/v2/lesson-item";
+import { LessonItem, lessonDay } from "@/components/ui/v2/lesson-item";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Layer, type LayerState } from "./ProfileDialog";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   coverAppointmentWithLessonCredit,
+  markLessonsPaid,
   setExamOutcome,
   setGroupLessonSeatOutcome,
   setManualPaymentStatus,
@@ -214,6 +215,51 @@ export function GuidesView({ lessons, manual, road, start, onOpen, ...layer }: {
               <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} onOpen={() => onOpen(l.id)} />
             ))}
           </section>
+        ))}
+      </div>
+    </Layer>
+  );
+}
+
+/** «Segna come pagate»: le guide da pagare già scelte, si toglie quella che resta da saldare. */
+export function PayView({ lessons, onPaid, ...layer }: { lessons: Lesson[]; onPaid: (ids: string[]) => void; onBack: () => void } & LayerState) {
+  const toast = useFeedbackToast();
+  const [off, setOff] = React.useState<string[]>([]);
+  const [busy, setBusy] = React.useState(false);
+  const ids = lessons.filter((l) => !off.includes(l.id)).map((l) => l.id);
+  const n = ids.length;
+  const pay = async () => {
+    setBusy(true);
+    const r = await markLessonsPaid({ appointmentIds: ids }).catch(() => null);
+    setBusy(false);
+    if (!r?.success) return void toast.error({ description: (r as { message?: string } | null)?.message ?? "Non sono riuscito a segnarle. Riprova." });
+    toast.success({ description: n === 1 ? "Guida segnata come pagata." : `${n} guide segnate come pagate.` });
+    onPaid(ids);
+  };
+  return (
+    <Layer
+      {...layer}
+      footer={
+        <Btn variant="primary" size="lg" block disabled={!n} loading={busy} onClick={() => void pay()} data-testid="pay-confirm">
+          {n === 1 ? "Segna 1 guida come pagata" : n ? `Segna ${n} guide come pagate` : "Scegli le guide"}
+        </Btn>
+      }
+    >
+      <h2 className={kit.ptitle}>Guide pagate</h2>
+      <p className={kit.psub}>Togli quelle che deve ancora pagare</p>
+      {lessons.length > 1 && (
+        <Btn variant="secondary" className="mt-4" onClick={() => setOff(n ? lessons.map((l) => l.id) : [])}>
+          {n ? "Togli tutte" : "Scegli tutte"}
+        </Btn>
+      )}
+      <div className="mt-4">
+        {lessons.map((l) => (
+          <Check key={l.id} checked={!off.includes(l.id)} onChange={(v) => setOff((x) => (v ? x.filter((id) => id !== l.id) : [...x, l.id]))}>
+            <span className="block text-[16px] leading-5">{lessonDay(l.startsAt)}</span>
+            <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2">
+              {[l.durationKnown === false ? hhmm(new Date(l.startsAt)) : `${hhmm(new Date(l.startsAt))} – ${hhmm(endOf(l))}`, l.instructorName].filter(Boolean).join(" · ")}
+            </span>
+          </Check>
         ))}
       </div>
     </Layer>

@@ -84,6 +84,7 @@ import {
   GuidesView,
   LessonLine,
   LessonView,
+  PayView,
   LevelsView,
   SpotsView,
   evalSheetLoaded,
@@ -166,6 +167,7 @@ type Sheet =
 type Route =
   | { k: "sheet"; id: Sheet }
   | { k: "guides"; f: GuideFilter }
+  | { k: "pay" }
   | { k: "lesson"; id: string }
   | { k: "levels" }
   | { k: "spots" }
@@ -650,6 +652,8 @@ export function StudentDialog({
     .sort((a, b) => b.startsAt.localeCompare(a.startsAt))[0];
   const examToRecord =
     lastDone?.type === "esame" && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
+  // le guide coi pagamenti automatici il server non le lascia segnare a mano
+  const payable = (unpaid as Lesson[]).filter((l) => !(l.paymentRequired && l.manualPaymentStatus == null));
   const situation = studentSituation({
     phase,
     quiz,
@@ -662,6 +666,7 @@ export function StudentDialog({
     theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
     manualBlock,
     unpaidBlock,
+    canMarkPaid: payable.length > 0,
     hasNextExam: Boolean(exam),
     examToRecord: Boolean(examToRecord),
     examReady,
@@ -1501,8 +1506,8 @@ export function StudentDialog({
         return setTab("fascicolo");
       case "quiz":
         return setTab("quiz");
-      case "unpaid":
-        return push({ k: "guides", f: "unpaid" });
+      case "pay":
+        return push({ k: "pay" });
     }
   };
   const ACTION_LABEL: Record<SituationAction, string> = {
@@ -1520,18 +1525,19 @@ export function StudentDialog({
     ready: "Segna pronto",
     dossier: "Vedi",
     quiz: "Vedi",
-    unpaid: "Vedi le guide",
+    pay: payable.length === 1 ? "Segna come pagata" : "Segna come pagate",
   };
   const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready" };
   const theoryAt = reg?.theoryExamAt ?? row?.theoryExamAt ?? null;
   const next = upcoming?.[0] ?? null;
   const dayOf = (iso: string) => weekdayLong(iso).replace(/^./, (c) => c.toLowerCase());
   const missingCount = fasc ? fasc.missingTitles.length + fasc.sentBack.length : 0;
-  const stuckGo = situation.hero.kind === "go" && situation.hero.action !== "go";
+  const heroState = situation.hero;
+  const stuckGo = heroState?.kind === "go" && heroState.action !== "go";
   const unpaidTitle = dueCount > 1 ? `${dueCount} guide da pagare` : dueCount === 1 ? "1 guida da pagare" : "Guide da pagare";
-  const heroOf = (): { img: string; title: string; text: string } => {
+  const heroOf = (state: NonNullable<typeof heroState>): { img: string; title: string; text: string } => {
     const v2 = (n: string) => `/images/v2/3d/${n}@3x.png`;
-    switch (situation.hero.kind) {
+    switch (state.kind) {
       case "review":
         return { img: v2("certificato"), title: fasc?.lead.title ?? "", text: fasc?.lead.text ?? "" };
       case "go":
@@ -1548,7 +1554,7 @@ export function StudentDialog({
         return {
           img: v2("libri"),
           title: "Non ha ancora iniziato",
-          text: situation.hero.action === "seat" ? "Con la licenza quiz comincia la teoria" : situation.hero.action === "to-theory" ? "Ha già la licenza quiz" : "Scegli da dove parte",
+          text: state.action === "seat" ? "Con la licenza quiz comincia la teoria" : state.action === "to-theory" ? "Ha già la licenza quiz" : "Scegli da dove parte",
         };
       case "no-seats":
         return { img: v2("libri"), title: "Licenze quiz finite", text: "Se ha già il foglio rosa può iniziare le guide" };
@@ -1580,10 +1586,10 @@ export function StudentDialog({
         return { img: v2("festa"), title: "Ha preso la patente", text: license.licenseCategory ? pathLabel(license) : "Percorso completato" };
     }
   };
-  const h = heroOf();
-  const heroAction = situation.hero.action;
-  const hero = (
-    <div key={situation.hero.kind} className={cn(p.hero, p.fade)} data-testid="student-hero" data-kind={situation.hero.kind}>
+  const h = heroState && heroOf(heroState);
+  const heroAction = heroState?.action ?? null;
+  const hero = heroState && h && (
+    <div key={heroState.kind} className={cn(p.hero, p.fade)} data-testid="student-hero" data-kind={heroState.kind}>
       <img src={h.img} alt="" className={p.heroArt} draggable={false} />
       <div className={p.heroTx}>
         <h3>{h.title}</h3>
@@ -1591,7 +1597,7 @@ export function StudentDialog({
       </div>
       {heroAction && (
         <Btn
-          variant={heroAction === "agenda" ? "secondary" : "primary"}
+          variant="primary"
           size="lg"
           className={p.heroBtn}
           loading={busy !== null && ACTION_BUSY[heroAction] === busy}
@@ -1605,6 +1611,8 @@ export function StudentDialog({
   const remainingMin = summary?.remainingMinutes ?? null;
   const stepOf = (kind: (typeof situation.steps)[number]["kind"]): { title: string; text: string } | null => {
     switch (kind) {
+      case "review":
+        return { title: "Da confermare", text: "Guarda, poi conferma o chiedi di rifare" };
       case "missing":
       case "dossier":
         return missingCount
@@ -1650,8 +1658,8 @@ export function StudentDialog({
     const t = stepOf(x.kind);
     return t ? [{ ...x, ...t }] : [];
   });
-  // l'esame o la guida in evidenza non si ripete sotto
-  const others = (upcoming ?? []).filter((l) => (situation.hero.kind === "lesson" ? l.id !== next?.id : l.id !== exam?.appointmentId));
+  // la guida in evidenza e l'esame già nei passi non si ripetono; l'esame in evidenza sì: da lì si apre
+  const others = (upcoming ?? []).filter((l) => (heroState?.kind === "lesson" ? l.id !== next?.id : heroState?.kind === "exam" || l.id !== exam?.appointmentId));
   const canBookBelow = drives && heroAction !== "book";
 
   /* i numeri della fase: quiz finché studia, ore quando guida; quelli vuoti non ci sono */
@@ -1754,7 +1762,7 @@ export function StudentDialog({
             </Section>
           ) : null}
           {others.length || canBookBelow ? (
-            <Section title={situation.hero.kind === "lesson" ? "Altre guide in programma" : "Prossime guide"}>
+            <Section title={heroState?.kind === "lesson" ? "Altre guide in programma" : "Prossime guide"}>
               {others.length ? others.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
               {canBookBelow ? (
                 <Btn variant="secondary" className={d.more} onClick={() => book("guida")}>
@@ -1854,6 +1862,20 @@ export function StudentDialog({
       }
       case "guides":
         return <GuidesView {...layer} lessons={lessons} manual={manual} road={road} start={route.f} onOpen={openLesson} />;
+      case "pay":
+        return (
+          <PayView
+            {...layer}
+            lessons={payable}
+            onPaid={(ids) => {
+              patchReg((x) => ({ ...x, lessons: x.lessons.map((l) => (ids.includes(l.id) ? { ...l, manualPaymentStatus: "paid" } : l)) }));
+              pop();
+              // la rilettura toglie anche il blocco, se il debito è sotto soglia
+              void reload();
+              onChanged();
+            }}
+          />
+        );
       case "lesson":
         return (
           <LessonView
