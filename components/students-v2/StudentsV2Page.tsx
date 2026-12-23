@@ -22,7 +22,7 @@ import { useAtomValue } from "jotai";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { companyAtom } from "@/atoms/company.store";
-import { Btn, IcoPlus, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn, IcoPlus, SidePanel, TipIconBtn } from "@/components/agenda-v3/kit";
 import { BlockAppDialog } from "@/components/pages/Autoscuole/fascicolo/BlockAppDialog";
 import { GiveGoDialog } from "@/components/pages/Autoscuole/fascicolo/GiveGoDialog";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
@@ -57,7 +57,7 @@ import { AffiliateProfile } from "./AffiliateProfile";
 import { StudentProfile, warmTileIcons } from "./StudentProfile";
 import { lastLead, lastTabs, patchBoot, rememberLead, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, SeatsBar, StudentsBodySkeleton, StudentsLead, TodayView, type LeadFilter } from "./views";
+import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, QuickFilterPill, quickCounts, SeatsBar, StudentsBodySkeleton, StudentsLead, TodayView, type LeadFilter } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -382,11 +382,25 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const shownPanel = panelContent ?? lastPanel.current;
 
   /* ── la card in cima come filtro (pronti, da pagare): accesa porta alla Pratica ── */
+  const quick = React.useMemo(() => quickCounts(boot?.students ?? []), [boot?.students]);
   const leadOnly: LeadFilter | null = filters.onlyReady ? "ready" : filters.onlyUnpaid ? "unpaid" : null;
   const setLeadOnly = React.useCallback((only: LeadFilter | null) => {
     setFilters((f) => ({ ...f, onlyReady: only === "ready", onlyUnpaid: only === "unpaid" }));
     if (only) setView("pratica");
   }, []);
+
+  const phasePill = (t: (typeof tabs)[number]) => (
+    <button
+      key={t.v}
+      type="button"
+      className={cn(s.phx, t.v === view && s.on, t.right && s.phRight)}
+      aria-current={t.v === view ? "page" : undefined}
+      onClick={() => setView(t.v)}
+    >
+      {t.label}
+      {t.n != null ? <span className={s.num}>{t.n}</span> : null}
+    </button>
+  );
 
   /* ── disegno ───────────────────────────────────────────────────────────── */
   // un solo «pronto» per la pagina: dati degli allievi e, col Gestionale, le cose da fare (il numero in «Da fare oggi»)
@@ -503,19 +517,16 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         />
         {/* la chiave di accesso in vista, non più dietro i tre puntini (review 23/12/2026) */}
         {!affiliate && (
-          <Btn
-            variant="outline"
-            className={s.headBtn}
-            aria-label="Chiave di accesso"
+          <TipIconBtn
+            label="Chiave di accesso"
             onPointerEnter={() => void prefetchInvite()}
             onClick={() => {
               void prefetchInvite();
               setPanel({ kind: "invite" });
             }}
           >
-            <IcoKey />
-            <span className={s.label}>Chiave di accesso</span>
-          </Btn>
+            <IcoKey size={20} />
+          </TipIconBtn>
         )}
         <Btn variant="primary" className={s.headBtn} aria-label="Nuovo allievo" onClick={openNew}>
           <IcoPlus />
@@ -526,23 +537,19 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       {/* tutto ciò che dipende dai dati entra INSIEME, sopra lo skeleton della stessa forma */}
       <Reveal ready={pageReady} skeleton={<StudentsBodySkeleton tabs={stubTabs} lead={stubLead} />}>
         {/* gerarchia del mobile: prima la cosa più importante, poi le fasi e le righe */}
-        {boot && (!query.trim() || leadOnly) ? (
-          <StudentsLead students={boot.students} order={order} only={leadOnly} onOpen={(id) => openStudent(id)} onFilter={setLeadOnly} />
-        ) : null}
+        {boot && !query.trim() && !leadOnly ? <StudentsLead students={boot.students} order={order} onOpen={(id) => openStudent(id)} /> : null}
 
         <nav className={s.phases} aria-label="Fasi">
-          {tabs.map((t) => (
-            <button
-              key={t.v}
-              type="button"
-              className={cn(s.phx, t.v === view && s.on, t.right && s.phRight)}
-              aria-current={t.v === view ? "page" : undefined}
-              onClick={() => setView(t.v)}
-            >
-              {t.label}
-              {t.n != null ? <span className={s.num}>{t.n}</span> : null}
-            </button>
-          ))}
+          {tabs.filter((t) => !t.right).map(phasePill)}
+          {/* filtri veloci della Pratica: capsule-filtro accanto alle fasi, mai card (review 1b) */}
+          {view === "pratica" && (quick.ready > 0 || quick.unpaid > 0 || leadOnly) ? <span aria-hidden className={s.qfSep} /> : null}
+          {view === "pratica" && (quick.ready > 0 || leadOnly === "ready") ? (
+            <QuickFilterPill label="Pronti per l'esame" n={quick.ready} on={leadOnly === "ready"} onToggle={() => setLeadOnly(leadOnly === "ready" ? null : "ready")} />
+          ) : null}
+          {view === "pratica" && (quick.unpaid > 0 || leadOnly === "unpaid") ? (
+            <QuickFilterPill label="Guide da pagare" n={quick.unpaid} on={leadOnly === "unpaid"} onToggle={() => setLeadOnly(leadOnly === "unpaid" ? null : "unpaid")} />
+          ) : null}
+          {tabs.filter((t) => t.right).map(phasePill)}
         </nav>
 
         {/* la chiave cambia solo con la vista: sfuma il contenuto, mai la pagina */}

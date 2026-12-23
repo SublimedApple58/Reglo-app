@@ -228,10 +228,11 @@ function StudentsTable({
       <table className="w-full table-fixed border-collapse text-left" data-testid="students-table">
         <colgroup>
           {canSelect ? <col style={{ width: SELECT_COL }} /> : null}
-          <col style={{ width: "30%" }} />
-          <col style={{ width: "16%" }} />
-          <col style={{ width: showInstructor || showTodo ? "18%" : undefined }} />
-          {showInstructor ? <col style={{ width: showTodo ? "16%" : undefined }} /> : null}
+          {/* review 1b: Patente, Ore e Istruttore strette, «Da fare» prende il resto e non si taglia */}
+          <col style={{ width: showTodo ? "25%" : "32%" }} />
+          <col style={{ width: showTodo ? "13%" : "18%" }} />
+          <col style={{ width: showInstructor || showTodo ? (phase === "teoria" ? "17%" : "11%") : undefined }} />
+          {showInstructor ? <col style={{ width: showTodo ? "15%" : undefined }} /> : null}
           {showTodo ? <col /> : null}
         </colgroup>
         <thead>
@@ -279,7 +280,7 @@ function StudentsTable({
                 onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
                 className={cn(
                   "group cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2",
-                  on ? "bg-[color-mix(in_oklch,var(--brand-soft)_45%,white)]" : "hover:bg-tile",
+                  on ? "bg-[#f2f2f2]" : "hover:bg-tile",
                 )}
               >
                 {canSelect ? (
@@ -290,18 +291,18 @@ function StudentsTable({
                 <td className="py-3 pr-4">
                   <span className="flex min-w-0 items-center gap-3">
                     <Face name={name} size={40} />
-                    <span className="truncate">{name}</span>
+                    <TruncText text={name} />
                   </span>
                 </td>
-                <td className="truncate py-3 pr-4 text-ink-2">{st.licenseCategory ? pathLabel(st) : "—"}</td>
-                <td className="truncate py-3 pr-4 tabular-nums">{progressOf(st)}</td>
-                {showInstructor ? <td className="truncate py-3 pr-4 text-ink-2">{instructorOf(st) || "—"}</td> : null}
+                <Cell className="text-ink-2">{st.licenseCategory ? pathLabel(st) : "—"}</Cell>
+                <Cell className="tabular-nums">{progressOf(st)}</Cell>
+                {showInstructor ? <Cell className="text-ink-2">{instructorOf(st) || "—"}</Cell> : null}
                 {showTodo ? (
-                  <td className="truncate py-3 pr-4">
+                  <td className="py-3 pr-0">
                     {todo ? (
-                      <span className="inline-flex items-center gap-2">
+                      <span className="flex min-w-0 items-center gap-2">
                         {isGoodNews(st) ? <span aria-hidden className={s.okDot} /> : null}
-                        {todo}
+                        <TruncText text={todo} />
                       </span>
                     ) : null}
                   </td>
@@ -319,6 +320,33 @@ function StudentsTable({
         </div>
       )}
     </div>
+  );
+}
+
+/** Testo di cella che non si taglia mai di netto: puntini e, solo se tagliato, il tooltip col testo intero. */
+function TruncText({ text, className }: { text: string; className?: string }) {
+  const ref = React.useRef<HTMLSpanElement>(null);
+  const [cut, setCut] = React.useState(false);
+  return (
+    <span
+      ref={ref}
+      className={cn("block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap", className)}
+      title={cut ? text : undefined}
+      onPointerEnter={() => {
+        const el = ref.current;
+        setCut(Boolean(el && el.scrollWidth > el.clientWidth + 1));
+      }}
+    >
+      {text}
+    </span>
+  );
+}
+
+function Cell({ children, className }: { children: string; className?: string }) {
+  return (
+    <td className="py-3 pr-4">
+      <TruncText text={children} className={className} />
+    </td>
   );
 }
 
@@ -441,122 +469,60 @@ function soonestExam(list: Student[]) {
   return best;
 }
 
-type Lead =
-  | { kind: "open"; art: string; title: string; sub: string; id: string }
-  | { kind: "filter"; art: string; title: string; titleOn: string; sub: string; subOn: string; only: LeadFilter };
-
 /** La card c'è? (lo skeleton la ricorda per la prossima apertura) */
 export function hasLead(students: Student[]) {
-  return computeLead(students, "nome", null) !== null;
-}
-
-function computeLead(students: Student[], order: StudentNameOrder | "nome", only: LeadFilter | null): Lead | null {
-  const nm = (st: Student) => (order === "nome" ? st.id : nameOf(st, order));
-  const ready = students.filter((st) => st.examReady && st.studentPhase === "PRATICA");
-  const unpaid = students.filter((st) => (st.manualUnpaid ?? 0) > 0);
-  const unpaidN = unpaid.reduce((sum, st) => sum + (st.manualUnpaid ?? 0), 0);
-  const readyCard = (): Lead => ({
-    kind: "filter",
-    only: "ready",
-    art: "/images/v2/3d/certificato@3x.png",
-    title: ready.length === 1 ? "1 allievo pronto per l’esame" : `${ready.length} allievi pronti per l’esame`,
-    titleOn: ready.length === 1 ? "Stai vedendo l’allievo pronto per l’esame" : `Stai vedendo i ${ready.length} pronti per l’esame`,
-    sub: "Hanno finito le ore obbligatorie di guida",
-    subOn: "Togli il filtro per tornare a tutta la pratica",
-  });
-  const unpaidCard = (): Lead => ({
-    kind: "filter",
-    only: "unpaid",
-    art: "/images/v2/3d/biglietto@3x.png",
-    title: unpaidN === 1 ? "1 guida da pagare" : `${unpaidN} guide da pagare`,
-    titleOn: unpaid.length === 1 ? "Stai vedendo chi ha guide da pagare" : `Stai vedendo i ${unpaid.length} con guide da pagare`,
-    sub: unpaid.length === 1 ? `Di ${nm(unpaid[0])}` : `Di ${unpaid.length} allievi`,
-    subOn: "Togli il filtro per tornare a tutta la pratica",
-  });
-  // un filtro acceso resta in vista finché non lo togli: la card ne è lo stato
-  if (only === "ready") return readyCard();
-  if (only === "unpaid") return unpaidCard();
-  const exam = soonestExam(students);
-  if (exam) {
-    const first = nm(exam.st).split(" ")[0];
-    return {
-      kind: "open",
-      art: "/images/3d/esame-3d.png",
-      title: `${first} all’esame di teoria ${examWhen(exam.at)}`,
-      sub: [rowSub(exam.st, new Map()), "esame di teoria"].filter(Boolean).join(" · "),
-      id: exam.st.id,
-    };
-  }
-  if (ready.length === 1)
-    return { kind: "open", art: "/images/v2/3d/certificato@3x.png", title: `${nm(ready[0])} è pronto per l’esame`, sub: "Ha finito le ore obbligatorie di guida", id: ready[0].id };
-  if (ready.length) return readyCard();
-  if (unpaidN) return unpaidCard();
-  // niente di urgente: niente card, solo le righe (Tiziano, 22/12/2026)
-  return null;
+  return soonestExam(students) !== null;
 }
 
 /**
- * La cosa più importante della pagina, come la card dell'esame in cima agli Allievi del mobile:
- * esame di teoria più vicino → pronti per l'esame → guide da pagare. Se non c'è niente di urgente, niente card.
- *
- * Review 23/12/2026: quando la card FILTRA (pronti, da pagare) non ha una CTA da azione. È una card
- * selezionabile: a destra il cerchio da spuntare; toccata si accende (fondo lime tenue, cerchio lime
- * con la spunta), il titolo dice cosa stai vedendo e la X la spegne. Apre la scheda solo quando
- * porta a UN allievo (esame vicino, un solo pronto): lì la CTA è un'azione vera.
+ * In cima solo una cosa che si FA, mai un filtro (review 1b, 23/12/2026): l'esame di teoria più vicino,
+ * che apre la scheda di quell'allievo. «Pronti per l'esame» e «Da pagare» sono filtri: stanno tra le
+ * capsule (`QuickFilters`), con lo stato acceso sulla capsula stessa e la X per toglierlo.
  */
-export function StudentsLead({
-  students,
-  order,
-  only,
-  onOpen,
-  onFilter,
-}: {
-  students: Student[];
-  order: StudentNameOrder;
-  only: LeadFilter | null;
-  onOpen: (id: string) => void;
-  onFilter: (only: LeadFilter | null) => void;
-}) {
-  const lead = React.useMemo(() => computeLead(students, order, only), [students, order, only]);
-  if (!lead) return null;
-  if (lead.kind === "open")
-    return (
-      <div className={s.lead}>
-        <button type="button" className={s.leadMain} onClick={() => onOpen(lead.id)}>
-          <img src={lead.art} alt="" className={s.leadArt} draggable={false} />
-          <span className={s.leadTx}>
-            <span className={s.leadTitle}>{lead.title}</span>
-            <span className={s.leadSub}>{lead.sub}</span>
-          </span>
-          <span className={s.leadCta}>Apri la scheda</span>
-        </button>
-      </div>
-    );
-  const on = only === lead.only;
+export function StudentsLead({ students, order, onOpen }: { students: Student[]; order: StudentNameOrder; onOpen: (id: string) => void }) {
+  const exam = React.useMemo(() => soonestExam(students), [students]);
+  if (!exam) return null;
+  const first = nameOf(exam.st, order).split(" ")[0];
   return (
     <div className={s.lead}>
-      <div className={cn(s.leadMain, s.leadFilter, on && s.leadOn)}>
-        <button
-          type="button"
-          aria-pressed={on}
-          className={s.leadHit}
-          onClick={() => onFilter(on ? null : lead.only)}
-          aria-label={on ? "Togli il filtro" : `Mostra solo: ${lead.title}`}
-        />
-        <img src={lead.art} alt="" className={s.leadArt} draggable={false} />
+      <button type="button" className={s.leadMain} onClick={() => onOpen(exam.st.id)}>
+        <img src="/images/3d/esame-3d.png" alt="" className={s.leadArt} draggable={false} />
         <span className={s.leadTx}>
-          <span className={s.leadTitle}>{on ? lead.titleOn : lead.title}</span>
-          <span className={s.leadSub}>{on ? lead.subOn : lead.sub}</span>
+          <span className={s.leadTitle}>{`${first} all’esame di teoria ${examWhen(exam.at)}`}</span>
+          <span className={s.leadSub}>{[rowSub(exam.st, new Map()), "esame di teoria"].filter(Boolean).join(" · ")}</span>
         </span>
-        {on ? (
-          <button type="button" className={s.leadClear} onClick={() => onFilter(null)} aria-label="Togli il filtro" title="Togli il filtro">
-            <CloseGlyph />
-          </button>
-        ) : (
-          <span aria-hidden className={s.leadPick} />
-        )}
-      </div>
+        <span className={s.leadCta}>Apri la scheda</span>
+      </button>
     </div>
+  );
+}
+
+/** Quanti sono i pronti e chi ha guide da pagare (per le capsule-filtro). */
+export function quickCounts(students: Student[]) {
+  let ready = 0;
+  let unpaid = 0;
+  for (const st of students) {
+    if (st.examReady && st.studentPhase === "PRATICA") ready++;
+    if ((st.manualUnpaid ?? 0) > 0) unpaid++;
+  }
+  return { ready, unpaid };
+}
+
+/**
+ * Capsule-filtro della Pratica: spente col filo (diverse dalle fasi), accese nere con la X.
+ * Un tocco accende, la X (o un altro tocco) spegne.
+ */
+export function QuickFilterPill({ label, n, on, onToggle }: { label: string; n: number; on: boolean; onToggle: () => void }) {
+  return (
+    <button type="button" aria-pressed={on} className={cn(s.phx, s.qf, on && s.qfOn)} onClick={onToggle} aria-label={on ? `Togli il filtro ${label}` : `Filtra: ${label}`}>
+      {label}
+      <span className={s.num}>{n}</span>
+      {on ? (
+        <span aria-hidden className={s.qfX}>
+          <CloseGlyph size={10} />
+        </span>
+      ) : null}
+    </button>
   );
 }
 
@@ -1265,10 +1231,7 @@ export function StudentsPageSkeleton() {
           <h1 className={s.title}>Allievi</h1>
           <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
           <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
-          <Btn variant="outline" className={s.headBtn} tabIndex={-1}>
-            <IcoKey />
-            <span className={s.label}>Chiave di accesso</span>
-          </Btn>
+          <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
           <Btn variant="primary" className={s.headBtn} tabIndex={-1}>
             <IcoPlus />
             <span className={s.label}>Nuovo allievo</span>

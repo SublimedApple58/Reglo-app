@@ -14,22 +14,22 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Btn, Check, IcoFilters, IconBtn, Menu, MenuItem, MenuSep, Sheet, TextLink, styles as s } from "./kit";
+import { Btn, Check, IcoFilters, Menu, MenuItem, MenuSep, Sheet, TextLink, TipIconBtn, styles as s } from "./kit";
 
 /**
  * «Filtri» di tutta la web app: solo icona, come la lente della ricerca. Ogni
- * cosa che filtra mostra lo stato attivo: con filtri accesi fondo lime tenue e
- * il numero dei filtri nel pallino lime.
+ * cosa che filtra mostra lo stato attivo: col numero dei filtri nel pallino
+ * lime, il solo tocco di lime (review 1b).
  */
 export const FilterIconButton = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & { count: number; label?: string }
 >(function FilterIconButton({ count, label = "Filtri", className, ...rest }, ref) {
   return (
-    <IconBtn ref={ref} label={count > 0 ? `${label}: ${count} attivi` : label} title={label} className={cn(s.fbtn, count > 0 && s.fbtnOn, className)} {...rest}>
+    <TipIconBtn ref={ref} label={count > 0 ? `${label}: ${count} attivi` : label} tip={label} className={cn(s.fbtn, className)} {...rest}>
       <IcoFilters size={20} />
       {count > 0 ? <span className={s.fbadge}>{count}</span> : null}
-    </IconBtn>
+    </TipIconBtn>
   );
 });
 

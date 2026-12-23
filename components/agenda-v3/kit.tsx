@@ -122,6 +122,22 @@ export const IconBtn = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttri
   },
 );
 
+/** Bottone solo icona col tooltip nostro (pillola scura): lente, filtri, chiave. */
+export const TipIconBtn = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string; tip?: string }>(
+  function TipIconBtn({ label, tip, children, ...rest }, ref) {
+    return (
+      <span className={s.tipWrap}>
+        <IconBtn ref={ref} label={label} {...rest}>
+          {children}
+        </IconBtn>
+        <span aria-hidden className={s.tip}>
+          {tip ?? label}
+        </span>
+      </span>
+    );
+  },
+);
+
 export function TextLink({ className, ...rest }: React.ButtonHTMLAttributes<HTMLButtonElement>) {
   return <button type="button" className={cn(s.link, className)} {...rest} />;
 }

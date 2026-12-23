@@ -1657,15 +1657,10 @@ button.seatHead {
   text-overflow: ellipsis;
 }
 /* «Filtri» = bottone solo icona come la lente (review Tiziano 23/12/2026).
-   Con filtri attivi si vede: fondo lime tenue, icona e numero nel verde del
-   brand (il lime non tocca mai il nero). */
+   Filtri attivi: SOLO il numerino lime (review 1b: il lime è un dettaglio
+   minuscolo, mai lo sfondo di bottoni, righe o superfici). */
 .fbtn {
   position: relative;
-}
-.fbtnOn,
-.fbtnOn:hover {
-  background: var(--brand-soft);
-  color: var(--brand-on);
 }
 .fbadge {
   position: absolute;
@@ -1708,4 +1703,41 @@ button.seatHead {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Tooltip nostro (non quello nativo): pillola scura sotto il bottone, dopo 400 ms. */
+.tipWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 40;
+  transform: translate(-50%, -2px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #222222;
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.tipWrap:hover .tip,
+.tipWrap:has(:focus-visible) .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 400ms;
+}
+.tipWrap:has([aria-expanded="true"]) .tip {
+  opacity: 0;
+  transition-delay: 0ms;
 }
