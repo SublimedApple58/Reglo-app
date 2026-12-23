@@ -60,11 +60,14 @@ export function RoundIcon({
   onClick,
   children,
   className,
+  disabled,
 }: {
   label: string;
   onClick: () => void;
   children: React.ReactNode;
   className?: string;
+  /** Spento davvero (niente fuoco né clic), non solo sbiadito. */
+  disabled?: boolean;
 }) {
   return (
     <button
@@ -72,8 +75,9 @@ export function RoundIcon({
       aria-label={label}
       title={label}
       onClick={onClick}
+      disabled={disabled}
       className={cn(
-        "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors duration-150 hover:bg-[#f7f7f7] active:scale-95",
+        "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-[background-color,opacity,transform] duration-150 hover:bg-[#f7f7f7] active:scale-95 disabled:pointer-events-none disabled:opacity-30",
         className,
       )}
     >

@@ -351,7 +351,8 @@ export function SpecialDays({
         <RoundIcon
           label="Mese precedente"
           onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
-          className={cn("size-10 border border-[#dddddd]", monthOffset <= 0 && "pointer-events-none opacity-30")}
+          className="size-10 border border-[#dddddd]"
+          disabled={monthOffset <= 0}
         >
           <IcoChevL />
         </RoundIcon>

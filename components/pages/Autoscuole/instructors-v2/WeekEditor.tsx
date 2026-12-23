@@ -233,7 +233,7 @@ export function WeekEditor({
                 <RoundIcon
                   label={`Copia gli orari di ${name.toLowerCase()} su tutti i giorni attivi`}
                   onClick={() => copyToActive(d)}
-                  className={ranges.length ? undefined : "pointer-events-none opacity-30"}
+                  disabled={!ranges.length}
                 >
                   <IcoCopy />
                 </RoundIcon>
