@@ -283,8 +283,8 @@ export function AutoscuoleAssistenzaPage() {
 
   return (
     <div
-      // sezione secondaria: sotto la fascia di «Fatto», che è del guscio
-      className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
+      // sezione secondaria: sotto `SecondaryHeader`, che è del guscio
+      className="fixed inset-x-0 bottom-0 top-[var(--secondary-bar)] z-20 flex flex-col overflow-hidden bg-white"
       data-testid="autoscuole-assistenza-page"
     >
       {/* ── Chat unica, centrata (niente lista conversazioni) ── */}

@@ -257,13 +257,13 @@ function AutoscuoleOreGuidaPageInner() {
 
   return (
     <div
-      // Sezione secondaria: sotto la fascia di «Fatto», che è del guscio.
-      className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
+      // Sezione secondaria: sotto `SecondaryHeader`, che è del guscio.
+      className="fixed inset-x-0 bottom-0 top-[var(--secondary-bar)] z-20 flex flex-col overflow-hidden bg-white"
       data-testid="autoscuole-ore-guida-page"
     >
       {/* ── Contenuto ── */}
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="page-frame pb-12 pt-5 md:pt-3">
+        <div className="page-frame pb-12 pt-5 md:pt-7">
           {/* Titolo + totale team + export */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             {/* UI v2: niente contatori sotto il titolo; il totale sta nella barra del periodo. */}

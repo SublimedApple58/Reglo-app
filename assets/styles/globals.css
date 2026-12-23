@@ -876,9 +876,12 @@ html[data-crossfade]::view-transition-new(root) {
   --page-max: 1440px;
   --page-gutter: 16px;
   --shell-pad: 16px;
+  /* testata delle sezioni secondarie, filo compreso (`SecondaryHeader`) */
+  --secondary-bar: 64px;
 }
 @media (min-width: 768px) {
   :root {
+    --secondary-bar: 97px;
     --page-gutter: 40px;
   }
 }

@@ -18,7 +18,7 @@ import {
   usePendingSection,
   type SectionKind,
 } from "@/lib/ui/section-nav";
-import { Button } from "@/components/ui/button";
+import { SecondaryHeader } from "@/components/Layout/SecondaryHeader";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
 import { IconCheck, IconChevronDown, IconKey, IconMenu2, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
@@ -280,27 +280,14 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col bg-white">
       {/* Testata 84 px — logo e autoscuola a sinistra, tab al centro, campanella e menu a destra.
-          Nelle sezioni secondarie la fascia resta (niente salti) e dentro c'è solo «Fatto». */}
+          Nelle sezioni secondarie sopra c'è `SecondaryHeader`; la fascia nel flusso resta uguale. */}
       <header
         className={cn(
-          "sticky top-0 z-30 h-16 w-full border-b transition-[border-color] duration-200 ease-v2 md:h-[84px]",
+          "sticky top-0 z-30 h-16 w-full border-b bg-white transition-[border-color] duration-200 ease-v2 md:h-[84px]",
           secondary ? "border-transparent" : "border-line",
-          // nelle Impostazioni la colonna a sinistra arriva fino in cima, sotto la fascia
-          secondary && tabParam === "settings" ? "pointer-events-none" : "bg-white",
         )}
       >
-        <div
-          aria-hidden={!secondary}
-          inert={!secondary}
-          className={cn(
-            "absolute inset-y-0 right-0 z-10 flex items-center px-4 transition-opacity duration-200 ease-v2 lg:px-10",
-            secondary ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
-          )}
-        >
-          <Button type="button" variant="secondary" size="sm" onClick={done} data-testid="section-done">
-            Fatto
-          </Button>
-        </div>
+        <SecondaryHeader shown={secondary} onDone={done} />
         <div
           aria-hidden={secondary}
           inert={secondary}
@@ -562,7 +549,8 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
         style={pendingSection ? { opacity: 0, transition: `opacity ${SECTION_OUT_MS}ms cubic-bezier(0.2, 0, 0, 1)` } : undefined}
         className={cn(
           "mx-auto flex w-full min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-6 md:pb-10 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-12",
-          secondary && !pendingSection && "md:pt-3 lg:pt-3",
+          // 13 = quanto la barra secondaria sporge dalla fascia nel flusso; 28 sotto il filo
+          secondary && !pendingSection && "md:pt-[41px] lg:pt-[41px]",
           isWideLayout ? "max-w-[1920px]" : "max-w-[1440px]",
         )}
       >

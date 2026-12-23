@@ -5,7 +5,7 @@ L'overlay a tutto schermo che si apre con `?tab=settings` (menu account →
 le sezioni stanno in `tabs/*`, `VoiceSettingsPane.tsx`, `AspettoSettingsPane.tsx`,
 `EvaluationSheetPane.tsx`, `RoadSettingsPane.tsx`, `locked/*` (consorziata senza Reglo).
 
-Dal 23/12/2026 è una **sezione secondaria**: niente testata, la colonna a sinistra arriva in cima e «Fatto»
+Dal 23/12/2026 è una **sezione secondaria**: sta sotto `SecondaryHeader` (simbolo e «Fatto») e «Fatto»
 (del guscio, `lib/ui/section-nav.ts`) riporta alla schermata principale di partenza. Le voci della colonna
 non hanno fili (`ListSection nav`).
 

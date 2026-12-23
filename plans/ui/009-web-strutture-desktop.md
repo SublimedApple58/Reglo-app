@@ -83,14 +83,14 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
-- **Prossimo passo**: nessuno, si aspettano le prossime correzioni di Tiziano. Mai produzione senza il suo ok.
+- **Prossimo passo**: review di Tiziano di `SecondaryHeader` su staging. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.
   - Nelle Impostazioni la seconda riga resta solo se è valore, stato o conseguenza non ovvia.
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
-  - Sezioni secondarie: niente testata, solo «Fatto» nella stessa fascia da 84 px (Tiziano, 23/12; supera «overlay sotto la testata»). Notifiche resta la tendina della campanella; Sala quiz, Istruttori e Veicoli sono dentro Impostazioni.
+  - Sezioni secondarie: `SecondaryHeader` 1:1 Airbnb, barra 96 + filo, simbolo a sinistra e «Fatto» a destra (Tiziano, 23/12, seconda correzione; supera il «Fatto» senza barra). Notifiche resta la tendina della campanella; Sala quiz, Istruttori e Veicoli sono dentro Impostazioni.
   - Pill (`UnderlineTabs`) = navigazione tra sottosezioni; `SegmentedControl` = filtro dentro una sezione (Tiziano, 23/12).
   - Niente colonne vuote: Tipo (Guide), Istruttore e Da fare (Allievi), Fuori orario (Ore guida) compaiono solo se qualcuno le ha.
   - Niente card fine a se stesse: senza contenuto diventano righe («Vedi», Abbonamento senza piano).
