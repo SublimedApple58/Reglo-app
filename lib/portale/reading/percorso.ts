@@ -1,0 +1,308 @@
+/**
+ * REG-882 — percorso FISSO di lettura sul Portale (approvato da Hiro il 23/12,
+ * dopo il W0). Sostituisce l'esplorazione in ampiezza: si aprono solo queste
+ * pagine, in quest'ordine, e ci si ferma al primo imprevisto.
+ *
+ *  1. login (un POST, 90 s) — dentro `runPortaleReader`
+ *  2. «Accesso ai servizi» → «Richiesta patenti»: passaggio SSO + PIN; si
+ *     guarda solo la pagina d'ingresso. «Non disponibile» = si salta.
+ *  3. «Accesso ai servizi» → SUPE: passaggio SSO → menu
+ *  4. sedute d'esame (GET)
+ *  5. «Situazione Candidati» (GET) → UN POST «Ricerca» (date: prossimi 60 giorni)
+ *  6. «Pren. Esame da Candidato» (GET) → UN POST «Ricerca candidato» (solo
+ *     date). Se dopo la ricerca compare qualsiasi bottone, selezione o passo
+ *     nuovo (prenota, conferma…) non si tocca e il percorso finisce lì.
+ *  7. «Verbali aperti» e «Verbali svolti» del conseguimento (GET)
+ *
+ * Paletti (Hiro, 23/12): a ogni pagina l'URL d'arrivo deve essere esattamente
+ * quello atteso, e il POST di ricerca deve andare esattamente all'azione e al
+ * bottone attesi (il lettore lo verifica anche in rete, `armSearch`),
+ * altrimenti stop. Nessun retry. Le tabelle lette restano in memoria: fuori
+ * escono solo la struttura mascherata e il riepilogo di numeri.
+ */
+import type { Frame, Page } from "@playwright/test";
+
+import { detectFirewallBlock, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
+
+import { addTables, emptyReading, summarizeReading, type ReadingSummary } from "./collect";
+import { TABLE_EXTRACTOR, type PortaleTable } from "./parse";
+
+export const PERCORSO_PATHS = {
+  patentiHome: "/RichiestaPatenti/index.jsp",
+  supeMenu: "/prenotazione/menu/LoadMenu_execute.action",
+  sedute: "/prenotazione/disponibilitaSessioneEsameEP/Read_initDiniego.action",
+  situazione: "/prenotazione/richiestaEmissioneDocumentoAbilitazioneEP/Read_initActionSituazioneCandidati.action",
+  prenCandidato: "/prenotazione/prenotazioneCandidatoEP/Read_initAction.action",
+  verbaliAperti: "/prenotazione/sessioneEsameAbilitazioneEP/Read_initActionVerbaliApertiConseguimento.action",
+  verbaliSvolti: "/prenotazione/sessioneEsameAbilitazioneEP/Read_initActionVerbaliSvoltiConseguimento.action",
+} as const;
+
+type SearchSpec = { formId: string; submit: string; dateFrom: string; dateTo: string };
+export const PERCORSO_SEARCHES: Record<"situazione" | "prenCandidato", SearchSpec> = {
+  situazione: {
+    formId: "RicercaSituazioneCandidati",
+    submit: "action:ReadSituazioneCandidati_pagingSituazioneCandidati",
+    dateFrom: "richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.dataFrom",
+    dateTo: "richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.dataTo",
+  },
+  prenCandidato: {
+    formId: "RicercaPrenotazioneCandidatoEP",
+    submit: "action:Read_paging",
+    dateFrom: "prenotazioneCandidatoEPView.prenotazioneCandidatoEPFrom.theDisponibilitaSessioneEsameEP.dataDisponibiltaEsaminatore",
+    dateTo: "prenotazioneCandidatoEPView.prenotazioneCandidatoEPTo.theDisponibilitaSessioneEsameEP.dataDisponibiltaEsaminatore",
+  },
+};
+
+const UNAVAILABLE = /momentaneamente (non )?disponibile|non (e|è) momentaneamente disponibile|servizio non disponibile/i;
+
+export type PercorsoStep = { step: string; path: string; status: number | null; note?: string };
+export type PercorsoResult = {
+  run: Omit<PortaleRunResult, "links" | "screenshot">;
+  /** completo | chiuso-al-6 | fermo */
+  outcome: "completo" | "chiuso-al-6" | "fermo";
+  stop: string | null;
+  steps: PercorsoStep[];
+  summary: ReadingSummary;
+  /** Struttura mascherata delle pagine (niente valori). */
+  structure: { step: string; url: string; frames: MaskedFrame[] }[];
+};
+
+class Stop extends Error {}
+
+const ddmmyyyy = (d: Date) =>
+  new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
+
+export async function runPercorsoLettura(opts: {
+  companyId: string;
+  origin?: string;
+  deps?: PortaleReaderDeps;
+  pinProvider: () => string | null;
+  profileDir?: string;
+  authWaitMs?: number;
+  /** Pausa fra le pagine (predefinita 3-6 s; 0 nei test). */
+  pause?: () => Promise<void>;
+  today?: Date;
+  log?: (line: string) => void;
+}): Promise<PercorsoResult> {
+  const today = opts.today ?? new Date();
+  const log = opts.log ?? (() => undefined);
+  const pause = opts.pause ?? (() => new Promise<void>((r) => setTimeout(r, 3000 + Math.floor(Math.random() * 3000))));
+  const reading = emptyReading(today.toISOString());
+  const steps: PercorsoStep[] = [];
+  const structure: PercorsoResult["structure"] = [];
+  let outcome: PercorsoResult["outcome"] = "fermo";
+  let stop: string | null = null;
+  let dispatchPermits = 0;
+
+  const framesOf = (page: Page): Frame[] => page.frames();
+
+  const snapshot = async (page: Page, step: string) => {
+    const frames: MaskedFrame[] = [];
+    for (const fr of framesOf(page)) {
+      const raw = await fr.evaluate(collectRawFrameInBrowser).catch(() => null);
+      if (raw) frames.push(maskFrame(raw));
+      const tables = (await fr.evaluate(TABLE_EXTRACTOR).catch(() => [])) as PortaleTable[];
+      addTables(reading, tables);
+    }
+    structure.push({ step, url: maskHref(page.url()), frames });
+  };
+
+  const here = (page: Page) => {
+    const u = new URL(page.url());
+    return { origin: u.origin, path: u.pathname };
+  };
+
+  /** Arrivo: origine del Portale e percorso esatto, niente firewall. */
+  const expectAt = async (page: Page, origin: string, path: string, status: number | null, step: string) => {
+    const fw = await detectFirewallBlock(page, status);
+    if (fw) throw new Stop(`${step}: ${fw}`);
+    const h = here(page);
+    if (h.origin !== origin || h.path !== path) throw new Stop(`${step}: pagina inattesa (${maskHref(page.url())}), attesa ${path}`);
+  };
+
+  /** Un link con href ESATTO verso `path` deve esserci nella pagina; poi GET. */
+  const openLink = async (page: Page, origin: string, path: string, step: string) => {
+    const want = `${origin}${path}`;
+    let found = false;
+    for (const fr of framesOf(page)) {
+      const hrefs = await fr.$$eval("a[href]", (els) => els.map((a) => (a as HTMLAnchorElement).href.split("#")[0])).catch(() => [] as string[]);
+      if (hrefs.includes(want)) found = true;
+    }
+    if (!found) throw new Stop(`${step}: voce verso ${path} non trovata`);
+    await pause();
+    const resp = await page.goto(want, { waitUntil: "domcontentloaded" });
+    await page.waitForLoadState("load").catch(() => null);
+    await page.waitForTimeout(1200);
+    const status = resp?.status() ?? null;
+    await expectAt(page, origin, path, status, step);
+    steps.push({ step, path, status });
+    log(`PASSO ${step} ${status} ${path}`);
+    await snapshot(page, step);
+  };
+
+  /** Pulsanti, selezioni e form visibili: per capire se dopo la ricerca è comparso un passo nuovo. */
+  const controls = async (page: Page) => {
+    const out = new Set<string>();
+    for (const fr of framesOf(page)) {
+      const list = await fr
+        .$$eval("input[type=submit], input[type=button], input[type=image], button, input[type=radio], input[type=checkbox], form", (els) =>
+          els.map((e) => {
+            const el = e as HTMLInputElement;
+            const form = el.tagName === "FORM" ? `form:${(e as HTMLFormElement).getAttribute("action") ?? ""}` : "";
+            return form || `${el.tagName}|${el.type ?? ""}|${el.name ?? ""}|${el.value ?? el.textContent ?? ""}`.slice(0, 200);
+          }),
+        )
+        .catch(() => [] as string[]);
+      for (const c of list) out.add(c);
+    }
+    return out;
+  };
+
+  /** UN POST di ricerca: form, azione e bottone esatti; date dei prossimi 60 giorni. */
+  const search = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, path: string, spec: SearchSpec, step: string) => {
+    const form = await page.$(`form#${spec.formId}`);
+    if (!form) throw new Stop(`${step}: form di ricerca ${spec.formId} non trovato`);
+    const info = await form.evaluate((f, submit) => {
+      const el = f as HTMLFormElement;
+      const btn = Array.from(el.querySelectorAll("input[type=submit], button[type=submit]")).find((b) => (b as HTMLInputElement).name === submit);
+      return { action: el.action, method: (el.getAttribute("method") ?? "get").toLowerCase(), hasSubmit: Boolean(btn) };
+    }, spec.submit);
+    const action = new URL(info.action, page.url());
+    if (action.origin !== origin || action.pathname !== path || action.search || info.method !== "post")
+      throw new Stop(`${step}: il form di ricerca punta a ${maskHref(action.href)} (${info.method}), atteso POST ${path}`);
+    if (!info.hasSubmit) throw new Stop(`${step}: bottone ${spec.submit} non trovato`);
+    const before = await controls(page);
+    const from = await form.$(`[name="${spec.dateFrom}"]`);
+    const to = await form.$(`[name="${spec.dateTo}"]`);
+    if (!from || !to) throw new Stop(`${step}: campi data non trovati`);
+    await from.fill(ddmmyyyy(today));
+    await to.fill(ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000)));
+    if (!helpers.armSearch(action.href, spec.submit)) throw new Stop(`${step}: ricerca non armata`);
+    await pause();
+    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 60_000 }).catch(() => null);
+    await form.$(`input[type=submit][name="${spec.submit}"], button[type=submit][name="${spec.submit}"]`).then((b) => b!.click({ noWaitAfter: true }));
+    const nav = await navP;
+    if (!nav) throw new Stop(`${step}: nessuna risposta alla ricerca (POST bloccato o Portale fermo)`);
+    await page.waitForLoadState("load").catch(() => null);
+    await page.waitForTimeout(1200);
+    await expectAt(page, origin, path, nav.status(), step);
+    const err = await page
+      .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert']", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
+      .catch(() => "");
+    steps.push({ step, path, status: nav.status(), note: err ? `messaggio del Portale: ${shape(err).slice(0, 80)}` : undefined });
+    log(`PASSO ${step} ${nav.status()} POST ${path}${err ? " (messaggio del Portale)" : ""}`);
+    await snapshot(page, step);
+    const after = await controls(page);
+    return [...after].filter((c) => !before.has(c));
+  };
+
+  const run = await runPortaleReader({
+    companyId: opts.companyId,
+    mode: "login",
+    origin: opts.origin,
+    deps: opts.deps,
+    screenshots: false,
+    profileDir: opts.profileDir,
+    authWaitMs: opts.authWaitMs,
+    pinProvider: opts.pinProvider,
+    maxPinSubmits: 2,
+    takeDispatchPermit: () => {
+      if (dispatchPermits <= 0) return false;
+      dispatchPermits--;
+      return true;
+    },
+    afterLogin: async (page, helpers) => {
+      const origin = new URL(page.url()).origin;
+      try {
+        const servizi = await page.$$eval("a[href]", (els) => {
+          const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === "Accesso ai servizi");
+          return a ? (a as HTMLAnchorElement).href : null;
+        });
+        if (!servizi || new URL(servizi).origin !== origin) throw new Stop("2: voce «Accesso ai servizi» non trovata");
+        const servicesPath = new URL(servizi).pathname;
+
+        const enterApp = async (entry: string, landing: string, step: string) => {
+          await pause();
+          const r = await page.goto(servizi, { waitUntil: "domcontentloaded" });
+          await page.waitForLoadState("load").catch(() => null);
+          await expectAt(page, origin, servicesPath, r?.status() ?? null, `${step} servizi`);
+          const href = await page.$$eval(
+            "a[href]",
+            (els, want) => {
+              const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === want);
+              return a ? (a as HTMLAnchorElement).href : null;
+            },
+            entry,
+          );
+          if (!href || new URL(href).origin !== origin) throw new Stop(`${step}: voce «${entry}» non trovata`);
+          await pause();
+          dispatchPermits = 1;
+          const resp = await page.goto(href, { waitUntil: "domcontentloaded" });
+          await page.waitForLoadState("load").catch(() => null);
+          await page.waitForTimeout(1500);
+          dispatchPermits = 0;
+          const fw = await detectFirewallBlock(page, resp?.status() ?? null);
+          if (fw) throw new Stop(`${step}: ${fw}`);
+          if (await page.$("input[name='loginView.pin']")) {
+            const pin = await helpers.submitPin(page);
+            log(`PIN ${step} ${pin.outcome}`);
+            if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
+          }
+          await expectAt(page, origin, landing, null, step);
+        };
+
+        // 2. Richiesta patenti: solo la pagina d'ingresso.
+        await enterApp("Richiesta patenti", PERCORSO_PATHS.patentiHome, "2 Richiesta patenti");
+        const down = UNAVAILABLE.test(await page.evaluate(() => document.body?.innerText ?? "").catch(() => ""));
+        steps.push({ step: "2 Richiesta patenti", path: PERCORSO_PATHS.patentiHome, status: null, note: down ? "non disponibile: saltata" : undefined });
+        log(`PASSO 2 Richiesta patenti${down ? " (non disponibile: saltata)" : ""}`);
+        await snapshot(page, "2 Richiesta patenti");
+
+        // 3. SUPE: menu.
+        await enterApp("Sistema Unico Prenotazione Esame", PERCORSO_PATHS.supeMenu, "3 SUPE");
+        steps.push({ step: "3 SUPE menu", path: PERCORSO_PATHS.supeMenu, status: null });
+        log("PASSO 3 SUPE menu");
+        await snapshot(page, "3 SUPE menu");
+
+        // 4. Sedute d'esame.
+        await openLink(page, origin, PERCORSO_PATHS.sedute, "4 sedute");
+
+        // 5. Situazione candidati + ricerca.
+        await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");
+        const new5 = await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, "5 ricerca situazione");
+        if (new5.length) log(`NOTA 5: dopo la ricerca ${new5.length} controlli nuovi, non toccati`);
+
+        // 6. Pren. esame da candidato + ricerca; passo nuovo = chiudo qui.
+        await openLink(page, origin, PERCORSO_PATHS.prenCandidato, "6 pren. esame da candidato");
+        const new6 = await search(page, helpers, origin, PERCORSO_PATHS.prenCandidato, PERCORSO_SEARCHES.prenCandidato, "6 ricerca candidato");
+        if (new6.length) {
+          outcome = "chiuso-al-6";
+          stop = `6: dopo la ricerca sono comparsi ${new6.length} controlli nuovi (selezione/bottoni): non toccati, percorso chiuso qui`;
+          log(`STOP ${stop}`);
+          return;
+        }
+
+        // 7. Verbali.
+        await openLink(page, origin, PERCORSO_PATHS.verbaliAperti, "7 verbali aperti");
+        await openLink(page, origin, PERCORSO_PATHS.verbaliSvolti, "7 verbali svolti");
+        outcome = "completo";
+      } catch (e) {
+        if (e instanceof Stop) {
+          stop = e.message;
+          log(`STOP ${stop}`);
+          if (/403|429|firewall/i.test(stop)) throw e;
+          return;
+        }
+        throw e;
+      }
+    },
+  });
+
+  const masked = (h: string) => (isSafeLabel(h) || isSafeHeader(h) ? h : shape(h));
+  const { links: _l, screenshot: _s, ...rest } = run;
+  void _l;
+  void _s;
+  if (!stop && outcome === "fermo") stop = run.message ?? run.outcome;
+  return { run: rest, outcome, stop, steps, summary: summarizeReading(reading, masked, today), structure };
+}

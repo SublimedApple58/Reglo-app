@@ -13,7 +13,19 @@ export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "fi
 export type PinScenario = "ok" | "wrong" | "locked" | "hang";
 /** Esito della conferma di un invio: accettato, rifiutato con un messaggio, nessuna risposta (ma ricevuto). */
 export type SubmitScenario = "ok" | "reject" | "hang";
-export type FintoScenario = { login: LoginScenario; pin?: PinScenario; submit?: SubmitScenario; /** ms di attesa sulle pagine dell'app (per vedere i passi). */ delay?: number };
+/**
+ * SUPE: `ok`; `booking` = dopo «Ricerca candidato» compaiono selezione e
+ * «Prenota»; `redirect` = l'elenco sedute rimanda altrove; `patenti-down` =
+ * «Richiesta patenti» momentaneamente non disponibile.
+ */
+export type SupeScenario = "ok" | "booking" | "redirect" | "patenti-down";
+export type FintoScenario = {
+  login: LoginScenario;
+  pin?: PinScenario;
+  submit?: SubmitScenario;
+  /** ms di attesa sulle pagine dell'app (per vedere i passi). */ delay?: number;
+  supe?: SupeScenario;
+};
 
 /** Messaggio di rifiuto del Portale finto (inventato, stile Struts). */
 export const FINTO_REJECT = "EP2104 - Certificato medico non trovato o non associato al codice fiscale indicato";
@@ -64,6 +76,42 @@ const APP_HOME = page(
   <tbody>${FINTO_RICHIESTE.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}<td>SEGRETO-SANITARIO</td></tr>`).join("")}</tbody></table>
   <script>fetch("/RichiestaPatenti/salvaBozza.action", { method: "POST", body: "x=1" }).catch(() => {});</script>`,
 );
+
+/** Pagine SUPE (percorsi veri dal W0 del 23/12), dati inventati. */
+export const SUPE = {
+  menu: "/prenotazione/menu/LoadMenu_execute.action",
+  sedute: "/prenotazione/disponibilitaSessioneEsameEP/Read_initDiniego.action",
+  quizInterne: "/prenotazione/disponibilitaSessioneEsameEP/Read_initActionSessioniQuizInterne.action",
+  sposta: "/prenotazione/disponibilitaSessioneEsameEP/Read_initActionSpostaDaSessione.action",
+  situazione: "/prenotazione/richiestaEmissioneDocumentoAbilitazioneEP/Read_initActionSituazioneCandidati.action",
+  prenCandidato: "/prenotazione/prenotazioneCandidatoEP/Read_initAction.action",
+  verbaliAperti: "/prenotazione/sessioneEsameAbilitazioneEP/Read_initActionVerbaliApertiConseguimento.action",
+  verbaliSvolti: "/prenotazione/sessioneEsameAbilitazioneEP/Read_initActionVerbaliSvoltiConseguimento.action",
+};
+
+const SUPE_TOOLBAR = (action: string) =>
+  `<form id="myForm" name="myForm" method="get" action="${action}"><input type="button" value="Seleziona"><input type="button" value="Stampa"></form>
+  <nav><a href="${SUPE.menu}">Home</a><a href="${SUPE.situazione}">Situazione Candidati</a><a href="${SUPE.prenCandidato}">Pren. Esame da Candidato</a>
+  <a href="${SUPE.sedute}">Sessioni</a><a href="${SUPE.quizInterne}">Sessioni Quiz Interne</a><a href="${SUPE.sposta}">Sposta da Sessione</a>
+  <a href="${SUPE.verbaliAperti}">Verbali Aperti - Cons.</a><a href="${SUPE.verbaliSvolti}">Verbali Svolti - Cons.</a></nav>`;
+
+const SUPE_PAGE = (title: string, action: string, body: string) => page(title, `${SUPE_TOOLBAR(action)}<h2>${title}</h2>${body}`);
+
+const table = (headers: string[], rows: string[][]) =>
+  `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+const SEDUTE_HEADERS = ["Sel.", "", "", "Data Ses.", "Limite Pren.", "Esame", "F.O", "Ufficio Prov.", "Loc.", "Aula", "Turni", "Turno perAssenti", "Esam.", "Cand. Poss.", "Cand. Pren.", "Cand. Poss. Aut.", "Cand. Pren. Aut.", "Desc. Località", "Stato"];
+const SEDUTE_ROWS = [
+  ["", "", "XY", "12/01/2027", "05/01/2027", "GUIDA", "N", "TO", "12345", "1", "2", "", "1", "12", "7", "4", "1", "VIA DI PROVA 1", "APERTA"],
+  ["", "", "XY", "14/01/2027", "07/01/2027", "QUIZ", "N", "TO", "12", "3", "1", "", "2", "30", "30", "6", "6", "SEDE DI PROVA 2", "CHIUSA"],
+];
+
+const SEARCH_FORM = (id: string, action: string, dates: [string, string], submit: string, clear: string) =>
+  `<form id="${id}" name="${id}" method="post" action="${action}">
+    <input type="hidden" name="struts.token.name" value="token"><input type="hidden" name="token" value="FINTO">
+    <label>Data Sess. (da) (*)<input name="${dates[0]}"></label><label>Data Sess. (a) (*)<input name="${dates[1]}"></label>
+    <input type="submit" name="${submit}" value="Ricerca"><input type="submit" name="${clear}" value="Annulla">
+  </form>`;
 
 export type PortaleFinto = {
   origin: string;
@@ -128,13 +176,21 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         return send(200, page("Home", `<h1>Benvenuto</h1><a href="/web/portale-automobilista/accesso-ai-servizi">Accesso ai servizi</a>`));
       if (path === "/web/portale-automobilista/accesso-ai-servizi")
         return send(200, page("Accesso ai servizi", `<a href="/sso-entra-patenti">Richiesta patenti</a><a href="/sso-entra-supe">Sistema Unico Prenotazione Esame</a>`));
+      if (path === "/sso-entra-supe")
+        return send(
+          200,
+          page("Passaggio", `<form id="d" method="post" action="/SSO/SSOLogin/DispatcherEntry_executeDispatch.action"><input type="hidden" name="app" value="supe"></form><script>document.getElementById("d").submit()</script>`),
+        );
       if (path === "/sso-entra-patenti")
         return send(
           200,
           page("Passaggio", `<form id="d" method="post" action="/SSO/SSOLogin/DispatcherEntry_executeDispatch.action"><input type="hidden" name="app" value="patenti"></form><script>document.getElementById("d").submit()</script>`),
         );
-      if (req.method === "POST" && path === "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action")
+      if (req.method === "POST" && path === "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action") {
+        const app = new URLSearchParams(body).get("app");
+        if (app === "supe" && pinOk) return redirect(SUPE.menu);
         return pinOk ? redirect("/RichiestaPatenti/index.jsp") : send(200, PIN_FORM());
+      }
       if (req.method === "POST" && path === "/SSO/SSOLogin/Pin_executePinValidation.action") {
         const pin = new URLSearchParams(body).get("loginView.pin");
         if (sc.pin === "hang") return void hanging.push(res);
@@ -143,7 +199,54 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         pinOk = true;
         return redirect("/RichiestaPatenti/index.jsp");
       }
-      if (path === "/RichiestaPatenti/index.jsp" && pinOk) return send(200, APP_HOME);
+      if (path === "/RichiestaPatenti/index.jsp" && pinOk)
+        return sc.supe === "patenti-down"
+          ? send(200, page("Titolo pagina", "<h1>Il Portale dell'Automobilista non è momentaneamente disponibile</h1>"))
+          : send(200, APP_HOME);
+      if (path.startsWith("/prenotazione/") && pinOk) {
+        const post = req.method === "POST" ? new URLSearchParams(body) : null;
+        if (path === SUPE.menu) return send(200, SUPE_PAGE("Sistema Unico Prenotazione Esame", path, "<p>Menu</p>"));
+        if (path === SUPE.sedute) {
+          if (sc.supe === "redirect") return redirect("/prenotazione/menu/LoadMenu.action");
+          return send(200, SUPE_PAGE("Ricerca", path, table(SEDUTE_HEADERS, SEDUTE_ROWS)));
+        }
+        if (path === SUPE.quizInterne) return send(403, page("403 Forbidden", "<h1>403 Forbidden</h1>"));
+        if (path === SUPE.situazione) {
+          const form = SEARCH_FORM(
+            "RicercaSituazioneCandidati",
+            path,
+            ["richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.dataFrom", "richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.dataTo"],
+            "action:ReadSituazioneCandidati_pagingSituazioneCandidati",
+            "action:ReadSituazioneCandidati_clearSearchSituazioneCandidati",
+          );
+          const rows = post?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")
+            ? table(["Cognome", "Nome", "Data Ses.", "Esame", "Stato"], [["ESEMPIO", "UNO", "12/01/2027", "GUIDA", "PRENOTATO"]])
+            : "";
+          return send(200, SUPE_PAGE("Situazione Candidati", path, form + rows));
+        }
+        if (path === SUPE.prenCandidato) {
+          const form = SEARCH_FORM(
+            "RicercaPrenotazioneCandidatoEP",
+            path,
+            [
+              "prenotazioneCandidatoEPView.prenotazioneCandidatoEPFrom.theDisponibilitaSessioneEsameEP.dataDisponibiltaEsaminatore",
+              "prenotazioneCandidatoEPView.prenotazioneCandidatoEPTo.theDisponibilitaSessioneEsameEP.dataDisponibiltaEsaminatore",
+            ],
+            "action:Read_paging",
+            "action:Read_clearSearch",
+          );
+          let rows = "";
+          if (post?.has("action:Read_paging")) {
+            rows = table(["Cognome", "Nome", "Data Ses.", "Esame"], [["ESEMPIO", "DUE", "14/01/2027", "QUIZ"]]);
+            if (sc.supe === "booking")
+              rows += `<form id="pren" method="post" action="/prenotazione/prenotazioneCandidatoEP/Prenota_execute.action"><input type="radio" name="sel" value="1"><input type="submit" name="action:Prenota_execute" value="Prenota"></form>`;
+          }
+          if (post?.has("action:Prenota_execute")) return send(500, page("Errore", "<p>Il finto non prenota mai</p>"));
+          return send(200, SUPE_PAGE("Pren. Esame da Candidato", path, form + rows));
+        }
+        if (path === SUPE.verbaliAperti || path === SUPE.verbaliSvolti)
+          return send(200, SUPE_PAGE("Verbali", path, table(["Data Ses.", "Esame", "Candidati"], [["10/01/2027", "GUIDA", "3"]])));
+      }
       if (path === "/RichiestaPatenti/ricerca.jsp" && pinOk)
         return send(200, page("Ricerca", `<form action="/RichiestaPatenti/cerca.action" method="post"><label for="cf">Codice fiscale</label><input id="cf" name="cf"><input type="submit" value="Cerca"></form>`));
       if (path === "/RichiestaPatenti/inserimento.jsp" && pinOk) {

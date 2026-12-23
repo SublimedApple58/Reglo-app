@@ -111,7 +111,27 @@ export type PortaleAfterLoginHelpers = {
    * finto: sul dominio vero del Portale non si arma mai (ritorna false).
    */
   armSubmit: (actionUrl: string) => boolean;
+  /**
+   * Arma UN POST di sola RICERCA (percorso fisso approvato da Hiro il 23/12):
+   * passa solo verso esattamente `actionUrl` (origine + percorso), come
+   * navigazione, e solo se nel corpo c'è un unico bottone Struts `action:…` ed
+   * è esattamente `submitName`. `submitName` deve essere una ricerca
+   * (`action:Read…_paging…`): conferme, selezioni, prenotazioni non si armano.
+   */
+  armSearch: (actionUrl: string, submitName: string) => boolean;
 };
+
+/** Bottoni Struts ammessi per le ricerche: solo letture con paginazione. */
+export const SEARCH_SUBMIT = /^action:Read[A-Za-z]*_paging[A-Za-z]*$/;
+
+/** Nomi `action:…` nel corpo di un POST (urlencoded o multipart). */
+export function postActionKeys(body: string | null, contentType: string | null): string[] {
+  if (!body) return [];
+  if (/multipart\/form-data/i.test(contentType ?? "")) {
+    return [...body.matchAll(/name="(action:[^"]+)"/g)].map((m) => m[1]);
+  }
+  return [...new URLSearchParams(body).keys()].filter((k) => k.startsWith("action:"));
+}
 
 export type PortaleRunResult = {
   mode: PortaleRunMode;
@@ -240,6 +260,7 @@ export async function runPortaleReader(opts: {
   // Form PIN: permesso armato su origin+path dell'action del form, consumato alla prima richiesta.
   let pinPostPermit: string | null = null;
   let submitPostPermit: string | null = null;
+  let searchPostPermit: { target: string; submit: string } | null = null;
   let pinSubmits = 0;
   let ssoHandoffUntil = 0;
   let ssoHandoffLeft = 0;
@@ -281,6 +302,15 @@ export async function runPortaleReader(opts: {
           submitPostPermit = null;
           result.allowedPosts.push(`POST ${u.pathname} (invio, Portale finto)`);
           return route.continue();
+        }
+        if (method === "POST" && searchPostPermit && req.isNavigationRequest() && `${u.origin}${u.pathname}` === searchPostPermit.target) {
+          const permit = searchPostPermit;
+          searchPostPermit = null;
+          const keys = postActionKeys(req.postData(), req.headers()["content-type"] ?? null);
+          if (keys.length === 1 && keys[0] === permit.submit) {
+            result.allowedPosts.push(`POST ${u.pathname} (ricerca ${permit.submit})`);
+            return route.continue();
+          }
         }
         if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
           pinPostPermit = null;
@@ -493,7 +523,14 @@ export async function runPortaleReader(opts: {
           submitPostPermit = `${t.origin}${t.pathname}`;
           return true;
         };
-        await opts.afterLogin(page, { submitPin, armSubmit });
+        const armSearch = (actionUrl: string, submitName: string) => {
+          if (!SEARCH_SUBMIT.test(submitName)) return false;
+          const t = new URL(actionUrl, page.url());
+          if (t.origin !== origin || t.search) return false;
+          searchPostPermit = { target: `${t.origin}${t.pathname}`, submit: submitName };
+          return true;
+        };
+        await opts.afterLogin(page, { submitPin, armSubmit, armSearch });
       } catch (err) {
         result.message = err instanceof Error ? err.message.split("\n")[0].slice(0, 300) : "Esplorazione interrotta";
         if (/firewall|403|429/i.test(result.message)) result.outcome = "firewall-blocked";

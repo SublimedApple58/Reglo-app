@@ -81,3 +81,11 @@ Login al Portale **solo di giorno** (8-20, ora di Roma), mai di notte: alle 1:50
 - **Liste con persone in SUPE** («Situazione Candidati», «Pren. Esame da Candidato»): la pagina si apre in GET ma la lista arriva solo con un **POST di ricerca** (form Struts con token anti-doppio-invio, bottone `action:ReadSituazioneCandidati_pagingSituazioneCandidati` / `action:Read_paging`). Il lettore oggi blocca ogni POST: serve un permesso puntuale per quei due.
 - **«Richiesta patenti»**: dopo il PIN `index.jsp` diceva «momentaneamente non disponibile»; form e liste ancora sconosciuti.
 - **403** su `Read_initActionSessioniQuizInterne.action` (sedute quiz in sede): probabile servizio non abilitato per l'autoscuola; da non aprire più.
+
+## Percorso fisso di lettura (23/12, approvato da Hiro; sostituisce il W0)
+
+`lib/portale/reading/percorso.ts` (`runPercorsoLettura`), lanciato da `scripts/gestionale/reg882-portale-percorso.ts --out <tmp> [--origin <Portale finto>]`. Un login, poi solo queste pagine in quest'ordine: «Richiesta patenti» (solo la pagina d'ingresso dopo il PIN; «non disponibile» = saltata) → SUPE menu → sedute d'esame (GET) → «Situazione Candidati» (GET + UN POST «Ricerca», date: oggi → +60 giorni) → «Pren. Esame da Candidato» (GET + UN POST «Ricerca candidato», solo date) → «Verbali aperti/svolti» del conseguimento (GET).
+- **Paletti:** a ogni pagina origine e percorso d'arrivo devono essere esattamente quelli attesi, altrimenti stop. Le pagine SUPE si aprono solo se la pagina precedente ha un link con href esatto. Per «Accesso ai servizi» e le voci delle due app si controlla il testo esatto della voce e l'origine del Portale; la pagina d'arrivo dell'app deve essere esattamente `index.jsp` / `LoadMenu_execute.action`.
+- **POST di ricerca:** il lettore li fa passare con `armSearch` solo verso l'azione esatta, come navigazione, e solo se nel corpo c'è un unico bottone `action:…` uguale a quello atteso e di tipo `action:Read…_paging…` (`SEARCH_SUBMIT`). Ogni altro POST resta bloccato.
+- **Punto 6:** se dopo «Ricerca candidato» compaiono bottoni, selezioni o form nuovi (es. «Prenota») non si toccano e il percorso finisce lì (`chiuso-al-6`).
+- Prove: `tests/integration/portale/percorso-finto.test.ts` contro il Portale finto, che ora ha le pagine SUPE con i percorsi veri e gli scenari `supe: ok | booking | redirect | patenti-down`.
