@@ -91,7 +91,7 @@ export const SUPE = {
 
 const SUPE_TOOLBAR = (action: string) =>
   `<form id="myForm" name="myForm" method="get" action="${action}"><input type="button" value="Seleziona"><input type="button" value="Stampa"></form>
-  <nav><a href="${SUPE.menu}">Home</a><a href="${SUPE.situazione}">Situazione Candidati</a><a href="${SUPE.prenCandidato}">Pren. Esame da Candidato</a>
+  <nav><a href="${SUPE.menu}">Home</a><a href="${SUPE.situazione}?menu=FINTO">Situazione Candidati</a><a href="${SUPE.prenCandidato}">Pren. Esame da Candidato</a>
   <a href="${SUPE.sedute}">Sessioni</a><a href="${SUPE.quizInterne}">Sessioni Quiz Interne</a><a href="${SUPE.sposta}">Sposta da Sessione</a>
   <a href="${SUPE.verbaliAperti}">Verbali Aperti - Cons.</a><a href="${SUPE.verbaliSvolti}">Verbali Svolti - Cons.</a></nav>`;
 

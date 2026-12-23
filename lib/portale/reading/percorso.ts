@@ -121,15 +121,25 @@ export async function runPercorsoLettura(opts: {
     if (h.origin !== origin || h.path !== path) throw new Stop(`${step}: pagina inattesa (${maskHref(page.url())}), attesa ${path}`);
   };
 
-  /** Un link con href ESATTO verso `path` deve esserci nella pagina; poi GET. */
+  /**
+   * Un link verso esattamente `origin` + `path` deve esserci nella pagina; si
+   * segue QUEL link (GET, con la sua query: il menu SUPE ne aggiunge una, W0
+   * 23/12). L'arrivo si controlla poi su origine e percorso esatti.
+   */
   const openLink = async (page: Page, origin: string, path: string, step: string) => {
-    const want = `${origin}${path}`;
-    let found = false;
+    let want: string | null = null;
     for (const fr of framesOf(page)) {
       const hrefs = await fr.$$eval("a[href]", (els) => els.map((a) => (a as HTMLAnchorElement).href.split("#")[0])).catch(() => [] as string[]);
-      if (hrefs.includes(want)) found = true;
+      for (const h of hrefs) {
+        try {
+          const u = new URL(h);
+          if (!want && u.origin === origin && u.pathname === path) want = h;
+        } catch {
+          /* href non valido */
+        }
+      }
     }
-    if (!found) throw new Stop(`${step}: voce verso ${path} non trovata`);
+    if (!want) throw new Stop(`${step}: voce verso ${path} non trovata`);
     await pause();
     const resp = await page.goto(want, { waitUntil: "domcontentloaded" });
     await page.waitForLoadState("load").catch(() => null);
