@@ -69,7 +69,7 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 17: `components/ui/v2/toggle.tsx` unico (via `InlineToggle`, `ToggleChip` e lo `.sw` del kit); segmentato, pill, `Btn` del kit, campi, casella, X e freccia allineati (commit `7e3af5c5`).
   - Review 02 di Tiziano (23/12): scheda allievo rifatta (testata, numeri, da pagare a righe, tab Guide), segmentato unico, hover sobri, una sola CTA primaria per pagina, pill attive di nuovo nere, skeleton totale con `Reveal` anche per scheda e tab.
 - **In corso**: niente. Fase 17 su staging, deploy `7e3af5c5` verificato, catture dei toggle fatte.
-- **Prossimo passo**: CTA primaria lime col testo verde scuro in tutta la web app (scelta di Tiziano, 23/12); ok sulla scheda allievo e sui componenti base; poi chiusura del piano (pulizia dei file `*.tmp.*`, spegnere il dev su 3637).
+- **Prossimo passo**: su staging `f2066895` ci sono scheda allievo, skeleton totale e CTA primaria lime in tutta la web app. Serve l'ok di Tiziano; poi le altre pagine, una alla volta, controllate sui «Principi di Tiziano». Mai produzione senza ok.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
