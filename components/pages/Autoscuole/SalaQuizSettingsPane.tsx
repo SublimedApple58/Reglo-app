@@ -13,8 +13,9 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { Button } from "@/components/ui/button";
+import { IconDeviceDesktop } from "@tabler/icons-react";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { FADE, PanelTitle, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton } from "@/components/pages/Autoscuole/settings-v2/AddButton";
 
 type Station = {
@@ -34,13 +35,12 @@ function dayLabel(iso: string) {
   return `il ${new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(d).replace(/\.$/, "")}`;
 }
 
-/** In tabella: «Oggi», «Ieri», «12 dic». */
-const dayCell = (iso: string) => {
-  const t = dayLabel(iso).replace(/^il /, "");
-  return t.charAt(0).toUpperCase() + t.slice(1);
-};
-
-const quizCount = (n: number) => `${n === 1 ? "1 quiz" : `${n} quiz`} negli ultimi 7 giorni`;
+/** «5 quiz in 7 giorni · usata oggi». */
+const stationLine = (st: Station) =>
+  [st.quizzesThisWeek ? `${st.quizzesThisWeek} quiz in 7 giorni` : null, st.lastSeenAt ? `usata ${dayLabel(st.lastSeenAt)}` : "mai usata"]
+    .filter(Boolean)
+    .join(" · ")
+    .replace(/^./, (c) => c.toUpperCase());
 
 /**
  * Impostazioni › Sala quiz v2 (piano 004 fase 9, tavole 06–07; REG-975 per la
@@ -189,68 +189,34 @@ export function SalaQuizSettingsPane() {
           }
         />
         {error ? (
-          <p className="border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">{error}</p>
+          <p className="py-5 text-[14px] leading-5 text-[#6a6a6a]">{error}</p>
         ) : !stations ? null : stations.length === 0 ? (
-          <p className={`border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a] ${FADE}`}>
+          <p className={`py-5 text-[14px] leading-5 text-[#6a6a6a] ${FADE}`}>
             Nessuna postazione collegata.
           </p>
         ) : (
           <div className={FADE}>
-            {/* Piano ui/009: sul desktop le postazioni sono una tabella; sul telefono restano righe. */}
-            <table className="hidden w-full border-collapse text-left md:table" data-testid="sala-quiz-stations-table">
-              <thead>
-                <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-[#6a6a6a]">
-                  <th className="py-3 pr-4 font-normal">Postazione</th>
-                  <th className="py-3 pr-4 font-normal">Quiz in 7 giorni</th>
-                  <th className="py-3 pr-4 font-normal">Ultimo uso</th>
-                  <th className="py-3 pr-4 font-normal">Collegata</th>
-                  <th className="py-3" aria-label="Azioni" />
-                </tr>
-              </thead>
-              <tbody>
-                {stations.map((st) => (
-                  <tr key={st.id} data-testid="sala-quiz-station-row" className="border-b border-[#ebebeb] text-[16px] leading-5 text-[#222222]">
-                    <td className="max-w-[240px] truncate py-4 pr-4">{st.name}</td>
-                    <td className="py-4 pr-4 tabular-nums">{st.quizzesThisWeek}</td>
-                    <td className="py-4 pr-4">{st.lastSeenAt ? dayCell(st.lastSeenAt) : "Mai"}</td>
-                    <td className="py-4 pr-4">{dayCell(st.createdAt)}</td>
-                    <td className="py-3 text-right">
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => {
-                          setRevokeFor(st);
-                          setRevokeOpen(true);
-                        }}
-                      >
-                        Scollega
-                      </Button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <div className="md:hidden">
             {stations.map((st) => (
-              <SettingRow
-                key={st.id}
-                title={<span className="block truncate">{st.name}</span>}
-                sub={quizCount(st.quizzesThisWeek)}
-                right={
-                  <Button
-                    variant="secondary"
-                    size="sm"
-                    onClick={() => {
-                      setRevokeFor(st);
-                      setRevokeOpen(true);
-                    }}
-                  >
-                    Scollega
-                  </Button>
-                }
-              />
+              <div key={st.id} data-testid="sala-quiz-station-row" className="flex min-h-20 items-center gap-4 py-3">
+                <span className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-[#f2f2f2] text-ink">
+                  <IconDeviceDesktop aria-hidden size={24} stroke={1.6} />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-[16px] leading-5 text-ink">{st.name}</span>
+                  <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2">{stationLine(st)}</span>
+                </span>
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    setRevokeFor(st);
+                    setRevokeOpen(true);
+                  }}
+                >
+                  Scollega
+                </Button>
+              </div>
             ))}
-            </div>
           </div>
         )}
       </section>
@@ -258,19 +224,19 @@ export function SalaQuizSettingsPane() {
       {/* ── Schede ── */}
       {schede?.canRegenerate ? (
         <section className={`mt-12 ${FADE}`}>
-          <SectionHead title="Schede" />
-          <SettingRow
-            testId="sala-quiz-schede"
-            title="Schede della sala"
-            sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : undefined}
-            right={
-              <span data-testid="sala-quiz-schede-regenerate">
-                <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
-                  Rigenera
-                </Button>
-              </span>
-            }
-          />
+          <div data-testid="sala-quiz-schede">
+            <SectionHead
+              title="Schede"
+              sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : undefined}
+              action={
+                <span data-testid="sala-quiz-schede-regenerate">
+                  <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
+                    Rigenera
+                  </Button>
+                </span>
+              }
+            />
+          </div>
         </section>
       ) : null}
 

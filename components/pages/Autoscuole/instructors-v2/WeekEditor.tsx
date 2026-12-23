@@ -167,13 +167,23 @@ export function WeekEditor({
 
   return (
     <section data-testid="week-editor">
-      <SectionHead title="Settimana tipo" />
+      <SectionHead
+        title="Settimana tipo"
+        // la conseguenza sta sulla riga del titolo: quando arrivano gli orari niente si sposta
+        action={
+          hasAny ? undefined : (
+            <span className="text-right text-[14px] leading-[18px] text-ink">
+              {ownerType === "vehicle" ? "Senza orari non si può prenotare" : "Senza orari non riceve prenotazioni"}
+            </span>
+          )
+        }
+      />
       <div>
         {DAY_ORDER.map((d) => {
           const ranges = schedule[d] ?? [];
           const name = DAY_NAME[d];
           return (
-            <div key={d} data-day-row={d} className="grid grid-cols-[132px_1fr_auto] items-start gap-4 border-b border-[#ebebeb] py-4">
+            <div key={d} data-day-row={d} className="grid grid-cols-[132px_1fr_auto] items-start gap-4 py-2">
               <div className="text-[16px] leading-[48px] text-[#222222]">{name}</div>
               <div className="flex min-w-0 flex-col gap-2">
                 <AnimatePresence initial={false} mode="popLayout">

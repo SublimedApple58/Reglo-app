@@ -381,9 +381,9 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
           {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
           {live && sessions.length === 0 ? (
-            <div data-testid="road-live-empty" className={cn("flex min-h-[76px] items-center gap-4 border-b border-line py-3", FADE)}>
+            <div data-testid="road-live-empty" className={cn("flex min-h-[76px] items-center gap-4 py-3", FADE)}>
               {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica, stesso file del mobile */}
-              <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-12 shrink-0 object-contain" />
+              <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-14 shrink-0 object-contain p-1" />
               <span className="text-[16px] leading-5 text-ink">Nessuna guida in corso</span>
             </div>
           ) : null}
@@ -449,9 +449,8 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
                       <span className="block truncate text-[16px] text-[#222222]">{v.name}</span>
                       {v.plate ? <span className="block truncate text-[14px] text-[#6a6a6a]">{formatPlate(v.plate)}</span> : null}
                     </span>
-                    <span className="shrink-0 text-[14px] text-[#6a6a6a]">
-                      {v.freeUntil ? `Libera fino alle ${hhmm(v.freeUntil)}` : "Libera"}
-                    </span>
+                    {/* in sede = libera: si scrive solo se dopo ha una guida */}
+                    {v.freeUntil ? <span className="shrink-0 text-[14px] text-[#6a6a6a]">Libera fino alle {hhmm(v.freeUntil)}</span> : null}
                   </div>
                 ))}
               </div>

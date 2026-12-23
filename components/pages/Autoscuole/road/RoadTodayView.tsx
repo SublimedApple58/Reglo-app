@@ -5,11 +5,12 @@ import Link from "next/link";
 import { useLocale } from "next-intl";
 
 import type { RoadTodayItem } from "@/lib/autoscuole/road/client";
-import { cn } from "@/lib/utils";
-import { groupLine, hhmm, RoadCarThumb, km, RoadStatusChip, roadSessionName, romeYmd, type RoadStatusKind } from "./road-ui";
+import { LessonItem, LessonTimeTile } from "@/components/ui/v2/lesson-item";
+import { hasRoute } from "./RouteTile";
+import { groupLine, hhmm, RoadStatusChip, roadSessionName, romeYmd, type RoadStatusKind } from "./road-ui";
 import { loadToday, peek, TODAY_KEY } from "./road-cache";
-import { LINK_SECONDARY_SM, markerSummary, ROAD_ROW, ROAD_ROW_HOVER, RoadEmpty, RoadError } from "./road-v2";
-import { RoadColumns, TODAY_COLS, TODAY_GRID, useRoadReady } from "./road-frame";
+import { LINK_SECONDARY_SM, RoadEmpty, RoadError } from "./road-v2";
+import { RoadGroup, useRoadReady } from "./road-frame";
 
 const POLL_MS = 30_000;
 
@@ -22,7 +23,7 @@ export function todayStatus(item: RoadTodayItem, now: number): RoadStatusKind {
 
 /**
  * «Oggi»: le guide di oggi (singole e di gruppo) con lo stato Road di
- * ciascuna. Righe piatte a filo come Allievi; la riga con una guida registrata
+ * ciascuna, a righe come nell'app e divise per parte del giorno; la riga con una guida registrata
  * apre il dettaglio. Si aggiorna ogni 30 s, solo con la scheda in vista.
  */
 export function RoadTodayView({
@@ -59,6 +60,15 @@ export function RoadTodayView({
 
   useRoadReady("today", items !== null || error !== null);
   const ids = (items ?? []).flatMap((i) => (i.road ? [i.road.id] : []));
+  const parts = React.useMemo(() => {
+    const hour = (iso: string) => Number(hhmm(iso).slice(0, 2));
+    const all = items ?? [];
+    return [
+      { title: "Mattina", items: all.filter((i) => hour(i.startsAt) < 13) },
+      { title: "Pomeriggio", items: all.filter((i) => hour(i.startsAt) >= 13 && hour(i.startsAt) < 18) },
+      { title: "Sera", items: all.filter((i) => hour(i.startsAt) >= 18) },
+    ].filter((p) => p.items.length);
+  }, [items]);
   const agendaHref = `/${locale}/user/autoscuole?tab=agenda&date=${romeYmd(new Date())}`;
 
   return (
@@ -82,58 +92,32 @@ export function RoadTodayView({
 
       {items && items.length ? (
         <div>
-          <RoadColumns grid={TODAY_GRID} cols={TODAY_COLS} />
-          {items.map((it) => {
-            const status = todayStatus(it, now);
-            const clickable = Boolean(it.road);
-            const name = it.group ? roadSessionName(it) : it.student?.name ?? "Allievo";
-            const sub = [`con ${it.instructor?.name ?? "istruttore"}`, it.vehicle?.name].filter(Boolean).join(" · ");
-            const Row = clickable ? "button" : "div";
-            return (
-              <Row
-                key={it.appointmentId}
-                {...(clickable ? { type: "button" as const, onClick: () => onOpen(it.road!.id, ids) } : {})}
-                data-testid="road-today-row"
-                className={cn(ROAD_ROW, TODAY_GRID, "min-h-[76px] py-3", clickable && ROAD_ROW_HOVER)}
-              >
-                <span className="hidden text-[16px] tabular-nums text-[#222222] md:block">
-                  {hhmm(it.startsAt)}–{hhmm(it.endsAt)}
-                </span>
-                <RoadCarThumb color={it.carColor} />
-                <span className="min-w-0">
-                  <span className="block truncate text-[16px] text-[#222222]">{name}</span>
-                  <span className="block truncate text-[14px] text-[#6a6a6a] md:hidden">
-                    <span className="tabular-nums">{hhmm(it.startsAt)} · </span>
-                    {sub}
-                  </span>
-                  {it.group ? (
-                    <span className="block truncate text-[14px] text-[#6a6a6a]" data-testid="road-today-group">
-                      {groupLine(it.group)}
-                    </span>
-                  ) : null}
-                  {it.road ? (
-                    <span className="block truncate text-[14px] tabular-nums text-[#6a6a6a] md:hidden">
-                      {[it.road.surface !== "yard" ? `${km(it.road.distanceMeters)} km` : null, markerSummary(it.road.markerCount, it.road.markerBad)]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </span>
-                  ) : null}
-                </span>
-                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{it.instructor?.name ?? ""}</span>
-                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{it.vehicle?.name ?? ""}</span>
-                <span className="justify-self-end md:justify-self-start">
-                  <RoadStatusChip kind={status} />
-                </span>
-                <span className="hidden text-[16px] tabular-nums text-[#222222] md:block">
-                  {/* REG-801: in piazzale non ci sono km. */}
-                  {it.road && it.road.surface !== "yard" ? `${km(it.road.distanceMeters)} km` : ""}
-                </span>
-                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">
-                  {it.road?.markerCount ? markerSummary(it.road.markerCount, it.road.markerBad) : ""}
-                </span>
-              </Row>
-            );
-          })}
+          {parts.map((part) => (
+            <RoadGroup key={part.title} title={part.title}>
+              {part.items.map((it) => {
+                const status = todayStatus(it, now);
+                return (
+                  <LessonItem
+                    key={it.appointmentId}
+                    testId="road-today-row"
+                    at={it.startsAt}
+                    route={it.road?.thumb ? { thumb: it.road.thumb } : null}
+                    tile={<LessonTimeTile>{hhmm(it.startsAt)}</LessonTimeTile>}
+                    title={it.group ? roadSessionName(it) : it.student?.name ?? "Allievo"}
+                    sub={
+                      <>
+                        {/* l'inizio sta già nel quadratino, se non c'è la miniatura */}
+                        {it.road?.thumb && hasRoute(it.road.thumb) ? `${hhmm(it.startsAt)}–${hhmm(it.endsAt)}` : `fino alle ${hhmm(it.endsAt)}`} · {it.instructor?.name ?? "Istruttore"}
+                        {it.group ? <span data-testid="road-today-group"> · {groupLine(it.group)}</span> : it.vehicle ? ` · ${it.vehicle.name}` : null}
+                      </>
+                    }
+                    state={<RoadStatusChip kind={status} />}
+                    onClick={it.road ? () => onOpen(it.road!.id, ids) : undefined}
+                  />
+                );
+              })}
+            </RoadGroup>
+          ))}
         </div>
       ) : null}
     </div>

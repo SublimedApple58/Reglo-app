@@ -52,11 +52,6 @@ export const LINK_PRIMARY = buttonVariants();
 export const LINK_SECONDARY = buttonVariants({ variant: "secondary" });
 export const LINK_SECONDARY_SM = buttonVariants({ variant: "secondary", size: "sm" });
 
-/** Riga piatta a filo delle liste (stile Account Airbnb): intera cliccabile. */
-export const ROAD_ROW =
-  "w-full border-b border-[#ebebeb] text-left";
-export const ROAD_ROW_HOVER = "v2-row";
-
 /** Titolo di sezione dentro una colonna (18 semibold) con la nota corta attaccata. */
 export function RoadSectionTitle({ title, aside, className }: { title: React.ReactNode; aside?: React.ReactNode; className?: string }) {
   return (

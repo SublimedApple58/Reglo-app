@@ -2263,13 +2263,16 @@ export async function getRoadToday() {
       orderBy: { startsAt: "asc" },
       select: { ...groupLessonSelect, roadSession: { select: sessionSelect } },
     });
-    const counts = await markerCounts(
-      [...lessons.map((r) => r.roadSession?.id), ...groups.map((g) => g.roadSession?.id)].filter(Boolean) as string[],
-    );
+    const sessions = [...lessons, ...groups].flatMap((r) => (r.roadSession ? [r.roadSession] : []));
+    const [counts, thumbs] = await Promise.all([
+      markerCounts(sessions.map((x) => x.id)),
+      // la guida in corso non ha ancora una traccia da disegnare
+      sessionThumbs(sessions.filter((x) => x.status !== "active").map((x) => x.id)),
+    ]);
     const single = lessons.map((r) => ({
       ...lessonDTO(r),
       road: r.roadSession
-        ? { ...sessionDTO(r.roadSession, r.startsAt), ...markerSummary(counts, r.roadSession.id) }
+        ? { ...sessionDTO(r.roadSession, r.startsAt), ...markerSummary(counts, r.roadSession.id), thumb: thumbs.get(r.roadSession.id) ?? [] }
         : null,
     }));
     const grouped = groups
@@ -2298,7 +2301,7 @@ export async function getRoadToday() {
             driver: null,
           },
           road: g.roadSession
-            ? { ...sessionDTO(g.roadSession, g.startsAt), ...markerSummary(counts, g.roadSession.id) }
+            ? { ...sessionDTO(g.roadSession, g.startsAt), ...markerSummary(counts, g.roadSession.id), thumb: thumbs.get(g.roadSession.id) ?? [] }
             : null,
         };
       });
@@ -2342,12 +2345,14 @@ export async function getRoadHistory(input: {
       select: { ...sessionSelect, appointment: { select: appointmentSelect } },
     });
     const page = rows.slice(0, take);
-    const counts = await markerCounts(page.map((r) => r.id));
+    const pageIds = page.map((r) => r.id);
+    const [counts, thumbs] = await Promise.all([markerCounts(pageIds), sessionThumbs(pageIds)]);
     return ok({
       items: await Promise.all(page.map(async (s) => ({
         ...sessionDTO(s, s.appointment.startsAt),
         lesson: await sessionLessonDTO(s, s.appointment, s.startedAt, {}, false),
         ...markerSummary(counts, s.id),
+        thumb: thumbs.get(s.id) ?? [],
       }))),
       nextCursor: rows.length > take ? page[page.length - 1].id : null,
     });

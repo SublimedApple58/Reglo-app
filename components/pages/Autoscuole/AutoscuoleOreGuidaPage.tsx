@@ -331,9 +331,10 @@ function AutoscuoleOreGuidaPageInner() {
                     v: teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null ? formatMinutesAsHours(teamOccupancy.busyMinutes) : "—",
                     l: "In agenda",
                   },
-                  { v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" },
+                  // solo se qualcuno ne ha, come la colonna
+                  ...(teamOutsideMinutes > 0 ? [{ v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" }] : []),
                 ].map((st, i) => (
-                  <div key={st.l} className={cn("px-0 md:px-8", i > 0 && "md:border-l md:border-[#ebebeb]", i === 0 && "md:pl-0")}>
+                  <div key={st.l}>
                     <div className={cn("font-semibold tabular-nums text-ink", i === 0 ? "text-[40px] leading-[48px] tracking-[-1px]" : "text-[28px] leading-[48px] tracking-[-0.6px]")}>{st.v}</div>
                     <div className="mt-0.5 text-[14px] leading-[18px] text-ink-2">{st.l}</div>
                   </div>
@@ -377,8 +378,8 @@ function HoursSkeleton() {
     <div style={useSkSync()}>
       <div className="mb-12">
         <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
-          {["Svolte", "Guide", "In agenda", "Fuori orario"].map((l, i) => (
-            <div key={l} className={cn("px-0 md:px-8", i > 0 && "md:border-l md:border-[#ebebeb]", i === 0 && "md:pl-0")}>
+          {["Svolte", "Guide", "In agenda"].map((l, i) => (
+            <div key={l}>
               <div className={cn("font-semibold", i === 0 ? "text-[40px] leading-[48px] tracking-[-1px]" : "text-[28px] leading-[48px] tracking-[-0.6px]")}>
                 <SkGhost className="align-top">{i === 1 ? "24" : "24h"}</SkGhost>
               </div>
@@ -502,6 +503,9 @@ function InstructorHoursCard({ entry }: { entry: InstructorHoursRange }) {
 
 type SortKey = "name" | "done" | "guides" | "agenda" | "outside" | "theory" | "late";
 
+/** Niente da contare: un segno chiaro, i numeri veri restano i soli a farsi leggere. */
+const NONE = <span className="text-ink-3">–</span>;
+
 /** Tabella istruttori del cruscotto: colonne ordinabili al tocco dell'intestazione. */
 function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimmed: boolean }) {
   const [sort, setSort] = React.useState<{ key: SortKey; dir: 1 | -1 }>({ key: "done", dir: -1 });
@@ -542,7 +546,7 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
     ...(showLate ? [{ k: "late" as const, l: "Annullate tardi", right: true }] : []),
   ];
   const toggle = (k: SortKey) => setSort((cur) => (cur.key === k ? { key: k, dir: cur.dir === 1 ? -1 : 1 } : { key: k, dir: k === "name" ? 1 : -1 }));
-  const h = (m: number) => (m > 0 ? formatMinutesAsHours(m) : "—");
+  const h = (m: number) => (m > 0 ? formatMinutesAsHours(m) : NONE);
   return (
     <table className={cn("hidden w-full border-collapse text-left transition-opacity md:table", dimmed && "opacity-60")} data-testid="ore-guida-table">
       <thead>
@@ -553,8 +557,10 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
                 type="button"
                 onClick={() => toggle(c.k)}
                 className={cn(
+                  // la freccia sta verso l'interno: la scritta resta a filo dei numeri
                   "inline-flex cursor-pointer items-center gap-1 text-[14px] leading-[18px] transition-colors duration-150 hover:text-ink",
                   sort.key === c.k ? "text-ink" : "text-ink-2",
+                  c.right && "flex-row-reverse",
                 )}
               >
                 {c.l}
@@ -576,8 +582,8 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
               </span>
             </td>
             <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.totalMinutes)}</td>
-            <td className="py-3 pl-4 text-right tabular-nums">{e.total.appointmentCount || "—"}</td>
-            <td className="py-3 pl-4 text-right tabular-nums">{e.occupancy.availableMinutes > 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : "—"}</td>
+            <td className="py-3 pl-4 text-right tabular-nums">{e.total.appointmentCount || NONE}</td>
+            <td className="py-3 pl-4 text-right tabular-nums">{e.occupancy.availableMinutes > 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : NONE}</td>
             {showOutside ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.outsideWorkingHoursMinutes)}</td> : null}
             {showTheory ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.theoryMinutes)}</td> : null}
             {showLate ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.lateCancellationMinutes)}</td> : null}

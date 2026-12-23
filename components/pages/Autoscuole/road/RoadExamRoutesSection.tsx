@@ -17,7 +17,8 @@ import { cn } from "@/lib/utils";
 import { km } from "./road-ui";
 import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
 import { FADE, LINK_PRIMARY, RoadEmpty, RoadSectionTitle } from "./road-v2";
-import { RoadActions, useRoadReady } from "./road-frame";
+import { RoadActions, RoadGroup, useRoadReady } from "./road-frame";
+import { RouteTile, hasRoute } from "./RouteTile";
 
 /**
  * Road › «Percorsi d'esame» (REG-645; dal REG-716 è una tab di Road, prima
@@ -106,38 +107,34 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
 
       {routes ? (
         <div>
-          {groups.map((g, gi) => (
-            <div key={g.key || "none"} className={cn(gi > 0 && "mt-8")} data-testid="road-exam-group">
-              <div className="flex items-center gap-3 pb-3">
-                {g.name ? <NameAvatar name={g.name} size={32} /> : null}
-                <RoadSectionTitle
-                  className="min-w-0 flex-1"
-                  title={<span className="block truncate">{g.name ?? "Senza esaminatore"}</span>}
-                  aside={g.name && g.lastExamAt ? `Ultimo esame ${dayLabel(g.lastExamAt)}` : null}
-                />
-              </div>
-              <div className="border-t border-[#ebebeb]">
-                {g.routes.map((r) => (
-                  <Row key={`${g.key}:${r.id}`} route={r} href={`${editorBase}/${r.id}`}>
-                    <RouteMenu
-                      route={r}
-                      busy={busy === r.id}
-                      disabled={Boolean(busy)}
-                      onEdit={() => router.push(`${editorBase}/${r.id}`)}
-                      onAssign={
-                        isOwner && g.key === NO_EXAMINER_KEY
-                          ? () => {
-                              setAssigning(r);
-                              setAssignOpen(true);
-                            }
-                          : undefined
-                      }
-                      onArchive={() => void act(r, "archive")}
-                    />
-                  </Row>
-                ))}
-              </div>
-            </div>
+          {groups.map((g) => (
+            <RoadGroup
+              key={g.key || "none"}
+              testId="road-exam-group"
+              lead={g.name ? <NameAvatar name={g.name} size={40} /> : null}
+              title={g.name ?? "Senza esaminatore"}
+              note={g.name && g.lastExamAt ? `Ultimo esame ${dayLabel(g.lastExamAt)}` : null}
+            >
+              {g.routes.map((r) => (
+                <Row key={`${g.key}:${r.id}`} route={r} href={`${editorBase}/${r.id}`}>
+                  <RouteMenu
+                    route={r}
+                    busy={busy === r.id}
+                    disabled={Boolean(busy)}
+                    onEdit={() => router.push(`${editorBase}/${r.id}`)}
+                    onAssign={
+                      isOwner && g.key === NO_EXAMINER_KEY
+                        ? () => {
+                            setAssigning(r);
+                            setAssignOpen(true);
+                          }
+                        : undefined
+                    }
+                    onArchive={() => void act(r, "archive")}
+                  />
+                </Row>
+              ))}
+            </RoadGroup>
           ))}
 
           {archived.length ? (
@@ -146,7 +143,7 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
                 {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
               </Btn>
               {showArchived ? (
-                <div className={cn("mt-3 border-t border-[#ebebeb]", FADE)} data-testid="road-exam-archived">
+                <div className={cn("mt-3", FADE)} data-testid="road-exam-archived">
                   {archived.map((r) => (
                     <Row key={r.id} route={r} muted>
                       <RowLink busy={busy === r.id} disabled={Boolean(busy)} onClick={() => void act(r, "restore")}>
@@ -247,9 +244,8 @@ function Row({
   children: React.ReactNode;
 }) {
   const meta = [
-    route.origin === "exam" ? "Registrato con Road Exam" : null,
     route.examSite,
-    route.licenseCategories.length ? `Patente ${route.licenseCategories.join(", ")}` : "Tutte le patenti",
+    route.licenseCategories.length ? `Patente ${route.licenseCategories.join(", ")}` : null,
     `${km(route.lengthMeters)} km`,
   ]
     .filter(Boolean)
@@ -258,15 +254,19 @@ function Row({
     <div
       data-testid="road-exam-route-row"
       className={cn(
-        "relative flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] py-3",
-        href && "v2-row",
+        "relative -mx-3 flex min-h-20 items-center gap-4 rounded-[14px] px-3 py-3",
+        href && "transition-colors duration-150 ease-v2 hover:bg-[#f7f7f7]",
       )}
     >
       {href ? <Link href={href} aria-label={`Modifica ${route.name}`} className="absolute inset-0 z-0" /> : null}
-      <RouteThumb path={route.path} muted={muted} />
+      {hasRoute(route.path) ? (
+        <RouteTile track={route.path} width={56} className={cn("rounded-[14px]", muted && "opacity-60")} />
+      ) : (
+        <RouteThumb path={route.path} muted={muted} width={56} height={56} />
+      )}
       <div className="min-w-0 flex-1">
         <span className={cn("block truncate text-[16px]", muted ? "text-[#6a6a6a]" : "text-[#222222]")}>{route.name}</span>
-        <span className="line-clamp-2 block text-[14px] leading-[1.4] text-[#6a6a6a]">{meta}</span>
+        <span className="mt-0.5 line-clamp-2 block text-[14px] leading-[18px] text-[#6a6a6a]">{meta}</span>
       </div>
       <div className="relative z-[1] flex shrink-0 items-center gap-1.5">{children}</div>
     </div>

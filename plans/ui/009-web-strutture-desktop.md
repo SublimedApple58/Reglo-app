@@ -79,12 +79,14 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 19 (23/12): pill in cima alla colonna destra (Panoramica, Guide, Quiz, Fascicolo), via la CTA fissa «Prenota guida» (ora secondario in Prossime guide), piede solo dove si salva. Cancellati la scheda a pagina, `useFormer` e il parametro `scheda`; e2e Allievi e Road riparati.
   - Fase 20 (23/12): scheda «intelligente» (`components/students-v2/situation.ts`): una sola protagonista per stato, «Prossimi passi», via sezioni e azioni senza senso. Tabella approvata da Tiziano; niente «Prenota guida» in Attesa, Teoria, Patentato e finché aspetta il via. Rifiniture: blocco per guide non pagate protagonista sopra l'esame, numeri a sinistra secondo la fase, «Obbligo raggiunto», protagonista sempre visibile sopra le pill, che restano identiche (Tiziano: niente tab testuali), X da sola in alto.
   - CTA delle protagoniste solo azioni vere (23/12, Tiziano): scheda allievo (guide da pagare: solo segnalazione), lista Allievi, Veicoli, Segretaria, Sala quiz. Senza protagonista le pill stanno all'altezza dell'avatar.
-- **In corso**: niente.
+  - Due difetti sistemati (23/12, via di Tiziano, `2b7248bb`): apertura delle Impostazioni con skeleton al clic (copertura del guscio) e una sola dissolvenza; data dell'esame di teoria del foglio Fase salvata davvero, con errore vero se rifiutata.
+  - Fase 21 (23/12): principi di Allievi sulle altre sezioni, Segretaria esclusa. **Road**: Oggi, Storico e Percorsi a righe (`LessonItem`, miniatura vera, gruppi a sinistra con `RoadGroup`), via i fili, «Libera» solo con un orario, dettaglio senza doppioni. **Istruttori/Veicoli**: via la card «Imposta gli orari» (era un rimando), conseguenza sulla riga «Settimana tipo»; resta la card solo per riattivare l'unico mezzo fermo. **Sala quiz**: postazioni a righe. **Ore guida**: numeri senza fili, «Fuori orario» solo se c'è, intestazioni a filo dei numeri. **Utenti**: comandi solo icona, filtri come pill nere, colonne Stato e Patente solo se servono, pannello coi campi v2. **Notifiche**: volti vivi anche da lette, icona per il consorzio.
+- **In corso**: fase 21, verifica su staging e catture per Hiro.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: nessuno, si aspettano le prossime correzioni di Tiziano. Mai produzione senza il suo ok.
+- **Prossimo passo**: correzioni dopo la review di Hiro e Tiziano sulla fase 21. Dubbio aperto: colonna Impostazioni con gruppi (approvata) o lista piatta (nota «Gusto UI» del 23/12). Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.

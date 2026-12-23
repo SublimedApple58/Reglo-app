@@ -27,7 +27,7 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { roadCarImages } from "@/lib/autoscuole/road/symbols";
 import { nearestCarColor } from "@/lib/autoscuole/road/car-colors";
-import { IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LeadCard, LeadRow } from "@/components/ui/v2";
 import { BackGlyph } from "@/components/ui/v2/close-glyph";
 
@@ -158,7 +158,8 @@ export default function VehiclesTab({
   };
   const rightPane = desktop && (showOptions || !detailVehicle || !vehiclesEnabled) ? "options" : detailVehicle ? "detail" : null;
   // lo skeleton della prossima apertura avrà le stesse misure
-  const hasLead = vehicles.some((v) => hoursText(v).strong);
+  const off = vehicles.filter((v) => v.status !== "active");
+  const hasLead = off.length === 1;
   React.useEffect(() => {
     if (vehicles.length) rememberShape("vehicles", { lead: hasLead, n: vehicles.length });
   }, [vehicles.length, hasLead]);
@@ -302,51 +303,24 @@ export default function VehiclesTab({
 
         {vehiclesEnabled ? (
           <div className="mb-12">
-            {vehicles.length ? (
-              (() => {
-                const noHours = vehicles.filter((v) => v.status === "active" && hoursText(v).text === "Orari da impostare");
-                const off = vehicles.filter((v) => v.status !== "active");
-                // la protagonista solo se c'è qualcosa da sapere (mezzi senza orari o fermi)
-                if (!noHours.length && !off.length) return null;
-                return (
-                  <LeadRow className="mb-8">
-                    {noHours.length ? (
-                      <LeadCard
-                        art="/images/v2/3d/agenda@3x.png"
-                        title={noHours.length === 1 ? `${noHours[0].name} non ha gli orari` : `${noHours.length} veicoli senza orari`}
-                        sub="Senza orari non si possono prenotare guide su questi mezzi"
-                        cta="Imposta gli orari"
-                        ctaVariant="secondary"
-                        onClick={() => pick(noHours[0], "disp")}
-                        onCta={() => {
-                          pick(noHours[0], "disp");
-                          revealWeekEditor();
-                        }}
-                      />
-                    ) : off.length ? (
-                      <LeadCard
-                        art="/images/v2/3d/barriera@3x.png"
-                        title={off.length === 1 ? `${off[0].name} è fermo` : `${off.length} veicoli fermi`}
-                        sub="Disattivati o in manutenzione: non entrano nelle guide"
-                        // un mezzo solo si riattiva da qui; se sono di più si sceglie dalla lista
-                        {...(off.length === 1
-                          ? {
-                              cta: off[0].status === "maintenance" ? "Rimetti attivo" : "Riattiva",
-                              ctaVariant: "secondary" as const,
-                              ctaLoading: reactivating,
-                              onCta: async () => {
-                                setReactivating(true);
-                                await onReactivate(off[0].id);
-                                setReactivating(false);
-                              },
-                              onClick: () => pick(off[0], "dettagli"),
-                            }
-                          : {})}
-                      />
-                    ) : null}
-                  </LeadRow>
-                );
-              })()
+            {/* card solo per un'azione vera: riattivare l'unico mezzo fermo. Gli orari mancanti li dicono la riga e la scheda già aperta. */}
+            {off.length === 1 ? (
+              <LeadRow className="mb-8">
+                <LeadCard
+                  art="/images/v2/3d/barriera@3x.png"
+                  title={`${off[0].name} è fermo`}
+                  sub="Non entra nelle guide"
+                  cta={off[0].status === "maintenance" ? "Rimetti attivo" : "Riattiva"}
+                  ctaVariant="secondary"
+                  ctaLoading={reactivating}
+                  onCta={async () => {
+                    setReactivating(true);
+                    await onReactivate(off[0].id);
+                    setReactivating(false);
+                  }}
+                  onClick={() => pick(off[0], "dettagli")}
+                />
+              </LeadRow>
             ) : null}
             {/* Righe del mobile (`VehiclesScreen`): foto, nome, sotto targa, patente e uso; niente colonne. */}
             <div className="lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12">

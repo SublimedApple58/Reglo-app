@@ -214,11 +214,21 @@ function SalaQuizShape() {
       <SkBlock className="mt-2 h-[88px] !rounded-card max-sm:h-[144px]" />
       <div className="mt-12">
         <Head title="Postazioni" action />
-        <Rows rows={[["Postazione 1", "5 quiz in 7 giorni", "btn"]]} />
+        <div className="flex min-h-20 items-center gap-4 py-3">
+          <SkBlock className="size-14 !rounded-[14px]" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] leading-5">
+              <G>Postazione 1</G>
+            </span>
+            <span className="mt-0.5 block text-[14px] leading-[18px]">
+              <G>5 quiz in 7 giorni · usata oggi</G>
+            </span>
+          </span>
+          <Ctl kind="btn" />
+        </div>
       </div>
       <div className="mt-12">
-        <Head title="Schede" />
-        <Rows rows={[["Schede della sala", null, "btn"]]} />
+        <Head title="Schede" action />
       </div>
     </div>
   );
@@ -307,7 +317,7 @@ function MasterDetail({ kind }: { kind: "instructors" | "vehicles" }) {
           )}
           <Head title="Settimana tipo" />
           {Wk.map((d) => (
-            <div key={d} className="grid grid-cols-[132px_1fr] gap-4 border-b border-[#ebebeb] py-4 text-[16px] leading-[48px]">
+            <div key={d} className="grid grid-cols-[132px_1fr] gap-4 py-2 text-[16px] leading-[48px]">
               <span>
                 <G>{d}</G>
               </span>

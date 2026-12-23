@@ -14,7 +14,8 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 
 import { SkBar, SkBlock, SkGhost } from "@/components/ui/skeleton-v2";
-import { IcoClose } from "@/components/agenda-v3/kit";
+import { LessonItemSkeleton } from "@/components/ui/v2/lesson-item";
+import { FilterChip } from "@/components/ui/v2/filter-chip";
 import { cn } from "@/lib/utils";
 import type { RoadView } from "./road-nav";
 
@@ -41,23 +42,7 @@ export function RoadChips({ active, items }: { active: boolean; items: RoadChip[
     <>
       <span aria-hidden className="mx-1 h-6 w-px shrink-0 self-center bg-[#dddddd] max-md:hidden" />
       {items.map((c) => (
-        <button
-          key={c.key}
-          type="button"
-          onClick={c.onRemove ?? c.onClick}
-          aria-label={c.onRemove ? `Togli il filtro ${c.label}` : `Filtra: ${c.label}`}
-          className={cn(
-            "flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-full px-4 text-[13px] font-medium leading-[18px] transition-[background-color,box-shadow,color] duration-200 ease-v2",
-            c.onRemove ? "bg-[#222222] text-white" : "bg-white text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] hover:bg-[#f7f7f7]",
-          )}
-        >
-          {c.label}
-          {c.onRemove ? (
-            <span aria-hidden className="-mr-1.5 grid size-[18px] place-items-center rounded-full bg-white/20">
-              <IcoClose size={10} />
-            </span>
-          ) : null}
-        </button>
+        <FilterChip key={c.key} label={c.label} onRemove={c.onRemove} onClick={c.onClick} />
       ))}
     </>,
     chips,
@@ -86,63 +71,17 @@ export const ROAD_MAP_H = "lg:h-[calc(100vh-244px)] lg:min-h-[520px]";
 
 /* ── skeleton: la forma vera di ogni vista ───────────────────────────────── */
 
-function SkRow({ grid, cells }: { grid: string; cells: Array<string | null> }) {
-  return (
-    <div className={cn("border-b border-[#ebebeb]", grid, "min-h-[76px] py-3")}>
-      {cells.map((c, i) =>
-        c === null ? (
-          <SkBlock key={i} className="size-14" />
-        ) : (
-          <span key={i} className={cn("text-[16px] leading-6", i !== 2 && "max-md:hidden")}>
-            {c ? <SkGhost className="align-top">{c}</SkGhost> : null}
-          </span>
-        ),
-      )}
-    </div>
-  );
-}
-
-function SkHead({ grid, cells }: { grid: string; cells: string[] }) {
-  return (
-    <div className={cn("border-b border-[#ebebeb] py-3 text-[14px] leading-[18px] max-md:hidden", grid)}>
-      {cells.map((c, i) => (
-        <span key={i}>{c ? <SkGhost className="align-top">{c}</SkGhost> : null}</span>
-      ))}
-    </div>
-  );
-}
-
-const LIST_CELLS = ["mer 30 dic", null, "Nome Cognome", "Nome Cognome", "Toyota Yaris", "58 min", "15,6 km", "3 segnalazioni"];
-
 export function RoadViewSkeleton({ view }: { view: RoadView }) {
-  if (view === "today" || view === "history") {
-    const grid = view === "today" ? TODAY_GRID : HISTORY_GRID;
+  if (view !== "live" && view !== "hotspots")
     return (
       <>
-        <SkHead grid={grid} cells={view === "today" ? TODAY_COLS : HISTORY_COLS} />
-        {Array.from({ length: 7 }, (_, i) => (
-          <SkRow key={i} grid={grid} cells={view === "today" ? ["08:30", ...LIST_CELLS.slice(1, 5), "Da iniziare", ...LIST_CELLS.slice(6)] : LIST_CELLS} />
+        {(view === "history" ? [1, 1, 2] : [3, 2]).map((n, g) => (
+          <RoadGroup key={g} title={<SkGhost className="align-top">{view === "today" ? "Pomeriggio" : view === "routes" ? "Nome Cognome" : "Giovedì 10 dicembre"}</SkGhost>}>
+            {Array.from({ length: n }, (_, i) => (
+              <LessonItemSkeleton key={i} state={view !== "routes"} />
+            ))}
+          </RoadGroup>
         ))}
-      </>
-    );
-  }
-  if (view === "routes")
-    return (
-      <>
-        <div className="flex min-h-11 items-center gap-3 pb-3 text-[18px] leading-6">
-          <SkGhost>Nome esaminatore</SkGhost>
-        </div>
-        <div className="border-t border-[#ebebeb]">
-          {[0, 1, 2, 3].map((i) => (
-            <div key={i} className="flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] py-3">
-              <SkBlock className="h-[42px] w-14" />
-              <span className="grid gap-2">
-                <SkBar w={180} h={14} />
-                <SkBar w={260} h={12} />
-              </span>
-            </div>
-          ))}
-        </div>
       </>
     );
   const map = <SkBlock className={cn("rounded-card", view === "live" ? "h-[460px]" : "h-[340px] sm:h-[420px]", ROAD_MAP_H)} />;
@@ -153,8 +92,8 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
           <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px]">
             <SkGhost className="align-top">In giro adesso</SkGhost>
           </h2>
-          <div className="flex min-h-[76px] items-center gap-4 border-b border-line py-3">
-            <SkBlock className="size-12" />
+          <div className="flex min-h-[76px] items-center gap-4 py-3">
+            <SkBlock className="size-14" />
             <SkBar w={170} h={14} />
           </div>
           <div className="mt-6 text-[18px] leading-6">
@@ -168,7 +107,6 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
                   <SkBar w={110 + (i % 3) * 16} h={14} />
                   <SkBar w={76} h={12} />
                 </span>
-                <SkBar w={44} h={12} />
               </div>
             ))}
           </div>
@@ -181,7 +119,7 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
       {map}
       <div>
         {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 border-b border-[#ebebeb] px-2 py-3">
+          <div key={i} className="grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 py-3">
             <SkBlock className="size-8 !rounded-full" />
             <span className="grid gap-2">
               <SkBar w={150 - i * 10} h={14} />
@@ -195,20 +133,20 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
   );
 }
 
-/* ── colonne delle liste (desktop: una tabella vera, con le intestazioni) ─── */
+/* ── elenchi: un gruppo a sinistra (giorno, parte del giorno, esaminatore), le sue righe a destra ─── */
 
-export const TODAY_COLS = ["Orario", "", "Allievo", "Istruttore", "Veicolo", "Stato", "Km", "Segnalazioni"];
-export const HISTORY_COLS = ["Giorno", "", "Allievo", "Istruttore", "Veicolo", "Durata", "Km", "Segnalazioni"];
-const COLS = "md:grid-cols-[112px_56px_minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)_132px_76px_minmax(0,1.1fr)]";
-export const TODAY_GRID = `grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-x-4 ${COLS}`;
-export const HISTORY_GRID = `grid grid-cols-[56px_minmax(0,1fr)] items-center gap-x-4 ${COLS}`;
-
-export function RoadColumns({ grid, cols }: { grid: string; cols: string[] }) {
+export function RoadGroup({ title, note, lead, children, testId }: { title: React.ReactNode; note?: React.ReactNode; lead?: React.ReactNode; children: React.ReactNode; testId?: string }) {
   return (
-    <div className={cn("border-b border-[#ebebeb] py-3 text-[14px] leading-[18px] text-[#6a6a6a] max-md:hidden", grid)}>
-      {cols.map((c, i) => (
-        <span key={i}>{c}</span>
-      ))}
-    </div>
+    <section data-testid={testId} className="grid gap-x-10 lg:grid-cols-[280px_minmax(0,1fr)] [&+&]:mt-6 lg:[&+&]:mt-8">
+      {/* alto come una riga: il titolo sta all'altezza della prima guida */}
+      <div className="flex min-h-14 items-center gap-3 lg:h-20">
+        {lead}
+        <div className="min-w-0">
+          <h3 className="truncate text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">{title}</h3>
+          {note ? <p className="truncate text-[14px] leading-[18px] text-ink-2">{note}</p> : null}
+        </div>
+      </div>
+      <div className="min-w-0">{children}</div>
+    </section>
   );
 }

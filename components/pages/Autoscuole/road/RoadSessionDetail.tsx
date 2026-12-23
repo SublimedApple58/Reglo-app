@@ -605,8 +605,13 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           <p className="mt-1 text-[16px] text-[#6a6a6a]">
             {detail ? (
               <>
-                <RoadStatusChip kind={active ? "live" : detail.status === "abandoned" ? "auto" : "done"} />
-                {" · "}
+                {/* finita è la regola: si scrive solo se è in corso o si è chiusa da sola */}
+                {active || detail.status === "abandoned" ? (
+                  <>
+                    <RoadStatusChip kind={active ? "live" : "auto"} />
+                    {" · "}
+                  </>
+                ) : null}
                 {[
                   longDay(detail.startedAt),
                   `${hhmm(detail.startedAt)} – ${endIso ? hhmm(endIso) : "in corso"}`,
@@ -730,8 +735,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           ) : null}
         </div>
 
-        <div className="grid content-start gap-6 leading-[1.3]">
-          <div className="border-b border-[#ebebeb] pb-6">
+        <div className="grid content-start gap-10 leading-[1.3]">
+          <div>
             <div className={cn("grid", yard ? "grid-cols-2" : "grid-cols-3")}>
               {yard ? null : <Big value={detail ? km(meters) : "–"} unit="km" label="Percorsi" />}
               <Big value={detail ? String(minutes) : "–"} unit="min" label={yard ? "In piazzale" : sel ? "Alla guida" : "Di guida"} divided={!yard} />
@@ -767,8 +772,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
             />
           ) : null}
 
-          <div className="border-b border-[#ebebeb] pb-6" data-testid="road-detail-markers">
-            <RoadSectionTitle title="Segnalazioni" aside="in ordine di tempo" />
+          <div data-testid="road-detail-markers">
+            <RoadSectionTitle title="Segnalazioni" />
             <div className="mt-2">
               {detail && shown.length === 0 ? (
                 <p className="py-3 text-[16px] text-[#6a6a6a]">
@@ -778,10 +783,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
               {shown.map((m, i) => (
                 <div
                   key={m.id}
-                  className={cn(
-                    "grid grid-cols-[26px_40px_minmax(0,1fr)_auto_auto] items-center gap-3 py-3",
-                    i > 0 && "border-t border-[#ebebeb]",
-                  )}
+                  className="grid grid-cols-[26px_40px_minmax(0,1fr)_auto_auto] items-center gap-3 py-3"
                 >
                   <div className="grid size-6 place-items-center rounded-full bg-[#222222] text-xs font-semibold text-white">
                     {i + 1}
@@ -880,7 +882,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           {detail?.hotspotChecks?.length ? <RoadHotspotChecksBlock checks={detail.hotspotChecks} /> : null}
 
           {isGroup && !sel ? null : (
-          <div className="border-b border-[#ebebeb] pb-6">
+          <div>
             <RoadSectionTitle
               title={sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"}
               aside={
@@ -918,29 +920,6 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           </div>
           )}
 
-          {studentId ? (
-            <Link
-              href={roadViewHref(locale, "history", { student: studentId, days: "all" })}
-              onClick={rememberPrev}
-              data-testid="road-detail-student-history"
-              className="-mt-3 flex min-h-16 items-center justify-between gap-3 border-b border-[#ebebeb] transition-colors duration-200 hover:bg-[#f7f7f7]"
-            >
-              <span className="text-[16px] text-[#222222]">Le guide di {firstName(student)} in Road</span>
-              <IcoChev size={16} />
-            </Link>
-          ) : null}
-
-          {detail ? (
-            <div className="text-[14px] leading-[1.45] text-[#6a6a6a]">
-              {isGroup
-                ? studentSees
-                  ? "Ogni allievo vede nella sua app solo i suoi tratti e le sue segnalazioni (Impostazioni › App allievi)."
-                  : "Gli allievi non vedono percorso e segnalazioni: si attiva da Impostazioni › App allievi."
-                : studentSees
-                  ? `${firstName(student)} vede percorso e segnalazioni nella sua app (Impostazioni › App allievi).`
-                  : `${firstName(student)} non vede percorso e segnalazioni: si attiva da Impostazioni › App allievi.`}
-            </div>
-          ) : null}
         </div>
       </div>
     </div>
@@ -1027,7 +1006,7 @@ function GroupPeopleBlock({
         .reduce((a, t) => a + Math.max(0, (t.endedAt ? new Date(t.endedAt).getTime() : end) - new Date(t.startedAt).getTime()), 0) / 60000,
     );
   return (
-    <div className="border-b border-[#ebebeb] pb-6" data-testid="road-detail-people">
+    <div data-testid="road-detail-people">
       <RoadSectionTitle title="Gli allievi" />
       <div className="mt-2">
         {people.map((p, i) => {
@@ -1053,8 +1032,7 @@ function GroupPeopleBlock({
               aria-pressed={on}
               data-testid="road-detail-person"
               className={cn(
-                "grid w-full cursor-pointer grid-cols-[minmax(0,1fr)_16px] items-center gap-3 py-3 text-left transition-colors duration-200 hover:bg-[#f7f7f7]",
-                i > 0 && "border-t border-[#ebebeb]",
+                "-mx-3 grid w-[calc(100%+24px)] cursor-pointer grid-cols-[minmax(0,1fr)_16px] items-center gap-3 rounded-[14px] px-3 py-3 text-left transition-colors duration-200 hover:bg-[#f7f7f7]",
               )}
             >
               <span className="min-w-0">
@@ -1066,7 +1044,7 @@ function GroupPeopleBlock({
           );
         })}
         {absent.map((p) => (
-          <div key={p.studentId} className="border-t border-[#ebebeb] py-3">
+          <div key={p.studentId} className="py-3">
             <b className="block truncate text-[16px] font-normal text-[#929292]">{p.name}</b>
             <span className="block text-[14px] text-[#929292]">Assente</span>
           </div>
@@ -1151,16 +1129,13 @@ function Big({ value, unit, label, divided }: { value: string; unit?: string; la
  */
 function RoadHotspotChecksBlock({ checks }: { checks: NonNullable<RoadDetail["hotspotChecks"]> }) {
   return (
-    <div className="border-b border-[#ebebeb] pb-6" data-testid="road-detail-hotspot-checks">
-      <RoadSectionTitle title="Ripassi sui punti critici" aside="in ordine di tempo" />
+    <div data-testid="road-detail-hotspot-checks">
+      <RoadSectionTitle title="Ripassi sui punti critici" />
       <div className="mt-2">
         {checks.map((c, i) => (
           <div
             key={c.id}
-            className={cn(
-              "grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 py-3",
-              i > 0 && "border-t border-[#ebebeb]",
-            )}
+            className="grid grid-cols-[40px_minmax(0,1fr)_auto] items-center gap-3 py-3"
           >
             <SymbolTile kind={c.kind} size={40} />
             <div className="min-w-0">
@@ -1197,7 +1172,7 @@ function RoadPlanBlock({
 }) {
   const done = reached ? reached.reached.length : null;
   return (
-    <div className="border-b border-[#ebebeb] pb-6" data-testid="road-detail-plan">
+    <div data-testid="road-detail-plan">
       <RoadSectionTitle
         title="Giro"
         aside={
@@ -1213,10 +1188,7 @@ function RoadPlanBlock({
             <div
               key={stop.key}
               data-testid="road-detail-plan-stop"
-              className={cn(
-                "grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-3 py-3",
-                i > 0 && "border-t border-[#ebebeb]",
-              )}
+              className="grid grid-cols-[26px_minmax(0,1fr)_auto] items-center gap-3 py-3"
             >
               <div
                 className={cn(

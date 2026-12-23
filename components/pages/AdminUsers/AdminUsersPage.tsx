@@ -9,8 +9,9 @@ import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { CloseGlyph, EmptyState } from "@/components/ui/v2";
+import { FilterChip } from "@/components/ui/v2/filter-chip";
 import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR } from "@/components/ui/v2/menu";
-import { IconCheck, IconChevronLeft, IconChevronRight, IconDots, IconPlus, IconSortAZ } from "@tabler/icons-react";
+import { IconCheck, IconChevronLeft, IconChevronRight, IconDots, IconPlus, IconArrowsSort } from "@tabler/icons-react";
 import { DetailPanel } from "@/components/ui/detail-panel";
 import { AdminUsersInviteDialog } from "@/components/pages/AdminUsers/AdminUsersInviteDialog";
 import { AdminUsersCreateDialog } from "@/components/pages/AdminUsers/AdminUsersCreateDialog";
@@ -25,7 +26,6 @@ import {
   resendCompanyInvite,
 } from "@/lib/actions/invite.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
 import { Bell } from "lucide-react";
 import { TRANSMISSION_LABELS, type Transmission } from "@/lib/autoscuole/license";
@@ -108,9 +108,12 @@ const ROLE_OPTIONS: AutoscuolaRole[] = [
 
 
 const panelInputClass =
-  "w-full rounded-[14px] border-0 bg-white px-3.5 py-2.5 text-sm font-medium text-foreground shadow-clay-sink outline-none transition focus:shadow-clay-focus";
+  "h-12 w-full rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] text-ink outline-none transition-colors duration-150 hover:border-ink focus:border-ink";
 
 // ─── Main component ──────────────────────────────────────────────────────────
+
+/** Comando solo icona della testata, nudo come la lente. */
+const ICON_BTN = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-[#f7f7f7]";
 
 export function AdminUsersPage({
   users,
@@ -243,6 +246,8 @@ export function AdminUsersPage({
 
   const searching = searchOpen || searchValue.length > 0;
   const invited = users.filter((u) => u.status === "invited").length;
+  // niente colonna vuota (es. filtro «Istruttore»)
+  const anyLicense = users.some((u) => (u.autoscuolaRole ?? "STUDENT") === "STUDENT" && licenseLabelOf(u));
 
   return (
     <div className="w-full" data-testid="admin-users-page">
@@ -250,7 +255,13 @@ export function AdminUsersPage({
       <div className="v2-reveal page-in-shell">
         {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
         <div className="flex min-h-12 items-center gap-3 max-sm:flex-wrap max-sm:gap-2">
-          <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
+          <h1 className="mr-1 whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
+          {/* scelte attive: accanto al titolo sul desktop, in fila con i comandi sul telefono; la tabella non si sposta */}
+          <div className={cn("mr-auto flex items-center gap-2 max-sm:order-6 max-sm:mr-0", searching && "max-sm:hidden")}>
+            {roleFilter ? <FilterChip label={ROLE_LABELS[roleFilter]} onRemove={() => setRoleFilter(null)} /> : null}
+            {sort === "name" ? <FilterChip label="A-Z" onRemove={toggleSort} /> : null}
+          </div>
+          <span aria-hidden className="mr-auto hidden max-sm:block" />
           {/* sul telefono due righe: titolo e azioni, poi ricerca e filtri */}
           <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
           <ExpandingSearch
@@ -265,16 +276,21 @@ export function AdminUsersPage({
             placeholder="Cerca per nome o email"
             ariaLabel="Cerca utenti"
           />
-          <Button type="button" variant="secondary" className={cn("max-sm:order-4", searching && "max-sm:hidden")} onClick={toggleSort} aria-pressed={sort === "name"}>
-            <IconSortAZ aria-hidden size={20} stroke={1.6} />
-            {sort === "name" ? "A-Z" : "Più recenti"}
-          </Button>
+          <button
+            type="button"
+            onClick={toggleSort}
+            aria-pressed={sort === "name"}
+            aria-label={sort === "name" ? "Ordina dai più recenti" : "Ordina dalla A alla Z"}
+            title={sort === "name" ? "Ordina dai più recenti" : "Ordina dalla A alla Z"}
+            className={cn(ICON_BTN, "max-sm:order-4", searching && "max-sm:hidden")}
+          >
+            <IconArrowsSort aria-hidden size={22} stroke={1.6} />
+          </button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="secondary" className={cn("max-sm:order-5", searching && "max-sm:hidden")}>
-                <LineIcon name="sliders" size={20} />
-                {roleFilter ? ROLE_LABELS[roleFilter] : "Filtri"}
-              </Button>
+              <button type="button" aria-label="Filtra per ruolo" title="Filtri" className={cn(ICON_BTN, "max-sm:order-5", searching && "max-sm:hidden")}>
+                <LineIcon name="sliders" size={22} />
+              </button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[240px]")}>
               {ROLE_OPTIONS.map((role) => (
@@ -340,8 +356,9 @@ export function AdminUsersPage({
               <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
                 <th className="py-3 pr-4 font-normal">Utente</th>
                 <th className="py-3 pr-4 font-normal">Ruolo</th>
-                <th className="py-3 pr-4 font-normal">Patente</th>
-                <th className="py-3 font-normal">Stato</th>
+                {anyLicense ? <th className="py-3 pr-4 font-normal">Patente</th> : null}
+                {/* «Attivo» è la regola: la colonna c'è solo con un invito aperto */}
+                {invited ? <th className="py-3 font-normal">Stato</th> : null}
               </tr>
             </thead>
             <tbody>
@@ -361,10 +378,8 @@ export function AdminUsersPage({
                       </span>
                     </td>
                     <td className="py-3 pr-4">{ROLE_LABELS[role]}</td>
-                    <td className="py-3 pr-4 text-ink-2">{lic ?? "—"}</td>
-                    <td className={cn("py-3", user.status === "invited" ? "text-ink" : "text-ink-2")}>
-                      {user.status === "invited" ? "Invito da accettare" : "Attivo"}
-                    </td>
+                    {anyLicense ? <td className="py-3 pr-4 text-ink-2">{lic}</td> : null}
+                    {invited ? <td className="py-3">{user.status === "invited" ? "Invito da accettare" : null}</td> : null}
                   </tr>
                 );
               })}
@@ -677,7 +692,7 @@ function UserDetailPanelContent({
   return (
     <div>
       {/* Header centrato come il panel Allievi */}
-      <div className="border-b border-line px-6 pb-6 pt-6">
+      <div className="px-6 pb-2 pt-6">
         <div className="relative flex flex-col items-center pt-2 text-center">
           <button
             type="button"
@@ -702,11 +717,7 @@ function UserDetailPanelContent({
         {isInvited ? (
           <>
             <div>
-              <div className="mb-4 text-xs font-semibold text-[#929292]">Invito in attesa</div>
-              <p className="text-[13px] font-medium leading-relaxed text-[#6a6a6a]">
-                L&apos;utente non ha ancora accettato l&apos;invito ricevuto via email. Puoi
-                reinviarlo oppure annullarlo.
-              </p>
+              <p className="text-center text-[16px] leading-5 text-ink-2">Invito mandato a {user.email}</p>
             </div>
             {isAdmin && (
               <div className="flex flex-col gap-2">
@@ -734,10 +745,9 @@ function UserDetailPanelContent({
           <>
             {/* Anagrafica */}
             <div>
-              <div className="mb-4 text-t-section text-ink">Anagrafica</div>
-              <div className="space-y-4">
+                            <div className="space-y-4">
                 <div>
-                  <div className="mb-1.5 text-[13px] font-semibold text-foreground">Nome e cognome</div>
+                  <div className="mb-1.5 text-[14px] leading-[18px] text-ink-2">Nome e cognome</div>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -747,20 +757,17 @@ function UserDetailPanelContent({
                   />
                 </div>
                 <div>
-                  <div className="mb-1.5 text-[13px] font-semibold text-foreground">Email</div>
-                  <div className="text-sm font-medium text-[#6a6a6a]">{user.email}</div>
-                  <div className="mt-1 text-xs font-medium text-[#b2b2b2]">
-                    L&apos;email non è modificabile.
-                  </div>
+                  <div className="mb-1.5 text-[14px] leading-[18px] text-ink-2">Email</div>
+                  <div className="text-[16px] leading-5 text-ink">{user.email}</div>
                 </div>
                 <div>
-                  <div className="mb-1.5 text-[13px] font-semibold text-foreground">Ruolo autoscuola</div>
+                  <div className="mb-1.5 text-[14px] leading-[18px] text-ink-2">Ruolo autoscuola</div>
                   <Select
                     value={role}
                     onValueChange={(v) => setRole(v as AutoscuolaRole)}
                     disabled={!isAdmin}
                   >
-                    <SelectTrigger className="h-11 w-full rounded-[14px] border-0 bg-white text-sm font-medium shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
+                    <SelectTrigger className="h-12 w-full rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] font-normal shadow-none hover:border-ink data-[state=open]:border-ink">
                       <SelectValue />
                     </SelectTrigger>
                     {/* Il DetailPanel è z-[200]: col default z-50 il menu si apre
@@ -773,7 +780,7 @@ function UserDetailPanelContent({
                     </SelectContent>
                   </Select>
                   {!isAdmin && (
-                    <div className="mt-1 text-xs font-medium text-[#b2b2b2]">
+                    <div className="mt-1.5 text-[14px] leading-[18px] text-ink-2">
                       Solo i titolari possono modificare nome e ruolo.
                     </div>
                   )}
@@ -794,29 +801,14 @@ function UserDetailPanelContent({
 
             {/* Azioni */}
             {isAdmin && (
-              <div className="border-t border-[#f2f2f2] pt-6">
-                <div className="mb-4 text-t-section text-ink">Azioni</div>
-                <div className="space-y-3.5">
-                  <button
-                    type="button"
-                    onClick={handleTestPush}
-                    disabled={testPushing}
-                    className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#222222] underline decoration-[1.5px] underline-offset-[3px] hover:decoration-2 disabled:opacity-60"
-                  >
-                    {testPushing ? (
-                      <LoadingDots className="min-h-[19px] scale-[0.8]" />
-                    ) : (
-                      "Invia notifica di prova"
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleteOpen(true)}
-                    disabled={deleting}
-                    className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#c13515] hover:underline disabled:opacity-60"
-                  >
+              <div className="pt-2">
+                <div className="flex flex-col gap-2">
+                  <Button type="button" variant="secondary" onClick={handleTestPush} loading={testPushing} className="w-full">
+                    Invia notifica di prova
+                  </Button>
+                  <Button type="button" variant="secondary" onClick={() => setDeleteOpen(true)} disabled={deleting} className="w-full text-danger">
                     Elimina utente
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

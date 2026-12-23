@@ -160,9 +160,9 @@ export type RoadStudentHotspot = {
 
 export type RoadStudentRoad = { items: RoadStudentItem[]; hotspots?: RoadStudentHotspot[] };
 
-export type RoadTodayItem = RoadLesson & { road: (RoadSession & RoadMarkerSummary) | null };
+export type RoadTodayItem = RoadLesson & { road: (RoadSession & RoadMarkerSummary & { thumb?: Array<[number, number]> }) | null };
 
-export type RoadHistoryItem = RoadSession & RoadMarkerSummary & { lesson: RoadLesson };
+export type RoadHistoryItem = RoadSession & RoadMarkerSummary & { lesson: RoadLesson; thumb?: Array<[number, number]> };
 
 export type RoadEvaluation = {
   items: Array<{ label: string; scaleMax: number; score: number | null; notApplicable: boolean }>;

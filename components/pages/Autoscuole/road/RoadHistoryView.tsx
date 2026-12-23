@@ -5,8 +5,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { Btn } from "@/components/agenda-v3/kit";
 import { roadApi, type RoadHistoryItem } from "@/lib/autoscuole/road/client";
-import { cn } from "@/lib/utils";
-import { durationMin, groupLine, RoadCarThumb, hhmm, km, shortDay, roadSessionName } from "./road-ui";
+import { LessonItem, lessonDay } from "@/components/ui/v2/lesson-item";
+import { groupLine, RoadCarThumb, hhmm, km, romeYmd, roadSessionName } from "./road-ui";
 import {
   historyKey,
   historyParams,
@@ -20,13 +20,11 @@ import {
 import {
   FADE,
   FilterButton,
-  ROAD_ROW,
-  ROAD_ROW_HOVER,
   RoadEmpty,
   RoadError,
   RoadFiltersSheet,
 } from "./road-v2";
-import { HISTORY_COLS, HISTORY_GRID, RoadActions, RoadChips, RoadColumns, RoadViewSkeleton, useRoadReady, type RoadChip } from "./road-frame";
+import { RoadActions, RoadChips, RoadGroup, RoadViewSkeleton, useRoadReady, type RoadChip } from "./road-frame";
 
 type Page = { items: RoadHistoryItem[]; nextCursor: string | null };
 
@@ -136,6 +134,17 @@ export function RoadHistoryView({
 
   const items = page?.items ?? null;
   const ids = React.useMemo(() => (items ?? []).map((s) => s.id), [items]);
+  /** Le guide per giorno: il giorno si scrive una volta sola. */
+  const days = React.useMemo(() => {
+    const out: Array<{ key: string; items: RoadHistoryItem[] }> = [];
+    for (const s of items ?? []) {
+      const day = romeYmd(s.startedAt);
+      const cur = out[out.length - 1];
+      if (cur?.key === day) cur.items.push(s);
+      else out.push({ key: day, items: [s] });
+    }
+    return out;
+  }, [items]);
   const filtered = Boolean(filters.studentId || filters.instructorId);
   const totals = React.useMemo(() => {
     if (!items?.length) return null;
@@ -208,50 +217,29 @@ export function RoadHistoryView({
 
       {items && items.length ? (
         <div key={key} className={FADE}>
-          <RoadColumns grid={HISTORY_GRID} cols={HISTORY_COLS} />
-          {items.map((s) => {
-            const name = roadSessionName(s.lesson);
-            const yard = s.surface === "yard";
-            return (
-              <button
-                key={s.id}
-                type="button"
-                onClick={() => onOpen(s.id, ids)}
-                data-testid="road-history-row"
-                className={cn(ROAD_ROW, ROAD_ROW_HOVER, HISTORY_GRID, "min-h-[76px] py-3")}
-              >
-                <span className="hidden text-[16px] text-[#222222] md:block">
-                  {shortDay(s.startedAt)}
-                  <small className="block text-[14px] tabular-nums text-[#6a6a6a]">
-                    {hhmm(s.startedAt)}
-                    {s.endedAt ? `–${hhmm(s.endedAt)}` : ""}
-                  </small>
-                </span>
-                <RoadCarThumb color={s.lesson.carColor} />
-                <span className="min-w-0">
-                  <span className="block truncate text-[16px] text-[#222222]" data-testid="road-history-student">
-                    {name}
-                  </span>
-                  <span className="block truncate text-[14px] text-[#6a6a6a] md:hidden">
-                    {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                  {/* A 390 px giorno, km e segnalazioni vanno in una riga sotto il nome. */}
-                  <span className="block truncate text-[14px] tabular-nums text-[#6a6a6a] md:hidden">
-                    {[`${shortDay(s.startedAt)} · ${hhmm(s.startedAt)}`, yard ? null : `${km(s.distanceMeters)} km`, s.markerBad ? `${s.markerBad} da migliorare` : null]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </span>
-                </span>
-                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{s.lesson.instructor?.name ?? ""}</span>
-                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name ?? ""}</span>
-                <span className="hidden text-[16px] tabular-nums text-[#6a6a6a] md:block">{durationMin(s.durationSec)} min</span>
-                <span className="hidden text-[16px] tabular-nums text-[#222222] md:block">{yard ? "" : `${km(s.distanceMeters)} km`}</span>
-                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{s.markerCount ? `${s.markerCount}${s.markerBad ? ` · ${s.markerBad} da migliorare` : ""}` : ""}</span>
-              </button>
-            );
-          })}
+          {days.map((d) => (
+            <RoadGroup key={d.key} title={lessonDay(d.items[0].startedAt)}>
+              {d.items.map((s) => (
+                <LessonItem
+                  key={s.id}
+                  testId="road-history-row"
+                  at={s.startedAt}
+                  route={s.thumb ? { thumb: s.thumb } : null}
+                  tile={<RoadCarThumb color={s.lesson.carColor} />}
+                  title={<span data-testid="road-history-student">{roadSessionName(s.lesson)}</span>}
+                  sub={[
+                    `${hhmm(s.startedAt)}${s.endedAt ? `–${hhmm(s.endedAt)}` : ""}`,
+                    s.lesson.group ? groupLine(s.lesson.group) : s.lesson.instructor?.name,
+                    s.surface === "yard" || s.distanceMeters < 50 ? null : `${km(s.distanceMeters)} km`,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  state={s.markerBad ? `${s.markerBad} da migliorare` : null}
+                  onClick={() => onOpen(s.id, ids)}
+                />
+              ))}
+            </RoadGroup>
+          ))}
         </div>
       ) : null}
 

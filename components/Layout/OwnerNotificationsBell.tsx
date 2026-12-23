@@ -382,8 +382,13 @@ function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: Notice
   const body = (
     <>
       {d.person !== null ? (
-        <NameAvatar name={d.person || "·"} size={48} className={cn("transition-opacity duration-300 ease-v2", n.read && "opacity-60")} />
-      ) : null}
+        <NameAvatar name={d.person || "·"} size={48} />
+      ) : (
+        // consorzio: niente volto, ma il testo parte alla stessa altezza delle altre righe
+        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f2f2f2] text-ink">
+          <LineIcon name="car" size={22} />
+        </span>
+      )}
       <span className="min-w-0 flex-1">
         <span
           className={cn(

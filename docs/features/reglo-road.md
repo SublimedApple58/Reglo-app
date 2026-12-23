@@ -4,6 +4,9 @@ Modulo che le autoscuole attivano: durante una guida il telefono dell'istruttore
 
 Piano e decisioni di prodotto: `plans/road/001-reglo-road.md`. Anteprime approvate (prototipi HTML): `/tmp/hiro-anteprime/reg-638/proto/`.
 
+
+> **Liste web (23/12/2026)**: Oggi, Storico e Percorsi d'esame sono righe (`LessonItem` in `components/ui/v2/lesson-item.tsx`) dentro i gruppi di `RoadGroup` (`road/road-frame.tsx`): giorno, parte del giorno o esaminatore a sinistra. `getRoadToday` e `getRoadHistory` restituiscono anche `thumb` (miniatura della traccia, da `sessionThumbs`; vuota per la guida in corso).
+
 ## Regole di prodotto
 - **Interruttore**: `CompanyService.limits.roadEnabled` (nasce spento, vale solo `=== true`), si accende **solo dal backoffice** (drawer «Gestisci» di `BackofficeCompaniesPage.tsx`). Esposto read-only in `AutoscuolaSettingsData.roadEnabled` (`GET /api/autoscuole/settings`).
 - **Guide singole** (`isRoadEligibleLesson`: niente esami, per quelli c'è Road Exam) e, da REG-801, **guide di gruppo** con una sessione per uscita: vedi «Road per le guide di gruppo» in fondo.

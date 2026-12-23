@@ -22,7 +22,7 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { cn } from "@/lib/utils";
 import { loadInstructorOptions, loadLicenseOptions, loadRoutes, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
-import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle, ROAD_ROW, ROAD_ROW_HOVER } from "./road-v2";
+import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle } from "./road-v2";
 import { ROAD_MAP_H, RoadActions, RoadChips, useMapSettled, useRoadReady, type RoadChip } from "./road-frame";
 import { studentHref } from "./road-nav";
 import {
@@ -480,6 +480,9 @@ function drawExamRoutes(handle: RoadMapHandle, routes: RoadExamRoute[]) {
 
 // ─── pannello ───────────────────────────────────────────────────────────────
 
+/** Riga piatta senza fili: lo spazio e il fondo al passaggio bastano. */
+const ROW = "-mx-3 w-[calc(100%+24px)] cursor-pointer rounded-[14px] text-left transition-colors duration-150 ease-v2 hover:bg-[#f7f7f7]";
+
 /** Numero del punto: tondo nero come la puntina sulla mappa. */
 function PinNumber({ n, muted }: { n: number; muted?: boolean }) {
   return (
@@ -500,7 +503,7 @@ function HotspotRow({ n, h, hot, onSelect }: { n: number; h: RoadHotspot; hot: b
       type="button"
       onClick={onSelect}
       data-testid="road-hotspot-row"
-      className={cn(ROAD_ROW, ROAD_ROW_HOVER, "grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 px-2 py-3")}
+      className={cn(ROW, "grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 px-3 py-3")}
     >
       <PinNumber n={n} />
       <span className="min-w-0">
@@ -610,13 +613,13 @@ function HotspotDetailPanel({
       {detail ? (
         <div className={FADE}>
           <RoadSectionTitle title="Allievi che ci sbagliano" className="mt-6" />
-          <div className="mt-2 border-t border-[#ebebeb]">
+          <div className="mt-2">
             {detail.students.map((s) => (
               <Link
                 key={s.id}
                 href={studentHref(locale, s.id)}
                 data-testid="road-hotspot-student"
-                className={cn(ROAD_ROW, ROAD_ROW_HOVER, "flex min-h-16 items-center gap-3 px-2 py-2")}
+                className={cn(ROW, "flex min-h-16 items-center gap-3 px-3 py-2")}
               >
                 <NameAvatar name={s.name ?? "Allievo"} userId={s.id} size={36} />
                 <span className="min-w-0 flex-1 truncate text-[16px] text-[#222222]">{s.name ?? "Allievo"}</span>
@@ -629,14 +632,14 @@ function HotspotDetailPanel({
           </div>
 
           <RoadSectionTitle title="Le guide" className="mt-6" />
-          <div className="mt-2 border-t border-[#ebebeb]">
+          <div className="mt-2">
             {detail.sessions.map((s) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => onOpen(s.id, ids)}
                 data-testid="road-hotspot-session"
-                className={cn(ROAD_ROW, ROAD_ROW_HOVER, "grid min-h-16 grid-cols-[76px_minmax(0,1fr)_auto_16px] items-center gap-3 px-2 py-2")}
+                className={cn(ROW, "grid min-h-16 grid-cols-[76px_minmax(0,1fr)_auto_16px] items-center gap-3 px-3 py-2")}
               >
                 <span className="whitespace-nowrap text-[14px] text-[#222222]">
                   {shortDay(s.startedAt)}

@@ -24,8 +24,7 @@ import { SpecialDays } from "@/components/pages/Autoscuole/instructors-v2/Specia
 import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/AbsenceTab";
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
-import { IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { LeadCard, LeadRow } from "@/components/ui/v2";
+import { IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { BackGlyph } from "@/components/ui/v2/close-glyph";
 
@@ -204,10 +203,9 @@ export default function InstructorsTab({
   const activeTab: DetailTab = selected && tab === "codice" && !selected.autonomousMode ? "disp" : tab;
 
   // lo skeleton della prossima apertura avrà le stesse misure
-  const missingHours = instructors.some((i) => weekOfPlain(i, instructorWeeklyAvailability));
   React.useEffect(() => {
-    if (instructors.length) rememberShape("instructors", { lead: missingHours, n: instructors.length });
-  }, [instructors.length, missingHours]);
+    if (instructors.length) rememberShape("instructors", { lead: false, n: instructors.length });
+  }, [instructors.length]);
 
   return (
     <div data-testid="instructors-pane">
@@ -227,30 +225,6 @@ export default function InstructorsTab({
             </PrimaryButton>
           </div>
         </div>
-        {!q ? (
-          (() => {
-            const missing = instructors.filter((i) => weekOf(i).todo);
-            return (
-              // la protagonista solo se c'è qualcosa da fare: senza istruttori da sistemare, solo righe
-              missing.length ? (
-              <LeadRow className="mb-8">
-                  <LeadCard
-                    art="/images/v2/3d/agenda@3x.png"
-                    title={missing.length === 1 ? `${missing[0].name} non ha ancora gli orari` : `${missing.length} istruttori senza orari`}
-                    sub="Senza la settimana tipo non ricevono prenotazioni"
-                    cta="Imposta gli orari"
-                    ctaVariant="secondary"
-                    onClick={() => open(missing[0].id)}
-                    onCta={() => {
-                      open(missing[0].id);
-                      revealWeekEditor();
-                    }}
-                  />
-              </LeadRow>
-              ) : null
-            );
-          })()
-        ) : null}
       </div>
       <div className="lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12">
       <div className={cn(picked ? "hidden lg:block" : "v2-fade", "lg:sticky lg:top-0")}>

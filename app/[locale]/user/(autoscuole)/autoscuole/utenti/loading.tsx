@@ -9,12 +9,12 @@ export default function AdminUsersLoading() {
           <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
           <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
           <SkCircle size={44} className="max-sm:order-3" />
-          <SkBlock className="h-12 w-[139px] max-sm:order-4" />
-          <SkBlock className="h-12 w-[96px] max-sm:order-5" />
+          <SkCircle size={44} className="max-sm:order-4" />
+          <SkCircle size={44} className="max-sm:order-5" />
           <SkCircle size={48} />
           <SkBlock className="h-12 w-[148px]" />
         </div>
-        <SkTable className="mt-8 hidden lg:table" cols={["44%", "19%", "27%", "10%"]} rows={10} />
+        <SkTable className="mt-8 hidden lg:table" cols={["50%", "22%", "28%"]} rows={10} />
         <div className="mt-6 lg:hidden">
           {Array.from({ length: 8 }, (_, i) => (
             <div key={i} className="flex min-h-[76px] items-center gap-4 py-3.5">

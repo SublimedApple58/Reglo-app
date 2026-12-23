@@ -54,8 +54,11 @@ export function LessonItem({
   on,
   onClick,
   testId = "lesson-item",
+  tile,
 }: {
   at: string | Date;
+  /** Al posto del giorno, quando il giorno è già scritto sopra (es. l'ora in Road › Oggi). */
+  tile?: React.ReactNode;
   /** Di solito il giorno (`lessonDay`), che è anche il valore di partenza. */
   title?: React.ReactNode;
   sub?: React.ReactNode;
@@ -70,16 +73,18 @@ export function LessonItem({
   onClick?: () => void;
   testId?: string;
 }) {
+  // senza niente da aprire è una riga ferma, non un bottone morto
+  const Tag = onClick ? "button" : "div";
   return (
-    <button
-      type="button"
+    <Tag
+      {...(onClick ? { type: "button" as const } : {})}
       data-testid={testId}
       data-route={route && hasRoute(route.thumb) ? "" : undefined}
       aria-current={on || undefined}
       onClick={onClick}
-      className={cn(ROW, "cursor-pointer transition-colors duration-150 ease-v2", on ? "bg-[#f2f2f2]" : "hover:bg-[#f7f7f7]")}
+      className={cn(ROW, onClick && "cursor-pointer transition-colors duration-150 ease-v2", on ? "bg-[#f2f2f2]" : onClick && "hover:bg-[#f7f7f7]")}
     >
-      <LessonTile at={at} route={route} off={off} />
+      {tile && !(route && hasRoute(route.thumb)) ? tile : <LessonTile at={at} route={route} off={off} />}
       <span className="min-w-0 flex-1">
         <span className={cn("block truncate text-[16px] leading-5", off ? "text-ink-2" : "text-ink")}>{title ?? lessonDay(at)}</span>
         {sub ? <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2 sm:truncate max-sm:line-clamp-2">{sub}</span> : null}
@@ -89,8 +94,13 @@ export function LessonItem({
           {state}
         </span>
       ) : null}
-    </button>
+    </Tag>
   );
+}
+
+/** Quadratino con l'ora d'inizio. */
+export function LessonTimeTile({ children }: { children: React.ReactNode }) {
+  return <span className={cn(TILE, "grid place-items-center bg-[#f2f2f2] text-[16px] font-semibold tabular-nums text-ink")}>{children}</span>;
 }
 
 /** L'osso della riga: stesse misure. */
