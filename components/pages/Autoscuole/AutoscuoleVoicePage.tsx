@@ -20,16 +20,16 @@ import {
 import { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/ui/fade-in";
-import { LoadingDots } from "@/components/ui/loading-dots";
 import { Button } from "@/components/ui/button";
 import { UserPhotoCircle } from "@/components/ui/user-photo";
 import { VoiceInactiveState } from "./VoiceInactiveState";
 import { cn } from "@/lib/utils";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { LineIcon } from "@/components/ui/line-icon";
+import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { LeadCard } from "@/components/ui/v2";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import {
-  Phone,
-  RefreshCw,
-  CheckCircle2,
-  Info,
   Pause,
   Play,
   Settings,
@@ -59,29 +59,6 @@ type CallbackTask = {
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
 const pad = (n: number) => String(n).padStart(2, "0");
-
-/** Coppie pastello per gli avatar (stile proto: sfondo tenue + iniziali scure). */
-const AVATAR_STYLES = [
-  { bg: "#dbeafe", fg: "#1e40af" },
-  { bg: "#fce7f3", fg: "#9d174d" },
-  { bg: "#dcfce7", fg: "#166534" },
-  { bg: "#fef3c7", fg: "#92400e" },
-  { bg: "#ede9fe", fg: "#5b21b6" },
-  { bg: "#e0f2fe", fg: "#075985" },
-];
-
-const avatarStyle = (id: string) => {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) hash = (hash * 31 + id.charCodeAt(i)) >>> 0;
-  return AVATAR_STYLES[hash % AVATAR_STYLES.length];
-};
-
-const initialsFromName = (name: string) => {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return "?";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
-};
 
 function formatCallbackTime(iso: string) {
   const date = new Date(iso);
@@ -215,7 +192,7 @@ function RecordingPlayer({ url, durationSec }: { url: string; durationSec: numbe
         type="button"
         onClick={togglePlay}
         aria-label={playing ? "Pausa" : "Riproduci"}
-        className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-navy-900 transition-colors hover:bg-navy-800"
+        className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#222222] transition-colors hover:bg-black"
       >
         {playing ? (
           <Pause className="size-4 text-white" fill="white" strokeWidth={0} />
@@ -334,28 +311,126 @@ function CallInfoModal({ task, onClose }: { task: CallbackTask | null; onClose: 
   );
 }
 
+// ─── Chiamata aperta (desktop) ────────────────────────────────────────────────
+
+/** Righe «[speaker] testo» → fumetti: il chiamante a sinistra in grigio, la segretaria a destra in nero. */
+function transcriptBubbles(raw: string) {
+  return raw
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const m = line.match(/^\[([a-z_-]+)\]\s*(.*)$/i);
+      const who = m ? m[1].toLowerCase() : "";
+      return { ai: who === "assistant" || who === "agent", text: m ? m[2] : line };
+    });
+}
+
+/** Volto dell'allievo; chi non è in anagrafica ha la cornetta, non le iniziali del numero. */
+function CallerFace({ task, size }: { task: CallbackTask; size: number }) {
+  if (!task.student) {
+    return (
+      <span className="grid shrink-0 place-items-center rounded-full bg-[#f2f2f2] text-ink" style={{ width: size, height: size }}>
+        <LineIcon name="phone" size={Math.round(size * 0.42)} />
+      </span>
+    );
+  }
+  return (
+    <UserPhotoCircle userId={task.student.id} size={size}>
+      <NameAvatar name={task.student.name ?? task.phoneNumber} size={size} />
+    </UserPhotoCircle>
+  );
+}
+
+function CallDetail({ task, busy, onDone }: { task: CallbackTask; busy: boolean; onDone: () => void }) {
+  const name = task.student?.name ?? task.phoneNumber;
+  const transcript = task.call?.transcriptText?.trim() ? transcriptBubbles(task.call.transcriptText.trim()) : [];
+  return (
+    <div className="v2-fade min-w-0" data-testid="voice-call-detail">
+      <div className="flex items-center gap-5">
+        <CallerFace task={task} size={64} />
+        <div className="min-w-0 flex-1">
+          <h2 className="truncate text-[26px] font-semibold leading-8 tracking-[-0.5px] text-ink">{name}</h2>
+          <div className="mt-0.5 truncate text-[16px] leading-5 text-ink-2">
+            Chiamata {formatCallbackTime(task.call?.startedAt ?? task.createdAt)}
+            {task.student?.name ? ` · ${task.phoneNumber}` : ""}
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button type="button" variant="secondary" size="sm" loading={busy} onClick={onDone}>
+            Segna come fatta
+          </Button>
+          <a
+            href={`tel:${task.phoneNumber.replace(/\s/g, "")}`}
+            className="inline-flex h-10 items-center rounded-[12px] bg-[#222222] px-4 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-black"
+          >
+            Chiama
+          </a>
+        </div>
+      </div>
+
+      <section className="mt-8 border-t border-line pt-6">
+        <h3 className="text-[16px] font-semibold leading-5 text-ink">Motivo</h3>
+        <p className="mt-1.5 text-[16px] leading-6 text-ink">{task.reason}</p>
+      </section>
+
+      {task.call?.recordingUrl ? (
+        <section className="mt-8">
+          <h3 className="mb-3 text-[16px] font-semibold leading-5 text-ink">Registrazione</h3>
+          <RecordingPlayer url={task.call.recordingUrl} durationSec={task.call.durationSec} />
+        </section>
+      ) : null}
+
+      {transcript.length ? (
+        <section className="mt-8">
+          <h3 className="mb-3 text-[16px] font-semibold leading-5 text-ink">Trascrizione</h3>
+          <div className="flex flex-col gap-2">
+            {transcript.map((l, i) => (
+              <div
+                key={i}
+                className={
+                  l.ai
+                    ? "max-w-[75%] self-end rounded-[18px] bg-[#222222] px-4 py-2.5 text-[15px] leading-5 text-white"
+                    : "max-w-[75%] self-start rounded-[18px] bg-[#f2f2f2] px-4 py-2.5 text-[15px] leading-5 text-ink"
+                }
+              >
+                {l.text}
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
+function CallDetailSkeleton() {
+  return (
+    <div aria-busy>
+      <div className="flex items-center gap-5">
+        <SkCircle size={64} />
+        <div>
+          <SkBar w={200} h={24} />
+          <SkBar w={160} h={14} className="mt-2" />
+        </div>
+      </div>
+      <SkBar w={120} h={16} className="mt-10" />
+      <SkBar w={360} h={14} className="mt-3" />
+    </div>
+  );
+}
+
 // ─── Skeletons ────────────────────────────────────────────────────────────────
 
 function CallbackRowsSkeleton({ rows = 3 }: { rows?: number }) {
   return (
-    <div>
+    <div aria-busy>
       {Array.from({ length: rows }).map((_, i) => (
-        <div
-          key={i}
-          className={cn(
-            "flex items-center gap-4 px-6 py-4",
-            i < rows - 1 && "border-b border-[#f5f5f5]",
-          )}
-        >
-          <Skeleton className="h-[42px] w-[42px] shrink-0 rounded-full" />
+        <div key={i} className="flex min-h-[76px] items-center gap-4 py-3">
+          <SkCircle size={48} />
           <div className="min-w-0 flex-1">
-            <Skeleton className="mb-2 h-4 w-40 max-w-full" />
-            <Skeleton className="h-3.5 w-64 max-w-full" />
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            <Skeleton className="h-[34px] w-[74px] rounded-[20px]" />
-            <Skeleton className="h-[34px] w-[84px] rounded-[20px]" />
-            <Skeleton className="h-[34px] w-[74px] rounded-[20px]" />
+            <SkBar w={140} h={14} />
+            <SkBar w={200} h={12} className="mt-2" />
           </div>
         </div>
       ))}
@@ -365,27 +440,17 @@ function CallbackRowsSkeleton({ rows = 3 }: { rows?: number }) {
 
 function VoicePageSkeleton() {
   return (
-    <>
-      {/* Greeting preview */}
-      <div className="rounded-2xl border border-[#dddddd] bg-white p-6">
-        <Skeleton className="mb-4 h-3 w-48" />
-        <Skeleton className="mb-2.5 h-4 w-full" />
-        <Skeleton className="mb-2.5 h-4 w-4/5" />
-        <Skeleton className="h-4 w-3/5" />
-        <div className="mt-5 flex items-center justify-between">
-          <Skeleton className="h-3.5 w-28" />
-          <Skeleton className="h-3.5 w-16" />
+    <div className="lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-12">
+      <div>
+        <SkBar w={160} h={22} />
+        <div className="mt-3">
+          <CallbackRowsSkeleton />
         </div>
       </div>
-      {/* Chiamate in sospeso */}
-      <div className="overflow-hidden rounded-2xl border border-[#dddddd] bg-white">
-        <div className="flex items-center justify-between border-b border-[#ebebeb] px-6 py-5">
-          <Skeleton className="h-5 w-48" />
-          <Skeleton className="h-9 w-28 rounded-[20px]" />
-        </div>
-        <CallbackRowsSkeleton />
+      <div className="hidden lg:block">
+        <CallDetailSkeleton />
       </div>
-    </>
+    </div>
   );
 }
 
@@ -422,9 +487,11 @@ function AutoscuoleVoicePageInner() {
 
   const [callbackTasks, setCallbackTasks] = React.useState<CallbackTask[]>([]);
   const [callbacksLoaded, setCallbacksLoaded] = React.useState(false);
-  const [loadingCallbacks, setLoadingCallbacks] = React.useState(false);
   const [markingDone, setMarkingDone] = React.useState<string | null>(null);
   const [infoTask, setInfoTask] = React.useState<CallbackTask | null>(null);
+  // Piano ui/009: sul desktop elenco a sinistra e chiamata aperta a destra; sul telefono il foglio.
+  const desktop = useIsDesktop();
+  const [pickedId, setPickedId] = React.useState<string | null>(null);
 
   // La pagina voice vive su /user/autoscuole/voice; le impostazioni della
   // segretaria sono il pane "voice" dell'overlay Impostazioni.
@@ -450,13 +517,11 @@ function AutoscuoleVoicePageInner() {
   }, []);
 
   const loadCallbacks = React.useCallback(async () => {
-    setLoadingCallbacks(true);
     const res = await getVoiceCallbackTasks("pending");
     if (res.success && res.data) {
       setCallbackTasks(res.data as CallbackTask[]);
     }
     setCallbacksLoaded(true);
-    setLoadingCallbacks(false);
   }, []);
 
   React.useEffect(() => {
@@ -472,11 +537,11 @@ function AutoscuoleVoicePageInner() {
     setMarkingDone(null);
   }, []);
 
+  const current = callbackTasks.find((t) => t.id === pickedId) ?? callbackTasks[0] ?? null;
+
   const greeting = voiceCustomGreeting.trim();
   const { text: typedGreeting } = useTypewriter(greeting);
 
-  const pillClass =
-    "flex shrink-0 cursor-pointer items-center gap-1.5 rounded-[20px] px-4 py-[7px] text-[13px] font-semibold transition-colors";
 
   return (
     <PageWrapper title="Segretaria" subTitle="Assistente vocale AI inbound" hideHero>
@@ -512,181 +577,95 @@ function AutoscuoleVoicePageInner() {
             </FadeIn>
           ) : (
             /* ── Feature enabled ── */
-            <FadeIn className="space-y-5">
-              {/* Linea spenta: rimando alle impostazioni */}
+            <FadeIn>
               {!voiceAssistantEnabled && (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#dddddd] bg-[#f8f8f8] px-6 py-4">
-                  <div className="text-sm font-medium text-[#444444]">
-                    La linea è spenta: la segretaria non sta rispondendo alle chiamate.
-                  </div>
-                  <Button
-                    type="button"
-                    size="bare"
-                    onClick={openSettings}
-                    className="px-4 py-2 text-[13px]"
-                  >
-                    Attiva linea
-                  </Button>
-                </div>
+                <LeadCard
+                  className="mb-8"
+                  art="/images/nav/segretaria-3d.png"
+                  title="La linea è spenta"
+                  sub="La segretaria non risponde alle chiamate"
+                  cta="Attiva linea"
+                  onCta={openSettings}
+                />
               )}
-
-              {/* Greeting preview */}
-              <div className="rounded-2xl border border-[#dddddd] bg-white p-6">
-                <div className="mb-3.5 text-[11px] font-semibold uppercase tracking-[0.8px] text-[#929292]">
-                  Letto all&apos;inizio di ogni chiamata
-                </div>
-                {greeting ? (
-                  <>
-                    <div className="min-h-[27px] text-[15px] italic leading-[1.75] text-[#444444]">
-                      &ldquo;{typedGreeting}&rdquo;
-                    </div>
-                    <div className="mt-4 flex items-center justify-between">
-                      <div className="text-xs font-medium text-[#929292]">
-                        {greeting.length}/500 caratteri
+              <div className="lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-12">
+                <div className="lg:sticky lg:top-[108px]">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">Da richiamare</h2>
+                    {callbackTasks.length ? <span className="text-[16px] tabular-nums text-ink-2">{callbackTasks.length}</span> : null}
+                  </div>
+                  <div className="mt-3">
+                    {!callbacksLoaded ? (
+                      <CallbackRowsSkeleton />
+                    ) : callbackTasks.length === 0 ? (
+                      <div className="v2-fade flex min-h-[76px] items-center gap-4 border-b border-line py-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica */}
+                        <img src="/images/nav/segretaria-3d.png" alt="" className="size-12 shrink-0 object-contain" draggable={false} />
+                        <span className="text-[16px] leading-5 text-ink">Nessuna chiamata da richiamare</span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={openSettings}
-                        className="cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 hover:text-navy-900"
-                      >
-                        Modifica
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="text-[15px] italic leading-[1.75] text-[#929292]">
-                      Nessun messaggio personalizzato: la segretaria si presenta con il saluto standard.
-                    </div>
-                    <div className="mt-4 flex items-center justify-end">
-                      <button
-                        type="button"
-                        onClick={openSettings}
-                        className="cursor-pointer text-sm font-semibold text-foreground underline decoration-1 underline-offset-2 hover:text-navy-900"
-                      >
-                        Personalizza
-                      </button>
-                    </div>
-                  </>
-                )}
-              </div>
-
-              {/* Chiamate in sospeso */}
-              <div className="overflow-hidden rounded-2xl border border-[#dddddd] bg-white">
-                <div className="flex items-center justify-between border-b border-[#ebebeb] px-6 py-5">
-                  <div className="flex items-center gap-2.5">
-                    <span className="text-base font-semibold text-foreground">Chiamate in sospeso</span>
-                    {callbackTasks.length > 0 && (
-                      <span className="rounded-[20px] bg-navy-900 px-2 py-0.5 text-[11px] font-semibold text-white">
-                        {callbackTasks.length}
-                      </span>
+                    ) : (
+                      <div className="v2-fade">
+                        {callbackTasks.map((task) => {
+                          const displayName = task.student?.name ?? task.phoneNumber;
+                          const on = desktop && current?.id === task.id;
+                          return (
+                            <button
+                              key={task.id}
+                              type="button"
+                              data-testid="voice-callback-row"
+                              aria-current={on || undefined}
+                              onClick={() => (desktop ? setPickedId(task.id) : setInfoTask(task))}
+                              className={cn(
+                                "-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3 text-left transition-colors duration-150 ease-v2 hover:bg-tile",
+                                on && "bg-tile",
+                              )}
+                            >
+                              <CallerFace task={task} size={48} />
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate text-[16px] leading-5 text-ink">{displayName}</span>
+                                <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">
+                                  {formatCallbackTime(task.createdAt)} · {task.reason}
+                                </span>
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
                     )}
                   </div>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="bare"
-                    onClick={loadCallbacks}
-                    loading={loadingCallbacks}
-                    className="gap-2 px-4 py-2 text-[13px]"
-                  >
-                    <RefreshCw className="size-3.5" strokeWidth={1.6} />
-                    Aggiorna
-                  </Button>
+
+                  {/* Il saluto letto a ogni chiamata */}
+                  <section className="mt-10">
+                    <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">Saluto</h2>
+                    <p className="mt-2 line-clamp-3 min-h-[24px] text-[16px] leading-6 text-ink-2">
+                      {greeting ? <>&ldquo;{typedGreeting}&rdquo;</> : "Saluto standard della segretaria"}
+                    </p>
+                    <Button type="button" variant="secondary" size="sm" onClick={openSettings} className="mt-4">
+                      {greeting ? "Modifica" : "Personalizza"}
+                    </Button>
+                  </section>
                 </div>
-                {!callbacksLoaded ? (
-                  <CallbackRowsSkeleton />
-                ) : callbackTasks.length === 0 ? (
-                  <div className="px-6 py-12 text-center">
-                    <Phone className="mx-auto mb-2 size-6 text-[#c1c1c1]" strokeWidth={1.5} />
-                    <p className="text-sm font-medium text-[#929292]">Nessuna chiamata in sospeso</p>
-                  </div>
-                ) : (
-                  <div>
-                    {callbackTasks.map((task, index) => {
-                      const displayName = task.student?.name ?? task.phoneNumber;
-                      const avatar = avatarStyle(task.student?.id ?? task.phoneNumber);
-                      return (
-                        <div
-                          key={task.id}
-                          className={cn(
-                            "flex items-center gap-4 px-6 py-4 transition-colors hover:bg-[#fafafa]",
-                            index < callbackTasks.length - 1 && "border-b border-[#f5f5f5]",
-                          )}
-                        >
-                          <UserPhotoCircle userId={task.student?.id} size={42}>
-                            <div
-                              className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full"
-                              style={{ backgroundColor: avatar.bg }}
-                            >
-                              <span className="text-sm font-semibold" style={{ color: avatar.fg }}>
-                                {initialsFromName(displayName)}
-                              </span>
-                            </div>
-                          </UserPhotoCircle>
-                          <div className="min-w-0 flex-1">
-                            <div className="mb-0.5 flex items-center gap-2">
-                              <span className="text-sm font-semibold text-foreground">{displayName}</span>
-                              <span className="text-xs font-medium text-[#929292]">
-                                &bull; {formatCallbackTime(task.createdAt)}
-                              </span>
-                              {task.student?.name ? (
-                                <span className="hidden text-xs font-medium text-[#929292] sm:inline">
-                                  {task.phoneNumber}
-                                </span>
-                              ) : null}
-                            </div>
-                            <div className="overflow-hidden text-ellipsis whitespace-nowrap text-[13px] font-medium text-[#6a6a6a]">
-                              {task.reason}
-                            </div>
-                          </div>
-                          <div className="flex shrink-0 items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() => setInfoTask(task)}
-                              className={cn(
-                                pillClass,
-                                "border border-[#dddddd] bg-white text-foreground hover:bg-[#f2f2f2]",
-                              )}
-                            >
-                              <Info className="size-[13px]" strokeWidth={1.8} />
-                              Info
-                            </button>
-                            <a
-                              href={`tel:${task.phoneNumber.replace(/\s/g, "")}`}
-                              className={cn(pillClass, "bg-navy-900 text-white hover:bg-navy-800")}
-                            >
-                              Chiama
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() => handleMarkDone(task.id)}
-                              disabled={markingDone === task.id}
-                              className={cn(
-                                pillClass,
-                                "border border-[#ebebeb] bg-[#f7f7f7] text-foreground hover:bg-[#ececec] disabled:opacity-60",
-                              )}
-                            >
-                              {markingDone === task.id ? (
-                                <LoadingDots className="min-h-[1.5em] scale-[0.7]" />
-                              ) : (
-                                <>
-                                  <CheckCircle2 className="size-3 text-[#1a7f50]" />
-                                  Fatto
-                                </>
-                              )}
-                            </button>
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
+
+                {desktop ? (
+                  current ? (
+                    <CallDetail
+                      key={current.id}
+                      task={current}
+                      busy={markingDone === current.id}
+                      onDone={() => void handleMarkDone(current.id)}
+                    />
+                  ) : callbacksLoaded ? (
+                    <div className="v2-fade grid min-h-[360px] place-items-center rounded-card bg-[#f7f7f7] text-[16px] text-ink-2">
+                      Nessuna chiamata aperta
+                    </div>
+                  ) : (
+                    <CallDetailSkeleton />
+                  )
+                ) : null}
               </div>
             </FadeIn>
           )}
         </div>
-
         {/* ── Modal Info chiamata ── */}
         <CallInfoModal task={infoTask} onClose={() => setInfoTask(null)} />
       </div>
