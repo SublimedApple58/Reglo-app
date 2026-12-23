@@ -1,8 +1,8 @@
 "use client";
 
 /**
- * L'ex allievo nello stesso dialog della scheda allievo. Stesse scritture del
- * foglio di prima (`useFormer` in `../sheets.tsx`): nome e pagamento di una guida.
+ * L'ex allievo nello stesso dialog della scheda allievo. Si scrivono solo
+ * il nome e il pagamento di una guida.
  */
 
 import * as React from "react";
@@ -16,12 +16,46 @@ import { assignFormerStudentName, getAutoscuolaFormerStudentDetail, type FormerS
 import { FORMER_STUDENT_NAME_MAX_LENGTH, FORMER_STUDENT_REASON_LABELS } from "@/lib/autoscuole/former-students";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
-import { STATUS, canMark, dayMonthYear, formerCache, hhmm, payWord } from "../sheets";
 import s from "../students.module.css";
 import t from "../tabs.module.css";
 import { DialogSkeleton } from "./DialogSkeleton";
 import { Layer, ProfileDialog, Section, useStack } from "./ProfileDialog";
 import d from "./dialog.module.css";
+
+const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+const dayMonth = (iso: string | null) => {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+};
+const dayMonthYear = (iso: string | null) => {
+  if (!iso) return "—";
+  const d = new Date(iso);
+  const y = d.getFullYear();
+  return y === new Date().getFullYear() ? dayMonth(iso) : `${dayMonth(iso)} ${y}`;
+};
+
+/** `+393331234567` → `+39 333 123 4567`: come l'allievo vedrà il suo numero di accesso. */
+const formerCache = new Map<string, FormerStudentDetail>();
+export const prefetchFormer = (userId: string) => {
+  if (formerCache.has(userId)) return;
+  void getAutoscuolaFormerStudentDetail(userId).then((r) => r.success && formerCache.set(userId, r.data));
+};
+
+const STATUS: Record<string, string> = {
+  completed: "Presente",
+  checked_in: "Presente",
+  no_show: "Assente",
+  scheduled: "Programmata",
+  confirmed: "Programmata",
+  cancelled: "Annullata",
+  proposal: "Proposta",
+  pending_review: "Presenza da segnare",
+};
+const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+const canMark = (l: FormerStudentLesson) => l.unpaid && !(l.paymentRequired && l.manualPaymentStatus == null);
+const payWord = (l: FormerStudentLesson) =>
+  canMark(l) ? "Da pagare" : l.unpaid ? "Pagamento automatico" : l.manualPaymentStatus === "paid" ? "Pagata" : l.creditApplied ? "Coperta da credito" : null;
 
 type Route = { k: "nome" } | { k: "guide"; f: "unpaid" | "all" } | { k: "guida"; id: string };
 const byRecent = (a: FormerStudentLesson, b: FormerStudentLesson) => b.startsAt.localeCompare(a.startsAt);
@@ -187,7 +221,7 @@ export function FormerDialog({
       onClose={onClose}
       onExited={onExited}
       ready={x !== null}
-      skeleton={<DialogSkeleton cta={false} name="Nome Cognome" meta="Ex allievo dal 12 novembre" figures={["Guide fatte", "Ore di guida", "Da pagare"]} facts={[]} due={0} done={4} theory tiles={["Nome", "Motivo dell'uscita", "Iscritto dal"]} />}
+      skeleton={<DialogSkeleton name="Nome Cognome" meta="Ex allievo dal 12 novembre" figures={["Guide fatte", "Ore di guida", "Da pagare"]} facts={[]} due={0} done={4} tiles={["Nome", "Motivo dell'uscita", "Iscritto dal"]} />}
       aside={
         x ? (
           <>

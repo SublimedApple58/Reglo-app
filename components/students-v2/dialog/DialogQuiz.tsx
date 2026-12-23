@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Allievi v2, scheda allievo: sezione e sotto-vista «Quiz» (piano plans/ui/003-allievi-v2.md,
+ * Allievi v2, scheda allievo: vista «Quiz» e «Sala quiz» (piano plans/ui/003-allievi-v2.md,
  * fase 5; rifatta nel piano 005 il 21/12/2026): in cima la preparazione alla
  * teoria come unico protagonista, simulazioni e domande in righe calme; «Da
  * rivedere» = card con l'icona 3D del capitolo (`quiz-chapter-icons.ts`), poi le
@@ -44,9 +44,7 @@ export function loadQuiz(studentId: string, force = false) {
     });
   return e.inflight;
 }
-/** I dati ci sono (anche in errore)? */
-export const quizLoaded = (studentId: string) => cache.get(studentId)?.data !== undefined;
-/** Lo legge la scheda, una volta: sezione e sotto-viste ricevono gli stessi dati. */
+/** Lo legge la scheda, una volta: vista e sotto-viste ricevono gli stessi dati. */
 export function useQuiz(studentId: string) {
   const [v, setV] = React.useState<QuizData | null | undefined>(() => cache.get(studentId)?.data);
   React.useEffect(() => {
@@ -60,41 +58,6 @@ export function useQuiz(studentId: string) {
   return { data: v, reload };
 }
 export type Quiz = ReturnType<typeof useQuiz>;
-
-/** La sezione «Quiz» della scheda: i numeri, il resto nella sotto-vista. */
-export function QuizSummary({ quiz, hasSeat, canGrant, granting, onGrantSeat, onAll }: { quiz: Quiz; hasSeat: boolean; canGrant: boolean; granting: boolean; onGrantSeat: () => void; onAll: () => void }) {
-  const d = quiz.data?.detail ?? null;
-  if (!hasSeat && !d?.hasQuizAccess)
-    return (
-      <div className={dl.kv} style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
-        <span>Senza licenza quiz</span>
-        {canGrant ? (
-          <Btn variant="secondary" loading={granting} onClick={onGrantSeat}>
-            Assegna la licenza
-          </Btn>
-        ) : null}
-      </div>
-    );
-  if (!d) return <p className={dl.none}>Non siamo riusciti a leggere i quiz. Riprova tra poco.</p>;
-  const rows: Array<[string, string]> = [
-    ["Preparazione", `${d.readinessScore}%`],
-    ["Simulazioni d'esame", d.examsTaken ? `${n(d.examsTaken)} · ${d.examsPassed} ${d.examsPassed === 1 ? "passata" : "passate"}` : "Nessuna"],
-    ["Domande fatte", `${n(d.coverage.attemptedCount)} di ${n(d.coverage.totalQuestions)}`],
-  ];
-  return (
-    <>
-      {rows.map(([k, v]) => (
-        <div key={k} className={dl.kv} style={{ minHeight: 52 }}>
-          <span>{k}</span>
-          <span>{v}</span>
-        </div>
-      ))}
-      <Btn variant="secondary" className={dl.more} onClick={onAll}>
-        Mostra argomenti e simulazioni
-      </Btn>
-    </>
-  );
-}
 
 const MON = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];

@@ -4,10 +4,10 @@ import { expect, test, type Page } from "@playwright/test";
  * Allievi v2 (piano plans/ui/003-allievi-v2.md) — i flussi principali, in sola
  * lettura: niente allievi creati né percorsi avviati, così gira anche su staging.
  *
- * 1. lista → ricerca → scheda (dialog sopra la lista) → «Tutte le guide» → ritorno alla lista
+ * 1. lista → ricerca → scheda (dialog sopra la lista) → pill Guide e una sotto-vista → ritorno alla lista
  *    (che resta montata, con la ricerca com'era);
  * 2. «Nuovo allievo» apre il foglio nel pannello unico e si chiude;
- * 3. «···» → «Chiave di accesso» mostra il codice.
+ * 3. la chiave in testata («Chiave di accesso») mostra il codice.
  */
 
 test.use({ viewport: { width: 1440, height: 900 } });
@@ -40,6 +40,10 @@ test("lista, ricerca, scheda e ritorno", async ({ page }) => {
   await expect(profile).toContainText(name);
   await expect(page).toHaveURL(/student=/);
   await expect(profile.getByRole("button", { name: "Prenota guida" })).toBeVisible({ timeout: 30_000 });
+  await profile.getByRole("tab", { name: "Guide" }).click();
+  await expect(profile.getByRole("heading", { name: "Guide fatte" })).toBeVisible();
+  await expect(page).toHaveURL(/pane=lessons/);
+  await profile.getByRole("tab", { name: "Panoramica" }).click();
 
   // la sotto-vista sta dentro il dialog e la freccia torna alla scheda
   await profile.getByRole("button", { name: "Modifica Percorso" }).click();
@@ -67,7 +71,6 @@ test("Nuovo allievo apre il foglio e si chiude", async ({ page }) => {
 
 test("Chiave di accesso mostra il codice", async ({ page }) => {
   await openList(page);
-  await page.getByRole("button", { name: "Altro" }).click();
-  await page.getByText("Chiave di accesso").click();
+  await page.getByRole("button", { name: "Chiave di accesso" }).click();
   await expect(page.getByTestId("invite-code-value").locator("b")).toBeVisible({ timeout: 20_000 });
 });

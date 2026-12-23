@@ -197,7 +197,7 @@ orologio.
   (testata e filtri compresi), un solo stato di caricamento, una sola
   dissolvenza di opacità di 240 ms con `Reveal`, mai spostamenti dal basso né
   cascate. Gli ossi si fanno con `SkGhost` (testo trasparente dentro la classe
-  vera): zero layout shift. Esempi: `StudentsSkeleton`, `ProfileSkeleton`.
+  vera): zero layout shift. Esempi: `StudentsSkeleton`, `DialogSkeleton`.
 - **Ricerca nelle barre delle pagine**: sempre `ExpandingSearch`
   (`components/ui/expanding-search.tsx`), un bottone con la lente che si
   allarga; mai un campo sempre aperto. Dentro le viste di scelta (elenco in

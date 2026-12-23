@@ -1068,7 +1068,7 @@ export function FormerView({
   rows: FormerStudentRow[];
   order: StudentNameOrder;
   openId: string | null;
-  onOpen: (id: string, assignName: boolean) => void;
+  onOpen: (id: string) => void;
   /** Prefetch del dettaglio: aprendo, il foglio è già pieno. */
   onHover?: (id: string) => void;
 }) {
@@ -1102,7 +1102,7 @@ export function FormerView({
             type="button"
             className={cn(s.trow, openId === r.userId && s.trowOn)}
             onPointerEnter={() => onHover?.(r.userId)}
-            onClick={() => onOpen(r.userId, !name)}
+            onClick={() => onOpen(r.userId)}
           >
             {name ? (
               <Face name={name} userId={r.userId} size={48} />

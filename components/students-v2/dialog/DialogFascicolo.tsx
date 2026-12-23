@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Allievi v2, scheda allievo: sezione e sotto-vista «Fascicolo» (piano plans/ui/003-allievi-v2.md,
+ * Allievi v2, scheda allievo: vista «Fascicolo» e voce aperta (piano plans/ui/003-allievi-v2.md,
  * fase 5). Anteprime `f-lista` e `f-voce`.
  *
  * Stessi dati della tab di oggi (GET `/api/students/[id]/fascicolo`, REG-865),
@@ -20,7 +20,6 @@ import { EntryBody } from "@/components/pages/Autoscuole/fascicolo/FascicoloEntr
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
 import { Layer, type LayerState } from "./ProfileDialog";
-import dl from "./dialog.module.css";
 import t from "../tabs.module.css";
 
 const cache = new Map<string, { data?: StaffFascicolo | null; inflight?: Promise<StaffFascicolo | null> }>();
@@ -37,9 +36,6 @@ export function loadFascicolo(studentId: string, force = false) {
     });
   return e.inflight;
 }
-
-/** I dati ci sono (anche in errore)? Un solo stato di caricamento, tenuto dalla scheda. */
-export const fascicoloLoaded = (studentId: string) => cache.get(studentId)?.data !== undefined;
 
 /** Lo legge la scheda, una volta; `reloadKey` cambia con la riga dell'allievo (fase, via, blocco): si rilegge. */
 export function useFascicolo(studentId: string, enabled: boolean, reloadKey: unknown) {
@@ -67,39 +63,6 @@ function FascRow({ r, onEntry }: { r: FascicoloRow; onEntry: (key: string) => vo
       <span>{r.label}</span>
       <span className={cn((r.strong || r.sentBack) && t.todo)}>{r.value}</span>
     </button>
-  );
-}
-
-/** La sezione «Fascicolo» della scheda: a che punto è e le prime voci, prima quelle da guardare. */
-export function FascicoloSummary({ view, onAll, onEntry, onGiveGo }: { view: StaffFascicolo | null | undefined; onAll: () => void } & Actions) {
-  if (!view) return <p className={dl.none}>Non siamo riusciti a leggere il fascicolo.</p>;
-  const rows = [...view.sections.data, ...view.sections.documents, ...view.sections.signatures];
-  const hot = (r: FascicoloRow) => (r.strong || r.sentBack ? 0 : 1);
-  const first = rows.map((r, i) => ({ r, i })).sort((a, b) => hot(a.r) - hot(b.r) || a.i - b.i).slice(0, 4);
-  const { lead } = view;
-  return (
-    <>
-      <div className={dl.kv} style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
-        <span>{lead.title}</span>
-        {lead.kind === "review" ? (
-          <Btn variant="secondary" onClick={() => onEntry(lead.entry)}>
-            {lead.cta}
-          </Btn>
-        ) : lead.kind === "go" ? (
-          <Btn variant="secondary" onClick={() => onGiveGo(view.goNote, view)}>
-            Dai il via
-          </Btn>
-        ) : null}
-      </div>
-      <div className={dl.cols1}>
-        {first.map(({ r }) => (
-          <FascRow key={r.id} r={r} onEntry={onEntry} />
-        ))}
-      </div>
-      <Btn variant="secondary" className={dl.more} onClick={onAll}>
-        Mostra tutto il fascicolo
-      </Btn>
-    </>
   );
 }
 

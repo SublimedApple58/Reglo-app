@@ -74,6 +74,7 @@ export function LessonItem({
     <button
       type="button"
       data-testid={testId}
+      data-route={route && hasRoute(route.thumb) ? "" : undefined}
       aria-current={on || undefined}
       onClick={onClick}
       className={cn(ROW, "cursor-pointer transition-colors duration-150 ease-v2", on ? "bg-[#f2f2f2]" : "hover:bg-[#f7f7f7]")}

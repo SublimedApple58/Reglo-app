@@ -1,6 +1,6 @@
 "use client";
 
-/** Vista ridotta della consorziata senza Reglo (REG-429) nel dialog: stesse scritture di `../AffiliateProfile.tsx`. */
+/** Vista ridotta della consorziata senza Reglo (REG-429) nel dialog: anagrafica e fase, niente guide. */
 
 import * as React from "react";
 
@@ -13,8 +13,7 @@ import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/stude
 import { cn } from "@/lib/utils";
 
 import type { Student, StudentsBoot } from "../model";
-import { PHASE_LABEL, licenseLine } from "../profile-model";
-import { CATEGORY_ORDER } from "../StudentProfile";
+import { CATEGORY_ORDER, PHASE_LABEL, licenseLine } from "../profile-model";
 import { Layer, ProfileDialog, Section, useStack } from "./ProfileDialog";
 import d from "./dialog.module.css";
 import { LineIcon } from "@/components/ui/line-icon";

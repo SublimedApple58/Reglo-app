@@ -1,12 +1,10 @@
 "use client";
 
 /**
- * La scheda allievo come grande dialog sopra la lista (prova del 23/12/2026,
- * piano ui/009 fase 18). A sinistra l'identità, ferma; a destra una colonna sola
- * a sezioni, che apre le sotto-viste dentro il dialog (`useStack`).
- *
- * La pagina di prima (`../StudentProfile.tsx`) resta intatta finché Tiziano non
- * approva: si riapre con `&scheda=pagina`. I contenuti dei fogli sono gli stessi.
+ * La scheda allievo: grande dialog sopra la lista (piano ui/009 fasi 18-19).
+ * A sinistra l'identità, ferma; a destra le pill (Panoramica, Guide, Quiz,
+ * Fascicolo) e, sopra, le sotto-viste con la freccia indietro (`useStack`).
+ * Il piede c'è solo nelle sotto-viste che salvano qualcosa.
  */
 
 import { LineIcon } from "@/components/ui/line-icon";
@@ -55,6 +53,7 @@ import { useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import type { Student, StudentsBoot } from "../model";
 import { patchProfile, useStudentProfile } from "../profile-cache";
 import {
+  CATEGORY_ORDER,
   PHASE_LABEL,
   bookingsLine,
   contactsLine,
@@ -76,8 +75,7 @@ import {
   type Register,
 } from "../profile-model";
 import { patchBoot } from "../students-cache";
-import { CATEGORY_ORDER, FactIcon, I } from "../StudentProfile";
-import { FascicoloSummary, FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
+import { FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
 import {
   GuideExtraLines,
   GuidesView,
@@ -92,15 +90,21 @@ import {
   type GuideFilter,
   type Lesson,
 } from "./DialogGuides";
-import { QuizSummary, QuizTab, SalaView, useQuiz } from "./DialogQuiz";
+import { QuizTab, SalaView, useQuiz } from "./DialogQuiz";
 import { DialogSkeleton } from "./DialogSkeleton";
-import { Layer, ProfileDialog, Section, useStack, type LayerState } from "./ProfileDialog";
+import { Layer, ProfileDialog, Section, TabsLayer, useStack, type LayerState } from "./ProfileDialog";
 import d from "./dialog.module.css";
 import p from "../profile.module.css";
 import s from "../students.module.css";
 
 /* ── icone ─────────────────────────────────────────────────────────────── */
 
+const IcoApp = () => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <rect x="6" y="2" width="12" height="20" rx="3" />
+    <path d="M11 18h2" />
+  </svg>
+);
 const IcoMinus = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
     <path d="M5 12h14" />
@@ -162,15 +166,13 @@ type Route =
   | { k: "lesson"; id: string }
   | { k: "levels" }
   | { k: "spots" }
-  | { k: "quiz" }
   | { k: "sala" }
-  | { k: "fascicolo" }
   | { k: "entry"; key: string };
-/** I link di prima (`&pane=`) aprono la scheda già sulla sotto-vista. */
-const routeFromPane = (pane: string | null): Route[] =>
-  pane === "lessons" || pane === "notes" || pane === "road" ? [{ k: "guides", f: "all" }] : pane === "fascicolo" ? [{ k: "fascicolo" }] : pane === "quiz" ? [{ k: "quiz" }] : [];
-const paneOf = (r: Route | undefined) =>
-  !r ? null : r.k === "guides" || r.k === "lesson" || r.k === "levels" || r.k === "spots" ? "lessons" : r.k === "fascicolo" || r.k === "entry" ? "fascicolo" : r.k === "quiz" || r.k === "sala" ? "quiz" : null;
+type Tab = "panoramica" | "guide" | "quiz" | "fascicolo";
+/** `&pane=` nell'URL (lo usano Road e i link di prima). */
+const tabFromPane = (pane: string | null): Tab =>
+  pane === "lessons" || pane === "notes" || pane === "road" ? "guide" : pane === "fascicolo" || pane === "quiz" ? pane : "panoramica";
+const PANE: Record<Tab, string | null> = { panoramica: null, guide: "lessons", quiz: "quiz", fascicolo: "fascicolo" };
 
 /** Nel nuovo percorso, le patenti che si prendono dopo (anteprima s-percorso); le altre in una vista a parte. */
 const NEXT_COMMON = ["AM", "A1", "A2", "A", "BE", "C"];
@@ -273,7 +275,8 @@ export function StudentDialog({
   };
 
   /* ── pannello ──────────────────────────────────────────────────────────── */
-  const nav = useStack<Route>(() => (typeof window === "undefined" ? [] : routeFromPane(new URLSearchParams(window.location.search).get("pane"))));
+  const nav = useStack<Route>(() => []);
+  const [picked, setTab] = React.useState<Tab>(() => (typeof window === "undefined" ? "panoramica" : tabFromPane(new URLSearchParams(window.location.search).get("pane"))));
   const { push, pop } = nav;
   const [busy, setBusy] = React.useState<string | null>(null);
   // bozze: ripartono da capo a ogni apertura del loro foglio
@@ -564,7 +567,7 @@ export function StudentDialog({
     router.push(`${pathname}?${q.toString()}`, { scroll: true });
   };
   const book = (type: "guida" | "esame") => go({ tab: "agenda", newFor: studentId, ...(type === "esame" ? { newType: "esame" } : {}) });
-  /* i dati delle sezioni partono subito, in parallelo; `pane` nell'URL segue la sotto-vista (il ritorno da Road la ritrova) */
+  /* i dati delle sezioni partono subito, in parallelo; `pane` nell'URL segue la pill (il ritorno da Road la ritrova) */
   const entered = React.useRef(false);
   const quizData = useQuiz(studentId);
   const fascicolo = useFascicolo(studentId, gestionale, row);
@@ -576,7 +579,7 @@ export function StudentDialog({
       live = false;
     };
   }, []);
-  const pane = paneOf(nav.routes[0]);
+  const pane = PANE[picked];
   React.useEffect(() => {
     if (!isOpen) return;
     const q = new URLSearchParams(window.location.search);
@@ -1511,7 +1514,7 @@ export function StudentDialog({
           )}
         </div>
         <div className={d.fact}>
-          <FactIcon>{I.phone}</FactIcon>
+          <IcoApp />
           <span>
             {appLine}
             {canInvite && (
@@ -1531,67 +1534,96 @@ export function StudentDialog({
     </>
   );
 
-  const nextUp = upcoming?.[0] ?? null;
-  const base = (
-    <Layer
-      covered={nav.depth > 0}
-      footer={
+  const tabs: Array<{ key: Tab; label: string; content: React.ReactNode }> = [
+    {
+      key: "panoramica",
+      label: "Panoramica",
+      content: (
         <>
-          {nextUp ? (
-            <span className={d.context}>
-              Prossima guida
-              <small>{whenShort(nextUp.startsAt)}</small>
-            </span>
-          ) : null}
-          <Btn variant="primary" size="lg" onClick={() => book("guida")}>
-            Prenota guida
-          </Btn>
-        </>
-      }
-    >
-      {hero}
-      {upcoming && (upcoming.length > 0 || !inTheory) ? (
-        <Section title="Prossime guide">
-          {upcoming.length ? upcoming.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
-          {upcoming.length > 3 ? all("Mostra tutte le prossime guide", upcoming.length, "future") : null}
-        </Section>
-      ) : null}
-      {manual && unpaid.length > 0 ? (
-        <Section title="Da pagare" n={unpaid.length}>
-          {unpaid.slice(0, 3).map((l) => line(l as Lesson, true))}
-          {unpaid.length > 3 ? all("Mostra tutte le guide da pagare", unpaid.length, "unpaid") : null}
-        </Section>
-      ) : null}
-      {lessons.length > 0 ? (
-        <Section title="Guide fatte">
-          {past.length ? past.slice(0, 4).map((l) => line(l)) : <p className={d.none}>Nessuna guida ancora</p>}
-          <GuideExtraLines extras={extras} onLevels={() => push({ k: "levels" })} onRoad={() => push({ k: "spots" })} />
-          {all("Mostra tutte le guide", lessons.length, "all")}
-        </Section>
-      ) : null}
-      {theoryEnabled !== false ? (
-        <Section title="Quiz">
-          <QuizSummary quiz={quizData} hasSeat={hasSeat} canGrant={(quiz?.available ?? 0) > 0} granting={busy === "seat"} onGrantSeat={() => void grantSeat()} onAll={() => push({ k: "quiz" })} />
-        </Section>
-      ) : null}
-      {gestionale ? (
-        <Section title="Fascicolo">
-          <FascicoloSummary view={fascicolo.view} onAll={() => push({ k: "fascicolo" })} onEntry={(key) => push({ k: "entry", key })} onGiveGo={giveGo} />
-        </Section>
-      ) : null}
-      <Section title="Dati">
-        {tiles.map((x) => (
-          <div key={x.k} className={d.kv}>
-            <span>{x.title}</span>
-            <span>{x.text}</span>
-            <Btn variant="secondary" aria-label={`Modifica ${x.title}`} onClick={() => reg && open(x.k)}>
-              Modifica
+          {hero}
+          <Section title="Prossime guide">
+            {upcoming?.length ? upcoming.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
+            <Btn variant="secondary" className={d.more} onClick={() => book("guida")}>
+              Prenota guida
             </Btn>
-          </div>
-        ))}
-      </Section>
-    </Layer>
-  );
+          </Section>
+          {manual && unpaid.length > 0 ? (
+            <Section title="Da pagare" n={unpaid.length}>
+              {unpaid.slice(0, 3).map((l) => line(l as Lesson, true))}
+              {unpaid.length > 3 ? all("Mostra tutte le guide da pagare", unpaid.length, "unpaid") : null}
+            </Section>
+          ) : null}
+          <Section title="Dati">
+            {tiles.map((x) => (
+              <div key={x.k} className={d.kv}>
+                <span>{x.title}</span>
+                <span>{x.text}</span>
+                <Btn variant="secondary" aria-label={`Modifica ${x.title}`} onClick={() => reg && open(x.k)}>
+                  Modifica
+                </Btn>
+              </div>
+            ))}
+          </Section>
+        </>
+      ),
+    },
+    {
+      key: "guide",
+      label: "Guide",
+      content: (
+        <>
+          {upcoming?.length ? (
+            <Section title="Prossime guide">
+              {upcoming.slice(0, 5).map((l) => line(l, true))}
+              {upcoming.length > 5 ? all("Mostra tutte le prossime guide", upcoming.length, "future") : null}
+            </Section>
+          ) : null}
+          <Section title="Guide fatte">
+            {past.length ? past.slice(0, 6).map((l) => line(l)) : <p className={d.none}>Nessuna guida ancora</p>}
+            {lessons.length ? all("Mostra tutte le guide", lessons.length, "all") : null}
+          </Section>
+          {extras.levels || extras.spots.length ? (
+            <Section title="Come va">
+              <GuideExtraLines extras={extras} onLevels={() => push({ k: "levels" })} onRoad={() => push({ k: "spots" })} />
+            </Section>
+          ) : null}
+        </>
+      ),
+    },
+    ...(theoryEnabled !== false
+      ? [
+          {
+            key: "quiz" as const,
+            label: "Quiz",
+            content: (
+              <QuizTab
+                quiz={quizData}
+                firstName={firstName}
+                theoryEnabled={theoryEnabled}
+                hasSeat={hasSeat}
+                onSala={() => push({ k: "sala" })}
+                canGrant={(quiz?.available ?? 0) > 0}
+                granting={busy === "seat"}
+                onGrantSeat={() => void grantSeat()}
+              />
+            ),
+          },
+        ]
+      : []),
+    ...(gestionale
+      ? [
+          {
+            key: "fascicolo" as const,
+            label: "Fascicolo",
+            content: (
+              <FascicoloTab view={fascicolo.view} reload={fascicolo.reload} onEntry={(key) => push({ k: "entry", key })} onGiveGo={giveGo} onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })} />
+            ),
+          },
+        ]
+      : []),
+  ];
+  // un link a una pill che qui non c'è (teoria spenta, senza Gestionale) apre la Panoramica
+  const tab = tabs.some((x) => x.key === picked) ? picked : "panoramica";
 
   const renderRoute = (route: Route, st: LayerState) => {
     const layer = { ...st, onBack: pop };
@@ -1637,33 +1669,8 @@ export function StudentDialog({
         return <LevelsView {...layer} extras={extras} />;
       case "spots":
         return <SpotsView {...layer} extras={extras} />;
-      case "quiz":
-        return (
-          <Layer {...layer}>
-            <h2 className={kit.ptitle}>Quiz</h2>
-            <div style={{ height: 24 }} />
-            <QuizTab
-              quiz={quizData}
-              firstName={firstName}
-              theoryEnabled={theoryEnabled}
-              hasSeat={hasSeat}
-              onSala={() => push({ k: "sala" })}
-              canGrant={(quiz?.available ?? 0) > 0}
-              granting={busy === "seat"}
-              onGrantSeat={() => void grantSeat()}
-            />
-          </Layer>
-        );
       case "sala":
         return <SalaView {...layer} studentId={studentId} quiz={quizData} />;
-      case "fascicolo":
-        return (
-          <Layer {...layer}>
-            <h2 className={kit.ptitle}>Fascicolo</h2>
-            <div style={{ height: 24 }} />
-            <FascicoloTab view={fascicolo.view} reload={fascicolo.reload} onEntry={(key) => push({ k: "entry", key })} onGiveGo={giveGo} onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })} />
-          </Layer>
-        );
       case "entry":
         return (
           <EntryView
@@ -1698,14 +1705,14 @@ export function StudentDialog({
           facts={[person?.email || "Nessuna email", phone || "Nessun telefono", appLine ?? "Usa l'app", ...(locations.length ? ["Sede dell'autoscuola"] : [])]}
           hero={Boolean(hero)}
           due={manual ? dueCount : 0}
-          theory={inTheory}
           done={row?.summary.completedLessons ?? 0}
           tiles={tiles.map((x) => x.title)}
-          sub={nav.depth > 0}
+          tabs={tabs.map((x) => x.label)}
+          tab={tab}
         />
       }
     >
-      {base}
+      <TabsLayer label="Scheda allievo" tabs={tabs} value={tab} onChange={setTab} covered={nav.depth > 0} />
       {nav.items.map((it) => (
         <React.Fragment key={it.id}>{renderRoute(it.route, { open: it.open, covered: it.covered, initial: it.initial })}</React.Fragment>
       ))}

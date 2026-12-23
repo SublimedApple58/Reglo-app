@@ -17,11 +17,10 @@ export function DialogSkeleton({
   facts,
   hero,
   due,
-  theory,
   done,
   tiles,
-  sub,
-  cta = true,
+  tabs,
+  tab = "panoramica",
 }: {
   name: string;
   meta: string;
@@ -30,20 +29,29 @@ export function DialogSkeleton({
   facts: string[];
   hero?: boolean;
   due: number;
-  theory?: boolean;
   done: number;
   tiles: string[];
-  /** Aperta già su una sotto-vista. */
-  sub?: boolean;
-  cta?: boolean;
+  /** Le pill in cima; senza (ex allievi) la colonna è una sola. */
+  tabs?: string[];
+  tab?: "panoramica" | "guide" | "quiz" | "fascicolo";
 }) {
   const sync = useSkSync();
   const rows = (n: number, state = false) => Array.from({ length: n }, (_, i) => <LessonItemSkeleton key={i} state={state} />);
   return (
     <DialogFrame
       style={sync}
-      back={sub}
-      footer={cta && !sub ? <SkBlock className="h-12 w-[160px]" /> : undefined}
+      tabs={
+        tabs ? (
+          <div className="flex gap-x-2 py-0.5">
+            {tabs.map((k) => (
+              <div key={k} className="relative h-10 px-4 text-[13px] font-medium leading-10">
+                <SkBlock className="absolute inset-0 rounded-full" />
+                <span className="invisible">{k}</span>
+              </div>
+            ))}
+          </div>
+        ) : undefined
+      }
       aside={
         <>
           <div className={d.who}>
@@ -84,62 +92,77 @@ export function DialogSkeleton({
         </>
       }
     >
-      {sub ? (
-        <>
-          <Title>Tutte le guide</Title>
-          {rows(7, true)}
-        </>
-      ) : (
-        <>
-          {hero ? (
-            <div className={p.hero} style={{ boxShadow: "inset 0 0 0 1px #ebebeb" }}>
-              <SkBlock className={p.heroArt} />
-              <div className={p.heroTx}>
-                <h3>
-                  <SkGhost>Pronto per l&apos;esame</SkGhost>
-                </h3>
-                <p>
-                  <SkGhost>Dal 11 settembre</SkGhost>
-                </p>
-              </div>
-            </div>
-          ) : null}
-          {theory ? null : (
-            <section className={d.section}>
-              <Title>Prossime guide</Title>
-              <p className={d.none}>
-                <SkGhost>Nessuna guida in programma</SkGhost>
-              </p>
-            </section>
-          )}
-          {due > 0 ? (
-            <section className={d.section}>
-              <Title>Da pagare {due}</Title>
-              {rows(Math.min(3, due))}
-              {due > 3 ? <SkBlock className={`${d.more} h-10 w-[250px]`} /> : null}
-            </section>
-          ) : null}
-          {done > 0 ? (
-            <section className={d.section}>
-              <Title>Guide fatte</Title>
-              {rows(Math.min(4, done), true)}
-              <SkBlock className={`${d.more} h-10 w-[200px]`} />
-            </section>
-          ) : null}
+      <div className={tabs ? "lg:pt-6" : undefined}>
+        {tab === "guide" ? (
           <section className={d.section}>
-            <Title>Dati</Title>
-            {tiles.map((k) => (
-              <div key={k} className={d.kv}>
-                <SkGhost>{k}</SkGhost>
-                <span>
-                  <SkGhost>Un valore di esempio qui</SkGhost>
-                </span>
-                <SkBlock className="h-10 w-[91px]" />
-              </div>
-            ))}
+            <Title>Guide fatte</Title>
+            {rows(6, true)}
           </section>
-        </>
-      )}
+        ) : tab !== "panoramica" ? (
+          <>
+            <SkBlock className="h-[96px] w-full rounded-[20px]" />
+            <div className="mt-6">
+              {Array.from({ length: 6 }, (_, i) => (
+                <div key={i} className={d.kv} style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
+                  <SkGhost>Codice fiscale</SkGhost>
+                  <SkGhost>Un valore</SkGhost>
+                </div>
+              ))}
+            </div>
+          </>
+        ) : (
+          <>
+            {hero ? (
+              <div className={p.hero} style={{ boxShadow: "inset 0 0 0 1px #ebebeb" }}>
+                <SkBlock className={p.heroArt} />
+                <div className={p.heroTx}>
+                  <h3>
+                    <SkGhost>Pronto per l&apos;esame</SkGhost>
+                  </h3>
+                  <p>
+                    <SkGhost>Dal 11 settembre</SkGhost>
+                  </p>
+                </div>
+              </div>
+            ) : null}
+            {tabs ? (
+              <section className={d.section}>
+                <Title>Prossime guide</Title>
+                <p className={d.none}>
+                  <SkGhost>Nessuna guida in programma</SkGhost>
+                </p>
+                <SkBlock className={`${d.more} h-10 w-[130px]`} />
+              </section>
+            ) : null}
+            {due > 0 ? (
+              <section className={d.section}>
+                <Title>Da pagare {due}</Title>
+                {rows(Math.min(3, due))}
+                {due > 3 ? <SkBlock className={`${d.more} h-10 w-[250px]`} /> : null}
+              </section>
+            ) : null}
+            {!tabs && done > 0 ? (
+              <section className={d.section}>
+                <Title>Guide</Title>
+                {rows(Math.min(4, done), true)}
+                <SkBlock className={`${d.more} h-10 w-[200px]`} />
+              </section>
+            ) : null}
+            <section className={d.section}>
+              <Title>Dati</Title>
+              {tiles.map((k) => (
+                <div key={k} className={d.kv}>
+                  <SkGhost>{k}</SkGhost>
+                  <span>
+                    <SkGhost>Un valore di esempio qui</SkGhost>
+                  </span>
+                  <SkBlock className="h-10 w-[91px]" />
+                </div>
+              ))}
+            </section>
+          </>
+        )}
+      </div>
     </DialogFrame>
   );
 }

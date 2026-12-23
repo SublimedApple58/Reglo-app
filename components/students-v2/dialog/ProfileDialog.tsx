@@ -19,6 +19,7 @@ import { createPortal } from "react-dom";
 
 import { IconBtn, IcoClose } from "@/components/agenda-v3/kit";
 import { Reveal } from "@/components/ui/skeleton-v2";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { BackGlyph } from "@/components/ui/v2/close-glyph";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { cn } from "@/lib/utils";
@@ -147,19 +148,19 @@ export function ProfileDialog({
 }
 
 /** L'impalcatura del dialog per lo skeleton: stesse colonne, stesse misure. */
-export function DialogFrame({ aside, footer, back, children, style }: { aside: React.ReactNode; footer?: React.ReactNode; back?: boolean; children: React.ReactNode; style?: React.CSSProperties }) {
+export function DialogFrame({ aside, tabs, children, style }: { aside: React.ReactNode; tabs?: React.ReactNode; children: React.ReactNode; style?: React.CSSProperties }) {
   const desktop = useIsDesktop();
   return (
     <div className={d.cols} style={style} aria-busy="true">
       {desktop ? <aside className={d.side}>{aside}</aside> : null}
       <div className={d.main}>
         <div className={d.layer}>
-          <div className={d.bar}>{back ? <span className={d.back}><BackGlyph /></span> : null}</div>
+          <div className={cn(d.bar, tabs ? d.barTabs : null)}>{desktop ? tabs : null}</div>
           <div className={d.scroll} style={{ overflow: "hidden" }}>
-            {!desktop && !back ? <div className={d.asideIn}>{aside}</div> : null}
+            {!desktop ? <div className={d.asideIn}>{aside}</div> : null}
+            {!desktop && tabs ? <div className={d.sticky}>{tabs}</div> : null}
             {children}
           </div>
-          {footer ? <div className={d.foot}>{footer}</div> : null}
         </div>
       </div>
     </div>
@@ -213,6 +214,48 @@ export function Layer({
         {c.children}
       </div>
       {c.footer ? <div className={d.foot}>{c.footer}</div> : null}
+    </div>
+  );
+}
+
+/**
+ * Il livello di base con le pill in cima (Panoramica, Guide, …). Le viste sono
+ * tutte montate, una sopra l'altra: al tocco si scambiano in dissolvenza (180 ms)
+ * e ognuna tiene il suo scorrimento. Il dialog non cambia mai altezza.
+ * Sotto 1024 l'identità scorre con la pagina e le pill restano in cima.
+ */
+export function TabsLayer<T extends string>({
+  tabs,
+  value,
+  onChange,
+  covered,
+  label,
+}: {
+  tabs: Array<{ key: T; label: string; content: React.ReactNode }>;
+  value: T;
+  onChange: (key: T) => void;
+  covered: boolean;
+  label: string;
+}) {
+  const asideIn = React.useContext(AsideCtx);
+  const pills = <UnderlineTabs ariaLabel={label} value={value} onChange={onChange} items={tabs} className="min-w-0" />;
+  const panes = tabs.map((x) => (
+    <div key={x.key} role="tabpanel" aria-label={x.label} className={asideIn ? d.paneIn : cn(d.scroll, d.pane)} data-on={x.key === value} inert={x.key !== value || undefined}>
+      {x.content}
+    </div>
+  ));
+  return (
+    <div className={d.layer} data-state={covered ? "under" : "in"} inert={covered || undefined}>
+      <div className={cn(d.bar, d.barTabs)}>{asideIn ? null : pills}</div>
+      {asideIn ? (
+        <div className={d.scroll}>
+          <div className={d.asideIn}>{asideIn}</div>
+          <div className={d.sticky}>{pills}</div>
+          {panes}
+        </div>
+      ) : (
+        <div className={d.panes}>{panes}</div>
+      )}
     </div>
   );
 }

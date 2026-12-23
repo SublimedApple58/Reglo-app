@@ -40,6 +40,11 @@ Il nome **non** resta su `User`: l'account è «Account eliminato» per tutti; i
 
 ## UI web
 
+Pagina Allievi v2 (`components/students-v2/`, quella predefinita; vedi `allievi-v2.md`):
+- `views.tsx` → `FormerView`: capsula «Ex allievi» accanto alle fasi, solo se ce n'è almeno uno; card «N guide da recuperare» e righe. Ricerca per nome e ordine valgono anche qui; filtri e selezione multipla no. Al passaggio sulla riga il dettaglio si precarica (`prefetchFormer`).
+- `dialog/FormerDialog.tsx` (dal 23/12/2026, al posto del pannello laterale): stesso grande dialog della scheda allievo, URL `?former=<userId>`. A sinistra nome, data di uscita, guide fatte, ore, da pagare; a destra Da pagare, Guide, Dati. Sotto-viste con la freccia: «Tutte le guide» (Tutte / Da pagare), la guida («Segna pagata» / «Segna da pagare»), il nome («Assegna» / «Modifica», col piede «Salva»). Un ex allievo senza nome si apre sulla scheda, con «Assegna» in Dati.
+
+Pagina di prima (consorzi, `?v2=0`):
 - `AutoscuoleStudentsPage.tsx`: tab «Ex allievi» nel `SegmentedPill` delle fasi (`PhaseTab = "ex"`), visibile solo se ce n'è almeno uno. Ricerca per nome e ordinamento A-Z valgono anche qui; filtri e selezione multipla no.
 - `components/pages/Autoscuole/FormerStudents.tsx`: riepilogo «Da recuperare», righe (avatar tratteggiato, badge motivo, ultima guida, saldo), scheda in `DetailPanel` in sola lettura con «Segna pagata» / «annulla» e «Assegna nome».
 - `AdminUsersPage.tsx`: la conferma di eliminazione di un allievo dice che passerà tra gli Ex allievi.
