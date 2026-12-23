@@ -146,7 +146,7 @@ export function QuizTab({
         <div className={t.qzRow}>
           <span>Simulazioni d&apos;esame</span>
           <b>
-            {n(d.examsTaken)} · {d.examsPassed} {d.examsPassed === 1 ? "passata" : "passate"}
+            {d.examsTaken ? `${n(d.examsTaken)} · ${d.examsPassed} ${d.examsPassed === 1 ? "passata" : "passate"}` : "0"}
           </b>
         </div>
         <div className={t.qzRow}>
