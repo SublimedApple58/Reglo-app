@@ -470,8 +470,8 @@ export function AbbonamentoPane() {
 
   return (
     <div className="v2-fade">
-      {/* Protagonista: il piano, card 24 con ombra card del mobile */}
-      <div className="max-w-[560px] rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]">
+      {/* Col piano: la card 24 con le voci e il totale. Senza piano: una riga, mai una card fine a sé stessa (piano ui/009). */}
+      <div className={plan ? "max-w-[560px] rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]" : "border-b border-line pb-4"}>
         {/* testata della `RowCard` del mobile: icona 3D, titolo e riga, comando secondario vero */}
         <div className="flex items-center gap-4">
           <Icon3D name="certificato" size={56} />

@@ -686,7 +686,7 @@ export default function BookingsTab({
       {/* ── Sotto-schede: sempre lo stesso componente, sempre montato ── */}
       <UnderlineTabs
         size="lg"
-        className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0"
+        className="mb-8 -mx-6 px-6 sm:mx-0 sm:px-0"
         items={subTabs}
         value={subTab}
         onChange={setSubTab}

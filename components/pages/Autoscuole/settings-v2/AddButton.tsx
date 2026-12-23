@@ -5,7 +5,7 @@ import { IcoPlus } from "@/components/agenda-v3/kit";
 
 /**
  * «+ Aggiungi …» delle testate di sezione: lo stesso bottone secondario di
- * `OutlineButton` (48, filo #222), con `data-testid` per gli e2e.
+ * `OutlineButton`: il secondario grigio delle azioni (piano ui/009: un solo stile), con `data-testid` per gli e2e.
  */
 export function AddButton({
   children,
@@ -24,7 +24,7 @@ export function AddButton({
       onClick={onClick}
       disabled={disabled}
       data-testid={testId}
-      className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-white disabled:active:scale-100"
+      className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8e8] active:scale-[0.98] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-[#f2f2f2] disabled:active:scale-100"
     >
       <IcoPlus size={16} />
       {children}

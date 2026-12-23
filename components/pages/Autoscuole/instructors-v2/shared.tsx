@@ -150,7 +150,7 @@ export function SectionHead({ title, sub, action }: { title: string; sub?: strin
   );
 }
 
-/** Bottone secondario vero (bordo #222), come «Aggiungi malattia». */
+/** Bottone secondario vero, come «Aggiungi malattia»: il grigio delle azioni (piano ui/009, un solo stile di secondario). */
 export function OutlineButton({
   children,
   onClick,
@@ -164,7 +164,7 @@ export function OutlineButton({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98]${className ? ` ${className}` : ""}`}
+      className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8e8] active:scale-[0.98]${className ? ` ${className}` : ""}`}
     >
       {children}
     </button>

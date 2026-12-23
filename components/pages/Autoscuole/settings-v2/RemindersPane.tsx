@@ -265,7 +265,7 @@ export function RemindersPane({
     <div data-testid="reminders-pane">
       <UnderlineTabs
         size="lg"
-        className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0"
+        className="mb-8 -mx-6 px-6 sm:mx-0 sm:px-0"
         items={REMINDER_TABS}
         value={tab}
         onChange={setTab}
