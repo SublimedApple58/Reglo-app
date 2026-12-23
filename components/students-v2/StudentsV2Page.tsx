@@ -95,7 +95,20 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   // la prova si confronta con la scheda di prima: `&scheda=pagina` la riapre com'era
   const asPage = searchParams.get("scheda") === "pagina";
   const profileId = asPage ? studentParam : null;
-  const dialog = asPage ? null : studentParam ? `s:${studentParam}` : formerParam ? `f:${formerParam}` : null;
+  const inUrl = asPage ? null : studentParam ? `s:${studentParam}` : formerParam ? `f:${formerParam}` : null;
+  // si apre e si chiude SUBITO al tocco: l'URL (e il router, che ci mette di più) segue
+  const [dialog, setDialog] = React.useState(inUrl);
+  React.useEffect(() => setDialog(inUrl), [inUrl]);
+  React.useEffect(() => {
+    const onPop = () => {
+      const q = new URLSearchParams(window.location.search);
+      if (q.get("scheda") === "pagina") return;
+      setDialog(q.get("student") ? `s:${q.get("student")}` : q.get("former") ? `f:${q.get("former")}` : null);
+    };
+    // in cattura: prima del router
+    window.addEventListener("popstate", onPop, true);
+    return () => window.removeEventListener("popstate", onPop, true);
+  }, []);
   // il dialog resta montato mentre si richiude verso la riga
   const [mounted, setMounted] = React.useState(dialog);
   if (dialog && dialog !== mounted) setMounted(dialog);
@@ -254,19 +267,23 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       listScroll.current = window.scrollY;
       pushed.current = true;
       window.history.pushState(null, "", `${pathname}?${q.toString()}`);
+      if (q.get("scheda") !== "pagina") setDialog(`s:${id}`);
     },
     [pathname],
   );
   const closeStudent = React.useCallback(() => {
     if (pushed.current) {
       pushed.current = false;
-      window.history.back();
+      setDialog(null);
+      // un fotogramma di vantaggio: lo zoom di chiusura è già partito quando il router lavora
+      requestAnimationFrame(() => setTimeout(() => window.history.back()));
       return;
     }
     const q = new URLSearchParams(window.location.search);
     q.delete("student");
     q.delete("former");
     q.delete("pane");
+    setDialog(null);
     window.history.pushState(null, "", `${pathname}?${q.toString()}`);
   }, [pathname]);
   const openFormer = React.useCallback(
@@ -277,20 +294,21 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       listScroll.current = window.scrollY;
       pushed.current = true;
       window.history.pushState(null, "", `${pathname}?${q.toString()}`);
+      setDialog(`f:${userId}`);
     },
     [pathname],
   );
   // col dialog la lista non si muove: se «Indietro» fa riportare in cima dal router, si rimette dov'era
   const hadDialog = React.useRef(false);
   React.useLayoutEffect(() => {
-    if (!dialog && hadDialog.current) {
+    if (!inUrl && hadDialog.current) {
       const y = listScroll.current;
       const id = requestAnimationFrame(() => window.scrollY !== y && window.scrollTo(0, y));
       hadDialog.current = false;
       return () => cancelAnimationFrame(id);
     }
-    if (dialog) hadDialog.current = true;
-  }, [dialog]);
+    if (inUrl) hadDialog.current = true;
+  }, [inUrl]);
   // in cima all'apertura, lo scorrimento di prima al ritorno (prima del disegno)
   const wasProfile = React.useRef(profileId);
   // la lista riappare in dissolvenza solo tornando dalla scheda, mai alla prima apertura (ci pensa Reveal)

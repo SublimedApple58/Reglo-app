@@ -78,7 +78,7 @@ export function ProfileDialog({
   exited.current = onExited;
   React.useEffect(() => {
     if (open) return;
-    const t = window.setTimeout(() => exited.current(), EXIT_MS);
+    const t = window.setTimeout(() => exited.current(), EXIT_MS + 60);
     return () => window.clearTimeout(t);
   }, [open]);
 
