@@ -1154,7 +1154,7 @@ export const IcoKey = ({ size = 18 }: { size?: number }) => (
 /** Le righe vuote della lista: tabella sul desktop, righe del mobile sul telefono. */
 export function ListSkeleton({ selectable = true }: { selectable?: boolean }) {
   const desktop = useIsDesktop();
-  if (desktop) return <SkTable lead={selectable ? SELECT_COL : undefined} cols={["30%", "16%", "18%", "16%", "auto"]} rows={9} />;
+  if (desktop) return <SkTable lead={selectable ? SELECT_COL : undefined} cols={["25%", "13%", "11%", "15%", "auto"]} rows={9} />;
   return (
     <div className={s.list} aria-busy="true" aria-label="Caricamento degli allievi">
       {Array.from({ length: 10 }).map((_, i) => (
@@ -1210,7 +1210,8 @@ export function StudentsBodySkeleton({ tabs, lead }: { tabs: TabStub[]; lead: bo
         {tabs.map((t) => (
           <span key={t.v} className={cn(s.phx, t.v === "pratica" && s.on, t.right && s.phRight)}>
             {t.label}
-            <SkBar w={14} h={12} style={{ alignSelf: "center", opacity: t.v === "pratica" ? 0.35 : 1 }} />
+            {/* il numero arriva coi dati: al suo posto un osso visibile sulla capsula (grigia o nera) */}
+            <span aria-hidden style={{ width: 16, height: 12, borderRadius: 6, alignSelf: "center", background: t.v === "pratica" ? "rgba(255,255,255,0.28)" : "rgba(0,0,0,0.08)" }} />
           </span>
         ))}
       </div>
