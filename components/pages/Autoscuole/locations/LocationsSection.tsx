@@ -1,18 +1,19 @@
 "use client";
 
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
+import { readSettings } from "@/lib/autoscuole/settings-read";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
-import { Skeleton } from "@/components/ui/skeleton";
 import { IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { IcoChevR, OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { getAutoscuolaSettings, updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
+import { updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import {
   locationsByLicenseEnabled,
   parseLicenseTransmissions,
 } from "@/lib/autoscuole/location-for-license";
-import { FadeIn } from "@/components/ui/fade-in";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LocationPanel, type LocationFormValues, type LocationPanelState } from "./LocationPanel";
 import { SedeCoverCard } from "./SedeCoverCard";
@@ -70,14 +71,15 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/autoscuole/locations", { cache: "no-store" });
-      const json = await res.json();
+      const [json, settings] = await Promise.all([
+        fetch("/api/autoscuole/locations", { cache: "no-store" }).then((res) => res.json()),
+        readSettings("settings"),
+      ]);
       if (!json.success) {
         toast.error({ description: json.message ?? "Errore nel caricamento." });
         return;
       }
       setLocations(json.data ?? []);
-      const settings = await getAutoscuolaSettings();
       if (settings.success && settings.data) {
         setByLicenseStored(settings.data.locationsByLicense);
         // Stesso oggetto se i valori non cambiano: `load` dipende da `toast`, e
@@ -293,28 +295,13 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
     />
   );
 
-  if (loading) {
-    return (
-      <div>
-        <Skeleton className="h-[26px] w-24" />
-        <div className="mt-4 flex flex-col gap-10 sm:flex-row">
-          <Skeleton className="h-[200px] w-full rounded-[var(--radius)] sm:w-[300px]" />
-          <div className="flex-1">
-            <Skeleton className="h-5 w-28" />
-            <Skeleton className="mt-2 h-4 w-64" />
-            <Skeleton className="mt-10 h-5 w-24" />
-            <Skeleton className="mt-2 h-4 w-20" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   // ── Onboarding: sede non ancora impostata/configurata (proto #config-tab-sede) ──
   if (!sede || !sedeConfigured) {
     return (
       <>
-        <FadeIn className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-10 text-center">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-10 text-center">
           <Image
             src="/images/settings/sede-autoscuola.png"
             alt=""
@@ -332,7 +319,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
           <Button type="button" size="bare" onClick={startEditSede} className="px-[26px] py-[13px] text-[15px]">
             Imposta la sede
           </Button>
-        </FadeIn>
+        </div>
         {panel}
       </>
     );
@@ -341,11 +328,11 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
   const sedeAddress = sede.isPrecise && sede.address ? sede.address : "posizione generica";
 
   return (
-    <FadeIn>
+    <div>
       {/* ── Sede: copertina larga in alto e righe sotto, come la «Sede principale» del mobile ── */}
       <section className="mt-2">
         <SectionHead title="Sede principale" />
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="mt-4 flex flex-col gap-6">
           <SedeCoverCard
             name={sede.name}
             coverPhotoUrl={sede.coverPhotoUrl ?? null}
@@ -482,6 +469,13 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
       </Menu>
 
       {panel}
-    </FadeIn>
+    </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="locations" />}>
+      {loading ? null : body()}
+    </Reveal>
   );
 }

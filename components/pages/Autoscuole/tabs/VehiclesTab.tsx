@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { rememberShape } from "@/lib/ui/shape-memory";
 import { AnimatePresence, motion } from "motion/react";
 import React from "react";
 import { cn } from "@/lib/utils";
@@ -153,6 +154,11 @@ export default function VehiclesTab({
     closeDetail();
   };
   const rightPane = desktop && (showOptions || !detailVehicle || !vehiclesEnabled) ? "options" : detailVehicle ? "detail" : null;
+  // lo skeleton della prossima apertura avrà le stesse misure
+  const hasLead = vehicles.some((v) => hoursText(v).strong);
+  React.useEffect(() => {
+    if (vehicles.length) rememberShape("vehicles", { lead: hasLead, n: vehicles.length });
+  }, [vehicles.length, hasLead]);
   const TABS = [
     { key: "disp" as const, label: "Disponibilità" },
     { key: "dettagli" as const, label: "Dettagli" },
@@ -285,11 +291,6 @@ export default function VehiclesTab({
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
-            {vehiclesEnabled ? (
-              <p className="mt-1 text-[15px] leading-5 text-ink-2">
-                {vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`} nell&apos;autoscuola
-              </p>
-            ) : null}
           </div>
           {vehiclesEnabled ? (
             <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">

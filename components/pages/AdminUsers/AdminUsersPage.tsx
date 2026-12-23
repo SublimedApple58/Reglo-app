@@ -5,7 +5,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
-import { FadeIn } from "@/components/ui/fade-in";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
@@ -242,13 +241,20 @@ export function AdminUsersPage({
     });
   }, [users]);
 
+  const searching = searchOpen || searchValue.length > 0;
+  const invited = users.filter((u) => u.status === "invited").length;
+
   return (
     <div className="w-full" data-testid="admin-users-page">
-      <FadeIn className="page-in-shell">
+      {/* una sola dissolvenza al posto dello skeleton (`loading.tsx`), senza spostamenti */}
+      <div className="v2-reveal page-in-shell">
         {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
-        <div className="flex min-h-12 items-center gap-3">
+        <div className="flex min-h-12 items-center gap-3 max-sm:flex-wrap max-sm:gap-2">
           <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
+          {/* sul telefono due righe: titolo e azioni, poi ricerca e filtri */}
+          <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
           <ExpandingSearch
+            className="max-sm:order-3"
             value={searchValue}
             onChange={setSearchValue}
             open={searchOpen}
@@ -259,13 +265,13 @@ export function AdminUsersPage({
             placeholder="Cerca per nome o email"
             ariaLabel="Cerca utenti"
           />
-          <Button type="button" variant="secondary" onClick={toggleSort} aria-pressed={sort === "name"}>
+          <Button type="button" variant="secondary" className={cn("max-sm:order-4", searching && "max-sm:hidden")} onClick={toggleSort} aria-pressed={sort === "name"}>
             <IconSortAZ aria-hidden size={20} stroke={1.6} />
             {sort === "name" ? "A-Z" : "Più recenti"}
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button type="button" variant="secondary">
+              <Button type="button" variant="secondary" className={cn("max-sm:order-5", searching && "max-sm:hidden")}>
                 <LineIcon name="sliders" size={20} />
                 {roleFilter ? ROLE_LABELS[roleFilter] : "Filtri"}
               </Button>
@@ -326,13 +332,10 @@ export function AdminUsersPage({
             </Button>
           )}
         </div>
-        <p className="mt-1 text-t-meta tabular-nums text-ink-2">
-          {total} {total === 1 ? "utente" : "utenti"} nell&apos;autoscuola
-          {(() => {
-            const n = users.filter((u) => u.status === "invited").length;
-            return n ? <span className="text-ink">{` · ${n === 1 ? "1 invito da accettare" : `${n} inviti da accettare`}`}</span> : null;
-          })()}
-        </p>
+        {/* niente contatori sotto il titolo: solo gli inviti, che sono una cosa da fare */}
+        {invited ? (
+          <p className="mt-1 text-t-meta tabular-nums text-ink">{invited === 1 ? "1 invito da accettare" : `${invited} inviti da accettare`}</p>
+        ) : null}
 
         {/* Piano ui/009: sul desktop una tabella (gli inviti in cima), sul telefono le righe. */}
         {users.length ? (
@@ -430,7 +433,7 @@ export function AdminUsersPage({
             </button>
           </div>
         )}
-      </FadeIn>
+      </div>
 
       {/* ── Detail panel utente ── */}
       <DetailPanel

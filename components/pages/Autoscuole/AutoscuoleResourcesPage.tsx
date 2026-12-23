@@ -1,5 +1,8 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import { setInstructorColor } from "@/components/ui/instructor-colors-store";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import {
@@ -80,14 +83,10 @@ import { RoadSettingsPane } from "./RoadSettingsPane";
 import { SalaQuizSettingsPane } from "./SalaQuizSettingsPane";
 import { BusinessInfoPane } from "./tabs/BusinessInfoPane";
 import {
-  getAutoscuolaInstructors,
-  getAutoscuolaVehicles,
   createAutoscuolaVehicle,
   updateAutoscuolaVehicle,
-  getAutoscuolaVehicleWeeklyAvailabilities,
   setAutoscuolaVehicleWeeklyAvailability,
   deleteAutoscuolaVehicleWeeklyAvailability,
-  getAutoscuolaInstructorWeeklyAvailabilities,
   setAutoscuolaInstructorWeeklyAvailability,
   deleteAutoscuolaInstructorWeeklyAvailability,
   updateAutoscuolaInstructor,
@@ -135,34 +134,6 @@ import { type CarColorKey, isCarColorKey } from "@/lib/autoscuole/road/car-color
 import { VehicleColorField } from "@/components/pages/Autoscuole/road/VehicleColorField";
 import { prefetchInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
 import { VehicleDetails, type VehiclePatch } from "@/components/pages/Autoscuole/vehicles-v2/VehicleDetails";
-import { SkBar, SkBlock, SkText } from "@/components/ui/skeleton-v2";
-import { FadeIn } from "@/components/ui/fade-in";
-
-/**
- * Skeleton locale del contenuto pane dell'overlay Impostazioni: righe flat
- * "titolo + descrizione + toggle tondo" separate da hairline, fedeli alle
- * liste reali delle pane (header/sidebar/titolo restano visibili).
- */
-function SettingsPaneSkeleton() {
-  // Sistema unico v2 (review 23/12/2026): stesse ossa e stesso respiro di tutte le sezioni, righe alte
-  // come quelle vere e l'interruttore 48 × 32 del Toggle.
-  return (
-    <div aria-busy="true" className="max-w-[640px]">
-      <SkText w={420} line={20} h={13} className="mb-8 max-w-full" />
-      <div className="flex flex-col">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className={cn("flex items-center justify-between gap-6 py-5", i < 4 && "border-b border-[#ebebeb]")}>
-            <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-              <SkBar w={[176, 152, 200, 168, 140][i]} h={14} />
-              <SkBar w={[288, 240, 260, 300, 220][i]} h={11} />
-            </div>
-            <SkBlock className="h-8 w-12 shrink-0 !rounded-full" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 type ResourceOption = { id: string; name: string };
 type InstructorDetail = { id: string; name: string; status: string; autonomousMode?: boolean; settings?: unknown; color?: string | null; inviteCode?: string | null; _count?: { assignedStudents: number } };
@@ -334,8 +305,8 @@ type ConfigPane =
 
 // Dipendenze dati per pane: chi legge i settings autoscuola, chi le risorse
 // (istruttori/veicoli/slot). Business e Fatturazione si caricano da sole.
-const PANES_NEEDING_SETTINGS: ConfigPane[] = ["bookings", "policy", "reminders", "locations", "vehicles"];
-const PANES_NEEDING_RESOURCES: ConfigPane[] = ["instructors", "vehicles", "aspetto"];
+const PANES_NEEDING_SETTINGS: ConfigPane[] = ["bookings", "policy", "reminders", "vehicles"];
+const PANES_NEEDING_RESOURCES: ConfigPane[] = ["instructors", "vehicles"];
 
 // Icone 1:1 dal proto (components/ui/proto-icons.tsx): lucide ha varianti
 // diverse dagli SVG del proto per quasi tutte le voci della sidebar.
@@ -721,10 +692,10 @@ export function AutoscuoleResourcesPage({
 
   const loadResources = React.useCallback(async () => {
     const [instructorRes, vehicleRes, instrWeeklyRes, vehicleWeeklyRes] = await Promise.all([
-      getAutoscuolaInstructors(),
-      getAutoscuolaVehicles(),
-      getAutoscuolaInstructorWeeklyAvailabilities(),
-      getAutoscuolaVehicleWeeklyAvailabilities(),
+      readSettings("instructors"),
+      readSettings("vehicles"),
+      readSettings("instructor-weeks"),
+      readSettings("vehicle-weeks"),
     ]);
 
     if (instructorRes.success && instructorRes.data) {
@@ -820,7 +791,7 @@ export function AutoscuoleResourcesPage({
   }, [affiliateReduced, configTab]);
 
   const loadSettings = React.useCallback(async () => {
-    const res = await getAutoscuolaSettings();
+    const res = await readSettings("settings");
     if (!res.success || !res.data) {
       toast.error({
         description: res.message ?? "Impossibile caricare le impostazioni autoscuola.",
@@ -956,7 +927,7 @@ export function AutoscuoleResourcesPage({
     if (!company || affiliateReduced) return;
     const primary: Array<Promise<void>> = [];
     if (PANES_NEEDING_SETTINGS.includes(configTab)) primary.push(ensureSettings());
-    if (PANES_NEEDING_RESOURCES.includes(configTab)) primary.push(ensureResources());
+    if (PANES_NEEDING_RESOURCES.includes(configTab) || configTab === "aspetto") primary.push(ensureResources());
     Promise.allSettled(primary).then(() => {
       ensureSettings();
       ensureResources();
@@ -970,7 +941,7 @@ export function AutoscuoleResourcesPage({
   React.useEffect(() => {
     if (!company || affiliateReduced) return;
     if (PANES_NEEDING_SETTINGS.includes(configTab)) ensureSettings();
-    if (PANES_NEEDING_RESOURCES.includes(configTab)) ensureResources();
+    if (PANES_NEEDING_RESOURCES.includes(configTab) || configTab === "aspetto") ensureResources();
   }, [company, affiliateReduced, configTab, ensureSettings, ensureResources]);
 
   // ── Auto-save Impostazioni (pattern unico di tutte le pane) ────────────────
@@ -1823,12 +1794,11 @@ export function AutoscuoleResourcesPage({
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
             )}
-            {!paneReady && <SettingsPaneSkeleton />}
             {paneLocked ? (
               <LockedSettingsPane pane={configTab} onDetailOpenChange={setInstructorsDetailOpen} />
             ) : (
-            <div className={paneReady ? undefined : "hidden"}>
-          <FadeIn>
+            // skeleton del riquadro toccato, poi una sola dissolvenza; i riquadri restano montati
+            <Reveal ready={paneReady} skeleton={<PaneSkeleton pane={configTab} />} keepMounted>
         <KeepAlivePane active={configTab === "profilo"} eager>
           <ProfiloPane />
         </KeepAlivePane>
@@ -1977,6 +1947,7 @@ export function AutoscuoleResourcesPage({
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "aspetto"} eager={mountAllPanes}>
           <AspettoSettingsPane
+            waitingInstructors={!hasLoadedOnce}
             instructors={instructors}
             changeInstructorColor={changeInstructorColor}
           />
@@ -1997,8 +1968,7 @@ export function AutoscuoleResourcesPage({
         <KeepAlivePane active={configTab === "voice"} eager={mountAllPanes}>
           <VoiceSettingsPane />
         </KeepAlivePane>
-          </FadeIn>
-            </div>
+            </Reveal>
             )}
           </div>
         </div>

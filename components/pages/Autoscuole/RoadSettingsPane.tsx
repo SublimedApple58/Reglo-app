@@ -1,11 +1,13 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import {
@@ -79,7 +81,7 @@ export function RoadSettingsPane() {
 
   React.useEffect(() => {
     let alive = true;
-    void getAutoscuolaSettings().then((res) => {
+    void readSettings("settings").then((res) => {
       if (!alive) return;
       if (res.success && res.data) {
         setItems(res.data.roadCustomMarkers ?? []);
@@ -193,6 +195,7 @@ export function RoadSettingsPane() {
   const left = ROAD_CUSTOM_MARKERS_MAX - count;
 
   return (
+    <Reveal ready={items !== null} skeleton={<PaneSkeleton pane="road" />} keepMounted>
     <div data-testid="road-settings-pane">
       {/* REG-656: senza l'indirizzo della sede il titolare viene fermato qui come nelle pagine Road. */}
       <RoadHeadquartersGate />
@@ -279,7 +282,7 @@ export function RoadSettingsPane() {
               disabled={!items || full}
               onClick={() => openPanel({ kind: "add" })}
               data-testid="road-custom-add"
-              className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98] disabled:cursor-default disabled:border-[#dddddd] disabled:text-[#b0b0b0] disabled:hover:bg-white disabled:active:scale-100"
+              className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8e8] active:scale-[0.98] disabled:cursor-default disabled:opacity-40"
             >
               <IcoPlus size={16} />
               Aggiungi
@@ -406,6 +409,7 @@ export function RoadSettingsPane() {
         </div>
       </SettingsSidePanel>
     </div>
+    </Reveal>
   );
 }
 

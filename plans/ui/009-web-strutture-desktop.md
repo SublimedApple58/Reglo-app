@@ -72,8 +72,9 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Tab Guide senza salto alla prima apertura; Road con testata, chip, colonne da desktop e skeleton totale (`road-frame.tsx`).
   - Correzioni di Tiziano delle 05:08 (23/12): `LessonItem` unico per le guide (tab Guide, Panoramica, ex allievi; `LessonTile` in Consorzio e scheda vecchia), mappa vera in copertina (`RouteCover`), pagamento come riga nei pannelli guida (scheda, Agenda, ex allievi), via il lime dai percorsi.
   - Segretaria: una GET sola (`/api/autoscuole/voice/overview`), skeleton totale, elenco e chiamata aperta, pannello sul telefono; il «Saluto» si cambia solo in Impostazioni → Segretaria.
+  - Impostazioni (tutti i riquadri), Istruttori, Veicoli, Sala quiz, Ore guida, Utenti e Notifiche: skeleton totale con le misure vere (`PaneSkeleton`), una sola dissolvenza, letture in parallelo (`readSettings`), via i contatori sotto i titoli. Telefono: striscia di Istruttori/Veicoli, testata di Utenti e pannello Notifiche sistemati a 390.
 - **In corso**: giro notturno sui «Principi di Tiziano».
-- **Prossimo passo**: blocco 2 (Istruttori e Veicoli, Ore guida, Utenti), blocco 3 (Sala quiz, Impostazioni, Notifiche). Ship su staging dopo ogni blocco. Mai produzione.
+- **Prossimo passo**: skeleton dell'Agenda (solo skeleton e CTA), poi controllo a schermo della CTA lime in Aula, backoffice e dialoghi. Mai produzione.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.

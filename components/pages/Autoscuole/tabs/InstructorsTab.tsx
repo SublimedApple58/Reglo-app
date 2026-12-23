@@ -1,10 +1,11 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { rememberShape } from "@/lib/ui/shape-memory";
 import React from "react";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   updateAutoscuolaInstructor,
-  getAutoscuolaInstructors,
 } from "@/lib/actions/autoscuole.actions";
 import { InstructorPublicationEditor } from "@/components/pages/Autoscuole/InstructorPublicationEditor";
 import { groupDaysByRanges, scheduleFromWeekly } from "@/lib/autoscuole/weekly-schedule";
@@ -12,8 +13,6 @@ import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CodiceTab } from "@/components/pages/Autoscuole/instructor-qr/CodiceTab";
 import { type RangeLocationOption } from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
-import { getAutoscuolaLocations } from "@/lib/actions/autoscuola-locations.actions";
-import { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import { availabilityByLocationEnabled } from "@/lib/autoscuole/location-availability";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { NameAvatar } from "@/components/ui/name-avatar";
@@ -151,7 +150,7 @@ export default function InstructorsTab({
   const picked = instructors.find((i) => i.id === selectedId) ?? null;
 
   const reloadInstructors = React.useCallback(async () => {
-    const res = await getAutoscuolaInstructors();
+    const res = await readSettings("instructors");
     if (res.success && res.data) setInstructors(res.data);
   }, [setInstructors]);
 
@@ -179,7 +178,7 @@ export default function InstructorsTab({
   knownIds.current = new Set(instructors.map((i) => i.id));
   const afterCreate = async () => {
     const before = knownIds.current;
-    const res = await getAutoscuolaInstructors();
+    const res = await readSettings("instructors");
     if (!res.success || !res.data) return;
     setInstructors(res.data);
     void refreshInstructorsOverview();
@@ -204,6 +203,12 @@ export default function InstructorsTab({
     : [];
   const activeTab: DetailTab = selected && tab === "codice" && !selected.autonomousMode ? "disp" : tab;
 
+  // lo skeleton della prossima apertura avrà le stesse misure
+  const missingHours = instructors.some((i) => weekOfPlain(i, instructorWeeklyAvailability));
+  React.useEffect(() => {
+    if (instructors.length) rememberShape("instructors", { lead: missingHours, n: instructors.length });
+  }, [instructors.length, missingHours]);
+
   return (
     <div data-testid="instructors-pane">
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
@@ -212,9 +217,6 @@ export default function InstructorsTab({
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Istruttori</h2>
-            <p className="mt-1 text-[15px] leading-5 text-ink-2">
-              {instructors.length === 1 ? "1 istruttore" : `${instructors.length} istruttori`} nell&apos;autoscuola
-            </p>
           </div>
           <div className="flex items-center gap-3">
             <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
@@ -381,7 +383,7 @@ function DisponibilitaTab({
   const [availabilityByLocationStored, setAvailabilityByLocationStored] = React.useState(false);
   React.useEffect(() => {
     let alive = true;
-    void Promise.all([getAutoscuolaLocations(), getAutoscuolaSettings()]).then(([locs, set]) => {
+    void Promise.all([readSettings("locations"), readSettings("settings")]).then(([locs, set]) => {
       if (!alive) return;
       if (locs.success && Array.isArray(locs.data)) {
         setRangeLocations(

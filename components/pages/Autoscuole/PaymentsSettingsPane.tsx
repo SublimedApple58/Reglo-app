@@ -1,12 +1,12 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
 import React from "react";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Toggle } from "@/components/ui/v2/toggle";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import { FADE, SettingRow, Stepper, useDebouncedCommit } from "@/components/pages/Autoscuole/settings-v2/atoms";
@@ -58,7 +58,7 @@ function PaymentsSettingsPane({
   React.useEffect(() => {
     let active = true;
     const load = async () => {
-      const res = await getAutoscuolaSettings();
+      const res = await readSettings("settings");
       if (!active) return;
       if (res.success && res.data) {
         setCreditFlowEnabled(Boolean(res.data.lessonCreditFlowEnabled));

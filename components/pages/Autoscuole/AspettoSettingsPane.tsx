@@ -1,10 +1,12 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import { Reorder, useDragControls } from "motion/react";
 
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import {
@@ -26,7 +28,6 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { INSTRUCTOR_COLOR_CHOICES } from "@/lib/autoscuole/instructor-colors";
 import { ColorSwatchPicker } from "@/components/ui/color-swatch-picker";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AgendaColorPanel, ChangeLink, Swatch } from "@/components/pages/Autoscuole/settings-v2/AgendaColorPanel";
@@ -152,13 +153,17 @@ function InstructorOrderRow<T extends AspettoInstructor>({
 export function AspettoSettingsPane<T extends AspettoInstructor>({
   instructors,
   changeInstructorColor,
+  waitingInstructors = false,
 }: {
   instructors: T[];
+  /** L'elenco sta ancora arrivando: lo skeleton del riquadro aspetta anche lui. */
+  waitingInstructors?: boolean;
   changeInstructorColor: (instructor: T, color: string | null) => Promise<void>;
 }) {
   const toast = useFeedbackToast();
 
   const [loading, setLoading] = React.useState(true);
+  const waiting = loading || waitingInstructors;
   const [criterion, setCriterion] = React.useState<AgendaColorCriterion>(DEFAULT_AGENDA_COLOR_CRITERION);
   const [overrides, setOverrides] = React.useState<AgendaColorOverrides>({});
   const [exceptions, setExceptions] = React.useState<AgendaColorExceptions>(() => asAgendaColorExceptions(null));
@@ -183,7 +188,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   React.useEffect(() => {
     let active = true;
     const load = async () => {
-      const res = await getAutoscuolaSettings();
+      const res = await readSettings("settings");
       if (!active) return;
       if (res.success && res.data) {
         setCriterion(res.data.agendaColorCriterion);
@@ -330,26 +335,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   const effectiveHex = (instructor: AspettoInstructor) =>
     instructor.color ?? INSTRUCTOR_COLOR_CHOICES[(alphaIndexById.get(instructor.id) ?? 0) % 8].hex;
 
-  if (loading) {
-    // Impalcatura vera: titoli e righe con le stesse misure.
-    return (
-      <div aria-busy>
-        <div className="mt-2 mb-2"><SkBar w={96} h={20} /></div>
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
-            <div className="min-w-0 flex-1">
-              <SkBar w={200} h={14} />
-              <SkBar w="60%" h={12} className="mt-2.5" />
-            </div>
-            <SkBar w={44} h={26} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   return (
-    <div data-testid="aspetto-settings-pane" className={FADE}>
+    <div data-testid="aspetto-settings-pane">
       {/* ── Agenda ── */}
       <section className="mt-2">
         <SectionHead title="Agenda" />
@@ -498,5 +487,12 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         save={saveColors}
       />
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!waiting} skeleton={<PaneSkeleton pane="aspetto" />}>
+      {!waiting ? body() : null}
+    </Reveal>
   );
 }

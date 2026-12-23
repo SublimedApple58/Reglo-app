@@ -1,5 +1,8 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import { useAtom } from "jotai";
@@ -9,11 +12,9 @@ import { cn } from "@/lib/utils";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { Button } from "@/components/ui/button";
-import { FadeIn } from "@/components/ui/fade-in";
-import { Skeleton } from "@/components/ui/skeleton";
 import { companyAtom } from "@/atoms/company.store";
-import { getCurrentCompany, updateCompanyName } from "@/lib/actions/company.actions";
-import { getMyProfile, updateProfile } from "@/lib/actions/user.actions";
+import { updateCompanyName } from "@/lib/actions/company.actions";
+import { updateProfile } from "@/lib/actions/user.actions";
 import { MaintenanceSection } from "@/components/pages/Autoscuole/settings/MaintenanceSection";
 
 type FieldId = "nome" | "autoscuola" | "telefono";
@@ -54,7 +55,7 @@ export function BusinessInfoPane() {
 
   React.useEffect(() => {
     let active = true;
-    Promise.all([getCurrentCompany(), getMyProfile()]).then(([companyRes, profileRes]) => {
+    Promise.all([readSettings("company"), readSettings("profile")]).then(([companyRes, profileRes]) => {
       if (!active) return;
       if (companyRes.success && companyRes.data) {
         setCompanyName(companyRes.data.name ?? "");
@@ -152,33 +153,8 @@ export function BusinessInfoPane() {
     }
   };
 
-  if (loading) {
-    return (
-      <div>
-        <div className="mb-10 flex justify-start">
-          <Skeleton className="size-[132px] rounded-full" />
-        </div>
-        <div className="flex flex-col">
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className={cn(
-                "flex items-start justify-between gap-6 py-5",
-                i < 3 && "border-b border-[#ebebeb]",
-              )}
-            >
-              <div className="min-w-0 flex-1">
-                <Skeleton className="h-4 w-40 max-w-full" />
-                <Skeleton className="mt-2.5 h-3.5 w-56 max-w-full" />
-              </div>
-              <Skeleton className="h-4 w-16 shrink-0" />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   const fields: FieldDef[] = [
     { id: "nome", label: "Nome e cognome", value: profile?.name ?? "" },
     { id: "autoscuola", label: "Nome Autoscuola", value: companyName },
@@ -191,7 +167,7 @@ export function BusinessInfoPane() {
   ];
 
   return (
-    <FadeIn>
+    <div>
       {/* ── Foto profilo ── */}
       <div className="mb-10 flex justify-start">
         <button
@@ -320,6 +296,13 @@ export function BusinessInfoPane() {
         {/* REG-773: in fondo all'account, lontano dai campi di tutti i giorni. */}
         {company?.name && <MaintenanceSection companyName={company.name} />}
       </div>
-    </FadeIn>
+    </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="business" />}>
+      {!loading ? body() : null}
+    </Reveal>
   );
 }

@@ -1,15 +1,16 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import Image from "next/image";
 
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Toggle } from "@/components/ui/v2/toggle";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { RowLink, SectionHead, compressDays, labelToMm, mmToLabel } from "@/components/pages/Autoscuole/instructors-v2/shared";
@@ -111,27 +112,6 @@ function TextArea({
   );
 }
 
-function PaneSkeleton() {
-  return (
-    <div aria-hidden>
-      {[0, 1].map((s) => (
-        <div key={s} className={s ? "mt-12" : "mt-2"}>
-          <SkBar w={120} h={22} />
-          {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
-              <div className="space-y-2">
-                <SkBar w={180} h={14} />
-                <SkBar w={300} h={12} />
-              </div>
-              <SkBar w={48} h={28} />
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 // ─── Main component ───────────────────────────────────────────────────────────
 
 /**
@@ -219,7 +199,7 @@ export function VoiceSettingsPane() {
   React.useEffect(() => {
     let active = true;
     const load = async () => {
-      const res = await getAutoscuolaSettings();
+      const res = await readSettings("settings");
       if (!active) return;
       if (res.success && res.data) {
         const d = res.data;
@@ -393,8 +373,8 @@ export function VoiceSettingsPane() {
 
   // ── Render ──
 
-  if (loading) return <PaneSkeleton />;
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   if (!voiceFeatureEnabled) {
     return <VoiceInactiveState hideTitle />;
   }
@@ -733,5 +713,12 @@ export function VoiceSettingsPane() {
 
       {tutorial}
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="voice" />}>
+      {!loading ? body() : null}
+    </Reveal>
   );
 }
