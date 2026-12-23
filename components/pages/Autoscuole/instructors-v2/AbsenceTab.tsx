@@ -6,7 +6,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { deleteInstructorFerie, deleteInstructorSickLeave } from "@/lib/actions/autoscuole.actions";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { Toggle } from "@/components/ui/v2/toggle";
-import { Btn, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn } from "@/components/agenda-v3/kit";
+import { DialogPanel } from "@/components/students-v2/dialog/ProfileDialog";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";
 import {
@@ -251,7 +252,7 @@ export function AbsenceTab({
 
   return (
     <div data-testid={`absence-${kind}`}>
-      <section className="mt-8">
+      <section>
         <SectionHead title={current.length ? "In corso e in arrivo" : c.title} action={<SecondaryButton onClick={openPanel}>{c.add}</SecondaryButton>} />
         {overview && !current.length ? (
           <div className="border-b border-[#ebebeb] py-6">
@@ -270,7 +271,7 @@ export function AbsenceTab({
       ) : null}
       {host &&
         createPortal(
-          <SidePanel
+          <DialogPanel
             open={open}
             onClose={() => setOpen(false)}
             contentKey={`absence-${kind}`}
@@ -312,7 +313,7 @@ export function AbsenceTab({
                 </div>
               ) : null}
             </div>
-          </SidePanel>,
+          </DialogPanel>,
           host,
         )}
     </div>

@@ -46,7 +46,8 @@ import { useUserPhotoUrl } from "@/components/ui/user-photo";
 import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
 import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Btn, Check, Choice, IcoSearch, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn, Check, Choice, IcoSearch } from "@/components/agenda-v3/kit";
+import { DialogPanel } from "@/components/students-v2/dialog/ProfileDialog";
 import { IcoChevL, IcoChevR, SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, TIME_FIELD, Tiles } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
@@ -898,7 +899,7 @@ export function AutonomaTab({
         ? createPortal(
             <>
               {/* Prenotazione degli allievi dall'app */}
-              <SidePanel
+              <DialogPanel
                 open={actorsOpen}
                 onClose={() => setActorsOpen(false)}
                 contentKey={`actors-${actorsView}`}
@@ -974,10 +975,10 @@ export function AutonomaTab({
                     );
                   })()
                 )}
-              </SidePanel>
+              </DialogPanel>
 
               {/* Modalità prenotazione */}
-              <SidePanel
+              <DialogPanel
                 open={modeOpen}
                 onClose={() => setModeOpen(false)}
                 contentKey="mode"
@@ -1002,10 +1003,10 @@ export function AutonomaTab({
                     />
                   </div>
                 </div>
-              </SidePanel>
+              </DialogPanel>
 
               {/* Assegna allievi */}
-              <SidePanel
+              <DialogPanel
                 open={assignOpen}
                 onClose={() => setAssignOpen(false)}
                 contentKey="assign"
@@ -1073,7 +1074,7 @@ export function AutonomaTab({
                     <p className="py-6 text-[14px] text-[#6a6a6a]">Nessun allievo trovato.</p>
                   )}
                 </div>
-              </SidePanel>
+              </DialogPanel>
             </>,
             host,
           )
@@ -1226,7 +1227,7 @@ function ParcoAllievi({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] overflow-hidden bg-white" role="dialog" aria-modal="true" aria-label="Parco Allievi">
+    <div className="fixed inset-0 z-[80] overflow-hidden bg-white" role="dialog" data-state="open" aria-modal="true" aria-label="Parco Allievi">
       {/* Testata */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-start justify-between px-7 py-[22px]">
         <div className="pointer-events-auto">

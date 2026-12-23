@@ -57,14 +57,25 @@ sono nascoste (`KeepAlivePane`): il cambio sezione è istantaneo.
 Rifatte 1:1 sulle tavole approvate da Tiziano. Nessuna scrittura nuova: stesse
 action e stesse route di prima.
 
+**Forma dal 23/12/2026 (Tiziano):** un elenco a tutta larghezza a righe (volto o
+miniatura, nome, una riga sotto) e la scheda nello stesso grande dialog degli
+allievi (`components/students-v2/dialog/ProfileDialog.tsx`): identità a sinistra,
+pill in cima a destra. Mai elenco e scheda affiancati. I pannelli di modifica nati
+qui (`DialogPanel`: assenze, giorni speciali, gestione autonoma) dentro il dialog
+diventano un livello con la freccia indietro. Le viste non in vista si montano a
+zoom finito (`useAfterZoom`); Indietro del browser chiude la scheda
+(`useCloseOnHistory`). La colonna delle Impostazioni è una lista piatta, senza
+titoli di gruppo.
+
 **Istruttori** (`tabs/InstructorsTab.tsx` + `components/pages/Autoscuole/instructors-v2/`)
-- Lista a tabella: avatar (`NameAvatar` o foto), nome ed email, settimana tipo
+- Elenco a righe: avatar (`NameAvatar` o foto), nome, sotto settimana tipo
   («Lun–Ven · 08:00–13:00», «A pubblicazione», «Orari da impostare» in nero),
   prossima assenza. Email e assenze arrivano da GET
   `/api/autoscuole/instructors/overview` (cache di modulo in `overview.ts`,
   prefetch all'apertura delle Impostazioni). La lista resta montata sotto la
   scheda.
-- Scheda: «‹ Istruttori», avatar 72, schede `UnderlineTabs size="lg"`.
+- Scheda: dialog con pill Disponibilità, Malattia, Ferie, Gestione autonoma, Codice
+  (l'ultima solo per chi gestisce i propri allievi).
 - Disponibilità: «Chi decide gli orari» (`SegmentedControl` Predefinita /
   A pubblicazione, salva `settings.availabilityMode`); con la predefinita
   `WeekEditor.tsx` (un giorno per riga, più fasce, copia sui giorni attivi,
@@ -79,9 +90,9 @@ action e stesse route di prima.
 - Gestione autonoma e Codice: invariate (fase 7 del piano).
 
 **Veicoli** (`tabs/VehiclesTab.tsx` + `vehicles-v2/VehicleDetails.tsx`)
-- Lista a tabella: miniatura (auto 3D di Reglo Road del colore del veicolo, o
-  della tinta dell'istruttore esclusivo; moto a linea), patente, uso, orari
-  («Segue l'istruttore», settimana, «In manutenzione»/«Disattivato» in nero).
+- Elenco a righe: miniatura (auto 3D di Reglo Road del colore del veicolo, o
+  della tinta dell'istruttore esclusivo; moto 3D), nome, sotto targa e patente; lo
+  stato urgente in nero al posto della targa. Uso e orari stanno nella scheda.
   Le opzioni (modulo veicoli, scelta libera del percorso + percorso di default,
   auto al seguito per le moto) stanno in fondo in «Opzioni».
 - Dettagli: righe con «Modifica» sul posto, una alla volta, ognuna salva solo

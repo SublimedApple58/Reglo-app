@@ -14,6 +14,7 @@ import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { Button } from "@/components/ui/button";
 import { IconDeviceDesktop } from "@tabler/icons-react";
+import { LineIcon } from "@/components/ui/line-icon";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton } from "@/components/pages/Autoscuole/settings-v2/AddButton";
@@ -53,7 +54,7 @@ export function SalaQuizSettingsPane() {
   const [stations, setStations] = React.useState<Station[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [origin, setOrigin] = React.useState("");
-  const [schede, setSchede] = React.useState<{ canRegenerate: boolean; regeneratedAt: string | null } | null>(null);
+  const [schede, setSchede] = React.useState<{ canRegenerate: boolean; count: number; regeneratedAt: string | null } | null>(null);
 
   // Pannello «Collega una postazione»: il codice si crea all'apertura.
   const [pairOpen, setPairOpen] = React.useState(false);
@@ -72,7 +73,7 @@ export function SalaQuizSettingsPane() {
     const res = await readSettings("sala-quiz");
     if (res.success) {
       setStations(res.data.stations);
-      setSchede({ canRegenerate: res.data.canRegenerateSchede, regeneratedAt: res.data.schedeRegeneratedAt });
+      setSchede({ canRegenerate: res.data.canRegenerateSchede, count: res.data.schedeCount, regeneratedAt: res.data.schedeRegeneratedAt });
       setError(null);
     } else setError(res.message ?? "Impossibile caricare le postazioni.");
   }, []);
@@ -221,21 +222,25 @@ export function SalaQuizSettingsPane() {
         )}
       </section>
 
-      {/* ── Schede ── */}
-      {schede?.canRegenerate ? (
-        <section className={`mt-12 ${FADE}`}>
-          <div data-testid="sala-quiz-schede">
-            <SectionHead
-              title="Schede"
-              sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : undefined}
-              action={
-                <span data-testid="sala-quiz-schede-regenerate">
-                  <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
-                    Rigenera
-                  </Button>
-                </span>
-              }
-            />
+      {/* ── Schede: solo se ce ne sono, con quante e quando ── */}
+      {schede?.canRegenerate && schede.count > 0 ? (
+        <section className={`mt-12 ${FADE}`} data-testid="sala-quiz-schede">
+          <SectionHead title="Schede" />
+          <div className="flex min-h-20 items-center gap-4 py-3">
+            <span className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-[#f2f2f2] text-ink">
+              <LineIcon name="clipboard" size={24} />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-[16px] leading-5 text-ink">{schede.count === 1 ? "1 scheda" : `${schede.count} schede`}</span>
+              <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2">
+                {schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "D'esame e per argomento"}
+              </span>
+            </span>
+            <span data-testid="sala-quiz-schede-regenerate">
+              <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
+                Rigenera
+              </Button>
+            </span>
           </div>
         </section>
       ) : null}

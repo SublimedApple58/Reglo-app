@@ -343,15 +343,6 @@ const CONFIG_PANE_GROUPS: Array<
   ],
 ];
 
-/** Titoli delle sezioni della colonna «Tu» (come le sezioni del Profilo mobile). */
-const PANE_GROUP_TITLES: Partial<Record<ConfigPane, string>> = {
-  profilo: "Autoscuola",
-  bookings: "Guide e allievi",
-  instructors: "Staff e veicoli",
-  voice: "Servizi",
-  abbonamento: "Piano",
-};
-
 /** Voci personali (ex Area personale): ci sono per tutti, anche in modalità
  *  «solo Segretaria» e per la consorziata senza Reglo. */
 const PERSONAL_PANES: ConfigPane[] = ["profilo", "abbonamento", "documenti"];
@@ -1771,36 +1762,31 @@ export function AutoscuoleResourcesPage({
             />
             {/* Piano ui/009: navigazione laterale da desktop, senza la card del profilo del telefono. */}
             <h1 className="mb-2 hidden text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">Impostazioni</h1>
+            {/* Lista piatta come le Impostazioni di Airbnb (Tiziano, 23/12/2026): nessun titolo di gruppo. */}
             <nav className="hidden lg:block" aria-label="Sezioni">
-              {paneGroups.map((group, groupIndex) => {
-                const rows = group;
-                if (!rows.length) return null;
-                return (
-                  <ListSection key={groupIndex} title={PANE_GROUP_TITLES[group[0]?.key] ?? null} nav className="mt-8">
-                    {rows.map((pane) => (
-                      <ListRow
-                        key={pane.key}
-                        icon={pane.icon}
-                        label={pane.label}
-                        onClick={() => goToPane(pane.key)}
-                        aria-current={configTab === pane.key ? "page" : undefined}
-                        chevron={false}
-                        className={cn("mx-0 min-h-[56px] w-full gap-[15px] px-[18px] py-3.5", configTab === pane.key && "bg-fill font-medium hover:bg-fill")}
-                      />
-                    ))}
-                  </ListSection>
-                );
-              })}
+              <ListSection nav className="mt-6">
+                {paneGroups.flat().map((pane) => (
+                  <ListRow
+                    key={pane.key}
+                    icon={pane.icon}
+                    label={pane.label}
+                    onClick={() => goToPane(pane.key)}
+                    aria-current={configTab === pane.key ? "page" : undefined}
+                    chevron={false}
+                    className={cn("mx-0 min-h-[46px] w-full gap-[15px] px-[18px] py-2", configTab === pane.key && "bg-fill font-medium hover:bg-fill")}
+                  />
+                ))}
+              </ListSection>
             </nav>
           </div>
 
           {/* ── Content ── */}
           <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
-            {/* Piano ui/009: Istruttori e Veicoli hanno elenco e scheda affiancati, quindi più larghi. */}
+            {/* Istruttori e Veicoli: elenco a tutta larghezza, la scheda si apre nel dialog. */}
             <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:pb-12", configTab === "instructors" || configTab === "vehicles" ? "max-w-[1120px] lg:pt-7" : "max-w-[860px] lg:pt-[33px]")}>
             {/* Istruttori e Veicoli v2 disegnano da sé la testata (titolo + ricerca e CTA). */}
             {!(configTab === "instructors" && (instructorsDetailOpen || !paneLocked)) &&
-              !(configTab === "vehicles" && (vehicleDetail !== null || !paneLocked)) && (
+              !(configTab === "vehicles" && !paneLocked) && (
               <h2 className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-foreground">
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
@@ -1839,7 +1825,6 @@ export function AutoscuoleResourcesPage({
             instructorWeeklyAvailability={instructorWeeklyAvailability}
             setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
             refreshAgenda={() => loadAvailability(date)}
-            onDetailOpenChange={setInstructorsDetailOpen}
           />
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "bookings"} eager={mountAllPanes}>

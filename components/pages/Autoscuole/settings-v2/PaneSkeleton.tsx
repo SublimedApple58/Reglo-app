@@ -228,7 +228,19 @@ function SalaQuizShape() {
         </div>
       </div>
       <div className="mt-12">
-        <Head title="Schede" action />
+        <Head title="Schede" />
+        <div className="flex min-h-20 items-center gap-4 py-3">
+          <SkBlock className="size-14 !rounded-[14px]" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] leading-5">
+              <G>312 schede</G>
+            </span>
+            <span className="mt-0.5 block text-[14px] leading-[18px]">
+              <G>D&apos;esame e per argomento</G>
+            </span>
+          </span>
+          <Ctl kind="btn" />
+        </div>
       </div>
     </div>
   );
@@ -254,10 +266,8 @@ function IconRow({ title, sub, btn }: { title: string; sub?: string; btn?: boole
   );
 }
 
-const Wk = ["Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì"];
-
-/** Istruttori e Veicoli: testata, striscia se l'ultima volta c'era, elenco a sinistra e scheda a destra. */
-function MasterDetail({ kind }: { kind: "instructors" | "vehicles" }) {
+/** Istruttori e Veicoli: testata, striscia se l'ultima volta c'era, elenco a tutta larghezza. */
+function PeopleList({ kind }: { kind: "instructors" | "vehicles" }) {
   const shape = useShape(kind, { lead: false, n: 6 });
   const people = kind === "instructors";
   const thumb = people ? <SkCircle size={48} /> : <SkBlock className="h-12 w-16 shrink-0 !rounded-[10px]" />;
@@ -271,63 +281,19 @@ function MasterDetail({ kind }: { kind: "instructors" | "vehicles" }) {
         </div>
       </div>
       {shape.lead ? <SkBlock className="mb-8 h-[168px] !rounded-card max-sm:h-[192px] lg:h-20" /> : null}
-      <div className="lg:grid lg:grid-cols-[320px_minmax(0,1fr)] lg:items-start lg:gap-12">
-        <div className="grid grid-cols-1 gap-x-10 md:grid-cols-2 lg:grid-cols-1">
-          {Array.from({ length: Math.min(Math.max(shape.n, 1), 9) }, (_, i) => (
-            <div key={i} className="flex min-h-[76px] items-center gap-4 py-3.5">
-              {thumb}
-              <span className="min-w-0 flex-1">
-                <span className="block text-[16px] leading-5">
-                  <G>{["Nome Cognome", "Nome e Cognome", "Nome Lungo"][i % 3]}</G>
-                </span>
-                <span className="mt-0.5 block text-[14px] leading-[18px]">
-                  <G>Lun–Ven · 08:00–13:00</G>
-                </span>
-              </span>
-            </div>
-          ))}
+      {Array.from({ length: Math.min(Math.max(shape.n, 1), 9) }, (_, i) => (
+        <div key={i} className="flex min-h-20 items-center gap-4 border-b border-[#ebebeb] py-3">
+          {thumb}
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] leading-5">
+              <G>{["Nome Cognome", "Nome e Cognome", "Nome Lungo"][i % 3]}</G>
+            </span>
+            <span className="mt-0.5 block text-[14px] leading-[18px]">
+              <G>Lun–Ven · 08:00–13:00</G>
+            </span>
+          </span>
         </div>
-        <div className="hidden min-w-0 lg:block">
-          <div className="mb-8 flex items-center gap-6">
-            {people ? <SkCircle size={72} /> : <SkBlock className="h-[84px] w-[112px] shrink-0" />}
-            <div className="min-w-0">
-              <div className="text-[32px] font-semibold leading-9 tracking-[-0.6px]">
-                <G>Nome Cognome</G>
-              </div>
-              <div className="mt-1.5 text-[16px]">
-                <G>nome.cognome@mail.it</G>
-              </div>
-            </div>
-          </div>
-          <Pills widths={people ? [105, 78, 63, 146, 75] : [105, 78]} className="mb-2" />
-          {people ? (
-            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 pb-6 pt-8">
-              <div className="w-full max-w-[420px]">
-                <div className="text-[16px] leading-5">
-                  <G>Chi decide gli orari</G>
-                </div>
-                <div className="mt-1 text-[14px] leading-[18px]">
-                  <G>Con «A pubblicazione» li pubblica l&apos;istruttore, ogni settimana.</G>
-                </div>
-              </div>
-              <SkBlock className="h-10 w-[256px] shrink-0 !rounded-full" />
-            </div>
-          ) : (
-            <div className="pt-8" />
-          )}
-          <Head title="Settimana tipo" />
-          {Wk.map((d) => (
-            <div key={d} className="grid grid-cols-[132px_1fr] gap-4 py-2 text-[16px] leading-[48px]">
-              <span>
-                <G>{d}</G>
-              </span>
-              <span>
-                <G>08:00 – 13:00</G>
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -338,7 +304,7 @@ export function PaneSkeleton({ pane }: { pane: string }) {
     switch (pane) {
       case "instructors":
       case "vehicles":
-        return <MasterDetail kind={pane} />;
+        return <PeopleList kind={pane} />;
       case "business":
         return <BusinessShape />;
       case "locations":
@@ -413,21 +379,16 @@ export function SettingsPageSkeleton({ pane: asked }: { pane?: string } = {}) {
       <Pills widths={[110, 170, 120]} className="px-4 pt-3 lg:hidden" />
       <div className="hidden shrink-0 border-r border-[#ebebeb] pb-12 pl-[67px] pr-10 pt-[33px] lg:block lg:w-[clamp(360px,27.8vw,476px)] xl:pr-[67px]">
         <h1 className="mb-2 text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Impostazioni</h1>
-        {[3, 6, 3].map((n, g) => (
-          <div key={g} className="mt-8">
-            <div className="text-[18px] font-semibold leading-6">
-              <G>Guide e allievi</G>
+        <div className="mt-6">
+          {Array.from({ length: 14 }, (_, i) => (
+            <div key={i} className="flex min-h-[46px] items-center gap-[15px] px-[18px]">
+              <SkBlock className="size-6 !rounded-[6px]" />
+              <span className="text-[16px] leading-5">
+                <G>{i % 2 ? "Informazioni aziendali" : "Sede e luoghi"}</G>
+              </span>
             </div>
-            {Array.from({ length: n }, (_, i) => (
-              <div key={i} className="flex min-h-[56px] items-center gap-[15px] px-[18px]">
-                <SkBlock className="size-6 !rounded-[6px]" />
-                <span className="text-[16px] leading-5">
-                  <G>{i % 2 ? "Informazioni aziendali" : "Sede e luoghi"}</G>
-                </span>
-              </div>
-            ))}
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
       <div className="min-w-0 flex-1 overflow-hidden">
         <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:pb-12", wide ? "max-w-[1120px] lg:pt-7" : "max-w-[860px] lg:pt-[33px]")}>

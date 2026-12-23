@@ -155,7 +155,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
     <div id="istr-tab-codice" data-testid="instructor-codice-tab" className="flex min-w-0 flex-col">
       <style>{PRINT_CSS + FADE_CSS}</style>
 
-      <section className="mt-8">
+      <section>
         <SectionHead
           title="Chiave istruttore"
           sub={`Chi si registra con questa chiave entra nell'autoscuola già assegnato a ${firstName}.`}

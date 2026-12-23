@@ -10,7 +10,8 @@ import {
 } from "@/lib/actions/autoscuole-availability.actions";
 import { rangesForWeekday } from "@/lib/autoscuole/weekly-schedule";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Btn, Check, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn, Check } from "@/components/agenda-v3/kit";
+import { DialogPanel } from "@/components/students-v2/dialog/ProfileDialog";
 import { RangeLocationSelect, type RangeLocationOption } from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";
@@ -426,7 +427,7 @@ export function SpecialDays({
       </div>
       {host &&
         createPortal(
-          <SidePanel
+          <DialogPanel
             open={open}
             onClose={close}
             contentKey="special-day"
@@ -438,7 +439,7 @@ export function SpecialDays({
             }
           >
             {panelBody}
-          </SidePanel>,
+          </DialogPanel>,
           host,
         )}
     </section>

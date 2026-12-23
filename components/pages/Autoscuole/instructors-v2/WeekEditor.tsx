@@ -183,9 +183,10 @@ export function WeekEditor({
           const ranges = schedule[d] ?? [];
           const name = DAY_NAME[d];
           return (
-            <div key={d} data-day-row={d} className="grid grid-cols-[132px_1fr_auto] items-start gap-4 py-2">
+            <div key={d} data-day-row={d} className="grid grid-cols-[minmax(0,1fr)_auto] items-start py-2 sm:grid-cols-[112px_minmax(0,1fr)_auto] sm:gap-x-4">
               <div className="text-[16px] leading-[48px] text-[#222222]">{name}</div>
-              <div className="flex min-w-0 flex-col gap-2">
+              {/* telefono: giorno e comandi sulla prima riga, le fasce sotto a tutta larghezza */}
+              <div className="flex min-w-0 flex-col gap-2 max-sm:order-last max-sm:col-span-2">
                 <AnimatePresence initial={false} mode="popLayout">
                   {ranges.length ? (
                     ranges.map((r, i) => (
@@ -195,7 +196,7 @@ export function WeekEditor({
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.16, ease: "easeOut" }}
-                        className="flex flex-wrap items-center gap-2"
+                        className="flex flex-wrap items-center gap-2 sm:flex-nowrap"
                       >
                         <TimeRangeFields
                           range={r}
@@ -203,7 +204,7 @@ export function WeekEditor({
                           label={`${name}, fascia ${mmToLabel(r.startMinutes)}–${mmToLabel(r.endMinutes)}`}
                         />
                         {locations ? (
-                          <div className="ml-2 w-[220px]">
+                          <div className="min-w-0 max-sm:order-last max-sm:w-full sm:ml-2 sm:max-w-[220px] sm:flex-1">
                             <RangeLocationSelect
                               value={r.locationId ?? null}
                               locations={locations}

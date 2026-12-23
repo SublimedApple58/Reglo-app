@@ -11,13 +11,15 @@
  * - `Layer`: un livello della colonna destra. Quello di base è la scheda; gli
  *   altri entrano da destra (push) con la freccia indietro. Il livello coperto
  *   resta montato: tornando, lo scorrimento è dov'era.
+ * - `DialogPanel`: un pannello di modifica nato altrove (Istruttori, Veicoli) che
+ *   dentro il dialog diventa un livello, fuori resta il pannello laterale.
  * - `useStack`: la pila delle sotto-viste. Mai un pannello sopra il dialog.
  */
 
 import * as React from "react";
 import { createPortal } from "react-dom";
 
-import { IconBtn, IcoClose } from "@/components/agenda-v3/kit";
+import { IconBtn, IcoClose, SidePanel } from "@/components/agenda-v3/kit";
 import { Reveal } from "@/components/ui/skeleton-v2";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { BackGlyph } from "@/components/ui/v2/close-glyph";
@@ -33,6 +35,8 @@ const ABOVE =
   '[data-radix-popper-content-wrapper],[role=menu][aria-hidden="false"],[role=dialog][data-state="open"],[role=alertdialog][data-state="open"],section[role=dialog][aria-hidden="false"]';
 
 const AsideCtx = React.createContext<React.ReactNode>(null);
+/** La colonna destra, per i livelli aperti da dentro una vista; `n` = quanti sono aperti. */
+const LayersCtx = React.createContext<{ host: HTMLElement | null; n: number; cover: (by: 1 | -1) => void } | null>(null);
 
 export function ProfileDialog({
   open,
@@ -62,6 +66,10 @@ export function ProfileDialog({
   React.useEffect(() => setHost(document.body), []);
   const box = React.useRef<HTMLElement>(null);
   const desktop = useIsDesktop();
+  const [main, setMain] = React.useState<HTMLElement | null>(null);
+  const [n, setN] = React.useState(0);
+  const cover = React.useCallback((by: 1 | -1) => setN((x) => x + by), []);
+  const layers = React.useMemo(() => ({ host: main, n, cover }), [main, n, cover]);
 
   // il punto da cui cresce: il centro della riga, in coordinate del dialog
   React.useLayoutEffect(() => {
@@ -136,8 +144,10 @@ export function ProfileDialog({
         <Reveal ready={ready} skeleton={skeleton} className={d.fill}>
           <div className={cn(d.cols, !aside && d.single)}>
             {aside && desktop ? <aside className={d.side}>{aside}</aside> : null}
-            <div className={d.main}>
-              <AsideCtx.Provider value={desktop ? null : aside}>{children}</AsideCtx.Provider>
+            <div ref={setMain} className={d.main}>
+              <LayersCtx.Provider value={layers}>
+                <AsideCtx.Provider value={desktop ? null : aside}>{children}</AsideCtx.Provider>
+              </LayersCtx.Provider>
             </div>
           </div>
         </Reveal>
@@ -227,6 +237,35 @@ export function Layer({
 }
 
 /**
+ * Stesse proprietà di `SidePanel`. Dentro il dialog entra da destra come livello
+ * con la freccia indietro; fuori, o con `z` (sopra un'altra vista a tutto
+ * schermo), resta il pannello laterale.
+ */
+export function DialogPanel(props: React.ComponentProps<typeof SidePanel>) {
+  const ctx = React.useContext(LayersCtx);
+  const inside = ctx !== null && props.z == null;
+  const cover = ctx?.cover;
+  const on = inside && props.open;
+  React.useEffect(() => {
+    if (!on || !cover) return;
+    cover(1);
+    return () => cover(-1);
+  }, [on, cover]);
+  if (!inside) return <SidePanel {...props} />;
+  if (!ctx.host) return null;
+  return createPortal(
+    <AsideCtx.Provider value={null}>
+      <Layer open={props.open} onBack={props.onClose} right={props.right} footer={props.footer}>
+        <div key={props.contentKey} className="v2-fade">
+          {props.children}
+        </div>
+      </Layer>
+    </AsideCtx.Provider>,
+    ctx.host,
+  );
+}
+
+/**
  * Il livello di base: in cima `lead` (la protagonista, vale per tutte le viste),
  * sotto le pill (Panoramica, Guide, …), ferme tutte e due. Le viste sono
  * tutte montate, una sopra l'altra: al tocco si scambiano in dissolvenza (180 ms)
@@ -238,16 +277,18 @@ export function TabsLayer<T extends string>({
   tabs,
   value,
   onChange,
-  covered,
+  covered: coveredBy = false,
   label,
 }: {
   lead?: React.ReactNode;
   tabs: Array<{ key: T; label: string; content: React.ReactNode }>;
   value: T;
   onChange: (key: T) => void;
-  covered: boolean;
+  covered?: boolean;
   label: string;
 }) {
+  const inner = React.useContext(LayersCtx)?.n ?? 0;
+  const covered = coveredBy || inner > 0;
   const asideIn = React.useContext(AsideCtx);
   const pills = <UnderlineTabs ariaLabel={label} value={value} onChange={onChange} items={tabs} className="min-w-0" />;
   const panes = tabs.map((x) => (
@@ -325,4 +366,22 @@ export function useStack<R>(start: () => R[]) {
     push,
     pop,
   };
+}
+
+/** Falso mentre il dialog si apre: le viste non in vista si montano a zoom finito, così non lo rallentano. */
+export function useAfterZoom() {
+  const [done, setDone] = React.useState(false);
+  React.useEffect(() => {
+    const t = window.setTimeout(() => setDone(true), 340);
+    return () => window.clearTimeout(t);
+  }, []);
+  return done;
+}
+
+/** Per i dialog senza indirizzo proprio: Indietro e Avanti del browser li chiudono. */
+export function useCloseOnHistory(close: () => void) {
+  React.useEffect(() => {
+    window.addEventListener("popstate", close);
+    return () => window.removeEventListener("popstate", close);
+  }, [close]);
 }
