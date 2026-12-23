@@ -11,7 +11,6 @@ const base: SituationInput = {
   theoryExamAt: null,
   manualBlock: false,
   unpaidBlock: false,
-  canMarkPaid: true,
   hasNextExam: false,
   examToRecord: false,
   examReady: false,
@@ -52,14 +51,13 @@ describe("il punto della situazione dell'allievo", () => {
       for (const lead of [null, "review", "go", "missing", "complete"] as const)
         for (const available of [0, 3])
           for (const unpaidBlock of bools)
-            for (const hasNextExam of bools)
-              for (const canMarkPaid of bools) {
-                const d = lead && { lead, awaitingGo: lead === "go", revoked: false, incomplete: lead === "missing" };
-                const s = run({ phase, gestionale: true, dossier: d, quiz: { ...quiz, available }, unpaidBlock, hasNextExam, canMarkPaid });
-                expect(nav).not.toContain(s.hero?.action);
-              }
+            for (const hasNextExam of bools) {
+              const d = lead && { lead, awaitingGo: lead === "go", revoked: false, incomplete: lead === "missing" };
+              const s = run({ phase, gestionale: true, dossier: d, quiz: { ...quiz, available }, unpaidBlock, hasNextExam });
+              expect(nav).not.toContain(s.hero?.action);
+            }
     expect(run({ hasNextExam: true }).hero).toEqual({ kind: "exam", action: null });
-    expect(run({ unpaidBlock: true, canMarkPaid: false }).hero).toEqual({ kind: "unpaid", action: null });
+    expect(run({ unpaidBlock: true }).hero).toEqual({ kind: "unpaid", action: null });
     expect(run({ phase: "AWAITING", gestionale: true, dossier: null }).hero).toBeNull();
   });
 
@@ -103,7 +101,7 @@ describe("il punto della situazione dell'allievo", () => {
 
   it("il blocco per guide non pagate sta sopra l'esame, che scende nei passi", () => {
     const s = run({ unpaidBlock: true, examReady: true });
-    expect(s.hero).toEqual({ kind: "unpaid", action: "pay" });
+    expect(s.hero).toEqual({ kind: "unpaid", action: null });
     expect(s.steps).toEqual([{ kind: "book-exam", action: "book-exam" }]);
     expect(run({ unpaidBlock: true, hasNextExam: true }).steps).toEqual([{ kind: "exam", action: "agenda" }]);
   });

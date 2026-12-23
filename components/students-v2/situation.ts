@@ -38,8 +38,6 @@ export type SituationInput = {
   manualBlock: boolean;
   /** Prenotazioni ferme per guide non pagate (`unpaid_threshold`): si sblocca pagando. */
   unpaidBlock: boolean;
-  /** Ci sono guide che il server lascia segnare pagate a mano. */
-  canMarkPaid: boolean;
   hasNextExam: boolean;
   /** Esame di guida passato, senza esito e senza guide dopo. */
   examToRecord: boolean;
@@ -69,7 +67,7 @@ export type HeroKind =
   | "no-lesson"
   | "licensed";
 
-export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz" | "pay";
+export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz";
 /** Navigazioni: solo nei passi. */
 export type HeroAction = Exclude<SituationAction, "entry" | "agenda" | "dossier" | "quiz">;
 export type StepKind = "review" | "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
@@ -102,8 +100,6 @@ export function studentSituation(i: SituationInput): Situation {
   // «Dai il via» resterebbe spento: chi parte da Teoria vuole una licenza e non ce ne sono
   const goStuck = i.phase === "AWAITING" && theoryOn && i.quiz?.signupStartPhase === "TEORIA" && !seats;
   const goAction: HeroAction | null = goStuck ? toPractice : "go";
-
-  const pay: HeroAction | null = i.canMarkPaid ? "pay" : null;
 
   const steps: Situation["steps"] = [];
   let hero: Situation["hero"];
@@ -148,7 +144,7 @@ export function studentSituation(i: SituationInput): Situation {
     hero = { kind: "licensed", action: null };
   } else {
     if (i.manualBlock) hero = { kind: "blocked", action: "unblock" };
-    else if (i.unpaidBlock) hero = { kind: "unpaid", action: pay };
+    else if (i.unpaidBlock) hero = { kind: "unpaid", action: null };
     else if (i.hasNextExam) hero = { kind: "exam", action: null };
     else if (i.examToRecord) hero = { kind: "exam-outcome", action: "outcome" };
     else if (i.examReady) hero = { kind: "ready", action: "book-exam" };
@@ -163,7 +159,7 @@ export function studentSituation(i: SituationInput): Situation {
   }
   // un blocco si vede sempre: se la protagonista è un'altra, è un passo
   if (i.manualBlock && hero?.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });
-  if (i.unpaidBlock && hero?.kind !== "unpaid") steps.push({ kind: "unpaid", action: pay });
+  if (i.unpaidBlock && hero?.kind !== "unpaid") steps.push({ kind: "unpaid", action: null });
   if (dossier?.incomplete && !dossier.awaitingGo) steps.push({ kind: "dossier", action: "dossier" });
 
   return {

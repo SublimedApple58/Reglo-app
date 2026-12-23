@@ -84,7 +84,6 @@ import {
   GuidesView,
   LessonLine,
   LessonView,
-  PayView,
   LevelsView,
   SpotsView,
   evalSheetLoaded,
@@ -167,7 +166,6 @@ type Sheet =
 type Route =
   | { k: "sheet"; id: Sheet }
   | { k: "guides"; f: GuideFilter }
-  | { k: "pay" }
   | { k: "lesson"; id: string }
   | { k: "levels" }
   | { k: "spots" }
@@ -652,8 +650,6 @@ export function StudentDialog({
     .sort((a, b) => b.startsAt.localeCompare(a.startsAt))[0];
   const examToRecord =
     lastDone?.type === "esame" && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
-  // le guide coi pagamenti automatici il server non le lascia segnare a mano
-  const payable = (unpaid as Lesson[]).filter((l) => !(l.paymentRequired && l.manualPaymentStatus == null));
   const situation = studentSituation({
     phase,
     quiz,
@@ -666,7 +662,6 @@ export function StudentDialog({
     theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
     manualBlock,
     unpaidBlock,
-    canMarkPaid: payable.length > 0,
     hasNextExam: Boolean(exam),
     examToRecord: Boolean(examToRecord),
     examReady,
@@ -1506,8 +1501,6 @@ export function StudentDialog({
         return setTab("fascicolo");
       case "quiz":
         return setTab("quiz");
-      case "pay":
-        return push({ k: "pay" });
     }
   };
   const ACTION_LABEL: Record<SituationAction, string> = {
@@ -1525,7 +1518,6 @@ export function StudentDialog({
     ready: "Segna pronto",
     dossier: "Vedi",
     quiz: "Vedi",
-    pay: payable.length === 1 ? "Segna come pagata" : "Segna come pagate",
   };
   const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready" };
   const theoryAt = reg?.theoryExamAt ?? row?.theoryExamAt ?? null;
@@ -1862,20 +1854,6 @@ export function StudentDialog({
       }
       case "guides":
         return <GuidesView {...layer} lessons={lessons} manual={manual} road={road} start={route.f} onOpen={openLesson} />;
-      case "pay":
-        return (
-          <PayView
-            {...layer}
-            lessons={payable}
-            onPaid={(ids) => {
-              patchReg((x) => ({ ...x, lessons: x.lessons.map((l) => (ids.includes(l.id) ? { ...l, manualPaymentStatus: "paid" } : l)) }));
-              pop();
-              // la rilettura toglie anche il blocco, se il debito è sotto soglia
-              void reload();
-              onChanged();
-            }}
-          />
-        );
       case "lesson":
         return (
           <LessonView

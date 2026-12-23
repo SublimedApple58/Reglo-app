@@ -123,7 +123,7 @@
 - **Elenchi** (allievi, istruttori, veicoli, luoghi, voci del pagellino) = righe del mobile: volto 48 o foto, nome 16/400, sotto 14 grigia, chevron; niente intestazioni di colonna né fili fra le righe; hover `bg-tile` a raggio 14 oltre i bordi. Sotto il titolo grande una riga grigia «N … nell'autoscuola».
 - **Scheda allievo** (review 23/12/2026): identità a sinistra senza card né bottoni, numeri in riga come la tab Quiz (`.qzTop`), non in una card.
 - **Identità** (colonna «Tu», allievo delle affiliate) = `ProfileHeroCard`: card bianca raggio 24 con l'ombra delle card, volto 96 e nome 25/600 a sinistra, numeri 21/600 con etichetta 12/500 a destra separati da filetti `#DDDDDD`.
-- **CTA della card protagonista (Tiziano, 23/12/2026)**: solo un'azione vera (Dai il via, Prenota l'esame, Segna come pagate), mai un redirect, un filtro o un «Vedi…». Senza un'azione che il server permette, la card resta senza CTA; la navigazione sta nelle righe sotto. Vale per `LeadCard`, la scheda allievo e ogni altra protagonista.
+- **CTA della card protagonista (Tiziano, 23/12/2026)**: solo un'azione vera (Dai il via, Prenota l'esame), mai un redirect, un filtro o un «Vedi…». Senza un'azione che il server permette, la card resta senza CTA; la navigazione sta nelle righe sotto. Vale per `LeadCard`, la scheda allievo e ogni altra protagonista.
 - **Numeri** (Road, Ore guida) = `StatBox`: card `#F7F7F7` raggio 20, colonne con filetto, numero 20/600 ed etichetta 13 grigia. Il totale protagonista è 56/600 con l'unità a 24.
 - **Tessere** (scheda allievo) = riquadro `#F7F7F7` raggio 20 con l'icona 3D al centro e didascalia sotto (16/600 + 15 grigia).
 - **Accesso** = icona 3D del benvenuto sopra il titolo (chiavi, penna, busta).

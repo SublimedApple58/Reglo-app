@@ -76,7 +76,7 @@
     opacity 160ms linear 40ms;
 }
 
-/* la riga della X: centro a 48 px dal bordo, come la freccia e le pill senza protagonista */
+/* la riga della X: centro a 48 px dal bordo, come la freccia */
 .x {
   position: absolute;
   top: 26px;
@@ -249,9 +249,9 @@
   flex: none;
   padding: 84px 48px 0;
 }
-/* senza protagonista le pill salgono sulla riga della X */
+/* senza protagonista: bordo alto delle pill = bordo alto dell'avatar (48, la barra ha 2 px sopra) */
 .lead[data-bare] {
-  padding: 26px 96px 0 48px;
+  padding: 46px 96px 0 48px;
 }
 .panes {
   position: relative;
