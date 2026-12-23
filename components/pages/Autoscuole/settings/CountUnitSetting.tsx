@@ -37,8 +37,8 @@ export function CountUnitSetting({
         title="Le guide si contano"
         sub={
           unit === "minutes"
-            ? "Ogni guida pesa la sua durata: crediti, limite e da pagare."
-            : "Ogni guida conta una, che duri mezz'ora o due ore: crediti, limite e da pagare."
+            ? "Ogni guida pesa la sua durata."
+            : "Ogni guida conta una, qualunque sia la durata."
         }
         right={
           <div data-testid="count-unit">

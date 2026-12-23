@@ -1,28 +1,19 @@
 "use client";
 
 /**
- * Allievi v2 — la scheda allievo a pagina intera (piano plans/ui/003-allievi-v2.md,
- * fase 4). Fonte di verità: l'anteprima approvata
- * /tmp/hiro-anteprime/web-v2/allievi/fase2/a3-piatta.png, Panoramica a tessere
- * piatte come la pagina Account di Airbnb, card d'identità come il profilo.
- *
- * Fluidità: la card d'identità si disegna subito dalla riga della lista; il
- * profilo (una GET, prefetchata al passaggio sulla riga) riempie le tessere in
- * dissolvenza senza spostare niente. Ogni tessera apre il suo foglio nel
- * pannello unico del kit (cambia solo il contenuto, mai il pannello).
- *
- * Fase 5: Guide, Fascicolo e Quiz sono tab della scheda (`&pane=lessons|fascicolo|quiz`,
- * con `replaceState`: niente giro al server). Una tab visitata resta montata e
- * nascosta, quindi tornarci è istantaneo; i loro dati partono all'apertura della
- * scheda, in parallelo. «Avvia un nuovo percorso» apre ancora il dialogo di oggi (fase 6).
+ * La scheda allievo: grande dialog sopra la lista (piano ui/009 fasi 18-19).
+ * A sinistra l'identità, ferma; a destra le pill (Panoramica, Guide, Quiz,
+ * Fascicolo) e, sopra, le sotto-viste con la freccia indietro (`useStack`).
+ * Il piede c'è solo nelle sotto-viste che salvano qualcosa.
  */
 
 import { LineIcon } from "@/components/ui/line-icon";
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 
-import { Back, PickList } from "@/components/agenda-v3/panel-kit";
-import { Btn, Check, Choice, Face, FieldInput, Row, Rows, SidePanel, Switch, TextLink, styles as kit, IcoChev } from "@/components/agenda-v3/kit";
+import { PickList } from "@/components/agenda-v3/panel-kit";
+import { Btn, Check, Choice, Face, FieldInput, Row, Rows, Switch, TextLink, styles as kit } from "@/components/agenda-v3/kit";
 import {
   prefetchWhatsAppWelcomeContext,
   useWelcomeSettingsHref,
@@ -31,8 +22,6 @@ import {
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Reveal, SkBar } from "@/components/ui/skeleton-v2";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { invalidateUserPhoto, useUserPhotoUrl } from "@/components/ui/user-photo";
 import {
   adjustAutoscuolaStudentLessonCredits,
@@ -50,6 +39,7 @@ import {
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { getNewLicensePathPreview, startNewLicensePath, type NewLicensePathPreviewDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import { setStudentLocations } from "@/lib/actions/autoscuole-student-locations.actions";
+import { canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { blockUntilDateToInstant, blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCredits } from "@/lib/autoscuole/lesson-credit-unit";
 import { LICENSE_CATEGORIES, TRANSMISSIONS, licenseCategoryShort, type LicenseCategory, type Transmission } from "@/lib/autoscuole/license";
@@ -57,17 +47,14 @@ import { closedPathsNewestFirst, isQualification, openPath, pathLabel } from "@/
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { buildWhatsAppLink, licenseCategoryWithArticle, renderWelcomeMessage } from "@/lib/autoscuole/whatsapp-welcome";
-import { LessonItem } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
-import type { Student, StudentsBoot } from "./model";
-import { FascicoloTab, fascicoloLoaded, loadFascicolo } from "./ProfileFascicolo";
-import { GuidesTab, evalSheetLoaded, warmEvalSheet, type Lesson } from "./ProfileGuides";
-import { QuizTab, loadQuiz, quizLoaded } from "./ProfileQuiz";
 import { useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
-import { patchProfile, useStudentProfile } from "./profile-cache";
+import type { Student, StudentsBoot } from "../model";
+import { patchProfile, useStudentProfile } from "../profile-cache";
 import {
+  CATEGORY_ORDER,
   PHASE_LABEL,
   bookingsLine,
   contactsLine,
@@ -77,6 +64,7 @@ import {
   documentsLine,
   hasCredits,
   hoursFigure,
+  hoursNum,
   isManual,
   ledgerRows,
   licenseLine,
@@ -87,95 +75,37 @@ import {
   weekdayLong,
   type Phase,
   type Register,
-  type StudentProfile as Profile,
-} from "./profile-model";
-import { patchBoot } from "./students-cache";
-import p from "./profile.module.css";
-import tb from "./tabs.module.css";
-import { FascicoloSkeleton, ProfileSkeleton, QuizSkeleton } from "./ProfileSkeleton";
-import s from "./students.module.css";
-import { BackGlyph } from "@/components/ui/v2/close-glyph";
+} from "../profile-model";
+import { studentSituation, type SituationAction } from "../situation";
+import { patchBoot } from "../students-cache";
+import { FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
+import {
+  GuideExtraLines,
+  GuidesView,
+  LessonLine,
+  LessonView,
+  LevelsView,
+  SpotsView,
+  evalSheetLoaded,
+  pastLessons,
+  useGuideExtras,
+  warmEvalSheet,
+  type GuideFilter,
+  type Lesson,
+} from "./DialogGuides";
+import { QuizTab, SalaView, useQuiz } from "./DialogQuiz";
+import { DialogSkeleton } from "./DialogSkeleton";
+import { Layer, ProfileDialog, Section, TabsLayer, useStack, type LayerState } from "./ProfileDialog";
+import d from "./dialog.module.css";
+import p from "../profile.module.css";
+import s from "../students.module.css";
 
-/* ── icone (dall'anteprima: tessere tratto 1,5 a 32, fatti 1,6 a 22) ───── */
+/* ── icone ─────────────────────────────────────────────────────────────── */
 
-/*
- * Tessere: icone 3D del set del mobile (piano ui/006, un concetto = una
- * icona su web e app): `ripasso`, `calendario`, `biglietto`, `telefono`,
- * `cartellino`. «Luoghi» tiene lo spillo rosso della web app: nel set del
- * mobile lo spillo è un glifo piatto. PNG trasparenti a misura fissa.
- */
-export const TILE_3D = {
-  percorso: "/images/v2/3d/ripasso@2x.png",
-  prenotazioni: "/images/v2/3d/calendario@2x.png",
-  crediti: "/images/v2/3d/biglietto@2x.png",
-  luoghi: "/images/nav/road-3d.png",
-  contatti: "/images/v2/3d/telefono@2x.png",
-  documenti: "/images/v2/3d/cartellino@2x.png",
-} as const;
-/** Dalla lista, prima di aprire una scheda: le icone sono già in cache al primo disegno. */
-export function warmTileIcons() {
-  if (typeof window === "undefined") return;
-  for (const src of Object.values(TILE_3D)) {
-    const img = new Image();
-    img.decoding = "async";
-    img.src = src;
-  }
-}
-export const TileIcon = ({ src }: { src: string }) => (
-  // eslint-disable-next-line @next/next/no-img-element
-  <img className={p.tileIc} src={src} alt="" width={56} height={56} decoding="async" draggable={false} />
-);
-export const FactIcon = ({ children }: { children: React.ReactNode }) => (
+const IcoApp = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    {children}
-  </svg>
-);
-export const I = {
-  chart: <path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6" />,
-  calendar: (
-    <>
-      <rect x="3" y="5" width="18" height="16" rx="2" />
-      <path d="M3 10h18M8 3v4M16 3v4" />
-    </>
-  ),
-  coin: (
-    <>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 7v10M9 9.5c0-1.4 1.3-2 3-2s3 .7 3 2-1.3 1.8-3 2.3-3 1-3 2.3 1.3 2 3 2 3-.6 3-2" />
-    </>
-  ),
-  pin: (
-    <>
-      <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" />
-      <circle cx="12" cy="10" r="2.5" />
-    </>
-  ),
-  phone: (
-    <>
-      <rect x="6" y="2" width="12" height="20" rx="3" />
-      <path d="M11 18h2" />
-    </>
-  ),
-  doc: (
-    <>
-      <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-      <path d="M14 3v5h5" />
-    </>
-  ),
-  mail: (
-    <>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </>
-  ),
-  call: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />,
-};
-
-/** La freccia «indietro» unica (`BackArrow` del mobile). */
-export const IcoBack = () => <BackGlyph />;
-const IcoTick = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#222" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 12 5 5 9-10" />
+    <rect x="6" y="2" width="12" height="20" rx="3" />
+    <path d="M11 18h2" />
   </svg>
 );
 const IcoMinus = () => (
@@ -190,11 +120,6 @@ const IcoPlus = () => (
 );
 
 /* ── costanti ───────────────────────────────────────────────────────────── */
-
-/** Le patenti nell'ordine in cui si pensano (moto, auto, camion, bus, qualifiche). */
-export const CATEGORY_ORDER: LicenseCategory[] = ["AM", "A1", "A2", "A", "B1", "B", "BE", "C1", "C1E", "C", "CE", "D1", "D1E", "D", "DE", "CQC", "CQCP", "ADR", "AMQ"].filter(
-  (c): c is LicenseCategory => (LICENSE_CATEGORIES as readonly string[]).includes(c),
-);
 
 const PHASE_SUB: Record<Phase, string> = {
   AWAITING: "Iscritto, non ha ancora i quiz",
@@ -237,20 +162,21 @@ type Sheet =
   | "nuovo"
   | "nuovoPatente";
 
-type Tab = "panoramica" | "guide" | "fascicolo" | "quiz";
-const PANE_OF: Record<Exclude<Tab, "panoramica">, string> = { guide: "lessons", fascicolo: "fascicolo", quiz: "quiz" };
+/** Una sotto-vista della colonna destra. */
+type Route =
+  | { k: "sheet"; id: Sheet }
+  | { k: "guides"; f: GuideFilter }
+  | { k: "lesson"; id: string }
+  | { k: "levels" }
+  | { k: "spots" }
+  | { k: "sala" }
+  | { k: "entry"; key: string };
+type Tab = "panoramica" | "guide" | "quiz" | "fascicolo";
+/** `&pane=` nell'URL (lo usano Road e i link di prima). */
 const tabFromPane = (pane: string | null): Tab =>
-  pane === "lessons" || pane === "notes" || pane === "road" ? "guide" : pane === "fascicolo" ? "fascicolo" : pane === "quiz" ? "quiz" : "panoramica";
+  pane === "lessons" || pane === "notes" || pane === "road" ? "guide" : pane === "fascicolo" || pane === "quiz" ? pane : "panoramica";
+const PANE: Record<Tab, string | null> = { panoramica: null, guide: "lessons", quiz: "quiz", fascicolo: "fascicolo" };
 
-const PARENT: Partial<Record<Sheet, Sheet>> = {
-  patente: "percorso",
-  fase: "percorso",
-  blocco: "prenotazioni",
-  istruttore: "prenotazioni",
-  telefono: "contatti",
-  nuovo: "percorso",
-  nuovoPatente: "nuovo",
-};
 /** Nel nuovo percorso, le patenti che si prendono dopo (anteprima s-percorso); le altre in una vista a parte. */
 const NEXT_COMMON = ["AM", "A1", "A2", "A", "BE", "C"];
 
@@ -270,14 +196,17 @@ const whenShort = (iso: string) => {
 
 /* ── la scheda ──────────────────────────────────────────────────────────── */
 
-export function StudentProfile({
+export function StudentDialog({
   studentId,
   companyId,
   boot,
   order,
   gestionale,
   canWrite,
-  onBack,
+  open: isOpen,
+  origin,
+  onClose,
+  onExited,
   onChanged,
   onGiveGo,
   onBlockApp,
@@ -289,7 +218,11 @@ export function StudentProfile({
   gestionale: boolean;
   /** Titolare e segreteria: messaggio di benvenuto WhatsApp. */
   canWrite: boolean;
-  onBack: () => void;
+  /** Falso mentre si richiude verso la riga. */
+  open: boolean;
+  origin: HTMLElement | null;
+  onClose: () => void;
+  onExited: () => void;
   /** Dopo un salvataggio che cambia la lista (fase, patente, blocco…). */
   onChanged: () => void;
   /** Fascicolo: «Dai il via» e «Blocca l'app» con i dialoghi della lista. */
@@ -345,7 +278,9 @@ export function StudentProfile({
   };
 
   /* ── pannello ──────────────────────────────────────────────────────────── */
-  const [sheet, setSheet] = React.useState<Sheet | null>(null);
+  const nav = useStack<Route>(() => []);
+  const [picked, setTab] = React.useState<Tab>(() => (typeof window === "undefined" ? "panoramica" : tabFromPane(new URLSearchParams(window.location.search).get("pane"))));
+  const { push, pop } = nav;
   const [busy, setBusy] = React.useState<string | null>(null);
   // bozze: ripartono da capo a ogni apertura del loro foglio
   const [dLicense, setDLicense] = React.useState<{ c: string; t: string }>({ c: "B", t: "manual" });
@@ -383,12 +318,10 @@ export function StudentProfile({
           else previewAsked.current = false;
         });
       }
-      setSheet(next);
+      push({ k: "sheet", id: next });
     },
-    [license.licenseCategory, license.transmission, phase, reg?.theoryExamAt, reg?.student.phone, reg?.licensePaths, studentId],
+    [push, license.licenseCategory, license.transmission, phase, reg?.theoryExamAt, reg?.student.phone, reg?.licensePaths, studentId],
   );
-  const close = React.useCallback(() => setSheet(null), []);
-  const back = sheet && PARENT[sheet] ? () => setSheet(PARENT[sheet]!) : null;
 
   /* ── azioni ───────────────────────────────────────────────────────────── */
   const saveLicense = async () => {
@@ -399,7 +332,7 @@ export function StudentProfile({
     patchReg((x) => ({ ...x, licenseCategory: dLicense.c, transmission: dLicense.t }));
     patchRow({ licenseCategory: dLicense.c, transmission: dLicense.t });
     toast.success({ description: r.message ?? "Patente aggiornata." });
-    setSheet("percorso");
+    pop();
     void reload();
   };
 
@@ -425,7 +358,7 @@ export function StudentProfile({
     toast.success({ description: r.message ?? "Nuovo percorso avviato." });
     previewAsked.current = false;
     setNewPreview(null);
-    setSheet("percorso");
+    pop();
     onChanged();
     void reload();
   };
@@ -454,17 +387,26 @@ export function StudentProfile({
     }));
     patchRow({ studentPhase: dPhase.phase, ...(dPhase.phase === "TEORIA" ? { theoryExamAt: examIso } : {}) });
     toast.success({ description: r.message ?? "Fase aggiornata." });
-    setSheet("percorso");
+    pop();
     onChanged();
     void reload();
   };
 
+  /** Il foglio «Fase» già sulla fase proposta: si salva da lì. */
+  const openPhase = (next: Phase) => {
+    open("fase");
+    setDPhase({ phase: next, exam: toYmd(reg?.theoryExamAt) });
+  };
+
   const grantSeat = async () => {
     setBusy("seat");
-    const r = await grantQuizSeat({ studentId });
+    // `grantQuizSeat` accetta solo chi è «In attesa»: chi è già in Teoria la riceve col cambio fase
+    const r = phase === "TEORIA" ? await updateStudentPhase({ studentId, phase: "TEORIA", grantSeat: true }) : await grantQuizSeat({ studentId });
     setBusy(null);
     if (failMsg(r)) return;
-    toast.success({ description: r.message ?? "Licenza assegnata." });
+    patchReg((x) => ({ ...x, studentPhase: "TEORIA", quizSeatGrantedAt: new Date().toISOString() }));
+    patchRow({ studentPhase: "TEORIA" });
+    toast.success({ description: "Licenza quiz assegnata." });
     onChanged();
     void reload();
   };
@@ -492,7 +434,7 @@ export function StudentProfile({
     patchReg((x) => ({ ...x, ...patch }));
     patchRow(patch);
     toast.success({ description: r.message ?? (next ? "Prenotazioni bloccate." : "Prenotazioni sbloccate.") });
-    if (sheet === "blocco") setSheet("prenotazioni");
+    if (nav.top?.k === "sheet" && nav.top.id === "blocco") pop();
     void reload();
   };
 
@@ -530,7 +472,7 @@ export function StudentProfile({
 
   const assign = async (instructorId: string | null) => {
     if (busy) return;
-    if (instructorId === assignedId) return setSheet("prenotazioni");
+    if (instructorId === assignedId) return pop();
     setBusy("instructor");
     const r = await assignStudentToInstructor({ studentId, instructorId });
     setBusy(null);
@@ -539,7 +481,7 @@ export function StudentProfile({
     toast.success({
       description: instructorId ? `Assegnato a ${instructors.find((i) => i.id === instructorId)?.name ?? "istruttore"}.` : "Prenota con tutti gli istruttori.",
     });
-    setSheet("prenotazioni");
+    pop();
   };
 
   const credits = profile?.credits ?? null;
@@ -602,7 +544,7 @@ export function StudentProfile({
     patchReg((x) => ({ ...x, student: { ...x.student, phone } }));
     patchRow({ phone });
     toast.success({ description: r.message ?? "Numero aggiornato." });
-    setSheet("contatti");
+    pop();
   };
 
   const fileRef = React.useRef<HTMLInputElement>(null);
@@ -637,42 +579,27 @@ export function StudentProfile({
     router.push(`${pathname}?${q.toString()}`, { scroll: true });
   };
   const book = (type: "guida" | "esame") => go({ tab: "agenda", newFor: studentId, ...(type === "esame" ? { newType: "esame" } : {}) });
-  /* ── tab: Panoramica, Guide, Fascicolo, Quiz ──────────────────────────── */
-  const [tab, setTabState] = React.useState<Tab>(() =>
-    typeof window === "undefined" ? "panoramica" : tabFromPane(new URLSearchParams(window.location.search).get("pane")),
-  );
-  const [visited, setVisited] = React.useState<Set<Tab>>(() => new Set([tab]));
-  // la guida aperta nel pannello: dalla lista delle guide o da «Da pagare» in Panoramica
-  const [lessonOpen, setLessonOpen] = React.useState<string | null>(null);
-  const [allUnpaid, setAllUnpaid] = React.useState(false);
-  const setTab = React.useCallback((next: Tab) => {
-    setLessonOpen(null);
-    setTabState(next);
-    setVisited((v) => (v.has(next) ? v : new Set(v).add(next)));
-    const q = new URLSearchParams(window.location.search);
-    if (next === "panoramica") q.delete("pane");
-    else q.set("pane", PANE_OF[next]);
-    window.history.replaceState(window.history.state, "", `${pathname}?${q.toString()}`);
-  }, [pathname]);
-  const [, bumpLoaded] = React.useState(0);
-  // i dati delle tab partono subito, in parallelo: aprendole ci sono già
+  /* i dati delle sezioni partono subito, in parallelo; `pane` nell'URL segue la pill (il ritorno da Road la ritrova) */
+  const entered = React.useRef(false);
+  const quizData = useQuiz(studentId);
+  const fascicolo = useFascicolo(studentId, gestionale, row);
+  const [evalReady, setEvalReady] = React.useState(evalSheetLoaded);
   React.useEffect(() => {
     let live = true;
-    const seen = () => live && bumpLoaded((n) => n + 1);
-    void loadQuiz(studentId).then(seen);
-    void warmEvalSheet().then(seen);
-    if (gestionale) void loadFascicolo(studentId).then(seen);
+    void warmEvalSheet().then(() => live && setEvalReady(true));
     return () => {
       live = false;
     };
-  }, [studentId, gestionale]);
-  // con guide da pagare il pannello della guida serve già in Panoramica: resta montato anche quando sono saldate
-  const hasUnpaid = manual && unpaid.length > 0;
+  }, []);
+  const pane = PANE[picked];
   React.useEffect(() => {
-    if (hasUnpaid) setVisited((v) => (v.has("guide") ? v : new Set(v).add("guide")));
-  }, [hasUnpaid]);
-  const entered = React.useRef(false);
-  const [panelHost, setPanelHost] = React.useState<HTMLDivElement | null>(null);
+    if (!isOpen) return;
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("student") !== studentId || q.get("pane") === pane) return;
+    if (pane) q.set("pane", pane);
+    else q.delete("pane");
+    window.history.replaceState(window.history.state, "", `${pathname}?${q.toString()}`);
+  }, [pane, isOpen, studentId, pathname]);
   const patchLesson = React.useCallback(
     (id: string, patch: Partial<Lesson>) => patchReg((r) => ({ ...r, lessons: r.lessons.map((l) => (l.id === id ? { ...l, ...patch } : l)) })),
     [patchReg],
@@ -703,7 +630,7 @@ export function StudentProfile({
   // blocco manuale e «pronto per l'esame» sono la card in evidenza: qui solo ciò che lì non c'è
   const flag = blocked && !manualBlock ? "Bloccato per guide non pagate" : null;
 
-  /* ── card in evidenza, una sola: blocco, esame fissato, pronto ─────────────── */
+  /* ── quello che serve al punto della situazione ─────────────── */
   const exam = reg?.nextExam ?? null;
   const lessonsAll = (reg?.lessons as Lesson[] | undefined) ?? null;
   const upcoming = lessonsAll
@@ -712,84 +639,69 @@ export function StudentProfile({
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
     : null;
   const roadOn = phase !== "AWAITING" && phase !== "TEORIA";
+
   const road = useStudentRoad(studentId, roadOn);
-  /** Stessa riga della tab Guide: «18:50 – 19:50 · Nome Cognome · Toyota Yaris». */
-  const lessonLine = (l: Lesson) =>
-    [
-      l.durationMinutes ? `${timeOf(l.startsAt)} – ${timeOf(new Date(new Date(l.startsAt).getTime() + l.durationMinutes * 60_000).toISOString())}` : timeOf(l.startsAt),
-      l.instructorName,
-      l.vehicleName,
-    ]
-      .filter(Boolean)
-      .join(" · ");
-  const hero = manualBlock ? (
-    <div className={cn(p.hero, p.fade)}>
-      <img src="/images/v2/3d/barriera@3x.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Prenotazioni bloccate</h3>
-        <p>{blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}`}</p>
-      </div>
-      <Btn variant="primary" className={p.heroBtn} loading={busy === "block"} onClick={() => void setBlock(false)}>
-        Sblocca
-      </Btn>
-    </div>
-  ) : exam ? (
-    <div className={cn(p.hero, p.fade)}>
-      <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Esame {weekdayLong(exam.startsAt).replace(/^./, (c) => c.toLowerCase())}</h3>
-        <p>{[timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ")}</p>
-      </div>
-      <Btn variant="outline" className={p.heroBtn} onClick={() => go({ tab: "agenda", date: toYmd(exam.startsAt) })}>
-        Apri in agenda
-      </Btn>
-    </div>
-  ) : examReady && phase === "PRATICA" ? (
-    <div className={cn(p.hero, p.fade)}>
-      <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Pronto per l&apos;esame</h3>
-        <p>{reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data"}</p>
-      </div>
-      <Btn variant="primary" className={p.heroBtn} onClick={() => book("esame")}>
-        Prenota l&apos;esame
-      </Btn>
-    </div>
-  ) : null;
+  const extras = useGuideExtras(lessonsAll, road);
+  /* ── il punto della situazione: una protagonista, i passi, cosa si vede ── */
+  const now = Date.now();
+  const lessons = lessonsAll ?? [];
+  const fasc = gestionale ? fascicolo.view ?? null : null;
+  const lastDone = lessons
+    .filter((l) => !l.cancelledAt && !l.cancellationKind && new Date(l.startsAt).getTime() <= now)
+    .sort((a, b) => b.startsAt.localeCompare(a.startsAt))[0];
+  const examToRecord =
+    lastDone?.type === "esame" && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
+  const situation = studentSituation({
+    phase,
+    quiz,
+    hasSeat,
+    gestionale,
+    dossier: fasc
+      ? { lead: fasc.lead.kind, awaitingGo: fasc.awaitingGo, revoked: Boolean(fasc.revoked), incomplete: fasc.canRevoke }
+      : null,
+    hasCase: Boolean(reg?.activeCase),
+    theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
+    manualBlock,
+    hasNextExam: Boolean(exam),
+    examToRecord: Boolean(examToRecord),
+    examReady,
+    hoursDone: Boolean(summary?.isCompleted),
+    hasUpcoming: Boolean(upcoming?.length),
+    hasLessons: lessonsAll ? lessonsAll.length > 0 : (row?.summary.completedLessons ?? 0) > 0,
+    hasQuizHistory: (quizData.data?.detail?.totalSessions ?? 0) > 0,
+    now,
+  });
+  const { drives, showBookingData } = situation;
 
   /* ── tessere ──────────────────────────────────────────────────────────── */
-  const sub = (text: string | null) => (profile && text !== null ? <span className={p.fade}>{text}</span> : <SkBar w={150} h={12} />);
   const hours = summary ? hoursFigure(summary) : null;
-  const tiles: Array<{ k: Sheet; icon: string; title: string; text: string | null }> = [
+  const tiles: Array<{ k: Sheet; title: string; text: string | null }> = [
     {
       k: "percorso",
-      icon: TILE_3D.percorso,
+      
       title: "Percorso",
-      text: [hours?.long, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
+      text: [situation.showGuides ? hours?.long : null, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
     },
-    { k: "prenotazioni", icon: TILE_3D.prenotazioni, title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null },
-    ...(hasCredits(mode) ? [{ k: "crediti" as Sheet, icon: TILE_3D.crediti, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
-    {
-      k: "luoghi",
-      icon: TILE_3D.luoghi,
-      title: locations.length ? "Luoghi e disponibilità" : "Disponibilità",
-      text: profile ? placesLine(row, profile.availability, locations) : null,
-    },
-    { k: "contatti", icon: TILE_3D.contatti, title: "Contatti e accesso", text: reg ? contactsLine(reg, Boolean(row?.neverAccessed)) : null },
-    { k: "documenti", icon: TILE_3D.documenti, title: "Documenti", text: profile ? documentsLine(profile.media) : null },
+    ...(showBookingData ? [{ k: "prenotazioni" as Sheet, title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null }] : []),
+    ...(hasCredits(mode) && (showBookingData || (credits?.availableCredits ?? 0) > 0) ? [{ k: "crediti" as Sheet, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
+    ...(showBookingData
+      ? [
+          {
+            k: "luoghi" as Sheet,
+            title: locations.length ? "Luoghi e disponibilità" : "Disponibilità",
+            text: profile ? placesLine(row, profile.availability, locations) : null,
+          },
+        ]
+      : []),
+    { k: "contatti", title: "Contatti e accesso", text: reg ? contactsLine(reg, Boolean(row?.neverAccessed)) : null },
+    { k: "documenti", title: "Documenti", text: profile ? documentsLine(profile.media) : null },
   ];
 
   /* ── contenuto del pannello ───────────────────────────────────────────── */
-  const panel = sheet && reg ? sheetContent() : null;
-  const lastPanel = React.useRef(panel);
-  if (panel) lastPanel.current = panel;
-  const shown = panel ?? lastPanel.current;
-
-  function sheetContent(): { key: string; body: React.ReactNode; footer?: React.ReactNode } | null {
+  function sheetContent(sheet: Sheet): { key: string; body: React.ReactNode; footer?: React.ReactNode } | null {
     if (!reg) return null;
     const head = (title: string, lead?: React.ReactNode) => (
       <>
-        {back && <Back onClick={back} />}
         <div className={s.ptitle}>{title}</div>
         {lead && <p className={s.plead}>{lead}</p>}
       </>
@@ -838,7 +750,7 @@ export function StudentProfile({
                       Licenza quiz
                       <small>{(quiz?.available ?? 0) <= 0 ? "Nessuna licenza quiz disponibile" : "Assegnala per attivare la teoria"}</small>
                     </span>
-                    <Btn variant="outline" loading={busy === "seat"} disabled={(quiz?.available ?? 0) <= 0} onClick={() => void grantSeat()}>
+                    <Btn variant="secondary" loading={busy === "seat"} disabled={(quiz?.available ?? 0) <= 0} onClick={() => void grantSeat()}>
                       Assegna quiz
                     </Btn>
                   </div>
@@ -852,7 +764,7 @@ export function StudentProfile({
                   </Switch>
                 )}
               </div>
-              <Btn variant="secondary" size="lg" block className={p.secondaryWide} onClick={() => open("nuovo")}>
+              <Btn variant="secondary" size="lg" className={p.secondaryWide} onClick={() => open("nuovo")}>
                 Avvia un nuovo percorso
               </Btn>
               {closed.length > 0 && (
@@ -864,7 +776,7 @@ export function StudentProfile({
                         {pathLabel(cp)}
                         <small>{cp.closedAt ? `Chiuso il ${dayMonthLong(String(cp.closedAt))}` : "Chiuso"}</small>
                       </span>
-                      <TextLink className="!font-normal !no-underline" onClick={() => setTab("guide")}>Vedi guide</TextLink>
+                      <TextLink className="!font-normal !no-underline" onClick={() => push({ k: "guides", f: "all" })}>Vedi guide</TextLink>
                     </div>
                   ))}
                 </>
@@ -928,7 +840,7 @@ export function StudentProfile({
                     {licenseCategoryShort(cat)}
                   </button>
                 ))}
-                <button type="button" className={s.chip} onClick={() => setSheet("nuovoPatente")}>
+                <button type="button" className={s.chip} onClick={() => open("nuovoPatente")}>
                   Altre
                 </button>
               </div>
@@ -998,7 +910,7 @@ export function StudentProfile({
                 value={dNew.c}
                 onPick={(c) => {
                   setDNew((d) => ({ ...d, c }));
-                  setSheet("nuovo");
+                  pop();
                 }}
               />
             </>
@@ -1293,7 +1205,7 @@ export function StudentProfile({
                             {on && primaryId === l.id && <small className={kit.small}>Principale</small>}
                           </Check>
                         </div>
-                        {on && primaryId !== l.id && <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => void setPrimary(l.id)}>Rendi principale</TextLink>}
+                        {on && primaryId !== l.id && <Btn variant="secondary" onClick={() => void setPrimary(l.id)}>Rendi principale</Btn>}
                       </div>
                     );
                   })}
@@ -1440,7 +1352,7 @@ export function StudentProfile({
                 )}
               </div>
               <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => void uploadPhoto(e)} />
-              <Btn variant="secondary" size="lg" block className={p.secondaryWide} loading={busy === "photo"} onClick={() => fileRef.current?.click()}>
+              <Btn variant="secondary" size="lg" className={p.secondaryWide} loading={busy === "photo"} onClick={() => fileRef.current?.click()}>
                 {photoUrl ? "Cambia la foto" : "Carica una foto"}
               </Btn>
             </>
@@ -1465,8 +1377,8 @@ export function StudentProfile({
                 >
                   {copied ? "Copiato" : "Copia"}
                 </Btn>
-                <a className={cn(kit.btn, kit.primary, kit.lg)} style={{ flex: 1, textDecoration: "none" }} href={waLink.href} target="_blank" rel="noopener noreferrer">
-                  <span className={kit.btnLabel}>Apri WhatsApp</span>
+                <a className={buttonVariants()} style={{ flex: 1, textDecoration: "none" }} href={waLink.href} target="_blank" rel="noopener noreferrer">
+                  Apri WhatsApp
                 </a>
               </div>
             ) : (
@@ -1501,332 +1413,507 @@ export function StudentProfile({
   /* ── disegno ──────────────────────────────────────────────────────────── */
   if (failed && !profile) {
     return (
-      <div className={p.page} style={{ display: "block" }}>
-        <button type="button" className={p.back} onClick={onBack}>
-          <IcoBack />
-          Allievi
-        </button>
-        <div className={s.empty}>
-          <b>Non siamo riusciti ad aprire la scheda</b>
-          <span style={{ marginBottom: 16 }}>L&apos;allievo non c&apos;è più o la connessione è caduta.</span>
-          <Btn variant="outline" onClick={() => void reload()}>
-            Riprova
-          </Btn>
-        </div>
-      </div>
+      <ProfileDialog open={isOpen} origin={origin} label="Scheda allievo" onClose={onClose} onExited={onExited}>
+        <Layer>
+          <div className={s.empty}>
+            <b>Non siamo riusciti ad aprire la scheda</b>
+            <span style={{ marginBottom: 16 }}>L&apos;allievo non c&apos;è più o la connessione è caduta.</span>
+            <Btn variant="secondary" onClick={() => void reload()}>
+              Riprova
+            </Btn>
+          </div>
+        </Layer>
+      </ProfileDialog>
     );
   }
 
-  const guides = reg?.lessons.length ?? null;
-  const showGuides = phase !== "AWAITING" && phase !== "TEORIA";
+  const theoryEnabled = phasesEnabled ? phasesEnabled.includes("TEORIA") : null;
   const dueCount = reg ? unpaid.length : (row?.manualUnpaid ?? 0);
-  const dueShown = allUnpaid ? unpaid : unpaid.slice(0, 3);
+  const past = lessonsAll ? pastLessons(lessonsAll, manual) : [];
   // «non usa ancora l'app» viene dalla lista (ultimo accesso), il resto dal registro
   const inApp = row || reg ? usesApp(reg, Boolean(row?.neverAccessed)) : null;
   const appLine = inApp === null ? null : !inApp ? "Non usa ancora l'app" : reg?.student.activatedAt ? `Usa l'app dal ${dayMonthLong(reg.student.activatedAt)}` : "Usa l'app";
   // l'invito solo se serve e se c'è un numero a cui mandarlo
-  const canInvite = waAllowed && inApp === false && Boolean(reg?.student.phone ?? row?.phone);
+  const phone = reg?.student.phone ?? row?.phone ?? null;
+  const canInvite = waAllowed && inApp === false && Boolean(phone);
   const placeName = row?.defaultLocationName ?? (row?.defaultLocationId ? locations.find((l) => l.id === row.defaultLocationId)?.name : null) ?? null;
+  const meta = `${PHASE_LABEL[phase]} · ${licenseLine(license)}`;
+  const readiness = quizData.data?.detail && (hasSeat || quizData.data.detail.hasQuizAccess) && situation.showQuiz ? quizData.data.detail.readinessScore : null;
 
-  /* ── UN solo stato di caricamento: la pagina entra quando c'è tutto, tab aperta compresa ── */
-  const tabReady: Record<Tab, boolean> = {
-    panoramica: true,
-    guide: Boolean(reg) && (!roadOn || road.data !== null) && evalSheetLoaded(),
-    fascicolo: !gestionale || fascicoloLoaded(studentId),
-    quiz: quizLoaded(studentId) && Boolean(boot),
+  /* ── UN solo stato di caricamento: la scheda entra quando c'è tutto, e poi resta ── */
+  const loaded =
+    Boolean(profile && boot) &&
+    (!canWrite || wa !== undefined) &&
+    (!roadOn || road.data !== null) &&
+    evalReady &&
+    quizData.data !== undefined &&
+    (!gestionale || fascicolo.view !== undefined);
+  if (loaded) entered.current = true;
+  const ready = entered.current;
+
+  const openLesson = (id: string) => push({ k: "lesson", id });
+  const giveGo = (goNote: string | null, v: { studentFirstName: string }) =>
+    onGiveGo({
+      studentId,
+      name,
+      firstName: person?.firstName ?? v.studentFirstName,
+      lastName: person?.lastName ?? "",
+      phase: reg?.studentPhase ?? row?.studentPhase ?? null,
+      goNote,
+    });
+  const line = (l: Lesson, stateless = false) => (
+    <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} stateless={stateless} onOpen={() => openLesson(l.id)} />
+  );
+  const all = (label: string, n: number, f: GuideFilter) => (
+    <Btn variant="secondary" className={d.more} onClick={() => push({ k: "guides", f })}>
+      {label} ({n})
+    </Btn>
+  );
+
+  const goTo = (action: SituationAction) => {
+    switch (action) {
+      case "entry":
+        return fasc?.lead.kind === "review" ? push({ k: "entry", key: fasc.lead.entry }) : setTab("fascicolo");
+      case "go":
+        return fasc ? giveGo(fasc.goNote, fasc) : undefined;
+      case "seat":
+        return void grantSeat();
+      case "to-theory":
+      case "theory-date":
+        return openPhase("TEORIA");
+      case "to-practice":
+        return openPhase("PRATICA");
+      case "unblock":
+        return void setBlock(false);
+      case "agenda":
+        return exam ? go({ tab: "agenda", date: toYmd(exam.startsAt) }) : undefined;
+      case "outcome":
+        return examToRecord ? openLesson(examToRecord.id) : undefined;
+      case "book-exam":
+        return book("esame");
+      case "book":
+        return book("guida");
+      case "ready":
+        return void toggleReady(true);
+      case "dossier":
+        return setTab("fascicolo");
+      case "quiz":
+        return setTab("quiz");
+    }
   };
-  const loadedNow = Boolean(profile && boot) && (!canWrite || wa !== undefined) && tabReady[tab];
-  // una volta entrata la testata resta: cambiando tab, lo skeleton è solo quello della tab
-  if (loadedNow) entered.current = true;
-  const pageReady = entered.current;
-  const tabItems = [
-    { key: "panoramica" as Tab, label: "Panoramica" },
-    ...(showGuides ? [{ key: "guide" as Tab, label: "Guide" }] : []),
-    ...(gestionale ? [{ key: "fascicolo" as Tab, label: "Fascicolo" }] : []),
-    { key: "quiz" as Tab, label: "Quiz" },
-  ];
-  const backBtn = (
-    <button type="button" className={p.back} onClick={onBack}>
-      <IcoBack />
-      Allievi
-    </button>
+  const ACTION_LABEL: Record<SituationAction, string> = {
+    entry: fasc?.lead.kind === "review" ? fasc.lead.cta : "Guarda",
+    go: "Dai il via",
+    seat: "Assegna la licenza",
+    "to-theory": "Passa a Teoria",
+    "to-practice": "Passa a Foglio rosa",
+    "theory-date": "Scegli la data",
+    unblock: "Sblocca",
+    agenda: "Apri in agenda",
+    outcome: "Segna l'esito",
+    "book-exam": "Prenota l'esame",
+    book: "Prenota guida",
+    ready: "Segna pronto",
+    dossier: "Vedi",
+    quiz: "Vedi",
+  };
+  const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready" };
+  const theoryAt = reg?.theoryExamAt ?? row?.theoryExamAt ?? null;
+  const next = upcoming?.[0] ?? null;
+  const dayOf = (iso: string) => weekdayLong(iso).replace(/^./, (c) => c.toLowerCase());
+  const missingCount = fasc ? fasc.missingTitles.length + fasc.sentBack.length : 0;
+  const stuckGo = situation.hero.kind === "go" && situation.hero.action !== "go";
+  const heroOf = (): { img: string; title: string; text: string } => {
+    const v2 = (n: string) => `/images/v2/3d/${n}@3x.png`;
+    switch (situation.hero.kind) {
+      case "review":
+        return { img: v2("certificato"), title: fasc?.lead.title ?? "", text: fasc?.lead.text ?? "" };
+      case "go":
+        return {
+          img: fasc?.revoked ? v2("barriera") : v2("chiavi"),
+          title: fasc?.revoked ? "App bloccata" : `${firstName} aspetta il tuo via`,
+          text: stuckGo
+            ? "Non ci sono licenze quiz libere"
+            : missingCount
+              ? `Nel fascicolo ${missingCount === 1 ? "manca una cosa" : `mancano ${missingCount} cose`}`
+              : "Il fascicolo è completo",
+        };
+      case "awaiting":
+        return {
+          img: v2("libri"),
+          title: "Non ha ancora iniziato",
+          text: situation.hero.action === "seat" ? "Con la licenza quiz comincia la teoria" : situation.hero.action === "to-theory" ? "Ha già la licenza quiz" : "Scegli da dove parte",
+        };
+      case "no-seats":
+        return { img: v2("libri"), title: "Licenze quiz finite", text: "Se ha già il foglio rosa può iniziare le guide" };
+      case "theory":
+        return { img: v2("libri"), title: "Studia per la teoria", text: "Quando la passa, inizia le guide" };
+      case "theory-date":
+        return { img: v2("calendario"), title: "Esame di teoria da fissare", text: "Scrivila quando l'hai prenotata" };
+      case "theory-exam": {
+        const days = theoryAt ? Math.round((new Date(toYmd(theoryAt)).getTime() - new Date(toYmd(new Date(now).toISOString())).getTime()) / 86_400_000) : 0;
+        return { img: v2("calendario"), title: `Esame di teoria ${theoryAt ? dayOf(theoryAt) : ""}`, text: days <= 0 ? "È oggi" : days === 1 ? "È domani" : `Tra ${days} giorni` };
+      }
+      case "theory-done":
+        return { img: v2("calendario"), title: "Com'è andata la teoria?", text: theoryAt ? `L'esame era ${dayOf(theoryAt)}` : "" };
+      case "blocked":
+        return { img: v2("barriera"), title: "Prenotazioni bloccate", text: blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}` };
+      case "exam":
+        return { img: "/images/3d/esame-3d.png", title: `Esame ${exam ? dayOf(exam.startsAt) : ""}`, text: exam ? [timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ") : "" };
+      case "exam-outcome":
+        return { img: "/images/3d/esame-3d.png", title: "Com'è andato l'esame?", text: examToRecord ? `Era ${dayOf(examToRecord.startsAt)}` : "" };
+      case "ready":
+        return { img: "/images/3d/esame-3d.png", title: "Pronto per l'esame", text: reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data" };
+      case "lesson":
+        return { img: v2("auto"), title: `Prossima guida ${next ? dayOf(next.startsAt) : ""}`, text: next ? [timeOf(next.startsAt), next.instructorName].filter(Boolean).join(" · ") : "" };
+      case "no-lesson":
+        return { img: v2("auto"), title: "Nessuna guida in programma", text: lastDone ? `L'ultima è stata ${dayOf(lastDone.startsAt)}` : "Non ha ancora fatto guide" };
+      case "licensed":
+        return { img: v2("festa"), title: "Ha preso la patente", text: license.licenseCategory ? pathLabel(license) : "Percorso completato" };
+    }
+  };
+  const h = heroOf();
+  const heroAction = situation.hero.action;
+  const hero = (
+    <div key={situation.hero.kind} className={cn(p.hero, p.fade)} data-testid="student-hero" data-kind={situation.hero.kind}>
+      <img src={h.img} alt="" className={p.heroArt} draggable={false} />
+      <div className={p.heroTx}>
+        <h3>{h.title}</h3>
+        {h.text && <p>{h.text}</p>}
+      </div>
+      {heroAction && (
+        <Btn
+          variant={heroAction === "agenda" ? "secondary" : "primary"}
+          size="lg"
+          className={p.heroBtn}
+          loading={busy !== null && ACTION_BUSY[heroAction] === busy}
+          onClick={() => goTo(heroAction)}
+        >
+          {ACTION_LABEL[heroAction]}
+        </Btn>
+      )}
+    </div>
   );
-  const skeleton = (
-    <ProfileSkeleton
-      back={backBtn}
-      shape={{
-        studentId,
-        name,
-        license: licenseLine(license),
-        flag,
-        email: person?.email ?? null,
-        phone: reg?.student.phone ?? row?.phone ?? null,
-        welcome: canInvite,
-        app: appLine,
-        place: locations.length > 0,
-        tabs: tabItems,
-        tab,
-        hours: hours ? hours.short.replace("/", " di ") : "0 di 6",
-        hero: Boolean(hero),
-        due: manual ? dueCount : 0,
-        done: row?.summary.completedLessons,
-        tiles: tiles.map((x) => x.title),
-      }}
-    />
-  );
+  const remainingMin = summary?.remainingMinutes ?? null;
+  const stepOf = (kind: (typeof situation.steps)[number]["kind"]): { title: string; text: string } | null => {
+    switch (kind) {
+      case "missing":
+      case "dossier":
+        return missingCount
+          ? {
+              title: fasc?.missingTitles.length ? "Manca nel fascicolo" : "Da rifare",
+              text: fasc?.missingTitles.length ? fasc.missingTitles.map((t, n) => (n ? t.replace(/^./, (c) => c.toLowerCase()) : t)).join(", ") : (fasc?.sentBack.map((r) => r.message).join(" ") ?? ""),
+            }
+          : null;
+      case "go":
+        return { title: "Poi dagli il via", text: "Entra nell'app" };
+      case "seat":
+        return { title: "Senza licenza quiz", text: "Gli serve per esercitarsi" };
+      case "more-seats":
+        return { title: "Altre licenze quiz", text: "Le chiedi a Reglo" };
+      case "to-practice":
+        return phase === "TEORIA" ? { title: "Ha passato la teoria?", text: "Inizia le guide" } : { title: "Ha già il foglio rosa?", text: "Salta la teoria" };
+      case "theory-date":
+        return { title: "Non è passato?", text: "Fissa un'altra data" };
+      case "quiz":
+        return { title: "Quiz", text: readiness != null ? `${readiness}% di preparazione` : "Ancora nessun quiz" };
+      case "ready":
+        return {
+          title: "Pronto per l'esame",
+          text: summary?.isCompleted
+            ? "Ha finito le guide obbligatorie"
+            : remainingMin != null
+              ? remainingMin === 60 ? "Manca 1 ora di guida" : remainingMin < 60 ? `Mancano ${remainingMin} minuti di guida` : `Mancano ${hoursNum(remainingMin)} ore di guida`
+              : `Mancano ${summary?.remaining ?? 0} guide`,
+        };
+    }
+  };
+  const steps = situation.steps.flatMap((x) => {
+    const t = stepOf(x.kind);
+    return t ? [{ ...x, ...t }] : [];
+  });
+  // l'esame o la guida in evidenza non si ripete sotto
+  const others = (upcoming ?? []).filter((l) => (situation.hero.kind === "lesson" ? l.id !== next?.id : situation.hero.kind === "exam" ? l.id !== exam?.appointmentId : true));
+  const canBookBelow = drives && heroAction !== "book";
 
-  return (
+  const aside = (
     <>
-    <Reveal ready={pageReady} skeleton={skeleton}>
-    <div className={p.page} data-testid="student-profile-v2">
-      {/* ── sinistra: identità ─────────────────────────────────────────── */}
-      <aside className={p.side}>
-        {backBtn}
-        <div className={p.who}>
-          <Face name={name} src={photoUrl} size={96} className={p.avatar} />
-          <FitName text={name} />
-          <div className={p.lic}>{licenseLine(license)}</div>
-          {flag && <div className={p.flag}>{flag}</div>}
-        </div>
-        <div className={p.facts}>
-          <div className={p.fact}>
-            <LineIcon name="mail" size={22} />
-            <span>{person?.email || <span className={p.muted}>Nessuna email</span>}</span>
-          </div>
-          <div className={p.fact}>
-            <LineIcon name="phone" size={22} />
-            {(reg?.student.phone ?? row?.phone) ? (
-              <span>{reg?.student.phone ?? row?.phone}</span>
-            ) : (
-              <span>
-                <span className={p.muted}>Nessun telefono</span>
-                <button type="button" className={p.inline} onClick={() => reg && open("telefono")}>
-                  Aggiungi
-                </button>
-              </span>
-            )}
-          </div>
-          <div className={p.fact}>
-            <FactIcon>{I.phone}</FactIcon>
-            <span>
-              {appLine}
-              {canInvite && (
-                <button type="button" className={cn(p.inline, p.invite)} onClick={() => reg && open("whatsapp")}>
-                  Invita su WhatsApp
-                </button>
-              )}
+      <div className={d.who}>
+        <Face name={name} src={photoUrl} size={128} />
+        <div className={d.name}>{name}</div>
+        <div className={d.meta}>{meta}</div>
+        {flag && <div className={d.flag}>{flag}</div>}
+      </div>
+      <div className={cn(d.figures, !situation.showGuides && readiness == null && d.figuresNone)}>
+        {situation.showGuides && (
+          <>
+            <div className={d.figure}>
+              <span>{hours?.label ?? "Ore di guida"}</span>
+              <b>{hours ? hours.short.replace("/", " di ") : "—"}</b>
+            </div>
+            <span className={d.meter} aria-hidden>
+              <i style={{ transform: `scaleX(${hours?.ratio ?? 0})` }} />
             </span>
-          </div>
-          {locations.length > 0 && (
-            <div className={p.fact}>
-              <LineIcon name="pin" size={22} />
-              <span>{placeName ?? (row?.locationIds?.length ? `${row.locationIds.length} luoghi` : "Sede dell'autoscuola")}</span>
+            <div className={d.figure}>
+              <span>Guide in tutto</span>
+              <b>{lessons.length}</b>
             </div>
-          )}
-        </div>
-      </aside>
-
-      {/* ── destra: Panoramica ─────────────────────────────────────────── */}
-      <div className={p.main}>
-        <UnderlineTabs
-          ariaLabel="Scheda allievo"
-          className={p.nav}
-          value={tab}
-          onChange={setTab}
-          items={tabItems}
-        />
-
-        <div hidden={tab !== "panoramica"}>
-          {/* i numeri come nella tab Quiz: uno grande con la barra, gli altri in riga */}
-          <div className={cn(tb.qzTop, p.kpi)}>
-            <div className={tb.qzHero}>
-              <div className={tb.qzHeroTop}>
-                <b className={tb.qzBig}>{hours ? hours.short.replace("/", " di ") : "—"}</b>
-                <span>{hours?.label ?? "Ore di guida"}</span>
-              </div>
-              <span className={tb.qzBar} aria-hidden>
-                <i style={{ transform: `scaleX(${hours?.ratio ?? 0})` }} />
-              </span>
-            </div>
-            <div className={tb.qzRows}>
-              <div className={tb.qzRow}>
-                <span>{guides === 1 ? "Guida in tutto" : "Guide in tutto"}</span>
-                <b>{guides}</b>
-              </div>
-              <div className={tb.qzRow}>
-                <span>Fase</span>
-                <b>{PHASE_LABEL[phase]}</b>
-              </div>
-            </div>
-          </div>
-
-          {hero}
-
-          {/* «Da pagare»: una riga per guida, si apre e si segna una alla volta */}
-          {manual && dueCount > 0 && (
-            <section className={p.due}>
-              <h2 className={p.nextTitle}>
-                Da pagare <span className={cn(p.titleN, s.num)}>{dueCount}</span>
-              </h2>
-              {dueShown.map((l) => (
-                    <LessonItem key={l.id} at={l.startsAt} route={road.byLesson.get(l.id)} sub={lessonLine(l as Lesson)} on={lessonOpen === l.id} onClick={() => setLessonOpen(l.id)} />
-                  ))}
-              {reg && unpaid.length > 3 && !allUnpaid ? (
-                <Btn variant="secondary" className={p.nextAll} onClick={() => setAllUnpaid(true)}>
-                  Mostra tutte ({unpaid.length})
-                </Btn>
-              ) : null}
-            </section>
-          )}
-
-          <div className={p.tiles}>
-            {tiles.map((t) => (
-              <button key={t.k} type="button" className={p.tile} onClick={() => reg && open(t.k)} aria-disabled={!reg || undefined}>
-                <TileIcon src={t.icon} />
-                <h3>{t.title}</h3>
-                <div className={p.tileSub}>{sub(t.text)}</div>
-                {/* sul desktop (piano ui/009) la tessera è una riga «voce · valore · Modifica», come le Info personali di Airbnb */}
-                <span className={p.tileAct} aria-hidden>
-                  Modifica
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* «Prossime guide» del mobile, SEMPRE: righe semplici; vuota = una riga discreta con «Prenota una guida» */}
-            <section className={p.next}>
-              <h2 className={p.nextTitle}>Prossime guide</h2>
-              {upcoming && upcoming.length ? (
-                upcoming.slice(0, 3).map((l) => (
-                  <LessonItem key={l.id} at={l.startsAt} sub={lessonLine(l)} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })} />
-                ))
-              ) : (
-                <div className={p.nextEmpty}>
-                  <span>Nessuna guida in programma</span>
-                  <Btn variant="secondary" onClick={() => book("guida")}>
-                    Prenota una guida
-                  </Btn>
-                </div>
-              )}
-              {showGuides && upcoming && upcoming.length > 3 ? (
-                <Btn variant="secondary" className={p.nextAll} onClick={() => setTab("guide")}>
-                  Mostra tutte ({upcoming.length})
-                </Btn>
-              ) : null}
-            </section>
-        </div>
-
-        {visited.has("guide") && (
-          <div hidden={tab !== "guide"}>
-            <GuidesTab
-              studentId={studentId}
-              firstName={firstName}
-              lessons={(reg?.lessons as Lesson[] | undefined) ?? null}
-              manual={manual}
-              mode={mode}
-              phase={phase}
-              availableCredits={credits?.availableCredits ?? 0}
-              creditUnitMinutes={(credits?.unit ?? unit) === "minutes"}
-              host={tab === "guide" || tab === "panoramica" ? panelHost : null}
-              ready={tabReady.guide}
-              road={road}
-              openId={lessonOpen}
-              setOpenId={setLessonOpen}
-              patchLesson={patchLesson}
-              reload={reload}
-              onChanged={(patch) => {
-                if (patch?.studentPhase) {
-                  patchReg((x) => ({ ...x, studentPhase: patch.studentPhase as Phase, ...(patch.licenseNumber ? { licenseNumber: patch.licenseNumber } : {}) }));
-                  patchRow({ studentPhase: patch.studentPhase as Phase });
-                }
-                onChanged();
-              }}
-            />
+          </>
+        )}
+        {manual && situation.showGuides && (
+          <div className={d.figure}>
+            <span>Da pagare</span>
+            <b>{dueCount}</b>
           </div>
         )}
-        {visited.has("fascicolo") && gestionale && (
-          <div hidden={tab !== "fascicolo"}>
-            <Reveal ready={tabReady.fascicolo} skeleton={<FascicoloSkeleton />}>
-            <FascicoloTab
-              studentId={studentId}
-              reloadKey={row}
-              host={tab === "fascicolo" ? panelHost : null}
-              onGiveGo={(goNote, v) =>
-                onGiveGo({
-                  studentId,
-                  name,
-                  firstName: person?.firstName ?? v.studentFirstName,
-                  lastName: person?.lastName ?? "",
-                  phase: reg?.studentPhase ?? row?.studentPhase ?? null,
-                  goNote,
-                })
-              }
-              onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })}
-              onChanged={onChanged}
-            />
-            </Reveal>
-          </div>
-        )}
-        {visited.has("quiz") && (
-          <div hidden={tab !== "quiz"}>
-            <Reveal ready={tabReady.quiz} skeleton={<QuizSkeleton seat={hasSeat} />}>
-            <QuizTab
-              studentId={studentId}
-              firstName={firstName}
-              theoryEnabled={phasesEnabled ? phasesEnabled.includes("TEORIA") : null}
-              hasSeat={hasSeat}
-              host={tab === "quiz" ? panelHost : null}
-              canGrant={(quiz?.available ?? 0) > 0}
-              granting={busy === "seat"}
-              onGrantSeat={() => void grantSeat()}
-            />
-            </Reveal>
+        {readiness != null && (
+          <div className={d.figure}>
+            <span>Preparazione quiz</span>
+            <b>{readiness}%</b>
           </div>
         )}
       </div>
-    </div>
-    </Reveal>
-
-      {/* fuori dalla pagina: la sua animazione d'ingresso (transform) farebbe da contenitore al pannello fisso */}
-      <SidePanel open={sheet !== null && Boolean(reg)} onClose={close} contentKey={shown?.key ?? "none"} footer={shown?.footer}>
-        {shown?.body}
-      </SidePanel>
-      {/* qui le tab montano il loro pannello (Guide, Fascicolo, Quiz) */}
-      <div ref={setPanelHost} />
-
+      <div className={d.facts}>
+        <div className={d.fact}>
+          <LineIcon name="mail" size={22} />
+          <span>{person?.email || <span className={p.muted}>Nessuna email</span>}</span>
+        </div>
+        <div className={d.fact}>
+          <LineIcon name="phone" size={22} />
+          {phone ? (
+            <span>{phone}</span>
+          ) : (
+            <span>
+              <span className={p.muted}>Nessun telefono</span>
+              <button type="button" className={p.inline} onClick={() => reg && open("telefono")}>
+                Aggiungi
+              </button>
+            </span>
+          )}
+        </div>
+        <div className={d.fact}>
+          <IcoApp />
+          <span>
+            {appLine}
+            {canInvite && (
+              <button type="button" className={cn(p.inline, p.invite)} style={{ marginLeft: 0 }} onClick={() => reg && open("whatsapp")}>
+                Invita su WhatsApp
+              </button>
+            )}
+          </span>
+        </div>
+        {locations.length > 0 && (
+          <div className={d.fact}>
+            <LineIcon name="pin" size={22} />
+            <span>{placeName ?? (row?.locationIds?.length ? `${row.locationIds.length} luoghi` : "Sede dell'autoscuola")}</span>
+          </div>
+        )}
+      </div>
     </>
   );
-}
 
-export type { Profile };
+  const tabs: Array<{ key: Tab; label: string; content: React.ReactNode }> = [
+    {
+      key: "panoramica",
+      label: "Panoramica",
+      content: (
+        <>
+          {hero}
+          {steps.length ? (
+            <Section title="Prossimi passi" testId="student-steps">
+              {steps.map((x) => (
+                <div key={x.kind} className={d.kv}>
+                  <span>{x.title}</span>
+                  <span>{x.text}</span>
+                  {x.action ? (
+                    <Btn variant="secondary" aria-label={`${ACTION_LABEL[x.action]}: ${x.title}`} loading={busy !== null && ACTION_BUSY[x.action] === busy} onClick={() => goTo(x.action!)}>
+                      {ACTION_LABEL[x.action]}
+                    </Btn>
+                  ) : null}
+                </div>
+              ))}
+            </Section>
+          ) : null}
+          {others.length || canBookBelow ? (
+            <Section title={situation.hero.kind === "lesson" ? "Altre guide in programma" : "Prossime guide"}>
+              {others.length ? others.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
+              {canBookBelow ? (
+                <Btn variant="secondary" className={d.more} onClick={() => book("guida")}>
+                  Prenota guida
+                </Btn>
+              ) : null}
+            </Section>
+          ) : null}
+          {manual && unpaid.length > 0 ? (
+            <Section title="Da pagare" n={unpaid.length}>
+              {unpaid.slice(0, 3).map((l) => line(l as Lesson, true))}
+              {unpaid.length > 3 ? all("Mostra tutte le guide da pagare", unpaid.length, "unpaid") : null}
+            </Section>
+          ) : null}
+          <Section title="Dati">
+            {tiles.map((x) => (
+              <div key={x.k} className={d.kv}>
+                <span>{x.title}</span>
+                <span>{x.text}</span>
+                <Btn variant="secondary" aria-label={`Modifica ${x.title}`} onClick={() => reg && open(x.k)}>
+                  Modifica
+                </Btn>
+              </div>
+            ))}
+          </Section>
+        </>
+      ),
+    },
+    ...(situation.showGuides || (!ready && picked === "guide") ? [{
+      key: "guide" as const,
+      label: "Guide",
+      content: (
+        <>
+          {upcoming?.length ? (
+            <Section title="Prossime guide">
+              {upcoming.slice(0, 5).map((l) => line(l, true))}
+              {upcoming.length > 5 ? all("Mostra tutte le prossime guide", upcoming.length, "future") : null}
+            </Section>
+          ) : null}
+          <Section title="Guide fatte">
+            {past.length ? past.slice(0, 6).map((l) => line(l)) : <p className={d.none}>Nessuna guida ancora</p>}
+            {lessons.length ? all("Mostra tutte le guide", lessons.length, "all") : null}
+          </Section>
+          {extras.levels || extras.spots.length ? (
+            <Section title="Come va">
+              <GuideExtraLines extras={extras} onLevels={() => push({ k: "levels" })} onRoad={() => push({ k: "spots" })} />
+            </Section>
+          ) : null}
+        </>
+      ),
+    }] : []),
+    ...(situation.showQuiz || (!ready && picked === "quiz")
+      ? [
+          {
+            key: "quiz" as const,
+            label: "Quiz",
+            content: (
+              <QuizTab
+                quiz={quizData}
+                firstName={firstName}
+                theoryEnabled={theoryEnabled}
+                hasSeat={hasSeat}
+                onSala={() => push({ k: "sala" })}
+                canGrant={situation.canGrantSeat}
+                granting={busy === "seat"}
+                onGrantSeat={() => void grantSeat()}
+              />
+            ),
+          },
+        ]
+      : []),
+    ...(gestionale
+      ? [
+          {
+            key: "fascicolo" as const,
+            label: "Fascicolo",
+            content: (
+              <FascicoloTab view={fascicolo.view} reload={fascicolo.reload} onEntry={(key) => push({ k: "entry", key })} onGiveGo={giveGo} onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })} />
+            ),
+          },
+        ]
+      : []),
+  ];
+  // una pill che in questo stato non c'è (link, o fase appena cambiata) apre la Panoramica
+  const tab = tabs.some((x) => x.key === picked) ? picked : "panoramica";
 
-/** Giorno e mese nel quadratino grigio delle righe-guida. */
-/**
- * Nome su una riga: parte da 28 px (anteprima A3) e scende a passi di 1 px fino
- * a 22; oltre, puntini. Misura prima del disegno, quindi niente salti.
- */
-export function FitName({ text }: { text: string }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  React.useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const fit = () => {
-      el.style.fontSize = "";
-      const base = parseFloat(getComputedStyle(el).fontSize) || 28;
-      let size = base;
-      while (el.scrollWidth > el.clientWidth && size > base - 6) {
-        size -= 1;
-        el.style.fontSize = `${size}px`;
+  const renderRoute = (route: Route, st: LayerState) => {
+    const layer = { ...st, onBack: pop };
+    switch (route.k) {
+      case "sheet": {
+        const c = sheetContent(route.id);
+        return (
+          <Layer {...layer} footer={c?.footer}>
+            {c?.body}
+          </Layer>
+        );
       }
-    };
-    fit();
-    const ro = new ResizeObserver(fit);
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, [text]);
+      case "guides":
+        return <GuidesView {...layer} lessons={lessons} manual={manual} road={road} start={route.f} onOpen={openLesson} />;
+      case "lesson":
+        return (
+          <LessonView
+            {...layer}
+            lesson={lessons.find((l) => l.id === route.id) ?? null}
+            studentId={studentId}
+            firstName={firstName}
+            manual={manual}
+            mode={mode}
+            phase={phase}
+            availableCredits={credits?.availableCredits ?? 0}
+            creditUnitMinutes={creditUnit === "minutes"}
+            evalSheet={extras.sheet}
+            roadItem={road.byLesson.get(route.id) ?? null}
+            roadAll={road.data?.items ?? []}
+            patchLesson={patchLesson}
+            reload={reload}
+            onClose={pop}
+            onChanged={(patch) => {
+              if (patch?.studentPhase) {
+                patchReg((x) => ({ ...x, studentPhase: patch.studentPhase as Phase, ...(patch.licenseNumber ? { licenseNumber: patch.licenseNumber } : {}) }));
+                patchRow({ studentPhase: patch.studentPhase as Phase });
+              }
+              onChanged();
+            }}
+          />
+        );
+      case "levels":
+        return <LevelsView {...layer} extras={extras} />;
+      case "spots":
+        return <SpotsView {...layer} extras={extras} />;
+      case "sala":
+        return <SalaView {...layer} studentId={studentId} quiz={quizData} />;
+      case "entry":
+        return (
+          <EntryView
+            {...layer}
+            view={fascicolo.view}
+            entryKey={route.key}
+            onSaved={() => {
+              void fascicolo.reload();
+              onChanged();
+            }}
+          />
+        );
+    }
+  };
+
   return (
-    <div ref={ref} className={`${p.name} ${p.nameFit}`} title={text}>
-      {text}
-    </div>
+    <ProfileDialog
+      open={isOpen}
+      origin={origin}
+      label={name || "Scheda allievo"}
+      testId="student-dialog"
+      onClose={onClose}
+      onExited={onExited}
+      ready={ready}
+      aside={aside}
+      skeleton={
+        <DialogSkeleton
+          name={name}
+          meta={meta}
+          flag={flag}
+          figures={situation.showGuides ? [hours?.label ?? "Ore di guida", "Guide in tutto", ...(manual ? ["Da pagare"] : [])] : []}
+          facts={[person?.email || "Nessuna email", phone || "Nessun telefono", appLine ?? "Usa l'app", ...(locations.length ? ["Sede dell'autoscuola"] : [])]}
+          steps={gestionale && phase === "AWAITING" ? 1 : steps.length}
+          lessons={canBookBelow}
+          due={manual ? dueCount : 0}
+          done={row?.summary.completedLessons ?? 0}
+          tiles={tiles.map((x) => x.title)}
+          tabs={tabs.map((x) => x.label)}
+          tab={tab}
+        />
+      }
+    >
+      <TabsLayer label="Scheda allievo" tabs={tabs} value={tab} onChange={setTab} covered={nav.depth > 0} />
+      {nav.items.map((it) => (
+        <React.Fragment key={it.id}>{renderRoute(it.route, { open: it.open, covered: it.covered, initial: it.initial })}</React.Fragment>
+      ))}
+    </ProfileDialog>
   );
 }

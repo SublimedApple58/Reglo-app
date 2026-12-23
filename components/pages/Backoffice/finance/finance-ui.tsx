@@ -193,11 +193,11 @@ export function FinButton({
       {...props}
       className={cn(
         // REG-774: stesse capsule «clay» di `Button` (primaria nera con volume,
-        // secondaria bianca in rilievo), misure invariate.
-        "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-[transform,background-color] duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
+        // secondaria grigio pieno), misure invariate.
+        "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[var(--radius)] px-4 text-sm font-semibold transition-[transform,background-color] duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
         variant === "primary" && "bg-brand text-brand-on hover:bg-brand-hover",
         variant === "ghost" &&
-          "bg-white text-[#111111] shadow-clay-raise hover:bg-[#fafafa] active:shadow-clay-raise-pressed",
+          "bg-[#f2f2f2] text-[#222222] hover:bg-[#e8e8e8]",
         variant === "danger" && "text-[#c2410c] hover:bg-[#fff7ed]",
         className,
       )}

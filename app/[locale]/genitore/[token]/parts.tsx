@@ -97,7 +97,7 @@ export function Button({
   onClick?: () => void;
   disabled?: boolean;
   loading?: boolean;
-  variant?: "primary" | "outline";
+  variant?: "primary" | "secondary";
   testId?: string;
 }) {
   const off = disabled && !loading;
@@ -110,8 +110,8 @@ export function Button({
       className={cn(
         // v2: raggio unico, niente capsule né ombre clay.
         "inline-flex h-12 w-full items-center justify-center rounded-[var(--radius)] text-[16px] font-semibold active:scale-[.98]",
-        variant === "outline"
-          ? cn("bg-white shadow-[inset_0_0_0_1px_#222222]", off ? "text-[#b0b0b0] shadow-[inset_0_0_0_1px_#dddddd]" : "text-[#222222]")
+        variant === "secondary"
+          ? cn("bg-[#f2f2f2]", off ? "text-[#b0b0b0]" : "text-[#222222] hover:bg-[#e8e8e8]")
           : off
             ? "bg-[#dddddd] text-white"
             : "bg-brand text-brand-on hover:bg-brand-hover",

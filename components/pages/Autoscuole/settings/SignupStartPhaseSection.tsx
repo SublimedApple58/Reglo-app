@@ -68,9 +68,6 @@ export function SignupStartPhaseChoice({
   return (
     <div>
       <h3 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-[#222222]">{title}</h3>
-      <p className="mt-1 max-w-[560px] text-[14px] leading-5 text-[#6a6a6a]">
-        Vale per i nuovi iscritti con il codice dell&apos;autoscuola.
-      </p>
       <div role="radiogroup" aria-label={title} className="mt-2">
         {options(value ?? "AWAITING", seats).map((option) => {
           const selected = value === option.value;

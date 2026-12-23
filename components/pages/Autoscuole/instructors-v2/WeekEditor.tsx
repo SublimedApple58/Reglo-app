@@ -52,12 +52,10 @@ export function WeekEditor({
   toast,
   locations,
   ownerType = "instructor",
-  sub = "Gli orari che si ripetono ogni settimana. Ogni giorno può avere più fasce.",
 }: {
   /** Id del proprietario: istruttore, o veicolo con `ownerType="vehicle"`. */
   instructorId: string;
   ownerType?: "instructor" | "vehicle";
-  sub?: string;
   weekly: Weekly | null;
   onSaved: (next: NonNullable<Weekly>) => void;
   onRemoved: () => void;
@@ -169,7 +167,7 @@ export function WeekEditor({
 
   return (
     <section data-testid="week-editor">
-      <SectionHead title="Settimana tipo" sub={sub} />
+      <SectionHead title="Settimana tipo" />
       <div>
         {DAY_ORDER.map((d) => {
           const ranges = schedule[d] ?? [];

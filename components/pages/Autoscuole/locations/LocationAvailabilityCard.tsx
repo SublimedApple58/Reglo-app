@@ -131,9 +131,7 @@ export function LocationAvailabilityCard({
 
   const description = tooFewLocations
     ? "Serve almeno un luogo guida oltre alla sede."
-    : enabled
-      ? "Ogni fascia degli istruttori può avere un luogo e vale per gli allievi di quel luogo."
-      : "Le disponibilità valgono per tutti gli allievi, in qualunque luogo.";
+    : undefined;
 
   return (
     <div data-testid="location-availability-card">
@@ -154,7 +152,6 @@ export function LocationAvailabilityCard({
         <div className={FADE}>
           <SettingRow
             title="Pausa tra luoghi diversi"
-            sub="Tempo per spostarsi tra due guide dello stesso istruttore in luoghi diversi."
             right={
               <RowSwitch
                 checked={local.locationChangeBufferEnabled}

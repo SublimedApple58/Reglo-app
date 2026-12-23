@@ -361,7 +361,7 @@ export function GuardianFlow({
             <Button onClick={confirmDocument} loading={busy === "confirm"} testId="guardian-confirm">
               Sono giusti
             </Button>
-            <Button variant="outline" onClick={() => setStep("data")} disabled={busy !== null} testId="guardian-fix">
+            <Button variant="secondary" onClick={() => setStep("data")} disabled={busy !== null} testId="guardian-fix">
               Correggi
             </Button>
           </>

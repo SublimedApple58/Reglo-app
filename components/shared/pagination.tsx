@@ -28,7 +28,7 @@ const Pagination = ({ page, totalPages, urlParamName }: PaginationProps) => {
     <div className='flex gap-2'>
       <Button
         size='lg'
-        variant='outline'
+        variant='secondary'
         className='w-28'
         disabled={Number(page) <= 1}
         onClick={() => handleClick('prev')}
@@ -37,7 +37,7 @@ const Pagination = ({ page, totalPages, urlParamName }: PaginationProps) => {
       </Button>
       <Button
         size='lg'
-        variant='outline'
+        variant='secondary'
         className='w-28'
         disabled={Number(page) >= totalPages}
         onClick={() => handleClick('next')}

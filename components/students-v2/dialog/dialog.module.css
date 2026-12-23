@@ -1,0 +1,450 @@
+/*
+ * La scheda allievo come grande dialog (Tiziano, 23/12/2026), dal dialog
+ * «dettagli stanza» di Airbnb: raggio 32, X nuda, due colonne, piede fisso.
+ * Sta in un portale: i token di Allievi v2 si ridichiarano qui.
+ * Si muovono solo transform e opacity; «Riduci movimento» non spegne niente.
+ */
+
+.scope {
+  --ink: #222222;
+  --ink2: #6a6a6a;
+  --ink3: #929292;
+  --fill: #f2f2f2;
+  --fill-pressed: #e8e8e8;
+  --hover: #f7f7f7;
+  --line: #ebebeb;
+  --line-strong: #dddddd;
+  --field: #b0b0b0;
+  --bg: #ffffff;
+  --r: var(--radius);
+  --r-card: 20px;
+  --r-hero: 24px;
+  --danger: #c13515;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  color: var(--ink);
+  font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.2px;
+  line-height: normal;
+}
+.scope[data-state="closed"] {
+  pointer-events: none;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  transition: opacity 260ms var(--ease);
+}
+.dialog {
+  position: relative;
+  width: min(1180px, calc(100vw - 64px));
+  height: 88vh;
+  height: 88dvh;
+  overflow: clip;
+  border-radius: 32px;
+  background: #fff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
+  outline: none;
+  transition:
+    transform 280ms var(--ease),
+    opacity 180ms linear;
+}
+@starting-style {
+  .scrim {
+    opacity: 0;
+  }
+  .dialog {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+.scope[data-state="closed"] .scrim {
+  opacity: 0;
+  transition-duration: 220ms;
+}
+.scope[data-state="closed"] .dialog {
+  opacity: 0;
+  transform: scale(0.7);
+  transition:
+    transform 240ms var(--ease),
+    opacity 160ms linear 40ms;
+}
+
+.x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 5;
+}
+.fill {
+  height: 100%;
+  grid-template-rows: minmax(0, 1fr);
+}
+.fill > div {
+  min-height: 0;
+  height: 100%;
+}
+.cols {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 372px minmax(0, 1fr);
+}
+.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* ── sinistra: l'identità, ferma ─────────────────────────────────────────── */
+
+.side {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 48px 12px 32px 48px;
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.name {
+  width: 100%;
+  margin-top: 20px;
+  font-size: 28px;
+  line-height: 34px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  overflow-wrap: anywhere;
+}
+.meta {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink2);
+}
+.flag {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.figures {
+  margin-top: 28px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+/* niente numeri da dire: resta solo il filo */
+.figuresNone {
+  padding: 0;
+  border-bottom: 0;
+}
+.figure {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  font-size: 16px;
+  line-height: 22px;
+}
+.figure b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.meter {
+  display: block;
+  height: 6px;
+  margin: 0 0 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #ebebeb;
+}
+.meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transform-origin: left;
+}
+.facts {
+  margin-top: 24px;
+  display: grid;
+  gap: 18px;
+  font-size: 16px;
+  line-height: 22px;
+}
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  min-width: 0;
+}
+.fact svg {
+  flex: none;
+}
+.fact > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ── destra: livelli ─────────────────────────────────────────────────────── */
+
+.main {
+  position: relative;
+  min-width: 0;
+  /* clip e non hidden: un campo che prende il fuoco mentre entra non fa scorrere la colonna */
+  overflow: clip;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  transition:
+    transform 280ms var(--ease),
+    opacity 200ms linear,
+    visibility 0s;
+}
+@starting-style {
+  .over {
+    transform: translateX(100%);
+  }
+}
+.still {
+  transition: none;
+}
+.layer[data-state="under"] {
+  transform: translateX(-18%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 280ms var(--ease),
+    opacity 200ms linear,
+    visibility 0s 280ms;
+}
+.layer[data-state="out"] {
+  transform: translateX(100%);
+}
+.bar {
+  flex: none;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* a destra il posto della X */
+  padding: 0 64px 0 32px;
+}
+/* le pill: allineate ai titoli, sulla stessa riga della X */
+.barTabs {
+  padding-left: 48px;
+}
+.panes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.pane {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms linear,
+    visibility 0s 180ms;
+}
+/* più forte di .scroll, che azzera sopra */
+.scroll.pane {
+  padding-top: 24px;
+}
+.pane[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 180ms linear,
+    visibility 0s;
+}
+.paneIn {
+  opacity: 1;
+  transition: opacity 180ms linear;
+}
+.paneIn[data-on="false"] {
+  display: none;
+}
+@starting-style {
+  .paneIn {
+    opacity: 0;
+  }
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0 -24px 16px;
+  padding: 8px 24px;
+  background: #fff;
+}
+.back {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease);
+}
+.back:hover {
+  background: var(--hover);
+}
+.right {
+  margin-left: auto;
+}
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 0 48px 40px;
+}
+.asideIn {
+  margin-bottom: 40px;
+}
+
+.section {
+  padding: 32px 0;
+  border-top: 1px solid var(--line-strong);
+}
+.section:first-child,
+.asideIn + .section {
+  padding-top: 0;
+  border-top: 0;
+}
+/* sotto la protagonista basta il suo spazio, niente filo */
+[data-kind] + .section {
+  padding-top: 12px;
+  border-top: 0;
+}
+.title {
+  margin: 0 0 12px;
+  font-size: 22px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+.n {
+  font-weight: 400;
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+.more {
+  margin-top: 16px;
+}
+.none {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink2);
+}
+/* voce · valore · azione */
+.kv {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 20px;
+  min-height: 68px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 22px;
+}
+.kv:last-of-type {
+  border-bottom: 0;
+}
+.kv > span:nth-child(2) {
+  color: var(--ink2);
+  font-variant-numeric: tabular-nums;
+}
+
+.foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-height: 88px;
+  margin: 0 48px;
+  padding: 16px 0 20px;
+  border-top: 1px solid var(--line-strong);
+}
+/* una CTA a misura, in basso a destra: mai larga quanto la colonna */
+.foot > button,
+.foot > div {
+  width: auto;
+  min-width: 160px;
+}
+
+@media (max-width: 1023.98px) {
+  .cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .dialog {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .x {
+    top: 8px;
+    right: 8px;
+  }
+  .bar {
+    height: 56px;
+    padding: 0 56px 0 8px;
+  }
+  .scroll {
+    padding: 0 24px 32px;
+  }
+  .foot {
+    margin: 0 24px;
+    padding: 12px 0 calc(12px + env(safe-area-inset-bottom));
+    min-height: 0;
+  }
+  .foot > button,
+  .foot > div {
+    flex: 1;
+  }
+  .kv {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .kv > span:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .kv > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* argomenti ed errori: tre per riga, la colonna è larga 700 */
+.scroll .grid3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (max-width: 760px) {
+  .scroll .grid3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

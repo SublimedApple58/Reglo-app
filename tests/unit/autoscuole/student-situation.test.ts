@@ -1,0 +1,99 @@
+import { studentSituation, type SituationInput } from "@/components/students-v2/situation";
+
+const quiz = { available: 3, phasesEnabled: ["TEORIA", "PRATICA"] as Array<"TEORIA" | "PRATICA">, signupStartPhase: "AWAITING" as const };
+const base: SituationInput = {
+  phase: "PRATICA",
+  quiz,
+  hasSeat: false,
+  gestionale: false,
+  dossier: null,
+  hasCase: true,
+  theoryExamAt: null,
+  manualBlock: false,
+  hasNextExam: false,
+  examToRecord: false,
+  examReady: false,
+  hoursDone: false,
+  hasUpcoming: false,
+  hasLessons: false,
+  hasQuizHistory: false,
+  now: new Date("2026-12-23T12:00:00Z").getTime(),
+};
+const run = (x: Partial<SituationInput>) => studentSituation({ ...base, ...x });
+const dossier = { lead: "go" as const, awaitingGo: true, revoked: false, incomplete: false };
+const kinds = (s: ReturnType<typeof run>) => s.steps.map((x) => x.kind);
+
+describe("il punto della situazione dell'allievo", () => {
+  it("aspetta il via: solo «Dai il via», mai la licenza né le guide", () => {
+    for (const phase of ["AWAITING", "TEORIA", "PRATICA"] as const) {
+      const s = run({ phase, gestionale: true, dossier });
+      expect(s.hero).toEqual({ kind: "go", action: "go" });
+      expect(s).toMatchObject({ canGrantSeat: false, drives: false, showGuides: false, showQuiz: false });
+    }
+  });
+
+  it("un documento da controllare viene prima del via", () => {
+    const s = run({ phase: "AWAITING", gestionale: true, dossier: { ...dossier, lead: "review" } });
+    expect(s.hero.kind).toBe("review");
+    expect(kinds(s)).toEqual(["missing", "go"]);
+  });
+
+  it("chi parte da Teoria senza licenze libere: il via resterebbe spento, si propone il Foglio rosa", () => {
+    const s = run({ phase: "AWAITING", gestionale: true, dossier, quiz: { ...quiz, available: 0, signupStartPhase: "TEORIA" } });
+    expect(s.hero).toEqual({ kind: "go", action: "to-practice" });
+  });
+
+  it("fascicolo non letto: niente licenza a chi è In attesa", () => {
+    expect(run({ phase: "AWAITING", gestionale: true, dossier: null }).canGrantSeat).toBe(false);
+  });
+
+  it("In attesa: licenza se ce n'è una libera, altrimenti Foglio rosa", () => {
+    expect(run({ phase: "AWAITING" }).hero).toEqual({ kind: "awaiting", action: "seat" });
+    expect(run({ phase: "AWAITING", quiz: { ...quiz, available: 0 } }).hero).toEqual({ kind: "no-seats", action: "to-practice" });
+    expect(run({ phase: "AWAITING", hasSeat: true }).hero.action).toBe("to-theory");
+    expect(run({ phase: "AWAITING", quiz: null }).hero.action).toBeNull();
+  });
+
+  it("la licenza non si propone mai in Foglio rosa o a un patentato", () => {
+    expect(run({ phase: "PRATICA" }).canGrantSeat).toBe(false);
+    expect(run({ phase: "PATENTATO" }).canGrantSeat).toBe(false);
+  });
+
+  it("Teoria: data da fissare, fissata, passata", () => {
+    const t = { phase: "TEORIA" as const, hasSeat: true };
+    expect(run(t).hero).toEqual({ kind: "theory-date", action: "theory-date" });
+    expect(run({ ...t, theoryExamAt: "2027-01-12T00:00:00Z" }).hero).toEqual({ kind: "theory-exam", action: null });
+    expect(run({ ...t, theoryExamAt: "2026-12-23T00:00:00Z" }).hero.kind).toBe("theory-exam");
+    expect(run({ ...t, theoryExamAt: "2026-12-10T00:00:00Z" }).hero).toEqual({ kind: "theory-done", action: "to-practice" });
+    // senza pratica e senza Gestionale il backend non saprebbe dove scrivere la data
+    expect(run({ ...t, hasCase: false }).hero).toEqual({ kind: "theory", action: null });
+    expect(run(t)).toMatchObject({ drives: false, showGuides: false, showQuiz: true });
+  });
+
+  it("Foglio rosa: blocco, esame, esito, pronto, guide, in quest'ordine", () => {
+    const all = { manualBlock: true, hasNextExam: true, examToRecord: true, examReady: true, hasUpcoming: true };
+    expect(run(all).hero.kind).toBe("blocked");
+    expect(run({ ...all, manualBlock: false }).hero.kind).toBe("exam");
+    expect(run({ ...all, manualBlock: false, hasNextExam: false }).hero.kind).toBe("exam-outcome");
+    expect(run({ examReady: true }).hero).toEqual({ kind: "ready", action: "book-exam" });
+    expect(run({ hasUpcoming: true }).hero).toEqual({ kind: "lesson", action: "book" });
+    expect(run({}).hero).toEqual({ kind: "no-lesson", action: "book" });
+    expect(run(all).drives).toBe(true);
+  });
+
+  it("«Segna pronto» solo a ore finite", () => {
+    expect(run({}).steps).toEqual([{ kind: "ready", action: null }]);
+    expect(run({ hoursDone: true }).steps).toEqual([{ kind: "ready", action: "ready" }]);
+  });
+
+  it("patentato: niente da fare e niente Prenota; quello che c'è già resta", () => {
+    const s = run({ phase: "PATENTATO", hasLessons: true, hasQuizHistory: true });
+    expect(s).toMatchObject({ hero: { kind: "licensed", action: null }, steps: [], drives: false, showGuides: true, showQuiz: true });
+  });
+
+  it("ha il via ma manca qualcosa: il fascicolo è un passo secondario", () => {
+    const s = run({ gestionale: true, dossier: { ...dossier, lead: "missing", awaitingGo: false, incomplete: true } });
+    expect(s.hero.kind).toBe("no-lesson");
+    expect(kinds(s)).toContain("dossier");
+  });
+});

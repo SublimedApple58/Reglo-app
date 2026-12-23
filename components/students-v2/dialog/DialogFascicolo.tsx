@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Allievi v2, scheda allievo: tab «Fascicolo» (piano plans/ui/003-allievi-v2.md,
+ * Allievi v2, scheda allievo: vista «Fascicolo» e voce aperta (piano plans/ui/003-allievi-v2.md,
  * fase 5). Anteprime `f-lista` e `f-voce`.
  *
  * Stessi dati della tab di oggi (GET `/api/students/[id]/fascicolo`, REG-865),
@@ -15,12 +15,12 @@
  */
 
 import * as React from "react";
-import { createPortal } from "react-dom";
-import { Btn, SidePanel, TextLink } from "@/components/agenda-v3/kit";
+import { Btn } from "@/components/agenda-v3/kit";
 import { EntryBody } from "@/components/pages/Autoscuole/fascicolo/FascicoloEntryDialog";
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
-import t from "./tabs.module.css";
+import { Layer, type LayerState } from "./ProfileDialog";
+import t from "../tabs.module.css";
 
 const cache = new Map<string, { data?: StaffFascicolo | null; inflight?: Promise<StaffFascicolo | null> }>();
 export function loadFascicolo(studentId: string, force = false) {
@@ -37,29 +37,12 @@ export function loadFascicolo(studentId: string, force = false) {
   return e.inflight;
 }
 
-/** I dati ci sono (anche in errore)? Un solo stato di caricamento, tenuto dalla scheda. */
-export const fascicoloLoaded = (studentId: string) => cache.get(studentId)?.data !== undefined;
-
-export function FascicoloTab({
-  studentId,
-  reloadKey,
-  host,
-  onGiveGo,
-  onBlock,
-  onChanged,
-}: {
-  studentId: string;
-  /** Cambia quando cambia la riga dell'allievo (fase, via, blocco): si rilegge. */
-  reloadKey: unknown;
-  host: HTMLElement | null;
-  onGiveGo: (goNote: string | null, view: StaffFascicolo) => void;
-  onBlock: (view: StaffFascicolo) => void;
-  onChanged: () => void;
-}) {
+/** Lo legge la scheda, una volta; `reloadKey` cambia con la riga dell'allievo (fase, via, blocco): si rilegge. */
+export function useFascicolo(studentId: string, enabled: boolean, reloadKey: unknown) {
   const [view, setView] = React.useState<StaffFascicolo | null | undefined>(() => cache.get(studentId)?.data);
-  const [openKey, setOpenKey] = React.useState<string | null>(null);
   const first = React.useRef(true);
   React.useEffect(() => {
+    if (!enabled) return;
     let live = true;
     // la prima volta usa ciò che è già partito; dopo, rilegge
     void loadFascicolo(studentId, !first.current).then((x) => live && setView(x));
@@ -67,14 +50,33 @@ export function FascicoloTab({
     return () => {
       live = false;
     };
-  }, [studentId, reloadKey]);
+  }, [studentId, enabled, reloadKey]);
   const reload = () => loadFascicolo(studentId, true).then(setView);
+  return { view, reload };
+}
 
-  const entry = view && openKey ? view.entries[openKey] ?? null : null;
-  const last = React.useRef(entry);
-  if (entry) last.current = entry;
-  const shown = entry ?? last.current;
+type Actions = { onEntry: (key: string) => void; onGiveGo: (goNote: string | null, view: StaffFascicolo) => void };
 
+function FascRow({ r, onEntry }: { r: FascicoloRow; onEntry: (key: string) => void }) {
+  return (
+    <button type="button" className={cn(t.item, !r.entry && t.itemStatic)} onClick={r.entry ? () => onEntry(r.entry!) : undefined} tabIndex={r.entry ? 0 : -1}>
+      <span>{r.label}</span>
+      <span className={cn((r.strong || r.sentBack) && t.todo)}>{r.value}</span>
+    </button>
+  );
+}
+
+/** Una voce aperta: il corpo di oggi (`EntryBody`). */
+export function EntryView({ view, entryKey, onSaved, onBack, ...layer }: { view: StaffFascicolo | null | undefined; entryKey: string; onSaved: () => void; onBack: () => void } & LayerState) {
+  const entry = view?.entries[entryKey] ?? null;
+  return (
+    <Layer {...layer} onBack={onBack}>
+      {view && entry ? <EntryBody key={entry.key} inPanel studentId={view.studentId} studentName={view.studentName} entry={entry} onClose={onBack} onSaved={onSaved} /> : null}
+    </Layer>
+  );
+}
+
+export function FascicoloTab({ view, reload, onEntry, onGiveGo, onBlock }: { view: StaffFascicolo | null | undefined; reload: () => Promise<unknown>; onBlock: (view: StaffFascicolo) => void } & Actions) {
   if (view === undefined) return null; // lo skeleton lo tiene la scheda (`Reveal`)
   if (view === null)
     return (
@@ -87,18 +89,7 @@ export function FascicoloTab({
     );
 
   const { lead, sections } = view;
-  const row = (r: FascicoloRow) => (
-    <button
-      key={r.id}
-      type="button"
-      className={cn(t.item, !r.entry && t.itemStatic, r.entry && r.entry === openKey && t.itemOn)}
-      onClick={r.entry ? () => setOpenKey(r.entry!) : undefined}
-      tabIndex={r.entry ? 0 : -1}
-    >
-      <span>{r.label}</span>
-      <span className={cn((r.strong || r.sentBack) && t.todo)}>{r.value}</span>
-    </button>
-  );
+  const row = (r: FascicoloRow) => <FascRow key={r.id} r={r} onEntry={onEntry} />;
   /* una riga sola: cosa manca sta già sotto, in «Dati» e «Documenti e firme» */
   const { load, redo } = view.todoCount;
   const things = (n: number) => (n === 1 ? "1 cosa" : `${n} cose`);
@@ -116,7 +107,7 @@ export function FascicoloTab({
               : lead.text;
   const heroCta =
     lead.kind === "review" ? (
-      <Btn variant="primary" size="lg" onClick={() => setOpenKey(lead.entry)}>
+      <Btn variant="primary" size="lg" onClick={() => onEntry(lead.entry)}>
         {lead.cta}
       </Btn>
     ) : lead.kind === "go" ? (
@@ -152,32 +143,9 @@ export function FascicoloTab({
             {view.revokedLine && <b>{view.revokedLine}</b>}
             {view.revoked?.note && <span>«{view.revoked.note}»</span>}
           </div>
-          {view.canRevoke && <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => onBlock(view)}>Blocca l&apos;app</TextLink>}
+          {view.canRevoke && <Btn variant="secondary" onClick={() => onBlock(view)}>Blocca l&apos;app</Btn>}
         </div>
       )}
-
-      {host &&
-        createPortal(
-          <SidePanel open={entry !== null} onClose={() => setOpenKey(null)} contentKey={shown?.key ?? "none"}>
-            {shown ? (
-              <div className={t.entry}>
-                <EntryBody
-                  key={shown.key}
-                  inPanel
-                  studentId={view.studentId}
-                  studentName={view.studentName}
-                  entry={shown}
-                  onClose={() => setOpenKey(null)}
-                  onSaved={() => {
-                    void reload();
-                    onChanged();
-                  }}
-                />
-              </div>
-            ) : null}
-          </SidePanel>,
-          host,
-        )}
     </div>
   );
 }

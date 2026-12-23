@@ -94,7 +94,6 @@ export function PolicyPane({
     <div data-testid="policy-pane">
       <SettingRow
         title="Regole per tipo di guida"
-        sub={policyEnabled ? "Quali tipi sono obbligatori e in che orari si fanno." : "Spenta: ogni tipo si prenota a ogni ora e nessuno è obbligatorio."}
         right={
           <Toggle
             checked={policyEnabled}
@@ -106,7 +105,6 @@ export function PolicyPane({
         <div className={FADE}>
           <SettingRow
             title="Almeno una guida per tipo obbligatorio"
-            sub="Prima dell'esame ogni allievo fa almeno una guida di ogni tipo obbligatorio."
             right={
               <Toggle
                 checked={requiredTypesEnabled}
@@ -140,7 +138,7 @@ export function PolicyPane({
         }
       >
         <div>
-          <PanelTitle title={label} sub="Regole di questo tipo di guida." />
+          <PanelTitle title={label} />
           <div className="mt-2">
             <SettingRow
               title="Obbligatoria"

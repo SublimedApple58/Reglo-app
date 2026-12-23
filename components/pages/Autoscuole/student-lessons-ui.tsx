@@ -2,6 +2,7 @@
 
 import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { Check, ChevronDown, Users, X } from "lucide-react";
 
 import { LessonTile } from "@/components/ui/v2/lesson-item";
@@ -16,9 +17,8 @@ import { cn } from "@/lib/utils";
 
 const EASE_CSS = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-/** Capsula bianca in rilievo, 34px: i bottoni secondari dell'elenco guide. */
-export const lessonCapsuleClass =
-  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-white px-[15px] text-[13.5px] font-semibold text-[#222222] shadow-clay-raise-sm transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
+/** Il `Button` secondario dell'elenco guide. */
+export const lessonCapsuleClass = buttonVariants({ variant: "secondary", size: "sm" });
 
 /** Capsula lime (CTA primaria), 34px: l'azione principale dentro una guida aperta. */
 export const lessonInkClass =

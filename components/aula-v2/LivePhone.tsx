@@ -161,7 +161,7 @@ export function AulaLivePhone({ code }: { code: string }) {
         <h1 className={s.title}>Questo quiz è chiuso</h1>
         <p className={a.phoneWait}>Controlla il codice sullo schermo dell&apos;aula.</p>
         <div style={{ marginTop: 24 }}>
-          <Button variant="outline" onClick={() => (window.location.href = "/aula-live")}>
+          <Button variant="secondary" onClick={() => (window.location.href = "/aula-live")}>
             Scrivi un altro codice
           </Button>
         </div>

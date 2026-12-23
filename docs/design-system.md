@@ -100,7 +100,7 @@
 - `EmptyState` (3D 72, titolo 18/600, riga 16 grigia) e `Moment` (3D 170, titolo 25/600, CTA 48 + secondario).
 - `CloseGlyph` — la X nuda del mobile (12 × 12, tratto 1,5) in dialog e sheet.
 - Skeleton (`skeleton-v2.tsx`): ossi #F2F2F2 che **respirano** (opacità 1 → 0,55, come `SkeletonPulse`), niente luccichio; forme `SkSectionTitle`, `SkListRows`, `SkRowCards`, `SkCard`, `SkText`.
-- `Button`: CTA 48 (16/600), `size="sm"` 40 (14/600), `size="pill"` 40 a capsula; secondaria grigia nelle misure piccole e **bianca col filo #DDD alla misura CTA**; `destructive` bianca con filo e testo #C13515; spento #F2F2F2 con testo #B0B0B0; al tocco 0,97.
+- `Button`: CTA 48 (16/600), `size="sm"` 40 (14/600), `size="pill"` 40 a capsula; secondaria **grigio pieno #F2F2F2 senza bordo a ogni misura** (Tiziano, 23/12/2026: la variante `outline` non esiste più), alta come la CTA accanto; solo icona = tondo grigio (`size="icon"` 36, `iconLg` 48) o nudo (`IconBtn`). È l'unico bottone: `Btn` del kit, `Button` di Aula e sala quiz, `RowLink`, `AddButton`, `SecondaryButton` lo riusano; per i link `buttonVariants({ variant: "secondary" })`. Restano col filo solo scelte (`Tiles`, chip), campi e capsule-filtro; `destructive` bianca con filo e testo #C13515; spento #F2F2F2 con testo #B0B0B0; al tocco 0,97.
 - `SegmentedControl`: capsula alta 40, binario #F2F2F2, cursore bianco con `--shadow-thumb`, voce accesa 600, scorrimento 220 ms.
 - Dialog e alert: raggio 20, testata 60 con titolo 16/600 centrato e filo, piede con filo e CTA (= `FormSheet`).
 - Menu a tendina (`components/ui/v2/menu.ts` = `RegloMenu` del mobile): `MENU_CARD` (raggio 16, ombra `--shadow-menu` 0/8/28 α.16, 8 sopra e sotto), `MENU_ITEM` (righe 48, 18 ai lati, icona a linea 22 + 12, voce 16/400, passaggio #F7F7F7 a tutta larghezza), `MENU_SEPARATOR` (filo #EBEBEB, 6 sopra e sotto), `MENU_TITLE` (13 grigio), `MENU_TRANSITION` (210 ms, curva v2). Su `DropdownMenu` di animate-ui passare `animateOnHover={false}` (niente evidenziatore che scivola).
@@ -108,9 +108,9 @@
 
 **Testata (fase 2).** Logo + nome dell'autoscuola (tendina «Le tue autoscuole» con `NameAvatar` 32 e la spunta), tab al centro, campanella (tondo #F2F2F2 40 con `LineIcon bell`) e il bottone del menu come Airbnb (capsula bianca 40 col filo #DDD: hamburger + volto 32, ombra card al passaggio). Notifiche = inbox del mobile: righe per giorno («Oggi», «Ieri», «Lunedì 26 ottobre»), volto 48, titolo 16/600 da leggere e 400 grigio letto, riga 14/18, ora a destra; vuoto con l'aeroplanino 96. Area personale (Impostazioni → «Il tuo profilo») = tab «Tu» del mobile: card protagonista col volto 104 e il tondino lime della fotocamera, poi `ListSection` «Account»; password in un dialog.
 
-**Pagine elenco (fase 4).** Testata come Allievi: titolo 32/600 a sinistra, poi `ExpandingSearch` (la ricerca parte da sola 350 ms dopo l'ultimo tasto), bottoni secondari col filo (ordine, filtri con `LineIcon sliders`), «…» quadrato 48 col filo e la CTA nera; il conteggio sta in una riga 14 grigia sotto il titolo. Righe intere cliccabili alte 76 con volto 40, nome 16/400, chevron a destra e tinta `tile` al passaggio (niente bottoni «Dettaglio», niente pillole di ruolo o stato: il ruolo è testo, «Invito da accettare» è l'unica riga in nero); pagine in fondo, «1 di 3» tra due frecce nude. Vuoto = `EmptyState`. Esempio: `components/pages/AdminUsers/AdminUsersPage.tsx`.
+**Pagine elenco (fase 4).** Testata come Allievi: titolo 32/600 a sinistra, poi `ExpandingSearch` (la ricerca parte da sola 350 ms dopo l'ultimo tasto), bottoni secondari grigi (ordine, filtri con `LineIcon sliders`), «…» tondo grigio 48 (`iconLg`) e la CTA nera; il conteggio sta in una riga 14 grigia sotto il titolo. Righe intere cliccabili alte 76 con volto 40, nome 16/400, chevron a destra e tinta `tile` al passaggio (niente bottoni «Dettaglio», niente pillole di ruolo o stato: il ruolo è testo, «Invito da accettare» è l'unica riga in nero); pagine in fondo, «1 di 3» tra due frecce nude. Vuoto = `EmptyState`. Esempio: `components/pages/AdminUsers/AdminUsersPage.tsx`.
 
-**Impostazioni (fase 5).** Barra laterale con le icone `LineIcon` 24 (stesse del tab «Tu» del mobile: person, info, pin, calendar, sliders, clipboard, flag, chart, bell, people, car, palette, phone, card, document; consorzio wallet), voce accesa su `tile` a 600, titolo 32/600. Le righe dentro le sezioni restano a filo #EBEBEB (impostazioni dell'account di Airbnb).
+**Impostazioni (fase 5).** Sotto il titolo di una riga solo il valore, lo stato o una conseguenza non ovvia: mai una spiegazione di ciò che il titolo dice già (Tiziano, 23/12/2026); senza seconda riga `SettingRow` centra il comando. Barra laterale con le icone `LineIcon` 24 (stesse del tab «Tu» del mobile: person, info, pin, calendar, sliders, clipboard, flag, chart, bell, people, car, palette, phone, card, document; consorzio wallet), voce accesa su `tile` a 600, titolo 32/600. Le righe dentro le sezioni restano a filo #EBEBEB (impostazioni dell'account di Airbnb).
 
 **Accesso e pagine esterne (fase 6).** Foto raggio 24, card della recensione 20 con `--shadow-float`; stati finali (invito scaduto, link genitore non valido, maggiorenne, accesso riservato) con un'icona 3D del set mobile sopra il titolo (busta, torta, telefono).
 
@@ -162,7 +162,6 @@ semibold, righe 16 regolare con descrizione 14 `#6a6a6a`.
 | Campo (`Input`, `Textarea`, `SelectTrigger`, data, ora, `PROTO_INPUT`, `SETTINGS_SELECT_TRIGGER`) | alto **48**, testo 16 regolare, filo 1px `#B0B0B0`, fuoco **2px `#222`** |
 | `Button` primario | pieno `#222`, testo bianco 600, alto 48 nei form |
 | `Button` secondario | grigio pieno `#F2F2F2`, testo `#222` |
-| `Button` outline | filo `#dddddd` su bianco |
 | Casella di scelta (patenti, giorni) | bianca col raggio unico; spenta filo 1px `#dddddd` testo `#929292`; accesa filo **1,5px `#222`** testo `#222` |
 | Segmentato (`SegmentedControl` unico, trascinabile) | binario `#F2F2F2`, indicatore bianco, niente bordo nero |
 | Interruttore | piatto, acceso `#222` |
@@ -198,7 +197,7 @@ orologio.
   (testata e filtri compresi), un solo stato di caricamento, una sola
   dissolvenza di opacità di 240 ms con `Reveal`, mai spostamenti dal basso né
   cascate. Gli ossi si fanno con `SkGhost` (testo trasparente dentro la classe
-  vera): zero layout shift. Esempi: `StudentsSkeleton`, `ProfileSkeleton`.
+  vera): zero layout shift. Esempi: `StudentsSkeleton`, `DialogSkeleton`.
 - **Ricerca nelle barre delle pagine**: sempre `ExpandingSearch`
   (`components/ui/expanding-search.tsx`), un bottone con la lente che si
   allarga; mai un campo sempre aperto. Dentro le viste di scelta (elenco in
@@ -236,6 +235,8 @@ schermata toccata; `data-testid` e `aria-label` invariati.
 - **Riga di una guida** (Tiziano, 23/12/2026): UN componente, `LessonItem` (`components/ui/v2/lesson-item.tsx`; skeleton `LessonItemSkeleton`). Quadratino 56 a sinistra (miniatura Road se c'è, altrimenti il giorno su #F2F2F2), titolo col giorno, sotto «orario · istruttore · veicolo», stato a destra. Mai colonne di tabella. Le righe che si aprono sul posto (`LessonRow`) usano lo stesso `LessonTile`.
 - **Percorso Road**: nelle liste `road/RouteTile.tsx` (mappa inventata chiara, linea nera, partenza vuota e arrivo pieno, niente lime); in cima a un pannello `road/RouteCover.tsx`, la mappa VERA ferma con «Apri su Road» dentro la cornice.
 - **Pannelli di dettaglio** (Tiziano, 23/12/2026): niente card «Da pagare» né CTA lime per il pagamento: riga «Pagamento · Da pagare · in sede» con «Segna pagata» secondario (`Row right`). Il lime resta al solo «Salva». Niente righe che ripetono la copertina: km e segnalazioni stanno sotto il titolo.
+- **Impostazioni, skeleton**: uno per riquadro in `components/pages/Autoscuole/settings-v2/PaneSkeleton.tsx` (fatto con le righe vere). Un riquadro nuovo aggiunge lì la sua forma. Quante righe o se c'è la striscia si ricordano con `rememberShape`/`useShape` (`lib/ui/shape-memory.ts`: solo numeri, mai dati).
+- **Impostazioni, letture**: `readSettings("…")` (`lib/autoscuole/settings-read.ts`, GET `/api/autoscuole/settings-read/[what]`), mai server action in lettura dal client: Next le mette in fila. Le letture ammesse stanno in `settings-reads.server.ts`.
 - **Caricamenti**: `Reveal` con `keepMounted` tiene montato e invisibile ciò che si carica da sé (mappe, viste) e lo mostra in dissolvenza.
 - **Righe di spiegazione**: solo se servono; corte e attaccate al titolo (`.psub` sotto `.ptitle`), mai una riga staccata sopra un elenco.
 - **Scelte da un elenco lungo** (allievo, allievi): vista a parte nel pannello, con i suggeriti subito, prima di scrivere. Il modulo non si sposta mai mentre si cerca.
@@ -415,7 +416,7 @@ da «Riduci movimento»).
 | Componente | Forma | Ombra |
 |---|---|---|
 | `Button` default (CTA) | capsula `#1e1e1e`, 600 | `shadow-clay-cta`; premuta `shadow-clay-cta-pressed` + scala .98; disabilitata `#d9d9d9` senza ombra |
-| `Button` outline / secondary | capsula bianca | `shadow-clay-raise`; premuta `shadow-clay-raise-pressed` |
+| `Button` secondary | grigio pieno `#F2F2F2`, raggio 12 | nessuna ombra né filo |
 | `Button` destructive | capsula bianca, testo `#c13515` | `shadow-clay-raise` |
 | `Button` ghost / icon / link | tondi; il link è nero sottolineato | — |
 | `Button loading` | i puntini (`LoadingDots`) al posto dell'etichetta, che resta invisibile e tiene la larghezza; niente sbiadito, niente clic | — |
@@ -448,7 +449,7 @@ esclusa).
 | Ruolo | Forma | Come |
 |---|---|---|
 | CTA (azione principale) | capsula nera | `<Button>`; attesa con `loading` |
-| Bottone secondario | capsula bianca | `<Button variant="outline">` |
+| Bottone secondario | grigio pieno `#F2F2F2`, raggio 12 | `<Button variant="secondary">` |
 | «Annulla» / «Indietro» nei footer | capsula senza fondo | `<Button variant="ghost">`, mai link sottolineato |
 | Bottone solo icona (X, cestino, frecce, zoom, stampa…) | tondo | `rounded-full`; la X dei pannelli come quella dei `Dialog` (bianca 36px `shadow-clay-raise-sm`) |
 | Campo (input, textarea, select, data, ora) | 14px incavato | `Input`, `PROTO_INPUT`, `DatePickerInput`, `TimePickerInput`: `rounded-[14px] shadow-clay-sink`, focus `shadow-clay-focus`, errore bordo interno `#C13515` |
@@ -574,7 +575,7 @@ rimbalzo. Mai animazioni lente.
 
 | Componente | File | Pattern |
 |-----------|------|---------|
-| Button | `button.tsx` | CVA variants: default, destructive, outline, secondary, ghost, link; size `bare`; prop `loading` (REG-774, §4b) |
+| Button | `button.tsx` | CVA variants: default, destructive, secondary, ghost, link; size `bare`; prop `loading` (REG-774, §4b) |
 | Card | `card.tsx` | Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter |
 | Dialog | `dialog.tsx` | Radix Dialog with overlay |
 | Sheet | `sheet.tsx` | Side panel (drawer) |

@@ -112,4 +112,10 @@ Stesso linguaggio delle fasi 6–8: righe con «Modifica» e pannello laterale (
 
 - **Segretaria** (`VoiceSettingsPane.tsx`): una pagina sola a sezioni al posto delle quattro schede (`?sub=` non serve più); interruttori al tocco, numero di trasferimento, orari, saluto, trasferimento e istruzioni nel `SettingsSidePanel` con un solo «Salva»; «Prenotare guide» = una riga per `booking` + `voiceBookingEnabled`; linea in configurazione senza avviso giallo; conferma di disattivazione con `Sheet`. Dettagli: [voice-settings.md](voice-settings.md).
 - **Parco Allievi** (Istruttori › istruttore › Gestione autonoma): via pastelli e navy, il «+» apre «Assegna allievi». Dettagli in [instructor-clusters.md](instructor-clusters.md).
-- `SidePanel` del kit accetta `z` (livello) per aprirsi sopra un overlay; `OutlineButton` accetta `className`.
+- `SidePanel` del kit accetta `z` (livello) per aprirsi sopra un overlay; `SecondaryButton` accetta `className`.
+
+## Caricamento (23/12/2026)
+
+- Le letture passano da `readSettings(what)` → GET `/api/autoscuole/settings-read/[what]`: partono in parallelo e due riquadri che chiedono la stessa cosa fanno una richiesta sola. Permessi e dati sono quelli delle action esistenti (`lib/autoscuole/settings-reads.server.ts`). Le scritture restano server action. Le date arrivano come testo ISO.
+- Restano server action in lettura: disponibilità del giorno (`getAvailabilitySlots`) e raggiungibilità dei canali (`getChannelReachAction`).
+- Skeleton: `settings-v2/PaneSkeleton.tsx`, uno per riquadro, più `SettingsPageSkeleton` mentre arriva il codice della pagina. Un solo `Reveal` per riquadro.

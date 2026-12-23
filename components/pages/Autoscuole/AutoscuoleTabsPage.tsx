@@ -20,21 +20,33 @@ import { AllieviLockedCard } from "./locked/SectionLockedCards";
 import { AgendaSkeleton } from "@/components/agenda-v3/AgendaSkeleton";
 import { prefetchAgenda } from "@/components/agenda-v3/agenda-cache";
 import { prefetchStudents } from "@/components/students-v2/students-cache";
+import { SettingsPageSkeleton } from "./settings-v2/PaneSkeleton";
+import { SkTable, SkText } from "@/components/ui/skeleton-v2";
 import { StudentsPageSkeleton } from "@/components/students-v2/views";
+
+/** Pagine di prima e del consorzio, mentre arriva il codice: titolo ed elenco, stesse ossa della v2. */
+function PageSkeleton() {
+  return (
+    <div aria-busy className="page-in-shell">
+      <SkText w={180} line={38} h={24} />
+      <SkTable className="mt-8" cols={["45%", "30%", "25%"]} rows={8} />
+    </div>
+  );
+}
 
 const AutoscuoleStudentsPage = dynamic(
   () =>
     import("./AutoscuoleStudentsPage").then((module) => ({
       default: module.AutoscuoleStudentsPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <PageSkeleton /> },
 );
 const AutoscuoleAgendaPage = dynamic(
   () =>
     import("./AutoscuoleAgendaPage").then((module) => ({
       default: module.AutoscuoleAgendaPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <PageSkeleton /> },
 );
 // Agenda v3 (piano plans/ui/002-agenda-v3.md): la predefinita per le autoscuole.
 // Consorzi e affiliate col selettore «Consorzio» restano sull'Agenda di prima
@@ -59,21 +71,21 @@ const AutoscuoleResourcesPage = dynamic(
     import("./AutoscuoleResourcesPage").then((module) => ({
       default: module.AutoscuoleResourcesPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <SettingsPageSkeleton /> },
 );
 const ConsorzioSchoolsPage = dynamic(
   () =>
     import("../Consorzio/ConsorzioSchoolsPage").then((module) => ({
       default: module.ConsorzioSchoolsPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <PageSkeleton /> },
 );
 const ConsorzioBillingPage = dynamic(
   () =>
     import("../Consorzio/ConsorzioBillingPage").then((module) => ({
       default: module.ConsorzioBillingPage,
     })),
-  { loading: () => <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" /> },
+  { loading: () => <PageSkeleton /> },
 );
 
 // Redesign 2026-07: la Dashboard è stata ritirata — l'Agenda è la landing
@@ -246,7 +258,7 @@ export function AutoscuoleTabsPage() {
   // Modalità "solo Segretaria": tutto ciò che non è "settings" reindirizza a
   // /voice (effetto sopra) — mostra un placeholder mentre avviene.
   if (secretaryOnly && activeTab !== "settings") {
-    return <div className="h-40 w-full animate-pulse rounded-3xl bg-white/40" />;
+    return <PageSkeleton />;
   }
 
   return (

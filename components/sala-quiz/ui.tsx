@@ -1,5 +1,6 @@
 "use client";
 
+import { Button as BaseButton } from "@/components/ui/button";
 import {
   useCallback,
   useEffect,
@@ -53,14 +54,9 @@ export const IconDelete = () =>
 
 // ── Bottoni ───────────────────────────────────────────────────────────────────
 
-type BtnVariant = "primary" | "brand" | "outline" | "secondary";
-const variantClass: Record<BtnVariant, string> = {
-  primary: s.primary,
-  brand: s.brandBtn,
-  outline: s.outline,
-  secondary: s.secondary,
-};
+type BtnVariant = "primary" | "secondary";
 
+/** Il `Button` unico della web app (colori, stati, puntini) con le misure grandi della sala e dell'Aula. */
 export function Button({
   children,
   variant = "primary",
@@ -85,29 +81,18 @@ export function Button({
   testId?: string;
 }) {
   return (
-    <button
+    <BaseButton
       type={type}
       data-testid={testId}
-      className={cx(
-        s.btn,
-        variantClass[variant],
-        size === "pill" && s.pill,
-        size === "small" && s.small,
-        block && s.block,
-        busy && s.busy,
-        className,
-      )}
-      disabled={disabled || busy}
-      aria-busy={busy || undefined}
+      variant={variant === "primary" ? "default" : "secondary"}
+      size="bare"
+      className={cx(s.btn, size === "pill" && s.pill, size === "small" && s.small, block && s.block, className)}
+      loading={busy}
+      disabled={disabled}
       onClick={onClick}
     >
-      <span className={busy ? s.busyLabel : undefined}>{children}</span>
-      {busy ? (
-        <span className={s.busyDots}>
-          <LoadingDots />
-        </span>
-      ) : null}
-    </button>
+      {children}
+    </BaseButton>
   );
 }
 

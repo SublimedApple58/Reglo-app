@@ -8,6 +8,7 @@
  */
 
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 
 import { FilterIconButton } from "@/components/agenda-v3/filter-menu";
 import { Btn, Choice, FieldInput, IcoPrev, IcoSearch, IconBtn, Row, Rows, Sheet, TextLink } from "@/components/agenda-v3/kit";
@@ -46,13 +47,10 @@ export const ROAD_CARD =
 export const ROAD_FLOAT =
   "rounded-[var(--radius)] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_8px_28px_rgba(0,0,0,0.18)]";
 
-/** Link con l'aspetto dei bottoni del kit (CTA nera, con il filo, grigio). */
-export const LINK_PRIMARY =
-  "inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-brand px-5 text-[16px] font-semibold text-brand-on transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.97]";
-export const LINK_OUTLINE =
-  "inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-white px-5 text-[16px] font-semibold text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,transform] duration-200 hover:shadow-[inset_0_0_0_1px_#222222] active:scale-[0.97]";
-export const LINK_SECONDARY =
-  "inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-[#f2f2f2] px-[18px] text-[15px] font-semibold text-[#222222] transition-[background-color,transform] duration-200 hover:bg-[#e8e8e8] active:scale-[0.97]";
+/** Link con l'aspetto del `Button` unico: primaria e secondaria alte 48, secondaria da 40. */
+export const LINK_PRIMARY = buttonVariants();
+export const LINK_SECONDARY = buttonVariants({ variant: "secondary" });
+export const LINK_SECONDARY_SM = buttonVariants({ variant: "secondary", size: "sm" });
 
 /** Riga piatta a filo delle liste (stile Account Airbnb): intera cliccabile. */
 export const ROAD_ROW =
@@ -112,7 +110,7 @@ export function RoadError({ message, onRetry }: { message: string; onRetry: () =
     <RoadEmpty
       title="Non siamo riusciti a caricare i dati"
       action={
-        <Btn variant="outline" onClick={onRetry}>
+        <Btn variant="secondary" onClick={onRetry}>
           Riprova
         </Btn>
       }
@@ -252,9 +250,9 @@ export function RoadFiltersSheet({
       title="Filtri"
       footer={
         <>
-          <TextLink onClick={onClear} disabled={!active} className={cn("!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]", !active && "cursor-default opacity-40")}>
+          <Btn onClick={onClear} disabled={!active} variant="secondary">
             Cancella tutto
-          </TextLink>
+          </Btn>
           <Btn variant="primary" onClick={onClose} data-testid="road-filters-done">
             {cta}
           </Btn>

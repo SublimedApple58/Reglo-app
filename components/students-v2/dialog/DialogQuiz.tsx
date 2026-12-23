@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Allievi v2, scheda allievo: tab «Quiz» (piano plans/ui/003-allievi-v2.md,
+ * Allievi v2, scheda allievo: vista «Quiz» e «Sala quiz» (piano plans/ui/003-allievi-v2.md,
  * fase 5; rifatta nel piano 005 il 21/12/2026): in cima la preparazione alla
  * teoria come unico protagonista, simulazioni e domande in righe calme; «Da
  * rivedere» = card con l'icona 3D del capitolo (`quiz-chapter-icons.ts`), poi le
@@ -14,15 +14,15 @@
 
 import { EmptyState } from "@/components/ui/v2";
 import * as React from "react";
-import { createPortal } from "react-dom";
-import { Btn, SidePanel, styles as kit } from "@/components/agenda-v3/kit";
+import { Btn, styles as kit } from "@/components/agenda-v3/kit";
 import type { StudentQuizDetail } from "@/components/pages/Autoscuole/StudentQuizPanel";
-import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { regenerateStudentQuizCode, regenerateStudentSchede } from "@/lib/actions/sala-quiz.actions";
 import { cn } from "@/lib/utils";
-import t from "./tabs.module.css";
+import { Layer, type LayerState } from "./ProfileDialog";
+import dl from "./dialog.module.css";
+import t from "../tabs.module.css";
 
 type Sala = { code: string | null; schede: { regeneratedAt?: string | null; done: number; total: number } | null } | null;
 type QuizData = { detail: StudentQuizDetail | null; sala: Sala };
@@ -44,9 +44,8 @@ export function loadQuiz(studentId: string, force = false) {
     });
   return e.inflight;
 }
-/** I dati ci sono (anche in errore)? */
-export const quizLoaded = (studentId: string) => cache.get(studentId)?.data !== undefined;
-function useQuiz(studentId: string) {
+/** Lo legge la scheda, una volta: vista e sotto-viste ricevono gli stessi dati. */
+export function useQuiz(studentId: string) {
   const [v, setV] = React.useState<QuizData | null | undefined>(() => cache.get(studentId)?.data);
   React.useEffect(() => {
     let live = true;
@@ -58,6 +57,7 @@ function useQuiz(studentId: string) {
   const reload = () => loadQuiz(studentId, true).then(setV);
   return { data: v, reload };
 }
+export type Quiz = ReturnType<typeof useQuiz>;
 
 const MON = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
@@ -77,27 +77,27 @@ function when(iso: string) {
 const minutes = (a: string, b: string | null) => (b ? Math.max(1, Math.round((new Date(b).getTime() - new Date(a).getTime()) / 60_000)) : null);
 
 export function QuizTab({
-  studentId,
+  quiz,
   firstName,
   theoryEnabled,
   hasSeat,
-  host,
+  onSala,
   onGrantSeat,
   granting,
   canGrant,
 }: {
-  studentId: string;
+  quiz: Quiz;
   firstName: string;
   /** null finché non si sa (skeleton). */
   theoryEnabled: boolean | null;
   hasSeat: boolean;
-  host: HTMLElement | null;
+  /** Apre «Sala quiz» (codice e schede). */
+  onSala: () => void;
   onGrantSeat: () => void;
   granting: boolean;
   canGrant: boolean;
 }) {
-  const { data, reload } = useQuiz(studentId);
-  const [sala, setSala] = React.useState(false);
+  const { data } = quiz;
   const d = data?.detail ?? null;
 
   if (theoryEnabled === false)
@@ -172,7 +172,7 @@ export function QuizTab({
         <>
           <h3 className={t.qzTitle}>Da rivedere</h3>
           {weak.length ? (
-            <div className={t.qzGrid}>
+            <div className={cn(t.qzGrid, dl.grid3)}>
               {weak.map((c) => {
                 const pct = Math.round(c.correctRate);
                 return (
@@ -230,29 +230,22 @@ export function QuizTab({
                     {salaSessions ? `${salaSessions} ${salaSessions === 1 ? "sessione" : "sessioni"} in sede` : "Codice e schede"}
                   </small>
                 </span>
-                <Btn variant="secondary" onClick={() => setSala(true)}>Vedi</Btn>
+                <Btn variant="secondary" onClick={onSala}>Vedi</Btn>
               </div>
             )}
           </div>
         </>
       )}
-
-      {host &&
-        createPortal(
-          <SalaPanel open={sala} onClose={() => setSala(false)} studentId={studentId} sala={data?.sala ?? null} onChanged={reload} />,
-          host,
-        )}
     </div>
   );
 }
 
-function SalaPanel({ open, onClose, studentId, sala, onChanged }: { open: boolean; onClose: () => void; studentId: string; sala: Sala; onChanged: () => Promise<unknown> }) {
+/** Codice e schede della sala quiz; la conferma è un livello sopra. */
+export function SalaView({ studentId, quiz, onBack, open, covered, initial }: { studentId: string; quiz: Quiz; onBack: () => void } & LayerState) {
+  const sala = quiz.data?.sala ?? null;
   const toast = useFeedbackToast();
   const [ask, setAsk] = React.useState<null | "code" | "schede">(null);
   const [busy, setBusy] = React.useState(false);
-  React.useEffect(() => {
-    if (!open) setAsk(null);
-  }, [open]);
   const run = async () => {
     if (!ask) return;
     setBusy(true);
@@ -262,73 +255,61 @@ function SalaPanel({ open, onClose, studentId, sala, onChanged }: { open: boolea
       toast.error({ description: r.message ?? "Non è andata. Riprova." });
       return;
     }
-    await onChanged();
+    await quiz.reload();
     setBusy(false);
     toast.success({ description: ask === "code" ? "Nuovo codice creato. Quello vecchio non vale più." : "Schede rigenerate." });
     setAsk(null);
   };
   const sch = sala?.schede ?? null;
   const reg = sch?.regeneratedAt ? new Date(sch.regeneratedAt) : null;
-  const body = ask ? (
+  return (
     <>
-      <h2 className={kit.ptitle}>{ask === "code" ? "Nuovo codice?" : "Rigenerare le schede?"}</h2>
-      <p className={kit.psub}>
-        {ask === "code"
-          ? "Il codice di adesso smette di valere e, se l'allievo è collegato in sala quiz, esce."
-          : "Le schede già fatte restano nello storico e le statistiche non cambiano. Se ne ha una in corso la finisce; dalla prossima usa quelle nuove, anche nell'app."}
-      </p>
-    </>
-  ) : (
-    <>
-      <h2 className={kit.ptitle}>Sala quiz</h2>
-      <p className={kit.psub}>Il codice da scrivere sul PC della sala quiz</p>
-      <div className={t.lines}>
-        <div className={cn(t.line, t.lineStatic)}>
-          <span>
-            <b className={kit.num} style={{ fontSize: 22, letterSpacing: 2 }}>
-              {sala?.code ?? "—"}
-            </b>
-            <small>Codice quiz</small>
-          </span>
-          <Btn variant="secondary" onClick={() => setAsk("code")}>
-            Nuovo codice
-          </Btn>
-        </div>
-        {sch && (
+      <Layer open={open} covered={covered || ask !== null} initial={initial} onBack={onBack}>
+        <h2 className={kit.ptitle}>Sala quiz</h2>
+        <div className={t.lines}>
           <div className={cn(t.line, t.lineStatic)}>
             <span>
-              <b>
-                {sch.done} su {sch.total} schede fatte
+              <b data-testid="student-quiz-code-value" className={kit.num} style={{ fontSize: 22, letterSpacing: 2 }}>
+                {sala?.code ?? "—"}
               </b>
-              <small>{reg ? `Rigenerate il ${reg.getDate()} ${MON[reg.getMonth()]}` : "Rigenerale quando le ha finite"}</small>
+              <small>Il codice da scrivere sul PC della sala quiz</small>
             </span>
-            <Btn variant="secondary" onClick={() => setAsk("schede")}>
-              Rigenera
+            <Btn variant="secondary" onClick={() => setAsk("code")}>
+              Nuovo codice
             </Btn>
           </div>
-        )}
-      </div>
+          {sch && (
+            <div className={cn(t.line, t.lineStatic)}>
+              <span>
+                <b>
+                  {sch.done} su {sch.total} schede fatte
+                </b>
+                {reg ? <small>{`Rigenerate il ${reg.getDate()} ${MON[reg.getMonth()]}`}</small> : null}
+              </span>
+              <Btn variant="secondary" onClick={() => setAsk("schede")}>
+                Rigenera
+              </Btn>
+            </div>
+          )}
+        </div>
+      </Layer>
+      <Layer
+        open={open && ask !== null}
+        covered={covered}
+        onBack={() => !busy && setAsk(null)}
+        footer={
+          <Btn variant="primary" size="lg" loading={busy} onClick={() => void run()}>
+            {ask === "code" ? "Crea nuovo codice" : "Rigenera"}
+          </Btn>
+        }
+      >
+        <h2 className={kit.ptitle}>{ask === "code" ? "Nuovo codice?" : "Rigenerare le schede?"}</h2>
+        <p className={kit.psub}>
+          {ask === "code"
+            ? "Il codice di adesso smette di valere e, se l'allievo è collegato in sala quiz, esce."
+            : "Le schede già fatte restano nello storico e le statistiche non cambiano. Se ne ha una in corso la finisce; dalla prossima usa quelle nuove, anche nell'app."}
+        </p>
+      </Layer>
     </>
-  );
-  return (
-    <SidePanel
-      open={open}
-      onClose={onClose}
-      contentKey={ask ? `sala:${ask}` : "sala"}
-      footer={
-        ask ? (
-          <div style={{ display: "flex", gap: 12 }}>
-            <Btn variant="secondary" size="lg" block onClick={() => setAsk(null)} disabled={busy}>
-              Annulla
-            </Btn>
-            <Btn variant="primary" size="lg" block loading={busy} onClick={() => void run()}>
-              {ask === "code" ? "Crea nuovo codice" : "Rigenera"}
-            </Btn>
-          </div>
-        ) : undefined
-      }
-    >
-      {body}
-    </SidePanel>
   );
 }

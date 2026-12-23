@@ -46,7 +46,7 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
 8. **Una correzione è un principio.** Va applicata a tutte le schermate simili, senza che Tiziano debba ripeterla.
 
 ## Stato
-- **Fatto** (su staging, ultimo commit `e204b440`, deploy verificato il 23/12):
+- **Fatto** (su staging, ultimo commit di codice `0698089b`, deploy verificato il 23/12):
   - Fasi 1–9 (vedi sotto).
   - Fase 10: `--page-gutter`, `--shell-pad`, `--page-max` in `globals.css`, con le classi `.page-frame` (overlay) e `.page-in-shell` (pagine dentro la shell).
   - Fase 11: Segretaria accesa a due colonne, cattura dal dev locale.
@@ -72,11 +72,19 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Tab Guide senza salto alla prima apertura; Road con testata, chip, colonne da desktop e skeleton totale (`road-frame.tsx`).
   - Correzioni di Tiziano delle 05:08 (23/12): `LessonItem` unico per le guide (tab Guide, Panoramica, ex allievi; `LessonTile` in Consorzio e scheda vecchia), mappa vera in copertina (`RouteCover`), pagamento come riga nei pannelli guida (scheda, Agenda, ex allievi), via il lime dai percorsi.
   - Segretaria: una GET sola (`/api/autoscuole/voice/overview`), skeleton totale, elenco e chiamata aperta, pannello sul telefono; il «Saluto» si cambia solo in Impostazioni → Segretaria.
-- **In corso**: giro notturno sui «Principi di Tiziano».
-- **Prossimo passo**: blocco 2 (Istruttori e Veicoli, Ore guida, Utenti), blocco 3 (Sala quiz, Impostazioni, Notifiche). Ship su staging dopo ogni blocco. Mai produzione.
+  - Impostazioni (tutti i riquadri), Istruttori, Veicoli, Sala quiz, Ore guida, Utenti e Notifiche: skeleton totale con le misure vere (`PaneSkeleton`), una sola dissolvenza, letture in parallelo (`readSettings`), via i contatori sotto i titoli. Telefono: striscia di Istruttori/Veicoli, testata di Utenti e pannello Notifiche sistemati a 390.
+  - Agenda: skeleton già totale, dissolvenza portata a 240 ms. CTA lime vista a schermo su staging in Aula (home, argomento, presentazioni), dialoghi Crea utente e Aggiungi istruttore, accesso al backoffice.
+  - Rifinitura finale (23/12): secondari grigio pieno in tutta la web app con un `Button` solo (via `outline`; `Btn` del kit, Aula, sala quiz, `RowLink`, `AddButton` lo riusano), soli icona tondi grigi o nudi; Impostazioni senza righe di servizio in tutte le sottosezioni, skeleton allineati.
+  - Fase 18 (23/12): scheda allievo, vista consorziata ed ex allievi come grande dialog sopra la lista (`components/students-v2/dialog/`). Approvata da Tiziano.
+  - Fase 19 (23/12): pill in cima alla colonna destra (Panoramica, Guide, Quiz, Fascicolo), via la CTA fissa «Prenota guida» (ora secondario in Prossime guide), piede solo dove si salva. Cancellati la scheda a pagina, `useFormer` e il parametro `scheda`; e2e Allievi e Road riparati.
+  - Fase 20 (23/12): scheda «intelligente» (`components/students-v2/situation.ts`): una sola protagonista per stato, «Prossimi passi», via sezioni e azioni senza senso. Tabella approvata da Tiziano; niente «Prenota guida» in Attesa, Teoria, Patentato e finché aspetta il via.
+- **In corso**: niente.
+- **Prossimo passo**: review di Tiziano della scheda per stato su staging. Mai produzione senza il suo ok.
 - **Decisioni**:
+  - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
+  - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.
+  - Nelle Impostazioni la seconda riga resta solo se è valore, stato o conseguenza non ovvia.
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
-  - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
   - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
   - Le pagine overlay (Impostazioni, Ore guida) partono sotto la testata, a `top-16 md:top-[84px]`.
   - Pill (`UnderlineTabs`) = navigazione tra sottosezioni; `SegmentedControl` = filtro dentro una sezione (Tiziano, 23/12).

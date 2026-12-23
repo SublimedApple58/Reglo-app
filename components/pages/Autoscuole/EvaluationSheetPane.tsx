@@ -1,10 +1,12 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import { Reorder, useDragControls } from "motion/react";
 
 import {
-  getEvaluationSheet,
   saveEvaluationSheet,
 } from "@/lib/actions/autoscuole-evaluation.actions";
 import {
@@ -17,7 +19,6 @@ import {
 import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn } from "@/components/agenda-v3/kit";
 import { IcoChevR, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
@@ -164,7 +165,7 @@ export function EvaluationSheetPane() {
   React.useEffect(() => {
     let alive = true;
     (async () => {
-      const res = await getEvaluationSheet();
+      const res = await readSettings("evaluation");
       if (!alive) return;
       if (res.success) {
         const list = res.data.items.map((i) => ({ key: i.id, id: i.id, label: i.label, scaleMax: asScale(i.scaleMax) }));
@@ -260,50 +261,19 @@ export function EvaluationSheetPane() {
 
   const full = items.length >= MAX_EVALUATION_ITEMS;
 
-  if (loading) {
-    return (
-      <div aria-busy className="mt-2">
-        <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
-          <div className="flex-1">
-            <SkBar w={88} h={14} />
-            <SkBar w={360} h={12} className="mt-2 max-w-full" />
-          </div>
-          <SkBar w={44} h={26} />
-        </div>
-        <div className="mt-12">
-          <SkBar w={64} h={20} />
-          <SkBar w={180} h={12} className="mt-2" />
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb] py-4">
-              <div className="w-5" />
-              <div className="flex-1">
-                <SkBar w={200} h={14} />
-                <SkBar w={72} h={12} className="mt-1.5" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   return (
-    <div className={cn("mt-2", FADE)} data-testid="evaluation-pane">
+    <div className="mt-2" data-testid="evaluation-pane">
       <SettingRow
         testId="evaluation-enabled-row"
         title="Pagellino"
-        sub={
-          enabled
-            ? "A fine guida l'istruttore valuta le voci che la guida ha toccato."
-            : "Spento: gli istruttori non valutano le guide. Le valutazioni già salvate restano leggibili."
-        }
         right={<Toggle checked={enabled} onChange={() => void toggle()} />}
       />
 
       <section className="mt-12">
         <SectionHead
           title="Voci"
-          sub={items.length > 1 ? "Trascina per cambiare l'ordine." : undefined}
           action={
             <AddButton testId="evaluation-add-item" disabled={full} onClick={() => openPanel(null)}>
               Aggiungi voce
@@ -403,5 +373,12 @@ export function EvaluationSheetPane() {
         </div>
       </SettingsSidePanel>
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="evaluation" />}>
+      {!loading ? body() : null}
+    </Reveal>
   );
 }

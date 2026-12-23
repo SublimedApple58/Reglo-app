@@ -1,17 +1,10 @@
 "use client";
 
-/**
- * Allievi v2 — scheda della consorziata senza Reglo (vista ridotta, REG-429;
- * piano 003, fase 6). Stessa pagina intera della scheda vera, ma il servizio
- * spento alimenta solo l'anagrafica: patente, fase (Pratica / Patentato, le
- * fasi del consorzio) e telefono. Niente tab, niente registro guide: la scheda
- * si compone dalla riga già in elenco, quindi si disegna subito e senza attese.
- */
+/** Vista ridotta della consorziata senza Reglo (REG-429) nel dialog: anagrafica e fase, niente guide. */
 
 import * as React from "react";
 
-import { Back } from "@/components/agenda-v3/panel-kit";
-import { Btn, Choice, Face, FieldInput, Row, Rows, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn, Choice, Face, FieldInput, Row, Rows } from "@/components/agenda-v3/kit";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { setAffiliateStudentLicense, setAffiliateStudentPhase, updateAffiliateStudentPhone } from "@/lib/actions/affiliate.actions";
@@ -19,41 +12,44 @@ import { TRANSMISSIONS, licenseCategoryShort } from "@/lib/autoscuole/license";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { cn } from "@/lib/utils";
 
-import type { Student, StudentsBoot } from "./model";
-import { PHASE_LABEL, licenseLine } from "./profile-model";
-import { CATEGORY_ORDER, FitName, IcoBack, TILE_3D, TileIcon } from "./StudentProfile";
+import type { Student, StudentsBoot } from "../model";
+import { CATEGORY_ORDER, PHASE_LABEL, licenseLine } from "../profile-model";
+import { Layer, ProfileDialog, Section, useStack } from "./ProfileDialog";
+import d from "./dialog.module.css";
 import { LineIcon } from "@/components/ui/line-icon";
-import { patchBoot } from "./students-cache";
-import p from "./profile.module.css";
-import s from "./students.module.css";
+import { patchBoot } from "../students-cache";
+import p from "../profile.module.css";
+import s from "../students.module.css";
 
 type Phase = "PRATICA" | "PATENTATO";
 type Sheet = "percorso" | "patente" | "fase" | "contatti";
-const PARENT: Partial<Record<Sheet, Sheet>> = { patente: "percorso", fase: "percorso" };
 
-export function AffiliateProfile({
+export function AffiliateDialog({
   studentId,
   companyId,
   boot,
   order,
-  onBack,
+  open: isOpen,
+  origin,
+  onClose,
+  onExited,
 }: {
   studentId: string;
   companyId: string | null;
   boot: StudentsBoot | null;
   order: StudentNameOrder;
-  onBack: () => void;
+  open: boolean;
+  origin: HTMLElement | null;
+  onClose: () => void;
+  onExited: () => void;
 }) {
   const toast = useFeedbackToast();
   const row: Student | null = boot?.students.find((x) => x.id === studentId) ?? null;
-  const [sheet, setSheet] = React.useState<Sheet | null>(null);
+  const nav = useStack<Sheet>(() => []);
   const [busy, setBusy] = React.useState(false);
   const [dLicense, setDLicense] = React.useState({ c: "B", t: "manual" });
   const [dPhase, setDPhase] = React.useState<Phase>("PRATICA");
   const [dPhone, setDPhone] = React.useState("");
-  // in chiusura il pannello tiene l'ultimo contenuto fino a fine scorrimento
-  const last = React.useRef<{ key: string; body: React.ReactNode; footer?: React.ReactNode } | null>(null);
-
   const patchRow = (patch: Partial<Student>) => {
     if (companyId) patchBoot(companyId, (b) => ({ ...b, students: b.students.map((x) => (x.id === studentId ? { ...x, ...patch } : x)) }));
   };
@@ -62,30 +58,28 @@ export function AffiliateProfile({
     if (next === "patente") setDLicense({ c: row.licenseCategory ?? "B", t: row.transmission ?? "manual" });
     if (next === "fase") setDPhase(row.studentPhase === "PATENTATO" ? "PATENTATO" : "PRATICA");
     if (next === "contatti") setDPhone(row.phone ?? "");
-    setSheet(next);
+    nav.push(next);
   };
-  const save = async (run: () => Promise<{ success: boolean; message?: string }>, patch: Partial<Student>, back: Sheet | null) => {
+  const save = async (run: () => Promise<{ success: boolean; message?: string }>, patch: Partial<Student>) => {
     setBusy(true);
     const r = await run();
     setBusy(false);
     if (!r.success) return void toast.error({ description: r.message ?? "Non è andata. Riprova." });
     patchRow(patch);
     toast.success({ description: r.message ?? "Salvato." });
-    setSheet(back);
+    nav.pop();
   };
 
   if (!row) {
     return (
-      <div className={p.page} style={{ display: "block" }}>
-        <button type="button" className={p.back} onClick={onBack}>
-          <IcoBack />
-          Allievi
-        </button>
-        <div className={s.empty}>
-          <b>Allievo non trovato</b>
-          <span>Forse il consorzio l&apos;ha tolto dalla tua autoscuola.</span>
-        </div>
-      </div>
+      <ProfileDialog open={isOpen} origin={origin} label="Scheda allievo" onClose={onClose} onExited={onExited}>
+        <Layer>
+          <div className={s.empty}>
+            <b>Allievo non trovato</b>
+            <span>Forse il consorzio l&apos;ha tolto dalla tua autoscuola.</span>
+          </div>
+        </Layer>
+      </ProfileDialog>
     );
   }
 
@@ -94,8 +88,7 @@ export function AffiliateProfile({
   const done = row.summary.completedLessons;
   const license = { licenseCategory: row.licenseCategory ?? null, transmission: row.transmission ?? null };
 
-  const content = (() => {
-    const back = sheet && PARENT[sheet] ? <Back onClick={() => setSheet(PARENT[sheet]!)} /> : null;
+  const contentOf = (sheet: Sheet) => {
     switch (sheet) {
       case "percorso":
         return {
@@ -130,7 +123,6 @@ export function AffiliateProfile({
                 void save(
                   () => setAffiliateStudentLicense({ userId: studentId, licenseCategory: dLicense.c, transmission: dLicense.t }),
                   { licenseCategory: dLicense.c, transmission: dLicense.t },
-                  "percorso",
                 )
               }
             >
@@ -139,7 +131,6 @@ export function AffiliateProfile({
           ),
           body: (
             <>
-              {back}
               <div className={s.ptitle}>Patente</div>
               <div className={s.lbl}>Categoria</div>
               <div className={s.chips}>
@@ -170,14 +161,13 @@ export function AffiliateProfile({
               block
               disabled={dPhase === phase}
               loading={busy}
-              onClick={() => void save(() => setAffiliateStudentPhase({ userId: studentId, phase: dPhase }), { studentPhase: dPhase }, "percorso")}
+              onClick={() => void save(() => setAffiliateStudentPhase({ userId: studentId, phase: dPhase }), { studentPhase: dPhase })}
             >
               Salva
             </Btn>
           ),
           body: (
             <>
-              {back}
               <div className={s.ptitle}>Fase</div>
               {/* le fasi del consorzio, che la teoria non ce l'ha */}
               <Choice
@@ -201,7 +191,7 @@ export function AffiliateProfile({
               block
               disabled={dPhone.trim() === (row.phone ?? "") || dPhone.trim().length < 5}
               loading={busy}
-              onClick={() => void save(() => updateAffiliateStudentPhone({ userId: studentId, phone: dPhone }), { phone: dPhone.trim() }, null)}
+              onClick={() => void save(() => updateAffiliateStudentPhone({ userId: studentId, phone: dPhone }), { phone: dPhone.trim() })}
             >
               Salva
             </Btn>
@@ -214,66 +204,66 @@ export function AffiliateProfile({
             </>
           ),
         };
-      default:
-        return null;
     }
-  })();
-  if (content) last.current = content;
-  const shown = content ?? last.current;
+  };
 
+  const rows: Array<{ k: Sheet; title: string; text: string }> = [
+    { k: "percorso", title: "Percorso", text: `${licenseLine(license)} · ${PHASE_LABEL[phase]}` },
+    { k: "contatti", title: "Telefono", text: row.phone || "Nessun telefono" },
+  ];
   return (
-    <>
-      <div className={p.page} data-testid="student-profile-v2-affiliate">
-        <aside className={p.side}>
-          <button type="button" className={p.back} onClick={onBack}>
-            <IcoBack />
-            Allievi
-          </button>
-          <div className={p.idc}>
-            <div className={p.idLeft}>
-              <Face name={name} size={88} className={p.avatar} />
-              <FitName text={name} />
-              <div className={p.lic}>{licenseLine(license)}</div>
-            </div>
-            <div className={p.stats}>
-              <div className={p.st}>
-                <b className={s.num}>{done}</b>
-                <span>{done === 1 ? "Guida" : "Guide"}</span>
-              </div>
-              <div className={p.st}>
-                <b>{PHASE_LABEL[phase]}</b>
-                <span>Fase</span>
-              </div>
+    <ProfileDialog
+      open={isOpen}
+      origin={origin}
+      label={name}
+      testId="student-dialog-affiliate"
+      onClose={onClose}
+      onExited={onExited}
+      aside={
+        <>
+          <div className={d.who}>
+            <Face name={name} size={128} />
+            <div className={d.name}>{name}</div>
+            <div className={d.meta}>
+              {PHASE_LABEL[phase]} · {licenseLine(license)}
             </div>
           </div>
-          <div className={p.facts}>
-            <div className={p.fact}>
+          <div className={d.figures}>
+            <div className={d.figure}>
+              <span>Guide fatte</span>
+              <b>{done}</b>
+            </div>
+          </div>
+          <div className={d.facts}>
+            <div className={d.fact}>
               <LineIcon name="phone" size={22} />
               <span>{row.phone || <span className={p.muted}>Nessun telefono</span>}</span>
             </div>
           </div>
-        </aside>
-        <div className={p.main}>
-          <div className={p.tiles}>
-            <button type="button" className={p.tile} onClick={() => open("percorso")}>
-              <TileIcon src={TILE_3D.percorso} />
-              <h3>Percorso</h3>
-              <div className={p.tileSub}>
-                {licenseLine(license)} · {PHASE_LABEL[phase]}
-              </div>
-            </button>
-            <button type="button" className={p.tile} onClick={() => open("contatti")}>
-              <TileIcon src={TILE_3D.contatti} />
-              <h3>Contatti</h3>
-              <div className={p.tileSub}>{row.phone || "Nessun telefono"}</div>
-            </button>
-          </div>
-        </div>
-      </div>
-      <SidePanel open={sheet !== null} onClose={() => setSheet(null)} contentKey={shown?.key ?? "none"} footer={shown?.footer}>
-        {shown?.body}
-      </SidePanel>
-    </>
+        </>
+      }
+    >
+      <Layer covered={nav.depth > 0}>
+        <Section title="Dati">
+          {rows.map((x) => (
+            <div key={x.k} className={d.kv}>
+              <span>{x.title}</span>
+              <span>{x.text}</span>
+              <Btn variant="secondary" aria-label={`Modifica ${x.title}`} onClick={() => open(x.k)}>
+                Modifica
+              </Btn>
+            </div>
+          ))}
+        </Section>
+      </Layer>
+      {nav.items.map((it) => {
+        const c = contentOf(it.route);
+        return (
+          <Layer key={it.id} open={it.open} covered={it.covered} onBack={nav.pop} footer={"footer" in c ? c.footer : undefined}>
+            {c.body}
+          </Layer>
+        );
+      })}
+    </ProfileDialog>
   );
 }
-

@@ -17,7 +17,7 @@ Rifatta in UI v2 nel piano 004, fase 10 (20/12/2026). Il motore della voce è in
 1. **Caricamento**: skeleton v2 (`SkBar`) con l'impalcatura delle righe.
 2. **Modulo spento**: `VoiceInactiveState`.
 3. **Linea spenta** (`voiceAssistantEnabled` falso):
-   - linea pronta (`voiceProvisioningStatus === "ready"` e `voiceLineRef`): «Linea telefonica» + CTA nera «Attiva linea» → tutorial;
+   - linea pronta (`voiceProvisioningStatus === "ready"` e `voiceLineRef`): «Linea telefonica» + CTA primaria (lime) «Attiva linea» → tutorial;
    - non pronta: «Linea in configurazione», CTA spenta (niente più avviso giallo).
 4. **Linea attiva**: una pagina sola a sezioni (al posto delle vecchie quattro schede, quindi niente più `?sub=`):
 

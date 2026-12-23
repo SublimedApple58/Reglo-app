@@ -14,6 +14,7 @@
  */
 
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
@@ -67,7 +68,7 @@ const dayMonth = (iso: string | null) => {
   const d = new Date(iso);
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 };
-const dayMonthYear = (iso: string | null) => {
+export const dayMonthYear = (iso: string | null) => {
   if (!iso) return "—";
   const d = new Date(iso);
   const y = d.getFullYear();
@@ -236,14 +237,14 @@ export function useNewStudent({
           </Btn>
           {link.state === "ready" ? (
             <a
-              className={cn(kit.btn, kit.primary, kit.lg)}
+              className={buttonVariants()}
               style={{ flex: 1, textDecoration: "none" }}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => window.setTimeout(onClose, 300)}
             >
-              <span className={kit.btnLabel}>Apri WhatsApp</span>
+              Apri WhatsApp
             </a>
           ) : (
             <Btn variant="primary" size="lg" disabled>
@@ -509,8 +510,8 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
         <Btn variant="secondary" size="lg" style={{ flex: 1 }} disabled={!code} onClick={() => code && copy(code)}>
           {copied && copied === code ? "Copiato" : "Copia"}
         </Btn>
-        <a className={cn(kit.btn, kit.primary, kit.lg)} style={{ flex: 1, textDecoration: "none" }} href={QR_PDF_HREF} download={QR_PDF_NAME}>
-          <span className={kit.btnLabel}>Scarica i QR in PDF</span>
+        <a className={buttonVariants()} style={{ flex: 1, textDecoration: "none" }} href={QR_PDF_HREF} download={QR_PDF_NAME}>
+          Scarica i QR in PDF
         </a>
       </div>
     ),
@@ -557,322 +558,6 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
           Custodire e distribuire il codice è a carico dell&apos;autoscuola: Reglo non risponde di usi impropri. Se qualcuno entra senza permesso, scrivici e
           interveniamo subito.
         </p>
-      </>
-    ),
-  };
-}
-
-/* ══ Ex allievo ════════════════════════════════════════════════════════════ */
-
-const formerCache = new Map<string, FormerStudentDetail>();
-export const prefetchFormer = (userId: string) => {
-  if (formerCache.has(userId)) return;
-  void getAutoscuolaFormerStudentDetail(userId).then((r) => r.success && formerCache.set(userId, r.data));
-};
-
-const STATUS: Record<string, string> = {
-  completed: "Presente",
-  checked_in: "Presente",
-  no_show: "Assente",
-  scheduled: "Programmata",
-  confirmed: "Programmata",
-  cancelled: "Annullata",
-  proposal: "Proposta",
-  pending_review: "Presenza da segnare",
-};
-const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
-const canMark = (l: FormerStudentLesson) => l.unpaid && !(l.paymentRequired && l.manualPaymentStatus == null);
-const payWord = (l: FormerStudentLesson) =>
-  canMark(l) ? "Da pagare" : l.unpaid ? "Pagamento automatico" : l.manualPaymentStatus === "paid" ? "Pagata" : l.creditApplied ? "Coperta da credito" : null;
-
-type FormerStep = { v: "main" } | { v: "nome" } | { v: "guide" } | { v: "guida"; id: string };
-
-export function useFormer({
-  userId,
-  assignName,
-  order,
-  onClose,
-  onChanged,
-}: {
-  userId: string | null;
-  assignName: boolean;
-  order: StudentNameOrder;
-  onClose: () => void;
-  /** Saldo o nome cambiati: la lista si rilegge. */
-  onChanged: () => void;
-}): Sheet | null {
-  const toast = useFeedbackToast();
-  const [detail, setDetail] = React.useState<FormerStudentDetail | null>(null);
-  const [step, setStep] = React.useState<FormerStep>({ v: "main" });
-  const [filter, setFilter] = React.useState<"unpaid" | "all">("all");
-  const [name, setName] = React.useState("");
-  const [busy, setBusy] = React.useState<string | null>(null);
-
-  const load = React.useCallback(async (id: string) => {
-    const r = await getAutoscuolaFormerStudentDetail(id);
-    if (!r.success) return null;
-    formerCache.set(id, r.data);
-    return r.data;
-  }, []);
-  React.useEffect(() => {
-    if (!userId) return;
-    const cached = formerCache.get(userId) ?? null;
-    setDetail(cached);
-    setStep(assignName ? { v: "nome" } : { v: "main" });
-    setName(cached?.name ?? "");
-    setFilter(cached && cached.unpaidCount > 0 ? "unpaid" : "all");
-    let alive = true;
-    void load(userId).then((x) => {
-      if (!alive) return;
-      if (!x) {
-        if (!cached) {
-          toast.error({ description: "Non riusciamo ad aprire la scheda." });
-          onClose();
-        }
-        return;
-      }
-      setDetail(x);
-      if (!cached) {
-        setName(x.name ?? "");
-        setFilter(x.unpaidCount > 0 ? "unpaid" : "all");
-      }
-    });
-    return () => {
-      alive = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [userId, assignName, load]);
-
-  if (!userId) return null;
-  const d = detail;
-  const shown = d?.name ? formatStudentName({ firstName: d.name, lastName: "" }, order).trim() || d.name : null;
-
-  const saveName = async () => {
-    if (!d || !name.trim()) return;
-    setBusy("name");
-    const r = await assignFormerStudentName({ userId: d.userId, name: name.trim() });
-    setBusy(null);
-    if (!r.success) return void toast.error({ description: r.message ?? "Non è andata. Riprova." });
-    const next = { ...d, name: r.data.name };
-    formerCache.set(d.userId, next);
-    setDetail(next);
-    toast.success({ description: "Nome assegnato." });
-    setStep({ v: "main" });
-    onChanged();
-  };
-  const setPaid = async (ids: string[], status: "paid" | "unpaid") => {
-    if (!d || !ids.length) return;
-    setBusy(ids.length > 1 ? "all" : ids[0]!);
-    const results = await Promise.all(ids.map((id) => setManualPaymentStatus({ appointmentId: id, status })));
-    const failed = results.find((r) => !r.success);
-    const fresh = await load(d.userId);
-    setBusy(null);
-    if (fresh) setDetail(fresh);
-    if (failed) return void toast.error({ description: failed.message ?? "Non è andata. Riprova." });
-    toast.success({ description: status === "paid" ? (ids.length > 1 ? "Guide segnate come pagate." : "Guida segnata come pagata.") : "Guida segnata da pagare." });
-    onChanged();
-  };
-
-  /* ── skeleton: l'impalcatura del foglio vero ── */
-  if (!d) {
-    return {
-      key: "former-loading",
-      body: (
-        <div aria-busy="true">
-          <div className={s.exHead}>
-            <span className={s.exFaceSk} />
-            <span style={{ flex: 1 }}>
-              <SkBar w={200} h={24} />
-              <div style={{ marginTop: 8 }}>
-                <SkBar w={140} h={14} />
-              </div>
-            </span>
-          </div>
-          <SkBar w="100%" h={120} style={{ borderRadius: 12 }} />
-          <div style={{ marginTop: 24 }}>
-            <SkBar w="100%" h={56} />
-            <div style={{ marginTop: 12 }}>
-              <SkBar w="100%" h={56} />
-            </div>
-          </div>
-        </div>
-      ),
-    };
-  }
-
-  const unpaidIds = d.lessons.filter(canMark).map((l) => l.id);
-  const lastUnpaid = d.lessons.filter((l) => l.unpaid).map((l) => l.startsAt).sort().at(-1) ?? null;
-
-  if (step.v === "nome") {
-    return {
-      key: "former-nome",
-      footer: (
-        <Btn variant="primary" size="lg" block disabled={!name.trim() || name.trim() === (d.name ?? "")} loading={busy === "name"} onClick={() => void saveName()}>
-          Salva
-        </Btn>
-      ),
-      body: (
-        <>
-          {d.name && <Back onClick={() => setStep({ v: "main" })} />}
-          <div className={s.ptitle}>{d.name ? "Nome" : "Assegna un nome"}</div>
-          <p className={s.plead}>Riconoscilo dalle guide: {d.lessonsCount === 1 ? "1 guida" : `${d.lessonsCount} guide`}, l&apos;ultima il {dayMonthYear(d.lastLessonAt)}.</p>
-          <FieldInput autoFocus maxLength={FORMER_STUDENT_NAME_MAX_LENGTH} placeholder="Nome e cognome" value={name} onChange={(e) => setName(e.target.value)} />
-          {!d.name && (
-            <div className={s.mt20}>
-              <Btn variant="secondary" onClick={() => setStep({ v: "guide" })}>
-                Vedi le guide
-              </Btn>
-            </div>
-          )}
-        </>
-      ),
-    };
-  }
-
-  if (step.v === "guida") {
-    const l = d.lessons.find((x) => x.id === step.id);
-    if (!l) return null;
-    const start = new Date(l.startsAt);
-    const when = `${start.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" })} · ${hhmm(l.startsAt)}–${hhmm(l.endsAt)}`;
-    const paid = l.manualPaymentStatus === "paid";
-    return {
-      key: `former-guida-${l.id}`,
-      body: (
-        <>
-          <Back onClick={() => setStep({ v: "guide" })} />
-          <div className={s.ptitle}>{l.isGroup ? "Guida di gruppo" : "Guida"}</div>
-          <p className={s.plead}>{when.charAt(0).toUpperCase() + when.slice(1)}</p>
-          <Rows>
-            <Row k="Presenza">{STATUS[l.status] ?? l.status}</Row>
-            {payWord(l) && (
-              <Row
-                k="Pagamento"
-                right={
-                  canMark(l) || paid ? (
-                    <Btn variant="secondary" loading={busy === l.id} onClick={() => void setPaid([l.id], paid ? "unpaid" : "paid")}>
-                      {paid ? "Segna da pagare" : "Segna pagata"}
-                    </Btn>
-                  ) : undefined
-                }
-              >
-                {payWord(l)}
-              </Row>
-            )}
-            {l.instructorName && <Row k="Istruttore">{l.instructorName}</Row>}
-            {l.vehicleName && <Row k="Veicolo">{l.vehicleName}</Row>}
-            {l.lateCancellationAction === "charged" && <Row k="Annullata tardi">Addebitata</Row>}
-          </Rows>
-        </>
-      ),
-    };
-  }
-
-  if (step.v === "guide") {
-    const rows = filter === "unpaid" ? d.lessons.filter((l) => l.unpaid) : d.lessons;
-    const months: Array<{ key: string; label: string; rows: FormerStudentLesson[] }> = [];
-    for (const l of rows) {
-      const dt = new Date(l.startsAt);
-      const key = `${dt.getFullYear()}-${dt.getMonth()}`;
-      const last = months.at(-1);
-      if (last?.key === key) last.rows.push(l);
-      else months.push({ key, label: `${MONTHS[dt.getMonth()]![0]!.toUpperCase()}${MONTHS[dt.getMonth()]!.slice(1)} ${dt.getFullYear()}`, rows: [l] });
-    }
-    return {
-      key: "former-guide",
-      body: (
-        <>
-          <Back onClick={() => setStep(d.name ? { v: "main" } : { v: "nome" })} />
-          <div className={s.ptitle}>Guide</div>
-          {d.unpaidCount > 0 && (
-            <div className={s.mb16}>
-              <SegmentedControl
-                fluid
-                value={filter}
-                onChange={setFilter}
-                options={[
-                  { value: "unpaid", label: `Da pagare ${d.unpaidCount}` },
-                  { value: "all", label: `Tutte ${d.lessons.length}` },
-                ]}
-              />
-            </div>
-          )}
-          {months.length === 0 ? (
-            <p className={p.hint}>{filter === "unpaid" ? "Nessuna guida da pagare." : "Nessuna guida in archivio."}</p>
-          ) : (
-            months.map((m) => (
-              <React.Fragment key={m.key}>
-                <div className={s.exMonth}>{m.label}</div>
-                {m.rows.map((l) => {
-                  const pay = payWord(l);
-                  return (
-                    <LessonItem
-                      key={l.id}
-                      at={l.startsAt}
-                      sub={[`${hhmm(l.startsAt)} – ${hhmm(l.endsAt)}`, l.instructorName, STATUS[l.status] ?? l.status].filter(Boolean).join(" · ")}
-                      state={pay}
-                      todo={canMark(l)}
-                      off={l.status === "cancelled" || l.status === "no_show"}
-                      onClick={() => setStep({ v: "guida", id: l.id })}
-                    />
-                  );
-                })}
-              </React.Fragment>
-            ))
-          )}
-        </>
-      ),
-    };
-  }
-
-  /* ── principale (anteprima l-ex) ── */
-  const hours = Math.floor(d.drivenMinutes / 60);
-  const mins = d.drivenMinutes % 60;
-  return {
-    key: "former",
-    body: (
-      <>
-        <div className={s.exHead}>
-          {shown ? <Face name={shown} size={64} /> : <span className={s.exFaceNone}>?</span>}
-          <span style={{ minWidth: 0 }}>
-            <div className={s.exName}>{shown ?? "Senza nome"}</div>
-            <div className={s.exSub}>Ex allievo dal {dayMonthYear(d.leftAt)}</div>
-          </span>
-        </div>
-        <Rows>
-          {d.unpaidCount > 0 && (
-            <Row
-              k="Da pagare"
-              sub={unpaidIds.length ? (lastUnpaid ? `L'ultima il ${dayMonthYear(lastUnpaid)}` : undefined) : "Pagamento automatico, si salda dall'app"}
-              onClick={
-                unpaidIds.length
-                  ? () => {
-                      setFilter("unpaid");
-                      setStep({ v: "guide" });
-                    }
-                  : undefined
-              }
-            >
-              {d.unpaidCount === 1 ? "1 guida" : `${d.unpaidCount} guide`}
-            </Row>
-          )}
-          {!shown && (
-            <Row k="Nome" onClick={() => setStep({ v: "nome" })}>
-              Da assegnare
-            </Row>
-          )}
-          <Row k="Motivo dell'uscita">{FORMER_STUDENT_REASON_LABELS[d.reason]}</Row>
-          {d.licenseCategory && <Row k="Patente">{pathLabel(d)}</Row>}
-          <Row k="Iscritto dal">{dayMonthYear(d.joinedAt)}</Row>
-          <Row k="Guide fatte" onClick={() => setStep({ v: "guide" })}>
-            {`${d.completedCount} · ${hours} h${mins ? ` ${mins} min` : ""}${d.lastLessonAt ? ` · ultima il ${dayMonth(d.lastLessonAt)}` : ""}`}
-          </Row>
-          {shown && (
-            <Row k="Nome" onClick={() => setStep({ v: "nome" })}>
-              {shown}
-            </Row>
-          )}
-        </Rows>
-        <p className={cn(p.hint, s.hintSm)}>Contatti, foto e firma sono cancellati. Restano nome, guide e pagamenti per la contabilità.</p>
       </>
     ),
   };

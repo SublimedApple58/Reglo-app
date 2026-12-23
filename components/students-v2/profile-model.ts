@@ -1,6 +1,6 @@
 /**
  * Allievi v2, scheda allievo (piano plans/ui/003-allievi-v2.md, fase 4) — tipi
- * del profilo e le parole della Panoramica (testi delle tessere, card in
+ * del profilo e le parole della Panoramica (testi delle righe, card in
  * evidenza). Niente React qui. Le regole sono quelle della scheda di oggi
  * (`AutoscuoleStudentsPage`, «Riepilogo»).
  */
@@ -9,11 +9,17 @@ import type { StudentLicensePathDto } from "@/lib/actions/autoscuole-license-pat
 import { blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCreditDelta, formatCredits, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
+import { LICENSE_CATEGORIES, type LicenseCategory } from "@/lib/autoscuole/license";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import { lessonMinutes } from "@/lib/autoscuole/weekly-limit";
 import type { StudentAvailabilityPayload } from "@/lib/autoscuole/student-availability-store";
 
 import type { Student, StudentsBoot } from "./model";
+
+/** Le patenti nell'ordine in cui si pensano (moto, auto, camion, bus, qualifiche). */
+export const CATEGORY_ORDER: LicenseCategory[] = ["AM", "A1", "A2", "A", "B1", "B", "BE", "C1", "C1E", "C", "CE", "D1", "D1E", "D", "DE", "CQC", "CQCP", "ADR", "AMQ"].filter(
+  (c): c is LicenseCategory => (LICENSE_CATEGORIES as readonly string[]).includes(c),
+);
 
 export type Phase = "AWAITING" | "TEORIA" | "PRATICA" | "PATENTATO";
 
@@ -56,6 +62,8 @@ export type Register = {
   groupLessonsOptIn?: boolean;
   quizSeatGrantedAt?: string | null;
   theoryExamAt?: string | null;
+  /** La pratica in corso, se c'è. */
+  activeCase?: { id: string } | null;
   nextExam?: {
     appointmentId: string;
     startsAt: string;

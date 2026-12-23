@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { rememberShape } from "@/lib/ui/shape-memory";
 import { AnimatePresence, motion } from "motion/react";
 import React from "react";
 import { cn } from "@/lib/utils";
@@ -153,6 +154,11 @@ export default function VehiclesTab({
     closeDetail();
   };
   const rightPane = desktop && (showOptions || !detailVehicle || !vehiclesEnabled) ? "options" : detailVehicle ? "detail" : null;
+  // lo skeleton della prossima apertura avrà le stesse misure
+  const hasLead = vehicles.some((v) => hoursText(v).strong);
+  React.useEffect(() => {
+    if (vehicles.length) rememberShape("vehicles", { lead: hasLead, n: vehicles.length });
+  }, [vehicles.length, hasLead]);
   const TABS = [
     { key: "disp" as const, label: "Disponibilità" },
     { key: "dettagli" as const, label: "Dettagli" },
@@ -173,7 +179,7 @@ export default function VehiclesTab({
           {vehiclesEnabled ? <h3 className="mb-2 text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-[#222222]">Opzioni</h3> : null}
           {toggleRow(
             "Modulo veicoli",
-            vehiclesEnabled ? "Le guide si assegnano a un veicolo. Spento, le guide non lo chiedono." : "Le guide non richiedono un veicolo.",
+            "Le guide si assegnano a un veicolo.",
             vehiclesEnabled,
             () => updateVehicleSettings({ vehiclesEnabled: !vehiclesEnabled }),
           )}
@@ -181,9 +187,7 @@ export default function VehiclesTab({
             <>
               {toggleRow(
                 "Scelta libera del percorso patente",
-                licensePathMode === "student_choice"
-                  ? "Chi si registra dall'app sceglie la patente al primo accesso."
-                  : "I nuovi allievi ricevono il percorso qui sotto; si cambia dalla scheda allievo.",
+                "Chi si registra dall'app sceglie la patente al primo accesso.",
                 licensePathMode === "student_choice",
                 () =>
                   updateVehicleSettings({
@@ -202,7 +206,6 @@ export default function VehiclesTab({
                   >
                     <div className="border-b border-[#ebebeb] py-6">
                       <div className="text-[16px] leading-5 text-[#222222]">Percorso patente di default</div>
-                      <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">Per tutti i nuovi allievi, registrati da soli o aggiunti da voi.</div>
                       <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                           <div className="mb-2 text-[14px] text-[#222222]">Categoria</div>
@@ -285,11 +288,6 @@ export default function VehiclesTab({
         <div className="mb-6 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
-            {vehiclesEnabled ? (
-              <p className="mt-1 text-[15px] leading-5 text-ink-2">
-                {vehicles.length === 1 ? "1 veicolo" : `${vehicles.length} veicoli`} nell&apos;autoscuola
-              </p>
-            ) : null}
           </div>
           {vehiclesEnabled ? (
             <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">

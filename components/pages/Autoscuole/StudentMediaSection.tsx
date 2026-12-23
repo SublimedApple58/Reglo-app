@@ -26,7 +26,7 @@ function DownloadMenu({ base, label }: { base: string; label: string }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button type="button" variant="outline" size="sm" aria-label={label}>
+        <Button type="button" variant="secondary" size="sm" aria-label={label}>
           <Download strokeWidth={1.8} />
           Scarica
         </Button>

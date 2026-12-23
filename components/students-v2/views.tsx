@@ -121,7 +121,7 @@ export function PhaseList({
       ))}
       {list.length > shown && (
         <div className={s.more}>
-          <Btn variant="outline" onClick={() => setShown((n) => n + PAGE)}>
+          <Btn variant="secondary" onClick={() => setShown((n) => n + PAGE)}>
             Mostra altri {Math.min(PAGE, list.length - shown)}
           </Btn>
         </div>
@@ -314,7 +314,7 @@ function StudentsTable({
       </table>
       {rows.length > shown && (
         <div className={s.more}>
-          <Btn variant="outline" onClick={onMore}>
+          <Btn variant="secondary" onClick={onMore}>
             Mostra altri {Math.min(PAGE, rows.length - shown)}
           </Btn>
         </div>
@@ -639,7 +639,7 @@ export function TodayView({
         <div className={s.empty}>
           <b>Non siamo riusciti a leggere le cose da fare</b>
           <span style={{ marginBottom: 16 }}>Controlla la connessione e riprova.</span>
-          <Btn variant="outline" onClick={onRetry}>
+          <Btn variant="secondary" onClick={onRetry}>
             Riprova
           </Btn>
         </div>
@@ -704,7 +704,7 @@ export function TodayView({
         person(
           p,
           "Fascicolo completo",
-          <Btn variant="outline" className={s.smBtn} onClick={() => onGiveGo([p])}>
+          <Btn variant="secondary" className={s.smBtn} onClick={() => onGiveGo([p])}>
             Dai il via
           </Btn>,
         ),
@@ -1068,7 +1068,7 @@ export function FormerView({
   rows: FormerStudentRow[];
   order: StudentNameOrder;
   openId: string | null;
-  onOpen: (id: string, assignName: boolean) => void;
+  onOpen: (id: string) => void;
   /** Prefetch del dettaglio: aprendo, il foglio è già pieno. */
   onHover?: (id: string) => void;
 }) {
@@ -1102,7 +1102,7 @@ export function FormerView({
             type="button"
             className={cn(s.trow, openId === r.userId && s.trowOn)}
             onPointerEnter={() => onHover?.(r.userId)}
-            onClick={() => onOpen(r.userId, !name)}
+            onClick={() => onOpen(r.userId)}
           >
             {name ? (
               <Face name={name} userId={r.userId} size={48} />

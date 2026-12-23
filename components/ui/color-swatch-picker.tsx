@@ -128,8 +128,8 @@ export function ColorSwatchPicker({
           type="button"
           onClick={() => pick(null)}
           className={cn(
-            "mt-2 flex w-full items-center justify-center gap-1.5 rounded-[8px] border border-border py-1.5 text-xs font-medium text-muted-foreground transition hover:bg-gray-50 hover:text-foreground",
-            !value && "border-foreground/30 text-foreground",
+            "mt-2 flex w-full items-center justify-center gap-1.5 rounded-[8px] bg-[#f2f2f2] py-1.5 text-xs font-medium text-[#222222] transition-colors hover:bg-[#e8e8e8]",
+            !value && "shadow-[inset_0_0_0_1.5px_#222222]",
           )}
         >
           <span

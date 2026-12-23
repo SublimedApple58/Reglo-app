@@ -65,7 +65,7 @@ export function SalesMonthTable({
               <div className="mt-2 pl-[38px]" onClick={(e) => e.stopPropagation()}>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="bare"
                   onClick={() => onPayFixed?.(row)}
                   className="h-7 px-3 text-[12.5px] text-[#111111]"
@@ -137,7 +137,7 @@ export function SalesMonthTable({
                   ) : (
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="secondary"
                       size="bare"
                       onClick={() => onPayFixed?.(row)}
                       className="h-7 px-3 text-[12.5px] text-[#111111]"

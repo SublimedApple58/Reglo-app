@@ -187,7 +187,7 @@ export function SchoolAccessCard({
           {invited && (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               onClick={copyLink}
               className="gap-2 px-[14px] py-[10px] text-[13.5px]"

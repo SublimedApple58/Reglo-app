@@ -509,7 +509,7 @@ export function TopBar({
           </Button>
         </div>
       ) : onLink ? (
-        <Button variant="outline" size="pill" onClick={onLink}>
+        <Button variant="secondary" size="pill" onClick={onLink}>
           Collega il tuo profilo
         </Button>
       ) : null}

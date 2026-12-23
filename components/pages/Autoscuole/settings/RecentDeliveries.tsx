@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { getRecentDeliveriesAction } from "@/lib/actions/autoscuole-settings.actions";
 import type { RecentDelivery } from "@/lib/autoscuole/recent-deliveries";
-import { OutlineButton } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { SecondaryButton } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { SkBar } from "@/components/ui/skeleton-v2";
 
@@ -106,9 +106,9 @@ export function RecentDeliveries() {
       ))}
       {items.length > COLLAPSED ? (
         <div className="mt-6">
-          <OutlineButton onClick={() => setExpanded((prev) => !prev)}>
+          <SecondaryButton onClick={() => setExpanded((prev) => !prev)}>
             {expanded ? "Mostra meno" : "Vedi tutti"}
-          </OutlineButton>
+          </SecondaryButton>
         </div>
       ) : null}
     </div>

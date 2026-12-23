@@ -233,7 +233,7 @@ function CommitStepper({
 /** Riga interna a una riga (dettagli che dipendono dall'interruttore sopra). */
 function SubRow({ title, sub, right }: { title: string; sub?: React.ReactNode; right: React.ReactNode }) {
   return (
-    <div className="mt-5 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 border-t border-[#ebebeb] pt-5">
+    <div className={cn("mt-5 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[#ebebeb] pt-5", sub ? "items-start" : "items-center")}>
       <div className="min-w-[200px] flex-1">
         <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
         {sub ? <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</div> : null}
@@ -708,11 +708,7 @@ export default function BookingsTab({
             <div className={FADE}>
               <SettingRow
                 title="Anche gli istruttori prenotano dall'app"
-                sub={
-                  bState.perPath
-                    ? "Vale per i percorsi con prenotazione attiva."
-                    : "Fissano le guide degli allievi dal telefono."
-                }
+                sub={bState.perPath ? "Vale per i percorsi con prenotazione attiva." : undefined}
                 right={
                   <Switch
                     checked={bState.instructorsToo}
@@ -746,7 +742,6 @@ export default function BookingsTab({
           <SectionHead title="Calendario" />
           <SettingRow
             title="Settimane prenotabili"
-            sub="Quante settimane gli allievi vedono e prenotano in app."
             right={
               <CommitStepper
                 value={weeks}
@@ -769,7 +764,6 @@ export default function BookingsTab({
           <SectionHead title="Guide" />
           <div className="border-b border-[#ebebeb] py-6">
             <div className="text-[16px] leading-5 text-[#222222]">Durate che l&apos;allievo può scegliere</div>
-            <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">Almeno una.</div>
             <Tiles
               items={BOOKING_DURATION_OPTIONS}
               selected={bookingSlotDurations}
@@ -781,7 +775,6 @@ export default function BookingsTab({
           </div>
           <SettingRow
             title="Solo orari tondi"
-            sub="Proponi solo orari pieni (16:00, 17:00)."
             right={<Switch checked={roundedHoursOnly} onToggle={() => setRoundedHoursOnly((prev) => !prev)} />}
           />
           <SettingRow
@@ -796,7 +789,6 @@ export default function BookingsTab({
       <div className={cn("mt-2", FADE, subTab !== "limiti" && "hidden")}>
         <SettingRow
           title="Stop alle prenotazioni last-minute"
-          sub="Dopo quest'ora non si prenota più la guida del giorno dopo."
           right={<Switch checked={bookingCutoffEnabled} onToggle={() => setBookingCutoffEnabled((prev) => !prev)} />}
         >
           {bookingCutoffEnabled ? (
@@ -818,7 +810,6 @@ export default function BookingsTab({
 
         <SettingRow
           title="Pausa tra una guida e l'altra"
-          sub="L'agenda dell'istruttore resta ferma dopo ogni guida."
           right={<Switch checked={lessonBufferEnabled} onToggle={() => setLessonBufferEnabled((prev) => !prev)} />}
         >
           {lessonBufferEnabled ? (
@@ -838,7 +829,6 @@ export default function BookingsTab({
 
         <SettingRow
           title="Limite settimanale"
-          sub="Quanto prenota un allievo in una settimana (lun–dom). Tu e gli istruttori potete superarlo confermando."
           right={
             <Switch checked={weeklyBookingLimitEnabled} onToggle={() => setWeeklyBookingLimitEnabled((prev) => !prev)} />
           }
@@ -906,7 +896,6 @@ export default function BookingsTab({
                   </div>
                   <SubRow
                     title="Riserva i posti a chi ha l'esame"
-                    sub="Chi non ha l'esame prenota dopo che gli altri hanno scelto."
                     right={
                       <Switch
                         checked={examPriorityBlockNonExam}
@@ -921,7 +910,7 @@ export default function BookingsTab({
                         sub={
                           isPaused
                             ? `In pausa fino a ${new Date(examPriorityPausedUntil!).toLocaleString("it-IT", { weekday: "short", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}.`
-                            : "Per gestire un'eccezione, fino a stasera."
+                            : undefined
                         }
                         right={
                           <Btn
@@ -991,7 +980,6 @@ export default function BookingsTab({
               <InfoTooltip text="Usa lo stesso blocco del blocco manuale. L'allievo viene sbloccato in automatico quando torna sotto soglia. Se lo sblocchi tu a mano, non verrà ribloccato per lo stesso debito residuo." />
             </>
           }
-          sub="Le prenotazioni si bloccano finché l'allievo non salda."
           right={
             <Switch checked={autoBookingBlockEnabled} onToggle={() => setAutoBookingBlockEnabled((prev) => !prev)} />
           }
@@ -1017,16 +1005,10 @@ export default function BookingsTab({
       <div className={cn("mt-2", FADE, subTab !== "guide" && "hidden")}>
         <SettingRow
           title="Scambi tra allievi"
-          sub="Un allievo può proporre a un altro di prendere il suo posto."
           right={<Switch checked={swapEnabled} onToggle={() => setSwapEnabled((prev) => !prev)} />}
         />
         <SettingRow
           title="Annullamento dall'app"
-          sub={
-            studentCancellationEnabled
-              ? "Gli allievi annullano da soli le loro guide."
-              : "Spento: per annullare, gli allievi contattano l'autoscuola."
-          }
           right={
             <Switch
               checked={studentCancellationEnabled}
@@ -1036,11 +1018,6 @@ export default function BookingsTab({
         />
         <SettingRow
           title="Presenza automatica"
-          sub={
-            autoCheckinEnabled
-              ? "Accesa: le guide si segnano «Presente» da sole all'orario di inizio."
-              : "Spenta: l'istruttore segna «Presente» a fine guida."
-          }
           right={<Switch checked={autoCheckinEnabled} onToggle={() => setAutoCheckinEnabled((prev) => !prev)} />}
         />
         <SettingRow
@@ -1050,18 +1027,12 @@ export default function BookingsTab({
               <InfoTooltip text={`Non scala crediti: ogni partecipante avrà una guida "da pagare" al prezzo di una guida normale.`} />
             </>
           }
-          sub="Le programmi dall'agenda e inviti gli allievi abilitati."
           right={<Switch checked={groupLessonsEnabled} onToggle={() => setGroupLessonsEnabled((prev) => !prev)} />}
         />
         {groupLessonsEnabled ? (
           <div className={FADE}>
             <SettingRow
               title="Gruppi visibili agli allievi"
-              sub={
-                groupLessonsDiscoveryEnabled
-                  ? "Gli allievi abilitati vedono i posti liberi e si iscrivono da soli."
-                  : "Spenta: gli allievi vedono solo i gruppi in cui li inserisci tu."
-              }
               right={
                 <Switch
                   checked={groupLessonsDiscoveryEnabled}
@@ -1075,11 +1046,6 @@ export default function BookingsTab({
                   Gruppi moto: solo la categoria esatta
                   <InfoTooltip text="Vale solo per l'iscrizione autonoma dell'allievo dall'app. L'istruttore da app e il titolare da web possono iscrivere i ragazzi come sempre, senza questo vincolo." />
                 </>
-              }
-              sub={
-                motoGroupExactCategoryOnly
-                  ? "Accesa: l'allievo si iscrive solo se è libera una moto della sua categoria."
-                  : "Spenta: l'allievo si iscrive anche se resta solo una moto di categoria inferiore."
               }
               right={
                 <Switch
@@ -1096,13 +1062,11 @@ export default function BookingsTab({
       <div className={cn("mt-2", FADE, subTab !== "app" && "hidden")}>
         <SettingRow
           title="Note e percorsi nell'app"
-          sub="Dopo ogni guida l'allievo vede le note dell'istruttore e, con Reglo Road, il percorso."
           right={<Switch checked={studentNotesEnabled} onToggle={() => setStudentNotesEnabled((prev) => !prev)} />}
         />
         {/* "Notifica slot disponibili domani" sta in "Promemoria e notifiche" (2026-07-12). */}
         <SettingRow
           title="Scelta dell'istruttore"
-          sub="L'allievo può scegliere con chi prenotare; se non sceglie vede tutti."
           right={
             <Switch
               checked={instructorPreferenceEnabled}
@@ -1140,7 +1104,7 @@ export default function BookingsTab({
       >
         {actorsView === "main" ? (
           <div>
-            <PanelTitle title="Prenotazione dall'app" sub="Chi può prenotare le guide dall'app." />
+            <PanelTitle title="Prenotazione dall'app" />
             <div className="mt-4">
               <Choice<StudentBookingChoice>
                 value={dChoice}
@@ -1243,7 +1207,7 @@ export default function BookingsTab({
         }
       >
         <div>
-          <PanelTitle title="Modalità degli istruttori" sub="Come gli istruttori fissano le guide." />
+          <PanelTitle title="Modalità degli istruttori" />
           <div className="mt-4">
             <Choice
               value={dMode}
@@ -1274,7 +1238,7 @@ export default function BookingsTab({
         }
       >
         <div>
-          <PanelTitle title="Prenotazioni aperte dal" sub="Prima di questa data il calendario resta chiuso." />
+          <PanelTitle title="Prenotazioni aperte dal" />
           <div className="mt-4">
             <Choice<"always" | "date">
               value={dStartKind}
@@ -1310,7 +1274,7 @@ export default function BookingsTab({
         }
       >
         <div>
-          <PanelTitle title="Festività" sub="Nei giorni accesi gli allievi non prenotano." />
+          <PanelTitle title="Festività" />
           {/* L'interruttore vale anche per i festivi segnati a mano sul calendario. */}
           <div className="mt-2">
             <SettingRow

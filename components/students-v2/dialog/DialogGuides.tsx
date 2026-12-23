@@ -1,14 +1,13 @@
 "use client";
 
 /**
- * Allievi v2, scheda allievo: tab «Guide» (piano plans/ui/003-allievi-v2.md,
- * fase 5). Anteprime `g-lista`, `g-aperta`, `g-esame`, `m-guida`.
+ * Allievi v2, scheda allievo: le sotto-viste delle guide («Tutte le guide», la
+ * guida aperta, Pagellino, Dove sbaglia), livelli del dialog (`ProfileDialog`).
  *
- * Le guide vengono dal registro che la scheda ha già (GET del profilo): la tab
- * si disegna subito, senza giri in più. Road («Dove sbaglia») e le voci del
- * pagellino arrivano dopo, in dissolvenza.
+ * Le guide vengono dal registro che la scheda ha già (GET del profilo): niente
+ * giri in più.
  *
- * La guida aperta sta nel pannello unico del kit, con le regole della web app
+ * La guida aperta segue le regole della web app
  * (REG-823/828, Tiziano 23/12/2026): in cima la mappa vera del percorso, il
  * pagamento è una riga con «Segna pagata» secondario (mai una card), presenza e pagamento scrivono subito, tipo, nota e pagellino con
  * «Salva», spento finché non cambia niente. Ogni scrittura aggiorna il registro
@@ -17,20 +16,18 @@
  */
 
 import * as React from "react";
-import { createPortal } from "react-dom";
 import { useRouter, usePathname } from "next/navigation";
 import { CancelSheet, PresenceSeg, type Presence } from "@/components/agenda-v3/DetailPanel";
 import { paymentState, useExtras } from "@/components/agenda-v3/detail-data";
-import { Btn, Check, FieldInput, IconBtn, IcoChev, IcoDots, Menu, MenuItem, SidePanel, TextArea, TextLink, styles as kit } from "@/components/agenda-v3/kit";
-import { Back, LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type Appointment } from "@/components/agenda-v3/panel-kit";
+import { Btn, Check, FieldInput, IconBtn, IcoChev, IcoDots, Menu, MenuItem, TextArea, styles as kit } from "@/components/agenda-v3/kit";
+import { LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type Appointment } from "@/components/agenda-v3/panel-kit";
 import { paymentTrailSummary } from "@/components/pages/Autoscuole/LessonPaymentTrail";
 import { StudentRoadLink, type LessonRoadSection, type useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import { RouteCover } from "@/components/pages/Autoscuole/road/RouteCover";
 import { hasRoute } from "@/components/pages/Autoscuole/road/RouteTile";
 import { LessonItem } from "@/components/ui/v2/lesson-item";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Reveal } from "@/components/ui/skeleton-v2";
-import { GuidesSkeleton, rememberGuideShape, type GuideShape } from "./ProfileSkeleton";
+import { Layer, type LayerState } from "./ProfileDialog";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   coverAppointmentWithLessonCredit,
@@ -46,8 +43,9 @@ import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
-import type { PayMode, ProfileLesson } from "./profile-model";
-import t from "./tabs.module.css";
+import type { PayMode, ProfileLesson } from "../profile-model";
+import dl from "./dialog.module.css";
+import t from "../tabs.module.css";
 
 /* ── la guida come la dà il registro (`getAutoscuolaStudentDrivingRegister`) ── */
 
@@ -66,7 +64,7 @@ export type Lesson = ProfileLesson & {
   evaluations?: Array<{ itemId: string; label: string; scaleMax: number; score: number | null; notApplicable?: boolean }>;
 };
 
-type Filter = "all" | "future" | "unpaid" | "done" | "cancelled";
+export type GuideFilter = "all" | "future" | "unpaid" | "done" | "cancelled";
 type EvalItem = { id: string; label: string; scaleMax: number };
 
 const DAY_SHORT = ["dom", "lun", "mar", "mer", "gio", "ven", "sab"];
@@ -107,7 +105,7 @@ function lessonState(l: Lesson, manual: boolean, now: number): { label: string; 
   return { label: "Prenotata", todo: false };
 }
 
-const FILTERS: Array<{ k: Filter; label: string; test: (l: Lesson, manual: boolean, now: number) => boolean }> = [
+const FILTERS: Array<{ k: GuideFilter; label: string; test: (l: Lesson, manual: boolean, now: number) => boolean }> = [
   { k: "all", label: "Tutte", test: () => true },
   { k: "future", label: "Future", test: (l, _m, now) => !isCancelled(l) && st(l) !== "no_show" && new Date(l.startsAt).getTime() > now },
   { k: "unpaid", label: "Da pagare", test: (l, m) => isLessonUnpaid(l, m) },
@@ -145,83 +143,16 @@ function useEvalSheet(enabled: boolean) {
   return v;
 }
 
-/* ── la tab ──────────────────────────────────────────────────────────────── */
+/* ── «Tutte le guide» ────────────────────────────────────────────────────── */
 
-/** Guide in vista prima di «Mostra tutte». */
-const FIRST_ROWS = 12;
+type Road = ReturnType<typeof useStudentRoad>;
 
-export function GuidesTab({
-  studentId,
-  firstName,
-  lessons,
-  manual,
-  mode,
-  phase,
-  availableCredits,
-  creditUnitMinutes,
-  host,
-  ready,
-  road,
-  openId,
-  setOpenId,
-  patchLesson,
-  reload,
-  onChanged,
-}: {
-  studentId: string;
-  firstName: string;
-  lessons: Lesson[] | null;
-  manual: boolean;
-  mode: PayMode | null;
-  phase: string;
-  availableCredits: number;
-  creditUnitMinutes: boolean;
-  /** Dove montare il pannello: fuori dalla pagina, che con la sua animazione farebbe da contenitore ai fissi. */
-  host: HTMLElement | null;
-  /** Tutti i dati della tab ci sono. Il pannello della guida funziona anche prima (da «Da pagare»). */
-  ready: boolean;
-  /** Road dell'allievo, già chiesto dalla scheda. */
-  road: ReturnType<typeof useStudentRoad>;
-  /** Guida aperta: la decide la scheda, che la apre anche da «Da pagare» in Panoramica. */
-  openId: string | null;
-  setOpenId: (id: string | null) => void;
-  patchLesson: (id: string, patch: Partial<Lesson>) => void;
-  reload: () => Promise<unknown>;
-  onChanged: (patch?: { studentPhase?: string; licenseNumber?: string | null }) => void;
-}) {
-  const [filter, setFilter] = React.useState<Filter>("all");
-  const [side, setSide] = React.useState<null | "road" | "pagellino">(null);
+/** Pagellino e «Dove sbaglia»: si calcolano dalle guide e da Road, già in memoria. */
+export function useGuideExtras(lessons: Lesson[] | null, road: Road) {
   const sheet = useEvalSheet(true);
-  const now = Date.now();
-
-  const sorted = React.useMemo(
-    () => [...(lessons ?? [])].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime()),
-    [lessons],
-  );
-  const counts = React.useMemo(() => {
-    const c: Record<Filter, number> = { all: 0, future: 0, unpaid: 0, done: 0, cancelled: 0 };
-    for (const l of sorted) for (const f of FILTERS) if (f.test(l, manual, now)) c[f.k] += 1;
-    return c;
-  }, [sorted, manual, now]);
-  const shown = React.useMemo(() => sorted.filter((l) => FILTERS.find((f) => f.k === filter)!.test(l, manual, now)), [sorted, filter, manual, now]);
-  /* le prime 12, poi «Mostra tutte»: Pagellino e «Dove sbaglia» restano a portata sotto la lista */
-  const [full, setFull] = React.useState(false);
-  const cut = !full && shown.length > FIRST_ROWS + 2;
-  const months = React.useMemo(() => {
-    const out: Array<{ key: string; label: string; rows: Lesson[] }> = [];
-    for (const l of cut ? shown.slice(0, FIRST_ROWS) : shown) {
-      const d = new Date(l.startsAt);
-      const key = `${d.getFullYear()}-${d.getMonth()}`;
-      const last = out[out.length - 1];
-      if (last?.key === key) last.rows.push(l);
-      else out.push({ key, label: `${cap(MONTHS[d.getMonth()])}${yearTail(d)}`, rows: [l] });
-    }
-    return out;
-  }, [shown, cut]);
-
-  /* in cima: «Dove sbaglia» (Road) e «Pagellino» */
+  const levels = React.useMemo(() => (sheet?.enabled && lessons ? studentEvaluationLevels(lessons, sheet.items) : null), [sheet, lessons]);
   const hotspots = React.useMemo(() => road.data?.hotspots ?? [], [road.data]);
-  const byKind = React.useMemo(() => {
+  const spots = React.useMemo(() => {
     const m = new Map<string, { kind: string; label: string; errors: number }>();
     for (const h of hotspots) {
       const cur = m.get(h.label) ?? { kind: h.kind, label: h.label, errors: 0 };
@@ -230,129 +161,134 @@ export function GuidesTab({
     }
     return [...m.values()].sort((a, b) => b.errors - a.errors).slice(0, 5);
   }, [hotspots]);
-  const levels = React.useMemo(
-    () => (sheet?.enabled && lessons ? studentEvaluationLevels(lessons, sheet.items) : null),
-    [sheet, lessons],
+  return { sheet: sheet?.enabled ? sheet.items : null, levels: levels?.items.some((i) => !i.archived) ? levels : null, hotspots, spots };
+}
+export type GuideExtras = ReturnType<typeof useGuideExtras>;
+
+/** Righe della scheda: le ultime guide passate (quelle da pagare hanno già la loro sezione). */
+export function pastLessons(lessons: Lesson[], manual: boolean) {
+  const now = Date.now();
+  const past = lessons
+    .filter((l) => !isCancelled(l) && new Date(l.startsAt).getTime() <= now)
+    .sort((a, b) => b.startsAt.localeCompare(a.startsAt));
+  const paid = past.filter((l) => !isLessonUnpaid(l, manual));
+  return paid.length ? paid : past;
+}
+
+export function GuidesView({ lessons, manual, road, start, onOpen, ...layer }: { lessons: Lesson[]; manual: boolean; road: Road; start: GuideFilter; onOpen: (id: string) => void; onBack: () => void } & LayerState) {
+  const [filter, setFilter] = React.useState<GuideFilter>(start);
+  const now = Date.now();
+  const sorted = React.useMemo(() => [...lessons].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime()), [lessons]);
+  const counts = React.useMemo(() => {
+    const c: Record<GuideFilter, number> = { all: 0, future: 0, unpaid: 0, done: 0, cancelled: 0 };
+    for (const l of sorted) for (const f of FILTERS) if (f.test(l, manual, now)) c[f.k] += 1;
+    return c;
+  }, [sorted, manual, now]);
+  const shown = React.useMemo(() => sorted.filter((l) => FILTERS.find((f) => f.k === filter)!.test(l, manual, now)), [sorted, filter, manual, now]);
+  const months = React.useMemo(() => {
+    const out: Array<{ key: string; label: string; rows: Lesson[] }> = [];
+    for (const l of shown) {
+      const d = new Date(l.startsAt);
+      const key = `${d.getFullYear()}-${d.getMonth()}`;
+      const last = out[out.length - 1];
+      if (last?.key === key) last.rows.push(l);
+      else out.push({ key, label: `${cap(MONTHS[d.getMonth()])}${yearTail(d)}`, rows: [l] });
+    }
+    return out;
+  }, [shown]);
+  const pills = FILTERS.filter((f) => f.k === "all" || f.k === filter || counts[f.k] > 0);
+  return (
+    <Layer {...layer}>
+      <h2 className={kit.ptitle}>Tutte le guide</h2>
+      {pills.length > 1 && (
+        <div className={cn(t.seg, "mt-4")}>
+          <SegmentedControl value={filter} onChange={setFilter} options={pills.map((f) => ({ value: f.k, label: f.label, count: counts[f.k] }))} />
+        </div>
+      )}
+      {months.length === 0 && <p className={t.empty}>{sorted.length ? "Nessuna guida qui." : "Nessuna guida ancora."}</p>}
+      <div key={filter} className={t.fade}>
+        {months.map((m) => (
+          <section key={m.key}>
+            <p className={t.month}>{m.label}</p>
+            {m.rows.map((l) => (
+              <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} onOpen={() => onOpen(l.id)} />
+            ))}
+          </section>
+        ))}
+      </div>
+    </Layer>
   );
+}
 
-  const nLevels = levels ? Math.min(5, levels.items.filter((i) => !i.archived).length) : 0;
-  const pills = FILTERS.filter((f) => f.k === "all" || counts[f.k] > 0);
-  const shape: GuideShape | null = lessons
-    ? { months: months.map((m) => ({ label: m.label, n: m.rows.length })), pills: pills.map((f) => `${f.label} ${counts[f.k]}`), more: cut, levels: nLevels, spots: byKind.length }
-    : null;
-  const shapeKey = ready && filter === "all" && !full && sorted.length > 0 ? JSON.stringify(shape) : null;
-  React.useEffect(() => {
-    if (shapeKey) rememberGuideShape(studentId, JSON.parse(shapeKey) as GuideShape);
-  }, [studentId, shapeKey]);
+/** Sotto le guide della scheda: due righe che aprono la loro sotto-vista. */
+export function GuideExtraLines({ extras, onLevels, onRoad }: { extras: GuideExtras; onLevels: () => void; onRoad: () => void }) {
+  const { levels, spots } = extras;
+  if (!levels && !spots.length) return null;
+  return (
+    <div className={t.lines}>
+      {levels && (
+        <Line
+          title="Pagellino"
+          sub={levels.average != null ? `Media ${levels.average.toFixed(1).replace(".", ",")}${levels.scaleMax ? ` su ${levels.scaleMax}` : ""}` : `${levels.items.filter((i) => !i.archived).length} voci valutate`}
+          onClick={onLevels}
+        />
+      )}
+      {spots.length > 0 && <Line title="Dove sbaglia" sub={spots.slice(0, 3).map((k) => k.label).join(", ")} onClick={onRoad} />}
+    </div>
+  );
+}
 
-  const open = openId ? sorted.find((l) => l.id === openId) ?? null : null;
-  const panelLesson = useLessonPanel({
-    lesson: open,
-    studentId,
-    firstName,
-    manual,
-    mode,
-    phase,
-    availableCredits,
-    creditUnitMinutes,
-    evalSheet: sheet?.enabled ? sheet.items : null,
-    roadItem: open ? road.byLesson.get(open.id) ?? null : null,
-    roadAll: road.data?.items ?? [],
-    patchLesson,
-    reload,
-    onChanged,
-    onClose: () => setOpenId(null),
-  });
-  const panelSide = side === "road" ? roadPanel(hotspots) : side === "pagellino" && levels ? levelsPanel(levels.items, sheet?.items ?? []) : null;
-  const content = panelLesson ?? panelSide;
-  const last = React.useRef(content);
-  if (content) last.current = content;
-  const panelOpen = Boolean(open || panelSide);
-  const close = () => {
-    setOpenId(null);
-    setSide(null);
-  };
+/** «Dove sbaglia»: gli errori per tipo, poi strada per strada. */
+export function SpotsView({ extras, ...layer }: { extras: GuideExtras; onBack: () => void } & LayerState) {
+  const list = [...extras.hotspots].sort((a, b) => b.errors - a.errors);
+  return (
+    <Layer {...layer}>
+      <h2 className={kit.ptitle}>Dove sbaglia</h2>
+      <div className={cn(t.qzGrid, dl.grid3, "mt-6")}>
+        {extras.spots.map((k) => (
+          <div key={k.label} className={t.qzCard}>
+            <div className={t.qzPhoto}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- simboli statici di Road, stessi file dell'app */}
+              <img src={roadMarkerSymbol(k.kind)} alt="" className={t.qzIcon} draggable={false} />
+            </div>
+            <div className={t.qzName}>{k.label}</div>
+            <div className={t.qzPct}>{k.errors === 1 ? "1 volta" : `${k.errors} volte`}</div>
+          </div>
+        ))}
+      </div>
+      <h3 className={t.qzTitle}>Le strade</h3>
+      {list.map((h) => (
+        <div key={h.key} className={cn(t.line, t.lineStatic)}>
+          <span>
+            <b>{h.label}</b>
+            <small>{[h.street, `${h.errors} ${h.errors === 1 ? "volta" : "volte"} in ${h.sessions} ${h.sessions === 1 ? "guida" : "guide"}`].filter(Boolean).join(" · ")}</small>
+          </span>
+        </div>
+      ))}
+    </Layer>
+  );
+}
 
+/** La guida (o l'esame) aperta. Tipo, nota, pagellino e pagamento sono un livello sopra. */
+export function LessonView({ onBack, open, covered, initial, ...rest }: Parameters<typeof useLessonPanel>[0] & { onBack: () => void } & LayerState) {
+  const v = useLessonPanel(rest);
+  const sub = v?.sub ?? null;
   return (
     <>
-    <Reveal ready={ready} skeleton={<GuidesSkeleton studentId={studentId} shape={shape} />}>
-    <div className={t.pane}>
-      {sorted.length === 0 ? (
-        <p className={t.empty}>Nessuna guida ancora.</p>
-      ) : (
-        <>
-          {/* titolo a sinistra, filtro a destra: pill per navigare, segmentato per filtrare (Tiziano, 23/12) */}
-          <div className={cn(t.blockHead, t.listHead)}>
-          <h3 className={t.qzTitle}>Tutte le guide</h3>
-          {pills.length > 1 && (
-            <div className={t.seg}>
-              <SegmentedControl value={filter} onChange={setFilter} options={pills.map((f) => ({ value: f.k, label: f.label, count: counts[f.k] }))} />
-            </div>
-          )}
-          </div>
-          {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
-          <div key={filter} className={t.fade}>
-            {months.map((m) => (
-              <section key={m.key}>
-                <p className={t.month}>{m.label}</p>
-                {m.rows.map((l) => (
-                  <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} on={l.id === openId} onOpen={() => (setSide(null), setOpenId(l.id))} />
-                ))}
-              </section>
-            ))}
-          </div>
-          {cut && (
-            <Btn variant="secondary" className="mt-6" onClick={() => setFull(true)}>
-              Mostra tutte ({shown.length})
-            </Btn>
-          )}
-        </>
-      )}
-
-      {levels && levels.items.length > 0 && <LevelsBlock levels={levels} onAll={() => (setOpenId(null), setSide("pagellino"))} />}
-
-      {byKind.length > 0 && (
-        <section className={cn(t.block, t.below)}>
-          <div className={t.blockHead}>
-            <h3 className={t.qzTitle}>Dove sbaglia</h3>
-            <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("road"))}>
-              Vedi le strade
-            </Btn>
-          </div>
-          <div className={t.qzGrid}>
-            {byKind.map((k) => (
-              <div key={k.label} className={t.qzCard}>
-                <div className={t.qzPhoto}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- simboli statici di Road, stessi file dell'app */}
-                  <img src={roadMarkerSymbol(k.kind)} alt="" className={t.qzIcon} draggable={false} />
-                </div>
-                <div className={t.qzName}>{k.label}</div>
-                <div className={t.qzPct}>{k.errors === 1 ? "1 volta" : `${k.errors} volte`}</div>
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-    </div>
-    </Reveal>
-
-      {host &&
-        createPortal(
-          <>
-            <SidePanel open={panelOpen} onClose={close} contentKey={content?.key ?? last.current?.key ?? "none"} right={(content ?? last.current)?.right} footer={(content ?? last.current)?.footer}>
-              {(content ?? last.current)?.body}
-            </SidePanel>
-            {panelLesson?.sheet}
-          </>,
-          host,
-        )}
+      <Layer open={open} covered={covered || sub !== null} initial={initial} onBack={onBack} right={v?.right} footer={v?.footer}>
+        {v?.body ?? <p className={t.empty}>Questa guida non c&apos;è più.</p>}
+      </Layer>
+      <Layer open={open && sub !== null} covered={covered} onBack={() => v?.closeSub?.()} footer={sub?.footer}>
+        {sub?.body}
+      </Layer>
+      {v?.sheet}
     </>
   );
 }
 
 type RoadItem = NonNullable<ReturnType<ReturnType<typeof useStudentRoad>["byLesson"]["get"]>>;
 
-function LessonLine({ l, road, manual, now, on, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; on: boolean; onOpen: () => void }) {
+export function LessonLine({ l, road, manual, now, stateless, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; /** La sezione dice già lo stato. */ stateless?: boolean; onOpen: () => void }) {
   const d = new Date(l.startsAt);
   const state = lessonState(l, manual, now);
   const kind = isExam(l) ? "Esame" : l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null;
@@ -369,41 +305,17 @@ function LessonLine({ l, road, manual, now, on, onOpen }: { l: Lesson; road: Roa
       ]
         .filter(Boolean)
         .join(" · ")}
-      state={state.label}
+      state={stateless ? undefined : state.label}
       todo={state.todo}
       off={isCancelled(l) || st(l) === "no_show"}
-      on={on}
       onClick={onOpen}
     />
   );
 }
 
-/* ── pannelli in cima: «Dove sbaglia», «Pagellino» ───────────────────────── */
+/* ── pagellino ───────────────────────────────────────────────────────────── */
 
-type Panel = { key: string; body: React.ReactNode; footer?: React.ReactNode; right?: React.ReactNode; sheet?: React.ReactNode };
-
-function roadPanel(hotspots: NonNullable<ReturnType<typeof useStudentRoad>["data"]>["hotspots"]): Panel {
-  const list = [...(hotspots ?? [])].sort((a, b) => b.errors - a.errors);
-  return {
-    key: "road",
-    body: (
-      <>
-        <h2 className={kit.ptitle}>Dove sbaglia</h2>
-        <p className={kit.psub}>Dalle guide registrate con Road</p>
-        <div className={t.lines}>
-          {list.map((h) => (
-            <div key={h.key} className={cn(t.line, t.lineStatic)}>
-              <span>
-                <b>{h.label}</b>
-                <small>{[h.street, `${h.errors} ${h.errors === 1 ? "volta" : "volte"} in ${h.sessions} ${h.sessions === 1 ? "guida" : "guide"}`].filter(Boolean).join(" · ")}</small>
-              </span>
-            </div>
-          ))}
-        </div>
-      </>
-    ),
-  };
-}
+type Panel = { key: string; body: React.ReactNode; footer?: React.ReactNode; right?: React.ReactNode; sheet?: React.ReactNode; sub?: { body: React.ReactNode; footer?: React.ReactNode } | null; closeSub?: () => void };
 
 type Level = { itemId: string; label: string; scaleMax: number; score: number; lastAt: string | null; archived: boolean };
 const dayMon = (iso: string) => `${new Date(iso).getDate()} ${MONTHS[new Date(iso).getMonth()].slice(0, 3)}`;
@@ -429,22 +341,23 @@ function LevelLine({ item: i }: { item: Level }) {
   );
 }
 
-/** Il pagellino come contenuto (stessa testa della tab Quiz): media, quante voci vanno bene, le più deboli. */
-function LevelsBlock({ levels, onAll }: { levels: { items: Level[]; average: number | null; scaleMax: number | null; notEvaluated: number }; onAll: () => void }) {
-  const items = levels.items.filter((i) => !i.archived);
-  if (!items.length) return null;
+/** Il pagellino: media, quante voci vanno bene, poi l'ultimo voto di ogni voce. */
+export function LevelsView({ extras, ...layer }: { extras: GuideExtras; onBack: () => void } & LayerState) {
+  const levels = extras.levels;
+  const items = (levels?.items ?? []).filter((i) => !i.archived) as Level[];
   const good = items.filter((i) => scoreWord(i) === "Bene").length;
-  const share = items.reduce((n, i) => n + (i.scaleMax ? i.score / i.scaleMax : 0), 0) / items.length;
-  const weak = [...items].sort((a, b) => a.score / a.scaleMax - b.score / b.scaleMax).slice(0, 5);
+  const share = items.length ? items.reduce((n, i) => n + (i.scaleMax ? i.score / i.scaleMax : 0), 0) / items.length : 0;
   const last = items.map((i) => i.lastAt).filter(Boolean).sort().at(-1) ?? null;
-  const more = items.length > weak.length || levels.notEvaluated > 0;
+  const rated = new Set((levels?.items ?? []).map((i) => i.itemId));
+  const never = (extras.sheet ?? []).filter((i) => !rated.has(i.id));
   return (
-    <section className={cn(t.block, t.below)}>
-      <div className={t.qzTop}>
+    <Layer {...layer}>
+      <h2 className={kit.ptitle}>Pagellino</h2>
+      <div className={cn(t.qzTop, "mt-6")}>
         <div className={t.qzHero}>
           <div className={t.qzHeroTop}>
-            <b className={t.qzBig}>{levels.average != null ? levels.average.toFixed(1).replace(".", ",") : `${Math.round(share * 100)}%`}</b>
-            <span>{levels.scaleMax ? `Pagellino, media su ${levels.scaleMax}` : "Pagellino"}</span>
+            <b className={t.qzBig}>{levels?.average != null ? levels.average.toFixed(1).replace(".", ",") : `${Math.round(share * 100)}%`}</b>
+            <span>{levels?.scaleMax ? `Media su ${levels.scaleMax}` : "Media"}</span>
           </div>
           <span className={t.qzBar} aria-hidden>
             <i style={{ transform: `scaleX(${share})` }} />
@@ -452,7 +365,7 @@ function LevelsBlock({ levels, onAll }: { levels: { items: Level[]; average: num
         </div>
         <div className={t.qzRows}>
           <div className={t.qzRow}>
-            <span>Voci che vanno bene</span>
+            <span>Vanno bene</span>
             <b>
               {good} di {items.length}
             </b>
@@ -463,53 +376,21 @@ function LevelsBlock({ levels, onAll }: { levels: { items: Level[]; average: num
           </div>
         </div>
       </div>
-      <div className={t.blockHead}>
-        <h3 className={t.qzTitle}>Voce per voce</h3>
-        {more && (
-          <Btn variant="secondary" onClick={onAll}>
-            Tutte le voci
-          </Btn>
-        )}
-      </div>
-      <div className={t.qzGrid}>
-        {weak.map((i) => (
-          <div key={i.itemId} className={t.qzCard}>
-            <LevelLine item={i} />
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function levelsPanel(items: Level[], sheetItems: EvalItem[]): Panel {
-  const rated = new Set(items.map((i) => i.itemId));
-  const never = sheetItems.filter((i) => !rated.has(i.id));
-  return {
-    key: "pagellino",
-    body: (
-      <>
-        <h2 className={kit.ptitle}>Pagellino</h2>
-        <p className={kit.psub}>L&apos;ultimo voto di ogni voce</p>
-        <div className={t.lines}>
-          {items
-            .filter((i) => !i.archived)
-            .map((i) => (
-              <div key={i.itemId} className={t.level}>
-                <LevelLine item={i} />
-                {i.lastAt ? <small>Il {dayMon(i.lastAt)}</small> : null}
-              </div>
-            ))}
-          {never.map((i) => (
-            <div key={i.id} className={t.score}>
-              <span>{i.label}</span>
-              <span>Mai valutata</span>
-            </div>
-          ))}
+      <h3 className={t.qzTitle}>Voce per voce</h3>
+      {items.map((i) => (
+        <div key={i.itemId} className={t.level}>
+          <LevelLine item={i} />
+          {i.lastAt ? <small>Il {dayMon(i.lastAt)}</small> : null}
         </div>
-      </>
-    ),
-  };
+      ))}
+      {never.map((i) => (
+        <div key={i.id} className={t.score}>
+          <span>{i.label}</span>
+          <span>Mai valutata</span>
+        </div>
+      ))}
+    </Layer>
+  );
 }
 
 /* ── la guida aperta ─────────────────────────────────────────────────────── */
@@ -800,7 +681,8 @@ function useLessonPanel({
     </Btn>
   );
 
-  /* sotto-viste */
+  /* sotto-viste: un livello sopra la guida, stessa bozza */
+  let subView: Panel["sub"] = null;
   if (sub) {
     let body: React.ReactNode = null;
     if (sub === "tipo")
@@ -868,22 +750,14 @@ function useLessonPanel({
             </p>
           )}
           <div className={kit.sec}>
-            <Btn variant="secondary" size="lg" block loading={busy === "pay"} onClick={() => void setPaid(false)}>
+            <Btn variant="secondary" size="lg" loading={busy === "pay"} onClick={() => void setPaid(false)}>
               Segna da pagare
             </Btn>
           </div>
         </>
       );
-    return {
-      key: `g:${l.id}:${sub}`,
-      right,
-      sheet: cancelSheet,
-      body: (
-        <>
-          <Back onClick={() => setSub(null)} />
-          {body}
-        </>
-      ),
+    subView = {
+      body,
       footer:
         sub === "tipo" || sub === "nota" || sub === "pagellino" ? (
           <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
@@ -906,10 +780,12 @@ function useLessonPanel({
     key: `g:${l.id}`,
     right,
     sheet: cancelSheet,
+    sub: subView,
+    closeSub: () => setSub(null),
     body: (
       <>
         {roadItem && hasRoute(roadItem.thumb) && (
-          <RouteCover key={roadItem.id} item={roadItem} className="mb-5">
+          <RouteCover key={roadItem.id} item={roadItem} className="mb-5 aspect-[5/2]">
             <StudentRoadLink item={roadItem} all={roadAll} className={t.coverCta}>
               Apri su Road
             </StudentRoadLink>
@@ -919,7 +795,7 @@ function useLessonPanel({
         <p className={cn(kit.psub, kit.num)}>{dateLine}</p>
         {withLine && <p className={kit.psub}>{withLine}</p>}
         {roadSub && <p className={cn(kit.psub, kit.num)}>{roadSub}</p>}
-        {cancelled && <p className={kit.psub}>{l.cancellationReason ? `Annullata · ${l.cancellationReason}` : "Guida annullata"}</p>}
+        {cancelled && <p className={kit.psub}>{l.cancellationReason && !/^[a-z]+(_[a-z]+)+$/.test(l.cancellationReason) ? `Annullata · ${l.cancellationReason}` : "Guida annullata"}</p>}
 
         {canPresence && (
           <div className={kit.sec}>
@@ -990,7 +866,7 @@ function useLessonPanel({
   };
 }
 
-function Line({ title, sub, onClick, right }: { title: string; sub?: React.ReactNode; onClick?: () => void; right?: React.ReactNode }) {
+export function Line({ title, sub, onClick, right }: { title: string; sub?: React.ReactNode; onClick?: () => void; right?: React.ReactNode }) {
   const inner = (
     <>
       <span>

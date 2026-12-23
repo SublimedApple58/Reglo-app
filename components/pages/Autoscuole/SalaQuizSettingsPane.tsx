@@ -1,9 +1,11 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import {
   createSalaQuizPairingCode,
-  getSalaQuizSettings,
   regenerateSalaQuizSchede,
   revokeSalaQuizStation,
 } from "@/lib/actions/sala-quiz.actions";
@@ -67,7 +69,7 @@ export function SalaQuizSettingsPane() {
   const [regenerating, setRegenerating] = React.useState(false);
 
   const load = React.useCallback(async () => {
-    const res = await getSalaQuizSettings();
+    const res = await readSettings("sala-quiz");
     if (res.success) {
       setStations(res.data.stations);
       setSchede({ canRegenerate: res.data.canRegenerateSchede, regeneratedAt: res.data.schedeRegeneratedAt });
@@ -151,6 +153,7 @@ export function SalaQuizSettingsPane() {
   const left = code ? Math.max(0, Math.round((code.expiresAt - now) / 1000)) : 0;
 
   return (
+    <Reveal ready={Boolean(url && (stations || error))} skeleton={<PaneSkeleton pane="salaQuiz" />} keepMounted>
     <div data-testid="sala-quiz-settings-pane">
       {/* ── Riga-card del mobile: l'indirizzo da aprire sul PC, con i due comandi veri ── */}
       <div
@@ -163,9 +166,8 @@ export function SalaQuizSettingsPane() {
         </span>
         <div className="min-w-0 flex-1">
           <div className="min-h-5 truncate text-[16px] font-semibold leading-5 text-ink">
-            {url ? <span className={FADE}>{displayUrl}</span> : <SkBar w={220} h={14} className="max-w-full" />}
+            {displayUrl}
           </div>
-          <div className="mt-0.5 text-[14px] leading-[18px] text-ink-2">Da aprire sul PC della sala, a schermo intero</div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="secondary" size="sm" disabled={!url} onClick={copy}>
@@ -189,16 +191,7 @@ export function SalaQuizSettingsPane() {
         />
         {error ? (
           <p className="border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">{error}</p>
-        ) : !stations ? (
-          <div aria-busy>
-            {[0, 1].map((i) => (
-              <div key={i} className="border-b border-[#ebebeb] py-6">
-                <SkBar w={64} h={14} />
-                <SkBar w={180} h={12} className="mt-2" />
-              </div>
-            ))}
-          </div>
-        ) : stations.length === 0 ? (
+        ) : !stations ? null : stations.length === 0 ? (
           <p className={`border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a] ${FADE}`}>
             Nessuna postazione collegata.
           </p>
@@ -270,7 +263,7 @@ export function SalaQuizSettingsPane() {
           <SettingRow
             testId="sala-quiz-schede"
             title="Schede della sala"
-            sub={schede.regeneratedAt ? `Per chi si allena senza profilo · rigenerate ${dayLabel(schede.regeneratedAt)}` : "Per chi si allena senza profilo"}
+            sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : undefined}
             right={
               <span data-testid="sala-quiz-schede-regenerate">
                 <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
@@ -360,5 +353,6 @@ export function SalaQuizSettingsPane() {
         </Btn>
       </Sheet>
     </div>
+    </Reveal>
   );
 }

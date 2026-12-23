@@ -8,7 +8,7 @@ import type { RoadTodayItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
 import { groupLine, hhmm, RoadCarThumb, km, RoadStatusChip, roadSessionName, romeYmd, type RoadStatusKind } from "./road-ui";
 import { loadToday, peek, TODAY_KEY } from "./road-cache";
-import { LINK_SECONDARY, markerSummary, ROAD_ROW, ROAD_ROW_HOVER, RoadEmpty, RoadError } from "./road-v2";
+import { LINK_SECONDARY_SM, markerSummary, ROAD_ROW, ROAD_ROW_HOVER, RoadEmpty, RoadError } from "./road-v2";
 import { RoadColumns, TODAY_COLS, TODAY_GRID, useRoadReady } from "./road-frame";
 
 const POLL_MS = 30_000;
@@ -71,7 +71,7 @@ export function RoadTodayView({
           action={
             <Link
               href={agendaHref}
-              className={LINK_SECONDARY}
+              className={LINK_SECONDARY_SM}
             >
               Apri l&apos;agenda di oggi
             </Link>

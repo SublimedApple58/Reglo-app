@@ -1,5 +1,8 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useAtomValue, useSetAtom } from "jotai";
@@ -10,7 +13,6 @@ import { userAvatarUrlAtom, userRefreshAtom, userSessionAtom } from "@/atoms/use
 import { companyAtom } from "@/atoms/company.store";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { SkCard, SkListRows, SkSectionTitle } from "@/components/ui/skeleton-v2";
 import { LineIcon } from "@/components/ui/line-icon";
 import { Icon3D } from "@/components/ui/v2/icon-3d";
 import { NameAvatar } from "@/components/ui/name-avatar";
@@ -25,11 +27,9 @@ import {
 } from "@/components/ui/dialog";
 import {
   getCompanyDocumentDownloadUrl,
-  getCompanyDocuments,
 } from "@/lib/actions/company-documents.actions";
 import { formatDocumentSize, type CompanyDocumentDto } from "@/lib/company-documents";
 import {
-  getCompanyPlan,
   type CompanyPlanDto,
   type LicensePurchaseDto,
 } from "@/lib/actions/company-plan.actions";
@@ -185,7 +185,6 @@ export function ProfiloPane() {
             </span>
           }
           label="Foto profilo"
-          sub="La vedono allievi e istruttori nell'app"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
         />
@@ -194,7 +193,6 @@ export function ProfiloPane() {
         <ListRow
           icon="shield"
           label="Password"
-          sub="Reimpostala con un codice via email"
           trailing={resetRequesting ? <LoadingDots className="min-h-5 text-ink" /> : undefined}
           chevron={!resetRequesting}
           onClick={requestResetCode}
@@ -286,7 +284,7 @@ export function DocumentiPane() {
 
   React.useEffect(() => {
     let active = true;
-    getCompanyDocuments().then((res) => {
+    readSettings("documents").then((res) => {
       if (!active) return;
       if (res.success && res.data) setDocs(res.data);
       else setRestricted(true);
@@ -333,16 +331,8 @@ export function DocumentiPane() {
 
   const docSub = (doc: CompanyDocumentDto) => `${dateLabel(doc.createdAt)} · ${formatDocumentSize(doc.sizeBytes)}`;
 
-  if (!loaded) {
-    return (
-      <div aria-busy>
-        <SkListRows n={1} sub />
-        <SkSectionTitle w={90} className="mt-10" />
-        <SkListRows n={2} sub />
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   if (restricted) {
     return (
       <EmptyState
@@ -354,7 +344,7 @@ export function DocumentiPane() {
   }
 
   return (
-    <div className="v2-fade">
+    <div>
       <ListSection first>
         <ListRow
           icon="document"
@@ -383,6 +373,13 @@ export function DocumentiPane() {
       )}
     </div>
   );
+  };
+
+  return (
+    <Reveal ready={loaded} skeleton={<PaneSkeleton pane="documenti" />}>
+      {loaded ? body() : null}
+    </Reveal>
+  );
 }
 
 /**
@@ -401,7 +398,7 @@ export function AbbonamentoPane() {
 
   React.useEffect(() => {
     let active = true;
-    getCompanyPlan().then((res) => {
+    readSettings("plan").then((res) => {
       if (!active) return;
       if (res.success && res.data) {
         setPlan(res.data.plan);
@@ -450,14 +447,8 @@ export function AbbonamentoPane() {
       ].filter((row): row is NonNullable<typeof row> => row !== null)
     : [];
 
-  if (!loaded) {
-    return (
-      <div aria-busy>
-        <SkCard h={260} hero className="max-w-[560px]" />
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   if (restricted) {
     return (
       <EmptyState
@@ -469,7 +460,7 @@ export function AbbonamentoPane() {
   }
 
   return (
-    <div className="v2-fade">
+    <div>
       {/* Col piano: la card 24 con le voci e il totale. Senza piano: una riga, mai una card fine a sé stessa (piano ui/009). */}
       <div className={plan ? "max-w-[560px] rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]" : "border-b border-line pb-4"}>
         {/* testata della `RowCard` del mobile: icona 3D, titolo e riga, comando secondario vero */}
@@ -529,5 +520,12 @@ export function AbbonamentoPane() {
         </ListSection>
       )}
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={loaded} skeleton={<PaneSkeleton pane="abbonamento" />}>
+      {loaded ? body() : null}
+    </Reveal>
   );
 }

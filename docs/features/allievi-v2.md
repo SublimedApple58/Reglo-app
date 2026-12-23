@@ -2,7 +2,7 @@
 
 Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`, dicembre 2026). È la pagina predefinita della scheda `?tab=students`, con lo stesso interruttore dell'Agenda v3 (`AutoscuoleTabsPage.tsx`):
 - autoscuole: lista e scheda v2;
-- consorziate senza Reglo: vista ridotta v2 (`StudentsV2Page affiliate`, `AffiliateProfile.tsx`);
+- consorziate senza Reglo: vista ridotta v2 (`StudentsV2Page affiliate`, `dialog/AffiliateDialog.tsx`);
 - consorzi e consorziate con Reglo: la pagina di prima (`AutoscuoleStudentsPage`);
 - `?v2=0` riapre la pagina di prima a chiunque.
 
@@ -10,24 +10,36 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 
 | File | Cosa fa |
 |------|---------|
-| `StudentsV2Page.tsx` | Lista: fasi (Pratica, Patentati…), «Da fare oggi», «Cancellazioni tardive» (Da decidere / Decise), «Ex allievi», ricerca (`ExpandingSearch`, nel browser), filtri e ordine (`student-filters.ts`), selezione e blocco di massa, menu «···» (Seleziona allievi, Chiave di accesso). Apre la scheda con `history.pushState`: la lista resta montata e nascosta |
+| `StudentsV2Page.tsx` | Lista: fasi (Pratica, Patentati…), «Da fare oggi», «Cancellazioni tardive» (Da decidere / Decise), «Ex allievi», ricerca (`ExpandingSearch`, nel browser), filtri e ordine (`student-filters.ts`), selezione e blocco di massa, «Chiave di accesso» in testata. Apre la scheda (dialog) con `history.pushState`: la lista resta montata e visibile sotto |
 | `model.ts`, `views.tsx`, `panels.tsx` | Dai dati alle righe, viste e skeleton (`StudentsPageSkeleton`), pannelli della lista (tardive, ex allievo, blocco di massa) e `StudentFilters`: filtri in menu + dialog stretto (Ordina per, Patente, Cambio, Istruttore e Luogo con «Senza…», Esame «Solo pronti»), stesso componente dell'Agenda (`agenda-v3/filter-menu.tsx`, piano 005) |
 | `students-cache.ts` | Cache per autoscuola della GET `/api/autoscuole/students/bootstrap`; `prefetchStudents()` parte dal guscio delle schede |
-| `StudentProfile.tsx` | Scheda a pagina intera (`?student=`): identità senza scatola (avatar 88, nome, patente, poi Ore di guida / Guide / Fase come righe leggere; piano 005), Panoramica a tessere (Percorso, Prenotazioni, Crediti, Luoghi e disponibilità, Contatti e accesso, Documenti), card in evidenza, tab Guide / Fascicolo / Quiz (`&pane=lessons|fascicolo|quiz`, tab visitate restano montate) |
 | `profile-model.ts`, `profile-cache.ts` | Dati della scheda dalla GET `/api/autoscuole/students/[id]/profile`, cache per allievo, prefetch al passaggio sulla riga |
-| `ProfileGuides.tsx` | Tab Guide: filtri con conteggi, righe per mese, guida aperta (presenza e pagamento scrivono subito, nota e tipo con «Salva»), esame (Promossa / Bocciata) |
-| `ProfileFascicolo.tsx` | Tab Fascicolo: card in evidenza, Dati, Documenti e firme, «Dai il via», «Blocca l'app»; la voce usa `EntryBody` di `FascicoloEntryDialog` |
-| `ProfileQuiz.tsx` | Tab Quiz dalla GET `/api/autoscuole/students/[id]/quiz` (dettaglio e sala quiz). Dal 21/12/2026: preparazione alla teoria protagonista (barra lime), simulazioni e domande in righe; «Da rivedere» = card in griglia con l'icona 3D del capitolo (`quizChapterIconSrc`, `public/images/3d/chapters/chapter-NN.png`) su quadratino grigio tenue, nome, percentuale e barra lime sottile |
-| `ProfileSkeleton.tsx` | Skeleton totale della scheda e delle tab Guide, Fascicolo, Quiz |
-| `sheets.tsx` | Fogli nel pannello unico: Nuovo allievo (+ Benvenuto WhatsApp), Nuovo percorso, Chiave di accesso, Ex allievo |
-| `AffiliateProfile.tsx` | Scheda ridotta della consorziata (Percorso, Contatti) dalla GET `/api/autoscuole/students/affiliate` |
+| `sheets.tsx` | Fogli nel pannello unico: Nuovo allievo (+ Benvenuto WhatsApp), Nuovo percorso, Chiave di accesso |
 | `*.module.css` | Stili (token dell'Agenda v3, ombre delle card di Airbnb) |
 
-## Scheda allievo (review 23/12/2026)
+## Scheda allievo: dialog con le pill (approvata da Tiziano, 23/12/2026)
 
-- **Caricamento**: `Reveal` + `ProfileSkeleton.tsx` per tutta la pagina, tab aperta compresa; cambiando tab prima che i dati ci siano, lo skeleton è solo quello della tab (`fascicoloLoaded`, `quizLoaded`, `evalSheetLoaded`, Road).
-- **Panoramica**: numeri in riga, una sola card in evidenza (blocco, esame fissato, pronto per l'esame), «Da pagare» a righe: il tocco apre la guida nel pannello e si segna pagata lì, una alla volta. Niente pagamento in blocco, nemmeno negli ex allievi. Niente card Road.
-- **Guide**: pagellino come contenuto (media, voci che vanno bene, le 5 più deboli), «Dove sbaglia» con i simboli di Road, poi la lista coi filtri a destra del titolo. La guida aperta (`openId`) e Road li tiene `StudentProfile`.
+La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferimento «dettagli stanza» di Airbnb). A sinistra l'identità, ferma; in cima alla colonna destra le pill (`UnderlineTabs`): Panoramica, Guide, Quiz, Fascicolo (col Gestionale); Guide e Quiz solo quando in quello stato hanno senso o c'è già qualcosa dentro. La scheda a pagina intera non c'è più.
+
+| File (`components/students-v2/dialog/`) | Cosa fa |
+|---|---|
+| `ProfileDialog.tsx` | `ProfileDialog` (zoom dalla riga e ritorno, scrim, X, Esc, blocco dello scorrimento), `TabsLayer` (pill e viste), `Layer` (sotto-viste, push), `useStack` (la loro pila), `Section`, `DialogFrame` |
+| `StudentDialog.tsx` | Scheda allievo. Panoramica: card in evidenza (blocco, esame fissato, pronto per l'esame), Prossime guide con «Prenota guida» (secondario), Da pagare, Dati con «Modifica» |
+| `DialogGuides.tsx` | Righe delle guide; sotto-viste «Tutte le guide» (filtri, mesi), guida aperta, Pagellino, Dove sbaglia |
+| `DialogQuiz.tsx` | Vista Quiz dalla GET `/api/autoscuole/students/[id]/quiz` (preparazione protagonista, «Da rivedere» con le icone 3D dei capitoli, simulazioni) e sotto-vista «Sala quiz» |
+| `DialogFascicolo.tsx` | Vista Fascicolo (card in evidenza, Dati, Documenti e firme, «Dai il via», «Blocca l'app»); la voce usa `EntryBody` di `FascicoloEntryDialog` |
+| `AffiliateDialog.tsx`, `FormerDialog.tsx` | Stesso dialog, senza pill, per la consorziata senza Reglo e per gli ex allievi (`?former=<id>`) |
+| `DialogSkeleton.tsx` | Skeleton totale con la stessa impalcatura, pill comprese |
+
+- **URL**: `?student=<id>`; `&pane=lessons|quiz|fascicolo` è la pill aperta (la usano Road e i link). Indietro del browser chiude il dialog; la freccia ed Esc tornano di un livello.
+- **Il punto della situazione** (`situation.ts`, puro, test `tests/unit/autoscuole/student-situation.test.ts`; approvato da Tiziano il 23/12/2026): dallo stato una sola protagonista in cima alla Panoramica, «Prossimi passi», e quali pill e righe si vedono. Vince la prima vera: documento da controllare → aspetta il via o app bloccata → In attesa (licenza, o Foglio rosa se le licenze sono finite) → Teoria (data da fissare, fissata, passata) → Foglio rosa (bloccato, esame, esito da segnare, pronto, prossima guida) → Patentato.
+  - Le azioni usano le condizioni del backend: «Assegna la licenza» solo In attesa o Teoria, con teoria attiva e licenze libere, mai se aspetta il via (consumerebbe la licenza ad app chiusa); «Dai il via» diventa «Passa a Foglio rosa» se si parte da Teoria e le licenze sono finite; «Scegli la data» solo se c'è una pratica dove scriverla (`updateStudentPhase` senza Gestionale e senza pratica la scarta in silenzio); «Segna pronto» a ore finite.
+  - «Prenota guida» solo in Foglio rosa con il via dato: negli altri casi si prenota dall'Agenda. Guide e quiz già fatti restano visibili in ogni fase.
+- **Pill**: viste tutte montate, dissolvenza 180 ms, ognuna tiene il suo scorrimento; il dialog non cambia mai altezza.
+- **Piede fisso solo nelle sotto-viste che salvano qualcosa** (guida, dati, nome): mai sulla scheda.
+- Mai un `SidePanel` sopra il dialog: ogni apertura è un `Layer`. Restano finestre di conferma a parte «Annulla la guida», «Dai il via» e «Blocca l'app», condivise con Agenda e lista.
+- Apertura e chiusura partono al tocco (stato locale); l'URL segue, perché il router ci mette di più.
+- «Da pagare»: si segna pagata dentro la guida, una alla volta. Niente pagamento in blocco, nemmeno negli ex allievi.
 
 ## Rotte GET (solo lettura, niente migrazioni)
 
@@ -45,7 +57,7 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 
 ## Test
 
-`tests/e2e/allievi-v2.auth.spec.ts` (sola lettura): lista → ricerca → scheda → tab Guide → ritorno con la ricerca intatta; foglio «Nuovo allievo»; «Chiave di accesso» col codice. Lo smoke `autoscuole-smoke.spec.ts` resta sulla pagina di prima con `?v2=0`.
+`tests/e2e/allievi-v2.auth.spec.ts` (sola lettura): lista → ricerca → scheda → pill Guide e una sotto-vista → ritorno con la ricerca intatta; foglio «Nuovo allievo»; «Chiave di accesso» col codice. Lo smoke `autoscuole-smoke.spec.ts` resta sulla pagina di prima con `?v2=0`.
 
 ## Collegamenti
 

@@ -10,7 +10,7 @@ import { IconChecks } from "@tabler/icons-react";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { SkListRows, SkSectionTitle } from "@/components/ui/skeleton-v2";
+import { Reveal, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
 import { cn } from "@/lib/utils";
 
 type NotificationItem = {
@@ -194,7 +194,8 @@ export function OwnerNotificationsBell() {
         <Popover.Content
           align="end"
           sideOffset={10}
-          className="v2-pop z-50 w-[420px] overflow-hidden rounded-card bg-white shadow-[var(--shadow-float)]"
+          collisionPadding={16}
+          className="v2-pop z-50 w-[min(420px,calc(100vw-32px))] overflow-hidden rounded-card bg-white shadow-[var(--shadow-float)]"
         >
           {/* Testata dell'inbox del mobile: titolo e, a destra, i comandi nudi */}
           <div className="flex h-[60px] items-center justify-between pl-6 pr-3">
@@ -224,13 +225,7 @@ export function OwnerNotificationsBell() {
             )}
           </div>
 
-          {!loaded ? (
-            <div aria-busy className="px-6 pb-4">
-              <SkSectionTitle w={70} className="mt-1" />
-              <SkListRows n={3} lead="avatar" sub />
-            </div>
-          ) : (
-            <div className="v2-fade">
+          <Reveal ready={loaded} skeleton={<InboxSkeleton />}>
             {items.length === 0 ? (
               <div className="flex flex-col items-center px-6 pb-12 pt-8 text-center">
                 <Image
@@ -266,11 +261,34 @@ export function OwnerNotificationsBell() {
                 ))}
               </div>
             )}
-            </div>
-          )}
+          </Reveal>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
+  );
+}
+
+/** Stesse righe di `NoticeRow`: volto 48, titolo, riga grigia e ora. */
+function InboxSkeleton() {
+  return (
+    <div style={useSkSync()} className="px-6 pb-4 pt-1">
+      <div className="mb-1 text-t-section">
+        <SkGhost className="align-top">Oggi</SkGhost>
+      </div>
+      {["Nome Cognome ha annullato", "Nome ha annullato una guida", "Nome Lungo ha annullato"].map((t) => (
+        <div key={t} className="flex min-h-[72px] items-center gap-4 py-3">
+          <SkCircle size={48} />
+          <span className="min-w-0 flex-1">
+            <span className="block text-[16px] leading-5">
+              <SkGhost className="align-top">{t}</SkGhost>
+            </span>
+            <span className="mt-[3px] block text-[14px] leading-[18px]">
+              <SkGhost className="align-top">lun 21 dic, 15:00</SkGhost>
+            </span>
+          </span>
+        </div>
+      ))}
+    </div>
   );
 }
 

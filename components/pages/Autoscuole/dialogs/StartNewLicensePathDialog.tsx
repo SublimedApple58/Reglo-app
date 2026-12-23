@@ -402,7 +402,7 @@ export function StartNewLicensePathDialog({
             <DialogFooter className="gap-2">
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => onOpenChange(false)}
                 className="cursor-pointer"
@@ -504,7 +504,7 @@ export function StartNewLicensePathDialog({
             <DialogFooter className="mt-1 justify-between gap-2 sm:justify-between">
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="sm"
                 onClick={() => setStep(1)}
                 disabled={saving}

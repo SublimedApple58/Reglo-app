@@ -84,7 +84,7 @@ export function SpecialDays({
   toast,
   locations,
   ownerType = "instructor",
-  sub = "Orari diversi solo per alcuni giorni. Tocca un giorno o trascina su più giorni.",
+  sub = "Tocca un giorno o trascina su più giorni.",
 }: {
   /** Id del proprietario: istruttore, o veicolo con `ownerType="vehicle"`. */
   instructorId: string;
@@ -351,7 +351,7 @@ export function SpecialDays({
         <RoundIcon
           label="Mese precedente"
           onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
-          className="size-10 border border-[#dddddd]"
+          className="size-10 bg-[#f2f2f2] hover:bg-[#e8e8e8]"
           disabled={monthOffset <= 0}
         >
           <IcoChevL />
@@ -359,7 +359,7 @@ export function SpecialDays({
         <b className="text-[18px] font-semibold text-[#222222]">
           {MONTHS[view.getMonth()]} {view.getFullYear()}
         </b>
-        <RoundIcon label="Mese successivo" onClick={() => setMonthOffset((m) => m + 1)} className="size-10 border border-[#dddddd]">
+        <RoundIcon label="Mese successivo" onClick={() => setMonthOffset((m) => m + 1)} className="size-10 bg-[#f2f2f2] hover:bg-[#e8e8e8]">
           <IcoChevR />
         </RoundIcon>
       </div>

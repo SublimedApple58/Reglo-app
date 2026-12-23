@@ -8,7 +8,7 @@ import { Btn } from "@/components/agenda-v3/kit";
 import { cn } from "@/lib/utils";
 import {
   IcoCopy,
-  OutlineButton,
+  SecondaryButton,
   RowLink,
   SectionHead,
 } from "@/components/pages/Autoscuole/instructors-v2/shared";
@@ -171,10 +171,10 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
           ) : (
             <span aria-hidden className="block h-12 w-[200px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
           )}
-          <OutlineButton onClick={copyCode}>
+          <SecondaryButton onClick={copyCode}>
             <IcoCopy />
             {keyCopied ? "Copiata" : "Copia chiave"}
-          </OutlineButton>
+          </SecondaryButton>
         </div>
         <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
           <div className="min-w-0 flex-1">
@@ -261,7 +261,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
               <Btn variant="primary" loading={downloading} disabled={!card} onClick={() => void downloadPng()} style={PRIMARY_STYLE}>
                 Scarica PNG
               </Btn>
-              <OutlineButton onClick={() => card && printQrSheet(sheetRef.current)}>Stampa</OutlineButton>
+              <SecondaryButton onClick={() => card && printQrSheet(sheetRef.current)}>Stampa</SecondaryButton>
             </div>
 
             <p className="mt-6 max-w-[420px] text-[14px] leading-5 text-[#6a6a6a]">

@@ -20,7 +20,7 @@ import {
   type AbsenceKind,
   type AbsencePeriod,
 } from "./overview";
-import { IcoChevL, IcoChevR, MONTHS, OutlineButton, RoundIcon, RowLink, SectionHead } from "./shared";
+import { IcoChevL, IcoChevR, MONTHS, SecondaryButton, RoundIcon, RowLink, SectionHead } from "./shared";
 
 type Toast = ReturnType<typeof useFeedbackToast>;
 
@@ -252,7 +252,7 @@ export function AbsenceTab({
   return (
     <div data-testid={`absence-${kind}`}>
       <section className="mt-8">
-        <SectionHead title={current.length ? "In corso e in arrivo" : c.title} action={<OutlineButton onClick={openPanel}>{c.add}</OutlineButton>} />
+        <SectionHead title={current.length ? "In corso e in arrivo" : c.title} action={<SecondaryButton onClick={openPanel}>{c.add}</SecondaryButton>} />
         {overview && !current.length ? (
           <div className="border-b border-[#ebebeb] py-6">
             <div className="text-[16px] text-[#222222]">{c.empty}</div>

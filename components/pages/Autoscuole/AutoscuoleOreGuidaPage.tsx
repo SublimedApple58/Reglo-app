@@ -11,7 +11,6 @@ import { useAtomValue } from "jotai";
 import { companyAtom } from "@/atoms/company.store";
 import { isAffiliateWithoutReglo } from "@/lib/services";
 import { LockedSection, LOCKED_SECTIONS } from "./locked/LockedSection";
-import { FadeIn } from "@/components/ui/fade-in";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { cn } from "@/lib/utils";
@@ -19,7 +18,8 @@ import type { InstructorHoursRange } from "@/lib/actions/autoscuole.actions";
 import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occupancy";
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
+import { rememberShape, useShape } from "@/lib/ui/shape-memory";
 
 /**
  * Ore guida — overlay standalone (proto `section-ore`): raggiungibile SOLO
@@ -237,6 +237,16 @@ function AutoscuoleOreGuidaPageInner() {
     return (Date.parse(b[1].startDate) - Date.parse(b[0].startDate)) / 86_400_000 >= 6;
   }, [entries]);
 
+  React.useEffect(() => {
+    if (!entries.length) return;
+    const has = (pick: (e: InstructorHoursRange) => number) => Number(entries.some((e) => pick(e) > 0));
+    rememberShape("ore-guida", {
+      n: entries.length,
+      cols: 3 + has((e) => e.total.outsideWorkingHoursMinutes) + has((e) => e.total.theoryMinutes) + has((e) => e.total.lateCancellationMinutes),
+      chart: teamTotalMinutes > 0 && teamBuckets.length > 0,
+    });
+  }, [entries, teamTotalMinutes, teamBuckets.length]);
+
   const handleExport = () => {
     if (!entries.length) return;
     downloadCsv(
@@ -310,8 +320,9 @@ function AutoscuoleOreGuidaPageInner() {
           </div>
 
           {/* Piano ui/009: cruscotto da desktop. Numeri in riga (senza card), grafico largo, tabella istruttori. */}
+          <Reveal ready={data !== null || !loading} skeleton={<HoursSkeleton />}>
           {data !== null ? (
-            <div className="v2-enter mb-12">
+            <div className="mb-12">
               <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
                 {[
                   { v: formatMinutesAsHours(teamTotalMinutes), l: "Svolte" },
@@ -336,24 +347,19 @@ function AutoscuoleOreGuidaPageInner() {
             </div>
           ) : null}
 
-          {data === null && loading ? (
-            <div className="grid grid-cols-1 gap-x-12 md:grid-cols-2">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <HoursCardSkeleton key={i} />
-              ))}
-            </div>
-          ) : !entries.length ? (
+          {!entries.length ? (
             <EmptyState icon="persone" title="Nessun istruttore" text="Quando aggiungi un istruttore, qui trovi le sue ore." />
           ) : (
-            <FadeIn>
+            <>
               <HoursTable entries={entries} dimmed={loading} />
               <div className={cn("md:hidden", loading && "opacity-60")}>
                 {entries.map((entry) => (
                   <InstructorHoursCard key={entry.instructorId} entry={entry} />
                 ))}
               </div>
-            </FadeIn>
+            </>
           )}
+          </Reveal>
         </div>
       </div>
     </div>
@@ -362,17 +368,82 @@ function AutoscuoleOreGuidaPageInner() {
 
 
 
-function HoursCardSkeleton() {
+/** Lo skeleton totale: numeri, grafico e tabella con le misure dell'ultima volta. */
+function HoursSkeleton() {
+  const shape = useShape("ore-guida", { n: 6, cols: 3, chart: false });
+  const rows = Array.from({ length: Math.min(Math.max(shape.n, 1), 10) }, (_, i) => i);
+  const cols = Array.from({ length: shape.cols }, (_, i) => i);
   return (
-    <div className="flex min-h-[76px] items-center gap-4 py-3.5">
-      <SkCircle size={48} />
-      <div className="min-w-0 flex-1">
-        <SkBar w={140} h={14} />
-        <div className="mt-2">
-          <SkBar w={180} h={12} />
+    <div style={useSkSync()}>
+      <div className="mb-12">
+        <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
+          {["Svolte", "Guide", "In agenda", "Fuori orario"].map((l, i) => (
+            <div key={l} className={cn("px-0 md:px-8", i > 0 && "md:border-l md:border-[#ebebeb]", i === 0 && "md:pl-0")}>
+              <div className={cn("font-semibold", i === 0 ? "text-[40px] leading-[48px] tracking-[-1px]" : "text-[28px] leading-[48px] tracking-[-0.6px]")}>
+                <SkGhost className="align-top">{i === 1 ? "24" : "24h"}</SkGhost>
+              </div>
+              <div className="mt-0.5 text-[14px] leading-[18px]">
+                <SkGhost className="align-top">{l}</SkGhost>
+              </div>
+            </div>
+          ))}
         </div>
+        {shape.chart ? (
+          <div className="mt-12">
+            <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px]">
+              <SkGhost className="align-top">Giorno per giorno</SkGhost>
+            </div>
+            <SkBlock className="mt-5 h-[180px] w-full" />
+            <div className="mt-2 h-[18px]" />
+          </div>
+        ) : null}
       </div>
-      <SkBar w={120} h={32} />
+      <table className="hidden w-full border-collapse text-left md:table">
+        <thead>
+          <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px]">
+            <th className="py-3 pr-4 font-normal">
+              <SkGhost className="align-top">Istruttore</SkGhost>
+            </th>
+            {cols.map((c) => (
+              <th key={c} className="py-3 pl-4 text-right font-normal">
+                <SkGhost className="align-top">In agenda</SkGhost>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r} className="border-b border-[#ebebeb] text-[16px] leading-5">
+              <td className="py-3 pr-4">
+                <span className="flex items-center gap-3">
+                  <SkCircle size={40} />
+                  <SkGhost>{r % 2 ? "Nome Cognome" : "Nome e Cognome"}</SkGhost>
+                </span>
+              </td>
+              {cols.map((c) => (
+                <td key={c} className="py-3 pl-4 text-right">
+                  <SkGhost>12h</SkGhost>
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="md:hidden">
+        {rows.map((r) => (
+          <div key={r} className="flex min-h-[76px] items-center gap-4 py-3.5">
+            <SkCircle size={48} />
+            <span>
+              <span className="block text-[16px] leading-5">
+                <SkGhost className="align-top">Nome Cognome</SkGhost>
+              </span>
+              <span className="mt-0.5 block text-[14px] leading-[18px]">
+                <SkGhost className="align-top">Svolte 12h · In agenda 40%</SkGhost>
+              </span>
+            </span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

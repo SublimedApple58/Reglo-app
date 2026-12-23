@@ -815,6 +815,10 @@ html[data-crossfade]::view-transition-new(root) {
     opacity: 1;
   }
 }
+/* la dissolvenza dei caricamenti di pagina (240 ms, solo opacità): come `Reveal`, per chi arriva dal server */
+.v2-reveal {
+  animation: v2-reveal 240ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
 .v2-fade {
   animation: v2-fade 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }

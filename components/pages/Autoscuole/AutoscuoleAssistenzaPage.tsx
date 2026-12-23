@@ -438,7 +438,7 @@ export function AutoscuoleAssistenzaPage() {
                   key={faq.question}
                   type="button"
                   onClick={() => setFaqLog((prev) => [...prev, faq])}
-                  className="cursor-pointer rounded-[var(--radius)] bg-white px-3.5 py-2 text-[14px] text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222]"
+                  className="cursor-pointer rounded-[var(--radius)] bg-[#f2f2f2] px-3.5 py-2 text-[14px] text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
                 >
                   {faq.question}
                 </button>

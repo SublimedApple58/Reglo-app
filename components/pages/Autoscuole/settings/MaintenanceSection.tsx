@@ -6,7 +6,7 @@ import { Check } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { activateCompanyMaintenance } from "@/lib/actions/maintenance.actions";
 import { confirmsCompanyName, type MaintenanceScope } from "@/lib/maintenance";
@@ -72,7 +72,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
+            className={buttonVariants({ variant: "secondary", size: "sm" })}
           >
             Attiva
           </button>

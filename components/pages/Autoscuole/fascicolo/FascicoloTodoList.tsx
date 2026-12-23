@@ -60,7 +60,7 @@ export function FascicoloTodoList({
       return (
         <div className="flex max-w-[860px] flex-col items-start gap-4" data-testid="fascicolo-todo-error">
           <p className="text-[15px] font-medium text-[#6a6a6a]">{error}</p>
-          <Button type="button" variant="outline" size="bare" className={fascicoloButtonClass} onClick={onRetry}>
+          <Button type="button" variant="secondary" size="bare" className={fascicoloButtonClass} onClick={onRetry}>
             Riprova
           </Button>
         </div>
@@ -122,7 +122,7 @@ export function FascicoloTodoList({
             <div className="flex flex-col-reverse gap-2.5 sm:flex-row">
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="bare"
                 className={cn(fascicoloButtonClass, "h-12 sm:h-11")}
                 data-testid="fascicolo-todo-one-by-one"
@@ -174,7 +174,7 @@ export function FascicoloTodoList({
                     right={
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="secondary"
                         size="bare"
                         className={fascicoloRowButtonClass}
                         data-testid={`fascicolo-todo-look-${item.studentId}`}
@@ -248,7 +248,7 @@ export function FascicoloTodoList({
                     withBlock ? (
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="secondary"
                         size="bare"
                         className={fascicoloRowButtonClass}
                         data-testid={`fascicolo-todo-block-${item.studentId}`}

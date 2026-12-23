@@ -309,7 +309,6 @@ export function RemindersPane({
         />
         <SettingRow
           title="Comunicato"
-          sub="Un messaggio a tutti gli allievi o a un gruppo, quando serve."
           right={
             <span data-testid="comunicato-shortcut">
               <RowLink onClick={() => setComunicatoOpen(true)}>Scrivi</RowLink>
@@ -448,7 +447,6 @@ function EmptySlotRow({
     <SettingRow
       testId="empty-slot-row"
       title="Posti liberi per domani"
-      sub="La sera prima, se ci sono guide libere."
       right={<Toggle checked={enabled} onChange={() => setEnabled((prev) => !prev)} />}
     >
       <SuccessOverlay

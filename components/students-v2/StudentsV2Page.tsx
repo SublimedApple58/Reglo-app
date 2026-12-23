@@ -10,11 +10,10 @@
  * lavorano sulla lista già in memoria (niente giri al server, niente skeleton al
  * cambio di fase). Lo skeleton c'è solo alla primissima apertura.
  *
- * La riga apre la scheda nuova a pagina intera (`?student=`, fase 4) con
- * `history.pushState`: niente giro al server, la lista resta montata sotto e al
- * ritorno è com'era (fase, filtri, ricerca, scorrimento). Con `&pane=` (Guide,
- * Fascicolo, Quiz, fino alla fase 5) si apre ancora la scheda di oggi; «Nuovo
- * allievo» apre il modulo di oggi (`?new=1`), l'ex allievo il suo pannello.
+ * La riga apre la scheda come grande dialog sopra la lista (`dialog/`, dal
+ * 23/12/2026) con `history.pushState` (`?student=`, ex allievi `?former=`): niente
+ * giro al server, la lista resta montata e visibile sotto, Indietro lo chiude.
+ * `&pane=` lo apre già su una pill (Guide, Quiz, Fascicolo).
  */
 
 import * as React from "react";
@@ -52,9 +51,10 @@ import {
 } from "./model";
 import { bulkBlockPanel, StudentFilters } from "./panels";
 import { loadProfile } from "./profile-cache";
-import { prefetchFormer, prefetchInvite, useFormer, useInvite, useNewStudent } from "./sheets";
-import { AffiliateProfile } from "./AffiliateProfile";
-import { StudentProfile, warmTileIcons } from "./StudentProfile";
+import { prefetchInvite, useInvite, useNewStudent } from "./sheets";
+import { AffiliateDialog } from "./dialog/AffiliateDialog";
+import { FormerDialog, prefetchFormer } from "./dialog/FormerDialog";
+import { StudentDialog } from "./dialog/StudentDialog";
 import { patchBoot, rememberLead, rememberQuick, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
 import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, QuickFilterPill, quickCounts, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView, type LeadFilter } from "./views";
@@ -72,7 +72,6 @@ type Panel =
   | { kind: "bulk" }
   | { kind: "new" }
   | { kind: "invite" }
-  | { kind: "former"; userId: string; assignName: boolean }
   | { kind: "late"; id: string }
   | null;
 
@@ -87,24 +86,29 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const pathname = usePathname();
   const { boot, todo, failed, todoFailed, reload, reloadTodo } = useStudentsData(companyId, gestionale, affiliate);
   const searchParams = useSearchParams();
-  const profileId = searchParams.get("student");
+  const studentParam = searchParams.get("student");
+  const formerParam = searchParams.get("former");
+  const inUrl = studentParam ? `s:${studentParam}` : formerParam ? `f:${formerParam}` : null;
+  // si apre e si chiude SUBITO al tocco: l'URL (e il router, che ci mette di più) segue
+  const [dialog, setDialog] = React.useState(inUrl);
+  React.useEffect(() => setDialog(inUrl), [inUrl]);
+  React.useEffect(() => {
+    const onPop = () => {
+      const q = new URLSearchParams(window.location.search);
+      setDialog(q.get("student") ? `s:${q.get("student")}` : q.get("former") ? `f:${q.get("former")}` : null);
+    };
+    // in cattura: prima del router
+    window.addEventListener("popstate", onPop, true);
+    return () => window.removeEventListener("popstate", onPop, true);
+  }, []);
+  // il dialog resta montato mentre si richiude verso la riga
+  const [mounted, setMounted] = React.useState(dialog);
+  if (dialog && dialog !== mounted) setMounted(dialog);
+  const origin = React.useRef<HTMLElement | null>(null);
 
   /* ── filtri salvati per autoscuola (come la lista di oggi, REG-841) ───── */
   const [filters, setFilters] = React.useState<ListFilters>(NO_FILTERS);
   const filtersFor = React.useRef<string | null>(null);
-  // icone 3D delle tessere: in cache prima che si apra una scheda, ma solo a pagina ferma
-  // (mai durante il caricamento: decodificare immagini lì dava le botte di lag)
-  const warmed = React.useRef(false);
-  React.useEffect(() => {
-    if (!boot || warmed.current) return;
-    warmed.current = true;
-    const idle = (cb: () => void) => {
-      if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(cb, { timeout: 4000 });
-      else globalThis.setTimeout(cb, 1500);
-    };
-    const t = window.setTimeout(() => idle(warmTileIcons), 1200);
-    return () => window.clearTimeout(t);
-  }, [boot]);
   React.useEffect(() => {
     if (!companyId) return;
     let saved = parseStudentFilters(null);
@@ -173,11 +177,13 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const canSelect = isPhaseView(view) && SELECTABLE.has(view) && !affiliate;
   const selectable = React.useMemo(() => (isPhaseView(view) && SELECTABLE.has(view) ? groups[view] : []), [view, groups]);
   const selectedList = React.useMemo(() => selectable.filter((st) => selected.has(st.id)), [selectable, selected]);
+  const dialogOpen = React.useRef(false);
+  dialogOpen.current = Boolean(dialog);
   const endSelection = React.useCallback(() => setSelected(new Set()), []);
   React.useEffect(() => endSelection(), [view, endSelection]);
   React.useEffect(() => {
     if (!selected.size) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && endSelection();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !dialogOpen.current && endSelection();
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [selected.size, endSelection]);
@@ -230,47 +236,58 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const openStudent = React.useCallback(
     (id: string, pane?: string) => {
       const q = new URLSearchParams(window.location.search);
+      q.delete("former");
       q.set("tab", "students");
       q.set("student", id);
-      // Guide, Fascicolo e Quiz (fase 5): la scheda nuova si apre già su quella tab
+      // Guide, Fascicolo e Quiz (fase 5): la scheda si apre già su quella pill
       if (pane) q.set("pane", pane);
       else q.delete("pane");
       void loadProfile(id);
       listScroll.current = window.scrollY;
       pushed.current = true;
       window.history.pushState(null, "", `${pathname}?${q.toString()}`);
+      setDialog(`s:${id}`);
     },
     [pathname],
   );
   const closeStudent = React.useCallback(() => {
     if (pushed.current) {
       pushed.current = false;
-      window.history.back();
+      setDialog(null);
+      // un fotogramma di vantaggio: lo zoom di chiusura è già partito quando il router lavora
+      requestAnimationFrame(() => setTimeout(() => window.history.back()));
       return;
     }
     const q = new URLSearchParams(window.location.search);
     q.delete("student");
+    q.delete("former");
     q.delete("pane");
+    setDialog(null);
     window.history.pushState(null, "", `${pathname}?${q.toString()}`);
   }, [pathname]);
-  // in cima all'apertura, lo scorrimento di prima al ritorno (prima del disegno)
-  const wasProfile = React.useRef(profileId);
-  // la lista riappare in dissolvenza solo tornando dalla scheda, mai alla prima apertura (ci pensa Reveal)
-  const [backFromProfile, setBackFromProfile] = React.useState(false);
-  React.useEffect(() => {
-    if (profileId) setBackFromProfile(true);
-  }, [profileId]);
+  const openFormer = React.useCallback(
+    (userId: string) => {
+      const q = new URLSearchParams(window.location.search);
+      for (const k of ["student", "pane"]) q.delete(k);
+      q.set("former", userId);
+      listScroll.current = window.scrollY;
+      pushed.current = true;
+      window.history.pushState(null, "", `${pathname}?${q.toString()}`);
+      setDialog(`f:${userId}`);
+    },
+    [pathname],
+  );
+  // col dialog la lista non si muove: se «Indietro» fa riportare in cima dal router, si rimette dov'era
+  const hadDialog = React.useRef(false);
   React.useLayoutEffect(() => {
-    if (wasProfile.current === profileId) return;
-    if (profileId && !wasProfile.current) window.scrollTo(0, 0);
-    if (!profileId && wasProfile.current) {
+    if (!inUrl && hadDialog.current) {
       const y = listScroll.current;
-      window.scrollTo(0, y);
-      // il router, al ritorno con «Indietro», può riportare in cima dopo il disegno
-      requestAnimationFrame(() => window.scrollY !== y && window.scrollTo(0, y));
+      const id = requestAnimationFrame(() => window.scrollY !== y && window.scrollTo(0, y));
+      hadDialog.current = false;
+      return () => cancelAnimationFrame(id);
     }
-    wasProfile.current = profileId;
-  }, [profileId]);
+    if (inUrl) hadDialog.current = true;
+  }, [inUrl]);
   // «Nuovo allievo» nel pannello unico (fase 6): niente giro al server
   const openNew = React.useCallback(() => setPanel({ kind: "new" }), []);
   // `?new=1` (link da altre pagine) apre lo stesso foglio
@@ -334,13 +351,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     onCreated: reload,
   });
   const inviteSheet = useInvite({ open: panel?.kind === "invite", boot });
-  const formerSheet = useFormer({
-    userId: panel?.kind === "former" ? panel.userId : null,
-    assignName: panel?.kind === "former" && panel.assignName,
-    order,
-    onClose: closePanel,
-    onChanged: reload,
-  });
 
   /* ── pannello laterale ─────────────────────────────────────────────────── */
   const licenses = React.useMemo(() => {
@@ -369,8 +379,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           ? newSheet
           : panel?.kind === "invite"
             ? inviteSheet
-            : panel?.kind === "former"
-              ? formerSheet
               : panel?.kind === "late" && openLate
                 ? lateDetailPanel({
                     c: openLate,
@@ -427,7 +435,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           <div className={s.empty}>
             <b>Non siamo riusciti a caricare gli allievi</b>
             <span style={{ marginBottom: 16 }}>Controlla la connessione e riprova.</span>
-            <Btn variant="outline" onClick={reload}>
+            <Btn variant="secondary" onClick={reload}>
               Riprova
             </Btn>
           </div>
@@ -462,9 +470,9 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         return <FormerView
             rows={former}
             order={order}
-            openId={panel?.kind === "former" ? panel.userId : null}
+            openId={dialog?.startsWith("f:") ? dialog.slice(2) : null}
             onHover={prefetchFormer}
-            onOpen={(userId, assignName) => setPanel({ kind: "former", userId, assignName })}
+            onOpen={openFormer}
           />;
       case "attesa":
         return (
@@ -496,26 +504,10 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
 
   return (
     <div className={s.root} data-testid="students-v2-page">
-      {profileId && affiliate && (
-        <AffiliateProfile key={profileId} studentId={profileId} companyId={companyId} boot={boot} order={order} onBack={closeStudent} />
-      )}
-      {profileId && !affiliate && (
-        <StudentProfile
-          key={profileId}
-          studentId={profileId}
-          companyId={companyId}
-          boot={boot}
-          order={order}
-          gestionale={gestionale}
-          canWrite={company?.role === "admin"}
-          onBack={closeStudent}
-          onChanged={reload}
-          onGiveGo={(person) => setGiveGo([person])}
-          onBlockApp={(st) => setBlocking({ studentId: st.studentId, firstName: st.firstName, lastName: "", name: st.firstName })}
-        />
-      )}
-      {/* nascosta, non smontata: tornando è com'era; riappare in dissolvenza */}
-      <div hidden={Boolean(profileId)} className={cn(backFromProfile && s.listWrap)}>
+      <div
+        // la riga cliccata: il dialog cresce da lì e ci torna
+        onClickCapture={(e) => (origin.current = (e.target as HTMLElement).closest<HTMLElement>("tr,button,[role=button]"))}
+      >
       {/* UNO skeleton totale (testata compresa) e UN solo passaggio quando i dati ci sono TUTTI */}
       <Reveal ready={pageReady} skeleton={<StudentsSkeleton mem={skMem} />}>
       <div className={s.head}>
@@ -606,6 +598,41 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       <SidePanel open={panel !== null} onClose={() => setPanel(null)} contentKey={shownPanel?.key ?? "none"} footer={shownPanel?.footer}>
         {shownPanel?.body}
       </SidePanel>
+
+      {mounted?.startsWith("s:") && affiliate ? (
+        <AffiliateDialog
+          key={mounted}
+          studentId={mounted.slice(2)}
+          companyId={companyId}
+          boot={boot}
+          order={order}
+          open={dialog === mounted}
+          origin={origin.current}
+          onClose={closeStudent}
+          onExited={() => setMounted(null)}
+        />
+      ) : null}
+      {mounted?.startsWith("s:") && !affiliate ? (
+        <StudentDialog
+          key={mounted}
+          studentId={mounted.slice(2)}
+          companyId={companyId}
+          boot={boot}
+          order={order}
+          gestionale={gestionale}
+          canWrite={company?.role === "admin"}
+          open={dialog === mounted}
+          origin={origin.current}
+          onClose={closeStudent}
+          onExited={() => setMounted(null)}
+          onChanged={reload}
+          onGiveGo={(person) => setGiveGo([person])}
+          onBlockApp={(st) => setBlocking({ studentId: st.studentId, firstName: st.firstName, lastName: "", name: st.firstName })}
+        />
+      ) : null}
+      {mounted?.startsWith("f:") ? (
+        <FormerDialog key={mounted} userId={mounted.slice(2)} order={order} open={dialog === mounted} origin={origin.current} onClose={closeStudent} onExited={() => setMounted(null)} onChanged={reload} />
+      ) : null}
 
       {gestionale && (
         <>

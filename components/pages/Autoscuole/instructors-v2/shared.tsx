@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Button } from "@/components/ui/button";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
@@ -120,24 +121,9 @@ export function RowLink({
   disabled?: boolean;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={busy || disabled}
-      aria-busy={busy || undefined}
-      className={cn(
-        "relative inline-flex h-10 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold leading-[18px] text-[#222222] transition-[background-color,transform] duration-200 hover:bg-[#e8e8e8] active:scale-[0.97] disabled:cursor-default disabled:hover:bg-[#f2f2f2]",
-        disabled && !busy && "opacity-40",
-        className,
-      )}
-    >
-      <span className={busy ? "opacity-0" : undefined}>{children}</span>
-      {busy ? (
-        <span className="absolute inset-0 grid place-items-center">
-          <LoadingDots className="scale-[0.6]" />
-        </span>
-      ) : null}
-    </button>
+    <Button type="button" variant="secondary" size="sm" onClick={onClick} loading={busy} disabled={disabled} className={className}>
+      {children}
+    </Button>
   );
 }
 
@@ -154,8 +140,8 @@ export function SectionHead({ title, sub, action }: { title: string; sub?: strin
   );
 }
 
-/** Bottone secondario vero, come «Aggiungi malattia»: il grigio delle azioni (piano ui/009, un solo stile di secondario). */
-export function OutlineButton({
+/** Il `Button` secondario da 40 delle testate di sezione («Aggiungi malattia»). */
+export function SecondaryButton({
   children,
   onClick,
   className,
@@ -165,28 +151,18 @@ export function OutlineButton({
   className?: string;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8e8] active:scale-[0.98]${className ? ` ${className}` : ""}`}
-    >
+    <Button type="button" variant="secondary" size="sm" onClick={onClick} className={className}>
       {children}
-    </button>
+    </Button>
   );
 }
 
 /** CTA primaria della testata («Aggiungi istruttore»). */
 export function PrimaryButton({ children, onClick, testId }: { children: React.ReactNode; onClick: () => void; testId?: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-testid={testId}
-      data-cta=""
-      className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-brand px-6 text-[16px] font-semibold text-brand-on transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
-    >
+    <Button type="button" onClick={onClick} data-testid={testId}>
       {children}
-    </button>
+    </Button>
   );
 }
 

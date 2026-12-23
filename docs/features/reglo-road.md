@@ -441,7 +441,7 @@ La sezione Road è stata rifatta nello stile UI v2 come Allievi, Agenda v3 e Imp
 **File nuovi**
 - `road/road-v2.tsx`: i pezzi comuni delle schede. Contiene:
   - `ROAD_VARS`, le variabili del kit sulla radice delle pagine;
-  - le costanti di stile `ROAD_CARD`, `ROAD_FLOAT`, `ROAD_ROW`, `LINK_PRIMARY`, `LINK_OUTLINE`, `LINK_SECONDARY` e `FADE` (200 ms, solo opacità);
+  - le costanti di stile `ROAD_CARD`, `ROAD_FLOAT`, `ROAD_ROW`, `LINK_PRIMARY`, `LINK_SECONDARY`, `LINK_SECONDARY` e `FADE` (200 ms, solo opacità);
   - `RoadToolbar`, cioè la barra della vista: i numeri a sinistra, i comandi a destra;
   - `FilterButton`: «Filtri» con il numero dei filtri attivi, `data-testid="road-filters"`;
   - `RoadFiltersSheet`: il foglio «Filtri» del kit.

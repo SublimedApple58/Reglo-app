@@ -380,7 +380,7 @@ export function Quiz({
           ) : null}
           {canSubmit ? (
             <Button
-              variant="brand"
+              variant="primary"
               className={cx(s.navBtn, s.fade)}
               busy={finishing}
               onClick={submit}
@@ -395,7 +395,7 @@ export function Quiz({
           {showFeedback && !autoFailed ? (
             <Button
               className={s.fade}
-              variant={lastStep ? "brand" : "primary"}
+              variant={lastStep ? "primary" : "primary"}
               disabled={cooldown}
               busy={finishing}
               onClick={next}

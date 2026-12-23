@@ -8,7 +8,7 @@ import { useLocale } from "next-intl";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronRight, Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -382,7 +382,7 @@ export function ConsorzioSchoolsPage() {
             <button
               type="button"
               onClick={() => setBulkOpen(true)}
-              className="flex cursor-pointer items-center gap-2 rounded-full border border-[#dddddd] bg-white px-[16px] py-[10px] text-sm font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+              className={buttonVariants({ variant: "secondary" })}
             >
               Invita i titolari non invitati · {invitableOwners}
             </button>
@@ -390,7 +390,7 @@ export function ConsorzioSchoolsPage() {
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-[18px] py-[11px] text-sm font-semibold text-brand-on transition-colors hover:bg-brand-hover"
+            className={buttonVariants()}
           >
             <Plus className="h-4 w-4" />
             Aggiungi autoscuola
