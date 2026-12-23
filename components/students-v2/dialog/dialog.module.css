@@ -249,12 +249,15 @@
 .pane {
   position: absolute;
   inset: 0;
-  padding-top: 24px;
   opacity: 0;
   visibility: hidden;
   transition:
     opacity 180ms linear,
     visibility 0s 180ms;
+}
+/* più forte di .scroll, che azzera sopra */
+.scroll.pane {
+  padding-top: 24px;
 }
 .pane[data-on="true"] {
   opacity: 1;
