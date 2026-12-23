@@ -15,7 +15,7 @@
 import { EmptyState } from "@/components/ui/v2";
 import * as React from "react";
 import { createPortal } from "react-dom";
-import { Btn, SidePanel, TextLink, styles as kit } from "@/components/agenda-v3/kit";
+import { Btn, SidePanel, styles as kit } from "@/components/agenda-v3/kit";
 import type { StudentQuizDetail } from "@/components/pages/Autoscuole/StudentQuizPanel";
 import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
@@ -131,7 +131,8 @@ export function QuizTab({
   const ready = d.readinessScore;
   return (
     <div className={cn(t.pane, t.qzFade)}>
-      {/* un solo protagonista: la preparazione; gli altri numeri in righe calme */}
+      {/* un solo protagonista: la preparazione; gli altri numeri in righe calme (sul desktop in una riga sola) */}
+      <div className={t.qzTop}>
       <div className={t.qzHero}>
         <div className={t.qzHeroTop}>
           <b className={t.qzBig}>{ready}%</b>
@@ -154,6 +155,7 @@ export function QuizTab({
             {n(d.coverage.attemptedCount)} di {n(d.coverage.totalQuestions)}
           </b>
         </div>
+      </div>
       </div>
 
       {d.totalSessions === 0 ? (
@@ -225,7 +227,7 @@ export function QuizTab({
                     {salaSessions ? `${salaSessions} ${salaSessions === 1 ? "sessione" : "sessioni"} in sede` : "Codice e schede"}
                   </small>
                 </span>
-                <TextLink className="!font-normal !no-underline" onClick={() => setSala(true)}>Vedi</TextLink>
+                <Btn variant="secondary" onClick={() => setSala(true)}>Vedi</Btn>
               </div>
             )}
           </div>
