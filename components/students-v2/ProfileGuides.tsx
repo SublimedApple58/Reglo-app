@@ -9,8 +9,8 @@
  * pagellino arrivano dopo, in dissolvenza.
  *
  * La guida aperta sta nel pannello unico del kit, con le regole della web app
- * (REG-823/828): una sola cosa protagonista (la card «Da pagare» con la CTA
- * nera), presenza e pagamento scrivono subito, tipo, nota e pagellino con
+ * (REG-823/828, Tiziano 23/12/2026): in cima la mappa vera del percorso, il
+ * pagamento è una riga con «Segna pagata» secondario (mai una card), presenza e pagamento scrivono subito, tipo, nota e pagellino con
  * «Salva», spento finché non cambia niente. Ogni scrittura aggiorna il registro
  * in cache (la lista delle guide e la Panoramica cambiano senza ricaricare) e
  * poi lo rilegge in silenzio.
@@ -24,8 +24,10 @@ import { paymentState, useExtras } from "@/components/agenda-v3/detail-data";
 import { Btn, Check, FieldInput, IconBtn, IcoChev, IcoDots, Menu, MenuItem, SidePanel, TextArea, TextLink, styles as kit } from "@/components/agenda-v3/kit";
 import { Back, LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type Appointment } from "@/components/agenda-v3/panel-kit";
 import { paymentTrailSummary } from "@/components/pages/Autoscuole/LessonPaymentTrail";
-import { LessonRoadSection, StudentRoadLink, useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
-import { RouteTile, hasRoute } from "@/components/pages/Autoscuole/road/RouteTile";
+import { StudentRoadLink, type LessonRoadSection, type useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
+import { RouteCover } from "@/components/pages/Autoscuole/road/RouteCover";
+import { hasRoute } from "@/components/pages/Autoscuole/road/RouteTile";
+import { LessonItem } from "@/components/ui/v2/lesson-item";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Reveal } from "@/components/ui/skeleton-v2";
 import { GuidesSkeleton, rememberGuideShape, type GuideShape } from "./ProfileSkeleton";
@@ -44,7 +46,6 @@ import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
-import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import type { PayMode, ProfileLesson } from "./profile-model";
 import t from "./tabs.module.css";
 
@@ -192,8 +193,6 @@ export function GuidesTab({
   const [side, setSide] = React.useState<null | "road" | "pagellino">(null);
   const sheet = useEvalSheet(true);
   const now = Date.now();
-  // Piano ui/009: sul desktop le guide sono una tabella, sotto `lg` restano le righe del mobile.
-  const desktop = useIsDesktop();
 
   const sorted = React.useMemo(
     () => [...(lessons ?? [])].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime()),
@@ -237,11 +236,9 @@ export function GuidesTab({
   );
 
   const nLevels = levels ? Math.min(5, levels.items.filter((i) => !i.archived).length) : 0;
-  const showKind = shown.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0);
-  const showRoad = shown.some((l) => hasRoute(road.byLesson.get(l.id)?.thumb));
   const pills = FILTERS.filter((f) => f.k === "all" || counts[f.k] > 0);
   const shape: GuideShape | null = lessons
-    ? { months: months.map((m) => ({ label: m.label, n: m.rows.length })), kind: showKind, road: showRoad, pills: pills.map((f) => `${f.label} ${counts[f.k]}`), more: cut, levels: nLevels, spots: byKind.length }
+    ? { months: months.map((m) => ({ label: m.label, n: m.rows.length })), pills: pills.map((f) => `${f.label} ${counts[f.k]}`), more: cut, levels: nLevels, spots: byKind.length }
     : null;
   const shapeKey = ready && filter === "all" && !full && sorted.length > 0 ? JSON.stringify(shape) : null;
   React.useEffect(() => {
@@ -261,7 +258,6 @@ export function GuidesTab({
     evalSheet: sheet?.enabled ? sheet.items : null,
     roadItem: open ? road.byLesson.get(open.id) ?? null : null,
     roadAll: road.data?.items ?? [],
-    roadColor: open ? road.colorByLesson.get(open.id) ?? "#222" : "#222",
     patchLesson,
     reload,
     onChanged,
@@ -295,9 +291,6 @@ export function GuidesTab({
           )}
           </div>
           {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
-          {desktop ? (
-            <LessonsTable key={filter} months={months} showKind={showKind} roads={showRoad ? road.byLesson : null} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
-          ) : (
           <div key={filter} className={t.fade}>
             {months.map((m) => (
               <section key={m.key}>
@@ -308,7 +301,6 @@ export function GuidesTab({
               </section>
             ))}
           </div>
-          )}
           {cut && (
             <Btn variant="secondary" className="mt-6" onClick={() => setFull(true)}>
               Mostra tutte ({shown.length})
@@ -358,126 +350,31 @@ export function GuidesTab({
   );
 }
 
-type RoadByLesson = ReturnType<typeof useStudentRoad>["byLesson"];
-type RoadItem = NonNullable<ReturnType<RoadByLesson["get"]>>;
-
-/** Desktop: una tabella per tutte le guide, il mese come riga di sezione; la riga apre il pannello laterale. */
-function LessonsTable({
-  showKind,
-  roads,
-  months,
-  manual,
-  now,
-  openId,
-  onOpen,
-}: {
-  /** Colonna «Tipo» solo se almeno una guida del filtro ce l'ha; le guide normali la lasciano bianca (niente «—»). */
-  showKind: boolean;
-  /** Percorsi Road per guida: la colonna c'è solo se almeno una guida ne ha uno; senza percorso la cella resta vuota. */
-  roads: RoadByLesson | null;
-  months: Array<{ key: string; label: string; rows: Lesson[] }>;
-  manual: boolean;
-  now: number;
-  openId: string | null;
-  onOpen: (id: string) => void;
-}) {
-  return (
-    <table className={cn("mt-4 w-full table-fixed border-collapse text-left", t.fade)} data-testid="lessons-table">
-      <colgroup>
-        <col style={{ width: 88 }} />
-        <col style={{ width: 140 }} />
-        <col style={{ width: "18%" }} />
-        <col style={{ width: showKind ? "15%" : undefined }} />
-        {showKind ? <col /> : null}
-        {roads ? <col style={{ width: 96 }} /> : null}
-        <col style={{ width: 156 }} />
-      </colgroup>
-      <thead>
-        <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
-          <th className="py-3 pr-4 font-normal">Giorno</th>
-          <th className="py-3 pr-4 font-normal">Orario</th>
-          <th className="py-3 pr-4 font-normal">Istruttore</th>
-          <th className="py-3 pr-4 font-normal">Veicolo</th>
-          {showKind ? <th className="py-3 pr-4 font-normal">Tipo</th> : null}
-          {roads ? <th className="py-3 pr-4 font-normal">Percorso</th> : null}
-          <th className="py-3 text-right font-normal">Stato</th>
-        </tr>
-      </thead>
-      {months.map((m) => (
-        <tbody key={m.key}>
-          <tr>
-            <th colSpan={5 + (showKind ? 1 : 0) + (roads ? 1 : 0)} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">
-              {m.label}
-            </th>
-          </tr>
-          {m.rows.map((l) => {
-            const d = new Date(l.startsAt);
-            const state = lessonState(l, manual, now);
-            const gone = isCancelled(l);
-            const kind = isExam(l)
-              ? "Esame"
-              : [l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null, lessonTypes(l).length ? typeLabel(lessonTypes(l)) : null].filter(Boolean).join(" · ");
-            return (
-              <tr
-                key={l.id}
-                tabIndex={0}
-                aria-selected={l.id === openId}
-                data-on={l.id === openId || undefined}
-                onClick={() => onOpen(l.id)}
-                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen(l.id))}
-                className={cn(
-                  "v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink outline-none", roads && "h-[76px]",
-                )}
-              >
-                <td className="py-4 pr-4 tabular-nums">
-                  {cap(DAY_SHORT[d.getDay()])} {d.getDate()}
-                </td>
-                <td className={cn("py-4 pr-4 tabular-nums", gone && "text-ink-2 line-through")}>
-                  {l.durationKnown === false || isExam(l) ? hhmm(d) : `${hhmm(d)} – ${hhmm(endOf(l))}`}
-                </td>
-                <td className="truncate py-4 pr-4 text-ink-2">{l.instructorName || "—"}</td>
-                <td className="truncate py-4 pr-4 text-ink-2">{l.vehicleName || "—"}</td>
-                {showKind ? <td className="truncate py-4 pr-4 text-ink-2">{kind}</td> : null}
-                {roads ? (
-                  <td className="py-0 pr-4">
-                    {hasRoute(roads.get(l.id)?.thumb) ? <RouteTile track={roads.get(l.id)!.thumb} parts={roads.get(l.id)!.thumbParts} width={56} /> : null}
-                  </td>
-                ) : null}
-                <td className={cn("truncate py-4 text-right", state.todo ? "font-medium text-ink" : "text-ink-2")}>{state.label}</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      ))}
-    </table>
-  );
-}
+type RoadItem = NonNullable<ReturnType<ReturnType<typeof useStudentRoad>["byLesson"]["get"]>>;
 
 function LessonLine({ l, road, manual, now, on, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; on: boolean; onOpen: () => void }) {
   const d = new Date(l.startsAt);
-  const e = endOf(l);
   const state = lessonState(l, manual, now);
-  const when = isExam(l) ? `Esame · ${hm(d)}` : l.durationKnown === false ? hhmm(d) : `${hhmm(d)} – ${hhmm(e)}`;
-  const sub = [l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null, l.instructorName, l.vehicleName, isExam(l) ? null : lessonTypes(l).length ? typeLabel(lessonTypes(l)) : null]
-    .filter(Boolean)
-    .join(" · ");
+  const kind = isExam(l) ? "Esame" : l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null;
   return (
-    <button type="button" className={cn(t.lesson, on && t.lessonOn)} onClick={onOpen}>
-      {/* come le righe dell'app: il percorso al posto della data, che passa nel testo */}
-      {road && hasRoute(road.thumb) ? (
-        <RouteTile track={road.thumb} parts={road.thumbParts} width={56} className="h-auto w-full" />
-      ) : (
-        <span className={t.day}>
-          <b>{d.getDate()}</b>
-          <span>{DAY_SHORT[d.getDay()]}</span>
-        </span>
-      )}
-      <span style={{ minWidth: 0 }}>
-        <span className={cn(t.when, isCancelled(l) && t.struck)}>{road && hasRoute(road.thumb) ? `${cap(DAY_SHORT[d.getDay()])} ${d.getDate()} · ${when}` : when}</span>
-        {sub && <span className={t.sub} style={{ display: "block" }}>{sub}</span>}
-      </span>
-      <span className={cn(t.state, state.todo && t.todo)}>{state.label}</span>
-    </button>
+    <LessonItem
+      at={l.startsAt}
+      route={road}
+      sub={[
+        kind,
+        l.durationKnown === false || isExam(l) ? hhmm(d) : `${hhmm(d)} – ${hhmm(endOf(l))}`,
+        l.instructorName,
+        l.vehicleName,
+        !isExam(l) && lessonTypes(l).length ? typeLabel(lessonTypes(l)) : null,
+      ]
+        .filter(Boolean)
+        .join(" · ")}
+      state={state.label}
+      todo={state.todo}
+      off={isCancelled(l) || st(l) === "no_show"}
+      on={on}
+      onClick={onOpen}
+    />
   );
 }
 
@@ -618,7 +515,7 @@ function levelsPanel(items: Level[], sheetItems: EvalItem[]): Panel {
 /* ── la guida aperta ─────────────────────────────────────────────────────── */
 
 type Draft = { types?: string[]; notes?: string; evaluations?: Record<string, number | null> };
-type Sub = null | "tipo" | "nota" | "pagellino" | "pagamento" | "road";
+type Sub = null | "tipo" | "nota" | "pagellino" | "pagamento";
 
 function useLessonPanel({
   lesson: l,
@@ -632,7 +529,6 @@ function useLessonPanel({
   evalSheet,
   roadItem,
   roadAll,
-  roadColor,
   patchLesson,
   reload,
   onChanged,
@@ -649,7 +545,6 @@ function useLessonPanel({
   evalSheet: EvalItem[] | null;
   roadItem: Parameters<typeof LessonRoadSection>[0]["item"] | null;
   roadAll: Parameters<typeof LessonRoadSection>[0]["all"];
-  roadColor: string;
   patchLesson: (id: string, patch: Partial<Lesson>) => void;
   reload: () => Promise<unknown>;
   onChanged: (patch?: { studentPhase?: string; licenseNumber?: string | null }) => void;
@@ -737,7 +632,7 @@ function useLessonPanel({
   );
   const title = `${exam ? "Esame" : "Guida"} di ${DAY_LONG[start.getDay()]} ${start.getDate()}`;
   const dateLine = `${start.getDate()} ${MONTHS[start.getMonth()]}${yearTail(start)}, ${exam || l.durationKnown === false ? hm(start) : `${hm(start)} – ${hm(end)}`}`;
-  const subtitle = [dateLine, l.instructorName, l.vehicleName].filter(Boolean).join(" · ");
+  const withLine = [l.instructorName, l.vehicleName].filter(Boolean).join(" · ");
 
   /* ── esame: esito ── */
   if (exam) {
@@ -766,7 +661,8 @@ function useLessonPanel({
       body: (
         <>
           <h2 className={kit.ptitle}>{title}</h2>
-          <p className={cn(kit.psub, kit.num)}>{subtitle}</p>
+          <p className={cn(kit.psub, kit.num)}>{dateLine}</p>
+        {withLine && <p className={kit.psub}>{withLine}</p>}
           {cancelled ? (
             <p className={kit.psub}>Esame annullato</p>
           ) : recordable ? (
@@ -978,15 +874,6 @@ function useLessonPanel({
           </div>
         </>
       );
-    if (sub === "road" && roadItem)
-      body = (
-        <>
-          <h2 className={kit.ptitle}>Percorso Road</h2>
-          <div style={{ marginTop: 16 }}>
-            <LessonRoadSection item={roadItem} all={roadAll} color={roadColor} studentId={studentId} />
-          </div>
-        </>
-      );
     return {
       key: `g:${l.id}:${sub}`,
       right,
@@ -1008,11 +895,11 @@ function useLessonPanel({
 
   const roadSub = roadItem
     ? [
-        roadItem.markerCount ? `${roadItem.markerCount} ${roadItem.markerCount === 1 ? "segnalazione" : "segnalazioni"}` : null,
         roadItem.distanceMeters ? `${Math.max(1, Math.round(roadItem.distanceMeters / 1000))} km` : null,
+        roadItem.markerCount ? `${roadItem.markerCount} ${roadItem.markerCount === 1 ? "segnalazione" : "segnalazioni"}` : null,
       ]
         .filter(Boolean)
-        .join(" · ") || "Apri il percorso"
+        .join(" · ")
     : null;
 
   return {
@@ -1022,43 +909,17 @@ function useLessonPanel({
     body: (
       <>
         {roadItem && hasRoute(roadItem.thumb) && (
-          <div className={t.cover}>
-            <RouteTile track={roadItem.thumb} parts={roadItem.thumbParts} width={400} height={240} foot={44} fluid className="rounded-none" />
+          <RouteCover key={roadItem.id} item={roadItem} className="mb-5">
             <StudentRoadLink item={roadItem} all={roadAll} className={t.coverCta}>
               Apri su Road
             </StudentRoadLink>
-          </div>
+          </RouteCover>
         )}
         <h2 className={kit.ptitle}>{title}</h2>
-        <p className={cn(kit.psub, kit.num)}>{subtitle}</p>
+        <p className={cn(kit.psub, kit.num)}>{dateLine}</p>
+        {withLine && <p className={kit.psub}>{withLine}</p>}
+        {roadSub && <p className={cn(kit.psub, kit.num)}>{roadSub}</p>}
         {cancelled && <p className={kit.psub}>{l.cancellationReason ? `Annullata · ${l.cancellationReason}` : "Guida annullata"}</p>}
-
-        {/* una sola cosa protagonista: il pagamento da incassare */}
-        {due && (
-          <div className={cn(t.flat, t.fade)}>
-            <h3>Da pagare</h3>
-            <p>
-              {status === "no_show" || cancelled
-                ? `Penale per annullamento tardivo${l.penaltyAmount ? ` · € ${l.penaltyAmount}` : ""}`
-                : "Pagamento in sede"}
-            </p>
-            {pay?.canToggle !== false && (
-              <div className={t.cta}>
-                {/* con modifiche in attesa la primaria è «Salva» in fondo: mai due nere insieme */}
-                <Btn variant={dirty ? "secondary" : "primary"} size="lg" block loading={busy === "pay"} onClick={() => void setPaid(true)}>
-                  Segna come pagata
-                </Btn>
-              </div>
-            )}
-            {canCover && (
-              <div className={t.flatLink}>
-                <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => void cover()} disabled={busy === "credit"}>
-                  Copri con un credito ({availableCredits})
-                </TextLink>
-              </div>
-            )}
-          </div>
-        )}
 
         {canPresence && (
           <div className={kit.sec}>
@@ -1073,7 +934,42 @@ function useLessonPanel({
         )}
 
         <div className={t.lines}>
-          {roadItem && <Line title="Percorso Road" sub={roadSub} onClick={() => setSub("road")} />}
+          {/* il percorso è già in copertina; senza tracciato (piazzale) resta solo il collegamento */}
+          {roadItem && !hasRoute(roadItem.thumb) && (
+            <Line
+              title="Guida in Road"
+              sub={roadItem.surface === "yard" ? "In piazzale" : "Senza percorso"}
+              right={
+                <StudentRoadLink item={roadItem} all={roadAll} className={t.lineCta}>
+                  Apri su Road
+                </StudentRoadLink>
+              }
+            />
+          )}
+          {due && (
+            <Line
+              title="Pagamento"
+              sub={status === "no_show" || cancelled ? `Penale da pagare${l.penaltyAmount ? ` · € ${l.penaltyAmount}` : ""}` : "Da pagare · in sede"}
+              right={
+                pay?.canToggle !== false ? (
+                  <Btn variant="secondary" loading={busy === "pay"} onClick={() => void setPaid(true)}>
+                    Segna pagata
+                  </Btn>
+                ) : undefined
+              }
+            />
+          )}
+          {canCover && (
+            <Line
+              title="Crediti"
+              sub={creditUnitMinutes ? `${availableCredits} min disponibili` : availableCredits === 1 ? "1 disponibile" : `${availableCredits} disponibili`}
+              right={
+                <Btn variant="secondary" loading={busy === "credit"} onClick={() => void cover()}>
+                  Usa un credito
+                </Btn>
+              }
+            />
+          )}
           {evalSheet && evalSheet.length > 0 && !cancelled && (
             <Line title="Pagellino" sub={evalFilled ? `${evalFilled} voci su ${evalSheet.length}` : past ? "Da compilare" : "Da compilare a fine guida"} onClick={() => setSub("pagellino")} />
           )}
@@ -1094,14 +990,14 @@ function useLessonPanel({
   };
 }
 
-function Line({ title, sub, onClick }: { title: string; sub?: React.ReactNode; onClick?: () => void }) {
+function Line({ title, sub, onClick, right }: { title: string; sub?: React.ReactNode; onClick?: () => void; right?: React.ReactNode }) {
   const inner = (
     <>
       <span>
         <b>{title}</b>
         {sub ? <small>{sub}</small> : null}
       </span>
-      {onClick && <IcoChev />}
+      {right ?? (onClick && <IcoChev />)}
     </>
   );
   return onClick ? (

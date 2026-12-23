@@ -258,8 +258,8 @@ function Row({
     <div
       data-testid="road-exam-route-row"
       className={cn(
-        "relative flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] py-3 transition-colors duration-200",
-        href && "hover:bg-[#f7f7f7]",
+        "relative flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] py-3",
+        href && "v2-row",
       )}
     >
       {href ? <Link href={href} aria-label={`Modifica ${route.name}`} className="absolute inset-0 z-0" /> : null}

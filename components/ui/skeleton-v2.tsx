@@ -26,7 +26,9 @@ const SHIMMER = "block bg-[#f2f2f2] animate-[v2-pulse_1.4s_ease-in-out_infinite]
 
 /** Stile da mettere sulla radice di uno skeleton: il respiro riprende dalla fase dell'orologio della pagina. */
 export function useSkSync(): React.CSSProperties {
-  const [delay] = React.useState(() => (typeof performance === "undefined" ? 0 : -Math.round(performance.now() % 1400)));
+  // dopo l'idratazione e prima del disegno: il server non sa a che punto è l'orologio della pagina
+  const [delay, setDelay] = React.useState(0);
+  React.useLayoutEffect(() => setDelay(-Math.round(performance.now() % 1400)), []);
   return { ["--sk-sync" as string]: `${delay}ms` };
 }
 

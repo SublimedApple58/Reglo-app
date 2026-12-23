@@ -435,23 +435,6 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
         </div>
       )}
 
-      {/* una sola cosa protagonista: il pagamento da incassare */}
-      {pay?.due && (
-        <div className={cn(s.hero, s.fadeIn)}>
-          <h3>Da pagare</h3>
-          <p className={s.num}>
-            {status === "no_show" || cancelled
-              ? `Penale per annullamento tardivo${a.penaltyAmount ? ` · ${a.penaltyAmount} €` : ""}`
-              : "Pagamento in sede"}
-          </p>
-          {pay.canToggle && (
-            <Btn variant="primary" block loading={busy === "pay"} onClick={() => void setPaid(true)}>
-              Segna come pagata
-            </Btn>
-          )}
-        </div>
-      )}
-
       {canPresence && (
         <div className={s.sec}>
           <p className={s.lbl}>{presence ? "Presenza" : "Presenza da segnare"}</p>
@@ -479,6 +462,20 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
         <Row k="Partenza" onClick={!isConsortium && locations.length ? () => setSub("luogo") : undefined}>
           {curLocation?.name ?? "Da scegliere"}
         </Row>
+        {pay?.due && (
+          <Row
+            k="Pagamento"
+            right={
+              pay.canToggle ? (
+                <Btn variant="secondary" loading={busy === "pay"} onClick={() => void setPaid(true)}>
+                  Segna pagata
+                </Btn>
+              ) : undefined
+            }
+          >
+            {status === "no_show" || cancelled ? `Penale da pagare${a.penaltyAmount ? ` · ${a.penaltyAmount} €` : ""}` : "Da pagare · in sede"}
+          </Row>
+        )}
         {pay && !pay.due && (
           <Row
             k="Pagamento"

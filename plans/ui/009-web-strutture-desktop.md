@@ -70,8 +70,10 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Review 02 di Tiziano (23/12): scheda allievo rifatta (testata, numeri, da pagare a righe, tab Guide), segmentato unico, hover sobri, una sola CTA primaria per pagina, pill attive di nuovo nere, skeleton totale con `Reveal` anche per scheda e tab.
   - Correzioni di Tiziano delle 04:44 (23/12): riga selezionata con la casella dentro (`.v2-row`), «Usa l'app» / «Non usa ancora l'app», pill per le sottosezioni e segmentato per i filtri, miniature Road in lista e copertina con «Apri su Road», card del via in una riga, volti vivi (`NameAvatar` unico, istruttori col colore delle Impostazioni).
   - Tab Guide senza salto alla prima apertura; Road con testata, chip, colonne da desktop e skeleton totale (`road-frame.tsx`).
+  - Correzioni di Tiziano delle 05:08 (23/12): `LessonItem` unico per le guide (tab Guide, Panoramica, ex allievi; `LessonTile` in Consorzio e scheda vecchia), mappa vera in copertina (`RouteCover`), pagamento come riga nei pannelli guida (scheda, Agenda, ex allievi), via il lime dai percorsi.
+  - Segretaria: una GET sola (`/api/autoscuole/voice/overview`), skeleton totale, elenco e chiamata aperta, pannello sul telefono; il «Saluto» si cambia solo in Impostazioni → Segretaria.
 - **In corso**: giro notturno sui «Principi di Tiziano».
-- **Prossimo passo**: Segretaria, poi blocco 2 (Istruttori e Veicoli, Ore guida, Utenti), blocco 3 (Sala quiz, Impostazioni, Notifiche). Ship su staging dopo ogni blocco. Mai produzione.
+- **Prossimo passo**: blocco 2 (Istruttori e Veicoli, Ore guida, Utenti), blocco 3 (Sala quiz, Impostazioni, Notifiche). Ship su staging dopo ogni blocco. Mai produzione.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.

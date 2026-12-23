@@ -4,6 +4,7 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { Check, ChevronDown, Users, X } from "lucide-react";
 
+import { LessonTile } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 
 /**
@@ -215,17 +216,7 @@ export function LessonRow({
   }, [open]);
   const body = (
     <>
-      <span className="block tabular-nums">
-        <b
-          className={cn(
-            "block text-[22px] font-semibold leading-none tracking-[-0.2px]",
-            off ? "text-[#a3a3a3]" : "text-[#222222]",
-          )}
-        >
-          {d.getDate()}
-        </b>
-        <span className="mt-1.5 block text-[12.5px] leading-none text-[#8a8a8a]">{DAYS[d.getDay()]}</span>
-      </span>
+      <LessonTile at={d} off={off} />
       <span className="block min-w-0">
         <span
           className={cn(
@@ -233,7 +224,7 @@ export function LessonRow({
             off ? "text-[#a3a3a3] line-through decoration-[#cfcfcf]" : "text-[#222222]",
           )}
         >
-          {title}
+          <span className="capitalize">{DAYS[d.getDay()]}</span> · {title}
         </span>
         {lead}
         {/* REG-833: mai tagliato, il testo lungo va a capo. */}
@@ -290,9 +281,9 @@ export function LessonRow({
     </>
   );
   const rowClass = cn(
-    "grid w-full grid-cols-[46px_minmax(0,1fr)_auto] items-center gap-3.5 pt-[18px] text-left transition-[padding] duration-[260ms]",
+    "grid w-full grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-4 pt-3 text-left transition-[padding] duration-[260ms]",
     EASE_CSS,
-    open ? "pb-2.5" : "pb-[18px]",
+    open ? "pb-2.5" : "pb-3",
   );
   return (
     <div
@@ -317,7 +308,7 @@ export function LessonRow({
       )}
       {children ? (
         <Fold open={open}>
-          <div className="pb-[22px] pl-[60px] max-sm:pl-0">{open || shown ? children() : null}</div>
+          <div className="pb-[22px] pl-[72px] max-sm:pl-0">{open || shown ? children() : null}</div>
         </Fold>
       ) : null}
     </div>

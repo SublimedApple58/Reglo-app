@@ -567,60 +567,6 @@
   font-weight: 600;
   letter-spacing: -0.4px;
 }
-.nextRow {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  width: calc(100% + 24px);
-  margin: 0 -12px;
-  padding: 12px;
-  border: 0;
-  border-radius: 14px;
-  background: none;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  cursor: pointer;
-  transition: background-color 150ms var(--ease);
-}
-.nextRow:hover {
-  background: var(--hover);
-}
-.nextDay {
-  width: 56px;
-  height: 56px;
-  border-radius: 14px;
-  background: #f7f7f7;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-}
-.nextDay b {
-  font-size: 20px;
-  line-height: 22px;
-  font-weight: 600;
-}
-.nextDay span {
-  font-size: 12px;
-  color: var(--ink2);
-}
-.nextTx {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-.nextTx span:first-child {
-  font-size: 16px;
-  line-height: 20px;
-}
-.nextTx span:last-child {
-  font-size: 14px;
-  line-height: 18px;
-  color: var(--ink2);
-  margin-top: 2px;
-}
 .nextAll {
   margin-top: 12px;
 }
@@ -684,11 +630,6 @@
   min-height: 64px;
   font-size: 16px;
   color: var(--ink2);
-}
-.roadChev {
-  margin-left: auto;
-  color: var(--ink);
-  flex: none;
 }
 @media (max-width: 640px) {
   .tiles {

@@ -993,70 +993,10 @@ button.trow:hover::before,
   font-size: 15px;
   color: var(--ink2);
 }
-.exCard {
-  border-radius: var(--r-card);
-  box-shadow: var(--shadow-v2-card);
-  padding: 20px 24px 24px;
-  margin-bottom: 24px;
-}
-.exCard h3 {
-  margin: 0;
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: 600;
-}
-.exCard p {
-  margin: 2px 0 16px;
-  font-size: 14px;
-  color: var(--ink2);
-}
-.exCard p:last-child {
-  margin-bottom: 0;
-}
 .exMonth {
   font-size: 16px;
   font-weight: 600;
   margin: 20px 0 4px;
-}
-.exLesson {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  padding: 12px 0;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  background: none;
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink);
-  text-align: left;
-  cursor: pointer;
-}
-.exLesson small {
-  display: block;
-  font-size: 13px;
-  color: var(--ink2);
-}
-.exDay {
-  width: 40px;
-  flex: none;
-  text-align: center;
-  font-size: 12px;
-  color: var(--ink2);
-  text-transform: capitalize;
-}
-.exDay b {
-  display: block;
-  font-size: 18px;
-  line-height: 22px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.exPay {
-  font-size: 14px;
-  color: var(--ink2);
-  flex: none;
 }
 .grow {
   flex: 1;

@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
  * La miniatura di un percorso Road, IDENTICA a quella dell'app dell'allievo
  * (`RouteTile` + `MiniMapBackdrop` di reglo-mobile, Tiziano 13/12/2026): una
  * mappa minimale inventata, chiarissima, e sopra il tracciato nero col bordo
- * bianco e i due capi lime. Mai mappe vere né snapshot nelle liste: è un SVG,
+ * bianco, partenza vuota e arrivo pieno. Mai mappe vere né snapshot nelle liste: è un SVG,
  * si disegna subito. Le misure sono quelle del mobile su un lato di 64 e
  * crescono in proporzione (`k`).
  */
@@ -51,8 +51,6 @@ export const RouteTile = React.memo(function RouteTile({
   parts,
   width = 64,
   height = width,
-  fluid,
-  foot = 0,
   className,
 }: {
   track: Track;
@@ -60,27 +58,22 @@ export const RouteTile = React.memo(function RouteTile({
   parts?: Track[];
   width?: number;
   height?: number;
-  /** Riempie la cornice che la contiene (copertina della guida aperta). */
-  fluid?: boolean;
-  /** Spazio libero in basso (la CTA della copertina non copre mai il percorso). */
-  foot?: number;
   className?: string;
 }) {
-  // nella copertina i tratti crescono meno del riquadro, come sul mobile
-  const k = fluid ? 1.7 : width / 64;
+  const k = width / 64;
   const segs = React.useMemo(() => {
     const good = (parts ?? []).filter((p) => p.length >= 2);
     return good.length ? good : [track];
   }, [parts, track]);
-  const r = React.useMemo(() => (hasRoute(track) ? project(segs, width, height - foot, 12 * k) : null), [segs, track, width, height, foot, k]);
+  const r = React.useMemo(() => (hasRoute(track) ? project(segs, width, height, 12 * k) : null), [segs, track, width, height, k]);
   if (!r) return null;
   const seed = Math.abs(Math.round(track[0][0] * 1e4) + Math.round(track[0][1] * 1e4)) % 3;
   const side = Math.max(width, height);
   return (
     <svg
       viewBox={`0 0 ${width} ${height}`}
-      width={fluid ? "100%" : width}
-      height={fluid ? "100%" : height}
+      width={width}
+      height={height}
       preserveAspectRatio="xMidYMid slice"
       aria-hidden
       data-testid="route-tile"
@@ -99,9 +92,9 @@ export const RouteTile = React.memo(function RouteTile({
       </g>
       <path d={r.d} stroke="#FFFFFF" strokeWidth={7 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
       <path d={r.d} stroke="#222222" strokeWidth={3 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {/* capi lime con l'anello bianco: il lime non tocca mai il nero */}
-      <circle cx={r.start[0]} cy={r.start[1]} r={5 * k} fill="var(--brand-edge)" stroke="#FFFFFF" strokeWidth={2 * k} />
-      <circle cx={r.end[0]} cy={r.end[1]} r={5.5 * k} fill="var(--brand)" stroke="#FFFFFF" strokeWidth={2 * k} />
+      {/* partenza vuota e arrivo pieno, come sulle mappe di Road: niente lime (Tiziano, 23/12/2026) */}
+      <circle cx={r.start[0]} cy={r.start[1]} r={3.6 * k} fill="#FFFFFF" stroke="#222222" strokeWidth={2 * k} />
+      <circle cx={r.end[0]} cy={r.end[1]} r={4.4 * k} fill="#222222" stroke="#FFFFFF" strokeWidth={2 * k} />
     </svg>
   );
 });

@@ -195,6 +195,7 @@ export function Row({
   sub,
   onClick,
   wrap,
+  right,
 }: {
   /** Testo lungo: va a capo invece dei puntini. */
   wrap?: boolean;
@@ -203,6 +204,8 @@ export function Row({
   face?: { name: string; src?: string | null; color?: string | null };
   sub?: React.ReactNode;
   onClick?: () => void;
+  /** Comando a destra (una riga che non si apre): sempre un bottone secondario. */
+  right?: React.ReactNode;
 }) {
   const inner = (
     <>
@@ -212,7 +215,7 @@ export function Row({
         {children}
         {sub && <small className={s.small}>{sub}</small>}
       </span>
-      {onClick && <IcoChev />}
+      {right ?? (onClick && <IcoChev />)}
     </>
   );
   return onClick ? (

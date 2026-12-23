@@ -57,6 +57,7 @@ import { closedPathsNewestFirst, isQualification, openPath, pathLabel } from "@/
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { parseHoursInput } from "@/lib/autoscuole/weekly-limit";
 import { buildWhatsAppLink, licenseCategoryWithArticle, renderWelcomeMessage } from "@/lib/autoscuole/whatsapp-welcome";
+import { LessonItem } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
@@ -712,8 +713,13 @@ export function StudentProfile({
     : null;
   const roadOn = phase !== "AWAITING" && phase !== "TEORIA";
   const road = useStudentRoad(studentId, roadOn);
+  /** Stessa riga della tab Guide: «18:50 – 19:50 · Nome Cognome · Toyota Yaris». */
   const lessonLine = (l: Lesson) =>
-    [timeOf(l.startsAt), l.durationMinutes ? `${l.durationMinutes} min` : null, l.instructorName ? `con ${l.instructorName}` : null, l.vehicleName]
+    [
+      l.durationMinutes ? `${timeOf(l.startsAt)} – ${timeOf(new Date(new Date(l.startsAt).getTime() + l.durationMinutes * 60_000).toISOString())}` : timeOf(l.startsAt),
+      l.instructorName,
+      l.vehicleName,
+    ]
       .filter(Boolean)
       .join(" · ");
   const hero = manualBlock ? (
@@ -1663,14 +1669,7 @@ export function StudentProfile({
                 Da pagare <span className={cn(p.titleN, s.num)}>{dueCount}</span>
               </h2>
               {dueShown.map((l) => (
-                    <button key={l.id} type="button" className={cn(p.nextRow, p.fade)} onClick={() => setLessonOpen(l.id)}>
-                      <DayBox iso={l.startsAt} />
-                      <span className={p.nextTx}>
-                        <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
-                        <span>{lessonLine(l as Lesson)}</span>
-                      </span>
-                      <IcoChev className={p.roadChev} />
-                    </button>
+                    <LessonItem key={l.id} at={l.startsAt} route={road.byLesson.get(l.id)} sub={lessonLine(l as Lesson)} on={lessonOpen === l.id} onClick={() => setLessonOpen(l.id)} />
                   ))}
               {reg && unpaid.length > 3 && !allUnpaid ? (
                 <Btn variant="secondary" className={p.nextAll} onClick={() => setAllUnpaid(true)}>
@@ -1699,13 +1698,7 @@ export function StudentProfile({
               <h2 className={p.nextTitle}>Prossime guide</h2>
               {upcoming && upcoming.length ? (
                 upcoming.slice(0, 3).map((l) => (
-                  <button key={l.id} type="button" className={p.nextRow} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })}>
-                    <DayBox iso={l.startsAt} />
-                    <span className={p.nextTx}>
-                      <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
-                      <span>{lessonLine(l)}</span>
-                    </span>
-                  </button>
+                  <LessonItem key={l.id} at={l.startsAt} sub={lessonLine(l)} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })} />
                 ))
               ) : (
                 <div className={p.nextEmpty}>
@@ -1808,16 +1801,6 @@ export function StudentProfile({
 export type { Profile };
 
 /** Giorno e mese nel quadratino grigio delle righe-guida. */
-function DayBox({ iso }: { iso: string }) {
-  const d = new Date(iso);
-  return (
-    <span className={p.nextDay}>
-      <b>{d.getDate()}</b>
-      <span>{d.toLocaleDateString("it-IT", { month: "short" }).replace(".", "")}</span>
-    </span>
-  );
-}
-
 /**
  * Nome su una riga: parte da 28 px (anteprima A3) e scende a passi di 1 px fino
  * a 22; oltre, puntini. Misura prima del disegno, quindi niente salti.

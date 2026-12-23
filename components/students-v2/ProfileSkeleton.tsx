@@ -12,6 +12,7 @@
 
 import * as React from "react";
 import { SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
+import { LessonItemSkeleton } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import p from "./profile.module.css";
@@ -150,21 +151,6 @@ function Figures({ big, label, rows, className }: { big: string; label: string; 
   );
 }
 
-function DayRow() {
-  return (
-    <div className={p.nextRow} style={{ cursor: "default", background: "none" }}>
-      <SkBlock className={p.nextDay} />
-      <span className={p.nextTx}>
-        <span>
-          <SkGhost>Mercoledì 4 novembre</SkGhost>
-        </span>
-        <span>
-          <SkGhost>10:00 · 60 min · con Nome Cognome</SkGhost>
-        </span>
-      </span>
-    </div>
-  );
-}
 
 function OverviewSkeleton({ shape: x }: { shape: ProfileShape }) {
   return (
@@ -197,7 +183,7 @@ function OverviewSkeleton({ shape: x }: { shape: ProfileShape }) {
             <SkGhost>Da pagare {x.due}</SkGhost>
           </h2>
           {Array.from({ length: Math.min(3, x.due) }, (_, i) => (
-            <DayRow key={i} />
+            <LessonItemSkeleton key={i} state={false} />
           ))}
           {x.due > 3 && <SkBlock className={cn(p.nextAll, "h-10 w-[132px]")} />}
         </section>
@@ -258,10 +244,10 @@ function CardsSkeleton({ title, n, photo, first }: { title: string; n: number; p
 }
 
 /**
- * La forma della tab Guide: mesi e righe in vista, colonna «Tipo», filtri, e quante card ci sono sotto.
+ * La forma della tab Guide: mesi e righe in vista, filtri, e quante card ci sono sotto.
  * Dalle guide se la scheda le ha già, sennò dall'ultima visita, sennò dal numero di guide fatte.
  */
-export type GuideShape = { months: Array<{ label: string; n: number }>; kind: boolean; road?: boolean; pills: string[]; more: boolean; levels: number; spots: number };
+export type GuideShape = { months: Array<{ label: string; n: number }>; pills: string[]; more: boolean; levels: number; spots: number };
 const SHAPE_KEY = "reglo:allievo-guide-forma";
 const readShapes = (): Record<string, GuideShape> => {
   try {
@@ -282,30 +268,18 @@ export function rememberGuideShape(studentId: string, shape: GuideShape) {
 }
 
 export function GuidesSkeleton({ studentId, shape, done }: { studentId: string; shape?: GuideShape | null; done?: number }) {
-  const desktop = useIsDesktop();
   // la forma si decide una volta sola: lo skeleton non cambia sotto gli occhi mentre i dati arrivano
   const [x] = React.useState<GuideShape>(
     () =>
       shape ??
       (typeof window === "undefined" ? undefined : readShapes()[studentId]) ?? {
         months: [{ label: "Dicembre", n: Math.min(8, Math.max(1, done ?? 6)) }],
-        kind: false,
         pills: ["Tutte 9", "Da pagare 7", "Fatte 7"],
         more: false,
         levels: 0,
         spots: 0,
       },
   );
-  const cols: Array<[string, string, number | string | undefined]> = [
-    ["Giorno", "Mer 30", 88],
-    ["Orario", "10:00 – 11:00", 140],
-    ["Istruttore", "Nome Cognome", "18%"],
-    ["Veicolo", "Fiat Panda", x.kind ? "15%" : undefined],
-    ...(x.kind ? ([["Tipo", "Parcheggio", undefined]] as Array<[string, string, undefined]>) : []),
-    ...(x.road ? ([["Percorso", "", 96]] as Array<[string, string, number]>) : []),
-    ["Stato", "Da pagare", 156],
-  ];
-  const end = cols.length - 1;
   return (
     <div className={t.pane}>
       <div className={cn(t.blockHead, t.listHead)}>
@@ -322,64 +296,16 @@ export function GuidesSkeleton({ studentId, shape, done }: { studentId: string; 
           </span>
         )}
       </div>
-      {desktop ? (
-        <table className="mt-4 w-full table-fixed border-collapse text-left">
-          <colgroup>
-            {cols.map(([k, , w]) => (
-              <col key={k} style={{ width: w }} />
-            ))}
-          </colgroup>
-          <thead>
-            <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px]">
-              {cols.map(([k], i) => (
-                <th key={k} className={cn("py-3 font-normal", i === end ? "text-right" : "pr-4")}>
-                  <SkGhost className="align-top">{k}</SkGhost>
-                </th>
-              ))}
-            </tr>
-          </thead>
-          {x.months.map((m) => (
-            <tbody key={m.label}>
-              <tr>
-                <th colSpan={cols.length} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px]">
-                  <SkGhost className="align-top">{m.label}</SkGhost>
-                </th>
-              </tr>
-              {Array.from({ length: m.n }, (_, r) => (
-                <tr key={r} className={cn("border-b border-[#ebebeb] text-[16px] leading-5", x.road && "h-[76px]")}>
-                  {cols.map(([k, v], i) => (
-                    <td key={k} className={cn("py-4", i === end ? "text-right" : "pr-4")}>
-                      {v ? <SkGhost className="align-top">{v}</SkGhost> : null}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
+      {x.months.map((m) => (
+        <section key={m.label}>
+          <p className={t.month}>
+            <SkGhost className="align-top">{m.label}</SkGhost>
+          </p>
+          {Array.from({ length: m.n }, (_, i) => (
+            <LessonItemSkeleton key={i} />
           ))}
-        </table>
-      ) : (
-        x.months.map((m) => (
-          <section key={m.label}>
-            <p className={t.month}>
-              <SkGhost className="align-top">{m.label}</SkGhost>
-            </p>
-            {Array.from({ length: m.n }, (_, i) => (
-              <div key={i} className={t.lesson} style={{ cursor: "default" }}>
-                <SkBlock className={t.day} />
-                <span style={{ minWidth: 0 }}>
-                  <span className={t.when}>
-                    <SkGhost className="align-top">10:00 – 11:00</SkGhost>
-                  </span>
-                  <span className={t.sub} style={{ display: "block" }}>
-                    <SkGhost className="align-top">Nome Cognome</SkGhost>
-                  </span>
-                </span>
-                <SkGhost>Presente</SkGhost>
-              </div>
-            ))}
-          </section>
-        ))
-      )}
+        </section>
+      ))}
       {x.more && <SkBlock className="mt-6 h-10 w-[132px]" />}
       {x.levels > 0 && (
         <section className={cn(t.block, t.below)}>

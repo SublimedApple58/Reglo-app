@@ -39,6 +39,7 @@ import { isQualification, pathLabel } from "@/lib/autoscuole/license-paths";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { buildWhatsAppLink, licenseCategoryWithArticle, renderWelcomeMessage } from "@/lib/autoscuole/whatsapp-welcome";
 import { normalizeLoginPhone } from "@/lib/users/login-phone";
+import { LessonItem } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 
 import type { StudentsBoot } from "./model";
@@ -736,15 +737,6 @@ export function useFormer({
     const paid = l.manualPaymentStatus === "paid";
     return {
       key: `former-guida-${l.id}`,
-      footer: canMark(l) ? (
-        <Btn variant="primary" size="lg" block loading={busy === l.id} onClick={() => void setPaid([l.id], "paid")}>
-          Segna come pagata
-        </Btn>
-      ) : paid ? (
-        <Btn variant="secondary" size="lg" block loading={busy === l.id} onClick={() => void setPaid([l.id], "unpaid")}>
-          Segna da pagare
-        </Btn>
-      ) : undefined,
       body: (
         <>
           <Back onClick={() => setStep({ v: "guide" })} />
@@ -752,7 +744,20 @@ export function useFormer({
           <p className={s.plead}>{when.charAt(0).toUpperCase() + when.slice(1)}</p>
           <Rows>
             <Row k="Presenza">{STATUS[l.status] ?? l.status}</Row>
-            {payWord(l) && <Row k="Pagamento">{payWord(l)}</Row>}
+            {payWord(l) && (
+              <Row
+                k="Pagamento"
+                right={
+                  canMark(l) || paid ? (
+                    <Btn variant="secondary" loading={busy === l.id} onClick={() => void setPaid([l.id], paid ? "unpaid" : "paid")}>
+                      {paid ? "Segna da pagare" : "Segna pagata"}
+                    </Btn>
+                  ) : undefined
+                }
+              >
+                {payWord(l)}
+              </Row>
+            )}
             {l.instructorName && <Row k="Istruttore">{l.instructorName}</Row>}
             {l.vehicleName && <Row k="Veicolo">{l.vehicleName}</Row>}
             {l.lateCancellationAction === "charged" && <Row k="Annullata tardi">Addebitata</Row>}
@@ -799,19 +804,16 @@ export function useFormer({
                 <div className={s.exMonth}>{m.label}</div>
                 {m.rows.map((l) => {
                   const pay = payWord(l);
-                  const dt = new Date(l.startsAt);
                   return (
-                    <button key={l.id} type="button" className={s.exLesson} onClick={() => setStep({ v: "guida", id: l.id })}>
-                      <span className={s.exDay}>
-                        <b className={s.num}>{dt.getDate()}</b>
-                        {dt.toLocaleDateString("it-IT", { weekday: "short" }).replace(".", "")}
-                      </span>
-                      <span className={s.grow}>
-                        {hhmm(l.startsAt)}–{hhmm(l.endsAt)}
-                        <small>{[STATUS[l.status] ?? l.status, l.instructorName].filter(Boolean).join(" · ")}</small>
-                      </span>
-                      {pay && <span className={cn(s.exPay, canMark(l) && s.strong)}>{pay}</span>}
-                    </button>
+                    <LessonItem
+                      key={l.id}
+                      at={l.startsAt}
+                      sub={[`${hhmm(l.startsAt)} – ${hhmm(l.endsAt)}`, l.instructorName, STATUS[l.status] ?? l.status].filter(Boolean).join(" · ")}
+                      state={pay}
+                      todo={canMark(l)}
+                      off={l.status === "cancelled" || l.status === "no_show"}
+                      onClick={() => setStep({ v: "guida", id: l.id })}
+                    />
                   );
                 })}
               </React.Fragment>
@@ -836,28 +838,23 @@ export function useFormer({
             <div className={s.exSub}>Ex allievo dal {dayMonthYear(d.leftAt)}</div>
           </span>
         </div>
-        {d.unpaidCount > 0 && (
-          <div className={s.exCard}>
-            <h3 className={s.num}>{d.unpaidCount === 1 ? "1 guida da pagare" : `${d.unpaidCount} guide da pagare`}</h3>
-            {lastUnpaid && <p>L&apos;ultima il {dayMonthYear(lastUnpaid)}</p>}
-            {unpaidIds.length > 0 ? (
-              <Btn
-                variant="secondary"
-                size="lg"
-                block
-                onClick={() => {
-                  setFilter("unpaid");
-                  setStep({ v: "guide" });
-                }}
-              >
-                {unpaidIds.length === 1 ? "Vedi la guida" : "Vedi le guide"}
-              </Btn>
-            ) : (
-              <p>Pagamento automatico: si salda dall&apos;app.</p>
-            )}
-          </div>
-        )}
         <Rows>
+          {d.unpaidCount > 0 && (
+            <Row
+              k="Da pagare"
+              sub={unpaidIds.length ? (lastUnpaid ? `L'ultima il ${dayMonthYear(lastUnpaid)}` : undefined) : "Pagamento automatico, si salda dall'app"}
+              onClick={
+                unpaidIds.length
+                  ? () => {
+                      setFilter("unpaid");
+                      setStep({ v: "guide" });
+                    }
+                  : undefined
+              }
+            >
+              {d.unpaidCount === 1 ? "1 guida" : `${d.unpaidCount} guide`}
+            </Row>
+          )}
           {!shown && (
             <Row k="Nome" onClick={() => setStep({ v: "nome" })}>
               Da assegnare

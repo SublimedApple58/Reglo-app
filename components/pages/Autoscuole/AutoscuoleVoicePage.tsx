@@ -8,33 +8,22 @@ import { SegretariaLockedCard } from "./locked/SectionLockedCards";
 import { LockedBackdrop } from "./locked/LockedSection";
 
 import React from "react";
-import { AnimatePresence, motion } from "motion/react";
+import { IconSettings } from "@tabler/icons-react";
+import { Pause, Play } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { PageWrapper } from "@/components/Layout/PageWrapper";
-import { PageHeader } from "@/components/ui/page-header";
-import {
-  getVoiceCallbackTasks,
-  markVoiceCallbackTaskDone,
-} from "@/lib/actions/autoscuole.actions";
-import { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
-import { Skeleton } from "@/components/ui/skeleton";
-import { FadeIn } from "@/components/ui/fade-in";
+import { SidePanel } from "@/components/agenda-v3/kit";
+import { markVoiceCallbackTaskDone } from "@/lib/actions/autoscuole.actions";
 import { Button } from "@/components/ui/button";
-import { UserPhotoCircle } from "@/components/ui/user-photo";
-import { VoiceInactiveState } from "./VoiceInactiveState";
-import { cn } from "@/lib/utils";
+import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { LineIcon } from "@/components/ui/line-icon";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBar, SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
 import { LeadCard } from "@/components/ui/v2";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
-import {
-  Pause,
-  Play,
-  Settings,
-  X,
-} from "lucide-react";
+import { cn } from "@/lib/utils";
+import { VoiceInactiveState } from "./VoiceInactiveState";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -75,65 +64,6 @@ function formatCallbackTime(iso: string) {
 
 const formatDuration = (sec: number) => `${Math.floor(sec / 60)}:${pad(Math.round(sec % 60))}`;
 
-/** La trascrizione è accumulata come righe "[speaker] testo": rende i tag leggibili. */
-const SPEAKER_LABELS: Record<string, string> = {
-  caller: "Chiamante",
-  user: "Chiamante",
-  assistant: "Segretaria",
-  agent: "Segretaria",
-};
-
-function formatTranscript(raw: string) {
-  return raw
-    .split("\n")
-    .map((line) => {
-      const match = line.match(/^\[([a-z_-]+)\]\s*(.*)$/i);
-      if (!match) return line;
-      const label = SPEAKER_LABELS[match[1].toLowerCase()] ?? match[1];
-      return `${label}: ${match[2]}`;
-    })
-    .join("\n");
-}
-
-// ─── Typewriter sul saluto (una volta per sessione SPA, come il proto) ───────
-
-let greetingTyped = false;
-
-function useTypewriter(fullText: string) {
-  const [text, setText] = React.useState(() => (greetingTyped ? fullText : ""));
-  const [done, setDone] = React.useState(greetingTyped);
-
-  React.useEffect(() => {
-    if (greetingTyped || !fullText) {
-      setText(fullText);
-      setDone(true);
-      return;
-    }
-    greetingTyped = true;
-    let i = 0;
-    let raf = 0;
-    const step = () => {
-      i += 2;
-      setText(fullText.slice(0, i));
-      if (i < fullText.length) raf = requestAnimationFrame(step);
-      else setDone(true);
-    };
-    raf = requestAnimationFrame(step);
-    // Rete di sicurezza: mai lasciare il testo a metà oltre i 5s.
-    const safety = setTimeout(() => {
-      cancelAnimationFrame(raf);
-      setText(fullText);
-      setDone(true);
-    }, 5000);
-    return () => {
-      cancelAnimationFrame(raf);
-      clearTimeout(safety);
-    };
-  }, [fullText]);
-
-  return { text, done };
-}
-
 // ─── Player registrazione (waveform stile proto pilotata da <audio> reale) ───
 
 const WAVE_HEIGHTS = [
@@ -173,7 +103,7 @@ function RecordingPlayer({ url, durationSec }: { url: string; durationSec: numbe
   const litBars = Math.round(progress * WAVE_HEIGHTS.length);
 
   return (
-    <div className="mb-6 flex items-center gap-3 rounded-[26px] bg-[#f4f4f6] py-2.5 pl-2.5 pr-4">
+    <div className="flex items-center gap-3 rounded-[26px] bg-[#f7f7f7] py-2.5 pl-2.5 pr-4">
       <audio
         ref={audioRef}
         src={url}
@@ -218,100 +148,14 @@ function RecordingPlayer({ url, durationSec }: { url: string; durationSec: numbe
           />
         ))}
       </div>
-      <div className="min-w-[34px] shrink-0 text-right text-xs font-semibold text-[#6a6a6a]">
+      <div className="min-w-[34px] shrink-0 text-right text-[14px] tabular-nums text-[#6a6a6a]">
         {remaining != null ? formatDuration(remaining) : "--:--"}
       </div>
     </div>
   );
 }
 
-// ─── Modal Info chiamata (proto openCallInfo) ────────────────────────────────
-
-function CallInfoModal({ task, onClose }: { task: CallbackTask | null; onClose: () => void }) {
-  React.useEffect(() => {
-    if (!task) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [task, onClose]);
-
-  const sectionLabel = "mb-2.5 text-[11px] font-semibold uppercase tracking-[0.6px] text-[#929292]";
-
-  return (
-    <AnimatePresence>
-      {task && (
-        <motion.div
-          key="call-info-overlay"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.12 }}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/40 p-8"
-          onClick={onClose}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 6 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.98, y: 4 }}
-            transition={{ duration: 0.16, ease: "easeOut" }}
-            className="relative max-h-[calc(100vh-64px)] w-[460px] max-w-[92vw] overflow-y-auto rounded-[20px] bg-white px-7 pb-[26px] pt-7 shadow-[0_16px_56px_rgba(0,0,0,0.28)]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label="Chiudi"
-              className="absolute right-[18px] top-[18px] flex size-8 cursor-pointer items-center justify-center rounded-full bg-transparent transition-colors hover:bg-[#f7f7f7]"
-            >
-              <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
-            </button>
-            <div className="text-[19px] font-semibold tracking-[-0.2px] text-foreground">
-              {task.student?.name ?? task.phoneNumber}
-            </div>
-            <div className="mb-5 mt-0.5 text-[13px] font-medium text-[#929292]">
-              Chiamata {formatCallbackTime(task.call?.startedAt ?? task.createdAt)}
-            </div>
-
-            {task.call?.recordingUrl && (
-              <>
-                <div className={sectionLabel}>Registrazione</div>
-                <RecordingPlayer
-                  url={task.call.recordingUrl}
-                  durationSec={task.call.durationSec}
-                />
-              </>
-            )}
-
-            {task.call?.transcriptText?.trim() && (
-              <>
-                <div className={sectionLabel}>Trascrizione</div>
-                <div className="whitespace-pre-line text-sm font-medium leading-[1.65] text-[#444444] [text-wrap:pretty]">
-                  {formatTranscript(task.call.transcriptText.trim())}
-                </div>
-              </>
-            )}
-
-            {/* Motivo della richiamata, sempre disponibile */}
-            <div className={cn(sectionLabel, task.call?.recordingUrl || task.call?.transcriptText?.trim() ? "mt-6" : undefined)}>
-              Motivo della richiamata
-            </div>
-            <div className="text-sm font-medium leading-[1.65] text-[#444444]">{task.reason}</div>
-
-            {!task.call?.recordingUrl && !task.call?.transcriptText?.trim() && (
-              <div className="mt-4 rounded-xl bg-[#f8f8f8] px-4 py-3 text-[13px] font-medium leading-normal text-[#929292]">
-                Nessuna registrazione o trascrizione disponibile per questa chiamata.
-              </div>
-            )}
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-}
-
-// ─── Chiamata aperta (desktop) ────────────────────────────────────────────────
+// ─── Chiamata aperta ────────────────────────────────────────────────
 
 /** Righe «[speaker] testo» → fumetti: il chiamante a sinistra in grigio, la segretaria a destra in nero. */
 function transcriptBubbles(raw: string) {
@@ -335,14 +179,25 @@ function CallerFace({ task, size }: { task: CallbackTask; size: number }) {
       </span>
     );
   }
-  return (
-    <UserPhotoCircle userId={task.student.id} size={size}>
-      <NameAvatar name={task.student.name ?? task.phoneNumber} size={size} />
-    </UserPhotoCircle>
-  );
+  return <NameAvatar name={task.student.name ?? task.phoneNumber} userId={task.student.id} size={size} />;
 }
 
-function CallDetail({ task, busy, onDone }: { task: CallbackTask; busy: boolean; onDone: () => void }) {
+const telHref = (phone: string) => `tel:${phone.replace(/\s/g, "")}`;
+const CALL_CTA =
+  "inline-flex items-center justify-center rounded-[12px] bg-brand font-semibold text-brand-on transition-colors duration-200 hover:bg-brand-hover";
+
+function CallDetail({
+  task,
+  busy,
+  onDone,
+  inPanel,
+}: {
+  task: CallbackTask;
+  busy: boolean;
+  onDone: () => void;
+  /** Nel pannello del telefono «Chiama» e «Segna come fatta» stanno in fondo. */
+  inPanel?: boolean;
+}) {
   const name = task.student?.name ?? task.phoneNumber;
   const transcript = task.call?.transcriptText?.trim() ? transcriptBubbles(task.call.transcriptText.trim()) : [];
   return (
@@ -356,17 +211,16 @@ function CallDetail({ task, busy, onDone }: { task: CallbackTask; busy: boolean;
             {task.student?.name ? ` · ${task.phoneNumber}` : ""}
           </div>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          <Button type="button" variant="secondary" size="sm" loading={busy} onClick={onDone}>
-            Segna come fatta
-          </Button>
-          <a
-            href={`tel:${task.phoneNumber.replace(/\s/g, "")}`}
-            className="inline-flex h-10 items-center rounded-[12px] bg-brand px-4 text-[14px] font-semibold text-brand-on transition-colors duration-200 hover:bg-brand-hover"
-          >
-            Chiama
-          </a>
-        </div>
+        {inPanel ? null : (
+          <div className="flex shrink-0 items-center gap-2">
+            <Button type="button" variant="secondary" size="sm" loading={busy} onClick={onDone}>
+              Segna come fatta
+            </Button>
+            <a href={telHref(task.phoneNumber)} className={cn(CALL_CTA, "h-10 px-4 text-[14px]")}>
+              Chiama
+            </a>
+          </div>
+        )}
       </div>
 
       <section className="mt-8 border-t border-line pt-6">
@@ -404,51 +258,52 @@ function CallDetail({ task, busy, onDone }: { task: CallbackTask; busy: boolean;
   );
 }
 
-function CallDetailSkeleton() {
-  return (
-    <div aria-busy>
-      <div className="flex items-center gap-5">
-        <SkCircle size={64} />
-        <div>
-          <SkBar w={200} h={24} />
-          <SkBar w={160} h={14} className="mt-2" />
-        </div>
-      </div>
-      <SkBar w={120} h={16} className="mt-10" />
-      <SkBar w={360} h={14} className="mt-3" />
-    </div>
-  );
-}
+// ─── Skeleton totale ──────────────────────────────────────────────────────────
 
-// ─── Skeletons ────────────────────────────────────────────────────────────────
-
-function CallbackRowsSkeleton({ rows = 3 }: { rows?: number }) {
-  return (
-    <div aria-busy>
-      {Array.from({ length: rows }).map((_, i) => (
-        <div key={i} className="flex min-h-[76px] items-center gap-4 py-3">
-          <SkCircle size={48} />
-          <div className="min-w-0 flex-1">
-            <SkBar w={140} h={14} />
-            <SkBar w={200} h={12} className="mt-2" />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
+const COLS = "lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-16";
+const TITLE = "text-[26px] font-semibold leading-8 tracking-[-0.6px] text-ink md:text-[32px] md:leading-[38px]";
+const H2 = "text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink";
 
 function VoicePageSkeleton() {
+  const sync = useSkSync();
   return (
-    <div className="lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:gap-12">
-      <div>
-        <SkBar w={160} h={22} />
-        <div className="mt-3">
-          <CallbackRowsSkeleton />
-        </div>
+    <div style={sync}>
+      <div className="flex min-h-12 items-center">
+        <span className={cn(TITLE, "mr-auto")}>
+          <SkGhost className="align-top">Segretaria</SkGhost>
+        </span>
+        <SkBlock className="size-11 !rounded-full" />
       </div>
-      <div className="hidden lg:block">
-        <CallDetailSkeleton />
+      <div className={cn("mt-6", COLS)}>
+        <div>
+          <span className={cn(H2, "block")}>
+            <SkGhost className="align-top">Da richiamare</SkGhost>
+          </span>
+          <div className="mt-3">
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="flex min-h-[76px] items-center gap-4 py-3">
+                <SkCircle size={48} />
+                <div className="min-w-0 flex-1">
+                  <SkBar w={120 + (i % 3) * 24} h={14} />
+                  <SkBar w={200} h={12} className="mt-2" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div className="hidden lg:block">
+          <div className="flex items-center gap-5">
+            <SkCircle size={64} />
+            <div className="flex-1">
+              <SkBar w={200} h={24} />
+              <SkBar w={160} h={14} className="mt-2" />
+            </div>
+            <SkBlock className="h-10 w-[140px]" />
+            <SkBlock className="-ml-3 h-10 w-[80px]" />
+          </div>
+          <SkBar w={64} h={14} className="mt-[58px]" />
+          <SkBar w={360} h={14} className="mt-3" />
+        </div>
       </div>
     </div>
   );
@@ -475,201 +330,191 @@ export function AutoscuoleVoicePage() {
   return <AutoscuoleVoicePageInner />;
 }
 
-function AutoscuoleVoicePageInner() {
+type Overview = { featureEnabled: boolean; lineOn: boolean; tasks: CallbackTask[] };
+/** L'ultima lettura, per autoscuola: tornando sulla pagina i dati ci sono già e si aggiornano sotto. */
+const lastOverview = new Map<string, Overview>();
 
+function AutoscuoleVoicePageInner() {
   const router = useRouter();
   const pathname = usePathname() ?? "";
+  const toast = useFeedbackToast();
+  const companyId = useAtomValue(companyAtom)?.id ?? "";
 
-  const [loading, setLoading] = React.useState(true);
-  const [voiceFeatureEnabled, setVoiceFeatureEnabled] = React.useState(false);
-  const [voiceAssistantEnabled, setVoiceAssistantEnabled] = React.useState(false);
-  const [voiceCustomGreeting, setVoiceCustomGreeting] = React.useState("");
-
-  const [callbackTasks, setCallbackTasks] = React.useState<CallbackTask[]>([]);
-  const [callbacksLoaded, setCallbacksLoaded] = React.useState(false);
+  const [data, setData] = React.useState<Overview | null>(() => lastOverview.get(companyId) ?? null);
+  const [failed, setFailed] = React.useState(false);
   const [markingDone, setMarkingDone] = React.useState<string | null>(null);
-  const [infoTask, setInfoTask] = React.useState<CallbackTask | null>(null);
-  // Piano ui/009: sul desktop elenco a sinistra e chiamata aperta a destra; sul telefono il foglio.
+  // Sul desktop elenco a sinistra e chiamata aperta a destra; sul telefono il pannello del kit.
   const desktop = useIsDesktop();
   const [pickedId, setPickedId] = React.useState<string | null>(null);
+  const [panelTask, setPanelTask] = React.useState<CallbackTask | null>(null);
+  const [panelOpen, setPanelOpen] = React.useState(false);
 
-  // La pagina voice vive su /user/autoscuole/voice; le impostazioni della
-  // segretaria sono il pane "voice" dell'overlay Impostazioni.
-  const settingsUrl = `${pathname.replace(/\/voice\/?$/, "")}?tab=settings&pane=voice`;
-  const openSettings = () => router.push(settingsUrl);
+  // La pagina vive su /user/autoscuole/voice; le impostazioni sono il pane «voice» dell'overlay Impostazioni.
+  const openSettings = () => router.push(`${pathname.replace(/\/voice\/?$/, "")}?tab=settings&pane=voice`);
 
   React.useEffect(() => {
-    let active = true;
-    const load = async () => {
-      const res = await getAutoscuolaSettings();
-      if (!active) return;
-      if (res.success && res.data) {
-        setVoiceFeatureEnabled(Boolean(res.data.voiceFeatureEnabled));
-        setVoiceAssistantEnabled(Boolean(res.data.voiceAssistantEnabled));
-        setVoiceCustomGreeting(res.data.voiceCustomGreeting ?? "");
+    const ctrl = new AbortController();
+    void (async () => {
+      try {
+        const res = await fetch("/api/autoscuole/voice/overview", { signal: ctrl.signal, cache: "no-store" });
+        const json = (await res.json()) as { success: boolean; data?: Overview };
+        if (!json.success || !json.data) throw new Error("overview");
+        lastOverview.set(companyId, json.data);
+        setData(json.data);
+        setFailed(false);
+      } catch {
+        if (!ctrl.signal.aborted) setFailed(true);
       }
-      setLoading(false);
-    };
-    load();
-    return () => {
-      active = false;
-    };
-  }, []);
+    })();
+    return () => ctrl.abort();
+  }, [companyId]);
 
-  const loadCallbacks = React.useCallback(async () => {
-    const res = await getVoiceCallbackTasks("pending");
-    if (res.success && res.data) {
-      setCallbackTasks(res.data as CallbackTask[]);
-    }
-    setCallbacksLoaded(true);
-  }, []);
+  const tasks = data?.tasks ?? [];
+  const current = tasks.find((t) => t.id === pickedId) ?? tasks[0] ?? null;
 
-  React.useEffect(() => {
-    loadCallbacks();
-  }, [loadCallbacks]);
-
-  const handleMarkDone = React.useCallback(async (taskId: string) => {
+  const handleMarkDone = async (taskId: string) => {
     setMarkingDone(taskId);
     const res = await markVoiceCallbackTaskDone(taskId);
-    if (res.success) {
-      setCallbackTasks((prev) => prev.filter((t) => t.id !== taskId));
-    }
     setMarkingDone(null);
-  }, []);
-
-  const current = callbackTasks.find((t) => t.id === pickedId) ?? callbackTasks[0] ?? null;
-
-  const greeting = voiceCustomGreeting.trim();
-  const { text: typedGreeting } = useTypewriter(greeting);
-
+    if (!res.success) {
+      toast.error({ description: res.message ?? "Chiamata non aggiornata." });
+      return;
+    }
+    setPanelOpen(false);
+    setData((prev) => {
+      if (!prev) return prev;
+      const next = { ...prev, tasks: prev.tasks.filter((t) => t.id !== taskId) };
+      lastOverview.set(companyId, next);
+      return next;
+    });
+  };
 
   return (
     <PageWrapper title="Segretaria" subTitle="Assistente vocale AI inbound" hideHero>
       <div className="relative w-full" data-testid="autoscuole-voice-page">
-        <div className="page-in-shell space-y-5">
-          {/* Header: rende subito, skeleton solo sotto. Spenta, il titolo sta nella colonna di sinistra (piano ui/009). */}
-          {loading || voiceFeatureEnabled ? <PageHeader
-            title="Segretaria"
-            actions={
-              loading ? (
-                <Skeleton className="h-10 w-[150px] rounded-3xl" />
-              ) : voiceFeatureEnabled ? (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="bare"
-                  onClick={openSettings}
-                  className="gap-2 px-5 py-2.5 text-sm"
-                >
-                  <Settings className="size-4" strokeWidth={1.8} />
-                  Impostazioni
-                </Button>
-              ) : undefined
-            }
-          /> : null}
-
-          {loading ? (
-            <VoicePageSkeleton />
-          ) : !voiceFeatureEnabled ? (
-            /* ── Feature NOT enabled: pitch + richiesta attivazione ── */
-            <FadeIn>
+        <div className="page-in-shell">
+          <Reveal ready={Boolean(data) || failed} skeleton={<VoicePageSkeleton />}>
+            {!data ? (
+              <p className="py-24 text-center text-[16px] text-ink-2">La Segretaria non si è caricata. Ricarica la pagina.</p>
+            ) : !data.featureEnabled ? (
               <VoiceInactiveState />
-            </FadeIn>
-          ) : (
-            /* ── Feature enabled ── */
-            <FadeIn>
-              {!voiceAssistantEnabled && (
-                <LeadCard
-                  className="mb-8"
-                  art="/images/nav/segretaria-3d.png"
-                  title="La linea è spenta"
-                  sub="La segretaria non risponde alle chiamate"
-                  cta="Attiva linea"
-                  // con una chiamata aperta la primaria è «Chiama»
-                  ctaVariant={callbackTasks.length ? "secondary" : "primary"}
-                  onCta={openSettings}
-                />
-              )}
-              <div className="lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-12">
-                <div className="lg:sticky lg:top-[108px]">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">Da richiamare</h2>
-                    {callbackTasks.length ? <span className="text-[16px] tabular-nums text-ink-2">{callbackTasks.length}</span> : null}
-                  </div>
-                  <div className="mt-3">
-                    {!callbacksLoaded ? (
-                      <CallbackRowsSkeleton />
-                    ) : callbackTasks.length === 0 ? (
-                      <div className="v2-fade flex min-h-[76px] items-center gap-4 border-b border-line py-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica */}
-                        <img src="/images/nav/segretaria-3d.png" alt="" className="size-12 shrink-0 object-contain" draggable={false} />
-                        <span className="text-[16px] leading-5 text-ink">Nessuna chiamata da richiamare</span>
-                      </div>
-                    ) : (
-                      <div className="v2-fade">
-                        {callbackTasks.map((task) => {
-                          const displayName = task.student?.name ?? task.phoneNumber;
-                          const on = desktop && current?.id === task.id;
+            ) : (
+              <>
+                <div className="flex min-h-12 items-center">
+                  <h1 className={cn(TITLE, "mr-auto")}>Segretaria</h1>
+                  <button
+                    type="button"
+                    onClick={openSettings}
+                    aria-label="Impostazioni della Segretaria"
+                    className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-tile"
+                  >
+                    <IconSettings size={22} stroke={1.6} />
+                  </button>
+                </div>
+
+                {data.lineOn ? null : (
+                  <LeadCard
+                    className="mt-6"
+                    art="/images/nav/segretaria-3d.png"
+                    title="La linea è spenta"
+                    sub="La segretaria non risponde alle chiamate"
+                    cta="Attiva linea"
+                    // con una chiamata aperta la primaria è «Chiama»
+                    ctaVariant={tasks.length ? "secondary" : "primary"}
+                    onCta={openSettings}
+                  />
+                )}
+
+                {current ? (
+                  <div className={cn(data.lineOn ? "mt-6" : "mt-10", COLS)}>
+                    <div className="lg:sticky lg:top-[108px]">
+                      <h2 className={H2}>
+                        Da richiamare <span className="font-normal tabular-nums text-ink-2">{tasks.length}</span>
+                      </h2>
+                      <div className="mt-3">
+                        {tasks.map((task) => {
+                          const on = desktop && current.id === task.id;
                           return (
                             <button
                               key={task.id}
                               type="button"
                               data-testid="voice-callback-row"
                               aria-current={on || undefined}
-                              onClick={() => (desktop ? setPickedId(task.id) : setInfoTask(task))}
+                              onClick={() => {
+                                if (desktop) return setPickedId(task.id);
+                                setPanelTask(task);
+                                setPanelOpen(true);
+                              }}
                               className={cn(
-                                "-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3 text-left transition-colors duration-150 ease-v2 hover:bg-tile",
-                                on && "bg-tile",
+                                "-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3 text-left transition-colors duration-150 ease-v2 hover:bg-[#f7f7f7]",
+                                on && "bg-[#f2f2f2] hover:bg-[#f2f2f2]",
                               )}
                             >
                               <CallerFace task={task} size={48} />
                               <span className="min-w-0 flex-1">
-                                <span className="block truncate text-[16px] leading-5 text-ink">{displayName}</span>
-                                <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">
-                                  {formatCallbackTime(task.createdAt)} · {task.reason}
+                                <span className="flex items-baseline gap-3">
+                                  <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-ink">
+                                    {task.student?.name ?? task.phoneNumber}
+                                  </span>
+                                  <span className="shrink-0 text-[14px] leading-[18px] tabular-nums text-ink-2">
+                                    {formatCallbackTime(task.call?.startedAt ?? task.createdAt)}
+                                  </span>
                                 </span>
+                                <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">{task.reason}</span>
                               </span>
                             </button>
                           );
                         })}
                       </div>
-                    )}
-                  </div>
-
-                  {/* Il saluto letto a ogni chiamata */}
-                  <section className="mt-10">
-                    <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">Saluto</h2>
-                    <p className="mt-2 line-clamp-3 min-h-[24px] text-[16px] leading-6 text-ink-2">
-                      {greeting ? <>&ldquo;{typedGreeting}&rdquo;</> : "Saluto standard della segretaria"}
-                    </p>
-                    <Button type="button" variant="secondary" size="sm" onClick={openSettings} className="mt-4">
-                      {greeting ? "Modifica" : "Personalizza"}
-                    </Button>
-                  </section>
-                </div>
-
-                {desktop ? (
-                  current ? (
-                    <CallDetail
-                      key={current.id}
-                      task={current}
-                      busy={markingDone === current.id}
-                      onDone={() => void handleMarkDone(current.id)}
-                    />
-                  ) : callbacksLoaded ? (
-                    <div className="v2-fade grid min-h-[360px] place-items-center rounded-card bg-[#f7f7f7] text-[16px] text-ink-2">
-                      Nessuna chiamata aperta
                     </div>
-                  ) : (
-                    <CallDetailSkeleton />
-                  )
-                ) : null}
-              </div>
-            </FadeIn>
-          )}
+
+                    <div className="hidden lg:block">
+                      <CallDetail
+                        key={current.id}
+                        task={current}
+                        busy={markingDone === current.id}
+                        onDone={() => void handleMarkDone(current.id)}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid min-h-[44vh] place-items-center content-center gap-4 text-center">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica */}
+                    <img src="/images/nav/segretaria-3d.png" alt="" className="size-24 object-contain" draggable={false} />
+                    <h2 className={H2}>Nessuno da richiamare</h2>
+                  </div>
+                )}
+              </>
+            )}
+          </Reveal>
         </div>
-        {/* ── Modal Info chiamata ── */}
-        <CallInfoModal task={infoTask} onClose={() => setInfoTask(null)} />
+
+        <SidePanel
+          open={panelOpen && !desktop}
+          onClose={() => setPanelOpen(false)}
+          contentKey={panelTask?.id ?? "none"}
+          footer={
+            panelTask ? (
+              <div className="grid w-full grid-cols-2 gap-3">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  loading={markingDone === panelTask.id}
+                  onClick={() => void handleMarkDone(panelTask.id)}
+                >
+                  Fatta
+                </Button>
+                <a href={telHref(panelTask.phoneNumber)} data-cta="" className={cn(CALL_CTA, "h-12 px-6 text-[16px]")}>
+                  Chiama
+                </a>
+              </div>
+            ) : null
+          }
+        >
+          {panelTask ? (
+            <CallDetail task={panelTask} busy={false} onDone={() => undefined} inPanel />
+          ) : null}
+        </SidePanel>
       </div>
     </PageWrapper>
   );

@@ -142,78 +142,6 @@ button.card:hover {
   color: var(--ink);
   margin: 32px 0 4px;
 }
-.lesson {
-  display: grid;
-  grid-template-columns: 56px minmax(0, 1fr) auto;
-  gap: 16px;
-  align-items: center;
-  width: calc(100% + 32px);
-  margin: 0 -16px;
-  padding: 14px 16px;
-  min-height: 76px;
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: none;
-  border: 0;
-  border-radius: var(--r);
-  cursor: pointer;
-  position: relative;
-  transition: background-color 150ms ease;
-}
-.lesson::after {
-  content: "";
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 0;
-  height: 1px;
-  background: var(--line);
-}
-.lesson:hover,
-.lessonOn {
-  background: var(--hover);
-}
-.lesson:hover::after,
-.lessonOn::after {
-  opacity: 0;
-}
-.day b {
-  display: block;
-  font-size: 22px;
-  line-height: 26px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.day span {
-  font-size: 13px;
-  color: var(--ink2);
-}
-.when {
-  font-size: 16px;
-  font-variant-numeric: tabular-nums;
-}
-.struck {
-  text-decoration: line-through;
-  color: var(--ink2);
-}
-.sub {
-  font-size: 14px;
-  color: var(--ink2);
-  margin-top: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.state {
-  font-size: 15px;
-  color: var(--ink2);
-  white-space: nowrap;
-}
-.todo {
-  color: var(--ink);
-  font-weight: 500;
-}
 .empty {
   font-size: 16px;
   color: var(--ink2);
@@ -469,14 +397,6 @@ button.card:hover {
   .cols > * + * {
     margin-top: 32px;
   }
-  .lesson {
-    grid-template-columns: 44px minmax(0, 1fr);
-    row-gap: 2px;
-  }
-  .lesson .state {
-    grid-column: 2;
-    font-size: 14px;
-  }
   .topic {
     grid-template-columns: minmax(0, 1fr) 80px 40px;
   }
@@ -727,15 +647,7 @@ button.card:hover {
   flex: none;
   max-width: 100%;
 }
-/* copertina della guida con Road: la miniatura grande, con la CTA dentro la cornice */
-.cover {
-  position: relative;
-  aspect-ratio: 400 / 240;
-  margin: 0 0 20px;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #f7f7f4;
-}
+/* «Apri su Road», dentro la cornice della mappa */
 .coverCta {
   position: absolute;
   right: 12px;
@@ -751,6 +663,21 @@ button.card:hover {
   font-weight: 600;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
   transition: background-color 200ms var(--ease);
+}
+.lineCta {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #f2f2f2;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 200ms var(--ease);
+}
+.lineCta:hover {
+  background: #e8e8e8;
 }
 .coverCta:hover {
   background: #f7f7f7;
