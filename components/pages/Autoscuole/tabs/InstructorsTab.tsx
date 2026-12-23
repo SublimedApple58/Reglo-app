@@ -237,6 +237,7 @@ export default function InstructorsTab({
                     title={missing.length === 1 ? `${missing[0].name} non ha ancora gli orari` : `${missing.length} istruttori senza orari`}
                     sub="Senza la settimana tipo non ricevono prenotazioni"
                     cta="Imposta gli orari"
+                    ctaVariant="secondary"
                     onClick={() => open(missing[0].id)}
                     onCta={() => {
                       open(missing[0].id);

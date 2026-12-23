@@ -321,7 +321,7 @@ export function AdminUsersPage({
             </DropdownMenu>
           )}
           {isAdmin && (
-            <Button type="button" onClick={() => setCreateOpen(true)}>
+            <Button type="button" className="page-cta" onClick={() => setCreateOpen(true)}>
               <IconPlus aria-hidden size={20} stroke={1.8} />
               Crea utente
             </Button>

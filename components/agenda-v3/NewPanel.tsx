@@ -77,7 +77,6 @@ function TypeSeg({ value, onChange, groups }: { value: NewType; onChange: (t: Ne
   return (
     <SegmentedControl
       fluid
-      className={s.segLg}
       value={shown}
       onChange={(t) => {
         setShown(t);
@@ -532,7 +531,6 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           <div style={{ marginTop: 12 }}>
             <SegmentedControl
               fluid
-              className={s.segLg}
               value={String(dur)}
               onChange={(v) => c.onSeed({ ...seed, slot: { ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) } })}
               options={durationOptions(lessonDurations(boot, slot.instructorId), dur)}
@@ -576,7 +574,6 @@ export function useNew(c: NewCtx | null): PanelContent | null {
             <div style={{ marginTop: 12 }}>
               <SegmentedControl
                 fluid
-                className={s.segLg}
                 value={String(weeks)}
                 onChange={(v) => setWeeks(Number(v))}
                 options={[2, 4, 6, 8].map((w) => ({ value: String(w), label: `${w} sett.` }))}

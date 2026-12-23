@@ -774,12 +774,6 @@ export function useFormer({
     }
     return {
       key: "former-guide",
-      footer:
-        filter === "unpaid" && unpaidIds.length > 1 ? (
-          <Btn variant="primary" size="lg" block loading={busy === "all"} onClick={() => void setPaid(unpaidIds, "paid")}>
-            Segna tutte come pagate
-          </Btn>
-        ) : undefined,
       body: (
         <>
           <Back onClick={() => setStep(d.name ? { v: "main" } : { v: "nome" })} />
@@ -847,8 +841,16 @@ export function useFormer({
             <h3 className={s.num}>{d.unpaidCount === 1 ? "1 guida da pagare" : `${d.unpaidCount} guide da pagare`}</h3>
             {lastUnpaid && <p>L&apos;ultima il {dayMonthYear(lastUnpaid)}</p>}
             {unpaidIds.length > 0 ? (
-              <Btn variant="primary" size="lg" block loading={busy === "all"} onClick={() => void setPaid(unpaidIds, "paid")}>
-                {unpaidIds.length === 1 ? "Segna come pagata" : "Segna come pagate"}
+              <Btn
+                variant="secondary"
+                size="lg"
+                block
+                onClick={() => {
+                  setFilter("unpaid");
+                  setStep({ v: "guide" });
+                }}
+              >
+                {unpaidIds.length === 1 ? "Vedi la guida" : "Vedi le guide"}
               </Btn>
             ) : (
               <p>Pagamento automatico: si salda dall&apos;app.</p>

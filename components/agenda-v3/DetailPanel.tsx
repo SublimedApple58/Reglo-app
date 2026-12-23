@@ -119,7 +119,6 @@ export function PresenceSeg({ value, onChange, disabled }: { value: Presence | n
     <div style={disabled ? { pointerEvents: "none", opacity: 0.6 } : undefined}>
       <SegmentedControl
         fluid
-        className={cn(s.segLg, value === "present" && s.presYes, value === "absent" && s.presNo)}
         value={value}
         onChange={onChange}
         options={[
@@ -368,8 +367,7 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
                 <p className={s.lbl}>{it.label}</p>
                 <SegmentedControl
                   fluid
-                  className={s.segLg}
-                  value={v == null ? null : String(v)}
+                        value={v == null ? null : String(v)}
                   onChange={(x) => setDraft((d) => ({ ...d, evaluations: { ...(d.evaluations ?? {}), [it.id]: Number(x) } }))}
                   options={opts}
                 />
@@ -639,7 +637,6 @@ export function CancelSheet({
           <p className={s.lbl}>Chi l&apos;ha chiesto</p>
           <SegmentedControl
             fluid
-            className={s.segLg}
             value={fault}
             onChange={setFault}
             options={[
@@ -941,7 +938,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
                 </span>
                 {can && row && (
                   <SegmentedControl
-                    className={cn(s.segOut, value === "idoneo" && s.outYes, value === "respinto" && s.outNo)}
+                    className={s.segOut}
                     value={value}
                     onChange={(v) => setOutcomes((o) => ({ ...o, [row.id]: v }))}
                     options={[

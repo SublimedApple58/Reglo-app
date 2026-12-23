@@ -18,7 +18,6 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { Btn, SidePanel, TextLink } from "@/components/agenda-v3/kit";
 import { EntryBody } from "@/components/pages/Autoscuole/fascicolo/FascicoloEntryDialog";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
 import t from "./tabs.module.css";
@@ -37,6 +36,9 @@ export function loadFascicolo(studentId: string, force = false) {
     });
   return e.inflight;
 }
+
+/** I dati ci sono (anche in errore)? Un solo stato di caricamento, tenuto dalla scheda. */
+export const fascicoloLoaded = (studentId: string) => cache.get(studentId)?.data !== undefined;
 
 export function FascicoloTab({
   studentId,
@@ -73,7 +75,7 @@ export function FascicoloTab({
   if (entry) last.current = entry;
   const shown = entry ?? last.current;
 
-  if (view === undefined) return <FascicoloSkeleton />;
+  if (view === undefined) return null; // lo skeleton lo tiene la scheda (`Reveal`)
   if (view === null)
     return (
       <div className={t.pane}>
@@ -161,34 +163,6 @@ export function FascicoloTab({
           </SidePanel>,
           host,
         )}
-    </div>
-  );
-}
-
-function FascicoloSkeleton() {
-  return (
-    <div aria-hidden>
-      <div className={t.hero}>
-        <div>
-          <SkBar w={180} h={20} />
-          <p style={{ marginTop: 10 }}>
-            <SkBar w={240} h={12} />
-          </p>
-        </div>
-      </div>
-      <div className={t.cols}>
-        {[0, 1].map((c) => (
-          <section key={c}>
-            <SkBar w={120} h={22} />
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className={cn(t.item, t.itemStatic)}>
-                <SkBar w={140} h={14} />
-                <SkBar w={80} h={14} />
-              </div>
-            ))}
-          </section>
-        ))}
-      </div>
     </div>
   );
 }

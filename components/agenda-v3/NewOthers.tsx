@@ -64,7 +64,6 @@ function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; dur
       <div style={{ marginTop: 12 }}>
         <SegmentedControl
           fluid
-          className={s.segLg}
           value={String(dur)}
           onChange={(v) => c.onSlot({ ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) })}
           options={durationOptions(durations, dur)}
@@ -359,7 +358,6 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
             <div style={{ marginTop: 12 }}>
               <SegmentedControl
                 fluid
-                className={s.segLg}
                 value={String(weeks)}
                 onChange={(v) => setWeeks(Number(v))}
                 options={WEEKS.map((w) => ({ value: String(w), label: `${w} sett.` }))}
@@ -598,7 +596,6 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
           <div className={s.sec}>
             <SegmentedControl
               fluid
-              className={s.segLg}
               value={kind}
               onChange={(k) => setKind(k as "standard" | "moto")}
               options={[

@@ -182,7 +182,7 @@ export function PrimaryButton({ children, onClick, testId }: { children: React.R
       type="button"
       onClick={onClick}
       data-testid={testId}
-      className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-[#222222] px-6 text-[16px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-black active:scale-[0.98]"
+      className="page-cta inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-[#222222] px-6 text-[16px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-black active:scale-[0.98]"
     >
       {children}
     </button>

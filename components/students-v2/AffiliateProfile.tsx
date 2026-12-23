@@ -254,11 +254,6 @@ export function AffiliateProfile({
           </div>
         </aside>
         <div className={p.main}>
-          <nav className={p.tabs} aria-label="Scheda allievo">
-            <button type="button" className={cn(p.tab, p.tabOn)} aria-current="page">
-              Panoramica
-            </button>
-          </nav>
           <div className={p.tiles}>
             <button type="button" className={p.tile} onClick={() => open("percorso")}>
               <TileIcon src={TILE_3D.percorso} />

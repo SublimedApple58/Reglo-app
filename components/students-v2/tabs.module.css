@@ -7,7 +7,7 @@
  */
 
 .pane {
-  animation: paneIn 180ms var(--ease) both;
+  animation: paneIn 240ms var(--ease) both;
 }
 @keyframes paneIn {
   from {
@@ -223,6 +223,7 @@ button.card:hover {
 /* ── due colonne (Fascicolo, Quiz) ───────────────────────────────────────── */
 
 .cols {
+  isolation: isolate;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 48px;
@@ -250,26 +251,28 @@ button.card:hover {
   border-bottom: 1px solid var(--line);
   border-radius: 0;
   cursor: pointer;
-  transition: background-color 150ms ease, padding 150ms var(--ease);
+  position: relative;
 }
-.item:hover,
-.itemOn {
-  background: var(--hover);
+/* passaggio sobrio: solo un grigio tenuissimo dietro la riga, niente si muove */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0 -12px;
+  z-index: -1;
   border-radius: var(--r);
-  padding: 0 16px;
-  margin: 0 -16px;
-  width: calc(100% + 32px);
-  border-bottom-color: transparent;
+  background: var(--hover);
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+.item:hover::before,
+.itemOn::before {
+  opacity: 1;
 }
 .itemStatic {
   cursor: default;
 }
-.itemStatic:hover {
-  background: none;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  border-bottom-color: var(--line);
+.itemStatic:hover::before {
+  opacity: 0;
 }
 .item > span:last-child {
   color: var(--ink2);
@@ -671,5 +674,44 @@ button.card:hover {
   }
   .qzGrid {
     grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* ── tab Guide (review 23/12/2026): stesso ritmo della tab Quiz ── */
+.block {
+  margin-bottom: 40px;
+}
+.blockHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  margin: 40px 0 16px;
+}
+.blockHead .qzTitle {
+  margin: 0;
+}
+.pane > .block:first-child > .blockHead:first-child,
+.pane > .listHead:first-child {
+  margin-top: 0;
+}
+.level {
+  padding: 16px 0;
+}
+.level .qzName {
+  margin-top: 0;
+}
+.level small {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--ink2);
+}
+@media (min-width: 761px) {
+  /* una o due righe di testo, stessa altezza: lo skeleton combacia sempre */
+  .hero {
+    min-height: 106px;
+    box-sizing: border-box;
   }
 }

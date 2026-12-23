@@ -26,7 +26,8 @@ import { Back, LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type
 import { paymentTrailSummary } from "@/components/pages/Autoscuole/LessonPaymentTrail";
 import { LessonRoadSection, useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { SkBar } from "@/components/ui/skeleton-v2";
+import { Reveal } from "@/components/ui/skeleton-v2";
+import { GuidesSkeleton, rememberGuideBlocks } from "./ProfileSkeleton";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   coverAppointmentWithLessonCredit,
@@ -40,6 +41,7 @@ import { studentEvaluationLevels } from "@/lib/autoscuole/evaluation-sheet";
 import { canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
+import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
@@ -115,17 +117,22 @@ const FILTERS: Array<{ k: Filter; label: string; test: (l: Lesson, manual: boole
 /* ── voci del pagellino: una GET per sessione, condivisa fra le schede ───── */
 
 let sheetCache: Promise<{ enabled: boolean; items: EvalItem[] } | null> | null = null;
+let sheetValue: { enabled: boolean; items: EvalItem[] } | null | undefined;
 function loadEvalSheet() {
   sheetCache ??= fetch("/api/autoscuole/evaluation-sheet", { cache: "no-store" })
     .then((r) => r.json().catch(() => null))
     .then((r: { success?: boolean; data?: { enabled: boolean; items: Array<EvalItem & { archived?: boolean }> } } | null) =>
       r?.success && r.data ? { enabled: r.data.enabled, items: r.data.items.filter((i) => !i.archived) } : null,
     )
-    .catch(() => null);
+    .catch(() => null)
+    .then((v) => (sheetValue = v));
   return sheetCache;
 }
+/** Parte all'apertura della scheda: quando si apre «Guide» il pagellino c'è già. */
+export const warmEvalSheet = () => loadEvalSheet();
+export const evalSheetLoaded = () => sheetValue !== undefined;
 function useEvalSheet(enabled: boolean) {
-  const [v, setV] = React.useState<{ enabled: boolean; items: EvalItem[] } | null>(null);
+  const [v, setV] = React.useState<{ enabled: boolean; items: EvalItem[] } | null>(() => sheetValue ?? null);
   React.useEffect(() => {
     if (!enabled) return;
     let live = true;
@@ -149,6 +156,10 @@ export function GuidesTab({
   availableCredits,
   creditUnitMinutes,
   host,
+  ready,
+  road,
+  openId,
+  setOpenId,
   patchLesson,
   reload,
   onChanged,
@@ -163,14 +174,19 @@ export function GuidesTab({
   creditUnitMinutes: boolean;
   /** Dove montare il pannello: fuori dalla pagina, che con la sua animazione farebbe da contenitore ai fissi. */
   host: HTMLElement | null;
+  /** Tutti i dati della tab ci sono. Il pannello della guida funziona anche prima (da «Da pagare»). */
+  ready: boolean;
+  /** Road dell'allievo, già chiesto dalla scheda. */
+  road: ReturnType<typeof useStudentRoad>;
+  /** Guida aperta: la decide la scheda, che la apre anche da «Da pagare» in Panoramica. */
+  openId: string | null;
+  setOpenId: (id: string | null) => void;
   patchLesson: (id: string, patch: Partial<Lesson>) => void;
   reload: () => Promise<unknown>;
   onChanged: (patch?: { studentPhase?: string; licenseNumber?: string | null }) => void;
 }) {
   const [filter, setFilter] = React.useState<Filter>("all");
-  const [openId, setOpenId] = React.useState<string | null>(null);
   const [side, setSide] = React.useState<null | "road" | "pagellino">(null);
-  const road = useStudentRoad(studentId, true);
   const sheet = useEvalSheet(true);
   const now = Date.now();
   // Piano ui/009: sul desktop le guide sono una tabella, sotto `lg` restano le righe del mobile.
@@ -200,17 +216,24 @@ export function GuidesTab({
 
   /* in cima: «Dove sbaglia» (Road) e «Pagellino» */
   const hotspots = React.useMemo(() => road.data?.hotspots ?? [], [road.data]);
-  const byLabel = React.useMemo(() => {
-    const m = new Map<string, number>();
-    for (const h of hotspots) m.set(h.label, (m.get(h.label) ?? 0) + h.errors);
-    return [...m.entries()].sort((a, b) => b[1] - a[1]);
+  const byKind = React.useMemo(() => {
+    const m = new Map<string, { kind: string; label: string; errors: number }>();
+    for (const h of hotspots) {
+      const cur = m.get(h.label) ?? { kind: h.kind, label: h.label, errors: 0 };
+      cur.errors += h.errors;
+      m.set(h.label, cur);
+    }
+    return [...m.values()].sort((a, b) => b.errors - a.errors).slice(0, 5);
   }, [hotspots]);
   const levels = React.useMemo(
     () => (sheet?.enabled && lessons ? studentEvaluationLevels(lessons, sheet.items) : null),
     [sheet, lessons],
   );
-  const showRoad = byLabel.length > 0;
-  const showLevels = Boolean(levels && levels.items.length);
+
+  const nLevels = levels ? Math.min(5, levels.items.filter((i) => !i.archived).length) : 0;
+  React.useEffect(() => {
+    if (ready) rememberGuideBlocks(studentId, { levels: nLevels, spots: byKind.length });
+  }, [ready, studentId, nLevels, byKind.length]);
 
   const open = openId ? sorted.find((l) => l.id === openId) ?? null : null;
   const panelLesson = useLessonPanel({
@@ -242,48 +265,41 @@ export function GuidesTab({
   };
 
   return (
+    <>
+    <Reveal ready={ready} skeleton={<GuidesSkeleton studentId={studentId} />}>
     <div className={t.pane}>
-      {/* Road e pagellino: righe calme con «Vedi», non card a sé (Tiziano, 23/12/2026) */}
-      {(showRoad || showLevels) && (
-        <div className={cn(t.fade, "mb-6")}>
-          {showRoad && (
-            <div className={t.sess}>
-              <span className="min-w-0">
-                <b>Dove sbaglia</b>
-                <small className="block truncate">
-                  {byLabel
-                    .slice(0, 2)
-                    .map(([label, n]) => `${label} (${n})`)
-                    .join(" · ")}{" "}
-                  · da Road
-                </small>
-              </span>
-              <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("road"))}>
-                Vedi
-              </Btn>
-            </div>
-          )}
-          {showLevels && levels && (
-            <div className={t.sess}>
-              <span className="min-w-0">
-                <b>Pagellino</b>
-                <small className="block truncate">{levels.weakest ? `${levels.weakest.label} da rivedere` : `${levels.items.length} voci valutate`}</small>
-              </span>
-              <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("pagellino"))}>
-                Vedi
-              </Btn>
-            </div>
-          )}
-        </div>
+      {levels && levels.items.length > 0 && <LevelsBlock levels={levels} onAll={() => (setOpenId(null), setSide("pagellino"))} />}
+
+      {byKind.length > 0 && (
+        <section className={cn(t.block, t.fade)}>
+          <div className={t.blockHead}>
+            <h3 className={t.qzTitle}>Dove sbaglia</h3>
+            <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("road"))}>
+              Vedi le strade
+            </Btn>
+          </div>
+          <div className={t.qzGrid}>
+            {byKind.map((k) => (
+              <div key={k.label} className={t.qzCard}>
+                <div className={t.qzPhoto}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- simboli statici di Road, stessi file dell'app */}
+                  <img src={roadMarkerSymbol(k.kind)} alt="" className={t.qzIcon} draggable={false} />
+                </div>
+                <div className={t.qzName}>{k.label}</div>
+                <div className={t.qzPct}>{k.errors === 1 ? "1 volta" : `${k.errors} volte`}</div>
+              </div>
+            ))}
+          </div>
+        </section>
       )}
 
-      {lessons === null ? (
-        <GuidesSkeleton />
-      ) : sorted.length === 0 ? (
+      {sorted.length === 0 ? (
         <p className={t.empty}>Nessuna guida ancora.</p>
       ) : (
         <>
-          {/* le pill di filtro dell'app: un solo componente (`UnderlineTabs`, capsule del mobile) */}
+          {/* titolo a sinistra, filtri leggeri a destra: mai una seconda riga di schede sotto la navigazione */}
+          <div className={cn(t.blockHead, t.listHead)}>
+          <h3 className={t.qzTitle}>Tutte le guide</h3>
           <UnderlineTabs
             ariaLabel="Filtra le guide"
             value={filter}
@@ -297,6 +313,7 @@ export function GuidesTab({
               ),
             }))}
           />
+          </div>
           {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
           {desktop ? (
             <LessonsTable key={filter} months={months} showKind={shown.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0)} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
@@ -314,6 +331,8 @@ export function GuidesTab({
           )}
         </>
       )}
+    </div>
+    </Reveal>
 
       {host &&
         createPortal(
@@ -325,7 +344,7 @@ export function GuidesTab({
           </>,
           host,
         )}
-    </div>
+    </>
   );
 }
 
@@ -434,35 +453,6 @@ function LessonLine({ l, manual, now, on, onOpen }: { l: Lesson; manual: boolean
   );
 }
 
-function GuidesSkeleton() {
-  return (
-    <div aria-hidden>
-      <div className={t.chips}>
-        {[72, 84, 96, 72].map((w, i) => (
-          <SkBar key={i} w={w} h={40} style={{ borderRadius: 20 }} />
-        ))}
-      </div>
-      <p className={t.month}>
-        <SkBar w={80} h={12} />
-      </p>
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className={t.lesson} style={{ cursor: "default" }}>
-          <span className={t.day}>
-            <SkBar w={26} h={22} />
-          </span>
-          <span>
-            <SkBar w={120} h={14} />
-            <span style={{ display: "block", marginTop: 8 }}>
-              <SkBar w={200} h={12} />
-            </span>
-          </span>
-          <SkBar w={90} h={14} />
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* ── pannelli in cima: «Dove sbaglia», «Pagellino» ───────────────────────── */
 
 type Panel = { key: string; body: React.ReactNode; footer?: React.ReactNode; right?: React.ReactNode; sheet?: React.ReactNode };
@@ -490,7 +480,84 @@ function roadPanel(hotspots: NonNullable<ReturnType<typeof useStudentRoad>["data
   };
 }
 
-function levelsPanel(items: Array<{ itemId: string; label: string; scaleMax: number; score: number; lastAt: string | null; archived: boolean }>, sheetItems: EvalItem[]): Panel {
+type Level = { itemId: string; label: string; scaleMax: number; score: number; lastAt: string | null; archived: boolean };
+const dayMon = (iso: string) => `${new Date(iso).getDate()} ${MONTHS[new Date(iso).getMonth()].slice(0, 3)}`;
+/** Il voto in parole, come nell'app (`scoreWord` del mobile). */
+const scoreWord = (i: { score: number; scaleMax: number }) => {
+  const r = i.scaleMax > 0 ? i.score / i.scaleMax : 0;
+  return r >= 0.75 ? "Bene" : r >= 0.5 ? "Da rifinire" : "Da rivedere";
+};
+
+function LevelLine({ item: i }: { item: Level }) {
+  return (
+    <>
+      <div className={t.qzName} title={i.label}>
+        {i.label}
+      </div>
+      <div className={t.qzPct}>
+        {scoreWord(i)} · {i.score} su {i.scaleMax}
+      </div>
+      <span className={t.qzThin} aria-hidden>
+        <i style={{ transform: `scaleX(${i.scaleMax ? i.score / i.scaleMax : 0})` }} />
+      </span>
+    </>
+  );
+}
+
+/** Il pagellino come contenuto (stessa testa della tab Quiz): media, quante voci vanno bene, le più deboli. */
+function LevelsBlock({ levels, onAll }: { levels: { items: Level[]; average: number | null; scaleMax: number | null; notEvaluated: number }; onAll: () => void }) {
+  const items = levels.items.filter((i) => !i.archived);
+  if (!items.length) return null;
+  const good = items.filter((i) => scoreWord(i) === "Bene").length;
+  const share = items.reduce((n, i) => n + (i.scaleMax ? i.score / i.scaleMax : 0), 0) / items.length;
+  const weak = [...items].sort((a, b) => a.score / a.scaleMax - b.score / b.scaleMax).slice(0, 5);
+  const last = items.map((i) => i.lastAt).filter(Boolean).sort().at(-1) ?? null;
+  const more = items.length > weak.length || levels.notEvaluated > 0;
+  return (
+    <section className={cn(t.block, t.fade)}>
+      <div className={t.qzTop}>
+        <div className={t.qzHero}>
+          <div className={t.qzHeroTop}>
+            <b className={t.qzBig}>{levels.average != null ? levels.average.toFixed(1).replace(".", ",") : `${Math.round(share * 100)}%`}</b>
+            <span>{levels.scaleMax ? `Pagellino, media su ${levels.scaleMax}` : "Pagellino"}</span>
+          </div>
+          <span className={t.qzBar} aria-hidden>
+            <i style={{ transform: `scaleX(${share})` }} />
+          </span>
+        </div>
+        <div className={t.qzRows}>
+          <div className={t.qzRow}>
+            <span>Voci che vanno bene</span>
+            <b>
+              {good} di {items.length}
+            </b>
+          </div>
+          <div className={t.qzRow}>
+            <span>Ultimo voto</span>
+            <b>{last ? dayMon(last) : "—"}</b>
+          </div>
+        </div>
+      </div>
+      <div className={t.blockHead}>
+        <h3 className={t.qzTitle}>Voce per voce</h3>
+        {more && (
+          <Btn variant="secondary" onClick={onAll}>
+            Tutte le voci
+          </Btn>
+        )}
+      </div>
+      <div className={t.qzGrid}>
+        {weak.map((i) => (
+          <div key={i.itemId} className={t.qzCard}>
+            <LevelLine item={i} />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function levelsPanel(items: Level[], sheetItems: EvalItem[]): Panel {
   const rated = new Set(items.map((i) => i.itemId));
   const never = sheetItems.filter((i) => !rated.has(i.id));
   return {
@@ -503,12 +570,9 @@ function levelsPanel(items: Array<{ itemId: string; label: string; scaleMax: num
           {items
             .filter((i) => !i.archived)
             .map((i) => (
-              <div key={i.itemId} className={t.score}>
-                <span>{i.label}</span>
-                <span>
-                  {i.score} su {i.scaleMax}
-                  {i.lastAt ? ` · ${new Date(i.lastAt).getDate()} ${MONTHS[new Date(i.lastAt).getMonth()].slice(0, 3)}` : ""}
-                </span>
+              <div key={i.itemId} className={t.level}>
+                <LevelLine item={i} />
+                {i.lastAt ? <small>Il {dayMon(i.lastAt)}</small> : null}
               </div>
             ))}
           {never.map((i) => (
@@ -683,7 +747,6 @@ function useLessonPanel({
                 <p className={kit.lbl}>Esito</p>
                 <SegmentedControl
                   fluid
-                  className={cn(kit.segLg, cur === "idoneo" && kit.presYes, cur === "respinto" && kit.presNo)}
                   value={cur}
                   onChange={(v) => setOutcome(v)}
                   options={[
@@ -860,7 +923,6 @@ function useLessonPanel({
                 <p className={kit.lbl}>{it.label}</p>
                 <SegmentedControl
                   fluid
-                  className={kit.segLg}
                   value={v == null ? null : String(v)}
                   onChange={(x) => setDraft((d) => ({ ...d, evaluations: { ...(d.evaluations ?? {}), [it.id]: Number(x) } }))}
                   options={Array.from({ length: it.scaleMax }, (_, i) => ({ value: String(i + 1), label: String(i + 1) }))}
@@ -946,7 +1008,8 @@ function useLessonPanel({
             </p>
             {pay?.canToggle !== false && (
               <div className={t.cta}>
-                <Btn variant="primary" size="lg" block loading={busy === "pay"} onClick={() => void setPaid(true)}>
+                {/* con modifiche in attesa la primaria è «Salva» in fondo: mai due nere insieme */}
+                <Btn variant={dirty ? "secondary" : "primary"} size="lg" block loading={busy === "pay"} onClick={() => void setPaid(true)}>
                   Segna come pagata
                 </Btn>
               </div>

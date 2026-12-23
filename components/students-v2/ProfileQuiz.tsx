@@ -44,6 +44,8 @@ export function loadQuiz(studentId: string, force = false) {
     });
   return e.inflight;
 }
+/** I dati ci sono (anche in errore)? */
+export const quizLoaded = (studentId: string) => cache.get(studentId)?.data !== undefined;
 function useQuiz(studentId: string) {
   const [v, setV] = React.useState<QuizData | null | undefined>(() => cache.get(studentId)?.data);
   React.useEffect(() => {
@@ -107,20 +109,21 @@ export function QuizTab({
   if (data !== undefined && theoryEnabled !== null && !hasSeat && !d?.hasQuizAccess)
     return (
       <div className={t.pane}>
-        <div className={t.hero}>
-          <div>
-            <h3>Senza licenza quiz</h3>
-            <p>{firstName} potrà esercitarsi dall&apos;app quando gliela assegni.</p>
-          </div>
-          {canGrant && (
-            <Btn variant="primary" size="lg" loading={granting} onClick={onGrantSeat}>
-              Assegna la licenza
-            </Btn>
-          )}
-        </div>
+        <EmptyState
+          icon="libri"
+          title="Senza licenza quiz"
+          text={`${firstName} potrà esercitarsi dall'app quando gliela assegni.`}
+          action={
+            canGrant ? (
+              <Btn variant="secondary" size="lg" loading={granting} onClick={onGrantSeat}>
+                Assegna la licenza
+              </Btn>
+            ) : undefined
+          }
+        />
       </div>
     );
-  if (data === undefined || theoryEnabled === null) return <QuizSkeleton />;
+  if (data === undefined || theoryEnabled === null) return null; // lo skeleton lo tiene la scheda (`Reveal`)
   if (!d) return <p className={t.empty}>Non siamo riusciti a leggere i quiz. Riprova tra poco.</p>;
 
   const exams = d.recentSessions.filter((s) => s.mode === "EXAM" && s.completedAt).slice(0, 4);
@@ -327,43 +330,5 @@ function SalaPanel({ open, onClose, studentId, sala, onChanged }: { open: boolea
     >
       {body}
     </SidePanel>
-  );
-}
-
-function QuizSkeleton() {
-  return (
-    <div aria-hidden className={t.pane}>
-      <div className={t.qzHero}>
-        <div className={t.qzHeroTop}>
-          <SkBar w={110} h={44} />
-          <SkBar w={170} h={14} />
-        </div>
-        <SkBar w="100%" h={8} />
-      </div>
-      <div className={t.qzRows}>
-        {[0, 1].map((i) => (
-          <div key={i} className={t.qzRow}>
-            <SkBar w={150} h={14} />
-            <SkBar w={90} h={14} />
-          </div>
-        ))}
-      </div>
-      <div className={t.qzTitle}>
-        <SkBar w={130} h={22} />
-      </div>
-      <div className={t.qzGrid}>
-        {[0, 1, 2].map((i) => (
-          <div key={i} className={t.qzCard}>
-            <SkBlock className={t.qzPhoto} />
-            <div className={t.qzName}>
-              <SkBar w="70%" h={14} />
-            </div>
-            <div className={t.qzPct}>
-              <SkBar w="45%" h={12} />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }

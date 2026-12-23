@@ -797,15 +797,6 @@
 
 /* ── Segmentato grande (52 px) dentro pannello e fogli ───────────────────── */
 
-.segLg {
-  height: 52px;
-  padding: 4px !important;
-}
-.segLg button {
-  height: 44px !important;
-  font-size: 16px !important;
-}
-
 /* segmentato della toolbar (44 px, come l'anteprima) */
 .segMd {
   height: 44px;
@@ -1363,25 +1354,9 @@ button.it:active {
   font-weight: 600;
 }
 /* presenza: selettore incassato con tinta tenue verde/rosa */
-.presYes > span[aria-hidden],
-.outYes > span[aria-hidden] {
-  background: var(--ok-soft) !important;
-  box-shadow: none !important;
-}
-.presNo > span[aria-hidden],
-.outNo > span[aria-hidden] {
-  background: var(--ko-soft) !important;
-  box-shadow: none !important;
-}
 .segOut {
   width: 184px;
   flex: none;
-  height: 44px;
-  padding: 4px !important;
-}
-.segOut button {
-  height: 36px !important;
-  font-size: 15px !important;
 }
 .who {
   margin: 10px 0 0;

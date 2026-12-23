@@ -31,13 +31,13 @@ import {
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBar } from "@/components/ui/skeleton-v2";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { invalidateUserPhoto, useUserPhotoUrl } from "@/components/ui/user-photo";
 import {
   adjustAutoscuolaStudentLessonCredits,
   assignStudentToInstructor,
   setExamPriorityOverride,
-  setManualPaymentStatus,
   setStudentDefaultLocation,
   setStudentExamReady,
   toggleStudentBookingBlock,
@@ -61,9 +61,9 @@ import { cn } from "@/lib/utils";
 
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import type { Student, StudentsBoot } from "./model";
-import { FascicoloTab, loadFascicolo } from "./ProfileFascicolo";
-import { GuidesTab, type Lesson } from "./ProfileGuides";
-import { QuizTab, loadQuiz } from "./ProfileQuiz";
+import { FascicoloTab, fascicoloLoaded, loadFascicolo } from "./ProfileFascicolo";
+import { GuidesTab, evalSheetLoaded, warmEvalSheet, type Lesson } from "./ProfileGuides";
+import { QuizTab, loadQuiz, quizLoaded } from "./ProfileQuiz";
 import { useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import { patchProfile, useStudentProfile } from "./profile-cache";
 import {
@@ -81,7 +81,6 @@ import {
   payModeOf,
   placesLine,
   timeOf,
-  unpaidCard,
   unpaidLessons,
   weekdayLong,
   type Phase,
@@ -90,6 +89,8 @@ import {
 } from "./profile-model";
 import { patchBoot } from "./students-cache";
 import p from "./profile.module.css";
+import tb from "./tabs.module.css";
+import { FascicoloSkeleton, ProfileSkeleton, QuizSkeleton } from "./ProfileSkeleton";
 import s from "./students.module.css";
 import { BackGlyph } from "@/components/ui/v2/close-glyph";
 
@@ -388,25 +389,6 @@ export function StudentProfile({
   const back = sheet && PARENT[sheet] ? () => setSheet(PARENT[sheet]!) : null;
 
   /* ── azioni ───────────────────────────────────────────────────────────── */
-  const markPaid = async () => {
-    if (!unpaid.length || busy) return;
-    setBusy("pay");
-    let ok = 0;
-    for (const l of unpaid) {
-      const r = await setManualPaymentStatus({ appointmentId: l.id, status: "paid" });
-      if (failMsg(r)) break;
-      ok += 1;
-    }
-    const paidIds = new Set(unpaid.slice(0, ok).map((l) => l.id));
-    if (ok) {
-      patchReg((r) => ({ ...r, lessons: r.lessons.map((l) => (paidIds.has(l.id) ? { ...l, manualPaymentStatus: "paid" } : l)) }));
-      toast.success({ description: ok === 1 ? "Guida segnata pagata." : `${ok} guide segnate pagate.` });
-      onChanged();
-      void reload();
-    }
-    setBusy(null);
-  };
-
   const saveLicense = async () => {
     setBusy("license");
     const r = await updateStudentLicensePath({ studentId, licenseCategory: dLicense.c as LicenseCategory, transmission: dLicense.t as Transmission });
@@ -658,7 +640,11 @@ export function StudentProfile({
     typeof window === "undefined" ? "panoramica" : tabFromPane(new URLSearchParams(window.location.search).get("pane")),
   );
   const [visited, setVisited] = React.useState<Set<Tab>>(() => new Set([tab]));
+  // la guida aperta nel pannello: dalla lista delle guide o da «Da pagare» in Panoramica
+  const [lessonOpen, setLessonOpen] = React.useState<string | null>(null);
+  const [allUnpaid, setAllUnpaid] = React.useState(false);
   const setTab = React.useCallback((next: Tab) => {
+    setLessonOpen(null);
     setTabState(next);
     setVisited((v) => (v.has(next) ? v : new Set(v).add(next)));
     const q = new URLSearchParams(window.location.search);
@@ -666,11 +652,24 @@ export function StudentProfile({
     else q.set("pane", PANE_OF[next]);
     window.history.replaceState(window.history.state, "", `${pathname}?${q.toString()}`);
   }, [pathname]);
+  const [, bumpLoaded] = React.useState(0);
   // i dati delle tab partono subito, in parallelo: aprendole ci sono già
   React.useEffect(() => {
-    void loadQuiz(studentId);
-    if (gestionale) void loadFascicolo(studentId);
+    let live = true;
+    const seen = () => live && bumpLoaded((n) => n + 1);
+    void loadQuiz(studentId).then(seen);
+    void warmEvalSheet().then(seen);
+    if (gestionale) void loadFascicolo(studentId).then(seen);
+    return () => {
+      live = false;
+    };
   }, [studentId, gestionale]);
+  // con guide da pagare il pannello della guida serve già in Panoramica: resta montato anche quando sono saldate
+  const hasUnpaid = manual && unpaid.length > 0;
+  React.useEffect(() => {
+    if (hasUnpaid) setVisited((v) => (v.has("guide") ? v : new Set(v).add("guide")));
+  }, [hasUnpaid]);
+  const entered = React.useRef(false);
   const [panelHost, setPanelHost] = React.useState<HTMLDivElement | null>(null);
   const patchLesson = React.useCallback(
     (id: string, patch: Partial<Lesson>) => patchReg((r) => ({ ...r, lessons: r.lessons.map((l) => (l.id === id ? { ...l, ...patch } : l)) })),
@@ -697,52 +696,12 @@ export function StudentProfile({
   const waLink = buildWhatsAppLink(reg?.student.phone ?? row?.phone ?? null, waText);
   const [copied, setCopied] = React.useState(false);
 
-  /* ── testata: azioni ──────────────────────────────────────────────────── */
+  /* ── testata ──────────────────────────────────────────────────────────── */
   const manualBlock = blocked && blockReason !== "unpaid_threshold";
-  const acts: React.ReactNode[] = [];
-  if (manualBlock) {
-    acts.push(
-      <Btn key="unblock" variant="primary" className={p.actBtn} loading={busy === "block"} onClick={() => void setBlock(false)}>
-        Sblocca
-      </Btn>,
-      <Btn key="book" variant="secondary" className={p.actBtn} onClick={() => book("guida")}>
-        Prenota una guida
-      </Btn>,
-    );
-  } else if (examReady && phase === "PRATICA") {
-    acts.push(
-      <Btn key="exam" variant="primary" className={p.actBtn} onClick={() => book("esame")}>
-        Prenota l&apos;esame
-      </Btn>,
-      <Btn key="book" variant="secondary" className={p.actBtn} onClick={() => book("guida")}>
-        Prenota una guida
-      </Btn>,
-    );
-  } else {
-    acts.push(
-      <Btn key="book" variant="primary" className={p.actBtn} onClick={() => book("guida")}>
-        Prenota una guida
-      </Btn>,
-    );
-    if (waAllowed)
-      acts.push(
-        <Btn key="wa" variant="secondary" className={p.actBtn} onClick={() => open("whatsapp")}>
-          Benvenuto WhatsApp
-        </Btn>,
-      );
-  }
+  // blocco manuale e «pronto per l'esame» sono la card in evidenza: qui solo ciò che lì non c'è
+  const flag = blocked && !manualBlock ? "Bloccato per guide non pagate" : null;
 
-  const flag = manualBlock
-    ? blockUntil
-      ? `Bloccato fino al ${blockUntilInstantToDateLabel(blockUntil)}`
-      : "Prenotazioni bloccate"
-    : blocked
-      ? "Bloccato per guide non pagate"
-      : examReady && phase === "PRATICA"
-        ? "Pronto per l'esame"
-        : null;
-
-  /* ── card in evidenza: esame fissato, poi guide da pagare ─────────────── */
+  /* ── card in evidenza, una sola: blocco, esame fissato, pronto ─────────────── */
   const exam = reg?.nextExam ?? null;
   const lessonsAll = (reg?.lessons as Lesson[] | undefined) ?? null;
   const upcoming = lessonsAll
@@ -750,21 +709,24 @@ export function StudentProfile({
         .filter((l) => !l.cancelledAt && !l.cancellationKind && new Date(l.startsAt).getTime() > Date.now())
         .sort((a, b) => a.startsAt.localeCompare(b.startsAt))
     : null;
-  const roadData = useStudentRoad(studentId, phase !== "AWAITING" && phase !== "TEORIA").data;
-  const roadLine = (() => {
-    if (!roadData) return "";
-    const n = roadData.items.length;
-    if (!n) return "Nessuna guida registrata";
-    const worst = [...(roadData.hotspots ?? [])].sort((a, b) => b.errors - a.errors)[0];
-    return [n === 1 ? "1 guida registrata" : `${n} guide registrate`, worst ? `sbaglia su ${worst.label.toLowerCase()}` : null]
-      .filter(Boolean)
-      .join(" · ");
-  })();
+  const roadOn = phase !== "AWAITING" && phase !== "TEORIA";
+  const road = useStudentRoad(studentId, roadOn);
   const lessonLine = (l: Lesson) =>
     [timeOf(l.startsAt), l.durationMinutes ? `${l.durationMinutes} min` : null, l.instructorName ? `con ${l.instructorName}` : null, l.vehicleName]
       .filter(Boolean)
       .join(" · ");
-  const hero = exam ? (
+  const hero = manualBlock ? (
+    <div className={cn(p.hero, p.fade)}>
+      <img src="/images/v2/3d/barriera@3x.png" alt="" className={p.heroArt} draggable={false} />
+      <div className={p.heroTx}>
+        <h3>Prenotazioni bloccate</h3>
+        <p>{blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}`}</p>
+      </div>
+      <Btn variant="primary" className={p.heroBtn} loading={busy === "block"} onClick={() => void setBlock(false)}>
+        Sblocca
+      </Btn>
+    </div>
+  ) : exam ? (
     <div className={cn(p.hero, p.fade)}>
       <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
       <div className={p.heroTx}>
@@ -775,31 +737,16 @@ export function StudentProfile({
         Apri in agenda
       </Btn>
     </div>
-  ) : manual && unpaid.length > 0 ? (
-    (() => {
-      const c = unpaidCard(unpaid, unit);
-      return (
-        <div className={cn(p.hero, p.fade)}>
-          <img src="/images/v2/3d/biglietto@3x.png" alt="" className={p.heroArt} draggable={false} />
-          <div className={p.heroTx}>
-            <h3>{c.title}</h3>
-            <p>{c.when} · Pagamento in sede</p>
-          </div>
-          <Btn variant="primary" size="lg" className={p.heroBtn} loading={busy === "pay"} onClick={() => void markPaid()}>
-            {c.cta}
-          </Btn>
-        </div>
-      );
-    })()
-  ) : !profile && (row?.manualUnpaid ?? 0) > 0 ? (
-    <div className={p.hero} aria-hidden>
+  ) : examReady && phase === "PRATICA" ? (
+    <div className={cn(p.hero, p.fade)}>
+      <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
       <div className={p.heroTx}>
-        <SkBar w={180} h={18} />
-        <div style={{ marginTop: 10 }}>
-          <SkBar w={240} h={12} />
-        </div>
+        <h3>Pronto per l&apos;esame</h3>
+        <p>{reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data"}</p>
       </div>
-      <SkBar w={188} h={48} />
+      <Btn variant="primary" className={p.heroBtn} onClick={() => book("esame")}>
+        Prenota l&apos;esame
+      </Btn>
     </div>
   ) : null;
 
@@ -1547,7 +1494,7 @@ export function StudentProfile({
   }
 
   /* ── disegno ──────────────────────────────────────────────────────────── */
-  if (failed && !row && !profile) {
+  if (failed && !profile) {
     return (
       <div className={p.page} style={{ display: "block" }}>
         <button type="button" className={p.back} onClick={onBack}>
@@ -1567,6 +1514,8 @@ export function StudentProfile({
 
   const guides = reg?.lessons.length ?? null;
   const showGuides = phase !== "AWAITING" && phase !== "TEORIA";
+  const dueCount = reg ? unpaid.length : (row?.manualUnpaid ?? 0);
+  const dueShown = allUnpaid ? unpaid : unpaid.slice(0, 3);
   // «mai entrato» viene dalla lista (ultimo accesso), il resto dal registro
   const appLine = reg?.student.activatedAt
     ? `Nell'app dal ${dayMonthLong(reg.student.activatedAt)}`
@@ -1580,70 +1529,93 @@ export function StudentProfile({
   const appMuted = !reg?.student.activatedAt && Boolean(row?.neverAccessed || reg?.student.loginPhone);
   const placeName = row?.defaultLocationName ?? (row?.defaultLocationId ? locations.find((l) => l.id === row.defaultLocationId)?.name : null) ?? null;
 
+  /* ── UN solo stato di caricamento: la pagina entra quando c'è tutto, tab aperta compresa ── */
+  const tabReady: Record<Tab, boolean> = {
+    panoramica: true,
+    guide: Boolean(reg) && (!roadOn || road.data !== null) && evalSheetLoaded(),
+    fascicolo: !gestionale || fascicoloLoaded(studentId),
+    quiz: quizLoaded(studentId) && Boolean(boot),
+  };
+  const loadedNow = Boolean(profile && boot) && (!canWrite || wa !== undefined) && tabReady[tab];
+  // una volta entrata la testata resta: cambiando tab, lo skeleton è solo quello della tab
+  if (loadedNow) entered.current = true;
+  const pageReady = entered.current;
+  const tabItems = [
+    { key: "panoramica" as Tab, label: "Panoramica" },
+    ...(showGuides ? [{ key: "guide" as Tab, label: "Guide" }] : []),
+    ...(gestionale ? [{ key: "fascicolo" as Tab, label: "Fascicolo" }] : []),
+    { key: "quiz" as Tab, label: "Quiz" },
+  ];
+  const backBtn = (
+    <button type="button" className={p.back} onClick={onBack}>
+      <IcoBack />
+      Allievi
+    </button>
+  );
+  const skeleton = (
+    <ProfileSkeleton
+      back={backBtn}
+      shape={{
+        studentId,
+        name,
+        license: licenseLine(license),
+        flag,
+        email: person?.email ?? null,
+        phone: reg?.student.phone ?? row?.phone ?? null,
+        welcome: waAllowed,
+        place: locations.length > 0,
+        tabs: tabItems,
+        tab,
+        hours: hours ? hours.short.replace("/", " di ") : "0 di 6",
+        hero: Boolean(hero),
+        due: manual ? dueCount : 0,
+        tiles: tiles.map((x) => x.title),
+      }}
+    />
+  );
+
   return (
     <>
+    <Reveal ready={pageReady} skeleton={skeleton}>
     <div className={p.page} data-testid="student-profile-v2">
       {/* ── sinistra: identità ─────────────────────────────────────────── */}
       <aside className={p.side}>
-        <button type="button" className={p.back} onClick={onBack}>
-          <IcoBack />
-          Allievi
-        </button>
-        <div className={p.idc}>
-          <div className={p.idLeft}>
-            {person ? <Face name={name} src={photoUrl} size={96} className={p.avatar} /> : <SkCircle size={96} />}
-            {person ? <FitName text={name} /> : <div className={p.name}><SkBar w={160} h={24} /></div>}
-            <div className={p.lic}>{person ? licenseLine(license) : <SkBar w={120} h={12} />}</div>
-            {flag && (
-              <div className={p.flag}>
-                {examReady && !blocked && <IcoTick />}
-                {flag}
-              </div>
-            )}
-          </div>
-          <div className={p.stats}>
-            <div className={p.st}>
-              <b className={s.num}>{hours ? hours.short.replace("/", " di ") : <SkBar w={44} h={16} />}</b>
-              <span>{hours?.label ?? "Ore di guida"}</span>
-            </div>
-            <div className={p.st}>
-              <b className={s.num}>{guides !== null ? <span className={p.fade}>{guides}</span> : <SkBar w={28} h={20} />}</b>
-              <span>{guides === 1 ? "Guida" : "Guide"}</span>
-            </div>
-            <div className={p.st}>
-              <b>{person ? PHASE_LABEL[phase] : <SkBar w={64} h={20} />}</b>
-              <span>Fase</span>
-            </div>
-          </div>
-        </div>
-        <div className={p.acts} style={acts.length === 1 ? { gridTemplateColumns: "1fr" } : undefined}>
-          {acts}
+        {backBtn}
+        <div className={p.who}>
+          <Face name={name} src={photoUrl} size={96} className={p.avatar} />
+          <FitName text={name} />
+          <div className={p.lic}>{licenseLine(license)}</div>
+          {flag && <div className={p.flag}>{flag}</div>}
         </div>
         <div className={p.facts}>
           <div className={p.fact}>
             <LineIcon name="mail" size={22} />
-            <span>{person ? person.email || <span className={p.muted}>Nessuna email</span> : <SkBar w={180} h={12} />}</span>
+            <span>{person?.email || <span className={p.muted}>Nessuna email</span>}</span>
           </div>
           <div className={p.fact}>
             <LineIcon name="phone" size={22} />
-            {person ? (
-              (reg?.student.phone ?? row?.phone) ? (
-                <span>{reg?.student.phone ?? row?.phone}</span>
-              ) : (
-                <span>
-                  <span className={p.muted}>Nessun telefono</span>
-                  <button type="button" className={p.inline} onClick={() => reg && open("telefono")}>
-                    Aggiungi
-                  </button>
-                </span>
-              )
+            {(reg?.student.phone ?? row?.phone) ? (
+              <span>{reg?.student.phone ?? row?.phone}</span>
             ) : (
-              <SkBar w={140} h={12} />
+              <span>
+                <span className={p.muted}>Nessun telefono</span>
+                <button type="button" className={p.inline} onClick={() => reg && open("telefono")}>
+                  Aggiungi
+                </button>
+              </span>
             )}
           </div>
           <div className={p.fact}>
             <FactIcon>{I.phone}</FactIcon>
-            <span className={cn(appMuted && p.muted)}>{appLine ?? <SkBar w={160} h={12} />}</span>
+            <span className={cn(appMuted && p.muted)}>
+              {appLine}
+              {/* il benvenuto sta accanto a ciò che risolve: chi non è ancora nell'app */}
+              {waAllowed && appLine && (
+                <button type="button" className={p.factLink} onClick={() => reg && open("whatsapp")}>
+                  Invia il benvenuto su WhatsApp
+                </button>
+              )}
+            </span>
           </div>
           {locations.length > 0 && (
             <div className={p.fact}>
@@ -1656,27 +1628,64 @@ export function StudentProfile({
 
       {/* ── destra: Panoramica ─────────────────────────────────────────── */}
       <div className={p.main}>
-        <nav className={p.tabs} aria-label="Scheda allievo">
-          <button type="button" className={cn(p.tab, tab === "panoramica" && p.tabOn)} aria-current={tab === "panoramica" ? "page" : undefined} onClick={() => setTab("panoramica")}>
-            Panoramica
-          </button>
-          {showGuides && (
-            <button type="button" className={cn(p.tab, tab === "guide" && p.tabOn)} aria-current={tab === "guide" ? "page" : undefined} onClick={() => setTab("guide")}>
-              Guide {guides !== null ? <span className={cn(p.n, s.num, p.fade)}>{guides}</span> : <SkBar w={14} h={12} style={{ alignSelf: "center" }} />}
-            </button>
-          )}
-          {gestionale && (
-            <button type="button" className={cn(p.tab, tab === "fascicolo" && p.tabOn)} aria-current={tab === "fascicolo" ? "page" : undefined} onClick={() => setTab("fascicolo")}>
-              Fascicolo
-            </button>
-          )}
-          <button type="button" className={cn(p.tab, tab === "quiz" && p.tabOn)} aria-current={tab === "quiz" ? "page" : undefined} onClick={() => setTab("quiz")}>
-            Quiz
-          </button>
-        </nav>
+        <UnderlineTabs
+          line
+          ariaLabel="Scheda allievo"
+          className={p.nav}
+          value={tab}
+          onChange={setTab}
+          items={tabItems}
+        />
 
         <div hidden={tab !== "panoramica"}>
+          {/* i numeri come nella tab Quiz: uno grande con la barra, gli altri in riga */}
+          <div className={cn(tb.qzTop, p.kpi)}>
+            <div className={tb.qzHero}>
+              <div className={tb.qzHeroTop}>
+                <b className={tb.qzBig}>{hours ? hours.short.replace("/", " di ") : "—"}</b>
+                <span>{hours?.label ?? "Ore di guida"}</span>
+              </div>
+              <span className={tb.qzBar} aria-hidden>
+                <i style={{ transform: `scaleX(${hours?.ratio ?? 0})` }} />
+              </span>
+            </div>
+            <div className={tb.qzRows}>
+              <div className={tb.qzRow}>
+                <span>{guides === 1 ? "Guida in tutto" : "Guide in tutto"}</span>
+                <b>{guides}</b>
+              </div>
+              <div className={tb.qzRow}>
+                <span>Fase</span>
+                <b>{PHASE_LABEL[phase]}</b>
+              </div>
+            </div>
+          </div>
+
           {hero}
+
+          {/* «Da pagare»: una riga per guida, si apre e si segna una alla volta */}
+          {manual && dueCount > 0 && (
+            <section className={p.due}>
+              <h2 className={p.nextTitle}>
+                Da pagare <span className={cn(p.titleN, s.num)}>{dueCount}</span>
+              </h2>
+              {dueShown.map((l) => (
+                    <button key={l.id} type="button" className={cn(p.nextRow, p.fade)} onClick={() => setLessonOpen(l.id)}>
+                      <DayBox iso={l.startsAt} />
+                      <span className={p.nextTx}>
+                        <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
+                        <span>{lessonLine(l as Lesson)}</span>
+                      </span>
+                      <IcoChev className={p.roadChev} />
+                    </button>
+                  ))}
+              {reg && unpaid.length > 3 && !allUnpaid ? (
+                <Btn variant="secondary" className={p.nextAll} onClick={() => setAllUnpaid(true)}>
+                  Mostra tutte ({unpaid.length})
+                </Btn>
+              ) : null}
+            </section>
+          )}
 
           <div className={p.tiles}>
             {tiles.map((t) => (
@@ -1693,16 +1702,12 @@ export function StudentProfile({
           </div>
 
           {/* «Prossime guide» del mobile, SEMPRE: righe semplici; vuota = una riga discreta con «Prenota una guida» */}
-          {reg ? (
-            <section className={cn(p.next, p.fade)}>
+            <section className={p.next}>
               <h2 className={p.nextTitle}>Prossime guide</h2>
               {upcoming && upcoming.length ? (
                 upcoming.slice(0, 3).map((l) => (
                   <button key={l.id} type="button" className={p.nextRow} onClick={() => go({ tab: "agenda", date: toYmd(l.startsAt) })}>
-                    <span className={p.nextDay}>
-                      <b>{new Date(l.startsAt).getDate()}</b>
-                      <span>{new Date(l.startsAt).toLocaleDateString("it-IT", { month: "short" }).replace(".", "")}</span>
-                    </span>
+                    <DayBox iso={l.startsAt} />
                     <span className={p.nextTx}>
                       <span>{weekdayLong(l.startsAt).replace(/^./, (c) => c.toUpperCase())}</span>
                       <span>{lessonLine(l)}</span>
@@ -1723,40 +1728,9 @@ export function StudentProfile({
                 </Btn>
               ) : null}
             </section>
-          ) : (
-            <section className={p.next} aria-hidden>
-              <SkBar w={160} h={20} />
-              {[0, 1].map((i) => (
-                <div key={i} className={p.nextRow} style={{ cursor: "default" }}>
-                  <SkBar w={56} h={56} />
-                  <span className={p.nextTx}>
-                    <SkBar w={140} h={14} />
-                    <span style={{ marginTop: 8 }}>
-                      <SkBar w={200} h={12} />
-                    </span>
-                  </span>
-                </div>
-              ))}
-            </section>
-          )}
-
-          {/* riga-card Road come nel mobile: apre le guide con «Dove sbaglia» */}
-          {showGuides ? (
-            <button type="button" className={p.roadCard} onClick={() => setTab("guide")}>
-              <span className={p.roadThumb}>
-                {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica */}
-                <img src="/images/nav/road-3d.png" alt="" draggable={false} />
-              </span>
-              <span className={p.nextTx}>
-                <span className={p.roadTitle}>Road</span>
-                <span>{roadData === null ? <SkBar w={160} h={12} /> : roadLine}</span>
-              </span>
-              <IcoChev className={p.roadChev} />
-            </button>
-          ) : null}
         </div>
 
-        {visited.has("guide") && showGuides && (
+        {visited.has("guide") && (
           <div hidden={tab !== "guide"}>
             <GuidesTab
               studentId={studentId}
@@ -1767,7 +1741,11 @@ export function StudentProfile({
               phase={phase}
               availableCredits={credits?.availableCredits ?? 0}
               creditUnitMinutes={(credits?.unit ?? unit) === "minutes"}
-              host={tab === "guide" ? panelHost : null}
+              host={tab === "guide" || tab === "panoramica" ? panelHost : null}
+              ready={tabReady.guide}
+              road={road}
+              openId={lessonOpen}
+              setOpenId={setLessonOpen}
               patchLesson={patchLesson}
               reload={reload}
               onChanged={(patch) => {
@@ -1782,6 +1760,7 @@ export function StudentProfile({
         )}
         {visited.has("fascicolo") && gestionale && (
           <div hidden={tab !== "fascicolo"}>
+            <Reveal ready={tabReady.fascicolo} skeleton={<FascicoloSkeleton />}>
             <FascicoloTab
               studentId={studentId}
               reloadKey={row}
@@ -1799,10 +1778,12 @@ export function StudentProfile({
               onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })}
               onChanged={onChanged}
             />
+            </Reveal>
           </div>
         )}
         {visited.has("quiz") && (
           <div hidden={tab !== "quiz"}>
+            <Reveal ready={tabReady.quiz} skeleton={<QuizSkeleton seat={hasSeat} />}>
             <QuizTab
               studentId={studentId}
               firstName={firstName}
@@ -1813,10 +1794,12 @@ export function StudentProfile({
               granting={busy === "seat"}
               onGrantSeat={() => void grantSeat()}
             />
+            </Reveal>
           </div>
         )}
       </div>
     </div>
+    </Reveal>
 
       {/* fuori dalla pagina: la sua animazione d'ingresso (transform) farebbe da contenitore al pannello fisso */}
       <SidePanel open={sheet !== null && Boolean(reg)} onClose={close} contentKey={shown?.key ?? "none"} footer={shown?.footer}>
@@ -1830,6 +1813,17 @@ export function StudentProfile({
 }
 
 export type { Profile };
+
+/** Giorno e mese nel quadratino grigio delle righe-guida. */
+function DayBox({ iso }: { iso: string }) {
+  const d = new Date(iso);
+  return (
+    <span className={p.nextDay}>
+      <b>{d.getDate()}</b>
+      <span>{d.toLocaleDateString("it-IT", { month: "short" }).replace(".", "")}</span>
+    </span>
+  );
+}
 
 /**
  * Nome su una riga: parte da 28 px (anteprima A3) e scende a passi di 1 px fino

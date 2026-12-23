@@ -98,8 +98,8 @@ export function LessonFilters<T extends string>({
             data-testid={`lesson-filter-${option.value}`}
             onClick={() => onChange(option.value)}
             className={cn(
-              "cursor-pointer whitespace-nowrap text-[14px] transition-colors duration-200 ease-out",
-              active ? "font-semibold text-[#222222]" : "font-medium text-[#929292] hover:text-[#222222]",
+              "cursor-pointer whitespace-nowrap pb-1.5 text-[14px] transition-[color,box-shadow] duration-200 ease-out",
+              active ? "font-semibold text-[#222222] shadow-[inset_0_-2px_0_#222222]" : "font-medium text-[#929292] hover:text-[#222222]",
             )}
           >
             {option.label}

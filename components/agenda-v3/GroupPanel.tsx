@@ -398,7 +398,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
                   {started && (
                     <SegmentedControl
                       fluid
-                      className={cn(s.segOut, s.segFull, v === "present" && s.outYes, v === "absent" && s.outNo)}
+                      className={cn(s.segOut, s.segFull)}
                       value={v}
                       onChange={(x) => void run(p.appointmentId, () => setGroupLessonSeatOutcome({ appointmentId: p.appointmentId, outcome: x }))}
                       options={[

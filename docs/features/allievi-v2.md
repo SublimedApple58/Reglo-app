@@ -18,9 +18,16 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 | `ProfileGuides.tsx` | Tab Guide: filtri con conteggi, righe per mese, guida aperta (presenza e pagamento scrivono subito, nota e tipo con «Salva»), esame (Promossa / Bocciata) |
 | `ProfileFascicolo.tsx` | Tab Fascicolo: card in evidenza, Dati, Documenti e firme, «Dai il via», «Blocca l'app»; la voce usa `EntryBody` di `FascicoloEntryDialog` |
 | `ProfileQuiz.tsx` | Tab Quiz dalla GET `/api/autoscuole/students/[id]/quiz` (dettaglio e sala quiz). Dal 21/12/2026: preparazione alla teoria protagonista (barra lime), simulazioni e domande in righe; «Da rivedere» = card in griglia con l'icona 3D del capitolo (`quizChapterIconSrc`, `public/images/3d/chapters/chapter-NN.png`) su quadratino grigio tenue, nome, percentuale e barra lime sottile |
+| `ProfileSkeleton.tsx` | Skeleton totale della scheda e delle tab Guide, Fascicolo, Quiz |
 | `sheets.tsx` | Fogli nel pannello unico: Nuovo allievo (+ Benvenuto WhatsApp), Nuovo percorso, Chiave di accesso, Ex allievo |
 | `AffiliateProfile.tsx` | Scheda ridotta della consorziata (Percorso, Contatti) dalla GET `/api/autoscuole/students/affiliate` |
 | `*.module.css` | Stili (token dell'Agenda v3, ombre delle card di Airbnb) |
+
+## Scheda allievo (review 23/12/2026)
+
+- **Caricamento**: `Reveal` + `ProfileSkeleton.tsx` per tutta la pagina, tab aperta compresa; cambiando tab prima che i dati ci siano, lo skeleton è solo quello della tab (`fascicoloLoaded`, `quizLoaded`, `evalSheetLoaded`, Road).
+- **Panoramica**: numeri in riga, una sola card in evidenza (blocco, esame fissato, pronto per l'esame), «Da pagare» a righe: il tocco apre la guida nel pannello e si segna pagata lì, una alla volta. Niente pagamento in blocco, nemmeno negli ex allievi. Niente card Road.
+- **Guide**: pagellino come contenuto (media, voci che vanno bene, le 5 più deboli), «Dove sbaglia» con i simboli di Road, poi la lista coi filtri a destra del titolo. La guida aperta (`openId`) e Road li tiene `StudentProfile`.
 
 ## Rotte GET (solo lettura, niente migrazioni)
 

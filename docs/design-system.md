@@ -117,9 +117,12 @@
 **Agenda (fase 7).** Solo il menu «…» allineato al `RegloMenu` (righe 48 a filo, padding 18, `--shadow-menu`); griglia, blocchi e pannelli restano quelli dell'Agenda v3 (fix Robatto intatti).
 
 **Web come il mobile (piano ui/007, 22/12/2026).** La web app usa gli stessi pezzi dell'app v2, in grande:
-- **Schede di sezione** = capsule `FilterPills` del mobile (`UnderlineTabs` senza `fill`): alte 40, raggio 20, spente `#F0F0F0`, accesa `#222222` col testo bianco 600, colore in 200 ms. La linea sotto resta solo per le schede a larghezza uguale (`fill`, drawer).
+- **Schede di sezione** = capsule `FilterPills` del mobile (`UnderlineTabs` senza `fill`): alte 40, raggio 20, spente `#F0F0F0`, accesa `#222222` col testo bianco 600, colore in 200 ms. La linea sotto resta per le schede a larghezza uguale (`fill`, drawer) e per la **navigazione fra sezioni di una pagina** (`line`, scheda allievo): sotto la navigazione mai una seconda riga di capsule, i filtri stanno a destra del titolo della lista.
+- **Segmentato** (presenza, esito, tipo): `SegmentedControl` com'è, binario `#F2F2F2` alto 40 e cursore bianco con ombra, trascinabile. Niente tinte verdi o rosa sul cursore, niente altezze su misura (23/12/2026).
+- **CTA di pagina** = classe `page-cta`, colore in `--page-cta-bg/-fg` (`globals.css`), nera finché Tiziano non sceglie il brand; prove con `<html data-page-cta="a|b">` messo a mano. Una sola primaria per schermata, pannelli compresi.
 - **Elenchi** (allievi, istruttori, veicoli, luoghi, voci del pagellino) = righe del mobile: volto 48 o foto, nome 16/400, sotto 14 grigia, chevron; niente intestazioni di colonna né fili fra le righe; hover `bg-tile` a raggio 14 oltre i bordi. Sotto il titolo grande una riga grigia «N … nell'autoscuola».
-- **Identità** (colonna «Tu», scheda allievo) = `ProfileHeroCard`: card bianca raggio 24 con l'ombra delle card, volto 96 e nome 25/600 a sinistra, numeri 21/600 con etichetta 12/500 a destra separati da filetti `#DDDDDD`.
+- **Scheda allievo** (review 23/12/2026): identità a sinistra senza card né bottoni, numeri in riga come la tab Quiz (`.qzTop`), non in una card.
+- **Identità** (colonna «Tu», allievo delle affiliate) = `ProfileHeroCard`: card bianca raggio 24 con l'ombra delle card, volto 96 e nome 25/600 a sinistra, numeri 21/600 con etichetta 12/500 a destra separati da filetti `#DDDDDD`.
 - **Numeri** (Road, Ore guida) = `StatBox`: card `#F7F7F7` raggio 20, colonne con filetto, numero 20/600 ed etichetta 13 grigia. Il totale protagonista è 56/600 con l'unità a 24.
 - **Tessere** (scheda allievo) = riquadro `#F7F7F7` raggio 20 con l'icona 3D al centro e didascalia sotto (16/600 + 15 grigia).
 - **Accesso** = icona 3D del benvenuto sopra il titolo (chiavi, penna, busta).
@@ -191,6 +194,11 @@ orologio.
   montato sotto, niente spostamenti). Lo skeleton usa le classi della
   schermata vera; ciò che dipende dai dati (numero di colonne, larghezze)
   si ricorda dall'ultima visita. Esempio: `components/agenda-v3/AgendaSkeleton.tsx`.
+  **Regola fissa (23/12/2026)**: skeleton TOTALE per ogni pagina e ogni tab
+  (testata e filtri compresi), un solo stato di caricamento, una sola
+  dissolvenza di opacità di 240 ms con `Reveal`, mai spostamenti dal basso né
+  cascate. Gli ossi si fanno con `SkGhost` (testo trasparente dentro la classe
+  vera): zero layout shift. Esempi: `StudentsSkeleton`, `ProfileSkeleton`.
 - **Ricerca nelle barre delle pagine**: sempre `ExpandingSearch`
   (`components/ui/expanding-search.tsx`), un bottone con la lente che si
   allarga; mai un campo sempre aperto. Dentro le viste di scelta (elenco in

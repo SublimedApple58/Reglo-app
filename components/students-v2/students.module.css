@@ -152,16 +152,13 @@
   color: var(--ink2);
   transition: color 200ms var(--ease);
 }
-/* filtro attivo come Airbnb: grigio chiaro, filo nero 1,5 px, testo nero (una sola CTA nera per vista) */
-.phx.on,
-.phx.on:hover {
-  background: #f2f2f2;
-  color: var(--ink);
+.phx.on {
+  background: var(--ink);
+  color: #fff;
   font-weight: 600;
-  box-shadow: inset 0 0 0 1.5px var(--ink);
 }
 .phx.on .num {
-  color: var(--ink2);
+  color: rgba(255, 255, 255, 0.72);
 }
 .phRight {
   margin-left: auto;
@@ -226,8 +223,8 @@
   animation: leadIn 260ms var(--ease) both;
 }
 @keyframes leadIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 .leadMain,
 .leadSide {
@@ -450,7 +447,7 @@
   opacity: 1;
   background: #f2f2f2;
 }
-/* capsule-filtro (pronti, da pagare): spente col filo per non sembrare fasi, accese come le fasi (grigio, filo nero) con la X */
+/* capsule-filtro (pronti, da pagare): spente col filo per non sembrare fasi, accese nere con la X */
 .qf {
   background: #fff;
   box-shadow: inset 0 0 0 1px var(--line-strong, #dddddd);
@@ -461,13 +458,12 @@
 }
 .qfOn,
 .qfOn:hover {
-  background: #f2f2f2;
-  color: var(--ink);
-  font-weight: 600;
-  box-shadow: inset 0 0 0 1.5px var(--ink);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: none;
 }
 .qfOn .num {
-  color: var(--ink2);
+  color: rgba(255, 255, 255, 0.72);
 }
 .qfX {
   display: grid;
@@ -476,7 +472,7 @@
   height: 18px;
   margin-right: -6px;
   border-radius: 50%;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.18);
 }
 .qfSep {
   flex: none;

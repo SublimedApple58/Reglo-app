@@ -585,6 +585,8 @@ function AutoscuoleVoicePageInner() {
                   title="La linea è spenta"
                   sub="La segretaria non risponde alle chiamate"
                   cta="Attiva linea"
+                  // con una chiamata aperta la primaria è «Chiama»
+                  ctaVariant={callbackTasks.length ? "secondary" : "primary"}
                   onCta={openSettings}
                 />
               )}

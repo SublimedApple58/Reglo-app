@@ -33,7 +33,8 @@ export function UnderlineTabs<T extends string>({
   items,
   value,
   onChange,
-  fill = false,
+  fill: fillProp = false,
+  line = false,
   ariaLabel,
   className,
   testId,
@@ -45,22 +46,25 @@ export function UnderlineTabs<T extends string>({
   value: T;
   onChange?: (key: T) => void;
   fill?: boolean;
+  /** Navigazione fra sezioni della pagina: linea sotto, schede a larghezza del testo, allineate a sinistra. */
+  line?: boolean;
   ariaLabel?: string;
   className?: string;
   testId?: string;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
+  const fill = fillProp || line;
   const asLinks = items.some((item) => item.href);
 
   // La scheda attiva resta sempre in vista quando la barra scorre.
   React.useEffect(() => {
     const list = ref.current;
-    if (!list || fill || list.scrollWidth <= list.clientWidth) return;
+    if (!list || fillProp || list.scrollWidth <= list.clientWidth) return;
     const tab = list.querySelector<HTMLElement>('[data-active="true"]');
     if (!tab) return;
     const left = tab.offsetLeft - (list.clientWidth - tab.offsetWidth) / 2;
     list.scrollTo({ left: Math.max(0, left), behavior: "smooth" });
-  }, [value, fill]);
+  }, [value, fillProp]);
 
   return (
     <div
@@ -73,7 +77,7 @@ export function UnderlineTabs<T extends string>({
         // dall'overflow e la linea nera non ci si sovrapporrebbe.
         "relative flex",
         fill
-          ? "items-stretch shadow-[inset_0_-1px_0_#efefef]"
+          ? cn("items-stretch shadow-[inset_0_-1px_0_#ebebeb]", line && "gap-x-8 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden")
           : "items-center gap-x-2 overflow-x-auto py-0.5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         className,
       )}
@@ -83,8 +87,7 @@ export function UnderlineTabs<T extends string>({
         const classes = fill
           ? cn(
               "relative cursor-pointer select-none whitespace-nowrap transition-colors duration-200",
-              size === "lg" ? "py-3.5 text-[16px]" : "py-3 text-sm",
-              "flex-1 px-1 text-center sm:px-2",
+              line ? "min-h-11 shrink-0 pb-3.5 pt-1 text-[16px] leading-5" : cn(size === "lg" ? "py-3.5 text-[16px]" : "py-3 text-sm", "flex-1 px-1 text-center sm:px-2"),
               active ? "font-semibold text-foreground" : cn(size === "lg" ? "font-normal" : "font-medium", "text-[#6a6a6a] hover:text-foreground"),
             )
           : cn(

@@ -56,6 +56,19 @@ export function SkBar({
   return <span aria-hidden className={cn(SHIMMER, "block", className)} style={{ width: w, height: h, borderRadius: Math.min(6, h / 2), ...style }} />;
 }
 
+/**
+ * L'osso che non sposta niente: un testo trasparente lungo quanto quello vero, da
+ * mettere DENTRO la classe vera (titolo, riga, cella). Altezza, riga e margini
+ * restano quelli del testo che arriverà: zero salti allo scambio.
+ */
+export function SkGhost({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span aria-hidden className={cn(SHIMMER, "!inline-block max-w-full select-none whitespace-nowrap !text-transparent [clip-path:inset(18%_0_18%_0_round_5px)]", className)}>
+      {children}
+    </span>
+  );
+}
+
 export function SkCircle({ size = 40, className }: { size?: number; className?: string }) {
   return <span aria-hidden className={cn(SHIMMER, "block flex-none rounded-full", className)} style={{ width: size, height: size }} />;
 }
@@ -187,9 +200,9 @@ export function SkCard({ h, hero, className }: { h: number; hero?: boolean; clas
 /**
  * Lo scambio di PAGINA (review Tiziano 23/12/2026): lo skeleton TOTALE della
  * sezione (testata compresa) resta finché TUTTI i dati non ci sono; poi UN solo
- * passaggio: il contenuto entra in 240 ms (opacità + 4 px in su, curva morbida,
- * niente rimbalzo; le prime 8 righe in cascata da 35 ms) mentre lo skeleton
- * sfuma via nello stesso punto. Niente pezzi a scaglioni: un solo `ready` per tutta la sezione.
+ * passaggio: SOLO una dissolvenza di opacità di 240 ms (niente spostamento dal
+ * basso, niente cascate) mentre lo skeleton sfuma via nello stesso punto.
+ * Niente pezzi a scaglioni: un solo `ready` per tutta la sezione o la tab.
  *
  * Skeleton e contenuto stanno nella stessa cella di griglia (uno sopra
  * l'altro), quindi l'altezza non salta durante lo scambio. Se i dati ci sono
@@ -208,29 +221,28 @@ export function Reveal({
   className?: string;
 }) {
   const [skel, setSkel] = React.useState(!ready);
-  // `entering`: durante l'ingresso il contenuto ha `data-reveal`, che spegne le dissolvenze interne
-  // (una sola dissolvenza per la pagina) e dà la cascata leggerissima alle prime 8 righe.
-  const [entering, setEntering] = React.useState(false);
+  // per i primi 700 ms il contenuto ha `data-reveal`: le animazioni interne risultano già finite
+  // (una sola dissolvenza per la pagina) e, tolto l'attributo, non ripartono.
+  const [settled, setSettled] = React.useState(ready);
   const instant = React.useRef(ready);
   React.useEffect(() => {
     if (!ready) {
       setSkel(true);
+      setSettled(false);
       return;
     }
-    if (!skel) return;
-    setEntering(true);
-    const t = window.setTimeout(() => setSkel(false), REVEAL_MS + 40);
-    const u = window.setTimeout(() => setEntering(false), REVEAL_MS + 8 * 35 + 80);
+    const a = window.setTimeout(() => setSkel(false), REVEAL_MS + 40);
+    const b = window.setTimeout(() => setSettled(true), 700);
     return () => {
-      window.clearTimeout(t);
-      window.clearTimeout(u);
+      window.clearTimeout(a);
+      window.clearTimeout(b);
     };
-  }, [ready, skel]);
+  }, [ready]);
   return (
     <div className={cn("grid grid-cols-[minmax(0,1fr)]", className)}>
       {ready ? (
         <div
-          data-reveal={entering ? "" : undefined}
+          data-reveal={settled ? undefined : ""}
           style={{ gridArea: "1 / 1", animation: instant.current ? undefined : `v2-reveal ${REVEAL_MS}ms cubic-bezier(0.25,0.1,0.25,1) both` }}
         >
           {children}

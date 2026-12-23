@@ -789,41 +789,20 @@ html[data-crossfade]::view-transition-new(root) {
   animation: v2-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
   animation-delay: calc(min(var(--i, 0), 8) * 30ms);
 }
-/* Ingresso di una pagina sopra il suo skeleton (`Reveal`): opacità + 4 px, solo transform/opacità. */
+/* Ingresso di una pagina o di una tab sopra il suo skeleton (`Reveal`): SOLO opacità, mai spostamenti (Tiziano, 23/12/2026). */
 @keyframes v2-reveal {
   from {
     opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes v2-row-in {
-  from {
-    opacity: 0;
   }
   to {
     opacity: 1;
   }
 }
-/* Durante l'ingresso: niente dissolvenze interne in più, cascata leggera sulle prime 8 righe. */
-[data-reveal] .v2-own-fade,
-[data-reveal] [class*="fadeIn"] {
-  animation: none !important;
+/* Durante l'ingresso la dissolvenza è una sola: quelle interne risultano già finite. */
+[data-reveal] * {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
 }
-[data-reveal] tbody tr:nth-child(-n + 8),
-[data-reveal] [data-row]:nth-child(-n + 8) {
-  animation: v2-row-in 200ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
-}
-[data-reveal] tbody tr:nth-child(2) { animation-delay: 35ms; }
-[data-reveal] tbody tr:nth-child(3) { animation-delay: 70ms; }
-[data-reveal] tbody tr:nth-child(4) { animation-delay: 105ms; }
-[data-reveal] tbody tr:nth-child(5) { animation-delay: 140ms; }
-[data-reveal] tbody tr:nth-child(6) { animation-delay: 175ms; }
-[data-reveal] tbody tr:nth-child(7) { animation-delay: 210ms; }
-[data-reveal] tbody tr:nth-child(8) { animation-delay: 245ms; }
 @keyframes v2-fade {
   from {
     opacity: 0;
@@ -910,4 +889,31 @@ html[data-crossfade]::view-transition-new(root) {
 .page-in-shell {
   width: 100%;
   padding-inline: max(0px, calc(var(--page-gutter) - var(--shell-pad)));
+}
+
+/* ── CTA primaria di pagina («Nuovo allievo», «Nuova guida»…) ──────────────
+   Un solo punto per il colore. Nera finché Tiziano non sceglie; le due prove
+   col brand si accendono solo a mano, per le catture: <html data-page-cta="a|b">.
+   a = lime pieno, testo nero · b = lime tenue, testo verde scuro della stessa tinta. */
+:root {
+  --page-cta-bg: #222222;
+  --page-cta-bg-hover: #000000;
+  --page-cta-fg: #ffffff;
+}
+:root[data-page-cta="a"] {
+  --page-cta-bg: var(--brand);
+  --page-cta-bg-hover: oklch(from var(--brand) calc(l * 0.97) c h);
+  --page-cta-fg: #222222;
+}
+:root[data-page-cta="b"] {
+  --page-cta-bg: var(--brand-soft);
+  --page-cta-bg-hover: oklch(from var(--brand-soft) calc(l * 0.97) c h);
+  --page-cta-fg: var(--brand-on);
+}
+.page-cta {
+  background: var(--page-cta-bg) !important;
+  color: var(--page-cta-fg) !important;
+}
+.page-cta:hover {
+  background: var(--page-cta-bg-hover) !important;
 }

@@ -315,6 +315,7 @@ export default function VehiclesTab({
                         title={noHours.length === 1 ? `${noHours[0].name} non ha gli orari` : `${noHours.length} veicoli senza orari`}
                         sub="Senza orari non si possono prenotare guide su questi mezzi"
                         cta="Imposta gli orari"
+                        ctaVariant="secondary"
                         onClick={() => pick(noHours[0], "disp")}
                         onCta={() => {
                           pick(noHours[0], "disp");

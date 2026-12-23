@@ -694,7 +694,7 @@ export function TodayView({
             <h3>{ready.length === 1 ? "1 fascicolo pronto" : `${ready.length} fascicoli pronti`}</h3>
             <div className={s.heroSub}>Tutto confermato: puoi dare il via alle guide</div>
           </div>
-          <Btn variant="primary" size="lg" onClick={() => onGiveGo(ready)}>
+          <Btn variant="secondary" size="lg" onClick={() => onGiveGo(ready)}>
             {ready.length === 1 ? "Dai il via" : "Dai il via a tutti"}
           </Btn>
         </div>
@@ -1141,7 +1141,7 @@ export function FormerView({
 /*
  * Review 23/12/2026: la pagina compare subito con lo skeleton completo (card in cima se c'era
  * all'ultima visita, capsule delle fasi, tabella con intestazione e righe alle stesse misure) e i
- * dati entrano tutti insieme con `Reveal` (dissolvenza 200 ms), mai a scaglioni.
+ * dati entrano tutti insieme con `Reveal` (una dissolvenza di 240 ms), mai a scaglioni.
  */
 
 export const IcoKey = ({ size = 18 }: { size?: number }) => (
