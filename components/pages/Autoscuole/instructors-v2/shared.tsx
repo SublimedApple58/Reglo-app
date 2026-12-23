@@ -215,3 +215,19 @@ export function weekSummary(w: Parameters<typeof scheduleFromWeekly>[0]): string
   if (groups.length > 1) return "Orari diversi per giorno";
   return `${compressDays(groups[0].days)} · ${rangesText(groups[0].ranges)}`;
 }
+
+/**
+ * Porta la vista sulla «Settimana tipo» della scheda aperta e mette il fuoco sul primo comando.
+ * Serve alle strisce «Imposta gli orari»: sul desktop la scheda è già aperta a destra
+ * e senza questo il clic non mostrerebbe niente.
+ */
+export function revealWeekEditor() {
+  requestAnimationFrame(() =>
+    requestAnimationFrame(() => {
+      const el = document.querySelector<HTMLElement>('[data-testid="week-editor"]');
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.querySelector<HTMLElement>("button:not([disabled])")?.focus({ preventScroll: true });
+    }),
+  );
+}

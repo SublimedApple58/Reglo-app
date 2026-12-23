@@ -25,7 +25,7 @@ import { SpecialDays } from "@/components/pages/Autoscuole/instructors-v2/Specia
 import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/AbsenceTab";
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
-import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LeadCard, LeadRow } from "@/components/ui/v2";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 
@@ -237,7 +237,10 @@ export default function InstructorsTab({
                     sub="Senza la settimana tipo non ricevono prenotazioni"
                     cta="Imposta gli orari"
                     onClick={() => open(missing[0].id)}
-                    onCta={() => open(missing[0].id)}
+                    onCta={() => {
+                      open(missing[0].id);
+                      revealWeekEditor();
+                    }}
                   />
               </LeadRow>
               ) : null

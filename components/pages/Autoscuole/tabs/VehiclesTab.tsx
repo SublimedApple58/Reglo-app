@@ -26,7 +26,7 @@ import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { roadCarImages } from "@/lib/autoscuole/road/symbols";
 import { nearestCarColor } from "@/lib/autoscuole/road/car-colors";
-import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, revealWeekEditor, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LeadCard, LeadRow } from "@/components/ui/v2";
 
 type VehicleDetail = {
@@ -315,7 +315,10 @@ export default function VehiclesTab({
                         sub="Senza orari non si possono prenotare guide su questi mezzi"
                         cta="Imposta gli orari"
                         onClick={() => pick(noHours[0], "disp")}
-                        onCta={() => pick(noHours[0], "disp")}
+                        onCta={() => {
+                          pick(noHours[0], "disp");
+                          revealWeekEditor();
+                        }}
                       />
                     ) : off.length ? (
                       <LeadCard
