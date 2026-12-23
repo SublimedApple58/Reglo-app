@@ -48,3 +48,17 @@ export const PRENOTAZIONI: PortaleTable = {
     ["Guida", "03/03/2027", "10.15", "Torino", "Bianchi", "Marco", "", "Idoneo"],
   ],
 };
+
+/**
+ * SUPE, sedute d'esame: intestazioni VERE (W0 23/12, 19 colonne, comprese le
+ * tre senza nome), valori inventati con la stessa forma.
+ */
+const SESSION_HEADERS = ["Sel.", "", "", "Data Ses.", "Limite Pren.", "Esame", "F.O", "Ufficio Prov.", "Loc.", "Aula", "Turni", "Turno perAssenti", "Esam.", "Cand. Poss.", "Cand. Pren.", "Cand. Poss. Aut.", "Cand. Pren. Aut.", "Desc. Località", "Stato"];
+export const SEDUTE_ESAME: PortaleTable = {
+  headers: SESSION_HEADERS,
+  rows: [
+    ["", "", "XY", "12/01/2027", "05/01/2027", "GUIDA", "N", "to", "12345", "1", "2", "", "1", "12", "7", "4", "1", "VIA DI PROVA 1 TORINO", "APERTA"],
+    ["", "", "XY", "14/01/2027", "07/01/2027", "QUIZ", "N", "TO", "12", "3", "1", "", "2", "30", "30", "6", "6", "SEDE DI PROVA 99 TORINO", "CHIUSA"],
+    ["", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", ""],
+  ],
+};

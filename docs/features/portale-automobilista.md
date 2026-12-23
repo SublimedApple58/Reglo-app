@@ -74,3 +74,10 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 ## Orario dei login (23/12)
 
 Login al Portale **solo di giorno** (8-20, ora di Roma), mai di notte: alle 1:50 del 23/12 il Portale rispondeva «Unknown LDAP exception» anche dal browser, mentre alle 10:42 la stessa utenza entrava. Il timeout del 22/12 pomeriggio era quasi certamente un Portale lento, non un problema dell'utenza. `scripts/gestionale/reg882-portale-w0.ts` si rifiuta di partire fuori orario. Prima di un login dal robot, il titolare deve essere uscito dalla sua sessione nel browser (mai due accessi insieme).
+
+## W0 del 23/12 (primo accesso col PIN): cosa si sa
+
+- **Sedute d'esame SUPE** (`/prenotazione/disponibilitaSessioneEsameEP/Read_initDiniego.action`, GET): tabella di 19 colonne, intestazioni vere in `tests/unit/portale/fixtures/portale-tables.ts` (`SEDUTE_ESAME`, valori inventati). Le legge `parseExamSessions` (`lib/portale/reading/parse.ts`): data, limite di prenotazione, esame, ufficio, posti e posti dell'autoscuola («Aut.»). Nessuna persona dentro. «F.O» e la colonna a due lettere senza nome restano da capire (🟡).
+- **Liste con persone in SUPE** («Situazione Candidati», «Pren. Esame da Candidato»): la pagina si apre in GET ma la lista arriva solo con un **POST di ricerca** (form Struts con token anti-doppio-invio, bottone `action:ReadSituazioneCandidati_pagingSituazioneCandidati` / `action:Read_paging`). Il lettore oggi blocca ogni POST: serve un permesso puntuale per quei due.
+- **«Richiesta patenti»**: dopo il PIN `index.jsp` diceva «momentaneamente non disponibile»; form e liste ancora sconosciuti.
+- **403** su `Read_initActionSessioniQuizInterne.action` (sedute quiz in sede): probabile servizio non abilitato per l'autoscuola; da non aprire più.

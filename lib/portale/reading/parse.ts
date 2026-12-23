@@ -289,6 +289,88 @@ export function parseExamBookings(table: PortaleTable): ExamBookingRow[] {
     .filter((r) => r.date);
 }
 
+/* ── Sedute d'esame (SUPE, «disponibilitaSessioneEsameEP») ── */
+
+/**
+ * Una seduta d'esame dell'ufficio provinciale come la mostra SUPE (W0 23/12:
+ * 19 colonne, intestazioni vere). Non ci sono persone: sono le sedute aperte
+ * dalla Motorizzazione con i posti per l'autoscuola. Le colonne senza
+ * intestazione (selezione, icone, codice a due lettere) non si leggono.
+ */
+export type ExamSessionRow = {
+  date: string | null;
+  bookingDeadline: string | null;
+  examRaw: string | null;
+  kind: "theory" | "driving" | null;
+  /** «F.O»: significato da confermare (🟡), resta grezzo. */
+  foRaw: string | null;
+  office: string | null;
+  locationCode: string | null;
+  room: string | null;
+  shifts: number | null;
+  examiners: number | null;
+  seats: number | null;
+  booked: number | null;
+  /** Posti riservati all'autoscuola e già presi da lei («Aut.»). */
+  schoolSeats: number | null;
+  schoolBooked: number | null;
+  schoolFree: number | null;
+  place: string | null;
+  statusRaw: string | null;
+};
+
+const SESSION_COLUMNS = {
+  date: /^data ses(sione)?$/,
+  deadline: /^limite pren(otazione)?$/,
+  exam: /^esame$/,
+  fo: /^f o$/,
+  office: /^ufficio prov(inciale)?$/,
+  location: /^loc(alita)?$/,
+  room: /^aula$/,
+  shifts: /^turni$/,
+  examiners: /^esam(inatori)?$/,
+  seatsSchool: /^cand poss aut$/,
+  bookedSchool: /^cand pren aut$/,
+  seats: /^cand poss$/,
+  booked: /^cand pren$/,
+  place: /^desc(rizione)? localita$/,
+  status: /^stato$/,
+};
+
+const int = (v: string | null) => (v !== null && /^\d+$/.test(v) ? Number(v) : null);
+
+export function parseExamSessions(table: PortaleTable): ExamSessionRow[] {
+  const c = columns(table.headers, SESSION_COLUMNS);
+  if (c.date === undefined || c.seats === undefined || c.booked === undefined) return [];
+  return table.rows
+    .map((row) => {
+      const examRaw = cell(row, c.exam);
+      const e = norm(examRaw ?? "");
+      const schoolSeats = int(cell(row, c.seatsSchool));
+      const schoolBooked = int(cell(row, c.bookedSchool));
+      return {
+        date: portaleDate(cell(row, c.date)),
+        bookingDeadline: portaleDate(cell(row, c.deadline)),
+        examRaw,
+        kind: /guid|pratic/.test(e) ? ("driving" as const) : /quiz|teori|scritt|oral/.test(e) ? ("theory" as const) : null,
+        foRaw: cell(row, c.fo),
+        office: cell(row, c.office)?.toUpperCase() ?? null,
+        locationCode: cell(row, c.location),
+        room: cell(row, c.room),
+        shifts: int(cell(row, c.shifts)),
+        examiners: int(cell(row, c.examiners)),
+        seats: int(cell(row, c.seats)),
+        booked: int(cell(row, c.booked)),
+        schoolSeats,
+        schoolBooked,
+        schoolFree: schoolSeats !== null && schoolBooked !== null ? Math.max(0, schoolSeats - schoolBooked) : null,
+        place: cell(row, c.place),
+        statusRaw: cell(row, c.status),
+      };
+    })
+    .filter((r) => r.date);
+}
+
 /**
  * Da eseguire DENTRO la pagina del Portale (`page.evaluate(TABLE_EXTRACTOR)`):
  * tutte le tabelle con almeno un'intestazione, come testo. Niente input né

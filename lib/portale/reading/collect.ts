@@ -8,15 +8,16 @@
  * nomi, codici fiscali, marche o date.
  */
 import type { PortaleReading } from "./map";
-import { parseDrivingLessons, parseExamBookings, parseExamRequests, parsePinkSheets, type PortaleTable } from "./parse";
+import { parseDrivingLessons, parseExamBookings, parseExamRequests, parseExamSessions, parsePinkSheets, type PortaleTable } from "./parse";
 
 export type CollectedReading = PortaleReading & {
   drivingLessons: ReturnType<typeof parseDrivingLessons>;
+  examSessions: ReturnType<typeof parseExamSessions>;
   unknownTables: { headers: string[]; rowCount: number }[];
 };
 
 export function emptyReading(readAt: string): CollectedReading {
-  return { requests: [], pinkSheets: [], bookings: [], drivingLessons: [], unknownTables: [], readAt };
+  return { requests: [], pinkSheets: [], bookings: [], drivingLessons: [], examSessions: [], unknownTables: [], readAt };
 }
 
 /** Aggiunge alla lettura le tabelle di una pagina. */
@@ -36,6 +37,11 @@ export function addTables(reading: CollectedReading, tables: PortaleTable[]): Co
     const lessons = parseDrivingLessons(t);
     if (lessons.length) {
       reading.drivingLessons.push(...lessons);
+      continue;
+    }
+    const sessions = parseExamSessions(t);
+    if (sessions.length) {
+      reading.examSessions.push(...sessions);
       continue;
     }
     const bookings = parseExamBookings(t);
@@ -58,6 +64,9 @@ export type ReadingSummary = {
   drivingLessonsByModule: Record<string, number>;
   bookings: number;
   bookingsByKind: Record<string, number>;
+  examSessions: number;
+  examSessionsByKind: Record<string, number>;
+  examSessionsWithSchoolSeats: number;
   unknownTables: { headers: string[]; rowCount: number }[];
 };
 
@@ -82,6 +91,8 @@ export function summarizeReading(r: CollectedReading, maskHeader: (h: string) =>
   for (const l of r.drivingLessons) bump(byModule, l.module ?? "?");
   const byKind: Record<string, number> = {};
   for (const b of r.bookings) bump(byKind, b.kind ?? "?");
+  const sessionsByKind: Record<string, number> = {};
+  for (const x of r.examSessions) bump(sessionsByKind, x.kind ?? "?");
   return {
     requests: r.requests.length,
     requestsByStatus: byStatus,
@@ -92,6 +103,9 @@ export function summarizeReading(r: CollectedReading, maskHeader: (h: string) =>
     drivingLessonsByModule: byModule,
     bookings: r.bookings.length,
     bookingsByKind: byKind,
+    examSessions: r.examSessions.length,
+    examSessionsByKind: sessionsByKind,
+    examSessionsWithSchoolSeats: r.examSessions.filter((x) => (x.schoolFree ?? 0) > 0).length,
     unknownTables: r.unknownTables.map((t) => ({ headers: t.headers.map(maskHeader), rowCount: t.rowCount })),
   };
 }

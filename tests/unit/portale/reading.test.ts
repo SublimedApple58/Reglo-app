@@ -4,13 +4,25 @@ import {
   parseDrivingLessons,
   parseExamBookings,
   parseExamRequests,
+  parseExamSessions,
   parsePinkSheets,
   portaleDate,
 } from "@/lib/portale/reading/parse";
 
-import { ESERCITAZIONI, FOGLI_ROSA, PRENOTAZIONI, RICERCA_RICHIESTE, RICERCA_RICHIESTE_B } from "./fixtures/portale-tables";
+import { ESERCITAZIONI, FOGLI_ROSA, PRENOTAZIONI, RICERCA_RICHIESTE, RICERCA_RICHIESTE_B, SEDUTE_ESAME } from "./fixtures/portale-tables";
 
 describe("lettore del Portale: parser", () => {
+  it("sedute d'esame SUPE: intestazioni vere, posti dell'autoscuola, righe vuote scartate", () => {
+    const rows = parseExamSessions(SEDUTE_ESAME);
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toMatchObject({ date: "2027-01-12", bookingDeadline: "2027-01-05", kind: "driving", office: "TO", seats: 12, booked: 7, schoolSeats: 4, schoolBooked: 1, schoolFree: 3, statusRaw: "APERTA" });
+    expect(rows[1]).toMatchObject({ kind: "theory", examiners: 2, schoolFree: 0 });
+    // Le colonne senza nome non si leggono.
+    expect(JSON.stringify(rows)).not.toContain("XY");
+    // Non scambiata per altre tabelle.
+    expect(parseExamBookings(SEDUTE_ESAME)).toEqual([]);
+  });
+
   it("date e stati nei formati del Portale", () => {
     expect(portaleDate("2/1/2027")).toBe("2027-01-02");
     expect(portaleDate("2027-01-02T00:00")).toBe("2027-01-02");
