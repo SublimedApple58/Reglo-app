@@ -8,16 +8,17 @@
  * nomi, codici fiscali, marche o date.
  */
 import type { PortaleReading } from "./map";
-import { parseDrivingLessons, parseExamBookings, parseExamRequests, parseExamSessions, parsePinkSheets, type PortaleTable } from "./parse";
+import { parseCandidateSituation, parseDrivingLessons, parseExamBookings, parseExamRequests, parseExamSessions, parsePinkSheets, type PortaleTable } from "./parse";
 
 export type CollectedReading = PortaleReading & {
   drivingLessons: ReturnType<typeof parseDrivingLessons>;
   examSessions: ReturnType<typeof parseExamSessions>;
+  candidates: ReturnType<typeof parseCandidateSituation>;
   unknownTables: { headers: string[]; rowCount: number }[];
 };
 
 export function emptyReading(readAt: string): CollectedReading {
-  return { requests: [], pinkSheets: [], bookings: [], drivingLessons: [], examSessions: [], unknownTables: [], readAt };
+  return { requests: [], pinkSheets: [], bookings: [], drivingLessons: [], examSessions: [], candidates: [], unknownTables: [], readAt };
 }
 
 /** Aggiunge alla lettura le tabelle di una pagina. */
@@ -42,6 +43,12 @@ export function addTables(reading: CollectedReading, tables: PortaleTable[]): Co
     const sessions = parseExamSessions(t);
     if (sessions.length) {
       reading.examSessions.push(...sessions);
+      continue;
+    }
+    // Prima delle prenotazioni: la Situazione candidati ha anche persone e date, ma in più lo stato.
+    const candidates = parseCandidateSituation(t);
+    if (candidates.length) {
+      reading.candidates.push(...candidates);
       continue;
     }
     const bookings = parseExamBookings(t);
@@ -72,6 +79,12 @@ export type ReadingSummary = {
   examSessionFo: Record<string, number>;
   /** Prima e ultima data delle sedute lette (per capire se 200 è un limite di pagina). */
   examSessionsRange: [string, string] | null;
+  candidates: number;
+  candidatesByKind: Record<string, number>;
+  candidatesByStatus: Record<string, number>;
+  /** Valori grezzi di «Stato» (elenco del Portale) per tarare `candidateStatus`. */
+  candidateStatusesRaw: Record<string, number>;
+  candidatesRange: [string, string] | null;
   unknownTables: { headers: string[]; rowCount: number }[];
 };
 
@@ -83,6 +96,12 @@ const bump = (m: Record<string, number>, k: string) => {
 function countEnum(values: (string | null)[], mask: (v: string) => string) {
   const out: Record<string, number> = {};
   for (const v of values) bump(out, v === null ? "∅" : /^[A-Z][A-Z .]{0,19}$/.test(v) ? v : mask(v));
+  return out;
+}
+
+function count(keys: string[]) {
+  const out: Record<string, number> = {};
+  for (const k of keys) bump(out, k);
   return out;
 }
 
@@ -126,6 +145,11 @@ export function summarizeReading(r: CollectedReading, maskHeader: (h: string) =>
     examSessionStatuses: countEnum(r.examSessions.map((x) => x.statusRaw), maskHeader),
     examSessionFo: countEnum(r.examSessions.map((x) => x.foRaw), maskHeader),
     examSessionsRange: sessionRange(r.examSessions.map((x) => x.date)),
+    candidates: r.candidates.length,
+    candidatesByKind: count(r.candidates.map((x) => x.kind ?? "?")),
+    candidatesByStatus: count(r.candidates.map((x) => x.status ?? "?")),
+    candidateStatusesRaw: countEnum(r.candidates.map((x) => x.statusRaw), maskHeader),
+    candidatesRange: sessionRange(r.candidates.map((x) => x.date)),
     unknownTables: r.unknownTables.map((t) => ({ headers: t.headers.map(maskHeader), rowCount: t.rowCount })),
   };
 }

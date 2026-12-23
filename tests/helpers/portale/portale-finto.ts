@@ -105,6 +105,19 @@ const table = (headers: string[], rows: string[][]) =>
   `<table><thead><tr>${headers.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 
 const SEDUTE_HEADERS = ["Sel.", "", "", "Data Ses.", "Limite Pren.", "Esame", "F.O", "Ufficio Prov.", "Loc.", "Aula", "Turni", "Turno perAssenti", "Esam.", "Cand. Poss.", "Cand. Pren.", "Cand. Poss. Aut.", "Cand. Pren. Aut.", "Desc. Località", "Stato"];
+/**
+ * «Situazione Candidati» dopo la ricerca: colonne IPOTIZZATE (🟡, l'esito vero
+ * non è ancora stato visto), persone inventate. Una riga annullata e una con
+ * esito, per provare stati e mappatura.
+ */
+export const SITUAZIONE_HEADERS = ["", "Cognome", "Nome", "Codice Fiscale", "Tipo Esame", "Data Sess.", "Ora", "Ufficio Prov.", "Stato Candidato", "Stato Richiesta"];
+export const SITUAZIONE_ROWS = [
+  ["", "ESEMPIO", "UNO", "XMPNUO80A01L219X", "PROVA PRATICA DI GUIDA", "12/01/2027", "09:30", "TO", "PRENOTATO", "ATTIVA"],
+  ["", "ESEMPIO", "DUE", "XMPDUE81B02L219X", "ESAME DI TEORIA", "14/01/2027", "10:00", "TO", "PRENOTATO", "ATTIVA"],
+  ["", "ESEMPIO", "TRE", "XMPTRE82C03L219X", "PROVA PRATICA DI GUIDA", "15/01/2027", "11:15", "TO", "ANNULLATO", "ATTIVA"],
+  ["", "ESEMPIO", "QUATTRO", "XMPQTR83D04L219X", "ESAME DI TEORIA", "08/01/2027", "-", "TO", "IDONEO", "CHIUSA"],
+];
+
 const SEDUTE_ROWS = [
   ["", "", "XY", "12/01/2027", "05/01/2027", "GUIDA", "N", "TO", "12345", "1", "2", "", "1", "12", "7", "4", "1", "VIA DI PROVA 1", "APERTA"],
   ["", "", "XY", "14/01/2027", "07/01/2027", "QUIZ", "N", "TO", "12", "3", "1", "", "2", "30", "30", "6", "6", "SEDE DI PROVA 2", "CHIUSA"],
@@ -241,7 +254,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
             "action:ReadSituazioneCandidati_clearSearchSituazioneCandidati",
           );
           const rows = post?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")
-            ? table(["Cognome", "Nome", "Data Ses.", "Esame", "Stato"], [["ESEMPIO", "UNO", "12/01/2027", "GUIDA", "PRENOTATO"]])
+            ? table(SITUAZIONE_HEADERS, SITUAZIONE_ROWS)
             : "";
           return send(200, SUPE_PAGE("Situazione Candidati", path, form + rows));
         }

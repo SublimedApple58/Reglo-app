@@ -371,6 +371,82 @@ export function parseExamSessions(table: PortaleTable): ExamSessionRow[] {
     .filter((r) => r.date);
 }
 
+/* ── Situazione candidati (SUPE, «Read_initActionSituazioneCandidati») ── */
+
+/**
+ * Una riga dell'esito della ricerca «Situazione Candidati»: un candidato
+ * dell'autoscuola su una seduta. Il form di ricerca è noto dal W0 del 23/12
+ * (Tipo Sessione, Conseguimento Esame, Ufficio Prov., Stato Candidati, Data
+ * Sess. da/a, Tipo Esame, Stato Richiesta); le colonne dell'esito NON sono
+ * ancora state viste (🟡): qui più nomi possibili per colonna, si tarano al
+ * primo giro col PIN guardando solo le intestazioni.
+ */
+export type CandidateSituationRow = {
+  kind: "theory" | "driving" | null;
+  examRaw: string | null;
+  date: string | null;
+  time: string | null;
+  office: string | null;
+  lastName: string | null;
+  firstName: string | null;
+  taxCode: string | null;
+  /** Stato del candidato sulla seduta: elenco del Portale, resta anche grezzo. */
+  status: "booked" | "cancelled" | "passed" | "failed" | "absent" | null;
+  statusRaw: string | null;
+  requestStatusRaw: string | null;
+};
+
+const CANDIDATE_COLUMNS = {
+  date: /^data (ses(s|sione)?|seduta|esame)$/,
+  time: /^(ora|orario|turno|ora (esame|seduta))$/,
+  exam: /^(tipo esame|esame|prova|tipo prova)$/,
+  office: /^(ufficio prov(inciale)?|ufficio|up)$/,
+  lastName: /^cognome$/,
+  firstName: /^nome$/,
+  taxCode: /^(codice fiscale|cod fiscale|cf)$/,
+  // «Esito» da solo non basta: è anche nelle prenotazioni d'esame.
+  status: /^(stato candidat[oi]|stato)$/,
+  requestStatus: /^stato richiesta$/,
+};
+
+export function candidateStatus(raw: string | null): CandidateSituationRow["status"] {
+  const o = norm(raw ?? "");
+  if (!o) return null;
+  if (/^(non idone|respint|bocciat|non superat)/.test(o)) return "failed";
+  if (/^(idone|promoss|superat)/.test(o)) return "passed";
+  if (/^assent/.test(o)) return "absent";
+  if (/^(annullat|cancellat|rinunci|stornat)/.test(o)) return "cancelled";
+  if (/^(prenotat|ammess|confermat|assegnat)/.test(o)) return "booked";
+  return null;
+}
+
+export function parseCandidateSituation(table: PortaleTable): CandidateSituationRow[] {
+  const c = columns(table.headers, CANDIDATE_COLUMNS);
+  // Serve la data della seduta, una persona e uno stato: senza stato è un'altra tabella.
+  if (c.date === undefined || (c.lastName === undefined && c.taxCode === undefined) || (c.status === undefined && c.requestStatus === undefined)) return [];
+  return table.rows
+    .map((row) => {
+      const examRaw = cell(row, c.exam);
+      const e = norm(examRaw ?? "");
+      const time = cell(row, c.time);
+      const statusRaw = cell(row, c.status);
+      return {
+        kind: /guid|pratic/.test(e) ? ("driving" as const) : /quiz|teori|scritt|oral/.test(e) ? ("theory" as const) : null,
+        examRaw,
+        date: portaleDate(cell(row, c.date)),
+        time: time && /^\d{1,2}[:.]\d{2}$/.test(time) ? time.replace(".", ":").padStart(5, "0") : null,
+        office: cell(row, c.office)?.toUpperCase() ?? null,
+        lastName: cell(row, c.lastName)?.toUpperCase() ?? null,
+        firstName: cell(row, c.firstName)?.toUpperCase() ?? null,
+        taxCode: cell(row, c.taxCode)?.toUpperCase() ?? null,
+        status: candidateStatus(statusRaw),
+        statusRaw,
+        requestStatusRaw: cell(row, c.requestStatus),
+      };
+    })
+    .filter((r) => r.date);
+}
+
 /**
  * Da eseguire DENTRO la pagina del Portale (`page.evaluate(TABLE_EXTRACTOR)`):
  * tutte le tabelle con almeno un'intestazione, come testo. Niente input né

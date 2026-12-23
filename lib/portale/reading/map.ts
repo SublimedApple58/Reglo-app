@@ -9,7 +9,7 @@
  */
 import type { PortaleSection } from "@/lib/portale/snapshot";
 
-import type { ExamBookingRow, ExamRequestRow, ExamSessionRow, MinistryStatus, PinkSheetRow } from "./parse";
+import type { CandidateSituationRow, ExamBookingRow, ExamRequestRow, ExamSessionRow, MinistryStatus, PinkSheetRow } from "./parse";
 
 export type CaseForMatch = {
   id: string;
@@ -22,6 +22,8 @@ export type PortaleReading = {
   requests: ExamRequestRow[];
   pinkSheets: PinkSheetRow[];
   bookings: ExamBookingRow[];
+  /** «Situazione candidati» (SUPE): candidati dell'autoscuola sulle sedute. */
+  candidates?: CandidateSituationRow[];
   /** Sedute d'esame dell'ufficio (SUPE): non toccano le pratiche, vanno solo nella vista. */
   examSessions?: ExamSessionRow[];
   readAt: string; // ISO
@@ -98,7 +100,7 @@ export function mapPortaleReading(reading: PortaleReading, cases: CaseForMatch[]
     patches.set(c.id, p);
     return p;
   };
-  const unmatched = { requests: 0, pinkSheets: 0, bookings: 0 };
+  const unmatched = { requests: 0, pinkSheets: 0, bookings: 0, candidates: 0 };
 
   for (const r of reading.requests) {
     const c = match(r);
@@ -138,6 +140,20 @@ export function mapPortaleReading(reading: PortaleReading, cases: CaseForMatch[]
     const at = `${b.date}T${b.time ?? "00:00"}:00`;
     if (b.kind === "theory") p.theoryExamAt = at;
     if (b.kind === "driving") p.drivingExamAt = at;
+  }
+
+  // Situazione candidati: una seduta annullata non diventa la data d'esame della pratica.
+  for (const k of reading.candidates ?? []) {
+    const c = match(k);
+    if (!c || !k.date) {
+      unmatched.candidates++;
+      continue;
+    }
+    if (k.status === "cancelled") continue;
+    const p = patch(c);
+    const at = `${k.date}T${k.time ?? "00:00"}:00`;
+    if (k.kind === "theory") p.theoryExamAt = at;
+    if (k.kind === "driving") p.drivingExamAt = at;
   }
 
   return { patches: [...patches.values()], unmatched };
@@ -184,8 +200,32 @@ export function sectionsFromReading(reading: PortaleReading): PortaleSection[] {
           .join(" · "),
       })),
     },
+    {
+      key: "candidati",
+      title: "Situazione candidati",
+      readAt: reading.readAt,
+      rows: (reading.candidates ?? []).map((k, i) => ({
+        id: `${k.taxCode ?? name(k)}-${k.date}-${i}`,
+        title: name(k),
+        sub: [
+          k.kind === "theory" ? "Teoria" : k.kind === "driving" ? "Guida" : k.examRaw,
+          k.date ? `${italian(k.date)}${k.time ? ` alle ${k.time}` : ""}` : null,
+          k.status ? CANDIDATE_STATUS_LABEL[k.status] : k.statusRaw,
+        ]
+          .filter(Boolean)
+          .join(" · "),
+      })),
+    },
   ];
 }
+
+const CANDIDATE_STATUS_LABEL: Record<NonNullable<CandidateSituationRow["status"]>, string> = {
+  booked: "Prenotato",
+  cancelled: "Annullato",
+  passed: "Idoneo",
+  failed: "Non idoneo",
+  absent: "Assente",
+};
 
 const short = (iso: string | null) => (iso ? italian(iso).slice(0, 5) : null);
 

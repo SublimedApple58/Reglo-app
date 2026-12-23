@@ -134,12 +134,12 @@ describe("lettore del Portale: mappatura sulle pratiche", () => {
     });
     // due Anna Verdi: non si tocca nessuna delle due
     expect(patches.some((p) => p.caseId.startsWith("c-verdi"))).toBe(false);
-    expect(unmatched).toEqual({ requests: 1, pinkSheets: 0, bookings: 0 });
+    expect(unmatched).toEqual({ requests: 1, pinkSheets: 0, bookings: 0, candidates: 0 });
   });
 
   it("le sezioni della vista sono leggibili e senza dati sanitari", () => {
     const sections = sectionsFromReading({ ...reading, requests: parseExamRequests(RICERCA_RICHIESTE_B) });
-    expect(sections.map((s) => s.key)).toEqual(["pratiche", "foglio-rosa", "esami"]);
+    expect(sections.map((s) => s.key)).toEqual(["pratiche", "foglio-rosa", "esami", "candidati"]);
     expect(sections[0].rows[0]).toEqual({ id: "98TOA12345", title: "ROSSI GIULIA", sub: "Attiva · marca 98TOA12345 · inserita il 02/12/2026" });
     expect(sections[1].rows[0].sub).toBe("statino AB12CD · emesso il 10/12/2026 · scade il 10/12/2027");
     expect(JSON.stringify(sections)).not.toMatch(/lenti/i);

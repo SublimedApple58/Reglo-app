@@ -68,10 +68,17 @@ describe("percorso fisso di lettura", () => {
     expect(hits).not.toContain(`GET ${SUPE.quizInterne}`);
     expect(hits).not.toContain(`GET ${SUPE.sposta}`);
     expect(r.summary).toMatchObject({ examSessions: 2, examSessionsWithSchoolSeats: 1 });
+    // Situazione candidati: letta dalla pagina dopo l'unica ricerca, nel riepilogo solo numeri.
+    expect(r.summary).toMatchObject({
+      candidates: 4,
+      candidatesByKind: { driving: 2, theory: 2 },
+      candidatesByStatus: { booked: 2, cancelled: 1, passed: 1 },
+      candidatesRange: ["2027-01-08", "2027-01-15"],
+    });
     expect(JSON.parse(r.steps.find((s) => s.step === "4 paginazione")!.note!)).toMatchObject({ rows: 2, hiddenRows: 0 });
     // Nel risultato nessun valore letto: la struttura è mascherata, il riepilogo ha numeri.
     const out = JSON.stringify({ steps: r.steps, summary: r.summary, structure: r.structure });
-    for (const v of ["ESEMPIO", "VIA DI PROVA", "12/01/2027"]) expect(out).not.toContain(v);
+    for (const v of ["ESEMPIO", "VIA DI PROVA", "12/01/2027", "XMPNUO80A01L219X", "QUATTRO"]) expect(out).not.toContain(v);
   });
 
   it("punto 6: se dopo la ricerca compare un passo di prenotazione, non lo tocca e chiude lì", async () => {
