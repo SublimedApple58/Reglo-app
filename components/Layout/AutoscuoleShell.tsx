@@ -122,6 +122,13 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   React.useEffect(() => {
     if (urlKind === "secondary") router.prefetch(mainReturn(home).href, { kind: PrefetchKind.FULL });
   }, [urlKind, home, router]);
+  // Le secondarie si scaricano appena ci si avvicina al menu: al tocco sono già lì.
+  const warmSections = () => {
+    for (const path of ["?tab=settings", "/ore-guida", "/assistenza"])
+      router.prefetch(`${home}${path}`, { kind: PrefetchKind.FULL });
+    router.prefetch(`${home}/utenti`);
+    void import("@/components/pages/Autoscuole/AutoscuoleResourcesPage").catch(() => undefined);
+  };
   const openSection = (path: string) => goToSection(router, `${home}${path}`);
   const done = () => {
     const back = mainReturn(home);
@@ -378,8 +385,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 onOpenChange={(open) => {
                   if (!open) return;
                   if (aulaVisible) router.prefetch(aulaHref);
-                  for (const page of ["ore-guida", "assistenza"]) router.prefetch(`${home}/${page}`, { kind: PrefetchKind.FULL });
-                  router.prefetch(`${home}/utenti`);
+                  warmSections();
                 }}
               >
                 <DropdownMenuTrigger asChild>
@@ -388,6 +394,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     type="button"
                     className="relative flex h-10 shrink-0 cursor-pointer items-center gap-2.5 rounded-full bg-white pl-3.5 pr-1 shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,transform] duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#dddddd,var(--shadow-v2-card)] active:scale-[0.97] data-[state=open]:shadow-[inset_0_0_0_1px_#dddddd,var(--shadow-v2-card)]"
                     aria-label="Menu"
+                    onPointerEnter={warmSections}
                   >
                     <IconMenu2 aria-hidden size={18} stroke={1.8} className="text-ink" />
                     <NameAvatar name={company?.name} src={company?.logoUrl} size={32} />

@@ -767,7 +767,8 @@ export function AutoscuoleResourcesPage({
       setHasLoadedOnce(true);
       // Dal frame successivo monta anche i pannelli non visitati, così le loro
       // fetch partono in background e il cambio sezione è istantaneo.
-      setTimeout(() => setMountAllPanes(true), 150);
+      // A bassa priorità e dopo l'ingresso della pagina: non toglie fotogrammi alla dissolvenza.
+      setTimeout(() => React.startTransition(() => setMountAllPanes(true)), 400);
     },
     [toast],
   );
