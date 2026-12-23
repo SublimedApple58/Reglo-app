@@ -2685,6 +2685,8 @@ export async function sendBroadcastPush(input: {
   title: string;
   body: string;
   role?: "OWNER" | "INSTRUCTOR" | "STUDENT" | null;
+  /** Solo conteggio dei destinatari, nessun invio (app del titolare: «Arriva a N persone»). */
+  dryRun?: boolean;
 }) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
@@ -2697,6 +2699,34 @@ export async function sendBroadcastPush(input: {
       where,
       select: { userId: true },
     });
+    if (input.dryRun) {
+      // Anche i conteggi per ruolo, così l'app cambia destinatari senza nuove richieste.
+      const byRole = await prisma.companyMember.groupBy({
+        by: ["autoscuolaRole"],
+        where: { companyId: membership.companyId },
+        _count: { _all: true },
+      });
+      const counts: Record<string, number> = { all: 0, OWNER: 0, INSTRUCTOR: 0, STUDENT: 0 };
+      for (const row of byRole) {
+        counts.all += row._count._all;
+        if (row.autoscuolaRole && row.autoscuolaRole in counts) counts[row.autoscuolaRole] += row._count._all;
+      }
+      return {
+        success: true,
+        // Stessa forma dell'invio vero (campi vuoti), così chi legge il risultato non deve distinguere i casi.
+        data: {
+          targeted: members.length,
+          sent: 0,
+          failed: 0,
+          skipped: 0,
+          invalidated: 0,
+          errorCodes: [] as string[],
+          errorMessages: [] as string[],
+          dryRun: true,
+          counts,
+        },
+      };
+    }
     if (!members.length) {
       return { success: false, message: "Nessun utente trovato." };
     }

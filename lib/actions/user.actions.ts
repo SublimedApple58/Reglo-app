@@ -244,7 +244,9 @@ const normalizeMemberRole = (role: string): CompanyUserRole =>
 
 async function requireCompanyAdminContext() {
   const { session, membership } = await getActiveCompanyContext();
-  const userId = session?.user?.id;
+  // App del titolare (piano mobile titolare/001 fase 7): col token dell'app `session` è null e l'utente verificato
+  // è quello della membership (stesso contesto di tutte le rotte mobile).
+  const userId = session?.user?.id ?? membership.userId;
 
   if (!userId) {
     throw new Error('User is not authenticated');
@@ -330,7 +332,8 @@ export async function getCompanyUsers({
       name: invite.email.split('@')[0] || 'Invited',
       email: invite.email,
       role: normalizeMemberRole(invite.role),
-      autoscuolaRole: invite.role === 'admin' ? 'OWNER' : 'STUDENT',
+      // Il ruolo scelto all'invito, se salvato (gli inviti a un istruttore non sono più «allievo»).
+      autoscuolaRole: (invite.autoscuolaRole ?? (invite.role === 'admin' ? 'OWNER' : 'STUDENT')) as CompanyUserRow['autoscuolaRole'],
       status: 'invited',
       createdAt: invite.createdAt,
     }));
@@ -603,7 +606,10 @@ export async function createCompanyUser(input: {
 }) {
   try {
     const session = await auth();
-    const callerId = session?.user?.id;
+    // App mobile (POST /api/autoscuole/company-users, piano mobile titolare/001): niente cookie di sessione, l'utente
+    // arriva dal token dell'app, verificato dal contesto della company (lo stesso di tutte le rotte mobile).
+    const callerId =
+      session?.user?.id ?? (await getActiveCompanyContext().catch(() => null))?.membership.userId ?? null;
     if (!callerId) throw new Error('Non autenticato.');
 
     const membership = await prisma.companyMember.findFirst({

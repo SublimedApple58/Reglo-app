@@ -36,3 +36,4 @@ When the owner/instructor opens **Nuovo appuntamento** in the web agenda and pic
 ## Connected features
 - **Appointments** — the trigger hooks the student cancel path in `cancelAutoscuolaAppointment`.
 - **Shell / Layout** — the bell is mounted in `AutoscuoleShell` alongside the avatar/hamburger.
+- **Mobile titolare** (piano mobile titolare/001 fase 4) — le stesse righe arrivano nell'inbox dell'app dal recupero `GET /api/autoscuole/notifications` (kind `student_cancellation`, solo con `supports=student_cancellation`); lo stato «letto» del web e quello dell'app sono separati. Vedi `owner-mobile-agenda.md`.
