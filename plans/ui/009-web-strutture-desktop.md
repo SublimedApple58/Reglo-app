@@ -21,8 +21,22 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
 8. **Ore guida**: cruscotto (numeri in alto, grafico largo, tabella istruttori).
 9. **Utenti** e il resto.
 
+## Fasi aggiunte (decisioni di Tiziano, 23/12)
+10. **Cornice unica**: un solo token per margini (80 px sul desktop) e larghezza massima, su tutte le pagine tranne l'Agenda.
+11. **Segretaria accesa**: chiamate da richiamare a sinistra, chiamata aperta a destra (dati finti solo sul dev locale, poi ripuliti).
+12. **Scheda allievo, altre schede**: Guide, Fascicolo, Quiz.
+13. **Pannelli laterali** aperti dalle righe.
+14. **Altre sezioni delle Impostazioni**.
+15. **Notifiche**.
+16. **Istruttori e Veicoli nel dettaglio**.
+La card d'identità della scheda allievo resta com'è (schema profilo desktop di Airbnb).
+
 ## Stato
-- **Fatto** (su staging, ultimo commit `f6671865`, deploy verificato il 23/12):
+- **Fatto** (su staging, ultimo commit `e204b440`, deploy verificato il 23/12):
+  - Fasi 1–9 (vedi sotto).
+  - Fase 10: `--page-gutter`, `--shell-pad`, `--page-max` in `globals.css`, con le classi `.page-frame` (overlay) e `.page-in-shell` (pagine dentro la shell).
+  - Fase 11: Segretaria accesa a due colonne, cattura dal dev locale.
+  - Fasi 1–9 in dettaglio:
   - Impostazioni: navigazione laterale senza card del profilo e senza chevron, sotto la testata della web app (via «Fatto»).
   - Istruttori e Veicoli: elenco a sinistra e scheda a destra, sempre una aperta; le opzioni dei veicoli sono una voce dell'elenco.
   - Sala quiz: postazioni in tabella.
@@ -33,11 +47,12 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
   - Allievi: tabella con colonne ordinabili.
   - Scheda allievo: righe «voce · valore · Modifica» che aprono il pannello laterale.
   - Ovunque la card in evidenza è una striscia sul desktop (`LeadCard`, lead di Allievi, «Da pagare» della scheda).
-- **In corso**: — (catture di tutte le schermate in `/tmp/hiro-anteprime/web-desktop/`).
-- **Prossimo passo**: aspettare il giudizio di Tiziano sulle catture. Restano da valutare la Segretaria accesa (elenco chiamate e dettaglio) e la colonna d'identità della scheda allievo, che oggi è ancora la card del profilo.
+- **In corso**: fase 12.
+- **Prossimo passo**: fase 12, scheda allievo, scheda Guide sul desktop (poi Fascicolo e Quiz); una schermata alla volta, con staging, deploy verificato, cattura a 1440 e HIRO_SHOT.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
+  - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
   - Le pagine overlay (Impostazioni, Ore guida) partono sotto la testata, a `top-16 md:top-[84px]`.
 - **File toccati**:
   - `AutoscuoleResourcesPage.tsx`, `tabs/InstructorsTab.tsx`, `tabs/VehiclesTab.tsx`, `SalaQuizSettingsPane.tsx`
