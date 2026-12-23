@@ -1,3 +1,5 @@
+import type { ExamSessionRow } from "@/lib/portale/reading/parse";
+
 /**
  * Ultima lettura dal Portale dell'Automobilista (REG-882), salvata su
  * `PortaleCredential.snapshot`. Solo dati letti davvero: un ufficio i cui avvisi
@@ -31,6 +33,8 @@ export type PortaleSnapshot = {
   sections: PortaleSection[];
   /** Sezioni che il Portale apre solo col PIN dell'utenza (pratiche, prenotazione esami). */
   pinRequired: boolean;
+  /** Sedute d'esame lette da SUPE (righe già interpretate, niente persone). Assente = non lette. */
+  examSessions?: { readAt: string; rows: ExamSessionRow[] } | null;
 };
 
 /** «UFF. MOT. CIV. DI TORINO» → «Motorizzazione Civile di Torino». */
@@ -51,6 +55,10 @@ export function parsePortaleSnapshot(raw: unknown): PortaleSnapshot | null {
     version: 1,
     province: typeof s.province === "string" ? s.province : null,
     pinRequired: Boolean(s.pinRequired),
+    examSessions:
+      s.examSessions && Array.isArray(s.examSessions.rows)
+        ? { readAt: String(s.examSessions.readAt), rows: s.examSessions.rows.filter((r) => r && typeof r === "object").slice(0, 500) }
+        : null,
     sections: (Array.isArray(s.sections) ? s.sections : [])
       .filter((x): x is PortaleSection => Boolean(x && typeof x.key === "string" && typeof x.title === "string" && Array.isArray(x.rows)))
       .map((x) => ({
