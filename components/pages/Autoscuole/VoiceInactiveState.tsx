@@ -8,6 +8,7 @@ import { Check } from "lucide-react";
 import { sendSupportMessage } from "@/lib/actions/support.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 /**
  * Stato "Segretaria AI non ancora attivata sull'autoscuola" (feature flag off),
@@ -42,7 +43,13 @@ export function VoiceInactiveState({ hideTitle }: { hideTitle?: boolean } = {}) 
 
   // Piano ui/009: sul desktop due colonne, a sinistra cosa fa e la CTA, a destra una chiamata d'esempio.
   return (
-    <div className="grid min-h-[55vh] items-center gap-10 px-6 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-16 lg:px-0">
+    <div
+      className={cn(
+        "grid gap-10 px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-16 lg:px-0",
+        // nella pagina sta al centro della finestra; dentro le Impostazioni parte subito sotto il titolo
+        hideTitle ? "items-start py-2" : "min-h-[55vh] items-center py-10",
+      )}
+    >
       <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
         <Image
           src="/images/nav/segretaria-3d.png"

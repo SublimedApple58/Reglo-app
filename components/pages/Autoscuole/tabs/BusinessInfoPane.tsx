@@ -198,7 +198,7 @@ export function BusinessInfoPane() {
       id: "telefono",
       label: "Numero di telefono",
       value: profile?.phone ?? "",
-      sub: "Recapito dove (se attivata la segreteria AI) possono contattarti allievi o persone interessate.",
+      sub: "Qui ti chiamano allievi e interessati.",
     },
   ];
 
@@ -325,7 +325,7 @@ export function BusinessInfoPane() {
                 {profile?.email ? maskEmail(profile.email) : "Non fornito"}
               </p>
               <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-                L&apos;email è il tuo identificativo di accesso: per modificarla contatta l&apos;assistenza Reglo.
+                Per cambiarla scrivi all&apos;assistenza.
               </p>
             </div>
           </div>

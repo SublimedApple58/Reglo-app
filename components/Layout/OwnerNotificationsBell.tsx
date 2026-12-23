@@ -251,9 +251,14 @@ export function OwnerNotificationsBell() {
                       <NoticeRow
                         key={n.id}
                         n={n}
-                        onOpen={(requestId) => {
+                        onOpen={(target) => {
                           setOpen(false);
-                          router.push(`/${locale}/user/autoscuole?tab=agenda&guideRequestId=${requestId}`);
+                          // la richiesta apre lo slot; le altre notifiche con una guida aprono l'Agenda su quel giorno
+                          router.push(
+                            "requestId" in target
+                              ? `/${locale}/user/autoscuole?tab=agenda&guideRequestId=${target.requestId}`
+                              : `/${locale}/user/autoscuole?tab=agenda&date=${target.date}`,
+                          );
                         }}
                       />
                     ))}
@@ -346,8 +351,16 @@ function describe(n: NotificationItem): {
  * Riga dell'inbox del mobile: alta almeno 72, volto 48 a sinistra, titolo
  * 16/600 finché è da leggere (poi 400 grigio), riga grigia 14/18, ora a destra.
  */
-function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (requestId: string) => void }) {
+type NoticeTarget = { requestId: string } | { date: string };
+
+function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: NoticeTarget) => void }) {
   const d = describe(n);
+  const day = n.startsAt ? new Date(n.startsAt) : null;
+  const target: NoticeTarget | null = d.requestId
+    ? { requestId: d.requestId }
+    : day && !Number.isNaN(day.getTime())
+      ? { date: `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}` }
+      : null;
   const body = (
     <>
       {d.person !== null ? (
@@ -368,12 +381,11 @@ function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (requestId: str
     </>
   );
   const rowClass = "-mx-3 flex w-[calc(100%+24px)] items-center gap-4 rounded-[var(--radius)] px-3 py-3 text-left min-h-[72px]";
-  if (d.requestId) {
-    const requestId = d.requestId;
+  if (target) {
     return (
       <button
         type="button"
-        onClick={() => onOpen(requestId)}
+        onClick={() => onOpen(target)}
         className={cn(rowClass, "cursor-pointer transition-colors duration-200 ease-v2 hover:bg-tile active:bg-fill")}
       >
         {body}
