@@ -2,6 +2,8 @@
 /**
  * REG-882 W0 (piano gestionale 013): ricognizione in SOLA LETTURA dietro il PIN.
  *
+ * - Solo di giorno (8-20 ora di Roma): di notte il Portale non autentica
+ *   («Unknown LDAP exception», 23/12 all'1:50), lo script si rifiuta di partire.
  * - UN login, profilo persistente, pause 3-6 s, stop al primo 403 del firewall.
  * - PIN letto dal Portachiavi di macOS (servizio `reglo-portale-pin-reg882`)
  *   solo al momento dell'invio del form PIN, mai salvato né stampato. Al primo
@@ -57,7 +59,14 @@ function pinFromKeychain(): string | null {
   }
 }
 
+/** Di notte il Portale non autentica: login solo fra le 8 e le 20, ora di Roma. */
+function daytimeInRome(d = new Date()) {
+  const h = Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(d));
+  return h >= 8 && h < 20;
+}
+
 async function main() {
+  if (!daytimeInRome()) throw new Error("Fuori orario: il login al Portale si fa solo fra le 8 e le 20 (ora di Roma).");
   const args = process.argv.slice(2);
   const outIdx = args.indexOf("--out");
   if (outIdx < 0) throw new Error("Serve --out <cartella temporanea>");

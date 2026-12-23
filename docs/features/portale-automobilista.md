@@ -70,3 +70,7 @@ Reglo entra nel Portale dell'Automobilista (www.ilportaledellautomobilista.it) c
 - Migrazioni: `20261221120000_reg882_portale_credential`, `20261221200000_reg882_portale_snapshot`, `20261221210000_reg983_portale_consent`, `20261222000000_reg882_portale_pre_pin` (solo dev).
 - Il lettore col PIN ha parser e mappatura pronti (`lib/portale/reading/*`), ma non è ancora agganciato al giro in `reader.ts`: si aggancia in W0 dopo aver visto le pagine vere.
 - Bozza dell'informativa v2 «lettura e scrittura»: `plans/gestionale/012b-informativa-portale-v2.md`, non attiva.
+
+## Orario dei login (23/12)
+
+Login al Portale **solo di giorno** (8-20, ora di Roma), mai di notte: alle 1:50 del 23/12 il Portale rispondeva «Unknown LDAP exception» anche dal browser, mentre alle 10:42 la stessa utenza entrava. Il timeout del 22/12 pomeriggio era quasi certamente un Portale lento, non un problema dell'utenza. `scripts/gestionale/reg882-portale-w0.ts` si rifiuta di partire fuori orario. Prima di un login dal robot, il titolare deve essere uscito dalla sua sessione nel browser (mai due accessi insieme).
