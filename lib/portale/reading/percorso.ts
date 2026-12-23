@@ -86,6 +86,8 @@ type PercorsoOpts = {
    * campo come farebbe il calendario. Predefinito: stop con il motivo.
    */
   readonlyDates?: "dom";
+  /** Chiamato quando l'operazione parte davvero (dopo l'attesa in coda). */
+  onStart?: () => void;
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
   only?: "situazione" | "sedute-situazione";
   /**
@@ -288,6 +290,7 @@ function makePercorso(opts: PercorsoOpts) {
   };
 
   const op = async (page: Page, helpers: PortaleAfterLoginHelpers): Promise<void> => {
+    opts.onStart?.();
       const origin = new URL(page.url()).origin;
       try {
         const servizi =
