@@ -25,6 +25,8 @@ export type FintoScenario = {
   submit?: SubmitScenario;
   /** ms di attesa sulle pagine dell'app (per vedere i passi). */ delay?: number;
   supe?: SupeScenario;
+  /** «readonly»: campi data della Situazione candidati in sola lettura (calendario jQuery). */
+  situazione?: "readonly";
   /** Sessione: scade dopo tanti ms senza richieste (predefinito: mai). */
   sessionIdleMs?: number;
   /** Sessione: scade comunque dopo tanti ms dal login (predefinito: mai). */
@@ -123,10 +125,10 @@ const SEDUTE_ROWS = [
   ["", "", "XY", "14/01/2027", "07/01/2027", "QUIZ", "N", "TO", "12", "3", "1", "", "2", "30", "30", "6", "6", "SEDE DI PROVA 2", "CHIUSA"],
 ];
 
-const SEARCH_FORM = (id: string, action: string, dates: [string, string], submit: string, clear: string) =>
+const SEARCH_FORM = (id: string, action: string, dates: [string, string], submit: string, clear: string, readonly = false) =>
   `<form id="${id}" name="${id}" method="post" action="${action}">
     <input type="hidden" name="struts.token.name" value="token"><input type="hidden" name="token" value="FINTO">
-    <label>Data Sess. (da) (*)<input name="${dates[0]}"></label><label>Data Sess. (a) (*)<input name="${dates[1]}"></label>
+    <label>Data Sess. (da) (*)<input name="${dates[0]}"${readonly ? ` id="datepicker1" class="hasDatepicker" readonly` : ""}></label><label>Data Sess. (a) (*)<input name="${dates[1]}"${readonly ? ` id="datepicker2" class="hasDatepicker" readonly` : ""}></label>
     <input type="submit" name="${submit}" value="Ricerca"><input type="submit" name="${clear}" value="Annulla">
   </form>`;
 
@@ -255,6 +257,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
             ["richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.dataFrom", "richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.dataTo"],
             "action:ReadSituazioneCandidati_pagingSituazioneCandidati",
             "action:ReadSituazioneCandidati_clearSearchSituazioneCandidati",
+            sc.situazione === "readonly",
           );
           const rows = post?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")
             ? table(SITUAZIONE_HEADERS, SITUAZIONE_ROWS)

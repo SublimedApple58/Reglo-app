@@ -69,7 +69,9 @@ async function main() {
     log: (l: string) => console.log(`  · ${l}`),
   });
   try {
-    const r = await runPercorsoSuSessione(session, { only: "situazione", noLogin: true, log: (l: string) => console.log(`  ${l}`) });
+    // `--date-nel-campo`: SOLO col via di Hiro, se i campi data risultano calendari in sola lettura.
+    const readonlyDates = args.includes("--date-nel-campo") ? "dom" : undefined;
+    const r = await runPercorsoSuSessione(session, { only: "situazione", noLogin: true, readonlyDates, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {

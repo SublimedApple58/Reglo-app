@@ -81,6 +81,11 @@ type PercorsoOpts = {
   pause?: () => Promise<void>;
   today?: Date;
   log?: (line: string) => void;
+  /**
+   * Campi data in sola lettura (calendario jQuery): `"dom"` scrive la data nel
+   * campo come farebbe il calendario. Predefinito: stop con il motivo.
+   */
+  readonlyDates?: "dom";
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
   only?: "situazione";
   /**
@@ -199,8 +204,41 @@ function makePercorso(opts: PercorsoOpts) {
     const from = await form.$(`[name="${spec.dateFrom}"]`);
     const to = await form.$(`[name="${spec.dateTo}"]`);
     if (!from || !to) throw new Stop(`${step}: campi data non trovati`);
-    await from.fill(ddmmyyyy(today));
-    await to.fill(ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000)));
+    // Stato dei campi data PRIMA di toccarli (Portale vero 23/12 sera: `fill` è rimasto 45 s in attesa
+    // su «datepicker1»). Solo attributi, niente valori. Non compilabile = stop subito, con il motivo.
+    const fieldState = (h: NonNullable<typeof from>) =>
+      h.evaluate((e) => {
+        const i = e as HTMLInputElement;
+        const st = getComputedStyle(i);
+        return {
+          visible: i.getClientRects().length > 0 && st.visibility !== "hidden" && st.display !== "none",
+          readOnly: i.readOnly,
+          disabled: i.disabled,
+          datepicker: i.classList.contains("hasDatepicker") || /datepicker/i.test(i.id),
+          format: (i.getAttribute("placeholder") ?? "").replace(/[0-9]/g, "9").slice(0, 12),
+        };
+      });
+    const states = [await fieldState(from), await fieldState(to)];
+    log(`CAMPI DATA ${step}: ${JSON.stringify(states)}`);
+    if (states.some((x) => !x.visible || x.disabled)) throw new Stop(`${step}: campi data non compilabili ${JSON.stringify(states)}`);
+    const values = [ddmmyyyy(today), ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000))];
+    if (states.some((x) => x.readOnly)) {
+      // Calendario in sola lettura: si scrive il valore nel campo SOLO se è stato chiesto esplicitamente.
+      if (opts.readonlyDates !== "dom") throw new Stop(`${step}: campi data in sola lettura (calendario) ${JSON.stringify(states)}: serve il via per scriverli nel campo`);
+      for (const [h, v] of [
+        [from, values[0]],
+        [to, values[1]],
+      ] as const)
+        await h.evaluate((e, val) => {
+          const i = e as HTMLInputElement;
+          i.value = val;
+          i.dispatchEvent(new Event("input", { bubbles: true }));
+          i.dispatchEvent(new Event("change", { bubbles: true }));
+        }, v);
+    } else {
+      await from.fill(values[0], { timeout: 5_000 });
+      await to.fill(values[1], { timeout: 5_000 });
+    }
     if (!helpers.armSearch(action.href, spec.submit)) throw new Stop(`${step}: ricerca non armata`);
     await pause();
     const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 60_000 }).catch(() => null);

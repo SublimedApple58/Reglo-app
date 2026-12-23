@@ -32,8 +32,8 @@ const PIN = "POST /SSO/SSOLogin/Pin_executePinValidation.action";
 const ALLOWED = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", PIN, `POST ${SUPE.situazione}`, `POST ${SUPE.prenCandidato}`];
 const opts = { pause: async () => undefined, today: new Date("2027-01-02T10:00:00Z") };
 
-async function setup(supe: "ok" | "patenti-menu" = "ok") {
-  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe });
+async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly") {
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione });
   let clock = 0;
   session = new PortaleSession({
     companyId: "c1",
@@ -133,5 +133,26 @@ describe("percorso sulla sessione persistente", () => {
     expect(r).toMatchObject({ login: "riusata", outcome: "completo" });
     expect(r.steps[0]).toMatchObject({ step: "2 Richiesta patenti", path: "/RichiestaPatenti/menu/LoadMenu_execute.action" });
     expect(f.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
+  });
+
+  it("campi data in sola lettura: stop subito col motivo, nessuna ricerca", async () => {
+    const { f, s } = await setup("patenti-menu", "readonly");
+    await s.run("accesso", async (page) => page.title());
+    const t0 = Date.now();
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true });
+    expect(Date.now() - t0).toBeLessThan(20_000);
+    expect(r.outcome).toBe("fermo");
+    expect(r.stop).toMatch(/sola lettura/);
+    expect(r.stop).toMatch(/"datepicker":true/);
+    expect(f.hits).not.toContain(`POST ${SUPE.situazione}`);
+  });
+
+  it("campi data in sola lettura con readonlyDates «dom»: data scritta nel campo, UNA ricerca, esito letto", async () => {
+    const { f, s } = await setup("patenti-menu", "readonly");
+    await s.run("accesso", async (page) => page.title());
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true, readonlyDates: "dom" });
+    expect(r.outcome).toBe("completo");
+    expect(f.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
+    expect(r.summary).toMatchObject({ candidates: 4 });
   });
 });
