@@ -1207,7 +1207,9 @@ function SkPill({ label, right, outline }: { label: string; right?: boolean; out
       style={{ color: "transparent", background: "#f2f2f2", boxShadow: outline ? "none" : undefined, cursor: "default" }}
     >
       {label}
-      <span className={s.num}>00</span>
+      <span className={s.num} style={{ color: "transparent" }}>
+        00
+      </span>
     </span>
   );
 }
