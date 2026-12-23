@@ -2713,7 +2713,18 @@ export async function sendBroadcastPush(input: {
       }
       return {
         success: true,
-        data: { targeted: members.length, sent: 0, failed: 0, dryRun: true, counts },
+        // Stessa forma dell'invio vero (campi vuoti), così chi legge il risultato non deve distinguere i casi.
+        data: {
+          targeted: members.length,
+          sent: 0,
+          failed: 0,
+          skipped: 0,
+          invalidated: 0,
+          errorCodes: [] as string[],
+          errorMessages: [] as string[],
+          dryRun: true,
+          counts,
+        },
       };
     }
     if (!members.length) {
