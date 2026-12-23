@@ -167,7 +167,7 @@ export function BusinessInfoPane() {
   if (loading) {
     return (
       <div>
-        <div className="mb-10 flex justify-center">
+        <div className="mb-10 flex justify-start">
           <Skeleton className="size-[132px] rounded-full" />
         </div>
         <div className="flex flex-col">
@@ -205,7 +205,7 @@ export function BusinessInfoPane() {
   return (
     <FadeIn>
       {/* ── Foto profilo ── */}
-      <div className="mb-10 flex justify-center">
+      <div className="mb-10 flex justify-start">
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}

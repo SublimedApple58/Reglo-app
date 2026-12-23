@@ -387,12 +387,14 @@ function DayByDay({ buckets, weekly }: { buckets: Array<{ key: string; label: st
       <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">{weekly ? "Settimana per settimana" : "Giorno per giorno"}</div>
       <div className="mt-5 flex h-[180px] items-end gap-2 border-b border-[#ebebeb]">
         {buckets.map((b) => (
-          <div
-            key={b.key}
-            title={b.minutes > 0 ? `${b.label}: ${formatMinutesAsHours(b.minutes)}` : undefined}
-            className="min-w-[3px] flex-1 rounded-t-[6px] bg-ink transition-[height] duration-300 ease-v2"
-            style={{ height: b.minutes > 0 ? `${Math.max(6, Math.round((b.minutes / max) * 180))}px` : 0 }}
-          />
+          // colonne larghe al massimo 48 px: con poche settimane le barre non diventano blocchi
+          <div key={b.key} className="flex min-w-[3px] flex-1 justify-center">
+            <div
+              title={b.minutes > 0 ? `${b.label}: ${formatMinutesAsHours(b.minutes)}` : undefined}
+              className="w-full max-w-[48px] rounded-t-[6px] bg-ink transition-[height] duration-300 ease-v2"
+              style={{ height: b.minutes > 0 ? `${Math.max(6, Math.round((b.minutes / max) * 180))}px` : 0 }}
+            />
+          </div>
         ))}
       </div>
       <div className="mt-2 flex gap-2 text-[12px] text-ink-2">
