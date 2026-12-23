@@ -277,6 +277,21 @@ export async function runPercorsoLettura(opts: {
 
         // 4. Sedute d'esame.
         await openLink(page, origin, PERCORSO_PATHS.sedute, "4 sedute");
+        // Paginazione delle sedute: solo lettura del DOM, nessun clic, solo numeri e parole del pager.
+        const pager = await page.evaluate(() => {
+          const tables = Array.from(document.querySelectorAll("table"));
+          const rows = Math.max(0, ...tables.map((t) => t.querySelectorAll("tbody tr").length));
+          const ctl = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], span, div, td"))
+            .filter((e) => e.children.length === 0)
+            .map((e) => ((e as HTMLInputElement).value || e.textContent || "").replace(/\s+/g, " ").trim())
+            .filter((t) => t.length < 60);
+          const words = ctl.filter((t) => /^(pagina|pag\.|successiv|precedent|prima|ultima|next|prev|»|«|›|‹|>>|<<)/i.test(t) || /\bdi \d+\b|risultat|record|elementi/i.test(t));
+          const totals = words.map((t) => /(?:di|su)\s+(\d+)/i.exec(t)?.[1]).filter(Boolean).map(Number);
+          const hidden = tables.reduce((n, t) => n + Array.from(t.querySelectorAll("tbody tr")).filter((r) => (r as HTMLElement).offsetParent === null).length, 0);
+          return { rows, hiddenRows: hidden, pagerWords: words.map((w) => w.replace(/\d+/g, "9")).slice(0, 10), totals };
+        });
+        log(`PAGINAZIONE sedute: righe=${pager.rows} nascoste=${pager.hiddenRows} totali=${JSON.stringify(pager.totals)} parole=${JSON.stringify(pager.pagerWords)}`);
+        steps.push({ step: "4 paginazione", path: PERCORSO_PATHS.sedute, status: null, note: JSON.stringify(pager) });
 
         // 5. Situazione candidati + ricerca.
         await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");

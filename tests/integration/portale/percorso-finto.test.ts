@@ -54,6 +54,7 @@ describe("percorso fisso di lettura", () => {
       "2 Richiesta patenti",
       "3 SUPE menu",
       "4 sedute",
+      "4 paginazione",
       "5 situazione candidati",
       "5 ricerca situazione",
       "6 pren. esame da candidato",
@@ -67,6 +68,7 @@ describe("percorso fisso di lettura", () => {
     expect(hits).not.toContain(`GET ${SUPE.quizInterne}`);
     expect(hits).not.toContain(`GET ${SUPE.sposta}`);
     expect(r.summary).toMatchObject({ examSessions: 2, examSessionsWithSchoolSeats: 1 });
+    expect(JSON.parse(r.steps.find((s) => s.step === "4 paginazione")!.note!)).toMatchObject({ rows: 2, hiddenRows: 0 });
     // Nel risultato nessun valore letto: la struttura è mascherata, il riepilogo ha numeri.
     const out = JSON.stringify({ steps: r.steps, summary: r.summary, structure: r.structure });
     for (const v of ["ESEMPIO", "VIA DI PROVA", "12/01/2027"]) expect(out).not.toContain(v);
