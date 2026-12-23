@@ -239,7 +239,7 @@ export function RoundPage({
           {...rise(0.1)}
           type="button"
           onClick={() => setCreating(true)}
-          className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-[#111111] pl-3.5 pr-4 text-[13.5px] font-medium text-white transition-colors hover:bg-[#2b2b2b]"
+          className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-brand pl-3.5 pr-4 text-[13.5px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
         >
           <Plus className="h-4 w-4" />
           Aggiungi

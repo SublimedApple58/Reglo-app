@@ -477,7 +477,7 @@ export function AutoscuoleAssistenzaPage() {
                 className={cn(
                   "absolute bottom-3 right-3 flex size-9 items-center justify-center rounded-full transition-colors",
                   input.trim()
-                    ? "cursor-pointer bg-[#222222] text-white hover:bg-black"
+                    ? "cursor-pointer bg-brand text-brand-on hover:bg-brand-hover"
                     : "cursor-default bg-[#ebebeb] text-[#b0b0b0]",
                 )}
               >

@@ -90,7 +90,7 @@ export function RoadExamRoutesSection() {
       <RoadToolbar
         left={routes && active.length ? (active.length === 1 ? "1 percorso" : `${active.length} percorsi`) : null}
         right={
-          <Link href={`${editorBase}/nuovo`} data-testid="road-exam-new" className={`${LINK_PRIMARY} page-cta`}>
+          <Link href={`${editorBase}/nuovo`} data-testid="road-exam-new" className={LINK_PRIMARY}>
             <IcoPlus />
             <span className="max-sm:hidden">Nuovo percorso</span>
             <span className="sm:hidden">Nuovo</span>

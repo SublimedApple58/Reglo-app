@@ -63,7 +63,7 @@
 .headBtn {
   height: 48px;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 600;
   padding: 0 22px;
 }
 .headIcon {
@@ -281,8 +281,9 @@
   height: 48px;
   padding: 0 22px;
   border-radius: 12px;
-  background: var(--ink);
-  color: #fff;
+  /* secondaria: la primaria della pagina è «Nuovo allievo» */
+  background: #f2f2f2;
+  color: var(--ink);
   font-size: 16px;
   font-weight: 600;
   display: inline-flex;

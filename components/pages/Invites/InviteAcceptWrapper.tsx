@@ -215,7 +215,7 @@ export default function InviteAcceptWrapper({
                 </p>
                 <a
                   href={`${base}/sign-in?callbackUrl=${encodeURIComponent(`${base}/invite/${token}`)}`}
-                  className="flex h-12 w-full items-center justify-center rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
+                  className="flex h-12 w-full items-center justify-center rounded-[var(--radius)] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
                 >
                   Accedi
                 </a>

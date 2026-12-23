@@ -146,6 +146,7 @@
   /* Brand — UN solo token (--brand, il lime di Aula); le tinte sono calcolate. */
   --color-brand: var(--brand);
   --color-brand-on: var(--brand-on);
+  --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-edge: var(--brand-edge);
   --color-ink: #222222;
@@ -219,7 +220,10 @@
      reglo-mobile docs/design-system.md §1.1). Il lime non tocca mai il nero:
      sopra il lime pieno si scrive in --brand-on (verde scuro). */
   --brand: #c8f169;
-  --brand-on: oklch(from var(--brand) calc(l * 0.47) calc(c * 0.66) h);
+  /* = `onBrand` del mobile (reglo-mobile src/theme/brand.ts): #3D5A0B col lime di oggi */
+  --brand-on: hsl(from var(--brand) calc(h + 3.9) calc(s * 0.943) 19.8%);
+  /* CTA primaria sotto il mouse e al tocco (mobile: velo nero 8%) */
+  --brand-hover: color-mix(in srgb, var(--brand) 95%, black);
   --brand-soft: oklch(from var(--brand) calc(l * 1.045) calc(c * 0.55) h);
   --brand-edge: oklch(from var(--brand) calc(l * 0.87) c h);
 
@@ -891,29 +895,9 @@ html[data-crossfade]::view-transition-new(root) {
   padding-inline: max(0px, calc(var(--page-gutter) - var(--shell-pad)));
 }
 
-/* ── CTA primaria di pagina («Nuovo allievo», «Nuova guida»…) ──────────────
-   Un solo punto per il colore. Nera finché Tiziano non sceglie; le due prove
-   col brand si accendono solo a mano, per le catture: <html data-page-cta="a|b">.
-   a = lime pieno, testo nero · b = lime tenue, testo verde scuro della stessa tinta. */
-:root {
-  --page-cta-bg: #222222;
-  --page-cta-bg-hover: #000000;
-  --page-cta-fg: #ffffff;
-}
-:root[data-page-cta="a"] {
-  --page-cta-bg: var(--brand);
-  --page-cta-bg-hover: oklch(from var(--brand) calc(l * 0.97) c h);
-  --page-cta-fg: #222222;
-}
-:root[data-page-cta="b"] {
-  --page-cta-bg: var(--brand-soft);
-  --page-cta-bg-hover: oklch(from var(--brand-soft) calc(l * 0.97) c h);
-  --page-cta-fg: var(--brand-on);
-}
-.page-cta {
-  background: var(--page-cta-bg) !important;
-  color: var(--page-cta-fg) !important;
-}
-.page-cta:hover {
-  background: var(--page-cta-bg-hover) !important;
+/* Una sola CTA primaria per schermata, pannelli compresi: col pannello laterale aperto
+   sulla sua primaria, quella della pagina dietro si spegne in grigio (e torna alla chiusura). */
+body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-cta]:not([data-side-panel] *):not([role="dialog"] *):not([role="alertdialog"] *) {
+  background: #f2f2f2;
+  color: #222222;
 }

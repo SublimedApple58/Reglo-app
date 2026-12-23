@@ -104,7 +104,7 @@ export function InstructorLinkLanding({
           <a
             href={openUrl}
             data-testid="instructor-link-open-app"
-            className="flex h-[52px] items-center justify-center rounded-[16px] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+            className="flex h-[52px] items-center justify-center rounded-[16px] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
           >
             Apri nell&apos;app Reglo
           </a>

@@ -993,7 +993,6 @@ export function GroupLessonCreateDialog({
         <AlertDialogFooter>
           <AlertDialogCancel>Annulla</AlertDialogCancel>
           <AlertDialogAction
-            className="bg-[#222222] hover:bg-[#000000]"
             onClick={() => {
               setPastConfirmOpen(false);
               void handleCreate({ confirmedPast: true });

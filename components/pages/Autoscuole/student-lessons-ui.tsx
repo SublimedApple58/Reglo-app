@@ -18,9 +18,9 @@ const EASE_CSS = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 export const lessonCapsuleClass =
   "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-white px-[15px] text-[13.5px] font-semibold text-[#222222] shadow-clay-raise-sm transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
 
-/** Capsula nera con volume, 34px: l'azione principale dentro una guida aperta. */
+/** Capsula lime (CTA primaria), 34px: l'azione principale dentro una guida aperta. */
 export const lessonInkClass =
-  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#222222] px-[15px] text-[13.5px] font-semibold text-white shadow-clay-cta transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
+  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-brand px-[15px] text-[13.5px] font-semibold text-brand-on hover:bg-brand-hover transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
 
 /** Bottone di solo testo grigio («Modifica», «Annulla»). */
 export const lessonGhostClass =

@@ -48,7 +48,7 @@ export const ROAD_FLOAT =
 
 /** Link con l'aspetto dei bottoni del kit (CTA nera, con il filo, grigio). */
 export const LINK_PRIMARY =
-  "inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-[#222222] px-5 text-[16px] font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-black active:scale-[0.97]";
+  "inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-brand px-5 text-[16px] font-semibold text-brand-on transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.97]";
 export const LINK_OUTLINE =
   "inline-flex h-12 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-white px-5 text-[16px] font-semibold text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,transform] duration-200 hover:shadow-[inset_0_0_0_1px_#222222] active:scale-[0.97]";
 export const LINK_SECONDARY =

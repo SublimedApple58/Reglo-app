@@ -63,7 +63,7 @@ function Foot({
 const ghostClass =
   "rounded-[var(--radius)] border-[1.5px] border-[#e2e2e2] bg-white px-[26px] py-[13px] text-[15px] font-semibold text-foreground transition-colors hover:border-[#b5b5b5]";
 const ctaClass =
-  "rounded-[var(--radius)] bg-[#222222] px-[34px] py-3.5 text-[15px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]";
+  "rounded-[var(--radius)] bg-brand px-[34px] py-3.5 text-[15px] font-semibold text-brand-on transition-colors hover:bg-brand-hover";
 
 /**
  * Allievi — l'unica card con un CTA che **non** porta al calendario: "Prova"

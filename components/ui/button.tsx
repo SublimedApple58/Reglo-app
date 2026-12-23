@@ -7,12 +7,12 @@ import { cn } from "@/lib/utils";
 
 /**
  * Bottone v2 = `Button` del mobile (piano ui/006): piatto, raggio 12.
- * Primaria nera #222 (hover nero pieno); secondaria grigia #F2F2F2 nelle
- * misure piccole e, alla misura CTA (48, impilata sotto una primaria), bianca
- * col filo #DDDDDD come «Scopri le ricompense» di Airbnb; `outline` bianca col
- * filo; `destructive` bianca con filo e testo #C13515; `brand` lime SOLO per
- * la CTA principale di una barra d'azione fissa in fondo (testo verde scuro:
- * il lime non tocca il nero). Spento = grigio tenue col testo #B0B0B0. Al
+ * Primaria = `brand` del mobile («Cerca orari»): lime PIENO `--brand`, testo e
+ * icona verde scuro `--brand-on`, 600 (Tiziano, 23/12/2026); una sola per
+ * schermata, mai a contatto col nero. Secondaria grigia #F2F2F2 nelle misure
+ * piccole e, alla misura CTA (48), bianca col filo #DDDDDD; `outline` bianca
+ * col filo; `destructive` bianca con filo e testo #C13515; `brand` = la
+ * primaria larga almeno 130 delle barre in fondo. Spento = grigio tenue col testo #B0B0B0. Al
  * tocco scala 0,97 in 200 ms, curva v2, senza rimbalzo.
  */
 const buttonVariants = cva(
@@ -21,9 +21,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[#222222] text-white hover:bg-black disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
+          "bg-brand text-brand-on hover:bg-brand-hover disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
         brand:
-          "min-w-[130px] bg-brand text-brand-on hover:brightness-[0.97] disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
+          "min-w-[130px] bg-brand text-brand-on hover:bg-brand-hover disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
         destructive:
           "bg-white text-[#c13515] shadow-[inset_0_0_0_1px_#c13515] hover:bg-[#fff1ee] disabled:opacity-50",
         outline:
@@ -80,6 +80,7 @@ function Button({
   return (
     <Comp
       data-slot="button"
+      data-cta={!variant || variant === "default" || variant === "brand" ? "" : undefined}
       data-size={size ?? "default"}
       data-loading={showLoading ? "" : undefined}
       aria-busy={showLoading || undefined}

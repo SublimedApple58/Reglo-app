@@ -4711,7 +4711,7 @@ export function AutoscuoleAgendaPage({
             <button
               type="button"
               onClick={() => setOutOfAvailSheetOpen(true)}
-              className="flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full bg-[#222222] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+              className="flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full bg-brand px-4 py-2 text-[13px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
             >
               Gestisci
             </button>
@@ -7438,7 +7438,7 @@ export function AutoscuoleAgendaPage({
                         <button
                           type="button"
                           onClick={() => { setExamPanelBrowseOpen(false); setExamOutcomeOpen((v) => !v); }}
-                          className="ml-2 inline-flex cursor-pointer select-none items-center gap-[9px] rounded-full bg-[#222222] px-5 py-3 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-black"
+                          className="ml-2 inline-flex cursor-pointer select-none items-center gap-[9px] rounded-full bg-brand px-5 py-3 text-sm font-semibold text-brand-on transition-colors hover:bg-brand-hover"
                         >
                           <Check className="size-4" strokeWidth={2.2} />
                           Registra esito
@@ -8192,7 +8192,6 @@ export function AutoscuoleAgendaPage({
           <AlertDialogFooter>
             <AlertDialogCancel>Annulla</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[#222222] hover:bg-[#000000]"
               onClick={() => {
                 setPastConfirmOpen(false);
                 // REG-590: riprende il flusso da cui è partita la domanda.

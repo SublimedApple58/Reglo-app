@@ -362,7 +362,7 @@ function CallDetail({ task, busy, onDone }: { task: CallbackTask; busy: boolean;
           </Button>
           <a
             href={`tel:${task.phoneNumber.replace(/\s/g, "")}`}
-            className="inline-flex h-10 items-center rounded-[12px] bg-[#222222] px-4 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-black"
+            className="inline-flex h-10 items-center rounded-[12px] bg-brand px-4 text-[14px] font-semibold text-brand-on transition-colors duration-200 hover:bg-brand-hover"
           >
             Chiama
           </a>

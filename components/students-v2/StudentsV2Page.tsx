@@ -544,7 +544,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             <IcoKey size={20} />
           </TipIconBtn>
         )}
-        <Btn variant="primary" className={cn(s.headBtn, "page-cta")} aria-label="Nuovo allievo" onClick={openNew}>
+        <Btn variant="primary" className={s.headBtn} aria-label="Nuovo allievo" onClick={openNew}>
           <IcoPlus />
           <span className={s.label}>Nuovo allievo</span>
         </Btn>

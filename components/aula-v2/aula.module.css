@@ -907,8 +907,8 @@
   cursor: pointer;
 }
 .endBtnPrimary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-on);
 }
 .endBtnOutline {
   background: #fff;

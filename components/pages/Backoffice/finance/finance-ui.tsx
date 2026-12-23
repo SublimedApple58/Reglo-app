@@ -195,7 +195,7 @@ export function FinButton({
         // REG-774: stesse capsule «clay» di `Button` (primaria nera con volume,
         // secondaria bianca in rilievo), misure invariate.
         "inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-[transform,background-color] duration-200 ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
-        variant === "primary" && "bg-[#1e1e1e] text-white shadow-clay-cta hover:bg-[#2a2a2a] active:shadow-clay-cta-pressed",
+        variant === "primary" && "bg-brand text-brand-on hover:bg-brand-hover",
         variant === "ghost" &&
           "bg-white text-[#111111] shadow-clay-raise hover:bg-[#fafafa] active:shadow-clay-raise-pressed",
         variant === "danger" && "text-[#c2410c] hover:bg-[#fff7ed]",

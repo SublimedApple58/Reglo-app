@@ -89,6 +89,7 @@ export const Btn = React.forwardRef<
       type="button"
       disabled={disabled || loading}
       aria-busy={loading || undefined}
+      data-cta={variant === "primary" ? "" : undefined}
       className={cn(
         s.btn,
         s[variant],
@@ -487,7 +488,7 @@ export function SidePanel({
   }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside ref={aside} className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
+    <aside ref={aside} data-side-panel={open ? "open" : "closed"} className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
       <div className={s.ph}>
         <IconBtn label="Chiudi" onClick={onClose}>
           <IcoClose />

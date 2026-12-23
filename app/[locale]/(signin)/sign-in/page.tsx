@@ -59,7 +59,7 @@ const SignInPage = async (props: {
           <form action={signOutUser} className="mt-9 w-full">
             <button
               type="submit"
-              className="w-full cursor-pointer h-12 rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
+              className="w-full cursor-pointer h-12 rounded-[var(--radius)] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
             >
               Esci
             </button>

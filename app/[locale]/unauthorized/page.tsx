@@ -51,7 +51,7 @@ export default async function UnauthorizedPage(props: { params: Promise<{ locale
       <form action={signOutUser} className="mt-8 w-full">
         <button
           type="submit"
-          className="flex h-12 w-full cursor-pointer items-center justify-center rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
+          className="flex h-12 w-full cursor-pointer items-center justify-center rounded-[var(--radius)] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
         >
           Esci
         </button>

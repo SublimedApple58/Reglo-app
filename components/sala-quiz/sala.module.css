@@ -159,15 +159,15 @@
 }
 
 .primary {
-  background: var(--ink);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-on);
 }
 .primary:hover:not(:disabled) {
-  background: #000;
+  background: var(--brand-hover);
 }
 .brandBtn {
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--brand);
+  color: var(--brand-on);
 }
 .outline {
   background: #fff;

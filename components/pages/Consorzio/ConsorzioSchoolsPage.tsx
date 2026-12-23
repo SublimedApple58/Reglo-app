@@ -397,7 +397,7 @@ export function ConsorzioSchoolsPage() {
           <button
             type="button"
             onClick={() => setAddOpen(true)}
-            className="flex cursor-pointer items-center gap-2 rounded-full bg-[#111111] px-[18px] py-[11px] text-sm font-semibold text-white transition-colors hover:bg-[#000000]"
+            className="flex cursor-pointer items-center gap-2 rounded-full bg-brand px-[18px] py-[11px] text-sm font-semibold text-brand-on transition-colors hover:bg-brand-hover"
           >
             <Plus className="h-4 w-4" />
             Aggiungi autoscuola

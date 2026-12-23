@@ -98,12 +98,14 @@
 .block {
   width: 100%;
 }
+/* CTA primaria unica della web app = `brand` del mobile: lime pieno, testo verde scuro, 600 */
 .primary {
-  background: var(--ink, #222222);
-  color: #fff;
+  background: var(--brand);
+  color: var(--brand-on);
+  font-weight: 600;
 }
 .primary:hover {
-  background: #000;
+  background: var(--brand-hover);
 }
 .secondary {
   background: var(--fill, #f2f2f2);

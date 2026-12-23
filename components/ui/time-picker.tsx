@@ -396,7 +396,7 @@ export function TimePickerInput({
             <button
               type="button"
               onClick={() => handleOpenChange(false)}
-              className="cursor-pointer rounded-[8px] bg-[#222222] px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-black"
+              className="cursor-pointer rounded-[8px] bg-brand px-3.5 py-1.5 text-[13px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
             >
               OK
             </button>

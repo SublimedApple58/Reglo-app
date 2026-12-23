@@ -175,14 +175,15 @@ export function OutlineButton({
   );
 }
 
-/** CTA nera della testata («Aggiungi istruttore»). */
+/** CTA primaria della testata («Aggiungi istruttore»). */
 export function PrimaryButton({ children, onClick, testId }: { children: React.ReactNode; onClick: () => void; testId?: string }) {
   return (
     <button
       type="button"
       onClick={onClick}
       data-testid={testId}
-      className="page-cta inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-[#222222] px-6 text-[16px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-black active:scale-[0.98]"
+      data-cta=""
+      className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-brand px-6 text-[16px] font-semibold text-brand-on transition-[background-color,transform] duration-150 hover:bg-brand-hover active:scale-[0.98]"
     >
       {children}
     </button>

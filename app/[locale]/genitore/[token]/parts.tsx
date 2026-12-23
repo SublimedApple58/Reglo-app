@@ -114,7 +114,7 @@ export function Button({
           ? cn("bg-white shadow-[inset_0_0_0_1px_#222222]", off ? "text-[#b0b0b0] shadow-[inset_0_0_0_1px_#dddddd]" : "text-[#222222]")
           : off
             ? "bg-[#dddddd] text-white"
-            : "bg-[#222222] text-white hover:bg-black",
+            : "bg-brand text-brand-on hover:bg-brand-hover",
       )}
       style={{ transition: `transform 200ms ${EASE}, background-color 200ms ${EASE}, color 200ms ${EASE}` }}
     >

@@ -70,6 +70,7 @@ export function LeadCard({
         <span
           role={onCta ? "button" : undefined}
           tabIndex={onCta ? 0 : undefined}
+          data-cta={ctaVariant === "primary" ? "" : undefined}
           onClick={
             onCta
               ? (e) => {
@@ -80,7 +81,7 @@ export function LeadCard({
           }
           className={cn(
             "inline-flex h-12 shrink-0 cursor-pointer items-center rounded-[12px] px-[22px] text-[16px] font-semibold transition-colors duration-200 lg:h-10 lg:px-4 lg:text-[14px]",
-            ctaVariant === "primary" ? "bg-ink text-white hover:bg-black" : "bg-[#f2f2f2] text-ink hover:bg-[#ebebeb]",
+            ctaVariant === "primary" ? "bg-brand text-brand-on hover:bg-brand-hover" : "bg-[#f2f2f2] text-ink hover:bg-[#ebebeb]",
           )}
         >
           {cta}
