@@ -23,7 +23,7 @@ type Option = { value: string; label: string };
  * Ogni filtro si cambia nel suo dialog e si scrive con la CTA «Mostra N allievi»,
  * contata sulla bozza.
  */
-type FKey = "sort" | "license" | "transmission" | "instructor" | "location" | "ready";
+type FKey = "sort" | "license" | "transmission" | "instructor" | "location" | "ready" | "unpaid";
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
 export function StudentFilters({
@@ -72,6 +72,7 @@ export function StudentFilters({
       : []),
     ...(locations.length > 1 ? [{ key: "location", label: "Luogo", summary: summaryOf(f.location, locOpts), active: f.location.length > 0 }] : []),
     { key: "ready", label: "Esame", summary: f.onlyReady ? "Solo pronti" : "Tutti", active: f.onlyReady },
+    { key: "unpaid", label: "Pagamenti", summary: f.onlyUnpaid ? "Solo da pagare" : "Tutti", active: Boolean(f.onlyUnpaid) },
   ];
 
   const pick = (key: string) => {
@@ -86,18 +87,21 @@ export function StudentFilters({
     setOpen(false);
   };
   const total = countFor(draft);
-  const title = { sort: "Ordina per", license: "Patente", transmission: "Cambio", instructor: "Istruttore", location: "Luogo", ready: "Esame" }[k];
+  const title = { sort: "Ordina per", license: "Patente", transmission: "Cambio", instructor: "Istruttore", location: "Luogo", ready: "Esame", unpaid: "Pagamenti" }[k];
   const resetDisabled =
     k === "sort"
       ? draftSort === "recent"
       : k === "ready"
         ? !draft.onlyReady
+        : k === "unpaid"
+          ? !draft.onlyUnpaid
         : k === "transmission"
           ? !draft.transmission.length
           : !draft[k].length;
   const reset = () => {
     if (k === "sort") setDraftSort("recent");
     else if (k === "ready") set({ onlyReady: false });
+    else if (k === "unpaid") set({ onlyUnpaid: false });
     else set({ [k]: [] });
   };
 
@@ -132,6 +136,10 @@ export function StudentFilters({
               { value: "automatic", label: "Automatico" },
             ]}
           />
+        ) : k === "unpaid" ? (
+          <Switch checked={Boolean(draft.onlyUnpaid)} onChange={(v) => set({ onlyUnpaid: v })}>
+            Solo con guide da pagare
+          </Switch>
         ) : k === "ready" ? (
           <Switch checked={draft.onlyReady} onChange={(v) => set({ onlyReady: v })}>
             Solo pronti per l&apos;esame

@@ -98,13 +98,13 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     } catch {
       /* niente filtri salvati */
     }
-    setFilters({ ...saved, onlyReady: false });
+    setFilters({ ...saved, onlyReady: false, onlyUnpaid: false });
     filtersFor.current = companyId;
   }, [companyId]);
   React.useEffect(() => {
     if (!companyId || filtersFor.current !== companyId) return;
     try {
-      const { onlyReady: _ready, ...persisted } = filters; // eslint-disable-line @typescript-eslint/no-unused-vars
+      const { onlyReady: _ready, onlyUnpaid: _unpaid, ...persisted } = filters; // eslint-disable-line @typescript-eslint/no-unused-vars
       window.localStorage.setItem(studentFiltersKey(companyId), JSON.stringify(persisted));
     } catch {
       /* solo una comodità */
@@ -501,7 +501,12 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         <StudentsLead
           students={boot.students}
           order={order}
-          onGo={(t) => (t.kind === "student" ? openStudent(t.id) : setView(t.view as View))}
+          onGo={(t) => {
+            if (t.kind === "student") return openStudent(t.id);
+            // la card porta alla Pratica già filtrata: «Vedi la pratica» → solo i pronti, «Vedi chi» → solo chi ha guide da pagare
+            setView(t.view as View);
+            if (t.only) setFilters((f) => ({ ...f, onlyReady: t.only === "ready", onlyUnpaid: t.only === "unpaid" }));
+          }}
         />
       ) : null}
 

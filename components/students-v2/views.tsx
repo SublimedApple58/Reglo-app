@@ -325,7 +325,7 @@ function urgentOf(st: Student): string | null {
 
 /* ── Testa della lista: UNA card protagonista (gerarchia del mobile); i numeri stanno nelle capsule ── */
 
-export type LeadTarget = { kind: "student"; id: string } | { kind: "view"; view: string };
+export type LeadTarget = { kind: "student"; id: string } | { kind: "view"; view: string; only?: "ready" | "unpaid" };
 
 function examWhen(at: Date) {
   const now = new Date();
@@ -382,7 +382,7 @@ export function StudentsLead({
         title: ready.length === 1 ? `${nameOf(ready[0], order)} è pronto per l’esame` : `${ready.length} allievi pronti per l’esame`,
         sub: "Hanno finito le ore obbligatorie di guida",
         cta: ready.length === 1 ? "Apri la scheda" : "Vedi la pratica",
-        go: (ready.length === 1 ? { kind: "student", id: ready[0].id } : { kind: "view", view: "pratica" }) as LeadTarget,
+        go: (ready.length === 1 ? { kind: "student", id: ready[0].id } : { kind: "view", view: "pratica", only: "ready" }) as LeadTarget,
       };
     }
     const unpaid = students.filter((st) => (st.manualUnpaid ?? 0) > 0);
@@ -393,7 +393,7 @@ export function StudentsLead({
         title: n === 1 ? "1 guida da pagare" : `${n} guide da pagare`,
         sub: unpaid.length === 1 ? `Di ${nameOf(unpaid[0], order)}` : `Di ${unpaid.length} allievi`,
         cta: "Vedi chi",
-        go: { kind: "view", view: "pratica" } as LeadTarget,
+        go: { kind: "view", view: "pratica", only: "unpaid" } as LeadTarget,
       };
     }
     // niente di urgente: niente card, solo le righe (Tiziano, 22/12/2026)
