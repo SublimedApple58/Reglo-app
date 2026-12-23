@@ -23,7 +23,23 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 | `AffiliateProfile.tsx` | Scheda ridotta della consorziata (Percorso, Contatti) dalla GET `/api/autoscuole/students/affiliate` |
 | `*.module.css` | Stili (token dell'Agenda v3, ombre delle card di Airbnb) |
 
-## Scheda allievo (review 23/12/2026)
+## Scheda allievo come dialog (PROVA del 23/12/2026, in attesa di Tiziano)
+
+La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferimento «dettagli stanza» di Airbnb). La scheda a pagina intera descritta sotto resta nel codice e si riapre con `&scheda=pagina`; se la prova passa si cancella insieme a `Profile*.tsx`, sennò si torna a lei annullando i commit del dialog.
+
+| File (`components/students-v2/dialog/`) | Cosa fa |
+|---|---|
+| `ProfileDialog.tsx` | `ProfileDialog` (zoom dalla riga e ritorno, scrim, X, Esc, blocco dello scorrimento), `Layer` (livelli della colonna destra, push), `useStack` (pila delle sotto-viste), `Section`, `DialogFrame` |
+| `StudentDialog.tsx` | Scheda allievo: identità ferma a sinistra; a destra Prossime guide, Da pagare, Guide fatte, Quiz, Fascicolo, Dati; CTA unica «Prenota guida» nel piede |
+| `DialogGuides.tsx`, `DialogQuiz.tsx`, `DialogFascicolo.tsx` | Sezioni e sotto-viste (Tutte le guide, guida, Pagellino, Dove sbaglia, Quiz, Sala quiz, Fascicolo, voce) |
+| `AffiliateDialog.tsx`, `FormerDialog.tsx` | Stesso modello per la consorziata senza Reglo e per gli ex allievi (`?former=<id>`) |
+| `DialogSkeleton.tsx` | Skeleton totale con la stessa impalcatura |
+
+- URL `?student=<id>` (invariato: lo usano Road e i link); `&pane=lessons|fascicolo|quiz` apre già sulla sotto-vista. Indietro del browser chiude; la freccia ed Esc tornano di un livello.
+- Mai un `SidePanel` sopra il dialog: ogni apertura è un `Layer`. Restano finestre di conferma a parte «Annulla la guida», «Dai il via» e «Blocca l'app», condivise con Agenda e lista.
+- Una modifica ai contenuti va fatta in entrambe le versioni finché la prova è aperta.
+
+## Scheda allievo a pagina intera (review 23/12/2026)
 
 - **Caricamento**: `Reveal` + `ProfileSkeleton.tsx` per tutta la pagina, tab aperta compresa; cambiando tab prima che i dati ci siano, lo skeleton è solo quello della tab (`fascicoloLoaded`, `quizLoaded`, `evalSheetLoaded`, Road).
 - **Panoramica**: numeri in riga, una sola card in evidenza (blocco, esame fissato, pronto per l'esame), «Da pagare» a righe: il tocco apre la guida nel pannello e si segna pagata lì, una alla volta. Niente pagamento in blocco, nemmeno negli ex allievi. Niente card Road.
