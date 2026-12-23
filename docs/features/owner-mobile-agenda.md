@@ -84,3 +84,27 @@ Il backend accettava e salvava già `instructorId`, sia nel ramo del titolare
 (`createExamEvent`) sia in quello dell'istruttore della rotta (anche
 INSTRUCTOR_OWNER). Era il mobile a non mandarlo: `CreateExamScreen` deve
 passare l'istruttore della colonna.
+
+## App titolare completa: allievi, nuovi utenti, cancellazioni tardive (piano mobile titolare/001 fase 3, 23/12/2026)
+
+Route per l'app del titolare, tutte involucri delle STESSE server action del web (permessi e regole restano nelle
+action; la company è sempre quella della sessione o del token dell'app). Solo commit locali sul branch
+`feat/app-titolare`, non ancora su staging.
+
+- `GET /api/autoscuole/students/:id/owner` (`app/api/autoscuole/students/[id]/owner/route.ts`): in una lettura
+  telefono, fase (+ `phasesEnabled`, `hasQuizSeat`), blocco prenotazioni (`bookingBlocked`, `bookingBlockReason`,
+  `bookingBlockUntil` YYYY-MM-DD), `weeklyBookingLimitExempt`, `assignedInstructorId` + istruttori autonomi, crediti
+  (`available`, `unit`, `label`). Solo titolare/istruttore-titolare/admin (`isOwnerMember`), altrimenti 403.
+- `PATCH` sulla stessa route: UN campo per richiesta (l'app salva al tocco), rimanda lo stato aggiornato.
+  `bookingBlocked`(+`bookingBlockUntil`) → `toggleStudentBookingBlock`; `weeklyBookingLimitExempt` →
+  `toggleWeeklyBookingLimitExempt`; `assignedInstructorId` → `assignStudentToInstructor`; `phone` →
+  `updateStudentPhone`; `creditsDelta`(+`creditsUnit`) → `adjustAutoscuolaStudentLessonCredits` (grant/revoke dal
+  segno); `phase`(+`theoryExamDate`, `grantSeat`) → `updateStudentPhase`.
+- `POST /api/autoscuole/company-users` (`app/api/autoscuole/company-users/route.ts`): «Aggiungi istruttore»
+  (`role: INSTRUCTOR`, nome, email, password) e «Nuovo allievo» (`role: STUDENT`, telefono + `loginWithPhone` o
+  email + password, patente, cambio, fase, istruttore autonomo) → `createCompanyUser`.
+  `createCompanyUser` (`lib/actions/user.actions.ts`) ora riconosce anche l'utente del token dell'app
+  (`getActiveCompanyContext`) quando manca il cookie di sessione: prima da mobile rispondeva «Non autenticato.».
+  Il controllo «solo gli admin della company» è invariato.
+- `POST /api/autoscuole/late-cancellations/:id` `{ action: "charge" | "dismiss" }` → `resolveLateCancellation`.
+  L'elenco da decidere l'app lo legge da `GET /api/autoscuole/students/bootstrap` (`late`), già esistente.
