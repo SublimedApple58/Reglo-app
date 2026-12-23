@@ -646,6 +646,41 @@ export async function GET(request: Request) {
             createdAt: (nudge.earliestReadyAt ?? new Date()).toISOString(),
           });
         }
+
+        // App del titolare (piano mobile titolare/001 fase 4): gli annullamenti fatti dagli allievi, le stesse
+        // righe della campanella del web (`AutoscuolaNotification`, kind `student_cancellation`). Solo per le app
+        // che conoscono il kind (`?supports=student_cancellation`). Letto/non letto resta del telefono.
+        if (supportedKinds.has("student_cancellation")) {
+          const cancellations = await prisma.autoscuolaNotification.findMany({
+            where: { companyId, kind: "student_cancellation", createdAt: { gte: since } },
+            select: {
+              id: true,
+              appointmentId: true,
+              studentId: true,
+              studentName: true,
+              startsAt: true,
+              instructorName: true,
+              createdAt: true,
+            },
+            orderBy: { createdAt: "desc" },
+            take: limit,
+          });
+          for (const row of cancellations) {
+            if (!row.startsAt) continue;
+            notifications.push({
+              id: `student_cancellation_${row.id}`,
+              kind: "student_cancellation",
+              data: {
+                appointmentId: row.appointmentId,
+                startsAt: row.startsAt.toISOString(),
+                studentId: row.studentId,
+                studentName: row.studentName?.trim() || "Un allievo",
+                instructorName: row.instructorName ?? null,
+              },
+              createdAt: row.createdAt.toISOString(),
+            });
+          }
+        }
       }
     }
 
