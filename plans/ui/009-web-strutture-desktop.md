@@ -29,6 +29,7 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
 14. **Altre sezioni delle Impostazioni**.
 15. **Notifiche**.
 16. **Istruttori e Veicoli nel dettaglio**.
+17. **Componenti base identici al mobile v2** (priorità di Tiziano, 23/12): un solo `Toggle` come il mobile al posto di ogni switch, poi Segmented, pill di filtro, bottoni, campi, casella, X e freccia indietro confrontati con `reglo-mobile/docs/design-system.md` §2.
 La card d'identità della scheda allievo resta com'è (schema profilo desktop di Airbnb).
 
 ## Stato
@@ -50,8 +51,11 @@ La card d'identità della scheda allievo resta com'è (schema profilo desktop di
   - Fase 12: scheda Guide (tabella, righe «Vedi» al posto delle card Road/Pagellino, filtri con `UnderlineTabs`), Quiz (KPI in riga, «0» senza «· 0 passate»), Fascicolo (deploy `75e803e7`).
   - Bug «Vedi la pratica» / «Vedi chi» della striscia di Allievi: ora filtrano l'elenco (pronti per l'esame / con guide da pagare).
   - Fase 14 (in parte): Prenotazioni (spazio sotto le sotto-schede), Abbonamento senza piano come riga, bottoni «Aggiungi» grigi secondari (deploy `d9594d1c`).
-- **In corso**: controllo dei bottoni morti su staging (22 pagine, `deadclick.tmp.mjs`); commit locali non ancora su staging: notifiche con guida aprono l'Agenda su quel giorno, testi corti in Informazioni aziendali, Segretaria spenta allineata in alto, Pagellino con un solo comando per riga, Abbonamento senza piano a misura di riga.
-- **Prossimo passo**: finito il controllo, correggere i morti veri, inviare tutto a staging, verificare il deploy, catturare Abbonamento, Pagellino, Informazioni aziendali, Notifiche e pannello laterale di una guida (fase 13), stampare gli HIRO_SHOT e riportare l'elenco dei morti.
+  - Controllo bottoni morti chiuso: morti veri «Vedi la pratica» / «Vedi chi» (Allievi), «Imposta gli orari» (Istruttori, Veicoli, scheda già aperta), «Copia gli orari» e «Mese precedente» solo sbiaditi; il resto erano schede attive, selettori file, menu Radix e maniglie. Deploy `3e01f0cd`.
+  - Fase 13 (pannello guida), 15 (Notifiche aprono l'Agenda sul giorno), 16 (Istruttori e Veicoli) verificate su staging.
+  - Fase 17: `components/ui/v2/toggle.tsx` unico (via `InlineToggle`, `ToggleChip` e lo `.sw` del kit); segmentato, pill, `Btn` del kit, campi, casella, X e freccia allineati (commit `7e3af5c5`).
+- **In corso**: deploy di `7e3af5c5` e cattura a 1440 delle sezioni con i toggle.
+- **Prossimo passo**: verificare le catture dei toggle, stampare gli HIRO_SHOT e l'elenco delle differenze; poi chiusura del piano (pulizia dei file `*.tmp.*`, spegnere il dev su 3637).
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
@@ -62,6 +66,7 @@ La card d'identità della scheda allievo resta com'è (schema profilo desktop di
   - Niente card fine a se stesse: senza contenuto diventano righe («Vedi», Abbonamento senza piano).
   - Un solo comando per riga: la riga apre il pannello, le azioni (es. «Elimina voce») stanno nel pannello.
   - I «Aggiungi» sono bottoni grigi secondari (h-10, radius 12, #f2f2f2).
+  - Componenti base = mobile v2 anche dove toccano l'Agenda (Btn, Switch, X del kit): è un cambio di componente, non un ridisegno della pagina.
 - **File toccati**:
   - `AutoscuoleResourcesPage.tsx`, `tabs/InstructorsTab.tsx`, `tabs/VehiclesTab.tsx`, `SalaQuizSettingsPane.tsx`
   - `VoiceInactiveState.tsx`, `AutoscuoleVoicePage.tsx`, `VoiceSettingsPane.tsx`
