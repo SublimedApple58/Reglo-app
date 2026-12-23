@@ -244,7 +244,9 @@ const normalizeMemberRole = (role: string): CompanyUserRole =>
 
 async function requireCompanyAdminContext() {
   const { session, membership } = await getActiveCompanyContext();
-  const userId = session?.user?.id;
+  // App del titolare (piano mobile titolare/001 fase 7): col token dell'app `session` è null e l'utente verificato
+  // è quello della membership (stesso contesto di tutte le rotte mobile).
+  const userId = session?.user?.id ?? membership.userId;
 
   if (!userId) {
     throw new Error('User is not authenticated');
@@ -330,7 +332,8 @@ export async function getCompanyUsers({
       name: invite.email.split('@')[0] || 'Invited',
       email: invite.email,
       role: normalizeMemberRole(invite.role),
-      autoscuolaRole: invite.role === 'admin' ? 'OWNER' : 'STUDENT',
+      // Il ruolo scelto all'invito, se salvato (gli inviti a un istruttore non sono più «allievo»).
+      autoscuolaRole: (invite.autoscuolaRole ?? (invite.role === 'admin' ? 'OWNER' : 'STUDENT')) as CompanyUserRow['autoscuolaRole'],
       status: 'invited',
       createdAt: invite.createdAt,
     }));
