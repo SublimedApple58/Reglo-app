@@ -177,12 +177,15 @@ function StudentsTable({
       })
     : list;
   const visible = rows.slice(0, shown);
+  // mai una colonna di soli vuoti: Istruttore e Da fare ci sono solo se servono a qualcuno della fase
+  const showInstructor = list.some((st) => instructorOf(st));
+  const showTodo = list.some((st) => urgentOf(st));
   const cols: Array<{ col: SortCol; label: string }> = [
     { col: "name", label: "Allievo" },
     { col: "path", label: "Patente" },
     { col: "progress", label: phase === "teoria" ? "Esame di teoria" : phase === "attesa" ? "Iscrizione" : "Ore di guida" },
-    { col: "instructor", label: "Istruttore" },
-    { col: "todo", label: "Da fare" },
+    ...(showInstructor ? [{ col: "instructor" as const, label: "Istruttore" }] : []),
+    ...(showTodo ? [{ col: "todo" as const, label: "Da fare" }] : []),
   ];
   const toggle = (col: SortCol) =>
     setSort((cur) => (cur?.col === col ? { col, dir: cur.dir === 1 ? -1 : 1 } : { col, dir: 1 }));
@@ -193,9 +196,9 @@ function StudentsTable({
           {selecting ? <col style={{ width: 48 }} /> : null}
           <col style={{ width: "30%" }} />
           <col style={{ width: "16%" }} />
-          <col style={{ width: "18%" }} />
-          <col style={{ width: "16%" }} />
-          <col />
+          <col style={{ width: showInstructor || showTodo ? "18%" : undefined }} />
+          {showInstructor ? <col style={{ width: showTodo ? "16%" : undefined }} /> : null}
+          {showTodo ? <col /> : null}
         </colgroup>
         <thead>
           <tr className="border-b border-[#ebebeb]">
@@ -245,8 +248,8 @@ function StudentsTable({
                 </td>
                 <td className="truncate py-3 pr-4 text-ink-2">{st.licenseCategory ? pathLabel(st) : "—"}</td>
                 <td className="truncate py-3 pr-4 tabular-nums">{progressOf(st)}</td>
-                <td className="truncate py-3 pr-4 text-ink-2">{instructorOf(st) || "—"}</td>
-                <td className="truncate py-3 pr-4">{todo ?? ""}</td>
+                {showInstructor ? <td className="truncate py-3 pr-4 text-ink-2">{instructorOf(st) || "—"}</td> : null}
+                {showTodo ? <td className="truncate py-3 pr-4">{todo ?? ""}</td> : null}
               </tr>
             );
           })}

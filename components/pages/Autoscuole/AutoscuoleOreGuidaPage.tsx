@@ -459,12 +459,14 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
   });
   const showTheory = entries.some((e) => e.total.theoryMinutes > 0);
   const showLate = entries.some((e) => e.total.lateCancellationMinutes > 0);
+  // mai una colonna di soli «—»: «Fuori orario» c'è solo se qualcuno ne ha
+  const showOutside = entries.some((e) => e.total.outsideWorkingHoursMinutes > 0);
   const cols: Array<{ k: SortKey; l: string; right?: boolean }> = [
     { k: "name", l: "Istruttore" },
     { k: "done", l: "Svolte", right: true },
     { k: "guides", l: "Guide", right: true },
     { k: "agenda", l: "In agenda", right: true },
-    { k: "outside", l: "Fuori orario", right: true },
+    ...(showOutside ? [{ k: "outside" as const, l: "Fuori orario", right: true }] : []),
     ...(showTheory ? [{ k: "theory" as const, l: "Teoria", right: true }] : []),
     ...(showLate ? [{ k: "late" as const, l: "Annullate tardi", right: true }] : []),
   ];
@@ -505,7 +507,7 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
             <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.totalMinutes)}</td>
             <td className="py-3 pl-4 text-right tabular-nums">{e.total.appointmentCount || "—"}</td>
             <td className="py-3 pl-4 text-right tabular-nums">{e.occupancy.availableMinutes > 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : "—"}</td>
-            <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.outsideWorkingHoursMinutes)}</td>
+            {showOutside ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.outsideWorkingHoursMinutes)}</td> : null}
             {showTheory ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.theoryMinutes)}</td> : null}
             {showLate ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.lateCancellationMinutes)}</td> : null}
           </tr>

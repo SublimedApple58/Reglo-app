@@ -42,6 +42,7 @@ import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { cn } from "@/lib/utils";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
+import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import type { PayMode, ProfileLesson } from "./profile-model";
 import t from "./tabs.module.css";
 
@@ -242,25 +243,36 @@ export function GuidesTab({
 
   return (
     <div className={t.pane}>
+      {/* Road e pagellino: righe calme con «Vedi», non card a sé (Tiziano, 23/12/2026) */}
       {(showRoad || showLevels) && (
-        <div className={cn(t.cards, t.fade)}>
+        <div className={cn(t.fade, "mb-6")}>
           {showRoad && (
-            <button type="button" className={t.card} onClick={() => (setOpenId(null), setSide("road"))}>
-              <b>Dove sbaglia</b>
-              <span>
-                {byLabel
-                  .slice(0, 2)
-                  .map(([label, n]) => `${label} (${n})`)
-                  .join(" · ")}{" "}
-                · da Road
+            <div className={t.sess}>
+              <span className="min-w-0">
+                <b>Dove sbaglia</b>
+                <small className="block truncate">
+                  {byLabel
+                    .slice(0, 2)
+                    .map(([label, n]) => `${label} (${n})`)
+                    .join(" · ")}{" "}
+                  · da Road
+                </small>
               </span>
-            </button>
+              <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("road"))}>
+                Vedi
+              </Btn>
+            </div>
           )}
           {showLevels && levels && (
-            <button type="button" className={t.card} onClick={() => (setOpenId(null), setSide("pagellino"))}>
-              <b>Pagellino</b>
-              <span>{levels.weakest ? `${levels.weakest.label} da rivedere` : `${levels.items.length} voci valutate`}</span>
-            </button>
+            <div className={t.sess}>
+              <span className="min-w-0">
+                <b>Pagellino</b>
+                <small className="block truncate">{levels.weakest ? `${levels.weakest.label} da rivedere` : `${levels.items.length} voci valutate`}</small>
+              </span>
+              <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("pagellino"))}>
+                Vedi
+              </Btn>
+            </div>
           )}
         </div>
       )}
@@ -271,23 +283,23 @@ export function GuidesTab({
         <p className={t.empty}>Nessuna guida ancora.</p>
       ) : (
         <>
-          <div className={t.chips} role="tablist" aria-label="Filtra le guide">
-            {FILTERS.filter((f) => f.k === "all" || counts[f.k] > 0).map((f) => (
-              <button
-                key={f.k}
-                type="button"
-                role="tab"
-                aria-selected={filter === f.k}
-                className={cn(t.chip, filter === f.k && t.chipOn)}
-                onClick={() => setFilter(f.k)}
-              >
-                {f.label} {counts[f.k]}
-              </button>
-            ))}
-          </div>
+          {/* le pill di filtro dell'app: un solo componente (`UnderlineTabs`, capsule del mobile) */}
+          <UnderlineTabs
+            ariaLabel="Filtra le guide"
+            value={filter}
+            onChange={setFilter}
+            items={FILTERS.filter((f) => f.k === "all" || counts[f.k] > 0).map((f) => ({
+              key: f.k,
+              label: (
+                <>
+                  {f.label} <span className="tabular-nums opacity-70">{counts[f.k]}</span>
+                </>
+              ),
+            }))}
+          />
           {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
           {desktop ? (
-            <LessonsTable key={filter} months={months} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
+            <LessonsTable key={filter} months={months} showKind={sorted.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0)} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
           ) : (
           <div key={filter} className={t.fade}>
             {months.map((m) => (
@@ -319,12 +331,15 @@ export function GuidesTab({
 
 /** Desktop: una tabella per tutte le guide, il mese come riga di sezione; la riga apre il pannello laterale. */
 function LessonsTable({
+  showKind,
   months,
   manual,
   now,
   openId,
   onOpen,
 }: {
+  /** Colonna «Tipo» solo se almeno una guida dell'allievo ce l'ha: mai una colonna di «—». */
+  showKind: boolean;
   months: Array<{ key: string; label: string; rows: Lesson[] }>;
   manual: boolean;
   now: number;
@@ -337,8 +352,8 @@ function LessonsTable({
         <col style={{ width: 88 }} />
         <col style={{ width: 140 }} />
         <col style={{ width: "20%" }} />
-        <col style={{ width: "16%" }} />
-        <col />
+        <col style={{ width: showKind ? "16%" : undefined }} />
+        {showKind ? <col /> : null}
         <col style={{ width: 170 }} />
       </colgroup>
       <thead>
@@ -347,14 +362,14 @@ function LessonsTable({
           <th className="py-3 pr-4 font-normal">Orario</th>
           <th className="py-3 pr-4 font-normal">Istruttore</th>
           <th className="py-3 pr-4 font-normal">Veicolo</th>
-          <th className="py-3 pr-4 font-normal">Tipo</th>
+          {showKind ? <th className="py-3 pr-4 font-normal">Tipo</th> : null}
           <th className="py-3 text-right font-normal">Stato</th>
         </tr>
       </thead>
       {months.map((m) => (
         <tbody key={m.key}>
           <tr>
-            <th colSpan={6} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">
+            <th colSpan={showKind ? 6 : 5} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">
               {m.label}
             </th>
           </tr>
@@ -385,7 +400,7 @@ function LessonsTable({
                 </td>
                 <td className="truncate py-4 pr-4 text-ink-2">{l.instructorName || "—"}</td>
                 <td className="truncate py-4 pr-4 text-ink-2">{l.vehicleName || "—"}</td>
-                <td className="truncate py-4 pr-4 text-ink-2">{kind || "—"}</td>
+                {showKind ? <td className="truncate py-4 pr-4 text-ink-2">{kind || "—"}</td> : null}
                 <td className={cn("truncate py-4 text-right", state.todo ? "font-medium text-ink" : "text-ink-2")}>{state.label}</td>
               </tr>
             );
