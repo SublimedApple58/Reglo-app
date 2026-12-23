@@ -18,7 +18,7 @@ import { InlineToggle } from "@/components/ui/inline-toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
-import { Btn, IcoDots, Menu, MenuItem } from "@/components/agenda-v3/kit";
+import { Btn } from "@/components/agenda-v3/kit";
 import { IcoChevR, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton, FloatingField } from "@/components/pages/Autoscuole/settings-v2/AddButton";
@@ -86,13 +86,11 @@ function ItemRow({
   item,
   locked,
   onEdit,
-  onMenu,
   onDragEnd,
 }: {
   item: Item;
   locked: boolean;
   onEdit: () => void;
-  onMenu: (anchor: HTMLElement) => void;
   onDragEnd: () => void;
 }) {
   // dragListener={false} + controls sulla maniglia: il trascinamento parte solo da lì.
@@ -129,15 +127,6 @@ function ItemRow({
             <IcoChevR size={20} />
           </span>
         </button>
-        <button
-          type="button"
-          aria-label={`Altre azioni per ${item.label}`}
-          aria-haspopup="menu"
-          onClick={(e) => onMenu(e.currentTarget)}
-          className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-        >
-          <IcoDots />
-        </button>
       </div>
     </Reorder.Item>
   );
@@ -171,9 +160,6 @@ export function EvaluationSheetPane() {
   const [dScale, setDScale] = React.useState<EvaluationScale>(DEFAULT_EVALUATION_SCALE);
   const [panelSaving, setPanelSaving] = React.useState(false);
 
-  const menuAnchor = React.useRef<HTMLElement | null>(null);
-  const [menuFor, setMenuFor] = React.useState<Item | null>(null);
-  const [menuOpen, setMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     let alive = true;
@@ -342,12 +328,6 @@ export function EvaluationSheetPane() {
                 locked={busy}
                 onEdit={() => openPanel(item)}
                 onDragEnd={() => void saveOrder()}
-                onMenu={(anchor) => {
-                  const same = menuOpen && menuFor?.key === item.key;
-                  menuAnchor.current = anchor;
-                  setMenuFor(item);
-                  setMenuOpen(!same);
-                }}
               />
             ))}
           </Reorder.Group>
@@ -357,16 +337,6 @@ export function EvaluationSheetPane() {
         ) : null}
       </section>
 
-      <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={menuAnchor}>
-        <MenuItem
-          onClick={() => {
-            setMenuOpen(false);
-            if (menuFor && !busy) void remove(menuFor);
-          }}
-        >
-          Elimina voce
-        </MenuItem>
-      </Menu>
 
       <SettingsSidePanel
         open={panelOpen}
@@ -416,6 +386,20 @@ export function EvaluationSheetPane() {
             </span>
             <EmptyStars total={dScale} />
           </div>
+          {/* un solo comando per riga (piano ui/009): «Elimina» sta qui, non nei tre puntini della riga */}
+          {editing ? (
+            <Btn
+              variant="secondary"
+              className="mt-8"
+              disabled={busy}
+              onClick={() => {
+                setPanelOpen(false);
+                void remove(editing);
+              }}
+            >
+              Elimina voce
+            </Btn>
+          ) : null}
         </div>
       </SettingsSidePanel>
     </div>

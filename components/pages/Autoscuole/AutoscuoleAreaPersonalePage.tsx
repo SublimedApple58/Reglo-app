@@ -473,11 +473,12 @@ export function AbbonamentoPane() {
       {/* Col piano: la card 24 con le voci e il totale. Senza piano: una riga, mai una card fine a sé stessa (piano ui/009). */}
       <div className={plan ? "max-w-[560px] rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]" : "border-b border-line pb-4"}>
         {/* testata della `RowCard` del mobile: icona 3D, titolo e riga, comando secondario vero */}
-        <div className="flex items-center gap-4">
-          <Icon3D name="certificato" size={56} />
+        <div className={plan ? "flex items-center gap-4" : "flex min-h-[72px] items-center gap-[13px] pt-4"}>
+          {/* senza piano è una riga come le altre delle Impostazioni: icona a linea, 16/14 */}
+          {plan ? <Icon3D name="certificato" size={56} /> : <LineIcon name="wallet" size={24} />}
           <div className="min-w-0 flex-1">
-            <div className="text-t-title text-ink">Il tuo piano</div>
-            <div className="mt-0.5 text-t-meta text-ink-2">{plan ? renewLabel : "Lo attiva il team Reglo"}</div>
+            <div className={plan ? "text-t-title text-ink" : "text-[16px] leading-5 text-ink"}>Il tuo piano</div>
+            <div className={plan ? "mt-0.5 text-t-meta text-ink-2" : "mt-0.5 text-[14px] leading-[18px] text-ink-2"}>{plan ? renewLabel : "Lo attiva il team Reglo"}</div>
           </div>
           <Button type="button" variant="secondary" size="sm" onClick={() => router.push("/user/autoscuole/assistenza")}>
             Gestisci
