@@ -15,6 +15,7 @@ describe("lettura raccolta dalle pagine", () => {
     expect(s.drivingLessons).toBeGreaterThan(0);
     expect(s.bookings).toBeGreaterThan(0);
     expect(s).toMatchObject({ examSessions: 2, examSessionsByKind: { driving: 1, theory: 1 }, examSessionsWithSchoolSeats: 1 });
+    expect(s).toMatchObject({ examSessionStatuses: { APERTA: 1, CHIUSA: 1 }, examSessionFo: { N: 2 }, examSessionsRange: ["2027-01-12", "2027-01-14"] });
     expect(s.unknownTables).toEqual([{ headers: ["Avviso", "AAAAA 99"], rowCount: 1 }]);
     const text = JSON.stringify(s);
     for (const t of [RICERCA_RICHIESTE, FOGLI_ROSA, PRENOTAZIONI])

@@ -67,12 +67,29 @@ export type ReadingSummary = {
   examSessions: number;
   examSessionsByKind: Record<string, number>;
   examSessionsWithSchoolSeats: number;
+  /** Valori di «Stato» e «F.O» (elenchi del Portale, non dati di persone) per tarare il significato. */
+  examSessionStatuses: Record<string, number>;
+  examSessionFo: Record<string, number>;
+  /** Prima e ultima data delle sedute lette (per capire se 200 è un limite di pagina). */
+  examSessionsRange: [string, string] | null;
   unknownTables: { headers: string[]; rowCount: number }[];
 };
 
 const bump = (m: Record<string, number>, k: string) => {
   m[k] = (m[k] ?? 0) + 1;
 };
+
+/** Conta valori da elenco: passano in chiaro solo parole maiuscole corte, il resto mascherato. */
+function countEnum(values: (string | null)[], mask: (v: string) => string) {
+  const out: Record<string, number> = {};
+  for (const v of values) bump(out, v === null ? "∅" : /^[A-Z][A-Z .]{0,19}$/.test(v) ? v : mask(v));
+  return out;
+}
+
+function sessionRange(dates: (string | null)[]): [string, string] | null {
+  const d = dates.filter((x): x is string => Boolean(x)).sort();
+  return d.length ? [d[0], d[d.length - 1]] : null;
+}
 
 /**
  * Solo numeri. Le intestazioni delle tabelle sconosciute passano dal
@@ -106,6 +123,9 @@ export function summarizeReading(r: CollectedReading, maskHeader: (h: string) =>
     examSessions: r.examSessions.length,
     examSessionsByKind: sessionsByKind,
     examSessionsWithSchoolSeats: r.examSessions.filter((x) => (x.schoolFree ?? 0) > 0).length,
+    examSessionStatuses: countEnum(r.examSessions.map((x) => x.statusRaw), maskHeader),
+    examSessionFo: countEnum(r.examSessions.map((x) => x.foRaw), maskHeader),
+    examSessionsRange: sessionRange(r.examSessions.map((x) => x.date)),
     unknownTables: r.unknownTables.map((t) => ({ headers: t.headers.map(maskHeader), rowCount: t.rowCount })),
   };
 }

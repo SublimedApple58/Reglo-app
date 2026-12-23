@@ -9,7 +9,7 @@
  */
 import type { PortaleSection } from "@/lib/portale/snapshot";
 
-import type { ExamBookingRow, ExamRequestRow, MinistryStatus, PinkSheetRow } from "./parse";
+import type { ExamBookingRow, ExamRequestRow, ExamSessionRow, MinistryStatus, PinkSheetRow } from "./parse";
 
 export type CaseForMatch = {
   id: string;
@@ -22,6 +22,8 @@ export type PortaleReading = {
   requests: ExamRequestRow[];
   pinkSheets: PinkSheetRow[];
   bookings: ExamBookingRow[];
+  /** Sedute d'esame dell'ufficio (SUPE): non toccano le pratiche, vanno solo nella vista. */
+  examSessions?: ExamSessionRow[];
   readAt: string; // ISO
 };
 
@@ -183,4 +185,40 @@ export function sectionsFromReading(reading: PortaleReading): PortaleSection[] {
       })),
     },
   ];
+}
+
+const short = (iso: string | null) => (iso ? italian(iso).slice(0, 5) : null);
+
+/**
+ * W1 sedute (23/12, intestazioni vere del W0): una riga per seduta, in ordine
+ * di data. «Cand. Poss. Aut.» = posti che l'autoscuola può usare, «Cand. Pren.
+ * Aut.» = quelli già presi da lei (🟡 da confermare nel giro di conferma).
+ * «F.O», «Turno per assenti» e la colonna a due lettere senza nome non si
+ * mostrano. NON è ancora in `sectionsFromReading`: 200 righe in fila nella
+ * vista non vanno bene, come mostrarle (filtri, solo posti liberi…) lo decide
+ * la tavola di design.
+ */
+export function sessionsSection(rows: ExamSessionRow[], readAt: string): PortaleSection {
+  const kind = (k: ExamSessionRow["kind"], raw: string | null) => (k === "driving" ? "Guida" : k === "theory" ? "Teoria" : (raw ?? "Esame"));
+  const sorted = [...rows].sort((a, b) => (a.date ?? "").localeCompare(b.date ?? ""));
+  return {
+    key: "sedute",
+    title: "Sedute d'esame",
+    readAt,
+    rows: sorted.map((s, i) => ({
+      id: `${s.date}-${s.office ?? ""}-${s.locationCode ?? ""}-${s.room ?? ""}-${i}`,
+      title: [kind(s.kind, s.examRaw), italian(s.date)].filter(Boolean).join(" · "),
+      sub: [
+        s.schoolFree !== null && s.schoolSeats !== null
+          ? s.schoolFree > 0
+            ? `${s.schoolFree} ${s.schoolFree === 1 ? "posto libero" : "posti liberi"} per l'autoscuola su ${s.schoolSeats}`
+            : "nessun posto libero per l'autoscuola"
+          : null,
+        s.bookingDeadline ? `prenotabile fino al ${short(s.bookingDeadline)}` : null,
+        s.place,
+      ]
+        .filter(Boolean)
+        .join(" · "),
+    })),
+  };
 }

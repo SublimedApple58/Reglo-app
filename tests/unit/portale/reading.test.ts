@@ -1,4 +1,4 @@
-import { mapPortaleReading, regloStatusFor, sectionsFromReading, type CaseForMatch } from "@/lib/portale/reading/map";
+import { mapPortaleReading, regloStatusFor, sectionsFromReading, sessionsSection, type CaseForMatch } from "@/lib/portale/reading/map";
 import {
   ministryStatus,
   parseDrivingLessons,
@@ -21,6 +21,20 @@ describe("lettore del Portale: parser", () => {
     expect(JSON.stringify(rows)).not.toContain("XY");
     // Non scambiata per altre tabelle.
     expect(parseExamBookings(SEDUTE_ESAME)).toEqual([]);
+  });
+
+  it("W1 sedute: sezione della vista in ordine di data, posti dell'autoscuola, niente colonne senza significato", () => {
+    const rows = parseExamSessions(SEDUTE_ESAME);
+    const sec = sessionsSection([...rows].reverse(), "2027-01-02T10:00:00.000Z");
+    expect(sec.key).toBe("sedute");
+    expect(sec.rows.map((r) => r.title)).toEqual(["Guida · 12/01/2027", "Teoria · 14/01/2027"]);
+    expect(sec.rows[0].sub).toBe("3 posti liberi per l'autoscuola su 4 · prenotabile fino al 05/01 · VIA DI PROVA 1 TORINO");
+    expect(sec.rows[1].sub).toMatch(/^nessun posto libero per l'autoscuola/);
+    const reading = { requests: [], pinkSheets: [], bookings: [], examSessions: rows, readAt: "2027-01-02T10:00:00.000Z" };
+    // Nella vista solo dopo la tavola di design.
+    expect(sectionsFromReading(reading).map((x) => x.key)).not.toContain("sedute");
+    // Le sedute non toccano le pratiche.
+    expect(mapPortaleReading(reading, []).patches).toEqual([]);
   });
 
   it("date e stati nei formati del Portale", () => {

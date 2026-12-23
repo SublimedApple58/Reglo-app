@@ -89,3 +89,9 @@ Login al Portale **solo di giorno** (8-20, ora di Roma), mai di notte: alle 1:50
 - **POST di ricerca:** il lettore li fa passare con `armSearch` solo verso l'azione esatta, come navigazione, e solo se nel corpo c'è un unico bottone `action:…` uguale a quello atteso e di tipo `action:Read…_paging…` (`SEARCH_SUBMIT`). Ogni altro POST resta bloccato.
 - **Punto 6:** se dopo «Ricerca candidato» compaiono bottoni, selezioni o form nuovi (es. «Prenota») non si toccano e il percorso finisce lì (`chiuso-al-6`).
 - Prove: `tests/integration/portale/percorso-finto.test.ts` contro il Portale finto, che ora ha le pagine SUPE con i percorsi veri e gli scenari `supe: ok | booking | redirect | patenti-down`.
+
+## W1 sedute d'esame (23/12, offline sulla struttura salvata)
+
+- **Colonne** (forme reali del 23/12, 200 righe): «Data Ses.» e «Limite Pren.» `gg/mm/aaaa`; «Esame» una parola (tutte di guida); «F.O» una lettera; «Ufficio Prov.» sigla; «Loc.» codice numerico; «Aula», «Turni», «Esam.» numeri; «Cand. Poss.»/«Cand. Pren.» e «Cand. Poss. Aut.»/«Cand. Pren. Aut.» numeri (Aut. = autoscuola, 🟡); «Desc. Località» indirizzo della sede; «Stato» una parola. Non si leggono: selezione, icona, colonna a due lettere senza nome, «Turno per assenti» (sempre vuoto).
+- **Mappatura:** `parseExamSessions` → `sessionsSection` (`lib/portale/reading/map.ts`): «Guida · 12/01/2027», sotto «3 posti liberi per l'autoscuola su 4 · prenotabile fino al 05/01 · sede». Le sedute non toccano le pratiche. Non ancora nella vista: serve una tavola (200 righe).
+- **Da confermare nel giro di domani** (riepilogo `examSessionStatuses`, `examSessionFo`, `examSessionsRange` + controllo paginazione del passo 4): valori di «Stato» e «F.O», se 200 è un limite di pagina, significato delle colonne «Aut.».
