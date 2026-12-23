@@ -22,7 +22,7 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
 9. **Utenti** e il resto.
 
 ## Stato
-- **Fatto** (su staging, commit `4e0d74ef`, deploy in verifica):
+- **Fatto** (su staging, ultimo commit `f6671865`, deploy verificato il 23/12):
   - Impostazioni: navigazione laterale senza card del profilo e senza chevron, sotto la testata della web app (via «Fatto»).
   - Istruttori e Veicoli: elenco a sinistra e scheda a destra, sempre una aperta; le opzioni dei veicoli sono una voce dell'elenco.
   - Sala quiz: postazioni in tabella.
@@ -33,8 +33,8 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
   - Allievi: tabella con colonne ordinabili.
   - Scheda allievo: righe «voce · valore · Modifica» che aprono il pannello laterale.
   - Ovunque la card in evidenza è una striscia sul desktop (`LeadCard`, lead di Allievi, «Da pagare» della scheda).
-- **In corso**: verifica del deploy e catture in `/tmp/hiro-anteprime/web-desktop/`.
-- **Prossimo passo**: guardare le catture e correggere quello che sembra ancora telefono.
+- **In corso**: — (catture di tutte le schermate in `/tmp/hiro-anteprime/web-desktop/`).
+- **Prossimo passo**: aspettare il giudizio di Tiziano sulle catture. Restano da valutare la Segretaria accesa (elenco chiamate e dettaglio) e la colonna d'identità della scheda allievo, che oggi è ancora la card del profilo.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
