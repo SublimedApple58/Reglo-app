@@ -69,7 +69,7 @@ import {
 } from "./road-nav";
 import { RoadBackLink } from "./road-nav-ui";
 import { useCompanyHotspots } from "./road-hotspot-match";
-import { LINK_OUTLINE, LINK_SECONDARY, ROAD_FLOAT, ROAD_VARS, RoadEmpty, RoadSectionTitle } from "./road-v2";
+import { LINK_SECONDARY, LINK_SECONDARY_SM, ROAD_FLOAT, ROAD_VARS, RoadEmpty, RoadSectionTitle } from "./road-v2";
 
 const POLL_MS = 5000;
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
@@ -505,7 +505,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
       <RoadEmpty
         title="Guida non disponibile"
         action={
-          <Link href={backHref} className={LINK_OUTLINE}>
+          <Link href={backHref} className={LINK_SECONDARY}>
             Torna indietro
           </Link>
         }
@@ -626,7 +626,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           <div className="flex items-center gap-2">
             <Link
               href={`/${locale}/user/autoscuole?tab=agenda&date=${romeYmd(detail.lesson.startsAt)}`}
-              className={cn(LINK_SECONDARY, "flex-1 sm:flex-none")}
+              className={cn(LINK_SECONDARY_SM, "flex-1 sm:flex-none")}
             >
               Apri in agenda
             </Link>
@@ -1094,7 +1094,7 @@ function StepButton({
       title={label}
       disabled={disabled}
       onClick={onClick}
-      className="grid size-9 cursor-pointer place-items-center rounded-full bg-white text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,opacity] duration-200 hover:shadow-[inset_0_0_0_1px_#222222] disabled:cursor-default disabled:opacity-35 disabled:hover:shadow-[inset_0_0_0_1px_#dddddd]"
+      className="grid size-9 cursor-pointer place-items-center rounded-full bg-[#f2f2f2] text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-35 disabled:hover:bg-[#f2f2f2]"
     >
       {children}
     </button>

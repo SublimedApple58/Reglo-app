@@ -107,7 +107,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
         ) : null}
       </div>
       <Button
-        variant="outline"
+        variant="secondary"
         size="pill"
         onClick={() => (ended || gone || (status === "LOBBY" && n === 0) ? void close() : setClosing(true))}
       >
@@ -330,7 +330,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
           <Button busy={ending === "busy"} onClick={() => void end()}>
             Termina il quiz
           </Button>
-          <Button variant="outline" onClick={() => setEnding(false)}>
+          <Button variant="secondary" onClick={() => setEnding(false)}>
             Continua il quiz
           </Button>
         </div>
@@ -345,7 +345,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
           <Button busy={busy} onClick={() => void close()}>
             Chiudi il quiz
           </Button>
-          <Button variant="outline" onClick={() => setClosing(false)}>
+          <Button variant="secondary" onClick={() => setClosing(false)}>
             Continua il quiz
           </Button>
         </div>

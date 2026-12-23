@@ -14,6 +14,7 @@
  */
 
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
@@ -236,14 +237,14 @@ export function useNewStudent({
           </Btn>
           {link.state === "ready" ? (
             <a
-              className={cn(kit.btn, kit.primary, kit.lg)}
+              className={buttonVariants()}
               style={{ flex: 1, textDecoration: "none" }}
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => window.setTimeout(onClose, 300)}
             >
-              <span className={kit.btnLabel}>Apri WhatsApp</span>
+              Apri WhatsApp
             </a>
           ) : (
             <Btn variant="primary" size="lg" disabled>
@@ -509,8 +510,8 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
         <Btn variant="secondary" size="lg" style={{ flex: 1 }} disabled={!code} onClick={() => code && copy(code)}>
           {copied && copied === code ? "Copiato" : "Copia"}
         </Btn>
-        <a className={cn(kit.btn, kit.primary, kit.lg)} style={{ flex: 1, textDecoration: "none" }} href={QR_PDF_HREF} download={QR_PDF_NAME}>
-          <span className={kit.btnLabel}>Scarica i QR in PDF</span>
+        <a className={buttonVariants()} style={{ flex: 1, textDecoration: "none" }} href={QR_PDF_HREF} download={QR_PDF_NAME}>
+          Scarica i QR in PDF
         </a>
       </div>
     ),

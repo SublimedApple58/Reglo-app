@@ -425,7 +425,7 @@ export function VoiceSettingsPane() {
   const greeting = voiceCustomGreeting.trim();
   const phone = voiceHandoffPhone?.trim();
 
-  const panelBody: Record<PanelKind, { title: string; sub: string; body: React.ReactNode }> = {
+  const panelBody: Record<PanelKind, { title: string; sub?: string; body: React.ReactNode }> = {
     handoff: {
       title: "Numero di trasferimento",
       sub: "Fuori orario e quando serve una persona, la chiamata passa qui.",
@@ -476,13 +476,11 @@ export function VoiceSettingsPane() {
     },
     greeting: {
       title: "Saluto",
-      sub: "La prima frase di ogni chiamata, dopo l'avviso legale.",
       body: (
         <div>
           <div className="mt-2">
             <SettingRow
               title="Saluto personalizzato"
-              sub="Se lo spegni usa il saluto standard."
               right={<Toggle checked={dGreetingOn} onChange={() => setDGreetingOn((v) => !v)} />}
             />
           </div>
@@ -505,7 +503,6 @@ export function VoiceSettingsPane() {
     },
     transfer: {
       title: "Trasferimento a una persona",
-      sub: "Durante la chiamata passa al numero di trasferimento quando serve.",
       body: (
         <div>
           <div className="mt-2">
@@ -534,7 +531,6 @@ export function VoiceSettingsPane() {
     },
     instructions: {
       title: "Istruzioni",
-      sub: "Tono, regole e informazioni che la segretaria deve seguire.",
       body: (
         <div className="mt-6">
           <TextArea
@@ -559,19 +555,19 @@ export function VoiceSettingsPane() {
         <SettingRow
           testId="voice-line"
           title="Linea attiva"
-          sub={voiceDisplayNumber ? `Risponde alle chiamate al ${voiceDisplayNumber}.` : "Risponde alle chiamate."}
+          sub={voiceDisplayNumber || undefined}
           right={
             <Toggle checked={!deactivateOpen} onChange={() => setDeactivateOpen(true)} />
           }
         />
         <SettingRow
           title="Numero di trasferimento"
-          sub={phone ? `${phone} · fuori orario e quando serve una persona` : "Nessun numero."}
+          sub={phone ? phone : "Nessun numero."}
           right={<RowLink onClick={() => openPanel("handoff")}>Modifica</RowLink>}
         />
         <SettingRow
           title="Orari di ufficio"
-          sub={`${daysText(voiceOfficeDays)}, ${mmToLabel(voiceOfficeStartMinutes)}–${mmToLabel(voiceOfficeEndMinutes)}. Fuori orario la chiamata passa al numero di trasferimento.`}
+          sub={`${daysText(voiceOfficeDays)}, ${mmToLabel(voiceOfficeStartMinutes)}–${mmToLabel(voiceOfficeEndMinutes)}`}
           right={<RowLink onClick={() => openPanel("hours")}>Modifica</RowLink>}
         />
       </section>
@@ -581,7 +577,6 @@ export function VoiceSettingsPane() {
         <SettingRow
           testId="voice-action-faq"
           title="Rispondere alle domande"
-          sub="Orari, prezzi e documenti, dalle informazioni dell'autoscuola."
           right={
             <Toggle
               checked={shown("action-faq", voiceAllowedActions.includes("faq"))}
@@ -592,7 +587,6 @@ export function VoiceSettingsPane() {
         <SettingRow
           testId="voice-action-lesson-info"
           title="Dare informazioni sulle lezioni"
-          sub="Corsi, lezioni di teoria e guide."
           right={
             <Toggle
               checked={shown("action-lesson_info", voiceAllowedActions.includes("lesson_info"))}
@@ -603,7 +597,6 @@ export function VoiceSettingsPane() {
         <SettingRow
           testId="voice-booking"
           title="Prenotare guide"
-          sub="Fissa la guida direttamente in agenda."
           right={<Toggle checked={shown("booking", voiceBookingEnabled)} onChange={toggleBooking} />}
         />
       </section>
@@ -647,7 +640,6 @@ export function VoiceSettingsPane() {
         <SectionHead title="Registrazioni" />
         <SettingRow
           title="Registra l'audio"
-          sub="Salva la registrazione di ogni chiamata."
           right={
             <Toggle
               checked={shown("recording", voiceRecordingEnabled)}
@@ -657,7 +649,6 @@ export function VoiceSettingsPane() {
         />
         <SettingRow
           title="Trascrivi le chiamate"
-          sub="Salva il testo della conversazione."
           right={
             <Toggle
               checked={shown("transcription", voiceTranscriptionEnabled)}

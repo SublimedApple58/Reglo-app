@@ -704,8 +704,7 @@
   padding: 0 2.2cqw;
   border-radius: 1cqw;
   border: 0;
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: var(--fill);
   font: inherit;
   font-weight: 600;
   font-size: 1.5cqw;
@@ -910,10 +909,9 @@
   background: var(--brand);
   color: var(--brand-on);
 }
-.endBtnOutline {
-  background: #fff;
+.endBtnSecondary {
+  background: var(--fill);
   color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 /* Comandi: compaiono muovendo il mouse, spariscono dopo 2 s. */

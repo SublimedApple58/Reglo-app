@@ -11,7 +11,7 @@ import { updateDefaultAutoscuolaLocation } from "@/lib/actions/autoscuola-locati
 import { roadApi, type RoadHeadquartersStatus } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
 import { usePlacesAutocomplete, type PlaceSuggestion } from "../locations/use-places-autocomplete";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type Picked = {
   address: string;
@@ -251,7 +251,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               type="button"
               onClick={change}
               disabled={saving}
-              className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8] select-none"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
               Cambia
             </button>
@@ -303,7 +303,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
             </div>
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               data-testid="road-hq-locate"
               onClick={locate}

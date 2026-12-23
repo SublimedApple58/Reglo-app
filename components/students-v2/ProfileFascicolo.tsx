@@ -152,7 +152,7 @@ export function FascicoloTab({
             {view.revokedLine && <b>{view.revokedLine}</b>}
             {view.revoked?.note && <span>«{view.revoked.note}»</span>}
           </div>
-          {view.canRevoke && <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => onBlock(view)}>Blocca l&apos;app</TextLink>}
+          {view.canRevoke && <Btn variant="secondary" onClick={() => onBlock(view)}>Blocca l&apos;app</Btn>}
         </div>
       )}
 

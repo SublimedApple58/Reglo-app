@@ -206,7 +206,7 @@ export function BackofficeKpiPage({
         </div>
         <Button
           type="button"
-          variant="outline"
+          variant="secondary"
           size="sm"
           onClick={exportCsv}
           disabled={!kpis}

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
@@ -37,7 +38,7 @@ import { km, ROAD_MAP_BOX_CLASS, RoadMapFallback, RoadMarkerStyles, ZoomControls
 import { roadBase, roadViewHref, safeBack } from "./road-nav";
 import { RoadBackLink } from "./road-nav-ui";
 import { forget } from "./road-cache";
-import { LINK_OUTLINE, ROAD_FLOAT, ROAD_VARS, RoadEmpty, RoadSectionTitle } from "./road-v2";
+import { LINK_SECONDARY, ROAD_FLOAT, ROAD_VARS, RoadEmpty, RoadSectionTitle } from "./road-v2";
 
 /** Campo di testo v2: alto 48, filo #b0b0b0, a fuoco filo pieno #222. */
 const FIELD =
@@ -649,7 +650,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
                     <button
                       type="button"
                       onClick={() => void runSnap()}
-                      className="inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
+                      className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                       Riprova
                     </button>
@@ -843,7 +844,7 @@ function Message({ text, href }: { text: string; href: string }) {
     <RoadEmpty
       title={text}
       action={
-        <Link href={href} className={LINK_OUTLINE}>
+        <Link href={href} className={LINK_SECONDARY}>
           Torna a Reglo Road
         </Link>
       }

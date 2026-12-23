@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Button } from "@/components/ui/button";
 import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ColorSwatchPicker } from "@/components/ui/color-swatch-picker";
@@ -24,18 +25,9 @@ import { cn } from "@/lib/utils";
 export const ChangeLink = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<"button"> & { saving?: boolean }>(
   function ChangeLink({ className, saving, children = "Cambia", ...props }, ref) {
     return (
-      <button
-        ref={ref}
-        type="button"
-        {...props}
-        className={cn(
-          "inline-flex h-10 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold leading-[18px] text-[#222222] transition-[background-color,transform] duration-200 hover:bg-[#e8e8e8] active:scale-[0.97] disabled:cursor-default",
-          saving && "opacity-40",
-          className,
-        )}
-      >
+      <Button ref={ref} type="button" variant="secondary" size="sm" loading={saving} {...props} className={className}>
         {children}
-      </button>
+      </Button>
     );
   },
 );
@@ -160,7 +152,6 @@ export function AgendaColorPanel({
       <div data-testid="agenda-color-panel">
         <PanelTitle
           title="Colore delle guide"
-          sub="Le guide normali in agenda. Esami, gruppi e blocchi hanno sempre il loro colore."
         />
         <div className="mt-6">
           <SegmentedControl<AgendaColorCriterion>

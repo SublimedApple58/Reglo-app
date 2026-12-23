@@ -13,6 +13,7 @@ import { instructorTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { ToggleGlyph } from "@/components/ui/v2/toggle";
@@ -72,45 +73,30 @@ const IcoCheck = () => (
 
 /* ── Bottoni ───────────────────────────────────────────────────────────── */
 
-type BtnVariant = "primary" | "secondary" | "outline";
+type BtnVariant = "primary" | "secondary";
+/** Il `Button` unico della web app con le misure del kit: `md` 40, `lg` 48. */
 export const Btn = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: BtnVariant;
     size?: "md" | "lg";
     block?: boolean;
-    on?: boolean;
     /** Tre puntini al posto dell'etichetta, larghezza invariata. */
     loading?: boolean;
   }
->(function Btn({ variant = "secondary", size = "md", block, on, loading, className, children, disabled, ...rest }, ref) {
+>(function Btn({ variant = "secondary", size = "md", block, loading, className, children, ...rest }, ref) {
   return (
-    <button
+    <Button
       ref={ref}
       type="button"
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      data-cta={variant === "primary" ? "" : undefined}
-      className={cn(
-        s.btn,
-        s[variant],
-        size === "lg" && s.lg,
-        block && s.block,
-        on && s.on,
-        loading && s.loading,
-        className,
-      )}
+      variant={variant === "primary" ? "default" : "secondary"}
+      size={size === "lg" ? "default" : "sm"}
+      loading={loading}
+      className={cn("gap-2 [&_svg:not([class*='size-'])]:size-[18px]", block && "w-full", className)}
       {...rest}
     >
-      <span className={s.btnLabel}>
-        {children}
-      </span>
-      {loading && (
-        <span className={s.btnDots}>
-          <LoadingDots />
-        </span>
-      )}
-    </button>
+      <span className={s.btnLabel}>{children}</span>
+    </Button>
   );
 });
 

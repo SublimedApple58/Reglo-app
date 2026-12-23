@@ -58,7 +58,7 @@ function HintBox({ paragraphs }: { paragraphs: string[] }) {
       ))}
       {long && !open ? (
         <div style={{ marginTop: 12 }}>
-          <Button variant="outline" size="small" onClick={() => setOpen(true)}>
+          <Button variant="secondary" size="small" onClick={() => setOpen(true)}>
             Leggi tutta la spiegazione
           </Button>
         </div>
@@ -226,7 +226,7 @@ export function Result({
       </main>
 
       <div className={s.bottombar}>
-        <Button variant="outline" onClick={onBack} testId="sala-result-back">
+        <Button variant="secondary" onClick={onBack} testId="sala-result-back">
           {backLabel}
         </Button>
         <Button onClick={onAgain}>{againLabel}</Button>

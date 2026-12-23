@@ -24,7 +24,7 @@ import {
   type ExamOutcomeRow,
 } from "@/components/pages/Autoscuole/ExamOutcomePanel";
 import { asExamOutcome, canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -1679,7 +1679,7 @@ export function AutoscuoleAgendaPage({
     guideRequestLoadedRef.current = null;
     const url = new URL(window.location.href);
     url.searchParams.delete("guideRequestId");
-    window.history.replaceState(null, "", url.toString());
+    window.history.replaceState(null, url.toString());
   }, []);
   const [blockCreating, setBlockCreating] = React.useState(false);
   // Lo stesso dialog "blocco istruttore" serve due eventi: "generic" = Evento
@@ -4332,7 +4332,7 @@ export function AutoscuoleAgendaPage({
                       aria-label="Riduci altezza righe"
                       onClick={() => setAgendaZoom((z) => z - AGENDA_ZOOM_STEP)}
                       disabled={agendaZoom <= AGENDA_ZOOM_MIN}
-                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#b0b0b0] text-[#222222] transition-[border-color,opacity] duration-200 hover:border-[#222222] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[#b0b0b0]"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[#f2f2f2]"
                     >
                       <ZoomOut className="size-4" strokeWidth={1.6} />
                     </button>
@@ -4344,7 +4344,7 @@ export function AutoscuoleAgendaPage({
                       aria-label="Aumenta altezza righe"
                       onClick={() => setAgendaZoom((z) => z + AGENDA_ZOOM_STEP)}
                       disabled={agendaZoom >= AGENDA_ZOOM_MAX}
-                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#b0b0b0] text-[#222222] transition-[border-color,opacity] duration-200 hover:border-[#222222] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[#b0b0b0]"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[#f2f2f2]"
                     >
                       <ZoomIn className="size-4" strokeWidth={1.6} />
                     </button>
@@ -5402,12 +5402,12 @@ export function AutoscuoleAgendaPage({
                                 </div>
                                 {!isGroupLessonInstr && (
                                   <div className="mt-3 grid grid-cols-2 gap-2">
-                                    {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
-                                    {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
-                                    <Button type="button" variant="outline" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
+                                    {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
+                                    {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
+                                    <Button type="button" variant="secondary" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
                                   </div>
                                 )}
-                                {canRescheduleAppointment(item) && !isGroupLessonInstr ? <Button type="button" variant="outline" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
+                                {canRescheduleAppointment(item) && !isGroupLessonInstr ? <Button type="button" variant="secondary" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
                               {isGroupLessonInstr ? (
                                 <Button type="button" size="sm" className="mt-1 w-full" disabled={isPendingAction} onClick={() => item.groupLessonId && setManageGroupLessonId(item.groupLessonId)}>Gestisci guida di gruppo</Button>
                               ) : (
@@ -6064,12 +6064,12 @@ export function AutoscuoleAgendaPage({
                             </div>
                             {!isGroupLessonDay && (
                               <div className="mt-3 grid grid-cols-2 gap-2">
-                                {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
-                                {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
-                                <Button type="button" variant="outline" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
+                                {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
+                                {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
+                                <Button type="button" variant="secondary" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
                               </div>
                             )}
-                            {canRescheduleAppointment(item) && !isGroupLessonDay ? <Button type="button" variant="outline" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
+                            {canRescheduleAppointment(item) && !isGroupLessonDay ? <Button type="button" variant="secondary" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
                               {isGroupLessonDay ? (
                                 <Button type="button" size="sm" className="mt-1 w-full" disabled={isPendingAction} onClick={() => item.groupLessonId && setManageGroupLessonId(item.groupLessonId)}>Gestisci guida di gruppo</Button>
                               ) : (
@@ -6334,7 +6334,7 @@ export function AutoscuoleAgendaPage({
                 {conflictStep.freeCount > 0 ? (
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     disabled={creating}
                     onClick={() => handleConflictConfirm(true)}
                   >
@@ -6526,7 +6526,7 @@ export function AutoscuoleAgendaPage({
                 <button
                   type="button"
                   onClick={addEntry}
-                  className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-dashed border-[#dddddd] px-3 py-2 text-[12px] font-semibold text-[#555555] transition-colors hover:border-[#929292] hover:text-[#222222]"
+                  className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full")}
                 >
                   <Plus className="size-3.5" />
                   Aggiungi guida
@@ -6989,7 +6989,7 @@ export function AutoscuoleAgendaPage({
           </p>
           <div className="flex flex-col gap-2 pt-2">
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               disabled={blockDeleting !== null}
               onClick={async () => {
@@ -7006,7 +7006,7 @@ export function AutoscuoleAgendaPage({
               Solo questo evento
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
               disabled={blockDeleting !== null}
@@ -7420,12 +7420,7 @@ export function AutoscuoleAgendaPage({
                       type="button"
                       onClick={() => setExamPanelBrowseOpen((v) => !v)}
                       disabled={examAddable.length === 0}
-                      className={cn(
-                        "inline-flex cursor-pointer select-none items-center gap-2 rounded-full border-[1.5px] px-[22px] py-[11px] text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                        examPanelBrowseOpen
-                          ? "border-[#222222] bg-[#f7f7f7] text-foreground"
-                          : "border-[#dddddd] text-foreground hover:border-[#222222] hover:bg-[#f7f7f7]",
-                      )}
+                      className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-12", examPanelBrowseOpen && "bg-[#e8e8e8]")}
                     >
                       <Plus className="size-4" strokeWidth={2} />
                       {examAddable.length > 0 ? `Sfoglia allievi · ${examAddable.length}` : "Tutti gli allievi aggiunti"}
@@ -7450,7 +7445,7 @@ export function AutoscuoleAgendaPage({
                         <button
                           type="button"
                           onClick={() => { setExamPanelBrowseOpen(false); setExamOutcomeOpen((v) => !v); }}
-                          className="ml-2 inline-flex cursor-pointer select-none items-center gap-2 rounded-full border-[1.5px] border-[#dddddd] px-[22px] py-[11px] text-sm font-semibold text-[#6a6a6a] transition-colors hover:border-[#222222] hover:bg-[#f7f7f7]"
+                          className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "ml-2 h-12")}
                         >
                           <Check className="size-4 text-[#1a7f50]" strokeWidth={2.2} />
                           Esiti registrati
@@ -7594,7 +7589,7 @@ export function AutoscuoleAgendaPage({
                                 type="button"
                                 disabled={examPanelPending}
                                 onClick={() => setExamDraftStudentIds((prev) => (prev.includes(s.id) ? prev : [...prev, s.id]))}
-                                className="flex min-w-[88px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-full border-[1.5px] border-[#dddddd] px-3 py-1.5 text-[13px] font-semibold text-foreground transition-colors hover:border-[#222222] hover:bg-[#f7f7f7] disabled:opacity-50"
+                                className={buttonVariants({ variant: "secondary", size: "sm" })}
                               >
                                 <Plus className="size-3.5" strokeWidth={2} /> Aggiungi
                               </button>
@@ -7711,7 +7706,7 @@ export function AutoscuoleAgendaPage({
                       <button
                         type="button"
                         onClick={() => setExamForm((f) => ({ ...f, studentIds: [...f.studentIds, st.id] }))}
-                        className="flex min-w-[88px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-full border-[1.5px] border-[#dddddd] px-3 py-1.5 text-[13px] font-semibold text-[#222222] transition-colors hover:border-[#222222] hover:bg-[#f7f7f7]"
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                       >
                         <Plus className="size-3.5" strokeWidth={2} /> Aggiungi
                       </button>
@@ -7869,12 +7864,7 @@ export function AutoscuoleAgendaPage({
               type="button"
               onClick={() => setExamBrowseOpen((v) => !v)}
               disabled={examAddableCount === 0}
-              className={cn(
-                "inline-flex cursor-pointer select-none items-center gap-2 self-start rounded-full border-[1.5px] px-[18px] py-[9px] text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                examBrowseOpen
-                  ? "border-[#222222] bg-[#f7f7f7] text-[#222222]"
-                  : "border-[#dddddd] text-[#222222] hover:border-[#222222] hover:bg-[#f7f7f7]",
-              )}
+              className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "self-start", examBrowseOpen && "bg-[#e8e8e8]")}
             >
               <Plus className="size-4" strokeWidth={2} />
               {examAddableCount > 0 ? `Sfoglia allievi · ${examAddableCount}` : "Tutti gli allievi aggiunti"}

@@ -1,11 +1,11 @@
 "use client";
 
 import * as React from "react";
+import { Button } from "@/components/ui/button";
 import { IcoPlus } from "@/components/agenda-v3/kit";
 
 /**
- * «+ Aggiungi …» delle testate di sezione: lo stesso bottone secondario di
- * `OutlineButton`: il secondario grigio delle azioni (piano ui/009: un solo stile), con `data-testid` per gli e2e.
+ * «+ Aggiungi …» delle testate di sezione: il `Button` secondario da 40 col più, con `data-testid` per gli e2e.
  */
 export function AddButton({
   children,
@@ -19,16 +19,10 @@ export function AddButton({
   disabled?: boolean;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={disabled}
-      data-testid={testId}
-      className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8e8] active:scale-[0.98] disabled:cursor-default disabled:opacity-40 disabled:hover:bg-[#f2f2f2] disabled:active:scale-100"
-    >
+    <Button type="button" variant="secondary" size="sm" onClick={onClick} disabled={disabled} data-testid={testId}>
       <IcoPlus size={16} />
       {children}
-    </button>
+    </Button>
   );
 }
 

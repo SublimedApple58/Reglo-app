@@ -6,7 +6,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { TRANSMISSION_LABELS, type Transmission } from "@/lib/autoscuole/license";
 import { cn } from "@/lib/utils";
 import { countCreatable, orderConflicts } from "@/lib/autoscuole/follow-car-conflict";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 /**
  * «Auto al seguito occupata» — il secondo schermo della prenotazione multipla
@@ -245,7 +245,7 @@ export function FollowCarConflictPane({
                     <button
                       type="button"
                       onClick={() => onChoose(entry.index, null)}
-                      className="cursor-pointer rounded-full border border-[#dddddd] bg-white px-3.5 py-[7px] text-[12px] font-semibold text-[#555555] transition-colors hover:border-[#929292]"
+                      className={buttonVariants({ variant: "secondary", size: "sm" })}
                     >
                       Senza auto al seguito
                     </button>
@@ -253,7 +253,7 @@ export function FollowCarConflictPane({
                   <button
                     type="button"
                     onClick={() => onChoose(entry.index, "remove")}
-                    className="cursor-pointer rounded-full border border-[#f0c9bf] bg-white px-3.5 py-[7px] text-[12px] font-semibold text-[#C13515] transition-colors hover:bg-[#FFF1F0]"
+                    className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "text-[#c13515]")}
                   >
                     Togli la guida
                   </button>

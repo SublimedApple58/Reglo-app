@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -694,7 +695,7 @@ export function LessonRoadSection({
           href={href}
           onClick={onClick}
           data-testid="lesson-road-open"
-          className="ml-auto inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
+          className={buttonVariants({ variant: "secondary", size: "sm", className: "ml-auto" })}
         >
           Apri in Road
         </Link>

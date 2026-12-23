@@ -32,7 +32,7 @@ import {
 } from "@/components/pages/Autoscuole/CancelAppointmentDialog";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { DetailPanel } from "@/components/ui/detail-panel";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   Dialog,
   DialogContent,
@@ -540,7 +540,7 @@ function NextExamCard({
             ))}
           </div>
         ) : null}
-        <Button type="button" variant="outline" size="sm" className="mt-4" onClick={onOpenAgenda}>
+        <Button type="button" variant="secondary" size="sm" className="mt-4" onClick={onOpenAgenda}>
           Apri in agenda
         </Button>
       </div>
@@ -788,9 +788,8 @@ function daysReadyLabel(examReadyAt?: string | null): string | null {
   return `pronto da ${days} giorni`;
 }
 
-/** CTA outline compatta delle liste (stile "Dettaglio" del proto) */
-const listButtonClass =
-  "cursor-pointer select-none whitespace-nowrap rounded-[8px] border border-[#dddddd] bg-white px-3.5 py-[7px] text-[13px] font-medium text-[#222222] transition-colors hover:border-[#cdcdcd] hover:bg-[#f2f2f2] disabled:cursor-default disabled:opacity-50";
+/** Il `Button` secondario delle liste. */
+const listButtonClass = buttonVariants({ variant: "secondary", size: "sm" });
 
 /**
  * Storico guide: sempre cronologico, le più recenti in cima (REG-584).
@@ -907,7 +906,7 @@ function EmptyList({
       <p className="mb-1 text-sm font-semibold text-foreground">{title}</p>
       <p className="text-[13px] font-medium text-[#929292]">{subtitle}</p>
       {onClearFilters ? (
-        <Button type="button" variant="outline" size="sm" className="mt-4" onClick={onClearFilters}>
+        <Button type="button" variant="secondary" size="sm" className="mt-4" onClick={onClearFilters}>
           Rimuovi filtri
         </Button>
       ) : null}
@@ -3192,7 +3191,7 @@ export function AutoscuoleStudentsPage({
                   right={
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       loading={grantSavingId === register.student.id}
                       disabled={quizCtx !== null && quizCtx.available <= 0}
@@ -3547,7 +3546,7 @@ export function AutoscuoleStudentsPage({
                           Assegna
                         </Button>
                         <Button
-                          variant="outline"
+                          variant="secondary"
                           onClick={() => void handleAdjustCredits("revoke")}
                           loading={creditsSaving === "revoke"}
                           disabled={creditsSaving !== null}
@@ -4655,7 +4654,7 @@ export function AutoscuoleStudentsPage({
 
           <DialogFooter>
             <Button
-              variant="outline"
+              variant="secondary"
               disabled={bulkSaving}
               onClick={() => setBulkDialogOpen(false)}
             >

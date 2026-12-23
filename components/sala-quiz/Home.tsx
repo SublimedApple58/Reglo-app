@@ -157,7 +157,7 @@ function AnonHome({
           </p>
         </div>
         <div className={s.heroButtons}>
-          <Button variant="outline" onClick={actions.openExamSchede}>
+          <Button variant="secondary" onClick={actions.openExamSchede}>
             Tutte le schede
           </Button>
           <Button busy={busyKey === "exam"} onClick={actions.startExam} testId="sala-start-exam">

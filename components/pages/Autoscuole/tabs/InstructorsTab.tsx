@@ -428,7 +428,7 @@ function DisponibilitaTab({
         <div className="min-w-0 max-w-[420px]">
           <div className="text-[16px] leading-5 text-[#222222]">Chi decide gli orari</div>
           <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
-            Con «A pubblicazione» l&apos;istruttore pubblica la sua disponibilità settimana per settimana dall&apos;app.
+            Con «A pubblicazione» li pubblica l&apos;istruttore, ogni settimana.
           </div>
         </div>
         <SegmentedControl

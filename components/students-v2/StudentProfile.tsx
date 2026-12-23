@@ -19,6 +19,7 @@
 
 import { LineIcon } from "@/components/ui/line-icon";
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
 
 import { Back, PickList } from "@/components/agenda-v3/panel-kit";
@@ -740,7 +741,7 @@ export function StudentProfile({
         <h3>Esame {weekdayLong(exam.startsAt).replace(/^./, (c) => c.toLowerCase())}</h3>
         <p>{[timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ")}</p>
       </div>
-      <Btn variant="outline" className={p.heroBtn} onClick={() => go({ tab: "agenda", date: toYmd(exam.startsAt) })}>
+      <Btn variant="secondary" className={p.heroBtn} onClick={() => go({ tab: "agenda", date: toYmd(exam.startsAt) })}>
         Apri in agenda
       </Btn>
     </div>
@@ -838,7 +839,7 @@ export function StudentProfile({
                       Licenza quiz
                       <small>{(quiz?.available ?? 0) <= 0 ? "Nessuna licenza quiz disponibile" : "Assegnala per attivare la teoria"}</small>
                     </span>
-                    <Btn variant="outline" loading={busy === "seat"} disabled={(quiz?.available ?? 0) <= 0} onClick={() => void grantSeat()}>
+                    <Btn variant="secondary" loading={busy === "seat"} disabled={(quiz?.available ?? 0) <= 0} onClick={() => void grantSeat()}>
                       Assegna quiz
                     </Btn>
                   </div>
@@ -1293,7 +1294,7 @@ export function StudentProfile({
                             {on && primaryId === l.id && <small className={kit.small}>Principale</small>}
                           </Check>
                         </div>
-                        {on && primaryId !== l.id && <TextLink className="!inline-flex !h-10 !items-center !rounded-[12px] !bg-[#f2f2f2] !px-4 !text-[14px] !font-semibold !no-underline hover:!bg-[#e8e8e8]" onClick={() => void setPrimary(l.id)}>Rendi principale</TextLink>}
+                        {on && primaryId !== l.id && <Btn variant="secondary" onClick={() => void setPrimary(l.id)}>Rendi principale</Btn>}
                       </div>
                     );
                   })}
@@ -1465,8 +1466,8 @@ export function StudentProfile({
                 >
                   {copied ? "Copiato" : "Copia"}
                 </Btn>
-                <a className={cn(kit.btn, kit.primary, kit.lg)} style={{ flex: 1, textDecoration: "none" }} href={waLink.href} target="_blank" rel="noopener noreferrer">
-                  <span className={kit.btnLabel}>Apri WhatsApp</span>
+                <a className={buttonVariants()} style={{ flex: 1, textDecoration: "none" }} href={waLink.href} target="_blank" rel="noopener noreferrer">
+                  Apri WhatsApp
                 </a>
               </div>
             ) : (
@@ -1509,7 +1510,7 @@ export function StudentProfile({
         <div className={s.empty}>
           <b>Non siamo riusciti ad aprire la scheda</b>
           <span style={{ marginBottom: 16 }}>L&apos;allievo non c&apos;è più o la connessione è caduta.</span>
-          <Btn variant="outline" onClick={() => void reload()}>
+          <Btn variant="secondary" onClick={() => void reload()}>
             Riprova
           </Btn>
         </div>

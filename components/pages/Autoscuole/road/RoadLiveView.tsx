@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import type { Marker as MlMarker } from "maplibre-gl";
 import { MapPin } from "lucide-react";
 
@@ -593,7 +594,7 @@ function SelectedCard({
         {phone ? (
           <a
             href={`tel:${phone.replace(/\s+/g, "")}`}
-            className="grid h-11 place-items-center rounded-[var(--radius)] bg-[#f2f2f2] px-5 text-[15px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
+            className={buttonVariants({ variant: "secondary", size: "sm" })}
           >
             Chiama
           </a>

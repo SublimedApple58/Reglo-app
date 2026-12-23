@@ -400,7 +400,7 @@ export function BackofficeCompanyPlanDialog({
             <div className="flex items-center justify-between gap-3">
               {hasPlan ? (
                 <Button
-                  variant="outline"
+                  variant="secondary"
                   className="text-red-500 hover:bg-red-50 hover:text-red-600"
                   onClick={() => void remove()}
                   loading={removing}
@@ -498,7 +498,7 @@ export function BackofficeCompanyPlanDialog({
                     <DatePickerInput value={purchaseDate} onChange={setPurchaseDate} />
                   </div>
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     onClick={() => void addPurchase()}
                     disabled={!parsedPurchase.valid || addingPurchase}
                   >

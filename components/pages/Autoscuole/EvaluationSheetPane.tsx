@@ -268,18 +268,12 @@ export function EvaluationSheetPane() {
       <SettingRow
         testId="evaluation-enabled-row"
         title="Pagellino"
-        sub={
-          enabled
-            ? "A fine guida l'istruttore valuta le voci che la guida ha toccato."
-            : "Spento: gli istruttori non valutano le guide. Le valutazioni già salvate restano leggibili."
-        }
         right={<Toggle checked={enabled} onChange={() => void toggle()} />}
       />
 
       <section className="mt-12">
         <SectionHead
           title="Voci"
-          sub={items.length > 1 ? "Trascina per cambiare l'ordine." : undefined}
           action={
             <AddButton testId="evaluation-add-item" disabled={full} onClick={() => openPanel(null)}>
               Aggiungi voce

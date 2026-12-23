@@ -8,7 +8,7 @@ import Image from "next/image";
 
 import { IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { IcoChevR, OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevR, SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import {
   locationsByLicenseEnabled,
@@ -361,12 +361,11 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
       <section className="mt-12">
         <SectionHead
           title="Altri luoghi"
-          sub="Dove le guide possono partire, oltre alla sede."
           action={
-            <OutlineButton onClick={() => setEditing({ mode: "custom" })}>
+            <SecondaryButton onClick={() => setEditing({ mode: "custom" })}>
               <IcoPlus size={16} />
               Aggiungi luogo
-            </OutlineButton>
+            </SecondaryButton>
           }
         />
         {customs.length === 0 ? (
@@ -422,11 +421,6 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
         <SectionHead title="Opzioni" />
         <SettingRow
           title="Luoghi diversi per patente"
-          sub={
-            byLicense
-              ? "Ogni luogo fa le sue patenti e il suo cambio; le guide si precompilano nel luogo giusto."
-              : "Ogni luogo vale per tutte le patenti."
-          }
           right={
             <RowSwitch
               checked={byLicense}

@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
 import { readSettings } from "@/lib/autoscuole/settings-read";
 import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { Reveal } from "@/components/ui/skeleton-v2";
@@ -187,10 +188,9 @@ export function RoadSettingsPane() {
 
   const panelTitle =
     view.kind === "early"
-      ? { title: "Guide partite in anticipo", sub: "Quando finisce una guida partita prima dell'orario." }
+      ? { title: "Guide partite in anticipo" }
       : {
           title: view.kind === "add" ? "Aggiungi segnalazione" : "Rinomina segnalazione",
-          sub: "Compare tra le segnalazioni dell'istruttore in guida.",
         };
   const left = ROAD_CUSTOM_MARKERS_MAX - count;
 
@@ -205,7 +205,6 @@ export function RoadSettingsPane() {
         <SectionHead title="Il giro" />
         <SettingRow
           title="Proponi il giro della prossima guida"
-          sub="Prima di partire l'istruttore vede le tappe consigliate; in guida una linea le collega e torna in sede."
           right={
             <PlanToggle
               plan={plan}
@@ -218,7 +217,6 @@ export function RoadSettingsPane() {
         />
         <SettingRow
           title={<span className={cn("transition-opacity duration-200", plan && !plan.roadPlanEnabled && "opacity-50")}>Avvisi delle tappe</span>}
-          sub={<span className={cn("transition-opacity duration-200", plan && !plan.roadPlanEnabled && "opacity-50")}>Poco prima di ogni tappa un avviso sullo schermo, senza voce.</span>}
           right={
             <PlanToggle
               plan={plan}
@@ -258,7 +256,6 @@ export function RoadSettingsPane() {
       <section className="mt-12">
         <SectionHead
           title="Segnalazioni"
-          sub={`In guida l'istruttore le segna sul punto esatto del percorso. Queste ${ROAD_BASE_SYMBOLS.length} sono uguali per tutti.`}
         />
         <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-6">
           {ROAD_BASE_SYMBOLS.map((m) => (
@@ -275,14 +272,14 @@ export function RoadSettingsPane() {
       <section className="mt-12" data-testid="road-custom-settings">
         <SectionHead
           title="Le tue segnalazioni"
-          sub={`Fino a ${ROAD_CUSTOM_MARKERS_MAX}, oltre a quelle di base. Rinominarle o toglierle non cambia le guide già fatte.`}
+          sub={`Fino a ${ROAD_CUSTOM_MARKERS_MAX}`}
           action={
             <button
               type="button"
               disabled={!items || full}
               onClick={() => openPanel({ kind: "add" })}
               data-testid="road-custom-add"
-              className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#e8e8e8] active:scale-[0.98] disabled:cursor-default disabled:opacity-40"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
               <IcoPlus size={16} />
               Aggiungi
@@ -324,12 +321,11 @@ export function RoadSettingsPane() {
       <section className="mt-6 border-t border-[#ebebeb]">
         <SettingRow
           title="Percorsi d'esame"
-          sub="Si disegnano e si modificano in Road."
           right={
             <Link
               href={`/${locale}/user/autoscuole/road?view=routes`}
               data-testid="road-settings-exam-routes-link"
-              className="inline-flex h-10 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold leading-[18px] text-[#222222] transition-[background-color,transform] duration-200 hover:bg-[#e8e8e8] active:scale-[0.97]"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
               Apri in Road
             </Link>
@@ -360,7 +356,7 @@ export function RoadSettingsPane() {
         }
       >
         <div>
-          <PanelTitle title={panelTitle.title} sub={panelTitle.sub} />
+          <PanelTitle title={panelTitle.title} />
           {view.kind === "early" ? (
             <div role="radiogroup" aria-label="Guide partite in anticipo" className="mt-4">
               <RadioRow

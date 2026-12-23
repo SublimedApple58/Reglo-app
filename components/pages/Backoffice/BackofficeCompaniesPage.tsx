@@ -523,7 +523,7 @@ function AutoscuolaDrawerContent({
               </div>
               <Button
                 size="sm"
-                variant="outline"
+                variant="secondary"
                 className="shrink-0 gap-1.5 text-xs"
                 onClick={handleUnassign}
                 disabled={isUnassigning}
@@ -557,7 +557,7 @@ function AutoscuolaDrawerContent({
               </div>
               <Button
                 className="w-full gap-2"
-                variant="outline"
+                variant="secondary"
                 onClick={handleCheckStatus}
                 disabled={isCheckingStatus}
               >
@@ -1258,14 +1258,14 @@ export default function BackofficeCompaniesPage({
                     <TableCell className="hidden text-right md:table-cell">
                       <div className="flex items-center justify-end gap-2" onClick={(e) => e.stopPropagation()}>
                         {consorzio && (
-                          <Button size="sm" variant="outline" onClick={openConsorzio}>
+                          <Button size="sm" variant="secondary" onClick={openConsorzio}>
                             Apri scheda
                             <ChevronRight className="ml-1 h-3.5 w-3.5" />
                           </Button>
                         )}
                         <Button
                           size="sm"
-                          variant="outline"
+                          variant="secondary"
                           onClick={() => {
                             setSelected(company);
                             setDrawerOpen(true);
@@ -1275,7 +1275,7 @@ export default function BackofficeCompaniesPage({
                         </Button>
                         <Button
                           size="sm"
-                          variant="outline"
+                          variant="secondary"
                           title="Accedi come titolare"
                           onClick={() => handleImpersonate(company)}
                           disabled={impersonatingId === company.id}
@@ -1288,7 +1288,7 @@ export default function BackofficeCompaniesPage({
                         </Button>
                         <Button
                           size="sm"
-                          variant="outline"
+                          variant="secondary"
                           title="Documenti (contratto, fatture)"
                           onClick={() => setDocsCompany({ id: company.id, name: company.name })}
                         >
@@ -1296,7 +1296,7 @@ export default function BackofficeCompaniesPage({
                         </Button>
                         <Button
                           size="sm"
-                          variant="outline"
+                          variant="secondary"
                           title="Piano (abbonamento)"
                           onClick={() => setPlanCompany({ id: company.id, name: company.name })}
                         >
@@ -1304,7 +1304,7 @@ export default function BackofficeCompaniesPage({
                         </Button>
                         <Button
                           size="sm"
-                          variant="outline"
+                          variant="secondary"
                           className="text-red-500 hover:bg-red-50 hover:text-red-600"
                           onClick={() => handleDelete(company)}
                           disabled={deletingId === company.id}
@@ -1384,7 +1384,7 @@ export default function BackofficeCompaniesPage({
           </div>
           <DrawerFooter className="border-t border-border bg-white">
             <DrawerClose asChild>
-              <Button variant="outline">Chiudi</Button>
+              <Button variant="secondary">Chiudi</Button>
             </DrawerClose>
           </DrawerFooter>
         </DrawerContent>

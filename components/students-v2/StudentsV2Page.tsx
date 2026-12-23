@@ -427,7 +427,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           <div className={s.empty}>
             <b>Non siamo riusciti a caricare gli allievi</b>
             <span style={{ marginBottom: 16 }}>Controlla la connessione e riprova.</span>
-            <Btn variant="outline" onClick={reload}>
+            <Btn variant="secondary" onClick={reload}>
               Riprova
             </Btn>
           </div>

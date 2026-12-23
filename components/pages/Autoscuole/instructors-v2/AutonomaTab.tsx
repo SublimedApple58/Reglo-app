@@ -47,7 +47,7 @@ import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
 import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Btn, Check, Choice, IcoSearch, SidePanel } from "@/components/agenda-v3/kit";
-import { IcoChevL, IcoChevR, OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoChevL, IcoChevR, SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, TIME_FIELD, Tiles } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
 import type { InstructorDetail } from "@/components/pages/Autoscuole/tabs/InstructorsTab";
@@ -634,7 +634,7 @@ export function AutonomaTab({
     <div data-testid="instructor-autonoma">
       <SettingRow
         title="Modalità autonoma"
-        sub="L'istruttore gestisce da solo i suoi allievi e le sue regole di prenotazione dall'app."
+        sub="Gestisce da solo allievi e prenotazioni dall'app."
         right={<Toggle checked={autonomous} onChange={toggleAutonomous} />}
       />
 
@@ -704,14 +704,10 @@ export function AutonomaTab({
             <SectionHead title="Guide" />
             <div className="border-b border-[#ebebeb] py-6">
               <div className="text-[16px] leading-5 text-[#222222]">Durate proponibili</div>
-              <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
-                Le durate che l&apos;istruttore può proporre agli allievi. Almeno una.
-              </div>
               <Tiles items={DURATIONS} selected={durations} onToggle={toggleDuration} cols={DURATIONS.length} label={(m) => `${m} min`} />
             </div>
             <SettingRow
               title="Solo orari tondi"
-              sub="Le guide iniziano solo allo scoccare dell'ora (16:00, 17:00)."
               right={
                 <Toggle
                   checked={settings.roundedHoursOnly === true}
@@ -725,7 +721,6 @@ export function AutonomaTab({
           <section className="mt-12">
             <SectionHead
               title="Prenotazioni"
-              sub="«Autoscuola» segue la regola dell'autoscuola; «Sì» e «No» valgono solo per questo istruttore."
             />
             <SettingRow
               title="Prenotazione degli allievi dall'app"
@@ -838,7 +833,7 @@ export function AutonomaTab({
             <SectionHead
               title="Allievi assegnati"
               sub={assignedSub}
-              action={<OutlineButton onClick={openAssign}>Assegna allievi</OutlineButton>}
+              action={<SecondaryButton onClick={openAssign}>Assegna allievi</SecondaryButton>}
             />
             {!studentsLoaded ? (
               <div aria-hidden>
@@ -994,7 +989,7 @@ export function AutonomaTab({
                 }
               >
                 <div>
-                  <PanelTitle title="Modalità prenotazione" sub={`Come si prenotano le guide di ${first}.`} />
+                  <PanelTitle title="Modalità prenotazione" />
                   <div className="mt-4">
                     <Choice
                       value={dMode}
@@ -1030,7 +1025,7 @@ export function AutonomaTab({
                 }
               >
                 <div>
-                  <PanelTitle title="Assegna allievi" sub={`Scegli chi segue ${first}`} />
+                  <PanelTitle title="Assegna allievi" />
                   <label className="mt-5 flex h-12 items-center gap-2.5 rounded-full border border-[#b0b0b0] px-4 transition-colors focus-within:border-[#222222]">
                     <IcoSearch size={18} className="text-[#6a6a6a]" />
                     <input
@@ -1290,7 +1285,7 @@ function ParcoAllievi({
                   }}
                 >
                   {"add" in it ? (
-                    <div className="flex size-full items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222]">
+                    <div className="flex size-full items-center justify-center rounded-full bg-[#f2f2f2] transition-colors duration-200 hover:bg-[#e8e8e8]">
                       <Plus className="size-[26px] text-[#222222]" strokeWidth={2} />
                     </div>
                   ) : (
@@ -1325,9 +1320,9 @@ function ParcoAllievi({
             </button>
           </div>
           <div className="mt-5">
-            <OutlineButton onClick={toggleDetail} className="w-full justify-center">
+            <SecondaryButton onClick={toggleDetail} className="w-full justify-center">
               {detailAssigned ? `Togli a ${firstName}` : "Assegna di nuovo"}
-            </OutlineButton>
+            </SecondaryButton>
           </div>
         </div>
       )}

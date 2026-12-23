@@ -321,7 +321,7 @@ export function ConsorzioStudentDrawer({
                           assigned ? null : (
                             <Button
                               type="button"
-                              variant="outline"
+                              variant="secondary"
                               size="sm"
                               tabIndex={pickerOpen ? 0 : -1}
                               disabled={busy}

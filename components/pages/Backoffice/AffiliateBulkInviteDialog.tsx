@@ -142,7 +142,7 @@ export function AffiliateBulkInviteDialog({
             </span>
           </label>
           <div className="flex gap-2">
-            <Button variant="outline" onClick={onClose} disabled={busy}>
+            <Button variant="secondary" onClick={onClose} disabled={busy}>
               Annulla
             </Button>
             <Button onClick={send} disabled={!confirmed || busy || !groups?.length}>

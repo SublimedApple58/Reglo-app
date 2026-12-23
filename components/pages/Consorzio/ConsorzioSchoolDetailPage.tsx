@@ -473,7 +473,7 @@ export function ConsorzioSchoolDetailPage({ schoolId }: { schoolId: string }) {
             )}
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               onClick={() => setAddStudentOpen(true)}
               className="gap-1.5 px-4 py-[10px] text-[14px]"

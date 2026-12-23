@@ -179,7 +179,7 @@ export default function VehiclesTab({
           {vehiclesEnabled ? <h3 className="mb-2 text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-[#222222]">Opzioni</h3> : null}
           {toggleRow(
             "Modulo veicoli",
-            vehiclesEnabled ? "Le guide si assegnano a un veicolo. Spento, le guide non lo chiedono." : "Le guide non richiedono un veicolo.",
+            "Le guide si assegnano a un veicolo.",
             vehiclesEnabled,
             () => updateVehicleSettings({ vehiclesEnabled: !vehiclesEnabled }),
           )}
@@ -187,9 +187,7 @@ export default function VehiclesTab({
             <>
               {toggleRow(
                 "Scelta libera del percorso patente",
-                licensePathMode === "student_choice"
-                  ? "Chi si registra dall'app sceglie la patente al primo accesso."
-                  : "I nuovi allievi ricevono il percorso qui sotto; si cambia dalla scheda allievo.",
+                "Chi si registra dall'app sceglie la patente al primo accesso.",
                 licensePathMode === "student_choice",
                 () =>
                   updateVehicleSettings({
@@ -208,7 +206,6 @@ export default function VehiclesTab({
                   >
                     <div className="border-b border-[#ebebeb] py-6">
                       <div className="text-[16px] leading-5 text-[#222222]">Percorso patente di default</div>
-                      <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">Per tutti i nuovi allievi, registrati da soli o aggiunti da voi.</div>
                       <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                           <div className="mb-2 text-[14px] text-[#222222]">Categoria</div>

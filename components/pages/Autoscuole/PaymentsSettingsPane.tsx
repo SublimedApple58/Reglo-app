@@ -121,7 +121,6 @@ function PaymentsSettingsPane({
     <div>
       <SettingRow
         title="Crediti guida"
-        sub="Le guide si pagano con i crediti che carichi all'allievo."
         right={
           <Toggle
             checked={creditFlowEnabled}
@@ -133,7 +132,7 @@ function PaymentsSettingsPane({
         <div className={FADE}>
           <SettingRow
             title="Servono crediti per prenotare"
-            sub="Senza crediti l'allievo non prenota. Se lo spegni, la guida resta da pagare."
+            sub="Se lo spegni, la guida resta da pagare."
             right={
               <Toggle
                 checked={creditsRequired}
@@ -144,11 +143,6 @@ function PaymentsSettingsPane({
           {/* REG-840: i crediti seguono «Le guide si contano», in Generali. */}
           <SettingRow
             title={countUnit === "minutes" ? "I crediti si contano a ore" : "I crediti si contano a guide"}
-            sub={
-              countUnit === "minutes"
-                ? "Ogni guida scala la sua durata: una da 30 minuti scala mezz'ora."
-                : "Ogni guida scala un credito, qualunque sia la durata."
-            }
             right={
               <span data-testid="lesson-credit-unit">
                 <RowLink onClick={onOpenCountUnit}>Cambia in Generali</RowLink>
@@ -159,7 +153,7 @@ function PaymentsSettingsPane({
       ) : null}
       <SettingRow
         title="Preavviso per annullare"
-        sub="Chi annulla più tardi paga la guida; la condoni da Allievi › Cancellazioni tardive."
+        sub="Chi annulla più tardi paga la guida."
         right={
           <span data-testid="late-cancel-notice" className="inline-flex">
             <Stepper

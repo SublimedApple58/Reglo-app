@@ -11,7 +11,7 @@ import { Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { companyAtom } from "@/atoms/company.store";
 import { updateCompanyName } from "@/lib/actions/company.actions";
 import { updateProfile } from "@/lib/actions/user.actions";
@@ -23,7 +23,6 @@ type FieldDef = {
   id: FieldId;
   label: string;
   value: string;
-  sub?: string;
 };
 
 /** Maschera un'email come nel proto: r***7@gmail.com */
@@ -162,7 +161,6 @@ export function BusinessInfoPane() {
       id: "telefono",
       label: "Numero di telefono",
       value: profile?.phone ?? "",
-      sub: "Qui ti chiamano allievi e interessati.",
     },
   ];
 
@@ -259,16 +257,11 @@ export function BusinessInfoPane() {
                     <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
                       {hasValue ? field.value : "Non fornito"}
                     </p>
-                    {field.sub && (
-                      <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-                        {field.sub}
-                      </p>
-                    )}
                   </div>
                   <button
                     type="button"
                     onClick={() => startEdit(field)}
-                    className="ml-6 inline-flex h-10 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-[12px] bg-[#f2f2f2] px-4 text-[14px] font-semibold text-[#222222] transition-colors duration-200 hover:bg-[#e8e8e8]"
+                    className={buttonVariants({ variant: "secondary", size: "sm", className: "ml-6" })}
                   >
                     {hasValue ? "Modifica" : "Aggiungi"}
                   </button>
@@ -285,9 +278,6 @@ export function BusinessInfoPane() {
               <p className="text-base font-normal text-[#222222]">Indirizzo email</p>
               <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
                 {profile?.email ? maskEmail(profile.email) : "Non fornito"}
-              </p>
-              <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-                Per cambiarla scrivi all&apos;assistenza.
               </p>
             </div>
           </div>

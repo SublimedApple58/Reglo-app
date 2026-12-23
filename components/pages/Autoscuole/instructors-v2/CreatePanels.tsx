@@ -147,7 +147,7 @@ export function CreateInstructorPanel({
       }
     >
       <div data-testid="create-instructor-panel">
-        <PanelTitle title="Aggiungi istruttore" sub="Potrà entrare subito nell'app con email e password." />
+        <PanelTitle title="Aggiungi istruttore" />
         <Stack>
           <StackInput label="Nome e cognome" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
           <StackInput label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" />

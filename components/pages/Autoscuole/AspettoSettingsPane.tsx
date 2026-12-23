@@ -353,7 +353,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="automatic-marker-setting"
           title="Guide con mezzi automatici"
-          sub="Tengono il loro colore e hanno in più un bordo."
+          sub="Hanno un bordo in più."
           right={
             <Toggle
               checked={markerEnabled}
@@ -384,7 +384,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="cancelled-blocks-setting"
           title="Guide annullate non ancora sostituite"
-          sub="Restano in agenda come blocco rigato finché qualcuno non prende l'orario."
+          sub="Restano in agenda, rigate."
           right={
             <Toggle
               checked={cancelledBlocks}
@@ -399,7 +399,6 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
           <SettingRow
             testId="agenda-vehicle-setting"
             title="Veicolo nei blocchi"
-            sub="Sotto il nome dell'allievo il mezzo della guida; per le moto anche l'auto al seguito."
             right={
               <Toggle
                 checked={showVehicle}
@@ -418,7 +417,6 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="student-name-order-setting"
           title="Come si scrive il nome"
-          sub="Vale in agenda, nella lista Allievi e nelle schede, e decide l'ordine."
           right={
             <SegmentedControl<StudentNameOrder>
               value={nameOrder}
@@ -439,7 +437,6 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       <section className="mt-12" data-testid="agenda-instructor-order">
         <SectionHead
           title="Istruttori in agenda"
-          sub="Trascina per cambiare l'ordine delle colonne. Il colore li riconosce in agenda, negli avatar e in stampa."
         />
         {rows.length === 0 ? (
           <div className="py-6 text-[14px] text-[#6a6a6a]">Nessun istruttore attivo.</div>

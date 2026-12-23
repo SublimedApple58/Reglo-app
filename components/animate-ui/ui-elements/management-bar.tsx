@@ -111,7 +111,7 @@ function ManagementBar({
               return (
                 <Button
                   key={action.id ?? `${action.label}-${index}`}
-                  variant={action.variant ?? "outline"}
+                  variant={action.variant ?? "secondary"}
                   size="sm"
                   onClick={action.onClick}
                   disabled={action.disabled}

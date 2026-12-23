@@ -43,7 +43,7 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           Aula
           <span className={s.school}>{school}</span>
         </Link>
-        <Button variant="outline" size="pill" onClick={back}>
+        <Button variant="secondary" size="pill" onClick={back}>
           Torna a Reglo
         </Button>
       </header>

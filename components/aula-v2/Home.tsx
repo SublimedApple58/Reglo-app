@@ -62,7 +62,7 @@ export function AulaHome({
             </div>
             <div className={s.heroButtons}>
               <Button
-                variant="outline"
+                variant="secondary"
                 onClick={() =>
                   router.push(r.tema ? `${BASE}/argomenti/${r.chapterNumber}/temi/${r.tema}` : `${BASE}/argomenti/${r.chapterNumber}`)
                 }
@@ -83,7 +83,7 @@ export function AulaHome({
               </p>
             </div>
             <div className={s.heroButtons}>
-              <Button variant="outline" onClick={() => router.push(`${BASE}/argomenti/${first.chapterNumber}`)}>
+              <Button variant="secondary" onClick={() => router.push(`${BASE}/argomenti/${first.chapterNumber}`)}>
                 Apri l&apos;argomento
               </Button>
               <Button onClick={() => router.push(`${BASE}/presenta/${first.chapterNumber}`)}>Presenta</Button>

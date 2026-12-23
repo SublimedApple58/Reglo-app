@@ -11,7 +11,7 @@ export default function AdminUsersLoading() {
           <SkCircle size={44} className="max-sm:order-3" />
           <SkBlock className="h-12 w-[139px] max-sm:order-4" />
           <SkBlock className="h-12 w-[96px] max-sm:order-5" />
-          <SkBlock className="size-12" />
+          <SkCircle size={48} />
           <SkBlock className="h-12 w-[148px]" />
         </div>
         <SkTable className="mt-8 hidden lg:table" cols={["44%", "19%", "27%", "10%"]} rows={10} />

@@ -16,7 +16,7 @@ import { useShape } from "@/lib/ui/shape-memory";
 import { cn } from "@/lib/utils";
 
 type Control = "btn" | "toggle" | "seg" | "step" | "none";
-type RowShape = [title: string, sub: string, control: Control];
+type RowShape = [title: string, sub: string | null, control: Control];
 type Section = { title?: string; sub?: string; action?: boolean; rows: RowShape[] };
 
 function Ctl({ kind }: { kind: Control }) {
@@ -48,7 +48,7 @@ function Head({ title, sub, action }: { title: string; sub?: string; action?: bo
 }
 
 const Rows = ({ rows }: { rows: RowShape[] }) =>
-  rows.map(([title, sub, control], i) => <SettingRow key={i} title={<G>{title}</G>} sub={<G>{sub}</G>} right={<Ctl kind={control} />} />);
+  rows.map(([title, sub, control], i) => <SettingRow key={i} title={<G>{title}</G>} sub={sub ? <G>{sub}</G> : undefined} right={<Ctl kind={control} />} />);
 
 function Sections({ list }: { list: Section[] }) {
   return list.map((s, i) => (
@@ -73,11 +73,11 @@ const BOOKINGS: Section[] = [
     rows: [
       ["Le guide si contano", "Ogni guida conta una, che duri mezz'ora o due ore", "seg"],
       ["Prenotazione degli allievi dall'app", "Attiva: gli allievi prenotano quando vogliono", "btn"],
-      ["Anche gli istruttori prenotano dall'app", "Fissano le guide degli allievi dal telefono.", "toggle"],
+      ["Anche gli istruttori prenotano dall'app", null, "toggle"],
       ["Modalità degli istruttori", "Manuale con il motore degli annullamenti", "btn"],
     ],
   },
-  { title: "Calendario", rows: [["Settimane prenotabili", "Quante settimane gli allievi vedono e prenotano in app.", "step"]] },
+  { title: "Calendario", rows: [["Settimane prenotabili", null, "step"]] },
 ];
 
 const REMINDERS: Section[] = [
@@ -103,19 +103,19 @@ const ASPETTO: Section[] = [
     title: "Agenda",
     rows: [
       ["Colore delle guide", "Per durata della guida. Esami e gruppi hanno il loro colore.", "btn"],
-      ["Guide con mezzi automatici", "Tengono il loro colore e hanno in più un bordo.", "toggle"],
-      ["Guide annullate non ancora sostituite", "Restano in agenda come blocco rigato", "toggle"],
-      ["Veicolo nei blocchi", "Sotto il nome dell'allievo il mezzo della guida", "toggle"],
+      ["Guide con mezzi automatici", "Hanno un bordo in più.", "toggle"],
+      ["Guide annullate non ancora sostituite", "Restano in agenda, rigate.", "toggle"],
+      ["Veicolo nei blocchi", null, "toggle"],
     ],
   },
-  { title: "Allievi", rows: [["Come si scrive il nome", "Vale in agenda, nella lista Allievi e nelle schede", "seg"]] },
+  { title: "Allievi", rows: [["Come si scrive il nome", null, "seg"]] },
 ];
 
 const VOICE: Section[] = [
   {
     title: "Linea",
     rows: [
-      ["Linea attiva", "Risponde alle chiamate al posto tuo", "toggle"],
+      ["Linea attiva", "+39 000 000 0000", "toggle"],
       ["Numero di trasferimento", "+39 000 000 0000", "btn"],
       ["Orari di ufficio", "Lun – Ven · 09:00 – 19:00", "btn"],
     ],
@@ -123,8 +123,8 @@ const VOICE: Section[] = [
   {
     title: "Cosa può fare",
     rows: [
-      ["Rispondere alle domande", "Orari, prezzi e documenti", "toggle"],
-      ["Dare informazioni sulle lezioni", "Solo a chi chiama dal suo numero", "toggle"],
+      ["Rispondere alle domande", null, "toggle"],
+      ["Dare informazioni sulle lezioni", null, "toggle"],
     ],
   },
 ];
@@ -133,8 +133,8 @@ const ROAD: Section[] = [
   {
     title: "Il giro",
     rows: [
-      ["Proponi il giro della prossima guida", "Prima di partire l'istruttore vede le tappe consigliate", "toggle"],
-      ["Avvisi delle tappe", "Poco prima di ogni tappa un avviso sullo schermo", "toggle"],
+      ["Proponi il giro della prossima guida", null, "toggle"],
+      ["Avvisi delle tappe", null, "toggle"],
     ],
   },
   { title: "Guide partite in anticipo", rows: [["Quando finiscono", "Orari reali: partita alle 8:45 e terminata alle 9:50", "btn"]] },
@@ -153,11 +153,6 @@ function BusinessShape() {
             <p className="mt-1 text-sm">
               <G>Nome Cognome</G>
             </p>
-            {i > 1 ? (
-              <p className="mt-1 text-sm leading-[1.45]">
-                <G>Qui ti chiamano allievi e interessati.</G>
-              </p>
-            ) : null}
           </div>
           {i < 3 ? <SkBlock className="h-10 w-[88px] shrink-0 !rounded-[12px]" /> : null}
         </div>
@@ -184,7 +179,7 @@ function LocationsShape() {
         />
       </div>
       <div className="mt-12">
-        <Head title="Altri luoghi" sub="Dove le guide possono partire" action />
+        <Head title="Altri luoghi" action />
       </div>
     </div>
   );
@@ -193,9 +188,9 @@ function LocationsShape() {
 function EvaluationShape() {
   return (
     <div className="mt-2">
-      <Rows rows={[["Pagellino", "A fine guida l'istruttore valuta le voci che la guida ha toccato.", "toggle"]]} />
+      <Rows rows={[["Pagellino", null, "toggle"]]} />
       <div className="mt-12">
-        <Head title="Voci" sub="Trascina per cambiare l'ordine." action />
+        <Head title="Voci" action />
         {["Controllo del veicolo", "Sicurezza e precedenze", "Osservazione", "Manovre e parcheggio"].map((v) => (
           <div key={v} className="flex items-center gap-4 py-4 pl-9">
             <span>
@@ -223,14 +218,14 @@ function SalaQuizShape() {
       </div>
       <div className="mt-12">
         <Head title="Schede" />
-        <Rows rows={[["Schede della sala", "Per chi si allena senza profilo", "btn"]]} />
+        <Rows rows={[["Schede della sala", null, "btn"]]} />
       </div>
     </div>
   );
 }
 
 /** Riga con l'icona a linea (`ListRow`): Abbonamento, Contratto e fattura. */
-function IconRow({ title, sub, btn }: { title: string; sub: string; btn?: boolean }) {
+function IconRow({ title, sub, btn }: { title: string; sub?: string; btn?: boolean }) {
   return (
     <div className="flex min-h-[72px] items-center gap-[13px] py-4">
       <SkBlock className="size-6 !rounded-[6px]" />
@@ -238,9 +233,11 @@ function IconRow({ title, sub, btn }: { title: string; sub: string; btn?: boolea
         <span className="block text-[16px] leading-5">
           <G>{title}</G>
         </span>
-        <span className="mt-0.5 block text-[14px] leading-[18px]">
-          <G>{sub}</G>
-        </span>
+        {sub ? (
+          <span className="mt-0.5 block text-[14px] leading-[18px]">
+            <G>{sub}</G>
+          </span>
+        ) : null}
       </span>
       {btn ? <Ctl kind="btn" /> : null}
     </div>
@@ -300,9 +297,7 @@ function MasterDetail({ kind }: { kind: "instructors" | "vehicles" }) {
                   <G>Chi decide gli orari</G>
                 </div>
                 <div className="mt-1 text-[14px] leading-[18px]">
-                  <G>Con «A pubblicazione» l&apos;istruttore pubblica gli orari</G>
-                  <br />
-                  <G>settimana per settimana</G>
+                  <G>Con «A pubblicazione» li pubblica l&apos;istruttore, ogni settimana.</G>
                 </div>
               </div>
               <SkBlock className="h-10 w-[256px] shrink-0 !rounded-full" />
@@ -310,7 +305,7 @@ function MasterDetail({ kind }: { kind: "instructors" | "vehicles" }) {
           ) : (
             <div className="pt-8" />
           )}
-          <Head title="Settimana tipo" sub="Gli orari che si ripetono ogni settimana." />
+          <Head title="Settimana tipo" />
           {Wk.map((d) => (
             <div key={d} className="grid grid-cols-[132px_1fr] gap-4 border-b border-[#ebebeb] py-4 text-[16px] leading-[48px]">
               <span>
@@ -353,7 +348,7 @@ export function PaneSkeleton({ pane }: { pane: string }) {
           </>
         );
       case "policy":
-        return <Rows rows={[["Regole per tipo di guida", "Spenta: ogni tipo si prenota a ogni ora e nessuno è obbligatorio.", "toggle"]]} />;
+        return <Rows rows={[["Regole per tipo di guida", null, "toggle"]]} />;
       case "evaluation":
         return <EvaluationShape />;
       case "road":
@@ -369,7 +364,7 @@ export function PaneSkeleton({ pane }: { pane: string }) {
       case "profilo":
         return (
           <>
-            <IconRow title="Foto profilo" sub="La vedono allievi e istruttori" />
+            <IconRow title="Foto profilo" />
             <IconRow title="Nome" sub="Nome Cognome" />
             <IconRow title="Email" sub="nome@mail.it" />
           </>

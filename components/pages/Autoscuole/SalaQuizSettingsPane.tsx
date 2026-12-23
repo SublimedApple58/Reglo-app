@@ -168,7 +168,6 @@ export function SalaQuizSettingsPane() {
           <div className="min-h-5 truncate text-[16px] font-semibold leading-5 text-ink">
             {displayUrl}
           </div>
-          <div className="mt-0.5 text-[14px] leading-[18px] text-ink-2">Da aprire sul PC della sala, a schermo intero</div>
         </div>
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="secondary" size="sm" disabled={!url} onClick={copy}>
@@ -264,7 +263,7 @@ export function SalaQuizSettingsPane() {
           <SettingRow
             testId="sala-quiz-schede"
             title="Schede della sala"
-            sub={schede.regeneratedAt ? `Per chi si allena senza profilo · rigenerate ${dayLabel(schede.regeneratedAt)}` : "Per chi si allena senza profilo"}
+            sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : undefined}
             right={
               <span data-testid="sala-quiz-schede-regenerate">
                 <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>

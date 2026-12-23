@@ -185,7 +185,6 @@ export function ProfiloPane() {
             </span>
           }
           label="Foto profilo"
-          sub="La vedono allievi e istruttori nell'app"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading}
         />
@@ -194,7 +193,6 @@ export function ProfiloPane() {
         <ListRow
           icon="shield"
           label="Password"
-          sub="Reimpostala con un codice via email"
           trailing={resetRequesting ? <LoadingDots className="min-h-5 text-ink" /> : undefined}
           chevron={!resetRequesting}
           onClick={requestResetCode}

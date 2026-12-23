@@ -112,7 +112,7 @@ Stesso linguaggio delle fasi 6–8: righe con «Modifica» e pannello laterale (
 
 - **Segretaria** (`VoiceSettingsPane.tsx`): una pagina sola a sezioni al posto delle quattro schede (`?sub=` non serve più); interruttori al tocco, numero di trasferimento, orari, saluto, trasferimento e istruzioni nel `SettingsSidePanel` con un solo «Salva»; «Prenotare guide» = una riga per `booking` + `voiceBookingEnabled`; linea in configurazione senza avviso giallo; conferma di disattivazione con `Sheet`. Dettagli: [voice-settings.md](voice-settings.md).
 - **Parco Allievi** (Istruttori › istruttore › Gestione autonoma): via pastelli e navy, il «+» apre «Assegna allievi». Dettagli in [instructor-clusters.md](instructor-clusters.md).
-- `SidePanel` del kit accetta `z` (livello) per aprirsi sopra un overlay; `OutlineButton` accetta `className`.
+- `SidePanel` del kit accetta `z` (livello) per aprirsi sopra un overlay; `SecondaryButton` accetta `className`.
 
 ## Caricamento (23/12/2026)
 

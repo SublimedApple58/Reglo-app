@@ -223,7 +223,7 @@ export function AulaTopic({
                   </Button>
                 </div>
                 <div style={{ marginTop: 12 }}>
-                  <Button block variant="outline" onClick={() => setQuiz(true)}>
+                  <Button block variant="secondary" onClick={() => setQuiz(true)}>
                     Quiz in classe
                   </Button>
                 </div>
@@ -269,7 +269,7 @@ export function AulaTopic({
               </>
             )}
           </div>
-          <Button variant="outline" disabled={busy === "save"} onClick={() => (dirty ? setLeave(true) : setEditing(false))}>
+          <Button variant="secondary" disabled={busy === "save"} onClick={() => (dirty ? setLeave(true) : setEditing(false))}>
             Annulla
           </Button>
           <Button busy={busy === "save"} disabled={!dirty} onClick={save}>
@@ -330,7 +330,7 @@ export function AulaTopic({
             Ripristina l&apos;originale
           </Button>
           <Button
-            variant="outline"
+            variant="secondary"
             disabled={busy === "restore"}
             onClick={() => {
               setRestore(false);
@@ -356,7 +356,7 @@ export function AulaTopic({
           >
             Esci senza salvare
           </Button>
-          <Button variant="outline" onClick={() => setLeave(false)}>
+          <Button variant="secondary" onClick={() => setLeave(false)}>
             Continua a modificare
           </Button>
         </div>
@@ -593,7 +593,7 @@ function CompareSheet({
         </p>
       ) : null}
       <div className={a.cmpFoot}>
-        <Button variant="outline" busy={busy === "keep"} disabled={busy === "use"} onClick={onKeep}>
+        <Button variant="secondary" busy={busy === "keep"} disabled={busy === "use"} onClick={onKeep}>
           Tieni la mia
         </Button>
         <Button busy={busy === "use"} disabled={busy === "keep"} onClick={onUseNew}>

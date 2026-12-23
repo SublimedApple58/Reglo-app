@@ -95,7 +95,6 @@ export function VehicleAvailability({
                 weekly={weekly}
                 toast={toast}
                 locations={null}
-                sub="Quando il veicolo si può prenotare. Ogni giorno può avere più fasce."
                 onSaved={(next) => {
                   onWeeklySaved(next);
                   refreshAgenda();
@@ -114,7 +113,6 @@ export function VehicleAvailability({
                 refreshAgenda={refreshAgenda}
                 toast={toast}
                 locations={null}
-                sub="Orari diversi solo per alcuni giorni, per esempio il tagliando. Tocca un giorno o trascina su più giorni."
               />
             </div>
           </>

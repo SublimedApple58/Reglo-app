@@ -206,7 +206,7 @@ export function ToolbarFilters({
                 >
                   Azzera
                 </Button>
-                <Button type="button" variant="outline" onClick={() => setEditor(null)}>
+                <Button type="button" variant="secondary" onClick={() => setEditor(null)}>
                   Chiudi
                 </Button>
                 <Button

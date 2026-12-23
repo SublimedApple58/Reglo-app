@@ -300,13 +300,9 @@ export function AdminUsersPage({
           {isAdmin && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  aria-label="Altre azioni"
-                  className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-[var(--radius)] text-ink shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#222222]"
-                >
+                <Button type="button" variant="secondary" size="iconLg" aria-label="Altre azioni">
                   <IconDots aria-hidden size={22} stroke={1.6} />
-                </button>
+                </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[260px]")}>
                 <DropdownMenuItem onClick={() => setInviteOpen(true)} className={MENU_ITEM}>
@@ -724,7 +720,7 @@ function UserDetailPanelContent({
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => setCancelOpen(true)}
                   disabled={cancelling}
                   className="w-full"

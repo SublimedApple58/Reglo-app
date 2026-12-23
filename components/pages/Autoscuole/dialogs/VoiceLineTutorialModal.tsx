@@ -180,7 +180,7 @@ export function VoiceLineTutorialModal({
               <div className="flex shrink-0 items-center gap-2.5">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   size="bare"
                   onClick={() => setHelpOpen(true)}
                   className="h-8 gap-1.5 px-3.5 text-[13px] text-[#333333]"

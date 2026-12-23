@@ -157,7 +157,7 @@ export function EditStudentLicenseDialog({
           <DialogFooter className="gap-2">
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={() => onOpenChange(false)}
               disabled={saving}

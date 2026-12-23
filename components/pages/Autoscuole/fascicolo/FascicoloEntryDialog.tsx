@@ -268,7 +268,7 @@ export function EntryBody({
           <DialogPrimitive.Close
             aria-label="Chiudi"
             className={cn(
-              "reglo-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white shadow-clay-raise-sm transition-transform duration-200 active:scale-[0.94]",
+              "reglo-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] transition-transform duration-200 active:scale-[0.94]",
               FASCICOLO_EASE,
             )}
           >
@@ -372,7 +372,7 @@ export function EntryBody({
           {waitingRedo ? (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               className={fascicoloButtonClass}
               data-testid="fascicolo-entry-withdraw"
@@ -384,7 +384,7 @@ export function EntryBody({
           ) : entry.redoOptions.length ? (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               className={fascicoloButtonClass}
               data-testid="fascicolo-entry-redo-open"
@@ -795,7 +795,7 @@ function UploadMedia({
   const replaceButton = (slot: FascicoloUpload, className?: string) => (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       size="bare"
       className={cn(fascicoloRowButtonClass, className)}
       data-testid={`fascicolo-upload-replace-${slot.slot}`}
@@ -841,7 +841,7 @@ function UploadMedia({
             ) : (
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="bare"
                 className={cn(fascicoloRowButtonClass, "mx-auto")}
                 data-testid="fascicolo-upload-add-signature"

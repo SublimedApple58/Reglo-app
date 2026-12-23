@@ -74,9 +74,12 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Segretaria: una GET sola (`/api/autoscuole/voice/overview`), skeleton totale, elenco e chiamata aperta, pannello sul telefono; il «Saluto» si cambia solo in Impostazioni → Segretaria.
   - Impostazioni (tutti i riquadri), Istruttori, Veicoli, Sala quiz, Ore guida, Utenti e Notifiche: skeleton totale con le misure vere (`PaneSkeleton`), una sola dissolvenza, letture in parallelo (`readSettings`), via i contatori sotto i titoli. Telefono: striscia di Istruttori/Veicoli, testata di Utenti e pannello Notifiche sistemati a 390.
   - Agenda: skeleton già totale, dissolvenza portata a 240 ms. CTA lime vista a schermo su staging in Aula (home, argomento, presentazioni), dialoghi Crea utente e Aggiungi istruttore, accesso al backoffice.
-- **In corso**: niente; giro notturno finito, si aspetta la revisione di Tiziano.
+  - Rifinitura finale (23/12): secondari grigio pieno in tutta la web app con un `Button` solo (via `outline`; `Btn` del kit, Aula, sala quiz, `RowLink`, `AddButton` lo riusano), soli icona tondi grigi o nudi; Impostazioni senza righe di servizio in tutte le sottosezioni, skeleton allineati.
+- **In corso**: niente; rifinitura finale su staging, lavoro chiuso in attesa di Tiziano.
 - **Prossimo passo**: correzioni di Tiziano. Da vedere a schermo: interno del backoffice (serve un accesso), foglio ex allievi, guide in Consorzio. Mai produzione senza il suo ok.
 - **Decisioni**:
+  - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.
+  - Nelle Impostazioni la seconda riga resta solo se è valore, stato o conseguenza non ovvia.
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
   - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
