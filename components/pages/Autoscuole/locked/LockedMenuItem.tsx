@@ -241,8 +241,8 @@ export function LockedMenuItem({
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  "block rounded-[var(--radius)] bg-brand py-3 text-center text-[14px] font-semibold text-brand-on",
-                  "transition-colors hover:bg-brand-hover",
+                  "block rounded-[var(--radius)] bg-cta py-3 text-center text-[14px] font-semibold text-cta-on",
+                  "transition-colors hover:bg-cta-hover",
                 )}
               >
                 Attiva Reglo

@@ -123,6 +123,13 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
         easing: "cubic-bezier(0.2, 0, 0, 1)",
       });
   }, [pathname, search, urlKind]);
+  // CTA nera nelle secondarie (globals.css): su <html> per pannelli e dialog, che stanno in un portale.
+  React.useLayoutEffect(() => {
+    document.documentElement.dataset.section = urlKind;
+    return () => {
+      delete document.documentElement.dataset.section;
+    };
+  }, [urlKind]);
   React.useEffect(() => {
     rememberMain(window.location.pathname, window.location.search);
   }, [pathname, search]);
@@ -286,7 +293,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div data-section={urlKind} className="flex min-h-screen flex-col bg-white">
       {/* Testata 84 px — logo e autoscuola a sinistra, tab al centro, campanella e menu a destra.
           Nelle sezioni secondarie sopra c'è `SecondaryHeader`; la fascia nel flusso resta uguale. */}
       <header

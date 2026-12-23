@@ -96,7 +96,7 @@ export function LeadCard({
           aria-busy={ctaLoading || undefined}
           className={cn(
             "relative inline-flex h-12 shrink-0 cursor-pointer items-center rounded-[12px] px-[22px] text-[16px] font-semibold transition-colors duration-200 max-sm:basis-full max-sm:justify-center lg:h-10 lg:px-4 lg:text-[14px]",
-            ctaVariant === "primary" ? "bg-brand text-brand-on hover:bg-brand-hover" : "bg-[#f2f2f2] text-ink hover:bg-[#ebebeb]",
+            ctaVariant === "primary" ? "bg-cta text-cta-on hover:bg-cta-hover" : "bg-[#f2f2f2] text-ink hover:bg-[#ebebeb]",
           )}
         >
           <span className={ctaLoading ? "invisible" : undefined}>{cta}</span>

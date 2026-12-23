@@ -78,7 +78,7 @@ export function ServiceGate({
         {hasOtherActiveAutoscuola ? (
           <a
             href={mailtoHref}
-            className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-on transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg bg-cta px-5 py-2.5 text-sm font-semibold text-cta-on transition-opacity hover:opacity-90"
           >
             <Mail className="h-4 w-4" />
             Contatta il supporto
@@ -88,7 +88,7 @@ export function ServiceGate({
             href={calHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-brand-on transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-2 rounded-lg bg-cta px-5 py-2.5 text-sm font-semibold text-cta-on transition-opacity hover:opacity-90"
           >
             <CalendarCheck className="h-4 w-4" />
             Prenota una call

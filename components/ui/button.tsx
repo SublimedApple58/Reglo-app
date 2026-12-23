@@ -8,7 +8,8 @@ import { cn } from "@/lib/utils";
 /**
  * Bottone v2 = `Button` del mobile (piano ui/006): piatto, raggio 12.
  * Primaria = `brand` del mobile («Cerca orari»): lime PIENO `--brand`, testo e
- * icona verde scuro `--brand-on`, 600 (Tiziano, 23/12/2026); una sola per
+ * icona verde scuro `--brand-on`, 600 (Tiziano, 23/12/2026); nelle sezioni
+ * secondarie a tutto schermo è NERA #222 (token `--cta`, globals.css); una sola per
  * schermata, mai a contatto col nero. Secondaria = grigio pieno #F2F2F2 senza
  * bordo a OGNI misura (Tiziano, 23/12/2026: la bianca col filo non esiste più);
  * soli icona = tondi grigi (`icon`, `iconLg`) o nudi (`ghost`). `destructive`
@@ -22,9 +23,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-brand text-brand-on hover:bg-brand-hover disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
+          "bg-cta text-cta-on hover:bg-cta-hover disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
         brand:
-          "min-w-[130px] bg-brand text-brand-on hover:bg-brand-hover disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
+          "min-w-[130px] bg-cta text-cta-on hover:bg-cta-hover disabled:bg-[#f2f2f2] disabled:text-[#b0b0b0]",
         destructive:
           "bg-white text-[#c13515] shadow-[inset_0_0_0_1px_#c13515] hover:bg-[#fff1ee] disabled:opacity-50",
         secondary:

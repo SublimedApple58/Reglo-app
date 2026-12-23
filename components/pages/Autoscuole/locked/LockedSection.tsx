@@ -195,7 +195,7 @@ export function LockedCard({
           href={ATTIVA_REGLO_URL}
           target="_blank"
           rel="noreferrer"
-          className="rounded-[var(--radius)] bg-brand px-[22px] py-[11px] text-[14px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
+          className="rounded-[var(--radius)] bg-cta px-[22px] py-[11px] text-[14px] font-semibold text-cta-on transition-colors hover:bg-cta-hover"
         >
           Attiva Reglo
         </a>

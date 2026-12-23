@@ -83,12 +83,13 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 21 (23/12): principi di Allievi sulle altre sezioni, Segretaria esclusa. **Road**: Oggi, Storico e Percorsi a righe (`LessonItem`, miniatura vera, gruppi a sinistra con `RoadGroup`), via i fili, «Libera» solo con un orario, dettaglio senza doppioni. **Istruttori/Veicoli**: via la card «Imposta gli orari» (era un rimando), conseguenza sulla riga «Settimana tipo»; resta la card solo per riattivare l'unico mezzo fermo. **Sala quiz**: postazioni a righe. **Ore guida**: numeri senza fili, «Fuori orario» solo se c'è, intestazioni a filo dei numeri. **Utenti**: comandi solo icona, filtri come pill nere, colonne Stato e Patente solo se servono, pannello coi campi v2. **Notifiche**: volti vivi anche da lette, icona per il consorzio.
   - Fase 21 e i due difetti: su staging `26b5790b`, deploy verificato, e2e Allievi e Road 7/7.
   - Fase 22 (23/12, risposte di Tiziano): Utenti e Ore guida approvate. Istruttori e Veicoli come Allievi: elenco a tutta larghezza e scheda nel grande dialog con le pill (`DialogPanel` = i pannelli diventano livelli). Colonna delle Impostazioni = lista piatta, senza titoli di gruppo. Sala quiz: «Schede» con quante sono, nascosta se non ce ne sono.
+  - Fase 23 (23/12, Tiziano): nelle sezioni secondarie a tutto schermo (Impostazioni, Utenti, Ore guida, Centro assistenza) la CTA è nera #222, mai lime; token `--cta` in `globals.css`, `data-section` da `AutoscuoleShell`.
 - **In corso**: niente.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: review della fase 22; per Road si aspettano le indicazioni di Tiziano (non toccarla). Mai produzione senza il suo ok.
+- **Prossimo passo**: review delle fasi 22 e 23; per Road si aspettano le indicazioni di Tiziano (non toccarla). Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.

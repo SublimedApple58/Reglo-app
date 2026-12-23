@@ -179,8 +179,8 @@ export function ProfiloPane() {
           leading={
             <span className="relative block size-12 shrink-0">
               <NameAvatar name={name || "R"} src={avatarUrl} size={48} />
-              <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-brand text-brand-on shadow-[var(--shadow-thumb)]">
-                {uploading ? <LoadingDots className="scale-[0.4] text-brand-on" /> : <IconCamera aria-hidden size={11} stroke={2} />}
+              <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-cta text-cta-on shadow-[var(--shadow-thumb)]">
+                {uploading ? <LoadingDots className="scale-[0.4] text-cta-on" /> : <IconCamera aria-hidden size={11} stroke={2} />}
               </span>
             </span>
           }

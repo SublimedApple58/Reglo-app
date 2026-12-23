@@ -149,6 +149,10 @@
   --color-brand-hover: var(--brand-hover);
   --color-brand-soft: var(--brand-soft);
   --color-brand-edge: var(--brand-edge);
+  /* CTA primaria: lime nelle sezioni principali, nera nelle secondarie (vedi `[data-section]`). */
+  --color-cta: var(--cta);
+  --color-cta-on: var(--cta-on);
+  --color-cta-hover: var(--cta-hover);
   --color-ink: #222222;
   --color-ink-2: #6a6a6a;
   --color-ink-3: #929292;
@@ -226,6 +230,9 @@
   --brand-hover: color-mix(in srgb, var(--brand) 95%, black);
   --brand-soft: oklch(from var(--brand) calc(l * 1.045) calc(c * 0.55) h);
   --brand-edge: oklch(from var(--brand) calc(l * 0.87) c h);
+  --cta: var(--brand);
+  --cta-on: var(--brand-on);
+  --cta-hover: var(--brand-hover);
 
   /* Brand — palette bianco/nero 2026-09: l'accento era il navy #1a1a2e,
      ora è il nero neutro #111111. Nero pieno no: #111111 lascia spazio a
@@ -907,6 +914,15 @@ html[data-crossfade]::view-transition-new(root) {
 body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-cta]:not([data-side-panel] *):not([role="dialog"] *):not([role="alertdialog"] *) {
   background: #f2f2f2;
   color: #222222;
+}
+
+/* Sezioni secondarie a tutto schermo (Impostazioni, Utenti, Ore guida, Centro assistenza):
+   la CTA primaria è nera, mai lime (Tiziano, 23/12/2026). L'attributo lo mette `AutoscuoleShell`
+   sul guscio e su <html>, così vale anche per pannelli e dialog aperti da lì. */
+[data-section="secondary"] {
+  --cta: #222222;
+  --cta-on: #ffffff;
+  --cta-hover: #000000;
 }
 
 /* ── Riga di tabella o elenco che si tocca o si seleziona (Tiziano, 23/12/2026) ──
