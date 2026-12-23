@@ -122,3 +122,21 @@ action; la company è sempre quella della sessione o del token dell'app). Solo c
   giorni (le stesse della campanella web, `owner-notifications.md`) con id `student_cancellation_<id>` e
   `{ appointmentId, startsAt, studentId, studentName, instructorName }`. Letto/non letto resta del telefono (non
   tocca `readAt` del web).
+
+## Agenda, utenti, abbonamento e Segretaria del titolare nell'app (piano mobile titolare/001 fase 7, 23/12/2026)
+
+Route nuove (involucri delle server action del web, stessi permessi):
+- `POST /api/autoscuole/appointments/dismiss-cancelled` `{ appointmentIds }` (max 20) =
+  `dismissCancelledAppointmentsFromAgenda` («Togli dall'agenda» delle guide annullate da sostituire).
+- `GET /api/autoscuole/company-users` = `getCompanyUsers` senza gli allievi (`{ users, me }`, righe `active` o
+  `invited`); `PATCH|DELETE /api/autoscuole/company-users/:userId` = `updateUser` (solo ruolo OWNER /
+  INSTRUCTOR_OWNER / INSTRUCTOR) e `deleteUser`, con guardia: mai sé stessi né un allievo;
+  `POST /api/autoscuole/company-users/invites` = `createCompanyInvite` (manda l'email d'invito),
+  `DELETE /api/autoscuole/company-users/invites/:inviteId` = `cancelCompanyInvite`.
+- `GET /api/autoscuole/plan` = `getCompanyPlan` (abbonamento in sola lettura).
+
+Per il token dell'app: `requireCompanyAdminContext` (`user.actions.ts`) e `createCompanyInvite`/`cancelCompanyInvite`
+(`invite.actions.ts`) prendono l'utente da `membership.userId` quando manca la sessione col cookie. In
+`getCompanyUsers` il ruolo di un invito senza `autoscuolaRole` si ricava da `role` (admin → OWNER).
+L'app usa anche, senza modifiche, `PUT /api/autoscuole/day-notes`, `GET /api/autoscuole/voice/overview` e
+`GET /api/autoscuole/voice/calls`.
