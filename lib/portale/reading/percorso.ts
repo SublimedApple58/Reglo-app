@@ -23,13 +23,16 @@
 import type { Frame, Page } from "@playwright/test";
 
 import { detectFirewallBlock, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
 import { addTables, emptyReading, summarizeReading, type ReadingSummary } from "./collect";
-import { TABLE_EXTRACTOR, type PortaleTable } from "./parse";
+import { parseCandidateSituation, TABLE_EXTRACTOR, type PortaleTable } from "./parse";
 
 export const PERCORSO_PATHS = {
   patentiHome: "/RichiestaPatenti/index.jsp",
+  /** Arrivo con il servizio disponibile (Portale vero, 23/12 sera): il menu dell'app. */
+  patentiMenu: "/RichiestaPatenti/menu/LoadMenu_execute.action",
   supeMenu: "/prenotazione/menu/LoadMenu_execute.action",
   sedute: "/prenotazione/disponibilitaSessioneEsameEP/Read_initDiniego.action",
   situazione: "/prenotazione/richiestaEmissioneDocumentoAbilitazioneEP/Read_initActionSituazioneCandidati.action",
@@ -73,18 +76,28 @@ class Stop extends Error {}
 const ddmmyyyy = (d: Date) =>
   new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
 
-export async function runPercorsoLettura(opts: {
-  companyId: string;
-  origin?: string;
-  deps?: PortaleReaderDeps;
-  pinProvider: () => string | null;
-  profileDir?: string;
-  authWaitMs?: number;
+type PercorsoOpts = {
   /** Pausa fra le pagine (predefinita 3-6 s; 0 nei test). */
   pause?: () => Promise<void>;
   today?: Date;
   log?: (line: string) => void;
-}): Promise<PercorsoResult> {
+  /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
+  only?: "situazione";
+  /**
+   * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
+   * controllo leggero). Serve quando la pagina aperta non è la home dopo il
+   * login e quindi la voce non c'è.
+   */
+  servicesUrl?: () => string | null;
+};
+
+/**
+ * Il percorso come OPERAZIONE (pagina + helpers già dopo il login): la usa sia
+ * il giro singolo con il suo login (`runPercorsoLettura`) sia la sessione
+ * persistente (`runPercorsoSuSessione`, «stessa sessione», niente login nuovo
+ * se è viva).
+ */
+function makePercorso(opts: PercorsoOpts) {
   const today = opts.today ?? new Date();
   const log = opts.log ?? (() => undefined);
   const pause = opts.pause ?? (() => new Promise<void>((r) => setTimeout(r, 3000 + Math.floor(Math.random() * 3000))));
@@ -93,7 +106,6 @@ export async function runPercorsoLettura(opts: {
   const structure: PercorsoResult["structure"] = [];
   let outcome: PercorsoResult["outcome"] = "fermo";
   let stop: string | null = null;
-  let dispatchPermits = 0;
 
   const framesOf = (page: Page): Frame[] => page.frames();
 
@@ -114,11 +126,12 @@ export async function runPercorsoLettura(opts: {
   };
 
   /** Arrivo: origine del Portale e percorso esatto, niente firewall. */
-  const expectAt = async (page: Page, origin: string, path: string, status: number | null, step: string) => {
+  const expectAt = async (page: Page, origin: string, path: string | readonly string[], status: number | null, step: string) => {
     const fw = await detectFirewallBlock(page, status);
     if (fw) throw new Stop(`${step}: ${fw}`);
     const h = here(page);
-    if (h.origin !== origin || h.path !== path) throw new Stop(`${step}: pagina inattesa (${maskHref(page.url())}), attesa ${path}`);
+    const ok = typeof path === "string" ? [path] : path;
+    if (h.origin !== origin || !ok.includes(h.path)) throw new Stop(`${step}: pagina inattesa (${maskHref(page.url())}), attesa ${ok.join(" o ")}`);
   };
 
   /**
@@ -207,32 +220,47 @@ export async function runPercorsoLettura(opts: {
     return [...after].filter((c) => !before.has(c));
   };
 
-  const run = await runPortaleReader({
-    companyId: opts.companyId,
-    mode: "login",
-    origin: opts.origin,
-    deps: opts.deps,
-    screenshots: false,
-    profileDir: opts.profileDir,
-    authWaitMs: opts.authWaitMs,
-    pinProvider: opts.pinProvider,
-    maxPinSubmits: 2,
-    takeDispatchPermit: () => {
-      if (dispatchPermits <= 0) return false;
-      dispatchPermits--;
-      return true;
-    },
-    afterLogin: async (page, helpers) => {
+  const masked = (h: string) => (isSafeLabel(h) || isSafeHeader(h) ? h : shape(h));
+
+  /** Paginazione: solo lettura del DOM, nessun clic, solo numeri e parole del pager (cifre mascherate). */
+  const measurePager = (page: Page) =>
+    page.evaluate(() => {
+          const tables = Array.from(document.querySelectorAll("table"));
+          const rows = Math.max(0, ...tables.map((t) => t.querySelectorAll("tbody tr").length));
+          const ctl = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], span, div, td"))
+            .filter((e) => e.children.length === 0)
+            .map((e) => ((e as HTMLInputElement).value || e.textContent || "").replace(/\s+/g, " ").trim())
+            .filter((t) => t.length < 60);
+          const words = ctl.filter((t) => /^(pagina|pag\.|successiv|precedent|prima|ultima|next|prev|»|«|›|‹|>>|<<)/i.test(t) || /\bdi \d+\b|risultat|record|elementi/i.test(t));
+          const totals = words.map((t) => /(?:di|su)\s+(\d+)/i.exec(t)?.[1]).filter(Boolean).map(Number);
+          const hidden = tables.reduce((n, t) => n + Array.from(t.querySelectorAll("tbody tr")).filter((r) => (r as HTMLElement).offsetParent === null).length, 0);
+          return { rows, hiddenRows: hidden, pagerWords: words.map((w) => w.replace(/\d+/g, "9")).slice(0, 10), totals };
+        });
+
+  /** Tabelle della pagina: intestazioni (mascherate se non sono etichette), numero di righe, se il lettore le riconosce. */
+  const measureTables = async (page: Page) => {
+    const tables = ((await page.evaluate(TABLE_EXTRACTOR).catch(() => [])) ?? []) as PortaleTable[];
+    return tables
+      .filter((t) => t.headers.length)
+      .map((t) => ({
+        headers: t.headers.map(masked),
+        rows: t.rows.length,
+        candidati: parseCandidateSituation(t).length,
+      }));
+  };
+
+  const op = async (page: Page, helpers: PortaleAfterLoginHelpers): Promise<void> => {
       const origin = new URL(page.url()).origin;
       try {
-        const servizi = await page.$$eval("a[href]", (els) => {
-          const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === "Accesso ai servizi");
-          return a ? (a as HTMLAnchorElement).href : null;
-        });
+        const servizi =
+          (await page.$$eval("a[href]", (els) => {
+            const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === "Accesso ai servizi");
+            return a ? (a as HTMLAnchorElement).href : null;
+          })) ?? opts.servicesUrl?.() ?? null;
         if (!servizi || new URL(servizi).origin !== origin) throw new Stop("2: voce «Accesso ai servizi» non trovata");
         const servicesPath = new URL(servizi).pathname;
 
-        const enterApp = async (entry: string, landing: string, step: string) => {
+        const enterApp = async (entry: string, landing: string | readonly string[], step: string) => {
           await pause();
           const r = await page.goto(servizi, { waitUntil: "domcontentloaded" });
           await page.waitForLoadState("load").catch(() => null);
@@ -247,11 +275,11 @@ export async function runPercorsoLettura(opts: {
           );
           if (!href || new URL(href).origin !== origin) throw new Stop(`${step}: voce «${entry}» non trovata`);
           await pause();
-          dispatchPermits = 1;
+          helpers.allowDispatch(1);
           const resp = await page.goto(href, { waitUntil: "domcontentloaded" });
           await page.waitForLoadState("load").catch(() => null);
           await page.waitForTimeout(1500);
-          dispatchPermits = 0;
+          helpers.allowDispatch(0);
           const fw = await detectFirewallBlock(page, resp?.status() ?? null);
           if (fw) throw new Stop(`${step}: ${fw}`);
           if (await page.$("input[name='loginView.pin']")) {
@@ -262,12 +290,16 @@ export async function runPercorsoLettura(opts: {
           await expectAt(page, origin, landing, null, step);
         };
 
-        // 2. Richiesta patenti: solo la pagina d'ingresso.
-        await enterApp("Richiesta patenti", PERCORSO_PATHS.patentiHome, "2 Richiesta patenti");
+        const solo = opts.only === "situazione";
+        // 2. Richiesta patenti: solo la pagina d'ingresso. Resta anche nel giro «solo situazione»:
+        // è l'ingresso col PIN già provato sul Portale vero (W0/giro 1), poi SUPE non lo richiede.
+        // Due arrivi possibili: `index.jsp` (giro 1: «non disponibile») o il menu dell'app (servizio disponibile).
+        await enterApp("Richiesta patenti", [PERCORSO_PATHS.patentiHome, PERCORSO_PATHS.patentiMenu], "2 Richiesta patenti");
         const down = UNAVAILABLE.test(await page.evaluate(() => document.body?.innerText ?? "").catch(() => ""));
-        steps.push({ step: "2 Richiesta patenti", path: PERCORSO_PATHS.patentiHome, status: null, note: down ? "non disponibile: saltata" : undefined });
+        steps.push({ step: "2 Richiesta patenti", path: new URL(page.url()).pathname, status: null, note: down ? "non disponibile: saltata" : undefined });
         log(`PASSO 2 Richiesta patenti${down ? " (non disponibile: saltata)" : ""}`);
         await snapshot(page, "2 Richiesta patenti");
+
 
         // 3. SUPE: menu.
         await enterApp("Sistema Unico Prenotazione Esame", PERCORSO_PATHS.supeMenu, "3 SUPE");
@@ -276,27 +308,26 @@ export async function runPercorsoLettura(opts: {
         await snapshot(page, "3 SUPE menu");
 
         // 4. Sedute d'esame.
+        if (!solo) {
         await openLink(page, origin, PERCORSO_PATHS.sedute, "4 sedute");
         // Paginazione delle sedute: solo lettura del DOM, nessun clic, solo numeri e parole del pager.
-        const pager = await page.evaluate(() => {
-          const tables = Array.from(document.querySelectorAll("table"));
-          const rows = Math.max(0, ...tables.map((t) => t.querySelectorAll("tbody tr").length));
-          const ctl = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], span, div, td"))
-            .filter((e) => e.children.length === 0)
-            .map((e) => ((e as HTMLInputElement).value || e.textContent || "").replace(/\s+/g, " ").trim())
-            .filter((t) => t.length < 60);
-          const words = ctl.filter((t) => /^(pagina|pag\.|successiv|precedent|prima|ultima|next|prev|»|«|›|‹|>>|<<)/i.test(t) || /\bdi \d+\b|risultat|record|elementi/i.test(t));
-          const totals = words.map((t) => /(?:di|su)\s+(\d+)/i.exec(t)?.[1]).filter(Boolean).map(Number);
-          const hidden = tables.reduce((n, t) => n + Array.from(t.querySelectorAll("tbody tr")).filter((r) => (r as HTMLElement).offsetParent === null).length, 0);
-          return { rows, hiddenRows: hidden, pagerWords: words.map((w) => w.replace(/\d+/g, "9")).slice(0, 10), totals };
-        });
+        const pager = await measurePager(page);
         log(`PAGINAZIONE sedute: righe=${pager.rows} nascoste=${pager.hiddenRows} totali=${JSON.stringify(pager.totals)} parole=${JSON.stringify(pager.pagerWords)}`);
         steps.push({ step: "4 paginazione", path: PERCORSO_PATHS.sedute, status: null, note: JSON.stringify(pager) });
+        }
 
         // 5. Situazione candidati + ricerca.
         await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");
         const new5 = await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, "5 ricerca situazione");
         if (new5.length) log(`NOTA 5: dopo la ricerca ${new5.length} controlli nuovi, non toccati`);
+        const pager5 = await measurePager(page);
+        const tables5 = await measureTables(page);
+        log(`PAGINAZIONE situazione: righe=${pager5.rows} nascoste=${pager5.hiddenRows} totali=${JSON.stringify(pager5.totals)} parole=${JSON.stringify(pager5.pagerWords)}`);
+        steps.push({ step: "5 esito", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pager: pager5, tables: tables5 }) });
+        if (solo) {
+          outcome = "completo";
+          return;
+        }
 
         // 6. Pren. esame da candidato + ricerca; passo nuovo = chiudo qui.
         await openLink(page, origin, PERCORSO_PATHS.prenCandidato, "6 pren. esame da candidato");
@@ -321,13 +352,66 @@ export async function runPercorsoLettura(opts: {
         }
         throw e;
       }
-    },
-  });
+  };
 
-  const masked = (h: string) => (isSafeLabel(h) || isSafeHeader(h) ? h : shape(h));
+  const finish = (run: PercorsoResult["run"]): PercorsoResult => {
+    if (!stop && outcome === "fermo") stop = run.message ?? run.outcome;
+    return { run, outcome, stop, steps, summary: summarizeReading(reading, masked, today), structure };
+  };
+  return { op, finish };
+}
+
+/** Giro singolo: un login suo, il percorso, chiusura. */
+export async function runPercorsoLettura(
+  opts: PercorsoOpts & {
+    companyId: string;
+    origin?: string;
+    deps?: PortaleReaderDeps;
+    pinProvider: () => string | null;
+    profileDir?: string;
+    authWaitMs?: number;
+  },
+): Promise<PercorsoResult> {
+  const p = makePercorso(opts);
+  const run = await runPortaleReader({
+    companyId: opts.companyId,
+    mode: "login",
+    origin: opts.origin,
+    deps: opts.deps,
+    screenshots: false,
+    profileDir: opts.profileDir,
+    authWaitMs: opts.authWaitMs,
+    pinProvider: opts.pinProvider,
+    maxPinSubmits: 2,
+    afterLogin: p.op,
+  });
   const { links: _l, screenshot: _s, ...rest } = run;
   void _l;
   void _s;
-  if (!stop && outcome === "fermo") stop = run.message ?? run.outcome;
-  return { run: rest, outcome, stop, steps, summary: summarizeReading(reading, masked, today), structure };
+  return p.finish(rest);
+}
+
+/**
+ * Il percorso sulla SESSIONE PERSISTENTE dell'autoscuola: controllo leggero,
+ * login solo se è scaduta (regole di `PortaleSession`), poi le stesse pagine.
+ * La sessione va creata con `maxPinSubmits: 2` (Richiesta patenti + SUPE).
+ */
+export async function runPercorsoSuSessione(
+  session: PortaleSession,
+  opts: PercorsoOpts & { noLogin?: boolean } = {},
+): Promise<PercorsoResult & { login: PortaleOpResult<void>["login"] }> {
+  const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage });
+  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin });
+  const net = session.traffic;
+  const res = p.finish({
+    mode: "login",
+    ok: r.ok,
+    outcome: r.ok ? (r.login === "riusata" ? "sessione-riusata" : "login-ok") : (r.loginOutcome ?? "fermo"),
+    message: r.error ?? null,
+    allowedPosts: net.allowedPosts,
+    blockedRequests: net.blockedRequests,
+    finalUrl: null,
+    title: null,
+  });
+  return { ...res, login: r.login };
 }

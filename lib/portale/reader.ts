@@ -119,6 +119,13 @@ export type PortaleAfterLoginHelpers = {
    * (`action:Read…_paging…`): conferme, selezioni, prenotazioni non si armano.
    */
   armSearch: (actionUrl: string, submitName: string) => boolean;
+  /**
+   * Permessi per il POST di passaggio SSO verso un'app (`DISPATCH_POST_PATH`)
+   * dati dall'operazione in corso: `n` passaggi, poi 0. Serve quando il browser
+   * è di una sessione persistente e non di un giro singolo. Si azzera con
+   * `resetPinBudget` (cioè a ogni operazione).
+   */
+  allowDispatch: (n: number) => void;
 };
 
 /** Bottoni Struts ammessi per le ricerche: solo letture con paginazione. */
@@ -264,6 +271,13 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   let submitPostPermit: string | null = null;
   let searchPostPermit: { target: string; submit: string } | null = null;
   let pinSubmits = 0;
+  /** Passaggi SSO concessi dall'operazione in corso (`helpers.allowDispatch`). */
+  let opDispatch = 0;
+  const takeOpDispatch = () => {
+    if (opDispatch <= 0) return false;
+    opDispatch--;
+    return true;
+  };
   let ssoHandoffUntil = 0;
   let ssoHandoffLeft = 0;
 
@@ -325,7 +339,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
         allowedPosts.push(`POST ${u.pathname} (passaggio dopo il PIN)`);
         return route.continue();
       }
-      if (method === "POST" && u.origin === origin && u.pathname === DISPATCH_POST_PATH && opts.takeDispatchPermit?.()) {
+      if (method === "POST" && u.origin === origin && u.pathname === DISPATCH_POST_PATH && (opts.takeDispatchPermit?.() || takeOpDispatch())) {
         allowedPosts.push(`POST ${DISPATCH_POST_PATH}`);
         return route.continue();
       }
@@ -535,6 +549,9 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       submitPostPermit = `${t.origin}${t.pathname}`;
       return true;
     },
+    allowDispatch: (n: number) => {
+      opDispatch = Math.max(0, Math.min(2, Math.floor(n)));
+    },
     armSearch: (actionUrl: string, submitName: string) => {
       if (!SEARCH_SUBMIT.test(submitName)) return false;
       const t = new URL(actionUrl, page.url());
@@ -554,6 +571,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
     probe,
     helpers,
     resetPinBudget: () => {
+      opDispatch = 0;
       pinSubmits = 0;
       submitPostPermit = null;
       searchPostPermit = null;

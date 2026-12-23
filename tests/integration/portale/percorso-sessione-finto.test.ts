@@ -1,0 +1,137 @@
+/**
+ * REG-882 — il percorso fisso sulla SESSIONE PERSISTENTE (giro del mattino
+ * «sulla stessa sessione», Hiro 23/12) contro il Portale FINTO. Niente DB,
+ * niente Internet.
+ */
+import type { PortaleReaderDeps } from "@/lib/portale/reader";
+import { runPercorsoSuSessione } from "@/lib/portale/reading/percorso";
+import { closeAllPortaleSessions, memoryStore, PortaleSession } from "@/lib/portale/session";
+
+import { FINTO_PIN, SUPE, startPortaleFinto, type PortaleFinto } from "../../helpers/portale/portale-finto";
+
+jest.setTimeout(120_000);
+
+const deps = {
+  getStatus: async () => ({ configured: true, consent: { textVersion: "t", acceptedAt: "", acceptedByName: null }, lastCheckOk: null }),
+  loadSecret: async () => ({ username: "UTENTE", password: "segreta" }),
+  recordCheck: async () => undefined,
+} as unknown as PortaleReaderDeps;
+
+let finto: PortaleFinto | null = null;
+let session: PortaleSession | null = null;
+afterEach(async () => {
+  await session?.close();
+  session = null;
+  await closeAllPortaleSessions();
+  await finto?.close();
+  finto = null;
+});
+
+const LOGIN = "POST /SSO/SSOLogin/Login_initAction.action";
+const PIN = "POST /SSO/SSOLogin/Pin_executePinValidation.action";
+const ALLOWED = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", PIN, `POST ${SUPE.situazione}`, `POST ${SUPE.prenCandidato}`];
+const opts = { pause: async () => undefined, today: new Date("2027-01-02T10:00:00Z") };
+
+async function setup(supe: "ok" | "patenti-menu" = "ok") {
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe });
+  let clock = 0;
+  session = new PortaleSession({
+    companyId: "c1",
+    origin: finto.origin,
+    deps,
+    store: memoryStore(),
+    authWaitMs: 3_000,
+    screenshots: false,
+    pinProvider: () => FINTO_PIN,
+    maxPinSubmits: 2,
+    now: () => clock,
+  });
+  return { f: finto, s: session, tick: (ms: number) => (clock += ms) };
+}
+
+describe("percorso sulla sessione persistente", () => {
+  it("sessione già aperta: nessun login nuovo, percorso completo, solo i POST approvati", async () => {
+    const { f, s } = await setup();
+    await s.run("accesso", async (page) => page.title());
+    const r = await runPercorsoSuSessione(s, opts);
+    expect(r.login).toBe("riusata");
+    expect(r.outcome).toBe("completo");
+    expect(f.logins()).toBe(1);
+    const posts = f.hits.filter((h) => h.startsWith("POST "));
+    for (const p of posts) expect(ALLOWED).toContain(p);
+    expect(posts.filter((p) => p === LOGIN)).toHaveLength(1);
+    expect(posts.filter((p) => p === `POST ${SUPE.situazione}`)).toHaveLength(1);
+    expect(r.summary).toMatchObject({ examSessions: 2, candidates: 4 });
+    // Le intestazioni della Situazione candidati sono nella struttura mascherata, i valori no.
+    const out = JSON.stringify({ steps: r.steps, summary: r.summary, structure: r.structure });
+    expect(out).toContain("Stato Candidato");
+    for (const v of ["ESEMPIO", "XMPNUO80A01L219X"]) expect(out).not.toContain(v);
+  });
+
+  it("due giri sulla stessa sessione: il PIN non si rimanda e nessun login in più", async () => {
+    const { f, s } = await setup();
+    const a = await runPercorsoSuSessione(s, opts);
+    const b = await runPercorsoSuSessione(s, opts);
+    expect([a.login, b.login]).toEqual(["fatto", "riusata"]);
+    expect([a.outcome, b.outcome]).toEqual(["completo", "completo"]);
+    expect(f.logins()).toBe(1);
+    expect(f.hits.filter((h) => h === PIN)).toHaveLength(1);
+  });
+
+  it("sessione scaduta nella notte: UN login e il percorso prosegue", async () => {
+    const { f, s, tick } = await setup();
+    await s.run("accesso", async (page) => page.title());
+    tick(12 * 60 * 60_000);
+    f.expireSessions();
+    const r = await runPercorsoSuSessione(s, opts);
+    expect(r.login).toBe("fatto");
+    expect(r.outcome).toBe("completo");
+    expect(f.logins()).toBe(2);
+  });
+
+  it("sessione ferma: il percorso non parte e non fa richieste", async () => {
+    const { f, s } = await setup();
+    s.stopped = "fermata a mano";
+    const before = f.hits.length;
+    const r = await runPercorsoSuSessione(s, opts);
+    expect(r).toMatchObject({ login: "nessuno", outcome: "fermo", stop: "fermata a mano" });
+    expect(f.hits.length).toBe(before);
+  });
+
+  it("solo Situazione candidati, solo sessione aperta: UNA ricerca, intestazioni e righe, niente altre pagine", async () => {
+    const { f, s } = await setup();
+    await s.run("accesso", async (page) => page.title());
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true });
+    expect(r).toMatchObject({ login: "riusata", outcome: "completo" });
+    expect(r.steps.map((x) => x.step)).toEqual(["2 Richiesta patenti", "3 SUPE menu", "5 situazione candidati", "5 ricerca situazione", "5 esito"]);
+    const posts = f.hits.filter((h) => h.startsWith("POST "));
+    expect(posts.filter((p) => p === `POST ${SUPE.situazione}`)).toHaveLength(1);
+    expect(posts.some((p) => p === `POST ${SUPE.prenCandidato}`)).toBe(false);
+    expect(f.hits).not.toContain(`GET ${SUPE.sedute}`);
+    expect(f.logins()).toBe(1);
+    const esito = JSON.parse(r.steps.find((x) => x.step === "5 esito")!.note!);
+    expect(esito.tables).toEqual([expect.objectContaining({ rows: 4, candidati: 4, headers: expect.arrayContaining(["Cognome", "Stato Candidato", "Data Sess."]) })]);
+    expect(esito.pager).toMatchObject({ rows: 4, hiddenRows: 0 });
+    expect(JSON.stringify(r.steps)).not.toContain("ESEMPIO");
+  });
+
+  it("solo sessione aperta ma scaduta: si ferma, nessun login, nessuna pagina", async () => {
+    const { f, s } = await setup();
+    await s.run("accesso", async (page) => page.title());
+    f.expireSessions();
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true });
+    expect(r).toMatchObject({ login: "nessuno", outcome: "fermo" });
+    expect(r.stop).toMatch(/scaduta/);
+    expect(f.logins()).toBe(1);
+    expect(f.hits.some((h) => h.includes("/prenotazione/"))).toBe(false);
+  });
+
+  it("Richiesta patenti disponibile: dopo il PIN si arriva al suo menu e si prosegue (Portale vero, 23/12 sera)", async () => {
+    const { f, s } = await setup("patenti-menu");
+    await s.run("accesso", async (page) => page.title());
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true });
+    expect(r).toMatchObject({ login: "riusata", outcome: "completo" });
+    expect(r.steps[0]).toMatchObject({ step: "2 Richiesta patenti", path: "/RichiestaPatenti/menu/LoadMenu_execute.action" });
+    expect(f.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
+  });
+});

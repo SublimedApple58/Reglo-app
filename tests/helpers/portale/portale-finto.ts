@@ -18,7 +18,7 @@ export type SubmitScenario = "ok" | "reject" | "hang";
  * «Prenota»; `redirect` = l'elenco sedute rimanda altrove; `patenti-down` =
  * «Richiesta patenti» momentaneamente non disponibile.
  */
-export type SupeScenario = "ok" | "booking" | "redirect" | "patenti-down";
+export type SupeScenario = "ok" | "booking" | "redirect" | "patenti-down" | "patenti-menu";
 export type FintoScenario = {
   login: LoginScenario;
   pin?: PinScenario;
@@ -185,6 +185,8 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       if (sess) sess.lastSeen = now;
       const authed = Boolean(sess);
       const pinOk = Boolean(sess?.pinOk);
+      // Portale vero 23/12 sera: con «Richiesta patenti» disponibile dopo il PIN si arriva al menu dell'app.
+      const PATENTI_LANDING = () => (sc.supe === "patenti-menu" ? "/RichiestaPatenti/menu/LoadMenu_execute.action" : "/RichiestaPatenti/index.jsp");
       if (req.method === "POST" && path === "/__scenario") {
         const next = JSON.parse(body || "{}");
         if (next.expire) sessions.clear();
@@ -223,7 +225,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       if (req.method === "POST" && path === "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action") {
         const app = new URLSearchParams(body).get("app");
         if (app === "supe" && pinOk) return redirect(SUPE.menu);
-        return pinOk ? redirect("/RichiestaPatenti/index.jsp") : send(200, PIN_FORM());
+        return pinOk ? redirect(PATENTI_LANDING()) : send(200, PIN_FORM());
       }
       if (req.method === "POST" && path === "/SSO/SSOLogin/Pin_executePinValidation.action") {
         const pin = new URLSearchParams(body).get("loginView.pin");
@@ -231,8 +233,9 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.pin === "locked") return send(200, PIN_FORM("PIN bloccato: raggiunto il numero massimo di tentativi"));
         if (sc.pin === "wrong" || pin !== FINTO_PIN) return send(200, PIN_FORM("PIN errato"));
         sess!.pinOk = true;
-        return redirect("/RichiestaPatenti/index.jsp");
+        return redirect(PATENTI_LANDING());
       }
+      if (path === "/RichiestaPatenti/menu/LoadMenu_execute.action" && pinOk) return send(200, APP_HOME);
       if (path === "/RichiestaPatenti/index.jsp" && pinOk)
         return sc.supe === "patenti-down"
           ? send(200, page("Titolo pagina", "<h1>Il Portale dell'Automobilista non è momentaneamente disponibile</h1>"))

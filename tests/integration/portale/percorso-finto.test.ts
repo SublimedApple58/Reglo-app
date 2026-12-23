@@ -57,6 +57,7 @@ describe("percorso fisso di lettura", () => {
       "4 paginazione",
       "5 situazione candidati",
       "5 ricerca situazione",
+      "5 esito",
       "6 pren. esame da candidato",
       "6 ricerca candidato",
       "7 verbali aperti",

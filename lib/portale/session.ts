@@ -184,7 +184,7 @@ export class PortaleSession {
   }
 
   /** Un'operazione in fila: controllo leggero, UN login solo se serve, poi l'operazione. Nessun retry. */
-  run<T>(name: string, op: PortaleOperation<T>): Promise<PortaleOpResult<T>> {
+  run<T>(name: string, op: PortaleOperation<T>, runOpts: { noLogin?: boolean } = {}): Promise<PortaleOpResult<T>> {
     return this.enqueue(async () => {
       if (this.stopped) return { ok: false, login: "nessuno" as const, probe: null, error: this.stopped };
       const b = await this.ensureBrowser();
@@ -202,6 +202,11 @@ export class PortaleSession {
         }
       }
       if (!probe || probe.state === "scaduta") {
+        // Solo sessione già aperta: niente login, ci si ferma qui (la sessione non diventa «ferma»).
+        if (runOpts.noLogin) {
+          this.log(`${name}: sessione ${probe ? "scaduta" : "assente"}, niente login (richiesto)`);
+          return { ok: false, login: "nessuno" as const, probe, error: probe ? "Sessione scaduta: niente login." : "Nessuna sessione salvata: niente login." };
+        }
         if (this.lastLoginMs !== null && this.now() - this.lastLoginMs < (this.opts.minLoginGapMs ?? 10 * 60_000)) {
           this.stop("La sessione è scaduta poco dopo il login: niente nuovo login (mai raffiche).");
           return { ok: false, login: "nessuno" as const, probe, error: this.stopped! };
@@ -235,6 +240,16 @@ export class PortaleSession {
         return { ok: false, login, probe, error: msg };
       }
     });
+  }
+
+  /** Pagina «Accesso ai servizi» della sessione in uso (quella del controllo leggero). */
+  get servicesPage() {
+    return this.servicesUrl;
+  }
+
+  /** POST passati e richieste bloccate dal browser della sessione (copie, per gli esiti). */
+  get traffic() {
+    return { allowedPosts: [...(this.browser?.allowedPosts ?? [])], blockedRequests: [...new Set(this.browser?.blockedRequests ?? [])] };
   }
 
   /** Quando è stato fatto l'ultimo login della sessione in uso (ISO), se c'è. */
