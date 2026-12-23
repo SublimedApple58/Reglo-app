@@ -155,4 +155,15 @@ describe("percorso sulla sessione persistente", () => {
     expect(f.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
     expect(r.summary).toMatchObject({ candidates: 4 });
   });
+
+  it("giro delle 9:30: sedute + situazione nello stesso browser, UNA ricerca, niente pren. candidato né verbali", async () => {
+    const { f, s } = await setup("patenti-menu", "readonly");
+    await s.run("accesso", async (page) => page.title());
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "sedute-situazione", readonlyDates: "dom" });
+    expect(r.outcome).toBe("completo");
+    expect(r.steps.map((x) => x.step)).toEqual(["2 Richiesta patenti", "3 SUPE menu", "4 sedute", "4 paginazione", "5 situazione candidati", "5 ricerca situazione", "5 esito"]);
+    expect(f.hits.filter((h) => h.startsWith("POST /prenotazione/"))).toEqual([`POST ${SUPE.situazione}`]);
+    expect(f.hits).not.toContain(`GET ${SUPE.verbaliAperti}`);
+    expect(r.summary).toMatchObject({ examSessions: 2, candidates: 4 });
+  });
 });

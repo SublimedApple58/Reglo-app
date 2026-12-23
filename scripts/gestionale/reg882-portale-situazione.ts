@@ -14,7 +14,9 @@
  *
  *   DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx ts-node --transpile-only \
  *     --compiler-options '{"module":"commonjs","moduleResolution":"node","target":"ES2021","esModuleInterop":true}' \
- *     scripts/gestionale/reg882-portale-situazione.ts [--origin http://127.0.0.1:<porta>]
+ *     scripts/gestionale/reg882-portale-situazione.ts [--date-nel-campo] [--con-sedute] [--login-se-serve] [--origin http://127.0.0.1:<porta>]
+ *
+ *   Giro delle 9:30 (approvato da Hiro il 23/12): --date-nel-campo --con-sedute --login-se-serve
  */
 export {};
 const NodeModule = require("module");
@@ -71,7 +73,11 @@ async function main() {
   try {
     // `--date-nel-campo`: SOLO col via di Hiro, se i campi data risultano calendari in sola lettura.
     const readonlyDates = args.includes("--date-nel-campo") ? "dom" : undefined;
-    const r = await runPercorsoSuSessione(session, { only: "situazione", noLogin: true, readonlyDates, log: (l: string) => console.log(`  ${l}`) });
+    // `--con-sedute` (giro delle 9:30): anche le sedute d'esame, nello stesso browser.
+    // `--login-se-serve` (giro delle 9:30): se la sessione della notte è morta, UN login (regole della coda).
+    const only = args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
+    const noLogin = !args.includes("--login-se-serve");
+    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {

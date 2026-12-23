@@ -87,7 +87,7 @@ type PercorsoOpts = {
    */
   readonlyDates?: "dom";
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
-  only?: "situazione";
+  only?: "situazione" | "sedute-situazione";
   /**
    * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
    * controllo leggero). Serve quando la pagina aperta non è la home dopo il
@@ -330,6 +330,8 @@ function makePercorso(opts: PercorsoOpts) {
         };
 
         const solo = opts.only === "situazione";
+        // «sedute-situazione» (giro delle 9:30): sedute + Situazione candidati, poi stop (niente pren. candidato, verbali).
+        const fermaDopo5 = Boolean(opts.only);
         // 2. Richiesta patenti: solo la pagina d'ingresso. Resta anche nel giro «solo situazione»:
         // è l'ingresso col PIN già provato sul Portale vero (W0/giro 1), poi SUPE non lo richiede.
         // Due arrivi possibili: `index.jsp` (giro 1: «non disponibile») o il menu dell'app (servizio disponibile).
@@ -363,7 +365,7 @@ function makePercorso(opts: PercorsoOpts) {
         const tables5 = await measureTables(page);
         log(`PAGINAZIONE situazione: righe=${pager5.rows} nascoste=${pager5.hiddenRows} totali=${JSON.stringify(pager5.totals)} parole=${JSON.stringify(pager5.pagerWords)}`);
         steps.push({ step: "5 esito", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pager: pager5, tables: tables5 }) });
-        if (solo) {
+        if (fermaDopo5) {
           outcome = "completo";
           return;
         }
