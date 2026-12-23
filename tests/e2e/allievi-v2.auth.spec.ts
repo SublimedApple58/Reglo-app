@@ -4,7 +4,7 @@ import { expect, test, type Page } from "@playwright/test";
  * Allievi v2 (piano plans/ui/003-allievi-v2.md) — i flussi principali, in sola
  * lettura: niente allievi creati né percorsi avviati, così gira anche su staging.
  *
- * 1. lista → ricerca → scheda a pagina intera → tab Guide → ritorno alla lista
+ * 1. lista → ricerca → scheda (dialog sopra la lista) → «Tutte le guide» → ritorno alla lista
  *    (che resta montata, con la ricerca com'era);
  * 2. «Nuovo allievo» apre il foglio nel pannello unico e si chiude;
  * 3. «···» → «Chiave di accesso» mostra il codice.
@@ -35,16 +35,19 @@ test("lista, ricerca, scheda e ritorno", async ({ page }) => {
   await expect(rows.first()).toContainText(name);
 
   await rows.first().click();
-  const profile = page.getByTestId("student-profile-v2");
+  const profile = page.getByTestId("student-dialog");
   await expect(profile).toBeVisible();
   await expect(profile).toContainText(name);
   await expect(page).toHaveURL(/student=/);
-  await expect(profile.getByText("Panoramica", { exact: true }).first()).toBeVisible();
+  await expect(profile.getByRole("button", { name: "Prenota guida" })).toBeVisible({ timeout: 30_000 });
 
-  await profile.getByRole("button", { name: /^Guide/ }).or(profile.getByRole("tab", { name: /^Guide/ })).first().click();
-  await expect(page).toHaveURL(/pane=lessons/);
+  // la sotto-vista sta dentro il dialog e la freccia torna alla scheda
+  await profile.getByRole("button", { name: "Modifica Percorso" }).click();
+  await profile.getByRole("button", { name: "Indietro" }).click();
+  await expect(profile.getByRole("button", { name: "Prenota guida" })).toBeVisible();
 
-  await profile.getByRole("button", { name: "Allievi" }).first().click();
+  await page.goBack();
+  await expect(profile).toBeHidden();
   await expect(list).toBeVisible();
   await expect(page).not.toHaveURL(/student=/);
   await expect(page.getByRole("textbox", { name: "Cerca allievo" })).toHaveValue(name);
