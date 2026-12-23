@@ -306,6 +306,37 @@ describe("cambio fase dal Riepilogo (REG-981)", () => {
   });
 });
 
+describe("data dell'esame di teoria dal foglio «Fase»", () => {
+  const phaseWritten = () => JSON.stringify(writes).includes('"studentPhase"');
+
+  it("senza pratica e a modulo spento la pratica nasce col percorso e la data si scrive", async () => {
+    world.moduleOn = false;
+    const result = await updateStudentPhase({ studentId: NEVER_GATED, phase: "PRATICA", theoryExamDate: "2027-01-12T00:00:00.000Z" });
+
+    expect(result).toMatchObject({ success: true, data: { theoryExamAt: "2027-01-12T00:00:00.000Z" } });
+    expect(writes.map((w) => w.call)).toEqual(expect.arrayContaining(["autoscuolaLicensePath.create", "autoscuolaCase.create"]));
+    const update = writes.find((w) => w.call === "autoscuolaCase.update");
+    expect(update?.args).toMatchObject({ data: { theoryExamAt: new Date("2027-01-12T00:00:00.000Z") } });
+  });
+
+  it.each([
+    ["data non valida", "PRATICA", "domani"],
+    ["percorso finito e nessuna pratica", "PATENTATO", "2027-01-12"],
+  ] as const)("%s: errore, e la fase non cambia", async (_label, phase, theoryExamDate) => {
+    const result = await updateStudentPhase({ studentId: NEVER_GATED, phase, theoryExamDate });
+
+    expect(result.success).toBe(false);
+    expect(phaseWritten()).toBe(false);
+  });
+
+  it("togliere la data a chi non ha una pratica non crea niente", async () => {
+    const result = await updateStudentPhase({ studentId: NEVER_GATED, phase: "PRATICA", theoryExamDate: null });
+
+    expect(result).toMatchObject({ success: true, data: { theoryExamAt: null } });
+    expect(writes.some((w) => w.call.startsWith("autoscuolaCase."))).toBe(false);
+  });
+});
+
 describe("«Blocca app» (REG-981)", () => {
   it("chiude il cancello, svuota l'approvazione e scrive quando, chi e la nota", async () => {
     const result = await revokeStudentDossierGo({ studentId: INSIDE, note: "  Rimanda il certificato medico.  " });

@@ -393,8 +393,9 @@ export function PaneSkeleton({ pane }: { pane: string }) {
 }
 
 /** Tutta la pagina mentre arriva il suo codice: navigazione a sinistra e riquadro chiesto dall'indirizzo. */
-export function SettingsPageSkeleton() {
-  const pane = useSearchParams().get("pane") ?? "profilo";
+export function SettingsPageSkeleton({ pane: asked }: { pane?: string } = {}) {
+  const fromUrl = useSearchParams().get("pane") ?? "profilo";
+  const pane = asked ?? fromUrl;
   const sync = useSkSync();
   const wide = pane === "instructors" || pane === "vehicles";
   return (

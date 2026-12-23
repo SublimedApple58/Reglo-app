@@ -379,13 +379,15 @@ export function StudentDialog({
     });
     setBusy(null);
     if (failMsg(r)) return;
+    // la data che ha scritto il server, non quella chiesta
+    const savedExam = ("data" in r ? r.data?.theoryExamAt : undefined) ?? null;
     patchReg((x) => ({
       ...x,
       studentPhase: dPhase.phase,
-      theoryExamAt: dPhase.phase === "TEORIA" ? examIso : x.theoryExamAt,
+      theoryExamAt: dPhase.phase === "TEORIA" ? savedExam : x.theoryExamAt,
       quizSeatGrantedAt: needsSeat ? new Date().toISOString() : x.quizSeatGrantedAt,
     }));
-    patchRow({ studentPhase: dPhase.phase, ...(dPhase.phase === "TEORIA" ? { theoryExamAt: examIso } : {}) });
+    patchRow({ studentPhase: dPhase.phase, ...(dPhase.phase === "TEORIA" ? { theoryExamAt: savedExam } : {}) });
     toast.success({ description: r.message ?? "Fase aggiornata." });
     pop();
     onChanged();
@@ -658,7 +660,6 @@ export function StudentDialog({
     dossier: fasc
       ? { lead: fasc.lead.kind, awaitingGo: fasc.awaitingGo, revoked: Boolean(fasc.revoked), incomplete: fasc.canRevoke }
       : null,
-    hasCase: Boolean(reg?.activeCase),
     theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
     manualBlock,
     unpaidBlock,

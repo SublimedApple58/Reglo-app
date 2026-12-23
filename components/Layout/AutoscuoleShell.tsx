@@ -16,9 +16,12 @@ import {
   sectionArrived,
   sectionKind,
   usePendingSection,
+  useSettingsCover,
+  COVER_OUT_MS,
   type SectionKind,
 } from "@/lib/ui/section-nav";
 import { SecondaryHeader } from "@/components/Layout/SecondaryHeader";
+import { SettingsPageSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
 import { IconCheck, IconChevronDown, IconKey, IconMenu2, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
@@ -98,6 +101,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   const urlKind = sectionKind(pathname ?? "", search);
   const pendingSection = usePendingSection();
   const secondary = (pendingSection?.kind ?? urlKind) === "secondary";
+  // Impostazioni: lo skeleton totale entra al tocco e copre il montaggio della pagina.
+  const cover = useSettingsCover();
+  const covered = cover !== null;
+  const coveredRef = React.useRef(covered);
+  coveredRef.current = covered;
   const mainRef = React.useRef<HTMLElement>(null);
   const shownKind = React.useRef<SectionKind>(urlKind);
   React.useLayoutEffect(() => {
@@ -109,7 +117,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       else window.scrollTo(0, 0);
     }
     // solo opacità, sul contenitore: niente si rimonta e niente si sposta
-    if (arrived || changed)
+    if ((arrived || changed) && !coveredRef.current)
       mainRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
         duration: SECTION_IN_MS,
         easing: "cubic-bezier(0.2, 0, 0, 1)",
@@ -546,7 +554,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       {/* Main content */}
       <main
         ref={mainRef}
-        style={pendingSection ? { opacity: 0, transition: `opacity ${SECTION_OUT_MS}ms cubic-bezier(0.2, 0, 0, 1)` } : undefined}
+        style={pendingSection && !covered ? { opacity: 0, transition: `opacity ${SECTION_OUT_MS}ms cubic-bezier(0.2, 0, 0, 1)` } : undefined}
         className={cn(
           "mx-auto flex w-full min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-6 md:pb-10 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-12",
           // 13 = quanto la barra secondaria sporge dalla fascia nel flusso; 28 sotto il filo
@@ -556,6 +564,24 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       >
         <StudentNameOrderProvider>{children}</StudentNameOrderProvider>
       </main>
+
+      {cover ? (
+        <div
+          aria-hidden
+          data-testid="settings-cover"
+          className="fixed inset-0 z-[25] animate-[v2-reveal_110ms_cubic-bezier(0.2,0,0,1)_both]"
+        >
+          <div
+            style={{
+              opacity: cover.leaving ? 0 : 1,
+              transition: `opacity ${COVER_OUT_MS}ms cubic-bezier(0.25,0.1,0.25,1)`,
+              pointerEvents: cover.leaving ? "none" : undefined,
+            }}
+          >
+            <SettingsPageSkeleton pane={cover.pane} />
+          </div>
+        </div>
+      ) : null}
 
       {/* Tab bar in basso sotto md (design-system §8b) */}
       {shellActive && <AutoscuoleNav variant="bottom" hidden={secondary} />}

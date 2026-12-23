@@ -1,6 +1,7 @@
 "use client";
 
 import { readSettings } from "@/lib/autoscuole/settings-read";
+import { releaseSettingsCover } from "@/lib/ui/section-nav";
 import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { Reveal } from "@/components/ui/skeleton-v2";
 import { setInstructorColor } from "@/components/ui/instructor-colors-store";
@@ -1689,6 +1690,19 @@ export function AutoscuoleResourcesPage({
     paneLocked ||
     ((!PANES_NEEDING_SETTINGS.includes(configTab) || settingsLoaded) &&
       (!PANES_NEEDING_RESOURCES.includes(configTab) || hasLoadedOnce));
+  // Lo skeleton del guscio va via a pagina disegnata: due fotogrammi dopo, così
+  // la dissolvenza non parte mentre il montaggio tiene ancora il thread.
+  React.useEffect(() => {
+    if (!paneReady) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(releaseSettingsCover);
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [paneReady]);
 
   // Le sezioni impostazioni (Promemoria/Policy/Sede) sono rese una alla
   // volta come pannello dell'overlay.

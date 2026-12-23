@@ -6,7 +6,7 @@
  * Le condizioni sono quelle del backend: mai un'azione che poi fallisce.
  * - licenza quiz: `grantQuizSeat` (In attesa) o `updateStudentPhase` (Teoria);
  * - via: `approveStudentsDossier` / `awaitsApproval`;
- * - fase: `updateStudentPhase`; data della teoria: serve una pratica dove scriverla;
+ * - fase e data della teoria: `updateStudentPhase` (la pratica, se manca, nasce lì);
  * - pronto per l'esame: solo in Pratica; esito: `canRecordExamOutcome`.
  * Tabella approvata da Tiziano il 23/12/2026: vince la prima riga vera.
  * La CTA della protagonista è sempre un'azione vera (`HeroAction`), mai un
@@ -32,8 +32,6 @@ export type SituationInput = {
     /** Ha il via ma qualcosa manca, e il fascicolo per questo allievo conta (`canRevoke`). */
     incomplete: boolean;
   } | null;
-  /** C'è una pratica: senza (e senza Gestionale) la data della teoria non si salva. */
-  hasCase: boolean;
   theoryExamAt: string | null;
   manualBlock: boolean;
   /** Prenotazioni ferme per guide non pagate (`unpaid_threshold`): si sblocca pagando. */
@@ -94,7 +92,7 @@ export function studentSituation(i: SituationInput): Situation {
   const waits = i.gestionale && (dossier ? dossier.awaitingGo : i.phase === "AWAITING");
   const canGrantSeat = theoryOn && seats && !i.hasSeat && !waits && (i.phase === "AWAITING" || i.phase === "TEORIA");
   const drives = i.phase === "PRATICA" && !waits;
-  const canDate = theoryOn && (i.gestionale || i.hasCase) && (i.hasSeat || seats);
+  const canDate = theoryOn && (i.hasSeat || seats);
   const toPractice: HeroAction | null = practiceOn ? "to-practice" : null;
 
   // «Dai il via» resterebbe spento: chi parte da Teoria vuole una licenza e non ce ne sono

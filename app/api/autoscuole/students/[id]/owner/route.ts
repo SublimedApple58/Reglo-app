@@ -130,7 +130,8 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       res = await updateStudentPhase({
         studentId: id,
         phase: body.phase as "AWAITING" | "TEORIA" | "PRATICA" | "PATENTATO",
-        theoryExamDate: typeof body.theoryExamDate === "string" ? body.theoryExamDate : undefined,
+        // null = togli la data
+        theoryExamDate: typeof body.theoryExamDate === "string" || body.theoryExamDate === null ? body.theoryExamDate : undefined,
         ...(body.grantSeat === true ? { grantSeat: true } : {}),
       });
     } else {

@@ -326,7 +326,8 @@ export const getStudentLessonPolicyCoverage = async ({
   // REG-847, modulo «Gestionale» acceso: la pratica del percorso aperto, e le
   // guide NON si filtrano per `caseId` (nessuna guida e' mai legata a una
   // pratica: il filtro azzererebbe le guide fatte di chi ha una pratica, cioe'
-  // di tutti). A modulo spento: la regola di prima, filtro compreso.
+  // di tutti). A modulo spento: la regola di prima, filtro compreso; ma mai per
+  // una pratica collegata al percorso, che nasce solo per tenere una data.
   const gestionale = await isGestionaleEnabled(companyId);
   const cases = await prisma.autoscuolaCase.findMany({
     where: { companyId, studentId },
@@ -348,7 +349,7 @@ export const getStudentLessonPolicyCoverage = async ({
       companyId,
       studentId,
       status: "completed",
-      ...(activeCase && !gestionale ? { caseId: activeCase.id } : {}),
+      ...(activeCase && !gestionale && !activeCase.licensePathId ? { caseId: activeCase.id } : {}),
     },
     select: {
       type: true,

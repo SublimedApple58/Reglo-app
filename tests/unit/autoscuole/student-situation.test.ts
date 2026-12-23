@@ -7,7 +7,6 @@ const base: SituationInput = {
   hasSeat: false,
   gestionale: false,
   dossier: null,
-  hasCase: true,
   theoryExamAt: null,
   manualBlock: false,
   unpaidBlock: false,
@@ -83,8 +82,6 @@ describe("il punto della situazione dell'allievo", () => {
     expect(run({ ...t, theoryExamAt: "2027-01-12T00:00:00Z" }).hero).toEqual({ kind: "theory-exam", action: null });
     expect(run({ ...t, theoryExamAt: "2026-12-23T00:00:00Z" }).hero?.kind).toBe("theory-exam");
     expect(run({ ...t, theoryExamAt: "2026-12-10T00:00:00Z" }).hero).toEqual({ kind: "theory-done", action: "to-practice" });
-    // senza pratica e senza Gestionale il backend non saprebbe dove scrivere la data
-    expect(run({ ...t, hasCase: false }).hero).toEqual({ kind: "theory", action: null });
     expect(run(t)).toMatchObject({ drives: false, showGuides: false, showQuiz: true });
   });
 

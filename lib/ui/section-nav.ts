@@ -93,6 +93,47 @@ export function usePendingSection() {
   );
 }
 
+/* ── copertura delle Impostazioni ── */
+
+/**
+ * Aprire le Impostazioni smonta la schermata di prima e ne monta una pesante:
+ * il lavoro tiene fermo il thread per qualche decimo. Al tocco entra quindi lo
+ * skeleton totale, disegnato dal guscio e animato dal compositor, e resta sopra
+ * finché la pagina è pronta: poi se ne va con una sola dissolvenza.
+ */
+type Cover = { pane: string; leaving: boolean };
+let cover: Cover | null = null;
+let coverTimer: ReturnType<typeof setTimeout> | undefined;
+/** Durata della dissolvenza skeleton → pagina. */
+export const COVER_OUT_MS = 240;
+
+function setCover(next: Cover | null) {
+  clearTimeout(coverTimer);
+  cover = next;
+  if (next) coverTimer = next.leaving ? setTimeout(() => setCover(null), COVER_OUT_MS + 20) : setTimeout(releaseSettingsCover, PENDING_TIMEOUT_MS);
+  listeners.forEach((l) => l());
+}
+
+/** Le Impostazioni sono montate e il riquadro ha i suoi dati. */
+export function releaseSettingsCover() {
+  if (cover && !cover.leaving) setCover({ ...cover, leaving: true });
+}
+
+export function useSettingsCover() {
+  return React.useSyncExternalStore(
+    subscribe,
+    () => cover,
+    () => null,
+  );
+}
+
+/** Il riquadro da coprire se l'indirizzo apre le Impostazioni. */
+export function settingsPaneOf(pathname: string, search: string): string | null {
+  const params = new URLSearchParams(search);
+  if (!/\/user\/autoscuole\/?$/.test(pathname) || params.get("tab") !== "settings") return null;
+  return params.get("pane") ?? "profilo";
+}
+
 /** La pagina chiesta è a schermo: chiude il passaggio e dice a che altezza scorrere. */
 export function sectionArrived(pathname: string, search: string): { y: number } | null {
   if (!pending || pending.path !== pathname || pending.kind !== sectionKind(pathname, search)) return null;
@@ -141,12 +182,16 @@ export function goToSection(router: Router, href: string, y = 0) {
     // ripensamento prima che la pagina arrivi
     if (pending) {
       setPending(null);
+      releaseSettingsCover();
       router.replace(href, { scroll: false });
     }
     return;
   }
   const mine: Pending = { kind, path: url.pathname, y };
   setPending(mine);
+  const pane = settingsPaneOf(url.pathname, url.search);
+  if (pane) setCover({ pane, leaving: false });
+  else releaseSettingsCover();
   if (url.pathname === pathname) {
     setTimeout(() => {
       if (pending === mine) window.history.pushState(null, "", href);

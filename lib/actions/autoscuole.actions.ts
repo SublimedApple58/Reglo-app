@@ -127,6 +127,7 @@ import {
 } from "@/lib/autoscuole/license-path-writes";
 import {
   F1_CASE_STATUSES,
+  ensureCaseForPath,
   findCurrentCase,
   isCaseStatus,
   pickActiveCase,
@@ -9993,6 +9994,39 @@ export async function updateStudentPhase(
       }
     }
 
+    // La data dell'esame di teoria si scrive prima della fase: se non si può
+    // salvare la richiesta fallisce intera, mai «Fase aggiornata» con la data persa.
+    let savedTheoryExamAt: string | null | undefined;
+    if (payload.theoryExamDate !== undefined) {
+      const theoryExamAt = payload.theoryExamDate ? new Date(payload.theoryExamDate) : null;
+      if (theoryExamAt && Number.isNaN(theoryExamAt.getTime())) {
+        return { success: false, message: "La data dell'esame di teoria non è valida." };
+      }
+      // REG-847: la pratica del percorso aperto (senza pratiche collegate: la
+      // creata per ultima, come prima).
+      const scope = { companyId: membership.companyId, studentId: payload.studentId };
+      let currentCase = await findCurrentCase(prisma, scope, { id: true });
+      if (!currentCase && theoryExamAt) {
+        if (payload.phase === "PATENTATO") {
+          return {
+            success: false,
+            message: "L'allievo ha finito il percorso: la data dell'esame di teoria non si può salvare.",
+          };
+        }
+        // Nessuna pratica (allievo creato dalla segreteria): nasce col percorso
+        // aperto, anche a modulo «Gestionale» spento. Collegata al percorso, non
+        // entra nel filtro delle guide di `getStudentLessonPolicyCoverage`.
+        currentCase = await prisma.$transaction(async (tx) => {
+          const path = await ensureActivePath(tx, scope);
+          return ensureCaseForPath(tx, { ...scope, id: path.id, licenseCategory: path.licenseCategory, status: "active" });
+        });
+      }
+      if (currentCase) {
+        await prisma.autoscuolaCase.update({ where: { id: currentCase.id }, data: { theoryExamAt } });
+      }
+      savedTheoryExamAt = theoryExamAt?.toISOString() ?? null;
+    }
+
     const now = new Date();
     await prisma.companyMember.updateMany({
       where: {
@@ -10050,48 +10084,10 @@ export async function updateStudentPhase(
       toPhase: payload.phase,
     });
 
-    if (payload.theoryExamDate !== undefined) {
-      // REG-847: la pratica del percorso aperto (senza pratiche collegate,
-      // cioe' a modulo «Gestionale» spento: la creata per ultima, come prima).
-      // Solo a modulo acceso, se l'allievo non ne ha nessuna nasce con il
-      // percorso — mai per un patentato, che non ha un percorso aperto.
-      let latestCase = await findCurrentCase(
-        prisma,
-        { companyId: membership.companyId, studentId: payload.studentId },
-        { id: true },
-      );
-      if (
-        !latestCase &&
-        payload.theoryExamDate &&
-        payload.phase !== "PATENTATO" &&
-        (await isGestionaleEnabled(membership.companyId))
-      ) {
-        latestCase = await prisma.$transaction(async (tx) => {
-          const path = await ensureActivePath(tx, {
-            companyId: membership.companyId,
-            studentId: payload.studentId,
-          });
-          return tx.autoscuolaCase.findUnique({
-            where: { licensePathId: path.id },
-            select: { id: true },
-          });
-        });
-      }
-      if (latestCase) {
-        await prisma.autoscuolaCase.update({
-          where: { id: latestCase.id },
-          data: {
-            theoryExamAt: payload.theoryExamDate
-              ? new Date(payload.theoryExamDate)
-              : null,
-          },
-        });
-      }
-    }
-
     return {
       success: true,
-      data: { phase: payload.phase },
+      // `undefined` = la data non era nella richiesta
+      data: { phase: payload.phase, theoryExamAt: savedTheoryExamAt },
       message: "Fase aggiornata correttamente.",
     };
   } catch (error) {
