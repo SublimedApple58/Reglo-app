@@ -15,7 +15,8 @@ export function DialogSkeleton({
   flag,
   figures,
   facts,
-  hero,
+  steps = 0,
+  lessons,
   due,
   done,
   tiles,
@@ -27,7 +28,10 @@ export function DialogSkeleton({
   flag?: string | null;
   figures: string[];
   facts: string[];
-  hero?: boolean;
+  /** Righe di «Prossimi passi» sotto la protagonista. */
+  steps?: number;
+  /** C'è «Prossime guide» con il suo bottone. */
+  lessons?: boolean;
   due: number;
   done: number;
   tiles: string[];
@@ -68,7 +72,7 @@ export function DialogSkeleton({
               </div>
             ) : null}
           </div>
-          <div className={d.figures}>
+          <div className={figures.length ? d.figures : `${d.figures} ${d.figuresNone}`}>
             {figures.map((k, i) => (
               <React.Fragment key={k}>
                 <div className={d.figure}>
@@ -112,20 +116,35 @@ export function DialogSkeleton({
           </>
         ) : (
           <>
-            {hero ? (
-              <div className={p.hero} style={{ boxShadow: "inset 0 0 0 1px #ebebeb" }}>
+            {tabs ? (
+              <div data-kind="" className={p.hero} style={{ boxShadow: "inset 0 0 0 1px #ebebeb" }}>
                 <SkBlock className={p.heroArt} />
                 <div className={p.heroTx}>
                   <h3>
-                    <SkGhost>Pronto per l&apos;esame</SkGhost>
+                    <SkGhost>Nessuna guida in programma</SkGhost>
                   </h3>
                   <p>
                     <SkGhost>Dal 11 settembre</SkGhost>
                   </p>
                 </div>
+                <SkBlock className={`${p.heroBtn} h-12 w-[140px]`} />
               </div>
             ) : null}
-            {tabs ? (
+            {steps > 0 ? (
+              <section className={d.section}>
+                <Title>Prossimi passi</Title>
+                {Array.from({ length: steps }, (_, i) => (
+                  <div key={i} className={d.kv}>
+                    <SkGhost>Pronto per l&apos;esame</SkGhost>
+                    <span>
+                      <SkGhost>Mancano 5 ore di guida</SkGhost>
+                    </span>
+                    <SkBlock className="h-10 w-[91px]" />
+                  </div>
+                ))}
+              </section>
+            ) : null}
+            {lessons ? (
               <section className={d.section}>
                 <Title>Prossime guide</Title>
                 <p className={d.none}>

@@ -136,6 +136,8 @@ export type StaffFascicolo = {
   lead: FascicoloLead;
   /** Quante cose restano all'allievo: la scheda web le conta soltanto, l'elenco è già nelle righe. */
   todoCount: { load: number; redo: number };
+  /** I nomi di ciò che manca (senza le voci rimandate): «Certificato medico», «Firma del genitore». */
+  missingTitles: string[];
   sections: { data: FascicoloRow[]; documents: FascicoloRow[]; signatures: FascicoloRow[] };
   entries: Record<string, FascicoloEntry>;
   /** Voci che la segreteria deve confermare, in ordine di priorità. */
@@ -1010,6 +1012,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     studentPhase: input.student.phase,
     lead,
     todoCount: { load: toLoad, redo: sentBack.length },
+    missingTitles: [...todo.filter((i) => i.redo.length === 0), ...waiting].map((i) => i.title),
     sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },
     entries,
     reviews,

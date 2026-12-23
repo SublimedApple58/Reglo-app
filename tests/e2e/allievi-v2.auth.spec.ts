@@ -39,7 +39,8 @@ test("lista, ricerca, scheda e ritorno", async ({ page }) => {
   await expect(profile).toBeVisible();
   await expect(profile).toContainText(name);
   await expect(page).toHaveURL(/student=/);
-  await expect(profile.getByRole("button", { name: "Prenota guida" })).toBeVisible({ timeout: 30_000 });
+  // una sola protagonista, qualunque sia lo stato dell'allievo
+  await expect(profile.getByTestId("student-hero")).toHaveCount(1, { timeout: 30_000 });
   await profile.getByRole("tab", { name: "Guide" }).click();
   await expect(profile.getByRole("heading", { name: "Guide fatte" })).toBeVisible();
   await expect(page).toHaveURL(/pane=lessons/);
@@ -48,7 +49,7 @@ test("lista, ricerca, scheda e ritorno", async ({ page }) => {
   // la sotto-vista sta dentro il dialog e la freccia torna alla scheda
   await profile.getByRole("button", { name: "Modifica Percorso" }).click();
   await profile.getByRole("button", { name: "Indietro" }).click();
-  await expect(profile.getByRole("button", { name: "Prenota guida" })).toBeVisible();
+  await expect(profile.getByTestId("student-hero")).toBeVisible();
 
   await page.goBack();
   await expect(profile).toBeHidden();

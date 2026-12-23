@@ -62,6 +62,8 @@ export type Register = {
   groupLessonsOptIn?: boolean;
   quizSeatGrantedAt?: string | null;
   theoryExamAt?: string | null;
+  /** La pratica in corso, se c'è. */
+  activeCase?: { id: string } | null;
   nextExam?: {
     appointmentId: string;
     startsAt: string;

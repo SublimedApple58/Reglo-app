@@ -77,8 +77,9 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Rifinitura finale (23/12): secondari grigio pieno in tutta la web app con un `Button` solo (via `outline`; `Btn` del kit, Aula, sala quiz, `RowLink`, `AddButton` lo riusano), soli icona tondi grigi o nudi; Impostazioni senza righe di servizio in tutte le sottosezioni, skeleton allineati.
   - Fase 18 (23/12): scheda allievo, vista consorziata ed ex allievi come grande dialog sopra la lista (`components/students-v2/dialog/`). Approvata da Tiziano.
   - Fase 19 (23/12): pill in cima alla colonna destra (Panoramica, Guide, Quiz, Fascicolo), via la CTA fissa «Prenota guida» (ora secondario in Prossime guide), piede solo dove si salva. Cancellati la scheda a pagina, `useFormer` e il parametro `scheda`; e2e Allievi e Road riparati.
-- **In corso**: Fase 20, scheda «intelligente»: in cima alla Panoramica una sola protagonista per stato, poi i prossimi passi; via sezioni e azioni che nello stato non hanno senso. Tabella stato → protagonista inviata, aspetta l'ok di Tiziano (nessun codice scritto).
-- **Prossimo passo**: con l'ok, una funzione pura `studentSituation` (con test) che dallo stato dà protagonista, passi, sezioni e azioni, usando le regole del backend: licenza = `grantQuizSeat` (solo «In attesa», teoria attiva, posti liberi, mai assegnata, titolare/admin); via = `awaitsApproval`. Poi staging e catture a 1440 di 3 stati. Fase 19 su staging `30957477`. Mai produzione senza il suo ok.
+  - Fase 20 (23/12): scheda «intelligente» (`components/students-v2/situation.ts`): una sola protagonista per stato, «Prossimi passi», via sezioni e azioni senza senso. Tabella approvata da Tiziano; niente «Prenota guida» in Attesa, Teoria, Patentato e finché aspetta il via.
+- **In corso**: niente.
+- **Prossimo passo**: review di Tiziano della scheda per stato su staging. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.

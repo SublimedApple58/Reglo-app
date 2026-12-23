@@ -140,6 +140,11 @@
   border-bottom: 1px solid var(--line);
   padding: 8px 0;
 }
+/* niente numeri da dire: resta solo il filo */
+.figuresNone {
+  padding: 0;
+  border-bottom: 0;
+}
 .figure {
   display: flex;
   align-items: baseline;
@@ -323,6 +328,11 @@
 .section:first-child,
 .asideIn + .section {
   padding-top: 0;
+  border-top: 0;
+}
+/* sotto la protagonista basta il suo spazio, niente filo */
+[data-kind] + .section {
+  padding-top: 12px;
   border-top: 0;
 }
 .title {

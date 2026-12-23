@@ -39,6 +39,7 @@ import {
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { getNewLicensePathPreview, startNewLicensePath, type NewLicensePathPreviewDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import { setStudentLocations } from "@/lib/actions/autoscuole-student-locations.actions";
+import { canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { blockUntilDateToInstant, blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCredits } from "@/lib/autoscuole/lesson-credit-unit";
 import { LICENSE_CATEGORIES, TRANSMISSIONS, licenseCategoryShort, type LicenseCategory, type Transmission } from "@/lib/autoscuole/license";
@@ -63,6 +64,7 @@ import {
   documentsLine,
   hasCredits,
   hoursFigure,
+  hoursNum,
   isManual,
   ledgerRows,
   licenseLine,
@@ -74,6 +76,7 @@ import {
   type Phase,
   type Register,
 } from "../profile-model";
+import { studentSituation, type SituationAction } from "../situation";
 import { patchBoot } from "../students-cache";
 import { FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
 import {
@@ -389,12 +392,21 @@ export function StudentDialog({
     void reload();
   };
 
+  /** Il foglio «Fase» già sulla fase proposta: si salva da lì. */
+  const openPhase = (next: Phase) => {
+    open("fase");
+    setDPhase({ phase: next, exam: toYmd(reg?.theoryExamAt) });
+  };
+
   const grantSeat = async () => {
     setBusy("seat");
-    const r = await grantQuizSeat({ studentId });
+    // `grantQuizSeat` accetta solo chi è «In attesa»: chi è già in Teoria la riceve col cambio fase
+    const r = phase === "TEORIA" ? await updateStudentPhase({ studentId, phase: "TEORIA", grantSeat: true }) : await grantQuizSeat({ studentId });
     setBusy(null);
     if (failMsg(r)) return;
-    toast.success({ description: r.message ?? "Licenza assegnata." });
+    patchReg((x) => ({ ...x, studentPhase: "TEORIA", quizSeatGrantedAt: new Date().toISOString() }));
+    patchRow({ studentPhase: "TEORIA" });
+    toast.success({ description: "Licenza quiz assegnata." });
     onChanged();
     void reload();
   };
@@ -618,7 +630,7 @@ export function StudentDialog({
   // blocco manuale e «pronto per l'esame» sono la card in evidenza: qui solo ciò che lì non c'è
   const flag = blocked && !manualBlock ? "Bloccato per guide non pagate" : null;
 
-  /* ── card in evidenza, una sola: blocco, esame fissato, pronto ─────────────── */
+  /* ── quello che serve al punto della situazione ─────────────── */
   const exam = reg?.nextExam ?? null;
   const lessonsAll = (reg?.lessons as Lesson[] | undefined) ?? null;
   const upcoming = lessonsAll
@@ -630,40 +642,36 @@ export function StudentDialog({
 
   const road = useStudentRoad(studentId, roadOn);
   const extras = useGuideExtras(lessonsAll, road);
-  const hero = manualBlock ? (
-    <div className={p.hero}>
-      <img src="/images/v2/3d/barriera@3x.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Prenotazioni bloccate</h3>
-        <p>{blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}`}</p>
-      </div>
-      <Btn variant="secondary" className={p.heroBtn} loading={busy === "block"} onClick={() => void setBlock(false)}>
-        Sblocca
-      </Btn>
-    </div>
-  ) : exam ? (
-    <div className={p.hero}>
-      <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Esame {weekdayLong(exam.startsAt).replace(/^./, (c) => c.toLowerCase())}</h3>
-        <p>{[timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ")}</p>
-      </div>
-      <Btn variant="secondary" className={p.heroBtn} onClick={() => go({ tab: "agenda", date: toYmd(exam.startsAt) })}>
-        Apri in agenda
-      </Btn>
-    </div>
-  ) : examReady && phase === "PRATICA" ? (
-    <div className={p.hero}>
-      <img src="/images/3d/esame-3d.png" alt="" className={p.heroArt} draggable={false} />
-      <div className={p.heroTx}>
-        <h3>Pronto per l&apos;esame</h3>
-        <p>{reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data"}</p>
-      </div>
-      <Btn variant="secondary" className={p.heroBtn} onClick={() => book("esame")}>
-        Prenota l&apos;esame
-      </Btn>
-    </div>
-  ) : null;
+  /* ── il punto della situazione: una protagonista, i passi, cosa si vede ── */
+  const now = Date.now();
+  const lessons = lessonsAll ?? [];
+  const fasc = gestionale ? fascicolo.view ?? null : null;
+  const lastDone = lessons
+    .filter((l) => !l.cancelledAt && !l.cancellationKind && new Date(l.startsAt).getTime() <= now)
+    .sort((a, b) => b.startsAt.localeCompare(a.startsAt))[0];
+  const examToRecord =
+    lastDone?.type === "esame" && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
+  const situation = studentSituation({
+    phase,
+    quiz,
+    hasSeat,
+    gestionale,
+    dossier: fasc
+      ? { lead: fasc.lead.kind, awaitingGo: fasc.awaitingGo, revoked: Boolean(fasc.revoked), incomplete: fasc.canRevoke }
+      : null,
+    hasCase: Boolean(reg?.activeCase),
+    theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
+    manualBlock,
+    hasNextExam: Boolean(exam),
+    examToRecord: Boolean(examToRecord),
+    examReady,
+    hoursDone: Boolean(summary?.isCompleted),
+    hasUpcoming: Boolean(upcoming?.length),
+    hasLessons: lessonsAll ? lessonsAll.length > 0 : (row?.summary.completedLessons ?? 0) > 0,
+    hasQuizHistory: (quizData.data?.detail?.totalSessions ?? 0) > 0,
+    now,
+  });
+  const { drives, showBookingData } = situation;
 
   /* ── tessere ──────────────────────────────────────────────────────────── */
   const hours = summary ? hoursFigure(summary) : null;
@@ -672,16 +680,19 @@ export function StudentDialog({
       k: "percorso",
       
       title: "Percorso",
-      text: [hours?.long, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
+      text: [situation.showGuides ? hours?.long : null, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
     },
-    { k: "prenotazioni", title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null },
-    ...(hasCredits(mode) ? [{ k: "crediti" as Sheet, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
-    {
-      k: "luoghi",
-      
-      title: locations.length ? "Luoghi e disponibilità" : "Disponibilità",
-      text: profile ? placesLine(row, profile.availability, locations) : null,
-    },
+    ...(showBookingData ? [{ k: "prenotazioni" as Sheet, title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null }] : []),
+    ...(hasCredits(mode) && (showBookingData || (credits?.availableCredits ?? 0) > 0) ? [{ k: "crediti" as Sheet, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
+    ...(showBookingData
+      ? [
+          {
+            k: "luoghi" as Sheet,
+            title: locations.length ? "Luoghi e disponibilità" : "Disponibilità",
+            text: profile ? placesLine(row, profile.availability, locations) : null,
+          },
+        ]
+      : []),
     { k: "contatti", title: "Contatti e accesso", text: reg ? contactsLine(reg, Boolean(row?.neverAccessed)) : null },
     { k: "documenti", title: "Documenti", text: profile ? documentsLine(profile.media) : null },
   ];
@@ -1416,9 +1427,6 @@ export function StudentDialog({
     );
   }
 
-  const now = Date.now();
-  const lessons = lessonsAll ?? [];
-  const inTheory = phase === "AWAITING" || phase === "TEORIA";
   const theoryEnabled = phasesEnabled ? phasesEnabled.includes("TEORIA") : null;
   const dueCount = reg ? unpaid.length : (row?.manualUnpaid ?? 0);
   const past = lessonsAll ? pastLessons(lessonsAll, manual) : [];
@@ -1430,7 +1438,7 @@ export function StudentDialog({
   const canInvite = waAllowed && inApp === false && Boolean(phone);
   const placeName = row?.defaultLocationName ?? (row?.defaultLocationId ? locations.find((l) => l.id === row.defaultLocationId)?.name : null) ?? null;
   const meta = `${PHASE_LABEL[phase]} · ${licenseLine(license)}`;
-  const readiness = quizData.data?.detail && (hasSeat || quizData.data.detail.hasQuizAccess) && theoryEnabled !== false ? quizData.data.detail.readinessScore : null;
+  const readiness = quizData.data?.detail && (hasSeat || quizData.data.detail.hasQuizAccess) && situation.showQuiz ? quizData.data.detail.readinessScore : null;
 
   /* ── UN solo stato di caricamento: la scheda entra quando c'è tutto, e poi resta ── */
   const loaded =
@@ -1462,6 +1470,172 @@ export function StudentDialog({
     </Btn>
   );
 
+  const goTo = (action: SituationAction) => {
+    switch (action) {
+      case "entry":
+        return fasc?.lead.kind === "review" ? push({ k: "entry", key: fasc.lead.entry }) : setTab("fascicolo");
+      case "go":
+        return fasc ? giveGo(fasc.goNote, fasc) : undefined;
+      case "seat":
+        return void grantSeat();
+      case "to-theory":
+      case "theory-date":
+        return openPhase("TEORIA");
+      case "to-practice":
+        return openPhase("PRATICA");
+      case "unblock":
+        return void setBlock(false);
+      case "agenda":
+        return exam ? go({ tab: "agenda", date: toYmd(exam.startsAt) }) : undefined;
+      case "outcome":
+        return examToRecord ? openLesson(examToRecord.id) : undefined;
+      case "book-exam":
+        return book("esame");
+      case "book":
+        return book("guida");
+      case "ready":
+        return void toggleReady(true);
+      case "dossier":
+        return setTab("fascicolo");
+      case "quiz":
+        return setTab("quiz");
+    }
+  };
+  const ACTION_LABEL: Record<SituationAction, string> = {
+    entry: fasc?.lead.kind === "review" ? fasc.lead.cta : "Guarda",
+    go: "Dai il via",
+    seat: "Assegna la licenza",
+    "to-theory": "Passa a Teoria",
+    "to-practice": "Passa a Foglio rosa",
+    "theory-date": "Scegli la data",
+    unblock: "Sblocca",
+    agenda: "Apri in agenda",
+    outcome: "Segna l'esito",
+    "book-exam": "Prenota l'esame",
+    book: "Prenota guida",
+    ready: "Segna pronto",
+    dossier: "Vedi",
+    quiz: "Vedi",
+  };
+  const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready" };
+  const theoryAt = reg?.theoryExamAt ?? row?.theoryExamAt ?? null;
+  const next = upcoming?.[0] ?? null;
+  const dayOf = (iso: string) => weekdayLong(iso).replace(/^./, (c) => c.toLowerCase());
+  const missingCount = fasc ? fasc.missingTitles.length + fasc.sentBack.length : 0;
+  const stuckGo = situation.hero.kind === "go" && situation.hero.action !== "go";
+  const heroOf = (): { img: string; title: string; text: string } => {
+    const v2 = (n: string) => `/images/v2/3d/${n}@3x.png`;
+    switch (situation.hero.kind) {
+      case "review":
+        return { img: v2("certificato"), title: fasc?.lead.title ?? "", text: fasc?.lead.text ?? "" };
+      case "go":
+        return {
+          img: fasc?.revoked ? v2("barriera") : v2("chiavi"),
+          title: fasc?.revoked ? "App bloccata" : `${firstName} aspetta il tuo via`,
+          text: stuckGo
+            ? "Non ci sono licenze quiz libere"
+            : missingCount
+              ? `Nel fascicolo ${missingCount === 1 ? "manca una cosa" : `mancano ${missingCount} cose`}`
+              : "Il fascicolo è completo",
+        };
+      case "awaiting":
+        return {
+          img: v2("libri"),
+          title: "Non ha ancora iniziato",
+          text: situation.hero.action === "seat" ? "Con la licenza quiz comincia la teoria" : situation.hero.action === "to-theory" ? "Ha già la licenza quiz" : "Scegli da dove parte",
+        };
+      case "no-seats":
+        return { img: v2("libri"), title: "Licenze quiz finite", text: "Se ha già il foglio rosa può iniziare le guide" };
+      case "theory":
+        return { img: v2("libri"), title: "Studia per la teoria", text: "Quando la passa, inizia le guide" };
+      case "theory-date":
+        return { img: v2("calendario"), title: "Esame di teoria da fissare", text: "Scrivila quando l'hai prenotata" };
+      case "theory-exam": {
+        const days = theoryAt ? Math.round((new Date(toYmd(theoryAt)).getTime() - new Date(toYmd(new Date(now).toISOString())).getTime()) / 86_400_000) : 0;
+        return { img: v2("calendario"), title: `Esame di teoria ${theoryAt ? dayOf(theoryAt) : ""}`, text: days <= 0 ? "È oggi" : days === 1 ? "È domani" : `Tra ${days} giorni` };
+      }
+      case "theory-done":
+        return { img: v2("calendario"), title: "Com'è andata la teoria?", text: theoryAt ? `L'esame era ${dayOf(theoryAt)}` : "" };
+      case "blocked":
+        return { img: v2("barriera"), title: "Prenotazioni bloccate", text: blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}` };
+      case "exam":
+        return { img: "/images/3d/esame-3d.png", title: `Esame ${exam ? dayOf(exam.startsAt) : ""}`, text: exam ? [timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ") : "" };
+      case "exam-outcome":
+        return { img: "/images/3d/esame-3d.png", title: "Com'è andato l'esame?", text: examToRecord ? `Era ${dayOf(examToRecord.startsAt)}` : "" };
+      case "ready":
+        return { img: "/images/3d/esame-3d.png", title: "Pronto per l'esame", text: reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data" };
+      case "lesson":
+        return { img: v2("auto"), title: `Prossima guida ${next ? dayOf(next.startsAt) : ""}`, text: next ? [timeOf(next.startsAt), next.instructorName].filter(Boolean).join(" · ") : "" };
+      case "no-lesson":
+        return { img: v2("auto"), title: "Nessuna guida in programma", text: lastDone ? `L'ultima è stata ${dayOf(lastDone.startsAt)}` : "Non ha ancora fatto guide" };
+      case "licensed":
+        return { img: v2("festa"), title: "Ha preso la patente", text: license.licenseCategory ? pathLabel(license) : "Percorso completato" };
+    }
+  };
+  const h = heroOf();
+  const heroAction = situation.hero.action;
+  const hero = (
+    <div key={situation.hero.kind} className={cn(p.hero, p.fade)} data-testid="student-hero" data-kind={situation.hero.kind}>
+      <img src={h.img} alt="" className={p.heroArt} draggable={false} />
+      <div className={p.heroTx}>
+        <h3>{h.title}</h3>
+        {h.text && <p>{h.text}</p>}
+      </div>
+      {heroAction && (
+        <Btn
+          variant={heroAction === "agenda" ? "secondary" : "primary"}
+          size="lg"
+          className={p.heroBtn}
+          loading={busy !== null && ACTION_BUSY[heroAction] === busy}
+          onClick={() => goTo(heroAction)}
+        >
+          {ACTION_LABEL[heroAction]}
+        </Btn>
+      )}
+    </div>
+  );
+  const remainingMin = summary?.remainingMinutes ?? null;
+  const stepOf = (kind: (typeof situation.steps)[number]["kind"]): { title: string; text: string } | null => {
+    switch (kind) {
+      case "missing":
+      case "dossier":
+        return missingCount
+          ? {
+              title: fasc?.missingTitles.length ? "Manca nel fascicolo" : "Da rifare",
+              text: fasc?.missingTitles.length ? fasc.missingTitles.map((t, n) => (n ? t.replace(/^./, (c) => c.toLowerCase()) : t)).join(", ") : (fasc?.sentBack.map((r) => r.message).join(" ") ?? ""),
+            }
+          : null;
+      case "go":
+        return { title: "Poi dagli il via", text: "Entra nell'app" };
+      case "seat":
+        return { title: "Senza licenza quiz", text: "Gli serve per esercitarsi" };
+      case "more-seats":
+        return { title: "Altre licenze quiz", text: "Le chiedi a Reglo" };
+      case "to-practice":
+        return phase === "TEORIA" ? { title: "Ha passato la teoria?", text: "Inizia le guide" } : { title: "Ha già il foglio rosa?", text: "Salta la teoria" };
+      case "theory-date":
+        return { title: "Non è passato?", text: "Fissa un'altra data" };
+      case "quiz":
+        return { title: "Quiz", text: readiness != null ? `${readiness}% di preparazione` : "Ancora nessun quiz" };
+      case "ready":
+        return {
+          title: "Pronto per l'esame",
+          text: summary?.isCompleted
+            ? "Ha finito le guide obbligatorie"
+            : remainingMin != null
+              ? remainingMin === 60 ? "Manca 1 ora di guida" : remainingMin < 60 ? `Mancano ${remainingMin} minuti di guida` : `Mancano ${hoursNum(remainingMin)} ore di guida`
+              : `Mancano ${summary?.remaining ?? 0} guide`,
+        };
+    }
+  };
+  const steps = situation.steps.flatMap((x) => {
+    const t = stepOf(x.kind);
+    return t ? [{ ...x, ...t }] : [];
+  });
+  // l'esame o la guida in evidenza non si ripete sotto
+  const others = (upcoming ?? []).filter((l) => (situation.hero.kind === "lesson" ? l.id !== next?.id : situation.hero.kind === "exam" ? l.id !== exam?.appointmentId : true));
+  const canBookBelow = drives && heroAction !== "book";
+
   const aside = (
     <>
       <div className={d.who}>
@@ -1470,19 +1644,23 @@ export function StudentDialog({
         <div className={d.meta}>{meta}</div>
         {flag && <div className={d.flag}>{flag}</div>}
       </div>
-      <div className={d.figures}>
-        <div className={d.figure}>
-          <span>{hours?.label ?? "Ore di guida"}</span>
-          <b>{hours ? hours.short.replace("/", " di ") : "—"}</b>
-        </div>
-        <span className={d.meter} aria-hidden>
-          <i style={{ transform: `scaleX(${hours?.ratio ?? 0})` }} />
-        </span>
-        <div className={d.figure}>
-          <span>Guide in tutto</span>
-          <b>{lessons.length}</b>
-        </div>
-        {manual && (
+      <div className={cn(d.figures, !situation.showGuides && readiness == null && d.figuresNone)}>
+        {situation.showGuides && (
+          <>
+            <div className={d.figure}>
+              <span>{hours?.label ?? "Ore di guida"}</span>
+              <b>{hours ? hours.short.replace("/", " di ") : "—"}</b>
+            </div>
+            <span className={d.meter} aria-hidden>
+              <i style={{ transform: `scaleX(${hours?.ratio ?? 0})` }} />
+            </span>
+            <div className={d.figure}>
+              <span>Guide in tutto</span>
+              <b>{lessons.length}</b>
+            </div>
+          </>
+        )}
+        {manual && situation.showGuides && (
           <div className={d.figure}>
             <span>Da pagare</span>
             <b>{dueCount}</b>
@@ -1541,12 +1719,31 @@ export function StudentDialog({
       content: (
         <>
           {hero}
-          <Section title="Prossime guide">
-            {upcoming?.length ? upcoming.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
-            <Btn variant="secondary" className={d.more} onClick={() => book("guida")}>
-              Prenota guida
-            </Btn>
-          </Section>
+          {steps.length ? (
+            <Section title="Prossimi passi" testId="student-steps">
+              {steps.map((x) => (
+                <div key={x.kind} className={d.kv}>
+                  <span>{x.title}</span>
+                  <span>{x.text}</span>
+                  {x.action ? (
+                    <Btn variant="secondary" aria-label={`${ACTION_LABEL[x.action]}: ${x.title}`} loading={busy !== null && ACTION_BUSY[x.action] === busy} onClick={() => goTo(x.action!)}>
+                      {ACTION_LABEL[x.action]}
+                    </Btn>
+                  ) : null}
+                </div>
+              ))}
+            </Section>
+          ) : null}
+          {others.length || canBookBelow ? (
+            <Section title={situation.hero.kind === "lesson" ? "Altre guide in programma" : "Prossime guide"}>
+              {others.length ? others.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
+              {canBookBelow ? (
+                <Btn variant="secondary" className={d.more} onClick={() => book("guida")}>
+                  Prenota guida
+                </Btn>
+              ) : null}
+            </Section>
+          ) : null}
           {manual && unpaid.length > 0 ? (
             <Section title="Da pagare" n={unpaid.length}>
               {unpaid.slice(0, 3).map((l) => line(l as Lesson, true))}
@@ -1567,8 +1764,8 @@ export function StudentDialog({
         </>
       ),
     },
-    {
-      key: "guide",
+    ...(situation.showGuides || (!ready && picked === "guide") ? [{
+      key: "guide" as const,
       label: "Guide",
       content: (
         <>
@@ -1589,8 +1786,8 @@ export function StudentDialog({
           ) : null}
         </>
       ),
-    },
-    ...(theoryEnabled !== false
+    }] : []),
+    ...(situation.showQuiz || (!ready && picked === "quiz")
       ? [
           {
             key: "quiz" as const,
@@ -1602,7 +1799,7 @@ export function StudentDialog({
                 theoryEnabled={theoryEnabled}
                 hasSeat={hasSeat}
                 onSala={() => push({ k: "sala" })}
-                canGrant={(quiz?.available ?? 0) > 0}
+                canGrant={situation.canGrantSeat}
                 granting={busy === "seat"}
                 onGrantSeat={() => void grantSeat()}
               />
@@ -1622,7 +1819,7 @@ export function StudentDialog({
         ]
       : []),
   ];
-  // un link a una pill che qui non c'è (teoria spenta, senza Gestionale) apre la Panoramica
+  // una pill che in questo stato non c'è (link, o fase appena cambiata) apre la Panoramica
   const tab = tabs.some((x) => x.key === picked) ? picked : "panoramica";
 
   const renderRoute = (route: Route, st: LayerState) => {
@@ -1701,9 +1898,10 @@ export function StudentDialog({
           name={name}
           meta={meta}
           flag={flag}
-          figures={[hours?.label ?? "Ore di guida", "Guide in tutto", ...(manual ? ["Da pagare"] : [])]}
+          figures={situation.showGuides ? [hours?.label ?? "Ore di guida", "Guide in tutto", ...(manual ? ["Da pagare"] : [])] : []}
           facts={[person?.email || "Nessuna email", phone || "Nessun telefono", appLine ?? "Usa l'app", ...(locations.length ? ["Sede dell'autoscuola"] : [])]}
-          hero={Boolean(hero)}
+          steps={gestionale && phase === "AWAITING" ? 1 : steps.length}
+          lessons={canBookBelow}
           due={manual ? dueCount : 0}
           done={row?.summary.completedLessons ?? 0}
           tiles={tiles.map((x) => x.title)}

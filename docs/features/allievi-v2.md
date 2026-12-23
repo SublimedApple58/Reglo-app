@@ -19,7 +19,7 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 
 ## Scheda allievo: dialog con le pill (approvata da Tiziano, 23/12/2026)
 
-La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferimento «dettagli stanza» di Airbnb). A sinistra l'identità, ferma; in cima alla colonna destra le pill (`UnderlineTabs`): Panoramica, Guide, Quiz (se la teoria è attiva), Fascicolo (col Gestionale). La scheda a pagina intera non c'è più.
+La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferimento «dettagli stanza» di Airbnb). A sinistra l'identità, ferma; in cima alla colonna destra le pill (`UnderlineTabs`): Panoramica, Guide, Quiz, Fascicolo (col Gestionale); Guide e Quiz solo quando in quello stato hanno senso o c'è già qualcosa dentro. La scheda a pagina intera non c'è più.
 
 | File (`components/students-v2/dialog/`) | Cosa fa |
 |---|---|
@@ -32,6 +32,9 @@ La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferime
 | `DialogSkeleton.tsx` | Skeleton totale con la stessa impalcatura, pill comprese |
 
 - **URL**: `?student=<id>`; `&pane=lessons|quiz|fascicolo` è la pill aperta (la usano Road e i link). Indietro del browser chiude il dialog; la freccia ed Esc tornano di un livello.
+- **Il punto della situazione** (`situation.ts`, puro, test `tests/unit/autoscuole/student-situation.test.ts`; approvato da Tiziano il 23/12/2026): dallo stato una sola protagonista in cima alla Panoramica, «Prossimi passi», e quali pill e righe si vedono. Vince la prima vera: documento da controllare → aspetta il via o app bloccata → In attesa (licenza, o Foglio rosa se le licenze sono finite) → Teoria (data da fissare, fissata, passata) → Foglio rosa (bloccato, esame, esito da segnare, pronto, prossima guida) → Patentato.
+  - Le azioni usano le condizioni del backend: «Assegna la licenza» solo In attesa o Teoria, con teoria attiva e licenze libere, mai se aspetta il via (consumerebbe la licenza ad app chiusa); «Dai il via» diventa «Passa a Foglio rosa» se si parte da Teoria e le licenze sono finite; «Scegli la data» solo se c'è una pratica dove scriverla (`updateStudentPhase` senza Gestionale e senza pratica la scarta in silenzio); «Segna pronto» a ore finite.
+  - «Prenota guida» solo in Foglio rosa con il via dato: negli altri casi si prenota dall'Agenda. Guide e quiz già fatti restano visibili in ogni fase.
 - **Pill**: viste tutte montate, dissolvenza 180 ms, ognuna tiene il suo scorrimento; il dialog non cambia mai altezza.
 - **Piede fisso solo nelle sotto-viste che salvano qualcosa** (guida, dati, nome): mai sulla scheda.
 - Mai un `SidePanel` sopra il dialog: ogni apertura è un `Layer`. Restano finestre di conferma a parte «Annulla la guida», «Dai il via» e «Blocca l'app», condivise con Agenda e lista.
