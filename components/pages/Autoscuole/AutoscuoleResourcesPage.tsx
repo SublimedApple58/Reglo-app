@@ -1735,8 +1735,8 @@ export function AutoscuoleResourcesPage({
 
   return (
     <div
-      // Piano ui/009: sotto la testata della web app (niente «Fatto» da foglio del telefono).
-      className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
+      // Sezione secondaria: tutto schermo, la colonna arriva fino in cima; «Fatto» sta nella fascia del guscio.
+      className="fixed inset-0 z-20 flex flex-col overflow-hidden bg-white pt-16 md:pt-[84px] lg:pt-0"
       data-testid="autoscuole-settings-page"
     >
       {tabs}
@@ -1744,7 +1744,7 @@ export function AutoscuoleResourcesPage({
           contenuto centrato nello spazio rimanente — regge ogni larghezza schermo. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* ── Sidebar ── */}
-          <div className="min-h-0 shrink-0 lg:w-[360px] lg:overflow-y-auto lg:border-r lg:border-[#ebebeb] lg:px-10 lg:py-12">
+          <div className="min-h-0 shrink-0 lg:w-[360px] lg:overflow-y-auto lg:border-r lg:border-[#ebebeb] lg:px-10 lg:pb-12 lg:pt-24">
             {/* REG-778: sotto lg le sezioni sono una tab bar come le altre. */}
             <UnderlineTabs
               ariaLabel="Sezioni delle impostazioni"
@@ -1761,7 +1761,7 @@ export function AutoscuoleResourcesPage({
                 const rows = group;
                 if (!rows.length) return null;
                 return (
-                  <ListSection key={groupIndex} title={PANE_GROUP_TITLES[group[0]?.key] ?? null} className="mt-8">
+                  <ListSection key={groupIndex} title={PANE_GROUP_TITLES[group[0]?.key] ?? null} nav className="mt-8">
                     {rows.map((pane) => (
                       <ListRow
                         key={pane.key}
@@ -1780,9 +1780,9 @@ export function AutoscuoleResourcesPage({
           </div>
 
           {/* ── Content ── */}
-          <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
+          <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto lg:mt-[84px]">
             {/* Piano ui/009: Istruttori e Veicoli hanno elenco e scheda affiancati, quindi più larghi. */}
-            <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:py-12", configTab === "instructors" || configTab === "vehicles" ? "max-w-[1120px]" : "max-w-[860px]")}>
+            <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:pb-12 lg:pt-3", configTab === "instructors" || configTab === "vehicles" ? "max-w-[1120px]" : "max-w-[860px]")}>
             {/* Istruttori e Veicoli v2 disegnano da sé la testata (titolo + ricerca e CTA). */}
             {!(configTab === "instructors" && (instructorsDetailOpen || !paneLocked)) &&
               !(configTab === "vehicles" && (vehicleDetail !== null || !paneLocked)) && (

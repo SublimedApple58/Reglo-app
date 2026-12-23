@@ -476,7 +476,7 @@ export async function deleteUser(id: string) {
       });
     }
 
-    revalidatePath('/admin/users');
+    revalidatePath('/[locale]/user/(autoscuole)/autoscuole/utenti', 'page');
 
     return {
       success: true,
@@ -551,7 +551,7 @@ export async function updateUser(user: z.infer<typeof updateUserSchema>) {
       }
     }
 
-    revalidatePath('/admin/users');
+    revalidatePath('/[locale]/user/(autoscuole)/autoscuole/utenti', 'page');
 
     return {
       success: true,
@@ -829,7 +829,7 @@ export async function createCompanyUser(input: {
       }
     });
 
-    revalidatePath('/admin/users');
+    revalidatePath('/[locale]/user/(autoscuole)/autoscuole/utenti', 'page');
     return { success: true, message: 'Utente creato con successo.' };
   } catch (error) {
     return { success: false, message: formatError(error) };

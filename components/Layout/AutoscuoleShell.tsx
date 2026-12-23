@@ -5,7 +5,20 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { rememberAppUrl } from "@/lib/ui/settings-return";
+import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
+import {
+  goToSection,
+  mainReturn,
+  rememberMain,
+  restoreScroll,
+  SECTION_IN_MS,
+  SECTION_OUT_MS,
+  sectionArrived,
+  sectionKind,
+  usePendingSection,
+  type SectionKind,
+} from "@/lib/ui/section-nav";
+import { Button } from "@/components/ui/button";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
 import { IconCheck, IconChevronDown, IconKey, IconMenu2, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
@@ -77,10 +90,43 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   // L'agenda è la landing (nessun ?tab) oltre che ?tab=agenda.
   const tabParam = searchParams.get("tab");
   const isAgenda = tabParam === "agenda" || (tabParam === null && /\/user\/autoscuole\/?$/.test(pathname ?? ""));
-  // «Fatto» delle Impostazioni torna qui (lib/ui/settings-return.ts)
+  // Sezioni secondarie: via la testata, resta solo «Fatto» (lib/ui/section-nav.ts).
+  // Durante il passaggio comanda la sezione chiesta: la testata cambia al tocco.
+  const locale = useLocale();
+  const home = `/${locale}/user/autoscuole`;
+  const search = searchParams.size ? `?${searchParams.toString()}` : "";
+  const urlKind = sectionKind(pathname ?? "", search);
+  const pendingSection = usePendingSection();
+  const secondary = (pendingSection?.kind ?? urlKind) === "secondary";
+  const mainRef = React.useRef<HTMLElement>(null);
+  const shownKind = React.useRef<SectionKind>(urlKind);
+  React.useLayoutEffect(() => {
+    const arrived = sectionArrived(window.location.pathname, window.location.search);
+    const changed = shownKind.current !== urlKind;
+    shownKind.current = urlKind;
+    if (arrived) {
+      if (arrived.y) restoreScroll(arrived.y);
+      else window.scrollTo(0, 0);
+    }
+    // solo opacità, sul contenitore: niente si rimonta e niente si sposta
+    if (arrived || changed)
+      mainRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: SECTION_IN_MS,
+        easing: "cubic-bezier(0.2, 0, 0, 1)",
+      });
+  }, [pathname, search, urlKind]);
   React.useEffect(() => {
-    rememberAppUrl(window.location.pathname, window.location.search);
-  }, [pathname, searchParams]);
+    rememberMain(window.location.pathname, window.location.search);
+  }, [pathname, search]);
+  // «Fatto» deve tornare subito: la schermata di partenza è già pronta.
+  React.useEffect(() => {
+    if (urlKind === "secondary") router.prefetch(mainReturn(home).href, { kind: PrefetchKind.FULL });
+  }, [urlKind, home, router]);
+  const openSection = (path: string) => goToSection(router, `${home}${path}`);
+  const done = () => {
+    const back = mainReturn(home);
+    goToSection(router, back.href, back.y);
+  };
   const [agendaStoredMode, setAgendaStoredMode] = React.useState("instructor");
   React.useEffect(() => {
     if (!isAgenda) return;
@@ -213,7 +259,6 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
 
   // Reglo Aula: spazio a parte (non una tab), dal menu. Stesso gate delle
   // azioni (`lib/aula/access.ts`): `aulaEnabled` + titolare/istruttore.
-  const locale = useLocale();
   const aulaHref = `/${locale}/aula`;
   const aulaRole = company?.autoscuolaRole ?? null;
   const aulaVisible =
@@ -227,9 +272,37 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-white">
-      {/* Testata 84 px — logo e autoscuola a sinistra, tab al centro, campanella e menu a destra */}
-      <header className="sticky top-0 z-30 h-16 w-full border-b border-line bg-white md:h-[84px]">
-        <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-stretch px-4 md:grid-cols-[1fr_auto_1fr] lg:px-10">
+      {/* Testata 84 px — logo e autoscuola a sinistra, tab al centro, campanella e menu a destra.
+          Nelle sezioni secondarie la fascia resta (niente salti) e dentro c'è solo «Fatto». */}
+      <header
+        className={cn(
+          "sticky top-0 z-30 h-16 w-full border-b transition-[border-color] duration-200 ease-v2 md:h-[84px]",
+          secondary ? "border-transparent" : "border-line",
+          // nelle Impostazioni la colonna a sinistra arriva fino in cima, sotto la fascia
+          secondary && tabParam === "settings" ? "pointer-events-none" : "bg-white",
+        )}
+      >
+        <div
+          aria-hidden={!secondary}
+          inert={!secondary}
+          className={cn(
+            "absolute inset-y-0 right-0 z-10 flex items-center px-4 transition-opacity duration-200 ease-v2 lg:px-10",
+            secondary ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
+          )}
+        >
+          <Button type="button" variant="secondary" size="sm" onClick={done} data-testid="section-done">
+            Fatto
+          </Button>
+        </div>
+        <div
+          aria-hidden={secondary}
+          inert={secondary}
+          className={cn(
+            "transition-opacity duration-200 ease-v2",
+            secondary && "pointer-events-none opacity-0",
+            "mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-stretch px-4 md:grid-cols-[1fr_auto_1fr] lg:px-10",
+          )}
+        >
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/user/autoscuole" className="flex items-center">
@@ -303,7 +376,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 modal={false}
                 animateOnHover={false}
                 onOpenChange={(open) => {
-                  if (open && aulaVisible) router.prefetch(aulaHref);
+                  if (!open) return;
+                  if (aulaVisible) router.prefetch(aulaHref);
+                  for (const page of ["ore-guida", "assistenza"]) router.prefetch(`${home}/${page}`, { kind: PrefetchKind.FULL });
+                  router.prefetch(`${home}/utenti`);
                 }}
               >
                 <DropdownMenuTrigger asChild>
@@ -341,14 +417,14 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       <DropdownMenuSeparator className={MENU_SEPARATOR} />
                     </>
                   ) : null}
-                  <DropdownMenuItem onClick={() => router.push("/user/autoscuole?tab=settings")} className={MENU_ITEM}>
+                  <DropdownMenuItem onClick={() => openSection("?tab=settings")} className={MENU_ITEM}>
                     <LineIcon name="sliders" size={22} />
                     <span>Impostazioni dell&apos;account</span>
                   </DropdownMenuItem>
                   {affiliateReduced ? (
                     <LockedMenuItem feature="utenti" icon={<LineIcon name="people" size={22} />} />
                   ) : (
-                    <DropdownMenuItem onClick={() => router.push("/admin/users")} className={MENU_ITEM}>
+                    <DropdownMenuItem onClick={() => openSection("/utenti")} className={MENU_ITEM}>
                       <LineIcon name="people" size={22} />
                       <span>Utenti</span>
                     </DropdownMenuItem>
@@ -363,7 +439,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                     (affiliateReduced ? (
                       <LockedMenuItem feature="oreGuida" icon={<LineIcon name="clock" size={22} />} />
                     ) : (
-                      <DropdownMenuItem onClick={() => router.push("/user/autoscuole/ore-guida")} className={MENU_ITEM}>
+                      <DropdownMenuItem onClick={() => openSection("/ore-guida")} className={MENU_ITEM}>
                         <LineIcon name="clock" size={22} />
                         <span>Ore guida</span>
                       </DropdownMenuItem>
@@ -377,7 +453,7 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                         <span>Invia comunicato</span>
                       </DropdownMenuItem>
                     ))}
-                  <DropdownMenuItem onClick={() => router.push("/user/autoscuole/assistenza")} className={MENU_ITEM}>
+                  <DropdownMenuItem onClick={() => openSection("/assistenza")} className={MENU_ITEM}>
                     <LineIcon name="chatDots" size={22} />
                     <span className="flex-1 text-left">Centro assistenza</span>
                     {supportUnread > 0 && (
@@ -474,12 +550,20 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main content */}
-      <main className={`mx-auto flex w-full min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-6 md:pb-10 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-12 ${isWideLayout ? "max-w-[1920px]" : "max-w-[1440px]"}`}>
+      <main
+        ref={mainRef}
+        style={pendingSection ? { opacity: 0, transition: `opacity ${SECTION_OUT_MS}ms cubic-bezier(0.2, 0, 0, 1)` } : undefined}
+        className={cn(
+          "mx-auto flex w-full min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-6 md:pb-10 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-12",
+          secondary && !pendingSection && "md:pt-3 lg:pt-3",
+          isWideLayout ? "max-w-[1920px]" : "max-w-[1440px]",
+        )}
+      >
         <StudentNameOrderProvider>{children}</StudentNameOrderProvider>
       </main>
 
       {/* Tab bar in basso sotto md (design-system §8b) */}
-      {shellActive && <AutoscuoleNav variant="bottom" />}
+      {shellActive && <AutoscuoleNav variant="bottom" hidden={secondary} />}
 
       {/* Dialog dal menu hamburger */}
       <NovitaDialog entry={novitaEntry} onClose={() => setNovitaEntry(null)} />

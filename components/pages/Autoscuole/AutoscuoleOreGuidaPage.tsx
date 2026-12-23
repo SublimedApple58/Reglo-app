@@ -257,15 +257,15 @@ function AutoscuoleOreGuidaPageInner() {
 
   return (
     <div
-      // Piano ui/009: sotto la testata della web app, niente «Fatto» da foglio del telefono.
+      // Sezione secondaria: sotto la fascia di «Fatto», che è del guscio.
       className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
       data-testid="autoscuole-ore-guida-page"
     >
       {/* ── Contenuto ── */}
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="page-frame py-12">
+        <div className="page-frame pb-12 pt-5 md:pt-3">
           {/* Titolo + totale team + export */}
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             {/* UI v2: niente contatori sotto il titolo; il totale sta nella barra del periodo. */}
             <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Ore guida</h1>
             <Button type="button" variant="secondary" onClick={handleExport} disabled={!entries.length}>

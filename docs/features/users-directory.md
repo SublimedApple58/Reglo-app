@@ -39,7 +39,7 @@ Il dialog (`AdminUsersCreateDialog`) mostra i campi solo quando il ruolo scelto 
 
 ## Lista Utenti (visualizzazione + ordinamento)
 
-Pagina `app/[locale]/admin/users/page.tsx` → `AdminUsersPage`, dati da `getCompanyUsers`.
+Pagina `app/[locale]/user/(autoscuole)/autoscuole/utenti/page.tsx` (dal 23/12/2026; `/admin/users` reindirizza coi filtri) → `AdminUsersPage`, dati da `getCompanyUsers`.
 
 - **Percorso patente in lista**: per le sole righe **allievo** compare, sotto il badge ruolo, il percorso patente compatto `<categoria> · <trasmissione>` (es. `B · Manuale`), formattato via `TRANSMISSION_LABELS` (`lib/autoscuole/license.ts`). `getCompanyUsers` espone `licenseCategory`/`transmission` dal `CompanyMember`; gli inviti pending non li hanno (null → niente riga).
 - **Ordinamento A-Z**: toggle "A-Z" in toolbar → URL param `?sort=name` (default `recent` = per data di creazione desc). L'ordinamento è **server-side** in `getCompanyUsers` (param `sort`), applicato sull'intera lista prima della paginazione (`localeCompare('it')`), così è corretto anche tra pagine. Il toggle resetta `page=1`.

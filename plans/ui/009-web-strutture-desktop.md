@@ -80,14 +80,16 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 20 (23/12): scheda «intelligente» (`components/students-v2/situation.ts`): una sola protagonista per stato, «Prossimi passi», via sezioni e azioni senza senso. Tabella approvata da Tiziano; niente «Prenota guida» in Attesa, Teoria, Patentato e finché aspetta il via. Rifiniture: blocco per guide non pagate protagonista sopra l'esame, numeri a sinistra secondo la fase, «Obbligo raggiunto», protagonista sempre visibile sopra le pill, che restano identiche (Tiziano: niente tab testuali), X da sola in alto.
   - CTA delle protagoniste solo azioni vere (23/12, Tiziano): scheda allievo (guide da pagare: solo segnalazione), lista Allievi, Veicoli, Segretaria, Sala quiz. Senza protagonista le pill stanno all'altezza dell'avatar.
 - **In corso**: niente.
-- **Prossimo passo**: review di Tiziano della scheda per stato su staging. Mai produzione senza il suo ok.
+  - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
+  - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
+- **Prossimo passo**: review di Tiziano delle sezioni secondarie su staging. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.
   - Nelle Impostazioni la seconda riga resta solo se è valore, stato o conseguenza non ovvia.
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
-  - Le pagine overlay (Impostazioni, Ore guida) partono sotto la testata, a `top-16 md:top-[84px]`.
+  - Sezioni secondarie: niente testata, solo «Fatto» nella stessa fascia da 84 px (Tiziano, 23/12; supera «overlay sotto la testata»). Notifiche resta la tendina della campanella; Sala quiz, Istruttori e Veicoli sono dentro Impostazioni.
   - Pill (`UnderlineTabs`) = navigazione tra sottosezioni; `SegmentedControl` = filtro dentro una sezione (Tiziano, 23/12).
   - Niente colonne vuote: Tipo (Guide), Istruttore e Da fare (Allievi), Fuori orario (Ore guida) compaiono solo se qualcuno le ha.
   - Niente card fine a se stesse: senza contenuto diventano righe («Vedi», Abbonamento senza piano).

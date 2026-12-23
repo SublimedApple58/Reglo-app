@@ -37,7 +37,14 @@ const consortiumNavItems = [
  * `variant="bottom"`: barra fissa in basso sotto `md`, come una tab bar di
  * app (design-system §8b).
  */
-export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
+export function AutoscuoleNav({
+  variant = "top",
+  hidden = false,
+}: {
+  variant?: "top" | "bottom";
+  /** Sezioni secondarie: la barra in basso si toglie (resta montata). */
+  hidden?: boolean;
+}) {
   const pathname = usePathname() ?? "";
   const searchParams = useSearchParams();
   const locale = useLocale();
@@ -79,7 +86,12 @@ export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" 
     return (
       <nav
         aria-label="Navigazione principale"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        aria-hidden={hidden}
+        inert={hidden}
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-opacity duration-200 ease-v2 md:hidden",
+          hidden && "pointer-events-none opacity-0",
+        )}
       >
         <div className="mx-auto flex h-16 max-w-md items-stretch">
           {items.map((item) => {

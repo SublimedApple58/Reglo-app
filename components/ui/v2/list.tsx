@@ -15,6 +15,9 @@ import { Pressable, isPressable, type PressableProps } from "./pressable";
  *
  * `detail`: righe del dettaglio (Airbnb «Come arrivare»), senza fili, passo 16
  * sopra e sotto, voce 16 nera e descrizione 16 grigia, niente chevron.
+ *
+ * `nav`: voci di navigazione (colonna delle Impostazioni), senza fili; la voce
+ * aperta ha il fondo grigio.
  */
 const DetailCtx = React.createContext(false);
 
@@ -22,6 +25,7 @@ export function ListSection({
   title,
   action,
   detail,
+  nav,
   first,
   className,
   children,
@@ -30,6 +34,8 @@ export function ListSection({
   /** Link d'azione a destra del titolo («Mostra tutti»). */
   action?: React.ReactNode;
   detail?: boolean;
+  /** Elenco di navigazione (voci di menu): niente fili, bastano spazio e gerarchia. */
+  nav?: boolean;
   first?: boolean;
   className?: string;
   children: React.ReactNode;
@@ -46,7 +52,7 @@ export function ListSection({
       <DetailCtx.Provider value={!!detail}>
         {rows.map((row, i) => (
           <React.Fragment key={(React.isValidElement(row) && row.key) || i}>
-            {i > 0 && !detail ? <div aria-hidden className="h-px bg-line" /> : null}
+            {i > 0 && !detail && !nav ? <div aria-hidden className="h-px bg-line" /> : null}
             {row}
           </React.Fragment>
         ))}

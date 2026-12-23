@@ -3,7 +3,6 @@
 import { LineIcon } from "@/components/ui/line-icon";
 import React from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import {
   ArrowUp,
   Calendar,
@@ -219,7 +218,6 @@ function groupByDay(messages: SupportMessageDto[]): MessageGroup[] {
  * i non-letti lato company (badge nel menu della shell).
  */
 export function AutoscuoleAssistenzaPage() {
-  const router = useRouter();
   const toast = useFeedbackToast();
   const [messages, setMessages] = React.useState<SupportMessageDto[]>([]);
   const [loaded, setLoaded] = React.useState(false);
@@ -285,30 +283,10 @@ export function AutoscuoleAssistenzaPage() {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white"
+      // sezione secondaria: sotto la fascia di «Fatto», che è del guscio
+      className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px]"
       data-testid="autoscuole-assistenza-page"
     >
-      {/* ── Header overlay ── */}
-      <div className="h-[72px] shrink-0 border-b border-[#dddddd]">
-        {/* Stesso container della top bar principale: logo sempre nello stesso punto */}
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-10">
-        <Image
-          src="/images/nav/logo-reglo-tight.png"
-          alt="Reglo"
-          width={30}
-          height={30}
-          className="select-none object-contain"
-        />
-        <button
-          type="button"
-          onClick={() => router.push("/user/autoscuole")}
-          className="cursor-pointer select-none rounded-[var(--radius)] bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
-        >
-          Fatto
-        </button>
-        </div>
-      </div>
-
       {/* ── Chat unica, centrata (niente lista conversazioni) ── */}
       <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden bg-white">
           <div className="shrink-0 border-b border-[#f0f0f0]">

@@ -335,6 +335,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 ### Support Center + Feedback
 - → **Users Directory**: `SupportMessage.senderUserId` / `ProductFeedback.userId` SetNull su delete utente (il nome resta come snapshot `senderName`/`userName`)
 - → **Backoffice**: nuove pagine support/feedback sotto la stessa auth cookie (`requireGlobalAdmin`); header con nav + badge non-letti
+- → **Sezione secondaria**: testata e «Fatto» vengono da `AutoscuoleShell` + `lib/ui/section-nav.ts` (con Impostazioni, Utenti, Ore guida)
 - → **Shell web**: `AutoscuoleShell` polla `getSupportUnreadCount` (badge hamburger + voce menu)
 - → **Email**: avvisi al team via `sendDynamicEmail` (no-op staging)
 

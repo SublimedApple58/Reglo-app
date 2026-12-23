@@ -390,7 +390,7 @@ export default function VehiclesTab({
               onClick={pickOptions}
               aria-current={rightPane === "options" || undefined}
               className={cn(
-                "-mx-3 mt-2 hidden min-h-[60px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] border-t border-line px-3 py-3 text-left text-[16px] text-ink transition-colors duration-150 ease-v2 hover:bg-tile lg:flex",
+                "-mx-3 mt-2 hidden min-h-[60px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3 text-left text-[16px] text-ink transition-colors duration-150 ease-v2 hover:bg-tile lg:flex",
                 rightPane === "options" && "bg-tile",
               )}
             >

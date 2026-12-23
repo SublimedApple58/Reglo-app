@@ -398,9 +398,9 @@ export function SettingsPageSkeleton() {
   const sync = useSkSync();
   const wide = pane === "instructors" || pane === "vehicles";
   return (
-    <div style={sync} aria-busy className="fixed inset-x-0 bottom-0 top-16 z-20 flex flex-col overflow-hidden bg-white md:top-[84px] lg:flex-row">
+    <div style={sync} aria-busy className="fixed inset-0 z-20 flex flex-col overflow-hidden bg-white pt-16 md:pt-[84px] lg:flex-row lg:pt-0">
       <Pills widths={[110, 170, 120]} className="px-4 pt-3 lg:hidden" />
-      <div className="hidden shrink-0 border-r border-[#ebebeb] px-10 py-12 lg:block lg:w-[360px]">
+      <div className="hidden shrink-0 border-r border-[#ebebeb] px-10 pb-12 pt-24 lg:block lg:w-[360px]">
         <h1 className="mb-2 text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Impostazioni</h1>
         {[3, 6, 3].map((n, g) => (
           <div key={g} className="mt-8">
@@ -408,7 +408,7 @@ export function SettingsPageSkeleton() {
               <G>Guide e allievi</G>
             </div>
             {Array.from({ length: n }, (_, i) => (
-              <div key={i} className="flex min-h-[57px] items-center gap-[13px]">
+              <div key={i} className="flex min-h-[56px] items-center gap-[13px]">
                 <SkBlock className="size-6 !rounded-[6px]" />
                 <span className="text-[16px] leading-5">
                   <G>{i % 2 ? "Informazioni aziendali" : "Sede e luoghi"}</G>
@@ -418,8 +418,8 @@ export function SettingsPageSkeleton() {
           </div>
         ))}
       </div>
-      <div className="min-w-0 flex-1 overflow-hidden">
-        <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:py-12", wide ? "max-w-[1120px]" : "max-w-[860px]")}>
+      <div className="min-w-0 flex-1 overflow-hidden lg:mt-[84px]">
+        <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:pb-12 lg:pt-3", wide ? "max-w-[1120px]" : "max-w-[860px]")}>
           {wide ? null : (
             <div className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px]">
               <G>Titolo riquadro</G>
