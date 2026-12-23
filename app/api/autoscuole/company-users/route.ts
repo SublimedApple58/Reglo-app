@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createCompanyUser } from "@/lib/actions/user.actions";
+import { createCompanyUser, getCompanyUsers } from "@/lib/actions/user.actions";
 import { requireServiceAccess } from "@/lib/service-access";
 import { isOwnerMember } from "@/lib/autoscuole/access";
 import { formatError } from "@/lib/utils";
@@ -14,6 +14,24 @@ import { formatError } from "@/lib/utils";
  * - allievo: { role: "STUDENT", name, licenseCategory?, transmission?, studentPhase?, assignedInstructorId?,
  *   phone + loginWithPhone: true (+ whatsappConsent) OPPURE email + password }
  */
+/**
+ * Fase 7 (Utenti e inviti): lo staff dell'autoscuola (titolari e istruttori) più gli inviti in attesa, dalla STESSA
+ * lettura della pagina Utenti del web (`getCompanyUsers`). Gli allievi restano nella loro tab dell'app.
+ */
+export async function GET() {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isOwnerMember(membership)) {
+      return NextResponse.json({ success: false, message: "Operazione non consentita." }, { status: 403 });
+    }
+    const res = await getCompanyUsers({ page: 1, limit: 2000, sort: "name" });
+    const rows = res.data.filter((r) => r.autoscuolaRole && r.autoscuolaRole !== "STUDENT");
+    return NextResponse.json({ success: true, data: { users: rows, me: membership.userId } });
+  } catch (error) {
+    return NextResponse.json({ success: false, message: formatError(error) }, { status: 400 });
+  }
+}
+
 export async function POST(request: Request) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
