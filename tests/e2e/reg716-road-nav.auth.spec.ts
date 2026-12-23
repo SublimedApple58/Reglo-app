@@ -19,7 +19,7 @@ test.beforeEach(async ({ page }) => {
 
 test("tab di sezione e percorsi d'esame dentro Road", async ({ page }) => {
   await page.goto("/it/user/autoscuole/road?view=history");
-  await expect(page.getByTestId("road-tab-history")).toHaveAttribute("aria-current", "page", { timeout: 60_000 });
+  await expect(page.getByTestId("road-tab-history").first()).toHaveAttribute("aria-current", "page", { timeout: 60_000 });
   await expect(page.getByTestId("road-subtitle")).toHaveText("Le guide registrate, dalla più recente");
   await page.getByTestId("road-tab-routes").click();
   await expect(page).toHaveURL(/view=routes/);
