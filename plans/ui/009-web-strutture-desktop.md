@@ -54,8 +54,8 @@ La card d'identità della scheda allievo resta com'è (schema profilo desktop di
   - Controllo bottoni morti chiuso: morti veri «Vedi la pratica» / «Vedi chi» (Allievi), «Imposta gli orari» (Istruttori, Veicoli, scheda già aperta), «Copia gli orari» e «Mese precedente» solo sbiaditi; il resto erano schede attive, selettori file, menu Radix e maniglie. Deploy `3e01f0cd`.
   - Fase 13 (pannello guida), 15 (Notifiche aprono l'Agenda sul giorno), 16 (Istruttori e Veicoli) verificate su staging.
   - Fase 17: `components/ui/v2/toggle.tsx` unico (via `InlineToggle`, `ToggleChip` e lo `.sw` del kit); segmentato, pill, `Btn` del kit, campi, casella, X e freccia allineati (commit `7e3af5c5`).
-- **In corso**: deploy di `7e3af5c5` e cattura a 1440 delle sezioni con i toggle.
-- **Prossimo passo**: verificare le catture dei toggle, stampare gli HIRO_SHOT e l'elenco delle differenze; poi chiusura del piano (pulizia dei file `*.tmp.*`, spegnere il dev su 3637).
+- **In corso**: niente. Fase 17 su staging, deploy `7e3af5c5` verificato, catture dei toggle fatte.
+- **Prossimo passo**: ok di Tiziano sui componenti base; poi chiusura del piano (pulizia dei file `*.tmp.*`, spegnere il dev su 3637).
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
