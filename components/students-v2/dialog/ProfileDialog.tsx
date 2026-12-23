@@ -1,0 +1,266 @@
+"use client";
+
+/**
+ * La scheda come GRANDE DIALOG sopra la lista (Tiziano, 23/12/2026; riferimento:
+ * «dettagli stanza» di Airbnb). Lo usano la scheda allievo, la vista ridotta
+ * delle consorziate e gli ex allievi.
+ *
+ * - `ProfileDialog`: scrim, zoom dalla riga cliccata e ritorno verso la riga
+ *   (solo transform e opacity), X nuda, colonna sinistra ferma e colonna destra
+ *   con i livelli. Uno skeleton totale e una sola dissolvenza (`Reveal`).
+ * - `Layer`: un livello della colonna destra. Quello di base è la scheda; gli
+ *   altri entrano da destra (push) con la freccia indietro. Il livello coperto
+ *   resta montato: tornando, lo scorrimento è dov'era.
+ * - `useStack`: la pila delle sotto-viste. Mai un pannello sopra il dialog.
+ */
+
+import * as React from "react";
+import { createPortal } from "react-dom";
+
+import { IconBtn, IcoClose } from "@/components/agenda-v3/kit";
+import { Reveal } from "@/components/ui/skeleton-v2";
+import { BackGlyph } from "@/components/ui/v2/close-glyph";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
+import { cn } from "@/lib/utils";
+import d from "./dialog.module.css";
+
+const EXIT_MS = 240;
+const PUSH_MS = 300;
+
+/** Fogli, menu e calendari aperti sopra il dialog: Esc e Tab sono loro. */
+const ABOVE =
+  '[data-radix-popper-content-wrapper],[role=menu][aria-hidden="false"],[role=dialog][data-state="open"],[role=alertdialog][data-state="open"],section[role=dialog][aria-hidden="false"]';
+
+const AsideCtx = React.createContext<React.ReactNode>(null);
+
+export function ProfileDialog({
+  open,
+  label,
+  origin,
+  onClose,
+  onExited,
+  aside,
+  ready = true,
+  skeleton = null,
+  children,
+  testId,
+}: {
+  open: boolean;
+  label: string;
+  /** La riga da cui si apre e verso cui si richiude. Senza (link diretto) si apre dal centro. */
+  origin?: HTMLElement | null;
+  onClose: () => void;
+  onExited: () => void;
+  aside?: React.ReactNode;
+  ready?: boolean;
+  skeleton?: React.ReactNode;
+  children: React.ReactNode;
+  testId?: string;
+}) {
+  const [host, setHost] = React.useState<HTMLElement | null>(null);
+  React.useEffect(() => setHost(document.body), []);
+  const box = React.useRef<HTMLElement>(null);
+  const desktop = useIsDesktop();
+
+  // il punto da cui cresce: il centro della riga, in coordinate del dialog
+  React.useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const r = origin?.isConnected ? origin.getBoundingClientRect() : null;
+    if (r && r.width) {
+      const left = (window.innerWidth - el.offsetWidth) / 2;
+      const top = (window.innerHeight - el.offsetHeight) / 2;
+      el.style.transformOrigin = `${r.left + r.width / 2 - left}px ${r.top + r.height / 2 - top}px`;
+    } else el.style.transformOrigin = "50% 50%";
+  }, [open, origin, host]);
+
+  const exited = React.useRef(onExited);
+  exited.current = onExited;
+  React.useEffect(() => {
+    if (open) return;
+    const t = window.setTimeout(() => exited.current(), EXIT_MS);
+    return () => window.clearTimeout(t);
+  }, [open]);
+
+  // sotto non scorre niente; la larghezza resta la stessa anche con la barra di scorrimento fissa
+  React.useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const bar = window.innerWidth - root.clientWidth;
+    const prev = [root.style.overflow, document.body.style.paddingRight];
+    root.style.overflow = "hidden";
+    if (bar > 0) document.body.style.paddingRight = `${bar}px`;
+    return () => {
+      [root.style.overflow, document.body.style.paddingRight] = prev;
+    };
+  }, [open]);
+
+  const close = React.useRef(onClose);
+  close.current = onClose;
+  React.useEffect(() => {
+    if (!open || !host) return;
+    box.current?.focus({ preventScroll: true });
+    const h = (e: KeyboardEvent) => {
+      if ((e.key !== "Escape" && e.key !== "Tab") || e.defaultPrevented || document.querySelector(ABOVE)) return;
+      if (e.key === "Escape") {
+        // con una sotto-vista aperta Esc torna indietro di un livello, sennò chiude
+        const back = box.current?.querySelector<HTMLElement>('[data-state="in"] [data-back]');
+        return back ? back.click() : close.current();
+      }
+      const list = [...(box.current?.querySelectorAll<HTMLElement>('button,a[href],input,textarea,select,[tabindex="0"]') ?? [])].filter(
+        (x) => !x.closest("[inert]") && !(x as HTMLButtonElement).disabled && x.offsetParent !== null,
+      );
+      const edge = e.shiftKey ? list[0] : list.at(-1);
+      const inside = box.current?.contains(document.activeElement);
+      if (list.length && (!inside || document.activeElement === edge || document.activeElement === box.current)) {
+        if (document.activeElement === box.current && !e.shiftKey) return;
+        e.preventDefault();
+        (e.shiftKey ? list.at(-1) : list[0])?.focus();
+      }
+    };
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [open, host]);
+
+  if (!host) return null;
+  return createPortal(
+    <div className={d.scope} data-state={open ? "open" : "closed"}>
+      <div className={d.scrim} onClick={onClose} />
+      <section ref={box} role="dialog" aria-modal="true" aria-label={label} tabIndex={-1} className={d.dialog} data-testid={testId}>
+        <span className={d.x}>
+          <IconBtn label="Chiudi" onClick={onClose}>
+            <IcoClose />
+          </IconBtn>
+        </span>
+        <Reveal ready={ready} skeleton={skeleton} className={d.fill}>
+          <div className={cn(d.cols, !aside && d.single)}>
+            {aside && desktop ? <aside className={d.side}>{aside}</aside> : null}
+            <div className={d.main}>
+              <AsideCtx.Provider value={desktop ? null : aside}>{children}</AsideCtx.Provider>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </div>,
+    host,
+  );
+}
+
+/** L'impalcatura del dialog per lo skeleton: stesse colonne, stesse misure. */
+export function DialogFrame({ aside, footer, back, children, style }: { aside: React.ReactNode; footer?: React.ReactNode; back?: boolean; children: React.ReactNode; style?: React.CSSProperties }) {
+  const desktop = useIsDesktop();
+  return (
+    <div className={d.cols} style={style} aria-busy="true">
+      {desktop ? <aside className={d.side}>{aside}</aside> : null}
+      <div className={d.main}>
+        <div className={d.layer}>
+          <div className={d.bar}>{back ? <span className={d.back}><BackGlyph /></span> : null}</div>
+          <div className={d.scroll} style={{ overflow: "hidden" }}>
+            {!desktop && !back ? <div className={d.asideIn}>{aside}</div> : null}
+            {children}
+          </div>
+          {footer ? <div className={d.foot}>{footer}</div> : null}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export type LayerState = { open: boolean; covered: boolean; initial?: boolean };
+
+export function Layer({
+  open = true,
+  covered = false,
+  initial = false,
+  onBack,
+  right,
+  footer,
+  children,
+}: Partial<LayerState> & {
+  /** Senza `onBack` è il livello di base: la scheda. */
+  onBack?: () => void;
+  right?: React.ReactNode;
+  footer?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  const asideIn = React.useContext(AsideCtx);
+  const [gone, setGone] = React.useState(!open);
+  React.useEffect(() => {
+    if (open) return setGone(false);
+    const t = window.setTimeout(() => setGone(true), PUSH_MS);
+    return () => window.clearTimeout(t);
+  }, [open]);
+  // aperto insieme al dialog (link diretto): niente push
+  const [still, setStill] = React.useState(initial);
+  React.useEffect(() => setStill(false), []);
+  // mentre esce tiene l'ultimo contenuto
+  const last = React.useRef({ right, footer, children });
+  if (open) last.current = { right, footer, children };
+  if (!open && gone) return null;
+  const c = last.current;
+  return (
+    <div className={cn(d.layer, onBack && d.over, still && d.still)} data-state={!open ? "out" : covered ? "under" : "in"} inert={!open || covered || undefined}>
+      <div className={d.bar}>
+        {onBack ? (
+          <button type="button" data-back="" className={d.back} aria-label="Indietro" onClick={onBack}>
+            <BackGlyph />
+          </button>
+        ) : null}
+        <span className={d.right}>{c.right}</span>
+      </div>
+      <div className={d.scroll}>
+        {!onBack && asideIn ? <div className={d.asideIn}>{asideIn}</div> : null}
+        {c.children}
+      </div>
+      {c.footer ? <div className={d.foot}>{c.footer}</div> : null}
+    </div>
+  );
+}
+
+/** Una sezione della scheda: titolo normale, un filo sopra (tranne la prima). */
+export function Section({ title, n, children, testId }: { title: string; n?: number; children: React.ReactNode; testId?: string }) {
+  return (
+    <section className={d.section} data-testid={testId}>
+      <h2 className={d.title}>
+        {title}
+        {n != null ? <span className={d.n}> {n}</span> : null}
+      </h2>
+      {children}
+    </section>
+  );
+}
+
+type Item<R> = { id: number; route: R; open: boolean; initial: boolean };
+
+/** La pila delle sotto-viste. Chi esce resta montato il tempo della transizione. */
+export function useStack<R>(start: () => R[]) {
+  const [items, setItems] = React.useState<Array<Item<R>>>(() => start().map((route, i) => ({ id: -1 - i, route, open: true, initial: true })));
+  const seq = React.useRef(0);
+  const push = React.useCallback((route: R) => {
+    const id = ++seq.current;
+    setItems((xs) => [...xs.filter((x) => x.open), { id, route, open: true, initial: false }]);
+  }, []);
+  const pop = React.useCallback(
+    () =>
+      setItems((xs) => {
+        const top = xs.findLast((x) => x.open);
+        return xs.map((x) => (x === top ? { ...x, open: false } : x));
+      }),
+    [],
+  );
+  const leaving = items.some((x) => !x.open);
+  React.useEffect(() => {
+    if (!leaving) return;
+    const t = window.setTimeout(() => setItems((xs) => xs.filter((x) => x.open)), PUSH_MS + 40);
+    return () => window.clearTimeout(t);
+  }, [leaving, items]);
+  const live = items.filter((x) => x.open);
+  return {
+    items: items.map((x) => ({ ...x, covered: x.open && x !== live.at(-1) })),
+    routes: live.map((x) => x.route),
+    top: live.at(-1)?.route ?? null,
+    depth: live.length,
+    push,
+    pop,
+  };
+}

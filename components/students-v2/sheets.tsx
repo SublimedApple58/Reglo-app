@@ -68,7 +68,7 @@ const dayMonth = (iso: string | null) => {
   const d = new Date(iso);
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 };
-const dayMonthYear = (iso: string | null) => {
+export const dayMonthYear = (iso: string | null) => {
   if (!iso) return "—";
   const d = new Date(iso);
   const y = d.getFullYear();
@@ -565,13 +565,13 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
 
 /* ══ Ex allievo ════════════════════════════════════════════════════════════ */
 
-const formerCache = new Map<string, FormerStudentDetail>();
+export const formerCache = new Map<string, FormerStudentDetail>();
 export const prefetchFormer = (userId: string) => {
   if (formerCache.has(userId)) return;
   void getAutoscuolaFormerStudentDetail(userId).then((r) => r.success && formerCache.set(userId, r.data));
 };
 
-const STATUS: Record<string, string> = {
+export const STATUS: Record<string, string> = {
   completed: "Presente",
   checked_in: "Presente",
   no_show: "Assente",
@@ -581,9 +581,9 @@ const STATUS: Record<string, string> = {
   proposal: "Proposta",
   pending_review: "Presenza da segnare",
 };
-const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
-const canMark = (l: FormerStudentLesson) => l.unpaid && !(l.paymentRequired && l.manualPaymentStatus == null);
-const payWord = (l: FormerStudentLesson) =>
+export const hhmm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
+export const canMark = (l: FormerStudentLesson) => l.unpaid && !(l.paymentRequired && l.manualPaymentStatus == null);
+export const payWord = (l: FormerStudentLesson) =>
   canMark(l) ? "Da pagare" : l.unpaid ? "Pagamento automatico" : l.manualPaymentStatus === "paid" ? "Pagata" : l.creditApplied ? "Coperta da credito" : null;
 
 type FormerStep = { v: "main" } | { v: "nome" } | { v: "guide" } | { v: "guida"; id: string };
