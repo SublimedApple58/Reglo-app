@@ -299,7 +299,7 @@ export function GuidesTab({
           />
           {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
           {desktop ? (
-            <LessonsTable key={filter} months={months} showKind={sorted.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0)} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
+            <LessonsTable key={filter} months={months} showKind={shown.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0)} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
           ) : (
           <div key={filter} className={t.fade}>
             {months.map((m) => (
@@ -338,7 +338,7 @@ function LessonsTable({
   openId,
   onOpen,
 }: {
-  /** Colonna «Tipo» solo se almeno una guida dell'allievo ce l'ha: mai una colonna di «—». */
+  /** Colonna «Tipo» solo se almeno una guida del filtro ce l'ha; le guide normali la lasciano bianca (niente «—»). */
   showKind: boolean;
   months: Array<{ key: string; label: string; rows: Lesson[] }>;
   manual: boolean;
@@ -400,7 +400,7 @@ function LessonsTable({
                 </td>
                 <td className="truncate py-4 pr-4 text-ink-2">{l.instructorName || "—"}</td>
                 <td className="truncate py-4 pr-4 text-ink-2">{l.vehicleName || "—"}</td>
-                {showKind ? <td className="truncate py-4 pr-4 text-ink-2">{kind || "—"}</td> : null}
+                {showKind ? <td className="truncate py-4 pr-4 text-ink-2">{kind}</td> : null}
                 <td className={cn("truncate py-4 text-right", state.todo ? "font-medium text-ink" : "text-ink-2")}>{state.label}</td>
               </tr>
             );
