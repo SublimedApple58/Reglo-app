@@ -128,12 +128,6 @@
   line-height: 22px;
   color: var(--ink2);
 }
-.flag {
-  margin-top: 8px;
-  font-size: 15px;
-  line-height: 20px;
-  font-weight: 500;
-}
 .figures {
   margin-top: 28px;
   border-top: 1px solid var(--line);
@@ -172,6 +166,13 @@
   border-radius: inherit;
   background: var(--brand);
   transform-origin: left;
+}
+.reached {
+  display: block;
+  margin: -6px 0 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink2);
 }
 .facts {
   margin-top: 24px;
@@ -242,9 +243,10 @@
   /* a destra il posto della X */
   padding: 0 64px 0 32px;
 }
-/* le pill: allineate ai titoli, sulla stessa riga della X */
-.barTabs {
-  padding-left: 48px;
+/* la protagonista e, sotto, le pill: ferme sopra le viste; in alto la riga della X */
+.lead {
+  flex: none;
+  padding: 72px 48px 0;
 }
 .panes {
   position: relative;
@@ -262,7 +264,7 @@
 }
 /* più forte di .scroll, che azzera sopra */
 .scroll.pane {
-  padding-top: 24px;
+  padding-top: 28px;
 }
 .pane[data-on="true"] {
   opacity: 1;
@@ -328,11 +330,6 @@
 .section:first-child,
 .asideIn + .section {
   padding-top: 0;
-  border-top: 0;
-}
-/* sotto la protagonista basta il suo spazio, niente filo */
-[data-kind] + .section {
-  padding-top: 12px;
   border-top: 0;
 }
 .title {

@@ -12,7 +12,6 @@ import d from "./dialog.module.css";
 export function DialogSkeleton({
   name,
   meta,
-  flag,
   figures,
   facts,
   steps = 0,
@@ -25,7 +24,6 @@ export function DialogSkeleton({
 }: {
   name: string;
   meta: string;
-  flag?: string | null;
   figures: string[];
   facts: string[];
   /** Righe di «Prossimi passi» sotto la protagonista. */
@@ -44,6 +42,22 @@ export function DialogSkeleton({
   return (
     <DialogFrame
       style={sync}
+      lead={
+        tabs ? (
+              <div className={p.hero} style={{ boxShadow: "inset 0 0 0 1px #ebebeb" }}>
+                <SkBlock className={p.heroArt} />
+                <div className={p.heroTx}>
+                  <h3>
+                    <SkGhost>Nessuna guida in programma</SkGhost>
+                  </h3>
+                  <p>
+                    <SkGhost>Dal 11 settembre</SkGhost>
+                  </p>
+                </div>
+                <SkBlock className={`${p.heroBtn} h-12 w-[140px]`} />
+              </div>
+        ) : undefined
+      }
       tabs={
         tabs ? (
           <div className="flex gap-x-2 py-0.5">
@@ -66,11 +80,6 @@ export function DialogSkeleton({
             <div className={d.meta}>
               <SkGhost>{meta}</SkGhost>
             </div>
-            {flag ? (
-              <div className={d.flag}>
-                <SkGhost>{flag}</SkGhost>
-              </div>
-            ) : null}
           </div>
           <div className={figures.length ? d.figures : `${d.figures} ${d.figuresNone}`}>
             {figures.map((k, i) => (
@@ -96,7 +105,7 @@ export function DialogSkeleton({
         </>
       }
     >
-      <div className={tabs ? "lg:pt-6" : undefined}>
+      <div className={tabs ? "lg:pt-7" : undefined}>
         {tab === "guide" ? (
           <section className={d.section}>
             <Title>Guide fatte</Title>
@@ -104,8 +113,7 @@ export function DialogSkeleton({
           </section>
         ) : tab !== "panoramica" ? (
           <>
-            <SkBlock className="h-[96px] w-full rounded-[20px]" />
-            <div className="mt-6">
+            <div>
               {Array.from({ length: 6 }, (_, i) => (
                 <div key={i} className={d.kv} style={{ gridTemplateColumns: "minmax(0,1fr) auto" }}>
                   <SkGhost>Codice fiscale</SkGhost>
@@ -116,20 +124,6 @@ export function DialogSkeleton({
           </>
         ) : (
           <>
-            {tabs ? (
-              <div data-kind="" className={p.hero} style={{ boxShadow: "inset 0 0 0 1px #ebebeb" }}>
-                <SkBlock className={p.heroArt} />
-                <div className={p.heroTx}>
-                  <h3>
-                    <SkGhost>Nessuna guida in programma</SkGhost>
-                  </h3>
-                  <p>
-                    <SkGhost>Dal 11 settembre</SkGhost>
-                  </p>
-                </div>
-                <SkBlock className={`${p.heroBtn} h-12 w-[140px]`} />
-              </div>
-            ) : null}
             {steps > 0 ? (
               <section className={d.section}>
                 <Title>Prossimi passi</Title>

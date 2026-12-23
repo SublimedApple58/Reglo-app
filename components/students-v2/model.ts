@@ -214,13 +214,13 @@ export function hoursOf(s: Student): { label: string; ratio: number; goal: boole
       return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
     };
     return {
-      label: `${h(completedMinutes)} di ${h(requiredMinutes)} h`,
+      label: requiredMinutes > 0 && completedMinutes >= requiredMinutes ? `${h(completedMinutes)} h` : `${h(completedMinutes)} di ${h(requiredMinutes)} h`,
       ratio: requiredMinutes > 0 ? Math.min(1, completedMinutes / requiredMinutes) : 0,
       goal: requiredMinutes > 0,
     };
   }
   return {
-    label: requiredLessons > 0 ? `${completedLessons} di ${requiredLessons} guide` : `${completedLessons} guide`,
+    label: requiredLessons > 0 && completedLessons < requiredLessons ? `${completedLessons} di ${requiredLessons} guide` : `${completedLessons} guide`,
     ratio: requiredLessons > 0 ? Math.min(1, completedLessons / requiredLessons) : 0,
     goal: requiredLessons > 0,
   };

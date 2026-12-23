@@ -33,6 +33,8 @@ export type SituationInput = {
   hasCase: boolean;
   theoryExamAt: string | null;
   manualBlock: boolean;
+  /** Prenotazioni ferme per guide non pagate (`unpaid_threshold`): si sblocca pagando. */
+  unpaidBlock: boolean;
   hasNextExam: boolean;
   /** Esame di guida passato, senza esito e senza guide dopo. */
   examToRecord: boolean;
@@ -54,6 +56,7 @@ export type HeroKind =
   | "theory-exam"
   | "theory-done"
   | "blocked"
+  | "unpaid"
   | "exam"
   | "exam-outcome"
   | "ready"
@@ -61,8 +64,8 @@ export type HeroKind =
   | "no-lesson"
   | "licensed";
 
-export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz";
-export type StepKind = "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
+export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz" | "unpaid";
+export type StepKind = "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
 
 export type Situation = {
   hero: { kind: HeroKind; action: SituationAction | null };
@@ -133,17 +136,23 @@ export function studentSituation(i: SituationInput): Situation {
   } else if (i.phase === "PATENTATO") {
     hero = { kind: "licensed", action: null };
   } else {
-    hero = i.manualBlock
-      ? { kind: "blocked", action: "unblock" }
-      : i.hasNextExam
-        ? { kind: "exam", action: "agenda" }
-        : i.examToRecord
-          ? { kind: "exam-outcome", action: "outcome" }
-          : i.examReady
-            ? { kind: "ready", action: "book-exam" }
-            : { kind: i.hasUpcoming ? "lesson" : "no-lesson", action: "book" };
+    if (i.manualBlock) hero = { kind: "blocked", action: "unblock" };
+    else if (i.unpaidBlock) hero = { kind: "unpaid", action: "unpaid" };
+    else if (i.hasNextExam) hero = { kind: "exam", action: "agenda" };
+    else if (i.examToRecord) hero = { kind: "exam-outcome", action: "outcome" };
+    else if (i.examReady) hero = { kind: "ready", action: "book-exam" };
+    else hero = { kind: i.hasUpcoming ? "lesson" : "no-lesson", action: "book" };
+    // col blocco in cima l'esame scende nei passi, non sparisce
+    if (hero.kind === "blocked" || hero.kind === "unpaid") {
+      if (i.hasNextExam) steps.push({ kind: "exam", action: "agenda" });
+      else if (i.examToRecord) steps.push({ kind: "exam-outcome", action: "outcome" });
+      else if (i.examReady) steps.push({ kind: "book-exam", action: "book-exam" });
+    }
     if (hero.kind === "lesson" || hero.kind === "no-lesson") steps.push({ kind: "ready", action: i.hoursDone ? "ready" : null });
   }
+  // un blocco si vede sempre: se la protagonista è un'altra, è un passo
+  if (i.manualBlock && hero.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });
+  if (i.unpaidBlock && hero.kind !== "unpaid") steps.push({ kind: "unpaid", action: "unpaid" });
   if (dossier?.incomplete && !dossier.awaitingGo) steps.push({ kind: "dossier", action: "dossier" });
 
   return {
@@ -152,7 +161,7 @@ export function studentSituation(i: SituationInput): Situation {
     drives,
     showGuides: drives || i.hasLessons,
     showQuiz: theoryOn && ((i.phase === "TEORIA" && !waits) || i.hasQuizHistory),
-    showBookingData: i.phase === "PRATICA" || i.phase === "PATENTATO" || i.manualBlock,
+    showBookingData: i.phase === "PRATICA" || i.phase === "PATENTATO" || i.manualBlock || i.unpaidBlock,
     canGrantSeat,
   };
 }

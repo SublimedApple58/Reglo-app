@@ -2,7 +2,7 @@
 
 /**
  * La scheda allievo: grande dialog sopra la lista (piano ui/009 fasi 18-19).
- * A sinistra l'identità, ferma; a destra le pill (Panoramica, Guide, Quiz,
+ * A sinistra l'identità, ferma; a destra le tab (Panoramica, Guide, Quiz,
  * Fascicolo) e, sopra, le sotto-viste con la freccia indietro (`useStack`).
  * Il piede c'è solo nelle sotto-viste che salvano qualcosa.
  */
@@ -627,8 +627,7 @@ export function StudentDialog({
 
   /* ── testata ──────────────────────────────────────────────────────────── */
   const manualBlock = blocked && blockReason !== "unpaid_threshold";
-  // blocco manuale e «pronto per l'esame» sono la card in evidenza: qui solo ciò che lì non c'è
-  const flag = blocked && !manualBlock ? "Bloccato per guide non pagate" : null;
+  const unpaidBlock = blocked && blockReason === "unpaid_threshold";
 
   /* ── quello che serve al punto della situazione ─────────────── */
   const exam = reg?.nextExam ?? null;
@@ -662,6 +661,7 @@ export function StudentDialog({
     hasCase: Boolean(reg?.activeCase),
     theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
     manualBlock,
+    unpaidBlock,
     hasNextExam: Boolean(exam),
     examToRecord: Boolean(examToRecord),
     examReady,
@@ -672,15 +672,17 @@ export function StudentDialog({
     now,
   });
   const { drives, showBookingData } = situation;
+  const hours = summary ? hoursFigure(summary) : null;
+  // finché non guida, le ore contano solo se ne ha già fatte
+  const hoursMatter = drives || ((phase === "PRATICA" || phase === "PATENTATO") && (hours?.ratio ?? 0) > 0);
 
   /* ── tessere ──────────────────────────────────────────────────────────── */
-  const hours = summary ? hoursFigure(summary) : null;
   const tiles: Array<{ k: Sheet; title: string; text: string | null }> = [
     {
       k: "percorso",
       
       title: "Percorso",
-      text: [situation.showGuides ? hours?.long : null, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
+      text: [hoursMatter ? hours?.long : null, license.licenseCategory ? pathLabel(license) : null, PHASE_LABEL[phase]].filter(Boolean).join(" · "),
     },
     ...(showBookingData ? [{ k: "prenotazioni" as Sheet, title: "Prenotazioni", text: reg ? bookingsLine(reg, assignedName) : null }] : []),
     ...(hasCredits(mode) && (showBookingData || (credits?.availableCredits ?? 0) > 0) ? [{ k: "crediti" as Sheet, title: "Crediti", text: profile ? creditsLine(credits) || "Nessun credito" : null }] : []),
@@ -1499,6 +1501,8 @@ export function StudentDialog({
         return setTab("fascicolo");
       case "quiz":
         return setTab("quiz");
+      case "unpaid":
+        return push({ k: "guides", f: "unpaid" });
     }
   };
   const ACTION_LABEL: Record<SituationAction, string> = {
@@ -1516,6 +1520,7 @@ export function StudentDialog({
     ready: "Segna pronto",
     dossier: "Vedi",
     quiz: "Vedi",
+    unpaid: "Vedi le guide",
   };
   const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready" };
   const theoryAt = reg?.theoryExamAt ?? row?.theoryExamAt ?? null;
@@ -1523,6 +1528,7 @@ export function StudentDialog({
   const dayOf = (iso: string) => weekdayLong(iso).replace(/^./, (c) => c.toLowerCase());
   const missingCount = fasc ? fasc.missingTitles.length + fasc.sentBack.length : 0;
   const stuckGo = situation.hero.kind === "go" && situation.hero.action !== "go";
+  const unpaidTitle = dueCount > 1 ? `${dueCount} guide da pagare` : dueCount === 1 ? "1 guida da pagare" : "Guide da pagare";
   const heroOf = (): { img: string; title: string; text: string } => {
     const v2 = (n: string) => `/images/v2/3d/${n}@3x.png`;
     switch (situation.hero.kind) {
@@ -1558,6 +1564,8 @@ export function StudentDialog({
         return { img: v2("calendario"), title: "Com'è andata la teoria?", text: theoryAt ? `L'esame era ${dayOf(theoryAt)}` : "" };
       case "blocked":
         return { img: v2("barriera"), title: "Prenotazioni bloccate", text: blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}` };
+      case "unpaid":
+        return { img: v2("barriera"), title: unpaidTitle, text: "Finché non paga non prenota dall'app" };
       case "exam":
         return { img: "/images/3d/esame-3d.png", title: `Esame ${exam ? dayOf(exam.startsAt) : ""}`, text: exam ? [timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ") : "" };
       case "exam-outcome":
@@ -1605,6 +1613,16 @@ export function StudentDialog({
               text: fasc?.missingTitles.length ? fasc.missingTitles.map((t, n) => (n ? t.replace(/^./, (c) => c.toLowerCase()) : t)).join(", ") : (fasc?.sentBack.map((r) => r.message).join(" ") ?? ""),
             }
           : null;
+      case "blocked":
+        return { title: "Prenotazioni bloccate", text: blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}` };
+      case "unpaid":
+        return { title: unpaidTitle, text: "Finché non paga non prenota dall'app" };
+      case "exam":
+        return { title: "Esame", text: exam ? `${weekdayLong(exam.startsAt)}, ${timeOf(exam.startsAt)}` : "" };
+      case "exam-outcome":
+        return { title: "Com'è andato l'esame?", text: examToRecord ? `Era ${dayOf(examToRecord.startsAt)}` : "" };
+      case "book-exam":
+        return { title: "Pronto per l'esame", text: reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data" };
       case "go":
         return { title: "Poi dagli il via", text: "Entra nell'app" };
       case "seat":
@@ -1616,7 +1634,7 @@ export function StudentDialog({
       case "theory-date":
         return { title: "Non è passato?", text: "Fissa un'altra data" };
       case "quiz":
-        return { title: "Quiz", text: readiness != null ? `${readiness}% di preparazione` : "Ancora nessun quiz" };
+        return { title: "Quiz", text: quizData.data?.detail?.examsTaken ? `${quizData.data.detail.examsPassed} ${quizData.data.detail.examsPassed === 1 ? "simulazione passata" : "simulazioni passate"} su ${quizData.data.detail.examsTaken}` : "Ancora nessuna simulazione" };
       case "ready":
         return {
           title: "Pronto per l'esame",
@@ -1633,8 +1651,24 @@ export function StudentDialog({
     return t ? [{ ...x, ...t }] : [];
   });
   // l'esame o la guida in evidenza non si ripete sotto
-  const others = (upcoming ?? []).filter((l) => (situation.hero.kind === "lesson" ? l.id !== next?.id : situation.hero.kind === "exam" ? l.id !== exam?.appointmentId : true));
+  const others = (upcoming ?? []).filter((l) => (situation.hero.kind === "lesson" ? l.id !== next?.id : l.id !== exam?.appointmentId));
   const canBookBelow = drives && heroAction !== "book";
+
+  /* i numeri della fase: quiz finché studia, ore quando guida; quelli vuoti non ci sono */
+  const quizDetail = readiness != null ? quizData.data?.detail ?? null : null;
+  const figures: Array<{ label: string; value: string; ratio?: number; note?: string }> = [
+    ...(phase === "TEORIA" && quizDetail
+      ? [
+          { label: "Preparazione quiz", value: `${readiness}%`, ratio: Math.min(1, (readiness ?? 0) / 100) },
+          { label: "Domande fatte", value: `${quizDetail.coverage.attemptedCount} di ${quizDetail.coverage.totalQuestions}` },
+        ]
+      : []),
+    ...(hoursMatter && hours
+      ? [hours.done ? { label: hours.label, value: hours.value, note: "Obbligo raggiunto" } : { label: hours.label, value: hours.value, ratio: hours.ratio }]
+      : []),
+    ...((phase === "PRATICA" || phase === "PATENTATO") && lessons.length ? [{ label: "Guide in tutto", value: String(lessons.length) }] : []),
+    ...(manual && dueCount > 0 ? [{ label: "Da pagare", value: String(dueCount) }] : []),
+  ];
 
   const aside = (
     <>
@@ -1642,36 +1676,22 @@ export function StudentDialog({
         <Face name={name} src={photoUrl} size={128} />
         <div className={d.name}>{name}</div>
         <div className={d.meta}>{meta}</div>
-        {flag && <div className={d.flag}>{flag}</div>}
       </div>
-      <div className={cn(d.figures, !situation.showGuides && readiness == null && d.figuresNone)}>
-        {situation.showGuides && (
-          <>
+      <div className={cn(d.figures, !figures.length && d.figuresNone)}>
+        {figures.map((f) => (
+          <React.Fragment key={f.label}>
             <div className={d.figure}>
-              <span>{hours?.label ?? "Ore di guida"}</span>
-              <b>{hours ? hours.short.replace("/", " di ") : "—"}</b>
+              <span>{f.label}</span>
+              <b>{f.value}</b>
             </div>
-            <span className={d.meter} aria-hidden>
-              <i style={{ transform: `scaleX(${hours?.ratio ?? 0})` }} />
-            </span>
-            <div className={d.figure}>
-              <span>Guide in tutto</span>
-              <b>{lessons.length}</b>
-            </div>
-          </>
-        )}
-        {manual && situation.showGuides && (
-          <div className={d.figure}>
-            <span>Da pagare</span>
-            <b>{dueCount}</b>
-          </div>
-        )}
-        {readiness != null && (
-          <div className={d.figure}>
-            <span>Preparazione quiz</span>
-            <b>{readiness}%</b>
-          </div>
-        )}
+            {f.note ? <span className={d.reached}>{f.note}</span> : null}
+            {f.ratio != null ? (
+              <span className={d.meter} aria-hidden>
+                <i style={{ transform: `scaleX(${f.ratio})` }} />
+              </span>
+            ) : null}
+          </React.Fragment>
+        ))}
       </div>
       <div className={d.facts}>
         <div className={d.fact}>
@@ -1718,7 +1738,6 @@ export function StudentDialog({
       label: "Panoramica",
       content: (
         <>
-          {hero}
           {steps.length ? (
             <Section title="Prossimi passi" testId="student-steps">
               {steps.map((x) => (
@@ -1813,7 +1832,7 @@ export function StudentDialog({
             key: "fascicolo" as const,
             label: "Fascicolo",
             content: (
-              <FascicoloTab view={fascicolo.view} reload={fascicolo.reload} onEntry={(key) => push({ k: "entry", key })} onGiveGo={giveGo} onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })} />
+              <FascicoloTab view={fascicolo.view} reload={fascicolo.reload} onEntry={(key) => push({ k: "entry", key })} onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })} />
             ),
           },
         ]
@@ -1897,8 +1916,7 @@ export function StudentDialog({
         <DialogSkeleton
           name={name}
           meta={meta}
-          flag={flag}
-          figures={situation.showGuides ? [hours?.label ?? "Ore di guida", "Guide in tutto", ...(manual ? ["Da pagare"] : [])] : []}
+          figures={figures.map((x) => x.label)}
           facts={[person?.email || "Nessuna email", phone || "Nessun telefono", appLine ?? "Usa l'app", ...(locations.length ? ["Sede dell'autoscuola"] : [])]}
           steps={gestionale && phase === "AWAITING" ? 1 : steps.length}
           lessons={canBookBelow}
@@ -1910,7 +1928,7 @@ export function StudentDialog({
         />
       }
     >
-      <TabsLayer label="Scheda allievo" tabs={tabs} value={tab} onChange={setTab} covered={nav.depth > 0} />
+      <TabsLayer lead={hero} label="Scheda allievo" tabs={tabs} value={tab} onChange={setTab} covered={nav.depth > 0} />
       {nav.items.map((it) => (
         <React.Fragment key={it.id}>{renderRoute(it.route, { open: it.open, covered: it.covered, initial: it.initial })}</React.Fragment>
       ))}

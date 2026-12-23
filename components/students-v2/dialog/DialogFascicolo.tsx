@@ -5,9 +5,9 @@
  * fase 5). Anteprime `f-lista` e `f-voce`.
  *
  * Stessi dati della tab di oggi (GET `/api/students/[id]/fascicolo`, REG-865),
- * avviati all'apertura della scheda e tenuti in cache per allievo. In cima una
- * sola card in evidenza (cosa guardare, oppure «Dai il via»), poi «Dati» e
- * «Documenti e firme» in due colonne; in fondo il via e «Blocca l'app».
+ * avviati all'apertura della scheda e tenuti in cache per allievo. «Dati» e
+ * «Documenti e firme» in due colonne; in fondo «Blocca l'app». Cosa guardare e
+ * «Dai il via» stanno nella protagonista della scheda, sopra le pill.
  *
  * La voce si apre nel pannello unico con il corpo di oggi (`EntryBody`, campi,
  * caricamenti, «Chiedi di rifare»): stesse scritture, stesso ordine. Dopo un
@@ -55,8 +55,6 @@ export function useFascicolo(studentId: string, enabled: boolean, reloadKey: unk
   return { view, reload };
 }
 
-type Actions = { onEntry: (key: string) => void; onGiveGo: (goNote: string | null, view: StaffFascicolo) => void };
-
 function FascRow({ r, onEntry }: { r: FascicoloRow; onEntry: (key: string) => void }) {
   return (
     <button type="button" className={cn(t.item, !r.entry && t.itemStatic)} onClick={r.entry ? () => onEntry(r.entry!) : undefined} tabIndex={r.entry ? 0 : -1}>
@@ -76,7 +74,7 @@ export function EntryView({ view, entryKey, onSaved, onBack, ...layer }: { view:
   );
 }
 
-export function FascicoloTab({ view, reload, onEntry, onGiveGo, onBlock }: { view: StaffFascicolo | null | undefined; reload: () => Promise<unknown>; onBlock: (view: StaffFascicolo) => void } & Actions) {
+export function FascicoloTab({ view, reload, onEntry, onBlock }: { view: StaffFascicolo | null | undefined; reload: () => Promise<unknown>; onEntry: (key: string) => void; onBlock: (view: StaffFascicolo) => void }) {
   if (view === undefined) return null; // lo skeleton lo tiene la scheda (`Reveal`)
   if (view === null)
     return (
@@ -88,44 +86,11 @@ export function FascicoloTab({ view, reload, onEntry, onGiveGo, onBlock }: { vie
       </div>
     );
 
-  const { lead, sections } = view;
+  const { sections } = view;
   const row = (r: FascicoloRow) => <FascRow key={r.id} r={r} onEntry={onEntry} />;
-  /* una riga sola: cosa manca sta già sotto, in «Dati» e «Documenti e firme» */
-  const { load, redo } = view.todoCount;
-  const things = (n: number) => (n === 1 ? "1 cosa" : `${n} cose`);
-  const leadText =
-    lead.kind === "review"
-      ? lead.text
-      : lead.kind === "complete"
-        ? null
-        : lead.kind === "go" && lead.complete
-          ? "Manca solo il tuo via"
-          : load
-            ? `${things(load)} da caricare dall'app${redo ? `, ${redo} da rifare` : ""}`
-            : redo
-              ? `${things(redo)} da rifare dall'app`
-              : lead.text;
-  const heroCta =
-    lead.kind === "review" ? (
-      <Btn variant="primary" size="lg" onClick={() => onEntry(lead.entry)}>
-        {lead.cta}
-      </Btn>
-    ) : lead.kind === "go" ? (
-      <Btn variant="primary" size="lg" onClick={() => onGiveGo(view.goNote, view)}>
-        Dai il via
-      </Btn>
-    ) : null;
 
   return (
     <div className={t.pane}>
-      <div key={`${lead.kind}:${lead.title}`} className={cn(t.hero, t.fade)}>
-        <div>
-          <h3>{lead.title}</h3>
-          {leadText && <p>{leadText}</p>}
-        </div>
-        {heroCta}
-      </div>
-
       <div className={t.cols}>
         <section>
           <h3 className={t.colTitle}>Dati</h3>

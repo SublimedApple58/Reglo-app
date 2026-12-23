@@ -170,22 +170,29 @@ export const hoursNum = (minutes: number) => {
   return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
 };
 
-/** «2/6» nella card, «2 di 6 ore» nelle tessere. Senza obbligo in ore: le guide. */
+/** «2/6» nella card, «2 di 6 ore» nelle tessere. Obbligo raggiunto: solo quante ne ha fatte. Senza obbligo in ore: le guide. */
 export function hoursFigure(summary: Register["summary"] | Student["summary"]) {
   if (summary.requiredMinutes != null && summary.completedMinutes != null) {
     const done = hoursNum(summary.completedMinutes);
     const req = hoursNum(summary.requiredMinutes);
+    const over = summary.requiredMinutes > 0 && summary.completedMinutes >= summary.requiredMinutes;
+    const unit = done === "1" ? "ora" : "ore";
     return {
-      short: `${done}/${req}`,
+      done: over,
+      short: over ? done : `${done}/${req}`,
+      value: over ? `${done} ${unit}` : `${done} di ${req}`,
       label: "Ore di guida",
-      long: `${done} di ${req} ore`,
+      long: over ? `${done} ${unit} di guida` : `${done} di ${req} ore`,
       ratio: summary.requiredMinutes > 0 ? Math.min(1, summary.completedMinutes / summary.requiredMinutes) : 0,
     };
   }
+  const over = summary.requiredLessons > 0 && summary.completedLessons >= summary.requiredLessons;
   return {
-    short: summary.requiredLessons > 0 ? `${summary.completedLessons}/${summary.requiredLessons}` : String(summary.completedLessons),
+    done: over,
+    value: summary.requiredLessons > 0 && !over ? `${summary.completedLessons} di ${summary.requiredLessons}` : String(summary.completedLessons),
+    short: summary.requiredLessons > 0 && !over ? `${summary.completedLessons}/${summary.requiredLessons}` : String(summary.completedLessons),
     label: "Guide fatte",
-    long: summary.requiredLessons > 0 ? `${summary.completedLessons} di ${summary.requiredLessons} guide` : `${summary.completedLessons} guide`,
+    long: summary.requiredLessons > 0 && !over ? `${summary.completedLessons} di ${summary.requiredLessons} guide` : `${summary.completedLessons} guide`,
     ratio: summary.requiredLessons > 0 ? Math.min(1, summary.completedLessons / summary.requiredLessons) : 0,
   };
 }

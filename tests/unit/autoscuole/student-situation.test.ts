@@ -10,6 +10,7 @@ const base: SituationInput = {
   hasCase: true,
   theoryExamAt: null,
   manualBlock: false,
+  unpaidBlock: false,
   hasNextExam: false,
   examToRecord: false,
   examReady: false,
@@ -79,6 +80,18 @@ describe("il punto della situazione dell'allievo", () => {
     expect(run({ hasUpcoming: true }).hero).toEqual({ kind: "lesson", action: "book" });
     expect(run({}).hero).toEqual({ kind: "no-lesson", action: "book" });
     expect(run(all).drives).toBe(true);
+  });
+
+  it("il blocco per guide non pagate sta sopra l'esame, che scende nei passi", () => {
+    const s = run({ unpaidBlock: true, examReady: true });
+    expect(s.hero).toEqual({ kind: "unpaid", action: "unpaid" });
+    expect(s.steps).toEqual([{ kind: "book-exam", action: "book-exam" }]);
+    expect(run({ unpaidBlock: true, hasNextExam: true }).steps).toEqual([{ kind: "exam", action: "agenda" }]);
+  });
+
+  it("un blocco si vede sempre: se aspetta il via è un passo", () => {
+    expect(kinds(run({ gestionale: true, dossier, unpaidBlock: true }))).toEqual(["missing", "unpaid"]);
+    expect(kinds(run({ phase: "TEORIA", hasSeat: true, manualBlock: true }))).toContain("blocked");
   });
 
   it("«Segna pronto» solo a ore finite", () => {

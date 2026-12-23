@@ -148,16 +148,24 @@ export function ProfileDialog({
 }
 
 /** L'impalcatura del dialog per lo skeleton: stesse colonne, stesse misure. */
-export function DialogFrame({ aside, tabs, children, style }: { aside: React.ReactNode; tabs?: React.ReactNode; children: React.ReactNode; style?: React.CSSProperties }) {
+export function DialogFrame({ aside, lead, tabs, children, style }: { aside: React.ReactNode; lead?: React.ReactNode; tabs?: React.ReactNode; children: React.ReactNode; style?: React.CSSProperties }) {
   const desktop = useIsDesktop();
   return (
     <div className={d.cols} style={style} aria-busy="true">
       {desktop ? <aside className={d.side}>{aside}</aside> : null}
       <div className={d.main}>
         <div className={d.layer}>
-          <div className={cn(d.bar, tabs ? d.barTabs : null)}>{desktop ? tabs : null}</div>
+          {desktop && tabs ? (
+            <div className={d.lead}>
+              {lead}
+              {tabs}
+            </div>
+          ) : (
+            <div className={d.bar} />
+          )}
           <div className={d.scroll} style={{ overflow: "hidden" }}>
             {!desktop ? <div className={d.asideIn}>{aside}</div> : null}
+            {!desktop ? lead : null}
             {!desktop && tabs ? <div className={d.sticky}>{tabs}</div> : null}
             {children}
           </div>
@@ -219,18 +227,21 @@ export function Layer({
 }
 
 /**
- * Il livello di base con le pill in cima (Panoramica, Guide, …). Le viste sono
+ * Il livello di base: in cima `lead` (la protagonista, vale per tutte le viste),
+ * sotto le pill (Panoramica, Guide, …), ferme tutte e due. Le viste sono
  * tutte montate, una sopra l'altra: al tocco si scambiano in dissolvenza (180 ms)
  * e ognuna tiene il suo scorrimento. Il dialog non cambia mai altezza.
  * Sotto 1024 l'identità scorre con la pagina e le pill restano in cima.
  */
 export function TabsLayer<T extends string>({
+  lead,
   tabs,
   value,
   onChange,
   covered,
   label,
 }: {
+  lead?: React.ReactNode;
   tabs: Array<{ key: T; label: string; content: React.ReactNode }>;
   value: T;
   onChange: (key: T) => void;
@@ -246,10 +257,18 @@ export function TabsLayer<T extends string>({
   ));
   return (
     <div className={d.layer} data-state={covered ? "under" : "in"} inert={covered || undefined}>
-      <div className={cn(d.bar, d.barTabs)}>{asideIn ? null : pills}</div>
+      {asideIn ? (
+        <div className={d.bar} />
+      ) : (
+        <div className={d.lead}>
+          {lead}
+          {pills}
+        </div>
+      )}
       {asideIn ? (
         <div className={d.scroll}>
           <div className={d.asideIn}>{asideIn}</div>
+          {lead}
           <div className={d.sticky}>{pills}</div>
           {panes}
         </div>
