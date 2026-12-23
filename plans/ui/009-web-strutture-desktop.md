@@ -22,8 +22,26 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
 9. **Utenti** e il resto.
 
 ## Stato
-- **Fatto**: —
-- **In corso**: Fase 1, Impostazioni.
-- **Prossimo passo**: in `AutoscuoleResourcesPage.tsx`, overlay sotto la testata dell'app, via card del profilo e «Fatto»; ship e cattura.
-- **Decisioni**: il piano 008 (gerarchia: card protagonista solo se c'è da fare, righe a peso regolare, azioni come bottoni grigi) resta valido; questo piano cambia solo le strutture.
-- **File toccati**: —
+- **Fatto** (su staging, commit `4e0d74ef`, deploy in verifica):
+  - Impostazioni: navigazione laterale senza card del profilo e senza chevron, sotto la testata della web app (via «Fatto»).
+  - Istruttori e Veicoli: elenco a sinistra e scheda a destra, sempre una aperta; le opzioni dei veicoli sono una voce dell'elenco.
+  - Sala quiz: postazioni in tabella.
+  - Segretaria spenta: due colonne, con una chiamata d'esempio a destra.
+  - Road dal vivo: elenco «In giro adesso» accanto alla mappa; lo stato vuoto è una riga.
+  - Ore guida: cruscotto con numeri in riga, grafico largo e tabella ordinabile; la card delle cancellazioni tardive è diventata una colonna.
+  - Utenti: tabella con gli inviti in cima.
+  - Allievi: tabella con colonne ordinabili.
+  - Scheda allievo: righe «voce · valore · Modifica» che aprono il pannello laterale.
+  - Ovunque la card in evidenza è una striscia sul desktop (`LeadCard`, lead di Allievi, «Da pagare» della scheda).
+- **In corso**: verifica del deploy e catture in `/tmp/hiro-anteprime/web-desktop/`.
+- **Prossimo passo**: guardare le catture e correggere quello che sembra ancora telefono.
+- **Decisioni**:
+  - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
+  - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
+  - Le pagine overlay (Impostazioni, Ore guida) partono sotto la testata, a `top-16 md:top-[84px]`.
+- **File toccati**:
+  - `AutoscuoleResourcesPage.tsx`, `tabs/InstructorsTab.tsx`, `tabs/VehiclesTab.tsx`, `SalaQuizSettingsPane.tsx`
+  - `VoiceInactiveState.tsx`, `AutoscuoleVoicePage.tsx`, `VoiceSettingsPane.tsx`
+  - `road/RoadLiveView.tsx`, `AutoscuoleOreGuidaPage.tsx`, `AdminUsers/AdminUsersPage.tsx`
+  - `students-v2/views.tsx`, `students.module.css`, `StudentProfile.tsx`, `profile.module.css`
+  - `ui/v2/lead.tsx`, `BusinessInfoPane.tsx`, `MaintenanceSection.tsx`
