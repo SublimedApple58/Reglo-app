@@ -276,11 +276,11 @@ function StudentsTable({
               <tr
                 key={st.id}
                 aria-selected={canSelect ? on : undefined}
+                data-on={on || undefined}
                 onPointerEnter={selecting ? undefined : () => prefetchProfile(st.id)}
                 onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
                 className={cn(
-                  "group cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2",
-                  on ? "bg-[#f2f2f2]" : "hover:bg-tile",
+                  "group v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink",
                 )}
               >
                 {canSelect ? (
@@ -290,7 +290,7 @@ function StudentsTable({
                 ) : null}
                 <td className="py-3 pr-4">
                   <span className="flex min-w-0 items-center gap-3">
-                    <Face name={name} size={40} />
+                    <Face name={name} userId={st.id} size={40} />
                     <TruncText text={name} />
                   </span>
                 </td>
@@ -410,7 +410,7 @@ const StudentRow = React.memo(function StudentRow({
             <CheckMark />
           </span>
         ) : (
-          <Face name={name} size={48} />
+          <Face name={name} userId={st.id} size={48} />
         )}
       </span>
       <span style={{ minWidth: 0 }}>
@@ -437,7 +437,7 @@ function isGoodNews(st: Student) {
 function urgentOf(st: Student): string | null {
   if (st.bookingBlocked)
     return st.bookingBlockReason === "unpaid_threshold" ? "Bloccato per guide non pagate" : "Prenotazioni bloccate";
-  if (st.neverAccessed) return "Non è mai entrato nell'app";
+  if (st.neverAccessed) return "Non usa ancora l'app";
   if (st.examReady && st.studentPhase === "PRATICA") return "Pronto per l'esame";
   return null;
 }
@@ -583,7 +583,7 @@ export function AwaitingList({
             onClick={() => onOpen(st.id)}
             onKeyDown={(e) => (e.key === "Enter" ? onOpen(st.id) : undefined)}
           >
-            <Face name={name} size={48} />
+            <Face name={name} userId={st.id} size={48} />
             <span style={{ minWidth: 0 }}>
               <span className={s.nm} style={{ display: "block" }}>
                 {name}
@@ -845,14 +845,14 @@ export function LateView({
                     <tr
                       key={c.id}
                       onClick={() => onDetail(c)}
+                      data-on={openId === c.id || undefined}
                       className={cn(
-                        "cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2",
-                        openId === c.id ? "bg-tile" : "hover:bg-tile",
+                        "v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink",
                       )}
                     >
                       <td className="py-3 pr-4">
                         <span className="flex min-w-0 items-center gap-3">
-                          <Face name={name} size={40} />
+                          <Face name={name} userId={c.studentId} size={40} />
                           <span className="min-w-0">
                             <span className="block truncate">{name}</span>
                             {c.studentLateCancellationsCount > 1 ? (
@@ -905,11 +905,11 @@ export function LateView({
                     <tr
                       key={c.id}
                       onClick={() => onOpen(c.studentId)}
-                      className="cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2 hover:bg-tile"
+                      className="v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink"
                     >
                       <td className="py-3 pr-4">
                         <span className="flex min-w-0 items-center gap-3">
-                          <Face name={name} size={40} />
+                          <Face name={name} userId={c.studentId} size={40} />
                           <span className="truncate">{name}</span>
                         </span>
                       </td>
@@ -942,7 +942,7 @@ export function LateView({
         const name = nameOfLate(c.studentName);
         return (
           <button key={c.id} type="button" className={cn(s.trow, openId === c.id && s.trowOn)} onClick={() => onDetail(c)}>
-            <Face name={name} size={48} />
+            <Face name={name} userId={c.studentId} size={48} />
             <span style={{ minWidth: 0 }}>
               <span className={s.nm} style={{ display: "block" }}>
                 {name}
@@ -967,7 +967,7 @@ export function LateView({
             const outcome = c.creditRefunded ? "Credito restituito" : DECIDED[c.action];
             return (
               <button key={c.id} type="button" className={s.trow} onClick={() => onOpen(c.studentId)}>
-                <Face name={name} size={48} />
+                <Face name={name} userId={c.studentId} size={48} />
                 <span style={{ minWidth: 0 }}>
                   <span className={s.nm} style={{ display: "block" }}>
                     {name}
@@ -1105,7 +1105,7 @@ export function FormerView({
             onClick={() => onOpen(r.userId, !name)}
           >
             {name ? (
-              <Face name={name} size={48} />
+              <Face name={name} userId={r.userId} size={48} />
             ) : (
               <span className={s.cb} style={{ width: 40, height: 40, borderRadius: 20, boxShadow: "none", background: "#f2f2f2", color: "#6a6a6a" }}>
                 ?

@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import Image from "next/image";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
@@ -74,14 +75,6 @@ const formatLessonDate = (iso: string): string =>
     month: "short",
     timeZone: "Europe/Rome",
   });
-
-const initialsOf = (name: string): string =>
-  name
-    .replace(/^Autoscuola\s+/i, "")
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? "")
-    .join("");
 
 /** Chip codice contabile (navy su #F0F0F0, radius 6 — dal prototipo). */
 function CodeChip({ code, small }: { code: string; small?: boolean }) {
@@ -433,9 +426,7 @@ export function ConsorzioBillingPage() {
                   onClick={() => toggleExpanded(group.schoolId)}
                   className="flex h-[68px] w-full cursor-pointer items-center gap-3.5 text-left"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[12px] font-bold text-[#444444]">
-                    {initialsOf(group.schoolName)}
-                  </div>
+                  <NameAvatar name={group.schoolName} size={40} />
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[15.5px] font-semibold text-[#222222]">
                       {group.schoolName}

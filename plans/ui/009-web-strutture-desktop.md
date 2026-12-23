@@ -68,14 +68,16 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 13 (pannello guida), 15 (Notifiche aprono l'Agenda sul giorno), 16 (Istruttori e Veicoli) verificate su staging.
   - Fase 17: `components/ui/v2/toggle.tsx` unico (via `InlineToggle`, `ToggleChip` e lo `.sw` del kit); segmentato, pill, `Btn` del kit, campi, casella, X e freccia allineati (commit `7e3af5c5`).
   - Review 02 di Tiziano (23/12): scheda allievo rifatta (testata, numeri, da pagare a righe, tab Guide), segmentato unico, hover sobri, una sola CTA primaria per pagina, pill attive di nuovo nere, skeleton totale con `Reveal` anche per scheda e tab.
-- **In corso**: niente. Fase 17 su staging, deploy `7e3af5c5` verificato, catture dei toggle fatte.
-- **Prossimo passo**: su staging `f2066895` ci sono scheda allievo, skeleton totale e CTA primaria lime in tutta la web app. Serve l'ok di Tiziano; poi le altre pagine, una alla volta, controllate sui «Principi di Tiziano». Mai produzione senza ok.
+  - Correzioni di Tiziano delle 04:44 (23/12): riga selezionata con la casella dentro (`.v2-row`), «Usa l'app» / «Non usa ancora l'app», pill per le sottosezioni e segmentato per i filtri, miniature Road in lista e copertina con «Apri su Road», card del via in una riga, volti vivi (`NameAvatar` unico, istruttori col colore delle Impostazioni).
+  - Tab Guide senza salto alla prima apertura; Road con testata, chip, colonne da desktop e skeleton totale (`road-frame.tsx`).
+- **In corso**: giro notturno sui «Principi di Tiziano».
+- **Prossimo passo**: Segretaria, poi blocco 2 (Istruttori e Veicoli, Ore guida, Utenti), blocco 3 (Sala quiz, Impostazioni, Notifiche). Ship su staging dopo ogni blocco. Mai produzione.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
   - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
   - Le pagine overlay (Impostazioni, Ore guida) partono sotto la testata, a `top-16 md:top-[84px]`.
-  - Un solo stile di pill: i filtri usano `UnderlineTabs` (capsule del mobile), mai chip con il bordo.
+  - Pill (`UnderlineTabs`) = navigazione tra sottosezioni; `SegmentedControl` = filtro dentro una sezione (Tiziano, 23/12).
   - Niente colonne vuote: Tipo (Guide), Istruttore e Da fare (Allievi), Fuori orario (Ore guida) compaiono solo se qualcuno le ha.
   - Niente card fine a se stesse: senza contenuto diventano righe («Vedi», Abbonamento senza piano).
   - Un solo comando per riga: la riga apre il pannello, le azioni (es. «Elimina voce») stanno nel pannello.

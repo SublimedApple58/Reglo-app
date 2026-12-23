@@ -24,10 +24,11 @@ import { paymentState, useExtras } from "@/components/agenda-v3/detail-data";
 import { Btn, Check, FieldInput, IconBtn, IcoChev, IcoDots, Menu, MenuItem, SidePanel, TextArea, TextLink, styles as kit } from "@/components/agenda-v3/kit";
 import { Back, LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type Appointment } from "@/components/agenda-v3/panel-kit";
 import { paymentTrailSummary } from "@/components/pages/Autoscuole/LessonPaymentTrail";
-import { LessonRoadSection, useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
+import { LessonRoadSection, StudentRoadLink, useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
+import { RouteTile, hasRoute } from "@/components/pages/Autoscuole/road/RouteTile";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Reveal } from "@/components/ui/skeleton-v2";
-import { GuidesSkeleton, rememberGuideBlocks } from "./ProfileSkeleton";
+import { GuidesSkeleton, rememberGuideShape, type GuideShape } from "./ProfileSkeleton";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   coverAppointmentWithLessonCredit,
@@ -44,7 +45,6 @@ import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import type { PayMode, ProfileLesson } from "./profile-model";
 import t from "./tabs.module.css";
 
@@ -146,6 +146,9 @@ function useEvalSheet(enabled: boolean) {
 
 /* ── la tab ──────────────────────────────────────────────────────────────── */
 
+/** Guide in vista prima di «Mostra tutte». */
+const FIRST_ROWS = 12;
+
 export function GuidesTab({
   studentId,
   firstName,
@@ -202,9 +205,12 @@ export function GuidesTab({
     return c;
   }, [sorted, manual, now]);
   const shown = React.useMemo(() => sorted.filter((l) => FILTERS.find((f) => f.k === filter)!.test(l, manual, now)), [sorted, filter, manual, now]);
+  /* le prime 12, poi «Mostra tutte»: Pagellino e «Dove sbaglia» restano a portata sotto la lista */
+  const [full, setFull] = React.useState(false);
+  const cut = !full && shown.length > FIRST_ROWS + 2;
   const months = React.useMemo(() => {
     const out: Array<{ key: string; label: string; rows: Lesson[] }> = [];
-    for (const l of shown) {
+    for (const l of cut ? shown.slice(0, FIRST_ROWS) : shown) {
       const d = new Date(l.startsAt);
       const key = `${d.getFullYear()}-${d.getMonth()}`;
       const last = out[out.length - 1];
@@ -212,7 +218,7 @@ export function GuidesTab({
       else out.push({ key, label: `${cap(MONTHS[d.getMonth()])}${yearTail(d)}`, rows: [l] });
     }
     return out;
-  }, [shown]);
+  }, [shown, cut]);
 
   /* in cima: «Dove sbaglia» (Road) e «Pagellino» */
   const hotspots = React.useMemo(() => road.data?.hotspots ?? [], [road.data]);
@@ -231,9 +237,16 @@ export function GuidesTab({
   );
 
   const nLevels = levels ? Math.min(5, levels.items.filter((i) => !i.archived).length) : 0;
+  const showKind = shown.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0);
+  const showRoad = shown.some((l) => hasRoute(road.byLesson.get(l.id)?.thumb));
+  const pills = FILTERS.filter((f) => f.k === "all" || counts[f.k] > 0);
+  const shape: GuideShape | null = lessons
+    ? { months: months.map((m) => ({ label: m.label, n: m.rows.length })), kind: showKind, road: showRoad, pills: pills.map((f) => `${f.label} ${counts[f.k]}`), more: cut, levels: nLevels, spots: byKind.length }
+    : null;
+  const shapeKey = ready && filter === "all" && !full && sorted.length > 0 ? JSON.stringify(shape) : null;
   React.useEffect(() => {
-    if (ready) rememberGuideBlocks(studentId, { levels: nLevels, spots: byKind.length });
-  }, [ready, studentId, nLevels, byKind.length]);
+    if (shapeKey) rememberGuideShape(studentId, JSON.parse(shapeKey) as GuideShape);
+  }, [studentId, shapeKey]);
 
   const open = openId ? sorted.find((l) => l.id === openId) ?? null : null;
   const panelLesson = useLessonPanel({
@@ -266,12 +279,48 @@ export function GuidesTab({
 
   return (
     <>
-    <Reveal ready={ready} skeleton={<GuidesSkeleton studentId={studentId} />}>
+    <Reveal ready={ready} skeleton={<GuidesSkeleton studentId={studentId} shape={shape} />}>
     <div className={t.pane}>
+      {sorted.length === 0 ? (
+        <p className={t.empty}>Nessuna guida ancora.</p>
+      ) : (
+        <>
+          {/* titolo a sinistra, filtro a destra: pill per navigare, segmentato per filtrare (Tiziano, 23/12) */}
+          <div className={cn(t.blockHead, t.listHead)}>
+          <h3 className={t.qzTitle}>Tutte le guide</h3>
+          {pills.length > 1 && (
+            <div className={t.seg}>
+              <SegmentedControl value={filter} onChange={setFilter} options={pills.map((f) => ({ value: f.k, label: f.label, count: counts[f.k] }))} />
+            </div>
+          )}
+          </div>
+          {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
+          {desktop ? (
+            <LessonsTable key={filter} months={months} showKind={showKind} roads={showRoad ? road.byLesson : null} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
+          ) : (
+          <div key={filter} className={t.fade}>
+            {months.map((m) => (
+              <section key={m.key}>
+                <p className={t.month}>{m.label}</p>
+                {m.rows.map((l) => (
+                  <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} on={l.id === openId} onOpen={() => (setSide(null), setOpenId(l.id))} />
+                ))}
+              </section>
+            ))}
+          </div>
+          )}
+          {cut && (
+            <Btn variant="secondary" className="mt-6" onClick={() => setFull(true)}>
+              Mostra tutte ({shown.length})
+            </Btn>
+          )}
+        </>
+      )}
+
       {levels && levels.items.length > 0 && <LevelsBlock levels={levels} onAll={() => (setOpenId(null), setSide("pagellino"))} />}
 
       {byKind.length > 0 && (
-        <section className={cn(t.block, t.fade)}>
+        <section className={cn(t.block, t.below)}>
           <div className={t.blockHead}>
             <h3 className={t.qzTitle}>Dove sbaglia</h3>
             <Btn variant="secondary" onClick={() => (setOpenId(null), setSide("road"))}>
@@ -292,45 +341,6 @@ export function GuidesTab({
           </div>
         </section>
       )}
-
-      {sorted.length === 0 ? (
-        <p className={t.empty}>Nessuna guida ancora.</p>
-      ) : (
-        <>
-          {/* titolo a sinistra, filtri leggeri a destra: mai una seconda riga di schede sotto la navigazione */}
-          <div className={cn(t.blockHead, t.listHead)}>
-          <h3 className={t.qzTitle}>Tutte le guide</h3>
-          <UnderlineTabs
-            ariaLabel="Filtra le guide"
-            value={filter}
-            onChange={setFilter}
-            items={FILTERS.filter((f) => f.k === "all" || counts[f.k] > 0).map((f) => ({
-              key: f.k,
-              label: (
-                <>
-                  {f.label} <span className="tabular-nums opacity-70">{counts[f.k]}</span>
-                </>
-              ),
-            }))}
-          />
-          </div>
-          {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
-          {desktop ? (
-            <LessonsTable key={filter} months={months} showKind={shown.some((l) => isExam(l) || l.group || lessonTypes(l).length > 0)} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
-          ) : (
-          <div key={filter} className={t.fade}>
-            {months.map((m) => (
-              <section key={m.key}>
-                <p className={t.month}>{m.label}</p>
-                {m.rows.map((l) => (
-                  <LessonLine key={l.id} l={l} manual={manual} now={now} on={l.id === openId} onOpen={() => (setSide(null), setOpenId(l.id))} />
-                ))}
-              </section>
-            ))}
-          </div>
-          )}
-        </>
-      )}
     </div>
     </Reveal>
 
@@ -348,9 +358,13 @@ export function GuidesTab({
   );
 }
 
+type RoadByLesson = ReturnType<typeof useStudentRoad>["byLesson"];
+type RoadItem = NonNullable<ReturnType<RoadByLesson["get"]>>;
+
 /** Desktop: una tabella per tutte le guide, il mese come riga di sezione; la riga apre il pannello laterale. */
 function LessonsTable({
   showKind,
+  roads,
   months,
   manual,
   now,
@@ -359,6 +373,8 @@ function LessonsTable({
 }: {
   /** Colonna «Tipo» solo se almeno una guida del filtro ce l'ha; le guide normali la lasciano bianca (niente «—»). */
   showKind: boolean;
+  /** Percorsi Road per guida: la colonna c'è solo se almeno una guida ne ha uno; senza percorso la cella resta vuota. */
+  roads: RoadByLesson | null;
   months: Array<{ key: string; label: string; rows: Lesson[] }>;
   manual: boolean;
   now: number;
@@ -370,10 +386,11 @@ function LessonsTable({
       <colgroup>
         <col style={{ width: 88 }} />
         <col style={{ width: 140 }} />
-        <col style={{ width: "20%" }} />
-        <col style={{ width: showKind ? "16%" : undefined }} />
+        <col style={{ width: "18%" }} />
+        <col style={{ width: showKind ? "15%" : undefined }} />
         {showKind ? <col /> : null}
-        <col style={{ width: 170 }} />
+        {roads ? <col style={{ width: 96 }} /> : null}
+        <col style={{ width: 156 }} />
       </colgroup>
       <thead>
         <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
@@ -382,13 +399,14 @@ function LessonsTable({
           <th className="py-3 pr-4 font-normal">Istruttore</th>
           <th className="py-3 pr-4 font-normal">Veicolo</th>
           {showKind ? <th className="py-3 pr-4 font-normal">Tipo</th> : null}
+          {roads ? <th className="py-3 pr-4 font-normal">Percorso</th> : null}
           <th className="py-3 text-right font-normal">Stato</th>
         </tr>
       </thead>
       {months.map((m) => (
         <tbody key={m.key}>
           <tr>
-            <th colSpan={showKind ? 6 : 5} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">
+            <th colSpan={5 + (showKind ? 1 : 0) + (roads ? 1 : 0)} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">
               {m.label}
             </th>
           </tr>
@@ -404,11 +422,11 @@ function LessonsTable({
                 key={l.id}
                 tabIndex={0}
                 aria-selected={l.id === openId}
+                data-on={l.id === openId || undefined}
                 onClick={() => onOpen(l.id)}
                 onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen(l.id))}
                 className={cn(
-                  "cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink outline-none transition-colors duration-150 ease-v2 hover:bg-tile focus-visible:bg-tile",
-                  l.id === openId && "bg-tile",
+                  "v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink outline-none", roads && "h-[76px]",
                 )}
               >
                 <td className="py-4 pr-4 tabular-nums">
@@ -420,6 +438,11 @@ function LessonsTable({
                 <td className="truncate py-4 pr-4 text-ink-2">{l.instructorName || "—"}</td>
                 <td className="truncate py-4 pr-4 text-ink-2">{l.vehicleName || "—"}</td>
                 {showKind ? <td className="truncate py-4 pr-4 text-ink-2">{kind}</td> : null}
+                {roads ? (
+                  <td className="py-0 pr-4">
+                    {hasRoute(roads.get(l.id)?.thumb) ? <RouteTile track={roads.get(l.id)!.thumb} parts={roads.get(l.id)!.thumbParts} width={56} /> : null}
+                  </td>
+                ) : null}
                 <td className={cn("truncate py-4 text-right", state.todo ? "font-medium text-ink" : "text-ink-2")}>{state.label}</td>
               </tr>
             );
@@ -430,7 +453,7 @@ function LessonsTable({
   );
 }
 
-function LessonLine({ l, manual, now, on, onOpen }: { l: Lesson; manual: boolean; now: number; on: boolean; onOpen: () => void }) {
+function LessonLine({ l, road, manual, now, on, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; on: boolean; onOpen: () => void }) {
   const d = new Date(l.startsAt);
   const e = endOf(l);
   const state = lessonState(l, manual, now);
@@ -440,12 +463,17 @@ function LessonLine({ l, manual, now, on, onOpen }: { l: Lesson; manual: boolean
     .join(" · ");
   return (
     <button type="button" className={cn(t.lesson, on && t.lessonOn)} onClick={onOpen}>
-      <span className={t.day}>
-        <b>{d.getDate()}</b>
-        <span>{DAY_SHORT[d.getDay()]}</span>
-      </span>
+      {/* come le righe dell'app: il percorso al posto della data, che passa nel testo */}
+      {road && hasRoute(road.thumb) ? (
+        <RouteTile track={road.thumb} parts={road.thumbParts} width={56} className="h-auto w-full" />
+      ) : (
+        <span className={t.day}>
+          <b>{d.getDate()}</b>
+          <span>{DAY_SHORT[d.getDay()]}</span>
+        </span>
+      )}
       <span style={{ minWidth: 0 }}>
-        <span className={cn(t.when, isCancelled(l) && t.struck)}>{when}</span>
+        <span className={cn(t.when, isCancelled(l) && t.struck)}>{road && hasRoute(road.thumb) ? `${cap(DAY_SHORT[d.getDay()])} ${d.getDate()} · ${when}` : when}</span>
         {sub && <span className={t.sub} style={{ display: "block" }}>{sub}</span>}
       </span>
       <span className={cn(t.state, state.todo && t.todo)}>{state.label}</span>
@@ -514,7 +542,7 @@ function LevelsBlock({ levels, onAll }: { levels: { items: Level[]; average: num
   const last = items.map((i) => i.lastAt).filter(Boolean).sort().at(-1) ?? null;
   const more = items.length > weak.length || levels.notEvaluated > 0;
   return (
-    <section className={cn(t.block, t.fade)}>
+    <section className={cn(t.block, t.below)}>
       <div className={t.qzTop}>
         <div className={t.qzHero}>
           <div className={t.qzHeroTop}>
@@ -993,6 +1021,14 @@ function useLessonPanel({
     sheet: cancelSheet,
     body: (
       <>
+        {roadItem && hasRoute(roadItem.thumb) && (
+          <div className={t.cover}>
+            <RouteTile track={roadItem.thumb} parts={roadItem.thumbParts} width={400} height={240} foot={44} fluid className="rounded-none" />
+            <StudentRoadLink item={roadItem} all={roadAll} className={t.coverCta}>
+              Apri su Road
+            </StudentRoadLink>
+          </div>
+        )}
         <h2 className={kit.ptitle}>{title}</h2>
         <p className={cn(kit.psub, kit.num)}>{subtitle}</p>
         {cancelled && <p className={kit.psub}>{l.cancellationReason ? `Annullata · ${l.cancellationReason}` : "Guida annullata"}</p>}

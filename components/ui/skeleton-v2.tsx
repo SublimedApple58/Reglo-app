@@ -213,12 +213,15 @@ export function Reveal({
   skeleton,
   children,
   className,
+  keepMounted = false,
 }: {
   ready: boolean;
   skeleton: React.ReactNode;
-  /** Si disegna solo a dati pronti. */
+  /** Si disegna solo a dati pronti (con `keepMounted` anche prima, invisibile). */
   children: React.ReactNode;
   className?: string;
+  /** Il contenuto carica da sé i suoi dati: resta montato e invisibile finché non è pronto (es. le viste con la mappa). */
+  keepMounted?: boolean;
 }) {
   const [skel, setSkel] = React.useState(!ready);
   // per i primi 700 ms il contenuto ha `data-reveal`: le animazioni interne risultano già finite
@@ -240,10 +243,12 @@ export function Reveal({
   }, [ready]);
   return (
     <div className={cn("grid grid-cols-[minmax(0,1fr)]", className)}>
-      {ready ? (
+      {ready || keepMounted ? (
         <div
           data-reveal={settled ? undefined : ""}
-          style={{ gridArea: "1 / 1", animation: instant.current ? undefined : `v2-reveal ${REVEAL_MS}ms cubic-bezier(0.25,0.1,0.25,1) both` }}
+          aria-hidden={!ready || undefined}
+          inert={!ready || undefined}
+          style={{ gridArea: "1 / 1", opacity: ready ? undefined : 0, animation: !ready || instant.current ? undefined : `v2-reveal ${REVEAL_MS}ms cubic-bezier(0.25,0.1,0.25,1) both` }}
         >
           {children}
         </div>

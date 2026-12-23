@@ -3,7 +3,7 @@
 import * as React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
-import { Btn, IcoChev } from "@/components/agenda-v3/kit";
+import { Btn } from "@/components/agenda-v3/kit";
 import { roadApi, type RoadHistoryItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
 import { durationMin, groupLine, RoadCarThumb, hhmm, km, shortDay, roadSessionName } from "./road-ui";
@@ -20,15 +20,13 @@ import {
 import {
   FADE,
   FilterButton,
-  markerSummary,
   ROAD_ROW,
   ROAD_ROW_HOVER,
   RoadEmpty,
   RoadError,
   RoadFiltersSheet,
-  RoadToolbar,
-  RowsSkeleton,
 } from "./road-v2";
+import { HISTORY_COLS, HISTORY_GRID, RoadActions, RoadChips, RoadColumns, RoadViewSkeleton, useRoadReady, type RoadChip } from "./road-frame";
 
 type Page = { items: RoadHistoryItem[]; nextCursor: string | null };
 
@@ -45,10 +43,6 @@ const PERIOD_TEXT: Record<string, string> = {
   all: "Da sempre",
 };
 const DEFAULT_DAYS = "30";
-
-/** Colonne: giorno · allievo · durata · km · segnalazioni · ›. */
-const GRID =
-  "grid grid-cols-[56px_minmax(0,1fr)_16px] items-center gap-x-4 md:grid-cols-[88px_56px_minmax(0,1.3fr)_64px_80px_minmax(0,1fr)_16px]";
 
 function filtersFrom(sp: URLSearchParams | ReturnType<typeof useSearchParams>): HistoryFilters {
   const days = sp.get("days");
@@ -163,54 +157,44 @@ export function RoadHistoryView({
   const nActive = (filters.days !== DEFAULT_DAYS ? 1 : 0) + (filters.instructorId ? 1 : 0) + (filters.studentId ? 1 : 0);
   const nameOf = (list: RoadOption[] | null, id: string | null) => (id ? list?.find((o) => o.value === id)?.label ?? null : null);
 
-  const summary = [
-    PERIOD_TEXT[filters.days],
-    nameOf(instructors, filters.instructorId),
-    nameOf(students, filters.studentId),
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  useRoadReady("history", items !== null || error !== null);
+  const chips: RoadChip[] = [
+    filters.days === DEFAULT_DAYS
+      ? { key: "days", label: PERIOD_TEXT[filters.days], onClick: () => setSheet(true) }
+      : { key: "days", label: PERIOD_TEXT[filters.days], onRemove: () => setFilter("days", DEFAULT_DAYS) },
+    ...(filters.instructorId ? [{ key: "i", label: nameOf(instructors, filters.instructorId) ?? "Istruttore", onRemove: () => setFilter("instructor", null) }] : []),
+    ...(filters.studentId ? [{ key: "s", label: nameOf(students, filters.studentId) ?? "Allievo", onRemove: () => setFilter("student", null) }] : []),
+  ];
 
   return (
     <div data-testid="road-history">
-      <RoadToolbar
-        left={
-          <>
-            {summary}
-            {filtered && totals && !page?.nextCursor ? (
-              <span data-testid="road-history-totals">
-                {" · "}
-                {totals.count === 1 ? "1 guida" : `${totals.count} guide`} · {km(totals.meters)} km
-                {totals.bad ? ` · ${totals.bad} da migliorare` : ""}
-              </span>
-            ) : null}
-          </>
-        }
-        right={
-          <FilterButton
-            count={nActive}
-            onHover={warmOptions}
-            onClick={() => {
-              warmOptions();
-              setSheet(true);
-            }}
-          />
-        }
-      />
+      <RoadActions active={active}>
+        <FilterButton
+          count={nActive}
+          onHover={warmOptions}
+          onClick={() => {
+            warmOptions();
+            setSheet(true);
+          }}
+        />
+      </RoadActions>
+      <RoadChips active={active} items={chips} />
+      {filtered && totals && !page?.nextCursor ? (
+        <p className="pb-4 text-[16px] tabular-nums text-[#222222]" data-testid="road-history-totals">
+          {totals.count === 1 ? "1 guida" : `${totals.count} guide`} · {km(totals.meters)} km
+          {totals.bad ? ` · ${totals.bad} da migliorare` : ""}
+        </p>
+      ) : null}
 
       {!items && error ? <RoadError message={error} onRetry={() => setReloadTick((t) => t + 1)} /> : null}
-      {!items && !error ? (
-        <div className="border-t border-[#ebebeb]">
-          <RowsSkeleton car />
-        </div>
-      ) : null}
+      {!items && !error ? <RoadViewSkeleton view="history" /> : null}
       {items && items.length === 0 ? (
         <RoadEmpty
           title="Nessuna guida registrata"
           action={
             nActive ? (
               <Btn
-                variant="outline"
+                variant="secondary"
                 onClick={() => router.replace(`${pathname}?view=history`, { scroll: false })}
               >
                 Togli i filtri
@@ -223,7 +207,8 @@ export function RoadHistoryView({
       ) : null}
 
       {items && items.length ? (
-        <div key={key} className={cn("border-t border-[#ebebeb]", FADE)}>
+        <div key={key} className={FADE}>
+          <RoadColumns grid={HISTORY_GRID} cols={HISTORY_COLS} />
           {items.map((s) => {
             const name = roadSessionName(s.lesson);
             const yard = s.surface === "yard";
@@ -233,7 +218,7 @@ export function RoadHistoryView({
                 type="button"
                 onClick={() => onOpen(s.id, ids)}
                 data-testid="road-history-row"
-                className={cn(ROAD_ROW, ROAD_ROW_HOVER, GRID, "min-h-[76px] py-3")}
+                className={cn(ROAD_ROW, ROAD_ROW_HOVER, HISTORY_GRID, "min-h-[76px] py-3")}
               >
                 <span className="hidden text-[16px] text-[#222222] md:block">
                   {shortDay(s.startedAt)}
@@ -247,22 +232,23 @@ export function RoadHistoryView({
                   <span className="block truncate text-[16px] text-[#222222]" data-testid="road-history-student">
                     {name}
                   </span>
-                  <span className="block truncate text-[14px] text-[#6a6a6a]">
+                  <span className="block truncate text-[14px] text-[#6a6a6a] md:hidden">
                     {[`con ${s.lesson.instructor?.name ?? "istruttore"}`, s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>
                   {/* A 390 px giorno, km e segnalazioni vanno in una riga sotto il nome. */}
                   <span className="block truncate text-[14px] tabular-nums text-[#6a6a6a] md:hidden">
-                    {[`${shortDay(s.startedAt)} · ${hhmm(s.startedAt)}`, yard ? null : `${km(s.distanceMeters)} km`, markerSummary(s.markerCount, s.markerBad)]
+                    {[`${shortDay(s.startedAt)} · ${hhmm(s.startedAt)}`, yard ? null : `${km(s.distanceMeters)} km`, s.markerBad ? `${s.markerBad} da migliorare` : null]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>
                 </span>
-                <span className="hidden text-[14px] tabular-nums text-[#6a6a6a] md:block">{durationMin(s.durationSec)} min</span>
+                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{s.lesson.instructor?.name ?? ""}</span>
+                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{s.lesson.group ? groupLine(s.lesson.group) : s.lesson.vehicle?.name ?? ""}</span>
+                <span className="hidden text-[16px] tabular-nums text-[#6a6a6a] md:block">{durationMin(s.durationSec)} min</span>
                 <span className="hidden text-[16px] tabular-nums text-[#222222] md:block">{yard ? "" : `${km(s.distanceMeters)} km`}</span>
-                <span className="hidden truncate text-[14px] text-[#6a6a6a] md:block">{markerSummary(s.markerCount, s.markerBad)}</span>
-                <IcoChev size={16} />
+                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{s.markerCount ? `${s.markerCount}${s.markerBad ? ` · ${s.markerBad} da migliorare` : ""}` : ""}</span>
               </button>
             );
           })}
@@ -271,7 +257,7 @@ export function RoadHistoryView({
 
       {page?.nextCursor ? (
         <div className="flex justify-center pt-6">
-          <Btn variant="outline" loading={loadingMore} onClick={() => void loadMore()} className="!min-w-[160px]">
+          <Btn variant="secondary" loading={loadingMore} onClick={() => void loadMore()} className="!min-w-[160px]">
             Carica altre
           </Btn>
         </div>

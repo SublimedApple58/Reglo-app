@@ -11,6 +11,7 @@
  * transform, gestito sul DOM (niente ridisegno di React a metà animazione).
  */
 
+import { vividColor } from "@/lib/autoscuole/instructor-colors";
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Face, IcoCone, IcoRoute, TextLink, styles as s } from "./kit";
@@ -38,9 +39,6 @@ const KIND_CLASS: Partial<Record<GridBlock["kind"], string>> = {
   rifiutata: s.kRifiutata,
   altre: s.kAltre,
 };
-
-/** Il colore di «Aspetto agenda» reso vivo e pieno: stessa luce per tutti, tinta dell'autoscuola. */
-const vivid = (hex: string) => `oklch(from ${hex} 0.875 min(calc(c * 3), 0.11) h)`;
 
 type Origin = { x: number; y: number };
 
@@ -546,7 +544,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   const style: React.CSSProperties = {
     top: top + 1,
     height: height - 3,
-    ...(b.tint && !KIND_CLASS[b.kind] ? { background: vivid(b.tint) } : null),
+    ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint) } : null),
     ...(b.ring ? { boxShadow: `inset 0 0 0 2px ${b.ring}` } : null),
     ...(lanes
       ? {

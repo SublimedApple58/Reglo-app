@@ -4,12 +4,12 @@ import * as React from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
 
-import { IcoChev } from "@/components/agenda-v3/kit";
 import type { RoadTodayItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
 import { groupLine, hhmm, RoadCarThumb, km, RoadStatusChip, roadSessionName, romeYmd, type RoadStatusKind } from "./road-ui";
 import { loadToday, peek, TODAY_KEY } from "./road-cache";
-import { FADE, markerSummary, ROAD_ROW, ROAD_ROW_HOVER, RoadEmpty, RoadError, RoadToolbar, RowsSkeleton } from "./road-v2";
+import { LINK_SECONDARY, markerSummary, ROAD_ROW, ROAD_ROW_HOVER, RoadEmpty, RoadError } from "./road-v2";
+import { RoadColumns, TODAY_COLS, TODAY_GRID, useRoadReady } from "./road-frame";
 
 const POLL_MS = 30_000;
 
@@ -19,10 +19,6 @@ export function todayStatus(item: RoadTodayItem, now: number): RoadStatusKind {
   if (item.road?.status === "abandoned") return "auto";
   return new Date(item.endsAt).getTime() < now ? "missed" : "todo";
 }
-
-/** Colonne della riga: ora · allievo · stato · km · segnalazioni · ›. */
-const GRID =
-  "grid grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-x-4 md:grid-cols-[56px_56px_minmax(0,1.3fr)_150px_80px_minmax(0,1fr)_16px]";
 
 /**
  * «Oggi»: le guide di oggi (singole e di gruppo) con lo stato Road di
@@ -61,40 +57,13 @@ export function RoadTodayView({
     return () => clearInterval(timer);
   }, [active, load]);
 
-  const done = items?.filter((i) => i.road).length ?? 0;
+  useRoadReady("today", items !== null || error !== null);
   const ids = (items ?? []).flatMap((i) => (i.road ? [i.road.id] : []));
   const agendaHref = `/${locale}/user/autoscuole?tab=agenda&date=${romeYmd(new Date())}`;
 
   return (
     <div data-testid="road-today">
-      <RoadToolbar
-        left={
-          items && items.length ? (
-            <>
-              {items.length === 1 ? "1 guida" : `${items.length} guide`}
-              {done ? ` · ${done} registrate con Road` : ""}
-            </>
-          ) : null
-        }
-        right={
-          items && items.length ? (
-            <Link
-              href={agendaHref}
-              className="inline-flex h-12 items-center rounded-[var(--radius)] px-3 text-[16px] font-medium text-[#222222] underline decoration-[#dddddd] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]"
-            >
-              Apri l&apos;agenda
-            </Link>
-          ) : null
-        }
-      />
-
       {!items && error ? <RoadError message={error} onRetry={() => void load()} /> : null}
-      {!items && !error ? (
-        <div className="border-t border-[#ebebeb]">
-          <RowsSkeleton car />
-        </div>
-      ) : null}
-
       {items && items.length === 0 ? (
         <RoadEmpty
           testId="road-today-empty"
@@ -102,18 +71,18 @@ export function RoadTodayView({
           action={
             <Link
               href={agendaHref}
-              className="inline-flex h-12 items-center rounded-[var(--radius)] bg-white px-5 text-[16px] font-semibold text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222]"
+              className={LINK_SECONDARY}
             >
               Apri l&apos;agenda di oggi
             </Link>
           }
         >
-          Qui compaiono le guide di oggi con lo stato di Road.
         </RoadEmpty>
       ) : null}
 
       {items && items.length ? (
-        <div className={cn("border-t border-[#ebebeb]", FADE)}>
+        <div>
+          <RoadColumns grid={TODAY_GRID} cols={TODAY_COLS} />
           {items.map((it) => {
             const status = todayStatus(it, now);
             const clickable = Boolean(it.road);
@@ -125,17 +94,16 @@ export function RoadTodayView({
                 key={it.appointmentId}
                 {...(clickable ? { type: "button" as const, onClick: () => onOpen(it.road!.id, ids) } : {})}
                 data-testid="road-today-row"
-                className={cn(ROAD_ROW, GRID, "min-h-[76px] py-3", clickable && ROAD_ROW_HOVER)}
+                className={cn(ROAD_ROW, TODAY_GRID, "min-h-[76px] py-3", clickable && ROAD_ROW_HOVER)}
               >
                 <span className="hidden text-[16px] tabular-nums text-[#222222] md:block">
-                  {hhmm(it.startsAt)}
-                  <small className="block text-[14px] text-[#6a6a6a]">{hhmm(it.endsAt)}</small>
+                  {hhmm(it.startsAt)}–{hhmm(it.endsAt)}
                 </span>
                 <RoadCarThumb color={it.carColor} />
                 <span className="min-w-0">
                   <span className="block truncate text-[16px] text-[#222222]">{name}</span>
-                  <span className="block truncate text-[14px] text-[#6a6a6a]">
-                    <span className="tabular-nums md:hidden">{hhmm(it.startsAt)} · </span>
+                  <span className="block truncate text-[14px] text-[#6a6a6a] md:hidden">
+                    <span className="tabular-nums">{hhmm(it.startsAt)} · </span>
                     {sub}
                   </span>
                   {it.group ? (
@@ -151,6 +119,8 @@ export function RoadTodayView({
                     </span>
                   ) : null}
                 </span>
+                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{it.instructor?.name ?? ""}</span>
+                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">{it.vehicle?.name ?? ""}</span>
                 <span className="justify-self-end md:justify-self-start">
                   <RoadStatusChip kind={status} />
                 </span>
@@ -158,10 +128,9 @@ export function RoadTodayView({
                   {/* REG-801: in piazzale non ci sono km. */}
                   {it.road && it.road.surface !== "yard" ? `${km(it.road.distanceMeters)} km` : ""}
                 </span>
-                <span className="hidden truncate text-[14px] text-[#6a6a6a] md:block">
-                  {it.road ? markerSummary(it.road.markerCount, it.road.markerBad) : ""}
+                <span className="hidden truncate text-[16px] text-[#6a6a6a] md:block">
+                  {it.road?.markerCount ? markerSummary(it.road.markerCount, it.road.markerBad) : ""}
                 </span>
-                <span className="hidden md:block">{clickable ? <IcoChev size={16} /> : null}</span>
               </Row>
             );
           })}

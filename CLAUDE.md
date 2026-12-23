@@ -58,7 +58,8 @@ Dettagli: [docs/architecture/git-flow.md](docs/architecture/git-flow.md) · stag
 - Run `pnpm lint` before PRs
 - **«RIDUCI MOVIMENTO» NON SPEGNE NIENTE (regola fissa di Tiziano, 2026-10-25)**: in tutto lo sviluppo `prefers-reduced-motion` non deve mai spegnere né ridurre animazioni e transizioni. Niente `useReducedMotion()` per decidere se animare, niente `MotionConfig reducedMotion="user"`, niente media query `prefers-reduced-motion` che azzerino `animation`/`transition`, niente `motion-reduce:`. Dettagli e codice vecchio da allineare in `docs/design-system.md` §6.
 - **UI v2, regole di Tiziano (20/12/2026, valgono per tutta la web app)**:
-  - avatar senza foto = iniziali su tinta tenue dal nome (`components/ui/name-avatar.tsx`, `lib/ui/avatar-tone.ts`), mai tondi grigi;
+  - volti solo con `NameAvatar`: foto, altrimenti iniziali scure su tinta viva dal nome (mai blu né grigi); per gli istruttori il colore di Impostazioni → Aspetto;
+  - pill per navigare tra sottosezioni, `SegmentedControl` per filtrare dentro una sezione; righe con hover o selezione = `.v2-row` (la lastra comprende la casella);
   - righe di spiegazione solo se servono, corte e attaccate al titolo;
   - un modulo non si sposta MAI mentre si cerca: le scelte da elenchi lunghi stanno in una vista a parte, con i suggeriti subito, prima di scrivere;
   - quando cambia una parte di un pannello sfuma solo quella, mai tutto il pannello;

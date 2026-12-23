@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { Bike, Car, History, Loader2, Megaphone, Plus, Route, Search, TrafficCone, Users, X } from "lucide-react";
 
@@ -23,7 +24,6 @@ import { Badge } from "@/components/ui/badge";
 import { Toggle } from "@/components/ui/v2/toggle";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SELECTABLE_CARD, SELECTABLE_CARD_ON, SELECTABLE_CARD_OFF } from "@/components/ui/proto-styles";
-import { UserPhotoCircle } from "@/components/ui/user-photo";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -483,9 +483,6 @@ export function GroupLessonCreateDialog({
     }
   };
 
-  const initials = (n?: string | null) =>
-    (n ?? "").trim().split(/\s+/).map((w) => w[0] ?? "").slice(0, 2).join("").toUpperCase();
-
   // Pannello laterale "Aggiungi allievi" — gemello di quello della dialog di gestione:
   // ricerca + "+ Aggiungi" per pre-inserire gli allievi idonei.
   const browsePanel = (
@@ -530,11 +527,7 @@ export function GroupLessonCreateDialog({
                 className={cn("flex items-center justify-between gap-3 px-3.5 py-2.5", idx > 0 && "border-t border-[#f0f0f0]")}
               >
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <UserPhotoCircle userId={st.id} size={32}>
-                    <span className="flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]">
-                      {initials(st.name)}
-                    </span>
-                  </UserPhotoCircle>
+                  <NameAvatar name={st.name} userId={st.id} size={32} />
                   <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">{st.name ?? "Allievo"}</span>
                 </span>
                 <button

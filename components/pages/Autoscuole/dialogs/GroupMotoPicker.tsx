@@ -1,6 +1,6 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { IconMotorbike } from "@tabler/icons-react";
 import { ArrowLeftRight, ArrowRight, Check, ChevronDown, Info, RotateCw } from "lucide-react";
@@ -37,14 +37,6 @@ export const shortStudentName = (displayName: string) => {
 };
 /** "Luca" — the first word of the displayed name, for the swap confirm. */
 export const firstStudentName = (displayName: string) => displayName.trim().split(/\s+/)[0] || "Allievo";
-
-const initials = (displayName: string) =>
-  displayName
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase() ?? "")
-    .join("") || "A";
 
 function MotoLabel({ moto }: { moto: FleetMoto }) {
   return (
@@ -161,9 +153,7 @@ export function GroupMotoTrigger({
               {c.state === "current" ? (
                 <Check className="size-4 text-[#222222]" strokeWidth={2.4} />
               ) : c.state === "taken" ? (
-                <span className="flex size-[18px] items-center justify-center rounded-full text-[8.5px] font-semibold" style={{ background: avatarTone(holderName).bg, color: avatarTone(holderName).fg }}>
-                  {initials(holderName)}
-                </span>
+                <NameAvatar name={holderName} size={18} />
               ) : null}
             </DropdownMenuItem>
           );
@@ -248,9 +238,7 @@ export function GroupMotoSwapConfirm({
   const { title, otherNext, cleanSwap, warning, pickedMoto } = description;
   const row = (name: string, target: React.ReactNode, rotation = false) => (
     <div className="grid grid-cols-[22px_92px_18px_1fr] items-center gap-2 text-[13px] font-medium">
-      <span className="flex size-[22px] items-center justify-center rounded-full border border-[#f1e3d6] bg-white text-[9.5px] font-semibold text-[#555555]">
-        {initials(name)}
-      </span>
+      <NameAvatar name={name} size={22} />
       <span className="truncate">{firstStudentName(name)}</span>
       <ArrowRight className="size-4 text-[#d9a27c]" strokeWidth={2} />
       <span className={cn("font-semibold", rotation && "font-medium text-[#6a6a6a]")}>{target}</span>

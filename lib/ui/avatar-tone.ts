@@ -1,31 +1,44 @@
+import { vividColor } from "@/lib/autoscuole/instructor-colors";
+
 /**
- * Colore dell'avatar a iniziali quando manca la foto (riscontro di Tiziano, 20/12/2026:
- * «niente più tondi grigi»). Stesso hash di `reglo-mobile/src/utils/avatarColors.ts`
- * e le sue tinte colorate (verde, arancio, verde acqua, rosso, viola) più l'ambra;
- * i grigi della palette mobile sono esclusi. Si ricava dal nome, così la stessa
- * persona ha lo stesso colore in ogni schermata.
- * Tinte tenui e desaturate in stile Airbnb (Tiziano, 20/12/2026: «troppo vivaci»):
- * fondo appena colorato, iniziali in un tono medio; contrasto ≥ 4.5:1.
+ * Colore del volto senza foto, uno per tutta la web app (Tiziano, 23/12/2026:
+ * «troppo spenti, rendili più vivi»). Stesso schema di `faceTints.ts` del mobile
+ * v2 (tinta stabile dalla persona, iniziali nella stessa tinta scura, hash
+ * FNV-1a), con fondi più pieni: corallo, ambra, verde foglia, terracotta, menta,
+ * lime. MAI blu, viola o grigi. Contrasto delle iniziali ≥ 4.5:1.
+ *
+ * Si ricava dal nome senza guardare l'ordine delle parole: «Rossi Marco» e
+ * «Marco Rossi» sono la stessa persona e hanno lo stesso colore.
  */
-const TONES = [
-  { bg: "#EEF2EC", fg: "#5E735A" },
-  { bg: "#F5EEE8", fg: "#876149" },
-  { bg: "#EAF1F0", fg: "#52716D" },
-  { bg: "#F4ECEB", fg: "#8E5E5B" },
-  { bg: "#EFEDF3", fg: "#685F84" },
-  { bg: "#F3EFE5", fg: "#786843" },
+export const AVATAR_TONES = [
+  { bg: "#FFC2B0", fg: "#84290F" }, // corallo
+  { bg: "#FFD68A", fg: "#6B4300" }, // ambra
+  { bg: "#B9E3A4", fg: "#264F17" }, // verde foglia
+  { bg: "#EFB998", fg: "#6B2E15" }, // terracotta
+  { bg: "#ADE6CE", fg: "#0F4D3B" }, // menta
+  { bg: "#DBF59A", fg: "#3D5A0B" }, // lime del marchio
 ] as const;
 
-const hashStr = (s: string) => {
-  let h = 0;
-  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0;
-  return Math.abs(h);
+const fnv1a = (s: string) => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h;
 };
 
 export type AvatarTone = { bg: string; fg: string };
 
 export const avatarTone = (name: string | null | undefined): AvatarTone =>
-  TONES[hashStr((name ?? "").trim().toLowerCase()) % TONES.length];
+  AVATAR_TONES[fnv1a((name ?? "").trim().toLowerCase().split(/\s+/).sort().join(" ")) % AVATAR_TONES.length];
+
+/**
+ * Volto di un istruttore: il colore impostato in Impostazioni → Aspetto, reso con
+ * la stessa formula dei suoi blocchi in Agenda (`vividColor`); iniziali nella
+ * stessa tinta, scura.
+ */
+export const instructorTone = (hex: string): AvatarTone => ({ bg: vividColor(hex), fg: `oklch(from ${hex} 0.35 min(c, 0.09) h)` });
 
 export const nameInitials = (name: string | null | undefined) =>
   (name ?? "")

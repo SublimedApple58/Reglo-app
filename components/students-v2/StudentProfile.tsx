@@ -70,6 +70,7 @@ import {
   PHASE_LABEL,
   bookingsLine,
   contactsLine,
+  usesApp,
   creditsLine,
   dayMonthLong,
   documentsLine,
@@ -1344,12 +1345,10 @@ export function StudentProfile({
                 </Row>
                 <Row k="App" wrap>
                   {reg.student.activatedAt
-                    ? `Dal ${dayMonthLong(reg.student.activatedAt)}`
-                    : row?.neverAccessed
-                      ? "Mai entrato"
-                      : reg.student.loginPhone
-                        ? "Primo accesso da fare"
-                        : "Sì"}
+                    ? `La usa dal ${dayMonthLong(reg.student.activatedAt)}`
+                    : inApp
+                      ? "La usa"
+                      : "Non la usa ancora"}
                 </Row>
               </Rows>
               {reg.student.loginPhone && !reg.student.activatedAt && (
@@ -1516,17 +1515,11 @@ export function StudentProfile({
   const showGuides = phase !== "AWAITING" && phase !== "TEORIA";
   const dueCount = reg ? unpaid.length : (row?.manualUnpaid ?? 0);
   const dueShown = allUnpaid ? unpaid : unpaid.slice(0, 3);
-  // «mai entrato» viene dalla lista (ultimo accesso), il resto dal registro
-  const appLine = reg?.student.activatedAt
-    ? `Nell'app dal ${dayMonthLong(reg.student.activatedAt)}`
-    : row?.neverAccessed
-      ? "Non è mai entrato nell'app"
-      : reg?.student.loginPhone
-        ? "Primo accesso da fare"
-        : row || reg
-          ? "Nell'app"
-          : null;
-  const appMuted = !reg?.student.activatedAt && Boolean(row?.neverAccessed || reg?.student.loginPhone);
+  // «non usa ancora l'app» viene dalla lista (ultimo accesso), il resto dal registro
+  const inApp = row || reg ? usesApp(reg, Boolean(row?.neverAccessed)) : null;
+  const appLine = inApp === null ? null : !inApp ? "Non usa ancora l'app" : reg?.student.activatedAt ? `Usa l'app dal ${dayMonthLong(reg.student.activatedAt)}` : "Usa l'app";
+  // l'invito solo se serve e se c'è un numero a cui mandarlo
+  const canInvite = waAllowed && inApp === false && Boolean(reg?.student.phone ?? row?.phone);
   const placeName = row?.defaultLocationName ?? (row?.defaultLocationId ? locations.find((l) => l.id === row.defaultLocationId)?.name : null) ?? null;
 
   /* ── UN solo stato di caricamento: la pagina entra quando c'è tutto, tab aperta compresa ── */
@@ -1562,13 +1555,15 @@ export function StudentProfile({
         flag,
         email: person?.email ?? null,
         phone: reg?.student.phone ?? row?.phone ?? null,
-        welcome: waAllowed,
+        welcome: canInvite,
+        app: appLine,
         place: locations.length > 0,
         tabs: tabItems,
         tab,
         hours: hours ? hours.short.replace("/", " di ") : "0 di 6",
         hero: Boolean(hero),
         due: manual ? dueCount : 0,
+        done: row?.summary.completedLessons,
         tiles: tiles.map((x) => x.title),
       }}
     />
@@ -1607,12 +1602,11 @@ export function StudentProfile({
           </div>
           <div className={p.fact}>
             <FactIcon>{I.phone}</FactIcon>
-            <span className={cn(appMuted && p.muted)}>
+            <span>
               {appLine}
-              {/* il benvenuto sta accanto a ciò che risolve: chi non è ancora nell'app */}
-              {waAllowed && appLine && (
-                <button type="button" className={p.factLink} onClick={() => reg && open("whatsapp")}>
-                  Invia il benvenuto su WhatsApp
+              {canInvite && (
+                <button type="button" className={cn(p.inline, p.invite)} onClick={() => reg && open("whatsapp")}>
+                  Invita su WhatsApp
                 </button>
               )}
             </span>
@@ -1629,7 +1623,6 @@ export function StudentProfile({
       {/* ── destra: Panoramica ─────────────────────────────────────────── */}
       <div className={p.main}>
         <UnderlineTabs
-          line
           ariaLabel="Scheda allievo"
           className={p.nav}
           value={tab}

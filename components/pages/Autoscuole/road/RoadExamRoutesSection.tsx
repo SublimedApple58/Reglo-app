@@ -16,7 +16,8 @@ import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { cn } from "@/lib/utils";
 import { km } from "./road-ui";
 import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
-import { FADE, LINK_PRIMARY, RoadEmpty, RoadSectionTitle, RoadToolbar, RowsSkeleton } from "./road-v2";
+import { FADE, LINK_PRIMARY, RoadEmpty, RoadSectionTitle } from "./road-v2";
+import { RoadActions, useRoadReady } from "./road-frame";
 
 /**
  * Road › «Percorsi d'esame» (REG-645; dal REG-716 è una tab di Road, prima
@@ -27,7 +28,7 @@ import { FADE, LINK_PRIMARY, RoadEmpty, RoadSectionTitle, RoadToolbar, RowsSkele
  * UI v2: la riga intera apre l'editor, le altre azioni nel menu «…»; gli
  * esaminatori si assegnano nel pannello laterale.
  */
-export function RoadExamRoutesSection() {
+export function RoadExamRoutesSection({ active: shown = true }: { active?: boolean }) {
   const locale = useLocale();
   const router = useRouter();
   const toast = useFeedbackToast();
@@ -68,6 +69,7 @@ export function RoadExamRoutesSection() {
   const isOwner = company?.role === "admin";
   const [assigning, setAssigning] = React.useState<RoadExamRoute | null>(null);
   const [assignOpen, setAssignOpen] = React.useState(false);
+  useRoadReady("routes", routes !== null);
   const archived = routes?.filter((r) => r.archivedAt) ?? [];
 
   const act = async (r: RoadExamRoute, kind: "archive" | "restore") => {
@@ -87,22 +89,14 @@ export function RoadExamRoutesSection() {
 
   return (
     <section data-testid="road-exam-routes">
-      <RoadToolbar
-        left={routes && active.length ? (active.length === 1 ? "1 percorso" : `${active.length} percorsi`) : null}
-        right={
-          <Link href={`${editorBase}/nuovo`} data-testid="road-exam-new" className={LINK_PRIMARY}>
-            <IcoPlus />
-            <span className="max-sm:hidden">Nuovo percorso</span>
-            <span className="sm:hidden">Nuovo</span>
-          </Link>
-        }
-      />
+      <RoadActions active={shown}>
+        <Link href={`${editorBase}/nuovo`} data-testid="road-exam-new" data-cta="" className={LINK_PRIMARY}>
+          <IcoPlus />
+          <span className="max-sm:hidden">Nuovo percorso</span>
+          <span className="sm:hidden">Nuovo</span>
+        </Link>
+      </RoadActions>
 
-      {!routes ? (
-        <div className="border-t border-[#ebebeb]">
-          <RowsSkeleton rows={4} lead={false} />
-        </div>
-      ) : null}
       {routes && active.length === 0 ? (
         <RoadEmpty testId="road-exam-routes-empty" title="Ancora nessun percorso d'esame">
           Disegnalo sulla mappa, oppure ricavalo da una guida: apri una guida dello Storico e scegli «Usa come percorso
@@ -111,7 +105,7 @@ export function RoadExamRoutesSection() {
       ) : null}
 
       {routes ? (
-        <div className={FADE}>
+        <div>
           {groups.map((g, gi) => (
             <div key={g.key || "none"} className={cn(gi > 0 && "mt-8")} data-testid="road-exam-group">
               <div className="flex items-center gap-3 pb-3">
@@ -119,12 +113,7 @@ export function RoadExamRoutesSection() {
                 <RoadSectionTitle
                   className="min-w-0 flex-1"
                   title={<span className="block truncate">{g.name ?? "Senza esaminatore"}</span>}
-                  aside={[
-                    g.routes.length === 1 ? "1 percorso" : `${g.routes.length} percorsi`,
-                    g.name && g.lastExamAt ? `ultimo esame ${dayLabel(g.lastExamAt)}` : null,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  aside={g.name && g.lastExamAt ? `Ultimo esame ${dayLabel(g.lastExamAt)}` : null}
                 />
               </div>
               <div className="border-t border-[#ebebeb]">
@@ -153,9 +142,9 @@ export function RoadExamRoutesSection() {
 
           {archived.length ? (
             <div className="mt-6">
-              <TextLink className="!font-normal !no-underline" onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived}>
+              <Btn variant="secondary" onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived}>
                 {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
-              </TextLink>
+              </Btn>
               {showArchived ? (
                 <div className={cn("mt-3 border-t border-[#ebebeb]", FADE)} data-testid="road-exam-archived">
                   {archived.map((r) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import { useAtom } from "jotai";
 import { Camera } from "lucide-react";
@@ -73,19 +74,6 @@ export function BusinessInfoPane() {
     };
   }, []);
 
-  const initials = React.useMemo(() => {
-    const source = companyName || profile?.name || "";
-    return (
-      source
-        .replace(/[^A-Za-zÀ-ÿ ]/g, "")
-        .trim()
-        .split(/\s+/)
-        .map((w) => w[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase() || "AU"
-    );
-  }, [companyName, profile?.name]);
 
   const handlePhotoChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -227,9 +215,7 @@ export function BusinessInfoPane() {
               className="size-[132px] rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-[132px] items-center justify-center rounded-full bg-navy-900 text-[30px] font-semibold tracking-[-1px] text-white">
-              {initials}
-            </span>
+            <NameAvatar name={companyName || profile?.name} size={132} />
           )}
           {/* Pill dal proto (photoBtnStyle): niente bordo, all'hover si aggiunge
               un ring 1px #d9d9d9 dentro la box-shadow */}

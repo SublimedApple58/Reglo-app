@@ -56,8 +56,8 @@ export const LINK_SECONDARY =
 
 /** Riga piatta a filo delle liste (stile Account Airbnb): intera cliccabile. */
 export const ROAD_ROW =
-  "w-full border-b border-[#ebebeb] text-left transition-colors duration-200 ease-[cubic-bezier(0.2,0,0,1)]";
-export const ROAD_ROW_HOVER = "cursor-pointer hover:bg-[#f7f7f7]";
+  "w-full border-b border-[#ebebeb] text-left";
+export const ROAD_ROW_HOVER = "v2-row";
 
 /** Titolo di sezione dentro una colonna (18 semibold) con la nota corta attaccata. */
 export function RoadSectionTitle({ title, aside, className }: { title: React.ReactNode; aside?: React.ReactNode; className?: string }) {

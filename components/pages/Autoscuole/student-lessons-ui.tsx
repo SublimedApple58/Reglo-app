@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { Check, ChevronDown, Users, X } from "lucide-react";
 
@@ -375,7 +376,6 @@ export function LessonSeat({
   onClick?: () => void;
   testId?: string;
 }) {
-  const initials = typeof name === "string" ? seatInitials(name) : "";
   const nameClass = cn(
     "text-left text-[14.5px] leading-[1.3]",
     free ? "text-[#8a8a8a]" : me ? "font-semibold text-[#222222]" : "text-[#222222]",
@@ -385,19 +385,11 @@ export function LessonSeat({
       className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-3 border-t border-[#f2f2f2] py-[9px] first:border-t-0"
       data-testid={testId}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "grid size-[30px] place-items-center rounded-full text-[11.5px] font-semibold",
-          free
-            ? "bg-white shadow-[inset_0_0_0_1.5px_#dcdcdc]"
-            : me
-              ? "bg-[#222222] text-white"
-              : "bg-[#f1f1f1] text-[#4a4a4a]",
-        )}
-      >
-        {free ? null : initials}
-      </span>
+      {free || typeof name !== "string" ? (
+        <span aria-hidden className="size-[30px] rounded-full bg-white shadow-[inset_0_0_0_1.5px_#dcdcdc]" />
+      ) : (
+        <NameAvatar name={name} size={30} />
+      )}
       <span className="min-w-0">
         {onClick ? (
           <button

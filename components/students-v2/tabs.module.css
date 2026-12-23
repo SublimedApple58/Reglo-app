@@ -681,6 +681,12 @@ button.card:hover {
 .block {
   margin-bottom: 40px;
 }
+.below {
+  margin: 56px 0 0;
+}
+.below > .blockHead:first-child {
+  margin-top: 0;
+}
 .blockHead {
   display: flex;
   align-items: center;
@@ -713,5 +719,56 @@ button.card:hover {
   .hero {
     min-height: 106px;
     box-sizing: border-box;
+  }
+}
+
+/* filtro della lista: segmentato a destra del titolo; sul telefono scorre sotto */
+.seg {
+  flex: none;
+  max-width: 100%;
+}
+/* copertina della guida con Road: la miniatura grande, con la CTA dentro la cornice */
+.cover {
+  position: relative;
+  aspect-ratio: 400 / 240;
+  margin: 0 0 20px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #f7f7f4;
+}
+.coverCta {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+  transition: background-color 200ms var(--ease);
+}
+.coverCta:hover {
+  background: #f7f7f7;
+}
+@media (max-width: 639.98px) {
+  .listHead {
+    flex-wrap: wrap;
+  }
+  /* a 390 le cinque voci stanno in fila intere: senza numeri e a tutta larghezza */
+  .seg,
+  .seg > div {
+    width: 100%;
+  }
+  .seg button {
+    padding: 0 2px;
+    letter-spacing: -0.1px;
+  }
+  .seg button > span {
+    display: none;
   }
 }

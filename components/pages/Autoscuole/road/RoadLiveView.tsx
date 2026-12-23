@@ -42,7 +42,8 @@ import {
   RoadCarThumb,
 } from "./road-ui";
 import { Btn, IcoClose, IconBtn } from "@/components/agenda-v3/kit";
-import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle, RowsSkeleton } from "./road-v2";
+import { FADE, markerSummary, ROAD_FLOAT, RoadError, RoadSectionTitle } from "./road-v2";
+import { ROAD_MAP_H, useMapSettled, useRoadReady } from "./road-frame";
 
 const POLL_MS = 5000;
 const MOVE_MS = 1000;
@@ -174,6 +175,8 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
   // ── mappa ─────────────────────────────────────────────────────────────────
   const containerRef = React.useRef<HTMLDivElement>(null);
   const { handle, failed } = useRoadMap(containerRef, { center: ITALY, zoom: 5 });
+  const mapSettled = useMapSettled(Boolean(handle) || failed);
+  useRoadReady("live", (live !== null || loadError !== null) && mapSettled);
   const carsRef = React.useRef(new Map<string, CarEntry>());
   const symbolsRef = React.useRef(new Map<string, MlMarker>());
   const baseRef = React.useRef<MlMarker | null>(null);
@@ -366,7 +369,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
     <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
       <RoadMarkerStyles />
       {/* ── colonna sinistra ── */}
-      <div className="flex h-auto flex-col lg:h-[calc(100vh-300px)] lg:min-h-[520px]" data-testid="road-live-panel">
+      <div className={cn("flex h-auto flex-col", ROAD_MAP_H)} data-testid="road-live-panel">
         {/* Piano ui/009: elenco da desktop accanto alla mappa, senza la card protagonista del telefono. */}
         <div className="flex items-baseline justify-between gap-3" data-testid="road-live-lead">
           <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">In giro adesso</h2>
@@ -374,7 +377,6 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
         </div>
 
         <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
-          {!live && !loadError ? <RowsSkeleton rows={4} lead={false} height={88} car /> : null}
           {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
           {live && sessions.length === 0 ? (
@@ -458,13 +460,15 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
       </div>
 
       {/* ── mappa ── */}
-      <div className={cn(ROAD_MAP_BOX_CLASS, "h-[460px] lg:h-[calc(100vh-300px)] lg:min-h-[520px]")} data-testid="road-live-map">
+      <div className={cn(ROAD_MAP_BOX_CLASS, "h-[460px]", ROAD_MAP_H)} data-testid="road-live-map">
         <div className="absolute inset-0">
           {/* MapLibre mette position:relative sul contenitore: niente absolute qui */}
           <div ref={containerRef} className="h-full w-full" />
         </div>
         {!handle ? <RoadMapFallback failed={failed} /> : null}
 
+        {/* la legenda serve solo se sulla mappa c'è qualcosa da spiegare */}
+        {sessions.length ? (
         <div className="absolute bottom-4 left-4 z-[3] flex max-w-[calc(100%-96px)] flex-wrap gap-1.5">
           <LegendChip>
             <i className="size-[9px] rounded-full bg-[#222222]" />
@@ -482,6 +486,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
             </LegendChip>
           ) : null}
         </div>
+        ) : null}
 
         {selected && live ? (
           <SelectedCard

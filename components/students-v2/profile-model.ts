@@ -264,8 +264,12 @@ export function placesLine(st: Student | null, availability: StudentAvailability
   return when ? `Disponibile ${when}` : "Disponibilità da indicare";
 }
 
+/** Usa l'app: è entrato almeno una volta (registro) o la lista ha un suo ultimo accesso. */
+export const usesApp = (reg: Register | null, neverAccessed: boolean) =>
+  Boolean(reg?.student.activatedAt) || (!neverAccessed && !reg?.student.loginPhone);
+
 export function contactsLine(reg: Register, neverAccessed: boolean) {
-  const inApp = reg.student.activatedAt ? "Nell'app" : neverAccessed ? "Mai entrato" : reg.student.loginPhone ? "Primo accesso da fare" : "Nell'app";
+  const inApp = usesApp(reg, neverAccessed) ? "Usa l'app" : "Non usa ancora l'app";
   return reg.student.phone ? `${inApp} · ${reg.student.phone}` : `${inApp} · manca il telefono`;
 }
 

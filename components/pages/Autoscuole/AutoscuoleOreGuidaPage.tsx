@@ -420,7 +420,7 @@ function InstructorHoursCard({ entry }: { entry: InstructorHoursRange }) {
     .join(" · ");
   return (
     <div className="flex min-h-[76px] items-center gap-4 py-3.5">
-      <NameAvatar name={entry.instructorName} size={48} />
+      <NameAvatar name={entry.instructorName} instructorId={entry.instructorId} size={48} />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[16px] leading-5 text-ink">{entry.instructorName}</div>
         <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">{line}</div>
@@ -500,7 +500,7 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
           <tr key={e.instructorId} className="border-b border-[#ebebeb] text-[16px] leading-5 text-ink">
             <td className="py-3 pr-4">
               <span className="flex items-center gap-3">
-                <NameAvatar name={e.instructorName} size={40} />
+                <NameAvatar name={e.instructorName} instructorId={e.instructorId} size={40} />
                 <span className="truncate">{e.instructorName}</span>
               </span>
             </td>

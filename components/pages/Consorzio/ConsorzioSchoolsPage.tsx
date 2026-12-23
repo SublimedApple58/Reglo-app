@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import React from "react";
 import { useRouter } from "next/navigation";
@@ -47,14 +48,6 @@ const formatShortDate = (iso: string | null): string => {
     timeZone: "Europe/Rome",
   });
 };
-
-const initialsOf = (name: string): string =>
-  name
-    .replace(/^Autoscuola\s+/i, "")
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? "")
-    .join("");
 
 /**
  * Cosa dice la colonna "Stato" di un'autoscuola consorziata.
@@ -465,9 +458,7 @@ export function ConsorzioSchoolsPage() {
                   className="grid cursor-pointer grid-cols-[1.6fr_1fr_96px_118px_70px_120px_1fr_128px] items-center gap-x-4 rounded-[10px] border-b border-[#f2f2f2] px-4 py-3.5 transition-colors hover:bg-[#fafafa]"
                 >
                   <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[12px] font-bold text-[#444444]">
-                      {initialsOf(school.name)}
-                    </div>
+                    <NameAvatar name={school.name} size={36} />
                     <div className="min-w-0">
                       <div className="truncate text-[14px] font-semibold text-[#222222]">
                         {school.name}

@@ -230,7 +230,11 @@ schermata toccata; `data-testid` e `aria-label` invariati.
 > luglio (che aveva introdotto il navy `#1a1a2e`). Ora l'accento è **nero
 > neutro**. Il mobile NON è allineato: vedi §10.
 
-- **Avatar** (Tiziano, 20/12/2026): niente tondi grigi. Foto se c'è, altrimenti iniziali su una tinta tenue ricavata dal nome (`lib/ui/avatar-tone.ts`, componente `components/ui/name-avatar.tsx`; nell'Agenda v3 `Face` del kit usa la stessa tinta). Stesso hash del mobile (`reglo-mobile/src/utils/avatarColors.ts`), solo le sue tinte colorate: il mobile ha ancora due grigi nella palette, da allineare.
+- **Volti** (Tiziano, 23/12/2026): UN componente, `NameAvatar` (`Face` del kit lo richiama). Foto se c'è (`src`, oppure da sola con `userId`/`instructorId`), sopra le iniziali 600 su tinta viva: corallo, ambra, verde foglia, terracotta, menta, lime (`lib/ui/avatar-tone.ts`), mai blu né grigi, iniziali nella stessa tinta scura. Allievi: tinta stabile dal nome. Istruttori: il colore impostato in Impostazioni → Aspetto, con la formula dei blocchi dell'Agenda (`vividColor`), letto da `instructor-colors-store.ts`; senza colore impostato, dal nome.
+- **Righe con hover o selezione** (Tiziano, 23/12/2026): classe `.v2-row` (`globals.css`), aperta/selezionata con `data-on`. La lastra esce di 16 px ai lati, ha angoli 14 e comprende la casella; mai il fondo sul `<tr>`. Righe vicine selezionate = una lastra sola.
+- **Pill e segmentato** (Tiziano, 23/12/2026): pill nere (`UnderlineTabs`) per passare da una sottosezione all'altra; `SegmentedControl` per filtrare dentro una sezione, a destra del titolo della lista. Mai due file di pill.
+- **Percorso Road in miniatura**: `road/RouteTile.tsx`, copia dello stile di `RouteTile` del mobile (mappa inventata chiara, linea nera col bordo bianco, capi lime). Mai mappe vere nelle liste.
+- **Caricamenti**: `Reveal` con `keepMounted` tiene montato e invisibile ciò che si carica da sé (mappe, viste) e lo mostra in dissolvenza.
 - **Righe di spiegazione**: solo se servono; corte e attaccate al titolo (`.psub` sotto `.ptitle`), mai una riga staccata sopra un elenco.
 - **Scelte da un elenco lungo** (allievo, allievi): vista a parte nel pannello, con i suggeriti subito, prima di scrivere. Il modulo non si sposta mai mentre si cerca.
 - **Testata**: simbolo del logo | nome dell'autoscuola (apre il cambio autoscuola), campanella in un tondo `#F2F2F2` da 40 px con il numero in un tondo nero sul bordo, avatar con le iniziali che apre il menu.

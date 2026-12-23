@@ -849,3 +849,10 @@
   font-weight: 400;
   color: var(--ink2);
 }
+
+/* «Invita su WhatsApp»: sotto lo stato, solo per chi non usa ancora l'app */
+.invite {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
+}

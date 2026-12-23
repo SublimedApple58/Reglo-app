@@ -99,6 +99,21 @@ export function FascicoloTab({
       <span className={cn((r.strong || r.sentBack) && t.todo)}>{r.value}</span>
     </button>
   );
+  /* una riga sola: cosa manca sta già sotto, in «Dati» e «Documenti e firme» */
+  const { load, redo } = view.todoCount;
+  const things = (n: number) => (n === 1 ? "1 cosa" : `${n} cose`);
+  const leadText =
+    lead.kind === "review"
+      ? lead.text
+      : lead.kind === "complete"
+        ? null
+        : lead.kind === "go" && lead.complete
+          ? "Manca solo il tuo via"
+          : load
+            ? `${things(load)} da caricare dall'app${redo ? `, ${redo} da rifare` : ""}`
+            : redo
+              ? `${things(redo)} da rifare dall'app`
+              : lead.text;
   const heroCta =
     lead.kind === "review" ? (
       <Btn variant="primary" size="lg" onClick={() => setOpenKey(lead.entry)}>
@@ -115,7 +130,7 @@ export function FascicoloTab({
       <div key={`${lead.kind}:${lead.title}`} className={cn(t.hero, t.fade)}>
         <div>
           <h3>{lead.title}</h3>
-          {lead.text && <p>{lead.text}</p>}
+          {leadText && <p>{leadText}</p>}
         </div>
         {heroCta}
       </div>

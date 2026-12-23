@@ -6,18 +6,18 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
-import { Settings } from "lucide-react";
+import { IconSettings } from "@tabler/icons-react";
 
 import { companyAtom } from "@/atoms/company.store";
-import { SkBar, SkBlock, SkCircle } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBlock, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
 import { isRoadEnabled } from "@/lib/services";
-import { cn } from "@/lib/utils";
 import { RoadTodayView } from "./RoadTodayView";
 import { RoadHistoryView } from "./RoadHistoryView";
 import { RoadExamRoutesSection } from "./RoadExamRoutesSection";
 import { RoadTabs } from "./road-nav-ui";
 import { prefetchRoad } from "./road-cache";
-import { FADE, ROAD_VARS } from "./road-v2";
+import { ROAD_VARS } from "./road-v2";
+import { RoadFrameCtx, RoadViewSkeleton } from "./road-frame";
 import {
   normalizeRoadView,
   rememberList,
@@ -31,50 +31,16 @@ import {
 
 export { normalizeRoadView, type RoadView } from "./road-nav";
 
-/** Skeleton delle viste con la mappa: colonna a sinistra e riquadro della mappa, alla misura vera. */
-function MapViewSkeleton({ side }: { side: "left" | "right" }) {
-  const list = (
-    <div className="grid content-start gap-5 pt-1" aria-hidden>
-      <SkBar w={160} h={18} />
-      {[0, 1, 2, 3].map((i) => (
-        <div key={i} className="flex items-center gap-3">
-          <SkCircle size={40} />
-          <div className="grid flex-1 gap-2">
-            <SkBar w={`${60 - i * 6}%`} h={14} />
-            <SkBar w={`${40 - i * 4}%`} h={12} />
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-  const map = <SkBlock className="h-[460px] lg:h-[calc(100vh-300px)] lg:min-h-[520px]" />;
-  return (
-    <div className={cn("grid gap-6", side === "left" ? "lg:grid-cols-[380px_minmax(0,1fr)]" : "lg:grid-cols-[minmax(0,1fr)_400px]")}>
-      {side === "left" ? (
-        <>
-          {list}
-          {map}
-        </>
-      ) : (
-        <>
-          {map}
-          {list}
-        </>
-      )}
-    </div>
-  );
-}
-
 // La mappa (MapLibre) vive solo nel browser.
 const RoadLiveView = dynamic(() => import("./RoadLiveView").then((m) => ({ default: m.RoadLiveView })), {
   ssr: false,
-  loading: () => <MapViewSkeleton side="left" />,
+  loading: () => null,
 });
 
 // Mappa dei punti critici (REG-644): anche lei solo nel browser.
 const RoadHotspotsView = dynamic(() => import("./RoadHotspotsView").then((m) => ({ default: m.RoadHotspotsView })), {
   ssr: false,
-  loading: () => <MapViewSkeleton side="right" />,
+  loading: () => null,
 });
 
 /** Guardia comune: senza modulo Road si torna all'agenda. */
@@ -103,6 +69,7 @@ export function useRoadGuard() {
  */
 export function AutoscuoleRoadPage() {
   const enabled = useRoadGuard();
+  const company = useAtomValue(companyAtom);
   const searchParams = useSearchParams();
   const router = useRouter();
   const locale = useLocale();
@@ -139,46 +106,91 @@ export function AutoscuoleRoadPage() {
     [router, locale, view],
   );
 
-  if (!enabled) return <div className="h-40 w-full" />;
+  /* la testata ha due posti per la vista aperta: i comandi a destra, i filtri attivi accanto alle schede */
+  const [actions, setActions] = React.useState<HTMLElement | null>(null);
+  const [chips, setChips] = React.useState<HTMLElement | null>(null);
+  const [readyViews, setReadyViews] = React.useState<RoadView[]>([]);
+  const setReady = React.useCallback((v: RoadView) => setReadyViews((cur) => (cur.includes(v) ? cur : [...cur, v])), []);
+  const frame = React.useMemo(() => ({ actions, chips, setReady }), [actions, chips, setReady]);
+  // entrata la prima vista, la testata resta: cambiando scheda lo skeleton è solo quello della vista
+  const [entered, setEntered] = React.useState(false);
+  if (!entered && readyViews.length > 0) setEntered(true);
+
+  if (company && !enabled) return <div className="h-40 w-full" />;
 
   const pane = (v: RoadView) => {
-    if (!visited.includes(v)) return null;
+    if (!enabled || !visited.includes(v)) return null;
     const active = v === view;
     return (
-      <div key={v} hidden={!active} className={FADE}>
-        {v === "live" ? <RoadLiveView active={active} onOpen={(id) => openSession(id)} /> : null}
-        {v === "today" ? <RoadTodayView active={active} onOpen={openSession} /> : null}
-        {v === "history" ? <RoadHistoryView active={active} onOpen={openSession} /> : null}
-        {v === "hotspots" ? <RoadHotspotsView active={active} onOpen={openSession} /> : null}
-        {v === "routes" ? <RoadExamRoutesSection /> : null}
+      <div key={v} hidden={!active}>
+        <Reveal keepMounted ready={readyViews.includes(v)} skeleton={<RoadViewSkeleton view={v} />}>
+          {v === "live" ? <RoadLiveView active={active} onOpen={(id) => openSession(id)} /> : null}
+          {v === "today" ? <RoadTodayView active={active} onOpen={openSession} /> : null}
+          {v === "history" ? <RoadHistoryView active={active} onOpen={openSession} /> : null}
+          {v === "hotspots" ? <RoadHotspotsView active={active} onOpen={openSession} /> : null}
+          {v === "routes" ? <RoadExamRoutesSection active={active} /> : null}
+        </Reveal>
       </div>
     );
   };
 
   return (
     <div className="page-in-shell pb-24 lg:pt-1" style={ROAD_VARS} data-testid="autoscuole-road-page">
-      <div className="flex min-h-12 items-center gap-3">
-        <h1 className="mr-auto whitespace-nowrap text-[26px] font-semibold leading-8 tracking-[-0.6px] text-[#222222] md:text-[32px] md:leading-[38px]">
-          Road
-        </h1>
-        {/* UI v2: niente riga di servizio sotto il titolo; resta per i lettori di schermo. */}
-        <p className="sr-only" data-testid="road-subtitle">
-          {meta.subtitle}
-        </p>
-        <Link
-          href={settingsHref}
-          aria-label="Impostazioni di Road"
-          data-testid="road-settings-link"
-          className="inline-flex h-12 w-12 shrink-0 items-center justify-center gap-2 rounded-[var(--radius)] bg-white text-[16px] font-medium text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,transform] duration-200 hover:shadow-[inset_0_0_0_1px_#222222] active:scale-[0.97] sm:w-auto sm:px-5"
-        >
-          <Settings className="size-[18px]" strokeWidth={1.8} />
-          <span className="hidden sm:inline">Impostazioni</span>
-        </Link>
+      <RoadFrameCtx.Provider value={frame}>
+        <Reveal keepMounted ready={entered} skeleton={<RoadPageSkeleton view={view} />}>
+          <div className="flex min-h-12 items-center gap-2">
+            <h1 className="mr-auto whitespace-nowrap text-[26px] font-semibold leading-8 tracking-[-0.6px] text-[#222222] md:text-[32px] md:leading-[38px]">
+              Road
+            </h1>
+            <p className="sr-only" data-testid="road-subtitle">
+              {meta.subtitle}
+            </p>
+            <Link
+              href={settingsHref}
+              aria-label="Impostazioni di Road"
+              title="Impostazioni di Road"
+              data-testid="road-settings-link"
+              className="grid size-11 shrink-0 place-items-center rounded-full text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+            >
+              <IconSettings size={22} stroke={1.6} />
+            </Link>
+            <div ref={setActions} className="flex shrink-0 items-center gap-2 empty:hidden" />
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <RoadTabs items={ROAD_VIEWS} value={view} hrefFor={(v) => lastUrl[v] ?? roadViewHref(locale, v)} className="max-w-[calc(100%+32px)] sm:max-w-full" />
+            <div ref={setChips} className="flex flex-wrap items-center gap-2 empty:hidden" />
+          </div>
+
+          <div className="pt-6">{ROAD_VIEWS.map((v) => pane(v.value))}</div>
+        </Reveal>
+      </RoadFrameCtx.Provider>
+    </div>
+  );
+}
+
+/** Lo skeleton totale: titolo, comandi, schede e la forma della vista aperta. */
+function RoadPageSkeleton({ view }: { view: RoadView }) {
+  const sync = useSkSync();
+  return (
+    <div style={sync}>
+      <div className="flex min-h-12 items-center gap-2">
+        <span className="mr-auto text-[26px] font-semibold leading-8 tracking-[-0.6px] md:text-[32px] md:leading-[38px]">
+          <SkGhost className="align-top">Road</SkGhost>
+        </span>
+        <SkBlock className="size-11 !rounded-full" />
+        {view === "routes" ? <SkBlock className="h-12 w-[176px] max-sm:w-[104px]" /> : view === "history" || view === "hotspots" ? <SkBlock className="size-11 !rounded-full" /> : null}
       </div>
-
-      <RoadTabs items={ROAD_VIEWS} value={view} hrefFor={(v) => lastUrl[v] ?? roadViewHref(locale, v)} className="mt-6" />
-
-      <div className="pt-6">{ROAD_VIEWS.map((v) => pane(v.value))}</div>
+      <div className="mt-6 flex h-11 items-center gap-2 overflow-hidden">
+        {ROAD_VIEWS.map((v) => (
+          <span key={v.value} className="flex h-10 shrink-0 animate-[v2-pulse_1.4s_ease-in-out_infinite] items-center whitespace-nowrap rounded-full bg-[#f2f2f2] px-4 text-[13px] font-medium text-transparent [animation-delay:var(--sk-sync,0ms)]">
+            {v.label}
+          </span>
+        ))}
+      </div>
+      <div className="pt-6">
+        <RoadViewSkeleton view={view} />
+      </div>
     </div>
   );
 }

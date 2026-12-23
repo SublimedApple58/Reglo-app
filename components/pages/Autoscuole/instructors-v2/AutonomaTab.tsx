@@ -42,7 +42,7 @@ import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { UserPhotoCircle, useUserPhotoUrl } from "@/components/ui/user-photo";
+import { useUserPhotoUrl } from "@/components/ui/user-photo";
 import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
 import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -248,9 +248,7 @@ function WeeklyLimitInput({
 
 function StudentAvatar({ student, size = 40 }: { student: StudentEntry; size?: number }) {
   return (
-    <UserPhotoCircle userId={student.id} size={size}>
-      <NameAvatar name={fullName(student)} size={size} />
-    </UserPhotoCircle>
+    <NameAvatar name={fullName(student)} userId={student.id} size={size} />
   );
 }
 

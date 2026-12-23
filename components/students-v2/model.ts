@@ -235,7 +235,7 @@ export function todoOf(s: Student): { label: string; strong: boolean } | null {
     const n = s.manualUnpaid ?? 0;
     return { label: s.manualUnpaidLabel || (n === 1 ? "1 guida da pagare" : `${n} guide da pagare`), strong: true };
   }
-  if (s.neverAccessed) return { label: "Non è mai entrato nell'app", strong: true };
+  if (s.neverAccessed) return { label: "Non usa ancora l'app", strong: true };
   if (s.examReady && phaseOf(s) === "PRATICA") return { label: "Pronto per l'esame", strong: true };
   if (s.bookingBlocked) {
     const until = blockUntilInstantToDateLabel(s.bookingBlockUntil, { short: true });

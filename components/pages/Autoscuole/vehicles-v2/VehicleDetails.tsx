@@ -250,7 +250,7 @@ export function VehicleDetails({
                     value: i.id,
                     label: (
                       <span className="flex items-center gap-3 text-[16px]">
-                        <NameAvatar name={i.name} size={32} />
+                        <NameAvatar name={i.name} instructorId={i.id} size={32} />
                         {i.name}
                       </span>
                     ),
@@ -264,7 +264,7 @@ export function VehicleDetails({
                 className="flex h-14 w-full cursor-pointer items-center justify-between border-b border-[#ebebeb] text-left"
               >
                 <span className="flex items-center gap-3 text-[16px] text-[#222222]">
-                  <NameAvatar name={nameOf(exclusiveId)} size={32} />
+                  <NameAvatar name={nameOf(exclusiveId)} instructorId={exclusiveId} size={32} />
                   {nameOf(exclusiveId)}
                 </span>
                 <span className="flex items-center gap-2 text-[14px] text-[#6a6a6a]">

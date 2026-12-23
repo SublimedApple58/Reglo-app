@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -104,13 +105,6 @@ const formatHours = (minutes: number): string => {
   const hours = minutes / 60;
   return Number.isInteger(hours) ? `${hours}h` : `${hours.toFixed(1).replace(".", ",")}h`;
 };
-
-const initialsOf = (name: string): string =>
-  name
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => word[0]?.toUpperCase() ?? "")
-    .join("");
 
 
 /** Skeleton dell'intera pagina dettaglio (header, card dati, stat, tabella). */
@@ -351,9 +345,7 @@ export function ConsorzioSchoolDetailPage({ schoolId }: { schoolId: string }) {
 
       <div className="mt-5 flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-[#e6e6e6] bg-white text-[15px] font-bold text-[#444444]">
-            {initialsOf(school.name.replace(/^Autoscuola\s+/i, ""))}
-          </div>
+          <NameAvatar name={school.name} size={56} />
           <div>
             <div className="flex items-center gap-2.5">
               <h1 className="text-[28px] font-bold tracking-[-0.4px] text-[#222222]">

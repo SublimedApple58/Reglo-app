@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, X } from "lucide-react";
@@ -264,14 +265,7 @@ export function ExamOutcomePanel({
                     }
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        className={cn(
-                          "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]",
-                          row.examReady && "ring-2 ring-[#1a7f50]",
-                        )}
-                      >
-                        {row.initials}
-                      </span>
+                      <NameAvatar name={row.name} size={32} className={row.examReady ? "ring-2 ring-[#1a7f50]" : undefined} />
                       <span className="flex min-w-0 flex-col">
                         <span className="truncate text-sm font-medium text-foreground">{row.name}</span>
                         {row.subtitle ? (

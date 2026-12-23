@@ -94,6 +94,17 @@ function useOpenSessionHref() {
   });
 }
 
+/** «Apri su Road»: porta al dettaglio della guida, da cui si torna alla scheda. */
+export function StudentRoadLink({ item, all, className, children }: { item: RoadStudentItem; all: RoadStudentItem[]; className?: string; children: React.ReactNode }) {
+  const open = useOpenSessionHref();
+  const { href, onClick } = open(item, all);
+  return (
+    <Link href={href} onClick={onClick} data-testid="lesson-road-open-cover" className={className}>
+      {children}
+    </Link>
+  );
+}
+
 /**
  * La card Road in cima alla tab «Guide»: compatta di default, un clic la apre
  * sulla mappa grande (ogni percorso si clicca e porta alla guida in Road).

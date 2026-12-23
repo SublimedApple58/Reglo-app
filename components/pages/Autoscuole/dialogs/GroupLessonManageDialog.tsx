@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus, Route, Search as SearchIcon, Send, StickyNote, TrafficCone, Trash2, X } from "lucide-react";
@@ -22,7 +23,6 @@ import { TimePickerInput } from "@/components/ui/time-picker";
 import { PROTO_INPUT, PROTO_SELECT_TRIGGER, SELECTABLE_CARD, SELECTABLE_CARD_ON, SELECTABLE_CARD_OFF } from "@/components/ui/proto-styles";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { UserPhotoCircle } from "@/components/ui/user-photo";
 import {
   getGroupLesson,
   getAutoscuolaVehicles,
@@ -45,7 +45,7 @@ import { cn } from "@/lib/utils";
 
 type ResourceOption = { id: string; name: string };
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { formatStoredName, storedNameInitials } from "@/lib/autoscuole/student-name-order";
+import { formatStoredName } from "@/lib/autoscuole/student-name-order";
 import { CoInstructorPicker } from "@/components/pages/Autoscuole/CoInstructorPicker";
 import { GroupMotoTrigger, GroupMotoSwapConfirm, describeMotoSwap, firstStudentName, type FleetMoto } from "./GroupMotoPicker";
 import { Button } from "@/components/ui/button";
@@ -896,11 +896,7 @@ export function GroupLessonManageDialog({
                   <div key={p.appointmentId} data-testid={`group-seat-${p.appointmentId}`} className={cn("px-4 py-3", idx > 0 && "border-t border-[#f0f0f0]")}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="flex min-w-0 items-center gap-3">
-                        <UserPhotoCircle userId={p.studentId} size={36}>
-                          <span className="flex size-9 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[12px] font-semibold text-[#555555]">
-                            {storedNameInitials(p.studentName, nameOrder)}
-                          </span>
-                        </UserPhotoCircle>
+                        <NameAvatar name={p.studentName ? formatStoredName(p.studentName, nameOrder) : "Allievo"} userId={p.studentId} size={36} />
                         <span className="min-w-0">
                           <span className="block truncate text-sm font-semibold text-foreground">{p.studentName ? formatStoredName(p.studentName, nameOrder) : "Allievo"}</span>
                           {isMoto ? (
@@ -1185,11 +1181,7 @@ export function GroupLessonManageDialog({
                       )}
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <UserPhotoCircle userId={e.id} size={32}>
-                          <span className="flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]">
-                            {initialsOf(e.name)}
-                          </span>
-                        </UserPhotoCircle>
+                        <NameAvatar name={e.name} userId={e.id} size={32} />
                         <span className="truncate text-sm font-medium text-foreground">{e.name}</span>
                       </span>
                       <button

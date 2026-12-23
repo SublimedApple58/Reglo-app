@@ -22,7 +22,8 @@ import { NameAvatar } from "@/components/ui/name-avatar";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { cn } from "@/lib/utils";
 import { loadInstructorOptions, loadLicenseOptions, loadRoutes, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
-import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle, RoadToolbar, ROAD_ROW, ROAD_ROW_HOVER } from "./road-v2";
+import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle, ROAD_ROW, ROAD_ROW_HOVER } from "./road-v2";
+import { ROAD_MAP_H, RoadActions, RoadChips, useMapSettled, useRoadReady, type RoadChip } from "./road-frame";
 import { studentHref } from "./road-nav";
 import {
   addHtmlMarker,
@@ -201,6 +202,7 @@ export function RoadHotspotsView({
   // ── mappa ──
   const containerRef = React.useRef<HTMLDivElement>(null);
   const { handle, failed } = useRoadMap(containerRef, { center: [45.07, 7.68], zoom: 13 });
+  const mapSettled = useMapSettled(Boolean(handle) || failed);
   const pinsRef = React.useRef<Map<string, { marker: MlMarker; el: HTMLElement }>>(new Map());
   const fitKeyRef = React.useRef<string | null>(null);
 
@@ -266,35 +268,33 @@ export function RoadHotspotsView({
 
   const maxErrors = hotspots?.[0]?.errors ?? 0;
   const nActive = (period !== DEFAULT_PERIOD ? 1 : 0) + (instructorId !== ALL ? 1 : 0) + (license !== ALL ? 1 : 0) + (kind !== ALL ? 1 : 0);
-  const summary = [
-    PERIOD_TEXT[period],
-    instructorId !== ALL ? instructors?.find((o) => o.value === instructorId)?.label : null,
-    license !== ALL ? `Patente ${license}` : null,
-    kind !== ALL ? kinds.find((o) => o.value === kind)?.label : null,
-    hotspots ? (hotspots.length === 1 ? "1 punto" : `${hotspots.length} punti`) : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
+  useRoadReady("hotspots", (hotspots !== null || error !== null) && mapSettled);
+  const chips: RoadChip[] = [
+    period === DEFAULT_PERIOD
+      ? { key: "p", label: PERIOD_TEXT[period], onClick: () => setSheet(true) }
+      : { key: "p", label: PERIOD_TEXT[period], onRemove: () => setPeriod(DEFAULT_PERIOD) },
+    ...(instructorId !== ALL ? [{ key: "i", label: instructors?.find((o) => o.value === instructorId)?.label ?? "Istruttore", onRemove: () => setInstructorId(ALL) }] : []),
+    ...(license !== ALL ? [{ key: "l", label: `Patente ${license}`, onRemove: () => setLicense(ALL) }] : []),
+    ...(kind !== ALL ? [{ key: "k", label: kinds.find((o) => o.value === kind)?.label ?? "Errore", onRemove: () => setKind(ALL) }] : []),
+  ];
 
   return (
     <div data-testid="road-hotspots">
       <HotspotStyles />
-      <RoadToolbar
-        left={summary}
-        right={
-          <FilterButton
-            count={nActive}
-            onHover={warmOptions}
-            onClick={() => {
-              warmOptions();
-              setSheet(true);
-            }}
-          />
-        }
-      />
+      <RoadActions active={active}>
+        <FilterButton
+          count={nActive}
+          onHover={warmOptions}
+          onClick={() => {
+            warmOptions();
+            setSheet(true);
+          }}
+        />
+      </RoadActions>
+      <RoadChips active={active} items={chips} />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[340px] sm:h-[420px] lg:h-[calc(100vh-300px)] lg:min-h-[520px]")}>
+        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[340px] sm:h-[420px]", ROAD_MAP_H)}>
           <div className="absolute inset-0">
             <div ref={containerRef} className="h-full w-full" data-testid="road-hotspots-map" />
           </div>
@@ -303,16 +303,15 @@ export function RoadHotspotsView({
           {handle && (hotspots?.length || routes.length) ? <Legend routes={routes.length > 0} /> : null}
         </div>
 
-        <div ref={panelRef} className="relative min-h-[160px] scroll-mt-20 lg:max-h-[calc(100vh-300px)] lg:min-h-[520px] lg:overflow-y-auto">
+        <div ref={panelRef} className="relative min-h-[160px] scroll-mt-20 lg:max-h-[calc(100vh-244px)] lg:min-h-[520px] lg:overflow-y-auto">
           {error ? <RoadEmpty title="Non siamo riusciti a caricare i punti critici">{error}</RoadEmpty> : null}
-          {!hotspots && !error ? <ListSkeleton /> : null}
 
           {hotspots && !current ? (
             <div key="list" className={FADE} data-testid="road-hotspots-list">
               {hotspots.length === 0 ? (
                 <EmptyState totalErrors={data?.totalErrors ?? 0} />
               ) : (
-                <ol className="border-t border-[#ebebeb]">
+                <ol>
                   {hotspots.map((h, i) => (
                     <li key={h.key}>
                       <HotspotRow n={i + 1} h={h} hot={h.errors >= Math.max(3, maxErrors / 2)} onSelect={() => setSelected(h.key)} />
@@ -619,7 +618,7 @@ function HotspotDetailPanel({
                 data-testid="road-hotspot-student"
                 className={cn(ROAD_ROW, ROAD_ROW_HOVER, "flex min-h-16 items-center gap-3 px-2 py-2")}
               >
-                <NameAvatar name={s.name ?? "Allievo"} size={36} />
+                <NameAvatar name={s.name ?? "Allievo"} userId={s.id} size={36} />
                 <span className="min-w-0 flex-1 truncate text-[16px] text-[#222222]">{s.name ?? "Allievo"}</span>
                 <span className="flex shrink-0 items-center gap-2 text-[14px] tabular-nums text-[#6a6a6a]">
                   {s.errors === 1 ? "1 volta" : `${s.errors} volte`}
@@ -682,23 +681,6 @@ function EmptyState({ totalErrors }: { totalErrors: number }) {
           ? "In questo periodo c'è 1 segnalazione «da migliorare», ancora isolata."
           : `In questo periodo ci sono ${totalErrors} segnalazioni «da migliorare», ancora isolate.`}
     </RoadEmpty>
-  );
-}
-
-function ListSkeleton() {
-  return (
-    <div className="border-t border-[#ebebeb]" aria-hidden>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <div key={i} className="flex min-h-[76px] items-center gap-4 border-b border-[#ebebeb] px-2">
-          <SkBar w={32} h={32} className="!rounded-full" />
-          <div className="grid flex-1 gap-2">
-            <SkBar w={`${58 - (i % 3) * 8}%`} h={14} />
-            <SkBar w={`${36 - (i % 2) * 6}%`} h={12} />
-          </div>
-          <SkBar w={28} h={18} />
-        </div>
-      ))}
-    </div>
   );
 }
 

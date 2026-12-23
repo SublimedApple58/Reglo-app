@@ -27,7 +27,6 @@ import {
 } from "@/lib/actions/invite.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { UserPhotoCircle } from "@/components/ui/user-photo";
 import { cn } from "@/lib/utils";
 import { Bell } from "lucide-react";
 import { TRANSMISSION_LABELS, type Transmission } from "@/lib/autoscuole/license";
@@ -354,13 +353,11 @@ export function AdminUsersPage({
                   <tr
                     key={user.id}
                     onClick={() => openDetail(user)}
-                    className="cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2 hover:bg-tile"
+                    className="v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink"
                   >
                     <td className="py-3 pr-4">
                       <span className="flex items-center gap-3">
-                        <UserPhotoCircle userId={user.id} size={40}>
-                          <NameAvatar name={user.name} size={40} />
-                        </UserPhotoCircle>
+                        <NameAvatar name={user.name} userId={user.id} size={40} />
                         <span className="truncate">{user.name}</span>
                       </span>
                     </td>
@@ -389,9 +386,7 @@ export function AdminUsersPage({
                   onClick={() => openDetail(user)}
                   className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
                 >
-                  <UserPhotoCircle userId={user.id} size={48}>
-                    <NameAvatar name={user.name} size={48} />
-                  </UserPhotoCircle>
+                  <NameAvatar name={user.name} userId={user.id} size={48} />
                   {/* riga del mobile: nome e UNA riga (ruolo · patente, o l'invito in nero); l'email sta nel dettaglio */}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-[16px] leading-5 text-ink">{user.name}</span>
@@ -693,9 +688,7 @@ function UserDetailPanelContent({
           >
             <CloseGlyph size={14} />
           </button>
-          <UserPhotoCircle userId={user.id} size={64}>
-            <NameAvatar name={user.name} size={64} />
-          </UserPhotoCircle>
+          <NameAvatar name={user.name} userId={user.id} size={64} />
           <div className="mt-3">
             <div className="text-t-title text-ink">{user.name}</div>
             <div className="mt-1 text-[14px] leading-[18px] text-ink-2">

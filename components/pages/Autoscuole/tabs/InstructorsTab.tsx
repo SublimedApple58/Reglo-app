@@ -109,7 +109,7 @@ function InstructorRow({
         current && "bg-tile",
       )}
     >
-      <NameAvatar name={instructor.name} src={photo} size={48} />
+      <NameAvatar name={instructor.name} src={photo} instructorId={instructor.id} size={48} />
       <div className="min-w-0 flex-1">
         <div className="truncate text-[16px] leading-5 text-ink">{instructor.name}</div>
         <div className="mt-0.5 truncate text-[14px] leading-[18px] text-ink-2">
@@ -339,7 +339,7 @@ function InstructorDetailView({
         Istruttori
       </button>
       <div className="mb-8 flex items-center gap-6">
-        <NameAvatar name={instructor.name} src={photo} size={72} />
+        <NameAvatar name={instructor.name} src={photo} instructorId={instructor.id} size={72} />
         <div className="min-w-0">
           <h2 className="truncate text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">{instructor.name}</h2>
           <div className="mt-1.5 truncate text-[16px] text-[#6a6a6a]">{email ?? " "}</div>

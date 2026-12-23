@@ -1,5 +1,6 @@
 "use client";
 
+import { loadInstructorColors } from "@/components/ui/instructor-colors-store";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -64,6 +65,10 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   const company = useAtomValue(companyAtom);
   const companyList = useAtomValue(companyListAtom);
   const setCompanyRefresh = useSetAtom(companyRefreshAtom);
+  // i colori degli istruttori per i volti, una volta per autoscuola
+  React.useEffect(() => {
+    if (company?.id) loadInstructorColors(company.id);
+  }, [company?.id]);
   const session = useAtomValue(userSessionAtom);
   const router = useRouter();
   const pathname = usePathname();

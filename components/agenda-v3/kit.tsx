@@ -9,10 +9,11 @@
  * botto alla chiusura.
  */
 
+import { instructorTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
-import { avatarTone } from "@/lib/ui/avatar-tone";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { ToggleGlyph } from "@/components/ui/v2/toggle";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
@@ -162,31 +163,25 @@ export function registerInstructorColors(list: { id: string; color?: string | nu
 }
 export const instructorColor = (id: string | null | undefined) => (id ? INSTRUCTOR_COLORS.get(id) ?? null : null);
 
-/** Testo nero o bianco sopra un colore pieno, quello col contrasto migliore. */
-function inkOn(hex: string) {
-  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
-  if (!m) return "#fff";
-  const n = parseInt(m[1], 16);
-  const lin = (c: number) => {
-    const v = c / 255;
-    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
-  };
-  const L = 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255);
-  // contrasto col nero (#222) contro il bianco: vince il maggiore
-  return (L + 0.05) / 0.0262 >= 1.05 / (L + 0.05) ? "#222222" : "#ffffff";
-}
-
-/** `color`: colore scelto in Impostazioni → Aspetto (istruttori), mostrato pieno. */
-export function Face({ name, src, size, className, color }: { name: string; src?: string | null; size?: number; className?: string; color?: string | null }) {
-  const tone = color ? { bg: color, fg: inkOn(color) } : avatarTone(name);
-  const st: React.CSSProperties = {
-    ...(size ? { width: size, height: size, fontSize: Math.round(size * 0.375) } : null),
-    ...(src ? null : { background: tone.bg, color: tone.fg }),
-  };
+/** `color`: colore scelto in Impostazioni → Aspetto (istruttori): la tinta dei suoi blocchi, iniziali scure. */
+export function Face({
+  name,
+  src,
+  userId,
+  size,
+  className,
+  color,
+}: {
+  name: string;
+  src?: string | null;
+  /** Chi è: con l'id la foto, se c'è, arriva da sola. */
+  userId?: string | null;
+  size?: number;
+  className?: string;
+  color?: string | null;
+}) {
   return (
-    <span className={cn(s.face, className)} style={st} aria-hidden>
-      {src ? <img src={src} alt="" /> : initials(name)}
-    </span>
+    <NameAvatar name={name} src={src} userId={userId} size={size ?? "css"} tone={color ? instructorTone(color) : undefined} className={cn(s.face, className)} />
   );
 }
 

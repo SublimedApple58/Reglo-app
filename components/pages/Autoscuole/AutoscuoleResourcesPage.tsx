@@ -1,5 +1,6 @@
 "use client";
 
+import { setInstructorColor } from "@/components/ui/instructor-colors-store";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import {
   LEGACY_INSTRUCTORS_EXCEPTIONS,
@@ -1553,6 +1554,7 @@ export function AutoscuoleResourcesPage({
       toast.error({ description: res.message ?? "Errore salvataggio colore." });
       return;
     }
+    setInstructorColor(instructor.id, color);
     setInstructors((prev) =>
       prev.map((item) => (item.id === instructor.id ? { ...item, color } : item)),
     );

@@ -14,6 +14,7 @@
  * intravede è esattamente ciò che si compra.
  */
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { Ban, BookOpen, Car, GraduationCap, Users } from "lucide-react";
 
@@ -105,9 +106,7 @@ function SegretariaPreview() {
             key={call.name}
             className="flex items-center gap-4 rounded-[var(--radius)] border border-[#ececec] bg-white px-5 py-4"
           >
-            <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] text-[13px] font-semibold text-[#6a6a6a]">
-              {call.initials}
-            </span>
+            <NameAvatar name={call.name} size={44} />
             <div className="min-w-0 flex-1">
               <p className="text-[15px] font-semibold text-foreground">
                 {call.name} <span className="text-[13px] font-medium text-[#929292]">· {call.when}</span>

@@ -134,6 +134,8 @@ export type StaffFascicolo = {
   /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
   studentPhase: string | null;
   lead: FascicoloLead;
+  /** Quante cose restano all'allievo: la scheda web le conta soltanto, l'elenco è già nelle righe. */
+  todoCount: { load: number; redo: number };
   sections: { data: FascicoloRow[]; documents: FascicoloRow[]; signatures: FascicoloRow[] };
   entries: Record<string, FascicoloEntry>;
   /** Voci che la segreteria deve confermare, in ordine di priorità. */
@@ -1007,6 +1009,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     studentFirstName: firstName,
     studentPhase: input.student.phase,
     lead,
+    todoCount: { load: toLoad, redo: sentBack.length },
     sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },
     entries,
     reviews,
