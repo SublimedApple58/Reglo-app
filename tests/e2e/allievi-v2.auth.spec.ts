@@ -17,7 +17,7 @@ const LIST = "/it/user/autoscuole?tab=students";
 const openList = async (page: Page) => {
   await page.goto(LIST);
   const list = page.getByTestId("students-v2-page");
-  const rows = list.locator('button[class*="lrow"]:not([class*="Head"])');
+  const rows = list.locator("tr.v2-row");
   await expect(rows.first()).toBeVisible({ timeout: 60_000 });
   return { list, rows };
 };
@@ -27,7 +27,7 @@ test("lista, ricerca, scheda e ritorno", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
 
   const { list, rows } = await openList(page);
-  const name = (await rows.first().locator('[class*="nm"]').first().innerText()).trim();
+  const name = (await rows.first().innerText()).split("\n").map((v) => v.trim()).find((v) => v.length > 3) ?? "";
   expect(name.length).toBeGreaterThan(0);
 
   await page.getByRole("button", { name: "Cerca allievo" }).click();
