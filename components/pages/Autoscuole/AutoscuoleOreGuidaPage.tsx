@@ -253,7 +253,7 @@ function AutoscuoleOreGuidaPageInner() {
     >
       {/* ── Contenuto ── */}
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-10">
+        <div className="page-frame py-12">
           {/* Titolo + totale team + export */}
           <div className="flex flex-wrap items-end justify-between gap-4">
             {/* UI v2: niente contatori sotto il titolo; il totale sta nella barra del periodo. */}

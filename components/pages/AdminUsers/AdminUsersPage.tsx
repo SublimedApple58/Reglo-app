@@ -245,7 +245,7 @@ export function AdminUsersPage({
 
   return (
     <div className="w-full" data-testid="admin-users-page">
-      <FadeIn className="mx-auto max-w-[1280px] lg:px-10">
+      <FadeIn className="page-in-shell">
         {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
         <div className="flex min-h-12 items-center gap-3">
           <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>

@@ -156,7 +156,7 @@ export function AutoscuoleRoadPage() {
   };
 
   return (
-    <div className="w-full pb-24 lg:px-10 lg:pt-1" style={ROAD_VARS} data-testid="autoscuole-road-page">
+    <div className="page-in-shell pb-24 lg:pt-1" style={ROAD_VARS} data-testid="autoscuole-road-page">
       <div className="flex min-h-12 items-center gap-3">
         <h1 className="mr-auto whitespace-nowrap text-[26px] font-semibold leading-8 tracking-[-0.6px] text-[#222222] md:text-[32px] md:leading-[38px]">
           Road

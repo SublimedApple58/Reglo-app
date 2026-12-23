@@ -21,7 +21,7 @@ const ROW_WIDTHS = [
 export default function AdminUsersLoading() {
   return (
     <div className='w-full'>
-      <div className='mx-auto max-w-7xl space-y-5'>
+      <div className='page-in-shell space-y-5'>
         <PageHeader
           title='Utenti'
           subtitle={<Skeleton className='h-[13px] w-72 max-w-full rounded-md' />}
