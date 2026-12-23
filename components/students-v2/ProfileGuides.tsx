@@ -41,6 +41,7 @@ import { canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { cn } from "@/lib/utils";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import type { PayMode, ProfileLesson } from "./profile-model";
 import t from "./tabs.module.css";
 
@@ -171,6 +172,8 @@ export function GuidesTab({
   const road = useStudentRoad(studentId, true);
   const sheet = useEvalSheet(true);
   const now = Date.now();
+  // Piano ui/009: sul desktop le guide sono una tabella, sotto `lg` restano le righe del mobile.
+  const desktop = useIsDesktop();
 
   const sorted = React.useMemo(
     () => [...(lessons ?? [])].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime()),
@@ -283,6 +286,9 @@ export function GuidesTab({
             ))}
           </div>
           {months.length === 0 && <p className={t.empty}>Nessuna guida qui.</p>}
+          {desktop ? (
+            <LessonsTable key={filter} months={months} manual={manual} now={now} openId={openId} onOpen={(id) => (setSide(null), setOpenId(id))} />
+          ) : (
           <div key={filter} className={t.fade}>
             {months.map((m) => (
               <section key={m.key}>
@@ -293,6 +299,7 @@ export function GuidesTab({
               </section>
             ))}
           </div>
+          )}
         </>
       )}
 
@@ -307,6 +314,85 @@ export function GuidesTab({
           host,
         )}
     </div>
+  );
+}
+
+/** Desktop: una tabella per tutte le guide, il mese come riga di sezione; la riga apre il pannello laterale. */
+function LessonsTable({
+  months,
+  manual,
+  now,
+  openId,
+  onOpen,
+}: {
+  months: Array<{ key: string; label: string; rows: Lesson[] }>;
+  manual: boolean;
+  now: number;
+  openId: string | null;
+  onOpen: (id: string) => void;
+}) {
+  return (
+    <table className={cn("mt-4 w-full table-fixed border-collapse text-left", t.fade)} data-testid="lessons-table">
+      <colgroup>
+        <col style={{ width: 88 }} />
+        <col style={{ width: 140 }} />
+        <col style={{ width: "20%" }} />
+        <col style={{ width: "16%" }} />
+        <col />
+        <col style={{ width: 170 }} />
+      </colgroup>
+      <thead>
+        <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
+          <th className="py-3 pr-4 font-normal">Giorno</th>
+          <th className="py-3 pr-4 font-normal">Orario</th>
+          <th className="py-3 pr-4 font-normal">Istruttore</th>
+          <th className="py-3 pr-4 font-normal">Veicolo</th>
+          <th className="py-3 pr-4 font-normal">Tipo</th>
+          <th className="py-3 text-right font-normal">Stato</th>
+        </tr>
+      </thead>
+      {months.map((m) => (
+        <tbody key={m.key}>
+          <tr>
+            <th colSpan={6} className="pb-2 pt-8 text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">
+              {m.label}
+            </th>
+          </tr>
+          {m.rows.map((l) => {
+            const d = new Date(l.startsAt);
+            const state = lessonState(l, manual, now);
+            const gone = isCancelled(l);
+            const kind = isExam(l)
+              ? "Esame"
+              : [l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null, lessonTypes(l).length ? typeLabel(lessonTypes(l)) : null].filter(Boolean).join(" · ");
+            return (
+              <tr
+                key={l.id}
+                tabIndex={0}
+                aria-selected={l.id === openId}
+                onClick={() => onOpen(l.id)}
+                onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), onOpen(l.id))}
+                className={cn(
+                  "cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink outline-none transition-colors duration-150 ease-v2 hover:bg-tile focus-visible:bg-tile",
+                  l.id === openId && "bg-tile",
+                )}
+              >
+                <td className="py-4 pr-4 tabular-nums">
+                  {cap(DAY_SHORT[d.getDay()])} {d.getDate()}
+                </td>
+                <td className={cn("py-4 pr-4 tabular-nums", gone && "text-ink-2 line-through")}>
+                  {l.durationKnown === false || isExam(l) ? hhmm(d) : `${hhmm(d)} – ${hhmm(endOf(l))}`}
+                </td>
+                <td className="truncate py-4 pr-4 text-ink-2">{l.instructorName || "—"}</td>
+                <td className="truncate py-4 pr-4 text-ink-2">{l.vehicleName || "—"}</td>
+                <td className="truncate py-4 pr-4 text-ink-2">{kind || "—"}</td>
+                <td className={cn("truncate py-4 text-right", state.todo ? "font-medium text-ink" : "text-ink-2")}>{state.label}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      ))}
+    </table>
   );
 }
 
