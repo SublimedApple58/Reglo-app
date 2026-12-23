@@ -61,8 +61,28 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
     }
   };
 
-  const lettura: PortaleJobRunner = async (session, job: PortaleJob) =>
-    withPin(job.companyId, async () => {
+  /**
+   * Prima di ogni lavoro: senza consenso o senza credenziali (revocati in Reglo
+   * mentre il worker teneva la sessione) non si riusa nessun cookie.
+   */
+  const allowed = async (companyId: string) => {
+    const st = (await deps.getStatus(companyId)) as { configured?: boolean; consent?: unknown } | null;
+    if (st?.configured && st.consent) return true;
+    await closeSession(companyId);
+    return false;
+  };
+  const NOT_ALLOWED = { ok: false, esito: { stato: "senza-consenso" }, errore: "Consenso o credenziali assenti: sessione chiusa." };
+
+  const closeSession = async (companyId: string) => {
+    const e = sessions.get(companyId);
+    sessions.delete(companyId);
+    await e?.session.close();
+    await opts.store.clear(companyId);
+  };
+
+  const lettura: PortaleJobRunner = async (session, job: PortaleJob) => {
+    if (!(await allowed(job.companyId))) return NOT_ALLOWED;
+    return withPin(job.companyId, async () => {
       const r = await runPercorsoSuSessione(session, {
         only: "sedute-situazione",
         readonlyDates: "dom",
@@ -81,8 +101,10 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
         errore: r.stop,
       };
     });
+  };
 
   const controllo: PortaleJobRunner = async (session, job) => {
+    if (!(await allowed(job.companyId))) return NOT_ALLOWED;
     job.stato = "in-corso";
     const p = await session.probe();
     return { ok: p.state === "viva", esito: { stato: p.state, app: "app" in p ? (p.app ?? null) : null }, errore: p.state === "viva" ? null : p.message };
@@ -97,6 +119,7 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
       sessions.delete(companyId);
       await e?.session.close();
     },
+    closeSession,
     openSessions: () => [...sessions.entries()].map(([companyId, e]) => ({ companyId, session: e.session })),
     runners,
     closeAll: async () => {

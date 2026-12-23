@@ -11,6 +11,12 @@
  * - POST /lavori {companyId, tipo}     → 202 `{ id }`: lavoro in coda sulla sessione dell'autoscuola. Token.
  * - GET  /lavori/:id                   → stato ed esito (solo numeri e passi, mai dati di persone). Token.
  * - POST /sessioni/:companyId/riparti  → una sessione ferma riparte: lo decide una persona. Token.
+ * - POST /sessioni/:companyId/chiudi   → revoca o «Togli credenziali»: chiude la sessione e cancella lo stato salvato. Token.
+ *
+ * Lo stesso lavoro della stessa autoscuola, già in coda o in corso, non si
+ * duplica (si ridà il suo id). Una «lettura» per autoscuola non parte prima di
+ * `letturaIntervalMs` dalla precedente (429 con `riprovaTraSec`): il firewall
+ * del Portale ha già risposto 403 a tre accessi in 50 minuti.
  *
  * Regole del Portale (Tiziano/Hiro): nessun retry, mai raffiche di login (le
  * fa rispettare `PortaleSession`), un'operazione alla volta per autoscuola,
@@ -44,10 +50,15 @@ export type PortaleWorkerOptions = {
   token: string;
   sessionFor: (companyId: string) => PortaleSession;
   resetSession: (companyId: string) => Promise<void>;
+  /** Chiude la sessione E cancella lo stato salvato (cookie cifrati). */
+  closeSession: (companyId: string) => Promise<void>;
   openSessions: () => { companyId: string; session: PortaleSession }[];
   runners: Record<PortaleJobKind, PortaleJobRunner>;
   /** Quanti lavori finiti tenere in memoria (i più vecchi si scordano). */
   keepJobs?: number;
+  /** Distanza minima fra due letture della stessa autoscuola (predefinita 15 min). */
+  letturaIntervalMs?: number;
+  now?: () => number;
   log?: (line: string) => void;
 };
 
@@ -65,6 +76,10 @@ export function createPortaleWorker(opts: PortaleWorkerOptions) {
   const jobs = new Map<string, PortaleJob>();
   const log = opts.log ?? (() => undefined);
   const keep = opts.keepJobs ?? 500;
+  const interval = opts.letturaIntervalMs ?? 15 * 60_000;
+  const now = opts.now ?? Date.now;
+  /** Ultima lettura partita, per autoscuola. */
+  const lastLettura = new Map<string, number>();
 
   const forget = () => {
     const done = [...jobs.values()].filter((j) => j.finito);
@@ -150,6 +165,15 @@ export function createPortaleWorker(opts: PortaleWorkerOptions) {
         const tipo = String(body.tipo ?? "") as PortaleJobKind;
         if (!COMPANY_ID.test(companyId)) return send(400, { error: "companyId non valido." });
         if (!(tipo in opts.runners)) return send(400, { error: "Tipo di lavoro sconosciuto." });
+        const running = [...jobs.values()].find((j) => j.companyId === companyId && j.tipo === tipo && !j.finito);
+        if (running) return send(202, { id: running.id, giaInCoda: true });
+        if (tipo === "lettura") {
+          const last = lastLettura.get(companyId);
+          if (last !== undefined && now() - last < interval) {
+            return send(429, { error: "Lettura troppo ravvicinata.", riprovaTraSec: Math.ceil((interval - (now() - last)) / 1000) });
+          }
+          lastLettura.set(companyId, now());
+        }
         const job = start(companyId, tipo);
         return send(202, { id: job.id });
       }
@@ -164,6 +188,14 @@ export function createPortaleWorker(opts: PortaleWorkerOptions) {
       if (req.method === "POST" && r) {
         await opts.resetSession(r[1]);
         log(`sessione ${r[1].slice(0, 8)} ripartita a mano`);
+        return send(200, { ok: true });
+      }
+
+      const c = /^\/sessioni\/([a-zA-Z0-9-]{1,64})\/chiudi$/.exec(path);
+      if (req.method === "POST" && c) {
+        await opts.closeSession(c[1]);
+        lastLettura.delete(c[1]);
+        log(`sessione ${c[1].slice(0, 8)} chiusa e cancellata`);
         return send(200, { ok: true });
       }
 

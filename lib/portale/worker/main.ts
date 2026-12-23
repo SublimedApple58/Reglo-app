@@ -12,6 +12,8 @@
  *   `PORTALE_SESSION_DIR` (con `file`), `PORTALE_SESSION_MAX_AGE_MIN` (facoltativa);
  * - `DATABASE_URL` e `PORTALE_CREDENTIALS_KEY`: il worker legge stato e PIN
  *   dell'autoscuola dal DB, cifrati come li salva Reglo;
+ * - `PORTALE_LETTURA_INTERVALLO_MIN` (facoltativa, predefinita 15): distanza
+ *   minima fra due letture della stessa autoscuola;
  * - `PORTALE_ORIGIN`: SOLO per il Portale finto in locale, accetta soltanto
  *   indirizzi di loopback. Vuota = Portale vero.
  */
@@ -68,6 +70,8 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   if (!Number.isInteger(port) || port < 0 || port > 65_535) throw new Error("PORT non valida.");
   const host = env.HOST || "0.0.0.0";
   const origin = portaleOriginFromEnv(env);
+  const intervalMin = env.PORTALE_LETTURA_INTERVALLO_MIN ? Number(env.PORTALE_LETTURA_INTERVALLO_MIN) : 15;
+  if (!Number.isFinite(intervalMin) || intervalMin < 1 || intervalMin > 24 * 60) throw new Error("PORTALE_LETTURA_INTERVALLO_MIN non valida (minuti, da 1 a 1440).");
   if (!overrides.deps) checkCredentialsKey(env);
   const store = await sessionStoreFromEnv(env, log);
 
@@ -79,7 +83,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   }
 
   const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log });
-  const worker = createPortaleWorker({ token, ...runtime, log });
+  const worker = createPortaleWorker({ token, ...runtime, letturaIntervalMs: intervalMin * 60_000, log });
   const server = http.createServer((req, res) => void worker.handler(req, res));
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);

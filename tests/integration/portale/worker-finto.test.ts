@@ -22,8 +22,13 @@ jest.setTimeout(120_000);
 
 const TOKEN = "t".repeat(40);
 let lastCheck: boolean | null = null;
+/** false = consenso revocato in Reglo (credenziali e consenso spariti). */
+let consentOk = true;
 const deps = {
-  getStatus: async () => ({ configured: true, consent: { textVersion: "t", acceptedAt: "", acceptedByName: null }, lastCheckOk: lastCheck }),
+  getStatus: async () =>
+    consentOk
+      ? { configured: true, consent: { textVersion: "t", acceptedAt: "", acceptedByName: null }, lastCheckOk: lastCheck }
+      : { configured: false, consent: null, lastCheckOk: null },
   loadSecret: async () => ({ username: "UTENTE", password: "segreta", pin: FINTO_PIN }),
   recordCheck: async (_c: string, ok: boolean) => void (lastCheck = ok),
 } as unknown as PortaleReaderDeps;
@@ -35,15 +40,17 @@ let base = "";
 
 const SC = { login: "ok", pin: "ok", supe: "patenti-menu" } as const;
 
-async function setup(sc: Parameters<typeof startPortaleFinto>[0] = SC, store: PortaleSessionStore = memoryStore()) {
+type WorkerExtra = { letturaIntervalMs?: number; now?: () => number };
+
+async function setup(sc: Parameters<typeof startPortaleFinto>[0] = SC, store: PortaleSessionStore = memoryStore(), extra: WorkerExtra = {}) {
   finto = await startPortaleFinto(sc);
-  return listen(store);
+  return listen(store, extra);
 }
 
-/** Avvia (o RIAVVIA, sullo stesso Portale finto) il worker con questo store. */
-async function listen(store: PortaleSessionStore) {
+/** Avvia (o RIAVVIA, sullo stesso Portale finto) il worker con questo store. Intervallo fra letture spento salvo dove si prova. */
+async function listen(store: PortaleSessionStore, extra: WorkerExtra = {}) {
   runtime = createPortaleRuntime({ store, origin: finto!.origin, deps, authWaitMs: 3_000, pause: async () => undefined, today: () => new Date("2027-01-02T10:00:00Z") });
-  const w = createPortaleWorker({ token: TOKEN, ...runtime });
+  const w = createPortaleWorker({ token: TOKEN, ...runtime, letturaIntervalMs: 0, ...extra });
   server = http.createServer((req, res) => void w.handler(req, res));
   await new Promise<void>((r) => server!.listen(0, "127.0.0.1", r));
   base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
@@ -63,6 +70,7 @@ afterEach(async () => {
   await finto?.close();
   finto = null;
   lastCheck = null;
+  consentOk = true;
 });
 
 const call = async (method: string, path: string, body?: unknown, token: string | null = TOKEN) => {
@@ -102,12 +110,23 @@ describe("worker del Portale (solo finto)", () => {
     expect(f.hits).toHaveLength(0);
   });
 
-  it("due letture insieme per la stessa autoscuola: in fila, UN login, esito di soli numeri", async () => {
+  it("due letture insieme per la stessa autoscuola: la seconda è la stessa (niente doppioni)", async () => {
     const f = await setup();
     const a = await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" });
     const b = await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" });
     expect([a.status, b.status]).toEqual([202, 202]);
-    const [ja, jb] = [await waitJob(a.json.id as string), await waitJob(b.json.id as string)];
+    expect(b.json).toEqual({ id: a.json.id, giaInCoda: true });
+    await waitJob(a.json.id as string);
+    expect(f.logins()).toBe(1);
+  });
+
+  it("due letture una dopo l'altra: in fila, UN login, esito di soli numeri", async () => {
+    const f = await setup();
+    const a = await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" });
+    const ja = await waitJob(a.json.id as string);
+    const b = await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" });
+    expect([a.status, b.status]).toEqual([202, 202]);
+    const jb = await waitJob(b.json.id as string);
     expect([ja.stato, jb.stato]).toEqual(["fatto", "fatto"]);
     expect((ja.esito as { login: string }).login).toBe("fatto");
     expect((jb.esito as { login: string }).login).toBe("riusata");
@@ -179,5 +198,50 @@ describe("worker del Portale (solo finto)", () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it("lettura troppo ravvicinata: 429 col tempo d'attesa, nessun accesso al Portale; il controllo resta libero", async () => {
+    let t = 1_000_000;
+    const f = await setup(SC, memoryStore(), { letturaIntervalMs: 15 * 60_000, now: () => t });
+    await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+    const hits = f.hits.length;
+    t += 5 * 60_000;
+    const r = await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" });
+    expect(r.status).toBe(429);
+    expect(r.json.riprovaTraSec).toBe(600);
+    expect(f.hits.length).toBe(hits);
+    // Altra autoscuola: libera.
+    expect((await call("POST", "/lavori", { companyId: "c2", tipo: "lettura" })).status).toBe(202);
+    t += 10 * 60_000;
+    expect((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).status).toBe(202);
+  });
+
+  it("chiudi (revoca o «Togli credenziali»): sessione chiusa e stato cancellato; la lettura dopo rifà UN login", async () => {
+    const store = memoryStore();
+    const f = await setup(SC, store);
+    await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+    expect(store.data.has("c1")).toBe(true);
+    expect((await call("POST", "/sessioni/c1/chiudi", undefined, null)).status).toBe(401);
+    expect((await call("POST", "/sessioni/c1/chiudi")).status).toBe(200);
+    expect(store.data.has("c1")).toBe(false);
+    expect((await call("GET", "/stato")).json.sessioni).toEqual([]);
+    const j = await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+    expect((j.esito as { login: string }).login).toBe("fatto");
+    expect(f.logins()).toBe(2);
+  });
+
+  it("consenso revocato mentre il worker teneva la sessione: nessun cookie riusato, stato cancellato, Portale non toccato", async () => {
+    const store = memoryStore();
+    const f = await setup(SC, store);
+    await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo: "lettura" })).json.id as string);
+    const hits = f.hits.length;
+    consentOk = false;
+    for (const tipo of ["lettura", "controllo"]) {
+      const j = await waitJob((await call("POST", "/lavori", { companyId: "c1", tipo })).json.id as string);
+      expect(j).toMatchObject({ stato: "fermo", esito: { stato: "senza-consenso" } });
+    }
+    expect(store.data.has("c1")).toBe(false);
+    expect(f.hits.length).toBe(hits);
+    expect(f.logins()).toBe(1);
   });
 });

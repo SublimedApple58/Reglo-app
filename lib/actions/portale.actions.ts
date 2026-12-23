@@ -10,6 +10,7 @@ import {
 } from "@/lib/portale/credentials";
 import { savePortaleConfig } from "@/lib/portale/config";
 import { acceptPortaleConsent, hasActivePortaleConsent, revokePortaleConsent } from "@/lib/portale/consent";
+import { closePortaleWorkerSession } from "@/lib/portale/worker/client";
 import { requireGestionaleAccess } from "@/lib/service-access";
 
 // Impostazioni › Portale dell'Automobilista (REG-882). Solo titolare, solo a
@@ -56,6 +57,8 @@ export async function removePortaleCredentials() {
   try {
     const context = await requireOwnerWithGestionale();
     await deletePortaleCredential(context.company.id);
+    // Anche la sessione tenuta dal worker (memoria e store): mai fa fallire l'azione.
+    await closePortaleWorkerSession(context.company.id);
     return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
   } catch {
     return fail("Impossibile togliere le credenziali.");
@@ -86,6 +89,7 @@ export async function revokePortaleConsentAction() {
   try {
     const context = await requireOwnerWithGestionale();
     await revokePortaleConsent({ companyId: context.company.id, userId: context.membership.userId });
+    await closePortaleWorkerSession(context.company.id);
     return { success: true as const, data: await getPortaleCredentialStatus(context.company.id) };
   } catch {
     return fail("Impossibile revocare il consenso.");

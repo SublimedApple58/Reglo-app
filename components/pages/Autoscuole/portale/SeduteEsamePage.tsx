@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
+import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar, SkBlock, SkeletonSwap } from "@/components/ui/skeleton-v2";
 import {
   filtraSedute,
@@ -45,6 +46,26 @@ const dayShort = (iso: string) => {
 };
 
 let cache: SeduteData | null = null;
+
+/** Mette in coda una lettura sul worker; `null` = niente coda (worker assente, o lettura troppo ravvicinata). */
+async function accodaLettura(): Promise<string | null> {
+  const res = await fetch("/api/autoscuole/portale/aggiorna", { method: "POST", cache: "no-store" });
+  if (!res.ok) throw new Error("aggiorna");
+  const j = (await res.json()) as { data: { coda: boolean; id?: string } };
+  return j.data.coda && j.data.id ? j.data.id : null;
+}
+
+/** Aspetta la fine della lettura (al massimo 5 minuti). `true` = finita bene. */
+async function attendiLettura(id: string, alive: React.RefObject<boolean>) {
+  for (let i = 0; i < 200 && alive.current; i++) {
+    await new Promise((r) => setTimeout(r, 1_500));
+    const res = await fetch(`/api/autoscuole/portale/aggiorna/${id}`, { cache: "no-store" });
+    if (!res.ok) return false;
+    const j = (await res.json()) as { data: { stato: string; finito: boolean } };
+    if (j.data.finito) return j.data.stato === "fatto";
+  }
+  return false;
+}
 const load = () =>
   fetch("/api/autoscuole/portale/sedute", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -305,12 +326,23 @@ export function SeduteEsamePage() {
   const ready = data !== null;
   const empty = ready && data.sedute.length === 0;
 
-  const refresh = () => {
+  const toast = useFeedbackToast();
+  const alive = React.useRef(true);
+  React.useEffect(() => () => void (alive.current = false), []);
+
+  // Con il worker del Portale una lettura va in coda e si aspetta che finisca
+  // (tre puntini sul bottone); senza worker si rilegge l'ultima lettura salvata.
+  const refresh = async () => {
     setRefreshing(true);
-    load()
-      .then(setData)
-      .catch(() => null)
-      .finally(() => setRefreshing(false));
+    try {
+      const id = await accodaLettura();
+      if (id && !(await attendiLettura(id, alive))) toast.error({ description: "Il Portale non ha risposto." });
+      if (alive.current) setData(await load());
+    } catch {
+      toast.error({ description: "Il Portale non è raggiungibile ora." });
+    } finally {
+      if (alive.current) setRefreshing(false);
+    }
   };
 
   const dayList = selected && days ? (days.get(selected) ?? []) : [];
