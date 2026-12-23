@@ -315,62 +315,88 @@ export function SeduteEsamePage() {
 
   const dayList = selected && days ? (days.get(selected) ?? []) : [];
 
+  const title = <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-[#222] md:text-[32px]">Sedute d&apos;esame</h1>;
+
+  // Skeleton TOTALE (regola della web app): tutto ciò che dipende dai dati, filtri compresi,
+  // è fantasma finché non arrivano; poi entra tutto con una sola dissolvenza.
+  const skeleton = (
+    <div>
+      <div className="flex items-end justify-between gap-4 pt-6 md:pt-3">
+        {title}
+        <SkBlock className="h-12 w-[210px]" />
+      </div>
+      <div className="mt-6 flex items-center gap-2 pb-1">
+        <SkBlock className="h-10 w-[153px]" />
+        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
+        <SkBlock className="h-10 w-[122px]" />
+        <span className="h-10 w-[71px] rounded-[var(--radius)] border border-[#ebebeb]" />
+        <span className="h-10 w-[72px] rounded-[var(--radius)] border border-[#ebebeb]" />
+      </div>
+      <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+        <Calendar month={shownMonth} onMonth={() => undefined} days={null} selected={null} soloLiberi onSelect={() => undefined} />
+        <DaySkeleton />
+      </div>
+    </div>
+  );
+
   return (
     <div className="mx-auto w-full max-w-[1120px] px-4 pb-16 md:px-10">
-      <div className="flex items-end justify-between gap-4 pt-6 md:pt-3">
-        <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-[#222] md:text-[32px]">Sedute d&apos;esame</h1>
+      <SkeletonSwap ready={ready} skeleton={skeleton} className="min-h-[760px]">
         {ready ? (
-          <Button variant="brand" onClick={refresh} loading={refreshing} className="min-w-0">
-            <Refresh />
-            Aggiorna dal Portale
-          </Button>
-        ) : (
-          <SkBlock className="h-12 w-[210px]" />
-        )}
-      </div>
+          <div>
+            <div className="flex items-end justify-between gap-4 pt-6 md:pt-3">
+              {title}
+              <Button variant="brand" onClick={refresh} loading={refreshing} className="min-w-0">
+                <Refresh />
+                Aggiorna dal Portale
+              </Button>
+            </div>
 
-      <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1">
-        <Pill on={filtro.soloLiberi} onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}>
-          {filtro.soloLiberi ? <Check /> : null}
-          Con posti liberi
-        </Pill>
-        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
-        <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
-          Tutti gli esami
-        </Pill>
-        <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
-          Guida
-        </Pill>
-        <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
-          Teoria
-        </Pill>
-      </div>
+            <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1">
+              <Pill on={filtro.soloLiberi} onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}>
+                {filtro.soloLiberi ? <Check /> : null}
+                Con posti liberi
+              </Pill>
+              <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
+              <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
+                Tutti gli esami
+              </Pill>
+              <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
+                Guida
+              </Pill>
+              <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
+                Teoria
+              </Pill>
+            </div>
 
-      {empty ? (
-        <div className="mx-auto mt-20 flex max-w-[420px] flex-col items-center text-center">
-          <Image src="/images/3d/esame-3d.png" alt="" width={96} height={96} className="size-24 object-contain" />
-          <h2 className="mt-5 text-[22px] font-semibold text-[#222]">Ancora nessuna seduta</h2>
-          <p className="mt-2 text-[16px] text-[#6a6a6a]">Le sedute arrivano con la prossima lettura del Portale.</p>
-        </div>
-      ) : (
-        <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
-          <Calendar
-            month={shownMonth}
-            onMonth={(delta) => setMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + delta, 1))}
-            days={days}
-            selected={selected}
-            soloLiberi={filtro.soloLiberi}
-            onSelect={setSelected}
-          />
-          <SkeletonSwap ready={ready} skeleton={<DaySkeleton />} className="min-h-[520px]">
-            {ready && selected ? (
-              <Fade swapKey={`${selected}|${filtro.tipo}|${filtro.soloLiberi}`}>
-                <Day iso={selected} list={dayList} soloLiberi={filtro.soloLiberi} />
-              </Fade>
-            ) : null}
-          </SkeletonSwap>
-        </div>
-      )}
+            {empty ? (
+              <div className="mx-auto mt-20 flex max-w-[420px] flex-col items-center text-center">
+                <Image src="/images/3d/esame-3d.png" alt="" width={96} height={96} className="size-24 object-contain" />
+                <h2 className="mt-5 text-[22px] font-semibold text-[#222]">Ancora nessuna seduta</h2>
+                <p className="mt-2 text-[16px] text-[#6a6a6a]">Le sedute arrivano con la prossima lettura del Portale.</p>
+              </div>
+            ) : (
+              <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+                <Calendar
+                  month={shownMonth}
+                  onMonth={(delta) => setMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + delta, 1))}
+                  days={days}
+                  selected={selected}
+                  soloLiberi={filtro.soloLiberi}
+                  onSelect={setSelected}
+                />
+                {selected ? (
+                  <Fade swapKey={`${selected}|${filtro.tipo}|${filtro.soloLiberi}`}>
+                    <Day iso={selected} list={dayList} soloLiberi={filtro.soloLiberi} />
+                  </Fade>
+                ) : (
+                  <div />
+                )}
+              </div>
+            )}
+          </div>
+        ) : null}
+      </SkeletonSwap>
     </div>
   );
 }
