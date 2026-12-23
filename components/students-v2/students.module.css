@@ -313,7 +313,7 @@
 /* filtro acceso: la card diventa lo stato del filtro (fondo lime tenue, testi nel verde del brand) */
 .leadOn,
 .leadOn:hover {
-  background: var(--brand-soft);
+  background: color-mix(in oklch, var(--brand-soft) 60%, white);
   box-shadow: inset 0 0 0 2px var(--brand-edge);
 }
 .leadOn .leadTitle,
@@ -506,7 +506,7 @@
 }
 .lrowOn::before {
   opacity: 1;
-  background: var(--brand-soft);
+  background: color-mix(in oklch, var(--brand-soft) 45%, white);
 }
 /* pallino di stato positivo (pronto per l'esame): lime pieno, mai accanto al nero pieno */
 .okDot {

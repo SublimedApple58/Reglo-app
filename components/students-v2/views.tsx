@@ -279,7 +279,7 @@ function StudentsTable({
                 onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
                 className={cn(
                   "group cursor-pointer border-b border-[#ebebeb] text-[16px] leading-5 text-ink transition-colors duration-150 ease-v2",
-                  on ? "bg-brand-soft" : "hover:bg-tile",
+                  on ? "bg-[color-mix(in_oklch,var(--brand-soft)_45%,white)]" : "hover:bg-tile",
                 )}
               >
                 {canSelect ? (
@@ -792,6 +792,8 @@ const LESSON_TYPE: Record<string, string> = {
   altro: "Altro",
   guida: "Guida",
   esame: "Esame",
+  group_lesson: "Guida di gruppo",
+  group: "Guida di gruppo",
 };
 const lessonType = (v: string) => LESSON_TYPE[v] ?? v.replace(/_/g, " ").replace(/^\w/, (l) => l.toUpperCase());
 
@@ -812,7 +814,7 @@ const span = (minutes: number) => {
 };
 /** Cosa è successo, corto, per la riga. */
 const happened = (c: LateCancellation) => {
-  if (c.kind === "no_show") return "Non si è presentato";
+  if (c.kind === "no_show") return "Assente, senza disdetta";
   if (c.timeDeltaMinutes == null) return "Annullata in ritardo";
   if (c.timeDeltaMinutes <= 0) return "Annullata dopo l'inizio";
   return `Annullata ${span(c.timeDeltaMinutes)} prima`;
@@ -948,7 +950,7 @@ export function LateView({
                       <td className="truncate py-3 pr-4">
                         {cap(dayShort(c.startsAt))}, {hm(c.startsAt)}
                       </td>
-                      <td className="truncate py-3 pr-4 text-ink-2">{c.kind === "no_show" ? "Non si è presentato" : "Annullata in ritardo"}</td>
+                      <td className="truncate py-3 pr-4 text-ink-2">{c.kind === "no_show" ? "Assente, senza disdetta" : "Annullata in ritardo"}</td>
                       <td className="truncate py-3 pr-4 text-ink-2">{c.creditRefunded ? "Credito restituito" : DECIDED[c.action]}</td>
                       <td className="py-3 text-right">
                         <IcoChev className={s.chev} />
@@ -1055,11 +1057,11 @@ export function lateDetailPanel({
     ),
     body: (
       <>
-        <div className={s.ptitle}>{noShow ? "Non si è presentato" : "Cancellazione tardiva"}</div>
+        <div className={s.ptitle}>{noShow ? "Assenza senza disdetta" : "Cancellazione tardiva"}</div>
         <p className={s.plead}>
           {noShow
-            ? `${name} non è venuto alla guida. Decidi se addebitarla.`
-            : `${name} ha annullato con meno preavviso del minimo (${c.penaltyCutoffHours} h). Decidi se addebitarla.`}
+            ? "La guida è saltata senza una disdetta. Decidi se addebitarla."
+            : `Annullata con meno preavviso del minimo (${c.penaltyCutoffHours} h). Decidi se addebitarla.`}
         </p>
         <Rows>
           <Row k="Allievo" face={{ name }} onClick={onOpenStudent}>
