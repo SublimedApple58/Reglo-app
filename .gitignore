@@ -55,3 +55,6 @@ next-env.d.ts
 
 content/quiz-theory/.fetch.lock
 content/quiz-theory/.fetch.last
+
+# REG-882: pacchetto del worker del Portale (pnpm worker:portale:build)
+/dist/portale-worker/

@@ -1,0 +1,121 @@
+/**
+ * REG-882 — AVVIO del worker del Portale (piano 013, «Worker del Portale
+ * sempre acceso», fase 3). Legge le variabili d'ambiente, controlla che ci sia
+ * tutto PRIMA di accendere il server (meglio non partire che partire a metà),
+ * accende l'endpoint interno e alla chiusura (SIGTERM del provider) chiude le
+ * sessioni e i browser.
+ *
+ * Variabili (documentate in `docs/features/portale-automobilista.md`):
+ * - `PORT` (predefinita 8080) e `HOST` (predefinito 0.0.0.0);
+ * - `PORTALE_WORKER_TOKEN` (≥ 32 caratteri, lo stesso che ha Reglo);
+ * - `PORTALE_SESSION_KEY`, `PORTALE_SESSION_STORE` (`file`|`db`),
+ *   `PORTALE_SESSION_DIR` (con `file`), `PORTALE_SESSION_MAX_AGE_MIN` (facoltativa);
+ * - `DATABASE_URL` e `PORTALE_CREDENTIALS_KEY`: il worker legge stato e PIN
+ *   dell'autoscuola dal DB, cifrati come li salva Reglo;
+ * - `PORTALE_ORIGIN`: SOLO per il Portale finto in locale, accetta soltanto
+ *   indirizzi di loopback. Vuota = Portale vero.
+ */
+import http from "http";
+
+import type { PortaleReaderDeps } from "@/lib/portale/reader";
+
+import { createPortaleRuntime } from "./runtime";
+import { createPortaleWorker } from "./server";
+import { sessionStoreFromEnv } from "./session-store";
+
+type Env = Record<string, string | undefined>;
+
+export type PortaleWorkerStartOverrides = {
+  /** Solo prove contro il Portale finto: stato e PIN senza DB. */
+  deps?: PortaleReaderDeps;
+  /** Solo prove: pausa fra le pagine. */
+  pause?: () => Promise<void>;
+  log?: (line: string) => void;
+};
+
+const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
+
+/** Il Portale finto e basta: un `PORTALE_ORIGIN` che non è loopback blocca l'avvio. */
+export function portaleOriginFromEnv(env: Env): string | undefined {
+  const raw = env.PORTALE_ORIGIN?.trim();
+  if (!raw) return undefined;
+  let url: URL;
+  try {
+    url = new URL(raw);
+  } catch {
+    throw new Error("PORTALE_ORIGIN non valida.");
+  }
+  if (url.protocol !== "http:" || !LOOPBACK.has(url.hostname)) {
+    throw new Error("PORTALE_ORIGIN serve solo per il Portale finto in locale (http://127.0.0.1:<porta>).");
+  }
+  return url.origin;
+}
+
+function checkCredentialsKey(env: Env) {
+  const raw = env.PORTALE_CREDENTIALS_KEY;
+  if (!raw) throw new Error("PORTALE_CREDENTIALS_KEY non impostata.");
+  if (Buffer.from(raw, "base64").length !== 32) throw new Error("PORTALE_CREDENTIALS_KEY deve essere di 32 byte (base64).");
+  if (!env.DATABASE_URL) throw new Error("DATABASE_URL non impostata.");
+}
+
+export async function startPortaleWorkerFromEnv(env: Env = process.env, overrides: PortaleWorkerStartOverrides = {}) {
+  const log = overrides.log ?? ((line: string) => console.log(`${new Date().toISOString()} ${line}`));
+
+  // Tutti i controlli prima di accendere qualcosa.
+  const token = env.PORTALE_WORKER_TOKEN ?? "";
+  if (token.length < 32) throw new Error("PORTALE_WORKER_TOKEN mancante o troppo corto (servono almeno 32 caratteri).");
+  const port = env.PORT ? Number(env.PORT) : 8080;
+  if (!Number.isInteger(port) || port < 0 || port > 65_535) throw new Error("PORT non valida.");
+  const host = env.HOST || "0.0.0.0";
+  const origin = portaleOriginFromEnv(env);
+  if (!overrides.deps) checkCredentialsKey(env);
+  const store = await sessionStoreFromEnv(env, log);
+
+  let deps = overrides.deps;
+  if (!deps) {
+    // Import tardivo: con i deps finti il worker non tocca DB né chiavi delle credenziali.
+    const c = await import("@/lib/portale/credentials");
+    deps = { getStatus: c.getPortaleCredentialStatus, loadSecret: c.loadPortaleSecretForReader, recordCheck: c.recordPortaleCheck };
+  }
+
+  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log });
+  const worker = createPortaleWorker({ token, ...runtime, log });
+  const server = http.createServer((req, res) => void worker.handler(req, res));
+  await new Promise<void>((resolve, reject) => {
+    server.once("error", reject);
+    server.listen(port, host, () => resolve());
+  });
+  const address = server.address();
+  const boundPort = typeof address === "object" && address ? address.port : port;
+  log(`worker del Portale in ascolto su ${host}:${boundPort} (store ${env.PORTALE_SESSION_STORE}, ${origin ? "Portale FINTO" : "Portale vero"})`);
+
+  let closing: Promise<void> | null = null;
+  const close = () => {
+    closing ??= (async () => {
+      log("chiusura: niente lavori nuovi, chiudo sessioni e browser");
+      await new Promise<void>((r) => server.close(() => r()));
+      server.closeAllConnections?.();
+      await runtime.closeAll();
+      log("chiuso");
+    })();
+    return closing;
+  };
+
+  return { server, port: boundPort, worker, runtime, close };
+}
+
+/** Per lo script d'avvio: SIGTERM/SIGINT chiudono in ordine; un secondo segnale esce subito. */
+export function closeOnSignals(close: () => Promise<void>, exit: (code: number) => void = process.exit) {
+  let seen = false;
+  const onSignal = (sig: NodeJS.Signals) => {
+    if (seen) return exit(1);
+    seen = true;
+    console.log(`${new Date().toISOString()} ${sig} ricevuto`);
+    close().then(
+      () => exit(0),
+      () => exit(1),
+    );
+  };
+  process.on("SIGTERM", onSignal);
+  process.on("SIGINT", onSignal);
+}

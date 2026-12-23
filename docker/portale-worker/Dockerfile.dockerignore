@@ -1,0 +1,13 @@
+# REG-882 — al contesto di build del worker serve solo il necessario
+# (vedi i COPY del Dockerfile). Mai chiavi, .env o sessioni salvate.
+**
+!package.json
+!pnpm-lock.yaml
+!prisma/**
+!tsconfig.json
+!db/**
+!lib/portale/**
+!scripts/portale-worker/**
+**/.env*
+**/*.sessione
+**/node_modules
