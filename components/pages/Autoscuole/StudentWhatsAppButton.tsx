@@ -61,7 +61,12 @@ function loadContext(): Promise<WelcomeContext | null> {
 export function useWhatsAppWelcomeContext(enabled = true) {
   const [context, setContext] = React.useState<WelcomeContext | null | undefined>(() => contextValue);
   React.useEffect(() => {
-    if (!enabled || contextValue !== undefined) return;
+    if (!enabled) return;
+    // può essere arrivato fra il primo disegno e qui (o mentre era spento): senza questo resterebbe «in caricamento» per sempre
+    if (contextValue !== undefined) {
+      setContext(contextValue);
+      return;
+    }
     let alive = true;
     void loadContext().then((value) => {
       if (alive) setContext(value);

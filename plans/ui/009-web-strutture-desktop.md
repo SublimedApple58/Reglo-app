@@ -32,6 +32,19 @@ Flusso per schermata: commit → fetch e merge di origin/staging → ship su sta
 17. **Componenti base identici al mobile v2** (priorità di Tiziano, 23/12): un solo `Toggle` come il mobile al posto di ogni switch, poi Segmented, pill di filtro, bottoni, campi, casella, X e freccia indietro confrontati con `reglo-mobile/docs/design-system.md` §2.
 La card d'identità della scheda allievo resta com'è (schema profilo desktop di Airbnb).
 
+## Principi di Tiziano
+
+Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o pubblicarla si controlla punto per punto (23/12/2026).
+
+1. **Fluidità prima di tutto.** La pagina compare tutta insieme e calma: uno skeleton totale (testata, ricerca e filtri compresi), poi i dati con UNA sola dissolvenza di opacità di circa 240 ms. Niente pezzi già carichi accanto allo skeleton, niente ingressi dal basso, niente lag né layout shift.
+2. **Calma visiva.** Una sola cosa forte per schermata. Il lime è brand e non decorazione: si sente in un punto preciso (CTA principale), mai a colata su righe, banner, caselle o sfondi.
+3. **Ogni elemento deve servire a chi lavora.** Si tolgono le azioni senza contesto (es. «Segna come pagate» senza vedere le guide), le card che rimandano solo a una tab, i banner per i filtri, le etichette e le righe di servizio.
+4. **Filtri come filtri.** Una pill, non una card o un banner; quando è attiva è nera piena e si toglie con la X.
+5. **Gerarchia delle CTA.** CTA principale lime pieno con testo verde scuro (come «Cerca orari» sul mobile); pill attive nere piene; il resto grigio, link o solo icona. Le azioni ovvie stanno in un'icona (chiave, lente, filtri).
+6. **Web e mobile sono lo stesso prodotto.** Stesso linguaggio, stessi colori e stesse azioni, ma con strutture da desktop.
+7. **La tab Quiz della scheda allievo è il modello di qualità della web:** spazio, numeri in riga, leggibilità.
+8. **Una correzione è un principio.** Va applicata a tutte le schermate simili, senza che Tiziano debba ripeterla.
+
 ## Stato
 - **Fatto** (su staging, ultimo commit `e204b440`, deploy verificato il 23/12):
   - Fasi 1–9 (vedi sotto).
