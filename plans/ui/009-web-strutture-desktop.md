@@ -47,13 +47,21 @@ La card d'identità della scheda allievo resta com'è (schema profilo desktop di
   - Allievi: tabella con colonne ordinabili.
   - Scheda allievo: righe «voce · valore · Modifica» che aprono il pannello laterale.
   - Ovunque la card in evidenza è una striscia sul desktop (`LeadCard`, lead di Allievi, «Da pagare» della scheda).
-- **In corso**: fase 12.
-- **Prossimo passo**: fase 12, scheda allievo, scheda Guide sul desktop (poi Fascicolo e Quiz); una schermata alla volta, con staging, deploy verificato, cattura a 1440 e HIRO_SHOT.
+  - Fase 12: scheda Guide (tabella, righe «Vedi» al posto delle card Road/Pagellino, filtri con `UnderlineTabs`), Quiz (KPI in riga, «0» senza «· 0 passate»), Fascicolo (deploy `75e803e7`).
+  - Bug «Vedi la pratica» / «Vedi chi» della striscia di Allievi: ora filtrano l'elenco (pronti per l'esame / con guide da pagare).
+  - Fase 14 (in parte): Prenotazioni (spazio sotto le sotto-schede), Abbonamento senza piano come riga, bottoni «Aggiungi» grigi secondari (deploy `d9594d1c`).
+- **In corso**: controllo dei bottoni morti su staging (22 pagine, `deadclick.tmp.mjs`); commit locali non ancora su staging: notifiche con guida aprono l'Agenda su quel giorno, testi corti in Informazioni aziendali, Segretaria spenta allineata in alto, Pagellino con un solo comando per riga, Abbonamento senza piano a misura di riga.
+- **Prossimo passo**: finito il controllo, correggere i morti veri, inviare tutto a staging, verificare il deploy, catturare Abbonamento, Pagellino, Informazioni aziendali, Notifiche e pannello laterale di una guida (fase 13), stampare gli HIRO_SHOT e riportare l'elenco dei morti.
 - **Decisioni**:
   - `useIsDesktop` (`lib/ui/use-is-desktop.ts`, ≥1024) sceglie tra tabella e righe; sotto `lg` resta tutto come il mobile.
   - Le aperture della scheda restano nel `SidePanel` laterale già esistente.
   - Dati finti per le catture solo sul DB dev, con lo script temporaneo `seedvoice.tmp.mjs` (seed/clean, ripristina gli interruttori e invalida la cache Redis); server dev del worktree sulla porta 3637.
   - Le pagine overlay (Impostazioni, Ore guida) partono sotto la testata, a `top-16 md:top-[84px]`.
+  - Un solo stile di pill: i filtri usano `UnderlineTabs` (capsule del mobile), mai chip con il bordo.
+  - Niente colonne vuote: Tipo (Guide), Istruttore e Da fare (Allievi), Fuori orario (Ore guida) compaiono solo se qualcuno le ha.
+  - Niente card fine a se stesse: senza contenuto diventano righe («Vedi», Abbonamento senza piano).
+  - Un solo comando per riga: la riga apre il pannello, le azioni (es. «Elimina voce») stanno nel pannello.
+  - I «Aggiungi» sono bottoni grigi secondari (h-10, radius 12, #f2f2f2).
 - **File toccati**:
   - `AutoscuoleResourcesPage.tsx`, `tabs/InstructorsTab.tsx`, `tabs/VehiclesTab.tsx`, `SalaQuizSettingsPane.tsx`
   - `VoiceInactiveState.tsx`, `AutoscuoleVoicePage.tsx`, `VoiceSettingsPane.tsx`
