@@ -24,7 +24,7 @@ import { SecondaryHeader } from "@/components/Layout/SecondaryHeader";
 import { SettingsPageSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
-import { IconCheck, IconChevronDown, IconKey, IconMenu2, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
+import { IconCheck, IconChevronDown, IconKey, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
 
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
@@ -391,15 +391,15 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                 }}
               >
                 <DropdownMenuTrigger asChild>
-                  {/* Tondo della testata di Airbnb: hamburger + volto, filo che si scurisce col passaggio */}
+                  {/* Il tondo con le iniziali dell'autoscuola di sempre (Tiziano, 24/12/2026: la capsula
+                      con hamburger e volto non gli piaceva), con la tinta viva del DS v2 */}
                   <button
                     type="button"
-                    className="relative flex h-10 shrink-0 cursor-pointer items-center gap-2.5 rounded-full bg-white pl-3.5 pr-1 shadow-[inset_0_0_0_1px_#dddddd] transition-[box-shadow,transform] duration-200 ease-v2 hover:shadow-[inset_0_0_0_1px_#dddddd,var(--shadow-v2-card)] active:scale-[0.97] data-[state=open]:shadow-[inset_0_0_0_1px_#dddddd,var(--shadow-v2-card)]"
+                    className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[filter,transform] duration-200 ease-v2 hover:brightness-95 active:scale-[0.96]"
                     aria-label="Menu"
                     onPointerEnter={warmSections}
                   >
-                    <IconMenu2 aria-hidden size={18} stroke={1.8} className="text-ink" />
-                    <NameAvatar name={company?.name} src={company?.logoUrl} size={32} />
+                    <NameAvatar name={company?.name} size={40} />
                     {supportUnread > 0 && (
                       <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-ink ring-2 ring-white" />
                     )}

@@ -17,6 +17,7 @@ import {
   DURATION_COLOR_ENTRIES,
   licenseLegendEntries,
 } from "@/lib/autoscuole/agenda-color-criterion";
+import { vividColor } from "@/lib/autoscuole/instructor-colors";
 import type { AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
 import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, styles as s } from "./kit";
 import { FilterChecklist, FilterDialog, FilterMenuButton, type FilterEntry } from "./filter-menu";
@@ -496,7 +497,7 @@ export function LegendSheet({ open, onClose, settings }: { open: boolean; onClos
       ? licenseLegendEntries(overrides.patente).map((r) => ({ key: r.entry.key, label: r.label, hex: r.overrideHex ?? r.entry.bgHex }))
       : DURATION_COLOR_ENTRIES.map((e) => ({ key: e.key, label: e.label, hex: overrides.durata?.[e.key] ?? e.bgHex }));
   const exc = AGENDA_COLOR_EXCEPTIONS.filter((x) => x.criteria.includes(criterion) && exceptions[x.key]);
-  const sw = (hex: string) => <span className={s.swatch} style={{ background: hex }} />;
+  const sw = (hex: string) => <span className={s.swatch} style={{ background: vividColor(hex) }} />;
   return (
     <Sheet open={open} onClose={onClose}>
       <h2 className={s.stitle}>Legenda colori</h2>

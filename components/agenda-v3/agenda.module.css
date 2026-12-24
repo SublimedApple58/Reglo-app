@@ -23,8 +23,11 @@
   --danger: #c13515;
   --ok-soft: color-mix(in oklch, #3e8e41 14%, white);
   --ko-soft: color-mix(in oklch, var(--danger) 12%, white);
-  --sh-card: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.11);
-  --sh-float: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --sh-card: var(--shadow-v2-card);
+  --sh-float: var(--shadow-float);
+  /* blocchi: niente bordo, tinta piena e un'ombra morbida che li stacca dalla griglia */
+  --sh-ev: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.07);
+  --sh-ev-hover: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.14);
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --gutter: 48px;
 
@@ -138,7 +141,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 24px var(--gutter) 16px;
+  /* titolo e comandi alla stessa altezza di Allievi */
+  padding: 30px var(--gutter) 16px;
 }
 .titles {
   display: flex;
@@ -149,16 +153,16 @@
   height: 60px;
 }
 .period {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 32px;
+  line-height: 38px;
   font-weight: 600;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.6px;
   margin: 0;
   white-space: nowrap;
 }
 .daynote {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 18px;
   color: var(--ink2);
   margin-top: 2px;
   white-space: nowrap;
@@ -511,7 +515,7 @@
   --line-strong: #dddddd;
   --field: #b0b0b0;
   --r: var(--radius);
-  --sh-float: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --sh-float: var(--shadow-float);
   --ease: cubic-bezier(0.2, 0, 0, 1);
   color: var(--ink);
   font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
@@ -545,7 +549,7 @@
   max-width: 100%;
   max-height: calc(100dvh - 48px);
   background: #fff;
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: var(--sh-float);
   display: flex;
   flex-direction: column;
@@ -598,7 +602,7 @@
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   margin: 0;
   pointer-events: none;
@@ -713,16 +717,11 @@
 
 /* ── Segmentato grande (52 px) dentro pannello e fogli ───────────────────── */
 
-/* segmentato della toolbar (44 px, come l'anteprima) */
+/* segmentato della toolbar: quello unico (40 px), con le due voci larghe uguali */
 .segMd {
-  height: 44px;
-  width: 219px;
-  padding: 4px !important;
+  width: 208px;
 }
 .segMd button {
-  height: 36px !important;
-  font-size: 15px !important;
-  padding: 0 18px !important;
   flex: 1 1 0;
 }
 
@@ -730,28 +729,28 @@
 .days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
+/* pill dei giorni = `UnderlineTabs`: spenta grigia, accesa nera piena */
 .day {
-  height: 48px;
+  height: 40px;
+  padding: 0;
   border: 0;
-  border-radius: var(--r);
-  background: #fff;
+  border-radius: 20px;
+  background: #f0f0f0;
   display: grid;
   place-items: center;
   font: inherit;
-  font-size: 15px;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  color: var(--ink2);
+  font-size: 14px;
+  color: var(--ink);
   cursor: pointer;
   transition:
-    box-shadow 200ms var(--ease),
+    background-color 200ms var(--ease),
     color 200ms var(--ease);
 }
 .dayOn {
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-  color: var(--ink);
-  font-weight: 500;
+  background: var(--ink);
+  color: #fff;
 }
 .two {
   display: grid;
@@ -887,7 +886,7 @@
   padding: 0 14px;
   border-left: 1px solid var(--line);
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
@@ -960,7 +959,7 @@
 }
 .today .dnum i {
   background: var(--brand);
-  color: var(--ink);
+  color: var(--brand-on);
 }
 .dnote {
   font-size: 14px;
@@ -1007,7 +1006,8 @@
   font-size: 11px;
 }
 .one .dl b {
-  font-size: 17px;
+  font-size: 18px;
+  letter-spacing: -0.2px;
   font-weight: 600;
 }
 .one .dl .link {
@@ -1032,6 +1032,7 @@
 }
 .one .subs .ihToday i {
   background: var(--brand);
+  color: var(--brand-on);
 }
 .one .subs .ih small {
   font-size: 13px;
@@ -1072,13 +1073,15 @@
   cursor: pointer;
   z-index: 2;
   color: var(--ink);
+  /* `--ring`: bordo dei mezzi automatici, solo se l'autoscuola l'ha acceso in Aspetto */
+  box-shadow: var(--ring, 0 0 #0000), var(--sh-ev);
   transition:
     transform 160ms var(--ease),
     box-shadow 200ms var(--ease),
     opacity 200ms var(--ease);
 }
 .ev:hover {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  box-shadow: var(--ring, 0 0 #0000), var(--sh-ev-hover);
 }
 .evN {
   font-size: 14px;
@@ -1166,8 +1169,8 @@
   text-decoration: line-through;
 }
 .kAnnullata {
-  background: #fff !important;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  background: var(--hover) !important;
+  box-shadow: none;
   color: var(--ink3);
 }
 .kAnnullata .evS {
@@ -1325,7 +1328,6 @@ button.it:active {
 .seatName {
   display: block;
   font-size: 16px;
-  font-weight: 500;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1414,7 +1416,7 @@ button.it:active {
 /* bozza grigia neutra: mai lime */
 .ev.draft {
   background: var(--fill);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  box-shadow: var(--sh-ev);
   color: var(--ink2);
   z-index: 4;
   cursor: grab;
@@ -1427,9 +1429,7 @@ button.it:active {
   color: var(--ink2);
 }
 .ev.draftLive {
-  box-shadow:
-    inset 0 0 0 1px var(--line-strong),
-    0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--sh-float);
   cursor: grabbing;
   pointer-events: none;
   transition:
@@ -1497,6 +1497,15 @@ button.it:active {
   white-space: pre-line;
 }
 
+/* schermi stretti: il titolo cede il posto ai comandi */
+@media (max-width: 1360px) {
+  .period {
+    font-size: 26px;
+    line-height: 32px;
+    letter-spacing: -0.4px;
+  }
+}
+
 /* ── telefono (390 px): la toolbar va a capo, pannello a tutta larghezza ── */
 @media (max-width: 760px) {
   .root {
@@ -1512,12 +1521,18 @@ button.it:active {
     height: auto;
     margin-right: 0;
   }
-  .period {
-    font-size: 26px;
-    line-height: 32px;
-  }
   .spacer {
     display: none;
+  }
+  /* frecce, Oggi e la CTA sulla prima riga; vista, ricerca e filtri sotto */
+  .spacer ~ *:not(.cta) {
+    order: 1;
+  }
+  .cta {
+    margin-left: auto;
+  }
+  .segMd {
+    width: 190px;
   }
   .panel {
     width: 100vw;

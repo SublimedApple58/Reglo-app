@@ -117,6 +117,8 @@ export function SkeletonSwap({
     <div className={cn("relative", className)}>
       <div
         className="absolute inset-0"
+        // una sola dissolvenza: le animazioni interne risultano già finite (come in `Reveal`)
+        data-reveal={shown ? "" : undefined}
         style={{
           opacity: ready ? 1 : 0,
           transition: shown ? `opacity ${SKELETON_FADE_MS}ms cubic-bezier(0.2,0,0,1)` : undefined,

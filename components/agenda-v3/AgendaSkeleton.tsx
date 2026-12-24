@@ -14,7 +14,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { SkBar, SkBlock, SkCircle } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock, SkCircle, SkGhost } from "@/components/ui/skeleton-v2";
 import { addDays, lastLayout, type AgendaLayout } from "./agenda-cache";
 import s from "./agenda.module.css";
 
@@ -183,7 +183,7 @@ export function AgendaSkeleton() {
       <div className={s.head}>
         <div className={s.titles}>
           <h1 className={s.period}>
-            <SkBar w={220} h={24} className="inline-block align-middle" />
+            <SkGhost className="align-top">21 – 26 dicembre</SkGhost>
           </h1>
         </div>
         <div className={s.navs}>
@@ -194,13 +194,15 @@ export function AgendaSkeleton() {
             </span>
           ))}
         </div>
-        <SkBlock style={{ width: 69, height: 44 }} />
+        <SkBlock style={{ width: 63, height: 40 }} />
         <div className={s.spacer} />
-        <SkBlock style={{ width: 219, height: 44 }} />
-        <SkBlock style={{ width: 44, height: 44 }} />
-        <SkBlock style={{ width: 91, height: 44 }} />
-        <SkBlock style={{ width: 44, height: 44 }} />
-        <SkBlock style={{ width: 146, height: 44 }} />
+        <SkBlock className="!rounded-full" style={{ width: 208, height: 40 }} />
+        {[0, 1, 2].map((k) => (
+          <span key={k} className="grid size-11 place-items-center">
+            <SkCircle size={20} />
+          </span>
+        ))}
+        <SkBlock className={s.cta} style={{ width: 163, height: 48 }} />
       </div>
       <div className={s.stage}>
         {state && <AgendaGridSkeleton view={state.view} days={state.days} />}

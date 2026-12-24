@@ -85,7 +85,8 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 22 (23/12, risposte di Tiziano): Utenti e Ore guida approvate. Istruttori e Veicoli come Allievi: elenco a tutta larghezza e scheda nel grande dialog con le pill (`DialogPanel` = i pannelli diventano livelli). Colonna delle Impostazioni = lista piatta, senza titoli di gruppo. Sala quiz: «Schede» con quante sono, nascosta se non ce ne sono.
   - Fase 23 (23/12, Tiziano): nelle sezioni secondarie a tutto schermo (Impostazioni, Utenti, Ore guida, Centro assistenza) la CTA è nera #222, mai lime; token `--cta` in `globals.css`, `data-section` da `AutoscuoleShell`.
   - Fasi 22 e 23 approvate da Tiziano il 23/12 (staging `32cdf5a1`).
-- **In corso**: niente.
+  - Fase 24 (24/12): pulsante Impostazioni di nuovo tondo con le iniziali; Agenda allineata al DS v2 senza cambiare funzioni; la settimana ora si apre davvero su oggi (prima, a memoria vuota, restava su lunedì). SOLO in locale.
+- **In corso**: fase 24 in attesa del controllo di Hiro e Tiziano prima di staging.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).

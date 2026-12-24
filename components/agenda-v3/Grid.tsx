@@ -417,7 +417,8 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const homed = React.useRef<string | null>(null);
   const weekKey = model?.days[0]?.ymd ?? null;
   React.useLayoutEffect(() => {
-    if (!model || !weekKey) return;
+    // finché le colonne non ci sono la griglia non scorre: segnarla come «a posto» lasciava la settimana su lunedì
+    if (!model?.columns.length || !weekKey) return;
     const first = homed.current === null;
     if (homed.current === weekKey) return;
     homed.current = weekKey;
@@ -541,11 +542,11 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // spostabile: tipi che hanno un'azione per farlo, con un orario vero dentro un solo giorno
   const movable = !b.locked && MOVABLE.has(b.kind) && b.startMin > 0 && b.endMin < 24 * 60 && b.startLabel !== "Orario da definire";
   const lanes = b.lanes > 1;
-  const style: React.CSSProperties = {
+  const style: React.CSSProperties & { "--ring"?: string } = {
     top: top + 1,
     height: height - 3,
     ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint) } : null),
-    ...(b.ring ? { boxShadow: `inset 0 0 0 2px ${b.ring}` } : null),
+    ...(b.ring ? { "--ring": `inset 0 0 0 2px ${b.ring}` } : null),
     ...(lanes
       ? {
           left: `calc(var(--inset) + (100% - 2 * var(--inset)) * ${b.lane / b.lanes})`,

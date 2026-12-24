@@ -300,6 +300,8 @@ export function AgendaV3Page() {
         </IconBtn>
         <Btn
           variant="primary"
+          size="lg"
+          className={s.cta}
           onClick={() => newFromToolbar()}
         >
           <IcoPlus />

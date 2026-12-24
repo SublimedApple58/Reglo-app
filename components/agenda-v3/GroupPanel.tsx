@@ -361,7 +361,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
         <div className={cn(s.sec, data && s.fadeIn)} style={data ? undefined : { opacity: 0 }}>
           <p className={s.lbl}>
             Partecipanti{" "}
-            <span className={s.num} style={{ color: "var(--ink2)", fontWeight: 500 }}>
+            <span className={s.num} style={{ color: "var(--ink2)", fontWeight: 400 }}>
               {seats.length}/{capacity}
             </span>
           </p>
