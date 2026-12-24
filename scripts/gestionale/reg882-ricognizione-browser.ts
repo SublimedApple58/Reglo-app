@@ -69,6 +69,9 @@ function nomiDaMascherare(): string[] {
   return v.split(/[\n|]/).map((x) => x.trim()).filter((x) => x.length >= 3);
 }
 
+// Fine dei giri: le 20, tranne la sera del 24/12/2026 (fino alle 21, ordine di Tiziano delle 20:02). Dal 25 torna 20.
+const romeDay = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
+const fineOra = () => (romeDay() === "2026-12-24" ? 21 : 20);
 const romeHour = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
 
 async function main() {
@@ -147,7 +150,7 @@ async function main() {
     if (!body.dir || typeof body.clic !== "string") return send(400, { errore: "servono dir e clic" });
     if (busy) return send(409, { errore: "c'è già un giro in corso" });
     if (session.stopped) return send(423, { errore: `sessione ferma: ${session.stopped}` });
-    if (!finto && (romeHour() < 8 || romeHour() >= 20)) return send(423, { errore: "fuori orario (8-20 ora di Roma)" });
+    if (!finto && (romeHour() < 8 || romeHour() >= fineOra())) return send(423, { errore: `fuori orario (8-${fineOra()} ora di Roma)` });
     const wait = lastEnd + MIN_GAP_MS - Date.now();
     if (!finto && wait > 0) return send(429, { errore: `ritmo: prossimo giro tra ${Math.ceil(wait / 60_000)} min` });
     busy = true;
