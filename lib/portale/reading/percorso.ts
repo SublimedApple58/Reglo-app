@@ -140,7 +140,8 @@ async function learnNomi(page: Page, memo?: Map<string, string>) {
       const all = Array.from(document.querySelectorAll("body *"));
       const isProf = (e: Element) => {
         const v = [e.children.length === 0 ? e.textContent : "", e.getAttribute("alt"), e.getAttribute("title"), (e as HTMLInputElement).value]
-          .map((x) => (x ?? "").replace(/\s+/g, " ").trim());
+          // String(): `value` di un <li> è un numero (24/12: l'errore fermava tutta la copertura).
+          .map((x) => String(x ?? "").replace(/\s+/g, " ").trim());
         return v.some((x) => /^profilo$/i.test(x));
       };
       const pi = all.findIndex(isProf);
@@ -209,7 +210,8 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         const all = Array.from(document.querySelectorAll("body *"));
         const isProf = (e: Element) => {
           const v = [e.children.length === 0 ? e.textContent : "", e.getAttribute("alt"), e.getAttribute("title"), (e as HTMLInputElement).value]
-            .map((x) => (x ?? "").replace(/\s+/g, " ").trim());
+            // String(): `value` di un <li> è un numero (24/12: l'errore fermava tutta la copertura).
+          .map((x) => String(x ?? "").replace(/\s+/g, " ").trim());
           return v.some((x) => /^profilo$/i.test(x));
         };
         const pi = all.findIndex(isProf);
@@ -385,7 +387,30 @@ async function saveStructure(page: Page, dir: string, name: string) {
   }
 }
 
-async function captureError(page: Page, dir: string, log: (l: string) => void, name = "errore") {
+/**
+ * GARANZIA (Tiziano, 24/12, obbligatoria): prima di salvare qualunque cosa si rilegge la pagina già
+ * coperta. Se uno dei nomi passati da fuori è ancora visibile (testo, campi, titolo, alt/title), non si
+ * salva niente.
+ */
+async function nomeAncoraVisibile(page: Page): Promise<boolean> {
+  if (!NOMI_FISSI.length) return false;
+  const testo = await page
+    .evaluate(() => {
+      const parti = [document.title, document.body?.innerText ?? ""];
+      for (const i of Array.from(document.querySelectorAll("input, textarea"))) parti.push((i as HTMLInputElement).value ?? "");
+      for (const e of Array.from(document.querySelectorAll("[alt], [title]"))) parti.push(`${e.getAttribute("alt") ?? ""} ${e.getAttribute("title") ?? ""}`);
+      return parti.join("\n");
+    })
+    .catch(() => null);
+  if (testo === null) return true; // non si riesce a rileggere: si tratta come visibile
+  return maskNomi(testo) !== testo;
+}
+
+async function captureError(page: Page, dir: string, log: (l: string) => void, name = "errore"): Promise<boolean> {
+  if (await nomeAncoraVisibile(page)) {
+    log(`CATTURA ${name} NON salvata: nome dell'autoscuola ancora visibile dopo la copertura`);
+    return false;
+  }
   try {
     const fs = await import("fs");
     const nodePath = await import("path");
@@ -399,6 +424,7 @@ async function captureError(page: Page, dir: string, log: (l: string) => void, n
   } catch {
     log("CATTURA errore non riuscita");
   }
+  return true;
 }
 
 const ddmmyyyy = (d: Date) =>
@@ -1018,7 +1044,11 @@ function makePercorso(opts: PercorsoOpts) {
             const name = `${String(n++).padStart(2, "0")}-${voce.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina"}`;
             await enumColumns(p);
             await maskPageData(p, await learnNomi(p, opts.memo));
-            await captureError(p, dir, log, name);
+            const salvata = await captureError(p, dir, log, name);
+            if (!salvata) {
+              await unmaskPageData(p);
+              throw new Stop(`cattura ${name}: nome dell'autoscuola ancora visibile dopo la copertura, niente salvato`);
+            }
             await saveStructure(p, dir, name);
             await unmaskPageData(p);
           };
@@ -1477,3 +1507,5 @@ export async function runPercorsoSuSessione(
   });
   return { ...res, login: r.login };
 }
+/** Solo per le prove locali della copertura (nessun uso nel prodotto). */
+export const __perTest = { maskPageData, setNomiFissi, learnNomi, nomeAncoraVisibile };
