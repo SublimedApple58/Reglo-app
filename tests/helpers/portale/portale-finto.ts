@@ -9,6 +9,8 @@
 import http from "http";
 import type { AddressInfo } from "net";
 
+import { botRoute, type BotFintoOpzioni } from "./portale-finto-bot";
+
 export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "firewall" | "system-error" | "down-500";
 export type PinScenario = "ok" | "wrong" | "locked" | "hang";
 /** Esito della conferma di un invio: accettato, rifiutato con un messaggio, nessuna risposta (ma ricevuto). */
@@ -47,6 +49,8 @@ export type FintoScenario = {
   sessionIdleMs?: number;
   /** Sessione: scade comunque dopo tanti ms dal login (predefinito: mai). */
   sessionMaxMs?: number;
+  /** Pagine del BOT (piano 015, fase 1): `portale-finto-bot.ts`, con le etichette vere della ricognizione. */
+  bot?: boolean | BotFintoOpzioni;
 };
 
 /** Messaggio di rifiuto del Portale finto (inventato, stile Struts). */
@@ -169,6 +173,8 @@ export type PortaleFinto = {
   expireApps: (failedEntries?: number) => void;
   /** Login ricevuti (POST del form di login). */
   logins: () => number;
+  /** Scenario `bot`: invii di scrittura (o Stampa) arrivati al finto. Deve restare vuoto. */
+  scritture: string[];
   close: () => Promise<void>;
 };
 
@@ -182,6 +188,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   /** Invii ricevuti (anche quelli a cui non si è risposto). */
   const received: { tipo: string; cf: string; marca: string; protocollo: string }[] = [];
   const hanging: http.ServerResponse[] = [];
+  const scritture: string[] = [];
   /** Sessioni per cookie, con scadenza (idle e massima). */
   const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean; appsDead?: number; lastApp?: string }>();
   let sessionSeq = 0;
@@ -266,6 +273,19 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
           ),
         );
       if (!authed) return redirect("/web/portale-automobilista/loginspid");
+      if (sc.bot) {
+        const r = botRoute({
+          method: req.method ?? "GET",
+          path,
+          query: url.searchParams,
+          body: req.method === "POST" ? new URLSearchParams(body) : null,
+          pinOk,
+          chiudiSessione: () => sessions.delete(sid!),
+          scritture,
+          opzioni: typeof sc.bot === "object" ? sc.bot : {},
+        });
+        if (r) return r.location ? redirect(r.location) : send(r.status, r.html);
+      }
       if (path === "/web/portale-automobilista/homepage-professionista")
         return send(200, page("Home", `<h1>Benvenuto</h1><a href="/web/portale-automobilista/accesso-ai-servizi">Accesso ai servizi</a>`));
       if (path === "/web/portale-automobilista/accesso-ai-servizi" && sc.serviziBlock && hits.filter((h) => h.endsWith("/accesso-ai-servizi")).length >= 2)
@@ -433,6 +453,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       }
     },
     logins: () => hits.filter((h) => h === "POST /SSO/SSOLogin/Login_initAction.action").length,
+    scritture,
     close: async () => {
       for (const r of hanging) r.destroy();
       server.closeAllConnections?.();
