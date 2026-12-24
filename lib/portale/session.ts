@@ -10,6 +10,7 @@ import {
   loginPrecheck,
   openPortaleBrowser,
   PORTALE_APPS,
+  resolveOrigin,
   type PortaleApp,
   type PortaleAfterLoginHelpers,
   type PortaleBrowser,
@@ -288,6 +289,11 @@ export class PortaleSession {
         return { ok: false, login, probe, rientro, error: msg };
       }
     });
+  }
+
+  /** Origine del Portale di questa sessione (vero, o il finto in locale). */
+  get origin() {
+    return resolveOrigin(this.opts.origin);
   }
 
   /** Pagina «Accesso ai servizi» della sessione in uso (quella del controllo leggero). */

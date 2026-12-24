@@ -134,6 +134,8 @@ type PercorsoOpts = {
    * login e quindi la voce non c'è.
    */
   servicesUrl?: () => string | null;
+  /** Origine del Portale quando la pagina è ancora vuota (browser appena aperto su una sessione riusata). */
+  origin?: string;
 };
 
 /**
@@ -354,7 +356,9 @@ function makePercorso(opts: PercorsoOpts) {
     let page = firstPage;
     let active = firstPage;
     let supeTab: Page | null = null;
-      const origin = new URL(page.url()).origin;
+      // Browser appena aperto: la pagina è vuota («about:blank»), l'origine viene dalla sessione.
+      const origin = page.url().startsWith("http") ? new URL(page.url()).origin : opts.origin;
+      if (!origin) throw new Error("Origine del Portale sconosciuta: fermo prima di qualsiasi richiesta.");
       // Ogni pagina del giro, anche nelle schede nuove: un 403/429 si annota (chi ha risposto).
       const onResponse = (r: Response) => {
         if (r.request().isNavigationRequest() && (r.status() === 403 || r.status() === 429)) void noteBlock(r);
@@ -621,7 +625,7 @@ export async function runPercorsoSuSessione(
   session: PortaleSession,
   opts: PercorsoOpts & { noLogin?: boolean } = {},
 ): Promise<PercorsoResult & { login: PortaleOpResult<void>["login"] }> {
-  const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage });
+  const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage, origin: session.origin });
   const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" });
   const net = session.traffic;
   const res = p.finish({

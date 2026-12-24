@@ -99,7 +99,7 @@ export type PortaleReaderDeps = {
  * Origine del Portale: quella vera, oppure il Portale finto in locale
  * (`http://127.0.0.1:<porta>`) e solo fuori produzione.
  */
-function resolveOrigin(requested: string | undefined) {
+export function resolveOrigin(requested: string | undefined) {
   if (!requested || requested === PORTALE_ORIGIN) return PORTALE_ORIGIN;
   if (process.env.NODE_ENV === "production" || !/^http:\/\/127\.0\.0\.1:\d+$/.test(requested)) {
     throw new Error("Origine del Portale non ammessa");

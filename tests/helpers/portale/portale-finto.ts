@@ -177,7 +177,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   const received: { tipo: string; cf: string; marca: string; protocollo: string }[] = [];
   const hanging: http.ServerResponse[] = [];
   /** Sessioni per cookie, con scadenza (idle e massima). */
-  const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean; appsDead?: number }>();
+  const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean; appsDead?: number; lastApp?: string }>();
   let sessionSeq = 0;
 
   const appExtra = () =>
@@ -282,6 +282,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
           return redirect(PUBLIC_HOME);
         }
         const app = new URLSearchParams(body).get("app");
+        sess!.lastApp = app ?? undefined;
         if (app === "supe" && pinOk) return redirect(SUPE.menu);
         return pinOk ? redirect(PATENTI_LANDING()) : send(200, PIN_FORM());
       }
@@ -293,7 +294,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         sess!.pinOk = true;
         // Portale vero (Tiziano, 24/12): dopo il PIN si torna alla home e si rientra da «Accesso ai servizi».
         if (sc.pinHome) return redirect(PUBLIC_HOME);
-        return redirect(PATENTI_LANDING());
+        return redirect(sess!.lastApp === "supe" ? SUPE.menu : PATENTI_LANDING());
       }
       if (path === "/RichiestaPatenti/menu/LoadMenu_execute.action" && pinOk) return send(200, APP_HOME(appExtra()));
       if (path === "/RichiestaPatenti/index.jsp" && pinOk)
