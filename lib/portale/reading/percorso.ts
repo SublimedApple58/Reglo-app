@@ -1212,22 +1212,28 @@ function makePercorso(opts: PercorsoOpts) {
               continue;
             }
             // «memo:<colonna>»: valore della colonna in una riga a CASO, tenuto solo in memoria (mai in log o file).
+            // «memo:<col1>+<col2>»: più colonne della STESSA riga (Esercitazioni di Guida vuole Cognome e
+            // Marca Operativa dello stesso candidato, 24/12 19:22).
             const mm = /^memo:(.+)$/i.exec(voce);
             if (mm) {
               if (!opts.memo) throw new Stop(`${step}: memoria non disponibile`);
-              const v = await page.evaluate((col) => {
+              const cols = mm[1].split("+").map((c) => c.trim()).filter(Boolean);
+              const v = await page.evaluate((cols) => {
                 const t = (e: Element | null) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
                 for (const tab of Array.from(document.querySelectorAll("table"))) {
-                  const i = Array.from(tab.querySelectorAll("th")).map(t).findIndex((h) => h.toLowerCase() === col.toLowerCase());
-                  if (i < 0) continue;
-                  const vals = Array.from(tab.querySelectorAll("tbody tr")).map((r) => t(r.children[i] ?? null)).filter(Boolean);
-                  if (vals.length) return { v: vals[Math.floor(Math.random() * vals.length)], n: vals.length };
+                  const heads = Array.from(tab.querySelectorAll("th")).map(t).map((h) => h.toLowerCase());
+                  const idx = cols.map((c) => heads.indexOf(c.toLowerCase()));
+                  if (idx.some((i) => i < 0)) continue;
+                  const rows = Array.from(tab.querySelectorAll("tbody tr"))
+                    .map((r) => idx.map((i) => t(r.children[i] ?? null)))
+                    .filter((vals) => vals.every(Boolean));
+                  if (rows.length) return { v: rows[Math.floor(Math.random() * rows.length)], n: rows.length };
                 }
                 return null;
-              }, mm[1].trim());
+              }, cols);
               if (!v) throw new Stop(`${step}: colonna non trovata o vuota`);
-              opts.memo.set(mm[1].trim().toLowerCase(), v.v);
-              log(`PASSO ${step}: candidato A scelto a caso tra ${v.n} (valore solo in memoria)`);
+              cols.forEach((c, k) => opts.memo!.set(c.toLowerCase(), v.v[k]));
+              log(`PASSO ${step}: candidato A scelto a caso tra ${v.n} (valori solo in memoria)`);
               continue;
             }
             // «incolla:<etichetta>»: scrive nel campo il valore tenuto in memoria con lo stesso nome.
