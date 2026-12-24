@@ -1542,6 +1542,9 @@ function makePercorso(opts: PercorsoOpts) {
         if (opts.errorCaptureDir) {
           await maskPageData(active, await learnNomi(active, opts.memo));
           await captureError(active, opts.errorCaptureDir, log);
+          // Poi la pagina vera torna com'era: col browser unico il giro dopo riparte da qui, e righe
+          // nascoste lasciavano «seleziona-riga» senza righe (24/12 16:50).
+          await unmaskPageData(active);
         }
         if (e instanceof Stop) {
           stop = e.message;
@@ -1621,4 +1624,4 @@ export async function runPercorsoSuSessione(
   return { ...res, login: r.login };
 }
 /** Solo per le prove locali della copertura (nessun uso nel prodotto). */
-export const __perTest = { maskPageData, setNomiFissi, learnNomi, nomeAncoraVisibile, azioniNelleRighe };
+export const __perTest = { maskPageData, unmaskPageData, setNomiFissi, learnNomi, nomeAncoraVisibile, azioniNelleRighe };
