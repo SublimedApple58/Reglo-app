@@ -923,11 +923,12 @@ function makePercorso(opts: PercorsoOpts) {
             // Voci speciali: «X» chiude la finestra aperta; «link-in-tabella» = primo link dentro una cella;
             // «ricerca:Avvia Ricerca» = l'UNICO bottone di ricerca ammesso (via di Tiziano, 24/12), una volta.
             const ricerca = /^ricerca:/i.test(voce);
-            const etichetta = ricerca ? voce.replace(/^ricerca:/i, "").trim() : voce;
+            const nth = /#(\d)$/.exec(voce);
+            const etichetta = (ricerca ? voce.replace(/^ricerca:/i, "").trim() : voce).replace(/#\d$/, "").trim();
             if (ricerca && !READ_SUBMIT_LABELS.includes(etichetta.toLowerCase())) throw new Stop(`${step}: ricerca non ammessa`);
             if (ricerca && ricercheFatte++ > 0) throw new Stop(`${step}: una sola ricerca per giro`);
             const found = await page.evaluate(
-              ({ voce, ricerca, wordsSrc, hrefSrc }) => {
+              ({ voce, ricerca, quale, wordsSrc, hrefSrc }) => {
                 const words = new RegExp(wordsSrc, "i");
                 const badHref = new RegExp(hrefSrc, "i");
                 const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -970,8 +971,8 @@ function makePercorso(opts: PercorsoOpts) {
                       .filter((e): e is Element => Boolean(e));
                   }
                 }
-                if (!hits.length) return { ok: false, why: "non trovata" };
-                const e = hits[0];
+                if (hits.length < quale) return { ok: false, why: hits.length ? `trovata solo ${hits.length} volte` : "non trovata" };
+                const e = hits[quale - 1];
                 const isLink = e.tagName === "A";
                 const href = isLink ? (e as HTMLAnchorElement).getAttribute("href") ?? "" : "";
                 if (!isLink && words.test(label(e))) return { ok: false, why: "bottone di scrittura: non si clicca" };
@@ -983,6 +984,7 @@ function makePercorso(opts: PercorsoOpts) {
               {
                 voce: etichetta,
                 ricerca,
+                quale: nth ? Number(nth[1]) : 1,
                 wordsSrc: "\\b(conferm\\w*|invia|inoltr\\w*|paga|pagare|genera\\w*|salva|elimin\\w*|cancell\\w*|annull\\w*|stampa|prenota|aggiungi)\\b",
                 hrefSrc: "(execute|conferm|salva|invia|inoltr|genera|elimin|cancell|delete|save|annulla(?!ti))",
               },
