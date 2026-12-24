@@ -107,6 +107,11 @@ async function maskPageData(page: Page) {
         for (let n = w.nextNode(); n; n = w.nextNode()) n.textContent = shape(n.textContent ?? "");
         for (const i of Array.from(td.querySelectorAll("input"))) (i as HTMLInputElement).value = shape((i as HTMLInputElement).value);
       }
+      // Campi già compilati e bloccati (codice «Autoscuola», ufficio): si mascherano i valori.
+      for (const i of Array.from(document.querySelectorAll("input"))) {
+        const el = i as HTMLInputElement;
+        if ((el.readOnly || el.disabled) && ["text", ""].includes(el.type) && el.value) el.value = shape(el.value);
+      }
       // Saluto «Benvenuto <autoscuola> <utenza>»: il nome sta in un elemento figlio (Portale vero 24/12),
       // quindi si riscrive l'elemento più piccolo che contiene tutto il saluto.
       const greet = Array.from(document.querySelectorAll("body *")).filter((e) => {
@@ -150,6 +155,8 @@ type PercorsoOpts = {
   readonlyDates?: "dom";
   /** `ricerca-situazione`: filtri da scegliere (etichetta del campo → voce), niente date. */
   filtriSituazione?: Record<string, string>;
+  /** `ricerca-situazione`: una ricerca per ogni Tipo Esame, nell'ordine. */
+  tipiEsame?: string[];
   /**
    * Solo giri a mano (script): a un errore, screenshot e testo completo della
    * pagina in questa cartella, con i dati personali mascherati. Mai nel worker.
@@ -401,6 +408,97 @@ function makePercorso(opts: PercorsoOpts) {
 
   const masked = (h: string) => (isSafeLabel(h) || isSafeHeader(h) ? h : shape(h));
 
+  /** Marca il controllo (select o input) che segue l'etichetta `label`; restituisce il suo tipo. */
+  const markField = (page: Page, label: string) =>
+    page
+      .evaluate((lab) => {
+        const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").replace(/\(\*\)|:/g, "").trim().toLowerCase();
+        const all = Array.from(document.querySelectorAll("body *"));
+        document.querySelectorAll("[data-reglo-f]").forEach((e) => e.removeAttribute("data-reglo-f"));
+        for (let i = 0; i < all.length; i++) {
+          if (all[i].children.length !== 0 || norm(all[i].textContent) !== norm(lab)) continue;
+          const c = all.slice(i + 1).find((e) => e.tagName === "SELECT" || (e.tagName === "INPUT" && ["text", ""].includes((e as HTMLInputElement).type)));
+          if (!c || !(c as HTMLElement).getClientRects().length) continue;
+          c.setAttribute("data-reglo-f", "1");
+          const inp = c as HTMLInputElement;
+          return { tag: c.tagName, readOnly: Boolean(inp.readOnly || inp.disabled) };
+        }
+        return null;
+      }, label)
+      .catch(() => null);
+
+  /** Imposta un campo (tendina: voce per testo; testo: valore, anche se il calendario lo blocca). */
+  const setField = async (page: Page, label: string, value: string, step: string) => {
+    const f = await markField(page, label);
+    if (!f) throw new Stop(`${step}: campo «${label}» non trovato`);
+    const loc = page.locator("[data-reglo-f='1']").first();
+    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 3_000 }).catch(() => null);
+    if (f.tag === "SELECT") {
+      await loc.selectOption({ label: value }, { timeout: 5_000 }).catch((e: unknown) => {
+        throw new Stop(`${step}: voce «${value}» non scelta in «${label}» (${e instanceof Error ? e.message.split("\n")[0] : "errore"})`);
+      });
+    } else if (f.readOnly) {
+      await loc.evaluate((e, v) => {
+        const i = e as HTMLInputElement;
+        i.value = v;
+        i.dispatchEvent(new Event("input", { bubbles: true }));
+        i.dispatchEvent(new Event("change", { bubbles: true }));
+      }, value);
+    } else {
+      await loc.fill(value, { timeout: 5_000 });
+    }
+    if (await navP) throw new Stop(`${step}: la scelta di «${label}» ha ricaricato la pagina: fermo`);
+    log(`CAMPO ${label} = ${/data/i.test(label) ? value.replace(/\d/g, "9") : value}`);
+  };
+
+  /** Prima voce vera di una tendina (non «Selezionare»). */
+  const firstOption = async (page: Page, label: string) => {
+    if (!(await markField(page, label))) return null;
+    return page
+      .locator("[data-reglo-f='1']")
+      .first()
+      .evaluate((e) => {
+        const o = Array.from((e as HTMLSelectElement).options ?? []).find((x) => x.value && !/selezionare/i.test(x.text));
+        return o ? o.text.trim() : null;
+      })
+      .catch(() => null);
+  };
+
+  /** Campi che il Portale dice obbligatori nel messaggio della pagina. */
+  const requiredMissing = async (page: Page) => {
+    const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
+    const out: string[] = [];
+    for (const m of text.matchAll(/Il campo (.+?) (?:è|e') obbligatorio/gi)) out.push(m[1].replace(/['"]/g, "").trim());
+    for (const m of text.matchAll(/I campi (.+?) sono obbligatori/gi))
+      for (const x of m[1].matchAll(/''([^']+)''|"([^"]+)"/g)) out.push((x[1] ?? x[2]).trim());
+    return [...new Set(out)];
+  };
+
+  /**
+   * UNA ricerca su Situazione Candidati coi campi dati; se il Portale risponde solo «campo
+   * obbligatorio», si compila con un valore ragionevole e si rilancia (max 2 volte, ok di Tiziano 24/12).
+   */
+  const searchSituazione = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, campi: Record<string, string>, step: string) => {
+    const valori = { ...campi };
+    for (let giro = 0; giro <= 2; giro++) {
+      for (const [k, v] of Object.entries(valori)) await setField(page, k, v, step);
+      await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, giro ? `${step} (rilancio ${giro})` : step, { defaults: true });
+      const mancanti = await requiredMissing(page);
+      if (!mancanti.length) return;
+      if (giro === 2) throw new Stop(`${step}: dopo 2 rilanci il Portale chiede ancora ${mancanti.join(", ")}`);
+      for (const m of mancanti) {
+        if (/data.*\(da\)/i.test(m)) valori[m] = ddmmyyyy(today);
+        else if (/data.*\(a\)/i.test(m)) valori[m] = ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000));
+        else {
+          const o = await firstOption(page, m);
+          if (!o) throw new Stop(`${step}: campo obbligatorio «${m}» senza un valore ragionevole: fermo`);
+          valori[m] = o;
+        }
+      }
+      log(`OBBLIGATORI ${step}: ${mancanti.join(", ")} → compilati, rilancio`);
+    }
+  };
+
   /** Paginazione: solo lettura del DOM, nessun clic, solo numeri e parole del pager (cifre mascherate). */
   const measurePager = (page: Page) =>
     page.evaluate(() => {
@@ -589,15 +687,23 @@ function makePercorso(opts: PercorsoOpts) {
           if (opts.only === "arrivo-situazione" && opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log, "situazione");
           steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
           if (opts.only === "ricerca-situazione") {
-            // UNA ricerca (24/12, ok di Tiziano): filtri scelti nelle tendine (se dati), poi il clic su RICERCA.
-            await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, "5 ricerca", { defaults: true, filtri: opts.filtriSituazione });
-            const tabelle = await measureTables(page);
-            const pager = await measurePager(page).catch(() => null);
-            log(`RICERCA fatta: ${tabelle.length} tabelle con intestazioni`);
-            steps.push({ step: "5 tabella", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ tabelle, pager }) });
-            if (opts.errorCaptureDir) {
-              await maskPageData(page);
-              await captureError(page, opts.errorCaptureDir, log, "ricerca");
+            // Ricerche del 24/12 (ok di Tiziano): una per Tipo Esame, date da oggi a +60 giorni.
+            const base: Record<string, string> = {
+              ...(opts.filtriSituazione ?? {}),
+              "Data Sess. (da)": ddmmyyyy(today),
+              "Data Sess. (a)": ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000)),
+            };
+            for (const tipo of opts.tipiEsame ?? [null]) {
+              const nome = tipo ? `5 ricerca ${tipo}` : "5 ricerca";
+              await searchSituazione(page, helpers, origin, tipo ? { ...base, "Tipo Esame": tipo } : base, nome);
+              const tabelle = await measureTables(page);
+              const pager = await measurePager(page).catch(() => null);
+              log(`RICERCA ${tipo ?? ""} fatta: ${tabelle.length} tabelle con intestazioni`);
+              steps.push({ step: `${nome} tabella`, path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ tabelle, pager }) });
+              if (opts.errorCaptureDir) {
+                await maskPageData(page);
+                await captureError(page, opts.errorCaptureDir, log, tipo ? `ricerca-${tipo.toLowerCase()}` : "ricerca");
+              }
             }
           }
           outcome = "completo";

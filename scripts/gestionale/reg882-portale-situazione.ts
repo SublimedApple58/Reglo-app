@@ -86,7 +86,9 @@ async function main() {
     const filtriSituazione = args.includes("--filtri-prenotati")
       ? { "Tipo Sessione": "CONSEGUIMENTO", "Conseguimento Esame": "PATENTE", "Stato Candidati": "PRENOTATI" }
       : undefined;
-    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, log: (l: string) => console.log(`  ${l}`) });
+    // `--quiz-e-guida` (24/12): due ricerche nello stesso giro, prima QUIZ poi GUIDA.
+    const tipiEsame = args.includes("--quiz-e-guida") ? ["QUIZ", "GUIDA"] : undefined;
+    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, tipiEsame, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {

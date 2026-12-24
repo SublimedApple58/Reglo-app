@@ -160,10 +160,11 @@ describe("percorso sulla sessione persistente", () => {
       ...opts,
       only: "ricerca-situazione",
       filtriSituazione: { "Tipo Sessione": "CONSEGUIMENTO", "Conseguimento Esame": "PATENTE", "Stato Candidati": "PRENOTATI" },
+      tipiEsame: ["QUIZ", "GUIDA"],
     });
     expect(r).toMatchObject({ outcome: "completo", stop: null });
-    expect(r.steps.map((x) => x.step)).toEqual(["3 SUPE menu", "5 situazione candidati", "5 intestazioni", "5 ricerca", "5 tabella"]);
-    expect(finto.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
+    expect(r.steps.map((x) => x.step)).toEqual(["3 SUPE menu", "5 situazione candidati", "5 intestazioni", "5 ricerca QUIZ", "5 ricerca QUIZ tabella", "5 ricerca GUIDA", "5 ricerca GUIDA tabella"]);
+    expect(finto.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(2);
     const note = JSON.parse(r.steps[4].note!);
     expect(note.tabelle[0].rows).toBeGreaterThan(0);
     expect(JSON.stringify(r.steps)).not.toMatch(/XMPNUO|ESEMPIO|AUTOSCUOLA FINTA/);

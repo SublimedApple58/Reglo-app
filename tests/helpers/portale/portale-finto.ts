@@ -145,10 +145,11 @@ export const PUBLIC_HOME = "/web/portale-automobilista/home";
 const SEARCH_FORM = (id: string, action: string, dates: [string, string], submit: string, clear: string, readonly = false) =>
   `<form id="${id}" name="${id}" method="post" action="${action}">
     <input type="hidden" name="struts.token.name" value="token"><input type="hidden" name="token" value="FINTO">
-    <label>Data Sess. (da) (*)<input name="${dates[0]}"${readonly ? ` id="datepicker1" class="hasDatepicker" readonly` : ""}></label><label>Data Sess. (a) (*)<input name="${dates[1]}"${readonly ? ` id="datepicker2" class="hasDatepicker" readonly` : ""}></label>
+    <label><span>Data Sess. (da) (*)</span><input name="${dates[0]}"${readonly ? ` id="datepicker1" class="hasDatepicker" readonly` : ""}></label><label><span>Data Sess. (a) (*)</span><input name="${dates[1]}"${readonly ? ` id="datepicker2" class="hasDatepicker" readonly` : ""}></label>
     <table><tr><td><b>Tipo Sessione</b></td></tr><tr><td><select name="tipo"><option value="">Selezionare</option><option value="C">CONSEGUIMENTO</option></select></td></tr>
     <tr><td><b>Conseguimento Esame</b></td></tr><tr><td><select name="cons"><option value="">Selezionare</option><option value="P">PATENTE</option><option value="Q">CQC</option></select></td></tr>
-    <tr><td><b>Stato Candidati</b></td></tr><tr><td><select name="stato"><option value="">Selezionare</option><option value="D">DA PRENOTARE</option><option value="R">PRENOTATI</option></select></td></tr></table>
+    <tr><td><b>Stato Candidati</b></td></tr><tr><td><select name="stato"><option value="">Selezionare</option><option value="D">DA PRENOTARE</option><option value="R">PRENOTATI</option></select></td></tr>
+    <tr><td><b>Tipo Esame</b></td></tr><tr><td><select name="tipoEsame"><option value="Q">QUIZ</option><option value="G">GUIDA</option></select></td></tr></table>
     <input type="submit" name="${submit}" value="Ricerca"><input type="submit" name="${clear}" value="Annulla">
   </form>`;
 
