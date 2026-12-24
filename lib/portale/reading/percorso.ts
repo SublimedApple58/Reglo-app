@@ -742,8 +742,10 @@ function makePercorso(opts: PercorsoOpts) {
   const op = async (firstPage: Page, helpers: PortaleAfterLoginHelpers): Promise<void> => {
     opts.onStart?.();
     // La scheda in uso: la prima, poi quella di SUPE (aperta qui e chiusa alla fine).
-    let page = firstPage;
-    let active = firstPage;
+    // Ricognizione col browser unico (24/12): si riprende dalla scheda dove si era fermato il giro prima.
+    const ultima = opts.only === "ricognizione" ? firstPage.context().pages().filter((x) => !x.isClosed()).pop() : undefined;
+    let page = ultima ?? firstPage;
+    let active = page;
     let supeTab: Page | null = null;
       const aClic = opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" || opts.only === "ricognizione";
       // Browser appena aperto: la pagina è vuota («about:blank»), l'origine viene dalla sessione.
@@ -838,7 +840,10 @@ function makePercorso(opts: PercorsoOpts) {
         const giaInSupe = new URL(page.url()).pathname === PERCORSO_PATHS.supeMenu || new URL(page.url()).pathname === PERCORSO_PATHS.supeMenuHome;
         // Giri vecchi (non a clic): se la sessione è rimasta altrove (controllo, un'app), si riparte dalla home.
         if (!aClic && !(await hasServizi(page)) && new URL(page.url()).pathname !== PUBLIC_HOME_PATH) await p0Home(page);
-        if ((aClic ? !giaInSupe : true) && !(await hasServizi(page))) await toAreaRiservata(page, "1");
+        // Ricognizione: se la pagina è già una del Portale (non la home pubblica) si riparte da lì, senza HOME.
+        const riprende = opts.only === "ricognizione" && page.url().startsWith(origin) && new URL(page.url()).pathname !== PUBLIC_HOME_PATH && new URL(page.url()).pathname !== "/";
+        if (riprende) log(`PASSO 1: si riprende da ${new URL(page.url()).pathname}`);
+        if (!riprende && (aClic ? !giaInSupe : true) && !(await hasServizi(page))) await toAreaRiservata(page, "1");
 
         /** Clic su una voce visibile col testo esatto; nessuna voce = stop (mai l'indirizzo a mano). */
         const clickVoce = async (p: Page, text: string, step: string) => {
@@ -889,7 +894,10 @@ function makePercorso(opts: PercorsoOpts) {
         if (opts.only === "ricognizione") {
           const dir = opts.ricognizioneDir ?? opts.errorCaptureDir;
           if (!dir) throw new Stop("ricognizione: manca la cartella delle catture");
-          let n = 0;
+          // Browser unico: più giri nella stessa cartella, la numerazione continua (niente sovrascritture).
+          const fsMod = await import("fs");
+          fsMod.mkdirSync(dir, { recursive: true });
+          let n = fsMod.readdirSync(dir).filter((f) => /^\d{2}-.*\.png$/.test(f)).length;
           let ricercheFatte = 0;
           const scatta = async (p: Page, voce: string) => {
             const name = `${String(n++).padStart(2, "0")}-${voce.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina"}`;
@@ -1030,6 +1038,8 @@ function makePercorso(opts: PercorsoOpts) {
             await noteBlock(opened.resp);
             const fw = await detectFirewallBlock(page, opened.resp?.status() ?? null);
             if (fw) throw new Stop(`${step}: ${fw}`);
+            // Sessione scaduta mentre il browser era fermo: il Portale riporta al login o alla pagina iniziale.
+            if ((await page.$("input[type=password]:not([name='loginView.pin']):visible")) || new URL(page.url()).pathname === "/") throw new Stop(`${step}: sessione scaduta`);
             if (await page.$("input[name='loginView.pin']")) {
               const pin = await helpers.submitPin(page);
               log(`PIN ${step} ${pin.outcome}`);
@@ -1209,7 +1219,8 @@ function makePercorso(opts: PercorsoOpts) {
         throw e;
       } finally {
         page.context().off("response", onResponse);
-        await supeTab?.close().catch(() => null);
+        // Ricognizione col browser unico: le schede restano aperte per il giro dopo.
+        if (opts.only !== "ricognizione") await supeTab?.close().catch(() => null);
       }
   };
 

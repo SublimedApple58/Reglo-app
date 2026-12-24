@@ -107,7 +107,13 @@ export type PortaleOpResult<T> = {
   loginOutcome?: string;
 };
 
-export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState" | "profileDir"> & {
+export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState"> & {
+  /**
+   * Profilo persistente di Playwright (24/12, Tiziano): cookie e sessione restano nel profilo del
+   * browser, che resta aperto tra un'operazione e l'altra. Con il profilo lo `storageState` dello
+   * store non si applica (il profilo ha già i suoi cookie).
+   */
+  profileDir?: string;
   store: PortaleSessionStore;
   /** Una sessione rifatta che muore di nuovo prima di questo intervallo ferma tutto (niente raffiche). Predefinito 10 min. */
   minLoginGapMs?: number;
@@ -288,6 +294,18 @@ export class PortaleSession {
         if (/firewall|403|429/i.test(msg)) this.stop(msg);
         return { ok: false, login, probe, rientro, error: msg };
       }
+    });
+  }
+
+  /**
+   * La sessione si è rivelata scaduta DURANTE un'operazione (il Portale ha riportato al login o alla
+   * pagina iniziale): l'operazione dopo farà UN login. Nessun nuovo tentativo qui.
+   */
+  forget(): Promise<void> {
+    return this.enqueue(async () => {
+      this.servicesUrl = null;
+      this.lastUsedMs = null;
+      await this.opts.store.clear(this.opts.companyId);
     });
   }
 
