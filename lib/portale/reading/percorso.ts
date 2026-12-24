@@ -347,7 +347,31 @@ async function enumColumns(page: Page) {
 /** Bottoni di sola ricerca che la ricognizione può premere (via di Tiziano, 24/12). */
 const READ_SUBMIT_LABELS = ["avvia ricerca", "ricerca", "ricerca candidato", "dettaglio"];
 
-async function saveStructure(page: Page, dir: string, name: string) {
+/**
+ * Nomi delle AZIONI dentro le righe delle tabelle (alt/title di icone e link, valore dei bottoni), letti
+ * prima che la maschera nasconda le righe. Mai il testo delle celle (Tiziano, 24/12).
+ */
+async function azioniNelleRighe(page: Page): Promise<string[]> {
+  const raw = await page
+    .evaluate(() => {
+      const out = new Set<string>();
+      const clean = (x: string | null | undefined) => String(x ?? "").replace(/\s+/g, " ").trim();
+      for (const td of Array.from(document.querySelectorAll("table td"))) {
+        for (const e of Array.from(td.querySelectorAll("a, img, button, input[type=button], input[type=submit], input[type=image], input[type=radio], input[type=checkbox]"))) {
+          const tipo = e.tagName === "INPUT" ? (e as HTMLInputElement).type : e.tagName.toLowerCase();
+          const nome = tipo === "button" || tipo === "submit" ? clean((e as HTMLInputElement).value) : "";
+          const v = clean(e.getAttribute("alt")) || clean(e.getAttribute("title")) || nome;
+          if (tipo === "radio" || tipo === "checkbox") out.add(`(${tipo})`);
+          else if (v) out.add(`${v} (${tipo})`);
+        }
+      }
+      return [...out];
+    })
+    .catch(() => [] as string[]);
+  return raw.map((x) => maskNomi(maskPersonalText(x))).slice(0, 40);
+}
+
+async function saveStructure(page: Page, dir: string, name: string, azioniRighe?: string[]) {
   try {
     const raw = await page.evaluate(() => {
       const vis = (e: Element) => (e as HTMLElement).getClientRects().length > 0;
@@ -402,6 +426,7 @@ async function saveStructure(page: Page, dir: string, name: string) {
       messaggi: raw.messaggi.map(m),
       tabelle: raw.tabelle.map((x) => ({ intestazioni: x.intestazioni.map(m), righe: x.righe })),
       valoriColonne: Object.fromEntries(Object.entries(raw.valori).map(([k, v]) => [m(k), v.map(m)])),
+      ...(azioniRighe ? { azioniNelleRighe: azioniRighe } : {}),
     };
     const fs = await import("fs");
     const nodePath = await import("path");
@@ -1067,13 +1092,14 @@ function makePercorso(opts: PercorsoOpts) {
           const scatta = async (p: Page, voce: string) => {
             const name = `${String(n++).padStart(2, "0")}-${voce.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina"}`;
             await enumColumns(p);
+            const azioni = await azioniNelleRighe(p);
             await maskPageData(p, await learnNomi(p, opts.memo));
             const salvata = await captureError(p, dir, log, name);
             if (!salvata) {
               await unmaskPageData(p);
               throw new Stop(`cattura ${name}: nome dell'autoscuola ancora visibile dopo la copertura, niente salvato`);
             }
-            await saveStructure(p, dir, name);
+            await saveStructure(p, dir, name, azioni);
             await unmaskPageData(p);
           };
           await scatta(page, "partenza");
@@ -1564,4 +1590,4 @@ export async function runPercorsoSuSessione(
   return { ...res, login: r.login };
 }
 /** Solo per le prove locali della copertura (nessun uso nel prodotto). */
-export const __perTest = { maskPageData, setNomiFissi, learnNomi, nomeAncoraVisibile };
+export const __perTest = { maskPageData, setNomiFissi, learnNomi, nomeAncoraVisibile, azioniNelleRighe };
