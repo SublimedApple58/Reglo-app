@@ -10,6 +10,7 @@ import {
 } from "@/lib/autoscuole/medical-certificate";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-851 — certificato medico sulla pratica (`AutoscuolaCase.medical*`), senza
@@ -66,6 +67,7 @@ export async function PUT(request: Request, { params }: Params) {
   if (denied) return denied;
   const access = await resolveStudentAccess(context.membership, (await params).studentUserId);
   if (!access.ok) return access.response;
+  syncTodoAfterChange(context.membership.companyId);
   if (!access.canWrite) return NextResponse.json({ error: "Solo lettura" }, { status: 403 });
 
   const parsed = medicalCertificatePatchSchema.safeParse(await request.json().catch(() => null));

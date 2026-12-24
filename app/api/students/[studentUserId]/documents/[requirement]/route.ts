@@ -14,6 +14,7 @@ import {
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
 import { isDocumentKeyOf } from "@/lib/storage/document-files";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-849 — scrive il documento di una voce (`identity`, `health_card`,
@@ -49,6 +50,7 @@ export async function PUT(request: Request, { params }: Params) {
   const { studentUserId, requirement: requirementParam } = await params;
   const access = await resolveStudentAccess(context.membership, studentUserId);
   if (!access.ok) return access.response;
+  syncTodoAfterChange(context.membership.companyId);
   if (!access.canWrite) return NextResponse.json({ error: "Solo lettura" }, { status: 403 });
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));

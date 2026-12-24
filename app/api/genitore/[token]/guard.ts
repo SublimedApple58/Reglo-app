@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { resolveGuardianLink, type GuardianLink } from "@/lib/autoscuole/enrollment/guardian-page-service";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-861 — guardia comune delle route della pagina del genitore: link valido,
@@ -21,5 +22,7 @@ export async function openGuardianLink(
   if (link.status === "completed") {
     return { denied: NextResponse.json({ error: "Hai già firmato", state: "completed" }, { status: 409, headers }) };
   }
+  // le route della pagina del genitore scrivono: firma e documento finiscono in «Da fare»
+  syncTodoAfterChange(link.guardian.companyId);
   return { link };
 }

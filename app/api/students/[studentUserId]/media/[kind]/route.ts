@@ -12,6 +12,7 @@ import { GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
 import { randomUUID } from 'crypto';
 import { getSignedAssetUrl } from '@/lib/storage/r2';
 import { saveAvatarVariant } from '@/lib/storage/avatar';
+import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 
 export const runtime = 'nodejs';
 
@@ -224,6 +225,7 @@ export async function POST(
       );
     }
 
+    syncTodoAfterChange(membership.companyId);
     const key = `users/${studentUserId}/${kind}-${randomUUID()}.${extension}`;
     const original = Buffer.from(await file.arrayBuffer());
     await getR2Client().send(

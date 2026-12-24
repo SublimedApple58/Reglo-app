@@ -21,6 +21,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
 import { useGroup } from "./GroupPanel";
 import { useRequest } from "./RequestPanel";
+import { useLate, type LateData } from "./LatePanel";
 import type { ConsorzioGuideRequestDetail } from "@/lib/actions/consorzio.actions";
 import {
   addExamStudent,
@@ -150,6 +151,8 @@ type Ctx = {
   onMove: (() => void) | null;
   /** «Assegna sostituto» e simili: il pannello diventa «Nuova guida» già compilato. */
   onNew: (seed: NewSeed) => void;
+  /** Da una guida annullata tardi alla sua decisione; `null` per chi non decide. */
+  onLate: (() => void) | null;
 };
 
 /* ══ Guida ════════════════════════════════════════════════════════════ */
@@ -1052,7 +1055,8 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
   const notice = cancellationNoticeLabel(start, cancelledAt);
   const shortNotice = isShortNotice(start, cancelledAt);
   const late = lateCancellationLabel(a.lateCancellationAction ?? null);
-  const pendingLate = !late && !!cancelledAt && !!a.penaltyCutoffAt && cancelledAt > toDate(a.penaltyCutoffAt) && a.cancelledBy?.role === "student";
+  // chi decide segue la coda vera (anche gli annullamenti della segreteria); gli altri la vedono e basta
+  const pendingLate = !late && (!!ctx.onLate || (!!cancelledAt && !!a.penaltyCutoffAt && cancelledAt > toDate(a.penaltyCutoffAt) && a.cancelledBy?.role === "student"));
   const offer = a.slotFillOffer;
   const ids = rows.map((r) => r.id);
 
@@ -1091,7 +1095,11 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
         <Row k="Da chi">{cancelledByLabel(a.cancelledBy)}</Row>
         <Row k="Preavviso">{[notice ?? "—", shortNotice ? "meno di 24 ore" : null].filter(Boolean).join(" · ")}</Row>
         {late && <Row k="Penale">{late}</Row>}
-        {pendingLate && <Row k="Penale">Da decidere in Cancellazioni tardive</Row>}
+        {pendingLate && (
+          <Row k="Penale" onClick={ctx.onLate ?? undefined}>
+            Da decidere
+          </Row>
+        )}
         {a.creditRefundedAt && <Row k="Credito">Guida restituita all&apos;allievo</Row>}
         {offer && (
           <Row k="Posto" wrap>
@@ -1292,7 +1300,9 @@ export type PanelState =
   | { mode: "detail"; hit: BlockHit }
   | { mode: "move"; hit: BlockHit; to: Slot; via: MoveVia }
   | { mode: "new"; seed: NewSeed }
-  | { mode: "request"; req: ConsorzioGuideRequestDetail; slot: Slot };
+  | { mode: "request"; req: ConsorzioGuideRequestDetail; slot: Slot }
+  /** «Cancellazioni tardive»: l'elenco (`id` null) o una da decidere. */
+  | { mode: "late"; id: string | null };
 
 const GUIDE_KINDS = new Set<BlockKind>(["guida", "proposta", "assente", "attesa", "rifiutata", "occupato"]);
 
@@ -1304,6 +1314,7 @@ export function AgendaPanel({
   onChanged,
   instructorName,
   isOutside,
+  late,
 }: {
   state: PanelState | null;
   setState: (s: PanelState | null) => void;
@@ -1312,10 +1323,13 @@ export function AgendaPanel({
   onChanged: () => Promise<void> | void;
   instructorName: (id: string) => string;
   isOutside: (slot: Slot) => boolean;
+  /** `null` = si sta leggendo, oppure chi guarda non decide. */
+  late: LateData | null;
 }) {
   const nameOrder = useStudentNameOrder();
   const onClose = React.useCallback(() => setState(null), [setState]);
   const hit = state?.mode === "detail" ? state.hit : null;
+  const pendingId = hit ? late?.pending.find((x) => hit.ids.includes(x.id))?.id ?? null : null;
   const ctx = React.useMemo<Ctx | null>(
     () =>
       hit && boot
@@ -1328,9 +1342,10 @@ export function AgendaPanel({
             vehiclesEnabled,
             onMove: hit.locked ? null : () => setState({ mode: "move", hit, to: { instructorId: hit.instructorId, day: hit.day, startMin: hit.startMin, endMin: hit.endMin }, via: "panel" }),
             onNew: (seed) => setState({ mode: "new", seed }),
+            onLate: pendingId ? () => setState({ mode: "late", id: pendingId }) : null,
           }
         : null,
-    [hit, boot, nameOrder, onChanged, onClose, vehiclesEnabled, setState],
+    [hit, boot, nameOrder, onChanged, onClose, vehiclesEnabled, setState, pendingId],
   );
   const kind = hit?.kind;
   // tutti gli hook girano sempre (stesso ordine); vince quello dello stato
@@ -1375,7 +1390,18 @@ export function AgendaPanel({
       ? { req: state.req, slot: state.slot, instructorName, isOutside, onChanged, onDone: onClose }
       : null,
   );
-  const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create ?? request;
+  const lateContent = useLate(
+    state?.mode === "late"
+      ? {
+          data: late,
+          id: state.id,
+          nameOrder,
+          onOpen: (id) => setState({ mode: "late", id }),
+          onDecided: onChanged,
+        }
+      : null,
+  );
+  const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create ?? request ?? lateContent;
 
   // il blocco può sparire (annullato, eliminato, settimana cambiata): il pannello si chiude
   const open = Boolean(state && content);

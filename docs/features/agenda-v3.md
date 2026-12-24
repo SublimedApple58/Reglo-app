@@ -17,6 +17,7 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 | `MovePanel.tsx` | «Spostare la guida?» / «Cambiare la durata?» dopo un gesto, e «Sposta» dal pannello |
 | `NewPanel.tsx` | «Nuova guida» singola e multipla («Ripeti ogni settimana», prova a vuoto `checkAutoscuolaAppointmentBatch`) |
 | `NewOthers.tsx` | Nuovo esame, nuovo blocco (con ricorrenza), nuova guida di gruppo |
+| `LatePanel.tsx` | «Cancellazioni tardive» (24/12/2026, prima in Allievi): elenco Da decidere / Decise e decisione nel pannello unico. `useLateData` legge `GET /api/autoscuole/late-cancellations` (admin e titolari, 403 agli altri) e scrive con `resolveLateCancellation`. Si apre dall'icona col numero (solo se ce ne sono), dalla voce del menu «…» e da «Penale: Da decidere» di una guida annullata |
 | `RequestPanel.tsx` | Richiesta guida del consorzio: accetta, proponi un altro orario, rifiuta |
 | `OutsideSheet.tsx` | «Guide fuori orario»: tieni o cancella, con conferma nella riga (stesse rotte di `OutOfAvailabilitySheet`, che resta per l'Agenda di prima) |
 | `toolbar.tsx` | Filtri salvati nel browser (`reglo-agenda-v3-filters`): `AgendaFilters` (Istruttore, Veicolo, Tipo di guida, Stato con «Mostra le guide annullate», Vista con settimana/giorni/orario), ricerca, menu «…», legenda, dati di stampa |

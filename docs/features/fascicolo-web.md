@@ -144,6 +144,8 @@ Per rifare un documento l'app usa le route dei documenti: `GET /api/students/me/
 | `fascicolo_redo` | la segreteria rimanda una voce | `{ redoId, item, field, target, message, requestedAt }` | `fascicolo_redo_<redoId>` |
 | `fascicolo_approved` | approvato senza cambio fase | `{ companyId, approvedAt }` | `fascicolo_approved_<companyId>` |
 
+Queste due vanno all'allievo. Al titolare vanno le righe `gestionale_todo` della campanella, ricavate da «Da fare»: ogni rotta che scrive sul fascicolo chiama `syncTodoAfterChange(companyId)`. Vedi [owner-notifications.md](owner-notifications.md).
+
 Solo push. Il recupero nell'elenco dell'app (`GET /api/autoscuole/notifications`) le restituisce solo alle app che le dichiarano (`?supports=fascicolo_redo,fascicolo_approved`) e a modulo acceso: `lib/autoscuole/fascicolo/notifications.ts`. Una richiesta ritirata sparisce dall'elenco; una già rifatta resta. `fascicolo_approved` compare anche quando l'approvazione è arrivata con un cambio fase. Dettagli in [notifications.md](notifications.md).
 
 ## File

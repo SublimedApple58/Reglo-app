@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 import { loadFascicoloTodo } from "@/lib/autoscuole/fascicolo/load-staff-fascicolo";
+import { syncTodoAfterRead } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 
@@ -22,5 +23,7 @@ export async function GET() {
     return NextResponse.json({ error: "Solo per la segreteria" }, { status: 403 });
   }
   const todo = await loadFascicoloTodo(context.company);
+  // la campanella segue gli stessi dati, senza rileggerli
+  syncTodoAfterRead(context.company, todo);
   return NextResponse.json({ todo }, { headers: { "Cache-Control": "private, no-store" } });
 }

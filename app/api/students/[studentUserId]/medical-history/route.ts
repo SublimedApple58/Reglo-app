@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-962 — certificato anamnestico del medico curante: la segreteria lo
@@ -60,6 +61,7 @@ export async function PUT(request: Request, { params }: Params) {
   if (denied) return denied;
   const access = await resolveStudentAccess(context.membership, (await params).studentUserId);
   if (!access.ok) return access.response;
+  syncTodoAfterChange(context.membership.companyId);
   // La spunta è della segreteria: mai dell'allievo su sé stesso, mai dell'istruttore.
   if (!access.canWrite || access.isSelf) {
     return NextResponse.json({ error: "Lo verifica la segreteria" }, { status: 403 });

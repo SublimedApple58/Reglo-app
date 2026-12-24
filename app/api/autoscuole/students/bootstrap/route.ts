@@ -3,8 +3,6 @@ import { NextResponse } from "next/server";
 import {
   getAutoscuolaInstructors,
   getAutoscuolaStudentsWithProgress,
-  getDecidedLateCancellations,
-  getLateCancellations,
   getPaymentMode,
 } from "@/lib/actions/autoscuole.actions";
 import { getAutoscuolaFormerStudents } from "@/lib/actions/autoscuole-former-students.actions";
@@ -18,16 +16,14 @@ import { actionHttpStatus } from "@/lib/autoscuole/access";
  * vanno in fila (Next le serializza): qui partono insieme.
  *
  * Ogni pezzo segue i permessi della sua action: se uno non è permesso al ruolo
- * (ex allievi e cancellazioni tardive sono dell'ufficio, le licenze quiz di chi
+ * (gli ex allievi sono dell'ufficio, le licenze quiz di chi
  * gestisce le impostazioni) torna vuoto e la lista si disegna lo stesso.
  * Solo gli allievi decidono l'esito della risposta.
  */
 export async function GET() {
-  const [students, former, late, decided, quiz, instructors, locations, payment, settings] = await Promise.all([
+  const [students, former, quiz, instructors, locations, payment, settings] = await Promise.all([
     getAutoscuolaStudentsWithProgress(),
     getAutoscuolaFormerStudents(),
-    getLateCancellations(),
-    getDecidedLateCancellations(),
     getQuizSeatsContext(),
     getAutoscuolaInstructors(),
     getAutoscuolaLocations(),
@@ -42,8 +38,6 @@ export async function GET() {
     data: {
       students: students.data ?? [],
       former: former.success ? former.data : [],
-      late: late.success ? late.data ?? [] : [],
-      lateDecided: decided.success ? decided.data ?? [] : [],
       quiz: quiz.success ? quiz.data : null,
       instructors: instructors.success ? instructors.data ?? [] : [],
       locations: locations.success ? locations.data ?? [] : [],

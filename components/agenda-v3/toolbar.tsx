@@ -20,7 +20,7 @@ import {
 } from "@/lib/autoscuole/agenda-color-criterion";
 import { vividColor } from "@/lib/autoscuole/instructor-colors";
 import type { AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
-import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, styles as s } from "./kit";
+import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, TipIconBtn, styles as s } from "./kit";
 import { FilterChecklist, FilterDialog, FilterMenuButton, type FilterEntry } from "./filter-menu";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { TIME_FIELD } from "@/components/pages/Autoscuole/settings-v2/atoms";
@@ -417,6 +417,30 @@ const mIco = (d: React.ReactNode) => (
   </svg>
 );
 
+/** Calendario con la X: una guida disdetta. */
+export const IcoLate = () => mIco(<><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4M10 13l4 4M14 13l-4 4" /></>);
+
+/**
+ * L'entrata nella barra: c'è solo se c'è qualcosa da decidere e si apre in
+ * larghezza, così i comandi accanto scorrono invece di saltare.
+ */
+export function LateButton({ n, onClick }: { n: number; onClick: () => void }) {
+  // in chiusura tiene l'ultimo numero finché non è sparita
+  const last = React.useRef(n);
+  if (n) last.current = n;
+  const label = last.current === 1 ? "1 cancellazione tardiva da decidere" : `${last.current} cancellazioni tardive da decidere`;
+  return (
+    <span className={cn(s.lateSlot, n > 0 && s.lateOn)} aria-hidden={!n}>
+      <span>
+        <TipIconBtn label={label} tip="Cancellazioni tardive" tabIndex={n ? 0 : -1} onClick={onClick}>
+          <IcoLate />
+          <span className={cn(s.lateN, s.num)}>{last.current > 9 ? "9+" : last.current}</span>
+        </TipIconBtn>
+      </span>
+    </span>
+  );
+}
+
 export function AgendaMenu({
   open,
   onClose,
@@ -427,6 +451,8 @@ export function AgendaMenu({
   onHoliday,
   onPrint,
   onLegend,
+  onLate,
+  lateCount,
   onFullscreen,
   fullscreen,
 }: {
@@ -439,6 +465,9 @@ export function AgendaMenu({
   onHoliday: () => void;
   onPrint: () => void;
   onLegend: () => void;
+  /** Solo per chi decide (titolare e admin). */
+  onLate: (() => void) | null;
+  lateCount: number;
   onFullscreen: () => void;
   fullscreen: boolean;
 }) {
@@ -461,6 +490,11 @@ export function AgendaMenu({
       <MenuItem icon={mIco(<><circle cx="8" cy="8" r="3" /><circle cx="16" cy="16" r="3" /><path d="M14 6h6M4 18h6" /></>)} onClick={go(onLegend)}>
         Legenda colori
       </MenuItem>
+      {onLate && (
+        <MenuItem icon={<IcoLate />} onClick={go(onLate)} trailing={lateCount ? <span className={s.num}>{lateCount}</span> : undefined}>
+          Cancellazioni tardive
+        </MenuItem>
+      )}
       <MenuSep />
       <MenuItem icon={mIco(<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />)} onClick={go(onFullscreen)}>
         {fullscreen ? "Esci da schermo intero" : "Schermo intero"}

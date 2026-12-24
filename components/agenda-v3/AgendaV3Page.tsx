@@ -9,11 +9,13 @@
  */
 
 import * as React from "react";
+import { useAtomValue } from "jotai";
+import { companyAtom } from "@/atoms/company.store";
 import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { registerInstructorColors, Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
-import { AgendaFilters, AgendaMenu, blockDetailsMask, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
+import { AgendaFilters, AgendaMenu, LateButton, blockDetailsMask, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
 import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal";
 import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
@@ -26,6 +28,7 @@ import { SkeletonSwap } from "@/components/ui/skeleton-v2";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
 import { AgendaPanel, type PanelState } from "./DetailPanel";
 import { requestSlot } from "./RequestPanel";
+import { useLateData } from "./LatePanel";
 import { getConsorzioGuideRequest } from "@/lib/actions/consorzio.actions";
 import { NEW_TITLE, type NewType } from "./NewPanel";
 import { loadExtras } from "./detail-data";
@@ -89,7 +92,12 @@ export function AgendaV3Page() {
     const [y, m, d] = dataFromKey.split("-").map(Number);
     return new Date(y, m - 1, d);
   }, [dataFromKey]);
-  const { week, settings, outsideIds, reloadAfterChange } = useAgendaWeek(dataFrom);
+  const { week, settings, outsideIds, reloadAfterChange: reloadWeek } = useAgendaWeek(dataFrom);
+  const { data: late, reload: reloadLate } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  // un annullamento o un'assenza possono finire fra le tardive: si rileggono insieme alla settimana
+  const reloadAfterChange = React.useCallback(async () => {
+    await Promise.all([reloadLate(), reloadWeek()]);
+  }, [reloadLate, reloadWeek]);
   const data = week?.boot ?? null;
   if (data) registerInstructorColors(data.instructors);
   const nameOrder = useStudentNameOrder();
@@ -295,6 +303,7 @@ export function AgendaV3Page() {
           countFor={(f) => applyFilters(fullModel, data, f, deferredQuery).count}
           blockDefault={settings?.agendaBlockDetails === true}
         />
+        <LateButton n={late?.pending.length ?? 0} onClick={() => setPanel({ mode: "late", id: null })} />
         <IconBtn label="Altro" ref={moreRef} onClick={() => setMenuOpen((o) => !o)}>
           <IcoDots />
         </IconBtn>
@@ -362,6 +371,8 @@ export function AgendaV3Page() {
           setSheet("print");
         }}
         onLegend={() => setSheet("legend")}
+        onLate={late ? () => setPanel({ mode: "late", id: null }) : null}
+        lateCount={late?.pending.length ?? 0}
         fullscreen={fullscreen}
         onFullscreen={() => {
           if (document.fullscreenElement) void document.exitFullscreen();
@@ -401,6 +412,7 @@ export function AgendaV3Page() {
         onChanged={reloadAfterChange}
         instructorName={instructorName}
         isOutside={isOutside}
+        late={late}
       />
     </div>
   );

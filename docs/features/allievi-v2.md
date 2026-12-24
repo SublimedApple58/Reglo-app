@@ -10,8 +10,8 @@ Lista allievi e scheda allievo riprogettate (piano `plans/ui/003-allievi-v2.md`,
 
 | File | Cosa fa |
 |------|---------|
-| `StudentsV2Page.tsx` | Lista: fasi (Pratica, Patentati…), «Da fare», «Ex allievi» (dal 24/12/2026 «Pronti per l'esame» e «Guide da pagare» sono voci a casella di `StudentFilters`, col numero nella fase aperta, sommabili fra loro; «Cancellazioni tardive» non ha più la pill: la vista `tardive` resta nel codice finché non passa in Agenda, **non pubblicare prima**), ricerca (`ExpandingSearch`, nel browser), filtri e ordine (`student-filters.ts`), selezione e blocco di massa, «Chiave di accesso» in testata. Apre la scheda (dialog) con `history.pushState`: la lista resta montata e visibile sotto |
-| `model.ts`, `views.tsx`, `panels.tsx` | Dai dati alle righe, viste e skeleton (`StudentsPageSkeleton`), pannelli della lista (tardive, ex allievo, blocco di massa) e `StudentFilters`: filtri in menu + dialog stretto (Ordina per, Patente, Cambio, Istruttore e Luogo con «Senza…», Esame «Solo pronti»), stesso componente dell'Agenda (`agenda-v3/filter-menu.tsx`, piano 005) |
+| `StudentsV2Page.tsx` | Lista: fasi (Pratica, Patentati…), «Da fare», «Ex allievi» (dal 24/12/2026 «Pronti per l'esame» e «Guide da pagare» sono voci a casella di `StudentFilters`, col numero nella fase aperta, sommabili fra loro; «Cancellazioni tardive» è in Agenda, `agenda-v3/LatePanel.tsx`), ricerca (`ExpandingSearch`, nel browser), filtri e ordine (`student-filters.ts`), selezione e blocco di massa, «Chiave di accesso» in testata. Apre la scheda (dialog) con `history.pushState`: la lista resta montata e visibile sotto |
+| `model.ts`, `views.tsx`, `panels.tsx` | Dai dati alle righe, viste e skeleton (`StudentsPageSkeleton`), pannelli della lista (ex allievo, blocco di massa) e `StudentFilters`: filtri in menu + dialog stretto (Ordina per, Patente, Cambio, Istruttore e Luogo con «Senza…», Esame «Solo pronti»), stesso componente dell'Agenda (`agenda-v3/filter-menu.tsx`, piano 005) |
 | `students-cache.ts` | Cache per autoscuola della GET `/api/autoscuole/students/bootstrap`; `prefetchStudents()` parte dal guscio delle schede |
 | `profile-model.ts`, `profile-cache.ts` | Dati della scheda dalla GET `/api/autoscuole/students/[id]/profile`, cache per allievo, prefetch al passaggio sulla riga |
 | `sheets.tsx` | Fogli nel pannello unico: Nuovo allievo (+ Benvenuto WhatsApp), Nuovo percorso, Chiave di accesso |
@@ -48,7 +48,7 @@ La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferime
 
 ## Rotte GET (solo lettura, niente migrazioni)
 
-- `app/api/autoscuole/students/bootstrap/route.ts`: allievi, ex allievi, tardive (da decidere e decise negli ultimi 60 giorni, `getDecidedLateCancellations`), licenze quiz, istruttori, luoghi, `settings`, in parallelo.
+- `app/api/autoscuole/students/bootstrap/route.ts`: allievi, ex allievi, licenze quiz, istruttori, luoghi, `settings`, in parallelo.
 - `app/api/autoscuole/students/[id]/profile/route.ts`: registro, crediti, disponibilità, firma e foto.
 - `app/api/autoscuole/students/[id]/quiz/route.ts`: quiz e sala quiz.
 - `app/api/autoscuole/students/affiliate/route.ts`: allievi del consorzio della consorziata.

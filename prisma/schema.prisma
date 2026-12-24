@@ -415,10 +415,17 @@ model AutoscuolaNotification {
   /// { requestId, schoolName, vehicleName }). I campi snapshot sopra restano la
   /// via primaria per i kind legacy.
   meta           Json?
+  /// Solo «Da fare» (kind gestionale_todo): la chiave della cosa ancora aperta.
+  /// Unica per autoscuola; torna null quando si risolve, così può riaprirsi.
+  dedupeKey      String?
+  resolvedAt     DateTime? @db.Timestamp(6)
+  /// «Cancella tutte» su una cosa ancora aperta: nascosta, non cancellata, sennò rinascerebbe.
+  hiddenAt       DateTime? @db.Timestamp(6)
   createdAt      DateTime  @default(now()) @db.Timestamp(6)
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
+  @@unique([companyId, dedupeKey])
   @@index([companyId, createdAt])
   @@index([companyId, readAt])
 }

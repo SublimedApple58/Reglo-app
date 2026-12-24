@@ -4,6 +4,7 @@ import { parseBearerToken, getMobileToken } from '@/lib/mobile-auth';
 import { getR2Bucket, getR2Client, getSignedAssetUrl } from '@/lib/storage/r2';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 import { randomUUID } from 'crypto';
+import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 import { saveAvatarVariant } from '@/lib/storage/avatar';
 
 export const runtime = 'nodejs';
@@ -79,6 +80,7 @@ export async function POST(request: Request) {
       // REG-965: l'ha caricata l'allievo (o chi usa l'app per sé).
       data: { image: key, photoUploadedKey: key, photoUploadedById: mobileToken.userId },
     });
+    syncTodoAfterChange(mobileToken.companyId);
     // Copia avatar 512 px accanto all'originale (che resta intatto).
     await saveAvatarVariant({ userId: mobileToken.userId, imageKey: key, original: buffer });
 

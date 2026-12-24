@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { requireAutoscuoleOrAffiliate } from "@/lib/service-access";
 import { isOwner } from "@/lib/autoscuole/roles";
+import { syncTodoWhenDue } from "@/lib/autoscuole/fascicolo/todo-notifications";
+import { isGestionaleEnabled, normalizeCompanyServices } from "@/lib/services";
 import { formatError } from "@/lib/utils";
 import {
   listAutoscuolaNotifications,
@@ -17,14 +19,17 @@ import {
 // Recent notifications + unread count (polled by the bell every ~25s).
 export async function GET() {
   try {
-    const { membership } = await requireAutoscuoleOrAffiliate();
+    const { membership, company } = await requireAutoscuoleOrAffiliate();
     if (membership.role !== "admin" && !isOwner(membership.autoscuolaRole)) {
       return NextResponse.json(
         { success: false, message: "Operazione non consentita." },
         { status: 403 },
       );
     }
-    const data = await listAutoscuolaNotifications(membership.companyId);
+    // «Da fare» solo a titolare e istruttore-titolare, a modulo Gestionale acceso
+    const withTodo = isOwner(membership.autoscuolaRole) && isGestionaleEnabled(normalizeCompanyServices(company.services));
+    if (withTodo) syncTodoWhenDue(company);
+    const data = await listAutoscuolaNotifications(membership.companyId, { withTodo });
     return NextResponse.json({ success: true, data });
   } catch (error) {
     return NextResponse.json(

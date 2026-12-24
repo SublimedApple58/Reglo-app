@@ -99,13 +99,14 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 24, liste uniche (24/12, `63444f02`): lista e tabella uniche in tutta la web app, skeleton ed entrata unici, «Da fare» dice le guide da pagare. SOLO in locale.
   - Fase 24, decisione su Allievi (24/12, Tiziano: A e B bocciate, ramo di prova cancellato): pill «Da fare», In attesa, Teoria, Pratica, Ex allievi; «Pronti per l'esame» e «Guide da pagare» nel pulsante filtri, col numero. SOLO in locale.
   - Menu del profilo stile Airbnb (24/12): quattro gruppi, «Novità» una voce sola con elenco, via «Inizia a guadagnare». SOLO in locale.
-- **In attesa di Tiziano**: ok alle catture; risposta alla proposta su «Cancellazioni tardive» in Agenda e «Da fare» nella campanella (nessun codice prima). ⚠️ In locale «Cancellazioni tardive» non ha più un'entrata sul web: non pubblicare Allievi prima del passaggio in Agenda.
+  - Fase 24, risposte di Tiziano (24/12): Allievi con 5 pill e filtri APPROVATO, menu del profilo APPROVATO. «Cancellazioni tardive» in Agenda (icona col numero, voce in «…», pannello unico) e «Da fare» in campanella + push per titolare e istruttore-titolare; una notifica risolta resta come «Risolta». Migrazione additiva `20261224200000_notification_todo_state` su dev e staging. Tutto su STAGING.
+- **In attesa di Tiziano**: controllo su staging di tardive e notifiche; poi l'eventuale prod (serve la migrazione prima del codice).
 - **In corso**: fase 24 (cornice A) su staging, in attesa del controllo di Tiziano. Prod solo col suo ok.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: con l'ok di Tiziano, «Cancellazioni tardive» in Agenda (`LateView` e `lateDetailPanel` da `students-v2/views.tsx` al pannello di `agenda-v3`), poi le notifiche del «Da fare». Road: non toccarla. Mai produzione senza il suo ok.
+- **Prossimo passo**: aspettare il riscontro di Tiziano su staging. Road: non toccarla. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/db/prisma";
+import { syncTodoWhenDue } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
@@ -39,7 +40,7 @@ import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
  */
 export async function GET(request: Request) {
   try {
-    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    const { membership, company } = await requireServiceAccess("AUTOSCUOLE");
     const { searchParams } = new URL(request.url);
     const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit")) || 20));
     // I kind che questa build sa mostrare: `?supports=a&supports=b` oppure,
@@ -637,6 +638,8 @@ export async function GET(request: Request) {
       // Ricostruito on-demand (nessuna tabella Notification): stesso conteggio
       // del cron. Solo per i ruoli owner (OWNER / INSTRUCTOR_OWNER).
       if (isOwner(role)) {
+        // «Da fare»: chi usa solo l'app riceve comunque la push delle scadenze (qui non si aggiungono righe)
+        syncTodoWhenDue(company);
         const nudge = await getExamReadyNudgeForCompany({ prisma, companyId, now: new Date() });
         if (nudge.count > 0) {
           notifications.push({

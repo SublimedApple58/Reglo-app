@@ -24,6 +24,7 @@ import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { GESTIONALE_NOT_ACTIVE, requireGestionaleAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-865 / REG-866 — le scritture della segreteria sul fascicolo che non
@@ -43,6 +44,8 @@ async function schoolContext() {
   if (!(membership.role === "admin" || isOwner(membership.autoscuolaRole))) {
     throw new Error("Operazione non consentita.");
   }
+  // ogni azione di questo file scrive il fascicolo: la campanella si riallinea dopo la risposta
+  syncTodoAfterChange(membership.companyId);
   return context;
 }
 

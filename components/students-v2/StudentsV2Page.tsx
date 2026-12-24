@@ -29,7 +29,7 @@ import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import { Reveal } from "@/components/ui/skeleton-v2";
-import { resolveLateCancellation, setStudentsBookingBlock } from "@/lib/actions/autoscuole.actions";
+import { setStudentsBookingBlock } from "@/lib/actions/autoscuole.actions";
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { blockUntilDateToInstant } from "@/lib/autoscuole/booking-block";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
@@ -58,7 +58,7 @@ import { FormerDialog, prefetchFormer } from "./dialog/FormerDialog";
 import { StudentDialog } from "./dialog/StudentDialog";
 import { patchBoot, rememberLead, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView } from "./views";
+import { AwaitingList, FormerView, hasLead, IcoKey, PhaseList, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -73,7 +73,6 @@ type Panel =
   | { kind: "bulk" }
   | { kind: "new" }
   | { kind: "invite" }
-  | { kind: "late"; id: string }
   | null;
 
 export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = {}) {
@@ -150,7 +149,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     const list = term ? rows.filter((r) => (r.name ?? "").toLowerCase().includes(term)) : rows;
     return sort === "name" ? [...list].sort((a, b) => (a.name ?? "~").localeCompare(b.name ?? "~", "it")) : list;
   }, [boot?.former, deferredQuery, sort]);
-  const late = boot?.late ?? [];
   const theory = boot?.quiz?.phasesEnabled.includes("TEORIA") ?? false;
 
   const tabs = React.useMemo(() => {
@@ -161,8 +159,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });
     if (allGroups.patentati.length) t.push({ v: "patentati", label: "Patentati", n: groups.patentati.length });
     if ((boot?.former.length ?? 0) > 0) t.push({ v: "ex", label: "Ex allievi", n: former.length });
-    // «Cancellazioni tardive» esce da Allievi e va in Agenda (Tiziano, 24/12/2026): la vista `tardive` resta
-    // qui sotto, senza pill, finché l'Agenda non la ospita. Non pubblicare prima di quel passo.
+    // le «Cancellazioni tardive» stanno in Agenda (`agenda-v3/LatePanel.tsx`, Tiziano 24/12/2026)
     return t;
   }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, former.length]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
@@ -320,24 +317,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     [companyId, toast, reload],
   );
 
-  const [resolving, setResolving] = React.useState<string | null>(null);
-  const resolve = React.useCallback(
-    async (id: string, action: "charge" | "dismiss") => {
-      if (!companyId || resolving) return;
-      setResolving(id);
-      const res = await resolveLateCancellation({ appointmentId: id, action });
-      setResolving(null);
-      if (!res.success) {
-        toast.error({ description: res.message ?? "Non è andata. Riprova." });
-        return;
-      }
-      toast.success({ description: res.message ?? "Fatto." });
-      patchBoot(companyId, (b) => ({ ...b, late: b.late.filter((c) => c.id !== id) }));
-      setPanel((p) => (p?.kind === "late" && p.id === id ? null : p));
-    },
-    [companyId, resolving, toast],
-  );
-
   const [giveGo, setGiveGo] = React.useState<TodoPerson[] | null>(null);
   const [blocking, setBlocking] = React.useState<TodoPerson | null>(null);
 
@@ -367,7 +346,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     const found = deferredQuery.trim() ? list.filter((st) => matchesQuery(st, deferredQuery)) : list;
     return isPhaseView(view) ? byPhase(found, sort, order)[view].length : found.length;
   };
-  const openLate = panel?.kind === "late" ? late.find((c) => c.id === panel.id) ?? null : null;
   const panelContent =
     panel?.kind === "bulk"
         ? bulkBlockPanel({
@@ -383,18 +361,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           ? newSheet
           : panel?.kind === "invite"
             ? inviteSheet
-              : panel?.kind === "late" && openLate
-                ? lateDetailPanel({
-                    c: openLate,
-                    order,
-                    busy: resolving === openLate.id,
-                    onResolve: (a) => void resolve(openLate.id, a),
-                    onOpenStudent: () => {
-                      setPanel(null);
-                      openStudent(openLate.studentId, "lessons");
-                    },
-                  })
-                : null;
+            : null;
   // in chiusura il pannello tiene l'ultimo contenuto fino a fine scorrimento
   const lastPanel = React.useRef(panelContent);
   if (panelContent) lastPanel.current = panelContent;
@@ -449,17 +416,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             onOpen={(id) => openStudent(id, "fascicolo")}
             onGiveGo={setGiveGo}
             onBlock={setBlocking}
-          />
-        );
-      case "tardive":
-        return (
-          <LateView
-            items={late}
-            decided={boot.lateDecided ?? []}
-            order={order}
-            openId={panel?.kind === "late" ? panel.id : null}
-            onDetail={(c) => setPanel({ kind: "late", id: c.id })}
-            onOpen={(id) => openStudent(id, "lessons")}
           />
         );
       case "ex":

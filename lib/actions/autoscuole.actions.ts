@@ -133,6 +133,7 @@ import {
   pickActiveCase,
   pickCurrentCase,
 } from "@/lib/autoscuole/cases";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { DOSSIER_GATE_PENDING, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
 import { loadEffectiveDossierGate } from "@/lib/autoscuole/fascicolo/existing-students-server";
@@ -3345,6 +3346,7 @@ export async function createAutoscuolaCase(input: z.infer<typeof createCaseSchem
           },
         });
 
+    syncTodoAfterChange(companyId);
     return { success: true, data: newCase };
   } catch (error) {
     return { success: false, message: formatError(error) };
@@ -9890,6 +9892,7 @@ export async function updateStudentPhase(
     if (!studentMember) {
       return { success: false, message: "Allievo non valido per questa company." };
     }
+    syncTodoAfterChange(membership.companyId);
     // REG-872: il cancello da leggere (per i già iscritti all'accensione del
     // modulo conta la scelta dell'autoscuola). A modulo spento è quello scritto.
     const effectiveGate = await loadEffectiveDossierGate(membership.companyId, studentMember);

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Allievi v2 — le viste della lista (anteprime l-pratica, l-oggi, l-tardive,
+ * Allievi v2 — le viste della lista (anteprime l-pratica, l-oggi,
  * l-ex, l-attesa, l-selezione). Righe in sola lettura: un tocco apre la scheda;
  * i soli bottoni sono le azioni che la vista chiede (Dai il via, Addebita,
  * Assegna quiz, Assegna nome).
@@ -28,8 +28,6 @@ import {
   rowSub,
   theoryOf,
   todoOf,
-  type DecidedLate,
-  type LateCancellation,
   type PhaseView,
   type QuizCtx,
   type Student,
@@ -54,8 +52,7 @@ export function Empty({ title, sub }: { title: string; sub?: string }) {
  * Regola unica (Tiziano, 24/12/2026; componenti in `components/ui/v2/data.tsx`):
  * - LISTA dove di ognuno conta un solo dato: In attesa (quando si è iscritto), Teoria (l'esame),
  *   Patentati, Ex allievi;
- * - TABELLA dove ci sono più dati da confrontare: Pratica (patente, ore, istruttore, da fare) e
- *   Cancellazioni tardive (guida, cosa è successo, istruttore).
+ * - TABELLA dove ci sono più dati da confrontare: Pratica (patente, ore, istruttore, da fare).
  * Sul telefono è sempre una lista.
  */
 
@@ -529,215 +526,6 @@ export function TodayView({
       </DataSection>
     </DataBody>
   );
-}
-
-/* ── Cancellazioni tardive ─────────────────────────────────────────────── */
-/*
- * Review 23/12/2026: righe in sola lettura (niente bottoni accalcati); il tocco apre il pannello
- * con TUTTO quello che mostrava la pagina di prima (prenotata il, annullata il, preavviso dato e
- * minimo, guida, tipo, durata, istruttore, tardive nelle 4 settimane, credito) e UNA sola CTA
- * primaria in fondo («Addebita»), con «Non addebitare» secondario accanto.
- */
-
-const LESSON_TYPE: Record<string, string> = {
-  manovre: "Manovre",
-  urbano: "Urbano",
-  extraurbano: "Extraurbano",
-  notturna: "Notturna",
-  autostrada: "Autostrada",
-  parcheggio: "Parcheggio",
-  altro: "Altro",
-  guida: "Guida",
-  esame: "Esame",
-  group_lesson: "Guida di gruppo",
-  group: "Guida di gruppo",
-};
-const lessonType = (v: string) => LESSON_TYPE[v] ?? v.replace(/_/g, " ").replace(/^\w/, (l) => l.toUpperCase());
-
-const dayLong = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
-const dayShort = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" });
-const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
-const hm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
-const dateTime = (iso: string) => `${new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}, ${hm(iso)}`;
-
-const span = (minutes: number) => {
-  const m = Math.abs(minutes);
-  const h = Math.floor(m / 60);
-  const r = m % 60;
-  if (h >= 48) return `${Math.floor(h / 24)} giorni`;
-  if (h > 0) return r ? `${h} h ${r} min` : `${h} h`;
-  return `${r} min`;
-};
-/** Cosa è successo, corto, per la riga. */
-const happened = (c: LateCancellation) => {
-  if (c.kind === "no_show") return "Assente, senza disdetta";
-  if (c.timeDeltaMinutes == null) return "Annullata in ritardo";
-  if (c.timeDeltaMinutes <= 0) return "Annullata dopo l'inizio";
-  return `Annullata ${span(c.timeDeltaMinutes)} prima`;
-};
-const minNotice = (c: LateCancellation) => `minimo ${c.penaltyCutoffHours} h`;
-
-const DECIDED: Record<string, string> = {
-  charged: "Addebitata",
-  dismissed: "Non addebitata",
-};
-
-export function LateView({
-  items,
-  decided = [],
-  order,
-  openId,
-  onDetail,
-  onOpen,
-}: {
-  items: LateCancellation[];
-  /** Già decise, ultimi 60 giorni: sola lettura, un tocco apre la scheda. */
-  decided?: DecidedLate[];
-  order: StudentNameOrder;
-  /** La tardiva aperta nel pannello (riga accesa). */
-  openId: string | null;
-  onDetail: (c: LateCancellation) => void;
-  onOpen: (id: string) => void;
-}) {
-  const desktop = useIsDesktop();
-  if (!items.length && !decided.length) return <Empty title="Tutto in ordine" sub="Nessuna cancellazione tardiva da decidere." />;
-  const nameOfLate = (n: string | null) => (n ? formatStoredName(n, order) : "Allievo sconosciuto");
-  const personCol = <T extends { studentId: string; studentName: string | null }>(sub?: (c: T) => string | null): DataCol<T> => ({
-    key: "name",
-    label: "Allievo",
-    width: "28%",
-    sortBy: (c) => nameOfLate(c.studentName).toLocaleLowerCase("it"),
-    cell: (c) => <PersonCell face={<Face name={nameOfLate(c.studentName)} userId={c.studentId} size={40} />} name={nameOfLate(c.studentName)} sub={sub?.(c)} />,
-  });
-  const when = (iso: string) => `${cap(dayShort(iso))}, ${hm(iso)}`;
-  const outcome = (c: DecidedLate) => (c.creditRefunded ? "Credito restituito" : DECIDED[c.action]);
-  const face = (c: { studentId: string; studentName: string | null }) => <Face name={nameOfLate(c.studentName)} userId={c.studentId} size={48} />;
-  return (
-    <DataBody className={cn("!mt-0", s.fadeIn)}>
-      <DataSection title="Da decidere" n={items.length}>
-        {desktop ? (
-          <DataTable<LateCancellation>
-            testId="late-table"
-            rows={items}
-            rowKey={(c) => c.id}
-            isOn={(c) => openId === c.id}
-            onRow={onDetail}
-            cols={[
-              personCol((c) => (c.studentLateCancellationsCount > 1 ? `${c.studentLateCancellationsCount} in 4 settimane` : null)),
-              { key: "when", label: "Guida", width: "24%", sortBy: (c) => c.startsAt, cell: (c) => when(c.startsAt), sub: (c) => `${lessonType(c.lessonType)} · ${c.durationMinutes} min` },
-              {
-                key: "what",
-                label: "Cosa è successo",
-                width: "28%",
-                sortBy: happened,
-                cell: happened,
-                sub: (c) => (c.kind === "no_show" ? (c.creditApplied ? "Coperta da credito" : "Guida persa") : [minNotice(c), c.creditApplied ? "coperta da credito" : null].filter(Boolean).join(" · ")),
-              },
-              { key: "instructor", label: "Istruttore", muted: true, sortBy: (c) => c.instructorName ?? "~", cell: (c) => c.instructorName ?? "—" },
-            ]}
-          />
-        ) : (
-          <DataList>
-            {items.map((c) => (
-              <DataRow key={c.id} face={face(c)} title={nameOfLate(c.studentName)} sub={`${when(c.startsAt)} · ${happened(c).toLowerCase()}`} on={openId === c.id} onClick={() => onDetail(c)} />
-            ))}
-          </DataList>
-        )}
-      </DataSection>
-      <DataSection title="Decise" n={decided.length}>
-        {desktop ? (
-          <DataTable<DecidedLate>
-            rows={decided}
-            rowKey={(c) => c.id}
-            onRow={(c) => onOpen(c.studentId)}
-            cols={[
-              personCol(),
-              { key: "when", label: "Guida", width: "24%", sortBy: (c) => c.startsAt, cell: (c) => when(c.startsAt) },
-              { key: "what", label: "Cosa è successo", width: "28%", cell: (c) => (c.kind === "no_show" ? "Assente, senza disdetta" : "Annullata in ritardo") },
-              { key: "outcome", label: "Decisione", muted: true, sortBy: outcome, cell: outcome },
-            ]}
-          />
-        ) : (
-          <DataList>
-            {decided.map((c) => (
-              <DataRow
-                key={c.id}
-                face={face(c)}
-                title={nameOfLate(c.studentName)}
-                sub={`${when(c.startsAt)} · ${c.kind === "no_show" ? "assente" : "annullata in ritardo"} · ${outcome(c).toLowerCase()}`}
-                onClick={() => onOpen(c.studentId)}
-              />
-            ))}
-          </DataList>
-        )}
-      </DataSection>
-    </DataBody>
-  );
-}
-
-/** Il pannello di una tardiva: tutto il racconto in righe, UNA CTA primaria in fondo. */
-export function lateDetailPanel({
-  c,
-  order,
-  busy,
-  onResolve,
-  onOpenStudent,
-}: {
-  c: LateCancellation;
-  order: StudentNameOrder;
-  busy: boolean;
-  onResolve: (action: "charge" | "dismiss") => void;
-  onOpenStudent: () => void;
-}) {
-  const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo sconosciuto";
-  const noShow = c.kind === "no_show";
-  const notice =
-    noShow || c.timeDeltaMinutes == null
-      ? null
-      : c.timeDeltaMinutes <= 0
-        ? `Nessuno: annullata ${span(c.timeDeltaMinutes)} dopo l'inizio`
-        : `${span(c.timeDeltaMinutes)} (${minNotice(c)})`;
-  const count = c.studentLateCancellationsCount;
-  return {
-    key: `late-${c.id}`,
-    footer: (
-      <div className="flex gap-3">
-        <Btn variant="secondary" size="lg" className="flex-1" disabled={busy} onClick={() => onResolve("dismiss")}>
-          {c.creditApplied ? "Restituisci il credito" : "Non addebitare"}
-        </Btn>
-        <Btn variant="primary" size="lg" className="flex-1" loading={busy} onClick={() => onResolve("charge")}>
-          {c.creditApplied ? "Trattieni il credito" : "Addebita"}
-        </Btn>
-      </div>
-    ),
-    body: (
-      <>
-        <div className={s.ptitle}>{noShow ? "Assenza senza disdetta" : "Cancellazione tardiva"}</div>
-        <p className={s.plead}>
-          {noShow
-            ? "La guida è saltata senza una disdetta. Decidi se addebitarla."
-            : `Annullata con meno preavviso del minimo (${c.penaltyCutoffHours} h). Decidi se addebitarla.`}
-        </p>
-        <Rows>
-          <Row k="Allievo" face={{ name }} onClick={onOpenStudent}>
-            {name}
-          </Row>
-          <Row k="Guida" sub={`${hm(c.startsAt)} · ${c.durationMinutes} min`}>
-            {cap(dayLong(c.startsAt))}
-          </Row>
-          <Row k="Tipo">{lessonType(c.lessonType)}</Row>
-          {c.instructorName ? <Row k="Istruttore">{c.instructorName}</Row> : null}
-          <Row k="Prenotata il">{dateTime(c.createdAt)}</Row>
-          {!noShow && c.cancelledAt ? <Row k="Annullata il">{dateTime(c.cancelledAt)}</Row> : null}
-          {notice ? <Row k="Preavviso">{notice}</Row> : null}
-          <Row k="Ultime 4 settimane">{count <= 1 ? "È la prima" : `${count} tra tardive e assenze`}</Row>
-          <Row k="Pagamento" wrap>
-            {c.creditApplied ? "Coperta da un credito guida: puoi trattenerlo o restituirlo" : "Se la addebiti resta da pagare nella scheda dell'allievo"}
-          </Row>
-        </Rows>
-      </>
-    ),
-  };
 }
 
 /* ── Ex allievi ─────────────────────────────────────────────────────────── */

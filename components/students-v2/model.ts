@@ -58,23 +58,6 @@ export type Student = {
   };
 };
 
-export type LateCancellation = {
-  id: string;
-  kind: "late_cancellation" | "no_show";
-  startsAt: string;
-  cancelledAt: string | null;
-  createdAt: string;
-  timeDeltaMinutes: number | null;
-  penaltyCutoffHours: number;
-  studentName: string | null;
-  studentId: string;
-  instructorName: string | null;
-  lessonType: string;
-  durationMinutes: number;
-  studentLateCancellationsCount: number;
-  creditApplied: boolean;
-};
-
 export type QuizCtx = {
   quizSeats: number;
   used: number;
@@ -89,12 +72,9 @@ export type Place = { id: string; name: string; isDefault?: boolean };
 export type StudentsBoot = {
   students: Student[];
   former: FormerStudentRow[];
-  late: LateCancellation[];
   quiz: QuizCtx | null;
   instructors: Instructor[];
   locations: Place[];
-  /** Le tardive già decise (ultimi 60 giorni), in sola lettura. */
-  lateDecided?: DecidedLate[];
   payment: {
     autoPaymentsEnabled?: boolean;
     lessonCreditFlowEnabled?: boolean;
@@ -111,19 +91,9 @@ export type StudentsBoot = {
   } | null;
 };
 
-export type DecidedLate = {
-  id: string;
-  kind: "late_cancellation" | "no_show";
-  startsAt: string;
-  studentId: string;
-  studentName: string | null;
-  action: "charged" | "dismissed";
-  creditRefunded: boolean;
-};
-
 /* ── viste ──────────────────────────────────────────────────────────────── */
 
-export type View = "oggi" | "attesa" | "teoria" | "pratica" | "patentati" | "ex" | "tardive";
+export type View = "oggi" | "attesa" | "teoria" | "pratica" | "patentati" | "ex";
 export type PhaseView = "attesa" | "teoria" | "pratica" | "patentati";
 export const PHASE_OF: Record<PhaseView, NonNullable<Student["studentPhase"]>> = {
   attesa: "AWAITING",

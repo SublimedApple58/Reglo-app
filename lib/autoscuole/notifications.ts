@@ -1,4 +1,5 @@
 import { prisma } from "@/db/prisma";
+import { TODO_NOTIFICATION_KIND } from "@/lib/autoscuole/fascicolo/todo-notices";
 
 /** Max notifications returned to the bell panel (scrollable, no separate page). */
 const RECENT_LIMIT = 50;
@@ -15,6 +16,9 @@ export type AutoscuolaNotificationItem = {
   /** Payload extra per i kind consorzio (requestId, schoolName, vehicleName). */
   meta: Record<string, unknown> | null;
   read: boolean;
+  /** «Da fare»: la cosa è stata fatta. La riga resta, con «Risolta». */
+  resolved: boolean;
+  studentId: string | null;
   /** ISO string of when the notification was created (i.e. the cancellation). */
   createdAt: string;
 };
@@ -24,18 +28,28 @@ export type AutoscuolaNotificationsPayload = {
   unreadCount: number;
 };
 
-/** Recent notifications for a company + unread count (company-scoped read state). */
+/**
+ * Recent notifications for a company + unread count (company-scoped read state).
+ * `withTodo`: le cose da fare del Gestionale, solo per titolare e
+ * istruttore-titolare a modulo acceso.
+ */
 export async function listAutoscuolaNotifications(
   companyId: string,
+  { withTodo = false }: { withTodo?: boolean } = {},
 ): Promise<AutoscuolaNotificationsPayload> {
+  const where = {
+    companyId,
+    hiddenAt: null,
+    ...(withTodo ? {} : { kind: { not: TODO_NOTIFICATION_KIND } }),
+  };
   const [rows, unreadCount] = await Promise.all([
     prisma.autoscuolaNotification.findMany({
-      where: { companyId },
+      where,
       orderBy: { createdAt: "desc" },
       take: RECENT_LIMIT,
     }),
     prisma.autoscuolaNotification.count({
-      where: { companyId, readAt: null },
+      where: { ...where, readAt: null },
     }),
   ]);
 
@@ -50,6 +64,8 @@ export async function listAutoscuolaNotifications(
       lessonType: n.lessonType,
       meta: (n.meta ?? null) as Record<string, unknown> | null,
       read: n.readAt != null,
+      resolved: n.resolvedAt != null,
+      studentId: n.studentId,
       createdAt: n.createdAt.toISOString(),
     })),
   };
@@ -157,11 +173,22 @@ export async function markAutoscuolaNotificationsRead(
   });
 }
 
-/** Delete all of a company's notifications (the bell "trash" action). */
+/**
+ * Delete all of a company's notifications (the bell "trash" action). Le cose
+ * da fare ancora aperte si nascondono soltanto: cancellate, tornerebbero al
+ * controllo dopo. Quando si risolvono spariscono davvero.
+ */
 export async function deleteAutoscuolaNotifications(
   companyId: string,
 ): Promise<void> {
-  await prisma.autoscuolaNotification.deleteMany({ where: { companyId } });
+  const now = new Date();
+  await prisma.$transaction([
+    prisma.autoscuolaNotification.updateMany({
+      where: { companyId, dedupeKey: { not: null }, hiddenAt: null },
+      data: { hiddenAt: now, readAt: now },
+    }),
+    prisma.autoscuolaNotification.deleteMany({ where: { companyId, dedupeKey: null } }),
+  ]);
 }
 
 /**

@@ -18,6 +18,7 @@ import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { firstNameOf } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-865 — «Chiedi di rifare»: la segreteria rimanda indietro una voce del
@@ -56,6 +57,7 @@ async function schoolAccess({ params }: Params) {
   if (!isRedoTarget(target)) {
     return { response: NextResponse.json({ error: "Voce sconosciuta" }, { status: 404 }) };
   }
+  syncTodoAfterChange(context.membership.companyId);
   return { context, studentId: access.studentId, target };
 }
 

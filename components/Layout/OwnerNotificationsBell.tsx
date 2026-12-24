@@ -12,6 +12,7 @@ import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { Reveal, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import { DataList, DataRow } from "@/components/ui/v2/data";
+import { TODO_NOTIFICATION_KIND, todoNoticeText, type TodoNoticeMeta } from "@/lib/autoscuole/fascicolo/todo-notices";
 import { cn } from "@/lib/utils";
 
 type NotificationItem = {
@@ -23,6 +24,9 @@ type NotificationItem = {
   lessonType: string | null;
   meta: Record<string, unknown> | null;
   read: boolean;
+  /** «Da fare»: la cosa è stata fatta. */
+  resolved?: boolean;
+  studentId?: string | null;
   createdAt: string;
 };
 
@@ -118,6 +122,11 @@ export function OwnerNotificationsBell() {
               title: "Risposta del consorzio",
               description: `${String(top.meta?.schoolName ?? "Il consorzio")} ${esito} di ${top.studentName ?? "un allievo"} — ${formatGuida(top.startsAt)}`,
             });
+          } else if (top.kind !== "student_cancellation") {
+            // cose da fare e risposte WhatsApp: le stesse parole della riga
+            const many = fresh.length > 1 && fresh.every((n) => n.kind === TODO_NOTIFICATION_KIND);
+            const d = describe(top);
+            toast.info(many ? { title: "Da fare", description: `${fresh.length} cose nuove da fare` } : { title: d.title, description: d.sub });
           } else {
             toast.info({
               title: "Nuovo annullamento",
@@ -252,7 +261,9 @@ export function OwnerNotificationsBell() {
                           setOpen(false);
                           // la richiesta apre lo slot; le altre notifiche con una guida aprono l'Agenda su quel giorno
                           router.push(
-                            "requestId" in target
+                            "studentId" in target
+                              ? `/${locale}/user/autoscuole?tab=students&student=${target.studentId}&pane=fascicolo`
+                              : "requestId" in target
                               ? `/${locale}/user/autoscuole?tab=agenda&guideRequestId=${target.requestId}`
                               : `/${locale}/user/autoscuole?tab=agenda&date=${target.date}`,
                           );
@@ -336,6 +347,11 @@ function describe(n: NotificationItem): {
       return { person: null, title: `Guida accettata${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId: null };
     case "consortium_guide_rejected":
       return { person: null, title: `Guida rifiutata${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId: null };
+    // «Da fare» del Gestionale: fatta la cosa, la riga resta e dice «Risolta».
+    case TODO_NOTIFICATION_KIND: {
+      const { title, sub } = todoNoticeText(n.studentName, meta as TodoNoticeMeta);
+      return { person: n.studentName ?? "", title, sub: n.resolved ? "Risolta" : sub, requestId: null };
+    }
     // Risposta su WhatsApp (REG-500): ramo esplicito, sennò sembrerebbe un annullamento.
     case "whatsapp_reply": {
       const text = typeof meta.text === "string" ? meta.text : "";
@@ -360,13 +376,15 @@ function describe(n: NotificationItem): {
  * La riga di tutte le liste (`DataRow`): volto 48, titolo 600 finché è da leggere
  * (poi 400 grigio), riga grigia, ora a destra.
  */
-type NoticeTarget = { requestId: string } | { date: string };
+type NoticeTarget = { requestId: string } | { date: string } | { studentId: string };
 
 function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: NoticeTarget) => void }) {
   const d = describe(n);
   const day = n.startsAt ? new Date(n.startsAt) : null;
   const target: NoticeTarget | null = d.requestId
     ? { requestId: d.requestId }
+    : n.kind === TODO_NOTIFICATION_KIND
+      ? n.studentId ? { studentId: n.studentId } : null
     : day && !Number.isNaN(day.getTime())
       ? { date: `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}` }
       : null;

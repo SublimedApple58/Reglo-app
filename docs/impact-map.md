@@ -506,6 +506,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 
 ### Owner notifications (bell annullamenti allievi)
 - → **Appointments / Appointment Cancel**: il trigger vive dentro `cancelAutoscuolaAppointment` — quando l'attore è un **allievo** (non staff), guida **futura non-esame**, crea una `AutoscuolaNotification` via `after()`. Se cambia chi/come annulla (o il rilevamento dell'attore-allievo), aggiorna il trigger.
+- → **Fascicolo**: le righe `gestionale_todo` nascono da `buildFascicoloTodo`. Una scrittura nuova sul fascicolo deve chiamare `syncTodoAfterChange(companyId)`; chi cambia le regole di «Da fare» cambia anche notifiche e push del titolare.
 - → **Shell / Layout**: `OwnerNotificationsBell` è montato in `AutoscuoleShell` (cluster destro). Owner-only: l'endpoint risponde 403 ai non-titolari → il bell si auto-nasconde.
 - → **Mobile Notifications**: NON confondere con `/api/autoscuole/notifications` (feed recovery mobile, derivato da altre tabelle). Il bell titolare usa `/api/autoscuole/owner-notifications` + tabella `AutoscuolaNotification`.
 - → **DB**: nuova tabella `AutoscuolaNotification` (`readAt` per-azienda, snapshot display). Real-time = polling 25s (nessuna infra); rimpiazzabile con servizio gestito senza toccare la UI.
