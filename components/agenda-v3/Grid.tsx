@@ -514,7 +514,8 @@ function HourCol({ h0, h1, now }: { h0: number; h1: number; now: Date | null }) 
 function NowLine({ h0, h1, now }: { h0: number; h1: number; now: Date }) {
   const m = nowMinOf(now);
   if (m < h0 * 60 || m > h1 * 60) return null;
-  return <div className={s.nowL} style={{ top: ((m - h0 * 60) / 60) * HH }} />;
+  // al pixel intero: su una frazione il filo da 1,5 px cambierebbe spessore da un minuto all'altro
+  return <div className={s.nowL} style={{ top: Math.round(((m - h0 * 60) / 60) * HH) }} />;
 }
 
 // `H` non si legge: c'è perché il blocco si ridisegni quando cambia l'altezza delle righe
