@@ -12,7 +12,7 @@
  *   se fallisce, o la sessione risulta scaduta di nuovo, stop;
  * - NIENTE ping per tenere viva la sessione;
  * - ritmo (piano 015): un giro alla volta, almeno 5 minuti tra la fine di un giro e l'inizio del
- *   successivo, solo 8-20 ora di Roma. A un 403/429 la sessione si ferma e non accetta altri giri.
+ *   successivo, a qualsiasi ora (fascia oraria tolta da Tiziano, 24/12 21:05). A un 403/429 la sessione si ferma e non accetta altri giri.
  *
  * Avvio (resta acceso, in ascolto solo su 127.0.0.1):
  *   DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx ts-node --transpile-only \
@@ -70,9 +70,6 @@ function nomiDaMascherare(): string[] {
 }
 
 // Fine dei giri: le 20, tranne la sera del 24/12/2026 (fino alle 21, ordine di Tiziano delle 20:02). Dal 25 torna 20.
-const romeDay = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(new Date());
-const fineOra = () => (romeDay() === "2026-12-24" ? 21 : 20);
-const romeHour = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
 
 async function main() {
   const args = process.argv.slice(2);
@@ -150,7 +147,7 @@ async function main() {
     if (!body.dir || typeof body.clic !== "string") return send(400, { errore: "servono dir e clic" });
     if (busy) return send(409, { errore: "c'è già un giro in corso" });
     if (session.stopped) return send(423, { errore: `sessione ferma: ${session.stopped}` });
-    if (!finto && (romeHour() < 8 || romeHour() >= fineOra())) return send(423, { errore: `fuori orario (8-${fineOra()} ora di Roma)` });
+    // Nessuna fascia oraria: tolta da Tiziano il 24/12 alle 21:05 («si prova a qualsiasi ora»).
     const wait = lastEnd + MIN_GAP_MS - Date.now();
     if (!finto && wait > 0) return send(429, { errore: `ritmo: prossimo giro tra ${Math.ceil(wait / 60_000)} min` });
     busy = true;
