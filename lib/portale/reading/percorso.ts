@@ -1173,6 +1173,34 @@ function makePercorso(opts: PercorsoOpts) {
               log(`PASSO ${step}: valore del candidato A scritto (non mostrato)`);
               continue;
             }
+            // «indirizzo:<etichetta>»: legge href/onclick del link SENZA cliccarlo. Nel log solo il percorso e i
+            // NOMI dei parametri, mai i valori (possono essere codici del candidato). Tiziano, 24/12.
+            const am = /^indirizzo:(.+)$/i.exec(voce);
+            if (am) {
+              const info = await page.evaluate((lab) => {
+                const norm = (x: string | null | undefined) => String(x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                const els = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=image], img"));
+                const e = els.find((x) => [x.getAttribute("alt"), x.getAttribute("title"), (x as HTMLInputElement).value, x.textContent].map(norm).includes(norm(lab)));
+                if (!e) return null;
+                const a = (e.closest("a") ?? e) as HTMLElement;
+                return { tag: a.tagName.toLowerCase(), href: a.getAttribute("href") ?? "", onclick: a.getAttribute("onclick") ?? "", target: a.getAttribute("target") ?? "" };
+              }, am[1].trim());
+              if (!info) throw new Stop(`${step} «${voce}»: non trovata`);
+              const descr = (h: string) => {
+                if (!h) return "(nessuno)";
+                if (/^javascript:/i.test(h)) return `javascript: ${h.slice(11).replace(/'[^']*'|"[^"]*"/g, "'…'").replace(/\d+/g, "9").slice(0, 160)}`;
+                try {
+                  const u = new URL(h, page.url());
+                  const nomi = [...new Set([...u.searchParams.keys()])];
+                  return `${u.origin === new URL(page.url()).origin ? "" : u.origin}${u.pathname}${nomi.length ? ` ?parametri: ${nomi.join(", ")}` : ""}`;
+                } catch {
+                  return "(non leggibile)";
+                }
+              };
+              const oc = info.onclick ? info.onclick.replace(/'[^']*'|"[^"]*"/g, "'…'").replace(/\d+/g, "9").slice(0, 160) : "(nessuno)";
+              log(`PASSO ${step} «${voce}»: NON cliccato. <${info.tag}> href=${descr(info.href)} · onclick=${oc}${info.target ? ` · target=${info.target}` : ""}`);
+              continue;
+            }
             // «scegli:<etichetta>=<voce>» o «=#N»: sceglie una voce nella tendina dopo l'etichetta (filtri di ricerca).
             const sm = /^scegli:(.+)=(.+)$/i.exec(voce);
             if (sm) {
