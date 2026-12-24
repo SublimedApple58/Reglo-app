@@ -921,10 +921,13 @@ function makePercorso(opts: PercorsoOpts) {
                   return { ok: true, why: "chiudi" };
                 }
                 if (voce === "link-in-tabella") {
-                  const a = Array.from(document.querySelectorAll("table tbody td a[href]")).filter(vis)[0] as HTMLAnchorElement | undefined;
+                  const cells = Array.from(document.querySelectorAll("table tbody td *")).filter(vis);
+                  const a = (cells.find((e) => e.matches("a, button, [role=button], [role=link]")) ??
+                    cells.find((e) => e.children.length === 0 && getComputedStyle(e).cursor === "pointer")) as HTMLAnchorElement | undefined;
                   if (!a) return { ok: false, why: "nessun link nella tabella" };
                   const h = a.getAttribute("href") ?? "";
-                  if (/^javascript:/i.test(h) || badHref.test(h)) return { ok: false, why: "link della tabella che può scrivere: non si clicca" };
+                  if (/^javascript:/i.test(h) || badHref.test(h) || (a as unknown as HTMLInputElement).type === "submit" || words.test(norm(a.textContent)))
+                    return { ok: false, why: "elemento della tabella che può scrivere: non si clicca" };
                   a.setAttribute("data-reglo-r", "1");
                   return { ok: true, why: "link" };
                 }
