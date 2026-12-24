@@ -26,7 +26,9 @@ export type FintoScenario = {
   /** ms di attesa sulle pagine dell'app (per vedere i passi). */ delay?: number;
   supe?: SupeScenario;
   /** «readonly»: campi data della Situazione candidati in sola lettura (calendario jQuery). */
-  situazione?: "readonly";
+  /** «dettaglio»: righe con la radio «Sel.» dentro il modulo e il bottone «Dettaglio», come sul vero (24/12 sera):
+   *  senza riga scelta il Portale va su `…viewErrorSelectingElement…`. */
+  situazione?: "readonly" | "dettaglio";
   /**
    * Portale vero 24/12 09:25: la SECONDA visita di «Accesso ai servizi» (per
    * entrare in SUPE dopo Richiesta patenti) risponde 403 dal firewall.
@@ -323,9 +325,22 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
             "action:ReadSituazioneCandidati_clearSearchSituazioneCandidati",
             sc.situazione === "readonly",
           );
-          const rows = post?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")
+          if (sc.situazione === "dettaglio" && post?.has("action:SelectSituazioneCandidati_viewElementSituazioneCandidati")) {
+            const sel = post.get("selectedRow");
+            // Come sul vero: con i filtri alterati (voci mascherate rimandate al Portale) la riga non si trova.
+            if (!sel || post.get("tipoSessione") !== "CONSEGUIMENTO") return send(200, SUPE_PAGE("Situazione Candidati", `${path.replace(/Read_initActionSituazioneCandidati/, "SelectSituazioneCandidati_viewErrorSelectingElementSituazioneCandidati")}`, "<p>ERRORE-SELEZIONE</p>"));
+            return send(200, SUPE_PAGE("Dettaglio Situazione", path, `<p>DETTAGLIO-RIGA-${esc(sel)}</p>` + table(["Marca Operativa", "Cognome"], [["99XX000001", "ESEMPIO"]])));
+          }
+          let rows = post?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")
             ? table(SITUAZIONE_HEADERS, SITUAZIONE_ROWS)
             : "";
+          if (sc.situazione === "dettaglio" && rows) {
+            // Come sul vero: tabella DENTRO il modulo, radio «Sel.» con lo script che la registra, bottone «Dettaglio».
+            const radioRows = SITUAZIONE_ROWS.map((r, i) => [`<input type="radio" name="sel" value="${i}" onclick="document.getElementById('selectedRow').value=this.value">`, ...r.slice(1)]);
+            // Filtri impaginati in una tabella, voci senza codice (il valore inviato è il testo), come sul vero.
+            const filtri = `<table><tr><td><b>Tipo Sessione</b></td><td><select name="tipoSessione"><option>Selezionare</option><option selected>CONSEGUIMENTO</option></select></td><td>&nbsp;</td></tr></table>`;
+            rows = `<form id="det" method="post" action="${path}">${filtri}<input type="hidden" id="selectedRow" name="selectedRow" value="">${table(["Sel.", ...SITUAZIONE_HEADERS.slice(1)], radioRows)}<input type="submit" name="action:SelectSituazioneCandidati_viewElementSituazioneCandidati" value="Dettaglio"></form>`;
+          }
           return send(200, SUPE_PAGE("Situazione Candidati", path, form + rows));
         }
         if (path === SUPE.prenCandidato) {

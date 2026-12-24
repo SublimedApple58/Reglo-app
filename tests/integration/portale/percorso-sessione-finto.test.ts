@@ -190,6 +190,24 @@ describe("percorso sulla sessione persistente", () => {
     expect(fs.readFileSync(path.join(dir, files.find((f) => f.startsWith("03-") && f.endsWith(".txt"))!), "utf8")).not.toMatch(/XMPNUO|AUTOSCUOLA FINTA/);
   });
 
+  it("ricognizione, browser unico: riga scelta a caso e «Dettaglio» in due giri, il Portale riceve la riga (24/12 sera)", async () => {
+    const os = await import("os");
+    const fs = await import("fs");
+    const path = await import("path");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ric-"));
+    finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", situazione: "dettaglio" });
+    session = new PortaleSession({ companyId: "c1", origin: finto.origin, deps, store: memoryStore(), authWaitMs: 3_000, screenshots: false, pinProvider: () => FINTO_PIN, maxPinSubmits: 2, now: () => 0 });
+    const memo = new Map<string, string>();
+    const base = { ...opts, only: "ricognizione" as const, ricognizioneDir: dir, memo, nomiDaMascherare: ["AUTOSCUOLA FINTA"] };
+    const r1 = await runPercorsoSuSessione(session, { ...base, clic: ["Accesso ai servizi", "Sistema Unico Prenotazione Esame", "Situazione Candidati", "ricerca:Ricerca"] });
+    expect(r1).toMatchObject({ outcome: "completo", stop: null });
+    const r2 = await runPercorsoSuSessione(session, { ...base, noLogin: true, clic: ["seleziona-riga", "ricerca:Dettaglio"] });
+    expect(r2).toMatchObject({ outcome: "completo", stop: null });
+    const txt = fs.readdirSync(dir).filter((f) => f.endsWith(".txt")).sort().map((f) => fs.readFileSync(path.join(dir, f), "utf8")).join("\n");
+    expect(txt).not.toMatch(/ERRORE-SELEZIONE/);
+    expect(txt).toMatch(/DETTAGLIO-RIGA-\d/);
+  });
+
   it("sessione salvata ferma da oltre 30 minuti: nessun controllo con i suoi cookie, si va dritti al login", async () => {
     const { f, s, tick } = await setup("patenti-menu");
     await s.run("accesso", async (page) => page.title());

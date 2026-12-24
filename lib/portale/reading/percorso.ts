@@ -200,6 +200,20 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         i.value = v;
       };
       const shape = (t: string) => t.replace(/[a-zà-ù]/g, "x").replace(/[A-ZÀ-Ù]/g, "X").replace(/[0-9]/g, "9");
+      // Etichette dei campi lette PRIMA di toccare qualsiasi testo (24/12 sera: con le etichette già ridotte a
+      // «Xxxx» le tendine di stato venivano coperte due volte e il ripristino rimetteva le voci mascherate, così
+      // il Portale riceveva «XXXX» nei filtri e non trovava la riga scelta). Il primo testo foglia che precede
+      // il campo, al massimo 8 elementi prima.
+      const tutti = Array.from(document.querySelectorAll("body *"));
+      const etichette = new Map<Element, string>();
+      for (const el of Array.from(document.querySelectorAll("input, select"))) {
+        const k = tutti.indexOf(el);
+        let lab = "";
+        for (let j = k - 1; j >= Math.max(0, k - 8) && !lab; j--)
+          lab = tutti[j].children.length === 0 ? (tutti[j].textContent ?? "").replace(/\s+/g, " ").trim() : "";
+        etichette.set(el, lab);
+      }
+      const etichettaDi = (el: Element) => etichette.get(el) ?? "";
       // Solo le tabelle di dati (con intestazioni o con righe di 3+ celle), non i menu impaginati in tabelle.
       const isData = (t: HTMLTableElement) => Boolean(t.querySelector("th")) || Array.from(t.rows).some((r) => r.cells.length >= 3);
       const dataTds = Array.from(document.querySelectorAll("table"))
@@ -207,7 +221,8 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         .flatMap((t) => Array.from(t.querySelectorAll("td")));
       for (const td of dataTds) {
         const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) setText(n, shape(n.textContent ?? ""));
+        // Le voci delle tendine no: le gestisce la regola delle tendine qui sotto (mai due maschere sullo stesso nodo).
+        for (let n = w.nextNode(); n; n = w.nextNode()) if (!n.parentElement?.closest("select")) setText(n, shape(n.textContent ?? ""));
         for (const i of Array.from(td.querySelectorAll("input"))) setValue(i as HTMLInputElement, shape((i as HTMLInputElement).value));
       }
       // Tabelle di risultati (con intestazioni): righe NASCOSTE prima della cattura, al loro posto una riga
@@ -294,16 +309,6 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         if (e.children.length === 0 && /^\s*\d{3}[.\s]\d{3}[.\s]\d{3}\s*$/.test(e.textContent ?? "")) setText(e, shape(e.textContent ?? ""));
       }
       // Campi già compilati e bloccati (codice «Autoscuola», ufficio): si mascherano i valori.
-      const tutti = Array.from(document.querySelectorAll("body *"));
-      // Etichetta di un campo: il primo testo foglia che lo precede (al massimo 8 elementi prima).
-      const etichettaDi = (el: Element) => {
-        const k = tutti.indexOf(el);
-        for (let j = k - 1; j >= Math.max(0, k - 8); j--) {
-          const t = tutti[j].children.length === 0 ? (tutti[j].textContent ?? "").replace(/\s+/g, " ").trim() : "";
-          if (t) return t;
-        }
-        return "";
-      };
       for (const i of Array.from(document.querySelectorAll("input"))) {
         const el = i as HTMLInputElement;
         // «Stato …» (Stato Richiesta della pratica, 24/12): è uno stato, non un dato di persona. Resta in chiaro
@@ -322,6 +327,11 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         const t = (o?.textContent ?? "").trim();
         // Tutte le voci, non solo quella scelta: con due voci (Sesso) la scelta si dedurrebbe dall'altra.
         if (o && t && !vuota.test(t) && !libere.test(etichettaDi(s))) for (const v of Array.from(s.options)) setText(v, "[coperto]");
+        else if (libere.test(etichettaDi(s))) {
+          // Segno per il controllo prima del salvataggio, che vede le etichette già mascherate.
+          s.setAttribute("data-reglo-libera", "1");
+          saved.push(() => s.removeAttribute("data-reglo-libera"));
+        }
       }
       // Immagini grandi dentro moduli e tabelle (firma, foto del candidato): nascoste. Icone e loghi piccoli no.
       for (const im of Array.from(document.querySelectorAll("form img, table img")) as HTMLImageElement[]) {
@@ -505,7 +515,7 @@ async function nomeAncoraVisibile(page: Page): Promise<boolean> {
         };
         for (const s of Array.from(document.querySelectorAll("select")) as HTMLSelectElement[]) {
           const t = (s.selectedOptions[0]?.textContent ?? "").trim();
-          if (s.getClientRects().length && t && !vuota.test(t) && t !== "[coperto]" && !libere.test(etichettaDi(s))) return true;
+          if (s.getClientRects().length && t && !vuota.test(t) && t !== "[coperto]" && !s.hasAttribute("data-reglo-libera") && !libere.test(etichettaDi(s))) return true;
         }
         for (const i of Array.from(document.querySelectorAll("form img, table img")) as HTMLImageElement[]) {
           const r = i.getBoundingClientRect();
