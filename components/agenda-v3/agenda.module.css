@@ -19,6 +19,11 @@
   --line-strong: #dddddd;
   --field: #b0b0b0;
   --bg: #ffffff;
+  /* uguali all'app: ore non disponibili e linea dell'ora (`V2.onBrand`, `V2.brand`, `V2.bg`) */
+  --off: #f7f7f7;
+  --now-line: var(--brand-on);
+  --now-dot: var(--brand);
+  --now-ring: var(--bg);
   --r: var(--radius);
   --danger: #c13515;
   --ok-soft: color-mix(in oklch, #3e8e41 14%, white);
@@ -824,15 +829,6 @@
   display: flex;
   background: #fff;
 }
-/* la griglia scorre sotto la testata sfumando: nessun filo */
-.chead::after {
-  content: "";
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 10px;
-  pointer-events: none;
-  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0));
-}
 .corner {
   position: sticky;
   left: 0;
@@ -878,31 +874,33 @@
   flex: 1 0 var(--cw);
   min-width: var(--cw);
   border-left: 1px solid transparent;
-  /* solo la riga dell'ora, coi margini dei blocchi: si ferma in ogni colonna, non incrocia e non sporge */
-  background: linear-gradient(180deg, var(--line) 0 1px, transparent 1px) var(--inset, 3px) 0 / calc(100% - 2 * var(--inset, 3px)) var(--hh) repeat-y;
   cursor: crosshair;
 }
+/* solo la riga dell'ora, coi margini dei blocchi: si ferma in ogni colonna, non incrocia e non sporge.
+   Sta SOPRA il grigio delle ore non disponibili e sotto i blocchi, come nell'app */
+.col::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--inset, 3px);
+  background: linear-gradient(180deg, var(--line) 0 1px, transparent 1px) 0 0 / 100% var(--hh) repeat-y;
+  pointer-events: none;
+}
 .holiday {
-  background: none;
   cursor: default;
 }
+/* ore non disponibili e festivi, identici all'app (`offTint` di WeeklyAgendaView): grigio piatto, spigoli vivi */
+.off,
 .holiday::before {
   content: "";
   position: absolute;
-  inset: 1px var(--inset, 3px) 2px;
-  border-radius: var(--r);
-  background: #f1f1f1;
-}
-.off {
-  position: absolute;
   left: var(--inset, 3px);
   right: var(--inset, 3px);
-  /* stessi margini e stessi angoli dei blocchi */
-  border-radius: var(--r);
-  /* ore non disponibili: velo grigio pieno, si legge a colpo d'occhio contro il bianco delle ore libere
-     e lascia passare le righe delle ore (Tiziano, 24/12: via le diagonali) */
-  background: rgba(34, 34, 34, 0.065);
+  background: var(--off);
   pointer-events: none;
+}
+.holiday::before {
+  top: 0;
+  bottom: 0;
 }
 .ih {
   flex: 1 0 var(--cw);
@@ -1258,26 +1256,28 @@
   outline: 1.5px dashed oklch(from var(--t) 0.58 min(c, 0.1) h);
   outline-offset: -1.5px;
 }
+/* adesso, identico all'app (WeeklyAgendaView, SchoolDayColumns): filo verde scuro e pallino lime con
+   l'anello bianco, dentro la colonna e sopra i blocchi */
 .nowL {
   position: absolute;
-  left: 3px;
-  right: 3px;
-  height: 2px;
-  border-radius: 1px;
-  background: var(--brand);
-  /* dietro i blocchi: la riga non taglia nomi e orari */
-  z-index: 1;
+  left: calc(var(--inset, 3px) + 1px);
+  right: var(--inset, 3px);
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: var(--now-line);
+  z-index: 4;
   pointer-events: none;
 }
 .nowL::before {
   content: "";
   position: absolute;
   left: 0;
-  top: -4px;
-  width: 10px;
-  height: 10px;
+  top: -5.25px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--brand);
+  border: 2px solid var(--now-ring);
+  background: var(--now-dot) padding-box;
 }
 /* primo caricamento: stessa impalcatura, blocchi che compaiono in dissolvenza */
 /* cambio automatico (Aspetto): un filo interno nel colore scelto. Sta sopra al blocco, così l'ombra
