@@ -18,6 +18,9 @@
 import { countsInTotal } from "@/lib/autoscuole/lesson-totals";
 import * as React from "react";
 import { useRouter, usePathname } from "next/navigation";
+import { useAtomValue } from "jotai";
+import { companyAtom } from "@/atoms/company.store";
+import { useLate, useLateData, when } from "@/components/agenda-v3/LatePanel";
 import { CancelSheet, PresenceSeg, type Presence } from "@/components/agenda-v3/DetailPanel";
 import { paymentState, useExtras } from "@/components/agenda-v3/detail-data";
 import { Btn, Check, FieldInput, IconBtn, IcoChev, IcoDots, Menu, MenuItem, TextArea, styles as kit } from "@/components/agenda-v3/kit";
@@ -57,6 +60,7 @@ export type Lesson = ProfileLesson & {
   vehicleName?: string | null;
   cancelledAt?: string | null;
   cancellationReason?: string | null;
+  lateCancellationAction?: string | null;
   penaltyCutoffAt?: string | null;
   penaltyAmount?: number | null;
   paymentHistory?: PaymentHistoryEvent[];
@@ -225,9 +229,10 @@ export function GuidesView({ lessons, manual, road, start, onOpen, ...layer }: {
 }
 
 /** Sotto le guide della scheda: due righe che aprono la loro sotto-vista. */
-export function GuideExtraLines({ extras, onLevels, onRoad }: { extras: GuideExtras; onLevels: () => void; onRoad: () => void }) {
+export function GuideExtraLines({ extras, onLevels, onRoad, late, onLate }: { extras: GuideExtras; onLevels: () => void; onRoad: () => void; late: Lesson[]; onLate: () => void }) {
   const { levels, spots } = extras;
-  if (!levels && !spots.length) return null;
+  if (!levels && !spots.length && !late.length) return null;
+  const open = late.filter((l) => !l.lateCancellationAction).length;
   return (
     <div className={t.lines}>
       {levels && (
@@ -238,7 +243,63 @@ export function GuideExtraLines({ extras, onLevels, onRoad }: { extras: GuideExt
         />
       )}
       {spots.length > 0 && <Line title="Dove sbaglia" sub={spots.slice(0, 3).map((k) => k.label).join(", ")} onClick={onRoad} />}
+      {late.length > 0 && <Line title="Cancellazioni tardive" sub={!open ? `${late.length} in tutto` : open === late.length ? `${open} da decidere` : `${late.length} in tutto, ${open} da decidere`} onClick={onLate} />}
     </div>
+  );
+}
+
+/** Annullate oltre il preavviso e assenze: la stessa regola della coda «da decidere». */
+export const lateLessons = (lessons: Lesson[]) =>
+  lessons
+    .filter((l) => st(l) === "no_show" || (isCancelled(l) && l.cancellationKind === "manual_cancel" && !!l.cancelledAt && !!l.penaltyCutoffAt && l.cancelledAt > l.penaltyCutoffAt))
+    .sort((a, b) => b.startsAt.localeCompare(a.startsAt));
+
+/** Lo storico delle tardive di un allievo: guida, preavviso, com'è finita. */
+export function LateView({ rows, onOpen, ...layer }: { rows: Lesson[]; onOpen: (l: Lesson, pending: boolean) => void; onBack: () => void } & LayerState) {
+  return (
+    <Layer {...layer}>
+      <h2 className={kit.ptitle}>Cancellazioni tardive</h2>
+      <div className="mt-8">
+      <DataList>
+        {rows.map((l) => {
+          const hours = l.cancelledAt ? Math.floor((new Date(l.startsAt).getTime() - new Date(l.cancelledAt).getTime()) / 3_600_000) : 0;
+          const pending = !l.lateCancellationAction;
+          return (
+            <DataRow
+              key={l.id}
+              title={`Guida ${when(l.startsAt).toLowerCase()}`}
+              sub={st(l) === "no_show" ? "Nessun preavviso, assente" : hours > 0 ? `Annullata ${hours} h prima` : "Annullata all'ultimo"}
+              value={pending ? <span className="text-ink">Da decidere</span> : l.lateCancellationAction === "charged" ? "Addebitata" : "Non addebitata"}
+              chevron
+              onClick={() => onOpen(l, pending)}
+            />
+          );
+        })}
+      </DataList>
+      </div>
+    </Layer>
+  );
+}
+
+/** La decisione, la stessa della campanella, come livello della scheda. */
+export function LateOneView({ id, onDecided, ...layer }: { id: string; onDecided: () => Promise<unknown> | void; onBack: () => void } & LayerState) {
+  const { data, reload } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  const v = useLate({
+    data,
+    id,
+    nameOrder: "nome_cognome",
+    solo: true,
+    inProfile: true,
+    onOpen: () => undefined,
+    onDecided: async () => {
+      await Promise.all([reload(), onDecided()]);
+      layer.onBack();
+    },
+  });
+  return (
+    <Layer {...layer} footer={v?.footer}>
+      {v?.key === `late:${id}` ? v.body : null}
+    </Layer>
   );
 }
 

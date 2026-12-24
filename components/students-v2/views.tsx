@@ -10,6 +10,7 @@
 import * as React from "react";
 
 import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
+import { noticeShort, when, type LateCancellation } from "@/components/agenda-v3/LatePanel";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
 import { SkBar, SkBlock, SkCircle, SkList, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
@@ -445,7 +446,11 @@ export function TodayView({
   onOpen,
   onGiveGo,
   onBlock,
+  late,
+  onLate,
 }: {
+  late: LateCancellation[];
+  onLate: (id: string) => void;
   todo: FascicoloTodo | null;
   failed: boolean;
   order: StudentNameOrder;
@@ -468,7 +473,7 @@ export function TodayView({
     return <GroupSkeleton />;
   }
   const { ready, notReady, toReview, expiring, sentBack } = todo;
-  if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length)
+  if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length && !late.length)
     return <Empty title="Niente da fare oggi" sub="Fascicoli da guardare e scadenze compaiono qui." />;
   const person = (p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
     const name = formatStudentName(p, order) || p.name;
@@ -502,6 +507,21 @@ export function TodayView({
       </DataSection>
       <DataSection title="Da guardare" n={toReview.length}>
         <DataList>{toReview.map((p) => person(p, p.reason))}</DataList>
+      </DataSection>
+      <DataSection title="Cancellazioni tardive" n={late.length}>
+        <DataList>
+          {late.map((c) => (
+            <DataRow
+              key={c.id}
+              face={<Face name={c.studentName ?? "Allievo"} userId={c.studentId} size={48} />}
+              title={c.studentName ?? "Allievo"}
+              sub={`Guida ${when(c.startsAt).toLowerCase()} · ${noticeShort(c).toLowerCase()}`}
+              wrap="phone"
+              chevron
+              onClick={() => onLate(c.id)}
+            />
+          ))}
+        </DataList>
       </DataSection>
       <DataSection title="In scadenza" n={expiring.length}>
         <DataList>{expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}</DataList>

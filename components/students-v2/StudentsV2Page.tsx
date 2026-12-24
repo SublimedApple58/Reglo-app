@@ -21,6 +21,7 @@ import { useAtomValue } from "jotai";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { companyAtom } from "@/atoms/company.store";
+import { LateDecisionPanel, useLateData } from "@/components/agenda-v3/LatePanel";
 import { Btn, IcoPlus, SidePanel, TipIconBtn } from "@/components/agenda-v3/kit";
 import { BlockAppDialog } from "@/components/pages/Autoscuole/fascicolo/BlockAppDialog";
 import { GiveGoDialog } from "@/components/pages/Autoscuole/fascicolo/GiveGoDialog";
@@ -151,9 +152,13 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   }, [boot?.former, deferredQuery, sort]);
   const theory = boot?.quiz?.phasesEnabled.includes("TEORIA") ?? false;
 
+  const { data: late, reload: reloadLate } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  const [deciding, setDeciding] = React.useState<string | null>(null);
+  const closeLate = React.useCallback(() => setDeciding(null), []);
+  const lateN = late?.pending.length ?? 0;
   const tabs = React.useMemo(() => {
     const t: Array<{ v: View; label: string; n: number | null }> = [];
-    if (gestionale) t.push({ v: "oggi", label: "Da fare", n: todo?.count ?? null });
+    if (gestionale || lateN) t.push({ v: "oggi", label: "Da fare", n: todo ? todo.count + lateN : gestionale ? null : lateN });
     if (theory || allGroups.attesa.length) t.push({ v: "attesa", label: "In attesa", n: groups.attesa.length });
     if (theory || allGroups.teoria.length) t.push({ v: "teoria", label: "Teoria", n: groups.teoria.length });
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });
@@ -161,7 +166,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     if ((boot?.former.length ?? 0) > 0) t.push({ v: "ex", label: "Ex allievi", n: former.length });
     // le «Cancellazioni tardive» stanno in Agenda (`agenda-v3/LatePanel.tsx`, Tiziano 24/12/2026)
     return t;
-  }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, former.length]);
+  }, [gestionale, todo, lateN, theory, allGroups, groups, boot?.former.length, former.length]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
   const [skMem] = React.useState(skMemory);
   // una fase che sparisce (es. Patentati vuota) riporta alla Pratica
@@ -416,6 +421,8 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             onOpen={(id) => openStudent(id, "fascicolo")}
             onGiveGo={setGiveGo}
             onBlock={setBlocking}
+            late={late?.pending ?? []}
+            onLate={setDeciding}
           />
         );
       case "ex":
@@ -534,6 +541,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
 
       </div>
 
+      <LateDecisionPanel data={late} id={deciding} nameOrder={order} onClose={closeLate} onDecided={reloadLate} />
       <SidePanel open={panel !== null} onClose={() => setPanel(null)} contentKey={shownPanel?.key ?? "none"} footer={shownPanel?.footer}>
         {shownPanel?.body}
       </SidePanel>

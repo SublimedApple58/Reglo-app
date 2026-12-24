@@ -15,7 +15,7 @@ import { DataBody, DataList, DataRow, DataSection } from "@/components/ui/v2/dat
 import { resolveLateCancellation } from "@/lib/actions/autoscuole.actions";
 import { formatStoredName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 
-import { Btn, Face, Row, Rows, styles as s } from "./kit";
+import { Btn, Face, Row, Rows, SidePanel, styles as s } from "./kit";
 import { Back, DAY_LONG, hhmm, MON_SHORT, typeLabel, type PanelContent } from "./panel-kit";
 
 export type LateCancellation = {
@@ -93,14 +93,14 @@ const span = (minutes: number) => {
   return `${r} min`;
 };
 /** Il preavviso dato, corto, per la riga. */
-const noticeShort = (c: LateCancellation) => {
+export const noticeShort = (c: LateCancellation) => {
   if (c.kind === "no_show") return "Nessun preavviso, assente";
   if (c.timeDeltaMinutes == null) return "Annullata in ritardo";
   if (c.timeDeltaMinutes <= 0) return "Nessun preavviso, annullata dopo l'inizio";
   // in elenco bastano le ore: i minuti stanno nel dettaglio
   return `Annullata ${span(c.timeDeltaMinutes >= 60 ? Math.floor(c.timeDeltaMinutes / 60) * 60 : c.timeDeltaMinutes)} prima`;
 };
-const when = (iso: string) => {
+export const when = (iso: string) => {
   const d = new Date(iso);
   return `${DAY_LONG[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON_SHORT[d.getMonth()]}, ${hhmm(d)}`;
 };
@@ -116,6 +116,10 @@ export type LateCtx = {
   id: string | null;
   nameOrder: StudentNameOrder;
   onOpen: (id: string | null) => void;
+  /** Aperta da sola (campanella, scheda allievo): niente «Indietro» verso l'elenco. */
+  solo?: boolean;
+  /** Già nella scheda di quell'allievo: il nome non porta da nessuna parte. */
+  inProfile?: boolean;
   /** Dopo una decisione: elenco e settimana si rileggono. */
   onDecided: () => Promise<void> | void;
 };
@@ -162,11 +166,11 @@ export function useLate(c: LateCtx | null): PanelContent | null {
       key: `late:${open.id}`,
       body: (
         <>
-          <Back onClick={() => c.onOpen(null)} />
+          {c.solo ? null : <Back onClick={() => c.onOpen(null)} />}
           <h2 className={s.ptitle}>{noShow ? "Assenza senza disdetta" : "Cancellazione tardiva"}</h2>
           <div className={s.sec}>
             <Rows>
-              <Row k="Allievo" face={{ name }} onClick={() => openStudent(open.studentId)}>
+              <Row k="Allievo" face={{ name }} onClick={c.inProfile ? undefined : () => openStudent(open.studentId)}>
                 {name}
               </Row>
               {/* il preavviso si legge in ordine di tempo: prenotata, prevista, annullata */}
@@ -251,4 +255,19 @@ export function useLate(c: LateCtx | null): PanelContent | null {
       </>
     ),
   };
+}
+
+/** La sola decisione, nel pannello laterale, sopra la pagina in cui si è. */
+export function LateDecisionPanel({ data, id, nameOrder, onClose, onDecided }: { data: LateData | null; id: string | null; nameOrder: StudentNameOrder; onClose: () => void; onDecided: () => Promise<void> | void }) {
+  const found = Boolean(id && data?.pending.some((x) => x.id === id));
+  const content = useLate(found ? { data, id, nameOrder, solo: true, onOpen: onClose, onDecided } : null);
+  // decisa (o già decisa altrove): esce dalla coda e il pannello si chiude
+  React.useEffect(() => {
+    if (id && data && !found) onClose();
+  }, [id, data, found, onClose]);
+  return (
+    <SidePanel open={content !== null} onClose={onClose} contentKey={content?.key ?? "none"} footer={content?.footer}>
+      {content?.body}
+    </SidePanel>
+  );
 }

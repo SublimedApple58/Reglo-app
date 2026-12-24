@@ -83,6 +83,9 @@ import { FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
 import {
   GuideExtraLines,
   GuidesView,
+  LateOneView,
+  LateView,
+  lateLessons,
   LessonLine,
   LessonView,
   LevelsView,
@@ -171,6 +174,8 @@ type Route =
   | { k: "lesson"; id: string }
   | { k: "levels" }
   | { k: "spots" }
+  | { k: "late" }
+  | { k: "lateOne"; id: string }
   | { k: "sala" }
   | { k: "entry"; key: string };
 type Tab = "panoramica" | "guide" | "quiz" | "fascicolo";
@@ -1736,6 +1741,7 @@ export function StudentDialog({
     </>
   );
 
+  const lateRows = lateLessons(lessons);
   const tabs: Array<{ key: Tab; label: string; content: React.ReactNode }> = [
     {
       key: "panoramica",
@@ -1802,9 +1808,9 @@ export function StudentDialog({
             {past.length ? <DataList>{past.slice(0, 6).map((l) => line(l))}</DataList> : <p className={d.none}>Nessuna guida ancora</p>}
             {lessons.length ? all("Mostra tutte le guide", total, "all") : null}
           </Section>
-          {extras.levels || extras.spots.length ? (
+          {extras.levels || extras.spots.length || lateRows.length ? (
             <Section title="Come va">
-              <GuideExtraLines extras={extras} onLevels={() => push({ k: "levels" })} onRoad={() => push({ k: "spots" })} />
+              <GuideExtraLines extras={extras} onLevels={() => push({ k: "levels" })} onRoad={() => push({ k: "spots" })} late={lateRows} onLate={() => push({ k: "late" })} />
             </Section>
           ) : null}
         </>
@@ -1889,6 +1895,10 @@ export function StudentDialog({
         return <LevelsView {...layer} extras={extras} />;
       case "spots":
         return <SpotsView {...layer} extras={extras} />;
+      case "late":
+        return <LateView {...layer} rows={lateRows} onOpen={(l, pending) => (pending ? push({ k: "lateOne", id: l.id }) : openLesson(l.id))} />;
+      case "lateOne":
+        return <LateOneView {...layer} id={route.id} onDecided={reload} />;
       case "sala":
         return <SalaView {...layer} studentId={studentId} quiz={quizData} />;
       case "entry":
