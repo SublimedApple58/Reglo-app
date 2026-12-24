@@ -1128,6 +1128,9 @@ function makePercorso(opts: PercorsoOpts) {
               if (!ok) throw new Stop(`${step}: nessuna riga selezionabile`);
               await page.locator("[data-reglo-sel='1']").first().check({ timeout: 10_000 });
               log(`PASSO ${step}: una riga a caso su ${ok}`);
+              // Cattura dopo la selezione: si vede cosa compare (bottoni, pannelli) senza altri clic (24/12).
+              await page.waitForTimeout(1_500);
+              await scatta(page, "riga-selezionata");
               continue;
             }
             // «memo:<colonna>»: valore della colonna in una riga a CASO, tenuto solo in memoria (mai in log o file).
