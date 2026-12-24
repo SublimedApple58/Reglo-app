@@ -1154,9 +1154,11 @@ function makePercorso(opts: PercorsoOpts) {
               continue;
             }
             // «incolla:<etichetta>»: scrive nel campo il valore tenuto in memoria con lo stesso nome.
-            const im = /^incolla:(.+)$/i.exec(voce);
+            // «incolla:<campo>=<nome in memoria>» quando il campo ha un'altra etichetta (Ricerca richieste:
+            // «Marca Operativa/Protocollo Richiesta», 24/12).
+            const im = /^incolla:(.+?)(?:=(.+))?$/i.exec(voce);
             if (im) {
-              const v = opts.memo?.get(im[1].trim().toLowerCase());
+              const v = opts.memo?.get((im[2] ?? im[1]).trim().toLowerCase());
               if (!v) throw new Stop(`${step}: nessun valore in memoria`);
               await pause();
               const ok = await page.evaluate((lab) => {
