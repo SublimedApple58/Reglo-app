@@ -86,7 +86,8 @@ export function maskPersonalText(text: string) {
     .replace(/\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b/gi, "[CF]")
     .replace(/[^\s@]+@[^\s@]+\.[a-z]{2,}/gi, "[EMAIL]")
     .replace(/(?:\+39\s?)?\b3\d{2}[\s.-]?\d{6,7}\b/g, "[TEL]")
-    .replace(/\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, "[DATA]");
+    .replace(/\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, "[DATA]")
+    .replace(/\b\d{3}\.\d{3}\.\d{3}\b/g, "[CODICE]");
 }
 
 /**
@@ -120,6 +121,10 @@ async function maskPageData(page: Page) {
         const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) setText(n, shape(n.textContent ?? ""));
         for (const i of Array.from(td.querySelectorAll("input"))) setValue(i as HTMLInputElement, shape((i as HTMLInputElement).value));
+      }
+      // Codici identificativi dell'utenza fuori dalle tabelle (es. codice per il Call Center «999.999.999», 24/12).
+      for (const e of Array.from(document.querySelectorAll("body *"))) {
+        if (e.children.length === 0 && /^\s*\d{3}[.\s]\d{3}[.\s]\d{3}\s*$/.test(e.textContent ?? "")) setText(e, shape(e.textContent ?? ""));
       }
       // Campi già compilati e bloccati (codice «Autoscuola», ufficio): si mascherano i valori.
       for (const i of Array.from(document.querySelectorAll("input"))) {
