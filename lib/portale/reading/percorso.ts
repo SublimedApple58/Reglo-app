@@ -345,7 +345,8 @@ async function enumColumns(page: Page) {
 }
 
 /** Bottoni di sola ricerca che la ricognizione può premere (via di Tiziano, 24/12). */
-const READ_SUBMIT_LABELS = ["avvia ricerca", "ricerca", "ricerca candidato", "dettaglio"];
+// «avanti»: solo il bottone di «Nuova Prenotazione» (`SelectSessione_viewPrenotazioneToInsert`, via di Tiziano 24/12 17:20), ammesso per nome in DETAIL_SUBMIT.
+const READ_SUBMIT_LABELS = ["avvia ricerca", "ricerca", "ricerca candidato", "dettaglio", "avanti"];
 
 /**
  * Nomi delle AZIONI dentro le righe delle tabelle (alt/title di icone e link, valore dei bottoni), letti
