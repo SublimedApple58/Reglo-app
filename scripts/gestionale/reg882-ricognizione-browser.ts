@@ -7,9 +7,9 @@
  *   cancella alla chiusura (`POST /chiudi`, Ctrl-C o SIGTERM);
  * - cookie e sessione riusati; ogni giro riprende dalla scheda e dalla pagina dove si era fermato
  *   il giro prima (niente home, niente HOME se la pagina è già del Portale);
- * - login SOLO se la sessione è davvero scaduta. Se in un giro il Portale riporta al login, il giro
- *   si ferma («sessione scaduta») e il login lo fa il giro DOPO, quando lo chiede una persona.
- *   Nessun nuovo tentativo automatico;
+ * - login SOLO se la sessione è davvero scaduta: se in un giro il Portale riporta al login, UN login
+ *   nello stesso giro e i passi ripartono dall'area riservata (Tiziano, 24/12). Mai un secondo login:
+ *   se fallisce, o la sessione risulta scaduta di nuovo, stop;
  * - NIENTE ping per tenere viva la sessione;
  * - ritmo (piano 015): un giro alla volta, almeno 5 minuti tra la fine di un giro e l'inizio del
  *   successivo, solo 8-20 ora di Roma. A un 403/429 la sessione si ferma e non accetta altri giri.
@@ -130,7 +130,7 @@ async function main() {
     const lines: string[] = [];
     try {
       const clic = body.clic.split(">").map((x) => x.trim()).filter(Boolean);
-      const r = await runPercorsoSuSessione(session, {
+      const giro = () => runPercorsoSuSessione(session, {
         only: "ricognizione",
         noLogin: false,
         ricognizioneDir: body.dir,
@@ -141,8 +141,17 @@ async function main() {
           console.log(`  ${l}`);
         },
       });
-      // Il Portale ha riportato al login: il prossimo giro (chiesto da una persona) farà UN login.
-      if (r.stop && /sessione scaduta/i.test(r.stop)) await session.forget();
+      let r = await giro();
+      // Sessione scaduta vista in questo giro (Tiziano, 24/12): UN login nello stesso giro, poi i passi
+      // ripartono dall'area riservata. Una volta sola: se il login fallisce o la sessione risulta di
+      // nuovo scaduta, stop (la sessione si ferma da sola; niente raffiche di login, `minLoginGapMs`).
+      if (r.stop && /sessione scaduta/i.test(r.stop) && !session.stopped) {
+        lines.push("sessione scaduta: UN login nello stesso giro");
+        console.log("  sessione scaduta: UN login nello stesso giro");
+        await session.forget();
+        r = await giro();
+        if (r.stop && /sessione scaduta/i.test(r.stop)) lines.push("scaduta di nuovo dopo il login: stop, nessun altro login");
+      }
       send(200, {
         esito: r.outcome,
         login: r.login,
