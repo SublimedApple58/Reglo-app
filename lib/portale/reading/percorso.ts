@@ -22,7 +22,7 @@
  */
 import type { Frame, Locator, Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, DETAIL_SUBMIT, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -186,6 +186,8 @@ type PercorsoOpts = {
   filtriSituazione?: Record<string, string>;
   /** `ricerca-situazione`: una ricerca per ogni Tipo Esame, nell'ordine. */
   tipiEsame?: string[];
+  /** `ricerca-situazione`: apre «DETTAGLIO» della prima seduta trovata. */
+  dettaglio?: boolean;
   /**
    * Solo giri a mano (script): a un errore, screenshot e testo completo della
    * pagina in questa cartella, con i dati personali mascherati. Mai nel worker.
@@ -493,6 +495,48 @@ function makePercorso(opts: PercorsoOpts) {
       .catch(() => null);
   };
 
+  /**
+   * «DETTAGLIO» di UNA seduta (24/12, ok di Tiziano): scelta della prima riga (radio «Sel.») e clic
+   * sul bottone, solo se è un'azione di lettura (`DETAIL_SUBMIT`). Mai «Esporta».
+   */
+  const openDettaglio = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, step: string) => {
+    const radio = page.locator("table input[type=radio]:visible").first();
+    if (!(await radio.count())) throw new Stop(`${step}: nessuna riga da scegliere`);
+    await radio.check({ timeout: 5_000 });
+    const info = await page.evaluate(() => {
+      const b = Array.from(document.querySelectorAll("input[type=submit], button, input[type=button]")).find((e) =>
+        /^\s*dettaglio\s*$/i.test((e as HTMLInputElement).value || e.textContent || ""),
+      ) as HTMLInputElement | undefined;
+      if (!b) return null;
+      b.setAttribute("data-reglo-det", "1");
+      const f = b.form;
+      return { name: b.name || "", type: b.type, action: f ? f.action : "", method: f ? (f.getAttribute("method") ?? "get").toLowerCase() : "", onclick: Boolean(b.getAttribute("onclick")) };
+    });
+    if (!info) throw new Stop(`${step}: bottone «DETTAGLIO» non trovato`);
+    if (info.type !== "submit" || !DETAIL_SUBMIT.test(info.name))
+      throw new Stop(`${step}: «DETTAGLIO» non è un'azione di lettura riconosciuta (nome ${info.name || "(vuoto)"}, tipo ${info.type}${info.onclick ? ", onclick" : ""}): fermo`);
+    const action = new URL(info.action, page.url());
+    if (action.origin !== origin || action.search || info.method !== "post") throw new Stop(`${step}: il form punta a ${action.pathname} (${info.method}): fermo`);
+    if (!helpers.armSearch(action.href, info.name)) throw new Stop(`${step}: dettaglio non armato (${info.name})`);
+    await pause();
+    const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 60_000 }).catch(() => null);
+    await page.locator("[data-reglo-det='1']").first().click({ noWaitAfter: true });
+    const nav = await navP;
+    if (!nav) throw new Stop(`${step}: nessuna risposta al dettaglio`);
+    await page.waitForLoadState("load").catch(() => null);
+    await page.waitForTimeout(1200);
+    await noteBlock(nav);
+    const fw = await detectFirewallBlock(page, nav.status());
+    if (fw) throw new Stop(`${step}: ${fw}`);
+    if (nav.status() >= 400) throw new Stop(`${step}: risposta ${nav.status()}`);
+    const err = await page
+      .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert']", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
+      .catch(() => "");
+    if (err) throw new Stop(`${step}: messaggio del Portale: ${shape(err).slice(0, 120)}`);
+    steps.push({ step, path: new URL(page.url()).pathname, status: nav.status() });
+    log(`PASSO ${step} ${nav.status()} POST ${action.pathname} (${info.name})`);
+  };
+
   /** Limite di giorni tra le date letto nell'ultimo messaggio del Portale. */
   let maxGiorni: number | null = null;
   /** Campi che il Portale dice obbligatori nel messaggio della pagina. */
@@ -658,7 +702,9 @@ function makePercorso(opts: PercorsoOpts) {
           await p0Home(page);
         }
         const giaInSupe = new URL(page.url()).pathname === PERCORSO_PATHS.supeMenu || new URL(page.url()).pathname === PERCORSO_PATHS.supeMenuHome;
-        if (!giaInSupe && !(await hasServizi(page))) await toAreaRiservata(page, "1");
+        // Giri vecchi (non a clic): se la sessione è rimasta altrove (controllo, un'app), si riparte dalla home.
+        if (!aClic && !(await hasServizi(page)) && new URL(page.url()).pathname !== PUBLIC_HOME_PATH) await p0Home(page);
+        if ((aClic ? !giaInSupe : true) && !(await hasServizi(page))) await toAreaRiservata(page, "1");
 
         /** Clic su una voce visibile col testo esatto; nessuna voce = stop (mai l'indirizzo a mano). */
         const clickVoce = async (p: Page, text: string, step: string) => {
@@ -726,9 +772,13 @@ function makePercorso(opts: PercorsoOpts) {
             const base: Record<string, string> = {
               ...(opts.filtriSituazione ?? {}),
               "Data Sess. (da)": ddmmyyyy(today),
-              "Data Sess. (a)": ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000)),
+              // GUIDA: il Portale accetta al massimo 7 giorni (24/12 11:04).
+              "Data Sess. (a)": ddmmyyyy(new Date(today.getTime() + (opts.dettaglio ? 7 : 60) * 86_400_000)),
             };
+            let righe = 0;
             for (const tipo of opts.tipiEsame ?? [null]) {
+              // Con il dettaglio: si cerca il tipo dopo solo se quello prima non ha righe.
+              if (opts.dettaglio && righe > 0) break;
               const nome = tipo ? `5 ricerca ${tipo}` : "5 ricerca";
               await searchSituazione(page, helpers, origin, tipo ? { ...base, "Tipo Esame": tipo } : base, nome);
               const tabelle = await measureTables(page);
@@ -738,6 +788,20 @@ function makePercorso(opts: PercorsoOpts) {
               if (opts.errorCaptureDir) {
                 await maskPageData(page);
                 await captureError(page, opts.errorCaptureDir, log, tipo ? `ricerca-${tipo.toLowerCase()}` : "ricerca");
+                await unmaskPageData(page);
+              }
+              righe = Math.max(0, ...tabelle.map((t) => t.rows));
+            }
+            if (opts.dettaglio) {
+              if (!righe) throw new Stop("6 dettaglio: nessuna seduta nei risultati, niente da aprire");
+              await openDettaglio(page, helpers, origin, "6 dettaglio");
+              const tabelle = await measureTables(page);
+              const pager = await measurePager(page).catch(() => null);
+              log(`DETTAGLIO aperto: ${tabelle.length} tabelle con intestazioni`);
+              steps.push({ step: "6 dettaglio tabella", path: new URL(page.url()).pathname, status: null, note: JSON.stringify({ tabelle, pager }) });
+              if (opts.errorCaptureDir) {
+                await maskPageData(page);
+                await captureError(page, opts.errorCaptureDir, log, "dettaglio");
                 await unmaskPageData(page);
               }
             }

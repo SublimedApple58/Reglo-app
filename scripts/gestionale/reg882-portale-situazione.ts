@@ -87,8 +87,10 @@ async function main() {
       ? { "Tipo Sessione": "CONSEGUIMENTO", "Conseguimento Esame": "PATENTE", "Stato Candidati": "PRENOTATI" }
       : undefined;
     // `--quiz-e-guida` (24/12): due ricerche nello stesso giro, prima QUIZ poi GUIDA.
-    const tipiEsame = args.includes("--quiz-e-guida") ? ["QUIZ", "GUIDA"] : undefined;
-    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, tipiEsame, log: (l: string) => console.log(`  ${l}`) });
+    // `--guida-e-dettaglio` (24/12): GUIDA (QUIZ solo se GUIDA è vuota), poi «DETTAGLIO» di una seduta.
+    const dettaglio = args.includes("--guida-e-dettaglio");
+    const tipiEsame = dettaglio ? ["GUIDA", "QUIZ"] : args.includes("--quiz-e-guida") ? ["QUIZ", "GUIDA"] : undefined;
+    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, tipiEsame, dettaglio, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {

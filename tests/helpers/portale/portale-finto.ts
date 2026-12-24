@@ -38,7 +38,7 @@ export type FintoScenario = {
    * Menu di Richiesta patenti: «scheda» = voce «Sistema Unico Prenotazione Esame» che apre una scheda sua;
    * «home» = bottone «HOME» che apre la home pubblica in una scheda nuova. Assente = nessuna delle due.
    */
-  supeDaPatenti?: "scheda" | "home";
+  supeDaPatenti?: "scheda" | "home" | "nessuna";
   /** Portale vero (Tiziano, 24/12): dopo il login apre la home pubblica invece dell'area riservata. */
   loginPubblica?: boolean;
   /** Sessione: scade dopo tanti ms senza richieste (predefinito: mai). */
@@ -146,10 +146,10 @@ const SEARCH_FORM = (id: string, action: string, dates: [string, string], submit
   `<form id="${id}" name="${id}" method="post" action="${action}">
     <input type="hidden" name="struts.token.name" value="token"><input type="hidden" name="token" value="FINTO">
     <label><span>Data Sess. (da) (*)</span><input name="${dates[0]}"${readonly ? ` id="datepicker1" class="hasDatepicker" readonly` : ""}></label><label><span>Data Sess. (a) (*)</span><input name="${dates[1]}"${readonly ? ` id="datepicker2" class="hasDatepicker" readonly` : ""}></label>
-    <table><tr><td><b>Tipo Sessione</b></td></tr><tr><td><select name="tipo"><option value="">Selezionare</option><option value="C">CONSEGUIMENTO</option></select></td></tr>
-    <tr><td><b>Conseguimento Esame</b></td></tr><tr><td><select name="cons"><option value="">Selezionare</option><option value="P">PATENTE</option><option value="Q">CQC</option></select></td></tr>
-    <tr><td><b>Stato Candidati</b></td></tr><tr><td><select name="stato"><option value="">Selezionare</option><option value="D">DA PRENOTARE</option><option value="R">PRENOTATI</option></select></td></tr>
-    <tr><td><b>Tipo Esame</b></td></tr><tr><td><select name="tipoEsame"><option value="Q">QUIZ</option><option value="G">GUIDA</option></select></td></tr></table>
+    <div><div><b>Tipo Sessione</b></div><div><select name="tipo"><option value="">Selezionare</option><option value="C">CONSEGUIMENTO</option></select></div>
+    <div><b>Conseguimento Esame</b></div><div><select name="cons"><option value="">Selezionare</option><option value="P">PATENTE</option><option value="Q">CQC</option></select></div>
+    <div><b>Stato Candidati</b></div><div><select name="stato"><option value="">Selezionare</option><option value="D">DA PRENOTARE</option><option value="R">PRENOTATI</option></select></div>
+    <div><b>Tipo Esame</b></div><div><select name="tipoEsame"><option value="Q">QUIZ</option><option value="G">GUIDA</option></select></div></div>
     <input type="submit" name="${submit}" value="Ricerca"><input type="submit" name="${clear}" value="Annulla">
   </form>`;
 
@@ -184,8 +184,9 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean; appsDead?: number; lastApp?: string }>();
   let sessionSeq = 0;
 
+  // Default «scheda»: sul Portale vero il menu di Richiesta patenti ha la voce SUPE (24/12).
   const appExtra = () =>
-    sc.supeDaPatenti === "scheda"
+    (sc.supeDaPatenti ?? "scheda") === "scheda"
       ? `<a href="/sso-entra-supe" target="_blank">Sistema Unico Prenotazione Esame</a>`
       : sc.supeDaPatenti === "home"
         ? `<a href="/web/portale-automobilista/home" target="_blank">HOME</a>`

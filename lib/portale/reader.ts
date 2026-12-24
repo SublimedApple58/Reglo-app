@@ -149,6 +149,8 @@ export type PortaleAfterLoginHelpers = {
 
 /** Bottoni Struts ammessi per le ricerche: solo letture con paginazione. */
 export const SEARCH_SUBMIT = /^action:Read[A-Za-z]*_paging[A-Za-z]*$/;
+/** Bottone «DETTAGLIO» (lettura Struts, 24/12): solo azioni `Read…` che contengono «dettagli». */
+export const DETAIL_SUBMIT = /^action:Read\w*dettagl\w*$/i;
 
 /** Nomi `action:…` nel corpo di un POST (urlencoded o multipart). */
 export function postActionKeys(body: string | null, contentType: string | null): string[] {
@@ -653,7 +655,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       opDispatch = Math.max(0, Math.min(2, Math.floor(n)));
     },
     armSearch: (actionUrl: string, submitName: string) => {
-      if (!SEARCH_SUBMIT.test(submitName)) return false;
+      if (!SEARCH_SUBMIT.test(submitName) && !DETAIL_SUBMIT.test(submitName)) return false;
       const t = new URL(actionUrl, page.url());
       if (t.origin !== origin || t.search) return false;
       searchPostPermit = { target: `${t.origin}${t.pathname}`, submit: submitName };

@@ -34,7 +34,8 @@ const opts = { pause: async () => undefined, today: new Date("2027-01-02T10:00:0
 
 type Extra = { pinHome?: boolean; supeDaPatenti?: "scheda" | "home"; loginPubblica?: boolean };
 async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly", extra: Extra = {}) {
-  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, ...extra });
+  // Portale vero 24/12: SUPE si apre dal menu di Richiesta patenti (scenario di default dei giri vecchi).
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, supeDaPatenti: "scheda", ...extra });
   let clock = 0;
   session = new PortaleSession({
     companyId: "c1",
@@ -74,6 +75,7 @@ describe("percorso sulla sessione persistente", () => {
     const a = await runPercorsoSuSessione(s, opts);
     const b = await runPercorsoSuSessione(s, opts);
     expect([a.login, b.login]).toEqual(["fatto", "riusata"]);
+    expect([a.stop, b.stop]).toEqual([null, null]);
     expect([a.outcome, b.outcome]).toEqual(["completo", "completo"]);
     expect(f.logins()).toBe(1);
     expect(f.hits.filter((h) => h === PIN)).toHaveLength(1);
@@ -182,11 +184,12 @@ describe("percorso sulla sessione persistente", () => {
   });
 
   it("campi data in sola lettura: stop subito col motivo, nessuna ricerca", async () => {
-    const { f, s } = await setup("patenti-menu", "readonly");
+    const { f, s } = await setup("patenti-menu", "readonly", { supeDaPatenti: "scheda" });
     await s.run("accesso", async (page) => page.title());
     const t0 = Date.now();
     const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true });
-    expect(Date.now() - t0).toBeLessThan(20_000);
+    // Niente attesa di 45 s sul calendario (23/12); il giro a clic dura di più del vecchio a indirizzi.
+    expect(Date.now() - t0).toBeLessThan(35_000);
     expect(r.outcome).toBe("fermo");
     expect(r.stop).toMatch(/sola lettura/);
     expect(r.stop).toMatch(/"datepicker":true/);
@@ -194,7 +197,7 @@ describe("percorso sulla sessione persistente", () => {
   });
 
   it("campi data in sola lettura con readonlyDates «dom»: data scritta nel campo, UNA ricerca, esito letto", async () => {
-    const { f, s } = await setup("patenti-menu", "readonly");
+    const { f, s } = await setup("patenti-menu", "readonly", { supeDaPatenti: "scheda" });
     await s.run("accesso", async (page) => page.title());
     const r = await runPercorsoSuSessione(s, { ...opts, only: "situazione", noLogin: true, readonlyDates: "dom" });
     expect(r.outcome).toBe("completo");
