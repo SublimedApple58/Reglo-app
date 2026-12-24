@@ -32,8 +32,8 @@ const PIN = "POST /SSO/SSOLogin/Pin_executePinValidation.action";
 const ALLOWED = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", PIN, `POST ${SUPE.situazione}`, `POST ${SUPE.prenCandidato}`];
 const opts = { pause: async () => undefined, today: new Date("2027-01-02T10:00:00Z") };
 
-async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly") {
-  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione });
+async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly", serviziBlock?: boolean) {
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, serviziBlock });
   let clock = 0;
   session = new PortaleSession({
     companyId: "c1",

@@ -20,13 +20,14 @@
  * altrimenti stop. Nessun retry. Le tabelle lette restano in memoria: fuori
  * escono solo la struttura mascherata e il riepilogo di numeri.
  */
-import type { Frame, Page } from "@playwright/test";
+import type { Frame, Page, Response } from "@playwright/test";
 
 import { detectFirewallBlock, PUBLIC_HOME_PATH, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
-import { addTables, emptyReading, summarizeReading, type ReadingSummary } from "./collect";
+import { portaleBlockInfo, type PortaleBlockInfo } from "./block-info";
+import { addTables, emptyReading, summarizeReading, type CollectedReading, type ReadingSummary } from "./collect";
 import { parseCandidateSituation, TABLE_EXTRACTOR, type PortaleTable } from "./parse";
 
 export const PERCORSO_PATHS = {
@@ -69,9 +70,38 @@ export type PercorsoResult = {
   summary: ReadingSummary;
   /** Struttura mascherata delle pagine (niente valori). */
   structure: { step: string; url: string; frames: MaskedFrame[] }[];
+  /** 403/429: codice, URL senza query, intestazioni non sensibili (chi blocca). */
+  blocco: PortaleBlockInfo | null;
+  /** La lettura in memoria, SOLO per `applyPortaleReading`: mai nei log né nelle risposte. */
+  reading: CollectedReading;
 };
 
 class Stop extends Error {}
+
+/** Codici fiscali, email, telefoni e date mascherati nel testo salvato. */
+export function maskPersonalText(text: string) {
+  return text
+    .replace(/\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b/gi, "[CF]")
+    .replace(/[^\s@]+@[^\s@]+\.[a-z]{2,}/gi, "[EMAIL]")
+    .replace(/(?:\+39\s?)?\b3\d{2}[\s.-]?\d{6,7}\b/g, "[TEL]")
+    .replace(/\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, "[DATA]");
+}
+
+async function captureError(page: Page, dir: string, log: (l: string) => void) {
+  try {
+    const fs = await import("fs");
+    const nodePath = await import("path");
+    fs.mkdirSync(dir, { recursive: true });
+    const png = nodePath.join(dir, "errore.png");
+    await page.screenshot({ path: png, fullPage: true });
+    const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
+    const u = new URL(page.url());
+    fs.writeFileSync(nodePath.join(dir, "errore.txt"), `URL: ${u.origin}${u.pathname}\nTitolo: ${await page.title().catch(() => "")}\n\n${maskPersonalText(text)}\n`);
+    log(`CATTURA errore salvata in ${dir}`);
+  } catch {
+    log("CATTURA errore non riuscita");
+  }
+}
 
 const ddmmyyyy = (d: Date) =>
   new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "2-digit", month: "2-digit", year: "numeric" }).format(d);
@@ -86,6 +116,11 @@ type PercorsoOpts = {
    * campo come farebbe il calendario. Predefinito: stop con il motivo.
    */
   readonlyDates?: "dom";
+  /**
+   * Solo giri a mano (script): a un errore, screenshot e testo completo della
+   * pagina in questa cartella, con i dati personali mascherati. Mai nel worker.
+   */
+  errorCaptureDir?: string;
   /** Chiamato quando l'operazione parte davvero (dopo l'attesa in coda). */
   onStart?: () => void;
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
@@ -113,6 +148,16 @@ function makePercorso(opts: PercorsoOpts) {
   const structure: PercorsoResult["structure"] = [];
   let outcome: PercorsoResult["outcome"] = "fermo";
   let stop: string | null = null;
+  let blocco: PortaleBlockInfo | null = null;
+
+  /** Se il Portale ha bloccato (403/429), si annota chi ha risposto. */
+  const noteBlock = async (resp: Response | null | undefined) => {
+    const st = resp?.status() ?? null;
+    if (!resp || (st !== 403 && st !== 429) || blocco) return;
+    const headers = await resp.allHeaders().catch(() => resp.headers());
+    const body = await resp.text().catch(() => "");
+    blocco = portaleBlockInfo(st, resp.url(), headers, body.slice(0, 20_000));
+  };
 
   const framesOf = (page: Page): Frame[] => page.frames();
 
@@ -165,6 +210,7 @@ function makePercorso(opts: PercorsoOpts) {
     await page.waitForLoadState("load").catch(() => null);
     await page.waitForTimeout(1200);
     const status = resp?.status() ?? null;
+    await noteBlock(resp);
     await expectAt(page, origin, path, status, step);
     steps.push({ step, path, status });
     log(`PASSO ${step} ${status} ${path}`);
@@ -249,6 +295,7 @@ function makePercorso(opts: PercorsoOpts) {
     if (!nav) throw new Stop(`${step}: nessuna risposta alla ricerca (POST bloccato o Portale fermo)`);
     await page.waitForLoadState("load").catch(() => null);
     await page.waitForTimeout(1200);
+    await noteBlock(nav);
     await expectAt(page, origin, path, nav.status(), step);
     const err = await page
       .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert']", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
@@ -305,6 +352,7 @@ function makePercorso(opts: PercorsoOpts) {
           await pause();
           const r = await page.goto(servizi, { waitUntil: "domcontentloaded" });
           await page.waitForLoadState("load").catch(() => null);
+          await noteBlock(r);
           await expectAt(page, origin, servicesPath, r?.status() ?? null, `${step} servizi`);
           const href = await page.$$eval(
             "a[href]",
@@ -321,6 +369,7 @@ function makePercorso(opts: PercorsoOpts) {
           await page.waitForLoadState("load").catch(() => null);
           await page.waitForTimeout(1500);
           helpers.allowDispatch(0);
+          await noteBlock(resp);
           const fw = await detectFirewallBlock(page, resp?.status() ?? null);
           if (fw) throw new Stop(`${step}: ${fw}`);
           if (await page.$("input[name='loginView.pin']")) {
@@ -388,6 +437,7 @@ function makePercorso(opts: PercorsoOpts) {
         await openLink(page, origin, PERCORSO_PATHS.verbaliSvolti, "7 verbali svolti");
         outcome = "completo";
       } catch (e) {
+        if (opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log);
         if (e instanceof Stop) {
           stop = e.message;
           log(`STOP ${stop}`);
@@ -400,7 +450,7 @@ function makePercorso(opts: PercorsoOpts) {
 
   const finish = (run: PercorsoResult["run"]): PercorsoResult => {
     if (!stop && outcome === "fermo") stop = run.message ?? run.outcome;
-    return { run, outcome, stop, steps, summary: summarizeReading(reading, masked, today), structure };
+    return { run, outcome, stop, steps, summary: summarizeReading(reading, masked, today), structure, blocco, reading };
   };
   return { op, finish };
 }

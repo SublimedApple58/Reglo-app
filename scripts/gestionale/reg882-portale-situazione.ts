@@ -77,7 +77,10 @@ async function main() {
     // `--login-se-serve` (giro delle 9:30): se la sessione della notte è morta, UN login (regole della coda).
     const only = args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
     const noLogin = !args.includes("--login-se-serve");
-    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, log: (l: string) => console.log(`  ${l}`) });
+    // `--cattura-errore <dir>`: a un errore, screenshot e testo (mascherato) della pagina (Tiziano, 24/12).
+    const ci = args.indexOf("--cattura-errore");
+    const errorCaptureDir = ci >= 0 ? args[ci + 1] : undefined;
+    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {
@@ -85,6 +88,8 @@ async function main() {
           login: r.login,
           stop: r.stop,
           passi: r.steps.map((s: any) => ({ passo: s.step, stato: s.status, nota: s.note ? JSON.parse(s.note.startsWith("{") ? s.note : JSON.stringify(s.note)) : undefined })),
+          // 403/429: chi ha risposto (codice, URL senza query, intestazioni non sensibili).
+          blocco: r.blocco,
           postPassati: r.run.allowedPosts,
           bloccate: r.run.blockedRequests,
         },

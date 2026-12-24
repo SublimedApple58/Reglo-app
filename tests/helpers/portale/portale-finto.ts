@@ -27,6 +27,11 @@ export type FintoScenario = {
   supe?: SupeScenario;
   /** «readonly»: campi data della Situazione candidati in sola lettura (calendario jQuery). */
   situazione?: "readonly";
+  /**
+   * Portale vero 24/12 09:25: la SECONDA visita di «Accesso ai servizi» (per
+   * entrare in SUPE dopo Richiesta patenti) risponde 403 dal firewall.
+   */
+  serviziBlock?: boolean;
   /** Sessione: scade dopo tanti ms senza richieste (predefinito: mai). */
   sessionIdleMs?: number;
   /** Sessione: scade comunque dopo tanti ms dal login (predefinito: mai). */
@@ -220,6 +225,12 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       if (!authed) return redirect("/web/portale-automobilista/loginspid");
       if (path === "/web/portale-automobilista/homepage-professionista")
         return send(200, page("Home", `<h1>Benvenuto</h1><a href="/web/portale-automobilista/accesso-ai-servizi">Accesso ai servizi</a>`));
+      if (path === "/web/portale-automobilista/accesso-ai-servizi" && sc.serviziBlock && hits.filter((h) => h.endsWith("/accesso-ai-servizi")).length >= 2)
+        return send(
+          403,
+          page("Request Rejected", "<h1>Request Rejected</h1><p>The requested URL was rejected. Please consult with your administrator.</p><p>Your support ID is: 0000000000000000000</p>"),
+          { server: "BigIP", "x-iinfo": "finto-0-0", "set-cookie": "TS01finto=segreto; Path=/", "x-cnection": "close" },
+        );
       if (path === "/web/portale-automobilista/accesso-ai-servizi")
         return send(200, page("Accesso ai servizi", `<a href="/sso-entra-patenti">Richiesta patenti</a><a href="/sso-entra-supe">Sistema Unico Prenotazione Esame</a>`));
       if (path === "/sso-entra-supe")
