@@ -299,6 +299,8 @@ const ddmmyyyy = (d: Date) =>
 type PercorsoOpts = {
   /** Pausa fra le pagine (predefinita 3-6 s; 0 nei test). */
   pause?: () => Promise<void>;
+  /** Pausa dopo il caricamento di una pagina nuova (default 4–8 s; nei test, se c'è `pause`, si usa quella). */
+  pauseAfterLoad?: () => Promise<void>;
   today?: Date;
   log?: (line: string) => void;
   /**
@@ -345,7 +347,11 @@ type PercorsoOpts = {
 function makePercorso(opts: PercorsoOpts) {
   const today = opts.today ?? new Date();
   const log = opts.log ?? (() => undefined);
-  const pause = opts.pause ?? (() => new Promise<void>((r) => setTimeout(r, 3000 + Math.floor(Math.random() * 3000))));
+  // Pause tra i clic (proposta di Tiziano approvata il 24/12): casuali, di qualche secondo, più lunghe
+  // dopo il caricamento di una pagina. Valgono INSIEME alla regola del ritmo (piano 015), non al posto suo.
+  const wait = (min: number, max: number) => () => new Promise<void>((r) => setTimeout(r, min + Math.floor(Math.random() * (max - min))));
+  const pause = opts.pause ?? wait(2000, 6000);
+  const pauseAfterLoad = opts.pauseAfterLoad ?? opts.pause ?? wait(4000, 8000);
   const reading = emptyReading(today.toISOString());
   const steps: PercorsoStep[] = [];
   const structure: PercorsoResult["structure"] = [];
@@ -899,6 +905,7 @@ function makePercorso(opts: PercorsoOpts) {
             // «data:<etichetta>=<giorni da oggi>»: compila un campo data (solo type=date), senza clic.
             const dm = /^data:(.+)=(-?\d+)$/i.exec(voce);
             if (dm) {
+              await pause();
               const d = new Date(Date.now() + Number(dm[2]) * 86_400_000);
               const iso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(d);
               const ok = await page.evaluate(
@@ -994,6 +1001,7 @@ function makePercorso(opts: PercorsoOpts) {
             );
             if (!found.ok) throw new Stop(`${step}: ${found.why}`);
             await pause();
+            const pathPrima = new URL(page.url()).pathname;
             helpers.allowDispatch(1);
             if (ricerca) {
               const f = found as { nome?: string; azione?: string };
@@ -1032,6 +1040,8 @@ function makePercorso(opts: PercorsoOpts) {
               .catch(() => "");
             log(`PASSO ${step} → ${opened.nuova ? "scheda nuova " : ""}${new URL(page.url()).pathname}${err ? " (messaggio del Portale)" : ""}`);
             steps.push({ step, path: new URL(page.url()).pathname, status: opened.resp?.status() ?? null });
+            // Pagina nuova (indirizzo cambiato o scheda nuova): pausa più lunga prima del passo seguente.
+            if (opened.nuova || new URL(page.url()).pathname !== pathPrima) await pauseAfterLoad();
             await scatta(page, voce);
             if (err) throw new Stop(`${step}: messaggio del Portale: ${maskPersonalText(err).slice(0, 160)}`);
           }
