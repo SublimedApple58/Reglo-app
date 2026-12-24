@@ -16,7 +16,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
-import { CW_DAY, CW_WEEK, HCW, dayName, fitColumns } from "./agenda-cache";
+import { CW_DAY, CW_WEEK, DAY_GAP, HCW, dayName, fitColumns } from "./agenda-cache";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
@@ -117,8 +117,14 @@ function hitOf(el: HTMLElement): BlockHit {
 
 /** Finito un gesto la vista scivola sulla colonna intera più vicina, poi torna ad agganciarsi da sé. */
 function settle(v: HTMLElement) {
-  const cw = v.querySelector<HTMLElement>("[data-cell]")?.getBoundingClientRect().width || 1;
-  const left = Math.min(v.scrollWidth - v.clientWidth, Math.round(v.scrollLeft / cw) * cw);
+  // le colonne non sono a passo costante: fra i giorni c'è un respiro
+  const zero = v.getBoundingClientRect().left + HCW - v.scrollLeft;
+  let near = 0;
+  for (const c of v.querySelectorAll<HTMLElement>("[data-cell]")) {
+    const x = c.getBoundingClientRect().left - zero;
+    if (Math.abs(x - v.scrollLeft) < Math.abs(near - v.scrollLeft)) near = x;
+  }
+  const left = Math.min(v.scrollWidth - v.clientWidth, near);
   const done = () => v.classList.remove(s.free);
   if (Math.abs(left - v.scrollLeft) < 1) return done();
   v.scrollTo({ left, behavior: "smooth" });
@@ -157,19 +163,20 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const oneFromDay = React.useCallback((id: string, e: React.MouseEvent) => latest.current.onOne(id, remember(e, refs.day.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const allFromOne = React.useCallback((e: React.MouseEvent) => latest.current.onAll(remember(e, refs.one.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  const perDay = model?.columns.length ?? 0;
   /* colonne sempre intere: la larghezza si adatta al contenitore (sul DOM, prima di ogni scorrimento) */
   React.useLayoutEffect(() => {
-    const all: Array<[HTMLDivElement, number]> = [
-      [refs.day.current!, CW_DAY],
-      [refs.week.current!, CW_WEEK],
-      [refs.one.current!, CW_ONE],
+    const all: Array<[HTMLDivElement, number, number]> = [
+      [refs.day.current!, CW_DAY, 0],
+      [refs.week.current!, CW_WEEK, perDay],
+      [refs.one.current!, CW_ONE, 0],
     ];
-    const fit = () => all.forEach(([el, min]) => fitColumns(el, min));
+    const fit = () => all.forEach(([el, min, n]) => fitColumns(el, min, n));
     fit();
     const ro = new ResizeObserver(fit);
     all.forEach(([el]) => ro.observe(el));
     return () => ro.disconnect();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [perDay]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* tocco su un blocco: un solo ascoltatore per vista, niente handler per blocco */
   const onViewClick = React.useCallback((e: React.MouseEvent<HTMLDivElement>) => {
@@ -693,7 +700,7 @@ const WeekView = React.memo(function WeekView({
   const h0 = model?.h0 ?? 7;
   const h1 = model?.h1 ?? 21;
   return (
-    <div className={cn(s.cal, s.wkv)} style={{ "--cw": `var(--fit, ${CW_WEEK}px)`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
+    <div className={cn(s.cal, s.wkv)} style={{ "--cw": `var(--fit, ${CW_WEEK}px)`, "--dgap": `${DAY_GAP}px`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
       <div className={s.chead}>
         <div className={s.corner} />
         {days.map((d) => {

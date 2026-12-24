@@ -1030,6 +1030,26 @@
   position: relative;
 }
 /* settimana di un istruttore: gruppo = istruttore, sottocolonne = giorni */
+/* fra un giorno e l'altro (mai fra istruttori): un respiro bianco col filo in mezzo, dalla testata
+   al fondo della griglia (Tiziano, 24/12) */
+.dg + .dg,
+.dgBody + .dgBody {
+  margin-left: var(--dgap);
+}
+.dg + .dg::before,
+.dgBody + .dgBody::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--dgap) / -2);
+  width: 1px;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+.dg + .dg::before {
+  top: 7px;
+}
 .one .dl {
   cursor: default;
   height: 56px;
@@ -1197,13 +1217,13 @@
   margin-right: -5px;
   font-size: 11.5px;
   line-height: 16px;
-  letter-spacing: -0.3px;
+  letter-spacing: -0.4px;
 }
 /* sigle lunghe (A2, AM, BE, B96): un filo più strette, mai i puntini al posto della patente */
 .wkv .ev .evTag {
   margin-right: -7px;
   font-size: 10.5px;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.5px;
 }
 /* blocchi bassi (es. pausa di 15 min): una sola riga centrata, testo più piccolo */
 .ev.tiny {

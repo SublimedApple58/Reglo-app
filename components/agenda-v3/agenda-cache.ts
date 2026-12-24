@@ -189,9 +189,11 @@ export function lastLayout(): AgendaLayout {
 /* ── colonne della griglia (Grid.tsx e AgendaSkeleton.tsx) ─────────────── */
 
 /** Larghezza minima di una colonna: Settimana, Giorno; e la colonna delle ore. */
-export const CW_WEEK = 95;
+export const CW_WEEK = 93;
 export const CW_DAY = 184;
 export const HCW = 52;
+/** Settimana: il respiro fra un giorno e l'altro, col filo verticale in mezzo (`--dgap`). */
+export const DAY_GAP = 20;
 /** Il giorno per esteso è il titolo del gruppo in Settimana; con un istruttore solo la colonna è stretta. */
 const DAY_NAMES = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
 export const dayName = (d: Date, long = true) => (long ? DAY_NAMES[d.getDay()] : DAY_NAMES[d.getDay()].slice(0, 3));
@@ -199,10 +201,14 @@ export const dayName = (d: Date, long = true) => (long ? DAY_NAMES[d.getDay()] :
 /**
  * Colonne sempre intere dentro il contenitore: la larghezza minima cresce quanto
  * basta perché ce ne stiano un numero tondo. Arrotonda a 1/64 px (l'unità del
- * layout del browser), così la somma non sborda mai.
+ * layout del browser), così la somma non sborda mai. `perDay` = istruttori per
+ * giorno in Settimana: conta anche i respiri fra i giorni che stanno in vista.
  */
-export function fitColumns(view: HTMLElement, min: number) {
+export function fitColumns(view: HTMLElement, min: number, perDay = 0) {
   const room = view.clientWidth - HCW;
   if (room <= 0) return;
-  view.style.setProperty("--fit", `${Math.floor((room / Math.max(1, Math.floor(room / min))) * 64) / 64}px`);
+  const gaps = (n: number) => (perDay > 0 ? Math.floor((n - 1) / perDay) * DAY_GAP : 0);
+  let n = Math.max(1, Math.floor(room / min));
+  while (n > 1 && n * min + gaps(n) > room) n -= 1;
+  view.style.setProperty("--fit", `${Math.floor(((room - gaps(n)) / n) * 64) / 64}px`);
 }
