@@ -11,6 +11,7 @@ import { blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { StudentLicensePathDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
+import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import type { PersistedStudentFilters } from "@/lib/autoscuole/student-filters";
 import {
   formatStudentName,
@@ -213,6 +214,27 @@ export function todoOf(s: Student): { label: string; strong: boolean } | null {
     return { label: until ? `Bloccato fino al ${until}` : "Prenotazioni bloccate", strong: false };
   }
   return null;
+}
+
+/**
+ * «In sospeso» (Tiziano, 24/12/2026): la prossima mossa è dell'allievo. Una riga per
+ * allievo: prima chi deve rifare una voce, dal più vecchio, poi chi aspetta il via col
+ * fascicolo incompleto. Chi ha qualcosa da confermare sta già in «Fascicoli da approvare».
+ */
+export function pendingOf(todo: FascicoloTodo): Array<TodoPerson & { why: string }> {
+  const inReview = new Set(todo.toReview.map((p) => p.studentId));
+  const redo = new Map<string, FascicoloTodo["sentBack"]>();
+  for (const p of todo.sentBack) {
+    if (!inReview.has(p.studentId)) redo.set(p.studentId, [...(redo.get(p.studentId) ?? []), p]);
+  }
+  return [
+    ...[...redo.values()].map((items) => {
+      // «Foto da rifare: il viso non si vede bene.» → «Foto da rifare»: il resto è nel fascicolo
+      const what = items.length > 1 ? `${items.length} voci da rifare` : items[0].what.replace(/( da rifare)[:.][\s\S]*$/, "$1");
+      return { ...items[0], why: `${what} · ${items[0].since.toLowerCase()}` };
+    }),
+    ...todo.notReady.filter((p) => !redo.has(p.studentId)).map((p) => ({ ...p, why: p.what })),
+  ];
 }
 
 /** Esame di teoria: «Tra 12 giorni · 8 gen», «Oggi», «Da fissare». */

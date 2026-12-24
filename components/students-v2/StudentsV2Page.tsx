@@ -45,6 +45,7 @@ import {
   filterCount,
   isPhaseView,
   matchesQuery,
+  pendingOf,
   SELECTABLE,
   type ListFilters,
   type PhaseView,
@@ -159,7 +160,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const lateN = late?.pending.length ?? 0;
   const tabs = React.useMemo(() => {
     const t: Array<{ v: View; label: string; n: number | null }> = [];
-    if (gestionale || lateN) t.push({ v: "oggi", label: "Da fare", n: todo ? todo.count + lateN : gestionale ? null : lateN });
+    if (gestionale || lateN) t.push({ v: "oggi", label: "Da fare", n: todo ? todo.count + pendingOf(todo).length + lateN : gestionale ? null : lateN });
     if (theory || allGroups.attesa.length) t.push({ v: "attesa", label: "In attesa", n: groups.attesa.length });
     if (theory || allGroups.teoria.length) t.push({ v: "teoria", label: "Teoria", n: groups.teoria.length });
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });

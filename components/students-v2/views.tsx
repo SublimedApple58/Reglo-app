@@ -29,6 +29,7 @@ import {
   rowSub,
   theoryOf,
   todoOf,
+  pendingOf,
   type PhaseView,
   type QuizCtx,
   type Student,
@@ -448,9 +449,9 @@ function TodoSection({ title, label, rows }: { title: string; label: string; row
 }
 
 /**
- * Una lista sola, due sezioni (Tiziano, 24/12/2026): i fascicoli su cui tocca
- * all'autoscuola, le stesse voci del numero di «Da fare», e le tardive da
- * decidere. Chi deve ancora caricare documenti si trova nella sua fase.
+ * Una lista sola, tre sezioni (Tiziano, 24/12/2026): i fascicoli su cui tocca
+ * all'autoscuola, le tardive da decidere e, in fondo, chi è «In sospeso»
+ * (`pendingOf`). Tutte e tre fanno il numero della pill.
  */
 export function TodayView({
   gestionale,
@@ -494,6 +495,7 @@ export function TodayView({
         ...todo.expiring.map((p) => person(`expiry:${p.what}`, p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>)),
       ]
     : [];
+  const pendingRows = todo ? pendingOf(todo).map((p) => person("pending", p, p.why)) : [];
   const lateRows = late.map((c) => {
     const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo";
     return (
@@ -508,7 +510,7 @@ export function TodayView({
       />
     );
   });
-  if (!unread && !files.length && !lateRows.length) return <Empty title="Niente da fare oggi" sub="Fascicoli da approvare e cancellazioni tardive compaiono qui." />;
+  if (!unread && !files.length && !lateRows.length && !pendingRows.length) return <Empty title="Niente da fare oggi" sub="Fascicoli da approvare e cancellazioni tardive compaiono qui." />;
   return (
     <>
       {unread ? (
@@ -522,6 +524,7 @@ export function TodayView({
       ) : null}
       <TodoSection title="Fascicoli da approvare" label="Mostra tutti" rows={files} />
       <TodoSection title="Cancellazioni tardive" label="Mostra tutte" rows={lateRows} />
+      <TodoSection title="In sospeso" label="Mostra tutti" rows={pendingRows} />
     </>
   );
 }
@@ -624,14 +627,6 @@ export function ListSkeleton() {
       />
     );
   return <SkList shape="allievi-pratica-lista" n={10} value />;
-}
-
-function GroupSkeleton() {
-  return (
-    <DataSection head={<SkText w={110} line={24} h={16} />}>
-      <SkList n={4} />
-    </DataSection>
-  );
 }
 
 /** Quello che lo skeleton ricorda dell'ultima visita: fasi e card in cima. */
