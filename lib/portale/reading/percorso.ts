@@ -1017,7 +1017,7 @@ function makePercorso(opts: PercorsoOpts) {
               if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
             }
             const err = await page
-              .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert'], .swal2-popup .swal2-title, .swal2-popup .swal2-html-container", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
+              .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert'], .swal2-popup .swal2-title, .swal2-popup .swal2-html-container, .invalid-feedback", (els) => els.filter((e) => (e as HTMLElement).getClientRects().length > 0).map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
               .catch(() => "");
             log(`PASSO ${step} → ${opened.nuova ? "scheda nuova " : ""}${new URL(page.url()).pathname}${err ? " (messaggio del Portale)" : ""}`);
             steps.push({ step, path: new URL(page.url()).pathname, status: opened.resp?.status() ?? null });
