@@ -94,11 +94,11 @@ const span = (minutes: number) => {
 };
 /** Il preavviso dato, corto, per la riga. */
 const noticeShort = (c: LateCancellation) => {
-  if (c.kind === "no_show") return "nessun preavviso, assente";
-  if (c.timeDeltaMinutes == null) return "annullata in ritardo";
-  if (c.timeDeltaMinutes <= 0) return "nessun preavviso, annullata dopo l'inizio";
+  if (c.kind === "no_show") return "Nessun preavviso, assente";
+  if (c.timeDeltaMinutes == null) return "Annullata in ritardo";
+  if (c.timeDeltaMinutes <= 0) return "Nessun preavviso, annullata dopo l'inizio";
   // in elenco bastano le ore: i minuti stanno nel dettaglio
-  return `annullata ${span(c.timeDeltaMinutes >= 60 ? Math.floor(c.timeDeltaMinutes / 60) * 60 : c.timeDeltaMinutes)} prima`;
+  return `Annullata ${span(c.timeDeltaMinutes >= 60 ? Math.floor(c.timeDeltaMinutes / 60) * 60 : c.timeDeltaMinutes)} prima`;
 };
 const when = (iso: string) => {
   const d = new Date(iso);
@@ -218,7 +218,13 @@ export function useLate(c: LateCtx | null): PanelContent | null {
                     key={x.id}
                     face={<Face name={nameOf(x.studentName)} userId={x.studentId} size={48} />}
                     title={nameOf(x.studentName)}
-                    sub={`${when(x.startsAt)} · ${noticeShort(x)}`}
+                    sub={
+                      <>
+                        Guida {when(x.startsAt).toLowerCase()}
+                        <br />
+                        {noticeShort(x)}
+                      </>
+                    }
                     wrap
                     chevron
                     onClick={() => c.onOpen(x.id)}
