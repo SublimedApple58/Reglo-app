@@ -32,8 +32,9 @@ const PIN = "POST /SSO/SSOLogin/Pin_executePinValidation.action";
 const ALLOWED = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", PIN, `POST ${SUPE.situazione}`, `POST ${SUPE.prenCandidato}`];
 const opts = { pause: async () => undefined, today: new Date("2027-01-02T10:00:00Z") };
 
-async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly", pinHome?: boolean) {
-  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, pinHome });
+type Extra = { pinHome?: boolean; supeDaPatenti?: "scheda" | "home"; loginPubblica?: boolean };
+async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly", extra: Extra = {}) {
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, ...extra });
   let clock = 0;
   session = new PortaleSession({
     companyId: "c1",
@@ -135,17 +136,41 @@ describe("percorso sulla sessione persistente", () => {
     expect(f.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
   });
 
-  it("giro del 24/12 a clic: login dalla home, PIN → home → rientro, SUPE in nuova scheda, arrivo a Situazione Candidati, nessuna ricerca", async () => {
-    const { f, s } = await setup("patenti-menu", undefined, true);
-    const r = await runPercorsoSuSessione(s, { ...opts, only: "arrivo-situazione" });
-    expect(r).toMatchObject({ login: "fatto", outcome: "completo", stop: null });
-    expect(r.steps.map((x) => x.step)).toEqual(["2 Richiesta patenti", "3 SUPE menu", "5 situazione candidati"]);
-    // Unici indirizzi aperti a mano: la home (inizio del giro e della scheda di SUPE).
-    expect([...new Set(f.noReferer)]).toEqual(["/web/portale-automobilista/home"]);
-    expect(f.noReferer).toHaveLength(2);
+  const giroAClic = (extra: Extra, attesi: RegExp[]) => async () => {
+    const { f, s } = await setup("patenti-menu", undefined, extra);
+    const lines: string[] = [];
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "arrivo-situazione", log: (l: string) => lines.push(l) });
+    expect(r).toMatchObject({ login: "fatto", outcome: "completo", stop: null, blocco: null });
+    expect(r.steps.map((x) => x.step)).toEqual(["2 Richiesta patenti", "3 SUPE menu", "5 situazione candidati", "5 intestazioni"]);
+    for (const a of attesi) expect(lines.join("\n")).toMatch(a);
+    // Unico indirizzo aperto a mano: la home del Portale, all'inizio, prima del login.
+    expect(f.noReferer).toEqual(["/web/portale-automobilista/home"]);
+    // Nessuna ricerca, un solo PIN, un solo login; intestazioni senza valori.
     expect(f.hits).not.toContain(`POST ${SUPE.situazione}`);
     expect(f.hits.filter((h) => h === PIN)).toHaveLength(1);
     expect(f.logins()).toBe(1);
+    const note = JSON.parse(r.steps[3].note!);
+    expect(note.pageStatus === null || typeof note.pageStatus === "string").toBe(true);
+    expect(note.intestazioni).toContain("Situazione Candidati");
+    expect(JSON.stringify(note)).not.toMatch(/XMPNUO|ESEMPIO|AUTOSCUOLA FINTA/);
+  };
+
+  it(
+    "giro a clic come Tiziano: dopo il login home pubblica → HOME, PIN → home → HOME → rientro, «HOME» dal menu di Richiesta patenti → scheda nuova → HOME → servizi → SUPE → Situazione Candidati",
+    giroAClic({ loginPubblica: true, pinHome: true, supeDaPatenti: "home" }, [/PASSO 1: bottone HOME/, /DOPO PIN/, /«HOME» dal menu di Richiesta patenti → scheda nuova/]),
+  );
+
+  it(
+    "giro a clic: «Sistema Unico Prenotazione Esame» nel menu di Richiesta patenti apre una scheda sua, agganciata",
+    giroAClic({ supeDaPatenti: "scheda" }, [/«Sistema Unico Prenotazione Esame» dal menu di Richiesta patenti → scheda nuova \/prenotazione\/menu/]),
+  );
+
+  it("giro a clic: nel menu di Richiesta patenti né SUPE né HOME → stop al passo 3, nessuna ricerca", async () => {
+    const { f, s } = await setup("patenti-menu");
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "arrivo-situazione" });
+    expect(r.outcome).toBe("fermo");
+    expect(r.stop).toMatch(/^3: nel menu di Richiesta patenti/);
+    expect(f.hits.some((h) => h.startsWith("GET /prenotazione/"))).toBe(false);
   });
 
   it("sessione salvata ferma da oltre 30 minuti: nessun controllo con i suoi cookie, si va dritti al login", async () => {

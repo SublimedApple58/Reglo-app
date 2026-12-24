@@ -20,7 +20,7 @@
  * altrimenti stop. Nessun retry. Le tabelle lette restano in memoria: fuori
  * escono solo la struttura mascherata e il riepilogo di numeri.
  */
-import type { Frame, Page, Response } from "@playwright/test";
+import type { Frame, Locator, Page, Response } from "@playwright/test";
 
 import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
@@ -353,18 +353,47 @@ function makePercorso(opts: PercorsoOpts) {
     let active = firstPage;
     let supeTab: Page | null = null;
       const origin = new URL(page.url()).origin;
+      // Ogni pagina del giro, anche nelle schede nuove: un 403/429 si annota (chi ha risposto).
+      const onResponse = (r: Response) => {
+        if (r.request().isNavigationRequest() && (r.status() === 403 || r.status() === 429)) void noteBlock(r);
+      };
+      page.context().on("response", onResponse);
       try {
-        /** La home del Portale: l'UNICO indirizzo che si apre a mano (inizio del giro o di una scheda). */
-        const openHome = async (p: Page, step: string) => {
-          const r = await p.goto(`${origin}${PUBLIC_HOME_PATH}`, { waitUntil: "domcontentloaded" });
-          await p.waitForLoadState("load").catch(() => null);
-          await noteBlock(r);
-          const fw = await detectFirewallBlock(p, r?.status() ?? null);
-          if (fw) throw new Stop(`${step} home: ${fw}`);
-        };
         const hasServizi = async (p: Page) => (await p.locator("a[href]:visible").filter({ hasText: exactText("Accesso ai servizi") }).count()) > 0;
-        // Dopo il login si è già nella home col menu; con una sessione riusata, se il menu non c'è, si riparte dalla home.
-        if (!(await hasServizi(page))) await openHome(page, "1");
+        /** Bottone «HOME» dell'area riservata (in alto, nella home pubblica da loggati). */
+        const homeButton = (p: Page) => p.locator("a[href]:visible").filter({ hasText: /^\s*home\s*$/i }).first();
+        /** Dalla home pubblica all'area riservata col bottone HOME, se il menu dei servizi non c'è già. */
+        const toAreaRiservata = async (p: Page, step: string) => {
+          if (await hasServizi(p)) return;
+          const btn = homeButton(p);
+          if (!(await btn.count())) throw new Stop(`${step}: né «Accesso ai servizi» né il bottone «HOME» nella pagina`);
+          await pause();
+          const resp = await clickAndWait(p, btn);
+          await noteBlock(resp);
+          const fw = await detectFirewallBlock(p, resp?.status() ?? null);
+          if (fw) throw new Stop(`${step} HOME: ${fw}`);
+          log(`PASSO ${step}: bottone HOME → ${new URL(p.url()).pathname}`);
+          if (!(await hasServizi(p))) throw new Stop(`${step}: dopo «HOME» la voce «Accesso ai servizi» non c'è`);
+        };
+        /**
+         * Clic su una voce che può aprire una scheda sua (target=_blank): si aggancia la scheda nuova
+         * (waitForEvent("page")); altrimenti si resta nella stessa.
+         */
+        const clickMaybeNewTab = async (p: Page, voce: Locator) => {
+          const newPageP = p.context().waitForEvent("page", { timeout: 10_000 }).catch(() => null);
+          const navP = p.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 10_000 }).catch(() => null);
+          await voce.click({ timeout: 15_000, noWaitAfter: true });
+          const [np, nav] = await Promise.all([newPageP, navP]);
+          const target = np ?? p;
+          await target.waitForLoadState("domcontentloaded").catch(() => null);
+          // Il passaggio SSO si invia da solo: si aspetta che la scheda si fermi.
+          await target.waitForLoadState("networkidle", { timeout: 30_000 }).catch(() => null);
+          await target.waitForTimeout(1_000);
+          return { page: target, resp: np ? null : nav, nuova: Boolean(np) };
+        };
+        // Dopo il login il Portale può aprire la home pubblica (Tiziano, 24/12): si torna all'area
+        // riservata col bottone HOME, a clic. Nessun indirizzo digitato.
+        if (!(await hasServizi(page))) await toAreaRiservata(page, "1");
 
         /** Clic su una voce visibile col testo esatto; nessuna voce = stop (mai l'indirizzo a mano). */
         const clickVoce = async (p: Page, text: string, step: string) => {
@@ -382,6 +411,7 @@ function makePercorso(opts: PercorsoOpts) {
         /** Menu → «Accesso ai servizi» → voce dell'app, CLICCANDO, come una persona. */
         const enterApp = async (p: Page, entry: string, landing: string | readonly string[], step: string) => {
           const entra = async () => {
+            await toAreaRiservata(p, `${step} servizi`);
             await pause();
             await clickVoce(p, "Accesso ai servizi", `${step} servizi`);
             await pause();
@@ -419,12 +449,41 @@ function makePercorso(opts: PercorsoOpts) {
         log(`PASSO 2 Richiesta patenti${down ? " (non disponibile: saltata)" : ""}`);
         await snapshot(page, "2 Richiesta patenti");
 
-        // 3. SUPE in una NUOVA scheda, come Tiziano: home → «Accesso ai servizi» → «Sistema Unico Prenotazione Esame».
-        supeTab = await page.context().newPage();
-        active = supeTab;
-        page = supeTab;
-        await openHome(page, "3 SUPE");
-        await enterApp(page, "Sistema Unico Prenotazione Esame", PERCORSO_PATHS.supeMenu, "3 SUPE");
+        // 3. SUPE come Tiziano, senza indirizzi a mano: dal menu di Richiesta patenti
+        //    (a) «Sistema Unico Prenotazione Esame» se c'è (scheda sua agganciata), altrimenti
+        //    (b) «HOME» → home pubblica → «HOME» dell'area riservata → «Accesso ai servizi» → SUPE.
+        const SUPE_VOCE = "Sistema Unico Prenotazione Esame";
+        const supeVoce = page.locator("a[href]:visible").filter({ hasText: exactText(SUPE_VOCE) }).first();
+        const viaSupe = (await supeVoce.count()) > 0;
+        const voce3 = viaSupe ? supeVoce : homeButton(page);
+        if (!viaSupe && !(await voce3.count())) throw new Stop("3: nel menu di Richiesta patenti né «Sistema Unico Prenotazione Esame» né «HOME»");
+        await pause();
+        if (viaSupe) helpers.allowDispatch(1);
+        let opened: Awaited<ReturnType<typeof clickMaybeNewTab>>;
+        try {
+          opened = await clickMaybeNewTab(page, voce3);
+        } finally {
+          helpers.allowDispatch(0);
+        }
+        if (opened.nuova) supeTab = opened.page;
+        page = opened.page;
+        active = opened.page;
+        log(`PASSO 3: ${viaSupe ? "«Sistema Unico Prenotazione Esame»" : "«HOME»"} dal menu di Richiesta patenti → ${opened.nuova ? "scheda nuova" : "stessa scheda"} ${new URL(page.url()).pathname}`);
+        await noteBlock(opened.resp);
+        {
+          const fw = await detectFirewallBlock(page, opened.resp?.status() ?? null);
+          if (fw) throw new Stop(`3 SUPE: ${fw}`);
+        }
+        if (viaSupe && (await page.$("input[name='loginView.pin']"))) {
+          const pin = await helpers.submitPin(page);
+          log(`PIN 3 SUPE ${pin.outcome}`);
+          if (!pin.ok) throw new Stop(`3 SUPE: PIN ${pin.outcome}`);
+        }
+        if (new URL(page.url()).pathname !== PERCORSO_PATHS.supeMenu) {
+          // Si è finiti su una home: area riservata → «Accesso ai servizi» → SUPE.
+          await enterApp(page, SUPE_VOCE, PERCORSO_PATHS.supeMenu, "3 SUPE");
+        }
+        await expectAt(page, origin, PERCORSO_PATHS.supeMenu, null, "3 SUPE");
         steps.push({ step: "3 SUPE menu", path: PERCORSO_PATHS.supeMenu, status: null });
         log("PASSO 3 SUPE menu");
         await snapshot(page, "3 SUPE menu");
@@ -433,7 +492,14 @@ function makePercorso(opts: PercorsoOpts) {
         if (opts.only === "arrivo-situazione") {
           await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");
           const q = new URL(page.url()).searchParams.get("pageStatus");
+          // Solo le intestazioni della pagina (tabelle e campi), mascherate se non sono etichette; nessun valore.
+          const tables = await measureTables(page);
+          const labels = await page
+            .$$eval("label, th, legend, h1, h2, h3", (els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean))
+            .catch(() => [] as string[]);
+          const intestazioni = [...new Set(labels)].slice(0, 60).map(masked);
           log(`ARRIVO Situazione Candidati: pageStatus=${q ?? "(assente)"}`);
+          steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
           outcome = "completo";
           return;
         }
@@ -484,6 +550,7 @@ function makePercorso(opts: PercorsoOpts) {
         }
         throw e;
       } finally {
+        page.context().off("response", onResponse);
         await supeTab?.close().catch(() => null);
       }
   };

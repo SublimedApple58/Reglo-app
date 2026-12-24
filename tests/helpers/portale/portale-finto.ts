@@ -34,6 +34,13 @@ export type FintoScenario = {
   serviziBlock?: boolean;
   /** Portale vero (Tiziano, 24/12): dopo il PIN rimanda alla home. */
   pinHome?: boolean;
+  /**
+   * Menu di Richiesta patenti: «scheda» = voce «Sistema Unico Prenotazione Esame» che apre una scheda sua;
+   * «home» = bottone «HOME» che apre la home pubblica in una scheda nuova. Assente = nessuna delle due.
+   */
+  supeDaPatenti?: "scheda" | "home";
+  /** Portale vero (Tiziano, 24/12): dopo il login apre la home pubblica invece dell'area riservata. */
+  loginPubblica?: boolean;
   /** Sessione: scade dopo tanti ms senza richieste (predefinito: mai). */
   sessionIdleMs?: number;
   /** Sessione: scade comunque dopo tanti ms dal login (predefinito: mai). */
@@ -79,16 +86,17 @@ export const FINTO_RICHIESTE = [
   ["26TOA00003", "EATO000003", "PAGAMENTO_DA_RIPETERE", "ESEMPIO", "TRE", "XXXXXX00A01L219Z"],
 ];
 
-const APP_HOME = page(
+/** Voci aggiunte al menu di Richiesta patenti, secondo lo scenario `supeDaPatenti`. */
+const APP_HOME = (extra = "") => page(
   "Richiesta patenti",
-  `<h1>Richiesta patenti</h1>
+  `<h1>Richiesta patenti</h1>${extra}
   <a href="/RichiestaPatenti/ricerca.jsp">Ricerca richieste</a>
   <a href="/RichiestaPatenti/inserimento.jsp">Inserimento richiesta</a>
   <a href="/RichiestaPatenti/annulla.jsp">Annulla richiesta</a>
   <table><thead><tr><th>Marca operativa</th><th>Protocollo</th><th>Stato</th><th>Cognome</th><th>Nome</th><th>Codice fiscale</th><th>Visita medica</th></tr></thead>
   <tbody>${FINTO_RICHIESTE.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}<td>SEGRETO-SANITARIO</td></tr>`).join("")}</tbody></table>
   <script>fetch("/RichiestaPatenti/salvaBozza.action", { method: "POST", body: "x=1" }).catch(() => {});</script>`,
-);
+  );
 
 /** Pagine SUPE (percorsi veri dal W0 del 23/12), dati inventati. */
 export const SUPE = {
@@ -172,6 +180,13 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   const sessions = new Map<string, { created: number; lastSeen: number; pinOk: boolean; appsDead?: number }>();
   let sessionSeq = 0;
 
+  const appExtra = () =>
+    sc.supeDaPatenti === "scheda"
+      ? `<a href="/sso-entra-supe" target="_blank">Sistema Unico Prenotazione Esame</a>`
+      : sc.supeDaPatenti === "home"
+        ? `<a href="/web/portale-automobilista/home" target="_blank">HOME</a>`
+        : "";
+
   const server = http.createServer((req, res) => {
     const url = new URL(req.url ?? "/", "http://x");
     const path = url.pathname;
@@ -225,7 +240,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.login === "expired") return send(200, page("Cambio password", "<p>La password è scaduta: è necessario cambiare la password.</p>"));
         const id = `s${++sessionSeq}`;
         sessions.set(id, { created: now, lastSeen: now, pinOk: false });
-        return redirect("/web/portale-automobilista/homepage-professionista", { "set-cookie": `FINTOSESS=${id}; Path=/; HttpOnly` });
+        return redirect(sc.loginPubblica ? PUBLIC_HOME : "/web/portale-automobilista/homepage-professionista", { "set-cookie": `FINTOSESS=${id}; Path=/; HttpOnly` });
       }
       // Home pubblica: con la sessione viva il menu ha «Accesso ai servizi», altrimenti la voce del login.
       if (path === PUBLIC_HOME)
@@ -234,7 +249,8 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
           page(
             "Il Portale dell'Automobilista",
             authed
-              ? `<h1>Home</h1><a href="/web/portale-automobilista/accesso-ai-servizi?p_p_id=servizi&p_p_lifecycle=0">Accesso ai servizi</a>`
+              ? // Come il Portale vero (24/12 10:09): da loggati la home pubblica ha il bottone HOME dell'area riservata, non «Accesso ai servizi».
+                `<h1>Home</h1><p>Benvenuto AUTOSCUOLA FINTA</p><a href="/web/portale-automobilista/homepage-professionista"><img alt="">HOME</a>`
               : `<h1>Home</h1><a href="/web/portale-automobilista/loginspid">Accedi</a>`,
           ),
         );
@@ -279,11 +295,11 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.pinHome) return redirect(PUBLIC_HOME);
         return redirect(PATENTI_LANDING());
       }
-      if (path === "/RichiestaPatenti/menu/LoadMenu_execute.action" && pinOk) return send(200, APP_HOME);
+      if (path === "/RichiestaPatenti/menu/LoadMenu_execute.action" && pinOk) return send(200, APP_HOME(appExtra()));
       if (path === "/RichiestaPatenti/index.jsp" && pinOk)
         return sc.supe === "patenti-down"
           ? send(200, page("Titolo pagina", "<h1>Il Portale dell'Automobilista non è momentaneamente disponibile</h1>"))
-          : send(200, APP_HOME);
+          : send(200, APP_HOME(appExtra()));
       if (path.startsWith("/prenotazione/") && pinOk) {
         const post = req.method === "POST" ? new URLSearchParams(body) : null;
         if (path === SUPE.menu) return send(200, SUPE_PAGE("Sistema Unico Prenotazione Esame", path, "<p>Menu</p>"));
