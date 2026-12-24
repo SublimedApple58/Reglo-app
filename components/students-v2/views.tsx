@@ -449,13 +449,13 @@ function TodoSection({ title, rows }: { title: string; rows: React.ReactElement[
       <DataList>
         {rows.slice(0, SHOWN)}
         {rest.length > 0 ? (
-          <div className={cn(s.more, all && s.moreOpen)} inert={!all}>
+          <div className={cn(s.extra, all && s.extraOpen)} inert={!all}>
             <div>{rest}</div>
           </div>
         ) : null}
       </DataList>
       {rest.length > 0 ? (
-        <TextLink className={s.moreLink} aria-expanded={all} onClick={() => setAll(!all)}>
+        <TextLink className={s.extraLink} aria-expanded={all} onClick={() => setAll(!all)}>
           {all ? "Mostra meno" : `Mostra tutte (${rows.length})`}
         </TextLink>
       ) : null}

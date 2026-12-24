@@ -302,7 +302,7 @@
 }
 
 /* «Mostra tutte»: le righe in più si aprono in altezza; i lati restano larghi per la lastra dell'hover */
-.more {
+.extra {
   display: grid;
   grid-template-rows: 0fr;
   margin-inline: -16px;
@@ -311,16 +311,16 @@
     grid-template-rows 280ms var(--ease),
     opacity 200ms var(--ease);
 }
-.more > div {
+.extra > div {
   min-height: 0;
   overflow: hidden;
   padding-inline: 16px;
 }
-.moreOpen {
+.extraOpen {
   grid-template-rows: 1fr;
   opacity: 1;
 }
-.moreLink {
+.extraLink {
   align-self: flex-start;
 }
 
