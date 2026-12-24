@@ -209,7 +209,7 @@ export class PortaleSession {
   }
 
   /** Un'operazione in fila: controllo leggero, UN login solo se serve, poi l'operazione. Nessun retry. */
-  run<T>(name: string, op: PortaleOperation<T>, runOpts: { noLogin?: boolean } = {}): Promise<PortaleOpResult<T>> {
+  run<T>(name: string, op: PortaleOperation<T>, runOpts: { noLogin?: boolean; noProbe?: boolean } = {}): Promise<PortaleOpResult<T>> {
     return this.enqueue(async () => {
       if (this.stopped) return { ok: false, login: "nessuno" as const, probe: null, error: this.stopped };
       const b = await this.ensureBrowser();
@@ -222,7 +222,12 @@ export class PortaleSession {
         this.log(`${name}: sessione ferma da ${Math.round((this.now() - this.lastUsedMs) / 60_000)} min: niente controllo, login`);
         this.servicesUrl = null;
       }
-      if (this.servicesUrl) {
+      // `noProbe` (giro a clic, 24/12): nessun controllo che apra indirizzi a mano. Sessione recente =
+      // si riusa così com'è e l'operazione naviga a clic; sessione ferma = login.
+      if (this.servicesUrl && runOpts.noProbe) {
+        probe = { state: "viva", status: null, message: "riusata senza controllo" } as PortaleProbe;
+        this.log(`${name}: sessione recente, nessun controllo (giro a clic)`);
+      } else if (this.servicesUrl) {
         this.stats.probes++;
         probe = await this.check(b, this.servicesUrl);
         this.log(`${name}: controllo ${probe.state}${probe.app ? `/${probe.app}` : ""}`);

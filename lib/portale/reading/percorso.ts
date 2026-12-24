@@ -35,6 +35,8 @@ export const PERCORSO_PATHS = {
   /** Arrivo con il servizio disponibile (Portale vero, 23/12 sera): il menu dell'app. */
   patentiMenu: "/RichiestaPatenti/menu/LoadMenu_execute.action",
   supeMenu: "/prenotazione/menu/LoadMenu_execute.action",
+  /** Menu di SUPE raggiunto dal suo «HOME» (Portale vero 24/12 10:15). */
+  supeMenuHome: "/prenotazione/menu/LoadMenu.action",
   sedute: "/prenotazione/disponibilitaSessioneEsameEP/Read_initDiniego.action",
   situazione: "/prenotazione/richiestaEmissioneDocumentoAbilitazioneEP/Read_initActionSituazioneCandidati.action",
   prenCandidato: "/prenotazione/prenotazioneCandidatoEP/Read_initAction.action",
@@ -359,12 +361,22 @@ function makePercorso(opts: PercorsoOpts) {
       };
       page.context().on("response", onResponse);
       try {
+        const p0Home = async (p: Page) => {
+          const r = await p.goto(`${origin}${PUBLIC_HOME_PATH}`, { waitUntil: "domcontentloaded" });
+          await p.waitForLoadState("load").catch(() => null);
+          await noteBlock(r);
+          const fw = await detectFirewallBlock(p, r?.status() ?? null);
+          if (fw) throw new Stop(`1 home: ${fw}`);
+          log("PASSO 1: home del Portale (inizio)");
+        };
         const hasServizi = async (p: Page) => (await p.locator("a[href]:visible").filter({ hasText: exactText("Accesso ai servizi") }).count()) > 0;
         /** Bottone «HOME» dell'area riservata (in alto, nella home pubblica da loggati). */
         const homeButton = (p: Page) => p.locator("a[href]:visible").filter({ hasText: /^\s*home\s*$/i }).first();
         /** Dalla home pubblica all'area riservata col bottone HOME, se il menu dei servizi non c'è già. */
         const toAreaRiservata = async (p: Page, step: string) => {
           if (await hasServizi(p)) return;
+          // «HOME» solo nella home pubblica del Portale, mai dentro un'app (24/12).
+          if (new URL(p.url()).pathname !== PUBLIC_HOME_PATH) throw new Stop(`${step}: «Accesso ai servizi» non c'è e non siamo nella home pubblica (${new URL(p.url()).pathname})`);
           const btn = homeButton(p);
           if (!(await btn.count())) throw new Stop(`${step}: né «Accesso ai servizi» né il bottone «HOME» nella pagina`);
           await pause();
@@ -393,7 +405,12 @@ function makePercorso(opts: PercorsoOpts) {
         };
         // Dopo il login il Portale può aprire la home pubblica (Tiziano, 24/12): si torna all'area
         // riservata col bottone HOME, a clic. Nessun indirizzo digitato.
-        if (!(await hasServizi(page))) await toAreaRiservata(page, "1");
+        // Browser appena aperto su una sessione riusata: si parte dalla home del Portale (l'unico indirizzo ammesso, all'inizio).
+        if (!page.url().startsWith(origin) && opts.only === "arrivo-situazione") {
+          await p0Home(page);
+        }
+        const giaInSupe = new URL(page.url()).pathname === PERCORSO_PATHS.supeMenu || new URL(page.url()).pathname === PERCORSO_PATHS.supeMenuHome;
+        if (!giaInSupe && !(await hasServizi(page))) await toAreaRiservata(page, "1");
 
         /** Clic su una voce visibile col testo esatto; nessuna voce = stop (mai l'indirizzo a mano). */
         const clickVoce = async (p: Page, text: string, step: string) => {
@@ -439,7 +456,26 @@ function makePercorso(opts: PercorsoOpts) {
           await expectAt(p, origin, landing, null, step);
         };
 
-        const solo = opts.only === "situazione" || opts.only === "arrivo-situazione";
+        // Giro del 24/12 (a clic): già nel menu di SUPE → «Situazione Candidati» a sinistra; altrimenti
+        // area riservata → «Accesso ai servizi» → «Sistema Unico Prenotazione Esame» (PIN se lo chiede).
+        // Richiesta patenti si salta: senza «HOME» nelle app e senza indirizzi digitati non se ne esce.
+        if (opts.only === "arrivo-situazione") {
+          if (!giaInSupe) await enterApp(page, "Sistema Unico Prenotazione Esame", [PERCORSO_PATHS.supeMenu, PERCORSO_PATHS.supeMenuHome], "3 SUPE");
+          steps.push({ step: "3 SUPE menu", path: new URL(page.url()).pathname, status: null, note: giaInSupe ? "già nel menu di SUPE" : undefined });
+          log(`PASSO 3 SUPE menu${giaInSupe ? " (già lì)" : ""}`);
+          await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");
+          const q = new URL(page.url()).searchParams.get("pageStatus");
+          const tables = await measureTables(page);
+          const labels = await page
+            .$$eval("label, th, legend, h1, h2, h3", (els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean))
+            .catch(() => [] as string[]);
+          const intestazioni = [...new Set(labels)].slice(0, 60).map(masked);
+          log(`ARRIVO Situazione Candidati: pageStatus=${q ?? "(assente)"}`);
+          steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
+          outcome = "completo";
+          return;
+        }
+        const solo = opts.only === "situazione";
         // «sedute-situazione» (giro delle 9:30): sedute + Situazione candidati, poi stop (niente pren. candidato, verbali).
         const fermaDopo5 = Boolean(opts.only);
         // 2. Richiesta patenti (col PIN). Due arrivi possibili: `index.jsp` («non disponibile») o il menu dell'app.
@@ -487,22 +523,6 @@ function makePercorso(opts: PercorsoOpts) {
         steps.push({ step: "3 SUPE menu", path: PERCORSO_PATHS.supeMenu, status: null });
         log("PASSO 3 SUPE menu");
         await snapshot(page, "3 SUPE menu");
-
-        // Giro del 24/12: dal menu fino a «Situazione Candidati» e stop, nessuna ricerca.
-        if (opts.only === "arrivo-situazione") {
-          await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");
-          const q = new URL(page.url()).searchParams.get("pageStatus");
-          // Solo le intestazioni della pagina (tabelle e campi), mascherate se non sono etichette; nessun valore.
-          const tables = await measureTables(page);
-          const labels = await page
-            .$$eval("label, th, legend, h1, h2, h3", (els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()).filter(Boolean))
-            .catch(() => [] as string[]);
-          const intestazioni = [...new Set(labels)].slice(0, 60).map(masked);
-          log(`ARRIVO Situazione Candidati: pageStatus=${q ?? "(assente)"}`);
-          steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
-          outcome = "completo";
-          return;
-        }
 
         // 4. Sedute d'esame.
         if (!solo) {
@@ -602,7 +622,7 @@ export async function runPercorsoSuSessione(
   opts: PercorsoOpts & { noLogin?: boolean } = {},
 ): Promise<PercorsoResult & { login: PortaleOpResult<void>["login"] }> {
   const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage });
-  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin });
+  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" });
   const net = session.traffic;
   const res = p.finish({
     mode: "login",
