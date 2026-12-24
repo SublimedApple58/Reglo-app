@@ -281,8 +281,21 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         if (e.children.length === 0 && /^\s*\d{3}[.\s]\d{3}[.\s]\d{3}\s*$/.test(e.textContent ?? "")) setText(e, shape(e.textContent ?? ""));
       }
       // Campi già compilati e bloccati (codice «Autoscuola», ufficio): si mascherano i valori.
+      const tutti = Array.from(document.querySelectorAll("body *"));
+      // Etichetta di un campo: il primo testo foglia che lo precede (al massimo 8 elementi prima).
+      const etichettaDi = (el: Element) => {
+        const k = tutti.indexOf(el);
+        for (let j = k - 1; j >= Math.max(0, k - 8); j--) {
+          const t = tutti[j].children.length === 0 ? (tutti[j].textContent ?? "").replace(/\s+/g, " ").trim() : "";
+          if (t) return t;
+        }
+        return "";
+      };
       for (const i of Array.from(document.querySelectorAll("input"))) {
         const el = i as HTMLInputElement;
+        // «Stato …» (Stato Richiesta della pratica, 24/12): è uno stato, non un dato di persona. Resta in chiaro
+        // solo se è fatto di lettere maiuscole e spazi (mai cifre o codici).
+        if (/^stato\b/i.test(etichettaDi(el)) && /^[A-Z][A-Z .'/-]{1,60}$/.test(el.value.trim())) continue;
         // Anche i campi modificabili già compilati dal Portale (es. «Causale» = nome utente, pagamenti 24/12).
         // Coperti per intero, non solo la forma (Marca Operativa del candidato, 24/12).
         if (["text", "", "email", "tel", "search"].includes(el.type) && el.value) setValue(el, "[coperto]");
