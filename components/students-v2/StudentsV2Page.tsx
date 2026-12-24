@@ -197,7 +197,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     });
   }, []);
 
-  const selection = React.useMemo(() => ({ selected, onToggle: toggle, onAll: (ids: string[] | null) => setSelected(new Set(ids ?? [])) }), [selected, toggle]);
+  const selection = React.useMemo(() => ({ selected, onToggle: toggle }), [selected, toggle]);
 
   const [panel, setPanel] = React.useState<Panel>(null);
   const [bulkMode, setBulkMode] = React.useState<"indefinite" | "date">("indefinite");

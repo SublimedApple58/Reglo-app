@@ -70,6 +70,29 @@ const Check = ({ size = 14 }: { size?: number }) => (
 
 export type RowSelect = { on: boolean; onToggle: () => void; label: string };
 
+/** Il volto è la casella: sulla riga sotto il mouse, o da selezionato, mostra la spunta. */
+export function SelectFace({ face, select, size = 18 }: { face: React.ReactNode; select?: RowSelect; size?: number }) {
+  if (!select) return <span className="flex-none">{face}</span>;
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={select.on}
+      aria-label={select.label}
+      className="v2-face"
+      onClick={(e) => {
+        e.stopPropagation();
+        select.onToggle();
+      }}
+    >
+      {face}
+      <span aria-hidden className="v2-face-check">
+        <Check size={size} />
+      </span>
+    </button>
+  );
+}
+
 export function DataRow({
   face,
   title,
@@ -127,26 +150,9 @@ export function DataRow({
       }
       className={cn("v2-item", onClick && "v2-row outline-none")}
     >
-      {select ? (
-        <button
-          type="button"
-          role="checkbox"
-          aria-checked={select.on}
-          aria-label={select.label}
-          className="v2-face"
-          onClick={(e) => {
-            e.stopPropagation();
-            select.onToggle();
-          }}
-        >
-          {face}
-          <span aria-hidden className="v2-face-check">
-            <Check size={18} />
-          </span>
-        </button>
-      ) : (
-        <span className={cn("flex-none", dimmed && "opacity-50")}>{face}</span>
-      )}
+      <span className={cn("flex flex-none", dimmed && "opacity-50")}>
+        <SelectFace face={face} select={select} />
+      </span>
       <span className={cn("min-w-0 flex-1", dimmed && "opacity-50")}>
         <span className="block truncate text-[16px] leading-5 text-ink">{title}</span>
         {sub ? <span className={cn("mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2", action ? "truncate max-sm:line-clamp-2 max-sm:whitespace-normal" : "truncate")}>{sub}</span> : null}
@@ -182,32 +188,6 @@ export type DataCol<T> = {
 
 export type DataSort = { key: string; dir: 1 | -1 };
 
-/** Casella 24 della tabella: compare passando sulla riga, resta quando si sta selezionando. */
-function SelectBox({ on, mixed, visible, label, onClick }: { on: boolean; mixed?: boolean; visible: boolean; label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={mixed ? "mixed" : on}
-      aria-label={label}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick();
-      }}
-      className={cn(
-        "grid size-6 cursor-pointer place-items-center rounded-[6px] transition-[background-color,box-shadow,opacity] duration-150",
-        on || mixed ? "bg-ink text-white" : "bg-white shadow-[inset_0_0_0_1.5px_#b0b0b0]",
-        visible || on || mixed ? "opacity-100" : "opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
-      )}
-    >
-      {on ? <Check /> : mixed ? <span className="h-0.5 w-2.5 rounded-[1px] bg-white" /> : null}
-    </button>
-  );
-}
-
-/** Larghezza della colonna delle caselle (tabella vera e skeleton). */
-export const SELECT_COL = 44;
-
 /** Testo di cella: puntini e, solo se tagliato, il testo intero al passaggio. */
 export function TruncText({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
@@ -225,10 +205,10 @@ export function TruncText({ children, className }: { children: React.ReactNode; 
 }
 
 /** Prima cella: volto 40 e nome. */
-export function PersonCell({ face, name, sub }: { face?: React.ReactNode; name: React.ReactNode; sub?: React.ReactNode }) {
+export function PersonCell({ face, name, sub, select }: { face?: React.ReactNode; name: React.ReactNode; sub?: React.ReactNode; select?: RowSelect }) {
   return (
     <span className="flex min-w-0 items-center gap-3">
-      {face}
+      <SelectFace face={face} select={select} size={16} />
       <span className="min-w-0">
         <TruncText>{name}</TruncText>
         {sub ? <TruncText className="mt-0.5 text-[14px] leading-[18px] text-ink-2">{sub}</TruncText> : null}
@@ -260,12 +240,8 @@ export function DataTable<T>({
   initialSort?: DataSort | null;
   /** Righe mostrate (l'ordine vale su tutte). */
   limit?: number;
-  select?: {
-    selected: ReadonlySet<string>;
-    onToggle: (id: string) => void;
-    onAll: (ids: string[] | null) => void;
-    label: (row: T) => string;
-  };
+  /** La casella è il volto della prima cella (`PersonCell select`); mentre si seleziona il tocco sulla riga sceglie. */
+  select?: { selected: ReadonlySet<string>; onToggle: (id: string) => void };
   /** Dettaglio sotto la riga, se aperto. */
   expanded?: (row: T) => React.ReactNode;
   className?: string;
@@ -276,32 +252,17 @@ export function DataTable<T>({
   const sorted = by && sort ? [...rows].sort((a, b) => ((x, y) => (x < y ? -1 : x > y ? 1 : 0) * sort.dir)(by(a), by(b))) : rows;
   const visible = limit ? sorted.slice(0, limit) : sorted;
   const selecting = Boolean(select && select.selected.size > 0);
-  const allOn = Boolean(select && rows.length > 0 && rows.every((r) => select.selected.has(rowKey(r))));
   // numeri: al primo tocco dal più alto; nomi e testi: dalla A
   const toggle = (c: DataCol<T>) => setSort((cur) => (cur?.key === c.key ? { key: c.key, dir: cur.dir === 1 ? -1 : 1 } : { key: c.key, dir: c.right ? -1 : 1 }));
   return (
     <table className={cn("v2-table v2-data-table w-full table-fixed border-collapse text-left", className)} data-testid={testId}>
       <colgroup>
-        {select ? <col style={{ width: SELECT_COL }} /> : null}
         {cols.map((c) => (
           <col key={c.key} style={{ width: c.width }} />
         ))}
       </colgroup>
       <thead>
-        <tr className="group border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
-          {select ? (
-            <th className="py-3 align-middle">
-              <span className="-my-1 block">
-                <SelectBox
-                  on={allOn}
-                  mixed={selecting && !allOn}
-                  visible={selecting}
-                  label={allOn ? "Togli la selezione" : "Seleziona tutti"}
-                  onClick={() => select.onAll(allOn ? null : rows.map(rowKey))}
-                />
-              </span>
-            </th>
-          ) : null}
+        <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
           {cols.map((c, i) => {
             const active = sort?.key === c.key;
             return (
@@ -346,13 +307,8 @@ export function DataTable<T>({
                 data-on={on || isOn?.(row) || undefined}
                 onPointerEnter={onHover && !selecting ? () => onHover(row) : undefined}
                 onClick={selecting && select ? () => select.onToggle(id) : onRow ? () => onRow(row) : undefined}
-                className={cn("group h-[var(--row-table)] border-b border-[#ebebeb] text-[16px] leading-5 text-ink", (onRow || select) && "v2-row")}
+                className={cn("h-[var(--row-table)] border-b border-[#ebebeb] text-[16px] leading-5 text-ink", (onRow || select) && "v2-row")}
               >
-                {select ? (
-                  <td className="align-middle">
-                    <SelectBox on={on} visible={selecting} label={select.label(row)} onClick={() => select.onToggle(id)} />
-                  </td>
-                ) : null}
                 {cols.map((c, i) => {
                   const sub = c.sub?.(row);
                   return (
@@ -365,7 +321,7 @@ export function DataTable<T>({
               </tr>
               {more ? (
                 <tr className="border-b border-[#ebebeb]">
-                  <td colSpan={cols.length + (select ? 1 : 0)} className="pb-5 pt-1">
+                  <td colSpan={cols.length} className="pb-5 pt-1">
                     {more}
                   </td>
                 </tr>

@@ -11,7 +11,7 @@ import * as React from "react";
 
 import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
-import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, SELECT_COL, type DataCol } from "@/components/ui/v2/data";
+import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
 import { SkBar, SkBlock, SkCircle, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
@@ -59,11 +59,7 @@ export function Empty({ title, sub }: { title: string; sub?: string }) {
  * Sul telefono è sempre una lista.
  */
 
-export type Selection = {
-  selected: ReadonlySet<string>;
-  onToggle: (id: string) => void;
-  onAll: (ids: string[] | null) => void;
-};
+export type Selection = { selected: ReadonlySet<string>; onToggle: (id: string) => void };
 
 /** «Mostra altri 50» in fondo; cambiando vista si riparte dai primi (il componente è della vista). */
 function usePaged(total: number) {
@@ -173,7 +169,8 @@ const hoursLook = (st: Student): RowFace => ({ sub: pathSub(st), value: hoursOf(
 const readyLook = (st: Student): RowFace => ({ sub: st.licenseCategory ? pathLabel(st) : contactOf(st), value: hoursOf(st).label });
 const unpaidLook = (st: Student): RowFace => ({
   sub: [st.licenseCategory ? pathLabel(st) : null, st.bookingBlocked ? "prenotazioni bloccate" : null].filter(Boolean).join(" · ") || contactOf(st),
-  value: st.manualUnpaidLabel || (st.manualUnpaid === 1 ? "1 guida" : `${st.manualUnpaid ?? 0} guide`),
+  // «da pagare» lo dice già la vista
+  value: (st.manualUnpaidLabel || (st.manualUnpaid === 1 ? "1 guida" : `${st.manualUnpaid ?? 0} guide`)).replace(/ da pagare$/, ""),
   strong: true,
 });
 
@@ -217,7 +214,9 @@ export function PhaseList({
 /** Pronti per l'esame e Guide da pagare: liste, conta un solo dato. */
 export function OpsList({ kind, list, order, select, onOpen }: { kind: LeadFilter; list: Student[]; order: StudentNameOrder; select?: Selection; onOpen: (id: string) => void }) {
   if (!list.length) return <Empty title={kind === "ready" ? "Nessuno pronto per l'esame" : "Nessuna guida da pagare"} />;
-  return <StudentList list={list} order={order} look={kind === "ready" ? readyLook : unpaidLook} select={select} onOpen={onOpen} />;
+  // da pagare: prima chi ne ha di più
+  const rows = kind === "unpaid" ? [...list].sort((a, b) => (b.manualUnpaid ?? 0) - (a.manualUnpaid ?? 0)) : list;
+  return <StudentList list={rows} order={order} look={kind === "ready" ? readyLook : unpaidLook} select={select} onOpen={onOpen} />;
 }
 
 /** La Pratica: più dati da confrontare, quindi tabella con le colonne ordinabili. */
@@ -246,7 +245,13 @@ function PracticeTable({
         label: "Allievo",
         width: showTodo ? "26%" : "34%",
         sortBy: (st) => nameOf(st, order).toLocaleLowerCase("it"),
-        cell: (st) => <PersonCell face={<Face name={nameOf(st, order)} userId={st.id} size={40} />} name={nameOf(st, order)} />,
+        cell: (st) => (
+          <PersonCell
+            face={<Face name={nameOf(st, order)} userId={st.id} size={40} />}
+            name={nameOf(st, order)}
+            select={select ? { on: select.selected.has(st.id), onToggle: () => select.onToggle(st.id), label: `Seleziona ${nameOf(st, order)}` } : undefined}
+          />
+        ),
       },
       { key: "path", label: "Patente", width: "15%", muted: true, sortBy: (st) => (st.licenseCategory ? pathLabel(st) : "~"), cell: (st) => (st.licenseCategory ? pathLabel(st) : "—") },
       { key: "progress", label: "Ore di guida", width: "13%", sortBy: (st) => hoursOf(st).ratio, cell: (st) => <span className="tabular-nums">{hoursOf(st).label}</span> },
@@ -269,7 +274,7 @@ function PracticeTable({
         },
       });
     return c;
-  }, [list, order, instructors]);
+  }, [list, order, instructors, select]);
   return (
     <div className={s.fadeIn}>
       <DataTable
@@ -280,7 +285,7 @@ function PracticeTable({
         limit={shown}
         onRow={(st) => onOpen(st.id)}
         onHover={(st) => prefetchProfile(st.id)}
-        select={select ? { ...select, label: (st) => `Seleziona ${nameOf(st, order)}` } : undefined}
+        select={select}
       />
       {more}
     </div>
@@ -861,9 +866,9 @@ function SkRows({ n }: { n: number }) {
 }
 
 /** La Pratica vuota: tabella sul desktop, lista sul telefono. */
-export function ListSkeleton({ selectable = true }: { selectable?: boolean }) {
+export function ListSkeleton() {
   const desktop = useIsDesktop();
-  if (desktop) return <SkTable lead={selectable ? SELECT_COL : undefined} cols={["26%", "15%", "13%", "17%", "auto"]} rows={9} />;
+  if (desktop) return <SkTable cols={["26%", "15%", "13%", "17%", "auto"]} rows={9} />;
   return (
     <div aria-busy="true" aria-label="Caricamento degli allievi">
       <SkRows n={10} />

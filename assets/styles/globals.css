@@ -1019,7 +1019,7 @@ body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-ct
     background-color 150ms cubic-bezier(0.2, 0, 0, 1);
 }
 @media (hover: hover) {
-  .v2-face:hover .v2-face-check {
+  .v2-row:hover .v2-face-check {
     opacity: 1;
   }
 }
