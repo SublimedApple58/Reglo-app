@@ -375,14 +375,46 @@ function makePercorso(opts: PercorsoOpts) {
         };
         const hasServizi = async (p: Page) => (await p.locator("a[href]:visible").filter({ hasText: exactText("Accesso ai servizi") }).count()) > 0;
         /** Bottone «HOME» dell'area riservata (in alto, nella home pubblica da loggati). */
-        const homeButton = (p: Page) => p.locator("a[href]:visible").filter({ hasText: /^\s*home\s*$/i }).first();
+        // Il bottone «HOME» del Portale vero è un'IMMAGINE (24/12 10:19): lo si riconosce dalla scritta,
+        // dall'immagine (alt/title/file) o dalla posizione subito prima di «PROFILO». Si marca e si clicca.
+        const markHome = (p: Page) =>
+          p
+            .evaluate(() => {
+              const vis = (e: Element) => {
+                const r = (e as HTMLElement).getBoundingClientRect();
+                return r.width > 0 && r.height > 0;
+              };
+              const as = [...document.querySelectorAll("a[href]")].filter(vis);
+              const sig = (a: Element) => {
+                const img = a.querySelector("img");
+                return [a.textContent ?? "", a.getAttribute("title") ?? "", img?.getAttribute("alt") ?? "", img?.getAttribute("title") ?? "", (img?.getAttribute("src") ?? "").split("/").pop() ?? ""]
+                  .join(" ")
+                  .toLowerCase();
+              };
+              const pick = (a: Element, how: string) => {
+                a.setAttribute("data-reglo-home", "1");
+                return how;
+              };
+              const byText = as.find((a) => /^\s*home\s*$/i.test(a.textContent ?? ""));
+              if (byText) return pick(byText, "scritta");
+              const byImg = as.find((a) => a.querySelector("img") && /(^|[^a-z])home/.test(sig(a)));
+              if (byImg) return pick(byImg, "immagine");
+              const i = as.findIndex((a) => /profilo/.test(sig(a)));
+              if (i > 0) return pick(as[i - 1], "accanto a PROFILO");
+              // Diagnosi senza dati: i soli nomi dei file immagine dei link visibili.
+              return `nessuno; immagini dei link: ${as.map((a) => (a.querySelector("img")?.getAttribute("src") ?? "").split("/").pop()).filter(Boolean).slice(0, 15).join(", ")}`;
+            })
+            .catch(() => "nessuno");
+        const homeButton = (p: Page) => p.locator("a[data-reglo-home='1']").first();
         /** Dalla home pubblica all'area riservata col bottone HOME, se il menu dei servizi non c'è già. */
         const toAreaRiservata = async (p: Page, step: string) => {
           if (await hasServizi(p)) return;
           // «HOME» solo nella home pubblica del Portale, mai dentro un'app (24/12).
           if (new URL(p.url()).pathname !== PUBLIC_HOME_PATH) throw new Stop(`${step}: «Accesso ai servizi» non c'è e non siamo nella home pubblica (${new URL(p.url()).pathname})`);
+          const how = await markHome(p);
+          log(`PASSO ${step}: bottone HOME riconosciuto da: ${how}`);
           const btn = homeButton(p);
-          if (!(await btn.count())) throw new Stop(`${step}: né «Accesso ai servizi» né il bottone «HOME» nella pagina`);
+          if (!(await btn.count())) throw new Stop(`${step}: né «Accesso ai servizi» né il bottone «HOME» nella pagina (${how})`);
           await pause();
           const resp = await clickAndWait(p, btn);
           await noteBlock(resp);
@@ -496,6 +528,7 @@ function makePercorso(opts: PercorsoOpts) {
         const SUPE_VOCE = "Sistema Unico Prenotazione Esame";
         const supeVoce = page.locator("a[href]:visible").filter({ hasText: exactText(SUPE_VOCE) }).first();
         const viaSupe = (await supeVoce.count()) > 0;
+        if (!viaSupe) await markHome(page);
         const voce3 = viaSupe ? supeVoce : homeButton(page);
         if (!viaSupe && !(await voce3.count())) throw new Stop("3: nel menu di Richiesta patenti né «Sistema Unico Prenotazione Esame» né «HOME»");
         await pause();
