@@ -2,7 +2,7 @@
 
 /**
  * Allievi v2 — dati della lista: una GET (`/api/autoscuole/students/bootstrap`)
- * e «Da fare oggi» (`/api/autoscuole/fascicolo-todo`), in parallelo.
+ * e «Da fare» (`/api/autoscuole/fascicolo-todo`), in parallelo.
  *
  * La cache vive nel modulo, una per autoscuola: tornando sulla scheda Allievi la
  * lista è già lì (niente skeleton) e si aggiorna sotto senza toccare lo schermo
@@ -128,11 +128,11 @@ export function useStudentsData(companyId: string | null, gestionale: boolean, a
 
 /* ── fasi dell'ultima visita, per lo skeleton (niente salti all'arrivo dei dati) ── */
 
-export type TabStub = { v: string; label: string; right?: boolean };
-const TABS_KEY = "reglo-students-v2-tabs";
+export type TabStub = { v: string; label: string };
+const TABS_KEY = "reglo-students-v2-tabs-2";
 export function rememberTabs(tabs: TabStub[]) {
   try {
-    window.localStorage.setItem(TABS_KEY, JSON.stringify(tabs.map(({ v, label, right }) => ({ v, label, right }))));
+    window.localStorage.setItem(TABS_KEY, JSON.stringify(tabs.map(({ v, label }) => ({ v, label }))));
   } catch {
     /* solo una comodità */
   }
@@ -166,23 +166,5 @@ export function lastLead(): boolean {
     return window.localStorage.getItem(LEAD_KEY) === "1";
   } catch {
     return false;
-  }
-}
-
-/* Le capsule-filtro (pronti, da pagare) dell'ultima visita, per disegnarle anche nello skeleton. */
-const QUICK_KEY = "reglo-students-v2-quick";
-export function rememberQuick(labels: string[]) {
-  try {
-    window.localStorage.setItem(QUICK_KEY, JSON.stringify(labels));
-  } catch {
-    /* solo una comodità */
-  }
-}
-export function lastQuick(): string[] {
-  try {
-    const raw = JSON.parse(window.localStorage.getItem(QUICK_KEY) ?? "[]") as unknown;
-    return Array.isArray(raw) ? raw.filter((x): x is string => typeof x === "string").slice(0, 2) : [];
-  } catch {
-    return [];
   }
 }

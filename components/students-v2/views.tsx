@@ -35,7 +35,7 @@ import {
   type Student,
 } from "./model";
 import { prefetchProfile } from "./profile-cache";
-import { lastLead, lastQuick, lastTabs, type TabStub } from "./students-cache";
+import { lastLead, lastTabs, type TabStub } from "./students-cache";
 import s from "./students.module.css";
 
 const PAGE = 50;
@@ -53,7 +53,7 @@ export function Empty({ title, sub }: { title: string; sub?: string }) {
 /*
  * Regola unica (Tiziano, 24/12/2026; componenti in `components/ui/v2/data.tsx`):
  * - LISTA dove di ognuno conta un solo dato: In attesa (quando si è iscritto), Teoria (l'esame),
- *   Patentati, Pronti per l'esame (le ore), Guide da pagare (quante), Ex allievi;
+ *   Patentati, Ex allievi;
  * - TABELLA dove ci sono più dati da confrontare: Pratica (patente, ore, istruttore, da fare) e
  *   Cancellazioni tardive (guida, cosa è successo, istruttore).
  * Sul telefono è sempre una lista.
@@ -175,14 +175,6 @@ const theoryLook = (st: Student): RowFace => {
   return { sub: pathSub(st, null, unpaidOf(st)), value: exam.label, strong: exam.strong };
 };
 const hoursLook = (st: Student): RowFace => ({ sub: pathSub(st, null, unpaidOf(st)), value: hoursOf(st).label });
-/** Pronti per l'esame: lo dice già la vista, sotto il nome basta la patente. */
-const readyLook = (st: Student): RowFace => ({ sub: st.licenseCategory ? pathLabel(st) : contactOf(st), value: hoursOf(st).label });
-const unpaidLook = (st: Student): RowFace => ({
-  sub: [st.licenseCategory ? pathLabel(st) : null, st.bookingBlocked ? "prenotazioni bloccate" : null].filter(Boolean).join(" · ") || contactOf(st),
-  // «da pagare» lo dice già la vista
-  value: unpaidOf(st)?.replace(/ da pagare$/, ""),
-  strong: true,
-});
 
 /** In Teoria prima gli esami che arrivano, dal più vicino; poi chi deve fissarlo, infine i passati. */
 function byExam(list: Student[]) {
@@ -219,14 +211,6 @@ export function PhaseList({
   if (!list.length) return <Empty title={emptyTitle} />;
   if (phase === "pratica" && desktop) return <PracticeTable list={list} order={order} instructors={instructors} select={select} onOpen={onOpen} />;
   return <StudentList list={rows} order={order} look={phase === "teoria" ? theoryLook : hoursLook} shape={phase === "pratica" ? "allievi-pratica-lista" : undefined} select={select} onOpen={onOpen} />;
-}
-
-/** Pronti per l'esame e Guide da pagare: liste, conta un solo dato. */
-export function OpsList({ kind, list, order, select, onOpen }: { kind: LeadFilter; list: Student[]; order: StudentNameOrder; select?: Selection; onOpen: (id: string) => void }) {
-  if (!list.length) return <Empty title={kind === "ready" ? "Nessuno pronto per l'esame" : "Nessuna guida da pagare"} />;
-  // da pagare: prima chi ne ha di più
-  const rows = kind === "unpaid" ? [...list].sort((a, b) => (b.manualUnpaid ?? 0) - (a.manualUnpaid ?? 0)) : list;
-  return <StudentList list={rows} order={order} look={kind === "ready" ? readyLook : unpaidLook} select={select} onOpen={onOpen} />;
 }
 
 /** La Pratica: più dati da confrontare, quindi tabella con le colonne ordinabili. */
@@ -324,8 +308,6 @@ function urgentOf(st: Student): string | null {
 
 /* ── Testa della lista: UNA card protagonista (gerarchia del mobile); i numeri stanno nelle capsule ── */
 
-export type LeadFilter = "ready" | "unpaid";
-
 function examWhen(at: Date) {
   const now = new Date();
   const a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
@@ -356,8 +338,8 @@ export function hasLead(students: Student[]) {
 
 /**
  * In cima solo una cosa che si FA, mai un filtro (review 1b, 23/12/2026): l'esame di teoria più vicino,
- * che apre la scheda di quell'allievo. «Pronti per l'esame» e «Da pagare» sono filtri: stanno tra le
- * capsule (`QuickFilters`), con lo stato acceso sulla capsula stessa e la X per toglierlo.
+ * che apre la scheda di quell'allievo. «Pronti per l'esame» e «Guide da pagare» sono filtri: stanno nel
+ * pulsante filtri (24/12/2026).
  */
 export function StudentsLead({ students, order, onOpen }: { students: Student[]; order: StudentNameOrder; onOpen: (id: string) => void }) {
   const exam = React.useMemo(() => soonestExam(students), [students]);
@@ -373,35 +355,6 @@ export function StudentsLead({ students, order, onOpen }: { students: Student[];
         </span>
       </button>
     </div>
-  );
-}
-
-/** Quanti sono i pronti e chi ha guide da pagare (per le capsule-filtro). */
-export function quickCounts(students: Student[]) {
-  let ready = 0;
-  let unpaid = 0;
-  for (const st of students) {
-    if (st.examReady && st.studentPhase === "PRATICA") ready++;
-    if ((st.manualUnpaid ?? 0) > 0) unpaid++;
-  }
-  return { ready, unpaid };
-}
-
-/**
- * Capsule-filtro della Pratica: spente col filo (diverse dalle fasi), accese nere con la X.
- * Un tocco accende, la X (o un altro tocco) spegne.
- */
-export function QuickFilterPill({ label, n, on, onToggle }: { label: string; n: number; on: boolean; onToggle: () => void }) {
-  return (
-    <button type="button" aria-pressed={on} className={cn(s.phx, s.qf, on && s.qfOn)} onClick={onToggle} aria-label={on ? `Togli il filtro ${label}` : `Filtra: ${label}`}>
-      {label}
-      <span className={s.num}>{n}</span>
-      {on ? (
-        <span aria-hidden className={s.qfX}>
-          <CloseGlyph size={10} />
-        </span>
-      ) : null}
-    </button>
   );
 }
 
@@ -433,6 +386,7 @@ export function SeatsBar({ quiz }: { quiz: QuizCtx }) {
 
 export function AwaitingList({
   list,
+  filtered,
   order,
   quiz,
   granting,
@@ -440,12 +394,15 @@ export function AwaitingList({
   onOpen,
 }: {
   list: Student[];
+  /** Ricerca o filtri accesi: il vuoto non vuol dire che non c'è nessuno. */
+  filtered: boolean;
   order: StudentNameOrder;
   quiz: QuizCtx | null;
   granting: string | null;
   onGrant: (id: string) => void;
   onOpen: (id: string) => void;
 }) {
+  if (!list.length && filtered) return <Empty title="Nessun allievo con questi criteri" />;
   if (!list.length) return <Empty title="Nessun allievo in attesa" sub="Chi si iscrive dall'app e aspetta una licenza quiz compare qui." />;
   const noSeats = quiz !== null && quiz.available <= 0;
   return (
@@ -481,7 +438,7 @@ export function AwaitingList({
   );
 }
 
-/* ── Da fare oggi ───────────────────────────────────────────────────────── */
+/* ── Da fare ────────────────────────────────────────────────────────────── */
 
 export function TodayView({
   todo,
@@ -891,20 +848,20 @@ function GroupSkeleton() {
   );
 }
 
-/** Quello che lo skeleton ricorda dell'ultima visita: fasi, card in cima, capsule-filtro. */
-export type SkMemory = { tabs: TabStub[]; lead: boolean; quick: string[] };
-export const SK_DEFAULT: SkMemory = { tabs: [{ v: "pratica", label: "Pratica" }], lead: false, quick: [] };
+/** Quello che lo skeleton ricorda dell'ultima visita: fasi e card in cima. */
+export type SkMemory = { tabs: TabStub[]; lead: boolean };
+export const SK_DEFAULT: SkMemory = { tabs: [{ v: "pratica", label: "Pratica" }], lead: false };
 export function skMemory(): SkMemory {
-  return { tabs: lastTabs(), lead: lastLead(), quick: lastQuick() };
+  return { tabs: lastTabs(), lead: lastLead() };
 }
 
 /** Capsula fantasma larga quanto la vera: stesso testo (trasparente) dentro la stessa classe. */
-function SkPill({ label, right, outline }: { label: string; right?: boolean; outline?: boolean }) {
+function SkPill({ label }: { label: string }) {
   return (
     <span
       aria-hidden
-      className={cn(s.phx, right && s.phRight, "animate-[v2-pulse_1.4s_ease-in-out_infinite] [animation-delay:var(--sk-sync,0ms)]")}
-      style={{ color: "transparent", background: "#f2f2f2", boxShadow: outline ? "none" : undefined, cursor: "default" }}
+      className={cn(s.phx, "animate-[v2-pulse_1.4s_ease-in-out_infinite] [animation-delay:var(--sk-sync,0ms)]")}
+      style={{ color: "transparent", background: "#f2f2f2", cursor: "default" }}
     >
       {label}
       <span className={s.num} style={{ color: "transparent" }}>
@@ -951,15 +908,8 @@ export function StudentsSkeleton({ mem }: { mem: SkMemory }) {
         </div>
       ) : null}
       <div className={s.phases}>
-        {mem.tabs.filter((t) => !t.right).map((t) => (
+        {mem.tabs.map((t) => (
           <SkPill key={t.v} label={t.label} />
-        ))}
-        {mem.quick.length ? <span aria-hidden className={s.qfSep} /> : null}
-        {mem.quick.map((q) => (
-          <SkPill key={q} label={q} outline />
-        ))}
-        {mem.tabs.filter((t) => t.right).map((t) => (
-          <SkPill key={t.v} label={t.label} right />
         ))}
       </div>
       <DataBody>

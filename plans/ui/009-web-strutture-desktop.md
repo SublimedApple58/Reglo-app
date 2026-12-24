@@ -96,13 +96,16 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 24, confine fra i giorni (24/12, Tiziano: «non si distingue bene giorno per giorno»): respiro di 20 px e filo verticale fra i giorni in Settimana; `fitColumns` e `settle` tengono conto del respiro. Approvato, staging `3ad2a9b7`.
   - Fase 24, liste senza contenitore (24/12, Tiziano: il riquadro attorno alla lista è «orrendo», ed è un principio): via `.v2-tcard` da Allievi, Ore guida, Utenti e skeleton; via il riquadro da Quiz Patente, Dati anagrafici della scuola e Riepilogo costi del consorzio. Allievi su una colonna sola, sezioni titolo + righe (`Section`). Ex allievi: `dedupeFormerStudents` unisce le uscite ripetute senza guide. Backoffice escluso. Principio ribadito lo stesso giorno: colonna singola ovunque (anche Fascicolo nella scheda allievo, argomenti e temi di Aula e Sala quiz) e larghezza contenuta e centrata `--list-max` 1120 (Allievi, Utenti, Ore guida).
   - Fase 24, spazi e due soli modi (24/12, Tiziano: «meglio, ma ci sono 4 cose»): token `--sp-*` e `--row-*`, componenti `components/ui/v2/data.tsx` (`DataList`, `DataRow`, `DataTable`, `DataBody`, `DataSection`) su Allievi, Utenti, Ore guida, Quiz Patente, Istruttori, Veicoli, Segretaria. SOLO in locale.
-- **In attesa di Tiziano**: scelta fra le due stratificazioni di Allievi (A: fascia «Da fare» sopra le fasi; B: due viste «Allievi / Da fare»). Prove sul ramo locale `wip/allievi-strati` (`?strati=a|b`), mai da pubblicare così com'è. Niente staging prima della scelta.
+  - Fase 24, liste uniche (24/12, `63444f02`): lista e tabella uniche in tutta la web app, skeleton ed entrata unici, «Da fare» dice le guide da pagare. SOLO in locale.
+  - Fase 24, decisione su Allievi (24/12, Tiziano: A e B bocciate, ramo di prova cancellato): pill «Da fare», In attesa, Teoria, Pratica, Ex allievi; «Pronti per l'esame» e «Guide da pagare» nel pulsante filtri, col numero. SOLO in locale.
+  - Menu del profilo stile Airbnb (24/12): quattro gruppi, «Novità» una voce sola con elenco, via «Inizia a guadagnare». SOLO in locale.
+- **In attesa di Tiziano**: ok alle catture; risposta alla proposta su «Cancellazioni tardive» in Agenda e «Da fare» nella campanella (nessun codice prima). ⚠️ In locale «Cancellazioni tardive» non ha più un'entrata sul web: non pubblicare Allievi prima del passaggio in Agenda.
 - **In corso**: fase 24 (cornice A) su staging, in attesa del controllo di Tiziano. Prod solo col suo ok.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: niente da fare finché non arrivano indicazioni; per Road si aspettano le indicazioni di Tiziano (non toccarla). Mai produzione senza il suo ok.
+- **Prossimo passo**: con l'ok di Tiziano, «Cancellazioni tardive» in Agenda (`LateView` e `lateDetailPanel` da `students-v2/views.tsx` al pannello di `agenda-v3`), poi le notifiche del «Da fare». Road: non toccarla. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.

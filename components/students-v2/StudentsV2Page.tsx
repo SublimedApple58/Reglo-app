@@ -56,9 +56,9 @@ import { prefetchInvite, useInvite, useNewStudent } from "./sheets";
 import { AffiliateDialog } from "./dialog/AffiliateDialog";
 import { FormerDialog, prefetchFormer } from "./dialog/FormerDialog";
 import { StudentDialog } from "./dialog/StudentDialog";
-import { patchBoot, rememberLead, rememberQuick, rememberTabs, useStudentsData } from "./students-cache";
+import { patchBoot, rememberLead, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, OpsList, PhaseList, QuickFilterPill, quickCounts, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView, type LeadFilter } from "./views";
+import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -154,16 +154,17 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const theory = boot?.quiz?.phasesEnabled.includes("TEORIA") ?? false;
 
   const tabs = React.useMemo(() => {
-    const t: Array<{ v: View; label: string; n: number | null; right?: boolean }> = [];
-    if (gestionale) t.push({ v: "oggi", label: "Da fare oggi", n: todo?.count ?? null });
+    const t: Array<{ v: View; label: string; n: number | null }> = [];
+    if (gestionale) t.push({ v: "oggi", label: "Da fare", n: todo?.count ?? null });
     if (theory || allGroups.attesa.length) t.push({ v: "attesa", label: "In attesa", n: groups.attesa.length });
     if (theory || allGroups.teoria.length) t.push({ v: "teoria", label: "Teoria", n: groups.teoria.length });
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });
     if (allGroups.patentati.length) t.push({ v: "patentati", label: "Patentati", n: groups.patentati.length });
     if ((boot?.former.length ?? 0) > 0) t.push({ v: "ex", label: "Ex allievi", n: former.length });
-    if (late.length > 0 || (boot?.lateDecided?.length ?? 0) > 0 || view === "tardive") t.push({ v: "tardive", label: "Cancellazioni tardive", n: late.length, right: true });
+    // «Cancellazioni tardive» esce da Allievi e va in Agenda (Tiziano, 24/12/2026): la vista `tardive` resta
+    // qui sotto, senza pill, finché l'Agenda non la ospita. Non pubblicare prima di quel passo.
     return t;
-  }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, boot?.lateDecided?.length, former.length, late.length, view]);
+  }, [gestionale, todo?.count, theory, allGroups, groups, boot?.former.length, former.length]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
   const [skMem] = React.useState(skMemory);
   // una fase che sparisce (es. Patentati vuota) riporta alla Pratica
@@ -399,26 +400,18 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   if (panelContent) lastPanel.current = panelContent;
   const shownPanel = panelContent ?? lastPanel.current;
 
-  /* ── la card in cima come filtro (pronti, da pagare): accesa porta alla Pratica ── */
-  const quick = React.useMemo(() => quickCounts(boot?.students ?? []), [boot?.students]);
   // quello che lo skeleton della prossima apertura deve ricordare
   React.useEffect(() => {
     if (!boot) return;
-    rememberTabs(tabs.filter((t) => t.v !== "tardive" || late.length > 0));
+    rememberTabs(tabs);
     rememberLead(hasLead(boot.students));
-    rememberQuick([quick.ready > 0 ? "Pronti per l'esame" : null, quick.unpaid > 0 ? "Guide da pagare" : null].filter((x): x is string => x !== null));
-  }, [boot, tabs, late.length, quick]);
-  const leadOnly: LeadFilter | null = filters.onlyReady ? "ready" : filters.onlyUnpaid ? "unpaid" : null;
-  const setLeadOnly = React.useCallback((only: LeadFilter | null) => {
-    setFilters((f) => ({ ...f, onlyReady: only === "ready", onlyUnpaid: only === "unpaid" }));
-    if (only) setView("pratica");
-  }, []);
+  }, [boot, tabs]);
 
   const phasePill = (t: (typeof tabs)[number]) => (
     <button
       key={t.v}
       type="button"
-      className={cn(s.phx, t.v === view && s.on, t.right && s.phRight)}
+      className={cn(s.phx, t.v === view && s.on)}
       aria-current={t.v === view ? "page" : undefined}
       onClick={() => setView(t.v)}
     >
@@ -428,7 +421,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   );
 
   /* ── disegno ───────────────────────────────────────────────────────────── */
-  // un solo «pronto» per la pagina: dati degli allievi e, col Gestionale, le cose da fare (il numero in «Da fare oggi»)
+  // un solo «pronto» per la pagina: dati degli allievi e, col Gestionale, le cose da fare (il numero in «Da fare»)
   const pageReady = Boolean(boot) && (!gestionale || todo !== null || todoFailed);
   const nFilters = filterCount(filters);
   const body = (() => {
@@ -480,26 +473,22 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       case "attesa":
         return (
           <DataSection head={boot.quiz && theory ? <SeatsBar quiz={boot.quiz} /> : null}>
-            <AwaitingList list={groups.attesa} order={order} quiz={boot.quiz} granting={granting} onGrant={(id) => void grant(id)} onOpen={openStudent} />
+            <AwaitingList list={groups.attesa} filtered={Boolean(query.trim() || nFilters)} order={order} quiz={boot.quiz} granting={granting} onGrant={(id) => void grant(id)} onOpen={openStudent} />
           </DataSection>
         );
       default:
         return (
           <DataSection head={view === "teoria" && boot.quiz ? <SeatsBar quiz={boot.quiz} /> : null}>
-            {leadOnly && view === "pratica" ? (
-              <OpsList kind={leadOnly} list={groups.pratica} order={order} select={canSelect ? selection : undefined} onOpen={openStudent} />
-            ) : (
-              <PhaseList
-                phase={view}
-                list={groups[view]}
-                order={order}
-                instructors={instructorMap}
-                sort={sort}
-                select={canSelect ? selection : undefined}
-                onOpen={openStudent}
-                emptyTitle={query.trim() || nFilters ? "Nessun allievo con questi criteri" : EMPTY_TITLES[view]}
-              />
-            )}
+            <PhaseList
+              phase={view}
+              list={groups[view]}
+              order={order}
+              instructors={instructorMap}
+              sort={sort}
+              select={canSelect ? selection : undefined}
+              onOpen={openStudent}
+              emptyTitle={query.trim() || nFilters ? "Nessun allievo con questi criteri" : EMPTY_TITLES[view]}
+            />
           </DataSection>
         );
     }
@@ -546,19 +535,10 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       </div>
 
         {/* gerarchia del mobile: prima la cosa più importante, poi le fasi e le righe */}
-        {boot && !query.trim() && !leadOnly ? <StudentsLead students={boot.students} order={order} onOpen={(id) => openStudent(id)} /> : null}
+        {boot && !query.trim() && !filters.onlyReady && !filters.onlyUnpaid ? <StudentsLead students={boot.students} order={order} onOpen={(id) => openStudent(id)} /> : null}
 
         <nav className={s.phases} aria-label="Fasi">
-          {tabs.filter((t) => !t.right).map(phasePill)}
-          {/* filtri veloci della Pratica: capsule-filtro accanto alle fasi, mai card (review 1b) */}
-          {view === "pratica" && (quick.ready > 0 || quick.unpaid > 0 || leadOnly) ? <span aria-hidden className={s.qfSep} /> : null}
-          {view === "pratica" && (quick.ready > 0 || leadOnly === "ready") ? (
-            <QuickFilterPill label="Pronti per l'esame" n={quick.ready} on={leadOnly === "ready"} onToggle={() => setLeadOnly(leadOnly === "ready" ? null : "ready")} />
-          ) : null}
-          {view === "pratica" && (quick.unpaid > 0 || leadOnly === "unpaid") ? (
-            <QuickFilterPill label="Guide da pagare" n={quick.unpaid} on={leadOnly === "unpaid"} onToggle={() => setLeadOnly(leadOnly === "unpaid" ? null : "unpaid")} />
-          ) : null}
-          {tabs.filter((t) => t.right).map(phasePill)}
+          {tabs.map(phasePill)}
         </nav>
 
         {/* la chiave cambia solo con la vista: sfuma il contenuto, mai la pagina */}

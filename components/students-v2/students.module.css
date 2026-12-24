@@ -157,9 +157,6 @@
 .phx.on .num {
   color: rgba(255, 255, 255, 0.72);
 }
-.phRight {
-  margin-left: auto;
-}
 
 /* ── testa: protagonista + due secondarie ─────────────────────────────── */
 .lead {
@@ -280,41 +277,6 @@
 .strong {
   color: var(--ink);
   font-weight: 500;
-}
-/* capsule-filtro (pronti, da pagare): spente col filo per non sembrare fasi, accese nere con la X */
-.qf {
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line-strong, #dddddd);
-}
-.qf:hover {
-  background: #f7f7f7;
-  box-shadow: inset 0 0 0 1px #b0b0b0;
-}
-.qfOn,
-.qfOn:hover {
-  background: var(--ink);
-  color: #fff;
-  box-shadow: none;
-}
-.qfOn .num {
-  color: rgba(255, 255, 255, 0.72);
-}
-.qfX {
-  display: grid;
-  place-items: center;
-  width: 18px;
-  height: 18px;
-  margin-right: -6px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.18);
-}
-.qfSep {
-  flex: none;
-  width: 1px;
-  height: 24px;
-  align-self: center;
-  background: #dddddd;
-  margin: 0 4px;
 }
 /* pallino di stato positivo (pronto per l'esame): lime pieno, mai accanto al nero pieno */
 .okDot {
@@ -563,9 +525,6 @@
     gap: 24px;
     margin: 20px -16px 0;
     padding: 0 16px;
-  }
-  .phRight {
-    margin-left: 0;
   }
   .hero {
     flex-direction: column;

@@ -14,7 +14,7 @@ import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
-import { Btn, Check, IcoFilters, Menu, MenuItem, MenuSep, Sheet, TextLink, TipIconBtn, styles as s } from "./kit";
+import { Btn, Check, IcoCheck, IcoFilters, Menu, MenuItem, MenuSep, Sheet, TextLink, TipIconBtn, styles as s } from "./kit";
 
 /**
  * «Filtri» di tutta la web app: solo icona, come la lente della ricerca. Ogni
@@ -41,6 +41,8 @@ export type FilterEntry = {
   active: boolean;
   /** Separatore prima della voce (es. «Vista» dell'Agenda). */
   sepBefore?: boolean;
+  /** Si accende e si spegne sul posto, senza dialog: il menu resta aperto e a destra c'è la casella. `summary` = quanti sono. */
+  toggle?: () => void;
 };
 
 export function FilterMenuButton({
@@ -78,15 +80,25 @@ export function FilterMenuButton({
           {entries.map((e) => (
             <React.Fragment key={e.key}>
               {e.sepBefore && <MenuSep />}
-              <MenuItem
-                onClick={() => {
-                  setOpen(false);
-                  onPick(e.key);
-                }}
-                trailing={<span className={s.fsum}>{e.summary}</span>}
-              >
-                {e.label}
-              </MenuItem>
+              {e.toggle ? (
+                <button type="button" role="menuitemcheckbox" aria-checked={e.active} className={cn(s.mi, e.active && s.on)} onClick={e.toggle}>
+                  <span className={s.grow}>{e.label}</span>
+                  <span className={s.fsum}>{e.summary}</span>
+                  <span className={s.box}>
+                    <IcoCheck />
+                  </span>
+                </button>
+              ) : (
+                <MenuItem
+                  onClick={() => {
+                    setOpen(false);
+                    onPick(e.key);
+                  }}
+                  trailing={<span className={s.fsum}>{e.summary}</span>}
+                >
+                  {e.label}
+                </MenuItem>
+              )}
             </React.Fragment>
           ))}
           {active && (

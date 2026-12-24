@@ -20,7 +20,7 @@ import { fascicoloButtonClass } from "./fascicolo-ui";
 const EASE = [0.33, 1, 0.68, 1] as const;
 
 /**
- * REG-868 — «Da fare oggi» nella pagina Allievi (anteprime w04 da desktop,
+ * REG-868 — «Da fare» nella pagina Allievi (anteprime w04 da desktop,
  * w05 a 390 px). In alto, UNA card: i fascicoli completi che aspettano solo il
  * via (REG-866). Sotto, righe calme: cosa c'è da guardare e cosa scade.
  *

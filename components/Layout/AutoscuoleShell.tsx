@@ -24,11 +24,11 @@ import { SecondaryHeader } from "@/components/Layout/SecondaryHeader";
 import { SettingsPageSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
-import { IconCheck, IconChevronDown, IconKey, IconPlus, IconSchool, IconStar } from "@tabler/icons-react";
+import { IconCheck, IconChevronDown, IconKey, IconNews, IconPlus, IconSchool, IconSpeakerphone, IconStar } from "@tabler/icons-react";
 
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR, MENU_TITLE, MENU_TRANSITION } from "@/components/ui/v2/menu";
+import { MENU_CARD, MENU_ITEM, MENU_LINE, MENU_SEPARATOR, MENU_TITLE, MENU_TRANSITION } from "@/components/ui/v2/menu";
 
 import { companyAtom, companyListAtom, companyRefreshAtom } from "@/atoms/company.store";
 import { userSessionAtom } from "@/atoms/user.store";
@@ -70,8 +70,8 @@ import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuI
 import { cn } from "@/lib/utils";
 import { StudentNameOrderProvider } from "@/components/pages/Autoscuole/student-name-order-context";
 
-// Sezione "Novità" del menu utente (riattivata 2026-07-21).
-const SHOW_NOVITA = true;
+// L'ultima novità già vista su questo dispositivo: spegne il puntino lime nel menu.
+const NOVITA_SEEN_KEY = "reglo-novita-seen";
 
 // Annuncio "Richieste agenda in pausa": compare una volta al primo accesso web
 // (titolari/segretarie). Bumpando questa chiave si ri-mostra a tutti.
@@ -161,7 +161,15 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     return () => { window.removeEventListener("storage", handler); clearInterval(interval); };
   }, [isAgenda]);
   const isWideLayout = isAgenda && agendaStoredMode !== "classic";
-  const [novitaEntry, setNovitaEntry] = React.useState<NovitaEntryKey | null>(null);
+  const [novitaEntry, setNovitaEntry] = React.useState<NovitaEntryKey | "list" | null>(null);
+  const [novitaSeen, setNovitaSeen] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      setNovitaSeen(localStorage.getItem(NOVITA_SEEN_KEY) === NOVITA_ENTRIES[0].key);
+    } catch {
+      /* storage non disponibile: niente puntino */
+    }
+  }, []);
   const [comunicatoOpen, setComunicatoOpen] = React.useState(false);
   const [feedbackOpen, setFeedbackOpen] = React.useState(false);
   // Annuncio "Richieste agenda in pausa": null = chiuso, "splash" = auto-show al
@@ -411,21 +419,40 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   transition={MENU_TRANSITION}
                   className={cn(MENU_CARD, "w-[300px] origin-top-right")}
                 >
+                  {/* Quattro gruppi, come il menu del profilo di Airbnb (Tiziano, 24/12/2026).
+                      1. Gli strumenti di ogni giorno. */}
                   {aulaVisible ? (
-                    <>
-                      <DropdownMenuItem
-                        onSelect={() => {
-                          rememberAulaReturn();
-                          crossfadeTo(() => router.push(aulaHref));
-                        }}
-                        className={cn(MENU_ITEM, "font-medium")}
-                      >
-                        <IconSchool aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
-                        <span>Reglo Aula</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator className={MENU_SEPARATOR} />
-                    </>
+                  <DropdownMenuItem
+                    onSelect={() => {
+                      rememberAulaReturn();
+                      crossfadeTo(() => router.push(aulaHref));
+                    }}
+                    className={MENU_ITEM}
+                  >
+                    <IconSchool aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                    <span>Reglo Aula</span>
+                  </DropdownMenuItem>
                   ) : null}
+                  {!secretaryOnly &&
+                    (affiliateReduced ? (
+                      <LockedMenuItem feature="oreGuida" icon={<LineIcon name="clock" size={22} />} />
+                    ) : (
+                      <DropdownMenuItem onClick={() => openSection("/ore-guida")} className={MENU_ITEM}>
+                        <LineIcon name="clock" size={22} />
+                        <span>Ore guida</span>
+                      </DropdownMenuItem>
+                    ))}
+                  {!secretaryOnly &&
+                    (affiliateReduced ? (
+                      <LockedMenuItem feature="comunicato" icon={<IconSpeakerphone aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />} />
+                    ) : (
+                      <DropdownMenuItem onClick={() => setComunicatoOpen(true)} className={MENU_ITEM}>
+                        <IconSpeakerphone aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                        <span>Invia comunicato</span>
+                      </DropdownMenuItem>
+                    ))}
+                  {aulaVisible || !secretaryOnly ? <DropdownMenuSeparator className={MENU_LINE} /> : null}
+                  {/* 2. Come è fatta l'autoscuola e chi ci lavora. */}
                   <DropdownMenuItem onClick={() => openSection("?tab=settings")} className={MENU_ITEM}>
                     <LineIcon name="sliders" size={22} />
                     <span>Impostazioni dell&apos;account</span>
@@ -444,24 +471,24 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                   {affiliateReduced ? (
                     <LockedMenuItem feature="chiave" icon={<IconKey aria-hidden size={22} stroke={1.6} />} />
                   ) : null}
-                  {!secretaryOnly &&
-                    (affiliateReduced ? (
-                      <LockedMenuItem feature="oreGuida" icon={<LineIcon name="clock" size={22} />} />
-                    ) : (
-                      <DropdownMenuItem onClick={() => openSection("/ore-guida")} className={MENU_ITEM}>
-                        <LineIcon name="clock" size={22} />
-                        <span>Ore guida</span>
-                      </DropdownMenuItem>
-                    ))}
-                  {!secretaryOnly &&
-                    (affiliateReduced ? (
-                      <LockedMenuItem feature="comunicato" icon={<LineIcon name="bell" size={22} />} />
-                    ) : (
-                      <DropdownMenuItem onClick={() => setComunicatoOpen(true)} className={MENU_ITEM}>
-                        <LineIcon name="bell" size={22} />
-                        <span>Invia comunicato</span>
-                      </DropdownMenuItem>
-                    ))}
+                  <DropdownMenuSeparator className={MENU_LINE} />
+                  {/* 3. Reglo: cosa c'è di nuovo, aiuto, un parere. */}
+                  <DropdownMenuItem
+                    onClick={() => {
+                      setNovitaSeen(true);
+                      try {
+                        localStorage.setItem(NOVITA_SEEN_KEY, NOVITA_ENTRIES[0].key);
+                      } catch {
+                        /* storage non disponibile: il puntino torna */
+                      }
+                      setNovitaEntry("list");
+                    }}
+                    className={MENU_ITEM}
+                  >
+                    <IconNews aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                    <span className="flex-1 text-left">Novità</span>
+                    {novitaSeen ? null : <span role="status" aria-label="C'è una novità" className="size-2 flex-none rounded-full bg-brand" />}
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={() => openSection("/assistenza")} className={MENU_ITEM}>
                     <LineIcon name="chatDots" size={22} />
                     <span className="flex-1 text-left">Centro assistenza</span>
@@ -479,74 +506,34 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
                       <span>Lascia un feedback</span>
                     </DropdownMenuItem>
                   )}
-                  <DropdownMenuSeparator className={MENU_SEPARATOR} />
-                  {/*
-                    Teaser di chiusura del menu. **Sono due, e si scambiano.**
-
-                    Nel prototipo il referral sta in `sc-if oreUnlocked` e il
-                    boost in `sc-if menuLocked`: chi Reglo non ce l'ha non vede
-                    "guadagna il 10%" — che presuppone di essere già cliente —
-                    ma l'invito a scoprire cosa si sta perdendo. Sostituirlo per
-                    tutti toglierebbe il referral alle autoscuole clienti, che
-                    nel prototipo lo tengono.
-                  */}
+                  {/* Solo per la consorziata senza Reglo: l'invito ad attivarlo. */}
                   {affiliateReduced ? (
-                    <a
-                      href={ATTIVA_REGLO_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex cursor-pointer items-center justify-between gap-3.5 px-[18px] py-3 text-left transition-colors duration-200 ease-v2 hover:bg-tile"
-                    >
-                      <div className="min-w-0 flex-1 text-left">
-                        <div className="text-t-row text-ink">Dai un boost all&apos;autoscuola!</div>
-                        <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">
-                          Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai perdendo.
-                        </div>
-                      </div>
-                      <Image
-                        src="/images/menu/dai-un-boost.png"
-                        alt=""
-                        width={64}
-                        height={64}
-                        className="size-16 shrink-0 self-center object-contain"
-                      />
-                    </a>
-                  ) : (
-                    <div className="flex cursor-default items-center justify-between gap-3 px-[18px] py-3 text-left">
-                      <div className="min-w-0 flex-1 text-left">
-                        <div className="text-t-row text-ink">Inizia a guadagnare</div>
-                        <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">
-                          Fai conoscere Reglo ad un&apos;altra autoscuola e ricevi il 10%.
-                        </div>
-                      </div>
-                      <Image
-                        src="/images/menu/inizia-guadagnare.png"
-                        alt=""
-                        width={64}
-                        height={64}
-                        className="size-16 shrink-0 object-contain"
-                      />
-                    </div>
-                  )}
-                  {/* Novità: elenco delle ultime uscite, la più recente in nero. */}
-                  {SHOW_NOVITA && (
                     <>
-                      <DropdownMenuSeparator className={MENU_SEPARATOR} />
-                      <div className={MENU_TITLE}>Novità</div>
-                      {NOVITA_ENTRIES.map((item) => (
-                        <DropdownMenuItem
-                          key={item.key}
-                          onClick={() =>
-                            item.key === "agenda-pausa" ? setAgendaNewsView("splash") : setNovitaEntry(item.key)
-                          }
-                          className={cn(MENU_ITEM, "h-auto min-h-10 py-2 text-[14px] leading-[18px]", !item.latest && "text-ink-2")}
-                        >
-                          <span className="text-left">{item.title}</span>
-                        </DropdownMenuItem>
-                      ))}
+                      <DropdownMenuSeparator className={MENU_LINE} />
+                      <a
+                        href={ATTIVA_REGLO_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex cursor-pointer items-center justify-between gap-3.5 px-[18px] py-3 text-left transition-colors duration-200 ease-v2 hover:bg-tile"
+                      >
+                        <div className="min-w-0 flex-1 text-left">
+                          <div className="text-t-row text-ink">Dai un boost all&apos;autoscuola!</div>
+                          <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">
+                            Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai perdendo.
+                          </div>
+                        </div>
+                        <Image
+                          src="/images/menu/dai-un-boost.png"
+                          alt=""
+                          width={64}
+                          height={64}
+                          className="size-16 shrink-0 self-center object-contain"
+                        />
+                      </a>
                     </>
-                  )}
-                  <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                  ) : null}
+                  <DropdownMenuSeparator className={MENU_LINE} />
+                  {/* 4. Uscire, da solo in fondo. */}
                   <DropdownMenuItem onClick={() => signOutUser()} className={MENU_ITEM}>
                     <LineIcon name="logout" size={22} />
                     <span>Esci</span>
@@ -594,7 +581,16 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       {shellActive && <AutoscuoleNav variant="bottom" hidden={secondary} />}
 
       {/* Dialog dal menu hamburger */}
-      <NovitaDialog entry={novitaEntry} onClose={() => setNovitaEntry(null)} />
+      <NovitaDialog
+        entry={novitaEntry}
+        onEntry={(key) => {
+          if (key === "agenda-pausa") {
+            setNovitaEntry(null);
+            setAgendaNewsView("splash");
+          } else setNovitaEntry(key);
+        }}
+        onClose={() => setNovitaEntry(null)}
+      />
       <AgendaPauseNewsDialog
         open={agendaNewsView !== null}
         startWith={agendaNewsView ?? "splash"}

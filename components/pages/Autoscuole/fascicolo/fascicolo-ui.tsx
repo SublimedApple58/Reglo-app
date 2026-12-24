@@ -9,7 +9,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
 /**
- * REG-865 / REG-868 — i pezzi comuni di «Fascicolo» e «Da fare oggi», 1:1 con
+ * REG-865 / REG-868 — i pezzi comuni di «Fascicolo» e «Da fare», 1:1 con
  * le anteprime approvate (`plans/gestionale/anteprime-approvate/reg-844`,
  * `base-web.css`): un solo raggio da 18 px per card, campi, finestre e
  * miniature; bottoni a capsula alti 44; righe da 60 con il filo sottile;

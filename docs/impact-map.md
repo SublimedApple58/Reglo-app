@@ -642,7 +642,7 @@ autoscuole-reminders.ts → communications.ts →
 - → **Registrazione dall'app** (`student-register`): a modulo acceso nasce «In attesa» con `dossierGate = pending_review`
 - → **Notifications**: push `fascicolo_redo` e `fascicolo_approved`; recupero in `api/autoscuole/notifications` solo con `?supports=` e modulo acceso
 - → **App allievo** (`GET /api/autoscuole/me/fascicolo`): campi `gate`, `approvedAt`, `items[].redo`, `extraDocuments`. Se cambia la forma va aggiornato `reglo-mobile` (contratto in `fascicolo-web.md`)
-- ← **Lista allievi** (`AutoscuoleStudentsPage`): monta scheda, «Da fare oggi» e la finestra del via
+- ← **Lista allievi** (`AutoscuoleStudentsPage`): monta scheda, «Da fare» e la finestra del via
 - ⚠️ `gate-phase.ts`, `staff-view.ts`, `todo.ts`, `redo.ts` sono puri e li importa anche il browser: niente import del server lì dentro (con `gate.ts` la pagina si rompe con «global is not defined»)
 
 ### Controlli sui dati dell'allievo (REG-852, libreria comune)

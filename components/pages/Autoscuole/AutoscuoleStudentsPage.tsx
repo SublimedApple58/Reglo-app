@@ -1207,10 +1207,10 @@ export function AutoscuoleStudentsPage({
   // REG-823: Road nella scheda allievo vive dentro la tab «Guide».
   const companyForRoad = useAtomValueRoad(companyAtomRoad);
   const roadEnabled = isRoadEnabled(companyForRoad?.services ?? null);
-  // REG-865: fascicolo e «Da fare oggi» esistono solo a modulo «Gestionale»
+  // REG-865: fascicolo e «Da fare» esistono solo a modulo «Gestionale»
   // acceso. A modulo spento la pagina resta identica e non parte niente.
   const gestionaleEnabled = isGestionaleEnabled(companyForRoad?.services ?? null) && !affiliate;
-  // REG-868: «Da fare oggi» è una scheda della pagina Allievi, non una voce
+  // REG-868: «Da fare» è una scheda della pagina Allievi, non una voce
   // della barra in alto. Il numero accanto arriva con la lista (una lettura).
   const [listView, setListView] = React.useState<"all" | "todo">("all");
   const [todo, setTodo] = React.useState<FascicoloTodo | null>(null);
@@ -4203,7 +4203,7 @@ export function AutoscuoleStudentsPage({
                 { key: "all" as const, label: "Tutti", testId: "students-view-all" },
                 {
                   key: "todo" as const,
-                  label: todo && todo.count > 0 ? `Da fare oggi · ${todo.count}` : "Da fare oggi",
+                  label: todo && todo.count > 0 ? `Da fare · ${todo.count}` : "Da fare",
                   testId: "students-view-todo",
                 },
               ]}

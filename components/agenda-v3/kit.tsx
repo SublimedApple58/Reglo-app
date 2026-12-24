@@ -65,7 +65,7 @@ export const IcoDots = ({ size = 20, className }: IconProps) => (
     <circle cx="19" cy="12" r="1.8" />
   </svg>
 );
-const IcoCheck = () => (
+export const IcoCheck = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m5 12 5 5 9-10" />
   </svg>
@@ -552,7 +552,9 @@ export function Menu({
   React.useLayoutEffect(() => {
     if (!open || !anchor.current) return;
     const r = anchor.current.getBoundingClientRect();
-    setPos({ top: r.bottom + 8, right: window.innerWidth - r.right });
+    // da telefono il bottone non è sul bordo: il menu si sposta quanto basta per restare intero nello schermo
+    const max = window.innerWidth - (ref.current?.offsetWidth ?? 0) - 16;
+    setPos({ top: r.bottom + 8, right: Math.max(0, Math.min(window.innerWidth - r.right, max)) });
   }, [open, anchor]);
 
   React.useEffect(() => {

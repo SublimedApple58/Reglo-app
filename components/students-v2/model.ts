@@ -140,7 +140,7 @@ export const phaseOf = (s: Student) => s.studentPhase ?? "PRATICA";
 /* ── filtri, ricerca, ordine ────────────────────────────────────────────── */
 
 export type Sort = "recent" | "name";
-/** `onlyReady` e `onlyUnpaid` non si salvano: li accendono le card in evidenza o il filtro, per la sessione. */
+/** `onlyReady` e `onlyUnpaid` non si salvano: li accende il pulsante filtri, per la sessione. */
 export type ListFilters = PersistedStudentFilters & { onlyReady: boolean; onlyUnpaid?: boolean };
 
 export const filterCount = (f: ListFilters) =>
@@ -154,8 +154,8 @@ export function applyFilters(list: Student[], f: ListFilters): Student[] {
       (!f.transmission.length || f.transmission.includes(s.transmission ?? "")) &&
       (!f.location.length || f.location.includes(s.defaultLocationId ?? NO_VALUE)) &&
       (!f.instructor.length || f.instructor.includes(s.assignedInstructorId ?? NO_VALUE)) &&
-      // «Solo pronti per l'esame» vale per la Pratica, l'unica fase in cui c'è
-      (!f.onlyReady || phaseOf(s) !== "PRATICA" || Boolean(s.examReady)) &&
+      // pronti per l'esame di guida: solo in Pratica
+      (!f.onlyReady || (phaseOf(s) === "PRATICA" && Boolean(s.examReady))) &&
       (!f.onlyUnpaid || (s.manualUnpaid ?? 0) > 0),
   );
 }

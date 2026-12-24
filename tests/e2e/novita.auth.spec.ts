@@ -9,21 +9,21 @@ test.describe("Novità — pagellino", () => {
     test.setTimeout(120_000);
     await page.goto("/it/user/autoscuole?tab=students");
 
-    const item = page.getByRole("menuitem", { name: "Pagellino personalizzabile" });
+    const item = page.getByRole("menuitem", { name: "Novità" });
     await expect(async () => {
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Menu" }).click();
       await expect(item).toBeVisible({ timeout: 3_000 });
     }).toPass({ timeout: 60_000 });
 
-    // In cima alla timeline c'è la voce più recente (card QR, REG-451), poi il pagellino.
-    const entries = page.getByRole("menuitem").filter({ hasText: /Card QR dell'istruttore|Pagellino personalizzabile|Foto e firme digitali/ });
-    await expect(entries.nth(0)).toHaveText("Card QR dell'istruttore");
-    await expect(entries.nth(1)).toHaveText("Pagellino personalizzabile");
-
+    // Una sola voce nel menu: apre l'elenco, dalla più recente (card QR, REG-451, poi il pagellino).
     await item.click();
     const dialog = page.getByTestId("novita-dialog");
     await expect(dialog).toBeVisible();
+    const entries = dialog.getByRole("button").filter({ hasText: /Card QR dell'istruttore|Pagellino personalizzabile|Foto e firme digitali/ });
+    await expect(entries.nth(0)).toContainText("Card QR dell'istruttore");
+    await expect(entries.nth(1)).toContainText("Pagellino personalizzabile");
+    await entries.nth(1).click();
     await expect(dialog.getByText("13 settembre 2026")).toBeVisible();
     await expect(dialog.getByText("Il pagellino è tuo")).toBeVisible();
     await expect(dialog.getByText("Come si configura")).toBeVisible();
@@ -40,7 +40,7 @@ test.describe("Novità — pagellino", () => {
   test("card QR dell'istruttore: dialog e CTA verso gli istruttori @novita", async ({ page }) => {
     test.setTimeout(120_000);
     await page.goto("/it/user/autoscuole?tab=students");
-    const item = page.getByRole("menuitem", { name: "Card QR dell'istruttore" });
+    const item = page.getByRole("menuitem", { name: "Novità" });
     await expect(async () => {
       await page.keyboard.press("Escape");
       await page.getByRole("button", { name: "Menu" }).click();
@@ -48,6 +48,7 @@ test.describe("Novità — pagellino", () => {
     }).toPass({ timeout: 60_000 });
     await item.click();
     const dialog = page.getByTestId("novita-dialog");
+    await dialog.getByRole("button", { name: /Card QR dell'istruttore/ }).click();
     await expect(dialog.getByText("Card QR dell'istruttore")).toBeVisible();
     await expect(dialog.getByText("Ispirazioni da grande schermo 🍿")).toBeVisible();
     await expect(dialog.locator("img")).toHaveCount(7);

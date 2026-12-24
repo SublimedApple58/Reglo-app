@@ -1,13 +1,13 @@
 # Fascicolo web della segreteria (REG-865, REG-866, REG-868, REG-965)
 
-La scheda «Fascicolo» del dettaglio allievo, la lista «Da fare oggi», «Dai il via» (approvazione del fascicolo), «Chiedi di rifare» e, dal REG-965, il caricamento e la compilazione delle voci da parte della segreteria. Tutto dietro il modulo «Gestionale» ([gestionale-module.md](gestionale-module.md)): a modulo spento non c'è nessuna scheda, le route rispondono 403 e niente cambia. Solo titolare e admin.
+La scheda «Fascicolo» del dettaglio allievo, la lista «Da fare», «Dai il via» (approvazione del fascicolo), «Chiedi di rifare» e, dal REG-965, il caricamento e la compilazione delle voci da parte della segreteria. Tutto dietro il modulo «Gestionale» ([gestionale-module.md](gestionale-module.md)): a modulo spento non c'è nessuna scheda, le route rispondono 403 e niente cambia. Solo titolare e admin.
 
 Piano e decisioni: `plans/gestionale/reg-865-965-fascicolo-web.md`.
 
 ## Cosa vede la segreteria
 
 - **Scheda «Fascicolo»** (`StudentFascicoloTab`, dentro il dettaglio allievo di `AutoscuoleStudentsPage`): una card in alto che dice una cosa sola (cosa c'è da confermare, cosa manca, oppure «Fascicolo completo» con «Dai il via»), poi tre gruppi di righe in sola lettura: dati, documenti, firme. Una riga si apre in una finestra (`FascicoloEntryDialog`) con immagini e campi.
-- **«Da fare oggi»** (`FascicoloTodoList`, in cima alla lista allievi): da dare il via, via in sospeso, da guardare, in scadenza, rimandate all'allievo.
+- **«Da fare»** (`FascicoloTodoList`, in cima alla lista allievi): da dare il via, via in sospeso, da guardare, in scadenza, rimandate all'allievo.
 - **«Dai il via»** (`GiveGoDialog`), anche per più allievi insieme.
 
 ## Lettura: una GET, una vista pura
@@ -15,15 +15,15 @@ Piano e decisioni: `plans/gestionale/reg-865-965-fascicolo-web.md`.
 | Cosa | Dove |
 |---|---|
 | `GET /api/students/{id}/fascicolo` → `{ fascicolo }` | `app/api/students/[studentUserId]/fascicolo/route.ts`. È una GET e non una server action: le action vanno in fila dietro a quelle della pagina, una GET parte subito |
-| `GET /api/autoscuole/fascicolo-todo` → la lista «Da fare oggi» | `app/api/autoscuole/fascicolo-todo/route.ts` |
+| `GET /api/autoscuole/fascicolo-todo` → la lista «Da fare» | `app/api/autoscuole/fascicolo-todo/route.ts` |
 | Query (una decina, qualunque sia il numero di allievi) | `lib/autoscuole/fascicolo/staff-rows.ts` (`fetchFascicoloRows`, `assembleStaffFascicolo`) |
 | Immagini (URL firmati di 5 minuti) e nomi di chi ha confermato | `lib/autoscuole/fascicolo/load-staff-fascicolo.ts` (`loadStaffFascicolo`, `loadFascicoloTodo`, `loadGoReadiness`) |
 | Vista, **file puro** | `lib/autoscuole/fascicolo/staff-view.ts` (`buildStaffFascicolo` → `StaffFascicolo`) |
-| «Da fare oggi», **file puro** | `lib/autoscuole/fascicolo/todo.ts` (`buildFascicoloTodo`) |
+| «Da fare», **file puro** | `lib/autoscuole/fascicolo/todo.ts` (`buildFascicoloTodo`) |
 
 `StaffFascicolo` contiene: `lead` (la card), `sections` (le righe), `entries` (le finestre), `reviews` (da confermare, in ordine), `missing`, `sentBack`, `awaitingGo`, `studentPhase` e **`ready`**.
 
-**`ready` = fascicolo completo**: niente da confermare, niente che manca, niente rimandato. È l'unica regola che decide se il via si può dare: la usano la card, «Da fare oggi» e il server.
+**`ready` = fascicolo completo**: niente da confermare, niente che manca, niente rimandato. È l'unica regola che decide se il via si può dare: la usano la card, «Da fare» e il server.
 
 Dal REG-965 ogni voce ha la sua finestra **anche quando manca** (prima esisteva solo se l'allievo l'aveva caricata), con:
 - `uploads`: gli spazi per le immagini (`slot`, `label`, `cta` «Carica» / «Sostituisci», `url`);
@@ -70,7 +70,7 @@ Una foto caricata dalla segreteria è già verificata (`photoVerifiedKey`); nell
 - Chi **si registra dall'app** nasce «In attesa» con il cancello chiuso, qualunque sia «Chi si registra dall'app parte da». L'app non lo fa entrare nella home finché la segreteria non approva.
 - Approvare e dare il via sono **un gesto solo**. L'impostazione decide la fase: Teoria o Foglio rosa → ci passa da solo; «In attesa» → la sceglie la segreteria (anche lasciarlo «In attesa»: approvato entra comunque nella home).
 - Chi non è mai passato dal cancello (`dossierGate` null) non viene mai bloccato dall'app.
-- **REG-872, allievi già iscritti all'accensione**: il cancello si **ricava** (`effectiveDossierGate`, `existing-students.ts`) dalla scelta dell'autoscuola. Con `skip` è sempre aperto (anche se un Primo accesso vecchio l'aveva chiuso). Con `dossier` è chiuso finché non c'è il via. Lo leggono la route dell'app, «Da fare oggi», la scheda, «Dai il via» e il cambio fase. Le firme su carta valgono come fatte: contratto e, per i minorenni, firma del genitore. Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
+- **REG-872, allievi già iscritti all'accensione**: il cancello si **ricava** (`effectiveDossierGate`, `existing-students.ts`) dalla scelta dell'autoscuola. Con `skip` è sempre aperto (anche se un Primo accesso vecchio l'aveva chiuso). Con `dossier` è chiuso finché non c'è il via. Lo leggono la route dell'app, «Da fare», la scheda, «Dai il via» e il cambio fase. Le firme su carta valgono come fatte: contratto e, per i minorenni, firma del genitore. Vedi [allievi-gia-iscritti.md](allievi-gia-iscritti.md).
 
 ### Il via anche a fascicolo incompleto, e la revoca (REG-981)
 
@@ -80,9 +80,9 @@ Decisioni di Tiziano (17/12/2026), al posto della regola di REG-965 («il via so
   - `approveStudentsDossier` («Dai il via», singolo e in blocco): `loadGoReadiness` serve solo a scegliere la push. A fascicolo incompleto `fascicolo_approved` dice «Puoi entrare nell'app. Nel fascicolo manca ancora qualcosa: lo trovi in home.» con `data.incomplete: true`;
   - `updateStudentPhase` (cambio fase dal Riepilogo): apre il cancello senza leggere il fascicolo.
 - **Revoca** (`revokeStudentDossierGo`, `revokeDossier` in `gate.ts`): cancello `pending_review`, approvazione svuotata, `dossierRevokedAt` / `dossierRevokedById` / `dossierRevokeNote` (facoltativa, max 300). Push `fascicolo_revoked` («L'autoscuola ha sospeso il tuo accesso: completa il fascicolo per rientrare.»). Solo a chi ha il via e il fascicolo attivo: non ai già iscritti con «Lasciali come sono» (REG-872). Restano fase, `enrolledAt` e guide prenotate. Al via successivo la revoca si svuota.
-- **Vista della segreteria**: `StaffFascicolo.canRevoke` e `revoked` (`on`, `by`, `note`); in «Da fare oggi» `sentBack[].canRevoke`.
+- **Vista della segreteria**: `StaffFascicolo.canRevoke` e `revoked` (`on`, `by`, `note`); in «Da fare» `sentBack[].canRevoke`.
 - **App**: `GET /api/autoscuole/me/fascicolo` ha `access` (`waiting_go` / `inside` / `revoked`) e `outstanding` (`todo`, `redo`, `waiting`). Contratto: `plans/gestionale/reg-981-contratto-api.md`.
-- **Pagina** (REG-981, Fase 3): «Dai il via» è acceso anche a fascicolo incompleto, solo dalla scheda (il dialog dice cosa manca, `goNote`); in «Da fare oggi» il via in blocco resta per i soli completi e «Via in sospeso» apre il fascicolo. «Blocca app» (`BlockAppDialog`, revoca con nota) è un bottone secondario nella card della scheda e, da computer, nelle righe «In attesa dell'allievo»; solo se manca o è rimandato qualcosa (`canRevoke`, ricontrollato dal server). Dopo il blocco la card dice «App bloccata da Nome · data» con la nota. Con l'app bloccata il server rifiuta le nuove prenotazioni dell'allievo e, dal 17/12/2026, anche i quiz: avvio e risposte dall'app e dalla sala quiz, e l'accesso in sala col codice quiz (`APP_BLOCKED`, `lib/autoscuole/fascicolo/app-block.ts`; elenco degli endpoint nel contratto `plans/gestionale/reg-981-contratto-api.md` §6). Restano aperti il fascicolo, le guide già prenotate e le letture dei quiz (risultati, statistiche, teoria).
+- **Pagina** (REG-981, Fase 3): «Dai il via» è acceso anche a fascicolo incompleto, solo dalla scheda (il dialog dice cosa manca, `goNote`); in «Da fare» il via in blocco resta per i soli completi e «Via in sospeso» apre il fascicolo. «Blocca app» (`BlockAppDialog`, revoca con nota) è un bottone secondario nella card della scheda e, da computer, nelle righe «In attesa dell'allievo»; solo se manca o è rimandato qualcosa (`canRevoke`, ricontrollato dal server). Dopo il blocco la card dice «App bloccata da Nome · data» con la nota. Con l'app bloccata il server rifiuta le nuove prenotazioni dell'allievo e, dal 17/12/2026, anche i quiz: avvio e risposte dall'app e dalla sala quiz, e l'accesso in sala col codice quiz (`APP_BLOCKED`, `lib/autoscuole/fascicolo/app-block.ts`; elenco degli endpoint nel contratto `plans/gestionale/reg-981-contratto-api.md` §6). Restano aperti il fascicolo, le guide già prenotate e le letture dei quiz (risultati, statistiche, teoria).
 - Chi ha già una fase **la tiene** quando viene approvato (`keepsPhaseOnApproval`, in `gate-phase.ts`: file puro, lo importa anche il browser). Riceve la push `fascicolo_approved`, non un cambio fase.
 
 ### «Primo accesso» nel cancello (REG-965)
@@ -150,14 +150,14 @@ Solo push. Il recupero nell'elenco dell'app (`GET /api/autoscuole/notifications`
 
 | File | Ruolo |
 |---|---|
-| `lib/autoscuole/fascicolo/staff-view.ts`, `todo.ts`, `redo.ts`, `redo-content.ts`, `gate-phase.ts` | Regole pure: vista, «Da fare oggi», richieste di rifare, impronta del contenuto, fase all'approvazione |
+| `lib/autoscuole/fascicolo/staff-view.ts`, `todo.ts`, `redo.ts`, `redo-content.ts`, `gate-phase.ts` | Regole pure: vista, «Da fare», richieste di rifare, impronta del contenuto, fase all'approvazione |
 | `lib/autoscuole/fascicolo/staff-rows.ts`, `load-staff-fascicolo.ts` | Letture |
 | `lib/autoscuole/fascicolo/gate.ts`, `first-access-gate.ts` | Cancello, approvazione, «Primo accesso» |
 | `lib/autoscuole/fascicolo/existing-students.ts`, `existing-students-server.ts` | REG-872: già iscritti all'accensione, cancello ricavato, contratto su carta |
 | `lib/autoscuole/fascicolo/notifications.ts` | Recupero delle due push |
 | `lib/actions/autoscuole-fascicolo.actions.ts` | Foto guardata, firma del genitore guardata, via; scelta del titolare sui già iscritti (REG-872) |
 | `app/api/students/[studentUserId]/fascicolo`, `redo/[target]`, `documents/uploads/file`, `media/[kind]` | Route |
-| `app/api/autoscuole/fascicolo-todo` | «Da fare oggi» |
+| `app/api/autoscuole/fascicolo-todo` | «Da fare» |
 | `components/pages/Autoscuole/fascicolo/*` | `StudentFascicoloTab`, `FascicoloEntryDialog`, `FascicoloTodoList`, `GiveGoDialog`, `ExistingStudentsDialog` (REG-872), `fascicolo-save.ts`, `fascicolo-upload.ts`, `fascicolo-ui.tsx` |
 | `components/ui/drag-segmented.tsx` | Segmented trascinabile; dal REG-965 accetta `value: null` (niente scelto) |
 
@@ -171,7 +171,7 @@ Solo push. Il recupero nell'elenco dell'app (`GET /api/autoscuole/notifications`
 
 ## Test
 
-- `tests/unit/autoscuole/fascicolo-staff.test.ts`: vista, `ready`, «Da fare oggi»
+- `tests/unit/autoscuole/fascicolo-staff.test.ts`: vista, `ready`, «Da fare»
 - `tests/unit/autoscuole/fascicolo-gate.test.ts`, `fascicolo-first-access.test.ts`, `fascicolo-redo.test.ts`, `fascicolo-notifications.test.ts`, `fascicolo-route-status.test.ts`
 - `tests/integration/autoscuole/reg981-go-and-revoke.test.ts`: il via a fascicolo incompleto (tre strade) e la revoca
 - `tests/unit/autoscuole/fascicolo-access.test.ts`: `access` e `outstanding` per l'app

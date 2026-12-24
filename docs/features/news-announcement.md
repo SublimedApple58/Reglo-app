@@ -35,6 +35,8 @@ Design 1:1 dal prototipo `News.html` (fatto dall'utente). Nessun asset video: le
 
 ## Changelog Novità (`NovitaDialog`)
 
+> Dal 24/12/2026 nel menu del profilo c'è una sola voce «Novità»: apre l'elenco (`entry="list"`, titolo e data), poi la scheda con la freccia per tornare. Il puntino lime si accende se la prima voce di `NOVITA_ENTRIES` non è mai stata vista (`reglo-novita-seen` in localStorage) e si spegne aprendo l'elenco. Una novità nuova va in cima, con la sua `date`.
+
 Le altre voci del menu hamburger → Novità sono schede statiche in `components/Layout/NovitaDialog.tsx` (`NOVITA_ENTRIES`, la prima con `latest: true` ha il pallino navy). Per aggiungerne una: nuova chiave in `NovitaEntryKey`, voce in cima a `NOVITA_ENTRIES` (spostando `latest`), blocco `entry === "<chiave>"` nel corpo e asset in `public/images/novita/`.
 
 - **Pagellino personalizzabile** (`pagellino`, REG-453, 2026-09-15): replica 1:1 del prototipo `Novita Pagellino.html` — data 13 settembre 2026, copertina `public/images/novita/pagellino.jpg` (ricavata dal PNG del prototipo: 1280px, JPEG), 3 passi e CTA "Vai al pagellino" → `?tab=settings&pane=evaluation`. L'header del dialog (padding 17px, X SVG da 13px) è stato allineato al prototipo per tutte le voci. e2e: `tests/e2e/novita.auth.spec.ts`.

@@ -7,7 +7,7 @@
 
 import * as React from "react";
 
-import { Btn, Choice, Switch } from "@/components/agenda-v3/kit";
+import { Btn, Choice } from "@/components/agenda-v3/kit";
 import { FilterChecklist, FilterDialog, FilterMenuButton, summaryOf, type FilterEntry } from "@/components/agenda-v3/filter-menu";
 import { DatePickerInput } from "@/components/ui/date-picker";
 
@@ -23,7 +23,7 @@ type Option = { value: string; label: string };
  * Ogni filtro si cambia nel suo dialog e si scrive con la CTA «Mostra N allievi»,
  * contata sulla bozza.
  */
-type FKey = "sort" | "license" | "transmission" | "instructor" | "location" | "ready" | "unpaid";
+type FKey = "sort" | "license" | "transmission" | "instructor" | "location";
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
 export function StudentFilters({
@@ -59,6 +59,9 @@ export function StudentFilters({
   const licOpts = licenses.map((l) => ({ value: l, label: l }));
   const trans = (t: string[]) => (t.length === 1 ? (t[0] === "manual" ? "Manuale" : "Automatico") : "Tutti");
 
+  const ready = countFor({ ...f, onlyReady: true });
+  const unpaid = countFor({ ...f, onlyUnpaid: true });
+
   const entries: FilterEntry[] = [
     { key: "sort", label: "Ordina per", summary: sort === "name" ? "Nome" : "Più recenti", active: false },
     ...(licenses.length > 1
@@ -69,8 +72,14 @@ export function StudentFilters({
       ? [{ key: "instructor", label: "Istruttore", summary: summaryOf(f.instructor, insOpts), active: f.instructor.length > 0 }]
       : []),
     ...(locations.length > 1 ? [{ key: "location", label: "Luogo", summary: summaryOf(f.location, locOpts), active: f.location.length > 0 }] : []),
-    { key: "ready", label: "Esame", summary: f.onlyReady ? "Solo pronti" : "Tutti", active: f.onlyReady },
-    { key: "unpaid", label: "Pagamenti", summary: f.onlyUnpaid ? "Solo da pagare" : "Tutti", active: Boolean(f.onlyUnpaid) },
+    // prima erano pill accanto alle fasi (Tiziano, 24/12/2026): si accendono qui, col numero di chi c'è
+    // nella fase aperta e con gli altri filtri; si sommano fra loro
+    ...(ready > 0 || f.onlyReady
+      ? [{ key: "ready", label: "Pronti per l'esame", summary: String(ready), active: f.onlyReady, sepBefore: true, toggle: () => onFilters({ ...f, onlyReady: !f.onlyReady }) }]
+      : []),
+    ...(unpaid > 0 || f.onlyUnpaid
+      ? [{ key: "unpaid", label: "Guide da pagare", summary: String(unpaid), active: Boolean(f.onlyUnpaid), sepBefore: !(ready > 0 || f.onlyReady), toggle: () => onFilters({ ...f, onlyUnpaid: !f.onlyUnpaid }) }]
+      : []),
   ];
 
   const pick = (key: string) => {
@@ -85,21 +94,15 @@ export function StudentFilters({
     setOpen(false);
   };
   const total = countFor(draft);
-  const title = { sort: "Ordina per", license: "Patente", transmission: "Cambio", instructor: "Istruttore", location: "Luogo", ready: "Esame", unpaid: "Pagamenti" }[k];
+  const title = { sort: "Ordina per", license: "Patente", transmission: "Cambio", instructor: "Istruttore", location: "Luogo" }[k];
   const resetDisabled =
     k === "sort"
       ? draftSort === "recent"
-      : k === "ready"
-        ? !draft.onlyReady
-        : k === "unpaid"
-          ? !draft.onlyUnpaid
-        : k === "transmission"
-          ? !draft.transmission.length
-          : !draft[k].length;
+      : k === "transmission"
+        ? !draft.transmission.length
+        : !draft[k].length;
   const reset = () => {
     if (k === "sort") setDraftSort("recent");
-    else if (k === "ready") set({ onlyReady: false });
-    else if (k === "unpaid") set({ onlyUnpaid: false });
     else set({ [k]: [] });
   };
 
@@ -134,14 +137,6 @@ export function StudentFilters({
               { value: "automatic", label: "Automatico" },
             ]}
           />
-        ) : k === "unpaid" ? (
-          <Switch checked={Boolean(draft.onlyUnpaid)} onChange={(v) => set({ onlyUnpaid: v })}>
-            Solo con guide da pagare
-          </Switch>
-        ) : k === "ready" ? (
-          <Switch checked={draft.onlyReady} onChange={(v) => set({ onlyReady: v })}>
-            Solo pronti per l&apos;esame
-          </Switch>
         ) : (
           <FilterChecklist
             options={k === "license" ? licOpts : k === "instructor" ? insOpts : locOpts}
