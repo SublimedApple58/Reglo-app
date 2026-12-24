@@ -856,7 +856,12 @@ function makePercorso(opts: PercorsoOpts) {
                 document.querySelectorAll("[data-reglo-r]").forEach((e) => e.removeAttribute("data-reglo-r"));
                 const els = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], [role=button]")).filter(vis);
                 const label = (e: Element) => norm((e as HTMLInputElement).value || e.textContent || e.querySelector("img")?.getAttribute("alt") || e.getAttribute("title"));
-                const hits = els.filter((e) => label(e) === norm(voce));
+                let hits = els.filter((e) => label(e) === norm(voce));
+                if (!hits.length) {
+                  // Tessere col titolo e una descrizione: testo esatto in un elemento interno, poi il cliccabile che lo contiene.
+                  const leaves = Array.from(document.querySelectorAll("body *")).filter((e) => e.children.length === 0 && norm(e.textContent) === norm(voce) && vis(e));
+                  hits = leaves.map((e) => e.closest("a, button, [role=button]")).filter((e): e is Element => Boolean(e));
+                }
                 if (!hits.length) return { ok: false, why: "non trovata" };
                 const e = hits[0];
                 const isLink = e.tagName === "A";
