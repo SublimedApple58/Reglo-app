@@ -3,8 +3,7 @@
 /** Lo skeleton totale del dialog: stesse colonne, sezioni e piede; si scambia tutto insieme (`Reveal`). */
 
 import * as React from "react";
-import { SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
-import { LessonItemSkeleton } from "@/components/ui/v2/lesson-item";
+import { SkBlock, SkCircle, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import p from "../profile.module.css";
 import { DialogFrame } from "./ProfileDialog";
 import d from "./dialog.module.css";
@@ -38,7 +37,7 @@ export function DialogSkeleton({
   tab?: "panoramica" | "guide" | "quiz" | "fascicolo";
 }) {
   const sync = useSkSync();
-  const rows = (n: number, state = false) => Array.from({ length: n }, (_, i) => <LessonItemSkeleton key={i} state={state} />);
+  const rows = (n: number, state = false) => <SkList n={n} face="tile" value={state} />;
   return (
     <DialogFrame
       style={sync}

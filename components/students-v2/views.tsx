@@ -12,7 +12,7 @@ import * as React from "react";
 import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
-import { SkBar, SkBlock, SkCircle, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock, SkCircle, SkList, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
 import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
@@ -116,6 +116,7 @@ function StudentList({
   look,
   select,
   onOpen,
+  shape,
 }: {
   list: Student[];
   order: StudentNameOrder;
@@ -123,12 +124,13 @@ function StudentList({
   look: (st: Student) => RowFace;
   select?: Selection;
   onOpen: (id: string) => void;
+  shape?: string;
 }) {
   const { shown, more } = usePaged(list.length);
   const selecting = Boolean(select && select.selected.size > 0);
   return (
     <div className={s.fadeIn}>
-      <DataList data-testid="students-list">
+      <DataList data-testid="students-list" shape={shape}>
         {list.slice(0, shown).map((st) => (
           <StudentRow
             key={st.id}
@@ -148,8 +150,8 @@ function StudentList({
 }
 
 /** Riga grigia: la cosa urgente in nero, poi patente. */
-function pathSub(st: Student, extra?: string | null) {
-  const todo = urgentOf(st);
+function pathSub(st: Student, extra?: string | null, first?: string | null) {
+  const todo = [first, urgentOf(st)].filter(Boolean).join(" · ");
   const rest = [st.licenseCategory ? pathLabel(st) : null, extra].filter(Boolean).join(" · ") || (todo ? "" : contactOf(st));
   return (
     <>
@@ -160,17 +162,25 @@ function pathSub(st: Student, extra?: string | null) {
   );
 }
 
+/** Guide da pagare in parole, se ne ha. */
+function unpaidOf(st: Student): string | null {
+  const n = st.manualUnpaid ?? 0;
+  if (n <= 0) return null;
+  return st.manualUnpaidLabel || (n === 1 ? "1 guida da pagare" : `${n} guide da pagare`);
+}
+
+/** «Da fare» (Teoria e Pratica) dice anche quante guide ha da pagare (Tiziano, 24/12/2026): prima quelle, poi il resto. */
 const theoryLook = (st: Student): RowFace => {
   const exam = theoryOf(st);
-  return { sub: pathSub(st), value: exam.label, strong: exam.strong };
+  return { sub: pathSub(st, null, unpaidOf(st)), value: exam.label, strong: exam.strong };
 };
-const hoursLook = (st: Student): RowFace => ({ sub: pathSub(st), value: hoursOf(st).label });
+const hoursLook = (st: Student): RowFace => ({ sub: pathSub(st, null, unpaidOf(st)), value: hoursOf(st).label });
 /** Pronti per l'esame: lo dice già la vista, sotto il nome basta la patente. */
 const readyLook = (st: Student): RowFace => ({ sub: st.licenseCategory ? pathLabel(st) : contactOf(st), value: hoursOf(st).label });
 const unpaidLook = (st: Student): RowFace => ({
   sub: [st.licenseCategory ? pathLabel(st) : null, st.bookingBlocked ? "prenotazioni bloccate" : null].filter(Boolean).join(" · ") || contactOf(st),
   // «da pagare» lo dice già la vista
-  value: (st.manualUnpaidLabel || (st.manualUnpaid === 1 ? "1 guida" : `${st.manualUnpaid ?? 0} guide`)).replace(/ da pagare$/, ""),
+  value: unpaidOf(st)?.replace(/ da pagare$/, ""),
   strong: true,
 });
 
@@ -208,7 +218,7 @@ export function PhaseList({
   const rows = React.useMemo(() => (phase === "teoria" && sort === "recent" ? byExam(list) : list), [phase, sort, list]);
   if (!list.length) return <Empty title={emptyTitle} />;
   if (phase === "pratica" && desktop) return <PracticeTable list={list} order={order} instructors={instructors} select={select} onOpen={onOpen} />;
-  return <StudentList list={rows} order={order} look={phase === "teoria" ? theoryLook : hoursLook} select={select} onOpen={onOpen} />;
+  return <StudentList list={rows} order={order} look={phase === "teoria" ? theoryLook : hoursLook} shape={phase === "pratica" ? "allievi-pratica-lista" : undefined} select={select} onOpen={onOpen} />;
 }
 
 /** Pronti per l'esame e Guide da pagare: liste, conta un solo dato. */
@@ -238,7 +248,7 @@ function PracticeTable({
     const instructorOf = (st: Student) => (st.assignedInstructorId ? instructors.get(st.assignedInstructorId) ?? "" : "");
     // mai una colonna di soli vuoti: Istruttore e Da fare ci sono solo se servono a qualcuno
     const showInstructor = list.some((st) => instructorOf(st));
-    const showTodo = list.some((st) => urgentOf(st));
+    const showTodo = list.some((st) => unpaidOf(st) || urgentOf(st));
     const c: Array<DataCol<Student>> = [
       {
         key: "name",
@@ -261,8 +271,11 @@ function PracticeTable({
       c.push({
         key: "todo",
         label: "Da fare",
-        sortBy: (st) => (urgentOf(st) ? 0 : 1),
+        // prima chi ha più guide da pagare, poi le altre urgenze
+        sortBy: (st) => ((st.manualUnpaid ?? 0) > 0 ? -(st.manualUnpaid ?? 0) : urgentOf(st) ? 0 : 1),
         cell: (st) => {
+          const unpaid = unpaidOf(st);
+          if (unpaid) return unpaid;
           const todo = urgentOf(st);
           if (!todo) return null;
           return (
@@ -272,6 +285,7 @@ function PracticeTable({
             </>
           );
         },
+        sub: (st) => (unpaidOf(st) ? urgentOf(st) : null),
       });
     return c;
   }, [list, order, instructors, select]);
@@ -279,6 +293,7 @@ function PracticeTable({
     <div className={s.fadeIn}>
       <DataTable
         testId="students-table"
+        shape="allievi-pratica"
         cols={cols}
         rows={list}
         rowKey={studentKey}
@@ -298,7 +313,7 @@ function isGoodNews(st: Student) {
   return !st.bookingBlocked && !st.neverAccessed && Boolean(st.examReady) && st.studentPhase === "PRATICA";
 }
 
-/** La cosa urgente della riga (blocco, mai entrato, pronto per l'esame); le guide da pagare stanno nella scheda e nella protagonista. */
+/** La cosa urgente della riga (blocco, mai entrato, pronto per l'esame); le guide da pagare le dice `unpaidOf`, prima di questa. */
 function urgentOf(st: Student): string | null {
   if (st.bookingBlocked)
     return st.bookingBlockReason === "unpaid_threshold" ? "Bloccato per guide non pagate" : "Prenotazioni bloccate";
@@ -848,41 +863,31 @@ export const IcoKey = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-/** Righe fantasma con le misure di `DataRow`. */
-function SkRows({ n }: { n: number }) {
-  return (
-    <DataList>
-      {Array.from({ length: n }).map((_, i) => (
-        <div key={i} className="v2-item">
-          <SkCircle size={48} />
-          <span className="min-w-0 flex-1">
-            <SkText w={[140, 120, 160, 132][i % 4]} line={20} h={14} />
-            <SkText w={[200, 160, 220, 180][i % 4]} line={18} h={11} className="mt-0.5" />
-          </span>
-        </div>
-      ))}
-    </DataList>
-  );
-}
-
-/** La Pratica vuota: tabella sul desktop, lista sul telefono. */
+/** La Pratica vuota: tabella sul desktop, lista sul telefono (la vista con cui si apre la pagina). */
 export function ListSkeleton() {
   const desktop = useIsDesktop();
-  if (desktop) return <SkTable cols={["26%", "15%", "13%", "17%", "auto"]} rows={9} />;
-  return (
-    <div aria-busy="true" aria-label="Caricamento degli allievi">
-      <SkRows n={10} />
-    </div>
-  );
+  if (desktop)
+    return (
+      <SkTable
+        shape="allievi-pratica"
+        rows={9}
+        cols={[
+          { label: "Allievo", width: "26%" },
+          { label: "Patente", width: "15%" },
+          { label: "Ore di guida", width: "13%" },
+          { label: "Istruttore", width: "17%" },
+          { label: "Da fare" },
+        ]}
+      />
+    );
+  return <SkList shape="allievi-pratica-lista" n={10} value />;
 }
 
 function GroupSkeleton() {
   return (
-    <div aria-busy="true">
-      <DataSection head={<SkText w={110} line={24} h={16} />}>
-        <SkRows n={4} />
-      </DataSection>
-    </div>
+    <DataSection head={<SkText w={110} line={24} h={16} />}>
+      <SkList n={4} />
+    </DataSection>
   );
 }
 

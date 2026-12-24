@@ -20,7 +20,7 @@ import { Button } from "@/components/ui/button";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { LineIcon } from "@/components/ui/line-icon";
-import { Reveal, SkBar, SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBar, SkBlock, SkCircle, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import { LeadCard } from "@/components/ui/v2";
 import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { cn } from "@/lib/utils";
@@ -282,17 +282,7 @@ function VoicePageSkeleton() {
           <span className={cn(H2, "block")}>
             <SkGhost className="align-top">Da richiamare</SkGhost>
           </span>
-          <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="v2-item">
-                <SkCircle size={48} />
-                <div className="min-w-0 flex-1">
-                  <SkBar w={120 + (i % 3) * 24} h={14} />
-                  <SkBar w={200} h={12} className="mt-2" />
-                </div>
-              </div>
-            ))}
-          </DataList>
+          <SkList shape="segretaria" n={4} className="!mt-[calc(var(--sp-title)-var(--row-inset))]" />
         </div>
         <div className="hidden lg:block">
           <div className="flex items-center gap-5">

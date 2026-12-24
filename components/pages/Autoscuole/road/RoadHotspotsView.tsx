@@ -19,7 +19,9 @@ import {
 } from "@/lib/autoscuole/road/client";
 import { IcoChev, IcoPrev } from "@/components/agenda-v3/kit";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { SkBar } from "@/components/ui/skeleton-v2";
+import { SkBar, SkList } from "@/components/ui/skeleton-v2";
+import { DataList, DataRow } from "@/components/ui/v2/data";
+import { LessonItem } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 import { loadInstructorOptions, loadLicenseOptions, loadRoutes, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
 import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle } from "./road-v2";
@@ -481,7 +483,6 @@ function drawExamRoutes(handle: RoadMapHandle, routes: RoadExamRoute[]) {
 // ─── pannello ───────────────────────────────────────────────────────────────
 
 /** Riga piatta senza fili: lo spazio e il fondo al passaggio bastano. */
-const ROW = "-mx-3 w-[calc(100%+24px)] cursor-pointer rounded-[14px] text-left transition-colors duration-150 ease-v2 hover:bg-[#f7f7f7]";
 
 /** Numero del punto: tondo nero come la puntina sulla mappa. */
 function PinNumber({ n, muted }: { n: number; muted?: boolean }) {
@@ -499,29 +500,22 @@ function PinNumber({ n, muted }: { n: number; muted?: boolean }) {
 
 function HotspotRow({ n, h, hot, onSelect }: { n: number; h: RoadHotspot; hot: boolean; onSelect: () => void }) {
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      data-testid="road-hotspot-row"
-      className={cn(ROW, "grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 px-3 py-3")}
-    >
-      <PinNumber n={n} />
-      <span className="min-w-0">
-        <span className="block truncate text-[16px] text-[#222222]">{h.street ?? h.label}</span>
-        <span className="mt-0.5 flex items-center gap-1.5 text-[14px] text-[#6a6a6a]">
+    <DataRow
+      testId="road-hotspot-row"
+      face={<PinNumber n={n} />}
+      title={h.street ?? h.label}
+      sub={
+        <>
           {/* il colore è il dato della mappa: rosso molti errori, arancio alcuni */}
-          <i className="block size-2 shrink-0 rounded-full" style={{ background: hot ? SENTIMENT_BAD : HOT_SOME }} aria-hidden />
-          <span className="truncate">
-            {h.label}
-            {h.examRoutes.length ? <span className="text-[#222222]"> · sul percorso d&apos;esame</span> : null}
-          </span>
-        </span>
-      </span>
-      <span className="text-right">
-        <b className="block text-[20px] font-semibold tabular-nums leading-6 text-[#222222]">{h.errors}</b>
-        <span className="block text-[14px] text-[#6a6a6a]">{h.students === 1 ? "1 allievo" : `${h.students} allievi`}</span>
-      </span>
-    </button>
+          <i className="mr-1.5 inline-block size-2 rounded-full align-middle" style={{ background: hot ? SENTIMENT_BAD : HOT_SOME }} aria-hidden />
+          {h.label} · {h.students === 1 ? "1 allievo" : `${h.students} allievi`}
+          {h.examRoutes.length ? <span className="text-ink"> · sul percorso d&apos;esame</span> : null}
+        </>
+      }
+      value={h.errors === 1 ? "1 errore" : `${h.errors} errori`}
+      strong
+      onClick={onSelect}
+    />
   );
 }
 
@@ -598,62 +592,41 @@ function HotspotDetailPanel({
       {!detail && !error ? (
         <div className="mt-6 grid gap-5" aria-hidden>
           <SkBar w={180} h={16} />
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="flex items-center gap-3">
-              <SkBar w={36} h={36} className="!rounded-full" />
-              <div className="grid flex-1 gap-2">
-                <SkBar w={`${55 - i * 8}%`} h={14} />
-                <SkBar w={`${35 - i * 5}%`} h={12} />
-              </div>
-            </div>
-          ))}
+          <SkList n={3} value />
         </div>
       ) : null}
 
       {detail ? (
         <div className={FADE}>
           <RoadSectionTitle title="Allievi che ci sbagliano" className="mt-6" />
-          <div className="mt-2">
+          <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
             {detail.students.map((s) => (
-              <Link
+              <DataRow
                 key={s.id}
+                testId="road-hotspot-student"
                 href={studentHref(locale, s.id)}
-                data-testid="road-hotspot-student"
-                className={cn(ROW, "flex min-h-16 items-center gap-3 px-3 py-2")}
-              >
-                <NameAvatar name={s.name ?? "Allievo"} userId={s.id} size={36} />
-                <span className="min-w-0 flex-1 truncate text-[16px] text-[#222222]">{s.name ?? "Allievo"}</span>
-                <span className="flex shrink-0 items-center gap-2 text-[14px] tabular-nums text-[#6a6a6a]">
-                  {s.errors === 1 ? "1 volta" : `${s.errors} volte`}
-                  <IcoChev size={16} />
-                </span>
-              </Link>
+                hrefLabel={s.name ?? "Allievo"}
+                face={<NameAvatar name={s.name ?? "Allievo"} userId={s.id} size={48} />}
+                title={s.name ?? "Allievo"}
+                value={s.errors === 1 ? "1 volta" : `${s.errors} volte`}
+              />
             ))}
-          </div>
+          </DataList>
 
           <RoadSectionTitle title="Le guide" className="mt-6" />
-          <div className="mt-2">
+          <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
             {detail.sessions.map((s) => (
-              <button
+              <LessonItem
                 key={s.id}
-                type="button"
+                testId="road-hotspot-session"
+                at={s.startedAt}
+                title={s.student?.name ?? "Allievo"}
+                sub={`${hhmm(s.startedAt)} · con ${s.instructor?.name ?? "istruttore"}`}
+                state={s.errors === 1 ? "1 errore" : `${s.errors} errori`}
                 onClick={() => onOpen(s.id, ids)}
-                data-testid="road-hotspot-session"
-                className={cn(ROW, "grid min-h-16 grid-cols-[76px_minmax(0,1fr)_auto_16px] items-center gap-3 px-3 py-2")}
-              >
-                <span className="whitespace-nowrap text-[14px] text-[#222222]">
-                  {shortDay(s.startedAt)}
-                  <small className="block text-[13px] tabular-nums text-[#6a6a6a]">{hhmm(s.startedAt)}</small>
-                </span>
-                <span className="min-w-0">
-                  <span className="block truncate text-[16px] text-[#222222]">{s.student?.name ?? "Allievo"}</span>
-                  <span className="block truncate text-[14px] text-[#6a6a6a]">con {s.instructor?.name ?? "istruttore"}</span>
-                </span>
-                <span className="text-[14px] tabular-nums text-[#6a6a6a]">{s.errors === 1 ? "1 errore" : `${s.errors} errori`}</span>
-                <IcoChev size={16} />
-              </button>
+              />
             ))}
-          </div>
+          </DataList>
           {detail.hiddenSessions > 0 ? (
             <p className="mt-3 text-[14px] text-[#6a6a6a]">
               {detail.hiddenSessions === 1 ? "Un'altra guida" : `Altre ${detail.hiddenSessions} guide`} di altri istruttori.

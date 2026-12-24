@@ -12,6 +12,7 @@ import {
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { Button } from "@/components/ui/button";
 import { IconDeviceDesktop } from "@tabler/icons-react";
 import { LineIcon } from "@/components/ui/line-icon";
@@ -196,29 +197,33 @@ export function SalaQuizSettingsPane() {
             Nessuna postazione collegata.
           </p>
         ) : (
-          <div className={FADE}>
+          <DataList className="!-mt-1">
             {stations.map((st) => (
-              <div key={st.id} data-testid="sala-quiz-station-row" className="flex min-h-20 items-center gap-4 py-3">
-                <span className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-[#f2f2f2] text-ink">
-                  <IconDeviceDesktop aria-hidden size={24} stroke={1.6} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[16px] leading-5 text-ink">{st.name}</span>
-                  <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2">{stationLine(st)}</span>
-                </span>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  onClick={() => {
-                    setRevokeFor(st);
-                    setRevokeOpen(true);
-                  }}
-                >
-                  Scollega
-                </Button>
-              </div>
+              <DataRow
+                key={st.id}
+                testId="sala-quiz-station-row"
+                face={
+                  <span className="grid size-12 place-items-center rounded-[12px] bg-[#f2f2f2] text-ink">
+                    <IconDeviceDesktop aria-hidden size={24} stroke={1.6} />
+                  </span>
+                }
+                title={st.name}
+                sub={stationLine(st)}
+                action={
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => {
+                      setRevokeFor(st);
+                      setRevokeOpen(true);
+                    }}
+                  >
+                    Scollega
+                  </Button>
+                }
+              />
             ))}
-          </div>
+          </DataList>
         )}
       </section>
 
@@ -226,22 +231,24 @@ export function SalaQuizSettingsPane() {
       {schede?.canRegenerate && schede.count > 0 ? (
         <section className={`mt-12 ${FADE}`} data-testid="sala-quiz-schede">
           <SectionHead title="Schede" />
-          <div className="flex min-h-20 items-center gap-4 py-3">
-            <span className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-[#f2f2f2] text-ink">
-              <LineIcon name="clipboard" size={24} />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[16px] leading-5 text-ink">{schede.count === 1 ? "1 scheda" : `${schede.count} schede`}</span>
-              <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2">
-                {schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "D'esame e per argomento"}
-              </span>
-            </span>
-            <span data-testid="sala-quiz-schede-regenerate">
-              <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
-                Rigenera
-              </Button>
-            </span>
-          </div>
+          <DataList className="!-mt-1">
+            <DataRow
+              face={
+                <span className="grid size-12 place-items-center rounded-[12px] bg-[#f2f2f2] text-ink">
+                  <LineIcon name="clipboard" size={24} />
+                </span>
+              }
+              title={schede.count === 1 ? "1 scheda" : `${schede.count} schede`}
+              sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "D'esame e per argomento"}
+              action={
+                <span data-testid="sala-quiz-schede-regenerate">
+                  <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
+                    Rigenera
+                  </Button>
+                </span>
+              }
+            />
+          </DataList>
         </section>
       ) : null}
 

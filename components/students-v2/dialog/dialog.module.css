@@ -352,6 +352,13 @@
 .more {
   margin-top: 16px;
 }
+/* le righe del dialog sono la lista di tutta la web app: titolo → righe a `--sp-title` */
+.title + :global(.v2-list) {
+  margin-top: calc(var(--sp-title) - 12px - var(--row-inset));
+}
+:global(.v2-list) + .more {
+  margin-top: 24px;
+}
 .none {
   margin: 0;
   font-size: 16px;

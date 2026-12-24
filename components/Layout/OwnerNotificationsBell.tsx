@@ -10,7 +10,8 @@ import { IconChecks } from "@tabler/icons-react";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { Reveal, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
+import { Reveal, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 
 type NotificationItem = {
@@ -240,8 +241,9 @@ export function OwnerNotificationsBell() {
             ) : (
               <div className="max-h-[480px] overflow-y-auto px-6 pb-4">
                 {groups.map((g, gi) => (
-                  <section key={g.key} className={gi === 0 ? "pt-1" : "pt-6"}>
-                    <h3 className="mb-1 text-t-section text-ink">{g.title}</h3>
+                  <section key={g.key} className={gi === 0 ? "pt-1" : "pt-8"}>
+                    <h3 className="mb-5 text-t-section text-ink">{g.title}</h3>
+                    <DataList shape={gi === 0 ? "notifiche" : undefined}>
                     {g.items.map((n) => (
                       <NoticeRow
                         key={n.id}
@@ -257,6 +259,7 @@ export function OwnerNotificationsBell() {
                         }}
                       />
                     ))}
+                    </DataList>
                   </section>
                 ))}
               </div>
@@ -272,22 +275,10 @@ export function OwnerNotificationsBell() {
 function InboxSkeleton() {
   return (
     <div style={useSkSync()} className="px-6 pb-4 pt-1">
-      <div className="mb-1 text-t-section">
+      <div className="mb-5 text-t-section">
         <SkGhost className="align-top">Oggi</SkGhost>
       </div>
-      {["Nome Cognome ha annullato", "Nome ha annullato una guida", "Nome Lungo ha annullato"].map((t) => (
-        <div key={t} className="flex min-h-[72px] items-center gap-4 py-3">
-          <SkCircle size={48} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[16px] leading-5">
-              <SkGhost className="align-top">{t}</SkGhost>
-            </span>
-            <span className="mt-[3px] block text-[14px] leading-[18px]">
-              <SkGhost className="align-top">lun 21 dic, 15:00</SkGhost>
-            </span>
-          </span>
-        </div>
-      ))}
+      <SkList shape="notifiche" n={3} value />
     </div>
   );
 }
@@ -366,8 +357,8 @@ function describe(n: NotificationItem): {
 }
 
 /**
- * Riga dell'inbox del mobile: alta almeno 72, volto 48 a sinistra, titolo
- * 16/600 finché è da leggere (poi 400 grigio), riga grigia 14/18, ora a destra.
+ * La riga di tutte le liste (`DataRow`): volto 48, titolo 600 finché è da leggere
+ * (poi 400 grigio), riga grigia, ora a destra.
  */
 type NoticeTarget = { requestId: string } | { date: string };
 
@@ -379,41 +370,23 @@ function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: Notice
     : day && !Number.isNaN(day.getTime())
       ? { date: `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, "0")}-${String(day.getDate()).padStart(2, "0")}` }
       : null;
-  const body = (
-    <>
-      {d.person !== null ? (
-        <NameAvatar name={d.person || "·"} size={48} />
-      ) : (
-        // consorzio: niente volto, ma il testo parte alla stessa altezza delle altre righe
-        <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f2f2f2] text-ink">
-          <LineIcon name="car" size={22} />
-        </span>
-      )}
-      <span className="min-w-0 flex-1">
-        <span
-          className={cn(
-            "line-clamp-2 text-[16px] leading-5 tracking-[-0.2px] transition-colors duration-300 ease-v2",
-            n.read ? "font-normal text-ink-2" : "font-semibold text-ink",
-          )}
-        >
-          {d.title}
-        </span>
-        {d.sub ? <span className="mt-[3px] line-clamp-2 text-[14px] leading-[18px] text-ink-2">{d.sub}</span> : null}
-      </span>
-      <span className="mt-0.5 self-start text-t-meta tabular-nums text-ink-2">{timeFmt.format(new Date(n.createdAt))}</span>
-    </>
+  return (
+    <DataRow
+      face={
+        d.person !== null ? (
+          <NameAvatar name={d.person || "·"} size={48} />
+        ) : (
+          // consorzio: niente volto, ma il testo parte alla stessa altezza delle altre righe
+          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f2f2f2] text-ink">
+            <LineIcon name="car" size={22} />
+          </span>
+        )
+      }
+      title={<span className={cn("transition-colors duration-300 ease-v2", n.read ? "text-ink-2" : "font-semibold text-ink")}>{d.title}</span>}
+      sub={d.sub}
+      wrap
+      value={timeFmt.format(new Date(n.createdAt))}
+      onClick={target ? () => onOpen(target) : undefined}
+    />
   );
-  const rowClass = "-mx-3 flex w-[calc(100%+24px)] items-center gap-4 rounded-[var(--radius)] px-3 py-3 text-left min-h-[72px]";
-  if (target) {
-    return (
-      <button
-        type="button"
-        onClick={() => onOpen(target)}
-        className={cn(rowClass, "cursor-pointer transition-colors duration-200 ease-v2 hover:bg-tile active:bg-fill")}
-      >
-        {body}
-      </button>
-    );
-  }
-  return <div className={rowClass}>{body}</div>;
 }

@@ -33,6 +33,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { FadeIn } from "@/components/ui/fade-in";
+import { SkList, SkTable, type SkCol } from "@/components/ui/skeleton-v2";
+import { DataBody, DataList, DataRow, DataTable, PersonCell } from "@/components/ui/v2/data";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   getConsorzioSchool,
@@ -42,12 +44,12 @@ import {
   type ConsorzioSchoolStudent,
 } from "@/lib/actions/consorzio.actions";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { formatStoredName, storedNameInitials } from "@/lib/autoscuole/student-name-order";
+import { formatStoredName } from "@/lib/autoscuole/student-name-order";
 import { licenseCategoryShort } from "@/lib/autoscuole/license";
 import { SegmentedPill } from "@/components/ui/segmented-pill";
 import {
   matchesPhaseFilter,
-  StudentPhaseBadge,
+  studentPhaseLabel,
   type PhaseFilter,
 } from "@/components/pages/Consorzio/student-phase";
 
@@ -107,10 +109,20 @@ const formatHours = (minutes: number): string => {
 };
 
 
+const STUDENT_COLS: SkCol[] = [
+  { label: "Allievo", width: "26%" },
+  { label: "Patente", width: "10%" },
+  { label: "Fase", width: "11%" },
+  { label: "Istruttore", width: "17%" },
+  { label: "Ultima guida", width: "12%" },
+  { label: "Guide", width: "8%", right: true },
+  { label: "Codici contabili" },
+];
+
 /** Skeleton dell'intera pagina dettaglio (header, card dati, stat, tabella). */
 function SchoolDetailSkeleton() {
   return (
-    <div className="mx-auto w-full max-w-[1184px] pt-3">
+    <div className="mx-auto w-full max-w-[var(--list-max)] pt-3">
       <Skeleton className="h-4 w-36 rounded" />
       <div className="mt-5 flex items-center gap-4">
         <Skeleton className="size-14 shrink-0 rounded-full" />
@@ -148,27 +160,10 @@ function SchoolDetailSkeleton() {
           <Skeleton className="h-5 w-24 rounded" />
           <Skeleton className="h-10 w-40 rounded-full" />
         </div>
-        <div className="mt-3">
-          {Array.from({ length: 2 }).map((_, i) => (
-            <div
-              key={i}
-              className="grid grid-cols-[1.6fr_96px_104px_1fr_110px_70px_1.2fr] items-center gap-x-3.5 border-b border-[#f2f2f2] px-4 py-3.5"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                <Skeleton className="size-8 shrink-0 rounded-full" />
-                <Skeleton className="h-3.5 w-32 max-w-full rounded" />
-              </div>
-              <Skeleton className="h-3.5 w-8 rounded" />
-              <Skeleton className="h-3.5 w-16 rounded" />
-              <Skeleton className="h-3.5 w-24 max-w-full rounded" />
-              <Skeleton className="h-3.5 w-14 rounded" />
-              <div className="flex justify-end">
-                <Skeleton className="h-3.5 w-5 rounded" />
-              </div>
-              <Skeleton className="h-[20px] w-28 max-w-full rounded" />
-            </div>
-          ))}
-        </div>
+        <DataBody>
+          <SkTable shape="consorzio-allievi" className="max-lg:hidden" cols={STUDENT_COLS} rows={3} />
+          <SkList shape="consorzio-allievi" n={3} value className="lg:hidden" />
+        </DataBody>
       </div>
     </div>
   );
@@ -334,7 +329,7 @@ export function ConsorzioSchoolDetailPage({ schoolId }: { schoolId: string }) {
 
   return (
     <FadeIn>
-    <div className="mx-auto w-full max-w-[1184px] pt-3 [line-height:normal]">
+    <div className="mx-auto w-full max-w-[var(--list-max)] pt-3 [line-height:normal]">
       <Link
         href={`/${locale}/user/autoscuole?tab=scuole`}
         className="inline-flex items-center gap-1 text-[13.5px] font-medium text-[#929292] transition-colors hover:text-[#222222]"
@@ -495,74 +490,41 @@ export function ConsorzioSchoolDetailPage({ schoolId }: { schoolId: string }) {
               : "Tutti gli allievi di questa autoscuola hanno completato il percorso."}
           </div>
         ) : (
-          <div className="mt-3">
-            {/* Griglia del prototipo con una colonna in più: la fase percorso
-                sta per conto suo, non appiccicata alla patente. */}
-            <div className="grid grid-cols-[1.6fr_96px_104px_1fr_110px_70px_1.2fr] gap-x-3.5 border-b border-[#ebebeb] px-4 pb-2.5">
-              {["Allievo", "Patente", "Fase", "Istruttore", "Ultima guida", "Guide", "Codici contabili"].map(
-                (header, index) => (
-                  <div
-                    key={header}
-                    className={`text-[11px] font-bold uppercase tracking-[0.7px] text-[#929292] ${index === 5 ? "text-right" : ""}`}
-                  >
-                    {header}
-                  </div>
-                ),
-              )}
-            </div>
-            {visibleStudents.map((student) => (
-              <div
-                key={student.userId}
-                onClick={() => setDrawerUserId(student.userId)}
-                className="grid cursor-pointer grid-cols-[1.6fr_96px_104px_1fr_110px_70px_1.2fr] items-center gap-x-3.5 rounded-[10px] border-b border-[#f2f2f2] px-4 py-3.5 transition-colors hover:bg-[#fafafa]"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11px] font-bold text-white">
-                    {storedNameInitials(student.name, nameOrder)}
-                  </div>
-                  <span className="truncate text-[14px] font-semibold text-[#222222]">
-                    {formatStoredName(student.name, nameOrder)}
-                  </span>
-                </div>
-                <div>
-                  {student.licenseCategory ? (
-                    <span className="whitespace-nowrap text-[13.5px] font-semibold text-[#222222]">
-                      {licenseCategoryShort(student.licenseCategory)}
-                    </span>
-                  ) : (
-                    "—"
-                  )}
-                </div>
-                <div>
-                  <StudentPhaseBadge phase={student.studentPhase} />
-                </div>
-                <div className="truncate text-[13.5px] font-medium text-[#444444]">
-                  {student.instructorName ?? "—"}
-                </div>
-                <div className="whitespace-nowrap text-[13px] font-medium text-[#6a6a6a]">
-                  {formatShortDate(student.lastLessonAt)}
-                </div>
-                <div className="text-right text-[14px] font-semibold text-[#222222]">
-                  {student.lessonsCount}
-                </div>
-                <div className="flex flex-wrap items-center gap-1.5">
-                  {student.codes.length === 0 ? (
-                    <span className="text-[11.5px] font-medium text-[#b0b0b0]">—</span>
-                  ) : (
-                    student.codes.map((code) => (
-                      <span
-                        key={code.id}
-                        className="inline-flex px-2 py-[3px] text-[11.5px] font-bold"
-                        style={{ background: "#F0F0F0", color: "#111111", borderRadius: 6 }}
-                      >
-                        {code.code}
-                      </span>
-                    ))
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          <DataBody>
+            <DataTable<ConsorzioSchoolStudent>
+              shape="consorzio-allievi"
+              className="max-lg:hidden"
+              rows={visibleStudents}
+              rowKey={(x) => x.userId}
+              onRow={(x) => setDrawerUserId(x.userId)}
+              cols={[
+                {
+                  ...STUDENT_COLS[0],
+                  key: "name",
+                  sortBy: (x) => formatStoredName(x.name, nameOrder).toLocaleLowerCase("it"),
+                  cell: (x) => <PersonCell face={<NameAvatar name={formatStoredName(x.name, nameOrder)} userId={x.userId} size={40} />} name={formatStoredName(x.name, nameOrder)} />,
+                },
+                { ...STUDENT_COLS[1], key: "license", cell: (x) => (x.licenseCategory ? licenseCategoryShort(x.licenseCategory) : "—") },
+                { ...STUDENT_COLS[2], key: "phase", muted: true, sortBy: (x) => studentPhaseLabel(x.studentPhase), cell: (x) => studentPhaseLabel(x.studentPhase) },
+                { ...STUDENT_COLS[3], key: "instructor", muted: true, sortBy: (x) => x.instructorName?.toLocaleLowerCase("it") ?? "~", cell: (x) => x.instructorName ?? "—" },
+                { ...STUDENT_COLS[4], key: "last", muted: true, sortBy: (x) => x.lastLessonAt ?? "", cell: (x) => formatShortDate(x.lastLessonAt) },
+                { ...STUDENT_COLS[5], key: "lessons", sortBy: (x) => x.lessonsCount, cell: (x) => x.lessonsCount },
+                { ...STUDENT_COLS[6], key: "codes", muted: true, cell: (x) => x.codes.map((c) => c.code).join(", ") || "—" },
+              ]}
+            />
+            <DataList className="lg:hidden">
+              {visibleStudents.map((x) => (
+                <DataRow
+                  key={x.userId}
+                  face={<NameAvatar name={formatStoredName(x.name, nameOrder)} userId={x.userId} size={48} />}
+                  title={formatStoredName(x.name, nameOrder)}
+                  sub={[studentPhaseLabel(x.studentPhase), x.licenseCategory ? licenseCategoryShort(x.licenseCategory) : null, x.instructorName].filter(Boolean).join(" · ")}
+                  value={x.lessonsCount === 1 ? "1 guida" : `${x.lessonsCount} guide`}
+                  onClick={() => setDrawerUserId(x.userId)}
+                />
+              ))}
+            </DataList>
+          </DataBody>
         )}
       </div>
 

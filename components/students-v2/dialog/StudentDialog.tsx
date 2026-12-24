@@ -97,6 +97,7 @@ import {
 import { QuizTab, SalaView, useQuiz } from "./DialogQuiz";
 import { DialogSkeleton } from "./DialogSkeleton";
 import { Layer, ProfileDialog, Section, TabsLayer, useStack, type LayerState } from "./ProfileDialog";
+import { DataList } from "@/components/ui/v2/data";
 import d from "./dialog.module.css";
 import p from "../profile.module.css";
 import s from "../students.module.css";
@@ -1758,7 +1759,7 @@ export function StudentDialog({
           ) : null}
           {others.length || canBookBelow ? (
             <Section title={heroState?.kind === "lesson" ? "Altre guide in programma" : "Prossime guide"}>
-              {others.length ? others.slice(0, 3).map((l) => line(l, true)) : <p className={d.none}>Nessuna guida in programma</p>}
+              {others.length ? <DataList>{others.slice(0, 3).map((l) => line(l, true))}</DataList> : <p className={d.none}>Nessuna guida in programma</p>}
               {canBookBelow ? (
                 <Btn variant="secondary" className={d.more} onClick={() => book("guida")}>
                   Prenota guida
@@ -1768,7 +1769,7 @@ export function StudentDialog({
           ) : null}
           {manual && unpaid.length > 0 ? (
             <Section title="Da pagare" n={unpaid.length}>
-              {unpaid.slice(0, 3).map((l) => line(l as Lesson, true))}
+              <DataList>{unpaid.slice(0, 3).map((l) => line(l as Lesson, true))}</DataList>
               {unpaid.length > 3 ? all("Mostra tutte le guide da pagare", unpaid.length, "unpaid") : null}
             </Section>
           ) : null}
@@ -1793,12 +1794,12 @@ export function StudentDialog({
         <>
           {upcoming?.length ? (
             <Section title="Prossime guide">
-              {upcoming.slice(0, 5).map((l) => line(l, true))}
+              <DataList>{upcoming.slice(0, 5).map((l) => line(l, true))}</DataList>
               {upcoming.length > 5 ? all("Mostra tutte le prossime guide", upcoming.length, "future") : null}
             </Section>
           ) : null}
           <Section title="Guide fatte">
-            {past.length ? past.slice(0, 6).map((l) => line(l)) : <p className={d.none}>Nessuna guida ancora</p>}
+            {past.length ? <DataList>{past.slice(0, 6).map((l) => line(l))}</DataList> : <p className={d.none}>Nessuna guida ancora</p>}
             {lessons.length ? all("Mostra tutte le guide", total, "all") : null}
           </Section>
           {extras.levels || extras.spots.length ? (

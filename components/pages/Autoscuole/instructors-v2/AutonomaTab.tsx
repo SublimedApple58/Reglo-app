@@ -43,7 +43,8 @@ import { TimePickerInput } from "@/components/ui/time-picker";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { useUserPhotoUrl } from "@/components/ui/user-photo";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { SkList } from "@/components/ui/skeleton-v2";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Btn, Check, Choice, IcoSearch } from "@/components/agenda-v3/kit";
@@ -253,7 +254,7 @@ function StudentAvatar({ student, size = 40 }: { student: StudentEntry; size?: n
   );
 }
 
-/** Riga del pannello «Assegna allievi»: avatar 40, nome, patente (e chi lo segue), casella. */
+/** Riga del pannello «Assegna allievi», al passo delle liste: avatar 48, nome, patente (e chi lo segue), casella. */
 function PickRow({
   student,
   sub,
@@ -267,10 +268,10 @@ function PickRow({
 }) {
   const photo = useUserPhotoUrl(student.id);
   return (
-    <div className="border-b border-[#ebebeb] py-2.5">
+    <div className="v2-item [&>*]:w-full">
       <Check checked={checked} onChange={onToggle}>
         <span className="flex items-center gap-4">
-          <NameAvatar name={fullName(student)} src={photo} size={40} />
+          <NameAvatar name={fullName(student)} src={photo} size={48} />
           <span className="min-w-0">
             <span className="block truncate text-[16px] leading-5 text-[#222222]">{fullName(student)}</span>
             {sub ? <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</span> : null}
@@ -837,34 +838,24 @@ export function AutonomaTab({
               action={<SecondaryButton onClick={openAssign}>Assegna allievi</SecondaryButton>}
             />
             {!studentsLoaded ? (
-              <div aria-hidden>
-                {Array.from({ length: Math.min(5, Math.max(1, assignedCount)) }, (_, i) => (
-                  <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb] py-3">
-                    <SkCircle size={40} />
-                    <div className="flex-1 space-y-2">
-                      <SkBar w={140} h={12} />
-                      <SkBar w={90} h={10} />
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <SkList n={Math.min(5, Math.max(1, assignedCount))} className="!mb-0" />
             ) : (
               <div className={FADE}>
-                {visible.map((s) => {
-                  const lic = licenseText(s);
-                  return (
-                    <div key={s.id} className="flex items-center gap-4 border-b border-[#ebebeb] py-3">
-                      <StudentAvatar student={s} />
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-[16px] leading-5 text-[#222222]">{fullName(s)}</div>
-                        {lic ? <div className="mt-0.5 truncate text-[14px] leading-[18px] text-[#6a6a6a]">{lic}</div> : null}
-                      </div>
-                      <RowLink onClick={() => void removeStudent(s.id)} busy={removing === s.id} disabled={removing !== null}>
-                        Togli
-                      </RowLink>
-                    </div>
-                  );
-                })}
+                <DataList className="!mb-0">
+                  {visible.map((s) => (
+                    <DataRow
+                      key={s.id}
+                      face={<StudentAvatar student={s} size={48} />}
+                      title={fullName(s)}
+                      sub={licenseText(s)}
+                      action={
+                        <RowLink onClick={() => void removeStudent(s.id)} busy={removing === s.id} disabled={removing !== null}>
+                          Togli
+                        </RowLink>
+                      }
+                    />
+                  ))}
+                </DataList>
                 {assigned.length > 5 ? (
                   <div className="border-b border-[#ebebeb] py-5">
                     <RowLink onClick={() => setShowAll((v) => !v)}>
@@ -1041,17 +1032,7 @@ export function AutonomaTab({
                     {assignQuery.trim() ? "Risultati" : "Suggeriti"}
                   </div>
                   {!studentsLoaded ? (
-                    <div aria-hidden>
-                      {Array.from({ length: 6 }, (_, i) => (
-                        <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb] py-3.5">
-                          <SkCircle size={40} />
-                          <div className="flex-1 space-y-2">
-                            <SkBar w={140} h={12} />
-                            <SkBar w={90} h={10} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <SkList n={6} className="!my-0" />
                   ) : pickList.length ? (
                     pickList.map((s) => {
                       const other = otherName(s);

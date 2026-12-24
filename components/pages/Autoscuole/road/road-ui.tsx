@@ -367,13 +367,13 @@ export function RoadCarThumb({ color, stale, className }: { color?: string | nul
     <span
       aria-hidden
       className={cn(
-        "grid size-14 shrink-0 place-items-center rounded-[var(--radius)] bg-[#f7f7f7] transition-[filter,opacity] duration-300 ease-out",
+        "grid size-12 shrink-0 place-items-center rounded-[var(--radius)] bg-[#f7f7f7] transition-[filter,opacity] duration-300 ease-out",
         stale && "opacity-60 grayscale",
         className,
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={roadCarImages(color).threeQuarter} alt="" className="block w-12" draggable={false} />
+      <img src={roadCarImages(color).threeQuarter} alt="" className="block w-10" draggable={false} />
     </span>
   );
 }

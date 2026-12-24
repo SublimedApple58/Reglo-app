@@ -13,8 +13,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 
-import { SkBar, SkBlock, SkGhost } from "@/components/ui/skeleton-v2";
-import { LessonItemSkeleton } from "@/components/ui/v2/lesson-item";
+import { SkBlock, SkGhost, SkList } from "@/components/ui/skeleton-v2";
 import { FilterChip } from "@/components/ui/v2/filter-chip";
 import { cn } from "@/lib/utils";
 import type { RoadView } from "./road-nav";
@@ -77,9 +76,7 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
       <>
         {(view === "history" ? [1, 1, 2] : [3, 2]).map((n, g) => (
           <RoadGroup key={g} title={<SkGhost className="align-top">{view === "today" ? "Pomeriggio" : view === "routes" ? "Nome Cognome" : "Giovedì 10 dicembre"}</SkGhost>}>
-            {Array.from({ length: n }, (_, i) => (
-              <LessonItemSkeleton key={i} state={view !== "routes"} />
-            ))}
+            <SkList n={n} face="tile" value={view !== "routes"} className="!my-0" />
           </RoadGroup>
         ))}
       </>
@@ -92,24 +89,11 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
           <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px]">
             <SkGhost className="align-top">In giro adesso</SkGhost>
           </h2>
-          <div className="flex min-h-[76px] items-center gap-4 py-3">
-            <SkBlock className="size-14" />
-            <SkBar w={170} h={14} />
-          </div>
+          <SkList n={1} face="tile" sub={false} className="!my-0" />
           <div className="mt-6 text-[18px] leading-6">
             <SkGhost className="align-top">In sede</SkGhost>
           </div>
-          <div className="mt-2">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <div key={i} className="flex min-h-[76px] items-center gap-4 py-3">
-                <SkBlock className="size-14" />
-                <span className="grid flex-1 gap-2">
-                  <SkBar w={110 + (i % 3) * 16} h={14} />
-                  <SkBar w={76} h={12} />
-                </span>
-              </div>
-            ))}
-          </div>
+          <SkList n={5} face="tile" className="!mt-[calc(var(--sp-title)-var(--row-inset))]" />
         </div>
         {map}
       </div>
@@ -118,16 +102,7 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
       {map}
       <div>
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div key={i} className="grid min-h-[76px] grid-cols-[32px_minmax(0,1fr)_auto] items-center gap-4 py-3">
-            <SkBlock className="size-8 !rounded-full" />
-            <span className="grid gap-2">
-              <SkBar w={150 - i * 10} h={14} />
-              <SkBar w={90} h={12} />
-            </span>
-            <SkBar w={48} h={14} />
-          </div>
-        ))}
+        <SkList n={5} value className="!my-0" />
       </div>
     </div>
   );
@@ -139,7 +114,7 @@ export function RoadGroup({ title, note, lead, children, testId }: { title: Reac
   return (
     <section data-testid={testId} className="grid gap-x-10 lg:grid-cols-[280px_minmax(0,1fr)] [&+&]:mt-6 lg:[&+&]:mt-8">
       {/* alto come una riga: il titolo sta all'altezza della prima guida */}
-      <div className="flex min-h-14 items-center gap-3 lg:h-20">
+      <div className="flex min-h-14 items-center gap-3 lg:h-[var(--row-list)]">
         {lead}
         <div className="min-w-0">
           <h3 className="truncate text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">{title}</h3>

@@ -776,29 +776,18 @@ html[data-crossfade]::view-transition-new(root) {
   animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* Entrata a cascata v2 (= `V2_MOTION.enter` + `V2_CASCADE` del mobile): ogni
-   blocco parte trasparente a scala 0,95 e arriva alla misura vera in 280 ms,
-   senza rimbalzo. `--i` = posizione del blocco (ritardo 50 ms, fermo dopo 8).
-   `.v2-enter-fast` quando i dati erano già in cache (200 ms, scala 0,98). Mai
-   spenta da «Riduci movimento». */
+/* Entrata di un blocco: SOLO opacità, 240 ms. Mai spenta da «Riduci movimento». */
 @keyframes v2-enter {
   from {
     opacity: 0;
-    transform: scale(var(--v2-enter-scale, 0.95));
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
+/* una sola dissolvenza per tutto il blocco: niente scala, niente scaletta (Tiziano, 24/12/2026) */
 .v2-enter {
-  animation: v2-enter 280ms cubic-bezier(0.2, 0, 0, 1) both;
-  animation-delay: calc(min(var(--i, 0), 8) * 50ms);
-}
-.v2-enter-fast {
-  --v2-enter-scale: 0.98;
-  animation: v2-enter 200ms cubic-bezier(0.2, 0, 0, 1) both;
-  animation-delay: calc(min(var(--i, 0), 8) * 30ms);
+  animation: v2-enter 240ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 /* Ingresso di una pagina o di una tab sopra il suo skeleton (`Reveal`): SOLO opacità, mai spostamenti (Tiziano, 23/12/2026). */
 @keyframes v2-reveal {

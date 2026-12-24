@@ -3,6 +3,9 @@
 import * as React from "react";
 import { IconChevronRight } from "@tabler/icons-react";
 
+import Link from "next/link";
+
+import { rememberShape } from "@/lib/ui/shape-memory";
 import { cn } from "@/lib/utils";
 
 /**
@@ -18,6 +21,10 @@ import { cn } from "@/lib/utils";
  * `--sp-controls` comandi → primo contenuto, `--sp-title` titolo → righe, `--sp-section` fra
  * sezioni, `--row-list` / `--row-table` passo delle righe. Li mettono `DataBody` e `DataSection`:
  * nelle pagine mai margini a mano fra questi pezzi.
+ *
+ * Caricamento: `SkList` e `SkTable` (`../skeleton-v2.tsx`), gli unici due skeleton, dentro
+ * `Reveal`. Con lo stesso `shape` la vista vera ricorda righe e colonne e lo skeleton le riusa:
+ * i dati entrano con una sola dissolvenza e niente si sposta.
  */
 
 /** Il contenuto sotto i comandi della pagina (capsule, filtri): sezioni e liste alla distanza giusta. */
@@ -31,6 +38,7 @@ export function DataSection({
   n,
   head,
   action,
+  testId,
   children,
 }: {
   title?: React.ReactNode;
@@ -39,11 +47,12 @@ export function DataSection({
   head?: React.ReactNode;
   /** A destra del titolo («Mostra tutti»). */
   action?: React.ReactNode;
+  testId?: string;
   children: React.ReactNode;
 }) {
   if (n === 0) return null;
   return (
-    <section className="v2-section">
+    <section className="v2-section" data-testid={testId}>
       {title ? (
         <div className="flex min-h-6 items-center gap-2">
           <h2 className="text-[18px] font-semibold leading-6 text-ink">{title}</h2>
@@ -58,7 +67,11 @@ export function DataSection({
   );
 }
 
-export function DataList({ className, ...rest }: React.ComponentProps<"div">) {
+export function DataList({ className, shape, ...rest }: React.ComponentProps<"div"> & { shape?: string }) {
+  const n = React.Children.count(rest.children);
+  React.useEffect(() => {
+    if (shape && n) rememberShape(shape, { n });
+  }, [shape, n]);
   return <div {...rest} className={cn("v2-list", className)} />;
 }
 
@@ -104,12 +117,17 @@ export function DataRow({
   select,
   on,
   dimmed,
+  wrap,
+  href,
+  hrefLabel,
+  route,
+  disabled,
   onClick,
   onHover,
   testId,
 }: {
   /** Volto 48 (o la miniatura del mezzo). */
-  face: React.ReactNode;
+  face?: React.ReactNode;
   title: React.ReactNode;
   sub?: React.ReactNode;
   /** A destra, uno solo fra valore, azione e freccia. */
@@ -124,23 +142,34 @@ export function DataRow({
   /** Riga aperta o selezionata. */
   on?: boolean;
   dimmed?: boolean;
+  /** Testi che si leggono interi (notifiche, luoghi, guide sul telefono): fino a due righe invece dei puntini. */
+  wrap?: boolean | "phone";
+  /** La riga intera è un link (apri in una scheda nuova compreso). */
+  href?: string;
+  hrefLabel?: string;
+  /** Il quadratino è un percorso Road (`data-route`, per i test). */
+  route?: boolean;
+  disabled?: boolean;
   onClick?: (row: HTMLElement) => void;
   onHover?: () => void;
   testId?: string;
 }) {
   const hasValue = value !== undefined && value !== null;
-  const arrow = chevron ?? Boolean(onClick && !hasValue && !action);
+  const opens = Boolean(onClick || href);
+  const arrow = chevron ?? (opens && !hasValue && !action);
   return (
     <div
       role={onClick ? "button" : undefined}
-      tabIndex={onClick ? 0 : undefined}
+      tabIndex={onClick && !disabled ? 0 : undefined}
+      aria-disabled={disabled || undefined}
+      data-route={route ? "" : undefined}
       aria-pressed={select && onClick ? select.on : undefined}
       data-on={on || select?.on || undefined}
       data-testid={testId}
       onPointerEnter={onHover}
-      onClick={onClick ? (e) => onClick(e.currentTarget) : undefined}
+      onClick={onClick && !disabled ? (e) => onClick(e.currentTarget) : undefined}
       onKeyDown={
-        onClick
+        onClick && !disabled
           ? (e) => {
               if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
               e.preventDefault();
@@ -148,17 +177,20 @@ export function DataRow({
             }
           : undefined
       }
-      className={cn("v2-item", onClick && "v2-row outline-none")}
+      className={cn("v2-item", opens && "v2-row outline-none")}
     >
-      <span className={cn("flex flex-none", dimmed && "opacity-50")}>
-        <SelectFace face={face} select={select} />
-      </span>
+      {href ? <Link href={href} aria-label={hrefLabel} className="absolute inset-y-0 -inset-x-4 z-0 rounded-[14px] max-sm:-inset-x-3" /> : null}
+      {face ? (
+        <span className={cn("flex flex-none", dimmed && "opacity-50")}>
+          <SelectFace face={face} select={select} />
+        </span>
+      ) : null}
       <span className={cn("min-w-0 flex-1", dimmed && "opacity-50")}>
-        <span className="block truncate text-[16px] leading-5 text-ink">{title}</span>
-        {sub ? <span className={cn("mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2", action ? "truncate max-sm:line-clamp-2 max-sm:whitespace-normal" : "truncate")}>{sub}</span> : null}
+        <span className={cn("text-[16px] leading-5 text-ink", wrap === true ? "line-clamp-2" : "block truncate")}>{title}</span>
+        {sub ? <span className={cn("mt-0.5 text-[14px] leading-[18px] tabular-nums text-ink-2", wrap === true ? "line-clamp-2" : action || wrap ? "block truncate max-sm:line-clamp-2 max-sm:whitespace-normal" : "block truncate")}>{sub}</span> : null}
       </span>
       {action ? (
-        <span className="flex flex-none items-center gap-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+        <span className="relative z-[1] flex flex-none items-center gap-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
           {action}
         </span>
       ) : hasValue ? (
@@ -230,6 +262,8 @@ export function DataTable<T>({
   expanded,
   className,
   testId,
+  rowTestId,
+  shape,
 }: {
   cols: Array<DataCol<T>>;
   rows: T[];
@@ -246,12 +280,19 @@ export function DataTable<T>({
   expanded?: (row: T) => React.ReactNode;
   className?: string;
   testId?: string;
+  rowTestId?: string;
+  /** Nome con cui lo skeleton (`SkTable`) ritrova colonne e righe. */
+  shape?: string;
 }) {
   const [sort, setSort] = React.useState<DataSort | null>(initialSort);
   const by = sort ? cols.find((c) => c.key === sort.key)?.sortBy : undefined;
   const sorted = by && sort ? [...rows].sort((a, b) => ((x, y) => (x < y ? -1 : x > y ? 1 : 0) * sort.dir)(by(a), by(b))) : rows;
   const visible = limit ? sorted.slice(0, limit) : sorted;
   const selecting = Boolean(select && select.selected.size > 0);
+  const colsKey = shape ? JSON.stringify(cols.map(({ label, width, right }) => ({ label, width, right }))) : "";
+  React.useEffect(() => {
+    if (shape && rows.length) rememberShape(shape, { cols: JSON.parse(colsKey), n: rows.length });
+  }, [shape, colsKey, rows.length]);
   // numeri: al primo tocco dal più alto; nomi e testi: dalla A
   const toggle = (c: DataCol<T>) => setSort((cur) => (cur?.key === c.key ? { key: c.key, dir: cur.dir === 1 ? -1 : 1 } : { key: c.key, dir: c.right ? -1 : 1 }));
   return (
@@ -303,6 +344,7 @@ export function DataTable<T>({
           return (
             <React.Fragment key={id}>
               <tr
+                data-testid={rowTestId}
                 aria-selected={select ? on : undefined}
                 data-on={on || isOn?.(row) || undefined}
                 onPointerEnter={onHover && !selecting ? () => onHover(row) : undefined}

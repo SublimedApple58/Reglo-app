@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 export const TIME_FIELD =
   "h-12 w-auto min-w-[104px] justify-start rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] tabular-nums text-[#222222] shadow-none transition-colors duration-150 hover:border-[#222222] data-[state=open]:border-[#222222] [&>svg]:hidden";
 
-export const FADE = "animate-[settings-fade_200ms_ease-out]";
+export const FADE = "animate-[settings-fade_240ms_cubic-bezier(0.25,0.1,0.25,1)]";
 
 /** Riga impostazione: titolo 16, sottotitolo 14 attaccato, controllo a destra. */
 export function SettingRow({

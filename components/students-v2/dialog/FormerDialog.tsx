@@ -21,6 +21,7 @@ import s from "../students.module.css";
 import t from "../tabs.module.css";
 import { DialogSkeleton } from "./DialogSkeleton";
 import { Layer, ProfileDialog, Section, useStack } from "./ProfileDialog";
+import { DataList } from "@/components/ui/v2/data";
 import d from "./dialog.module.css";
 
 const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
@@ -252,7 +253,7 @@ export function FormerDialog({
       <Layer covered={nav.depth > 0}>
         {unpaid.length > 0 ? (
           <Section title="Da pagare" n={unpaid.length}>
-            {unpaid.slice(0, 3).map(line)}
+            <DataList>{unpaid.slice(0, 3).map(line)}</DataList>
             {unpaid.length > 3 ? (
               <Btn variant="secondary" className={d.more} onClick={() => nav.push({ k: "guide", f: "unpaid" })}>
                 Mostra tutte le guide da pagare ({unpaid.length})
@@ -263,7 +264,7 @@ export function FormerDialog({
         <Section title="Guide">
           {lessons.length ? (
             <>
-              {(lessons.some((l) => !l.unpaid) ? lessons.filter((l) => !l.unpaid) : lessons).slice(0, 4).map(line)}
+              <DataList>{(lessons.some((l) => !l.unpaid) ? lessons.filter((l) => !l.unpaid) : lessons).slice(0, 4).map(line)}</DataList>
               <Btn variant="secondary" className={d.more} onClick={() => nav.push({ k: "guide", f: "all" })}>
                 Mostra tutte le guide ({lessons.filter((l) => countsInTotal(l.status)).length})
               </Btn>
@@ -340,12 +341,15 @@ function FormerGuides({ start, lessons, unpaid, line }: { start: "unpaid" | "all
       ) : null}
       {rows.length === 0 ? <p className={t.empty}>Nessuna guida qui.</p> : null}
       <div key={filter} className={t.fade}>
-        {rows.map((l, i) => (
-          <React.Fragment key={l.id}>
-            {i === 0 || month(rows[i - 1]!.startsAt) !== month(l.startsAt) ? <p className={t.month}>{month(l.startsAt)}</p> : null}
-            {line(l)}
-          </React.Fragment>
-        ))}
+        {rows
+          .map((l) => month(l.startsAt))
+          .filter((m, i, all) => i === 0 || all[i - 1] !== m)
+          .map((m) => (
+            <section key={m}>
+              <p className={t.month}>{m}</p>
+              <DataList>{rows.filter((l) => month(l.startsAt) === m).map(line)}</DataList>
+            </section>
+          ))}
       </div>
     </>
   );

@@ -21,6 +21,7 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { regenerateStudentQuizCode, regenerateStudentSchede } from "@/lib/actions/sala-quiz.actions";
 import { cn } from "@/lib/utils";
 import { Layer, type LayerState } from "./ProfileDialog";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import dl from "./dialog.module.css";
 import t from "../tabs.module.css";
 
@@ -197,43 +198,32 @@ export function QuizTab({
           )}
 
           <h3 className={t.qzTitle}>Simulazioni</h3>
-          <div>
+          <DataList>
             {exams.map((s) => {
               const min = minutes(s.startedAt, s.completedAt);
               return (
-                <div key={s.id} className={t.sess}>
-                  <span>
-                    <b>{when(s.completedAt!)}</b>
-                    <small>
-                      {s.wrongCount} {s.wrongCount === 1 ? "errore" : "errori"}
-                      {min ? ` · ${min} minuti` : ""}
-                    </small>
-                  </span>
-                  <span className={cn(s.passed && t.todo)} style={s.passed ? { fontWeight: 400 } : undefined}>
-                    {s.passed ? "Passata" : "Non passata"}
-                  </span>
-                </div>
+                <DataRow
+                  key={s.id}
+                  title={when(s.completedAt!)}
+                  sub={`${s.wrongCount} ${s.wrongCount === 1 ? "errore" : "errori"}${min ? ` · ${min} minuti` : ""}`}
+                  value={s.passed ? "Passata" : "Non passata"}
+                  strong={Boolean(s.passed)}
+                />
               );
             })}
-            {!exams.length && (
-              <div className={t.sess}>
-                <span>
-                  <b>Nessuna simulazione d&apos;esame</b>
-                </span>
-              </div>
-            )}
+            {!exams.length && <DataRow title="Nessuna simulazione d'esame" />}
             {showSala && (
-              <div className={t.sess}>
-                <span>
-                  <b>In sala quiz</b>
-                  <small>
-                    {salaSessions ? `${salaSessions} ${salaSessions === 1 ? "sessione" : "sessioni"} in sede` : "Codice e schede"}
-                  </small>
-                </span>
-                <Btn variant="secondary" onClick={onSala}>Vedi</Btn>
-              </div>
+              <DataRow
+                title="In sala quiz"
+                sub={salaSessions ? `${salaSessions} ${salaSessions === 1 ? "sessione" : "sessioni"} in sede` : "Codice e schede"}
+                action={
+                  <Btn variant="secondary" onClick={onSala}>
+                    Vedi
+                  </Btn>
+                }
+              />
             )}
-          </div>
+          </DataList>
         </>
       )}
     </div>

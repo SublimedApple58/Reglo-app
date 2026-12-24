@@ -9,6 +9,7 @@ import { roadApi, type RoadLive, type RoadLiveSession } from "@/lib/autoscuole/r
 import { RoadLiveReturn } from "./RoadLiveReturn";
 import { LiveSnap } from "./live-snap";
 import { roadCarImages, roadMarkerSymbol, ROAD_IMAGES } from "@/lib/autoscuole/road/symbols";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 import {
   addHtmlMarker,
@@ -377,13 +378,13 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
           {live && sessions.length ? <span className="text-[16px] tabular-nums text-ink-2">{sessions.length}</span> : null}
         </div>
 
-        <div className="-mx-3 min-h-0 flex-1 overflow-y-auto px-3 [scrollbar-width:thin]">
+        <div className="-mx-4 min-h-0 flex-1 overflow-y-auto px-4 [scrollbar-width:thin]">
           {loadError && !live ? <RoadError message={loadError} onRetry={() => void tick()} /> : null}
 
           {live && sessions.length === 0 ? (
-            <div data-testid="road-live-empty" className={cn("flex min-h-[76px] items-center gap-4 py-3", FADE)}>
+            <div data-testid="road-live-empty" className={cn("v2-item", FADE)}>
               {/* eslint-disable-next-line @next/next/no-img-element -- icona 3D statica, stesso file del mobile */}
-              <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-14 shrink-0 object-contain p-1" />
+              <img src="/images/nav/road-3d.png" alt="" draggable={false} className="size-12 shrink-0 object-contain" />
               <span className="text-[16px] leading-5 text-ink">Nessuna guida in corso</span>
             </div>
           ) : null}
@@ -401,14 +402,13 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
                     data-testid="road-live-row"
                     aria-pressed={isSel}
                     onClick={() => setSelectedId((cur) => (cur === s.id ? null : s.id))}
-                    className={cn(
-                      "relative -mx-3 grid w-[calc(100%+24px)] cursor-pointer grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius)] px-3 pb-5 pt-3 text-left transition-[background-color,box-shadow] duration-200",
-                      isSel ? "bg-white shadow-[inset_0_0_0_2px_#222222]" : "hover:bg-[#f7f7f7]",
-                    )}
+                    data-on={isSel || undefined}
+                    // la riga di tutte le liste, con in più la barra della guida in fondo
+                    className="v2-item v2-row !border-b-0 !pb-5 outline-none"
                   >
                     <RoadCarThumb color={s.lesson.carColor} stale={!!lost} />
-                    <span className="min-w-0">
-                      <span className="block truncate text-[16px] text-[#222222]">{name}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[16px] leading-5 text-[#222222]">{name}</span>
                       <span className="block truncate text-[14px] text-[#6a6a6a]" data-testid="road-live-who">
                         {s.lesson.group ? groupLine(s.lesson.group) : `con ${s.lesson.student?.name ?? "allievo"}`}
                       </span>
@@ -426,7 +426,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
                       <RoadLiveReturn s={s} now={now} className="text-[14px]" />
                       <span className="whitespace-nowrap text-[14px] text-[#6a6a6a]">{markerSummary(s.markerCount)}</span>
                     </span>
-                    <span className="absolute bottom-2 left-3 right-3 h-[3px] overflow-hidden rounded-sm bg-[#ebebeb]">
+                    <span className="absolute inset-x-0 bottom-2 h-[3px] overflow-hidden rounded-sm bg-[#ebebeb]">
                       <i
                         className="block h-[3px] origin-left rounded-sm bg-[#222222] transition-transform duration-700 ease-out"
                         style={{ transform: `scaleX(${progress(s, now)})` }}
@@ -441,19 +441,18 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
           {live && live.atBase.length ? (
             <div className={FADE}>
               <RoadSectionTitle title="In sede" className="mt-6" />
-              <div className="mt-2">
+              <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
                 {live.atBase.map((v) => (
-                  <div key={v.id} className="flex min-h-[76px] items-center gap-4 py-3">
-                    <RoadCarThumb color={v.carColor} />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-[16px] text-[#222222]">{v.name}</span>
-                      {v.plate ? <span className="block truncate text-[14px] text-[#6a6a6a]">{formatPlate(v.plate)}</span> : null}
-                    </span>
-                    {/* in sede = libera: si scrive solo se dopo ha una guida */}
-                    {v.freeUntil ? <span className="shrink-0 text-[14px] text-[#6a6a6a]">Libera fino alle {hhmm(v.freeUntil)}</span> : null}
-                  </div>
+                  <DataRow
+                    key={v.id}
+                    face={<RoadCarThumb color={v.carColor} />}
+                    title={v.name}
+                    sub={v.plate ? formatPlate(v.plate) : null}
+                    // in sede = libera: si scrive solo se dopo ha una guida
+                    value={v.freeUntil ? `Libera fino alle ${hhmm(v.freeUntil)}` : undefined}
+                  />
                 ))}
-              </div>
+              </DataList>
             </div>
           ) : null}
         </div>

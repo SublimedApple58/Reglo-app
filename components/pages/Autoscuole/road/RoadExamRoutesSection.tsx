@@ -13,6 +13,7 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Btn, Check, FieldInput, IcoDots, IconBtn, IcoPlus, Menu, MenuItem, MenuSep, SidePanel, TextLink } from "@/components/agenda-v3/kit";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { DataRow } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 import { km } from "./road-ui";
 import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
@@ -251,25 +252,17 @@ function Row({
     .filter(Boolean)
     .join(" · ");
   return (
-    <div
-      data-testid="road-exam-route-row"
-      className={cn(
-        "relative -mx-3 flex min-h-20 items-center gap-4 rounded-[14px] px-3 py-3",
-        href && "transition-colors duration-150 ease-v2 hover:bg-[#f7f7f7]",
-      )}
-    >
-      {href ? <Link href={href} aria-label={`Modifica ${route.name}`} className="absolute inset-0 z-0" /> : null}
-      {hasRoute(route.path) ? (
-        <RouteTile track={route.path} width={56} className={cn("rounded-[14px]", muted && "opacity-60")} />
-      ) : (
-        <RouteThumb path={route.path} muted={muted} width={56} height={56} />
-      )}
-      <div className="min-w-0 flex-1">
-        <span className={cn("block truncate text-[16px]", muted ? "text-[#6a6a6a]" : "text-[#222222]")}>{route.name}</span>
-        <span className="mt-0.5 line-clamp-2 block text-[14px] leading-[18px] text-[#6a6a6a]">{meta}</span>
-      </div>
-      <div className="relative z-[1] flex shrink-0 items-center gap-1.5">{children}</div>
-    </div>
+    <DataRow
+      testId="road-exam-route-row"
+      href={href}
+      hrefLabel={`Modifica ${route.name}`}
+      dimmed={muted}
+      face={hasRoute(route.path) ? <RouteTile track={route.path} width={48} className="rounded-[12px]" /> : <RouteThumb path={route.path} muted={muted} width={48} height={48} />}
+      title={route.name}
+      sub={meta}
+      wrap="phone"
+      action={children}
+    />
   );
 }
 

@@ -45,6 +45,7 @@ import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import type { PayMode, ProfileLesson } from "../profile-model";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import dl from "./dialog.module.css";
 import t from "../tabs.module.css";
 
@@ -211,9 +212,11 @@ export function GuidesView({ lessons, manual, road, start, onOpen, ...layer }: {
         {months.map((m) => (
           <section key={m.key}>
             <p className={t.month}>{m.label}</p>
+            <DataList>
             {m.rows.map((l) => (
               <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} onOpen={() => onOpen(l.id)} />
             ))}
+            </DataList>
           </section>
         ))}
       </div>
@@ -258,14 +261,17 @@ export function SpotsView({ extras, ...layer }: { extras: GuideExtras; onBack: (
         ))}
       </div>
       <h3 className={t.qzTitle}>Le strade</h3>
-      {list.map((h) => (
-        <div key={h.key} className={cn(t.line, t.lineStatic)}>
-          <span>
-            <b>{h.label}</b>
-            <small>{[h.street, `${h.errors} ${h.errors === 1 ? "volta" : "volte"} in ${h.sessions} ${h.sessions === 1 ? "guida" : "guide"}`].filter(Boolean).join(" · ")}</small>
-          </span>
-        </div>
-      ))}
+      <DataList>
+        {list.map((h) => (
+          <DataRow
+            key={h.key}
+            title={h.label}
+            sub={h.street}
+            wrap="phone"
+            value={`${h.errors} ${h.errors === 1 ? "volta" : "volte"} in ${h.sessions} ${h.sessions === 1 ? "guida" : "guide"}`}
+          />
+        ))}
+      </DataList>
     </Layer>
   );
 }

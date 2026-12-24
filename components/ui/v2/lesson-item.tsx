@@ -4,6 +4,7 @@
  * La riga di una guida, UNA per tutta la web app (Tiziano, 23/12/2026): come
  * nell'app dell'allievo, quadratino a sinistra (la miniatura del percorso Road
  * se c'è, altrimenti il giorno), titolo e una riga sotto, stato a destra.
+ * È una `DataRow` come tutte le altre liste: stesso passo, stesso filo, stessa lastra.
  * Mai colonne di tabella. `LessonTile` da solo serve alle righe che si aprono
  * sul posto (`LessonRow` di Consorzio e vecchia scheda).
  */
@@ -11,13 +12,12 @@
 import * as React from "react";
 
 import { RouteTile, hasRoute } from "@/components/pages/Autoscuole/road/RouteTile";
-import { SkBlock, SkGhost } from "@/components/ui/skeleton-v2";
+import { DataRow } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 
 export type LessonRoute = { thumb: Array<[number, number]>; thumbParts?: Array<Array<[number, number]>> | null };
 
-const TILE = "size-14 shrink-0 rounded-[14px]";
-const ROW = "-mx-3 flex min-h-20 w-[calc(100%+24px)] items-center gap-4 rounded-[14px] px-3 py-3 text-left";
+const TILE = "size-12 shrink-0 rounded-[12px]";
 
 const MONTH = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"];
 const WEEKDAY = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
@@ -32,13 +32,13 @@ export function lessonDay(at: string | Date) {
 
 export function LessonTile({ at, route, off }: { at: string | Date; route?: LessonRoute | null; off?: boolean }) {
   if (route && hasRoute(route.thumb)) {
-    return <RouteTile track={route.thumb} parts={route.thumbParts ?? undefined} width={56} className="rounded-[14px]" />;
+    return <RouteTile track={route.thumb} parts={route.thumbParts ?? undefined} width={48} className="rounded-[12px]" />;
   }
   const d = new Date(at);
   return (
     <span className={cn(TILE, "flex flex-col items-center justify-center bg-[#f2f2f2]", off ? "text-ink-2" : "text-ink")}>
-      <b className="text-[20px] font-semibold leading-[22px] tabular-nums">{d.getDate()}</b>
-      <span className="text-[12px] leading-[14px] text-ink-2">{MONTH[d.getMonth()]}</span>
+      <b className="text-[18px] font-semibold leading-5 tabular-nums">{d.getDate()}</b>
+      <span className="text-[12px] leading-[13px] text-ink-2">{MONTH[d.getMonth()]}</span>
     </span>
   );
 }
@@ -73,54 +73,26 @@ export function LessonItem({
   onClick?: () => void;
   testId?: string;
 }) {
-  // senza niente da aprire è una riga ferma, non un bottone morto
-  const Tag = onClick ? "button" : "div";
+  const onRoad = Boolean(route && hasRoute(route.thumb));
   return (
-    <Tag
-      {...(onClick ? { type: "button" as const } : {})}
-      data-testid={testId}
-      data-route={route && hasRoute(route.thumb) ? "" : undefined}
-      aria-current={on || undefined}
+    <DataRow
+      testId={testId}
+      route={onRoad}
+      face={tile && !onRoad ? tile : <LessonTile at={at} route={route} off={off} />}
+      title={off ? <span className="text-ink-2">{title ?? lessonDay(at)}</span> : title ?? lessonDay(at)}
+      sub={sub}
+      wrap="phone"
+      value={state || undefined}
+      strong={todo}
+      chevron={false}
+      on={on}
+      // senza niente da aprire è una riga ferma, non un bottone morto
       onClick={onClick}
-      className={cn(ROW, onClick && "cursor-pointer transition-colors duration-150 ease-v2", on ? "bg-[#f2f2f2]" : onClick && "hover:bg-[#f7f7f7]")}
-    >
-      {tile && !(route && hasRoute(route.thumb)) ? tile : <LessonTile at={at} route={route} off={off} />}
-      <span className="min-w-0 flex-1">
-        <span className={cn("block truncate text-[16px] leading-5", off ? "text-ink-2" : "text-ink")}>{title ?? lessonDay(at)}</span>
-        {sub ? <span className="mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2 sm:truncate max-sm:line-clamp-2">{sub}</span> : null}
-      </span>
-      {state ? (
-        <span className={cn("shrink-0 text-right text-[15px] leading-5 max-sm:max-w-[92px] max-sm:text-[14px] max-sm:leading-[18px]", todo ? "font-medium text-ink" : "text-ink-2")}>
-          {state}
-        </span>
-      ) : null}
-    </Tag>
+    />
   );
 }
 
 /** Quadratino con l'ora d'inizio. */
 export function LessonTimeTile({ children }: { children: React.ReactNode }) {
-  return <span className={cn(TILE, "grid place-items-center bg-[#f2f2f2] text-[16px] font-semibold tabular-nums text-ink")}>{children}</span>;
-}
-
-/** L'osso della riga: stesse misure. */
-export function LessonItemSkeleton({ state = true }: { state?: boolean }) {
-  return (
-    <div className={ROW}>
-      <SkBlock className={TILE} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[16px] leading-5">
-          <SkGhost className="align-top">Mercoledì 4 novembre</SkGhost>
-        </span>
-        <span className="mt-0.5 block truncate text-[14px] leading-[18px]">
-          <SkGhost className="align-top">10:00 – 11:00 · Nome Cognome</SkGhost>
-        </span>
-      </span>
-      {state ? (
-        <span className="shrink-0 text-[15px] leading-5">
-          <SkGhost className="align-top">Presente</SkGhost>
-        </span>
-      ) : null}
-    </div>
-  );
+  return <span className={cn(TILE, "grid place-items-center bg-[#f2f2f2] text-[15px] font-semibold tabular-nums text-ink")}>{children}</span>;
 }

@@ -9,6 +9,7 @@ import { Toggle } from "@/components/ui/v2/toggle";
 import { Btn } from "@/components/agenda-v3/kit";
 import { DialogPanel } from "@/components/students-v2/dialog/ProfileDialog";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { DataRow } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 import {
   dayMonth,
@@ -233,11 +234,11 @@ export function AbsenceTab({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2, ease: "easeOut" }}
-      className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6"
+      className="v2-item justify-between"
     >
       <div className="min-w-0">
         <div className="text-[16px] leading-5 tabular-nums text-[#222222]">{periodTitle(p, todayIso)}</div>
-        <div className="mt-1 text-[14px] leading-[18px] tabular-nums text-[#6a6a6a]">{periodDetail(p)}</div>
+        <div className="mt-0.5 text-[14px] leading-[18px] tabular-nums text-[#6a6a6a]">{periodDetail(p)}</div>
       </div>
       {removable ? (
         <RowLink onClick={() => void remove(p)} busy={removing === p.ids[0]}>
@@ -255,10 +256,7 @@ export function AbsenceTab({
       <section>
         <SectionHead title={current.length ? "In corso e in arrivo" : c.title} action={<SecondaryButton onClick={openPanel}>{c.add}</SecondaryButton>} />
         {overview && !current.length ? (
-          <div className="border-b border-[#ebebeb] py-6">
-            <div className="text-[16px] text-[#222222]">{c.empty}</div>
-            <div className="mt-1 text-[14px] text-[#6a6a6a]">{c.note}</div>
-          </div>
+          <DataRow title={c.empty} sub={c.note} wrap />
         ) : (
           <AnimatePresence initial={false}>{current.map((p) => row(p, true))}</AnimatePresence>
         )}

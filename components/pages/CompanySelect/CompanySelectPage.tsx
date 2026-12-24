@@ -1,5 +1,6 @@
 "use client";
 
+import { DataBody, DataList, DataRow } from "@/components/ui/v2/data";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import { useRouter } from "next/navigation";
@@ -17,7 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { createCompanyForUser, setActiveCompany } from "@/lib/actions/company.actions";
-import { ChevronRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 type CompanyOption = {
   id: string;
@@ -89,44 +90,30 @@ export function CompanySelectPage({
         Puoi cambiarla quando vuoi dal menu in alto.
       </p>
 
-      <div className="mt-8 flex flex-col">
-        {companies.map((company) => (
-          <button
-            key={company.id}
-            type="button"
-            disabled={pending !== null}
-            onClick={() => handleSelect(company.id)}
-            className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7] disabled:cursor-default"
-          >
-            <NameAvatar name={company.name} src={company.logoUrl} size={48} />
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[16px] text-[#222222]">{company.name}</span>
-              <span className="block text-[14px] text-[#6a6a6a]">
-                {company.id === activeCompanyId ? "Aperta ora" : company.role === "admin" ? "Titolare" : "Membro"}
+      <DataBody>
+        <DataList>
+          {companies.map((company) => (
+            <DataRow
+              key={company.id}
+              face={<NameAvatar name={company.name} src={company.logoUrl} size={48} />}
+              title={company.name}
+              sub={company.id === activeCompanyId ? "Aperta ora" : company.role === "admin" ? "Titolare" : "Membro"}
+              value={pending === company.id ? <LoadingDots className="text-[#222222]" /> : undefined}
+              disabled={pending !== null}
+              onClick={() => handleSelect(company.id)}
+            />
+          ))}
+          <DataRow
+            face={
+              <span className="flex size-12 items-center justify-center rounded-full bg-[#f2f2f2]">
+                <Plus className="h-5 w-5 text-[#222222]" strokeWidth={1.5} />
               </span>
-            </span>
-            {pending === company.id ? (
-              <LoadingDots className="text-[#222222]" />
-            ) : (
-              <ChevronRight className="h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
-            )}
-          </button>
-        ))}
-
-        <div className="my-2 h-px bg-[#EBEBEB]" />
-
-        <button
-          type="button"
-          onClick={() => setCreateOpen(true)}
-          className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7]"
-        >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DDDDDD] bg-white">
-            <Plus className="h-5 w-5 text-[#222222]" strokeWidth={1.5} />
-          </span>
-          <span className="flex-1 text-[16px] text-[#222222]">Nuova autoscuola</span>
-          <ChevronRight className="h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
-        </button>
-      </div>
+            }
+            title="Nuova autoscuola"
+            onClick={() => setCreateOpen(true)}
+          />
+        </DataList>
+      </DataBody>
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="sm:max-w-md">

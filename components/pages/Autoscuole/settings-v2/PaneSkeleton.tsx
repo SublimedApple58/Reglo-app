@@ -8,11 +8,11 @@
  */
 
 import * as React from "react";
-import { DataBody, DataList } from "@/components/ui/v2/data";
+import { DataBody } from "@/components/ui/v2/data";
 import { useSearchParams } from "next/navigation";
 
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
+import { SkBlock, SkCircle, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import { useShape } from "@/lib/ui/shape-memory";
 import { cn } from "@/lib/utils";
 
@@ -216,33 +216,11 @@ function SalaQuizShape() {
       <SkBlock className="mt-2 h-[88px] !rounded-card max-sm:h-[144px]" />
       <div className="mt-12">
         <Head title="Postazioni" action />
-        <div className="flex min-h-20 items-center gap-4 py-3">
-          <SkBlock className="size-14 !rounded-[14px]" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[16px] leading-5">
-              <G>Postazione 1</G>
-            </span>
-            <span className="mt-0.5 block text-[14px] leading-[18px]">
-              <G>5 quiz in 7 giorni · usata oggi</G>
-            </span>
-          </span>
-          <Ctl kind="btn" />
-        </div>
+        <SkList n={1} face="tile" action className="!-mt-1" />
       </div>
       <div className="mt-12">
         <Head title="Schede" />
-        <div className="flex min-h-20 items-center gap-4 py-3">
-          <SkBlock className="size-14 !rounded-[14px]" />
-          <span className="min-w-0 flex-1">
-            <span className="block text-[16px] leading-5">
-              <G>312 schede</G>
-            </span>
-            <span className="mt-0.5 block text-[14px] leading-[18px]">
-              <G>D&apos;esame e per argomento</G>
-            </span>
-          </span>
-          <Ctl kind="btn" />
-        </div>
+        <SkList n={1} face="tile" action className="!-mt-1" />
       </div>
     </div>
   );
@@ -270,9 +248,8 @@ function IconRow({ title, sub, btn }: { title: string; sub?: string; btn?: boole
 
 /** Istruttori e Veicoli: testata, striscia se l'ultima volta c'era, elenco a tutta larghezza. */
 function PeopleList({ kind }: { kind: "instructors" | "vehicles" }) {
-  const shape = useShape(kind, { lead: false, n: 6 });
+  const shape = useShape(kind, { lead: false });
   const people = kind === "instructors";
-  const thumb = people ? <SkCircle size={48} /> : <SkBlock className="h-12 w-16 shrink-0 !rounded-[10px]" />;
   return (
     <div>
       <div className="flex min-h-12 items-center justify-between gap-4">
@@ -284,21 +261,7 @@ function PeopleList({ kind }: { kind: "instructors" | "vehicles" }) {
       </div>
       <DataBody>
       {shape.lead ? <SkBlock className="h-[168px] !rounded-card max-sm:h-[192px] lg:h-20" /> : null}
-      <DataList>
-      {Array.from({ length: Math.min(Math.max(shape.n, 1), 9) }, (_, i) => (
-        <div key={i} className="v2-item">
-          {thumb}
-          <span className="min-w-0 flex-1">
-            <span className="block text-[16px] leading-5">
-              <G>{["Nome Cognome", "Nome e Cognome", "Nome Lungo"][i % 3]}</G>
-            </span>
-            <span className="mt-0.5 block text-[14px] leading-[18px]">
-              <G>Lun–Ven · 08:00–13:00</G>
-            </span>
-          </span>
-        </div>
-      ))}
-      </DataList>
+        <SkList shape={kind} n={6} face={people ? "circle" : "vehicle"} />
       </DataBody>
     </div>
   );

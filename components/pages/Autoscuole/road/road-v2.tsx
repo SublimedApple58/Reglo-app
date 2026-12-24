@@ -37,7 +37,7 @@ export const ROAD_VARS = {
 } as React.CSSProperties;
 
 /** Dissolvenza di entrata (200 ms, solo opacità): contenuti, viste, sotto-parti di un pannello. */
-export const FADE = "animate-[settings-fade_200ms_cubic-bezier(0.2,0,0,1)_both]";
+export const FADE = "animate-[settings-fade_240ms_cubic-bezier(0.25,0.1,0.25,1)_both]";
 
 /** Card in evidenza (Airbnb): ombra corta e morbida, filo appena accennato. */
 export const ROAD_CARD =

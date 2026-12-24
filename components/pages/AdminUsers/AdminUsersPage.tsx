@@ -360,6 +360,7 @@ export function AdminUsersPage({
               <DataTable
                 className="max-lg:hidden"
                 testId="admin-users-table"
+                shape="utenti"
                 rows={sorted}
                 rowKey={(u) => u.id}
                 onRow={openDetail}

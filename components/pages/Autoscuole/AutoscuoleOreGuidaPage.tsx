@@ -19,7 +19,7 @@ import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occu
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
 import { DataBody, DataList, DataRow, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { Reveal, SkBlock, SkCircle, SkGhost, SkTable, useSkSync } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBlock, SkGhost, SkList, SkTable, useSkSync } from "@/components/ui/skeleton-v2";
 import { rememberShape, useShape } from "@/lib/ui/shape-memory";
 
 /**
@@ -240,12 +240,7 @@ function AutoscuoleOreGuidaPageInner() {
 
   React.useEffect(() => {
     if (!entries.length) return;
-    const has = (pick: (e: InstructorHoursRange) => number) => Number(entries.some((e) => pick(e) > 0));
-    rememberShape("ore-guida", {
-      n: entries.length,
-      cols: 3 + has((e) => e.total.outsideWorkingHoursMinutes) + has((e) => e.total.theoryMinutes) + has((e) => e.total.lateCancellationMinutes),
-      chart: teamTotalMinutes > 0 && teamBuckets.length > 0,
-    });
+    rememberShape("ore-guida", { chart: teamTotalMinutes > 0 && teamBuckets.length > 0 });
   }, [entries, teamTotalMinutes, teamBuckets.length]);
 
   const handleExport = () => {
@@ -374,9 +369,7 @@ function AutoscuoleOreGuidaPageInner() {
 
 /** Lo skeleton totale: numeri, grafico e tabella con le misure dell'ultima volta. */
 function HoursSkeleton() {
-  const shape = useShape("ore-guida", { n: 6, cols: 3, chart: false });
-  const rows = Array.from({ length: Math.min(Math.max(shape.n, 1), 10) }, (_, i) => i);
-  const cols = Array.from({ length: shape.cols }, (_, i) => i);
+  const shape = useShape("ore-guida", { chart: false });
   return (
     <DataBody style={useSkSync()}>
       <div>
@@ -402,22 +395,13 @@ function HoursSkeleton() {
           </div>
         ) : null}
       </div>
-      <SkTable className="max-md:hidden" cols={["34%", ...cols.map(() => "auto")]} rows={rows.length} />
-      <DataList className="md:hidden">
-        {rows.map((r) => (
-          <div key={r} className="v2-item">
-            <SkCircle size={48} />
-            <span>
-              <span className="block text-[16px] leading-5">
-                <SkGhost className="align-top">Nome Cognome</SkGhost>
-              </span>
-              <span className="mt-0.5 block text-[14px] leading-[18px]">
-                <SkGhost className="align-top">Svolte 12h · In agenda 40%</SkGhost>
-              </span>
-            </span>
-          </div>
-        ))}
-      </DataList>
+      <SkTable
+        shape="ore-guida-tabella"
+        className="max-md:hidden"
+        rows={6}
+        cols={[{ label: "Istruttore", width: "34%" }, ...["Svolte", "Guide", "In agenda"].map((label) => ({ label, right: true }))]}
+      />
+      <SkList shape="ore-guida-tabella" n={6} className="md:hidden" />
     </DataBody>
   );
 }
@@ -482,6 +466,7 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
   return (
     <DataTable<E>
       testId="ore-guida-table"
+      shape="ore-guida-tabella"
       className={cn("transition-opacity max-md:hidden", dimmed && "opacity-60")}
       rows={entries}
       rowKey={(e) => e.instructorId}

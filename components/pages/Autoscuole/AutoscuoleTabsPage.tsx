@@ -21,15 +21,15 @@ import { AgendaSkeleton } from "@/components/agenda-v3/AgendaSkeleton";
 import { prefetchAgenda } from "@/components/agenda-v3/agenda-cache";
 import { prefetchStudents } from "@/components/students-v2/students-cache";
 import { SettingsPageSkeleton } from "./settings-v2/PaneSkeleton";
-import { SkTable, SkText } from "@/components/ui/skeleton-v2";
+import { SkList, SkText } from "@/components/ui/skeleton-v2";
 import { StudentsPageSkeleton } from "@/components/students-v2/views";
 
-/** Pagine di prima e del consorzio, mentre arriva il codice: titolo ed elenco, stesse ossa della v2. */
+/** Pagine di prima e del consorzio, mentre arriva il codice: titolo e lo skeleton di tutte le liste. */
 function PageSkeleton() {
   return (
     <div aria-busy className="page-in-shell">
       <SkText w={180} line={38} h={24} />
-      <SkTable className="mt-8" cols={["45%", "30%", "25%"]} rows={8} />
+      <SkList className="!mt-[calc(var(--sp-controls)-var(--row-inset))]" n={8} />
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import Image from "next/image";
-import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/dialog";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { FadeIn } from "@/components/ui/fade-in";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Reveal, SkList, SkTable, useSkSync, type SkCol } from "@/components/ui/skeleton-v2";
+import { DataBody, DataList, DataRow, DataTable, PersonCell, TruncText } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 import {
   getConsorzioBilling,
@@ -76,45 +76,6 @@ const formatLessonDate = (iso: string): string =>
     timeZone: "Europe/Rome",
   });
 
-/** Chip codice contabile (navy su #F0F0F0, radius 6 — dal prototipo). */
-function CodeChip({ code, small }: { code: string; small?: boolean }) {
-  return (
-    <span
-      className={cn(
-        "inline-flex font-bold",
-        small ? "px-[7px] py-[3px] text-[11px]" : "px-2 py-[3px] text-[11.5px]",
-      )}
-      style={{ background: "#F0F0F0", color: "#111111", borderRadius: 6 }}
-    >
-      {code}
-    </span>
-  );
-}
-
-
-/** Tag del tipo di voce (le guide normali non ne hanno). */
-function LineKindTag({
-  label,
-  tone,
-}: {
-  label: string;
-  tone: "course" | "exam" | "absence";
-}) {
-  const palette = {
-    course: { background: "#E3F4F1", color: "#0F5E55" },
-    exam: { background: "#F0E9FF", color: "#5B3FB0" },
-    absence: { background: "#FDECEC", color: "#B3494F" },
-  }[tone];
-  return (
-    <span
-      className="inline-flex shrink-0 rounded-[6px] px-[7px] py-[3px] text-[11px] font-bold"
-      style={palette}
-    >
-      {label}
-    </span>
-  );
-}
-
 /** "3 guide · 1 esame · 1 percorso" per il sottotitolo del gruppo autoscuola. */
 const groupSummary = (lessons: ConsorzioBillingLesson[]): string => {
   const guides = lessons.filter((l) => l.kind === "guide").length;
@@ -131,22 +92,23 @@ const groupSummary = (lessons: ConsorzioBillingLesson[]): string => {
     .join(" · ");
 };
 
-/** Skeleton dei gruppi-autoscuola della Fatturazione. */
+const GROUP_COLS: SkCol[] = [{ label: "Autoscuola", width: "40%" }, { label: "Cosa c'è" }, { label: "Totale", width: "18%", right: true }];
+
 function BillingListSkeleton() {
   return (
-    <div className="divide-y divide-[#ececec] border-t border-[#ececec]">
-      {Array.from({ length: 3 }).map((_, i) => (
-        <div key={i} className="flex h-[68px] items-center gap-3.5">
-          <Skeleton className="size-10 shrink-0 rounded-full" />
-          <div className="min-w-0 flex-1 space-y-1.5">
-            <Skeleton className="h-3.5 w-48 max-w-full rounded" />
-            <Skeleton className="h-3 w-64 max-w-full rounded" />
-          </div>
-          <Skeleton className="h-4 w-16 rounded" />
-          <Skeleton className="size-4 rounded" />
-        </div>
-      ))}
+    <div style={useSkSync()}>
+      <SkTable shape="consorzio-fatture" className="max-lg:hidden" cols={GROUP_COLS} rows={4} />
+      <SkList shape="consorzio-fatture" n={4} value className="lg:hidden" />
     </div>
+  );
+}
+
+/** Saldata (verde) e Fattura inviata (nero): la casella di sempre, con l'area del tocco intorno. */
+function FlagBox({ on, color, title, onClick }: { on: boolean; color: string; title: string; onClick: () => void }) {
+  return (
+    <button type="button" aria-pressed={on} title={title} aria-label={title} onClick={onClick} className="-m-2 inline-grid size-9 cursor-pointer place-items-center align-middle">
+      <span className="size-5 rounded-[6px] transition-colors" style={on ? { background: color } : { boxShadow: "inset 0 0 0 1.5px #b0b0b0", background: "#fff" }} />
+    </button>
   );
 }
 
@@ -278,8 +240,36 @@ export function ConsorzioBillingPage() {
     void load();
   };
 
+  /* ── una voce: cosa è, prezzo, caselle (uguali nella tabella e nella lista) ── */
+  const codesOf = (l: ConsorzioBillingLesson) => l.codes.map((c) => c.code).join(", ");
+  const lineKind = (l: ConsorzioBillingLesson) =>
+    [
+      l.kind === "course" ? "Percorso" : l.kind === "exam" ? "Esame" : l.kind === "absence" ? "Assenza" : "Guida",
+      l.licenseCategory ? licenseCategoryShort(l.licenseCategory) : null,
+    ]
+      .filter(Boolean)
+      .join(" ");
+  const lineDetail = (l: ConsorzioBillingLesson) =>
+    l.kind === "course"
+      ? "Prezzo unico · guide incluse"
+      : [l.kind === "exam" ? null : `${l.durationMinutes} min`, l.kind === "absence" ? "guida non svolta" : null, l.instructorName, l.vehicleName].filter(Boolean).join(" · ");
+  const priceOf = (l: ConsorzioBillingLesson) =>
+    l.includedInCourse && l.price === 0 ? (
+      <span className="text-ink-2" title="Compresa nel prezzo unico del percorso">
+        Incluso
+      </span>
+    ) : (
+      formatMoney(l.price)
+    );
+  const settledBox = (l: ConsorzioBillingLesson) => (
+    <FlagBox on={l.settled} color="#1F6B2A" title={l.settled ? "Saldata — clic per togliere" : "Segna saldata"} onClick={() => void toggleFlag(l, "settled")} />
+  );
+  const invoiceBox = (l: ConsorzioBillingLesson) => (
+    <FlagBox on={l.invoiceSent} color="#111111" title={l.invoiceSent ? "Fattura inviata — clic per togliere" : "Segna fattura inviata"} onClick={() => void toggleFlag(l, "invoiceSent")} />
+  );
+
   return (
-    <div className="mx-auto w-full max-w-[1184px] pt-3 [line-height:normal]">
+    <div className="mx-auto w-full max-w-[var(--list-max)] pt-3 [line-height:normal]">
       {/* Header: titolo + totali a sinistra, navigatore mese a destra */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
@@ -340,7 +330,7 @@ export function ConsorzioBillingPage() {
       </div>
 
       {/* Filtro per codice contabile */}
-      <div className="mb-6 mt-3.5 flex flex-wrap items-center gap-2">
+      <div className="mt-3.5 flex flex-wrap items-center gap-2">
         <span className="mr-0.5 text-[12.5px] font-semibold text-[#929292]">
           Codice contabile
         </span>
@@ -391,11 +381,10 @@ export function ConsorzioBillingPage() {
         />
       </div>
 
-      {loading ? (
-        <BillingListSkeleton />
-      ) : filteredGroups.length === 0 ? (
+      <DataBody>
+      <Reveal ready={!loading} skeleton={<BillingListSkeleton />}>
+        {filteredGroups.length === 0 ? (
         /* Placeholder mese vuoto — 1:1 dal prototipo (sfera di cristallo). */
-        <FadeIn>
         <div className="flex flex-col items-center px-6 pb-16 pt-14 text-center">
           <Image
             src="/images/3d/sfera-cristallo-3d.png"
@@ -413,158 +402,89 @@ export function ConsorzioBillingPage() {
             Guide ed esami di {monthLabel(month)} compariranno qui man mano che vengono fatti.
           </p>
         </div>
-        </FadeIn>
-      ) : (
-        <FadeIn>
-        <div className="divide-y divide-[#ececec] border-t border-[#ececec]">
-          {filteredGroups.map((group) => {
-            const isOpen = expanded.has(group.schoolId);
-            return (
-              <div key={group.schoolId}>
-                <button
-                  type="button"
-                  onClick={() => toggleExpanded(group.schoolId)}
-                  className="flex h-[68px] w-full cursor-pointer items-center gap-3.5 text-left"
-                >
-                  <NameAvatar name={group.schoolName} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-[15.5px] font-semibold text-[#222222]">
-                      {group.schoolName}
-                    </div>
-                    <div className="truncate text-[13px] font-medium text-[#929292]">
-                      {[group.schoolCity, groupSummary(group.lessons), `${formatMoney(group.total)} totale`]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </div>
+        ) : (
+          <>
+            <DataTable<ConsorzioBillingSchoolGroup>
+              shape="consorzio-fatture"
+              className="max-lg:hidden"
+              rows={filteredGroups}
+              rowKey={(g) => g.schoolId}
+              onRow={(g) => toggleExpanded(g.schoolId)}
+              isOn={(g) => expanded.has(g.schoolId)}
+              cols={[
+                { ...GROUP_COLS[0], key: "school", sortBy: (g) => g.schoolName.toLocaleLowerCase("it"), cell: (g) => <PersonCell face={<NameAvatar name={g.schoolName} size={40} />} name={g.schoolName} sub={g.schoolCity} /> },
+                { ...GROUP_COLS[1], key: "what", muted: true, cell: (g) => groupSummary(g.lessons) },
+                { ...GROUP_COLS[2], key: "total", sortBy: (g) => g.total, cell: (g) => formatMoney(g.total) },
+              ]}
+              expanded={(g) =>
+                expanded.has(g.schoolId) ? (
+                  <div className="py-3 pl-[52px]">
+                    <DataTable<ConsorzioBillingLesson>
+                      rows={g.lessons}
+                      rowKey={(l) => l.lineId}
+                      rowTestId="billing-line"
+                      cols={[
+                        { key: "day", label: "Data", width: "9%", muted: true, cell: (l) => formatLessonDate(l.startsAt) },
+                        { key: "who", label: "Allievo", width: "21%", cell: (l) => <TruncText>{formatStoredName(l.studentName, nameOrder)}</TruncText> },
+                        { key: "what", label: "Voce", cell: lineKind, sub: lineDetail },
+                        {
+                          key: "codes",
+                          label: "Codici",
+                          width: "15%",
+                          cell: (l) =>
+                            l.kind === "course" ? (
+                              <span title="Codici dell'allievo">{codesOf(l) || "—"}</span>
+                            ) : (
+                              <button type="button" title="Modifica codici della guida" onClick={() => openLessonCodes(l)} className="cursor-pointer underline decoration-[#b0b0b0] underline-offset-[3px] hover:decoration-ink">
+                                {codesOf(l) || "Aggiungi"}
+                              </button>
+                            ),
+                        },
+                        { key: "price", label: "Prezzo", width: "13%", right: true, cell: priceOf },
+                        { key: "settled", label: "Saldata", width: "9%", right: true, cell: settledBox },
+                        { key: "invoice", label: "Fattura", width: "9%", right: true, cell: invoiceBox },
+                      ]}
+                    />
                   </div>
-                  <span className="shrink-0 text-[16px] font-extrabold tracking-[-0.3px] text-[#222222]">
-                    {formatMoney(group.total)}
-                  </span>
-                  {isOpen ? (
-                    <ChevronDown className="h-4 w-4 shrink-0 text-[#a0a0a0]" />
-                  ) : (
-                    <ChevronRight className="h-4 w-4 shrink-0 text-[#a0a0a0]" />
-                  )}
-                </button>
-
-                {isOpen && (
-                  <div className="pb-3 pl-[54px]">
-                    {group.lessons.map((lesson) => (
-                      <div
-                        key={lesson.lineId}
-                        data-testid={`billing-line-${lesson.kind}`}
-                        className="flex h-11 items-center gap-3.5"
-                      >
-                        <span className="w-14 shrink-0 text-[13px] font-medium text-[#929292]">
-                          {formatLessonDate(lesson.startsAt)}
-                        </span>
-                        <span className="w-[170px] shrink-0 truncate text-[14px] font-semibold text-[#222222]">
-                          {formatStoredName(lesson.studentName, nameOrder)}
-                        </span>
-                        {lesson.licenseCategory ? (
-                          <span
-                            className="inline-flex shrink-0 px-2 py-[3px] text-[11.5px] font-bold"
-                            style={{ background: "#F0F0F0", color: "#111111", borderRadius: 6 }}
-                          >
-                            {licenseCategoryShort(lesson.licenseCategory)}
-                          </span>
-                        ) : (
-                          <span className="w-8 shrink-0" />
-                        )}
-                        {lesson.kind === "course" && <LineKindTag label="Percorso" tone="course" />}
-                        {lesson.kind === "exam" && <LineKindTag label="Esame" tone="exam" />}
-                        {lesson.kind === "absence" && (
-                          <LineKindTag label="Assenza" tone="absence" />
-                        )}
-                        <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[#929292]">
-                          {lesson.kind === "course"
-                            ? "Prezzo unico · guide incluse"
-                            : [
-                                lesson.kind === "exam" ? null : `${lesson.durationMinutes} min`,
-                                lesson.kind === "absence" ? "guida non svolta" : null,
-                                lesson.instructorName,
-                                lesson.vehicleName,
-                              ]
-                                .filter(Boolean)
-                                .join(" · ")}
-                        </span>
-                        {lesson.kind === "course" ? (
-                          <span
-                            className="flex shrink-0 flex-wrap items-center gap-1.5"
-                            title="Codici dell'allievo"
-                          >
-                            {lesson.codes.map((code) => (
-                              <CodeChip key={code.id} code={code.code} small />
-                            ))}
-                          </span>
-                        ) : (
-                        <button
-                          type="button"
-                          onClick={() => openLessonCodes(lesson)}
-                          className="flex shrink-0 cursor-pointer flex-wrap items-center gap-1.5"
-                          title="Modifica codici della guida"
-                        >
-                          {lesson.codes.length === 0 ? (
-                            <span className="text-[11.5px] font-semibold text-[#b0b0b0] underline underline-offset-2">
-                              Codici
+                ) : null
+              }
+            />
+            <DataList className="lg:hidden">
+              {filteredGroups.map((g) => (
+                <React.Fragment key={g.schoolId}>
+                  <DataRow
+                    face={<NameAvatar name={g.schoolName} size={48} />}
+                    title={g.schoolName}
+                    sub={[g.schoolCity, groupSummary(g.lessons)].filter(Boolean).join(" · ")}
+                    value={formatMoney(g.total)}
+                    strong
+                    on={expanded.has(g.schoolId)}
+                    onClick={() => toggleExpanded(g.schoolId)}
+                  />
+                  {expanded.has(g.schoolId)
+                    ? g.lessons.map((l) => (
+                        <DataRow
+                          key={l.lineId}
+                          title={formatStoredName(l.studentName, nameOrder)}
+                          sub={[formatLessonDate(l.startsAt), lineKind(l), codesOf(l)].filter(Boolean).join(" · ")}
+                          onClick={l.kind === "course" ? undefined : () => openLessonCodes(l)}
+                          action={
+                            <span className="flex items-center gap-4 text-[14px] tabular-nums text-ink">
+                              {priceOf(l)}
+                              {settledBox(l)}
+                              {invoiceBox(l)}
                             </span>
-                          ) : (
-                            lesson.codes.map((code) => (
-                              <CodeChip key={code.id} code={code.code} small />
-                            ))
-                          )}
-                        </button>
-                        )}
-                        {lesson.includedInCourse && lesson.price === 0 ? (
-                          <span
-                            className="w-[76px] shrink-0 text-right text-[12.5px] font-semibold text-[#a0a0a0]"
-                            title="Compresa nel prezzo unico del percorso"
-                          >
-                            Incluso
-                          </span>
-                        ) : (
-                          <span className="w-[76px] shrink-0 text-right text-[14px] font-bold text-[#222222]">
-                            {formatMoney(lesson.price)}
-                          </span>
-                        )}
-                        <div className="flex shrink-0 items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => void toggleFlag(lesson, "settled")}
-                            title={lesson.settled ? "Saldata — clic per togliere" : "Segna saldata"}
-                            className="h-[15px] w-[15px] cursor-pointer rounded-[4px] transition-colors"
-                            style={
-                              lesson.settled
-                                ? { background: "#1F6B2A" }
-                                : { border: "1.5px solid #D9D9D9", background: "#fff" }
-                            }
-                          />
-                          <button
-                            type="button"
-                            onClick={() => void toggleFlag(lesson, "invoiceSent")}
-                            title={
-                              lesson.invoiceSent
-                                ? "Fattura inviata — clic per togliere"
-                                : "Segna fattura inviata"
-                            }
-                            className="h-[15px] w-[15px] cursor-pointer rounded-[4px] transition-colors"
-                            style={
-                              lesson.invoiceSent
-                                ? { background: "#111111" }
-                                : { border: "1.5px solid #D9D9D9", background: "#fff" }
-                            }
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-        </FadeIn>
-      )}
+                          }
+                        />
+                      ))
+                    : null}
+                </React.Fragment>
+              ))}
+            </DataList>
+          </>
+        )}
+      </Reveal>
+      </DataBody>
 
       {/* Codici della singola guida */}
       <Dialog

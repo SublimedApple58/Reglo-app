@@ -3,7 +3,9 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Skeleton } from "@/components/ui/skeleton";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { SkList } from "@/components/ui/skeleton-v2";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { FadeIn } from "@/components/ui/fade-in";
 import {
   getLateCancellations,
@@ -130,33 +132,7 @@ export function AutoscuoleLateCancellationsPanel({
     [resolving, toast, onCountChange],
   );
 
-  // UI v2: righe Airbnb (niente muro di card né pillole); lo scheletro ha la
-  // stessa impalcatura delle righe vere.
-  const rowClass =
-    "flex flex-col gap-3 border-t border-[#ebebeb] px-4 py-4 md:grid md:grid-cols-[2fr_2fr_auto] md:items-center md:gap-6 md:px-6";
-
-  if (loading) {
-    return (
-      <div>
-        {Array.from({ length: 3 }).map((_, i) => (
-          <div key={i} className={rowClass}>
-            <div className="space-y-2">
-              <Skeleton className="h-4 w-40" />
-              <Skeleton className="h-3.5 w-28" />
-            </div>
-            <div className="space-y-2">
-              <Skeleton className="h-4 w-52" />
-              <Skeleton className="h-3.5 w-40" />
-            </div>
-            <div className="flex gap-2">
-              <Skeleton className="h-9 w-32" />
-              <Skeleton className="h-9 w-24" />
-            </div>
-          </div>
-        ))}
-      </div>
-    );
-  }
+  if (loading) return <SkList n={3} action />;
 
   if (!items.length) {
     return (
@@ -171,6 +147,7 @@ export function AutoscuoleLateCancellationsPanel({
 
   return (
     <FadeIn>
+      <DataList>
       {items.map((item) => {
         const outcome =
           item.kind === "no_show"
@@ -180,55 +157,43 @@ export function AutoscuoleLateCancellationsPanel({
               : "Annullata in ritardo";
         const count = item.studentLateCancellationsCount;
         return (
-          <div key={item.id} className={rowClass}>
-            <div className="min-w-0">
-              <p className="truncate text-[15px] font-medium text-[#222222]">
-                {item.studentName ? formatStoredName(item.studentName, nameOrder) : "Allievo sconosciuto"}
-              </p>
-              <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
+          <DataRow
+            key={item.id}
+            face={<NameAvatar name={item.studentName ?? "?"} size={48} />}
+            title={item.studentName ? formatStoredName(item.studentName, nameOrder) : "Allievo sconosciuto"}
+            wrap
+            sub={
+              <>
                 <span className="text-[#c13515]">{outcome}</span>
                 {count > 0 ? ` · ${count} ${count === 1 ? "tardiva" : "tardive"} in 4 settimane` : ""}
                 {item.creditApplied ? " · coperta da credito" : ""}
-              </p>
-            </div>
-            <div className="min-w-0">
-              <p className="truncate text-[14px] text-[#222222]">
-                {formatDateTime(item.startsAt)} · {item.durationMinutes} min
-              </p>
-              <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
+                {" · "}
                 {[
+                  `guida del ${formatDateTime(item.startsAt)}`,
+                  `${item.durationMinutes} min`,
                   item.instructorName,
                   formatLessonType(item.lessonType),
                   `prenotata il ${formatDateOnly(item.createdAt)}`,
-                  item.kind === "late_cancellation" && item.cancelledAt
-                    ? `annullata il ${formatDateTime(item.cancelledAt)}`
-                    : null,
+                  item.kind === "late_cancellation" && item.cancelledAt ? `annullata il ${formatDateTime(item.cancelledAt)}` : null,
                 ]
                   .filter(Boolean)
                   .join(" · ")}
-              </p>
-            </div>
-            <div className="flex shrink-0 items-center gap-2 md:justify-end">
-              <Button
-                variant="secondary"
-                size="sm"
-                disabled={resolving === item.id}
-                onClick={() => void handleResolve(item.id, "dismiss")}
-              >
-                {item.creditApplied ? "Restituisci il credito" : "Non addebitare"}
-              </Button>
-              <Button
-                size="sm"
-                loading={resolving === item.id}
-                disabled={resolving === item.id}
-                onClick={() => void handleResolve(item.id, "charge")}
-              >
-                {item.creditApplied ? "Trattieni il credito" : "Addebita"}
-              </Button>
-            </div>
-          </div>
+              </>
+            }
+            action={
+              <span className="flex items-center gap-2 max-sm:flex-col max-sm:items-stretch">
+                <Button variant="secondary" size="sm" disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "dismiss")}>
+                  {item.creditApplied ? "Restituisci il credito" : "Non addebitare"}
+                </Button>
+                <Button size="sm" loading={resolving === item.id} disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "charge")}>
+                  {item.creditApplied ? "Trattieni il credito" : "Addebita"}
+                </Button>
+              </span>
+            }
+          />
         );
       })}
+      </DataList>
     </FadeIn>
   );
 }

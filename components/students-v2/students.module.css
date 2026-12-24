@@ -400,7 +400,7 @@
 
 /* il contenuto di una vista entra in dissolvenza (solo lui, mai la pagina) */
 .fadeIn {
-  animation: fadeIn 180ms var(--ease) both;
+  animation: fadeIn 240ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
 }
 @keyframes fadeIn {
   from {

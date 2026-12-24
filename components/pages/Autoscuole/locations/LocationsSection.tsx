@@ -6,9 +6,11 @@ import { readSettings } from "@/lib/autoscuole/settings-read";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
+import { DataList, DataRow } from "@/components/ui/v2/data";
+
 import { IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { IcoChevR, SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import {
   locationsByLicenseEnabled,
@@ -373,46 +375,39 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
             Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
           </p>
         ) : (
-          customs.map((loc) => (
-            <div
-              key={loc.id}
-              data-testid={`location-row-${loc.id}`}
-              className="-mx-3 flex items-center gap-2 rounded-[14px] px-3 py-3.5 transition-colors duration-150 ease-v2 hover:bg-tile"
-            >
-              <button
-                type="button"
+          <DataList className="!-mt-1">
+            {customs.map((loc) => (
+              <DataRow
+                key={loc.id}
+                testId={`location-row-${loc.id}`}
+                title={loc.name}
+                sub={
+                  <>
+                    {addressLabel(loc)}
+                    {byLicense ? <span data-testid="location-licenses"> · {licenseText(loc, true)}</span> : null}
+                  </>
+                }
+                wrap
                 onClick={() => setEditing({ mode: "custom", initial: editInitial(loc) })}
-                className="flex min-w-0 flex-1 cursor-pointer items-center gap-4 text-left"
-              >
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-[16px] leading-5 text-ink">{loc.name}</div>
-                <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a] [overflow-wrap:anywhere]">
-                  {addressLabel(loc)}
-                </div>
-                {byLicense ? (
-                  <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]" data-testid="location-licenses">
-                    {licenseText(loc, true)}
-                  </div>
-                ) : null}
-              </div>
-                <span className="shrink-0 text-ink-2"><IcoChevR size={20} /></span>
-              </button>
-              <button
-                type="button"
-                aria-label={`Altre azioni per ${loc.name}`}
-                aria-haspopup="menu"
-                onClick={(e) => {
-                  const same = menuOpen && menuFor?.id === loc.id;
-                  menuAnchor.current = e.currentTarget;
-                  setMenuFor(loc);
-                  setMenuOpen(!same);
-                }}
-                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-              >
-                <IcoDots />
-              </button>
-            </div>
-          ))
+                action={
+                  <button
+                    type="button"
+                    aria-label={`Altre azioni per ${loc.name}`}
+                    aria-haspopup="menu"
+                    onClick={(e) => {
+                      const same = menuOpen && menuFor?.id === loc.id;
+                      menuAnchor.current = e.currentTarget;
+                      setMenuFor(loc);
+                      setMenuOpen(!same);
+                    }}
+                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#ebebeb]"
+                  >
+                    <IcoDots />
+                  </button>
+                }
+              />
+            ))}
+          </DataList>
         )}
       </section>
 

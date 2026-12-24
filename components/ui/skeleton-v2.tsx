@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useShape } from "@/lib/ui/shape-memory";
 import { cn } from "@/lib/utils";
 
 /**
@@ -9,14 +10,15 @@ import { cn } from "@/lib/utils";
  * Regole:
  * - lo skeleton ricalca l'impalcatura VERA della schermata (stesse classi e
  *   misure), così all'arrivo dei dati non si sposta niente;
- * - compare subito (nessun ritardo) e sfuma in 200 ms mentre il contenuto
+ * - compare subito (nessun ritardo) e sfuma in 240 ms mentre il contenuto
  *   vero sfuma dentro nello stesso punto;
  * - se i dati ci sono già, niente skeleton: il contenuto si mostra e basta.
  *
  * Pezzi: `SkBar` (riga di testo), `SkCircle` (avatar), `SkBlock` (blocco
  * pieno) e `SkeletonSwap` (lo scambio skeleton → contenuto). Forme pronte che
  * ricalcano i componenti v2 (`components/ui/v2`): `SkSectionTitle`,
- * `SkListRows` (ListRow), `SkRowCards` (RowCard), `SkCard` (Surface).
+ * `SkList` (DataList), `SkTable` (DataTable, con le intestazioni vere), `SkCard` (Surface).
+ * Con `shape` ricordano quante righe e quali colonne c'erano all'ultima visita.
  */
 
 // Respiro come il mobile (`SkeletonPulse`): opacità 1 → 0,55 in 700 ms, niente luccichio.
@@ -157,45 +159,6 @@ export function SkSectionTitle({ w = 232, className }: { w?: number | string; cl
   return <SkText w={w} line={24} h={16} className={className} />;
 }
 
-const ROW_WIDTHS = ["48%", "56%", "40%", "52%", "44%", "58%"] as const;
-
-/** `n` righe come `ListRow` (alte 72, filo fra le righe), con icona 24, avatar o niente davanti. */
-export function SkListRows({ n = 5, lead = "icon", sub = false, className }: { n?: number; lead?: "icon" | "avatar" | "none"; sub?: boolean; className?: string }) {
-  return (
-    <div aria-hidden className={className}>
-      {Array.from({ length: n }, (_, i) => (
-        <React.Fragment key={i}>
-          {i > 0 ? <div className="h-px bg-line" /> : null}
-          <div className="flex min-h-[72px] items-center gap-[13px] py-5">
-            {lead === "icon" ? <SkBlock className="size-6 rounded-[6px]" /> : lead === "avatar" ? <SkCircle size={48} /> : null}
-            <span className="flex min-w-0 flex-1 flex-col gap-2">
-              <SkBar w={ROW_WIDTHS[i % ROW_WIDTHS.length]} h={14} />
-              {sub ? <SkBar w="34%" h={11} /> : null}
-            </span>
-          </div>
-        </React.Fragment>
-      ))}
-    </div>
-  );
-}
-
-/** `n` righe-card come `RowCard` (alte 80, raggio 20, ombra card, miniatura 64), 12 fra l'una e l'altra. */
-export function SkRowCards({ n = 3, className }: { n?: number; className?: string }) {
-  return (
-    <div aria-hidden className={cn("flex flex-col gap-3", className)}>
-      {Array.from({ length: n }, (_, i) => (
-        <div key={i} className="flex min-h-[80px] items-center gap-3 rounded-card bg-white p-2 shadow-[var(--shadow-v2-card)]">
-          <SkBlock className="size-16" />
-          <span className="flex min-w-0 flex-1 flex-col gap-2">
-            <SkBar w={ROW_WIDTHS[i % ROW_WIDTHS.length]} h={13} />
-            <SkBar w="38%" h={11} />
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /** Una card intera (protagonista, mappa, copertina): un osso solo col raggio delle card. */
 export function SkCard({ h, hero, className }: { h: number; hero?: boolean; className?: string }) {
   return <SkBlock className={cn(hero ? "rounded-hero" : "rounded-card", className)} style={{ height: h }} />;
@@ -274,59 +237,116 @@ export function Reveal({
 /** Durata dello scambio skeleton → contenuto di una pagina intera. */
 export const REVEAL_MS = 240;
 
+/* ── i due skeleton delle liste, gli unici (Tiziano, 24/12/2026) ─────────── */
+
+const SK_NAMES = ["Nome Cognome", "Nome e Cognome", "Nome Lungo Cognome", "Nome Cogn"] as const;
+const SK_SUBS = ["Patente B · dettaglio", "Una riga grigia sotto", "Patente B", "Riga con due dati"] as const;
+const skRows = (n: number) => Array.from({ length: Math.min(Math.max(n, 1), 12) }, (_, i) => i);
+
 /**
- * Tabella fantasma con le misure delle tabelle v2 (intestazione 14/18 con
- * py-3, righe alte 64 con l'avatar 40 e il filo #ebebeb): `cols` sono le
- * larghezze delle colonne vere, la prima può avere l'avatar.
+ * LO skeleton della lista: le stesse classi di `DataList` e `DataRow`, quindi passo, fili e
+ * margini sono quelli veri. `shape` è lo stesso della lista: ricorda quante righe aveva.
  */
-export function SkTable({
-  cols,
-  rows = 8,
-  avatar = true,
-  lead,
+export function SkList({
+  n = 8,
+  shape,
+  face = "circle",
+  sub = true,
+  value,
+  action,
   className,
 }: {
-  cols: Array<number | string>;
-  rows?: number;
-  avatar?: boolean;
-  /** Larghezza della colonna davanti (es. la casella di selezione), vuota. */
-  lead?: number;
+  n?: number;
+  shape?: string;
+  /** Volto 48, quadratino 48 (guide, percorsi, postazioni), mezzo 64×48 o niente. */
+  face?: "circle" | "tile" | "vehicle" | "none";
+  sub?: boolean;
+  /** Un valore a destra. */
+  value?: boolean;
+  /** Un bottone a destra. */
+  action?: boolean;
   className?: string;
 }) {
+  const mem = useShape(shape ?? "-", { n });
+  return (
+    <div aria-hidden className={cn("v2-list", className)}>
+      {skRows(mem.n).map((i) => (
+        <div key={i} className="v2-item">
+          {face === "circle" ? <SkCircle size={48} /> : face === "tile" ? <SkBlock className="size-12 flex-none" /> : face === "vehicle" ? <SkBlock className="h-12 w-16 flex-none !rounded-[10px]" /> : null}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[16px] leading-5">
+              <SkGhost className="align-top">{SK_NAMES[i % 4]}</SkGhost>
+            </span>
+            {sub ? (
+              <span className="mt-0.5 block truncate text-[14px] leading-[18px]">
+                <SkGhost className="align-top">{SK_SUBS[i % 4]}</SkGhost>
+              </span>
+            ) : null}
+          </span>
+          {value ? (
+            <span className="flex-none text-[16px] leading-5 max-sm:text-[14px]">
+              <SkGhost className="align-top">{i % 2 ? "12 h" : "In pari"}</SkGhost>
+            </span>
+          ) : null}
+          {action ? <SkBlock className="h-10 w-[104px] flex-none" /> : null}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export type SkCol = { label: string; width?: number | string; right?: boolean };
+
+/**
+ * LO skeleton della tabella: intestazioni VERE (le stesse parole, già al loro posto) e righe
+ * fantasma al passo di `DataTable`. `cols` vale alla prima apertura; poi, con `shape`, le
+ * colonne e le righe sono quelle dell'ultima volta.
+ */
+export function SkTable({
+  cols: initial,
+  rows = 8,
+  avatar = true,
+  shape,
+  className,
+}: {
+  cols: SkCol[];
+  rows?: number;
+  avatar?: boolean;
+  shape?: string;
+  className?: string;
+}) {
+  const { cols, n } = useShape(shape ?? "-", { cols: initial, n: rows });
   const widths = ["62%", "48%", "56%", "40%", "52%"];
   return (
-    <table aria-hidden className={cn("v2-table v2-data-table w-full table-fixed border-collapse", className)}>
+    <table aria-hidden className={cn("v2-table v2-data-table w-full table-fixed border-collapse text-left", className)}>
       <colgroup>
-        {lead ? <col style={{ width: lead }} /> : null}
-        {cols.map((w, i) => (
-          <col key={i} style={{ width: w }} />
+        {cols.map((c) => (
+          <col key={c.label} style={{ width: c.width }} />
         ))}
       </colgroup>
       <thead>
-        <tr className="border-b border-[#ebebeb]">
-          {lead ? <th /> : null}
-          {cols.map((_, i) => (
-            <th key={i} className="py-3 pr-4 font-normal">
-              <SkText w={[56, 52, 72, 64, 48][i % 5]} line={18} h={11} />
+        <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
+          {cols.map((c, i) => (
+            <th key={c.label} className={cn("py-3 font-normal", c.right ? "pl-4 text-right" : i < cols.length - 1 && "pr-4")}>
+              {c.label}
             </th>
           ))}
         </tr>
       </thead>
       <tbody>
-        {Array.from({ length: rows }, (_, r) => (
+        {skRows(n).map((r) => (
           <tr key={r} className="h-[var(--row-table)] border-b border-[#ebebeb]">
-            {lead ? <td /> : null}
-            {cols.map((_, i) => (
-              <td key={i} className="py-2 pr-4">
+            {cols.map((c, i) => (
+              <td key={c.label} className={cn("py-2 align-middle", c.right ? "pl-4" : i < cols.length - 1 && "pr-4")}>
                 {i === 0 && avatar ? (
                   <span className="flex items-center gap-3">
                     <SkCircle size={40} />
-                    <SkBar w={[132, 116, 148, 124][r % 4]} h={13} />
+                    <span className="min-w-0 truncate text-[16px] leading-5">
+                      <SkGhost className="align-top">{SK_NAMES[r % 4]}</SkGhost>
+                    </span>
                   </span>
                 ) : (
-                  <span className="flex h-10 items-center">
-                    <SkBar w={widths[(r + i) % widths.length]} h={12} />
-                  </span>
+                  <SkBar w={c.right ? 40 : widths[(r + i) % widths.length]} h={12} className={c.right ? "ml-auto" : undefined} />
                 )}
               </td>
             ))}

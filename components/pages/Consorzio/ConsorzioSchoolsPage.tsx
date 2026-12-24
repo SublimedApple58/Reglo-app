@@ -5,8 +5,7 @@ import { ExpandingSearch } from "@/components/ui/expanding-search";
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
-import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import {
@@ -21,8 +20,9 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { FadeIn } from "@/components/ui/fade-in";
-import { Skeleton } from "@/components/ui/skeleton";
+import { Reveal, SkBlock, SkList, SkTable, useSkSync, type SkCol } from "@/components/ui/skeleton-v2";
+import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell } from "@/components/ui/v2/data";
+import { EmptyState } from "@/components/ui/v2/empty-state";
 import {
   createConsorzioSchool,
   listConsorzioSchools,
@@ -30,7 +30,7 @@ import {
   type ConsorzioSchoolStudentRef,
 } from "@/lib/actions/consorzio.actions";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { formatStoredName, storedNameInitials } from "@/lib/autoscuole/student-name-order";
+import { formatStoredName } from "@/lib/autoscuole/student-name-order";
 import { searchStudents } from "@/lib/consorzio/student-search";
 
 /**
@@ -63,20 +63,11 @@ const formatShortDate = (iso: string | null): string => {
  * riesce a entrare, questa se il servizio è comprato. Si può essere l'uno
  * senza l'altro, ed è il motivo per cui restano due colonne.
  */
-const schoolStateBadge = (
-  status: string,
-  regloActive: boolean | undefined,
-): { label: string; className: string } => {
-  if (status === "suspended") {
-    return { label: "Sospesa", className: "bg-amber-50 text-amber-700" };
-  }
-  if (regloActive === undefined) {
-    // Lo stato di accesso non è ancora arrivato: meglio niente che una bugia.
-    return { label: "—", className: "bg-transparent text-[#b0b0b0]" };
-  }
-  return regloActive
-    ? { label: "Reglo attivo", className: "bg-[#e4f4e7] text-[#1f6b2a]" }
-    : { label: "Reglo non attivo", className: "bg-[#f2f2f2] text-[#6a6a6a]" };
+const schoolState = (status: string, regloActive: boolean | undefined): { label: string; strong: boolean } => {
+  if (status === "suspended") return { label: "Sospesa", strong: true };
+  // Lo stato di accesso non è ancora arrivato: meglio niente che una bugia.
+  if (regloActive === undefined) return { label: "—", strong: false };
+  return regloActive ? { label: "Reglo attivo", strong: true } : { label: "Reglo non attivo", strong: false };
 };
 
 const emptySchoolForm = {
@@ -91,36 +82,26 @@ const emptySchoolForm = {
 };
 
 
-/** Skeleton della griglia autoscuole (stesso pattern di StudentListSkeleton). */
+const SCHOOL_COLS: SkCol[] = [
+  { label: "Autoscuola", width: "25%" },
+  { label: "Titolare", width: "14%" },
+  { label: "Codice", width: "9%" },
+  { label: "Accesso", width: "12%" },
+  { label: "Allievi", width: "8%", right: true },
+  { label: "Ultima guida", width: "12%" },
+  { label: "Mezzo più usato" },
+  { label: "Stato", width: "12%" },
+];
+
+/** Filtri e lo skeleton di tutte le tabelle (lista sotto 1024). */
 function SchoolListSkeleton() {
   return (
-    <div>
-      <div className="grid grid-cols-[1.6fr_1fr_96px_118px_70px_120px_1fr_128px] gap-x-4 border-b border-[#ebebeb] px-4 pb-2.5">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <Skeleton key={i} className="h-3 w-16 max-w-full rounded" />
-        ))}
-      </div>
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div
-          key={i}
-          className="grid grid-cols-[1.6fr_1fr_96px_118px_70px_120px_1fr_128px] items-center gap-x-4 border-b border-[#f2f2f2] px-4 py-3.5"
-        >
-          <div className="flex min-w-0 items-center gap-3">
-            <Skeleton className="size-9 shrink-0 rounded-full" />
-            <div className="min-w-0 flex-1 space-y-1.5">
-              <Skeleton className="h-3.5 w-36 max-w-full rounded" />
-              <Skeleton className="h-3 w-24 max-w-full rounded" />
-            </div>
-          </div>
-          <Skeleton className="h-3.5 w-28 max-w-full rounded" />
-          <div className="flex justify-end">
-            <Skeleton className="h-3.5 w-5 rounded" />
-          </div>
-          <Skeleton className="h-3.5 w-14 rounded" />
-          <Skeleton className="h-3.5 w-28 max-w-full rounded" />
-          <Skeleton className="h-[22px] w-[53px] rounded-full" />
-        </div>
-      ))}
+    <div style={useSkSync()}>
+      <SkBlock className="h-10 w-[300px] max-w-full !rounded-full" />
+      <DataBody>
+        <SkTable shape="consorzio-scuole" className="max-lg:hidden" cols={SCHOOL_COLS} rows={6} />
+        <SkList shape="consorzio-scuole" n={6} value className="lg:hidden" />
+      </DataBody>
     </div>
   );
 }
@@ -132,11 +113,10 @@ import {
 } from "@/lib/actions/consorzio-affiliate.actions";
 import { affiliateInviteTargets } from "@/lib/consorzio/affiliate-invite-targets";
 import { AffiliateBulkInviteDialog } from "@/components/pages/Backoffice/AffiliateBulkInviteDialog";
-import { AccessBadge, matchesAccessFilter, type AccessFilter } from "./school-access";
+import { ACCESS_LABEL, matchesAccessFilter, type AccessFilter } from "./school-access";
 
 /** Quanti allievi mostra la ricerca prima di "Mostra tutti". */
 const STUDENT_RESULTS_CAP = 6;
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 /**
  * REG-756 — ricerca inversa: dal nome dell'allievo alla sua autoscuola.
@@ -160,87 +140,31 @@ function StudentSearchResults({
   const hidden = results.length - shown.length;
 
   return (
-    <motion.section
-      key="student-results"
-      initial={{ opacity: 0, height: 0 }}
-      animate={{ opacity: 1, height: "auto" }}
-      exit={{ opacity: 0, height: 0 }}
-      transition={{ duration: 0.24, ease: EASE_OUT }}
-      className="overflow-hidden"
-      aria-label="Allievi trovati"
-    >
-      <div className="pb-6">
-        <div className="flex items-baseline justify-between border-b border-[#ebebeb] px-4 pb-2.5">
-          <div className="text-[11px] font-bold uppercase tracking-[0.7px] text-[#929292]">
-            Allievi
-          </div>
-          <div className="text-[12px] font-medium text-[#929292]">
-            {results.length === 1 ? "1 trovato" : `${results.length} trovati`}
-          </div>
-        </div>
-        <ul>
-          <AnimatePresence initial={false}>
-            {shown.map((student, index) => {
-              const school = schoolsById.get(student.schoolId);
-              return (
-                <motion.li
-                  key={student.userId}
-                  layout="position"
-                  initial={{ opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2, ease: EASE_OUT, delay: Math.min(index, 6) * 0.025 }}
-                  className="border-b border-[#f2f2f2] py-1"
-                >
-                  <button
-                    type="button"
-                    onClick={() => onOpen(student)}
-                    data-testid="consorzio-student-result"
-                    className="group flex w-full cursor-pointer items-center gap-3 rounded-[12px] px-4 py-2.5 text-left transition-colors duration-200 hover:bg-[#fafafa] focus-visible:bg-[#fafafa] focus-visible:outline-none"
-                  >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#111111] text-[11.5px] font-bold text-white">
-                      {storedNameInitials(student.name, nameOrder)}
-                    </div>
-                    <div className="flex min-w-0 flex-1 flex-col gap-0.5 sm:flex-row sm:items-center sm:gap-2.5">
-                      <span className="truncate text-[14px] font-semibold text-[#222222]">
-                        {formatStoredName(student.name, nameOrder)}
-                      </span>
-                      <span className="flex min-w-0 items-center gap-2">
-                        <ArrowRight
-                          aria-hidden
-                          className="h-3.5 w-3.5 shrink-0 text-[#b0b0b0] transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-                        />
-                        <span className="truncate text-[13.5px] font-medium text-[#444444]">
-                          {school?.name ?? "Autoscuola"}
-                        </span>
-                        {school?.city ? (
-                          <span className="hidden truncate text-[12.5px] font-medium text-[#a0a0a0] sm:inline">
-                            {school.city}
-                          </span>
-                        ) : null}
-                      </span>
-                    </div>
-                    <ChevronRight
-                      aria-hidden
-                      className="h-4 w-4 shrink-0 text-[#c4c4c4] transition-all duration-200 ease-out group-hover:translate-x-0.5 group-hover:text-[#222222]"
-                    />
-                  </button>
-                </motion.li>
-              );
-            })}
-          </AnimatePresence>
-        </ul>
-        {hidden > 0 && (
-          <button
-            type="button"
-            onClick={() => setExpanded(true)}
-            className="mt-2 cursor-pointer px-4 py-1.5 text-[13px] font-semibold text-[#222222] underline decoration-[#d0d0d0] underline-offset-4 transition-colors duration-200 hover:decoration-[#222222]"
-          >
+    <DataSection title="Allievi" n={results.length}>
+      <DataList>
+        {shown.map((student) => {
+          const school = schoolsById.get(student.schoolId);
+          const name = formatStoredName(student.name, nameOrder);
+          return (
+            <DataRow
+              key={student.userId}
+              testId="consorzio-student-result"
+              face={<NameAvatar name={name} userId={student.userId} size={48} />}
+              title={name}
+              sub={[school?.name ?? "Autoscuola", school?.city].filter(Boolean).join(" · ")}
+              onClick={() => onOpen(student)}
+            />
+          );
+        })}
+      </DataList>
+      {hidden > 0 && (
+        <div>
+          <Button type="button" variant="secondary" size="sm" onClick={() => setExpanded(true)}>
             Mostra tutti ({results.length})
-          </button>
-        )}
-      </div>
-    </motion.section>
+          </Button>
+        </div>
+      )}
+    </DataSection>
   );
 }
 
@@ -321,6 +245,10 @@ export function ConsorzioSchoolsPage() {
     [students, search, accessFilter, access],
   );
 
+  const openSchool = (school: ConsorzioSchoolListItem) => router.push(`/${locale}/user/autoscuole/scuole/${school.id}`);
+  const accessOf = (school: ConsorzioSchoolListItem) => ACCESS_LABEL[access.get(school.id)?.access ?? "not_linked"];
+  const stateOf = (school: ConsorzioSchoolListItem) => schoolState(school.status, access.get(school.id)?.regloActive);
+
   const openStudent = (student: ConsorzioSchoolStudentRef) =>
     router.push(
       `/${locale}/user/autoscuole/scuole/${student.schoolId}?allievo=${encodeURIComponent(student.userId)}`,
@@ -366,7 +294,7 @@ export function ConsorzioSchoolsPage() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-[1184px] pt-3 [line-height:normal]">
+    <div className="mx-auto w-full max-w-[var(--list-max)] pt-3 [line-height:normal]">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-[28px] font-bold leading-10 tracking-[-0.3px] text-[#222222]">
@@ -398,8 +326,8 @@ export function ConsorzioSchoolsPage() {
         </div>
       </div>
 
-      {!loading && schools.length > 0 && (
-        <div className="mt-5">
+      <Reveal ready={!loading} skeleton={<SchoolListSkeleton />} className="mt-6">
+        {schools.length > 0 && (
           <SegmentedPill
             value={accessFilter}
             onChange={setAccessFilter}
@@ -409,106 +337,50 @@ export function ConsorzioSchoolsPage() {
               { value: "pending", label: "Da invitare", count: accessCounts.pending },
             ]}
           />
-        </div>
-      )}
-
-      <div className="mt-[22px]">
-        <AnimatePresence initial={false}>
-          {!loading && studentResults.length > 0 && (
-            <StudentSearchResults
-              key="student-results"
-              results={studentResults}
-              schoolsById={schoolsById}
-              onOpen={openStudent}
-            />
-          )}
-        </AnimatePresence>
-        {loading ? (
-          <SchoolListSkeleton />
-        ) : visible.length === 0 && studentResults.length > 0 ? null : visible.length === 0 ? (
-          <FadeIn>
-          <div className="rounded-3xl border border-dashed border-neutral-200 bg-white/60 p-12 text-center text-sm font-medium text-neutral-500">
-            {schools.length === 0
-              ? "Nessuna autoscuola consorziata ancora. Aggiungi la prima."
-              : "Nessuna autoscuola o allievo corrisponde alla ricerca."}
-          </div>
-          </FadeIn>
-        ) : (
-          <FadeIn>
-          <div>
-            {/* Griglia del prototipo: 1.6fr 1fr 70px 140px 1fr 92px, gap 28 */}
-            <div className="grid grid-cols-[1.6fr_1fr_96px_118px_70px_120px_1fr_128px] gap-x-4 border-b border-[#ebebeb] px-4 pb-2.5">
-              {["Autoscuola", "Titolare", "Codice", "Accesso", "Allievi", "Ultima guida", "Mezzo più usato", "Stato"].map(
-                (header, index) => (
-                  <div
-                    key={header}
-                    className={`text-[11px] font-bold uppercase tracking-[0.7px] text-[#929292] ${index === 4 ? "text-right" : ""}`}
-                  >
-                    {header}
-                  </div>
-                ),
-              )}
-            </div>
-            {visible.map((school) => {
-              const badge = schoolStateBadge(school.status, access.get(school.id)?.regloActive);
-              return (
-                <div
-                  key={school.id}
-                  onClick={() => router.push(`/${locale}/user/autoscuole/scuole/${school.id}`)}
-                  className="grid cursor-pointer grid-cols-[1.6fr_1fr_96px_118px_70px_120px_1fr_128px] items-center gap-x-4 rounded-[10px] border-b border-[#f2f2f2] px-4 py-3.5 transition-colors hover:bg-[#fafafa]"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <NameAvatar name={school.name} size={36} />
-                    <div className="min-w-0">
-                      <div className="truncate text-[14px] font-semibold text-[#222222]">
-                        {school.name}
-                      </div>
-                      <div className="mt-px truncate text-[12px] font-medium text-[#929292]">
-                        {school.city ?? "—"}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="truncate text-[13.5px] font-medium text-[#444444]">
-                    {school.ownerName ?? "—"}
-                  </div>
-                  <div className="min-w-0">
-                    {school.accountingCode ? (
-                      <span
-                        className="inline-flex max-w-full truncate px-2 py-[3px] text-[11.5px] font-bold"
-                        style={{ background: "#F0F0F0", color: "#111111", borderRadius: 6 }}
-                      >
-                        {school.accountingCode}
-                      </span>
-                    ) : (
-                      <span className="text-[13px] font-medium text-[#b0b0b0]">—</span>
-                    )}
-                  </div>
-                  <div className="min-w-0">
-                    <AccessBadge status={access.get(school.id)?.access ?? "not_linked"} />
-                  </div>
-                  <div className="text-right text-[14px] font-semibold text-[#222222]">
-                    {school.studentsCount}
-                  </div>
-                  <div className="whitespace-nowrap text-[13px] font-medium text-[#6a6a6a]">
-                    {formatShortDate(school.lastLessonAt)}
-                  </div>
-                  <div className="truncate text-[13px] font-medium text-[#6a6a6a]">
-                    {school.topVehicleName ?? "—"}
-                  </div>
-                  <div>
-                    <span
-                      className={`inline-flex whitespace-nowrap rounded-[999px] px-2.5 py-1 text-[11.5px] font-bold ${badge.className}`}
-                    >
-                      {badge.label}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          </FadeIn>
         )}
-      </div>
+        <DataBody>
+          {studentResults.length > 0 && <StudentSearchResults results={studentResults} schoolsById={schoolsById} onOpen={openStudent} />}
+          {visible.length > 0 ? (
+            <DataSection title={studentResults.length > 0 ? "Autoscuole" : undefined}>
+              <DataTable<ConsorzioSchoolListItem>
+                shape="consorzio-scuole"
+                className="max-lg:hidden"
+                rows={visible}
+                rowKey={(school) => school.id}
+                onRow={openSchool}
+                cols={[
+                  { ...SCHOOL_COLS[0], key: "name", sortBy: (x) => x.name.toLocaleLowerCase("it"), cell: (x) => <PersonCell face={<NameAvatar name={x.name} size={40} />} name={x.name} sub={x.city} /> },
+                  { ...SCHOOL_COLS[1], key: "owner", muted: true, sortBy: (x) => x.ownerName?.toLocaleLowerCase("it") ?? "~", cell: (x) => x.ownerName ?? "—" },
+                  { ...SCHOOL_COLS[2], key: "code", muted: true, sortBy: (x) => x.accountingCode ?? "~", cell: (x) => x.accountingCode ?? "—" },
+                  { ...SCHOOL_COLS[3], key: "access", sortBy: accessOf, cell: accessOf },
+                  { ...SCHOOL_COLS[4], key: "students", sortBy: (x) => x.studentsCount, cell: (x) => x.studentsCount },
+                  { ...SCHOOL_COLS[5], key: "last", muted: true, sortBy: (x) => x.lastLessonAt ?? "", cell: (x) => formatShortDate(x.lastLessonAt) },
+                  { ...SCHOOL_COLS[6], key: "vehicle", muted: true, cell: (x) => x.topVehicleName ?? "—" },
+                  { ...SCHOOL_COLS[7], key: "state", sortBy: (x) => stateOf(x).label, cell: (x) => <span className={stateOf(x).strong ? "text-ink" : "text-ink-2"}>{stateOf(x).label}</span> },
+                ]}
+              />
+              <DataList className="lg:hidden">
+                {visible.map((x) => (
+                  <DataRow
+                    key={x.id}
+                    face={<NameAvatar name={x.name} size={48} />}
+                    title={x.name}
+                    sub={[accessOf(x), stateOf(x).label, x.city].filter((v) => v && v !== "—").join(" · ")}
+                    value={x.studentsCount === 1 ? "1 allievo" : `${x.studentsCount} allievi`}
+                    onClick={() => openSchool(x)}
+                  />
+                ))}
+              </DataList>
+            </DataSection>
+          ) : studentResults.length === 0 ? (
+            <EmptyState
+              icon="auto"
+              title={schools.length === 0 ? "Nessuna autoscuola consorziata" : "Nessun risultato"}
+              text={schools.length === 0 ? "Aggiungi la prima per iniziare." : "Nessuna autoscuola o allievo corrisponde alla ricerca."}
+            />
+          ) : null}
+        </DataBody>
+      </Reveal>
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className="sm:max-w-md">

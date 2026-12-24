@@ -89,7 +89,7 @@
 | Raggi | `rounded-[var(--radius)]` 12 (CTA, bottoni, campi, miniature) · `rounded-card` 20 (card, righe-card, foto, dialog, drawer) · `rounded-hero` 24 (protagonista, card a filo) · `rounded-full` (avatar, segmentato, bottone `pill`) | `V2_RADIUS_SMALL`, `V2_RADIUS`, `V2_RADIUS_HERO` |
 | Ombre | `shadow-[var(--shadow-v2-card)]` (+ `-hover`), `--shadow-float`, `--shadow-fab`, `--shadow-thumb`. Le righe non hanno ombra. `--shadow-card-primary` = card | `V2_SHADOW` |
 | Testi | `text-t-large` 29.5/700 · `text-t-title` 25/600 · `text-t-step` 26/600 · `text-t-section` 18/600 · `text-t-stat` 20/600 · `text-t-subhead` 16/600 · `text-t-row` 16/600 · `text-t-body` 16/400 · `text-t-callout` 16/400 (22) · `text-t-strong` 14/600 · `text-t-meta` 14/400 · `text-t-caption` 13/600 · `text-t-foot` 13/400 · `text-t-btn` 16/600 · `text-t-btn-sm` 14/600 (portano interlinea, spaziatura e peso; colore a parte) | `V2_TYPE` |
-| Movimento | curva `ease-v2` = `cubic-bezier(0.2,0,0,1)`; press 160, segmento 220, dissolvenza 200 (`.v2-fade`), entrata a cascata `.v2-enter` (280 ms da scala 0,95, `--i` = posizione, 50 ms fra i blocchi, ferma dopo 8) e `.v2-enter-fast` (dati in cache) | `V2_MOTION`, `V2_CASCADE` |
+| Movimento | curva `ease-v2` = `cubic-bezier(0.2,0,0,1)`; press 160, segmento 220, dissolvenza 200 (`.v2-fade`), entrata dei dati sul web = sola opacità 240 ms (`Reveal`, `.v2-enter`, `FadeIn`), senza scala, cascata né spostamenti (24/12/2026) | `V2_MOTION`, `V2_CASCADE` |
 
 **Componenti** (`components/ui/v2/`, indice `index.ts`):
 - `Icon3D` — gli stessi PNG del mobile (`public/images/v2/3d`, @2x/@3x): un concetto = una icona. Piccola nella riga-card, grande (170) nei momenti.
@@ -99,7 +99,7 @@
 - `ListSection` / `ListRow` — righe del Profilo: alte 72, filo #EBEBEB, icona a linea 24, voce 16/400, valore a destra, chevron grigio; `detail` = righe del dettaglio senza fili.
 - `EmptyState` (3D 72, titolo 18/600, riga 16 grigia) e `Moment` (3D 170, titolo 25/600, CTA 48 + secondario).
 - `CloseGlyph` — la X nuda del mobile (12 × 12, tratto 1,5) in dialog e sheet.
-- Skeleton (`skeleton-v2.tsx`): ossi #F2F2F2 che **respirano** (opacità 1 → 0,55, come `SkeletonPulse`), niente luccichio; forme `SkSectionTitle`, `SkListRows`, `SkRowCards`, `SkCard`, `SkText`.
+- Skeleton (`skeleton-v2.tsx`): ossi #F2F2F2 che **respirano** (opacità 1 → 0,55, come `SkeletonPulse`), niente luccichio; forme `SkSectionTitle`, `SkList`, `SkTable`, `SkCard`, `SkText`.
 - `Button`: CTA 48 (16/600), `size="sm"` 40 (14/600), `size="pill"` 40 a capsula; secondaria **grigio pieno #F2F2F2 senza bordo a ogni misura** (Tiziano, 23/12/2026: la variante `outline` non esiste più), alta come la CTA accanto; solo icona = tondo grigio (`size="icon"` 36, `iconLg` 48) o nudo (`IconBtn`). È l'unico bottone: `Btn` del kit, `Button` di Aula e sala quiz, `RowLink`, `AddButton`, `SecondaryButton` lo riusano; per i link `buttonVariants({ variant: "secondary" })`. Restano col filo solo scelte (`Tiles`, chip), campi e capsule-filtro; `destructive` bianca con filo e testo #C13515; spento #F2F2F2 con testo #B0B0B0; al tocco 0,97.
 - `SegmentedControl`: capsula alta 40, binario #F2F2F2, cursore bianco con `--shadow-thumb`, voce accesa 600, scorrimento 220 ms.
 - Dialog e alert: raggio 20, testata 60 con titolo 16/600 centrato e filo, piede con filo e CTA (= `FormSheet`).
@@ -125,6 +125,8 @@
 **Due soli modi di mostrare i dati** (Tiziano, 24/12/2026), in `components/ui/v2/data.tsx`; mai righe o tabelle fatte a mano.
 - **Lista** (`DataList` + `DataRow`): volto 48, nome 16/400, UNA riga grigia 14, a destra UNA cosa sola: valore, azione o freccia. Quando di ognuno conta un solo dato o c'è un'azione da fare: In attesa, Teoria, Patentati, Pronti per l'esame, Guide da pagare, Da fare oggi, Ex allievi, Istruttori, Veicoli, Da richiamare.
 - **Tabella** (`DataTable`): colonne ordinabili, volto 40, numeri a destra. Quando ci sono due o più dati da confrontare fra le righe: Pratica, Cancellazioni tardive, Utenti, Ore guida, Quiz Patente. Una colonna tutta vuota non c'è. Sul telefono diventa una lista.
+- **Skeleton: uno per modo** (Tiziano, 24/12/2026), in `components/ui/skeleton-v2.tsx`: `SkList` per le liste, `SkTable` per le tabelle (intestazioni di colonna vere). Stessa altezza di riga, stessi fili e stessi token della vista vera; con la stessa `shape` passata a `DataList`/`DataTable` ricordano righe e colonne dell'ultima visita. Mai ossi di lista fatti a mano. I dati entrano insieme con `Reveal`.
+- **«Da fare» di Allievi** (Teoria e Pratica) dice prima quante guide ha da pagare, poi l'altra urgenza (blocco, non usa l'app, pronto per l'esame).
 - **Spazi = token** in `globals.css`, misurati sul contenuto che si vede e applicati da `DataBody` e `DataSection`, mai margini a mano: `--sp-controls` (comandi → primo contenuto) 32, telefono 24; `--sp-title` (titolo → righe) 20; `--sp-section` (fra sezioni) 48, telefono 40; `--row-list` 76; `--row-table` 64.
 
 **Web come il mobile (piano ui/007, 22/12/2026).** La web app usa gli stessi pezzi dell'app v2, in grande:
@@ -201,7 +203,7 @@ orologio.
   segue subito il contenuto; la barra fissa in fondo solo su telefono.
 - Dati già in mano = niente skeleton; lo skeleton ha la forma vera e sfuma
   nei dati. Web v2: sistema unico `components/ui/skeleton-v2.tsx` (`SkBar`,
-  `SkCircle`, `SkBlock`, `SkeletonSwap` = dissolvenza di 200 ms, contenuto
+  `SkCircle`, `SkBlock`, `SkeletonSwap` = dissolvenza di 240 ms, contenuto
   montato sotto, niente spostamenti). Lo skeleton usa le classi della
   schermata vera; ciò che dipende dai dati (numero di colonne, larghezze)
   si ricorda dall'ultima visita. Esempio: `components/agenda-v3/AgendaSkeleton.tsx`.
@@ -244,7 +246,7 @@ schermata toccata; `data-testid` e `aria-label` invariati.
 - **Volti** (Tiziano, 23/12/2026): UN componente, `NameAvatar` (`Face` del kit lo richiama). Foto se c'è (`src`, oppure da sola con `userId`/`instructorId`), sopra le iniziali 600 su tinta moderata (24/12/2026: fondo chiaro e poco saturo, iniziali nella stessa tinta scura; quelle vive del 23/12 erano troppo forti): corallo, ambra, verde foglia, terracotta, menta, lime (`lib/ui/avatar-tone.ts`), mai blu né grigi, iniziali nella stessa tinta scura. Allievi: tinta stabile dal nome. Istruttori: il colore impostato in Impostazioni → Aspetto, con la stessa misura moderata (`instructorTone`; `vividColor` resta ai blocchi), letto da `instructor-colors-store.ts`; senza colore impostato, dal nome.
 - **Righe con hover o selezione** (Tiziano, 23/12/2026): classe `.v2-row` (`globals.css`), aperta/selezionata con `data-on`. La lastra esce di 16 px ai lati, ha angoli 14 e comprende la casella; mai il fondo sul `<tr>`. Righe vicine selezionate = una lastra sola.
 - **Pill e segmentato** (Tiziano, 23/12/2026): pill nere (`UnderlineTabs`) per passare da una sottosezione all'altra; `SegmentedControl` per filtrare dentro una sezione, a destra del titolo della lista. Mai due file di pill.
-- **Riga di una guida** (Tiziano, 23/12/2026): UN componente, `LessonItem` (`components/ui/v2/lesson-item.tsx`; skeleton `LessonItemSkeleton`). Quadratino 56 a sinistra (miniatura Road se c'è, altrimenti il giorno su #F2F2F2), titolo col giorno, sotto «orario · istruttore · veicolo», stato a destra. Mai colonne di tabella. Le righe che si aprono sul posto (`LessonRow`) usano lo stesso `LessonTile`.
+- **Riga di una guida** (Tiziano, 23/12/2026): UN componente, `LessonItem` (`components/ui/v2/lesson-item.tsx`; una `DataRow`; skeleton `SkList face="tile"`). Quadratino 48 a sinistra (miniatura Road se c'è, altrimenti il giorno su #F2F2F2), titolo col giorno, sotto «orario · istruttore · veicolo», stato a destra. Mai colonne di tabella. Le righe che si aprono sul posto (`LessonRow`) usano lo stesso `LessonTile`.
 - **Percorso Road**: nelle liste `road/RouteTile.tsx` (mappa inventata chiara, linea nera, partenza vuota e arrivo pieno, niente lime); in cima a un pannello `road/RouteCover.tsx`, la mappa VERA ferma con «Apri su Road» dentro la cornice.
 - **Pannelli di dettaglio** (Tiziano, 23/12/2026): niente card «Da pagare» né CTA lime per il pagamento: riga «Pagamento · Da pagare · in sede» con «Segna pagata» secondario (`Row right`). Il lime resta al solo «Salva». Niente righe che ripetono la copertina: km e segnalazioni stanno sotto il titolo.
 - **Impostazioni, skeleton**: uno per riquadro in `components/pages/Autoscuole/settings-v2/PaneSkeleton.tsx` (fatto con le righe vere). Un riquadro nuovo aggiunge lì la sua forma. Quante righe o se c'è la striscia si ricordano con `rememberShape`/`useShape` (`lib/ui/shape-memory.ts`: solo numeri, mai dati).

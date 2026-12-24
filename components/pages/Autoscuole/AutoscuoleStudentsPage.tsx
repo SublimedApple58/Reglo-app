@@ -177,6 +177,9 @@ import {
   prefetchWhatsAppWelcomeContext,
 } from "@/components/pages/Autoscuole/StudentWhatsAppButton";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
+import { Reveal, SkBlock, SkCircle, SkList, SkTable } from "@/components/ui/skeleton-v2";
+import { DataBody, DataList, DataRow, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 import { Skeleton } from "@/components/ui/skeleton";
 import { FadeIn } from "@/components/ui/fade-in";
 import { LoadingDots } from "@/components/ui/loading-dots";
@@ -813,40 +816,20 @@ const formatNoticeGiven = (startsAt: Date, cancelledAt: Date) => {
   return `${m}min`;
 };
 
-/** Skeleton primo caricamento: rispecchia la vera lista allievi (toolbar + righe hairline con avatar, testo, pill e bottone) */
+/** Primo caricamento: i comandi (capsule e icone) e lo skeleton di tutte le liste. */
 function StudentListSkeleton() {
+  const desktop = useIsDesktop();
   return (
-    <div className="space-y-6">
-      {/* Toolbar */}
+    <div>
       <div className="flex items-center gap-2.5">
-        <Skeleton className="h-9 w-64 rounded-full" />
+        <SkBlock className="h-9 w-64 !rounded-full" />
         <div className="flex-1" />
-        <Skeleton className="size-9 rounded-full" />
-        <Skeleton className="size-9 rounded-full" />
+        <SkCircle size={36} />
+        <SkCircle size={36} />
       </div>
-      {/* Righe lista */}
-      <div>
-        {Array.from({ length: 6 }).map((_, i) => (
-          <div
-            key={i}
-            className="flex items-center gap-3 border-t border-[#ebebeb] px-4 py-3.5 md:grid md:grid-cols-[2fr_1.5fr_1fr_1fr_110px] md:px-6 md:py-5"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <Skeleton className="size-10 shrink-0 rounded-full" />
-              <div className="min-w-0 flex-1 space-y-1.5">
-                <Skeleton className="h-3.5 w-36 max-w-full rounded" />
-                <Skeleton className="h-3 w-24 max-w-full rounded" />
-              </div>
-            </div>
-            <Skeleton className="h-3.5 w-40 max-w-full rounded" />
-            <Skeleton className="h-3.5 w-24 max-w-full rounded" />
-            <Skeleton className="h-6 w-20 rounded-full" />
-            <div className="flex justify-end">
-              <Skeleton className="h-[34px] w-[86px] rounded-[8px]" />
-            </div>
-          </div>
-        ))}
-      </div>
+      <DataBody>
+        {desktop ? <SkTable shape="allievi-consorzio" cols={[{ label: "Allievo", width: "42%" }, { label: "Contatti", width: "34%" }, { label: "Guide" }]} rows={8} /> : <SkList shape="allievi-consorzio" n={8} value />}
+      </DataBody>
     </div>
   );
 }
@@ -1781,6 +1764,7 @@ export function AutoscuoleStudentsPage({
 
   // REG-629 — ex allievi: li restituisce solo all'ufficio (per gli altri la
   // lista è vuota e il tab non compare). La vista ridotta non li ha.
+  const desktop = useIsDesktop();
   const [formerStudents, setFormerStudents] = React.useState<FormerStudentRow[]>([]);
   const [formerPanel, setFormerPanel] = React.useState<{ userId: string; assignName: boolean } | null>(null);
   const loadFormerStudents = React.useCallback(async () => {
@@ -2776,23 +2760,6 @@ export function AutoscuoleStudentsPage({
 
   /* ── Rows ────────────────────────────────────────────────────────── */
 
-  /** Checkbox di riga della selezione multipla (REG-442). */
-  const renderSelectCell = (student: Student) =>
-    // Senza azioni di massa (vista ridotta) la colonna resta, vuota: i grid
-    // template delle righe contano le colonne.
-    affiliate ? (
-      <div />
-    ) : (
-    <div className="-m-2 flex items-center justify-center p-2" onClick={stop} onKeyDown={stop}>
-      <Checkbox
-        checked={selectedIds.has(student.id)}
-        onCheckedChange={() => toggleRowSelection(student.id)}
-        aria-label={`Seleziona ${formatStudentName(student, studentNameOrder)}`}
-        className="size-[18px] rounded-[5px] border-[#cfcfcf] data-[state=checked]:border-[#222222] data-[state=checked]:bg-[#222222]"
-      />
-    </div>
-    );
-
   /**
    * Testata della selezione: "seleziona tutti" sull'intera lista filtrata del
    * tab (anche le pagine non visibili — il contatore nella barra in basso dice
@@ -2803,7 +2770,7 @@ export function AutoscuoleStudentsPage({
     const selected = selectedStudents.length;
     const allSelected = selected > 0 && selected === total;
     return (
-      <div className="flex items-center gap-3 border-t border-[#ebebeb] bg-white px-6 py-3">
+      <div className="flex items-center gap-3">
         <Checkbox
           checked={allSelected ? true : selected > 0 ? "indeterminate" : false}
           onCheckedChange={toggleSelectAll}
@@ -2823,128 +2790,109 @@ export function AutoscuoleStudentsPage({
     );
   };
 
-  /**
-   * UI v2: la riga intera apre l'allievo (hover Airbnb), niente «Dettaglio»:
-   * resta solo il chevron. I controlli dentro la riga fermano il clic.
-   */
-  const rowProps = (student: Student) => ({
-    role: "button" as const,
-    tabIndex: 0,
-    "aria-label": `Apri ${formatStudentName(student, studentNameOrder)}`,
-    onClick: () => openStudentDetail(student.id),
-    onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.target !== e.currentTarget) return;
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        openStudentDetail(student.id);
-      }
-    },
-  });
-  const rowClass =
-    "flex cursor-pointer items-center gap-3 border-t border-[#ebebeb] px-4 py-3 outline-none transition-colors duration-200 ease-out hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7] md:grid md:px-6 md:py-4";
-  const stop = (e: React.SyntheticEvent) => e.stopPropagation();
-  const renderDetailButton = () => (
-    <ChevronRight className="size-5 shrink-0 text-[#929292]" strokeWidth={1.6} aria-hidden />
-  );
-  /** Contatti in una colonna sola: email e, sotto, il telefono se c'è. */
-  const renderContactCell = (student: Student) => (
-    <div className="hidden min-w-0 pr-3 md:block">
-      <div className="truncate text-[14px] text-[#222222]">{student.email}</div>
-      {student.phone ? <div className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">{student.phone}</div> : null}
-    </div>
+  /* Righe e tabella di tutta la web app (`DataTable` sul desktop, `DataList` sotto); il volto è la casella. */
+  const selectOf = (student: Student) =>
+    // vista ridotta: niente azioni di massa
+    affiliate
+      ? undefined
+      : { on: selectedIds.has(student.id), onToggle: () => toggleRowSelection(student.id), label: `Seleziona ${formatStudentName(student, studentNameOrder)}` };
+
+  const nameOf = (student: Student) => (
+    <>
+      {formatStudentName(student, studentNameOrder)}
+      {student.neverAccessed ? (
+        <span className="ml-2 inline-flex align-middle">
+          <NeverAccessedListMark hasPhone={Boolean(student.phone)} pendingActivation={Boolean(student.loginPhone && !student.activatedAt)} />
+        </span>
+      ) : null}
+    </>
   );
 
-  const renderNameCell = (
-    student: Student,
-    options?: { secondLine?: string | null; showDot?: boolean },
-  ) => {
-    // La scadenza del blocco (REG-442) va sulla riga secondaria, non nella pill:
-    // una pill "Bloccato fino al 22 set" mangia il nome dell'allievo.
-    const blockUntilLabel =
-      student.bookingBlocked && student.bookingBlockUntil
-        ? blockUntilInstantToDateLabel(student.bookingBlockUntil, { short: true })
-        : null;
-    const secondLine =
-      [blockUntilLabel ? `fino al ${blockUntilLabel}` : null, options?.secondLine]
-        .filter(Boolean)
-        .join(" · ") || null;
-    return (
-    <div className="flex min-w-0 flex-1 items-center gap-3">
-      <div className="relative shrink-0">
-        <StudentAvatar student={student} nameOrder={studentNameOrder} />
-        {options?.showDot && (student.manualUnpaid ?? 0) > 0 && (
-          <span
-            className="absolute -bottom-0.5 -right-0.5 size-3 rounded-full ring-2 ring-white"
-            style={{ backgroundColor: unpaidDotColor(student.manualUnpaid ?? 0) }}
-            title={student.manualUnpaidLabel ?? `${student.manualUnpaid ?? 0} guide da pagare`}
-          />
-        )}
-      </div>
-      <div className="min-w-0">
-        <div className="flex items-center gap-2">
-          <span className="truncate text-[15px] font-medium text-[#222222]">
-            {formatStudentName(student, studentNameOrder)}
-          </span>
-          {student.neverAccessed ? (
-            <span className="shrink-0">
-              <NeverAccessedListMark
-                hasPhone={Boolean(student.phone)}
-                pendingActivation={Boolean(student.loginPhone && !student.activatedAt)}
-              />
-            </span>
-          ) : null}
-        </div>
-        {secondLine || student.bookingBlocked || student.examReady ? (
-          <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
-            {student.bookingBlocked ? (
-              <span className="text-[#c13515]">Bloccato{secondLine ? " · " : ""}</span>
-            ) : student.examReady ? (
-              <span className="text-[#222222]">Pronto per l&apos;esame{secondLine ? " · " : ""}</span>
-            ) : null}
-            {secondLine}
-          </p>
-        ) : null}
-      </div>
-    </div>
-    );
+  /** Riga grigia sotto il nome: blocco (con la scadenza, REG-442), guide da pagare, pronto per l'esame, poi il resto. */
+  const underName = (student: Student, rest?: string | null, showUnpaid = true) => {
+    const until = student.bookingBlocked && student.bookingBlockUntil ? ` fino al ${blockUntilInstantToDateLabel(student.bookingBlockUntil, { short: true })}` : "";
+    const unpaid = showUnpaid ? student.manualUnpaid ?? 0 : 0;
+    const todo = [
+      student.bookingBlocked ? <span key="b" className="text-[#c13515]">{`Bloccato${until}`}</span> : null,
+      unpaid > 0 ? <span key="u" className="text-ink">{student.manualUnpaidLabel ?? (unpaid === 1 ? "1 guida da pagare" : `${unpaid} guide da pagare`)}</span> : null,
+      !student.bookingBlocked && student.examReady ? <span key="e" className="text-ink">Pronto per l&apos;esame</span> : null,
+      rest ? <React.Fragment key="r">{rest}</React.Fragment> : null,
+    ].filter(Boolean);
+    return todo.length ? todo.flatMap((x, i) => (i ? [" · ", x] : [x])) : null;
   };
+
+  type RowView = { cols: Array<DataCol<Student>>; sub?: (s: Student) => string | null; value?: (s: Student) => React.ReactNode; unpaid?: boolean };
+  const renderRows = (list: Student[], { cols, sub, value, unpaid }: RowView, shape?: string) =>
+    desktop ? (
+      <DataTable<Student>
+        shape={shape}
+        rows={list}
+        rowKey={(s) => s.id}
+        onRow={(s) => openStudentDetail(s.id)}
+        select={affiliate ? undefined : { selected: selectedIds, onToggle: toggleRowSelection }}
+        cols={[
+          {
+            key: "name",
+            label: "Allievo",
+            width: "36%",
+            cell: (s) => (
+              <PersonCell
+                face={<StudentAvatar student={s} nameOrder={studentNameOrder} />}
+                name={nameOf(s)}
+                sub={underName(s, sub?.(s), unpaid)}
+                select={selectOf(s)}
+              />
+            ),
+          },
+          { key: "contact", label: "Contatti", width: "30%", cell: (s) => s.email, sub: (s) => s.phone },
+          ...cols,
+        ]}
+      />
+    ) : (
+      <DataList shape={shape}>
+        {list.map((s) => (
+          <DataRow
+            key={s.id}
+            face={<StudentAvatar student={s} size={48} nameOrder={studentNameOrder} />}
+            title={nameOf(s)}
+            sub={underName(s, sub?.(s), unpaid) ?? s.email}
+            value={value?.(s)}
+            select={selectOf(s)}
+            onClick={() => (selectedIds.size > 0 && !affiliate ? toggleRowSelection(s.id) : openStudentDetail(s.id))}
+          />
+        ))}
+      </DataList>
+    );
 
   const renderAttesaRows = () => {
     const list = studentsByPhase.awaiting;
     if (list.length === 0) {
       return <EmptyList {...emptyListProps("Nessun allievo in attesa di attivazione")} />;
     }
-    const visible = pageSlice(list, pages.attesa);
     const noSeatsLeft = quizCtx !== null && quizCtx.available <= 0;
     return (
-      <div>
-        {visible.map((student) => {
-          const isSaving = grantSavingId === student.id;
-          return (
-            <div
-              key={student.id}
-              {...rowProps(student)}
-              className={cn(rowClass, "md:grid-cols-[2fr_1.5fr_1fr_auto]")}
-            >
-              {renderNameCell(student)}
-              {renderContactCell(student)}
-              <div className="hidden text-[14px] text-[#6a6a6a] md:block">Iscritto il {formatDate(student.createdAt)}</div>
-              <div className="flex shrink-0 items-center justify-end gap-3" onClick={stop} onKeyDown={stop}>
-                <button
-                  type="button"
-                  className={listButtonClass}
-                  disabled={noSeatsLeft || isSaving}
-                  title={noSeatsLeft ? "Nessuna licenza disponibile" : "Assegna una licenza quiz"}
-                  onClick={() => void handleGrantSeat(student.id)}
-                >
-                  {isSaving ? "Assegno…" : "Assegna quiz"}
-                </button>
-                {renderDetailButton()}
-              </div>
-            </div>
-          );
-        })}
-      </div>
+      <DataList>
+        {pageSlice(list, pages.attesa).map((student) => (
+          <DataRow
+            key={student.id}
+            face={<StudentAvatar student={student} size={48} nameOrder={studentNameOrder} />}
+            title={nameOf(student)}
+            sub={underName(student, [`Iscritto il ${formatDate(student.createdAt)}`, student.email, student.phone].filter(Boolean).join(" · "), false)}
+            onClick={() => openStudentDetail(student.id)}
+            action={
+              <button
+                type="button"
+                className={listButtonClass}
+                disabled={noSeatsLeft || grantSavingId === student.id}
+                title={noSeatsLeft ? "Nessuna licenza disponibile" : "Assegna una licenza quiz"}
+                onClick={() => void handleGrantSeat(student.id)}
+              >
+                {grantSavingId === student.id ? "Assegno…" : "Assegna quiz"}
+              </button>
+            }
+          />
+        ))}
+      </DataList>
     );
   };
 
@@ -2953,45 +2901,21 @@ export function AutoscuoleStudentsPage({
     if (list.length === 0) {
       return <EmptyList {...emptyListProps("Nessun allievo in fase teoria")} />;
     }
-    const visible = pageSlice(list, pages.teoria);
-    return (
-      <div>
-        {visible.map((student) => {
-          const countdown = getTheoryCountdown(student.theoryExamAt);
-          return (
-            <div
-              key={student.id}
-              {...rowProps(student)}
-              className={cn(rowClass, "md:grid-cols-[22px_2fr_1.6fr_1fr_24px]")}
-            >
-              {renderSelectCell(student)}
-              {renderNameCell(student, { showDot: true })}
-              {renderContactCell(student)}
-              <div>
-                {countdown ? (
-                  <>
-                    <p
-                      className={cn(
-                        "text-[14px]",
-                        countdown.tone === "imminent" ? "text-[#c13515]" : "text-[#222222]",
-                      )}
-                    >
-                      {countdown.label}
-                    </p>
-                    <p className="mt-0.5 text-[13px] text-[#6a6a6a]">Esame · {countdown.dateText}</p>
-                  </>
-                ) : (
-                  <p className="text-[14px] text-[#6a6a6a]">Esame da fissare</p>
-                )}
-              </div>
-              <div className="flex shrink-0 justify-end">
-                {renderDetailButton()}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    );
+    const exam = (s: Student) => {
+      const c = getTheoryCountdown(s.theoryExamAt);
+      return c ? <span className={c.tone === "imminent" ? "text-[#c13515]" : "text-ink"}>{c.label}</span> : <span className="text-ink-2">Esame da fissare</span>;
+    };
+    return renderRows(pageSlice(list, pages.teoria), {
+      cols: [
+        {
+          key: "exam",
+          label: "Esame di teoria",
+          cell: exam,
+          sub: (s) => getTheoryCountdown(s.theoryExamAt)?.dateText,
+        },
+      ],
+      value: exam,
+    });
   };
 
   const renderPraticaRows = () => {
@@ -3000,76 +2924,58 @@ export function AutoscuoleStudentsPage({
       return <EmptyList {...emptyListProps("Nessun allievo in fase pratica")} />;
     }
     const readyCount = allPratica.filter((s) => s.examReady).length;
-    const list = selectableList;
-    const visible = pageSlice(list, pages.pratica);
+    const visible = pageSlice(selectableList, pages.pratica);
     // La colonna «luogo» c'è solo se almeno un allievo a schermo ne ha uno.
     const hasLocations = visible.some((s) => s.defaultLocationName);
+    const progress = (s: Student) =>
+      affiliate
+        ? `${s.summary.completedLessons} guide`
+        : `${formatDrivingHours(s.summary.completedMinutes ?? 0)}/${formatDrivingHours(s.summary.requiredMinutes ?? 0)} h`;
     return (
       <div>
         {readyCount > 0 && (
-          <div className="flex items-center justify-between border-t border-[#ebebeb] bg-white px-6 py-3">
-            <span className="text-[14px] text-[#222222]">
+          <div className="mb-[var(--sp-title)] flex items-center justify-between">
+            <span className="text-[16px] leading-6 text-[#222222]">
               {readyCount} {readyCount === 1 ? "allievo pronto" : "allievi pronti"} per l&apos;esame
             </span>
-            <button
+            <Button
               type="button"
+              variant="secondary"
+              size="sm"
               onClick={() => {
                 setPraticaOnlyReady((v) => !v);
                 setPages((prev) => ({ ...prev, pratica: 1 }));
               }}
-              className="cursor-pointer select-none text-[14px] font-medium text-[#222222] underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-black"
             >
               {praticaOnlyReady ? "Mostra tutti" : "Solo pronti"}
-            </button>
+            </Button>
           </div>
         )}
-        {visible.map((student) => {
-          const licenseLabel = student.licenseCategory ? pathLabel(student) : null;
-          const instructorLabel = student.assignedInstructorId
-            ? instructorMap.get(student.assignedInstructorId) ?? null
-            : null;
-          const secondLine = [licenseLabel, instructorLabel].filter(Boolean).join(" · ") || null;
-          return (
-            <div
-              key={student.id}
-              {...rowProps(student)}
-              className={cn(
-                rowClass,
-                hasLocations ? "md:grid-cols-[22px_2fr_1.6fr_1.1fr_0.8fr_24px]" : "md:grid-cols-[22px_2fr_1.6fr_0.8fr_24px]",
-              )}
-            >
-              {renderSelectCell(student)}
-              {renderNameCell(student, { showDot: true, secondLine })}
-              {renderContactCell(student)}
-              {/* Luogo di default (REG-392): colonna dedicata, vuota quando
-                  l'allievo usa la sede (niente colonne di trattini). */}
-              {hasLocations ? <div className="hidden min-w-0 md:block">
-                {student.defaultLocationName ? (
-                  <div className="flex items-center gap-1.5 text-[14px] text-[#222222]">
-                    <MapPin className="size-3.5 shrink-0 text-[#9a9a9a]" strokeWidth={2} />
-                    <span className="truncate">{student.defaultLocationName}</span>
-                    {/* REG-705: gli altri luoghi dell'allievo, come numero. */}
-                    {(student.locationIds?.length ?? 0) > 1 ? (
-                      <span className="shrink-0 tabular-nums text-[#9a9a9a]">
-                        +{(student.locationIds?.length ?? 1) - 1}
-                      </span>
-                    ) : null}
-                  </div>
-                ) : null}
-              </div> : null}
-              <div>
-                <p className="text-[14px] tabular-nums text-[#222222]">
-                  {affiliate
-                    ? `${student.summary.completedLessons} guide`
-                    : `${formatDrivingHours(student.summary.completedMinutes ?? 0)}/${formatDrivingHours(student.summary.requiredMinutes ?? 0)} h`}
-                </p>
-              </div>
-              <div className="flex shrink-0 justify-end">
-                {renderDetailButton()}
-              </div>
-            </div>
-          );
-        })}
+        {renderRows(
+          visible,
+          {
+            sub: (s) =>
+              [s.licenseCategory ? pathLabel(s) : null, s.assignedInstructorId ? instructorMap.get(s.assignedInstructorId) ?? null : null].filter(Boolean).join(" · ") || null,
+            cols: [
+              // Luogo di default (REG-392), vuoto quando l'allievo usa la sede; REG-705: gli altri luoghi come numero
+              ...(hasLocations
+                ? [
+                    {
+                      key: "place",
+                      label: "Luogo",
+                      width: "20%",
+                      muted: true,
+                      cell: (s: Student) =>
+                        s.defaultLocationName ? `${s.defaultLocationName}${(s.locationIds?.length ?? 0) > 1 ? ` +${(s.locationIds?.length ?? 1) - 1}` : ""}` : null,
+                    },
+                  ]
+                : []),
+              { key: "progress", label: affiliate ? "Guide" : "Ore di guida", right: true, cell: progress },
+            ],
+            value: progress,
+          },
+          "allievi-consorzio",
+        )}
       </div>
     );
   };
@@ -3079,26 +2985,11 @@ export function AutoscuoleStudentsPage({
     if (list.length === 0) {
       return <EmptyList {...emptyListProps("Nessun allievo patentato")} />;
     }
-    const visible = pageSlice(list, pages.patentati);
-    return (
-      <div>
-        {visible.map((student) => (
-          <div
-            key={student.id}
-            {...rowProps(student)}
-            className={cn(rowClass, "md:grid-cols-[22px_2fr_1.6fr_1fr_24px]")}
-          >
-            {renderSelectCell(student)}
-            {renderNameCell(student)}
-            {renderContactCell(student)}
-            <div className="hidden text-[14px] text-[#6a6a6a] md:block">Patentato</div>
-            <div className="flex shrink-0 justify-end">
-              {renderDetailButton()}
-            </div>
-          </div>
-        ))}
-      </div>
-    );
+    return renderRows(pageSlice(list, pages.patentati), {
+      cols: [{ key: "phase", label: "Fase", muted: true, cell: () => "Patentato" }],
+      sub: (s) => (s.licenseCategory ? pathLabel(s) : null),
+      unpaid: false,
+    });
   };
 
   /* ── Detail panel content ─────────────────────────────────────────── */
@@ -4336,10 +4227,8 @@ export function AutoscuoleStudentsPage({
                 void load();
               }}
             />
-          ) : loading ? (
-            <StudentListSkeleton />
           ) : (
-            <FadeIn className="space-y-6">
+            <Reveal ready={!loading} skeleton={<StudentListSkeleton />}>
               {/* ── Toolbar ── */}
               <div className="flex flex-wrap items-center gap-2.5">
                 {/* Paginazione tabella, primo elemento a sinistra (come Utenti) */}
@@ -4453,7 +4342,7 @@ export function AutoscuoleStudentsPage({
 
               {/* ── Banner licenze quiz ── */}
               {quizCtx && theoryPhaseEnabled && (phaseTab === "attesa" || phaseTab === "teoria") && (
-                <section className="flex flex-wrap items-center justify-between gap-3 rounded-[var(--radius)] border border-[#dddddd] bg-white px-5 py-3.5">
+                <section className="mt-6 flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <div className="flex size-9 items-center justify-center rounded-full bg-[#f7f7f7]">
                       <Ticket className="size-4 text-[#6a6a6a]" aria-hidden />
@@ -4487,9 +4376,9 @@ export function AutoscuoleStudentsPage({
               )}
 
               {/* ── Content ── */}
-              <div className="relative">
+              <DataBody>
                 <div className={cn("transition-opacity", searching && "pointer-events-none opacity-60")}>
-                  {selectionEnabled && renderSelectionHeader()}
+                  {selectionEnabled && <div className="mb-[var(--sp-title)]">{renderSelectionHeader()}</div>}
                   {phaseTab === "attesa" && renderAttesaRows()}
                   {phaseTab === "teoria" && renderTeoriaRows()}
                   {phaseTab === "pratica" && praticaSubTab === "lista" && renderPraticaRows()}
@@ -4505,7 +4394,6 @@ export function AutoscuoleStudentsPage({
                         <FormerStudentsSummary rows={formerStudents} />
                         <FormerStudentsRows
                           rows={pageSlice(visibleFormerStudents, pages.ex)}
-                          listButtonClass={listButtonClass}
                           onOpen={(userId, opts) =>
                             setFormerPanel({ userId, assignName: Boolean(opts?.assignName) })
                           }
@@ -4513,8 +4401,8 @@ export function AutoscuoleStudentsPage({
                       </div>
                     ))}
                 </div>
-              </div>
-            </FadeIn>
+              </DataBody>
+            </Reveal>
           )}
         </div>
       </div>
