@@ -96,9 +96,47 @@ export function maskPersonalText(text: string) {
  * Maschera nella pagina (solo nel browser, nessuna richiesta) i dati prima di una cattura:
  * celle delle tabelle (lettere → x/X, cifre → 9) e il nome dopo «Benvenuto».
  */
-async function maskPageData(page: Page) {
-  await page
+/**
+ * Nome dell'autoscuola imparato dal saluto «Benvenuto …» (24/12: in Richiesta patenti il nome sta da
+ * solo nella barra in alto). Solo in memoria (`opts.memo` della ricognizione), mai in file o log.
+ */
+const NOMI_KEY = "__nomi-autoscuola";
+const NOMI_GENERICI = /^(autoscuola|autoscuole|agenzia|pratiche|scuola|guida|snc|sas|srl|s\.r\.l\.|di|e|&)$/i;
+async function learnNomi(page: Page, memo?: Map<string, string>) {
+  const saluto = await page
     .evaluate(() => {
+      const t = Array.from(document.querySelectorAll("body *"))
+        .map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim())
+        .filter((x) => /^Benvenuto\s+\S/.test(x) && x.length < 120 && !/portale/i.test(x));
+      return t.sort((a, b) => a.length - b.length)[0] ?? "";
+    })
+    .catch(() => "");
+  const nomi = new Set((memo?.get(NOMI_KEY) ?? "").split("\n").filter(Boolean));
+  // Nelle app senza saluto (Richiesta patenti) il nome sta da solo subito prima di «Profilo», in alto.
+  const primaDiProfilo = await page
+    .evaluate(() => {
+      const leaves = Array.from(document.querySelectorAll("body *")).filter((e) => e.children.length === 0 && (e.textContent ?? "").trim());
+      const i = leaves.findIndex((e) => /^profilo$/i.test((e.textContent ?? "").trim()));
+      if (i <= 0) return "";
+      return (leaves[i - 1].textContent ?? "").replace(/\s+/g, " ").trim();
+    })
+    .catch(() => "");
+  if (/^[A-ZÀ-Ù0-9 .'&-]{3,60}$/.test(primaDiProfilo) && !/^(home|faq|accessibilit|logout|chi siamo|assistenza|eventi)/i.test(primaDiProfilo) && !/^benvenuto/i.test(primaDiProfilo)) {
+    nomi.add(primaDiProfilo);
+    for (const w of primaDiProfilo.split(" ")) if (w.length >= 4 && !NOMI_GENERICI.test(w)) nomi.add(w);
+  }
+  const resto = saluto.replace(/^Benvenuto\s+/, "").replace(/\b[A-Z]{4} ?\d{6}\b/g, " ").replace(/\s+/g, " ").trim();
+  if (resto.length >= 3) {
+    nomi.add(resto);
+    for (const w of resto.split(" ")) if (w.length >= 4 && !NOMI_GENERICI.test(w)) nomi.add(w);
+  }
+  if (memo && nomi.size) memo.set(NOMI_KEY, [...nomi].join("\n"));
+  return [...nomi].sort((a, b) => b.length - a.length);
+}
+
+async function maskPageData(page: Page, nomi: string[] = []) {
+  await page
+    .evaluate((nomi: string[]) => {
       // Originali, per rimettere la pagina com'era subito dopo la cattura (24/12 11:04: una pagina
       // lasciata mascherata ha mandato al Portale il codice autoscuola mascherato nella ricerca dopo).
       const saved: Array<() => void> = [];
@@ -130,6 +168,20 @@ async function maskPageData(page: Page) {
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode())
           if (/\b[A-Z]{4} ?\d{6}\b/.test(n.textContent ?? "")) setText(n, (n.textContent ?? "").replace(/\b[A-Z]{4} ?\d{6}\b/g, "[UTENZA]"));
+      }
+      // Nome dell'autoscuola ovunque nella pagina (imparato dal saluto, passato da fuori).
+      if (nomi.length) {
+        const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const re = new RegExp(nomi.map(esc).join("|"), "gi");
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) {
+          re.lastIndex = 0;
+          if (re.test(n.textContent ?? "")) setText(n, (n.textContent ?? "").replace(re, "[AUTOSCUOLA]"));
+        }
+        for (const i of Array.from(document.querySelectorAll("input"))) {
+          re.lastIndex = 0;
+          if (re.test((i as HTMLInputElement).value)) setValue(i as HTMLInputElement, "[AUTOSCUOLA]");
+        }
       }
       // Valori anagrafici dopo la loro etichetta («Pagatore:», «Partita IVA:», … — carrello dei pagamenti, 24/12).
       {
@@ -166,7 +218,7 @@ async function maskPageData(page: Page) {
         saved.push(() => (e.innerHTML = html));
         e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
       }
-    })
+    }, nomi)
     .catch(() => null);
 }
 
@@ -907,7 +959,7 @@ function makePercorso(opts: PercorsoOpts) {
           const scatta = async (p: Page, voce: string) => {
             const name = `${String(n++).padStart(2, "0")}-${voce.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina"}`;
             await enumColumns(p);
-            await maskPageData(p);
+            await maskPageData(p, await learnNomi(p, opts.memo));
             await captureError(p, dir, log, name);
             await saveStructure(p, dir, name);
             await unmaskPageData(p);
@@ -1284,7 +1336,7 @@ function makePercorso(opts: PercorsoOpts) {
       } catch (e) {
         // Anche la cattura d'errore passa dalla maschera (24/12 11:44: stop su una pagina con dati).
         if (opts.errorCaptureDir) {
-          await maskPageData(active);
+          await maskPageData(active, await learnNomi(active, opts.memo));
           await captureError(active, opts.errorCaptureDir, log);
         }
         if (e instanceof Stop) {
