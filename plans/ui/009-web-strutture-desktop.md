@@ -100,6 +100,7 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 24, decisione su Allievi (24/12, Tiziano: A e B bocciate, ramo di prova cancellato): pill «Da fare», In attesa, Teoria, Pratica, Ex allievi; «Pronti per l'esame» e «Guide da pagare» nel pulsante filtri, col numero. SOLO in locale.
   - Menu del profilo stile Airbnb (24/12): quattro gruppi, «Novità» una voce sola con elenco, via «Inizia a guadagnare». SOLO in locale.
   - Fase 24, risposte di Tiziano (24/12): Allievi con 5 pill e filtri APPROVATO, menu del profilo APPROVATO. «Cancellazioni tardive» in Agenda (icona col numero, voce in «…», pannello unico) e «Da fare» in campanella + push per titolare e istruttore-titolare; una notifica risolta resta come «Risolta». Migrazione additiva `20261224200000_notification_todo_state` su dev e staging. Tutto su STAGING.
+  - Fase 24, push (24/12, Tiziano): nessuna push per gli arretrati, solo per i «Da fare» nati dopo il primo allineamento. Niente prod per ora: Tiziano prova prima su staging.
 - **In attesa di Tiziano**: controllo su staging di tardive e notifiche; poi l'eventuale prod (serve la migrazione prima del codice).
 - **In corso**: fase 24 (cornice A) su staging, in attesa del controllo di Tiziano. Prod solo col suo ok.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).

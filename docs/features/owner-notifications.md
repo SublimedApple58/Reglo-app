@@ -24,6 +24,7 @@ Le cose di «Da fare» di Allievi (aspetta il via, fascicolo da controllare, doc
 - `lib/autoscuole/fascicolo/todo-notifications.ts`: `syncTodoNotifications` confronta «Da fare» con le righe aperte. Parte dopo ogni scrittura sul fascicolo (`syncTodoAfterChange`), quando si legge «Da fare» (`syncTodoAfterRead`) e quando si legge la campanella o l'elenco dell'app, al massimo ogni 10 minuti per autoscuola (`syncTodoWhenDue`).
 - Colonne (migrazione additiva `20261224200000_notification_todo_state`): `dedupeKey` unica per autoscuola finché la cosa è aperta (due controlli insieme non creano doppioni né doppie push), `resolvedAt`, `hiddenAt`.
 - **Risolta**: la riga resta, letta, con «Risolta». «Cancella tutte» nasconde quelle ancora aperte (non rinascono) e cancella le altre.
+- **Arretrati senza push** (Tiziano, 24/12/2026): il primo allineamento di un'autoscuola scrive gli arretrati nella campanella in silenzio e lascia una riga di segno nascosta (`dedupeKey = "start"`, da non cancellare). Le push partono solo per ciò che nasce dopo.
 - Push: infrastruttura Expo di sempre (`notifyAutoscuolaUsers`), una sola se le cose nuove sono più d'una; su staging gli invii sono spenti. L'app apre e basta: nessuna modifica mobile, e la riga non compare nell'inbox dell'app.
 - Limite: una scadenza che matura senza che nessuno scriva o apra niente si notifica alla prima apertura (nessun job notturno).
 - Tocco: `?tab=students&student=<id>&pane=fascicolo`.

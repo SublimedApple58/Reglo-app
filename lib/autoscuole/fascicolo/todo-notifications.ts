@@ -9,6 +9,8 @@ import type { FascicoloCompany } from "./staff-rows";
 import type { FascicoloTodo } from "./todo";
 import { planTodoNotifications, TODO_NOTIFICATION_KIND, todoNotices, todoPush, type TodoNoticeMeta } from "./todo-notices";
 
+const START_KEY = "start";
+
 /**
  * «Da fare» → campanella e push (Tiziano, 24/12/2026).
  *
@@ -18,6 +20,10 @@ import { planTodoNotifications, TODO_NOTIFICATION_KIND, todoNotices, todoPush, t
  * autoscuola fa sì che due controlli insieme non creino doppioni: la push
  * parte solo per le righe davvero create.
  *
+ * Le push partono solo per le cose nate dopo il primo allineamento
+ * dell'autoscuola: gli arretrati entrano nella campanella in silenzio (Tiziano,
+ * 24/12/2026). Il primo allineamento lascia una riga di segno, nascosta.
+ *
  * Destinatari: titolare e istruttore-titolare, mai l'istruttore semplice.
  */
 export async function syncTodoNotifications(company: FascicoloCompany, current?: FascicoloTodo): Promise<void> {
@@ -25,10 +31,12 @@ export async function syncTodoNotifications(company: FascicoloCompany, current?:
   const companyId = company.id;
   // import qui: chi scrive il fascicolo non si porta dietro tutta la vista della segreteria
   const todo = current ?? (await (await import("./load-staff-fascicolo")).loadFascicoloTodo(company));
-  const open = await prisma.autoscuolaNotification.findMany({
+  const rows = await prisma.autoscuolaNotification.findMany({
     where: { companyId, kind: TODO_NOTIFICATION_KIND, dedupeKey: { not: null } },
     select: { id: true, dedupeKey: true, meta: true, hiddenAt: true },
   });
+  const started = rows.some((row) => row.dedupeKey === START_KEY);
+  const open = rows.filter((row) => row.dedupeKey !== START_KEY);
   const plan = planTodoNotifications(open, todoNotices(todo));
 
   if (plan.resolve.length) {
@@ -43,9 +51,9 @@ export async function syncTodoNotifications(company: FascicoloCompany, current?:
   for (const { id, meta } of plan.update) {
     await prisma.autoscuolaNotification.updateMany({ where: { id }, data: { meta } });
   }
-  if (!plan.create.length) return;
+  if (started && !plan.create.length) return;
 
-  const created = await prisma.autoscuolaNotification.createManyAndReturn({
+  const create = {
     data: plan.create.map((n) => ({
       companyId,
       kind: TODO_NOTIFICATION_KIND,
@@ -56,7 +64,22 @@ export async function syncTodoNotifications(company: FascicoloCompany, current?:
     })),
     skipDuplicates: true,
     select: { studentName: true, meta: true },
-  });
+  };
+  if (!started) {
+    // segno e arretrati insieme: un controllo contemporaneo aspetta il segno (chiave
+    // unica) e poi trova gli arretrati già scritti, quindi non parte nessuna push
+    const now = new Date();
+    const first = await prisma.$transaction(async (tx) => {
+      const { count } = await tx.autoscuolaNotification.createMany({
+        data: [{ companyId, kind: TODO_NOTIFICATION_KIND, dedupeKey: START_KEY, readAt: now, hiddenAt: now }],
+        skipDuplicates: true,
+      });
+      if (count && plan.create.length) await tx.autoscuolaNotification.createManyAndReturn(create);
+      return count > 0;
+    });
+    if (first || !plan.create.length) return;
+  }
+  const created = await prisma.autoscuolaNotification.createManyAndReturn(create);
   const push = todoPush(created.map((row) => ({ studentName: row.studentName ?? "", meta: row.meta as TodoNoticeMeta })));
   if (!push) return;
   const owners = await prisma.companyMember.findMany({

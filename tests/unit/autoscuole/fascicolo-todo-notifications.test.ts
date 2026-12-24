@@ -1,13 +1,15 @@
 /** @jest-environment node */
+const START = { id: "s", dedupeKey: "start", meta: null, hiddenAt: new Date() };
 const db = {
   autoscuolaNotification: {
     findMany: jest.fn(),
     updateMany: jest.fn(async () => ({ count: 0 })),
     deleteMany: jest.fn(async () => ({ count: 0 })),
+    createMany: jest.fn(async () => ({ count: 1 })),
     createManyAndReturn: jest.fn(),
   },
   companyMember: { findMany: jest.fn(async () => [{ userId: "owner" }]) },
-  $transaction: jest.fn(async (x: Promise<unknown>[]) => Promise.all(x)),
+  $transaction: jest.fn(async (x: Promise<unknown>[] | ((tx: unknown) => unknown)): Promise<unknown> => (typeof x === "function" ? x(db) : Promise.all(x))),
 };
 const notify = jest.fn(async () => undefined);
 const gestionale = { on: true };
@@ -32,7 +34,7 @@ const todo: FascicoloTodo = {
 beforeEach(() => {
   jest.clearAllMocks();
   gestionale.on = true;
-  db.autoscuolaNotification.findMany.mockResolvedValue([]);
+  db.autoscuolaNotification.findMany.mockResolvedValue([START]);
 });
 
 it("push solo a titolare e istruttore-titolare, mai all'istruttore semplice", async () => {
@@ -52,7 +54,7 @@ it("se un altro controllo l'ha già creata non parte una seconda push", async ()
 });
 
 it("risolta: resta nell'elenco e libera la chiave; a modulo spento non fa niente", async () => {
-  db.autoscuolaNotification.findMany.mockResolvedValue([{ id: "n1", dedupeKey: "go:z", meta: {}, hiddenAt: null }]);
+  db.autoscuolaNotification.findMany.mockResolvedValue([START, { id: "n1", dedupeKey: "go:z", meta: {}, hiddenAt: null }]);
   await syncTodoNotifications(company, { ...todo, count: 0, ready: [] });
   expect(db.autoscuolaNotification.updateMany).toHaveBeenLastCalledWith({ where: { id: { in: ["n1"] } }, data: { resolvedAt: expect.any(Date), dedupeKey: null } });
   expect(db.autoscuolaNotification.deleteMany).not.toHaveBeenCalled();
@@ -61,4 +63,39 @@ it("risolta: resta nell'elenco e libera la chiave; a modulo spento non fa niente
   gestionale.on = false;
   await syncTodoNotifications(company, todo);
   expect(db.autoscuolaNotification.findMany).not.toHaveBeenCalled();
+});
+
+describe("primo allineamento", () => {
+  beforeEach(() => {
+    db.autoscuolaNotification.findMany.mockResolvedValue([]);
+    db.autoscuolaNotification.createManyAndReturn.mockResolvedValue([{ studentName: "Anna", meta: { type: "go" } }]);
+  });
+
+  it("gli arretrati entrano nella campanella senza push, col segno nascosto", async () => {
+    await syncTodoNotifications(company, todo);
+    expect(db.autoscuolaNotification.createMany).toHaveBeenCalledWith(
+      expect.objectContaining({ data: [expect.objectContaining({ dedupeKey: "start", hiddenAt: expect.any(Date), readAt: expect.any(Date) })] }),
+    );
+    expect(db.autoscuolaNotification.createManyAndReturn).toHaveBeenCalledTimes(1);
+    expect(notify).not.toHaveBeenCalled();
+  });
+
+  it("senza arretrati lascia comunque il segno: la prima cosa nuova avrà la push", async () => {
+    await syncTodoNotifications(company, { ...todo, count: 0, ready: [] });
+    expect(db.autoscuolaNotification.createMany).toHaveBeenCalledTimes(1);
+    expect(db.autoscuolaNotification.createManyAndReturn).not.toHaveBeenCalled();
+  });
+
+  it("due controlli insieme: il secondo trova tutto già scritto e non manda push", async () => {
+    db.autoscuolaNotification.createMany.mockResolvedValueOnce({ count: 0 });
+    db.autoscuolaNotification.createManyAndReturn.mockResolvedValue([]);
+    await syncTodoNotifications(company, todo);
+    expect(notify).not.toHaveBeenCalled();
+  });
+});
+
+it("il segno non si risolve e non si cancella mai", async () => {
+  await syncTodoNotifications(company, { ...todo, count: 0, ready: [] });
+  expect(db.autoscuolaNotification.updateMany).not.toHaveBeenCalled();
+  expect(db.autoscuolaNotification.deleteMany).not.toHaveBeenCalled();
 });
