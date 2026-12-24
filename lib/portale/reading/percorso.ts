@@ -391,7 +391,8 @@ async function saveStructure(page: Page, dir: string, name: string) {
       };
     });
     const m = (x: string) => maskPersonalText(x);
-    const persone = /candidat|allievo|nominativ|cognome|nome|intestatari|codice fiscale/i;
+    // Le tendine «Stato …» elencano stati, non persone (Stato Candidati, 24/12): restano in chiaro.
+    const persone = /^(?!stato\b)(?=.*(candidat|allievo|nominativ|cognome|nome|intestatari|codice fiscale))/i;
     const out = {
       url: new URL(page.url()).pathname,
       titoli: raw.titoli.map(m),
@@ -1141,6 +1142,31 @@ function makePercorso(opts: PercorsoOpts) {
               if (!ok) throw new Stop(`${step}: campo non trovato`);
               await page.locator("[data-reglo-d='1']").first().fill(v);
               log(`PASSO ${step}: valore del candidato A scritto (non mostrato)`);
+              continue;
+            }
+            // «scegli:<etichetta>=<voce>» o «=#N»: sceglie una voce nella tendina dopo l'etichetta (filtri di ricerca).
+            const sm = /^scegli:(.+)=(.+)$/i.exec(voce);
+            if (sm) {
+              await pause();
+              const r = await page.evaluate(
+                ({ lab, val }) => {
+                  const norm = (x: string | null) => (x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                  const all = Array.from(document.querySelectorAll("body *"));
+                  const i = all.findIndex((e) => e.children.length === 0 && norm(e.textContent) === norm(lab) && (e as HTMLElement).getClientRects().length > 0);
+                  const sel = i >= 0 ? (all.slice(i + 1, i + 15).find((e) => e.tagName === "SELECT") as HTMLSelectElement | undefined) : undefined;
+                  if (!sel) return { ok: false, why: "tendina non trovata" };
+                  const opts = Array.from(sel.options);
+                  const n = /^#(\d+)$/.exec(val);
+                  const o = n ? opts[Number(n[1]) - 1] : opts.find((x) => norm(x.text) === norm(val));
+                  if (!o) return { ok: false, why: "voce non trovata" };
+                  sel.value = o.value;
+                  sel.dispatchEvent(new Event("change", { bubbles: true }));
+                  return { ok: true, why: o.text.trim() };
+                },
+                { lab: sm[1].trim(), val: sm[2].trim() },
+              );
+              if (!r.ok) throw new Stop(`${step} «${voce}»: ${r.why}`);
+              log(`PASSO ${step} «${voce}» scelta: ${maskPersonalText(r.why)}`);
               continue;
             }
             // «data:<etichetta>=<giorni da oggi>»: compila un campo data (solo type=date), senza clic.
