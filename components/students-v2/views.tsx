@@ -9,7 +9,7 @@
 
 import * as React from "react";
 
-import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
+import { Btn, Face, Row, Rows, TextLink } from "@/components/agenda-v3/kit";
 import { noticeShort, when, type LateCancellation } from "@/components/agenda-v3/LatePanel";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
@@ -438,150 +438,107 @@ export function AwaitingList({
 
 /* ── Da fare ────────────────────────────────────────────────────────────── */
 
-type TodayPart = "fascicoli" | "tardive";
-/** Per la sessione: tornando in «Da fare» si ritrova la parte lasciata. */
-let todayPart: TodayPart | null = null;
+const SHOWN = 5;
 
-/** Due parti, fascicoli e cancellazioni tardive: filtro di secondo livello, liste sempre montate. */
-export function TodayView({ gestionale, late, onLate, ...files }: FilesProps & { gestionale: boolean; /** `null` = non decide lui. */ late: LateCancellation[] | null; onLate: (id: string) => void }) {
-  const nFiles = files.todo?.count ?? 0;
-  // si apre dove c'è qualcosa da fare; poi comanda la scelta
-  const [part, setPart] = React.useState<TodayPart>(() => todayPart ?? (gestionale && (nFiles || !late?.length) ? "fascicoli" : "tardive"));
-  if (!late) return <FilesTodo {...files} />;
-  const list = late.length ? (
-    <DataList className={s.fadeIn}>
-      {late.map((c) => {
-        const name = c.studentName ? formatStoredName(c.studentName, files.order) : "Allievo";
-        return (
-          <DataRow
-            key={c.id}
-            face={<Face name={name} userId={c.studentId} size={48} />}
-            title={name}
-            sub={`Guida ${when(c.startsAt).toLowerCase()} · ${noticeShort(c).toLowerCase()}`}
-            wrap="phone"
-            chevron
-            onClick={() => onLate(c.id)}
-          />
-        );
-      })}
-    </DataList>
-  ) : (
-    <Empty title="Niente da decidere" sub="Le guide annullate tardi e le assenze compaiono qui." />
-  );
-  if (!gestionale) return list;
-  const pill = (k: TodayPart, label: string, n: number) => (
-    <button
-      type="button"
-      className={cn(s.sub, part === k && s.subOn)}
-      aria-pressed={part === k}
-      onClick={() => {
-        todayPart = k;
-        setPart(k);
-      }}
-    >
-      {label}
-      <span className={s.num}>{n}</span>
-    </button>
-  );
-  // un figlio solo: gli spazi tra pill e lista li decide `.subs`, non il corpo pagina
+/** Una sezione di «Da fare»: le prime righe, le altre si aprono sotto. Vuota, non c'è. */
+function TodoSection({ title, rows }: { title: string; rows: React.ReactElement[] }) {
+  const [all, setAll] = React.useState(false);
+  const rest = rows.slice(SHOWN);
   return (
-    <div>
-      <div className={s.subs} role="group" aria-label="Da fare">
-        {pill("fascicoli", "Fascicoli", nFiles)}
-        {pill("tardive", "Cancellazioni tardive", late.length)}
-      </div>
-      <div className={s.part} hidden={part !== "fascicoli"}>
-        <FilesTodo {...files} />
-      </div>
-      <div className={s.part} hidden={part !== "tardive"}>
-        {list}
-      </div>
-    </div>
+    <DataSection title={title} n={rows.length}>
+      <DataList>
+        {rows.slice(0, SHOWN)}
+        {rest.length > 0 ? (
+          <div className={cn(s.more, all && s.moreOpen)} inert={!all}>
+            <div>{rest}</div>
+          </div>
+        ) : null}
+      </DataList>
+      {rest.length > 0 ? (
+        <TextLink className={s.moreLink} aria-expanded={all} onClick={() => setAll(!all)}>
+          {all ? "Mostra meno" : `Mostra tutte (${rows.length})`}
+        </TextLink>
+      ) : null}
+    </DataSection>
   );
 }
 
-type FilesProps = {
+/**
+ * Una lista sola, due sezioni (Tiziano, 24/12/2026): i fascicoli su cui tocca
+ * all'autoscuola, le stesse voci del numero di «Da fare», e le tardive da
+ * decidere. Chi deve ancora caricare documenti si trova nella sua fase.
+ */
+export function TodayView({
+  gestionale,
+  todo,
+  failed,
+  late,
+  order,
+  onRetry,
+  onOpen,
+  onGiveGo,
+  onLate,
+}: {
+  gestionale: boolean;
   todo: FascicoloTodo | null;
   failed: boolean;
+  late: LateCancellation[];
   order: StudentNameOrder;
   onRetry: () => void;
   onOpen: (id: string) => void;
   onGiveGo: (people: TodoPerson[]) => void;
-  onBlock: (p: TodoPerson) => void;
-};
-
-function FilesTodo({ todo, failed, order, onRetry, onOpen, onGiveGo, onBlock }: FilesProps) {
-  if (!todo) {
-    if (failed)
-      return (
+  onLate: (id: string) => void;
+}) {
+  const unread = gestionale && !todo && failed;
+  const person = (kind: string, p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
+    const name = formatStudentName(p, order) || p.name;
+    return <DataRow key={`${kind}:${p.studentId}`} face={<Face name={name} size={48} />} title={name} sub={sub} action={action} onClick={() => onOpen(p.studentId)} />;
+  };
+  const files = todo
+    ? [
+        ...todo.ready.map((p) =>
+          person(
+            "go",
+            p,
+            "Fascicolo completo",
+            <Btn variant="secondary" className={s.smBtn} onClick={() => onGiveGo([p])}>
+              Dai il via
+            </Btn>,
+          ),
+        ),
+        ...todo.toReview.map((p) => person("review", p, p.reason)),
+        ...todo.expiring.map((p) => person(`expiry:${p.what}`, p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>)),
+      ]
+    : [];
+  const lateRows = late.map((c) => {
+    const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo";
+    return (
+      <DataRow
+        key={c.id}
+        face={<Face name={name} userId={c.studentId} size={48} />}
+        title={name}
+        sub={`Guida ${when(c.startsAt).toLowerCase()} · ${noticeShort(c).toLowerCase()}`}
+        wrap="phone"
+        chevron
+        onClick={() => onLate(c.id)}
+      />
+    );
+  });
+  if (!unread && !files.length && !lateRows.length) return <Empty title="Niente da fare oggi" sub="Fascicoli da approvare e cancellazioni tardive compaiono qui." />;
+  return (
+    <>
+      {unread ? (
         <div className={s.empty}>
-          <b>Non siamo riusciti a leggere le cose da fare</b>
+          <b>Non siamo riusciti a leggere i fascicoli</b>
           <span style={{ marginBottom: 16 }}>Controlla la connessione e riprova.</span>
           <Btn variant="secondary" onClick={onRetry}>
             Riprova
           </Btn>
         </div>
-      );
-    return <GroupSkeleton />;
-  }
-  const { ready, notReady, toReview, expiring, sentBack } = todo;
-  if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length)
-    return <Empty title="Niente da fare oggi" sub="Fascicoli da guardare e scadenze compaiono qui." />;
-  const person = (p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
-    const name = formatStudentName(p, order) || p.name;
-    return <DataRow key={p.studentId} face={<Face name={name} size={48} />} title={name} sub={sub} action={action} onClick={() => onOpen(p.studentId)} />;
-  };
-  return (
-    <DataBody className={cn("!mt-0", s.fadeIn)}>
-      {ready.length > 0 && (
-        <div className={s.hero}>
-          <div className={s.heroTx}>
-            <h3>{ready.length === 1 ? "1 fascicolo pronto" : `${ready.length} fascicoli pronti`}</h3>
-            <div className={s.heroSub}>Tutto confermato: puoi dare il via alle guide</div>
-          </div>
-          <Btn variant="secondary" size="lg" onClick={() => onGiveGo(ready)}>
-            {ready.length === 1 ? "Dai il via" : "Dai il via a tutti"}
-          </Btn>
-        </div>
-      )}
-      <DataSection title="Pronti" n={ready.length}>
-        <DataList>
-          {ready.map((p) =>
-            person(
-              p,
-              "Fascicolo completo",
-              <Btn variant="secondary" className={s.smBtn} onClick={() => onGiveGo([p])}>
-                Dai il via
-              </Btn>,
-            ),
-          )}
-        </DataList>
-      </DataSection>
-      <DataSection title="Da guardare" n={toReview.length}>
-        <DataList>{toReview.map((p) => person(p, p.reason))}</DataList>
-      </DataSection>
-      <DataSection title="In scadenza" n={expiring.length}>
-        <DataList>{expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}</DataList>
-      </DataSection>
-      <DataSection title="Via in sospeso" n={notReady.length}>
-        <DataList>{notReady.map((p) => person(p, p.what))}</DataList>
-      </DataSection>
-      <DataSection title="In attesa dell'allievo" n={sentBack.length}>
-        <DataList>
-          {sentBack.map((p) =>
-            person(
-              p,
-              `${p.what} · ${p.since.toLowerCase()}`,
-              p.canRevoke ? (
-                <Btn variant="secondary" className={s.smBtn} onClick={() => onBlock(p)}>
-                  Blocca app
-                </Btn>
-              ) : undefined,
-            ),
-          )}
-        </DataList>
-      </DataSection>
-    </DataBody>
+      ) : null}
+      <TodoSection title="Fascicoli da approvare" rows={files} />
+      <TodoSection title="Cancellazioni tardive" rows={lateRows} />
+    </>
   );
 }
 

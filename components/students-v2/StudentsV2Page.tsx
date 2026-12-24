@@ -420,9 +420,8 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             onRetry={reloadTodo}
             onOpen={(id) => openStudent(id, "fascicolo")}
             onGiveGo={setGiveGo}
-            onBlock={setBlocking}
             gestionale={gestionale}
-            late={late?.pending ?? null}
+            late={late?.pending ?? []}
             onLate={setDeciding}
           />
         );

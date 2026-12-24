@@ -301,58 +301,27 @@
   font-weight: 500;
 }
 
-/* filtro di secondo livello («Da fare»): testo quieto, la scelta su un velo di grigio.
-   Più basso delle fasi e mai nero, così le due righe non si confondono */
-.subs {
-  display: flex;
-  gap: 4px;
-  margin: -16px 0 28px;
-}
-.sub {
-  position: relative;
-  flex: none;
-  height: 32px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: 16px;
-  background: transparent;
-  font: inherit;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 500;
-  color: var(--ink2);
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  cursor: pointer;
+/* «Mostra tutte»: le righe in più si aprono in altezza; i lati restano larghi per la lastra dell'hover */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-inline: -16px;
+  opacity: 0;
   transition:
-    background-color 180ms var(--ease),
-    color 180ms var(--ease);
+    grid-template-rows 280ms var(--ease),
+    opacity 200ms var(--ease);
 }
-/* area di tocco da 44 */
-.sub::after {
-  content: "";
-  position: absolute;
-  inset: -6px 0;
+.more > div {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 16px;
 }
-.sub .num {
-  font-weight: 400;
-  color: var(--ink2);
+.moreOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
 }
-.sub:hover {
-  color: var(--ink);
-}
-.subOn {
-  background: #f2f2f2;
-  color: var(--ink);
-}
-/* le due liste restano montate: tornando visibile la lista entra in dissolvenza */
-.part {
-  animation: fadeIn 180ms var(--ease) both;
-}
-.part[hidden] {
-  display: none;
+.moreLink {
+  align-self: flex-start;
 }
 
 /* card in evidenza, piatta come le tessere (Tiziano, 20/12) */
