@@ -364,7 +364,9 @@ export function SpecialDays({
           <IcoChevR />
         </RoundIcon>
       </div>
-      <div className="grid select-none grid-cols-7 border-l border-t border-[#ebebeb]" style={{ touchAction: "none" }}>
+      {/* mese chiuso in una card: angoli del DS, le linee finiscono dentro */}
+      <div className="overflow-hidden rounded-card border border-[#ebebeb] bg-white">
+      <div className="-mb-px -mr-px grid select-none grid-cols-7" style={{ touchAction: "none" }}>
         {WEEK_HEAD.map((d) => (
           <div key={d} className="flex h-9 items-center border-b border-r border-[#ebebeb] px-2.5 text-[12px] text-[#6a6a6a]">
             {d}
@@ -424,6 +426,7 @@ export function SpecialDays({
             </div>
           );
         })}
+      </div>
       </div>
       {host &&
         createPortal(

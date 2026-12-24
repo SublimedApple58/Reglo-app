@@ -15,12 +15,10 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SkBar, SkBlock, SkCircle, SkGhost } from "@/components/ui/skeleton-v2";
-import { addDays, lastLayout, type AgendaLayout } from "./agenda-cache";
+import { CW_DAY, CW_WEEK, HCW, addDays, fitColumns, lastLayout, type AgendaLayout } from "./agenda-cache";
 import s from "./agenda.module.css";
 
 const SHORT_DAY = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
-const CW_WEEK = 92;
-const CW_DAY = 184;
 
 // blocchi fantasma fissi (ora d'inizio relativa, durata in ore): sempre gli stessi, niente sfarfallio
 const GHOSTS: Array<Array<[number, number]>> = [
@@ -90,6 +88,7 @@ export function AgendaGridSkeleton({
   React.useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    fitColumns(el, cw);
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
     el.scrollTop =
@@ -98,9 +97,9 @@ export function AgendaGridSkeleton({
         : Math.max(0, (8 - h0) * HH - 16);
     if (view !== "day") {
       const g = el.querySelector<HTMLElement>("[data-today]");
-      el.scrollLeft = g ? g.offsetLeft - 64 : 0;
+      el.scrollLeft = g ? g.offsetLeft - HCW : 0;
     }
-  }, [todayShown, h0, h1, view, HH]);
+  }, [todayShown, h0, h1, view, HH, cw]);
 
   const heads = (big: boolean) =>
     cols.map((c) => (
@@ -117,7 +116,7 @@ export function AgendaGridSkeleton({
 
   return (
     <div ref={ref} className={s.view} style={{ overflow: "hidden" }}>
-      <div className={cn(s.cal, view !== "day" && s.wkv)} style={{ "--cw": `${cw}px`, "--hh": `${HH}px` } as React.CSSProperties}>
+      <div className={cn(s.cal, view !== "day" && s.wkv)} style={{ "--cw": `var(--fit, ${cw}px)`, "--hh": `${HH}px` } as React.CSSProperties}>
         <div className={s.chead}>
           <div className={s.corner} />
           {view === "day"

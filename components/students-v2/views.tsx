@@ -225,6 +225,7 @@ function StudentsTable({
   const allOn = list.length > 0 && list.every((st) => selected.has(st.id));
   return (
     <div className={s.fadeIn}>
+      <div className="v2-tcard mt-4">
       <table className="w-full table-fixed border-collapse text-left" data-testid="students-table">
         <colgroup>
           {canSelect ? <col style={{ width: SELECT_COL }} /> : null}
@@ -312,6 +313,7 @@ function StudentsTable({
           })}
         </tbody>
       </table>
+      </div>
       {rows.length > shown && (
         <div className={s.more}>
           <Btn variant="secondary" onClick={onMore}>
@@ -1153,7 +1155,7 @@ export const IcoKey = ({ size = 18 }: { size?: number }) => (
 /** Le righe vuote della lista: tabella sul desktop, righe del mobile sul telefono. */
 export function ListSkeleton({ selectable = true }: { selectable?: boolean }) {
   const desktop = useIsDesktop();
-  if (desktop) return <SkTable lead={selectable ? SELECT_COL : undefined} cols={["25%", "13%", "11%", "15%", "auto"]} rows={9} />;
+  if (desktop) return <SkTable className="mt-4" lead={selectable ? SELECT_COL : undefined} cols={["25%", "13%", "11%", "15%", "auto"]} rows={9} />;
   return (
     <div className={s.list} aria-busy="true" aria-label="Caricamento degli allievi">
       {Array.from({ length: 10 }).map((_, i) => (

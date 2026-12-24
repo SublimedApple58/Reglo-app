@@ -399,7 +399,8 @@ function HoursSkeleton() {
           </div>
         ) : null}
       </div>
-      <table className="hidden w-full border-collapse text-left md:table">
+      <div className="v2-tcard hidden md:block">
+      <table className="w-full border-collapse text-left">
         <thead>
           <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px]">
             <th className="py-3 pr-4 font-normal">
@@ -430,6 +431,7 @@ function HoursSkeleton() {
           ))}
         </tbody>
       </table>
+      </div>
       <div className="md:hidden">
         {rows.map((r) => (
           <div key={r} className="flex min-h-[76px] items-center gap-4 py-3.5">
@@ -548,7 +550,8 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
   const toggle = (k: SortKey) => setSort((cur) => (cur.key === k ? { key: k, dir: cur.dir === 1 ? -1 : 1 } : { key: k, dir: k === "name" ? 1 : -1 }));
   const h = (m: number) => (m > 0 ? formatMinutesAsHours(m) : NONE);
   return (
-    <table className={cn("hidden w-full border-collapse text-left transition-opacity md:table", dimmed && "opacity-60")} data-testid="ore-guida-table">
+    <div className={cn("v2-tcard hidden transition-opacity md:block", dimmed && "opacity-60")}>
+    <table className="w-full border-collapse text-left" data-testid="ore-guida-table">
       <thead>
         <tr className="border-b border-[#ebebeb]">
           {cols.map((c) => (
@@ -591,5 +594,6 @@ function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimm
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

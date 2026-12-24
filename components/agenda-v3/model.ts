@@ -77,8 +77,6 @@ export type GridBlock = {
   endMin: number;
   /** Colore di «Aspetto agenda» (hex), reso vivo in CSS. */
   tint?: string;
-  /** Bordo delle guide automatiche (colore scelto in Aspetto). */
-  ring?: string;
   /** Guida fuori dalla disponibilità dell'istruttore. */
   outside?: boolean;
   appointmentIds: string[];
@@ -198,10 +196,8 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
   const criterion = settings?.agendaColorCriterion ?? "durata";
   const overrides = settings?.agendaColorOverrides ?? {};
   const exceptions = settings?.agendaColorExceptions ?? {};
-  const marker = settings?.automaticLessonMarker ? settings.automaticLessonMarkerColor ?? "#111111" : null;
 
-  const colorOf = (a: Appointment, minutes: number): { tint: string; ring?: string } => {
-    const automatic = a.vehicle?.transmission === "automatic" || a.student?.transmission === "automatic";
+  const colorOf = (a: Appointment, minutes: number): { tint: string } => {
     const f = flags.get(a.student.id);
     let tint: string | null = null;
     for (const exc of AGENDA_COLOR_EXCEPTIONS) {
@@ -220,7 +216,7 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
       const entry = durationColorEntry(Math.round(minutes));
       tint = overrides.durata?.[entry.key] ?? entry.bgHex;
     }
-    return { tint, ring: marker && automatic ? marker : undefined };
+    return { tint };
   };
   return Object.assign(colorOf, { licenseTagFor });
 }
@@ -348,7 +344,6 @@ export function buildWeekModel(
       range: rangeLabel(s, e, whole),
       startLabel: hm(s),
       tint: color?.tint,
-      ring: color?.ring,
       outside: outsideIds.has(a.id),
       appointmentIds: [a.id],
       vehicle: boot.vehiclesEnabled === false ? null : agendaVehicleLabel(a),

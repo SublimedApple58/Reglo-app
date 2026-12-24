@@ -351,7 +351,8 @@ export function AdminUsersPage({
 
         {/* Piano ui/009: sul desktop una tabella (gli inviti in cima), sul telefono le righe. */}
         {users.length ? (
-          <table className={cn("mt-8 hidden w-full border-collapse text-left transition-opacity duration-200 ease-v2 lg:table", isRefetching && "pointer-events-none opacity-60")} data-testid="admin-users-table">
+          <div className={cn("v2-tcard mt-8 hidden transition-opacity duration-200 ease-v2 lg:block", isRefetching && "pointer-events-none opacity-60")}>
+          <table className="w-full border-collapse text-left" data-testid="admin-users-table">
             <thead>
               <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
                 <th className="py-3 pr-4 font-normal">Utente</th>
@@ -385,6 +386,7 @@ export function AdminUsersPage({
               })}
             </tbody>
           </table>
+          </div>
         ) : null}
 
         {/* Righe — restano visibili (attenuate) durante il refetch */}

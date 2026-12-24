@@ -171,3 +171,21 @@ export function lastLayout(): AgendaLayout {
   }
   return DEFAULT_LAYOUT;
 }
+
+/* ── colonne della griglia (Grid.tsx e AgendaSkeleton.tsx) ─────────────── */
+
+/** Larghezza minima di una colonna: Settimana, Giorno; e la colonna delle ore. */
+export const CW_WEEK = 92;
+export const CW_DAY = 184;
+export const HCW = 64;
+
+/**
+ * Colonne sempre intere dentro il contenitore: la larghezza minima cresce quanto
+ * basta perché ce ne stiano un numero tondo. Arrotonda a 1/64 px (l'unità del
+ * layout del browser), così la somma non sborda mai.
+ */
+export function fitColumns(view: HTMLElement, min: number) {
+  const room = view.clientWidth - HCW;
+  if (room <= 0) return;
+  view.style.setProperty("--fit", `${Math.floor((room / Math.max(1, Math.floor(room / min))) * 64) / 64}px`);
+}

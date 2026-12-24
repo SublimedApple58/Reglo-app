@@ -518,14 +518,6 @@ export function LegendSheet({ open, onClose, settings }: { open: boolean; onClos
             </span>
           </div>
         ))}
-        {settings?.automaticLessonMarker && (
-          <div className={s.it} style={{ cursor: "default" }}>
-            <span className={s.swatch} style={{ display: "grid", placeItems: "center" }}>
-              <span style={{ width: 8, height: 8, borderRadius: "50%", background: settings.automaticLessonMarkerColor ?? "#111111" }} />
-            </span>
-            <span className={s.grow}>Pallino: mezzo automatico</span>
-          </div>
-        )}
       </div>
       <p className={s.who}>Criterio e colori si cambiano in Impostazioni → Aspetto.</p>
     </Sheet>

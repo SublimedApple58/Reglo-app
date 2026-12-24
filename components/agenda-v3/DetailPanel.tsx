@@ -70,7 +70,6 @@ import {
   Switch,
   TextArea,
   TextLink,
-  instructorColor,
   styles as s,
 } from "./kit";
 import { blockReasonLabel, hm, type BlockKind } from "./model";
@@ -82,8 +81,10 @@ import {
   Back,
   DAY_LONG,
   LESSON_TYPES,
+  OFFLINE,
   MONTHS,
   PickList,
+  STATUS_NOTE,
   TYPE_VALUES,
   endOf,
   fail,
@@ -100,13 +101,7 @@ import {
   type Appointment,
   type Boot,
   type PanelContent,
-  type Presence,
   BLOCK_REASONS,
-  OFFLINE,
-  PanelHead,
-  PresenceSeg,
-  StateCard,
-  startsIn,
 } from "./panel-kit";
 import {
   loadLocations,
@@ -119,7 +114,30 @@ import {
 
 type Block = { id: string; instructorId: string; startsAt: string; endsAt: string; reason: string | null; description?: string | null; recurrenceGroupId?: string | null };
 
-export { PresenceSeg, type Presence };
+export type Presence = "present" | "absent";
+export function PresenceSeg({ value, onChange, disabled }: { value: Presence | null; onChange: (v: Presence) => void; disabled?: boolean }) {
+  // dopo il rilascio il cursore resta dov'è mentre si salva; se non riesce torna al valore vero
+  const [held, setHeld] = React.useState<Presence | null>(null);
+  React.useEffect(() => {
+    if (!disabled) setHeld(null);
+  }, [disabled]);
+  return (
+    <div aria-busy={disabled || undefined} style={disabled ? { pointerEvents: "none" } : undefined}>
+      <SegmentedControl
+        fluid
+        value={held ?? value}
+        onChange={(v) => {
+          setHeld(v);
+          onChange(v);
+        }}
+        options={[
+          { value: "present", label: "Presente" },
+          { value: "absent", label: "Assente" },
+        ]}
+      />
+    </div>
+  );
+}
 
 type Ctx = {
   boot: Boot;
@@ -132,15 +150,6 @@ type Ctx = {
   onMove: (() => void) | null;
   /** «Assegna sostituto» e simili: il pannello diventa «Nuova guida» già compilato. */
   onNew: (seed: NewSeed) => void;
-};
-
-/** Le guide che aspettano qualcuno o vengono dal consorzio. */
-const STATUS_CARD: Record<string, { title: string; sub?: string }> = {
-  proposal: { title: "Proposta in attesa", sub: "L'allievo deve ancora rispondere" },
-  consortium_pending: { title: "Richiesta in attesa", sub: "Deve rispondere il consorzio" },
-  consortium_rejected: { title: "Rifiutata dal consorzio" },
-  consortium_cancelled: { title: "Annullata dal consorzio" },
-  consortium_busy: { title: "Posto occupato", sub: "Da un'altra autoscuola del consorzio" },
 };
 
 /* ══ Guida ════════════════════════════════════════════════════════════ */
@@ -165,8 +174,6 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
   const [draft, setDraft] = React.useState<GuideDraft>({});
   const [busy, setBusy] = React.useState<null | "save" | "pay" | "presence">(null);
   const [err, setErr] = React.useState<string | null>(null);
-  /** Presenza o pagamento non salvati: si dice nella card, dove si è toccato. */
-  const [cardErr, setCardErr] = React.useState<string | null>(null);
   const [cancelOpen, setCancelOpen] = React.useState(false);
   const [evalSheet, setEvalSheet] = React.useState<null | {
     items: { id: string; label: string; scaleMax: number }[];
@@ -177,7 +184,6 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
     setSub(null);
     setDraft({});
     setErr(null);
-    setCardErr(null);
     setEvalSheet(null);
   }, [id]);
   React.useEffect(() => {
@@ -233,12 +239,12 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
 
   const setPresence = async (v: Presence) => {
     setBusy("presence");
-    setCardErr(null);
+    setErr(null);
     const r = await updateAutoscuolaAppointmentStatus({ appointmentId: a.id, status: v === "present" ? "checked_in" : "no_show" }).catch(OFFLINE);
     const e = fail(r);
     if (e) {
       setBusy(null);
-      return setCardErr(e);
+      return setErr(e);
     }
     reloadExtras();
     await onChanged();
@@ -246,11 +252,11 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
   };
   const setPaid = async (paid: boolean) => {
     setBusy("pay");
-    setCardErr(null);
+    setErr(null);
     const r = await setManualPaymentStatus({ appointmentId: a.id, status: paid ? "paid" : "unpaid" }).catch(OFFLINE);
     setBusy(null);
     const e = fail(r);
-    if (e) return setCardErr(e);
+    if (e) return setErr(e);
     const ev = (r as { data?: { paymentEvent?: (typeof extras & object)["paymentHistory"][number] | null } }).data?.paymentEvent;
     setExtras({
       manualPaymentStatus: paid ? "paid" : "unpaid",
@@ -406,7 +412,7 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
         <>
           <Back onClick={() => setSub(null)} />
           {body}
-          {(cardErr ?? err) && <p className={s.err}>{cardErr ?? err}</p>}
+          {err && <p className={s.err}>{err}</p>}
         </>
       ),
       footer: sub === "tipo" || sub === "pagellino" ? (
@@ -423,54 +429,11 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
   const evalFilled = evalSheet ? evalSheet.items.filter((i) => evalScores[i.id] != null).length : 0;
   const phone = boot.students.find((x) => x.id === a.student.id)?.phone ?? extras?.phone ?? null;
 
-  /* la protagonista: una cosa sola, la prima da fare; altrimenti com'è la guida */
-  const payTodo = Boolean(pay?.due && pay.canToggle && (presence || cancelled));
-  const evalTodo = !payTodo && presence === "present" && past && Boolean(evalSheet?.items.length) && evalFilled === 0;
-  const dueLabel = status === "no_show" || cancelled ? `Penale da pagare${a.penaltyAmount ? ` · ${a.penaltyAmount} €` : ""}` : "Da pagare · in sede";
-  const clock = !past ? startsIn(start, now) : end.getTime() > now ? `In corso fino alle ${hhmm(end)}` : `Finita alle ${hhmm(end)}`;
-  const state: { title: string; sub?: string } = payTodo
-    ? { title: status === "no_show" || cancelled ? "Penale da pagare" : "Da pagare", sub: a.penaltyAmount && status !== "completed" && status !== "checked_in" ? `${a.penaltyAmount} €` : "In sede" }
-    : cancelled
-      ? { title: "Guida annullata" }
-      : STATUS_CARD[status]
-        ? STATUS_CARD[status]
-        : canPresence && !presence
-          ? { title: "Presenza da segnare", sub: clock }
-          : evalTodo
-            ? { title: "Pagellino da compilare", sub: evalSheet!.items.length === 1 ? "1 voce" : `${evalSheet!.items.length} voci` }
-            : { title: presence === "present" ? "Presente" : presence === "absent" ? "Assente" : "In programma", sub: clock };
-
   const body = (
     <>
-      <PanelHead title={name} when={whenLabel(start, end)} person={{ name, userId: a.student.id }} />
-      <StateCard
-        title={state.title}
-        sub={state.sub}
-        action={
-          payTodo ? (
-            // con una modifica in sospeso la primaria è «Salva»
-            <Btn variant={dirty ? "secondary" : "primary"} size="lg" block loading={busy === "pay"} onClick={() => void setPaid(true)}>
-              Segna pagata
-            </Btn>
-          ) : evalTodo ? (
-            <Btn variant={dirty ? "secondary" : "primary"} size="lg" block onClick={() => setSub("pagellino")}>
-              Compila il pagellino
-            </Btn>
-          ) : undefined
-        }
-      >
-        {(canPresence || cardErr) && (
-          <>
-            {canPresence && <PresenceSeg value={presence} onChange={(v) => void setPresence(v)} disabled={busy === "presence"} />}
-            {cardErr && <p className={cn(s.err, s.fadeIn)}>{cardErr}</p>}
-            {presence && extras?.outcomeBy?.name && extras.outcomeAt && (
-              <p className={cn(s.who, s.fadeIn)}>
-                {extras.outcomeBy.name} · {stamp(extras.outcomeAt)}
-              </p>
-            )}
-          </>
-        )}
-      </StateCard>
+      <h2 className={s.ptitle}>{name}</h2>
+      <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
+      {(STATUS_NOTE[status] || cancelled) && <p className={s.psub}>{cancelled ? "Guida annullata" : STATUS_NOTE[status]}</p>}
       {canCancel && (
         <div className={s.acts}>
           {ctx.onMove && (
@@ -484,8 +447,20 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
         </div>
       )}
 
+      {canPresence && (
+        <div className={s.sec}>
+          <p className={s.lbl}>{presence ? "Presenza" : "Presenza da segnare"}</p>
+          <PresenceSeg value={presence} onChange={(v) => void setPresence(v)} disabled={busy === "presence"} />
+          {presence && extras?.outcomeBy?.name && extras.outcomeAt && (
+            <p className={cn(s.who, s.fadeIn)}>
+              {extras.outcomeBy.name} · {stamp(extras.outcomeAt)}
+            </p>
+          )}
+        </div>
+      )}
+
       <Rows>
-        <Row k="Istruttore" face={curInstructor ? { name: curInstructor.name, color: instructorColor(curInstructor.id) } : undefined} onClick={!isConsortium ? () => setSub("istruttore") : undefined}>
+        <Row k="Istruttore" face={curInstructor ? { name: curInstructor.name } : undefined} onClick={!isConsortium ? () => setSub("istruttore") : undefined}>
           {curInstructor?.name ?? "Da scegliere"}
         </Row>
         {(ctx.vehiclesEnabled || a.vehicle) && (
@@ -503,14 +478,14 @@ function useGuide(ctx: Ctx | null): PanelContent | null {
           <Row
             k="Pagamento"
             right={
-              pay.canToggle && !payTodo ? (
+              pay.canToggle ? (
                 <Btn variant="secondary" loading={busy === "pay"} onClick={() => void setPaid(true)}>
                   Segna pagata
                 </Btn>
               ) : undefined
             }
           >
-            {dueLabel}
+            {status === "no_show" || cancelled ? `Penale da pagare${a.penaltyAmount ? ` · ${a.penaltyAmount} €` : ""}` : "Da pagare · in sede"}
           </Row>
         )}
         {pay && !pay.due && (
@@ -941,29 +916,23 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     return { sid, row, name: st ? formatStudentName(st, nameOrder) : row ? formatStudentName(row.student, nameOrder) : "Allievo", cat: st?.licenseCategory ?? null };
   });
 
-  const recordable = real.filter((r) => canRecordExamOutcome({ type: r.type, status: r.status, studentId: r.student.id, startsAt: r.startsAt }));
-  const withOutcome = recordable.filter((r) => asExamOutcome(r.examOutcome)).length;
   const body = (
     <>
-      <PanelHead title={title} when={hasTime ? whenLabel(start, end) : `${DAY_LONG[start.getDay()]} ${start.getDate()} ${MONTHS[start.getMonth()]}, orario da definire`} />
-      {recordable.length > 0 ? (
-        <StateCard
-          title={withOutcome < recordable.length ? "Esito da segnare" : "Esito segnato"}
-          sub={recordable.length === 1 ? "1 allievo" : withOutcome < recordable.length ? `${withOutcome} su ${recordable.length} segnati` : `${recordable.length} allievi`}
-        />
-      ) : (
-        start.getTime() > Date.now() && <StateCard title="In programma" sub={hasTime ? startsIn(start, Date.now()) : "Orario da definire"} />
-      )}
+      <h2 className={s.ptitle}>{title}</h2>
+      <p className={cn(s.psub, s.num)}>{hasTime ? whenLabel(start, end) : `${DAY_LONG[start.getDay()]} ${start.getDate()} ${MONTHS[start.getMonth()]}, orario da definire`}</p>
       <div className={s.acts}>
         <Btn variant="secondary" onClick={ctx.onMove ?? undefined}>
           Sposta
+        </Btn>
+        <Btn variant="secondary" disabled title="Arriva col menu «…» (fase 7)">
+          Stampa
         </Btn>
         <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
           Annulla esame
         </Btn>
       </div>
       <div className={s.sec}>
-        <p className={s.lbl}>{recordable.length ? "Esito" : "Allievi"}</p>
+        <p className={s.lbl}>{real.some((r) => canRecordExamOutcome({ type: r.type, status: r.status, studentId: r.student.id, startsAt: r.startsAt })) ? "Esito" : "Allievi"}</p>
         <div className={s.list}>
           {shownStudents.length === 0 && <p className={s.psub}>Nessun allievo.</p>}
           {shownStudents.map(({ sid, row, name, cat }) => {
@@ -996,7 +965,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         </TextLink>
       </div>
       <Rows>
-        <Row k="Accompagna" face={curInstructor ? { name: curInstructor.name, color: instructorColor(curInstructor.id) } : undefined} onClick={() => setSub("accompagna")}>
+        <Row k="Accompagna" face={curInstructor ? { name: curInstructor.name } : undefined} onClick={() => setSub("accompagna")}>
           {curInstructor?.name ?? "Da scegliere"}
         </Row>
         <Row
@@ -1086,28 +1055,22 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
   const pendingLate = !late && !!cancelledAt && !!a.penaltyCutoffAt && cancelledAt > toDate(a.penaltyCutoffAt) && a.cancelledBy?.role === "student";
   const offer = a.slotFillOffer;
   const ids = rows.map((r) => r.id);
-  const upcoming = start.getTime() > Date.now();
-  const noteDirty = note !== undefined && note !== (a.agendaNote ?? "");
-  const substitute = (variant: "primary" | "secondary") => (
-    <Btn
-      variant={variant}
-      size={variant === "primary" || upcoming ? "lg" : "md"}
-      block={upcoming}
-      onClick={() =>
-        // lo stesso posto, un altro allievo: «Nuova guida» già sullo slot liberato
-        ctx.onNew({ slot: { instructorId: ctx.hit.instructorId, day: ctx.hit.day, startMin: ctx.hit.startMin, endMin: ctx.hit.endMin }, type: "guida" })
-      }
-    >
-      Assegna sostituto
-    </Btn>
-  );
 
   const body = (
     <>
-      <PanelHead title={name} when={whenLabel(start, end)} person={{ name, userId: a.student.id }} />
-      <StateCard title="Guida annullata" sub={upcoming ? "Il posto è ancora libero" : undefined} action={upcoming ? substitute(noteDirty ? "secondary" : "primary") : undefined} />
+      <h2 className={s.ptitle}>{name}</h2>
+      <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
+      <p className={s.psub}>Guida annullata</p>
       <div className={s.acts}>
-        {!upcoming && substitute("secondary")}
+        <Btn
+          variant="secondary"
+          onClick={() =>
+            // lo stesso posto, un altro allievo: «Nuova guida» già sullo slot liberato
+            ctx.onNew({ slot: { instructorId: ctx.hit.instructorId, day: ctx.hit.day, startMin: ctx.hit.startMin, endMin: ctx.hit.endMin }, type: "guida" })
+          }
+        >
+          Assegna sostituto
+        </Btn>
         <Btn
           variant="secondary"
           loading={busy === "dismiss"}
@@ -1138,7 +1101,7 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
           </Row>
         )}
         {a.instructor && (
-          <Row k="Istruttore" face={{ name: a.instructor.name, color: instructorColor(a.instructor.id) }}>
+          <Row k="Istruttore" face={{ name: a.instructor.name }}>
             {a.instructor.name}
           </Row>
         )}
@@ -1162,7 +1125,7 @@ function useCancelled(ctx: Ctx | null): PanelContent | null {
         variant="primary"
         size="lg"
         block
-        disabled={!noteDirty}
+        disabled={note === undefined || note === (a.agendaNote ?? "")}
         loading={busy === "note"}
         onClick={async () => {
           setBusy("note");
@@ -1210,7 +1173,8 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
 
   const body = (
     <>
-      <PanelHead title={title} when={whenLabel(toDate(b.startsAt), toDate(b.endsAt))} />
+      <h2 className={s.ptitle}>{title}</h2>
+      <p className={cn(s.psub, s.num)}>{whenLabel(toDate(b.startsAt), toDate(b.endsAt))}</p>
       <div className={s.acts}>
         {/* ferie e malattie di uno o più giorni interi non si spostano */}
         {ctx.hit.startMin > 0 && ctx.hit.endMin < 24 * 60 && sameDay(toDate(b.startsAt), new Date(toDate(b.endsAt).getTime() - 1)) && (
@@ -1224,7 +1188,7 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
       </div>
       <Rows>
         {ins && (
-          <Row k="Istruttore" face={{ name: ins.name, color: instructorColor(ins.id) }}>
+          <Row k="Istruttore" face={{ name: ins.name }}>
             {ins.name}
           </Row>
         )}
@@ -1422,7 +1386,7 @@ export function AgendaPanel({
   return (
     <>
       <SidePanel open={open} onClose={onClose} contentKey={content?.key ?? "none"} right={content?.right} footer={content?.footer}>
-        {content ? <div className={s.ap}>{content.body}</div> : null}
+        {content?.body ?? null}
       </SidePanel>
       {content?.sheet}
     </>

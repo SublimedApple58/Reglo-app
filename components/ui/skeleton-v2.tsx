@@ -295,7 +295,8 @@ export function SkTable({
 }) {
   const widths = ["62%", "48%", "56%", "40%", "52%"];
   return (
-    <table aria-hidden className={cn("w-full table-fixed border-collapse", className)}>
+    <div aria-hidden className={cn("v2-tcard", className)}>
+    <table className="w-full table-fixed border-collapse">
       <colgroup>
         {lead ? <col style={{ width: lead }} /> : null}
         {cols.map((w, i) => (
@@ -334,5 +335,6 @@ export function SkTable({
         ))}
       </tbody>
     </table>
+    </div>
   );
 }

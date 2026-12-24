@@ -54,11 +54,11 @@ const CRITERION_SUB: Record<AgendaColorCriterion, string> = {
   patente: "Per patente della guida. Esami, gruppi e blocchi hanno sempre il loro colore.",
 };
 
-/** Nome del pallino delle guide automatiche: «Pallino nero» o il colore scelto. */
+/** Nome del bordo delle guide automatiche: «Bordo nero» o il colore scelto. */
 const markerName = (hex: string | null) => {
-  if (!hex || hex.toUpperCase() === DEFAULT_AUTOMATIC_MARKER_COLOR.toUpperCase()) return "Pallino nero";
+  if (!hex || hex.toUpperCase() === DEFAULT_AUTOMATIC_MARKER_COLOR.toUpperCase()) return "Bordo nero";
   const choice = INSTRUCTOR_COLOR_CHOICES.find((c) => c.hex.toUpperCase() === hex.toUpperCase());
-  return choice ? `Pallino ${choice.name.toLowerCase()}` : "Pallino colorato";
+  return choice ? `Bordo ${choice.name.toLowerCase()}` : "Bordo colorato";
 };
 
 // ─── Riga istruttore (trascinabile) ──────────────────────────────────────────
@@ -349,11 +349,11 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
           right={<RowLink onClick={() => setColorPanelOpen(true)}>Modifica</RowLink>}
         />
 
-        {/* Guide con mezzi automatici (REG-622): un pallino nell'angolo, non il colore del blocco. */}
+        {/* Guide con mezzi automatici (REG-622): bordo, non colore. */}
         <SettingRow
           testId="automatic-marker-setting"
           title="Guide con mezzi automatici"
-          sub="Hanno un pallino nell'angolo."
+          sub="Nell'app hanno un bordo in più."
           right={
             <Toggle
               checked={markerEnabled}
@@ -369,12 +369,12 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
               <span className="text-[16px] text-[#222222]">{markerName(markerColor)}</span>
               <ColorSwatchPicker
                 value={markerColor}
-                title="Colore del pallino"
+                title="Colore del bordo"
                 resetLabel="Nero (standard)"
                 resetHex={DEFAULT_AUTOMATIC_MARKER_COLOR}
                 onSelect={saveMarkerColor}
                 renderTrigger={({ saving }) => (
-                  <ChangeLink saving={saving} data-testid="automatic-marker-color" aria-label="Cambia il colore del pallino" />
+                  <ChangeLink saving={saving} data-testid="automatic-marker-color" aria-label="Cambia il colore del bordo" />
                 )}
               />
             </div>

@@ -930,6 +930,17 @@ body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-ct
    dai due lati e ha gli angoli tondi, così comprende casella e testo e non si taglia mai a
    filo. Il filo sotto (e quello della riga prima) sparisce sotto la lastra. Righe vicine
    selezionate diventano una lastra sola. Selezionata/aperta = `data-on`. */
+/* Tabella v2 = oggetto chiuso (Tiziano, 24/12/2026): card con gli angoli del DS, le linee finiscono dentro i
+   margini e l'ultima riga non ne ha. La lastra del passaggio (`.v2-row`, 16 px) resta dentro il bordo. */
+.v2-tcard {
+  border: 1px solid #ebebeb;
+  border-radius: var(--radius-card);
+  background: #fff;
+  padding: 6px 24px 8px;
+}
+.v2-tcard tbody > tr:last-child {
+  border-bottom-color: transparent;
+}
 .v2-row {
   position: relative;
   z-index: 0;

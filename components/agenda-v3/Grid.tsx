@@ -16,14 +16,13 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
+import { CW_DAY, CW_WEEK, HCW, fitColumns } from "./agenda-cache";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
 
 /** Altezza di un'ora in px: 64 × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
 let HH = 64;
-const CW_DAY = 184;
-const CW_WEEK = 92;
 const CW_ONE = 180;
 const SHORT_DAY = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
@@ -117,6 +116,16 @@ function hitOf(el: HTMLElement): BlockHit {
   };
 }
 
+/** Finito un gesto la vista scivola sulla colonna intera più vicina, poi torna ad agganciarsi da sé. */
+function settle(v: HTMLElement) {
+  const cw = v.querySelector<HTMLElement>("[data-cell]")?.getBoundingClientRect().width || 1;
+  const left = Math.min(v.scrollWidth - v.clientWidth, Math.round(v.scrollLeft / cw) * cw);
+  const done = () => v.classList.remove(s.free);
+  if (Math.abs(left - v.scrollLeft) < 1) return done();
+  v.scrollTo({ left, behavior: "smooth" });
+  window.setTimeout(done, 500);
+}
+
 /** Larghezza del pannello laterale: il blocco toccato non deve finirci sotto. */
 const PANEL_W = 440;
 
@@ -150,6 +159,20 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const oneFromDay = React.useCallback((id: string, e: React.MouseEvent) => latest.current.onOne(id, remember(e, refs.day.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
   const allFromOne = React.useCallback((e: React.MouseEvent) => latest.current.onAll(remember(e, refs.one.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /* colonne sempre intere: la larghezza si adatta al contenitore (sul DOM, prima di ogni scorrimento) */
+  React.useLayoutEffect(() => {
+    const all: Array<[HTMLDivElement, number]> = [
+      [refs.day.current!, CW_DAY],
+      [refs.week.current!, CW_WEEK],
+      [refs.one.current!, CW_ONE],
+    ];
+    const fit = () => all.forEach(([el, min]) => fitColumns(el, min));
+    fit();
+    const ro = new ResizeObserver(fit);
+    all.forEach(([el]) => ro.observe(el));
+    return () => ro.disconnect();
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
   /* tocco su un blocco: un solo ascoltatore per vista, niente handler per blocco */
   const onViewClick = React.useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (suppressClick.current) {
@@ -169,7 +192,11 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
     const v = e.currentTarget;
     const r = el.getBoundingClientRect();
     const limit = window.innerWidth - PANEL_W - 24;
-    if (r.right > limit) v.scrollBy({ left: r.right - limit + 24, behavior: "smooth" });
+    if (r.right > limit) {
+      // a colonne intere, come lo scorrimento a mano
+      const cw = el.parentElement?.offsetWidth || 1;
+      v.scrollBy({ left: Math.ceil((r.right - limit + 24) / cw) * cw, behavior: "smooth" });
+    }
     latest.current.onBlock(hitOf(el));
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -217,7 +244,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
     const tick = () => {
       if (last) {
         const r = viewEl.getBoundingClientRect();
-        const dx = last.x > r.right - 48 ? 12 : last.x < r.left + 64 + 32 ? -12 : 0;
+        const dx = last.x > r.right - 48 ? 12 : last.x < r.left + HCW + 32 ? -12 : 0;
         const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 134 ? -10 : 0;
         if (dx || dy) {
           viewEl.scrollBy(dx, dy);
@@ -234,6 +261,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
           started = true;
           document.body.style.cursor = cursor;
           document.body.classList.add(s.gesturing);
+          viewEl.classList.add(s.free);
           raf = requestAnimationFrame(tick);
         }
         last = { x: pe.clientX, y: pe.clientY };
@@ -247,7 +275,10 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
         cancelAnimationFrame(raf);
         document.body.style.cursor = "";
         document.body.classList.remove(s.gesturing);
-        if (started) suppressClick.current = true;
+        if (started) {
+          suppressClick.current = true;
+          settle(viewEl);
+        }
         done(started);
         ghost?.remove();
       };
@@ -380,7 +411,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
           : Math.max(0, (8 - model.h0) * HH - 16);
       if (horizontal && v === "week") {
         const g = el.querySelector<HTMLElement>(`[data-day="${today}"]`);
-        el.scrollLeft = g ? g.offsetLeft - 64 : 0;
+        el.scrollLeft = g ? g.offsetLeft - HCW : 0;
       }
     },
     [model, now, day, today, weekDays], // eslint-disable-line react-hooks/exhaustive-deps
@@ -427,12 +458,12 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
       else if (v === "week") {
         const el = refs.week.current;
         const g = el?.querySelector<HTMLElement>(`[data-day="${today}"]`);
-        if (el) el.scrollLeft = g ? g.offsetLeft - 64 : 0;
+        if (el) el.scrollLeft = g ? g.offsetLeft - HCW : 0;
       }
     }
   }, [weekKey, model]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* ombra a destra quando c'è altro da scorrere */
+  /* velo a destra quando c'è altro da scorrere */
   const updateEdge = React.useCallback(() => {
     const v = refs[view].current;
     if (!v) return;
@@ -545,11 +576,10 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // sotto i 50 px due righe entrano solo coi margini stretti
   const tight = !short && height < 50;
   const text = compact ? 14 + 17 + 16 : 16 + 18 + 17;
-  const style: React.CSSProperties & { "--t"?: string; "--dot"?: string } = {
+  const style: React.CSSProperties & { "--t"?: string } = {
     top: top + 1,
     height: height - 3,
     ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint), "--t": b.tint } : null),
-    ...(b.ring ? { "--dot": b.ring } : null),
     ...(lanes
       ? {
           left: `calc(var(--inset) + (100% - 2 * var(--inset)) * ${b.lane / b.lanes})`,
@@ -560,7 +590,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   };
   return (
     <div
-      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tight && s.tight, tiny && s.tiny, b.ring && s.auto)}
+      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tight && s.tight, tiny && s.tiny)}
       style={style}
       data-ids={b.appointmentIds.join(",") || undefined}
       data-key={b.baseKey}
@@ -674,7 +704,7 @@ const WeekView = React.memo(function WeekView({
   const h0 = model?.h0 ?? 7;
   const h1 = model?.h1 ?? 21;
   return (
-    <div className={cn(s.cal, s.wkv)} style={{ "--cw": `${CW_WEEK}px`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
+    <div className={cn(s.cal, s.wkv)} style={{ "--cw": `var(--fit, ${CW_WEEK}px)`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
       <div className={s.chead}>
         <div className={s.corner} />
         {days.map((d) => {
@@ -746,7 +776,7 @@ const DayView = React.memo(function DayView({
   const d = model?.days.find((x) => x.ymd === key) ?? { ymd: key, date: day, note: null, holiday: null };
   const isToday = key === today;
   return (
-    <div className={s.cal} style={{ "--cw": `${CW_DAY}px`, "--hh": `${HH}px`, "--inset": "3px" } as React.CSSProperties}>
+    <div className={s.cal} style={{ "--cw": `var(--fit, ${CW_DAY}px)`, "--hh": `${HH}px`, "--inset": "3px" } as React.CSSProperties}>
       <div className={s.chead}>
         <div className={s.corner} />
         {cols.map((c) => (
@@ -797,7 +827,7 @@ const OneView = React.memo(function OneView({
   const h1 = model?.h1 ?? 21;
   const col = model?.columns.find((c) => c.id === id) ?? null;
   return (
-    <div className={cn(s.cal, s.wkv, s.one)} style={{ "--cw": `${CW_ONE}px`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
+    <div className={cn(s.cal, s.wkv, s.one)} style={{ "--cw": `var(--fit, ${CW_ONE}px)`, "--hh": `${HH}px`, "--inset": "2px" } as React.CSSProperties}>
       <div className={s.chead}>
         <div className={s.corner} />
         <div className={s.dg}>
