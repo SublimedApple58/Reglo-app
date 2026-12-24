@@ -896,6 +896,30 @@ function makePercorso(opts: PercorsoOpts) {
           await scatta(page, "partenza");
           for (const voce of opts.clic ?? []) {
             const step = `R${n} «${voce}»`;
+            // «data:<etichetta>=<giorni da oggi>»: compila un campo data (solo type=date), senza clic.
+            const dm = /^data:(.+)=(-?\d+)$/i.exec(voce);
+            if (dm) {
+              const d = new Date(Date.now() + Number(dm[2]) * 86_400_000);
+              const iso = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Rome" }).format(d);
+              const ok = await page.evaluate(
+                ({ lab }) => {
+                  const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                  document.querySelectorAll("[data-reglo-d]").forEach((e) => e.removeAttribute("data-reglo-d"));
+                  const all = Array.from(document.querySelectorAll("body *"));
+                  const i = all.findIndex((e) => e.children.length === 0 && norm(e.textContent) === norm(lab) && (e as HTMLElement).getClientRects().length > 0);
+                  if (i < 0) return false;
+                  const inp = all.slice(i + 1, i + 15).find((e) => e.matches("input[type=date]"));
+                  if (!inp) return false;
+                  inp.setAttribute("data-reglo-d", "1");
+                  return true;
+                },
+                { lab: dm[1].trim() },
+              );
+              if (!ok) throw new Stop(`${step}: campo data non trovato`);
+              await page.locator("[data-reglo-d='1']").first().fill(iso);
+              log(`PASSO ${step} compilato`);
+              continue;
+            }
             // Voci speciali: «X» chiude la finestra aperta; «link-in-tabella» = primo link dentro una cella;
             // «ricerca:Avvia Ricerca» = l'UNICO bottone di ricerca ammesso (via di Tiziano, 24/12), una volta.
             const ricerca = /^ricerca:/i.test(voce);
@@ -993,7 +1017,7 @@ function makePercorso(opts: PercorsoOpts) {
               if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
             }
             const err = await page
-              .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert']", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
+              .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert'], .swal2-popup .swal2-title, .swal2-popup .swal2-html-container", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
               .catch(() => "");
             log(`PASSO ${step} → ${opened.nuova ? "scheda nuova " : ""}${new URL(page.url()).pathname}${err ? " (messaggio del Portale)" : ""}`);
             steps.push({ step, path: new URL(page.url()).pathname, status: opened.resp?.status() ?? null });
