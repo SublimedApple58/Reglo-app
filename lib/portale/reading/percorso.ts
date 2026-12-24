@@ -1190,6 +1190,35 @@ function makePercorso(opts: PercorsoOpts) {
             await saveStructure(p, dir, name, azioni);
             await unmaskPageData(p);
           };
+          // DIAGNOSI «seleziona-riga» (24/12 sera): impronte dei campi del modulo (nome → hash, mai il valore),
+          // per vedere se ciò che parte al «Dettaglio» è uguale a ciò che c'era prima della maschera.
+          const impronta = (p: Page) =>
+            p.evaluate(() => {
+              const f = (document.querySelector("[data-reglo-sel='1']") as HTMLInputElement | null)?.form ?? document.forms[0];
+              if (!f) return {} as Record<string, string>;
+              const h = (t: string) => {
+                let x = 5381;
+                for (let i = 0; i < t.length; i++) x = ((x * 33) ^ t.charCodeAt(i)) >>> 0;
+                return x.toString(36);
+              };
+              const out: Record<string, string> = {};
+              const seen: Record<string, number> = {};
+              for (const [k, v] of new FormData(f).entries()) {
+                const n = (seen[k] = (seen[k] ?? 0) + 1);
+                out[n > 1 ? `${k}#${n}` : k] = h(String(v));
+              }
+              return out;
+            });
+          const confronta = (a: Record<string, string>, b: Record<string, string>) => {
+            const nomi = Array.from(new Set([...Object.keys(a), ...Object.keys(b)]));
+            const diversi = nomi.filter((k) => a[k] !== b[k]).map((k) => (k in a ? (k in b ? k : `${k}(sparito)`) : `${k}(nuovo)`));
+            return diversi.length ? `DIVERSI ${diversi.length}/${nomi.length}: ${diversi.join(", ")}` : `UGUALI (${nomi.length} campi)`;
+          };
+          let primaDellaMaschera: Record<string, string> | null = null;
+          const richiesteDiag: string[] = [];
+          const suRichiesta = (r: import("@playwright/test").Request) => {
+            richiesteDiag.push(`${r.method()} ${new URL(r.url()).pathname.split("/").slice(-2).join("/")} ${r.resourceType()} ${Date.now() % 100000}`);
+          };
           await scatta(page, "partenza");
           for (const voce of opts.clic ?? []) {
             const step = `R${n} «${voce}»`;
@@ -1214,11 +1243,43 @@ function makePercorso(opts: PercorsoOpts) {
                 return boxes.length;
               });
               if (!ok) throw new Stop(`${step}: nessuna riga selezionabile`);
+              richiesteDiag.length = 0;
+              page.on("request", suRichiesta);
+              const t0 = Date.now();
               await page.locator("[data-reglo-sel='1']").first().check({ timeout: 10_000 });
               log(`PASSO ${step}: una riga a caso su ${ok}`);
               // Cattura dopo la selezione: si vede cosa compare (bottoni, pannelli) senza altri clic (24/12).
               await page.waitForTimeout(1_500);
+              const info = await page.evaluate(() => {
+                const r = document.querySelector("[data-reglo-sel='1']") as HTMLInputElement;
+                const tutte = Array.from(document.querySelectorAll(`input[name="${r.name}"]`)) as HTMLInputElement[];
+                const tr = r.closest("tr");
+                const forma = (t: string) => t.replace(/[a-z]/gi, "x").replace(/[0-9]/g, "9");
+                const pag = document.querySelector(".dataTables_paginate .current, .paginate_button.current, .pagelinks strong");
+                const jq = (window as unknown as { jQuery?: { active?: number } }).jQuery;
+                return {
+                  posizione: `${tutte.indexOf(r) + 1}/${tutte.length}`,
+                  rigaNelTbody: tr ? `${Array.from(tr.parentElement?.children ?? []).indexOf(tr) + 1}` : "?",
+                  nomeRadio: r.name,
+                  formaValore: forma(r.value),
+                  spuntata: r.checked,
+                  spuntateNelGruppo: tutte.filter((x) => x.checked).length,
+                  onclick: (r.getAttribute("onclick") ?? "").match(/^\s*([\w.$]+)\s*\(/)?.[1] ?? (r.getAttribute("onclick") ? "altro" : "nessuno"),
+                  stessoForm: tutte.every((x) => x.form === r.form),
+                  formAzione: (r.form?.getAttribute("action") ?? "").split("/").pop()?.split("?")[0] ?? "",
+                  paginaTabella: pag?.textContent?.trim() ?? "-",
+                  readyState: document.readyState,
+                  ajaxAttivi: jq?.active ?? "no-jquery",
+                };
+              });
+              log(`DIAG ${step} riga: ${JSON.stringify(info)}`);
+              primaDellaMaschera = await impronta(page);
+              const tm = Date.now();
               await scatta(page, "riga-selezionata");
+              const dopo = await impronta(page);
+              const readyDopo = await page.evaluate(() => `${document.readyState} ajax=${(window as unknown as { jQuery?: { active?: number } }).jQuery?.active ?? "-"}`);
+              log(`DIAG ${step} modulo dopo maschera+ripristino: ${confronta(primaDellaMaschera, dopo)}; maschera a +${tm - t0} ms, durata ${Date.now() - tm} ms; ${readyDopo}`);
+              log(`DIAG ${step} richieste dopo il clic sulla riga: ${richiesteDiag.length ? richiesteDiag.join(" | ") : "nessuna"}`);
               continue;
             }
             // «memo:<colonna>»: valore della colonna in una riga a CASO, tenuto solo in memoria (mai in log o file).
@@ -1360,6 +1421,33 @@ function makePercorso(opts: PercorsoOpts) {
               // Ricerche e dettagli Struts: solo nomi da lettura (Read…_paging o un dettaglio ammesso).
               const nome = await page.locator(`input[type=submit][value="${etichetta}" i], button[type=submit]`).first().getAttribute("name").catch(() => null);
               if (nome && !SEARCH_SUBMIT.test(nome) && !DETAIL_SUBMIT.test(nome) && !DETTAGLI_SENZA_RIAVVIO.test(nome) && /^action:/.test(nome)) throw new Stop(`${step}: bottone ${nome} non è una lettura ammessa`);
+              if (primaDellaMaschera && /dettaglio/i.test(etichetta)) {
+                const ora = await impronta(page);
+                const spunta = await page.evaluate(() => {
+                  const r = document.querySelector("[data-reglo-sel='1']") as HTMLInputElement | null;
+                  return r ? `spuntata=${r.checked} nelGruppo=${(Array.from(document.querySelectorAll(`input[name="${r.name}"]`)) as HTMLInputElement[]).filter((x) => x.checked).length}` : "riga non più nella pagina";
+                });
+                log(`DIAG ${step} modulo al clic vs prima della maschera: ${confronta(primaDellaMaschera, ora)}; ${spunta}`);
+                log(`DIAG ${step} richieste tra la riga e il clic: ${richiesteDiag.length ? richiesteDiag.join(" | ") : "nessuna"}`);
+                const atteso = ora;
+                page.once("request", (r) => {
+                  if (r.method() !== "POST") return log(`DIAG ${step} prima richiesta al clic: ${r.method()}`);
+                  const corpo = new URLSearchParams(r.postData() ?? "");
+                  const h = (t: string) => {
+                    let x = 5381;
+                    for (let i = 0; i < t.length; i++) x = ((x * 33) ^ t.charCodeAt(i)) >>> 0;
+                    return x.toString(36);
+                  };
+                  const inviato: Record<string, string> = {};
+                  const seen: Record<string, number> = {};
+                  for (const [k, v] of corpo.entries()) {
+                    if (k.startsWith("action:")) continue;
+                    const n = (seen[k] = (seen[k] ?? 0) + 1);
+                    inviato[n > 1 ? `${k}#${n}` : k] = h(v);
+                  }
+                  log(`DIAG ${step} POST inviato vs modulo al clic: ${confronta(atteso, inviato)}; vs prima della maschera: ${confronta(primaDellaMaschera!, inviato)}`);
+                });
+              }
             }
             const found = await page.evaluate(
               ({ voce, ricerca, quale, wordsSrc, hrefSrc }) => {
