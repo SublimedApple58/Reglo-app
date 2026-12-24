@@ -148,12 +148,14 @@
   /* la data sta attaccata alle frecce: un solo gruppo di navigazione (Tiziano, 21/12) */
   flex: none;
   height: 48px;
+  /* sul bordo del testo dei giorni: colonna delle ore (52) + margine della testata (10) */
+  margin-left: 62px;
 }
 .period {
-  font-size: 32px;
-  line-height: 38px;
+  font-size: 22px;
+  line-height: 28px;
   font-weight: 600;
-  letter-spacing: -0.6px;
+  letter-spacing: -0.3px;
   margin: 0;
   white-space: nowrap;
 }
@@ -1575,12 +1577,10 @@ button.it:active {
   white-space: pre-line;
 }
 
-/* schermi stretti: il titolo cede il posto ai comandi */
-@media (max-width: 1360px) {
-  .period {
-    font-size: 26px;
-    line-height: 32px;
-    letter-spacing: -0.4px;
+/* schermi stretti: il titolo torna al margine e cede il posto ai comandi */
+@media (max-width: 1100px) {
+  .titles {
+    margin-left: 0;
   }
 }
 
