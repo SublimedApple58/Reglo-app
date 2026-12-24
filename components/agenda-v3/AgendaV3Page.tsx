@@ -312,7 +312,7 @@ export function AgendaV3Page() {
       <div className={s.stage}>
         <SkeletonSwap
           ready={!!week}
-          className="absolute inset-0"
+          className="absolute inset-0 overflow-clip"
           skeleton={<AgendaGridSkeleton view={view} days={view === "day" ? [anchor] : weekDays.map((d) => d.date)} />}
         >
           <Grid

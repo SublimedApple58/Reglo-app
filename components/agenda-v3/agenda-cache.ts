@@ -175,9 +175,9 @@ export function lastLayout(): AgendaLayout {
 /* ── colonne della griglia (Grid.tsx e AgendaSkeleton.tsx) ─────────────── */
 
 /** Larghezza minima di una colonna: Settimana, Giorno; e la colonna delle ore. */
-export const CW_WEEK = 92;
+export const CW_WEEK = 95;
 export const CW_DAY = 184;
-export const HCW = 64;
+export const HCW = 44;
 
 /**
  * Colonne sempre intere dentro il contenitore: la larghezza minima cresce quanto

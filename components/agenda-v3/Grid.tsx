@@ -245,7 +245,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
       if (last) {
         const r = viewEl.getBoundingClientRect();
         const dx = last.x > r.right - 48 ? 12 : last.x < r.left + HCW + 32 ? -12 : 0;
-        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 134 ? -10 : 0;
+        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 104 ? -10 : 0;
         if (dx || dy) {
           viewEl.scrollBy(dx, dy);
           onTick?.();

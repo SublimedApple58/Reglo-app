@@ -26,7 +26,7 @@
   --sh-card: var(--shadow-v2-card);
   --sh-float: var(--shadow-float);
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --gutter: 48px;
+  --gutter: 28px;
 
   /* L'Agenda sta in una sola altezza sotto la testata, a tutta larghezza (i
      margini sono i suoi 48 px, non quelli del main della shell): scorre solo
@@ -138,8 +138,8 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  /* titolo e comandi alla stessa altezza di Allievi */
-  padding: 30px var(--gutter) 16px;
+  /* bassa apposta: l'altezza serve alle ore (Tiziano, 24/12) */
+  padding: 16px var(--gutter) 12px;
 }
 .titles {
   display: flex;
@@ -147,7 +147,7 @@
   justify-content: center;
   /* la data sta attaccata alle frecce: un solo gruppo di navigazione (Tiziano, 21/12) */
   flex: none;
-  height: 60px;
+  height: 48px;
 }
 .period {
   font-size: 32px;
@@ -187,22 +187,31 @@
   position: relative;
   /* un oggetto chiuso (Tiziano, 24/12): card bianca con gli angoli del DS; la griglia sta dentro coi suoi
      margini e nessuna linea arriva al bordo */
-  margin: 0 var(--gutter) 24px;
+  margin: 0 var(--gutter) 8px;
   border-radius: var(--radius-card);
   background: #fff;
-  box-shadow:
-    0 0 0 1px var(--line),
-    0 4px 20px rgba(0, 0, 0, 0.05);
-  overflow: clip;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+/* il filo sta sopra la griglia. MAI `overflow: clip/hidden` qui: ritagliare gli angoli di una vista che
+   scorre costa un fotogramma da 70–230 ms a ogni partenza dello scorrimento (misurato il 24/12). Lo zoom
+   tra le viste lo ritaglia, dritto, il contenitore dentro (AgendaV3Page) */
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 9;
+  pointer-events: none;
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius-card) + 1px);
 }
 /* in fondo linee e blocchi sfumano, mai tagliati di netto */
 .stage::after {
   content: "";
   position: absolute;
-  left: 8px;
-  right: 16px;
-  bottom: 16px;
-  height: 20px;
+  left: 4px;
+  right: 4px;
+  bottom: 6px;
+  height: 12px;
   z-index: 8;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
@@ -784,14 +793,14 @@
 
 .view {
   position: absolute;
-  inset: 4px 16px 16px 8px;
+  inset: 0 4px 6px 4px;
   overflow: auto;
   overscroll-behavior: contain;
   /* le colonne arrivano coi dati: niente ancoraggio, lo scorrimento resta dov'è */
   overflow-anchor: none;
   /* a riposo le colonne sono sempre intere */
   scroll-snap-type: x mandatory;
-  scroll-padding-left: 64px;
+  scroll-padding-left: 44px;
   transition:
     opacity 220ms var(--ease),
     transform 260ms var(--ease);
@@ -815,7 +824,7 @@
   transform: scale(0.94);
 }
 .cal {
-  --hcw: 64px;
+  --hcw: 44px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -842,7 +851,7 @@
 .cbody {
   /* la prima riga sta sotto il filo della testata: una linea sola */
   margin-top: -1px;
-  padding-bottom: 20px;
+  padding-bottom: 12px;
   display: flex;
   position: relative;
 }
@@ -858,7 +867,7 @@
 }
 .hcol span {
   position: absolute;
-  right: 12px;
+  right: 6px;
   font-size: 13px;
   color: var(--ink2);
   transform: translateY(-50%);
@@ -912,7 +921,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 80px;
+  height: 56px;
   padding: 0 8px;
   border: 0;
   font-size: 16px;
@@ -933,9 +942,9 @@
   background: var(--hover);
 }
 .ih .face {
-  width: 40px;
-  height: 40px;
-  font-size: 15px;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
 }
 .ihName {
   overflow: hidden;
@@ -952,7 +961,7 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 14px;
+  top: 10px;
   bottom: 0;
   width: 1px;
   background: var(--line);
@@ -960,8 +969,8 @@
 .dl {
   display: flex;
   align-items: center;
-  height: 52px;
-  padding: 6px 14px 0;
+  height: 38px;
+  padding: 4px 10px 0;
   border-radius: var(--r);
   cursor: zoom-in;
   transition: background-color 200ms var(--ease);
@@ -973,7 +982,7 @@
 }
 .stick {
   position: sticky;
-  left: 80px;
+  left: 54px;
   display: flex;
   align-items: baseline;
   gap: 8px;
@@ -1017,20 +1026,20 @@
 .subs .ih {
   flex-direction: column;
   justify-content: center;
-  height: 72px;
+  height: 54px;
   font-size: 13px;
   line-height: 16px;
-  gap: 6px;
-  padding: 0 4px 4px;
+  gap: 3px;
+  padding: 0 4px 3px;
   text-align: center;
 }
 .subs .ihName {
   max-width: 100%;
 }
 .subs .ih .face {
-  width: 32px;
-  height: 32px;
-  font-size: 12px;
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
 }
 .dgBody {
   display: flex;
@@ -1043,7 +1052,7 @@
 /* settimana di un istruttore: gruppo = istruttore, sottocolonne = giorni */
 .one .dl {
   cursor: default;
-  height: 72px;
+  height: 50px;
   padding-top: 0;
 }
 .one .dl:hover {
@@ -1054,9 +1063,9 @@
   gap: 12px;
 }
 .one .dl .face {
-  width: 40px;
-  height: 40px;
-  font-size: 15px;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
 }
 .one .dl b {
   font-size: 18px;
@@ -1069,8 +1078,8 @@
 .one .subs .ih {
   flex-direction: row;
   justify-content: flex-start;
-  height: 48px;
-  padding: 0 14px;
+  height: 40px;
+  padding: 0 10px;
   font-size: 15px;
   gap: 6px;
   cursor: zoom-in;
@@ -1103,10 +1112,10 @@
 /* velo nel margine destro quando c'è altro da scorrere */
 .edge {
   position: absolute;
-  top: 0;
-  bottom: 0;
+  top: 20px;
+  bottom: 20px;
   right: 0;
-  width: 16px;
+  width: 6px;
   pointer-events: none;
   z-index: 8;
   opacity: 0;
