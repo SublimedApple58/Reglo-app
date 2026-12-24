@@ -197,6 +197,28 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         for (let n = w.nextNode(); n; n = w.nextNode()) setText(n, shape(n.textContent ?? ""));
         for (const i of Array.from(td.querySelectorAll("input"))) setValue(i as HTMLInputElement, shape((i as HTMLInputElement).value));
       }
+      // Tabelle di risultati (con intestazioni): righe NASCOSTE prima della cattura, al loro posto una riga
+      // «N righe coperte». Restano solo intestazioni e conteggio (Tiziano, 24/12: niente righe di persone,
+      // neanche mascherate, in testo e catture).
+      for (const t of Array.from(document.querySelectorAll("table")) as HTMLTableElement[]) {
+        if (!t.querySelector("th") || t.querySelector("table")) continue;
+        const righe = Array.from(t.rows).filter((r) => r.querySelector("td") && !r.querySelector("th"));
+        if (!righe.length) continue;
+        for (const r of righe) {
+          const o = r.style.display;
+          saved.push(() => (r.style.display = o));
+          r.style.display = "none";
+        }
+        const corpo = t.tBodies[0] ?? t;
+        const segnaposto = document.createElement("tr");
+        const cella = document.createElement("td");
+        cella.colSpan = 50;
+        cella.textContent = `[${righe.length} righe coperte]`;
+        cella.style.cssText = "padding:8px;background:#e1e1e1;color:#000;font:12px sans-serif";
+        segnaposto.appendChild(cella);
+        corpo.appendChild(segnaposto);
+        saved.push(() => segnaposto.remove());
+      }
       // Nome utente dell'autoscuola (4 lettere + 6 cifre, anche con lo spazio: «Agenzia XXXX 999999»
       // nel Portale dei pagamenti, 24/12), in qualunque testo della pagina.
       {
@@ -262,7 +284,8 @@ async function maskPageData(page: Page, nomi: string[] = []) {
       for (const i of Array.from(document.querySelectorAll("input"))) {
         const el = i as HTMLInputElement;
         // Anche i campi modificabili già compilati dal Portale (es. «Causale» = nome utente, pagamenti 24/12).
-        if (["text", "", "email", "tel", "search"].includes(el.type) && el.value) setValue(el, shape(el.value));
+        // Coperti per intero, non solo la forma (Marca Operativa del candidato, 24/12).
+        if (["text", "", "email", "tel", "search"].includes(el.type) && el.value) setValue(el, "[coperto]");
       }
       // Saluto «Benvenuto <autoscuola> <utenza>»: il nome sta in un elemento figlio (Portale vero 24/12),
       // quindi si riscrive l'elemento più piccolo che contiene tutto il saluto.
@@ -1167,7 +1190,14 @@ function makePercorso(opts: PercorsoOpts) {
                 const vis = (e: Element) => (e as HTMLElement).getClientRects().length > 0;
                 document.querySelectorAll("[data-reglo-r]").forEach((e) => e.removeAttribute("data-reglo-r"));
                 const els = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], [role=button]")).filter(vis);
-                const label = (e: Element) => norm((e as HTMLInputElement).value || e.textContent || e.querySelector("img")?.getAttribute("alt") || e.getAttribute("title"));
+                // Il primo tra valore, testo, alt dell'immagine e title che NON sia vuoto dopo aver tolto gli spazi
+                // (24/12: «Dettaglio Prenotazione» è un link con solo spazi e un'immagine).
+                const label = (e: Element) =>
+                  norm(
+                    [(e as HTMLInputElement).value, e.textContent, e.querySelector("img")?.getAttribute("alt"), e.getAttribute("title")]
+                      .map((x) => String(x ?? "").replace(/\s+/g, " ").trim())
+                      .find(Boolean) ?? "",
+                  );
                 if (voce === "X") {
                   const closers = Array.from(
                     document.querySelectorAll("button.close, button.btn-close, [data-dismiss=modal], [data-bs-dismiss=modal], [aria-label*=hiud i], [aria-label*=lose i]"),
