@@ -38,7 +38,7 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 - Dentro i blocchi (fix Robatto, 22/12/2026):
   - guide moto, singole e di gruppo, con il tipo impostato: una riga sempre visibile (non dipende da Vista) con icona a linea e «Birilli»/«Strada» (`GridBlock.motoType`, dalle singole `motoLessonType`, dai gruppi `groupLessonMotoType`);
   - «Allievi» di Vista: un allievo per riga (`GridBlock.peopleList`) finché c'è spazio, poi «+N altri»; mai una lista troncata a metà;
-  - ore non disponibili: tratteggio grigio neutro (`.off`), le ore libere restano bianche;
+  - ore non disponibili: velo grigio pieno (`.off`, dal 24/12/2026 senza diagonali), le ore libere restano bianche;
   - default di Vista per autoscuola: `limits.agendaBlockDetails` (acceso per Macchiavello e Robatto), accende veicolo, allievi e note; la scelta del singolo utente vince.
 - Gruppi, nota per allievo (`GroupPanel`, `SeatNote`): sotto ogni partecipante «Aggiungi nota» o la nota in grigio; il tocco apre il campo nella riga (altezza che scorre, 180 ms) e «Salva» scrive `notes` sul posto con `updateAutoscuolaAppointmentDetails`, come il vecchio `GroupLessonManageDialog`.
 - Fix New Drive (22/12/2026):

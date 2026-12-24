@@ -9,6 +9,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Face, IcoPrev, TextLink, styles as s } from "./kit";
 
 export type Boot = AgendaBootstrapPayload;
@@ -77,6 +78,9 @@ export const durationOptions = (list: number[], dur: number) =>
   (list.includes(dur) || dur <= 0 ? list : [...list, dur]).map((m) => ({ value: String(m), label: durLabel(m) }));
 export const fail = (r: { success: boolean; message?: string }) => (r.success ? null : r.message ?? "Non è andata. Riprova.");
 
+/** Rete caduta a metà: si dice, e il comando torna libero. */
+export const OFFLINE = () => ({ success: false as const, message: "Non è andata. Controlla la connessione e riprova." });
+
 /* ── pezzi comuni ─────────────────────────────────────────────────────── */
 
 export function Back({ onClick }: { onClick: () => void }) {
@@ -85,6 +89,76 @@ export function Back({ onClick }: { onClick: () => void }) {
       <IcoPrev size={18} />
       Indietro
     </TextLink>
+  );
+}
+
+/** «Domani alle 09:00», «Tra 3 giorni»: quanto manca, per la card di stato. */
+export function startsIn(start: Date, now: number) {
+  const min = Math.ceil((start.getTime() - now) / 60_000);
+  if (min <= 0) return `Iniziata alle ${hhmm(start)}`;
+  if (min < 60) return `Inizia tra ${min} min`;
+  const at0 = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  const days = Math.round((at0(start) - at0(new Date(now))) / 86_400_000);
+  return days === 0 ? `Oggi alle ${hhmm(start)}` : days === 1 ? `Domani alle ${hhmm(start)}` : `Tra ${days} giorni`;
+}
+
+/** Chi (o cosa) e quando, in cima al foglio. */
+export function PanelHead({ title, when, person }: { title: string; when: React.ReactNode; person?: { name: string; userId?: string | null } }) {
+  return (
+    <div className={s.phead}>
+      {person && <Face name={person.name} userId={person.userId} size={64} />}
+      <div className={s.grow}>
+        <h2 className={s.ptitle}>{title}</h2>
+        <p className={cn(s.psub, s.num)}>{when}</p>
+      </div>
+    </div>
+  );
+}
+
+/** La protagonista del foglio: lo stato vero e, se c'è, l'unica cosa da fare. */
+export function StateCard({ title, sub, action, children }: { title: string; sub?: React.ReactNode; action?: React.ReactNode; children?: React.ReactNode }) {
+  // mentre si richiude resta l'ultimo bottone, così sfuma invece di sparire
+  const last = React.useRef<React.ReactNode>(null);
+  if (action) last.current = action;
+  return (
+    <section className={s.state} data-testid="agenda-state">
+      <h3>{title}</h3>
+      {sub && <p className={s.num}>{sub}</p>}
+      {children && <div className={s.stateIn}>{children}</div>}
+      <div className={cn(s.fold, action && s.foldOn)} inert={!action}>
+        <div>
+          <div className={s.stateCta}>{action ?? last.current}</div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export type Presence = "present" | "absent";
+/**
+ * Presente / Assente: si tocca o si trascina. Dopo il rilascio il cursore resta
+ * dov'è mentre si salva; se il salvataggio non riesce torna al valore vero.
+ */
+export function PresenceSeg({ value, onChange, disabled, className }: { value: Presence | null; onChange: (v: Presence) => void; disabled?: boolean; className?: string }) {
+  const [held, setHeld] = React.useState<Presence | null>(null);
+  React.useEffect(() => {
+    if (!disabled) setHeld(null);
+  }, [disabled]);
+  return (
+    <div className={className} aria-busy={disabled || undefined} style={disabled ? { pointerEvents: "none" } : undefined}>
+      <SegmentedControl
+        fluid
+        value={held ?? value}
+        onChange={(v) => {
+          setHeld(v);
+          onChange(v);
+        }}
+        options={[
+          { value: "present", label: "Presente" },
+          { value: "absent", label: "Assente" },
+        ]}
+      />
+    </div>
   );
 }
 

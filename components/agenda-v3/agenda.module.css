@@ -25,9 +25,6 @@
   --ko-soft: color-mix(in oklch, var(--danger) 12%, white);
   --sh-card: var(--shadow-v2-card);
   --sh-float: var(--shadow-float);
-  /* blocchi: niente bordo, tinta piena e un'ombra morbida che li stacca dalla griglia */
-  --sh-ev: 0 1px 2px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(0, 0, 0, 0.07);
-  --sh-ev-hover: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.14);
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --gutter: 48px;
 
@@ -201,7 +198,6 @@
   bottom: 0;
   width: 440px;
   background: #fff;
-  border-left: 1px solid var(--line);
   z-index: 40;
   display: flex;
   flex-direction: column;
@@ -215,7 +211,7 @@
 .panelOpen {
   transform: none;
   visibility: visible;
-  box-shadow: -12px 0 32px rgba(0, 0, 0, 0.06);
+  box-shadow: -1px 0 0 rgba(0, 0, 0, 0.04), -12px 0 36px rgba(0, 0, 0, 0.1);
   transition:
     transform 280ms var(--ease),
     box-shadow 280ms var(--ease),
@@ -865,15 +861,16 @@
   cursor: crosshair;
 }
 .holiday {
-  background: repeating-linear-gradient(135deg, #fff 0 7px, #f5f5f5 7px 8px);
+  background: #f1f1f1;
   cursor: default;
 }
 .off {
   position: absolute;
   left: 0;
   right: 0;
-  /* ore non disponibili: tratteggio neutro ben visibile, le ore libere restano bianche (Robatto, 22/12) */
-  background: repeating-linear-gradient(135deg, transparent 0 5px, #d9d9d9 5px 6px);
+  /* ore non disponibili: velo grigio pieno, si legge a colpo d'occhio contro il bianco delle ore libere
+     e lascia passare le righe delle ore (Tiziano, 24/12: via le diagonali) */
+  background: rgba(34, 34, 34, 0.065);
   pointer-events: none;
 }
 .ih {
@@ -882,20 +879,18 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 64px;
-  padding: 0 14px;
-  border-left: 1px solid var(--line);
+  height: 80px;
+  padding: 0 8px;
+  border: 0;
   font-size: 16px;
   font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
   background: transparent;
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
   color: var(--ink);
   font-family: inherit;
+  letter-spacing: inherit;
   text-align: left;
   transition: background-color 200ms var(--ease);
 }
@@ -903,9 +898,9 @@
   background: var(--hover);
 }
 .ih .face {
-  width: 32px;
-  height: 32px;
-  font-size: 12px;
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
 }
 .ihName {
   overflow: hidden;
@@ -919,9 +914,10 @@
 }
 .dl {
   display: flex;
+  align-items: center;
   height: 52px;
-  padding: 14px 14px 0;
-  border-left: 1px solid var(--line-strong);
+  padding: 6px 14px 0;
+  border-left: 1px solid var(--line);
   cursor: zoom-in;
   transition: background-color 200ms var(--ease);
   white-space: nowrap;
@@ -958,6 +954,7 @@
   margin-left: -6px;
 }
 .today .dnum i {
+  margin-left: 0;
   background: var(--brand);
   color: var(--brand-on);
 }
@@ -971,19 +968,27 @@
 .subs {
   display: flex;
 }
+/* settimana: volto sopra e nome sotto, così nella colonna stretta il nome ci sta intero */
 .subs .ih {
-  height: 44px;
-  font-size: 14px;
-  gap: 8px;
-  padding: 0 10px;
+  flex-direction: column;
+  justify-content: center;
+  height: 72px;
+  font-size: 13px;
+  line-height: 16px;
+  gap: 6px;
+  padding: 0 4px 4px;
+  text-align: center;
+}
+.subs .ihName {
+  max-width: 100%;
 }
 .subs .ih .face {
-  width: 24px;
-  height: 24px;
-  font-size: 10px;
+  width: 32px;
+  height: 32px;
+  font-size: 12px;
 }
 .subs .ih:first-child {
-  border-left-color: var(--line-strong);
+  border-left: 1px solid var(--line);
 }
 .dgBody {
   display: flex;
@@ -996,27 +1001,35 @@
 /* settimana di un istruttore: gruppo = istruttore, sottocolonne = giorni */
 .one .dl {
   cursor: default;
+  height: 72px;
+  padding-top: 0;
+}
+.one .dl:hover {
+  background: none;
 }
 .one .stick {
   align-items: center;
+  gap: 12px;
 }
 .one .dl .face {
-  width: 28px;
-  height: 28px;
-  font-size: 11px;
+  width: 40px;
+  height: 40px;
+  font-size: 15px;
 }
 .one .dl b {
   font-size: 18px;
   letter-spacing: -0.2px;
   font-weight: 600;
 }
-.one .dl .link {
-  min-height: 0;
-  font-size: 15px;
+.one .allBtn {
   margin-left: 8px;
 }
 .one .subs .ih {
   flex-direction: row;
+  justify-content: flex-start;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 15px;
   gap: 6px;
   cursor: zoom-in;
 }
@@ -1064,29 +1077,37 @@
 
 /* ── Blocchi ─────────────────────────────────────────────────────────────── */
 .ev {
+  /* `--t`: la tinta del blocco (Aspetto agenda). Ombra e riga dell'orario nascono da lei. */
+  --t: #8a8a8a;
+  --sh-ev:
+    0 1px 2px oklch(from var(--t) 0.45 min(c, 0.08) h / 0.16),
+    0 4px 12px -2px oklch(from var(--t) 0.55 min(c, 0.12) h / 0.26);
+  --sh-ev-up:
+    0 2px 4px oklch(from var(--t) 0.45 min(c, 0.08) h / 0.18),
+    0 10px 22px -4px oklch(from var(--t) 0.52 min(c, 0.12) h / 0.42);
   position: absolute;
   left: var(--inset, 3px);
   right: var(--inset, 3px);
   border-radius: var(--r);
-  padding: 7px 10px;
+  padding: 8px 12px;
   overflow: hidden;
   cursor: pointer;
   z-index: 2;
   color: var(--ink);
-  /* `--ring`: bordo dei mezzi automatici, solo se l'autoscuola l'ha acceso in Aspetto */
-  box-shadow: var(--ring, 0 0 #0000), var(--sh-ev);
+  box-shadow: var(--sh-ev);
   transition:
-    transform 160ms var(--ease),
+    transform 200ms var(--ease),
     box-shadow 200ms var(--ease),
     opacity 200ms var(--ease);
 }
 .ev:hover {
-  box-shadow: var(--ring, 0 0 #0000), var(--sh-ev-hover);
+  box-shadow: var(--sh-ev-up);
 }
 .evN {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 18px;
+  letter-spacing: -0.25px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1094,7 +1115,7 @@
 .evS {
   font-size: 13px;
   line-height: 17px;
-  color: rgba(34, 34, 34, 0.72);
+  color: oklch(from var(--t) 0.4 min(c, 0.07) h);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1102,10 +1123,27 @@
 .evD {
   font-size: 12px;
   line-height: 16px;
-  color: rgba(34, 34, 34, 0.6);
+  color: oklch(from var(--t) 0.4 min(c, 0.07) h);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* mezzo automatico (Aspetto): un pallino nell'angolo, nel colore scelto, al posto del bordo */
+.auto::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.auto .evN {
+  padding-right: 8px;
+}
+.tight {
+  padding-block: 5px;
 }
 .evMoto {
   display: flex;
@@ -1130,10 +1168,19 @@
   margin-left: 6px;
 }
 .wkv .ev {
-  padding: 6px 6px;
+  padding: 7px 8px;
+}
+.wkv .ev.tight {
+  padding-block: 4px;
+}
+.wkv .auto::after {
+  top: 6px;
+  right: 6px;
+  width: 6px;
+  height: 6px;
 }
 .kAssente {
-  background: var(--fill) !important;
+  background: #e9e9e9 !important;
   color: var(--ink2);
 }
 .kAssente .evN,
@@ -1141,16 +1188,18 @@
   color: var(--ink2);
 }
 .kAltre {
-  background: var(--fill) !important;
+  background: #e9e9e9 !important;
 }
 .kRifiutata {
   background: var(--ko-soft) !important;
 }
 .wkv .evN {
   font-size: 13px;
+  line-height: 17px;
 }
 .wkv .evS {
   font-size: 12px;
+  line-height: 16px;
 }
 /* blocchi bassi (es. pausa di 15 min): una sola riga centrata, testo più piccolo */
 .ev.tiny {
@@ -1169,15 +1218,19 @@
   text-decoration: line-through;
 }
 .kAnnullata {
-  background: var(--hover) !important;
+  background: #ececec !important;
   box-shadow: none;
-  color: var(--ink3);
+  color: var(--ink2);
+}
+.kAnnullata .evN {
+  font-weight: 400;
 }
 .kAnnullata .evS {
-  color: var(--ink3);
+  color: var(--ink2);
 }
 .kBlocco {
-  background: repeating-linear-gradient(135deg, #f4f4f4 0 6px, #e9e9e9 6px 7px);
+  background: #e6e6e6;
+  box-shadow: none;
   color: var(--ink2);
 }
 .kBlocco .evN,
@@ -1185,15 +1238,16 @@
   color: var(--ink2);
 }
 .kTeoria {
-  background: var(--fill);
+  background: #e6e6e6;
 }
+/* proposta e fuori orario: il tratteggio è un'informazione, leggero e in tinta */
 .kProposta {
   background: #fff !important;
-  outline: 1.5px dashed var(--ink);
+  outline: 1.5px dashed var(--field);
   outline-offset: -1.5px;
 }
 .kFuori {
-  outline: 1.5px dashed var(--ink);
+  outline: 1.5px dashed oklch(from var(--t) 0.58 min(c, 0.1) h);
   outline-offset: -1.5px;
 }
 .nowL {
@@ -1202,7 +1256,8 @@
   right: 0;
   height: 2px;
   background: var(--brand);
-  z-index: 3;
+  /* dietro i blocchi: la riga non taglia nomi e orari */
+  z-index: 1;
   pointer-events: none;
 }
 .nowL::before {
@@ -1226,11 +1281,13 @@
 }
 
 /* ── Fase 5: blocco aperto e pannello di dettaglio ──────────────────────── */
-.sel {
+/* aperto nel pannello: si alza, senza contorni */
+.ev.sel {
   box-shadow:
-    0 0 0 2px #fff,
-    0 0 0 4px var(--ink) !important;
-  z-index: 3;
+    0 2px 6px oklch(from var(--t) 0.4 min(c, 0.08) h / 0.24),
+    0 14px 28px -4px oklch(from var(--t) 0.52 min(c, 0.13) h / 0.48);
+  transform: scale(1.04);
+  z-index: 4;
 }
 .list .it {
   display: flex;
@@ -1308,6 +1365,107 @@ button.it:active {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* ── Il foglio dell'Agenda (`.ap`) = dialog della scheda allievo ──────────
+   identità in cima, card protagonista con lo stato vero, righe come le
+   Impostazioni (`ListRow`: voce nera a sinistra, valore a destra). */
+.phead {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+.phead .ptitle {
+  margin: 0 0 2px;
+  font-size: 26px;
+  line-height: 32px;
+  overflow-wrap: anywhere;
+}
+.phead .psub {
+  font-size: 16px;
+  line-height: 22px;
+}
+.state {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow-v2-card);
+}
+.state h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+.state > p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 20px;
+  color: var(--ink2);
+}
+.stateIn {
+  margin-top: 16px;
+}
+.stateIn .who {
+  margin-top: 8px;
+}
+.stateCta {
+  padding-top: 16px;
+}
+.ap .acts {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+.ap .acts > * {
+  flex: 1 1 auto;
+}
+.ap .lbl {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+}
+.ap .rows {
+  margin-top: 20px;
+  border-top: 0;
+}
+.ap .row {
+  position: relative;
+  width: calc(100% + 24px);
+  margin: 0 -12px;
+  padding: 0 12px;
+  gap: 12px;
+  border-bottom: 0;
+  border-radius: var(--r);
+  transition: background-color 200ms var(--ease);
+}
+.ap .row + .row::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12px;
+  right: 12px;
+  height: 1px;
+  background: var(--line);
+}
+.ap .row:not(.rowStatic):hover {
+  background: var(--hover);
+}
+.ap .row:not(.rowStatic):active {
+  opacity: 1;
+  background: var(--fill);
+}
+.ap .row .k {
+  width: auto;
+  color: var(--ink);
+  margin-right: auto;
+}
+.ap .row .v {
+  flex: 0 1 auto;
+  text-align: right;
 }
 
 /* partecipante del gruppo: nome e una riga sotto, presenza a tutta larghezza su riga propria */

@@ -33,9 +33,9 @@ import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import { formatStoredName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { describeMotoSwap, firstStudentName } from "@/components/pages/Autoscuole/dialogs/GroupMotoPicker";
-import { Btn, Check, Face, FieldInput, IcoSearch, Row, Rows, Sheet, TextArea, TextLink, styles as s } from "./kit";
+import { Btn, Check, Face, FieldInput, IcoSearch, Row, Rows, Sheet, TextArea, TextLink, instructorColor, styles as s } from "./kit";
 import type { BlockHit } from "./Grid";
-import { Back, PickList, endOf, fail, stamp, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
+import { Back, OFFLINE, PanelHead, PickList, PresenceSeg, StateCard, startsIn, endOf, fail, stamp, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
 
 export type GroupCtx = {
   boot: Boot;
@@ -176,7 +176,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
   const run = async (tag: string, fn: () => Promise<{ success: boolean; message?: string }>) => {
     setBusy(tag);
     setErr(null);
-    const e = fail(await fn());
+    const e = fail(await fn().catch(OFFLINE));
     if (!e) await refresh();
     setBusy(null);
     if (e) setErr(e);
@@ -346,10 +346,21 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
   } else {
     const curNote = note ?? data?.notes ?? "";
     const noteDirty = curNote.trim() !== (data?.notes ?? "").trim();
+    const marked = seats.filter((p) => p.attendance === "present" || p.attendance === "absent").length;
     body = (
       <>
-        <h2 className={s.ptitle}>{moto ? "Guida di gruppo moto" : "Guida di gruppo"}</h2>
-        <p className={cn(s.psub, s.num)}>{whenLabel(start, end)}</p>
+        <PanelHead title={moto ? "Guida di gruppo moto" : "Guida di gruppo"} when={whenLabel(start, end)} />
+        <StateCard
+          title={!data ? (started ? "Presenze" : "In programma") : !started ? "In programma" : !seats.length ? "Nessun iscritto" : marked < seats.length ? "Presenze da segnare" : "Presenze segnate"}
+          sub={!started ? startsIn(start, Date.now()) : seats.length ? (marked < seats.length ? `${marked} su ${seats.length} segnate` : seats.length === 1 ? "1 allievo" : `${seats.length} allievi`) : "\u00a0"}
+          action={
+            started && marked < seats.length ? (
+              <Btn variant={noteDirty ? "secondary" : "primary"} size="lg" block loading={busy === "all"} onClick={() => void run("all", () => markGroupLessonAllPresent({ groupLessonId: glId }))}>
+                Segna tutti presenti
+              </Btn>
+            ) : undefined
+          }
+        />
         <div className={s.acts}>
           <Btn variant="secondary" onClick={ctx.onMove ?? undefined}>
             Sposta
@@ -396,15 +407,11 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
                     }
                   />
                   {started && (
-                    <SegmentedControl
-                      fluid
+                    <PresenceSeg
                       className={cn(s.segOut, s.segFull)}
                       value={v}
+                      disabled={busy === p.appointmentId}
                       onChange={(x) => void run(p.appointmentId, () => setGroupLessonSeatOutcome({ appointmentId: p.appointmentId, outcome: x }))}
-                      options={[
-                        { value: "present", label: "Presente" },
-                        { value: "absent", label: "Assente" },
-                      ]}
                     />
                   )}
                 </div>
@@ -412,7 +419,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
             })}
           </div>
           <div className={s.acts} style={{ marginTop: 16 }}>
-            {started && seats.some((p) => p.attendance !== "present") && (
+            {started && marked === seats.length && seats.some((p) => p.attendance !== "present") && (
               <Btn variant="secondary" loading={busy === "all"} onClick={() => void run("all", () => markGroupLessonAllPresent({ groupLessonId: glId }))}>
                 Segna tutti presenti
               </Btn>
@@ -445,7 +452,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
           )}
         </div>
         <Rows>
-          <Row k="Istruttore" face={rep.instructor ? { name: rep.instructor.name } : undefined} onClick={() => setSub({ k: "istruttore" })}>
+          <Row k="Istruttore" face={rep.instructor ? { name: rep.instructor.name, color: instructorColor(rep.instructor.id) } : undefined} onClick={() => setSub({ k: "istruttore" })}>
             {rep.instructor?.name ?? "Da scegliere"}
           </Row>
           {ctx.vehiclesEnabled && !moto && (

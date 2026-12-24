@@ -14,7 +14,7 @@
 import { vividColor } from "@/lib/autoscuole/instructor-colors";
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Face, IcoCone, IcoRoute, TextLink, styles as s } from "./kit";
+import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
@@ -60,7 +60,7 @@ export type GridProps = {
   onAll: (origin: Origin) => void;
   /** Tocco su un blocco (non «+N altre», che porta al Giorno da sé). */
   onBlock: (hit: BlockHit) => void;
-  /** Chiave del blocco aperto nel pannello: contornato in tutte le viste. */
+  /** Chiave del blocco aperto nel pannello: rialzato in tutte le viste. */
   selectedKey: string | null;
   /** Passaggio del mouse su un blocco: il pannello precarica i suoi dati. */
   onHoverBlock?: (ids: string[], kind: GridBlock["kind"]) => void;
@@ -218,7 +218,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
       if (last) {
         const r = viewEl.getBoundingClientRect();
         const dx = last.x > r.right - 48 ? 12 : last.x < r.left + 64 + 32 ? -12 : 0;
-        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 110 ? -10 : 0;
+        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 134 ? -10 : 0;
         if (dx || dy) {
           viewEl.scrollBy(dx, dy);
           onTick?.();
@@ -359,7 +359,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
     latest.current.onHoverBlock?.((el.dataset.ids ?? "").split(",").filter(Boolean), el.dataset.kind as GridBlock["kind"]);
   }, []);
 
-  /* blocco aperto: contorno nero sul DOM, così il tocco non ridisegna le colonne */
+  /* blocco aperto: si alza, classe sul DOM, così il tocco non ridisegna le colonne */
   React.useLayoutEffect(() => {
     const roots = [refs.day.current, refs.week.current, refs.one.current];
     for (const r of roots) r?.querySelectorAll(`.${s.sel}, .${s.lifted}`).forEach((x) => x.classList.remove(s.sel, s.lifted));
@@ -542,11 +542,14 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // spostabile: tipi che hanno un'azione per farlo, con un orario vero dentro un solo giorno
   const movable = !b.locked && MOVABLE.has(b.kind) && b.startMin > 0 && b.endMin < 24 * 60 && b.startLabel !== "Orario da definire";
   const lanes = b.lanes > 1;
-  const style: React.CSSProperties & { "--ring"?: string } = {
+  // sotto i 50 px due righe entrano solo coi margini stretti
+  const tight = !short && height < 50;
+  const text = compact ? 14 + 17 + 16 : 16 + 18 + 17;
+  const style: React.CSSProperties & { "--t"?: string; "--dot"?: string } = {
     top: top + 1,
     height: height - 3,
-    ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint) } : null),
-    ...(b.ring ? { "--ring": `inset 0 0 0 2px ${b.ring}` } : null),
+    ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint), "--t": b.tint } : null),
+    ...(b.ring ? { "--dot": b.ring } : null),
     ...(lanes
       ? {
           left: `calc(var(--inset) + (100% - 2 * var(--inset)) * ${b.lane / b.lanes})`,
@@ -557,7 +560,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   };
   return (
     <div
-      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tiny && s.tiny)}
+      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tight && s.tight, tiny && s.tiny, b.ring && s.auto)}
       style={style}
       data-ids={b.appointmentIds.join(",") || undefined}
       data-key={b.baseKey}
@@ -573,7 +576,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, !compact && s.num)}>{timeLine(b, compact)}</div>}
-      {!tiny && !short && detailLines(b, height - 3 - 12 - 18 - 17).map((line, i) => (
+      {!tiny && !short && detailLines(b, height - 3 - text).map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
           {line.text}
@@ -802,7 +805,7 @@ const OneView = React.memo(function OneView({
             <span className={s.stick}>
               {col && <Face name={col.name} color={col.color} />}
               <b>{col?.name ?? ""}</b>
-              <TextLink onClick={onAll}>Tutti gli istruttori</TextLink>
+              <Btn className={s.allBtn} onClick={onAll}>Tutti gli istruttori</Btn>
             </span>
           </div>
           <div className={s.subs}>

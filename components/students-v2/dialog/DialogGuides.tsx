@@ -20,7 +20,7 @@ import { useRouter, usePathname } from "next/navigation";
 import { CancelSheet, PresenceSeg, type Presence } from "@/components/agenda-v3/DetailPanel";
 import { paymentState, useExtras } from "@/components/agenda-v3/detail-data";
 import { Btn, Check, FieldInput, IconBtn, IcoChev, IcoDots, Menu, MenuItem, TextArea, styles as kit } from "@/components/agenda-v3/kit";
-import { LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type Appointment } from "@/components/agenda-v3/panel-kit";
+import { OFFLINE, LESSON_TYPES, TYPE_VALUES, fail, sameList, stamp, typeLabel, type Appointment } from "@/components/agenda-v3/panel-kit";
 import { paymentTrailSummary } from "@/components/pages/Autoscuole/LessonPaymentTrail";
 import { StudentRoadLink, type LessonRoadSection, type useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import { RouteCover } from "@/components/pages/Autoscuole/road/RouteCover";
@@ -616,8 +616,8 @@ function useLessonPanel({
     setBusy("presence");
     const next = v === "present" ? "checked_in" : "no_show";
     const r = l.group
-      ? await setGroupLessonSeatOutcome({ appointmentId: l.id, outcome: v === "present" ? "present" : "absent" } as Parameters<typeof setGroupLessonSeatOutcome>[0])
-      : await updateAutoscuolaAppointmentStatus({ appointmentId: l.id, status: next });
+      ? await setGroupLessonSeatOutcome({ appointmentId: l.id, outcome: v === "present" ? "present" : "absent" } as Parameters<typeof setGroupLessonSeatOutcome>[0]).catch(OFFLINE)
+      : await updateAutoscuolaAppointmentStatus({ appointmentId: l.id, status: next }).catch(OFFLINE);
     setBusy(null);
     if (failMsg(r)) return;
     patchLesson(l.id, { status: next });

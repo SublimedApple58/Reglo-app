@@ -105,7 +105,7 @@ export function AgendaGridSkeleton({
   const heads = (big: boolean) =>
     cols.map((c) => (
       <div key={c} className={s.ih} style={{ cursor: "default" }}>
-        <SkCircle size={big ? 32 : 24} />
+        <SkCircle size={big ? 40 : 32} />
         {names?.[c] ? (
           // stessa larghezza del nome vero (testo trasparente), così la colonna non cambia
           <SkBar h={10} text={big ? names[c] : firstName(names[c])} className={s.ihName} />

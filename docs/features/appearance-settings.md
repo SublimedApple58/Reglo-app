@@ -139,7 +139,7 @@ etichetta della home istruttore mobile).
 - Criterio `"patente"`: SOLO le guide individuali normali prendono il colore
   della patente della guida, risolta via `licenseTagFor`/`studentLicenseById`
   (categoria allievo + suffisso " autom."). Il suffisso " autom." NON cambia
-  colore (REG-622): una B automatica è una B, la distingue il bordo (vedi
+  colore (REG-622): una B automatica è una B, la distingue il pallino (vedi
   sotto). Famiglie: B blu, BE indaco, AM lime,
   A1 smeraldo, A2 arancio, A rosa, C ambra, D fucsia, ADR ardesia, patente non
   impostata grigio. **REG-461**: una voce per OGNI patente gestita (anche
@@ -176,7 +176,8 @@ etichetta della home istruttore mobile).
   collassare le patenti moto in un colore unico). Match in
   `guideBlockColorStyle` via `studentColorFlagsById`
   (directory allievi: `licenseCategory`/`isMotoLicenseCategory`, `examReady`).
-- **REG-622 — guide con mezzi automatici: bordo, non colore** (2026-10-18).
+- **REG-622 — guide con mezzi automatici: un segno, non il colore** (2026-10-18; dal
+  24/12/2026 nell'Agenda v3 il segno è un pallino nell'angolo del blocco, `--dot`, non più un bordo).
   Prima avevano un ciano pieno (eccezione `automatic` nel criterio durata, voce
   `autom` nel criterio patente). Ora prendono il colore normale come tutte e,
   se è acceso "Contrassegna le guide con mezzi automatici" (sezione propria in
