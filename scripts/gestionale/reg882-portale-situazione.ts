@@ -82,7 +82,11 @@ async function main() {
     // `--cattura-errore <dir>`: a un errore, screenshot e testo (mascherato) della pagina (Tiziano, 24/12).
     const ci = args.indexOf("--cattura-errore");
     const errorCaptureDir = ci >= 0 ? args[ci + 1] : undefined;
-    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, log: (l: string) => console.log(`  ${l}`) });
+    // `--filtri-prenotati` (24/12, ok di Tiziano): CONSEGUIMENTO + PATENTE + PRENOTATI.
+    const filtriSituazione = args.includes("--filtri-prenotati")
+      ? { "Tipo Sessione": "CONSEGUIMENTO", "Conseguimento Esame": "PATENTE", "Stato Candidati": "PRENOTATI" }
+      : undefined;
+    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {

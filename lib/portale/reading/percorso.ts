@@ -97,16 +97,24 @@ async function maskPageData(page: Page) {
   await page
     .evaluate(() => {
       const shape = (t: string) => t.replace(/[a-zà-ù]/g, "x").replace(/[A-ZÀ-Ù]/g, "X").replace(/[0-9]/g, "9");
-      for (const td of Array.from(document.querySelectorAll("td"))) {
+      // Solo le tabelle di dati (con intestazioni o con righe di 3+ celle), non i menu impaginati in tabelle.
+      const isData = (t: HTMLTableElement) => Boolean(t.querySelector("th")) || Array.from(t.rows).some((r) => r.cells.length >= 3);
+      const dataTds = Array.from(document.querySelectorAll("table"))
+        .filter((t) => isData(t as HTMLTableElement) && !t.querySelector("table"))
+        .flatMap((t) => Array.from(t.querySelectorAll("td")));
+      for (const td of dataTds) {
         const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) n.textContent = shape(n.textContent ?? "");
         for (const i of Array.from(td.querySelectorAll("input"))) (i as HTMLInputElement).value = shape((i as HTMLInputElement).value);
       }
-      for (const e of Array.from(document.querySelectorAll("body *"))) {
-        if (e.children.length === 0 && /^\s*Benvenuto/.test(e.textContent ?? "")) e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
-        const prev = e.previousSibling;
-        if (prev && /Benvenuto\s*$/.test(prev.textContent ?? "") && e.children.length === 0) e.textContent = "[AUTOSCUOLA] [UTENZA]";
-      }
+      // Saluto «Benvenuto <autoscuola> <utenza>»: il nome sta in un elemento figlio (Portale vero 24/12),
+      // quindi si riscrive l'elemento più piccolo che contiene tutto il saluto.
+      const greet = Array.from(document.querySelectorAll("body *")).filter((e) => {
+        const t = (e.textContent ?? "").replace(/\s+/g, " ").trim();
+        return /^Benvenuto\s*\S/.test(t) && t.length < 120 && !/portale/i.test(t);
+      });
+      const innermost = greet.filter((e) => !greet.some((o) => o !== e && e.contains(o)));
+      for (const e of innermost) e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
     })
     .catch(() => null);
 }
@@ -140,6 +148,8 @@ type PercorsoOpts = {
    * campo come farebbe il calendario. Predefinito: stop con il motivo.
    */
   readonlyDates?: "dom";
+  /** `ricerca-situazione`: filtri da scegliere (etichetta del campo → voce), niente date. */
+  filtriSituazione?: Record<string, string>;
   /**
    * Solo giri a mano (script): a un errore, screenshot e testo completo della
    * pagina in questa cartella, con i dati personali mascherati. Mai nel worker.
@@ -272,7 +282,7 @@ function makePercorso(opts: PercorsoOpts) {
   };
 
   /** UN POST di ricerca: form, azione e bottone esatti; date dei prossimi 60 giorni. */
-  const search = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, path: string, spec: SearchSpec, step: string, so: { defaults?: boolean } = {}) => {
+  const search = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, path: string, spec: SearchSpec, step: string, so: { defaults?: boolean; filtri?: Record<string, string> } = {}) => {
     let form = await page.$(`form#${spec.formId}`);
     if (!form && so.defaults) {
       // Form col bottone di lettura Struts (il nome del form può non essere quello del W0).
@@ -304,7 +314,30 @@ function makePercorso(opts: PercorsoOpts) {
     if (action.origin !== origin || (so.defaults ? !action.pathname.startsWith(appDir) : action.pathname !== path) || action.search || info.method !== "post")
       throw new Stop(`${step}: il form di ricerca punta a ${maskHref(action.href)} (${info.method}), atteso POST ${path}`);
     const before = await controls(page);
-    if (!so.defaults) {
+    if (so.filtri) {
+      // Scelte nelle tendine, come una persona: campo trovato dalla sua etichetta, voce dal suo testo.
+      for (const [campo, voce] of Object.entries(so.filtri)) {
+        const found = await form.evaluate((f, label) => {
+          const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+          const all = Array.from(f.querySelectorAll("*"));
+          const li = all.findIndex((e) => e.children.length === 0 && norm(e.textContent) === norm(label));
+          if (li < 0) return false;
+          const sel = all.slice(li + 1).find((e) => e.tagName === "SELECT") as HTMLSelectElement | undefined;
+          if (!sel) return false;
+          f.querySelectorAll("[data-reglo-f]").forEach((e) => e.removeAttribute("data-reglo-f"));
+          sel.setAttribute("data-reglo-f", "1");
+          return true;
+        }, campo);
+        if (!found) throw new Stop(`${step}: tendina «${campo}» non trovata`);
+        const sel = page.locator("select[data-reglo-f='1']").first();
+        const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 3_000 }).catch(() => null);
+        await sel.selectOption({ label: voce }, { timeout: 5_000 }).catch((e: unknown) => {
+          throw new Stop(`${step}: voce «${voce}» non scelta in «${campo}» (${e instanceof Error ? e.message.split("\n")[0] : "errore"})`);
+        });
+        if (await navP) throw new Stop(`${step}: la scelta di «${campo}» ha ricaricato la pagina: fermo`);
+        log(`FILTRO ${campo} = ${voce}`);
+      }
+    } else if (!so.defaults) {
     const from = await form.$(`[name="${spec.dateFrom}"]`);
     const to = await form.$(`[name="${spec.dateTo}"]`);
     if (!from || !to) throw new Stop(`${step}: campi data non trovati`);
@@ -556,8 +589,8 @@ function makePercorso(opts: PercorsoOpts) {
           if (opts.only === "arrivo-situazione" && opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log, "situazione");
           steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
           if (opts.only === "ricerca-situazione") {
-            // UNA ricerca coi filtri di default (24/12, ok di Tiziano): solo il clic su RICERCA.
-            await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, "5 ricerca", { defaults: true });
+            // UNA ricerca (24/12, ok di Tiziano): filtri scelti nelle tendine (se dati), poi il clic su RICERCA.
+            await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, "5 ricerca", { defaults: true, filtri: opts.filtriSituazione });
             const tabelle = await measureTables(page);
             const pager = await measurePager(page).catch(() => null);
             log(`RICERCA fatta: ${tabelle.length} tabelle con intestazioni`);
