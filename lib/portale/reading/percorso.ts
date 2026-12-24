@@ -212,7 +212,7 @@ async function enumColumns(page: Page) {
 }
 
 /** Bottoni di sola ricerca che la ricognizione può premere (via di Tiziano, 24/12). */
-const READ_SUBMIT_LABELS = ["avvia ricerca"];
+const READ_SUBMIT_LABELS = ["avvia ricerca", "ricerca", "ricerca candidato"];
 
 async function saveStructure(page: Page, dir: string, name: string) {
   try {
@@ -908,15 +908,17 @@ function makePercorso(opts: PercorsoOpts) {
                   const all = Array.from(document.querySelectorAll("body *"));
                   const i = all.findIndex((e) => e.children.length === 0 && norm(e.textContent) === norm(lab) && (e as HTMLElement).getClientRects().length > 0);
                   if (i < 0) return false;
-                  const inp = all.slice(i + 1, i + 15).find((e) => e.matches("input[type=date]"));
+                  const inp = all.slice(i + 1, i + 15).find((e) => e.matches("input[type=date], input[type=text]"));
                   if (!inp) return false;
-                  inp.setAttribute("data-reglo-d", "1");
+                  inp.setAttribute("data-reglo-d", (inp as HTMLInputElement).type === "date" ? "1" : "2");
                   return true;
                 },
                 { lab: dm[1].trim() },
               );
               if (!ok) throw new Stop(`${step}: campo data non trovato`);
-              await page.locator("[data-reglo-d='1']").first().fill(iso);
+              const [y, mo, dd] = iso.split("-");
+              const isDate = (await page.locator("[data-reglo-d='1']").count()) > 0;
+              await page.locator("[data-reglo-d]").first().fill(isDate ? iso : `${dd}/${mo}/${y}`);
               log(`PASSO ${step} compilato`);
               continue;
             }
@@ -979,7 +981,8 @@ function makePercorso(opts: PercorsoOpts) {
                 if (isLink && (/^javascript:/i.test(href) || badHref.test(href))) return { ok: false, why: `link che può scrivere (${href.split("?")[0].split("/").pop()}): non si clicca` };
                 if (!isLink && !ricerca && (e as HTMLInputElement).type === "submit") return { ok: false, why: "bottone che invia un modulo: non si clicca in ricognizione" };
                 e.setAttribute("data-reglo-r", "1");
-                return { ok: true, why: isLink ? "link" : e.tagName.toLowerCase() };
+                const sub = e as HTMLInputElement;
+                return { ok: true, why: isLink ? "link" : e.tagName.toLowerCase(), nome: sub.name || "", azione: sub.form?.getAttribute("action") ?? "" };
               },
               {
                 voce: etichetta,
@@ -993,8 +996,14 @@ function makePercorso(opts: PercorsoOpts) {
             await pause();
             helpers.allowDispatch(1);
             if (ricerca) {
-              if (!helpers.armReadPost) throw new Stop(`${step}: ricerca non armabile`);
-              helpers.armReadPost();
+              const f = found as { nome?: string; azione?: string };
+              if (f.nome && SEARCH_SUBMIT.test(f.nome)) {
+                // Modulo Struts (SUPE): POST di ricerca armato per nome, come in Situazione Candidati.
+                if (!helpers.armSearch(f.azione || page.url(), f.nome)) throw new Stop(`${step}: ricerca non armata (${f.nome})`);
+              } else {
+                if (!helpers.armReadPost) throw new Stop(`${step}: ricerca non armabile`);
+                helpers.armReadPost();
+              }
             }
             let opened: Awaited<ReturnType<typeof clickMaybeNewTab>>;
             try {
