@@ -151,7 +151,8 @@ async function maskPageData(page: Page) {
       // Campi già compilati e bloccati (codice «Autoscuola», ufficio): si mascherano i valori.
       for (const i of Array.from(document.querySelectorAll("input"))) {
         const el = i as HTMLInputElement;
-        if ((el.readOnly || el.disabled) && ["text", ""].includes(el.type) && el.value) setValue(el, shape(el.value));
+        // Anche i campi modificabili già compilati dal Portale (es. «Causale» = nome utente, pagamenti 24/12).
+        if (["text", "", "email", "tel", "search"].includes(el.type) && el.value) setValue(el, shape(el.value));
       }
       // Saluto «Benvenuto <autoscuola> <utenza>»: il nome sta in un elemento figlio (Portale vero 24/12),
       // quindi si riscrive l'elemento più piccolo che contiene tutto il saluto.
