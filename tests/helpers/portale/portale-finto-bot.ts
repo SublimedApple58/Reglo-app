@@ -434,7 +434,7 @@ function mieiPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
   if (cercato) {
     const giorni = da && a ? Math.round((Date.parse(a) - Date.parse(da)) / 86_400_000) + 1 : 0;
     if (!da || !a || giorni > 7 || giorni < 1) {
-      esito = `<div class="swal2-popup"><div class="swal2-icon swal2-icon-error"></div><div class="swal2-html-container">Inserire almeno uno tra Id. Richiesta, codice IUV, Id. Carrello ed Estremo Pagamento. In alternativa, inserire un intervallo di tempo di una settimana</div></div>`;
+      esito = `<div class="swal2-popup"><div class="swal2-icon swal2-icon-error">✕</div><div class="swal2-html-container">Inserire almeno uno tra Id. Richiesta, codice IUV, Id. Carrello ed Estremo Pagamento. In alternativa, inserire un intervallo di tempo di una settimana</div></div>`;
     } else {
       // Una richiesta inventata per ogni giorno della finestra.
       const rows: string[][] = [];

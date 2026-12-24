@@ -10,7 +10,10 @@ import path from "path";
 
 import { eseguiFlussoBot } from "@/lib/portale/bot/esegui";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
+import { mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { cercaPratica, cercaPrenotazioniPatente } from "@/lib/portale/bot/flussi/pratica";
+import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
+import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { entraInApp } from "@/lib/portale/bot/ingresso";
 import { clicVoce } from "@/lib/portale/bot/pagina";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
@@ -157,6 +160,134 @@ describe("bot, processo 6 (pratica e prenotazioni)", () => {
     const r2 = await eseguiFlussoBot(s, "prenotazioni", (ctx) => cercaPrenotazioniPatente(ctx, { stato: "APPROVATA", da, a }));
     expect(r2.ok && r2.valore).toEqual([]);
     expect(altriPost(f)).toEqual(["POST /RichiestaPatenti/prenotazionePatente/Read_paging.action", "POST /RichiestaPatenti/prenotazionePatente/Read_paging.action"]);
+    expect(f.scritture).toEqual([]);
+  });
+});
+
+describe("bot, processo 2 (SUPE)", () => {
+  it("Situazione Candidati: gruppi per abilitazione, poi il Dettaglio di un gruppo (TEORIA) e la ricerca GUIDA", async () => {
+    const { f, s } = await setup();
+    const g = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA" }));
+    expect(g.ok && g.valore.map((x) => [x.abilitazione, x.candidati])).toEqual([["B", 2], ["AM", 1]]);
+    const c = await eseguiFlussoBot(s, "candidati", (ctx) => candidatiDelGruppo(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA" }, 0));
+    expect(c.ok).toBe(true);
+    if (c.ok) {
+      expect(c.valore).toHaveLength(2);
+      expect(c.valore[0]).toMatchObject({ marcaOperativa: "99XX000002", codiceFiscale: "XMPBTE90A01L219X", scadenza: "01/06/2027", tipoEsame: "TEORIA" });
+      expect(JSON.stringify(c.passi)).not.toMatch(/99XX|XMPBTE|ESEMPIO/);
+    }
+    const guida = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "GUIDA" }));
+    expect(guida.ok && guida.valore).toHaveLength(1);
+    expect(f.logins()).toBe(1);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("Dettaglio di Situazione Candidati in errore (come sul vero il 24/12 20:43): stop «portale», nessun nuovo tentativo", async () => {
+    const { f, s } = await setup({ bot: { dettaglioSituazioneKo: true } });
+    const c = await eseguiFlussoBot(s, "candidati", (ctx) => candidatiDelGruppo(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "GUIDA" }, 0));
+    expect(c.ok).toBe(false);
+    if (!c.ok) expect(c.tipo).toBe("portale");
+    expect(f.hits.filter((h) => h.includes("ReadSituazioneCandidati_pagingSituazioneCandidati"))).toHaveLength(1);
+  });
+
+  it("Sessioni Approvate: ricerca QUIZ e Dettaglio (solo i nostri candidati); GUIDA vuota", async () => {
+    const { f, s } = await setup();
+    const da = new Date("2027-01-10T10:00:00Z");
+    const a = new Date("2027-01-17T10:00:00Z");
+    const r = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "QUIZ", da, a }));
+    expect(r.ok && r.valore.map((x) => [x.data, x.esame, x.candidatiPrenotati, x.stato])).toEqual([["15/01/2027", "QUIZ", "148", "APPROVATA"]]);
+    const d = await eseguiFlussoBot(s, "seduta", (ctx) => dettaglioSeduta(ctx, { tipoEsame: "QUIZ", da, a }, 0));
+    expect(d.ok).toBe(true);
+    if (d.ok) {
+      expect(d.valore.turni).toHaveLength(2);
+      expect(d.valore.candidati).toEqual([expect.objectContaining({ marcaOperativa: "99XX000001", turno: "1", lingua: "ITALIANO" })]);
+      expect(d.valore.altriCandidati).toBe(1);
+      expect(d.valore.testata["Data Sess."]).toBe("15/01/2027");
+    }
+    const g = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "GUIDA", da, a }));
+    expect(g.ok && g.valore).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("Pren. Esame da Candidato: A con prenotazione APPROVATA e un verbale, B prenotabile senza verbali, sconosciuto = null", async () => {
+    const { s } = await setup();
+    const a = await eseguiFlussoBot(s, "cand", (ctx) => candidatoPrenotazione(ctx, { marcaOperativa: "99XX000001" }));
+    expect(a.ok && a.valore).toMatchObject({ stato: "APPROVATA", nuovaPrenotazione: false, dettaglioPrenotazione: true });
+    const va = await eseguiFlussoBot(s, "verbali", (ctx) => verbaliCandidato(ctx, { marcaOperativa: "99XX000001" }));
+    expect(va.ok && va.valore).toEqual([expect.objectContaining({ tipoEsame: "QUIZ", numeroVerbale: "77", statoVerbale: "APERTO" })]);
+    const b = await eseguiFlussoBot(s, "cand", (ctx) => candidatoPrenotazione(ctx, { marcaOperativa: "99XX000002" }));
+    expect(b.ok && b.valore).toMatchObject({ stato: null, nuovaPrenotazione: true });
+    const vb = await eseguiFlussoBot(s, "verbali", (ctx) => verbaliCandidato(ctx, { marcaOperativa: "99XX000002" }));
+    expect(vb.ok && vb.valore).toEqual([]);
+    const x = await eseguiFlussoBot(s, "cand", (ctx) => candidatoPrenotazione(ctx, { marcaOperativa: "99XX999999" }));
+    expect(x.ok && x.valore).toBeNull();
+  });
+
+  it("Nuova Prenotazione → «Avanti» → riepilogo: si legge e ci si ferma, «Conferma» mai premuto", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "anteprima", (ctx) => anteprimaPrenotazione(ctx, { marcaOperativa: "99XX000002", sessione: (ss) => ss.findIndex((x) => Number(x.candidatiPrenotati) < Number(x.candidatiPossibili)) }));
+    expect(r.ok).toBe(true);
+    if (!r.ok || !r.valore) return;
+    expect(r.valore.sessioni).toHaveLength(2);
+    expect(r.valore.riepilogo).toMatchObject({
+      campi: expect.objectContaining({ "Data Sess.": "20/01/2027", "Tipo Esame": "QUIZ", "Cand. Prenotati": "120" }),
+      lingue: ["FRANCESE", "ITALIANO", "TEDESCO"],
+      supportiAudio: ["NO", "ITALIANO", "IN LINGUA"],
+      turni: ["1 - B", "2 - B", "3 - B"],
+      confermaPresente: true,
+    });
+    expect(f.hits.filter((h) => h.startsWith("POST /prenotazione/prenotazioneCandidatoEP/Select_viewNuovaPrenotazione"))).toHaveLength(1);
+    expect(f.scritture).toEqual([]);
+    // Il candidato A ha già una prenotazione: niente «Nuova Prenotazione», stop senza clic.
+    const a = await eseguiFlussoBot(s, "anteprima", (ctx) => anteprimaPrenotazione(ctx, { marcaOperativa: "99XX000001", sessione: () => 0 }));
+    expect(a.ok).toBe(false);
+    if (!a.ok) expect(a.tipo).toBe("portale");
+    expect(f.scritture).toEqual([]);
+  });
+});
+
+describe("bot, processo 7 (verbali svolti, solo ricerca)", () => {
+  it("QUIZ negli ultimi 7 giorni: due verbali; GUIDA: nessuno; mai il Dettaglio del verbale", async () => {
+    const { f, s } = await setup();
+    const a = new Date("2026-12-24T10:00:00Z");
+    const da = new Date("2026-12-17T10:00:00Z");
+    const q = await eseguiFlussoBot(s, "verbali", (ctx) => verbaliSvolti(ctx, { tipoEsame: "QUIZ", da, a }));
+    expect(q.ok && q.valore.map((v) => [v.data, v.numero, v.stato])).toEqual([["20/12/2026", "101", "CHIUSO"], ["22/12/2026", "102", "CHIUSO"]]);
+    const g = await eseguiFlussoBot(s, "verbali", (ctx) => verbaliSvolti(ctx, { tipoEsame: "GUIDA", da, a }));
+    expect(g.ok && g.valore).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+});
+
+describe("bot, processo 1 (Portale dei pagamenti, sola lettura)", () => {
+  it("Verifica Pagamenti con gli estremi dietro ai numeri; nessun POST e nessun PIN", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "verifica", (ctx) => verificaPagamenti(ctx, { estremi: true }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.valore.altrePagine).toBe(false);
+    expect(r.valore.tariffe).toEqual([
+      expect.objectContaining({ tariffa: "N001 - Conseguimento patente", automatico: 2, manuale: 0, estremiAutomatico: ["EPA000000001", "EPA000000002"] }),
+      expect.objectContaining({ tariffa: "N002 - Duplicato", automatico: 0, manuale: 1, estremiManuale: ["EPM100000001"] }),
+    ]);
+    expect(altriPost(f)).toEqual([]);
+    expect(f.hits.filter((h) => h.includes("Pin_execute"))).toHaveLength(0);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("I Miei Pagamenti a finestre di 7 giorni; un intervallo troppo lungo non parte", async () => {
+    const { f, s } = await setup();
+    const a = new Date("2026-12-24T10:00:00Z");
+    const r = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-12-04T10:00:00Z"), a }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.valore.finestre).toBe(3);
+    expect(r.valore.richieste).toHaveLength(21);
+    expect(new Set(r.valore.richieste.map((x) => x.stato))).toEqual(new Set(["PAGATA", "BRUCIATA"]));
+    const lungo = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-10-01T10:00:00Z"), a }));
+    expect(lungo.ok).toBe(false);
+    if (!lungo.ok) expect(lungo.tipo).toBe("vietato");
+    expect(altriPost(f)).toEqual([]);
     expect(f.scritture).toEqual([]);
   });
 });
