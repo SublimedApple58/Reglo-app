@@ -89,17 +89,17 @@ export function maskPersonalText(text: string) {
     .replace(/\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, "[DATA]");
 }
 
-async function captureError(page: Page, dir: string, log: (l: string) => void) {
+async function captureError(page: Page, dir: string, log: (l: string) => void, name = "errore") {
   try {
     const fs = await import("fs");
     const nodePath = await import("path");
     fs.mkdirSync(dir, { recursive: true });
-    const png = nodePath.join(dir, "errore.png");
+    const png = nodePath.join(dir, `${name}.png`);
     await page.screenshot({ path: png, fullPage: true });
     const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
     const u = new URL(page.url());
-    fs.writeFileSync(nodePath.join(dir, "errore.txt"), `URL: ${u.origin}${u.pathname}\nTitolo: ${await page.title().catch(() => "")}\n\n${maskPersonalText(text)}\n`);
-    log(`CATTURA errore salvata in ${dir}`);
+    fs.writeFileSync(nodePath.join(dir, `${name}.txt`), `URL: ${u.origin}${u.pathname}\nTitolo: ${await page.title().catch(() => "")}\n\n${maskPersonalText(text)}\n`);
+    log(`CATTURA ${name} salvata in ${dir}`);
   } catch {
     log("CATTURA errore non riuscita");
   }
@@ -475,6 +475,7 @@ function makePercorso(opts: PercorsoOpts) {
             .catch(() => [] as string[]);
           const intestazioni = [...new Set(labels)].slice(0, 60).map(masked);
           log(`ARRIVO Situazione Candidati: pageStatus=${q ?? "(assente)"}`);
+          if (opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log, "situazione");
           steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
           outcome = "completo";
           return;
