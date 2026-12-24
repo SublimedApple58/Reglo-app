@@ -149,8 +149,8 @@ export type PortaleAfterLoginHelpers = {
 
 /** Bottoni Struts ammessi per le ricerche: solo letture con paginazione. */
 export const SEARCH_SUBMIT = /^action:Read[A-Za-z]*_paging[A-Za-z]*$/;
-/** Bottone «DETTAGLIO» (lettura Struts, 24/12): solo azioni `Read…` che contengono «dettagli». */
-export const DETAIL_SUBMIT = /^action:Read\w*dettagl\w*$/i;
+/** Bottone «DETTAGLIO» di Situazione Candidati: SOLO questo nome esatto (visto sul vero 24/12, ok di Tiziano). */
+export const DETAIL_SUBMIT = /^action:SelectSituazioneCandidati_viewElementSituazioneCandidati$/;
 
 /** Nomi `action:…` nel corpo di un POST (urlencoded o multipart). */
 export function postActionKeys(body: string | null, contentType: string | null): string[] {
