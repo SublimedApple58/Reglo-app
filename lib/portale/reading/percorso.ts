@@ -175,6 +175,12 @@ const TENDINE_LIBERE = "^(stato|tipo|tipologia|uff|ufficio|lingua|supporto|turno
 const TENDINA_VUOTA = "^(selez|seleziona|scegli|-+|tutti|tutte)";
 
 let NIENTE_LOGIN = false;
+/**
+ * Dettagli ammessi per nome SENZA riavviare il browser (la guardia di reader.ts non si ricarica): passano
+ * da `armReadPost`, cioè un solo POST verso un percorso di lettura e mai di scrittura. Via di Hiro, 24/12
+ * 19:10: «Dettaglio» di UN verbale QUIZ (Verbali Svolti - Cons.).
+ */
+const DETTAGLI_SENZA_RIAVVIO = /^action:Select_viewDetailVerbale$/;
 
 async function maskPageData(page: Page, nomi: string[] = []) {
   await page
@@ -1337,7 +1343,7 @@ function makePercorso(opts: PercorsoOpts) {
             if (ricerca) {
               // Ricerche e dettagli Struts: solo nomi da lettura (Read…_paging o un dettaglio ammesso).
               const nome = await page.locator(`input[type=submit][value="${etichetta}" i], button[type=submit]`).first().getAttribute("name").catch(() => null);
-              if (nome && !SEARCH_SUBMIT.test(nome) && !DETAIL_SUBMIT.test(nome) && /^action:/.test(nome)) throw new Stop(`${step}: bottone ${nome} non è una lettura ammessa`);
+              if (nome && !SEARCH_SUBMIT.test(nome) && !DETAIL_SUBMIT.test(nome) && !DETTAGLI_SENZA_RIAVVIO.test(nome) && /^action:/.test(nome)) throw new Stop(`${step}: bottone ${nome} non è una lettura ammessa`);
             }
             const found = await page.evaluate(
               ({ voce, ricerca, quale, wordsSrc, hrefSrc }) => {
