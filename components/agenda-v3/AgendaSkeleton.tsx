@@ -15,10 +15,8 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SkBar, SkBlock, SkCircle, SkGhost } from "@/components/ui/skeleton-v2";
-import { CW_DAY, CW_WEEK, HCW, addDays, fitColumns, lastLayout, type AgendaLayout } from "./agenda-cache";
+import { CW_DAY, CW_WEEK, HCW, addDays, dayName, fitColumns, lastLayout, type AgendaLayout } from "./agenda-cache";
 import s from "./agenda.module.css";
-
-const SHORT_DAY = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
 
 // blocchi fantasma fissi (ora d'inizio relativa, durata in ore): sempre gli stessi, niente sfarfallio
 const GHOSTS: Array<Array<[number, number]>> = [
@@ -116,7 +114,7 @@ export function AgendaGridSkeleton({
 
   return (
     <div ref={ref} className={s.view} style={{ overflow: "hidden" }}>
-      <div className={cn(s.cal, view !== "day" && s.wkv)} style={{ "--cw": `var(--fit, ${cw}px)`, "--hh": `${HH}px` } as React.CSSProperties}>
+      <div className={cn(s.cal, view !== "day" && s.wkv)} style={{ "--cw": `var(--fit, ${cw}px)`, "--hh": `${HH}px`, "--inset": view === "day" ? "3px" : "2px" } as React.CSSProperties}>
         <div className={s.chead}>
           <div className={s.corner} />
           {view === "day"
@@ -125,7 +123,7 @@ export function AgendaGridSkeleton({
                 <div key={d.getTime()} className={cn(s.dg, d.getTime() === today && s.today)} data-today={d.getTime() === today ? "" : undefined}>
                   <div className={s.dl} style={{ cursor: "default" }}>
                     <span className={s.stick}>
-                      <span className={s.dname}>{SHORT_DAY[d.getDay()]}</span>
+                      <span className={s.dname}>{dayName(d, cols.length > 1)}</span>
                       <span className={cn(s.dnum, s.num)}>
                         <i>{d.getDate()}</i>
                       </span>

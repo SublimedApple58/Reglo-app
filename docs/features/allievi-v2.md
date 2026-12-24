@@ -25,7 +25,7 @@ La riga apre la scheda come grande dialog sopra la lista (1180 × 88vh, riferime
 |---|---|
 | `ProfileDialog.tsx` | `ProfileDialog` (zoom dalla riga e ritorno, scrim, X, Esc, blocco dello scorrimento), `TabsLayer` (protagonista, pill e viste), `Layer` (sotto-viste, push), `useStack` (la loro pila), `Section`, `DialogFrame` |
 | `StudentDialog.tsx` | Scheda allievo. Panoramica: card in evidenza (blocco, esame fissato, pronto per l'esame), Prossime guide con «Prenota guida» (secondario), Da pagare, Dati con «Modifica» |
-| `DialogGuides.tsx` | Righe delle guide; sotto-viste «Tutte le guide» (filtri, mesi), guida aperta, Pagellino, Dove sbaglia |
+| `DialogGuides.tsx` | Righe delle guide; sotto-viste «Tutte le guide» (filtri, mesi; «Tutte» e i totali = fatte + in programma, `lib/autoscuole/lesson-totals.ts`; annullate e assenti insieme in «Annullate»), guida aperta, Pagellino, Dove sbaglia |
 | `DialogQuiz.tsx` | Vista Quiz dalla GET `/api/autoscuole/students/[id]/quiz` (preparazione protagonista, «Da rivedere» con le icone 3D dei capitoli, simulazioni) e sotto-vista «Sala quiz» |
 | `DialogFascicolo.tsx` | Vista Fascicolo (card in evidenza, Dati, Documenti e firme, «Dai il via», «Blocca l'app»); la voce usa `EntryBody` di `FascicoloEntryDialog` |
 | `AffiliateDialog.tsx`, `FormerDialog.tsx` | Stesso dialog, senza pill, per la consorziata senza Reglo e per gli ex allievi (`?former=<id>`) |

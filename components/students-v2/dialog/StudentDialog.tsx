@@ -7,6 +7,7 @@
  * Il piede c'è solo nelle sotto-viste che salvano qualcosa.
  */
 
+import { countsInTotal } from "@/lib/autoscuole/lesson-totals";
 import { LineIcon } from "@/components/ui/line-icon";
 import * as React from "react";
 import { buttonVariants } from "@/components/ui/button";
@@ -1433,6 +1434,7 @@ export function StudentDialog({
   const theoryEnabled = phasesEnabled ? phasesEnabled.includes("TEORIA") : null;
   const dueCount = reg ? unpaid.length : (row?.manualUnpaid ?? 0);
   const past = lessonsAll ? pastLessons(lessonsAll, manual) : [];
+  const total = lessons.filter((l) => countsInTotal(l.status)).length;
   // «non usa ancora l'app» viene dalla lista (ultimo accesso), il resto dal registro
   const inApp = row || reg ? usesApp(reg, Boolean(row?.neverAccessed)) : null;
   const appLine = inApp === null ? null : !inApp ? "Non usa ancora l'app" : reg?.student.activatedAt ? `Usa l'app dal ${dayMonthLong(reg.student.activatedAt)}` : "Usa l'app";
@@ -1667,7 +1669,7 @@ export function StudentDialog({
     ...(hoursMatter && hours
       ? [hours.done ? { label: hours.label, value: hours.value, note: "Obbligo raggiunto" } : { label: hours.label, value: hours.value, ratio: hours.ratio }]
       : []),
-    ...((phase === "PRATICA" || phase === "PATENTATO") && lessons.length ? [{ label: "Guide in tutto", value: String(lessons.length) }] : []),
+    ...((phase === "PRATICA" || phase === "PATENTATO") && total ? [{ label: "Guide in tutto", value: String(total) }] : []),
     ...(manual && dueCount > 0 ? [{ label: "Da pagare", value: String(dueCount) }] : []),
   ];
 
@@ -1797,7 +1799,7 @@ export function StudentDialog({
           ) : null}
           <Section title="Guide fatte">
             {past.length ? past.slice(0, 6).map((l) => line(l)) : <p className={d.none}>Nessuna guida ancora</p>}
-            {lessons.length ? all("Mostra tutte le guide", lessons.length, "all") : null}
+            {lessons.length ? all("Mostra tutte le guide", total, "all") : null}
           </Section>
           {extras.levels || extras.spots.length ? (
             <Section title="Come va">

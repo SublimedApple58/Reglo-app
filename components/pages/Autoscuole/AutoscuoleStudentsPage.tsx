@@ -1,5 +1,6 @@
 "use client";
 
+import { countsInTotal } from "@/lib/autoscuole/lesson-totals";
 import React from "react";
 import { ArrowDownAZ, Ban, Camera, Check, ChevronDown, ChevronLeft, ChevronRight, KeyRound, Lock, LockOpen, MapPin, Ticket, UserPlus, UserRoundPlus, X } from "lucide-react";
 
@@ -3718,11 +3719,11 @@ export function AutoscuoleStudentsPage({
     // Predicato condiviso con il blocco per debito (REG-634).
     const lessonUnpaid = (l: LessonEntry) => isLessonUnpaid(l, manualMode);
     const predicates: Record<LessonFilter, (l: LessonEntry) => boolean> = {
-      all: () => true,
+      all: (l) => countsInTotal(l.status),
       upcoming: (l) => ["scheduled", "confirmed"].includes(l.status) && lessonStartMs(l) > nowMs,
       unpaid: lessonUnpaid,
       completed: (l) => ["completed", "checked_in"].includes(l.status),
-      cancelled: (l) => ["cancelled", "no_show"].includes(l.status),
+      cancelled: (l) => !countsInTotal(l.status),
     };
     // "Da pagare" ha senso solo in modalità pagamento manuale.
     const filterDefs: Array<{ value: LessonFilter; label: string }> = [

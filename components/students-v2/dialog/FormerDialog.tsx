@@ -5,6 +5,7 @@
  * il nome e il pagamento di una guida.
  */
 
+import { countsInTotal } from "@/lib/autoscuole/lesson-totals";
 import * as React from "react";
 
 import { Btn, Face, FieldInput, Row, Rows, styles as kit } from "@/components/agenda-v3/kit";
@@ -264,7 +265,7 @@ export function FormerDialog({
             <>
               {(lessons.some((l) => !l.unpaid) ? lessons.filter((l) => !l.unpaid) : lessons).slice(0, 4).map(line)}
               <Btn variant="secondary" className={d.more} onClick={() => nav.push({ k: "guide", f: "all" })}>
-                Mostra tutte le guide ({lessons.length})
+                Mostra tutte le guide ({lessons.filter((l) => countsInTotal(l.status)).length})
               </Btn>
             </>
           ) : (
@@ -317,20 +318,23 @@ const month = (iso: string) => {
 };
 
 function FormerGuides({ start, lessons, unpaid, line }: { start: "unpaid" | "all"; lessons: FormerStudentLesson[]; unpaid: FormerStudentLesson[]; line: (l: FormerStudentLesson) => React.ReactNode }) {
-  const [filter, setFilter] = React.useState(start);
-  const rows = filter === "unpaid" ? unpaid : lessons;
+  const [filter, setFilter] = React.useState<"all" | "unpaid" | "cancelled">(start);
+  const groups = [
+    { value: "all" as const, label: "Tutte", rows: lessons.filter((l) => countsInTotal(l.status)) },
+    { value: "unpaid" as const, label: "Da pagare", rows: unpaid },
+    { value: "cancelled" as const, label: "Annullate", rows: lessons.filter((l) => !countsInTotal(l.status)) },
+  ];
+  const shown = groups.filter((g) => g.value === "all" || g.value === filter || g.rows.length > 0);
+  const rows = groups.find((g) => g.value === filter)!.rows;
   return (
     <>
       <h2 className={kit.ptitle}>Tutte le guide</h2>
-      {unpaid.length > 0 || start === "unpaid" ? (
+      {shown.length > 1 ? (
         <div className={`${t.seg} mt-4`}>
           <SegmentedControl
             value={filter}
             onChange={setFilter}
-            options={[
-              { value: "all", label: "Tutte", count: lessons.length },
-              { value: "unpaid", label: "Da pagare", count: unpaid.length },
-            ]}
+            options={shown.map((g) => ({ value: g.value, label: g.label, count: g.rows.length }))}
           />
         </div>
       ) : null}

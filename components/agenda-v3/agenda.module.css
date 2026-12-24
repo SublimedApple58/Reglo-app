@@ -185,33 +185,17 @@
   flex: 1;
   min-height: 0;
   position: relative;
-  /* un oggetto chiuso (Tiziano, 24/12): card bianca con gli angoli del DS; la griglia sta dentro coi suoi
-     margini e nessuna linea arriva al bordo */
-  margin: 0 var(--gutter) 8px;
-  border-radius: var(--radius-card);
-  background: #fff;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
-/* il filo sta sopra la griglia. MAI `overflow: clip/hidden` qui: ritagliare gli angoli di una vista che
-   scorre costa un fotogramma da 70–230 ms a ogni partenza dello scorrimento (misurato il 24/12). Lo zoom
-   tra le viste lo ritaglia, dritto, il contenitore dentro (AgendaV3Page) */
-.stage::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: 9;
-  pointer-events: none;
-  border: 1px solid var(--line);
-  border-radius: calc(var(--radius-card) + 1px);
+  /* aperta (Tiziano, 24/12, proposta A): niente card, la griglia sta sul bianco della pagina. MAI
+     `overflow: clip/hidden` con angoli tondi qui: costa un fotogramma da 70–230 ms a ogni partenza dello
+     scorrimento. Lo zoom tra le viste lo ritaglia, dritto, il contenitore dentro (AgendaV3Page) */
+  margin: 0 var(--gutter);
 }
 /* in fondo linee e blocchi sfumano, mai tagliati di netto */
 .stage::after {
   content: "";
   position: absolute;
-  left: 4px;
-  right: 4px;
-  bottom: 6px;
-  height: 12px;
+  inset: auto 0 0;
+  height: 28px;
   z-index: 8;
   pointer-events: none;
   background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
@@ -793,14 +777,14 @@
 
 .view {
   position: absolute;
-  inset: 0 4px 6px 4px;
+  inset: 0;
   overflow: auto;
   overscroll-behavior: contain;
   /* le colonne arrivano coi dati: niente ancoraggio, lo scorrimento resta dov'è */
   overflow-anchor: none;
   /* a riposo le colonne sono sempre intere */
   scroll-snap-type: x mandatory;
-  scroll-padding-left: 44px;
+  scroll-padding-left: 52px;
   transition:
     opacity 220ms var(--ease),
     transform 260ms var(--ease);
@@ -824,7 +808,7 @@
   transform: scale(0.94);
 }
 .cal {
-  --hcw: 44px;
+  --hcw: 52px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -837,7 +821,15 @@
   z-index: 6;
   display: flex;
   background: #fff;
-  border-bottom: 1px solid var(--line);
+}
+/* la griglia scorre sotto la testata sfumando: nessun filo */
+.chead::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 10px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #fff, rgba(255, 255, 255, 0));
 }
 .corner {
   position: sticky;
@@ -846,12 +838,9 @@
   flex: none;
   width: var(--hcw);
   background: #fff;
-  box-shadow: 1px 0 0 #fff;
 }
 .cbody {
-  /* la prima riga sta sotto il filo della testata: una linea sola */
-  margin-top: -1px;
-  padding-bottom: 12px;
+  padding-bottom: 28px;
   display: flex;
   position: relative;
 }
@@ -862,12 +851,10 @@
   flex: none;
   width: var(--hcw);
   background: #fff;
-  /* copre la linea della prima colonna: le ore non sono chiuse in una casella */
-  box-shadow: 1px 0 0 #fff;
 }
 .hcol span {
   position: absolute;
-  right: 6px;
+  right: 12px;
   font-size: 13px;
   color: var(--ink2);
   transform: translateY(-50%);
@@ -888,9 +875,9 @@
   position: relative;
   flex: 1 0 var(--cw);
   min-width: var(--cw);
-  border-left: 1px solid #f2f2f2;
-  /* solo la riga dell'ora, tenue */
-  background-image: repeating-linear-gradient(180deg, #f0f0f0 0 1px, transparent 1px var(--hh));
+  border-left: 1px solid transparent;
+  /* solo la riga dell'ora, coi margini dei blocchi: si ferma in ogni colonna, non incrocia e non sporge */
+  background: linear-gradient(180deg, var(--line) 0 1px, transparent 1px) var(--inset, 3px) 0 / calc(100% - 2 * var(--inset, 3px)) var(--hh) repeat-y;
   cursor: crosshair;
 }
 .holiday {
@@ -921,7 +908,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 56px;
+  height: 71px;
   padding: 0 8px;
   border: 0;
   font-size: 16px;
@@ -956,59 +943,54 @@
   flex: 1 0 auto;
   position: relative;
 }
-/* fra un giorno e l'altro la linea nasce dentro la testata, non dal bordo */
-.dg::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 10px;
-  bottom: 0;
-  width: 1px;
-  background: var(--line);
-}
+/* il giorno è il titolo del gruppo: sotto ha il suo filo, coi margini dei blocchi, poi gli istruttori */
 .dl {
+  position: relative;
   display: flex;
   align-items: center;
-  height: 38px;
-  padding: 4px 10px 0;
-  border-radius: var(--r);
+  height: 42px;
+  padding: 0 10px;
   cursor: zoom-in;
-  transition: background-color 200ms var(--ease);
   white-space: nowrap;
   overflow: clip;
 }
-.dl:hover {
-  background: var(--hover);
+.dl::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 0;
+  height: 1px;
+  border-radius: 1px;
+  background: var(--line-strong);
+  transition: background-color 200ms var(--ease);
+}
+.dl:hover::after {
+  background: var(--ink);
 }
 .stick {
   position: sticky;
-  left: 54px;
+  left: 62px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.dname {
-  font-size: 15px;
-  color: var(--ink2);
-}
+.dname,
 .dnum {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.3px;
 }
 .dnum i {
   font-style: normal;
   display: inline-grid;
   place-items: center;
-  min-width: 34px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: var(--r);
-  margin-left: -6px;
+  height: 28px;
 }
 .today .dnum i {
-  margin-left: 0;
+  padding: 0 9px;
+  border-radius: 14px;
   background: var(--brand);
   color: var(--brand-on);
 }
@@ -1021,6 +1003,7 @@
 }
 .subs {
   display: flex;
+  padding-top: 10px;
 }
 /* settimana: volto sopra e nome sotto, così nella colonna stretta il nome ci sta intero */
 .subs .ih {
@@ -1046,20 +1029,18 @@
   flex: 1 0 auto;
   position: relative;
 }
-.dgBody .col:first-child {
-  border-left-color: var(--line);
-}
 /* settimana di un istruttore: gruppo = istruttore, sottocolonne = giorni */
 .one .dl {
   cursor: default;
-  height: 50px;
-  padding-top: 0;
+  height: 56px;
 }
-.one .dl:hover {
-  background: none;
+.one .dl:hover::after {
+  background: var(--line-strong);
+}
+.one .subs {
+  padding-top: 8px;
 }
 .one .stick {
-  align-items: center;
   gap: 12px;
 }
 .one .dl .face {
@@ -1078,23 +1059,22 @@
 .one .subs .ih {
   flex-direction: row;
   justify-content: flex-start;
-  height: 40px;
+  height: 42px;
   padding: 0 10px;
   font-size: 15px;
-  gap: 6px;
+  gap: 8px;
   cursor: zoom-in;
 }
 .one .subs .ih i {
   font-style: normal;
   display: inline-grid;
   place-items: center;
-  min-width: 28px;
   height: 26px;
-  padding: 0 4px;
-  border-radius: var(--r);
   font-weight: 600;
 }
 .one .subs .ihToday i {
+  padding: 0 8px;
+  border-radius: 13px;
   background: var(--brand);
   color: var(--brand-on);
 }
@@ -1109,23 +1089,6 @@
   display: flex;
   flex: 1 0 var(--cw);
 }
-/* velo nel margine destro quando c'è altro da scorrere */
-.edge {
-  position: absolute;
-  top: 20px;
-  bottom: 20px;
-  right: 0;
-  width: 6px;
-  pointer-events: none;
-  z-index: 8;
-  opacity: 0;
-  background: linear-gradient(270deg, rgba(34, 34, 34, 0.06), rgba(34, 34, 34, 0));
-  transition: opacity 200ms var(--ease);
-}
-.edgeOn {
-  opacity: 1;
-}
-
 /* ── Blocchi ─────────────────────────────────────────────────────────────── */
 .ev {
   /* `--t`: la tinta del blocco (Aspetto agenda). Ombra e riga dell'orario nascono da lei. */
@@ -1190,19 +1153,20 @@
 .evMoto svg {
   flex: none;
 }
-.short {
-  padding-top: 5px;
-  /* nome e orario su una riga: se non entrano, i puntini in fondo */
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+/* mezz'ora: nome e orario su due righe strette, centrate (Tiziano, 24/12: l'orario non si taglia) */
+.ev.short {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 0;
 }
-.short .evN {
-  display: inline;
+.ev.short .evN {
+  font-size: 13px;
+  line-height: 14px;
 }
-.short .evS {
-  display: inline;
-  margin-left: 6px;
+.ev.short .evS {
+  font-size: 11.5px;
+  line-height: 13px;
 }
 .wkv .ev {
   padding: 7px 8px;
@@ -1229,12 +1193,23 @@
   line-height: 17px;
 }
 .wkv .evS {
-  font-size: 12px;
+  /* «10:00–11:00 · B» intero nella colonna più stretta: usa parte del margine destro */
+  margin-right: -5px;
+  font-size: 11.5px;
   line-height: 16px;
+  letter-spacing: -0.3px;
+}
+/* sigle lunghe (A2, AM, BE, B96): un filo più strette, mai i puntini al posto della patente */
+.wkv .ev .evTag {
+  margin-right: -7px;
+  font-size: 10.5px;
+  letter-spacing: -0.4px;
 }
 /* blocchi bassi (es. pausa di 15 min): una sola riga centrata, testo più piccolo */
 .ev.tiny {
   display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   padding-block: 0;
 }
@@ -1283,9 +1258,10 @@
 }
 .nowL {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: 3px;
+  right: 3px;
   height: 2px;
+  border-radius: 1px;
   background: var(--brand);
   /* dietro i blocchi: la riga non taglia nomi e orari */
   z-index: 1;
@@ -1294,7 +1270,7 @@
 .nowL::before {
   content: "";
   position: absolute;
-  left: -5px;
+  left: 0;
   top: -4px;
   width: 10px;
   height: 10px;
@@ -1636,9 +1612,9 @@ button.it:active {
   .segMd {
     width: 190px;
   }
-  /* la card finisce sopra la barra delle schede */
+  /* la griglia finisce sopra la barra delle schede */
   .stage {
-    margin-bottom: calc(64px + 12px + env(safe-area-inset-bottom));
+    margin-bottom: calc(64px + env(safe-area-inset-bottom));
   }
   .panel {
     width: 100vw;

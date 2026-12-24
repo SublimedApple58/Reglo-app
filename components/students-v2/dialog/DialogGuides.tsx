@@ -15,6 +15,7 @@
  * poi lo rilegge in silenzio.
  */
 
+import { countsInTotal } from "@/lib/autoscuole/lesson-totals";
 import * as React from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { CancelSheet, PresenceSeg, type Presence } from "@/components/agenda-v3/DetailPanel";
@@ -106,11 +107,11 @@ function lessonState(l: Lesson, manual: boolean, now: number): { label: string; 
 }
 
 const FILTERS: Array<{ k: GuideFilter; label: string; test: (l: Lesson, manual: boolean, now: number) => boolean }> = [
-  { k: "all", label: "Tutte", test: () => true },
+  { k: "all", label: "Tutte", test: (l) => countsInTotal(l.status) },
   { k: "future", label: "Future", test: (l, _m, now) => !isCancelled(l) && st(l) !== "no_show" && new Date(l.startsAt).getTime() > now },
   { k: "unpaid", label: "Da pagare", test: (l, m) => isLessonUnpaid(l, m) },
   { k: "done", label: "Fatte", test: (l) => isDone(l) },
-  { k: "cancelled", label: "Annullate", test: (l) => isCancelled(l) || st(l) === "no_show" },
+  { k: "cancelled", label: "Annullate", test: (l) => !countsInTotal(l.status) },
 ];
 
 /* ── voci del pagellino: una GET per sessione, condivisa fra le schede ───── */

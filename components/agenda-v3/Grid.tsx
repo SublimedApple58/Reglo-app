@@ -16,7 +16,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
-import { CW_DAY, CW_WEEK, HCW, fitColumns } from "./agenda-cache";
+import { CW_DAY, CW_WEEK, HCW, dayName, fitColumns } from "./agenda-cache";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
@@ -24,7 +24,6 @@ export type GridView = "day" | "week" | "one";
 /** Altezza di un'ora in px: 64 × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
 let HH = 64;
 const CW_ONE = 180;
-const SHORT_DAY = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
 
 const KIND_CLASS: Partial<Record<GridBlock["kind"], string>> = {
@@ -139,7 +138,6 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   };
   const prev = React.useRef<GridView | null>(null);
   const origin = React.useRef<Origin | null>(null);
-  const [edge, setEdge] = React.useState(false);
   const h0 = model?.h0 ?? 7;
   const today = ymd(now);
 
@@ -234,7 +232,8 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
       ghost.classList.toggle(s.short, f0 - s0 <= 30);
       ghost.classList.toggle(s.tiny, ((f0 - s0) / 60) * HH - 3 < 26);
       (ghost.children[0] as HTMLElement).textContent = title;
-      (ghost.children[1] as HTMLElement).textContent = `${hm(s0)} – ${hm(f0)}`;
+      const range = `${hm(s0)} – ${hm(f0)}`;
+      (ghost.children[1] as HTMLElement).textContent = viewEl === refs.week.current ? tightRange(range) : range;
     };
 
     /* scorrimento automatico vicino ai bordi */
@@ -245,7 +244,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
       if (last) {
         const r = viewEl.getBoundingClientRect();
         const dx = last.x > r.right - 48 ? 12 : last.x < r.left + HCW + 32 ? -12 : 0;
-        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 104 ? -10 : 0;
+        const dy = last.y > r.bottom - 40 ? 10 : last.y < r.top + 116 ? -10 : 0;
         if (dx || dy) {
           viewEl.scrollBy(dx, dy);
           onTick?.();
@@ -463,37 +462,23 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
     }
   }, [weekKey, model]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  /* velo a destra quando c'è altro da scorrere */
-  const updateEdge = React.useCallback(() => {
-    const v = refs[view].current;
-    if (!v) return;
-    const on = v.scrollLeft + v.clientWidth < v.scrollWidth - 2;
-    setEdge((e) => (e === on ? e : on));
-  }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
-  React.useEffect(() => {
-    updateEdge();
-    window.addEventListener("resize", updateEdge);
-    return () => window.removeEventListener("resize", updateEdge);
-  }, [updateEdge, model, weekDays.length]);
-
   const cols = model?.columns ?? [];
   const H = ((model?.h1 ?? 21) - h0) * HH;
 
   return (
     <>
-      <div ref={refs.week} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "week" ? updateEdge : undefined}>
+      <div ref={refs.week} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver}>
         <WeekView D={details} model={model} days={weekDays} today={today} now={now} H={H} draft={draft}
           onZoom={zoomFromWeek} onOne={oneFromWeek} />
       </div>
-      <div ref={refs.day} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "day" ? updateEdge : undefined}>
+      <div ref={refs.day} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver}>
         <DayView D={details} model={model} day={day} today={today} now={now} H={H} draft={draft}
           onOne={oneFromDay} />
       </div>
-      <div ref={refs.one} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver} onScroll={view === "one" ? updateEdge : undefined}>
+      <div ref={refs.one} className={s.view} onClick={onViewClick} onPointerDown={onViewPointerDown} onPointerOver={onViewOver}>
         <OneView D={details} model={model} days={weekDays} id={oneId ?? cols[0]?.id ?? null} today={today} now={now} H={H} draft={draft}
           onZoom={zoomFromOne} onAll={allFromOne} />
       </div>
-      <div className={cn(s.edge, edge && s.edgeOn)} />
     </>
   );
 }
@@ -606,7 +591,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}${b.ring ? " · cambio automatico" : ""}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
-      {!tiny && <div className={cn(s.evS, !compact && s.num)}>{timeLine(b, compact)}</div>}
+      {!tiny && <div className={cn(s.evS, compact ? (b.license?.length ?? 0) > 1 && s.evTag : s.num)}>{timeLine(b, compact)}</div>}
       {!tiny && !short && detailLines(b, height - 3 - text).map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
@@ -618,9 +603,11 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   );
 });
 
+const tightRange = (r: string) => r.replace(" – ", "–").replace(/(^|–)0(\d:)/g, "$1$2");
+
 /** Riga dell'orario: sempre inizio – fine e patente; nelle colonne strette senza spazi né zero iniziale («9:00–9:50 · B»). */
 function timeLine(b: GridBlock, compact: boolean) {
-  const range = compact ? b.range.replace(" – ", "–").replace(/(^|–)0(\d:)/g, "$1$2") : b.range;
+  const range = compact ? tightRange(b.range) : b.range;
   return b.license ? `${range}${compact ? "\u2009·\u2009" : " · "}${b.license}` : range;
 }
 
@@ -658,20 +645,20 @@ const Col = React.memo(function Col({
       {blocks.map((b) => (
         <Block key={b.key} b={b} h0={h0} compact={compact} H={H} D={DETAILS} />
       ))}
-      {draft && <DraftBlock d={draft} h0={h0} />}
+      {draft && <DraftBlock d={draft} h0={h0} compact={compact} />}
     </div>
   );
 });
 
 /** La bozza grigia ferma: si trascina, si allunga dal bordo basso. */
-function DraftBlock({ d, h0 }: { d: Draft; h0: number }) {
+function DraftBlock({ d, h0, compact }: { d: Draft; h0: number; compact: boolean }) {
   const top = ((d.startMin - h0 * 60) / 60) * HH;
   const height = ((d.endMin - d.startMin) / 60) * HH;
   const tiny = height - 3 < 26;
   return (
     <div className={cn(s.ev, s.draft, d.endMin - d.startMin <= 30 && s.short, tiny && s.tiny)} style={{ top: top + 1, height: height - 3 }} data-draft="1">
       <div className={s.evN}>{d.title}</div>
-      {!tiny && <div className={cn(s.evS, s.num)}>{`${hm(d.startMin)} – ${hm(d.endMin)}`}</div>}
+      {!tiny && <div className={cn(s.evS, s.num)}>{compact ? tightRange(`${hm(d.startMin)} – ${hm(d.endMin)}`) : `${hm(d.startMin)} – ${hm(d.endMin)}`}</div>}
       <span className={s.rz} data-rz="1" />
     </div>
   );
@@ -714,7 +701,7 @@ const WeekView = React.memo(function WeekView({
             <div key={d.ymd} className={cn(s.dg, d.ymd === today && s.today)} data-day={d.ymd}>
               <div className={s.dl} onClick={(e) => onZoom(d.date, e)} role="button" aria-label={`Apri ${d.date.toLocaleDateString("it-IT", { weekday: "long", day: "numeric" })}`}>
                 <span className={s.stick}>
-                  <span className={s.dname}>{SHORT_DAY[d.date.getDay()]}</span>
+                  <span className={s.dname}>{dayName(d.date, cols.length > 1)}</span>
                   <span className={cn(s.dnum, s.num)}>
                     <i>{d.date.getDate()}</i>
                   </span>
@@ -844,7 +831,7 @@ const OneView = React.memo(function OneView({
               const note = d.holiday ?? d.note;
               return (
                 <button key={d.ymd} type="button" className={cn(s.ih, d.ymd === today && s.ihToday)} onClick={(e) => onZoom(d.date, e)}>
-                  <span style={{ color: "var(--ink2)" }}>{SHORT_DAY[d.date.getDay()]}</span>
+                  <span style={{ color: "var(--ink2)" }}>{dayName(d.date)}</span>
                   <i className={s.num}>{d.date.getDate()}</i>
                   {note && <small>{note}</small>}
                 </button>

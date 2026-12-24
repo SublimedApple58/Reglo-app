@@ -191,7 +191,10 @@ export function lastLayout(): AgendaLayout {
 /** Larghezza minima di una colonna: Settimana, Giorno; e la colonna delle ore. */
 export const CW_WEEK = 95;
 export const CW_DAY = 184;
-export const HCW = 44;
+export const HCW = 52;
+/** Il giorno per esteso è il titolo del gruppo in Settimana; con un istruttore solo la colonna è stretta. */
+const DAY_NAMES = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+export const dayName = (d: Date, long = true) => (long ? DAY_NAMES[d.getDay()] : DAY_NAMES[d.getDay()].slice(0, 3));
 
 /**
  * Colonne sempre intere dentro il contenitore: la larghezza minima cresce quanto
