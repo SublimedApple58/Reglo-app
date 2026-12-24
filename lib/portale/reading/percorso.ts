@@ -212,7 +212,7 @@ async function enumColumns(page: Page) {
 }
 
 /** Bottoni di sola ricerca che la ricognizione può premere (via di Tiziano, 24/12). */
-const READ_SUBMIT_LABELS = ["avvia ricerca", "ricerca", "ricerca candidato"];
+const READ_SUBMIT_LABELS = ["avvia ricerca", "ricerca", "ricerca candidato", "dettaglio"];
 
 async function saveStructure(page: Page, dir: string, name: string) {
   try {
@@ -328,6 +328,11 @@ type PercorsoOpts = {
   clic?: string[];
   /** `ricognizione`: cartella delle catture e delle strutture (mascherate), una per schermata. */
   ricognizioneDir?: string;
+  /**
+   * Ricognizione: valori tenuti SOLO in memoria tra un giro e l'altro (es. la marca operativa del
+   * «candidato A», 24/12). Mai scritti in file, log o catture.
+   */
+  memo?: Map<string, string>;
   /**
    * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
    * controllo leggero). Serve quando la pagina aperta non è la home dopo il
@@ -910,6 +915,71 @@ function makePercorso(opts: PercorsoOpts) {
           await scatta(page, "partenza");
           for (const voce of opts.clic ?? []) {
             const step = `R${n} «${voce}»`;
+            // «area-riservata»: dall'app al menu dei servizi senza ripartire dalla home (HOME solo nella home pubblica).
+            if (voce === "area-riservata") {
+              await pause();
+              await toAreaRiservata(page, step);
+              log(`PASSO ${step} → ${new URL(page.url()).pathname}`);
+              await scatta(page, "area-riservata");
+              continue;
+            }
+            // «seleziona-riga»: spunta la casella «Sel.» di una riga a CASO (solo un clic locale, nessun invio).
+            if (voce === "seleziona-riga") {
+              await pause();
+              const ok = await page.evaluate(() => {
+                document.querySelectorAll("[data-reglo-sel]").forEach((e) => e.removeAttribute("data-reglo-sel"));
+                const boxes = Array.from(document.querySelectorAll("table tbody td input[type=radio], table tbody td input[type=checkbox]")).filter(
+                  (e) => (e as HTMLElement).getClientRects().length > 0 && !(e as HTMLInputElement).disabled,
+                );
+                if (!boxes.length) return 0;
+                boxes[Math.floor(Math.random() * boxes.length)].setAttribute("data-reglo-sel", "1");
+                return boxes.length;
+              });
+              if (!ok) throw new Stop(`${step}: nessuna riga selezionabile`);
+              await page.locator("[data-reglo-sel='1']").first().check({ timeout: 10_000 });
+              log(`PASSO ${step}: una riga a caso su ${ok}`);
+              continue;
+            }
+            // «memo:<colonna>»: valore della colonna in una riga a CASO, tenuto solo in memoria (mai in log o file).
+            const mm = /^memo:(.+)$/i.exec(voce);
+            if (mm) {
+              if (!opts.memo) throw new Stop(`${step}: memoria non disponibile`);
+              const v = await page.evaluate((col) => {
+                const t = (e: Element | null) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
+                for (const tab of Array.from(document.querySelectorAll("table"))) {
+                  const i = Array.from(tab.querySelectorAll("th")).map(t).findIndex((h) => h.toLowerCase() === col.toLowerCase());
+                  if (i < 0) continue;
+                  const vals = Array.from(tab.querySelectorAll("tbody tr")).map((r) => t(r.children[i] ?? null)).filter(Boolean);
+                  if (vals.length) return { v: vals[Math.floor(Math.random() * vals.length)], n: vals.length };
+                }
+                return null;
+              }, mm[1].trim());
+              if (!v) throw new Stop(`${step}: colonna non trovata o vuota`);
+              opts.memo.set(mm[1].trim().toLowerCase(), v.v);
+              log(`PASSO ${step}: candidato A scelto a caso tra ${v.n} (valore solo in memoria)`);
+              continue;
+            }
+            // «incolla:<etichetta>»: scrive nel campo il valore tenuto in memoria con lo stesso nome.
+            const im = /^incolla:(.+)$/i.exec(voce);
+            if (im) {
+              const v = opts.memo?.get(im[1].trim().toLowerCase());
+              if (!v) throw new Stop(`${step}: nessun valore in memoria`);
+              await pause();
+              const ok = await page.evaluate((lab) => {
+                const norm = (x: string | null) => (x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                document.querySelectorAll("[data-reglo-d]").forEach((e) => e.removeAttribute("data-reglo-d"));
+                const all = Array.from(document.querySelectorAll("body *"));
+                const i = all.findIndex((e) => e.children.length === 0 && norm(e.textContent) === norm(lab) && (e as HTMLElement).getClientRects().length > 0);
+                const inp = i >= 0 ? all.slice(i + 1, i + 15).find((e) => e.matches("input[type=text]")) : null;
+                if (!inp) return false;
+                inp.setAttribute("data-reglo-d", "1");
+                return true;
+              }, im[1].trim());
+              if (!ok) throw new Stop(`${step}: campo non trovato`);
+              await page.locator("[data-reglo-d='1']").first().fill(v);
+              log(`PASSO ${step}: valore del candidato A scritto (non mostrato)`);
+              continue;
+            }
             // «data:<etichetta>=<giorni da oggi>»: compila un campo data (solo type=date), senza clic.
             const dm = /^data:(.+)=(-?\d+)$/i.exec(voce);
             if (dm) {
@@ -944,6 +1014,11 @@ function makePercorso(opts: PercorsoOpts) {
             const etichetta = (ricerca ? voce.replace(/^ricerca:/i, "").trim() : voce).replace(/#\d$/, "").trim();
             if (ricerca && !READ_SUBMIT_LABELS.includes(etichetta.toLowerCase())) throw new Stop(`${step}: ricerca non ammessa`);
             if (ricerca && ricercheFatte++ > 0) throw new Stop(`${step}: una sola ricerca per giro`);
+            if (ricerca) {
+              // Ricerche e dettagli Struts: solo nomi da lettura (Read…_paging o un dettaglio ammesso).
+              const nome = await page.locator(`input[type=submit][value="${etichetta}" i], button[type=submit]`).first().getAttribute("name").catch(() => null);
+              if (nome && !SEARCH_SUBMIT.test(nome) && !DETAIL_SUBMIT.test(nome) && /^action:/.test(nome)) throw new Stop(`${step}: bottone ${nome} non è una lettura ammessa`);
+            }
             const found = await page.evaluate(
               ({ voce, ricerca, quale, wordsSrc, hrefSrc }) => {
                 const words = new RegExp(wordsSrc, "i");

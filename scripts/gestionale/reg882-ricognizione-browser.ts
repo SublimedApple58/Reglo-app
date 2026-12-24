@@ -85,6 +85,8 @@ async function main() {
     log: (l: string) => console.log(`  · ${l}`),
   });
 
+  // Valori del «candidato A» tra un giro e l'altro: solo in memoria, persi alla chiusura.
+  const memo = new Map<string, string>();
   let busy = false;
   let lastEnd = 0;
   let closing = false;
@@ -134,6 +136,7 @@ async function main() {
         only: "ricognizione",
         noLogin: false,
         ricognizioneDir: body.dir,
+        memo,
         errorCaptureDir: body.dir,
         clic,
         log: (l: string) => {
