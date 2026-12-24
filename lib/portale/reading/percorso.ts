@@ -174,6 +174,8 @@ const TENDINE_LIBERE = "^(stato|tipo|tipologia|uff|ufficio|lingua|supporto|turno
 /** Voce «vuota» di una tendina (nessuna scelta fatta). */
 const TENDINA_VUOTA = "^(selez|seleziona|scegli|-+|tutti|tutte)";
 
+let NIENTE_LOGIN = false;
+
 async function maskPageData(page: Page, nomi: string[] = []) {
   await page
     .evaluate(({ nomi, libereSrc, vuotaSrc }: { nomi: string[]; libereSrc: string; vuotaSrc: string }) => {
@@ -1439,7 +1441,7 @@ function makePercorso(opts: PercorsoOpts) {
             const fw = await detectFirewallBlock(page, opened.resp?.status() ?? null);
             if (fw) throw new Stop(`${step}: ${fw}`);
             // Sessione scaduta mentre il browser era fermo: il Portale riporta al login o alla pagina iniziale.
-            if ((await page.$("input[type=password]:not([name='loginView.pin']):visible")) || new URL(page.url()).pathname === "/") throw new Stop(`${step}: sessione scaduta`);
+            if ((await page.$("input[type=password]:not([name='loginView.pin']):visible")) || new URL(page.url()).pathname === "/") throw new Stop(NIENTE_LOGIN ? `${step}: sessione non più attiva (nessun login automatico)` : `${step}: sessione scaduta`);
             // Pagina SSO: il modulo del PIN può comparire dopo il caricamento (Richiesta patenti, 24/12).
             if (/\/SSO\//.test(new URL(page.url()).pathname)) await page.waitForSelector("input[name='loginView.pin']", { timeout: 6_000 }).catch(() => null);
             if (await page.$("input[name='loginView.pin']")) {
@@ -1678,7 +1680,11 @@ export async function runPercorsoSuSessione(
   setNomiFissi(opts.nomiDaMascherare);
   const baseLog = opts.log;
   const p = makePercorso({ ...opts, log: baseLog ? (l: string) => baseLog(maskNomi(l)) : baseLog, servicesUrl: () => session.servicesPage, origin: session.origin });
-  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" || opts.only === "ricognizione" });
+  // File-segnale ~/.reglo-portale/niente-login (Hiro, 24/12 18:23): nessun login automatico, neanche a
+  // sessione scaduta. Il giro si ferma e lo dice, senza la parola che fa ripartire il login nel browser unico.
+  const nienteLogin = (await import("fs")).existsSync((await import("path")).join((await import("os")).homedir(), ".reglo-portale", "niente-login"));
+  NIENTE_LOGIN = nienteLogin;
+  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin || nienteLogin, noProbe: opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" || opts.only === "ricognizione" });
   const net = session.traffic;
   const res = p.finish({
     mode: "login",
