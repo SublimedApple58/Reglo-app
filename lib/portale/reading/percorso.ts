@@ -87,7 +87,8 @@ export function maskPersonalText(text: string) {
     .replace(/[^\s@]+@[^\s@]+\.[a-z]{2,}/gi, "[EMAIL]")
     .replace(/(?:\+39\s?)?\b3\d{2}[\s.-]?\d{6,7}\b/g, "[TEL]")
     .replace(/\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, "[DATA]")
-    .replace(/\b\d{3}\.\d{3}\.\d{3}\b/g, "[CODICE]");
+    .replace(/\b\d{3}\.\d{3}\.\d{3}\b/g, "[CODICE]")
+    .replace(/\b[A-Z]{4} ?\d{6}\b/g, "[UTENZA]");
 }
 
 /**
@@ -121,6 +122,13 @@ async function maskPageData(page: Page) {
         const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode()) setText(n, shape(n.textContent ?? ""));
         for (const i of Array.from(td.querySelectorAll("input"))) setValue(i as HTMLInputElement, shape((i as HTMLInputElement).value));
+      }
+      // Nome utente dell'autoscuola (4 lettere + 6 cifre, anche con lo spazio: «Agenzia XXXX 999999»
+      // nel Portale dei pagamenti, 24/12), in qualunque testo della pagina.
+      {
+        const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode())
+          if (/\b[A-Z]{4} ?\d{6}\b/.test(n.textContent ?? "")) setText(n, (n.textContent ?? "").replace(/\b[A-Z]{4} ?\d{6}\b/g, "[UTENZA]"));
       }
       // Codici identificativi dell'utenza fuori dalle tabelle (es. codice per il Call Center «999.999.999», 24/12).
       for (const e of Array.from(document.querySelectorAll("body *"))) {
