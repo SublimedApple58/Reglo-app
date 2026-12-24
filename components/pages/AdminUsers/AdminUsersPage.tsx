@@ -7,6 +7,7 @@ import { useAtomValue } from "jotai";
 import { companyAtom } from "@/atoms/company.store";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { LineIcon } from "@/components/ui/line-icon";
+import { DataBody, DataList, DataRow, DataTable, PersonCell } from "@/components/ui/v2/data";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { CloseGlyph, EmptyState } from "@/components/ui/v2";
 import { FilterChip } from "@/components/ui/v2/filter-chip";
@@ -248,6 +249,9 @@ export function AdminUsersPage({
   const invited = users.filter((u) => u.status === "invited").length;
   // niente colonna vuota (es. filtro «Istruttore»)
   const anyLicense = users.some((u) => (u.autoscuolaRole ?? "STUDENT") === "STUDENT" && licenseLabelOf(u));
+  const licenseOf = (u: (typeof users)[number]) => ((u.autoscuolaRole ?? "STUDENT") === "STUDENT" ? licenseLabelOf(u) : null);
+  // gli inviti da accettare in cima
+  const sorted = [...users.filter((u) => u.status === "invited"), ...users.filter((u) => u.status !== "invited")];
 
   return (
     <div className="w-full" data-testid="admin-users-page">
@@ -349,74 +353,46 @@ export function AdminUsersPage({
           <p className="mt-1 text-t-meta tabular-nums text-ink">{invited === 1 ? "1 invito da accettare" : `${invited} inviti da accettare`}</p>
         ) : null}
 
-        {/* Piano ui/009: sul desktop una tabella (gli inviti in cima), sul telefono le righe. */}
-        {users.length ? (
-          <table className={cn("v2-table mt-8 hidden w-full border-collapse text-left transition-opacity duration-200 ease-v2 lg:table", isRefetching && "pointer-events-none opacity-60")} data-testid="admin-users-table">
-            <thead>
-              <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
-                <th className="py-3 pr-4 font-normal">Utente</th>
-                <th className="py-3 pr-4 font-normal">Ruolo</th>
-                {anyLicense ? <th className="py-3 pr-4 font-normal">Patente</th> : null}
-                {/* «Attivo» è la regola: la colonna c'è solo con un invito aperto */}
-                {invited ? <th className="py-3 font-normal">Stato</th> : null}
-              </tr>
-            </thead>
-            <tbody>
-              {[...users.filter((u) => u.status === "invited"), ...users.filter((u) => u.status !== "invited")].map((user) => {
-                const role = user.autoscuolaRole ?? "STUDENT";
-                const lic = role === "STUDENT" ? licenseLabelOf(user) : null;
-                return (
-                  <tr
-                    key={user.id}
-                    onClick={() => openDetail(user)}
-                    className="v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink"
-                  >
-                    <td className="py-3 pr-4">
-                      <span className="flex items-center gap-3">
-                        <NameAvatar name={user.name} userId={user.id} size={40} />
-                        <span className="truncate">{user.name}</span>
-                      </span>
-                    </td>
-                    <td className="py-3 pr-4">{ROLE_LABELS[role]}</td>
-                    {anyLicense ? <td className="py-3 pr-4 text-ink-2">{lic}</td> : null}
-                    {invited ? <td className="py-3">{user.status === "invited" ? "Invito da accettare" : null}</td> : null}
-                  </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        ) : null}
-
-        {/* Righe — restano visibili (attenuate) durante il refetch */}
-        <div className={cn("mt-6 grid grid-cols-1 gap-x-12 transition-opacity duration-200 ease-v2", users.length && "lg:hidden", isRefetching && "pointer-events-none opacity-60")}>
+        {/* Più dati da confrontare (ruolo, patente, invito): tabella; sul telefono la lista. Restano visibili (attenuati) durante il refetch */}
+        <DataBody className={cn("transition-opacity duration-200 ease-v2", isRefetching && "pointer-events-none opacity-60")}>
           {users.length ? (
-            users.map((user) => {
-              const role = user.autoscuolaRole ?? "STUDENT";
-              const lic = role === "STUDENT" ? licenseLabelOf(user) : null;
-              return (
-                <button
-                  key={user.id}
-                  type="button"
-                  onClick={() => openDetail(user)}
-                  className="-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3.5 text-left transition-colors duration-150 ease-v2 hover:bg-tile active:scale-[0.995]"
-                >
-                  <NameAvatar name={user.name} userId={user.id} size={48} />
-                  {/* riga del mobile: nome e UNA riga (ruolo · patente, o l'invito in nero); l'email sta nel dettaglio */}
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[16px] leading-5 text-ink">{user.name}</span>
-                    <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">
-                      {ROLE_LABELS[role]}
-                      {user.status === "invited" ? <span className="text-ink"> · Invito da accettare</span> : lic ? ` · ${lic}` : null}
-                    </span>
-                  </span>
-                  <IconChevronRight aria-hidden size={20} stroke={1.6} className="text-ink-3" />
-                </button>
-              );
-            })
+            <>
+              <DataTable
+                className="max-lg:hidden"
+                testId="admin-users-table"
+                rows={sorted}
+                rowKey={(u) => u.id}
+                onRow={openDetail}
+                cols={[
+                  { key: "name", label: "Utente", width: "50%", cell: (u) => <PersonCell face={<NameAvatar name={u.name} userId={u.id} size={40} />} name={u.name} /> },
+                  { key: "role", label: "Ruolo", width: "22%", cell: (u) => ROLE_LABELS[u.autoscuolaRole ?? "STUDENT"] },
+                  ...(anyLicense ? [{ key: "license", label: "Patente", muted: true, cell: licenseOf }] : []),
+                  // «Attivo» è la regola: la colonna c'è solo con un invito aperto
+                  ...(invited ? [{ key: "status", label: "Stato", cell: (u: (typeof users)[number]) => (u.status === "invited" ? "Invito da accettare" : null) }] : []),
+                ]}
+              />
+              <DataList className="lg:hidden">
+                {sorted.map((u) => (
+                  <DataRow
+                    key={u.id}
+                    face={<NameAvatar name={u.name} userId={u.id} size={48} />}
+                    title={u.name}
+                    // nome e UNA riga (ruolo · patente, o l'invito in nero); l'email sta nel dettaglio
+                    sub={
+                      <>
+                        {ROLE_LABELS[u.autoscuolaRole ?? "STUDENT"]}
+                        {u.status === "invited" ? <span className="text-ink"> · Invito da accettare</span> : licenseOf(u) ? ` · ${licenseOf(u)}` : null}
+                      </>
+                    }
+                    onClick={() => openDetail(u)}
+                  />
+                ))}
+              </DataList>
+            </>
           ) : (
             <EmptyState icon="persone" title="Nessun utente" text={initialQuery ? `Nessun risultato per «${initialQuery}».` : undefined} />
           )}
-        </div>
+        </DataBody>
 
         {/* Pagine: in fondo, come una tabella di Airbnb */}
         {totalPages > 1 && (

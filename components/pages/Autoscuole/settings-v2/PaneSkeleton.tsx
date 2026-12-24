@@ -8,6 +8,7 @@
  */
 
 import * as React from "react";
+import { DataBody, DataList } from "@/components/ui/v2/data";
 import { useSearchParams } from "next/navigation";
 
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
@@ -274,16 +275,18 @@ function PeopleList({ kind }: { kind: "instructors" | "vehicles" }) {
   const thumb = people ? <SkCircle size={48} /> : <SkBlock className="h-12 w-16 shrink-0 !rounded-[10px]" />;
   return (
     <div>
-      <div className="mb-6 flex min-h-12 items-center justify-between gap-4">
+      <div className="flex min-h-12 items-center justify-between gap-4">
         <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">{people ? "Istruttori" : "Veicoli"}</h2>
         <div className="flex items-center gap-3">
           {people ? <SkCircle size={40} /> : null}
           <SkBlock className="h-12 w-[190px] !rounded-[12px] max-sm:w-[128px]" />
         </div>
       </div>
-      {shape.lead ? <SkBlock className="mb-8 h-[168px] !rounded-card max-sm:h-[192px] lg:h-20" /> : null}
+      <DataBody>
+      {shape.lead ? <SkBlock className="h-[168px] !rounded-card max-sm:h-[192px] lg:h-20" /> : null}
+      <DataList>
       {Array.from({ length: Math.min(Math.max(shape.n, 1), 9) }, (_, i) => (
-        <div key={i} className="flex min-h-20 items-center gap-4 border-b border-[#ebebeb] py-3">
+        <div key={i} className="v2-item">
           {thumb}
           <span className="min-w-0 flex-1">
             <span className="block text-[16px] leading-5">
@@ -295,6 +298,8 @@ function PeopleList({ kind }: { kind: "instructors" | "vehicles" }) {
           </span>
         </div>
       ))}
+      </DataList>
+      </DataBody>
     </div>
   );
 }

@@ -9,8 +9,9 @@
 
 import * as React from "react";
 
-import { Btn, Face, IcoChev, IcoPlus, Row, Rows } from "@/components/agenda-v3/kit";
+import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
+import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, SELECT_COL, type DataCol } from "@/components/ui/v2/data";
 import { SkBar, SkBlock, SkCircle, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
@@ -39,12 +40,6 @@ import s from "./students.module.css";
 
 const PAGE = 50;
 
-const CheckMark = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 12 5 5 9-10" />
-  </svg>
-);
-
 export function Empty({ title, sub }: { title: string; sub?: string }) {
   return (
     <div className={cn(s.empty, s.fadeIn)}>
@@ -54,379 +49,244 @@ export function Empty({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
-/* ── lista di una fase ──────────────────────────────────────────────────── */
-
-
-export function PhaseList({
-  phase,
-  list,
-  order,
-  instructors,
-  canSelect,
-  selected,
-  onToggle,
-  onToggleAll,
-  onOpen,
-  emptyTitle,
-}: {
-  phase: PhaseView;
-  list: Student[];
-  order: StudentNameOrder;
-  instructors: Map<string, string>;
-  /** La fase permette la selezione (caselle al passaggio, barra delle azioni). */
-  canSelect: boolean;
-  selected: ReadonlySet<string>;
-  onToggle: (id: string) => void;
-  onToggleAll: (ids: string[] | null) => void;
-  onOpen: (id: string) => void;
-  emptyTitle: string;
-}) {
-  const [shown, setShown] = React.useState(PAGE);
-  React.useEffect(() => setShown(PAGE), [phase]);
-  const desktop = useIsDesktop();
-  if (!list.length) return <Empty title={emptyTitle} />;
-  if (desktop)
-    return (
-      <StudentsTable
-        phase={phase}
-        list={list}
-        order={order}
-        instructors={instructors}
-        canSelect={canSelect}
-        selected={selected}
-        onToggle={onToggle}
-        onToggleAll={onToggleAll}
-        onOpen={onOpen}
-        shown={shown}
-        onMore={() => setShown((n) => n + PAGE)}
-      />
-    );
-  const visible = list.slice(0, shown);
-  const selecting = selected.size > 0;
-  return (
-    <div className={cn(s.list, s.fadeIn)}>
-      {visible.map((st) => (
-        <StudentRow
-          key={st.id}
-          st={st}
-          phase={phase}
-          order={order}
-          instructors={instructors}
-          canSelect={canSelect}
-          selecting={selecting}
-          on={selected.has(st.id)}
-          onToggle={onToggle}
-          onOpen={onOpen}
-        />
-      ))}
-      {list.length > shown && (
-        <div className={s.more}>
-          <Btn variant="secondary" onClick={() => setShown((n) => n + PAGE)}>
-            Mostra altri {Math.min(PAGE, list.length - shown)}
-          </Btn>
-        </div>
-      )}
-    </div>
-  );
-}
-
-type SortCol = "name" | "path" | "progress" | "instructor" | "todo";
-
-/** Casella di selezione 24 (mobile v2): accesa = lime pieno con la spunta verde scuro (il lime non tocca il nero). */
-function SelectBox({ on, mixed, visible, label, onClick }: { on: boolean; mixed?: boolean; visible: boolean; label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      role="checkbox"
-      aria-checked={mixed ? "mixed" : on}
-      aria-label={label}
-      onClick={(e) => {
-        e.stopPropagation();
-        onClick();
-      }}
-      className={cn(s.cb, s.cbBtn, (on || mixed) && s.cbOn, visible || on || mixed ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus-visible:opacity-100")}
-    >
-      {on ? <CheckMark /> : mixed ? <span className={s.cbDash} /> : null}
-    </button>
-  );
-}
-
-/**
- * Piano ui/009: sul desktop gli allievi sono una tabella con colonne ordinabili; sul telefono restano righe.
- * Selezione (review 23/12/2026): la casella compare passando sulla riga; dalla prima scelta le caselle restano
- * visibili, la riga intera seleziona e in fondo sale la barra delle azioni. Niente modalità nascoste nei menu.
+/* ── gli allievi: lista o tabella ───────────────────────────────────────── */
+/*
+ * Regola unica (Tiziano, 24/12/2026; componenti in `components/ui/v2/data.tsx`):
+ * - LISTA dove di ognuno conta un solo dato: In attesa (quando si è iscritto), Teoria (l'esame),
+ *   Patentati, Pronti per l'esame (le ore), Guide da pagare (quante), Ex allievi;
+ * - TABELLA dove ci sono più dati da confrontare: Pratica (patente, ore, istruttore, da fare) e
+ *   Cancellazioni tardive (guida, cosa è successo, istruttore).
+ * Sul telefono è sempre una lista.
  */
-function StudentsTable({
-  phase,
-  list,
-  order,
-  instructors,
-  canSelect,
-  selected,
-  onToggle,
-  onToggleAll,
-  onOpen,
-  shown,
-  onMore,
-}: {
-  phase: PhaseView;
-  list: Student[];
-  order: StudentNameOrder;
-  instructors: Map<string, string>;
-  canSelect: boolean;
+
+export type Selection = {
   selected: ReadonlySet<string>;
   onToggle: (id: string) => void;
-  onToggleAll: (ids: string[] | null) => void;
-  onOpen: (id: string) => void;
-  shown: number;
-  onMore: () => void;
-}) {
-  const [sort, setSort] = React.useState<{ col: SortCol; dir: 1 | -1 } | null>(null);
-  const selecting = canSelect && selected.size > 0;
-  const progressOf = (st: Student) =>
-    phase === "teoria" ? theoryOf(st).label : phase === "attesa" ? `Iscritto il ${dayMonth(st.createdAt)}` : hoursOf(st).label;
-  const progressKey = (st: Student): number | string =>
-    phase === "teoria" ? (st.theoryExamAt ? new Date(st.theoryExamAt).getTime() : Number.MAX_SAFE_INTEGER) : phase === "attesa" ? new Date(st.createdAt).getTime() : hoursOf(st).ratio;
-  const instructorOf = (st: Student) => (st.assignedInstructorId ? instructors.get(st.assignedInstructorId) ?? "" : "");
-  const key = (st: Student, col: SortCol): number | string => {
-    switch (col) {
-      case "name":
-        return nameOf(st, order).toLocaleLowerCase("it");
-      case "path":
-        return st.licenseCategory ? pathLabel(st) : "~";
-      case "progress":
-        return progressKey(st);
-      case "instructor":
-        return instructorOf(st).toLocaleLowerCase("it") || "~";
-      case "todo":
-        return urgentOf(st) ? 0 : 1;
-    }
-  };
-  const rows = sort
-    ? [...list].sort((a, b) => {
-        const x = key(a, sort.col);
-        const y = key(b, sort.col);
-        return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
-      })
-    : list;
-  const visible = rows.slice(0, shown);
-  // mai una colonna di soli vuoti: Istruttore e Da fare ci sono solo se servono a qualcuno della fase
-  const showInstructor = list.some((st) => instructorOf(st));
-  const showTodo = list.some((st) => urgentOf(st));
-  const cols: Array<{ col: SortCol; label: string }> = [
-    { col: "name", label: "Allievo" },
-    { col: "path", label: "Patente" },
-    { col: "progress", label: phase === "teoria" ? "Esame di teoria" : phase === "attesa" ? "Iscrizione" : "Ore di guida" },
-    ...(showInstructor ? [{ col: "instructor" as const, label: "Istruttore" }] : []),
-    ...(showTodo ? [{ col: "todo" as const, label: "Da fare" }] : []),
-  ];
-  const toggle = (col: SortCol) =>
-    setSort((cur) => (cur?.col === col ? { col, dir: cur.dir === 1 ? -1 : 1 } : { col, dir: 1 }));
-  const allOn = list.length > 0 && list.every((st) => selected.has(st.id));
-  return (
-    <div className={s.fadeIn}>
-      <table className="v2-table mt-4 w-full table-fixed border-collapse text-left" data-testid="students-table">
-        <colgroup>
-          {canSelect ? <col style={{ width: SELECT_COL }} /> : null}
-          {/* review 1b: Patente, Ore e Istruttore strette, «Da fare» prende il resto e non si taglia */}
-          <col style={{ width: showTodo ? "25%" : "32%" }} />
-          <col style={{ width: showTodo ? "13%" : "18%" }} />
-          <col style={{ width: showInstructor || showTodo ? (phase === "teoria" ? "17%" : "11%") : undefined }} />
-          {showInstructor ? <col style={{ width: showTodo ? "15%" : undefined }} /> : null}
-          {showTodo ? <col /> : null}
-        </colgroup>
-        <thead>
-          <tr className="group border-b border-[#ebebeb]">
-            {canSelect ? (
-              <th className="py-3 align-middle">
-                <SelectBox
-                  on={allOn}
-                  mixed={selecting && !allOn}
-                  visible={selecting}
-                  label={allOn ? "Togli la selezione" : "Seleziona tutti"}
-                  onClick={() => onToggleAll(allOn ? null : list.map((st) => st.id))}
-                />
-              </th>
-            ) : null}
-            {cols.map((c) => (
-              <th key={c.col} className="py-3 pr-4 font-normal" aria-sort={sort?.col === c.col ? (sort.dir === 1 ? "ascending" : "descending") : undefined}>
-                <button
-                  type="button"
-                  onClick={() => toggle(c.col)}
-                  className={cn(
-                    "inline-flex cursor-pointer items-center gap-1 text-[14px] leading-[18px] transition-colors duration-150 hover:text-ink",
-                    sort?.col === c.col ? "text-ink" : "text-ink-2",
-                  )}
-                >
-                  {c.label}
-                  <span className={cn("inline-block w-3 text-[10px] transition-opacity duration-150", sort?.col === c.col ? "opacity-100" : "opacity-0")}>
-                    {sort?.dir === -1 ? "▼" : "▲"}
-                  </span>
-                </button>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {visible.map((st) => {
-            const name = nameOf(st, order);
-            const todo = urgentOf(st);
-            const on = selected.has(st.id);
-            return (
-              <tr
-                key={st.id}
-                aria-selected={canSelect ? on : undefined}
-                data-on={on || undefined}
-                onPointerEnter={selecting ? undefined : () => prefetchProfile(st.id)}
-                onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
-                className={cn(
-                  "group v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink",
-                )}
-              >
-                {canSelect ? (
-                  <td className="py-3 align-middle">
-                    <SelectBox on={on} visible={selecting} label={`Seleziona ${name}`} onClick={() => onToggle(st.id)} />
-                  </td>
-                ) : null}
-                <td className="py-3 pr-4">
-                  <span className="flex min-w-0 items-center gap-3">
-                    <Face name={name} userId={st.id} size={40} />
-                    <TruncText text={name} />
-                  </span>
-                </td>
-                <Cell className="text-ink-2">{st.licenseCategory ? pathLabel(st) : "—"}</Cell>
-                <Cell className="tabular-nums">{progressOf(st)}</Cell>
-                {showInstructor ? <Cell className="text-ink-2">{instructorOf(st) || "—"}</Cell> : null}
-                {showTodo ? (
-                  <td className="py-3 pr-0">
-                    {todo ? (
-                      <span className="flex min-w-0 items-center gap-2">
-                        {isGoodNews(st) ? <span aria-hidden className={s.okDot} /> : null}
-                        <TruncText text={todo} />
-                      </span>
-                    ) : null}
-                  </td>
-                ) : null}
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      {rows.length > shown && (
-        <div className={s.more}>
-          <Btn variant="secondary" onClick={onMore}>
-            Mostra altri {Math.min(PAGE, rows.length - shown)}
-          </Btn>
-        </div>
-      )}
-    </div>
-  );
+  onAll: (ids: string[] | null) => void;
+};
+
+/** «Mostra altri 50» in fondo; cambiando vista si riparte dai primi (il componente è della vista). */
+function usePaged(total: number) {
+  const [shown, setShown] = React.useState(PAGE);
+  const more =
+    total > shown ? (
+      <div className={s.more}>
+        <Btn variant="secondary" onClick={() => setShown((n) => n + PAGE)}>
+          Mostra altri {Math.min(PAGE, total - shown)}
+        </Btn>
+      </div>
+    ) : null;
+  return { shown, more };
 }
 
-/** Testo di cella che non si taglia mai di netto: puntini e, solo se tagliato, il tooltip col testo intero. */
-function TruncText({ text, className }: { text: string; className?: string }) {
-  const ref = React.useRef<HTMLSpanElement>(null);
-  const [cut, setCut] = React.useState(false);
-  return (
-    <span
-      ref={ref}
-      className={cn("block min-w-0 overflow-hidden text-ellipsis whitespace-nowrap", className)}
-      title={cut ? text : undefined}
-      onPointerEnter={() => {
-        const el = ref.current;
-        setCut(Boolean(el && el.scrollWidth > el.clientWidth + 1));
-      }}
-    >
-      {text}
-    </span>
-  );
-}
-
-function Cell({ children, className }: { children: string; className?: string }) {
-  return (
-    <td className="py-3 pr-4">
-      <TruncText text={children} className={className} />
-    </td>
-  );
-}
-
-/** Larghezza della colonna delle caselle (tabella vera e skeleton). */
-const SELECT_COL = 44;
+type RowFace = { sub: React.ReactNode; value?: React.ReactNode; strong?: boolean };
 
 const StudentRow = React.memo(function StudentRow({
   st,
-  phase,
   order,
-  instructors,
-  canSelect,
+  look,
   selecting,
   on,
   onToggle,
   onOpen,
 }: {
   st: Student;
-  phase: PhaseView;
   order: StudentNameOrder;
-  instructors: Map<string, string>;
-  canSelect: boolean;
+  look: (st: Student) => RowFace;
   selecting: boolean;
   on: boolean;
-  onToggle: (id: string) => void;
+  onToggle: ((id: string) => void) | null;
   onOpen: (id: string) => void;
 }) {
   const name = nameOf(st, order);
-  const todo = urgentOf(st);
-  // Riga del mobile: volto, nome e UNA riga corta (2-3 informazioni). Se c'è una cosa urgente prende il posto
-  // della patente, in nero a peso regolare; istruttore e guide da pagare stanno nella scheda.
-  const progress =
-    phase === "teoria" ? theoryOf(st).label : phase === "attesa" ? `Iscritto il ${dayMonth(st.createdAt)}` : hoursOf(st).label;
-  const line = [todo ? null : st.licenseCategory ? pathLabel(st) : null, progress].filter(Boolean).join(" · ");
-  void instructors;
+  const r = look(st);
   return (
-    <button
-      type="button"
-      className={cn(s.lrow, on && s.lrowOn)}
-      aria-pressed={canSelect && selecting ? on : undefined}
-      onPointerEnter={selecting ? undefined : () => prefetchProfile(st.id)}
-      onClick={() => (canSelect && selecting ? onToggle(st.id) : onOpen(st.id))}
-    >
-      {/* sul telefono il volto seleziona (come Gmail): un tocco sulla foto e parte la selezione */}
-      <span
-        role={canSelect ? "checkbox" : undefined}
-        aria-checked={canSelect ? on : undefined}
-        aria-label={canSelect ? `Seleziona ${name}` : undefined}
-        onClick={
-          canSelect
-            ? (e) => {
-                e.stopPropagation();
-                onToggle(st.id);
-              }
-            : undefined
-        }
-        className={s.faceSel}
-      >
-        {on ? (
-          <span className={cn(s.cb, s.cbOn, s.cbFace)}>
-            <CheckMark />
-          </span>
-        ) : (
-          <Face name={name} userId={st.id} size={48} />
-        )}
-      </span>
-      <span style={{ minWidth: 0 }}>
-        <span className={s.nm} style={{ display: "block" }}>
-          {name}
-        </span>
-        <span className={s.sub} style={{ display: "block" }}>
-          {todo ? <span className={s.subTodo}>{todo}</span> : null}
-          {todo && line ? " · " : null}
-          {line || (todo ? null : " ")}
-        </span>
-      </span>
-      <IcoChev className={s.chev} />
-    </button>
+    <DataRow
+      face={<Face name={name} userId={st.id} size={48} />}
+      title={name}
+      sub={r.sub}
+      value={r.value}
+      strong={r.strong}
+      select={onToggle ? { on, onToggle: () => onToggle(st.id), label: `Seleziona ${name}` } : undefined}
+      onHover={selecting ? undefined : () => prefetchProfile(st.id)}
+      onClick={() => (selecting && onToggle ? onToggle(st.id) : onOpen(st.id))}
+    />
   );
 });
+
+function StudentList({
+  list,
+  order,
+  look,
+  select,
+  onOpen,
+}: {
+  list: Student[];
+  order: StudentNameOrder;
+  /** Stabile fra i disegni (fuori dal componente o in memo): le righe non si ridisegnano. */
+  look: (st: Student) => RowFace;
+  select?: Selection;
+  onOpen: (id: string) => void;
+}) {
+  const { shown, more } = usePaged(list.length);
+  const selecting = Boolean(select && select.selected.size > 0);
+  return (
+    <div className={s.fadeIn}>
+      <DataList data-testid="students-list">
+        {list.slice(0, shown).map((st) => (
+          <StudentRow
+            key={st.id}
+            st={st}
+            order={order}
+            look={look}
+            selecting={selecting}
+            on={select?.selected.has(st.id) ?? false}
+            onToggle={select?.onToggle ?? null}
+            onOpen={onOpen}
+          />
+        ))}
+      </DataList>
+      {more}
+    </div>
+  );
+}
+
+/** Riga grigia: la cosa urgente in nero, poi patente. */
+function pathSub(st: Student, extra?: string | null) {
+  const todo = urgentOf(st);
+  const rest = [st.licenseCategory ? pathLabel(st) : null, extra].filter(Boolean).join(" · ") || (todo ? "" : contactOf(st));
+  return (
+    <>
+      {todo ? <span className="text-ink">{todo}</span> : null}
+      {todo && rest ? " · " : null}
+      {rest}
+    </>
+  );
+}
+
+const theoryLook = (st: Student): RowFace => {
+  const exam = theoryOf(st);
+  return { sub: pathSub(st), value: exam.label, strong: exam.strong };
+};
+const hoursLook = (st: Student): RowFace => ({ sub: pathSub(st), value: hoursOf(st).label });
+/** Pronti per l'esame: lo dice già la vista, sotto il nome basta la patente. */
+const readyLook = (st: Student): RowFace => ({ sub: st.licenseCategory ? pathLabel(st) : contactOf(st), value: hoursOf(st).label });
+const unpaidLook = (st: Student): RowFace => ({
+  sub: [st.licenseCategory ? pathLabel(st) : null, st.bookingBlocked ? "prenotazioni bloccate" : null].filter(Boolean).join(" · ") || contactOf(st),
+  value: st.manualUnpaidLabel || (st.manualUnpaid === 1 ? "1 guida" : `${st.manualUnpaid ?? 0} guide`),
+  strong: true,
+});
+
+/** In Teoria prima gli esami che arrivano, dal più vicino; poi chi deve fissarlo, infine i passati. */
+function byExam(list: Student[]) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const rank = (st: Student) => {
+    const at = st.theoryExamAt ? new Date(st.theoryExamAt).getTime() : NaN;
+    return Number.isNaN(at) ? Number.MAX_SAFE_INTEGER - 1 : at < today ? Number.MAX_SAFE_INTEGER : at;
+  };
+  return [...list].sort((a, b) => rank(a) - rank(b));
+}
+
+export function PhaseList({
+  phase,
+  list,
+  sort,
+  order,
+  instructors,
+  select,
+  onOpen,
+  emptyTitle,
+}: {
+  phase: PhaseView;
+  list: Student[];
+  sort: "recent" | "name";
+  order: StudentNameOrder;
+  instructors: Map<string, string>;
+  select?: Selection;
+  onOpen: (id: string) => void;
+  emptyTitle: string;
+}) {
+  const desktop = useIsDesktop();
+  const rows = React.useMemo(() => (phase === "teoria" && sort === "recent" ? byExam(list) : list), [phase, sort, list]);
+  if (!list.length) return <Empty title={emptyTitle} />;
+  if (phase === "pratica" && desktop) return <PracticeTable list={list} order={order} instructors={instructors} select={select} onOpen={onOpen} />;
+  return <StudentList list={rows} order={order} look={phase === "teoria" ? theoryLook : hoursLook} select={select} onOpen={onOpen} />;
+}
+
+/** Pronti per l'esame e Guide da pagare: liste, conta un solo dato. */
+export function OpsList({ kind, list, order, select, onOpen }: { kind: LeadFilter; list: Student[]; order: StudentNameOrder; select?: Selection; onOpen: (id: string) => void }) {
+  if (!list.length) return <Empty title={kind === "ready" ? "Nessuno pronto per l'esame" : "Nessuna guida da pagare"} />;
+  return <StudentList list={list} order={order} look={kind === "ready" ? readyLook : unpaidLook} select={select} onOpen={onOpen} />;
+}
+
+/** La Pratica: più dati da confrontare, quindi tabella con le colonne ordinabili. */
+function PracticeTable({
+  list,
+  order,
+  instructors,
+  select,
+  onOpen,
+}: {
+  list: Student[];
+  order: StudentNameOrder;
+  instructors: Map<string, string>;
+  select?: Selection;
+  onOpen: (id: string) => void;
+}) {
+  const { shown, more } = usePaged(list.length);
+  const cols = React.useMemo(() => {
+    const instructorOf = (st: Student) => (st.assignedInstructorId ? instructors.get(st.assignedInstructorId) ?? "" : "");
+    // mai una colonna di soli vuoti: Istruttore e Da fare ci sono solo se servono a qualcuno
+    const showInstructor = list.some((st) => instructorOf(st));
+    const showTodo = list.some((st) => urgentOf(st));
+    const c: Array<DataCol<Student>> = [
+      {
+        key: "name",
+        label: "Allievo",
+        width: showTodo ? "26%" : "34%",
+        sortBy: (st) => nameOf(st, order).toLocaleLowerCase("it"),
+        cell: (st) => <PersonCell face={<Face name={nameOf(st, order)} userId={st.id} size={40} />} name={nameOf(st, order)} />,
+      },
+      { key: "path", label: "Patente", width: "15%", muted: true, sortBy: (st) => (st.licenseCategory ? pathLabel(st) : "~"), cell: (st) => (st.licenseCategory ? pathLabel(st) : "—") },
+      { key: "progress", label: "Ore di guida", width: "13%", sortBy: (st) => hoursOf(st).ratio, cell: (st) => <span className="tabular-nums">{hoursOf(st).label}</span> },
+    ];
+    if (showInstructor) c.push({ key: "instructor", label: "Istruttore", width: showTodo ? "17%" : undefined, muted: true, sortBy: (st) => instructorOf(st).toLocaleLowerCase("it") || "~", cell: (st) => instructorOf(st) || "—" });
+    if (showTodo)
+      c.push({
+        key: "todo",
+        label: "Da fare",
+        sortBy: (st) => (urgentOf(st) ? 0 : 1),
+        cell: (st) => {
+          const todo = urgentOf(st);
+          if (!todo) return null;
+          return (
+            <>
+              {isGoodNews(st) ? <span aria-hidden className={cn(s.okDot, "mr-2 inline-block align-middle")} /> : null}
+              {todo}
+            </>
+          );
+        },
+      });
+    return c;
+  }, [list, order, instructors]);
+  return (
+    <div className={s.fadeIn}>
+      <DataTable
+        testId="students-table"
+        cols={cols}
+        rows={list}
+        rowKey={studentKey}
+        limit={shown}
+        onRow={(st) => onOpen(st.id)}
+        onHover={(st) => prefetchProfile(st.id)}
+        select={select ? { ...select, label: (st) => `Seleziona ${nameOf(st, order)}` } : undefined}
+      />
+      {more}
+    </div>
+  );
+}
+const studentKey = (st: Student) => st.id;
 
 /** Una buona notizia (pronto per l'esame): il pallino lime davanti, il solo accento della riga. */
 function isGoodNews(st: Student) {
@@ -569,45 +429,34 @@ export function AwaitingList({
   if (!list.length) return <Empty title="Nessun allievo in attesa" sub="Chi si iscrive dall'app e aspetta una licenza quiz compare qui." />;
   const noSeats = quiz !== null && quiz.available <= 0;
   return (
-    <div className={cn(s.list, s.fadeIn)}>
-      {list.map((st) => {
-        const name = nameOf(st, order);
-        return (
-          <div
-            key={st.id}
-            className={cn(s.trow, s.trowWait, s.trowClick)}
-            role="button"
-            tabIndex={0}
-            onClick={() => onOpen(st.id)}
-            onKeyDown={(e) => (e.key === "Enter" ? onOpen(st.id) : undefined)}
-          >
-            <Face name={name} userId={st.id} size={48} />
-            <span style={{ minWidth: 0 }}>
-              <span className={s.nm} style={{ display: "block" }}>
-                {name}
-              </span>
-              <span className={s.sub} style={{ display: "block" }}>
-                {[st.licenseCategory, st.transmission === "automatic" ? "automatico" : st.transmission ? "manuale" : null]
-                  .filter(Boolean)
-                  .join(" · ") || contactOf(st)}
-              </span>
-            </span>
-            <span className={s.state}>Iscritto il {dayMonth(st.createdAt)}</span>
-            <span className={s.trowActs} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-              <Btn
-                variant="secondary"
-                className={s.smBtn}
-                disabled={noSeats}
-                loading={granting === st.id}
-                title={noSeats ? "Nessuna licenza disponibile" : undefined}
-                onClick={() => onGrant(st.id)}
-              >
-                Assegna quiz
-              </Btn>
-            </span>
-          </div>
-        );
-      })}
+    <div className={s.fadeIn}>
+      <DataList>
+        {list.map((st) => {
+          const name = nameOf(st, order);
+          return (
+            <DataRow
+              key={st.id}
+              face={<Face name={name} userId={st.id} size={48} />}
+              title={name}
+              sub={`Iscritto il ${dayMonth(st.createdAt)}${st.licenseCategory ? ` · ${pathLabel(st)}` : ""}`}
+              onHover={() => prefetchProfile(st.id)}
+              onClick={() => onOpen(st.id)}
+              action={
+                <Btn
+                  variant="secondary"
+                  className={s.smBtn}
+                  disabled={noSeats}
+                  loading={granting === st.id}
+                  title={noSeats ? "Nessuna licenza disponibile" : undefined}
+                  onClick={() => onGrant(st.id)}
+                >
+                  Assegna quiz
+                </Btn>
+              }
+            />
+          );
+        })}
+      </DataList>
     </div>
   );
 }
@@ -647,45 +496,12 @@ export function TodayView({
   const { ready, notReady, toReview, expiring, sentBack } = todo;
   if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length)
     return <Empty title="Niente da fare oggi" sub="Fascicoli da guardare e scadenze compaiono qui." />;
-  const nm = (p: TodoPerson) => formatStudentName(p, order) || p.name;
-  const person = (p: TodoPerson, sub: React.ReactNode, actions?: React.ReactNode) => {
-    const name = nm(p);
-    const body = (
-      <>
-        <Face name={name} size={48} />
-        <span style={{ minWidth: 0 }}>
-          <span className={s.nm} style={{ display: "block" }}>
-            {name}
-          </span>
-          <span className={s.sub} style={{ display: "block" }}>
-            {sub}
-          </span>
-        </span>
-      </>
-    );
-    return actions ? (
-      <div
-        key={p.studentId}
-        className={cn(s.trow, s.trowClick)}
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpen(p.studentId)}
-        onKeyDown={(e) => (e.key === "Enter" ? onOpen(p.studentId) : undefined)}
-      >
-        {body}
-        <span className={s.trowActs} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-          {actions}
-        </span>
-      </div>
-    ) : (
-      <button key={p.studentId} type="button" className={s.trow} onClick={() => onOpen(p.studentId)}>
-        {body}
-        <IcoChev className={s.chev} />
-      </button>
-    );
+  const person = (p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
+    const name = formatStudentName(p, order) || p.name;
+    return <DataRow key={p.studentId} face={<Face name={name} size={48} />} title={name} sub={sub} action={action} onClick={() => onOpen(p.studentId)} />;
   };
   return (
-    <div className={cn(s.list, s.fadeIn)}>
+    <DataBody className={cn("!mt-0", s.fadeIn)}>
       {ready.length > 0 && (
         <div className={s.hero}>
           <div className={s.heroTx}>
@@ -697,54 +513,44 @@ export function TodayView({
           </Btn>
         </div>
       )}
-      <Section title="Pronti" n={ready.length}>
-      {ready.map((p) =>
-        person(
-          p,
-          "Fascicolo completo",
-          <Btn variant="secondary" className={s.smBtn} onClick={() => onGiveGo([p])}>
-            Dai il via
-          </Btn>,
-        ),
-      )}
-      </Section>
-      <Section title="Da guardare" n={toReview.length}>
-      {toReview.map((p) => person(p, p.reason))}
-      </Section>
-      <Section title="In scadenza" n={expiring.length}>
-      {expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}
-      </Section>
-      <Section title="Via in sospeso" n={notReady.length}>
-      {notReady.map((p) => person(p, p.what))}
-      </Section>
-      <Section title="In attesa dell'allievo" n={sentBack.length}>
-      {sentBack.map((p) =>
-        person(
-          p,
-          `${p.what} · ${p.since.toLowerCase()}`,
-          p.canRevoke ? (
-            <Btn variant="secondary" className={s.smBtn} onClick={() => onBlock(p)}>
-              Blocca app
-            </Btn>
-          ) : undefined,
-        ),
-      )}
-      </Section>
-    </div>
-  );
-}
-
-/** Una sezione della lista: titolo e righe insieme; senza righe non c'è. */
-function Section({ title, n, children }: { title: string; n: number; children: React.ReactNode }) {
-  if (!n) return null;
-  return (
-    <section>
-      <div className={s.grp}>
-        <b>{title}</b>
-        <span className={s.num}>{n}</span>
-      </div>
-      {children}
-    </section>
+      <DataSection title="Pronti" n={ready.length}>
+        <DataList>
+          {ready.map((p) =>
+            person(
+              p,
+              "Fascicolo completo",
+              <Btn variant="secondary" className={s.smBtn} onClick={() => onGiveGo([p])}>
+                Dai il via
+              </Btn>,
+            ),
+          )}
+        </DataList>
+      </DataSection>
+      <DataSection title="Da guardare" n={toReview.length}>
+        <DataList>{toReview.map((p) => person(p, p.reason))}</DataList>
+      </DataSection>
+      <DataSection title="In scadenza" n={expiring.length}>
+        <DataList>{expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}</DataList>
+      </DataSection>
+      <DataSection title="Via in sospeso" n={notReady.length}>
+        <DataList>{notReady.map((p) => person(p, p.what))}</DataList>
+      </DataSection>
+      <DataSection title="In attesa dell'allievo" n={sentBack.length}>
+        <DataList>
+          {sentBack.map((p) =>
+            person(
+              p,
+              `${p.what} · ${p.since.toLowerCase()}`,
+              p.canRevoke ? (
+                <Btn variant="secondary" className={s.smBtn} onClick={() => onBlock(p)}>
+                  Blocca app
+                </Btn>
+              ) : undefined,
+            ),
+          )}
+        </DataList>
+      </DataSection>
+    </DataBody>
   );
 }
 
@@ -775,7 +581,6 @@ const dayLong = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { wee
 const dayShort = (iso: string) => new Date(iso).toLocaleDateString("it-IT", { weekday: "short", day: "numeric", month: "short" });
 const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 const hm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
-const WEEKDAY_DATE = (iso: string) => `${dayLong(iso)}, ${hm(iso)}`;
 const dateTime = (iso: string) => `${new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}, ${hm(iso)}`;
 
 const span = (minutes: number) => {
@@ -820,177 +625,76 @@ export function LateView({
   const desktop = useIsDesktop();
   if (!items.length && !decided.length) return <Empty title="Tutto in ordine" sub="Nessuna cancellazione tardiva da decidere." />;
   const nameOfLate = (n: string | null) => (n ? formatStoredName(n, order) : "Allievo sconosciuto");
-  if (desktop)
-    return (
-      <div className={s.fadeIn}>
-        {items.length > 0 && (
-          <>
-            <div className={s.grp} style={{ marginTop: 28 }}>
-              <b>Da decidere</b>
-              <span className={s.num}>{items.length}</span>
-            </div>
-            <table className="v2-table w-full table-fixed border-collapse text-left" data-testid="late-table">
-              <colgroup>
-                <col style={{ width: "28%" }} />
-                <col style={{ width: "24%" }} />
-                <col style={{ width: "26%" }} />
-                <col />
-                <col style={{ width: 32 }} />
-              </colgroup>
-              <thead>
-                <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
-                  <th className="py-3 pr-4 font-normal">Allievo</th>
-                  <th className="py-3 pr-4 font-normal">Guida</th>
-                  <th className="py-3 pr-4 font-normal">Cosa è successo</th>
-                  <th className="py-3 pr-4 font-normal">Istruttore</th>
-                  <th aria-label="Apri" />
-                </tr>
-              </thead>
-              <tbody>
-                {items.map((c) => {
-                  const name = nameOfLate(c.studentName);
-                  return (
-                    <tr
-                      key={c.id}
-                      onClick={() => onDetail(c)}
-                      data-on={openId === c.id || undefined}
-                      className={cn(
-                        "v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink",
-                      )}
-                    >
-                      <td className="py-3 pr-4">
-                        <span className="flex min-w-0 items-center gap-3">
-                          <Face name={name} userId={c.studentId} size={40} />
-                          <span className="min-w-0">
-                            <span className="block truncate">{name}</span>
-                            {c.studentLateCancellationsCount > 1 ? (
-                              <span className="block truncate text-[14px] leading-[18px] text-ink-2">{c.studentLateCancellationsCount} in 4 settimane</span>
-                            ) : null}
-                          </span>
-                        </span>
-                      </td>
-                      <td className="py-3 pr-4">
-                        <span className="block truncate">{cap(dayShort(c.startsAt))}, {hm(c.startsAt)}</span>
-                        <span className="block truncate text-[14px] leading-[18px] text-ink-2">
-                          {lessonType(c.lessonType)} · {c.durationMinutes} min
-                        </span>
-                      </td>
-                      <td className="py-3 pr-4">
-                        <span className="block truncate">{happened(c)}</span>
-                        <span className="block truncate text-[14px] leading-[18px] text-ink-2">
-                          {c.kind === "no_show" ? (c.creditApplied ? "Coperta da credito" : "Guida persa") : [minNotice(c), c.creditApplied ? "coperta da credito" : null].filter(Boolean).join(" · ")}
-                        </span>
-                      </td>
-                      <td className="truncate py-3 pr-4 text-ink-2">{c.instructorName ?? "—"}</td>
-                      <td className="py-3 text-right">
-                        <IcoChev className={s.chev} />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </>
-        )}
-        {decided.length > 0 && (
-          <>
-            <div className={s.grp}>
-              <b>Decise</b>
-              <span className={s.num}>{decided.length}</span>
-            </div>
-            <table className="v2-table w-full table-fixed border-collapse text-left">
-              <colgroup>
-                <col style={{ width: "28%" }} />
-                <col style={{ width: "24%" }} />
-                <col style={{ width: "26%" }} />
-                <col />
-                <col style={{ width: 32 }} />
-              </colgroup>
-              <tbody>
-                {decided.map((c) => {
-                  const name = nameOfLate(c.studentName);
-                  return (
-                    <tr
-                      key={c.id}
-                      onClick={() => onOpen(c.studentId)}
-                      className="v2-row border-b border-[#ebebeb] text-[16px] leading-5 text-ink"
-                    >
-                      <td className="py-3 pr-4">
-                        <span className="flex min-w-0 items-center gap-3">
-                          <Face name={name} userId={c.studentId} size={40} />
-                          <span className="truncate">{name}</span>
-                        </span>
-                      </td>
-                      <td className="truncate py-3 pr-4">
-                        {cap(dayShort(c.startsAt))}, {hm(c.startsAt)}
-                      </td>
-                      <td className="truncate py-3 pr-4 text-ink-2">{c.kind === "no_show" ? "Assente, senza disdetta" : "Annullata in ritardo"}</td>
-                      <td className="truncate py-3 pr-4 text-ink-2">{c.creditRefunded ? "Credito restituito" : DECIDED[c.action]}</td>
-                      <td className="py-3 text-right">
-                        <IcoChev className={s.chev} />
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </>
-        )}
-      </div>
-    );
+  const personCol = <T extends { studentId: string; studentName: string | null }>(sub?: (c: T) => string | null): DataCol<T> => ({
+    key: "name",
+    label: "Allievo",
+    width: "28%",
+    sortBy: (c) => nameOfLate(c.studentName).toLocaleLowerCase("it"),
+    cell: (c) => <PersonCell face={<Face name={nameOfLate(c.studentName)} userId={c.studentId} size={40} />} name={nameOfLate(c.studentName)} sub={sub?.(c)} />,
+  });
+  const when = (iso: string) => `${cap(dayShort(iso))}, ${hm(iso)}`;
+  const outcome = (c: DecidedLate) => (c.creditRefunded ? "Credito restituito" : DECIDED[c.action]);
+  const face = (c: { studentId: string; studentName: string | null }) => <Face name={nameOfLate(c.studentName)} userId={c.studentId} size={48} />;
   return (
-    <div className={cn(s.list, s.fadeIn)}>
-      {items.length > 0 && (
-        <div className={s.grp} style={{ marginTop: 28 }}>
-          <b>Da decidere</b>
-          <span className={s.num}>{items.length}</span>
-        </div>
-      )}
-      {items.map((c) => {
-        const name = nameOfLate(c.studentName);
-        return (
-          <button key={c.id} type="button" className={cn(s.trow, openId === c.id && s.trowOn)} onClick={() => onDetail(c)}>
-            <Face name={name} userId={c.studentId} size={48} />
-            <span style={{ minWidth: 0 }}>
-              <span className={s.nm} style={{ display: "block" }}>
-                {name}
-              </span>
-              <span className={s.sub} style={{ display: "block" }}>
-                {cap(dayShort(c.startsAt))}, {hm(c.startsAt)} · {happened(c).toLowerCase()}
-              </span>
-            </span>
-            <IcoChev className={s.chev} />
-          </button>
-        );
-      })}
-      {decided.length > 0 && (
-        <>
-          <div className={s.grp}>
-            <b>Decise</b>
-            <span className={s.num}>{decided.length}</span>
-          </div>
-          {decided.map((c) => {
-            const name = nameOfLate(c.studentName);
-            const what = c.kind === "no_show" ? "assente" : "annullata in ritardo";
-            const outcome = c.creditRefunded ? "Credito restituito" : DECIDED[c.action];
-            return (
-              <button key={c.id} type="button" className={s.trow} onClick={() => onOpen(c.studentId)}>
-                <Face name={name} userId={c.studentId} size={48} />
-                <span style={{ minWidth: 0 }}>
-                  <span className={s.nm} style={{ display: "block" }}>
-                    {name}
-                  </span>
-                  <span className={s.sub} style={{ display: "block" }}>
-                    {WEEKDAY_DATE(c.startsAt)} · {what} · {outcome.toLowerCase()}
-                  </span>
-                </span>
-                <IcoChev className={s.chev} />
-              </button>
-            );
-          })}
-        </>
-      )}
-    </div>
+    <DataBody className={cn("!mt-0", s.fadeIn)}>
+      <DataSection title="Da decidere" n={items.length}>
+        {desktop ? (
+          <DataTable<LateCancellation>
+            testId="late-table"
+            rows={items}
+            rowKey={(c) => c.id}
+            isOn={(c) => openId === c.id}
+            onRow={onDetail}
+            cols={[
+              personCol((c) => (c.studentLateCancellationsCount > 1 ? `${c.studentLateCancellationsCount} in 4 settimane` : null)),
+              { key: "when", label: "Guida", width: "24%", sortBy: (c) => c.startsAt, cell: (c) => when(c.startsAt), sub: (c) => `${lessonType(c.lessonType)} · ${c.durationMinutes} min` },
+              {
+                key: "what",
+                label: "Cosa è successo",
+                width: "28%",
+                sortBy: happened,
+                cell: happened,
+                sub: (c) => (c.kind === "no_show" ? (c.creditApplied ? "Coperta da credito" : "Guida persa") : [minNotice(c), c.creditApplied ? "coperta da credito" : null].filter(Boolean).join(" · ")),
+              },
+              { key: "instructor", label: "Istruttore", muted: true, sortBy: (c) => c.instructorName ?? "~", cell: (c) => c.instructorName ?? "—" },
+            ]}
+          />
+        ) : (
+          <DataList>
+            {items.map((c) => (
+              <DataRow key={c.id} face={face(c)} title={nameOfLate(c.studentName)} sub={`${when(c.startsAt)} · ${happened(c).toLowerCase()}`} on={openId === c.id} onClick={() => onDetail(c)} />
+            ))}
+          </DataList>
+        )}
+      </DataSection>
+      <DataSection title="Decise" n={decided.length}>
+        {desktop ? (
+          <DataTable<DecidedLate>
+            rows={decided}
+            rowKey={(c) => c.id}
+            onRow={(c) => onOpen(c.studentId)}
+            cols={[
+              personCol(),
+              { key: "when", label: "Guida", width: "24%", sortBy: (c) => c.startsAt, cell: (c) => when(c.startsAt) },
+              { key: "what", label: "Cosa è successo", width: "28%", cell: (c) => (c.kind === "no_show" ? "Assente, senza disdetta" : "Annullata in ritardo") },
+              { key: "outcome", label: "Decisione", muted: true, sortBy: outcome, cell: outcome },
+            ]}
+          />
+        ) : (
+          <DataList>
+            {decided.map((c) => (
+              <DataRow
+                key={c.id}
+                face={face(c)}
+                title={nameOfLate(c.studentName)}
+                sub={`${when(c.startsAt)} · ${c.kind === "no_show" ? "assente" : "annullata in ritardo"} · ${outcome(c).toLowerCase()}`}
+                onClick={() => onOpen(c.studentId)}
+              />
+            ))}
+          </DataList>
+        )}
+      </DataSection>
+    </DataBody>
   );
 }
 
@@ -1084,7 +788,7 @@ export function FormerView({
   const debtors = rows.filter((r) => r.unpaidCount > 0);
   const unpaid = debtors.reduce((n, r) => n + r.unpaidCount, 0);
   return (
-    <div className={cn(s.list, s.fadeIn)}>
+    <DataBody className={cn("!mt-0", s.fadeIn)}>
       {debtors.length > 0 && (
         <div className={s.hero}>
           <div className={s.heroTx}>
@@ -1095,53 +799,33 @@ export function FormerView({
           </div>
         </div>
       )}
-      {rows.map((r) => {
-        const name = r.name ? formatStoredName(r.name, order) : null;
-        const sub = name
-          ? [`Uscito il ${dayMonth(r.leftAt)}`, REASON[r.reason] ?? null]
-              .filter(Boolean)
-              .join(" · ")
-          : r.lastLessonAt
-            ? `Ultima guida il ${dayMonth(r.lastLessonAt)}`
-            : `Uscito il ${dayMonth(r.leftAt)}`;
-        return (
-          <button
-            key={r.userId}
-            type="button"
-            className={cn(s.trow, openId === r.userId && s.trowOn)}
-            onPointerEnter={() => onHover?.(r.userId)}
-            onClick={() => onOpen(r.userId)}
-          >
-            {name ? (
-              <Face name={name} userId={r.userId} size={48} />
-            ) : (
-              <span className={s.cb} style={{ width: 40, height: 40, borderRadius: 20, boxShadow: "none", background: "#f2f2f2", color: "#6a6a6a" }}>
-                ?
-              </span>
-            )}
-            <span style={{ minWidth: 0 }}>
-              <span className={s.nm} style={{ display: "block" }}>
-                {name ?? "Senza nome"}
-              </span>
-              <span className={s.sub} style={{ display: "block" }}>
-                {sub}
-              </span>
-            </span>
-            {!name ? (
-              <span className={s.link} style={{ fontSize: 15 }}>
-                Assegna nome
-              </span>
-            ) : r.unpaidCount > 0 ? (
-              <span className={cn(s.state, s.strong, s.num)}>
-                {r.unpaidCount === 1 ? "1 guida da pagare" : `${r.unpaidCount} guide da pagare`}
-              </span>
-            ) : (
-              <span className={s.state}>In pari</span>
-            )}
-          </button>
-        );
-      })}
-    </div>
+      <DataList>
+        {rows.map((r) => {
+          const name = r.name ? formatStoredName(r.name, order) : null;
+          const left = `Uscito il ${dayMonth(r.leftAt)}`;
+          return (
+            <DataRow
+              key={r.userId}
+              face={name ? <Face name={name} userId={r.userId} size={48} /> : <span className="grid size-12 place-items-center rounded-full bg-[#f2f2f2] text-[16px] text-ink-2">?</span>}
+              title={name ?? "Senza nome"}
+              sub={name ? [left, REASON[r.reason] ?? null].filter(Boolean).join(" · ") : r.lastLessonAt ? `Ultima guida il ${dayMonth(r.lastLessonAt)}` : left}
+              action={
+                name ? undefined : (
+                  <Btn variant="secondary" className={s.smBtn} onClick={() => onOpen(r.userId)}>
+                    Assegna nome
+                  </Btn>
+                )
+              }
+              value={r.unpaidCount > 0 ? (r.unpaidCount === 1 ? "1 guida da pagare" : `${r.unpaidCount} guide da pagare`) : "In pari"}
+              strong={r.unpaidCount > 0}
+              on={openId === r.userId}
+              onHover={() => onHover?.(r.userId)}
+              onClick={() => onOpen(r.userId)}
+            />
+          );
+        })}
+      </DataList>
+    </DataBody>
   );
 }
 
@@ -1159,42 +843,40 @@ export const IcoKey = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-/** Le righe vuote della lista: tabella sul desktop, righe del mobile sul telefono. */
-export function ListSkeleton({ selectable = true }: { selectable?: boolean }) {
-  const desktop = useIsDesktop();
-  if (desktop) return <SkTable className="mt-4" lead={selectable ? SELECT_COL : undefined} cols={["25%", "13%", "11%", "15%", "auto"]} rows={9} />;
+/** Righe fantasma con le misure di `DataRow`. */
+function SkRows({ n }: { n: number }) {
   return (
-    <div className={s.list} aria-busy="true" aria-label="Caricamento degli allievi">
-      {Array.from({ length: 10 }).map((_, i) => (
-        <div key={i} className={s.lrow} style={{ cursor: "default" }}>
+    <DataList>
+      {Array.from({ length: n }).map((_, i) => (
+        <div key={i} className="v2-item">
           <SkCircle size={48} />
-          <span>
-            <SkBar w={[140, 120, 160, 132][i % 4]} h={14} />
-            <SkBar w={[180, 150, 200, 170][i % 4]} h={12} style={{ marginTop: 8 }} />
+          <span className="min-w-0 flex-1">
+            <SkText w={[140, 120, 160, 132][i % 4]} line={20} h={14} />
+            <SkText w={[200, 160, 220, 180][i % 4]} line={18} h={11} className="mt-0.5" />
           </span>
-          <span />
         </div>
       ))}
+    </DataList>
+  );
+}
+
+/** La Pratica vuota: tabella sul desktop, lista sul telefono. */
+export function ListSkeleton({ selectable = true }: { selectable?: boolean }) {
+  const desktop = useIsDesktop();
+  if (desktop) return <SkTable lead={selectable ? SELECT_COL : undefined} cols={["26%", "15%", "13%", "17%", "auto"]} rows={9} />;
+  return (
+    <div aria-busy="true" aria-label="Caricamento degli allievi">
+      <SkRows n={10} />
     </div>
   );
 }
 
 function GroupSkeleton() {
   return (
-    <div className={s.list} aria-busy="true">
-      <div className={s.grp} style={{ marginTop: 28 }}>
-        <SkBar w={90} h={16} />
-      </div>
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className={s.trow}>
-          <SkCircle size={48} />
-          <span>
-            <SkBar w={140} h={14} />
-            <SkBar w={200} h={12} style={{ marginTop: 8 }} />
-          </span>
-          <span />
-        </div>
-      ))}
+    <div aria-busy="true">
+      <DataSection head={<SkText w={110} line={24} h={16} />}>
+        <SkRows n={4} />
+      </DataSection>
     </div>
   );
 }
@@ -1270,7 +952,9 @@ export function StudentsSkeleton({ mem }: { mem: SkMemory }) {
           <SkPill key={t.v} label={t.label} right />
         ))}
       </div>
-      <ListSkeleton />
+      <DataBody>
+        <ListSkeleton />
+      </DataBody>
     </div>
   );
 }

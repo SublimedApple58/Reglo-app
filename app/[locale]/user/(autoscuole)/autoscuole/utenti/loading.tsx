@@ -1,3 +1,4 @@
+import { DataBody, DataList } from "@/components/ui/v2/data";
 import { SkBlock, SkCircle, SkTable, SkText } from "@/components/ui/skeleton-v2";
 
 /** Lo skeleton totale di Utenti: testata, comandi e tabella con le misure vere (righe sul telefono). */
@@ -14,10 +15,11 @@ export default function AdminUsersLoading() {
           <SkCircle size={48} />
           <SkBlock className="h-12 w-[148px]" />
         </div>
-        <SkTable className="mt-8 hidden lg:table" cols={["50%", "22%", "28%"]} rows={10} />
-        <div className="mt-6 lg:hidden">
+        <DataBody>
+        <SkTable className="max-lg:hidden" cols={["50%", "22%", "28%"]} rows={10} />
+        <DataList className="lg:hidden">
           {Array.from({ length: 8 }, (_, i) => (
-            <div key={i} className="flex min-h-[76px] items-center gap-4 py-3.5">
+            <div key={i} className="v2-item">
               <SkCircle size={48} />
               <span className="min-w-0 flex-1">
                 <SkText w={i % 2 ? 132 : 164} line={20} h={13} />
@@ -25,7 +27,8 @@ export default function AdminUsersLoading() {
               </span>
             </div>
           ))}
-        </div>
+        </DataList>
+        </DataBody>
       </div>
     </div>
   );

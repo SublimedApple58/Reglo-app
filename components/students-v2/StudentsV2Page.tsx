@@ -33,6 +33,7 @@ import { resolveLateCancellation, setStudentsBookingBlock } from "@/lib/actions/
 import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { blockUntilDateToInstant } from "@/lib/autoscuole/booking-block";
 import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
+import { DataBody, DataSection } from "@/components/ui/v2/data";
 import { parseStudentFilters, studentFiltersKey } from "@/lib/autoscuole/student-filters";
 import { isGestionaleEnabled } from "@/lib/services";
 import { cn } from "@/lib/utils";
@@ -57,7 +58,7 @@ import { FormerDialog, prefetchFormer } from "./dialog/FormerDialog";
 import { StudentDialog } from "./dialog/StudentDialog";
 import { patchBoot, rememberLead, rememberQuick, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, PhaseList, QuickFilterPill, quickCounts, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView, type LeadFilter } from "./views";
+import { AwaitingList, FormerView, hasLead, IcoKey, lateDetailPanel, LateView, OpsList, PhaseList, QuickFilterPill, quickCounts, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView, type LeadFilter } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -195,6 +196,8 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
       return next;
     });
   }, []);
+
+  const selection = React.useMemo(() => ({ selected, onToggle: toggle, onAll: (ids: string[] | null) => setSelected(new Set(ids ?? [])) }), [selected, toggle]);
 
   const [panel, setPanel] = React.useState<Panel>(null);
   const [bulkMode, setBulkMode] = React.useState<"indefinite" | "date">("indefinite");
@@ -476,28 +479,28 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
           />;
       case "attesa":
         return (
-          <>
-            {boot.quiz && theory && <SeatsBar quiz={boot.quiz} />}
+          <DataSection head={boot.quiz && theory ? <SeatsBar quiz={boot.quiz} /> : null}>
             <AwaitingList list={groups.attesa} order={order} quiz={boot.quiz} granting={granting} onGrant={(id) => void grant(id)} onOpen={openStudent} />
-          </>
+          </DataSection>
         );
       default:
         return (
-          <>
-            {view === "teoria" && boot.quiz && <SeatsBar quiz={boot.quiz} />}
-            <PhaseList
-              phase={view}
-              list={groups[view]}
-              order={order}
-              instructors={instructorMap}
-              canSelect={canSelect}
-              selected={selected}
-              onToggle={toggle}
-              onToggleAll={(ids) => setSelected(new Set(ids ?? []))}
-              onOpen={openStudent}
-              emptyTitle={query.trim() || nFilters ? "Nessun allievo con questi criteri" : EMPTY_TITLES[view]}
-            />
-          </>
+          <DataSection head={view === "teoria" && boot.quiz ? <SeatsBar quiz={boot.quiz} /> : null}>
+            {leadOnly && view === "pratica" ? (
+              <OpsList kind={leadOnly} list={groups.pratica} order={order} select={canSelect ? selection : undefined} onOpen={openStudent} />
+            ) : (
+              <PhaseList
+                phase={view}
+                list={groups[view]}
+                order={order}
+                instructors={instructorMap}
+                sort={sort}
+                select={canSelect ? selection : undefined}
+                onOpen={openStudent}
+                emptyTitle={query.trim() || nFilters ? "Nessun allievo con questi criteri" : EMPTY_TITLES[view]}
+              />
+            )}
+          </DataSection>
         );
     }
   })();
@@ -506,7 +509,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     <div className={s.root} data-testid="students-v2-page">
       <div
         // la riga cliccata: il dialog cresce da lì e ci torna
-        onClickCapture={(e) => (origin.current = (e.target as HTMLElement).closest<HTMLElement>("tr,button,[role=button]"))}
+        onClickCapture={(e) => (origin.current = (e.target as HTMLElement).closest<HTMLElement>("tr,.v2-item,button,[role=button]"))}
       >
       {/* UNO skeleton totale (testata compresa) e UN solo passaggio quando i dati ci sono TUTTI */}
       <Reveal ready={pageReady} skeleton={<StudentsSkeleton mem={skMem} />}>
@@ -559,7 +562,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
         </nav>
 
         {/* la chiave cambia solo con la vista: sfuma il contenuto, mai la pagina */}
-        <div key={view}>{body}</div>
+        <DataBody key={view}>{body}</DataBody>
       </Reveal>
 
       <div className={cn(s.bulk, selected.size > 0 && s.bulkOpen)} aria-hidden={selected.size === 0}>

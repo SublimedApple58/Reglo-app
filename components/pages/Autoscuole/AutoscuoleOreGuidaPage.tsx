@@ -17,8 +17,9 @@ import { cn } from "@/lib/utils";
 import type { InstructorHoursRange } from "@/lib/actions/autoscuole.actions";
 import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occupancy";
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
+import { DataBody, DataList, DataRow, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { Reveal, SkBlock, SkCircle, SkGhost, useSkSync } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBlock, SkCircle, SkGhost, SkTable, useSkSync } from "@/components/ui/skeleton-v2";
 import { rememberShape, useShape } from "@/lib/ui/shape-memory";
 
 /**
@@ -275,7 +276,7 @@ function AutoscuoleOreGuidaPageInner() {
           </div>
 
           {/* ── Filtro periodo ── */}
-          <div className="mb-8 mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <SegmentedControl value={preset} onChange={onPreset} options={PRESETS} />
             <div className="flex items-center gap-1">
               <button
@@ -321,8 +322,9 @@ function AutoscuoleOreGuidaPageInner() {
 
           {/* Piano ui/009: cruscotto da desktop. Numeri in riga (senza card), grafico largo, tabella istruttori. */}
           <Reveal ready={data !== null || !loading} skeleton={<HoursSkeleton />}>
+          <DataBody>
           {data !== null ? (
-            <div className="mb-12">
+            <div>
               <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
                 {[
                   { v: formatMinutesAsHours(teamTotalMinutes), l: "Svolte" },
@@ -353,13 +355,14 @@ function AutoscuoleOreGuidaPageInner() {
           ) : (
             <>
               <HoursTable entries={entries} dimmed={loading} />
-              <div className={cn("md:hidden", loading && "opacity-60")}>
+              <DataList className={cn("md:hidden", loading && "opacity-60")}>
                 {entries.map((entry) => (
-                  <InstructorHoursCard key={entry.instructorId} entry={entry} />
+                  <DataRow key={entry.instructorId} face={<NameAvatar name={entry.instructorName} instructorId={entry.instructorId} size={48} />} title={entry.instructorName} sub={hoursLine(entry)} />
                 ))}
-              </div>
+              </DataList>
             </>
           )}
+          </DataBody>
           </Reveal>
         </div>
       </div>
@@ -375,8 +378,8 @@ function HoursSkeleton() {
   const rows = Array.from({ length: Math.min(Math.max(shape.n, 1), 10) }, (_, i) => i);
   const cols = Array.from({ length: shape.cols }, (_, i) => i);
   return (
-    <div style={useSkSync()}>
-      <div className="mb-12">
+    <DataBody style={useSkSync()}>
+      <div>
         <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
           {["Svolte", "Guide", "In agenda"].map((l, i) => (
             <div key={l}>
@@ -399,40 +402,10 @@ function HoursSkeleton() {
           </div>
         ) : null}
       </div>
-      <table className="v2-table hidden w-full border-collapse text-left md:table">
-        <thead>
-          <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px]">
-            <th className="py-3 pr-4 font-normal">
-              <SkGhost className="align-top">Istruttore</SkGhost>
-            </th>
-            {cols.map((c) => (
-              <th key={c} className="py-3 pl-4 text-right font-normal">
-                <SkGhost className="align-top">In agenda</SkGhost>
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r} className="border-b border-[#ebebeb] text-[16px] leading-5">
-              <td className="py-3 pr-4">
-                <span className="flex items-center gap-3">
-                  <SkCircle size={40} />
-                  <SkGhost>{r % 2 ? "Nome Cognome" : "Nome e Cognome"}</SkGhost>
-                </span>
-              </td>
-              {cols.map((c) => (
-                <td key={c} className="py-3 pl-4 text-right">
-                  <SkGhost>12h</SkGhost>
-                </td>
-              ))}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-      <div className="md:hidden">
+      <SkTable className="max-md:hidden" cols={["34%", ...cols.map(() => "auto")]} rows={rows.length} />
+      <DataList className="md:hidden">
         {rows.map((r) => (
-          <div key={r} className="flex min-h-[76px] items-center gap-4 py-3.5">
+          <div key={r} className="v2-item">
             <SkCircle size={48} />
             <span>
               <span className="block text-[16px] leading-5">
@@ -444,8 +417,8 @@ function HoursSkeleton() {
             </span>
           </div>
         ))}
-      </div>
-    </div>
+      </DataList>
+    </DataBody>
   );
 }
 
@@ -480,116 +453,52 @@ function DayByDay({ buckets, weekly }: { buckets: Array<{ key: string; label: st
   );
 }
 
-/** Riga istruttore come il mobile: volto, nome, svolte · in agenda. Il grafico sta in cima, per tutta l'autoscuola. */
-function InstructorHoursCard({ entry }: { entry: InstructorHoursRange }) {
+/** Sul telefono: svolte, in agenda e teoria in una riga. Il grafico sta in cima, per tutta l'autoscuola. */
+function hoursLine(entry: InstructorHoursRange) {
   const occ = entry.occupancy;
-  const line = [
+  return [
     `Svolte ${formatMinutesAsHours(entry.total.totalMinutes)}`,
     occ.availableMinutes > 0 ? `In agenda ${Math.round(occ.ratio * 100)}%` : null,
     entry.total.theoryMinutes > 0 ? `Teoria ${formatMinutesAsHours(entry.total.theoryMinutes)}` : null,
   ]
     .filter(Boolean)
     .join(" · ");
-  return (
-    <div className="flex min-h-[76px] items-center gap-4 py-3.5">
-      <NameAvatar name={entry.instructorName} instructorId={entry.instructorId} size={48} />
-      <div className="min-w-0 flex-1">
-        <div className="truncate text-[16px] leading-5 text-ink">{entry.instructorName}</div>
-        <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-ink-2">{line}</div>
-      </div>
-    </div>
-  );
 }
-
-type SortKey = "name" | "done" | "guides" | "agenda" | "outside" | "theory" | "late";
 
 /** Niente da contare: un segno chiaro, i numeri veri restano i soli a farsi leggere. */
 const NONE = <span className="text-ink-3">–</span>;
 
-/** Tabella istruttori del cruscotto: colonne ordinabili al tocco dell'intestazione. */
+/** Più numeri da confrontare: tabella, dal più alto. «Fuori orario», «Teoria» e «Annullate tardi» ci sono solo se qualcuno ne ha. */
 function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimmed: boolean }) {
-  const [sort, setSort] = React.useState<{ key: SortKey; dir: 1 | -1 }>({ key: "done", dir: -1 });
-  const value = (e: InstructorHoursRange, k: SortKey): number | string => {
-    switch (k) {
-      case "name":
-        return e.instructorName.toLocaleLowerCase("it");
-      case "done":
-        return e.total.totalMinutes;
-      case "guides":
-        return e.total.appointmentCount;
-      case "agenda":
-        return e.occupancy.availableMinutes > 0 ? e.occupancy.ratio : -1;
-      case "outside":
-        return e.total.outsideWorkingHoursMinutes;
-      case "theory":
-        return e.total.theoryMinutes;
-      case "late":
-        return e.total.lateCancellationMinutes;
-    }
-  };
-  const rows = [...entries].sort((a, b) => {
-    const x = value(a, sort.key);
-    const y = value(b, sort.key);
-    return (x < y ? -1 : x > y ? 1 : 0) * sort.dir;
-  });
-  const showTheory = entries.some((e) => e.total.theoryMinutes > 0);
-  const showLate = entries.some((e) => e.total.lateCancellationMinutes > 0);
-  // mai una colonna di soli «—»: «Fuori orario» c'è solo se qualcuno ne ha
-  const showOutside = entries.some((e) => e.total.outsideWorkingHoursMinutes > 0);
-  const cols: Array<{ k: SortKey; l: string; right?: boolean }> = [
-    { k: "name", l: "Istruttore" },
-    { k: "done", l: "Svolte", right: true },
-    { k: "guides", l: "Guide", right: true },
-    { k: "agenda", l: "In agenda", right: true },
-    ...(showOutside ? [{ k: "outside" as const, l: "Fuori orario", right: true }] : []),
-    ...(showTheory ? [{ k: "theory" as const, l: "Teoria", right: true }] : []),
-    ...(showLate ? [{ k: "late" as const, l: "Annullate tardi", right: true }] : []),
-  ];
-  const toggle = (k: SortKey) => setSort((cur) => (cur.key === k ? { key: k, dir: cur.dir === 1 ? -1 : 1 } : { key: k, dir: k === "name" ? 1 : -1 }));
   const h = (m: number) => (m > 0 ? formatMinutesAsHours(m) : NONE);
+  type E = InstructorHoursRange;
+  const num = (key: string, label: string, value: (e: E) => number, cell: (e: E) => React.ReactNode = (e) => h(value(e))): DataCol<E> => ({ key, label, right: true, sortBy: value, cell });
+  const agenda = (e: E) => (e.occupancy.availableMinutes > 0 ? e.occupancy.ratio : -1);
+  const extra = [
+    num("outside", "Fuori orario", (e) => e.total.outsideWorkingHoursMinutes),
+    num("theory", "Teoria", (e) => e.total.theoryMinutes),
+    num("late", "Annullate tardi", (e) => e.total.lateCancellationMinutes),
+  ].filter((c) => entries.some((e) => (c.sortBy!(e) as number) > 0));
   return (
-    <table className={cn("v2-table hidden w-full border-collapse text-left transition-opacity md:table", dimmed && "opacity-60")} data-testid="ore-guida-table">
-      <thead>
-        <tr className="border-b border-[#ebebeb]">
-          {cols.map((c) => (
-            <th key={c.k} className={cn("py-3 font-normal", c.right ? "pl-4 text-right" : "pr-4")} aria-sort={sort.key === c.k ? (sort.dir === 1 ? "ascending" : "descending") : undefined}>
-              <button
-                type="button"
-                onClick={() => toggle(c.k)}
-                className={cn(
-                  // la freccia sta verso l'interno: la scritta resta a filo dei numeri
-                  "inline-flex cursor-pointer items-center gap-1 text-[14px] leading-[18px] transition-colors duration-150 hover:text-ink",
-                  sort.key === c.k ? "text-ink" : "text-ink-2",
-                  c.right && "flex-row-reverse",
-                )}
-              >
-                {c.l}
-                <span className={cn("inline-block w-3 text-[10px] transition-opacity duration-150", sort.key === c.k ? "opacity-100" : "opacity-0")}>
-                  {sort.dir === 1 ? "▲" : "▼"}
-                </span>
-              </button>
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((e) => (
-          <tr key={e.instructorId} className="border-b border-[#ebebeb] text-[16px] leading-5 text-ink">
-            <td className="py-3 pr-4">
-              <span className="flex items-center gap-3">
-                <NameAvatar name={e.instructorName} instructorId={e.instructorId} size={40} />
-                <span className="truncate">{e.instructorName}</span>
-              </span>
-            </td>
-            <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.totalMinutes)}</td>
-            <td className="py-3 pl-4 text-right tabular-nums">{e.total.appointmentCount || NONE}</td>
-            <td className="py-3 pl-4 text-right tabular-nums">{e.occupancy.availableMinutes > 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : NONE}</td>
-            {showOutside ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.outsideWorkingHoursMinutes)}</td> : null}
-            {showTheory ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.theoryMinutes)}</td> : null}
-            {showLate ? <td className="py-3 pl-4 text-right tabular-nums">{h(e.total.lateCancellationMinutes)}</td> : null}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <DataTable<E>
+      testId="ore-guida-table"
+      className={cn("transition-opacity max-md:hidden", dimmed && "opacity-60")}
+      rows={entries}
+      rowKey={(e) => e.instructorId}
+      initialSort={{ key: "done", dir: -1 }}
+      cols={[
+        {
+          key: "name",
+          label: "Istruttore",
+          width: "34%",
+          sortBy: (e) => e.instructorName.toLocaleLowerCase("it"),
+          cell: (e) => <PersonCell face={<NameAvatar name={e.instructorName} instructorId={e.instructorId} size={40} />} name={e.instructorName} />,
+        },
+        num("done", "Svolte", (e) => e.total.totalMinutes),
+        num("guides", "Guide", (e) => e.total.appointmentCount, (e) => e.total.appointmentCount || NONE),
+        num("agenda", "In agenda", agenda, (e) => (agenda(e) >= 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : NONE)),
+        ...extra,
+      ]}
+    />
   );
 }

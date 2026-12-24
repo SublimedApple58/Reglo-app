@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { ClipboardCheck, ChevronDown, ChevronUp } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { Fragment, useState } from "react";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { DataBody, DataList, DataRow, DataTable, PersonCell } from "@/components/ui/v2/data";
+import { EmptyState } from "@/components/ui/v2/empty-state";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { formatStoredName } from "@/lib/autoscuole/student-name-order";
 
@@ -23,164 +24,83 @@ type StudentOverview = {
   weakChapters: WeakChapter[];
 };
 
-function ReadinessBadge({ score }: { score: number }) {
-  const color =
-    score >= 70
-      ? "bg-emerald-100 text-emerald-700"
-      : score >= 40
-        ? "bg-yellow-100 text-yellow-700"
-        : "bg-red-100 text-red-700";
+/** Il dettaglio sotto la riga: i capitoli deboli con la percentuale di risposte giuste. */
+function WeakChapters({ chapters }: { chapters: WeakChapter[] }) {
   return (
-    <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-semibold", color)}>
-      {score}%
-    </span>
+    <div className="space-y-3">
+      {chapters.map((ch) => (
+        <div key={ch.chapterNumber} className="flex items-center gap-4 text-[14px] leading-[18px] text-ink">
+          <span className="w-[45%] shrink-0 truncate">
+            {ch.chapterNumber}. {ch.description}
+          </span>
+          <span className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[#ebebeb]">
+            <span className="block h-full rounded-full bg-ink" style={{ width: `${ch.correctRate}%` }} />
+          </span>
+          <span className="w-10 text-right tabular-nums">{ch.correctRate}%</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
-function StudentRow({ student }: { student: StudentOverview }) {
-  const [expanded, setExpanded] = useState(false);
-  const nameOrder = useStudentNameOrder();
+const lastQuiz = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "short", year: "numeric" }) : "Mai");
 
+/** Quiz Patente: più dati da confrontare fra gli allievi, quindi tabella; sul telefono lista. */
+export function QuizStudentStatsPage({ students, error }: { students: StudentOverview[]; error?: string }) {
+  const order = useStudentNameOrder();
+  const [open, setOpen] = useState<string | null>(null);
+  const nameOf = (st: StudentOverview) => formatStoredName(st.studentName, order);
+  const toggle = (st: StudentOverview) => setOpen((cur) => (cur === st.studentId ? null : st.studentId));
+  const detail = (st: StudentOverview) => (open === st.studentId && st.weakChapters.length ? <WeakChapters chapters={st.weakChapters} /> : null);
   return (
-    <>
-      <tr
-        className="v2-row border-b border-[#ebebeb]"
-        onClick={() => setExpanded(!expanded)}
-      >
-        <td className="py-3 pr-4">
-          <div>
-            <p className="text-sm font-medium text-foreground">{formatStoredName(student.studentName, nameOrder)}</p>
-            <p className="text-xs text-muted-foreground">{student.studentEmail}</p>
-          </div>
-        </td>
-        <td className="px-4 py-3 text-sm text-foreground text-center">
-          {student.totalExams}
-        </td>
-        <td className="px-4 py-3 text-sm text-foreground text-center">
-          {student.totalExams > 0 ? `${student.passRate}%` : "—"}
-        </td>
-        <td className="px-4 py-3 text-center">
-          <ReadinessBadge score={student.readinessScore} />
-        </td>
-        <td className="px-4 py-3 text-sm text-muted-foreground">
-          {student.weakChapters.length > 0
-            ? student.weakChapters.map((ch) => `Cap. ${ch.chapterNumber}`).join(", ")
-            : "—"}
-        </td>
-        <td className="px-4 py-3 text-xs text-muted-foreground">
-          {student.lastSessionAt
-            ? new Date(student.lastSessionAt).toLocaleDateString("it-IT", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-              })
-            : "Mai"}
-        </td>
-        <td className="py-3 pl-4 text-center">
-          {expanded ? (
-            <ChevronUp className="h-4 w-4 text-muted-foreground inline" />
-          ) : (
-            <ChevronDown className="h-4 w-4 text-muted-foreground inline" />
-          )}
-        </td>
-      </tr>
-      {expanded && student.weakChapters.length > 0 && (
-        <tr>
-          <td colSpan={7} className="pb-4 pt-3">
-            <div className="space-y-2">
-              <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
-                Capitoli deboli
-              </p>
-              {student.weakChapters.map((ch) => (
-                <div key={ch.chapterNumber} className="flex items-center gap-3">
-                  <span className="text-xs text-foreground w-48 shrink-0">
-                    Cap. {ch.chapterNumber} — {ch.description}
-                  </span>
-                  <div className="flex-1 h-2 bg-gray-200 rounded-full overflow-hidden">
-                    <div
-                      className={cn(
-                        "h-full rounded-full",
-                        ch.correctRate >= 70
-                          ? "bg-emerald-500"
-                          : ch.correctRate >= 40
-                            ? "bg-yellow-500"
-                            : "bg-red-500",
-                      )}
-                      style={{ width: `${ch.correctRate}%` }}
-                    />
-                  </div>
-                  <span className="text-xs font-medium text-muted-foreground w-10 text-right">
-                    {ch.correctRate}%
-                  </span>
-                </div>
+    <div className="page-frame page-list pb-12 pt-8">
+      <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Quiz Patente</h1>
+      <DataBody>
+        {error ? (
+          <p className="text-[16px] text-danger">{error}</p>
+        ) : !students.length ? (
+          <EmptyState icon="persone" title="Nessun quiz ancora" text="Quando gli allievi iniziano i quiz, qui trovi i loro progressi." />
+        ) : (
+          <>
+            <DataTable<StudentOverview>
+              className="max-lg:hidden"
+              rows={students}
+              rowKey={(st) => st.studentId}
+              onRow={toggle}
+              isOn={(st) => open === st.studentId}
+              expanded={detail}
+              cols={[
+                {
+                  key: "name",
+                  label: "Allievo",
+                  width: "30%",
+                  sortBy: (st) => nameOf(st).toLocaleLowerCase("it"),
+                  cell: (st) => <PersonCell face={<NameAvatar name={nameOf(st)} userId={st.studentId} size={40} />} name={nameOf(st)} />,
+                },
+                { key: "exams", label: "Esami", right: true, width: "11%", sortBy: (st) => st.totalExams, cell: (st) => st.totalExams },
+                { key: "pass", label: "Superati", right: true, width: "13%", sortBy: (st) => (st.totalExams > 0 ? st.passRate : -1), cell: (st) => (st.totalExams > 0 ? `${st.passRate}%` : <span className="text-ink-3">–</span>) },
+                { key: "ready", label: "Prontezza", right: true, width: "13%", sortBy: (st) => st.readinessScore, cell: (st) => `${st.readinessScore}%` },
+                { key: "last", label: "Ultimo quiz", right: true, width: "16%", muted: true, sortBy: (st) => st.lastSessionAt ?? "", cell: (st) => lastQuiz(st.lastSessionAt) },
+                { key: "weak", label: "Capitoli deboli", right: true, muted: true, sortBy: (st) => st.weakChapters.length, cell: (st) => (st.weakChapters.length ? st.weakChapters.map((c) => c.chapterNumber).join(", ") : <span className="text-ink-3">–</span>) },
+              ]}
+            />
+            <DataList className="lg:hidden">
+              {students.map((st) => (
+                <Fragment key={st.studentId}>
+                  <DataRow
+                    face={<NameAvatar name={nameOf(st)} userId={st.studentId} size={48} />}
+                    title={nameOf(st)}
+                    sub={[`${st.totalExams} ${st.totalExams === 1 ? "esame" : "esami"}`, st.totalExams > 0 ? `${st.passRate}% superati` : null, st.lastSessionAt ? lastQuiz(st.lastSessionAt) : null].filter(Boolean).join(" · ")}
+                    value={`${st.readinessScore}%`}
+                    onClick={() => toggle(st)}
+                  />
+                  {detail(st) ? <div className="pb-5 pt-1">{detail(st)}</div> : null}
+                </Fragment>
               ))}
-            </div>
-          </td>
-        </tr>
-      )}
-    </>
-  );
-}
-
-export function QuizStudentStatsPage({
-  students,
-  error,
-}: {
-  students: StudentOverview[];
-  error?: string;
-}) {
-  if (error) {
-    return (
-      <div className="mx-auto max-w-5xl px-4 pt-8 pb-10">
-        <p className="text-sm text-red-600">{error}</p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 pt-8 pb-10 lg:px-6">
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-pink-50">
-            <ClipboardCheck className="h-5 w-5 text-pink-600" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-semibold text-foreground">Quiz Patente</h1>
-            <p className="text-sm text-muted-foreground">
-              Progresso degli studenti sui quiz teoria
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {students.length === 0 ? (
-        <div className="rounded-2xl border border-border bg-white p-8 text-center shadow-[var(--shadow-card)]">
-          <p className="text-sm text-muted-foreground">
-            Nessun dato quiz disponibile. Gli studenti non hanno ancora iniziato i quiz.
-          </p>
-        </div>
-      ) : (
-        <div className="-mx-4 overflow-x-auto px-4">
-          <table className="v2-table w-full text-left">
-            <thead>
-              <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
-                <th className="py-3 pr-4 font-normal">Studente</th>
-                <th className="px-4 py-3 font-normal text-center">Esami</th>
-                <th className="px-4 py-3 font-normal text-center">% Superati</th>
-                <th className="px-4 py-3 font-normal text-center">Prontezza</th>
-                <th className="px-4 py-3 font-normal">Capitoli deboli</th>
-                <th className="px-4 py-3 font-normal">Ultimo quiz</th>
-                <th className="w-8 py-3 pl-4" />
-              </tr>
-            </thead>
-            <tbody>
-              {students.map((student) => (
-                <StudentRow key={student.studentId} student={student} />
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+            </DataList>
+          </>
+        )}
+      </DataBody>
     </div>
   );
 }

@@ -12,6 +12,7 @@ import { IconSettings } from "@tabler/icons-react";
 import { Pause, Play } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { PageWrapper } from "@/components/Layout/PageWrapper";
 import { SidePanel } from "@/components/agenda-v3/kit";
 import { markVoiceCallbackTaskDone } from "@/lib/actions/autoscuole.actions";
@@ -276,14 +277,14 @@ function VoicePageSkeleton() {
         </span>
         <SkBlock className="size-11 !rounded-full" />
       </div>
-      <div className={cn("mt-6", COLS)}>
+      <div className={cn("mt-[var(--sp-controls)]", COLS)}>
         <div>
           <span className={cn(H2, "block")}>
             <SkGhost className="align-top">Da richiamare</SkGhost>
           </span>
-          <div className="mt-3">
+          <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex min-h-[76px] items-center gap-4 py-3">
+              <div key={i} className="v2-item">
                 <SkCircle size={48} />
                 <div className="min-w-0 flex-1">
                   <SkBar w={120 + (i % 3) * 24} h={14} />
@@ -291,7 +292,7 @@ function VoicePageSkeleton() {
                 </div>
               </div>
             ))}
-          </div>
+          </DataList>
         </div>
         <div className="hidden lg:block">
           <div className="flex items-center gap-5">
@@ -456,46 +457,29 @@ function AutoscuoleVoicePageInner() {
                 />
 
                 {current ? (
-                  <div className={cn(data.lineOn ? "mt-6" : "mt-10", COLS)}>
+                  <div className={cn("mt-[var(--sp-controls)]", COLS)}>
                     <div className="lg:sticky lg:top-[108px]">
                       <h2 className={H2}>
                         Da richiamare <span className="font-normal tabular-nums text-ink-2">{tasks.length}</span>
                       </h2>
-                      <div className="mt-3">
-                        {tasks.map((task) => {
-                          const on = desktop && current.id === task.id;
-                          return (
-                            <button
-                              key={task.id}
-                              type="button"
-                              data-testid="voice-callback-row"
-                              aria-current={on || undefined}
-                              onClick={() => {
-                                if (desktop) return setPickedId(task.id);
-                                setPanelTask(task);
-                                setPanelOpen(true);
-                              }}
-                              className={cn(
-                                "-mx-3 flex min-h-[76px] w-[calc(100%+24px)] cursor-pointer items-center gap-4 rounded-[14px] px-3 py-3 text-left transition-colors duration-150 ease-v2 hover:bg-[#f7f7f7]",
-                                on && "bg-[#f2f2f2] hover:bg-[#f2f2f2]",
-                              )}
-                            >
-                              <CallerFace task={task} size={48} />
-                              <span className="min-w-0 flex-1">
-                                <span className="flex items-baseline gap-3">
-                                  <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-ink">
-                                    {task.student?.name ?? task.phoneNumber}
-                                  </span>
-                                  <span className="shrink-0 text-[14px] leading-[18px] tabular-nums text-ink-2">
-                                    {formatCallbackTime(task.call?.startedAt ?? task.createdAt)}
-                                  </span>
-                                </span>
-                                <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-ink-2">{task.reason}</span>
-                              </span>
-                            </button>
-                          );
-                        })}
-                      </div>
+                      <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
+                        {tasks.map((task) => (
+                          <DataRow
+                            key={task.id}
+                            testId="voice-callback-row"
+                            face={<CallerFace task={task} size={48} />}
+                            title={task.student?.name ?? task.phoneNumber}
+                            sub={task.reason}
+                            value={formatCallbackTime(task.call?.startedAt ?? task.createdAt)}
+                            on={desktop && current.id === task.id}
+                            onClick={() => {
+                              if (desktop) return setPickedId(task.id);
+                              setPanelTask(task);
+                              setPanelOpen(true);
+                            }}
+                          />
+                        ))}
+                      </DataList>
                     </div>
 
                     <div className="hidden lg:block">

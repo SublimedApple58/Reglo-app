@@ -1,0 +1,379 @@
+"use client";
+
+import * as React from "react";
+import { IconChevronRight } from "@tabler/icons-react";
+
+import { cn } from "@/lib/utils";
+
+/**
+ * I due soli modi di mostrare un elenco di dati nella web app (Tiziano, 24/12/2026).
+ *
+ * - `DataList` + `DataRow`: la LISTA. Una persona (o un mezzo) per riga: volto, nome, UNA riga
+ *   grigia sotto e a destra UNA cosa sola: un valore, un'azione o la freccia.
+ *   Si usa quando di ognuno conta un solo dato, o quando c'è un'azione da fare.
+ * - `DataTable`: la TABELLA. Colonne ordinabili; si usa quando ci sono due o più dati da
+ *   confrontare fra le righe. Sul telefono la stessa vista diventa una `DataList`.
+ *
+ * Spazi (token in `globals.css`), sempre misurati sul contenuto che si vede, non sulla riga:
+ * `--sp-controls` comandi → primo contenuto, `--sp-title` titolo → righe, `--sp-section` fra
+ * sezioni, `--row-list` / `--row-table` passo delle righe. Li mettono `DataBody` e `DataSection`:
+ * nelle pagine mai margini a mano fra questi pezzi.
+ */
+
+/** Il contenuto sotto i comandi della pagina (capsule, filtri): sezioni e liste alla distanza giusta. */
+export function DataBody({ className, ...rest }: React.ComponentProps<"div">) {
+  return <div {...rest} className={cn("v2-body", className)} />;
+}
+
+/** Titolo (o una nota, `head`) e le sue righe, sempre insieme. Con `n={0}` non c'è. */
+export function DataSection({
+  title,
+  n,
+  head,
+  action,
+  children,
+}: {
+  title?: React.ReactNode;
+  n?: number;
+  /** Al posto del titolo: una riga di contesto (es. le licenze quiz). */
+  head?: React.ReactNode;
+  /** A destra del titolo («Mostra tutti»). */
+  action?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  if (n === 0) return null;
+  return (
+    <section className="v2-section">
+      {title ? (
+        <div className="flex min-h-6 items-center gap-2">
+          <h2 className="text-[18px] font-semibold leading-6 text-ink">{title}</h2>
+          {n !== undefined ? <span className="text-[16px] leading-6 tabular-nums text-ink-2">{n}</span> : null}
+          {action ? <span className="ml-auto">{action}</span> : null}
+        </div>
+      ) : (
+        head
+      )}
+      {children}
+    </section>
+  );
+}
+
+export function DataList({ className, ...rest }: React.ComponentProps<"div">) {
+  return <div {...rest} className={cn("v2-list", className)} />;
+}
+
+const Check = ({ size = 14 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <path d="m5 12 5 5 9-10" />
+  </svg>
+);
+
+export type RowSelect = { on: boolean; onToggle: () => void; label: string };
+
+export function DataRow({
+  face,
+  title,
+  sub,
+  value,
+  strong,
+  action,
+  chevron,
+  select,
+  on,
+  dimmed,
+  onClick,
+  onHover,
+  testId,
+}: {
+  /** Volto 48 (o la miniatura del mezzo). */
+  face: React.ReactNode;
+  title: React.ReactNode;
+  sub?: React.ReactNode;
+  /** A destra, uno solo fra valore, azione e freccia. */
+  value?: React.ReactNode;
+  /** Il valore chiede un gesto: nero. */
+  strong?: boolean;
+  action?: React.ReactNode;
+  /** La freccia c'è se la riga si apre e a destra non c'è altro. */
+  chevron?: boolean;
+  /** Il volto seleziona la riga (come Gmail). */
+  select?: RowSelect;
+  /** Riga aperta o selezionata. */
+  on?: boolean;
+  dimmed?: boolean;
+  onClick?: (row: HTMLElement) => void;
+  onHover?: () => void;
+  testId?: string;
+}) {
+  const hasValue = value !== undefined && value !== null;
+  const arrow = chevron ?? Boolean(onClick && !hasValue && !action);
+  return (
+    <div
+      role={onClick ? "button" : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      aria-pressed={select && onClick ? select.on : undefined}
+      data-on={on || select?.on || undefined}
+      data-testid={testId}
+      onPointerEnter={onHover}
+      onClick={onClick ? (e) => onClick(e.currentTarget) : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.target !== e.currentTarget || (e.key !== "Enter" && e.key !== " ")) return;
+              e.preventDefault();
+              onClick(e.currentTarget);
+            }
+          : undefined
+      }
+      className={cn("v2-item", onClick && "v2-row outline-none")}
+    >
+      {select ? (
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={select.on}
+          aria-label={select.label}
+          className="v2-face"
+          onClick={(e) => {
+            e.stopPropagation();
+            select.onToggle();
+          }}
+        >
+          {face}
+          <span aria-hidden className="v2-face-check">
+            <Check size={18} />
+          </span>
+        </button>
+      ) : (
+        <span className={cn("flex-none", dimmed && "opacity-50")}>{face}</span>
+      )}
+      <span className={cn("min-w-0 flex-1", dimmed && "opacity-50")}>
+        <span className="block truncate text-[16px] leading-5 text-ink">{title}</span>
+        {sub ? <span className={cn("mt-0.5 block text-[14px] leading-[18px] tabular-nums text-ink-2", action ? "truncate max-sm:line-clamp-2 max-sm:whitespace-normal" : "truncate")}>{sub}</span> : null}
+      </span>
+      {action ? (
+        <span className="flex flex-none items-center gap-2" onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
+          {action}
+        </span>
+      ) : hasValue ? (
+        <span className={cn("max-w-[45%] flex-none truncate text-right text-[16px] leading-5 tabular-nums max-sm:text-[14px]", strong ? "text-ink" : "text-ink-2")}>{value}</span>
+      ) : null}
+      {arrow ? <IconChevronRight aria-hidden size={20} stroke={1.6} className="flex-none text-ink-3" /> : null}
+    </div>
+  );
+}
+
+/* ── tabella ─────────────────────────────────────────────────────────────── */
+
+export type DataCol<T> = {
+  key: string;
+  label: string;
+  width?: number | string;
+  /** Numeri a destra. */
+  right?: boolean;
+  /** Dato di contorno: grigio. */
+  muted?: boolean;
+  cell: (row: T) => React.ReactNode;
+  /** Riga grigia sotto il dato. */
+  sub?: (row: T) => React.ReactNode;
+  /** Con la chiave la colonna si ordina toccando l'intestazione. */
+  sortBy?: (row: T) => string | number;
+};
+
+export type DataSort = { key: string; dir: 1 | -1 };
+
+/** Casella 24 della tabella: compare passando sulla riga, resta quando si sta selezionando. */
+function SelectBox({ on, mixed, visible, label, onClick }: { on: boolean; mixed?: boolean; visible: boolean; label: string; onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      role="checkbox"
+      aria-checked={mixed ? "mixed" : on}
+      aria-label={label}
+      onClick={(e) => {
+        e.stopPropagation();
+        onClick();
+      }}
+      className={cn(
+        "grid size-6 cursor-pointer place-items-center rounded-[6px] transition-[background-color,box-shadow,opacity] duration-150",
+        on || mixed ? "bg-ink text-white" : "bg-white shadow-[inset_0_0_0_1.5px_#b0b0b0]",
+        visible || on || mixed ? "opacity-100" : "opacity-0 focus-visible:opacity-100 group-hover:opacity-100",
+      )}
+    >
+      {on ? <Check /> : mixed ? <span className="h-0.5 w-2.5 rounded-[1px] bg-white" /> : null}
+    </button>
+  );
+}
+
+/** Larghezza della colonna delle caselle (tabella vera e skeleton). */
+export const SELECT_COL = 44;
+
+/** Testo di cella: puntini e, solo se tagliato, il testo intero al passaggio. */
+export function TruncText({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <span
+      className={cn("block min-w-0 truncate", className)}
+      onPointerEnter={(e) => {
+        const el = e.currentTarget;
+        if (el.scrollWidth > el.clientWidth + 1) el.title = el.textContent ?? "";
+        else el.removeAttribute("title");
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Prima cella: volto 40 e nome. */
+export function PersonCell({ face, name, sub }: { face?: React.ReactNode; name: React.ReactNode; sub?: React.ReactNode }) {
+  return (
+    <span className="flex min-w-0 items-center gap-3">
+      {face}
+      <span className="min-w-0">
+        <TruncText>{name}</TruncText>
+        {sub ? <TruncText className="mt-0.5 text-[14px] leading-[18px] text-ink-2">{sub}</TruncText> : null}
+      </span>
+    </span>
+  );
+}
+
+export function DataTable<T>({
+  cols,
+  rows,
+  rowKey,
+  onRow,
+  onHover,
+  isOn,
+  initialSort = null,
+  limit,
+  select,
+  expanded,
+  className,
+  testId,
+}: {
+  cols: Array<DataCol<T>>;
+  rows: T[];
+  rowKey: (row: T) => string;
+  onRow?: (row: T) => void;
+  onHover?: (row: T) => void;
+  isOn?: (row: T) => boolean;
+  initialSort?: DataSort | null;
+  /** Righe mostrate (l'ordine vale su tutte). */
+  limit?: number;
+  select?: {
+    selected: ReadonlySet<string>;
+    onToggle: (id: string) => void;
+    onAll: (ids: string[] | null) => void;
+    label: (row: T) => string;
+  };
+  /** Dettaglio sotto la riga, se aperto. */
+  expanded?: (row: T) => React.ReactNode;
+  className?: string;
+  testId?: string;
+}) {
+  const [sort, setSort] = React.useState<DataSort | null>(initialSort);
+  const by = sort ? cols.find((c) => c.key === sort.key)?.sortBy : undefined;
+  const sorted = by && sort ? [...rows].sort((a, b) => ((x, y) => (x < y ? -1 : x > y ? 1 : 0) * sort.dir)(by(a), by(b))) : rows;
+  const visible = limit ? sorted.slice(0, limit) : sorted;
+  const selecting = Boolean(select && select.selected.size > 0);
+  const allOn = Boolean(select && rows.length > 0 && rows.every((r) => select.selected.has(rowKey(r))));
+  // numeri: al primo tocco dal più alto; nomi e testi: dalla A
+  const toggle = (c: DataCol<T>) => setSort((cur) => (cur?.key === c.key ? { key: c.key, dir: cur.dir === 1 ? -1 : 1 } : { key: c.key, dir: c.right ? -1 : 1 }));
+  return (
+    <table className={cn("v2-table v2-data-table w-full table-fixed border-collapse text-left", className)} data-testid={testId}>
+      <colgroup>
+        {select ? <col style={{ width: SELECT_COL }} /> : null}
+        {cols.map((c) => (
+          <col key={c.key} style={{ width: c.width }} />
+        ))}
+      </colgroup>
+      <thead>
+        <tr className="group border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
+          {select ? (
+            <th className="py-3 align-middle">
+              <span className="-my-1 block">
+                <SelectBox
+                  on={allOn}
+                  mixed={selecting && !allOn}
+                  visible={selecting}
+                  label={allOn ? "Togli la selezione" : "Seleziona tutti"}
+                  onClick={() => select.onAll(allOn ? null : rows.map(rowKey))}
+                />
+              </span>
+            </th>
+          ) : null}
+          {cols.map((c, i) => {
+            const active = sort?.key === c.key;
+            return (
+              <th
+                key={c.key}
+                className={cn("py-3 font-normal", c.right ? "text-right" : i < cols.length - 1 && "pr-4", c.right && "pl-4")}
+                aria-sort={active ? (sort?.dir === 1 ? "ascending" : "descending") : undefined}
+              >
+                {c.sortBy ? (
+                  <button
+                    type="button"
+                    onClick={() => toggle(c)}
+                    className={cn(
+                      "inline-flex max-w-full cursor-pointer items-center gap-1 whitespace-nowrap transition-colors duration-150 hover:text-ink",
+                      active && "text-ink",
+                      // la freccia sta verso l'interno: la scritta resta a filo dei numeri
+                      c.right && "flex-row-reverse",
+                    )}
+                  >
+                    {c.label}
+                    <span aria-hidden className={cn("inline-block w-3 text-[10px] transition-opacity duration-150", active ? "opacity-100" : "opacity-0")}>
+                      {active && sort?.dir === -1 ? "▼" : "▲"}
+                    </span>
+                  </button>
+                ) : (
+                  c.label
+                )}
+              </th>
+            );
+          })}
+        </tr>
+      </thead>
+      <tbody>
+        {visible.map((row) => {
+          const id = rowKey(row);
+          const on = select?.selected.has(id) ?? false;
+          const more = expanded?.(row);
+          return (
+            <React.Fragment key={id}>
+              <tr
+                aria-selected={select ? on : undefined}
+                data-on={on || isOn?.(row) || undefined}
+                onPointerEnter={onHover && !selecting ? () => onHover(row) : undefined}
+                onClick={selecting && select ? () => select.onToggle(id) : onRow ? () => onRow(row) : undefined}
+                className={cn("group h-[var(--row-table)] border-b border-[#ebebeb] text-[16px] leading-5 text-ink", (onRow || select) && "v2-row")}
+              >
+                {select ? (
+                  <td className="align-middle">
+                    <SelectBox on={on} visible={selecting} label={select.label(row)} onClick={() => select.onToggle(id)} />
+                  </td>
+                ) : null}
+                {cols.map((c, i) => {
+                  const sub = c.sub?.(row);
+                  return (
+                    <td key={c.key} className={cn("py-2 align-middle", c.right ? "pl-4 text-right tabular-nums" : i < cols.length - 1 && "pr-4", c.muted && "text-ink-2")}>
+                      {i === 0 ? c.cell(row) : <TruncText>{c.cell(row)}</TruncText>}
+                      {sub ? <TruncText className="mt-0.5 text-[14px] leading-[18px] text-ink-2">{sub}</TruncText> : null}
+                    </td>
+                  );
+                })}
+              </tr>
+              {more ? (
+                <tr className="border-b border-[#ebebeb]">
+                  <td colSpan={cols.length + (select ? 1 : 0)} className="pb-5 pt-1">
+                    {more}
+                  </td>
+                </tr>
+              ) : null}
+            </React.Fragment>
+          );
+        })}
+      </tbody>
+    </table>
+  );
+}

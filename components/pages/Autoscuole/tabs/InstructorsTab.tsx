@@ -18,6 +18,7 @@ import { LineIcon } from "@/components/ui/line-icon";
 import { ProfileDialog, TabsLayer, useAfterZoom, useCloseOnHistory } from "@/components/students-v2/dialog/ProfileDialog";
 import d from "@/components/students-v2/dialog/dialog.module.css";
 import { NameAvatar } from "@/components/ui/name-avatar";
+import { DataBody, DataList, DataRow } from "@/components/ui/v2/data";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { useInstructorPhotoUrl } from "@/components/ui/user-photo";
 import { nextAbsenceLabel, refreshInstructorsOverview, useInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
@@ -82,21 +83,18 @@ type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice";
 function InstructorRow({ instructor, week, absence, onOpen }: { instructor: InstructorDetail; week: { text: string; todo: boolean }; absence: string; onOpen: (row: HTMLElement) => void }) {
   const photo = useInstructorPhotoUrl(instructor.id);
   return (
-    <button
-      type="button"
-      onClick={(e) => onOpen(e.currentTarget)}
-      data-testid="instructor-row"
-      className="v2-row flex min-h-20 w-full items-center gap-4 border-b border-[#ebebeb] py-3 text-left"
-    >
-      <NameAvatar name={instructor.name} src={photo} instructorId={instructor.id} size={48} />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[16px] leading-5 text-ink">{instructor.name}</span>
-        <span className="mt-0.5 block truncate text-[14px] leading-[18px] tabular-nums text-ink-2">
+    <DataRow
+      testId="instructor-row"
+      face={<NameAvatar name={instructor.name} src={photo} instructorId={instructor.id} size={48} />}
+      title={instructor.name}
+      sub={
+        <>
           <span className={week.todo ? "text-ink" : undefined}>{week.text}</span>
           {absence ? ` · ${absence}` : ""}
-        </span>
-      </span>
-    </button>
+        </>
+      }
+      onClick={onOpen}
+    />
   );
 }
 
@@ -164,7 +162,7 @@ export default function InstructorsTab({
   return (
     <div data-testid="instructors-pane">
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h2 className="min-w-0 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Istruttori</h2>
         <div className="flex items-center gap-3">
           <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
@@ -175,16 +173,23 @@ export default function InstructorsTab({
           </PrimaryButton>
         </div>
       </div>
-      {shown.map((instructor) => (
-        <InstructorRow
-          key={instructor.id}
-          instructor={instructor}
-          week={weekOf(instructor)}
-          absence={nextAbsenceLabel(overview, instructor.id)}
-          onOpen={(row) => open(instructor.id, row)}
-        />
-      ))}
-      {q && !shown.length ? <div className="py-6 text-[16px] text-ink-2">Nessun istruttore per «{query.trim()}».</div> : null}
+      <DataBody>
+        {q && !shown.length ? (
+          <div className="text-[16px] text-ink-2">Nessun istruttore per «{query.trim()}».</div>
+        ) : (
+          <DataList>
+            {shown.map((instructor) => (
+              <InstructorRow
+                key={instructor.id}
+                instructor={instructor}
+                week={weekOf(instructor)}
+                absence={nextAbsenceLabel(overview, instructor.id)}
+                onOpen={(row) => open(instructor.id, row)}
+              />
+            ))}
+          </DataList>
+        )}
+      </DataBody>
 
       {picked ? (
         <InstructorDialog

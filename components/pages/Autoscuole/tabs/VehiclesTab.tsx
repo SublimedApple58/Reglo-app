@@ -5,6 +5,7 @@ import { rememberShape } from "@/lib/ui/shape-memory";
 import { AnimatePresence, motion } from "motion/react";
 import React from "react";
 import { cn } from "@/lib/utils";
+import { DataBody, DataList, DataRow } from "@/components/ui/v2/data";
 import { Toggle } from "@/components/ui/v2/toggle";
 import {
   Select,
@@ -254,7 +255,7 @@ export default function VehiclesTab({
 
   return (
     <div>
-      <div className="mb-6 flex items-center justify-between gap-4">
+      <div className="flex items-center justify-between gap-4">
         <h2 className="min-w-0 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
         {vehiclesEnabled ? (
           <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
@@ -266,10 +267,10 @@ export default function VehiclesTab({
       </div>
 
       {vehiclesEnabled ? (
-        <div className="mb-14">
+        <DataBody className="mb-[var(--sp-section)]">
           {/* card solo per un'azione vera: riattivare l'unico mezzo fermo. Gli orari mancanti li dice la riga. */}
           {hasLead ? (
-            <LeadRow className="mb-8">
+            <LeadRow>
               <LeadCard
                 art="/images/v2/3d/barriera@3x.png"
                 title={`${off[0].name} è fermo`}
@@ -287,38 +288,40 @@ export default function VehiclesTab({
             </LeadRow>
           ) : null}
           {/* Righe come Allievi: foto, nome e una riga sotto; il resto sta nella scheda. */}
-          {vehicles.map((vehicle) => {
-            const hours = hoursText(vehicle);
-            return (
-              <button
-                type="button"
-                key={vehicle.id}
-                data-testid="vehicle-card"
-                onClick={(e) => pick(vehicle, "disp", e.currentTarget)}
-                className="v2-row flex min-h-20 w-full items-center border-b border-[#ebebeb] py-3 text-left"
-              >
-                <span className={cn("flex min-w-0 flex-1 items-center gap-4", vehicle.status === "inactive" && "opacity-50")}>
-                  <VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />
-                  <span className="min-w-0">
-                    <span className="block truncate text-[16px] leading-5 text-ink">{vehicle.name}</span>
-                    <span className="mt-0.5 block truncate text-[14px] leading-[18px] tabular-nums text-ink-2">
-                      {/* lo stato urgente prende il posto della targa */}
-                      {hours.strong ? <span className="text-ink">{hours.text}</span> : vehicle.plate}
-                      {`${hours.strong || vehicle.plate ? " · " : ""}${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`}
-                    </span>
-                  </span>
-                </span>
-              </button>
-            );
-          })}
+          {vehicles.length ? (
+            <DataList>
+              {vehicles.map((vehicle) => {
+                const hours = hoursText(vehicle);
+                return (
+                  <DataRow
+                    key={vehicle.id}
+                    testId="vehicle-card"
+                    dimmed={vehicle.status === "inactive"}
+                    face={<VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />}
+                    title={vehicle.name}
+                    sub={
+                      <>
+                        {/* lo stato urgente prende il posto della targa */}
+                        {hours.strong ? <span className="text-ink">{hours.text}</span> : vehicle.plate}
+                        {`${hours.strong || vehicle.plate ? " · " : ""}${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`}
+                      </>
+                    }
+                    onClick={(row) => pick(vehicle, "disp", row)}
+                  />
+                );
+              })}
+            </DataList>
+          ) : null}
           {!vehicles.length ? (
-            <div className="py-6">
+            <div>
               <div className="text-[16px] text-ink">Nessun veicolo</div>
               <div className="mt-1 text-[14px] text-ink-2">Aggiungi le auto e le moto dell&apos;autoscuola per assegnarle alle guide.</div>
             </div>
           ) : null}
-        </div>
-      ) : null}
+        </DataBody>
+      ) : (
+        <div className="h-[var(--sp-controls)]" />
+      )}
 
       {optionsSection}
 

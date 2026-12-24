@@ -295,7 +295,7 @@ export function SkTable({
 }) {
   const widths = ["62%", "48%", "56%", "40%", "52%"];
   return (
-    <table aria-hidden className={cn("v2-table w-full table-fixed border-collapse", className)}>
+    <table aria-hidden className={cn("v2-table v2-data-table w-full table-fixed border-collapse", className)}>
       <colgroup>
         {lead ? <col style={{ width: lead }} /> : null}
         {cols.map((w, i) => (
@@ -314,10 +314,10 @@ export function SkTable({
       </thead>
       <tbody>
         {Array.from({ length: rows }, (_, r) => (
-          <tr key={r} className="border-b border-[#ebebeb]">
+          <tr key={r} className="h-[var(--row-table)] border-b border-[#ebebeb]">
             {lead ? <td /> : null}
             {cols.map((_, i) => (
-              <td key={i} className="py-3 pr-4">
+              <td key={i} className="py-2 pr-4">
                 {i === 0 && avatar ? (
                   <span className="flex items-center gap-3">
                     <SkCircle size={40} />
