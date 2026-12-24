@@ -169,9 +169,14 @@ async function learnNomi(page: Page, memo?: Map<string, string>) {
   return [...nomi].sort((a, b) => b.length - a.length);
 }
 
+/** Tendine che restano in chiaro (stati, tipi, uffici, scelte del modulo): mai dati di persona. */
+const TENDINE_LIBERE = "^(stato|tipo|tipologia|uff|ufficio|lingua|supporto|turno|fascia|conseguimento|durata|tariffario|catalogo)";
+/** Voce «vuota» di una tendina (nessuna scelta fatta). */
+const TENDINA_VUOTA = "^(selez|seleziona|scegli|-+|tutti|tutte)";
+
 async function maskPageData(page: Page, nomi: string[] = []) {
   await page
-    .evaluate((nomi: string[]) => {
+    .evaluate(({ nomi, libereSrc, vuotaSrc }: { nomi: string[]; libereSrc: string; vuotaSrc: string }) => {
       // Originali, per rimettere la pagina com'era subito dopo la cattura (24/12 11:04: una pagina
       // lasciata mascherata ha mandato al Portale il codice autoscuola mascherato nella ricerca dopo).
       const saved: Array<() => void> = [];
@@ -300,6 +305,24 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         // Coperti per intero, non solo la forma (Marca Operativa del candidato, 24/12).
         if (["text", "", "email", "tel", "search"].includes(el.type) && el.value) setValue(el, "[coperto]");
       }
+      // Tendine con una voce scelta (sesso, comune di nascita, prescrizioni mediche… 24/12 18:12): la voce
+      // scelta diventa «[coperto]», salvo le tendine di stato, tipo e ufficio.
+      const libere = new RegExp(libereSrc, "i");
+      const vuota = new RegExp(vuotaSrc, "i");
+      for (const s of Array.from(document.querySelectorAll("select")) as HTMLSelectElement[]) {
+        const o = s.selectedOptions[0];
+        const t = (o?.textContent ?? "").trim();
+        // Tutte le voci, non solo quella scelta: con due voci (Sesso) la scelta si dedurrebbe dall'altra.
+        if (o && t && !vuota.test(t) && !libere.test(etichettaDi(s))) for (const v of Array.from(s.options)) setText(v, "[coperto]");
+      }
+      // Immagini grandi dentro moduli e tabelle (firma, foto del candidato): nascoste. Icone e loghi piccoli no.
+      for (const im of Array.from(document.querySelectorAll("form img, table img")) as HTMLImageElement[]) {
+        const r = im.getBoundingClientRect();
+        if (r.width < 60 || r.height < 25) continue;
+        const v = im.style.visibility;
+        saved.push(() => (im.style.visibility = v));
+        im.style.visibility = "hidden";
+      }
       // Saluto «Benvenuto <autoscuola> <utenza>»: il nome sta in un elemento figlio (Portale vero 24/12),
       // quindi si riscrive l'elemento più piccolo che contiene tutto il saluto.
       const greet = Array.from(document.querySelectorAll("body *")).filter((e) => {
@@ -312,7 +335,7 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         saved.push(() => (e.innerHTML = html));
         e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
       }
-    }, nomi)
+    }, { nomi, libereSrc: TENDINE_LIBERE, vuotaSrc: TENDINA_VUOTA })
     .catch(() => null);
 }
 
@@ -456,6 +479,36 @@ async function saveStructure(page: Page, dir: string, name: string, azioniRighe?
  * salva niente.
  */
 async function nomeAncoraVisibile(page: Page): Promise<boolean> {
+  // Anche tendine di persona con una voce scelta e immagini grandi (firma, foto) ancora visibili: niente
+  // salvataggio (24/12 18:12, dettaglio della pratica).
+  const datiInChiaro = await page
+    .evaluate(
+      ({ libereSrc, vuotaSrc }) => {
+        const libere = new RegExp(libereSrc, "i");
+        const vuota = new RegExp(vuotaSrc, "i");
+        const tutti = Array.from(document.querySelectorAll("body *"));
+        const etichettaDi = (el: Element) => {
+          const k = tutti.indexOf(el);
+          for (let j = k - 1; j >= Math.max(0, k - 8); j--) {
+            const t = tutti[j].children.length === 0 ? (tutti[j].textContent ?? "").replace(/\s+/g, " ").trim() : "";
+            if (t) return t;
+          }
+          return "";
+        };
+        for (const s of Array.from(document.querySelectorAll("select")) as HTMLSelectElement[]) {
+          const t = (s.selectedOptions[0]?.textContent ?? "").trim();
+          if (s.getClientRects().length && t && !vuota.test(t) && t !== "[coperto]" && !libere.test(etichettaDi(s))) return true;
+        }
+        for (const i of Array.from(document.querySelectorAll("form img, table img")) as HTMLImageElement[]) {
+          const r = i.getBoundingClientRect();
+          if (r.width >= 60 && r.height >= 25 && getComputedStyle(i).visibility !== "hidden") return true;
+        }
+        return false;
+      },
+      { libereSrc: TENDINE_LIBERE, vuotaSrc: TENDINA_VUOTA },
+    )
+    .catch(() => true);
+  if (datiInChiaro) return true;
   if (!NOMI_FISSI.length) return false;
   const testo = await page
     .evaluate(() => {
