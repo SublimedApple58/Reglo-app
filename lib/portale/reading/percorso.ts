@@ -896,7 +896,11 @@ function makePercorso(opts: PercorsoOpts) {
         await openLink(page, origin, PERCORSO_PATHS.verbaliSvolti, "7 verbali svolti");
         outcome = "completo";
       } catch (e) {
-        if (opts.errorCaptureDir) await captureError(active, opts.errorCaptureDir, log);
+        // Anche la cattura d'errore passa dalla maschera (24/12 11:44: stop su una pagina con dati).
+        if (opts.errorCaptureDir) {
+          await maskPageData(active);
+          await captureError(active, opts.errorCaptureDir, log);
+        }
         if (e instanceof Stop) {
           stop = e.message;
           log(`STOP ${stop}`);
