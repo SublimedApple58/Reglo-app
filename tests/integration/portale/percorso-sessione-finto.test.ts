@@ -153,6 +153,18 @@ describe("percorso sulla sessione persistente", () => {
     expect(finto.hits).not.toContain(`POST ${SUPE.situazione}`);
   });
 
+  it("ricerca coi filtri di default: arrivo a clic, UN POST di ricerca senza toccare i campi, intestazioni e righe senza valori", async () => {
+    finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", loginPubblica: true });
+    session = new PortaleSession({ companyId: "c1", origin: finto.origin, deps, store: memoryStore(), authWaitMs: 3_000, screenshots: false, pinProvider: () => FINTO_PIN, maxPinSubmits: 2, now: () => 0 });
+    const r = await runPercorsoSuSessione(session, { ...opts, only: "ricerca-situazione" });
+    expect(r).toMatchObject({ outcome: "completo", stop: null });
+    expect(r.steps.map((x) => x.step)).toEqual(["3 SUPE menu", "5 situazione candidati", "5 intestazioni", "5 ricerca", "5 tabella"]);
+    expect(finto.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
+    const note = JSON.parse(r.steps[4].note!);
+    expect(note.tabelle[0].rows).toBeGreaterThan(0);
+    expect(JSON.stringify(r.steps)).not.toMatch(/XMPNUO|ESEMPIO|AUTOSCUOLA FINTA/);
+  });
+
   it("sessione salvata ferma da oltre 30 minuti: nessun controllo con i suoi cookie, si va dritti al login", async () => {
     const { f, s, tick } = await setup("patenti-menu");
     await s.run("accesso", async (page) => page.title());

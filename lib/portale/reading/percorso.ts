@@ -22,7 +22,7 @@
  */
 import type { Frame, Locator, Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -89,6 +89,28 @@ export function maskPersonalText(text: string) {
     .replace(/\b\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\b/g, "[DATA]");
 }
 
+/**
+ * Maschera nella pagina (solo nel browser, nessuna richiesta) i dati prima di una cattura:
+ * celle delle tabelle (lettere → x/X, cifre → 9) e il nome dopo «Benvenuto».
+ */
+async function maskPageData(page: Page) {
+  await page
+    .evaluate(() => {
+      const shape = (t: string) => t.replace(/[a-zà-ù]/g, "x").replace(/[A-ZÀ-Ù]/g, "X").replace(/[0-9]/g, "9");
+      for (const td of Array.from(document.querySelectorAll("td"))) {
+        const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
+        for (let n = w.nextNode(); n; n = w.nextNode()) n.textContent = shape(n.textContent ?? "");
+        for (const i of Array.from(td.querySelectorAll("input"))) (i as HTMLInputElement).value = shape((i as HTMLInputElement).value);
+      }
+      for (const e of Array.from(document.querySelectorAll("body *"))) {
+        if (e.children.length === 0 && /^\s*Benvenuto/.test(e.textContent ?? "")) e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
+        const prev = e.previousSibling;
+        if (prev && /Benvenuto\s*$/.test(prev.textContent ?? "") && e.children.length === 0) e.textContent = "[AUTOSCUOLA] [UTENZA]";
+      }
+    })
+    .catch(() => null);
+}
+
 async function captureError(page: Page, dir: string, log: (l: string) => void, name = "errore") {
   try {
     const fs = await import("fs");
@@ -127,7 +149,7 @@ type PercorsoOpts = {
   onStart?: () => void;
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
   /** `arrivo-situazione` (24/12): dal menu fino alla pagina «Situazione Candidati» e stop, nessuna ricerca. */
-  only?: "situazione" | "sedute-situazione" | "arrivo-situazione";
+  only?: "situazione" | "sedute-situazione" | "arrivo-situazione" | "ricerca-situazione";
   /**
    * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
    * controllo leggero). Serve quando la pagina aperta non è la home dopo il
@@ -250,19 +272,39 @@ function makePercorso(opts: PercorsoOpts) {
   };
 
   /** UN POST di ricerca: form, azione e bottone esatti; date dei prossimi 60 giorni. */
-  const search = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, path: string, spec: SearchSpec, step: string) => {
-    const form = await page.$(`form#${spec.formId}`);
-    if (!form) throw new Stop(`${step}: form di ricerca ${spec.formId} non trovato`);
+  const search = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, path: string, spec: SearchSpec, step: string, so: { defaults?: boolean } = {}) => {
+    let form = await page.$(`form#${spec.formId}`);
+    if (!form && so.defaults) {
+      // Form col bottone di lettura Struts (il nome del form può non essere quello del W0).
+      for (const f of await page.$$("form")) if (await f.$("input[type=submit][name^='action:Read'], button[type=submit][name^='action:Read']")) form = f;
+    }
+    if (!form) {
+      const ids = await page.$$eval("form", (fs) => fs.map((f) => `${f.id || "(senza id)"}→${new URL((f as HTMLFormElement).action, location.href).pathname}`)).catch(() => [] as string[]);
+      throw new Stop(`${step}: form di ricerca ${spec.formId} non trovato (form: ${ids.join(", ")})`);
+    }
     const info = await form.evaluate((f, submit) => {
       const el = f as HTMLFormElement;
-      const btn = Array.from(el.querySelectorAll("input[type=submit], button[type=submit]")).find((b) => (b as HTMLInputElement).name === submit);
-      return { action: el.action, method: (el.getAttribute("method") ?? "get").toLowerCase(), hasSubmit: Boolean(btn) };
+      const subs = Array.from(el.querySelectorAll("input[type=submit], button[type=submit]")) as HTMLInputElement[];
+      const btn = subs.find((b) => b.name === submit);
+      // Bottone «RICERCA» se il nome atteso non c'è (solo nomi Struts di lettura, controllati dopo).
+      const ricerca = subs.find((b) => /^\s*ricerca\s*$/i.test(b.value || b.textContent || ""));
+      return {
+        action: el.action,
+        method: (el.getAttribute("method") ?? "get").toLowerCase(),
+        hasSubmit: Boolean(btn),
+        ricercaName: ricerca?.name ?? null,
+        names: subs.map((b) => b.name).slice(0, 10),
+      };
     }, spec.submit);
+    let submitName = spec.submit;
+    if (!info.hasSubmit && so.defaults && info.ricercaName && SEARCH_SUBMIT.test(info.ricercaName)) submitName = info.ricercaName;
+    else if (!info.hasSubmit) throw new Stop(`${step}: bottone ${spec.submit} non trovato (bottoni: ${info.names.join(", ")})`);
+    const appDir = path.slice(0, path.lastIndexOf("/") + 1);
     const action = new URL(info.action, page.url());
-    if (action.origin !== origin || action.pathname !== path || action.search || info.method !== "post")
+    if (action.origin !== origin || (so.defaults ? !action.pathname.startsWith(appDir) : action.pathname !== path) || action.search || info.method !== "post")
       throw new Stop(`${step}: il form di ricerca punta a ${maskHref(action.href)} (${info.method}), atteso POST ${path}`);
-    if (!info.hasSubmit) throw new Stop(`${step}: bottone ${spec.submit} non trovato`);
     const before = await controls(page);
+    if (!so.defaults) {
     const from = await form.$(`[name="${spec.dateFrom}"]`);
     const to = await form.$(`[name="${spec.dateTo}"]`);
     if (!from || !to) throw new Stop(`${step}: campi data non trovati`);
@@ -301,16 +343,19 @@ function makePercorso(opts: PercorsoOpts) {
       await from.fill(values[0], { timeout: 5_000 });
       await to.fill(values[1], { timeout: 5_000 });
     }
-    if (!helpers.armSearch(action.href, spec.submit)) throw new Stop(`${step}: ricerca non armata`);
+    }
+    if (!helpers.armSearch(action.href, submitName)) throw new Stop(`${step}: ricerca non armata (${submitName})`);
     await pause();
     const navP = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 60_000 }).catch(() => null);
-    await form.$(`input[type=submit][name="${spec.submit}"], button[type=submit][name="${spec.submit}"]`).then((b) => b!.click({ noWaitAfter: true }));
+    await form.$(`input[type=submit][name="${submitName}"], button[type=submit][name="${submitName}"]`).then((b) => b!.click({ noWaitAfter: true }));
     const nav = await navP;
     if (!nav) throw new Stop(`${step}: nessuna risposta alla ricerca (POST bloccato o Portale fermo)`);
     await page.waitForLoadState("load").catch(() => null);
     await page.waitForTimeout(1200);
     await noteBlock(nav);
-    await expectAt(page, origin, path, nav.status(), step);
+    if (so.defaults) {
+      if (!new URL(page.url()).pathname.startsWith(appDir) || nav.status() >= 400) throw new Stop(`${step}: risposta ${nav.status()} su ${new URL(page.url()).pathname}`);
+    } else await expectAt(page, origin, path, nav.status(), step);
     const err = await page
       .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert']", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
       .catch(() => "");
@@ -356,6 +401,7 @@ function makePercorso(opts: PercorsoOpts) {
     let page = firstPage;
     let active = firstPage;
     let supeTab: Page | null = null;
+      const aClic = opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione";
       // Browser appena aperto: la pagina è vuota («about:blank»), l'origine viene dalla sessione.
       const origin = page.url().startsWith("http") ? new URL(page.url()).origin : opts.origin;
       if (!origin) throw new Error("Origine del Portale sconosciuta: fermo prima di qualsiasi richiesta.");
@@ -442,7 +488,7 @@ function makePercorso(opts: PercorsoOpts) {
         // Dopo il login il Portale può aprire la home pubblica (Tiziano, 24/12): si torna all'area
         // riservata col bottone HOME, a clic. Nessun indirizzo digitato.
         // Browser appena aperto su una sessione riusata: si parte dalla home del Portale (l'unico indirizzo ammesso, all'inizio).
-        if (!page.url().startsWith(origin) && opts.only === "arrivo-situazione") {
+        if (!page.url().startsWith(origin) && aClic) {
           await p0Home(page);
         }
         const giaInSupe = new URL(page.url()).pathname === PERCORSO_PATHS.supeMenu || new URL(page.url()).pathname === PERCORSO_PATHS.supeMenuHome;
@@ -495,7 +541,7 @@ function makePercorso(opts: PercorsoOpts) {
         // Giro del 24/12 (a clic): già nel menu di SUPE → «Situazione Candidati» a sinistra; altrimenti
         // area riservata → «Accesso ai servizi» → «Sistema Unico Prenotazione Esame» (PIN se lo chiede).
         // Richiesta patenti si salta: senza «HOME» nelle app e senza indirizzi digitati non se ne esce.
-        if (opts.only === "arrivo-situazione") {
+        if (aClic) {
           if (!giaInSupe) await enterApp(page, "Sistema Unico Prenotazione Esame", [PERCORSO_PATHS.supeMenu, PERCORSO_PATHS.supeMenuHome], "3 SUPE");
           steps.push({ step: "3 SUPE menu", path: new URL(page.url()).pathname, status: null, note: giaInSupe ? "già nel menu di SUPE" : undefined });
           log(`PASSO 3 SUPE menu${giaInSupe ? " (già lì)" : ""}`);
@@ -507,8 +553,20 @@ function makePercorso(opts: PercorsoOpts) {
             .catch(() => [] as string[]);
           const intestazioni = [...new Set(labels)].slice(0, 60).map(masked);
           log(`ARRIVO Situazione Candidati: pageStatus=${q ?? "(assente)"}`);
-          if (opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log, "situazione");
+          if (opts.only === "arrivo-situazione" && opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log, "situazione");
           steps.push({ step: "5 intestazioni", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ pageStatus: q, intestazioni, tabelle: tables }) });
+          if (opts.only === "ricerca-situazione") {
+            // UNA ricerca coi filtri di default (24/12, ok di Tiziano): solo il clic su RICERCA.
+            await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, "5 ricerca", { defaults: true });
+            const tabelle = await measureTables(page);
+            const pager = await measurePager(page).catch(() => null);
+            log(`RICERCA fatta: ${tabelle.length} tabelle con intestazioni`);
+            steps.push({ step: "5 tabella", path: PERCORSO_PATHS.situazione, status: null, note: JSON.stringify({ tabelle, pager }) });
+            if (opts.errorCaptureDir) {
+              await maskPageData(page);
+              await captureError(page, opts.errorCaptureDir, log, "ricerca");
+            }
+          }
           outcome = "completo";
           return;
         }
@@ -660,7 +718,7 @@ export async function runPercorsoSuSessione(
   opts: PercorsoOpts & { noLogin?: boolean } = {},
 ): Promise<PercorsoResult & { login: PortaleOpResult<void>["login"] }> {
   const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage, origin: session.origin });
-  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" });
+  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" });
   const net = session.traffic;
   const res = p.finish({
     mode: "login",

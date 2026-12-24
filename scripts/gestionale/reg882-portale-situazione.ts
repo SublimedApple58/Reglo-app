@@ -77,7 +77,7 @@ async function main() {
     // `--con-sedute` (giro delle 9:30): anche le sedute d'esame, nello stesso browser.
     // `--login-se-serve` (giro delle 9:30): se la sessione della notte è morta, UN login (regole della coda).
     // `--arrivo-situazione` (24/12): dal menu fino alla pagina Situazione Candidati, nessuna ricerca.
-    const only = args.includes("--arrivo-situazione") ? "arrivo-situazione" : args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
+    const only = args.includes("--ricerca-situazione") ? "ricerca-situazione" : args.includes("--arrivo-situazione") ? "arrivo-situazione" : args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
     const noLogin = !args.includes("--login-se-serve");
     // `--cattura-errore <dir>`: a un errore, screenshot e testo (mascherato) della pagina (Tiziano, 24/12).
     const ci = args.indexOf("--cattura-errore");
