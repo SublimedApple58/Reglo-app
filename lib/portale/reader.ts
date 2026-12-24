@@ -59,6 +59,25 @@ function isFirewallSensorPost(u: URL, origin: string) {
   return u.origin === origin && /^\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(u.pathname);
 }
 
+/** Testo esatto di una voce (spazi normalizzati). */
+export function exactText(text: string) {
+  return new RegExp(`^\\s*${text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\s*$`);
+}
+
+/**
+ * Clic su una voce e attesa della pagina nuova (Playwright normale: è il
+ * percorso che fa una persona, con la pagina di provenienza). Ridà la risposta
+ * della navigazione principale, `null` se non c'è stata.
+ */
+export async function clickAndWait(page: Page, target: import("@playwright/test").Locator, timeout = 60_000) {
+  const nav = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout }).catch(() => null);
+  await target.click({ timeout: 15_000, noWaitAfter: true });
+  const res = await nav;
+  await page.waitForLoadState("load").catch(() => null);
+  await page.waitForTimeout(1_000);
+  return res;
+}
+
 /** Pagina di blocco del firewall (403 + «Transaction ID») o challenge: ci si ferma subito. */
 export async function detectFirewallBlock(page: Page, status: number | null): Promise<string | null> {
   if (status === 403 || status === 429) return `Il Portale ha risposto ${status}.`;
@@ -378,7 +397,23 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   });
 
   const openLoginPage: PortaleBrowser["openLoginPage"] = async () => {
-    const first = await page.goto(`${origin}${LOGIN_PAGE_PATH}`, { waitUntil: "domcontentloaded" });
+    // Login nuovo = sessione pulita: i cookie vecchi (sessione morta o app scadute) si buttano,
+    // così la home mostra la voce di accesso come a chi entra da zero.
+    await context.clearCookies();
+    // Come una persona (Tiziano, 24/12): si apre SOLO la home del Portale, poi si clicca la voce
+    // che porta al login. Nessun indirizzo aperto a mano oltre alla home.
+    const home = await page.goto(`${origin}${PUBLIC_HOME_PATH}`, { waitUntil: "domcontentloaded" });
+    const blockedHome = await detectFirewallBlock(page, home?.status() ?? null);
+    if (blockedHome) return { ok: false, outcome: "firewall-blocked", message: blockedHome };
+    const voce = await page
+      .$$eval(
+        "a[href]",
+        (els, want) => els.findIndex((e) => (e as HTMLElement).offsetParent !== null && new URL((e as HTMLAnchorElement).href).pathname === want),
+        LOGIN_PAGE_PATH,
+      )
+      .catch(() => -1);
+    if (voce < 0) return { ok: false, outcome: "error", message: "Nella home del Portale non c'è la voce che porta al login: fermo." };
+    const first = await clickAndWait(page, page.locator("a[href]").nth(voce));
     const blocked = await detectFirewallBlock(page, first?.status() ?? null);
     if (blocked) return { ok: false, outcome: "firewall-blocked", message: blocked };
     await page.waitForSelector(SEL.password, { state: "visible" });
@@ -474,8 +509,15 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
             .filter((l) => l.text),
         )
         .catch(() => []);
-      const servizi = r.links.find((l) => l.text === "Accesso ai servizi");
-      r.servicesUrl = servizi && new URL(servizi.href).origin === origin ? servizi.href : r.finalUrl;
+      // Indirizzo INTERO della voce «Accesso ai servizi» (con la sua query): tagliandola
+      // si ricaricava la home invece del menu dei servizi (diagnosi del 24/12).
+      const serviziHref = await page
+        .$$eval("a[href]", (els) => {
+          const a = els.find((e) => (e as HTMLElement).offsetParent !== null && (e.textContent ?? "").replace(/\s+/g, " ").trim() === "Accesso ai servizi");
+          return a ? (a as HTMLAnchorElement).href.split("#")[0] : null;
+        })
+        .catch(() => null);
+      r.servicesUrl = serviziHref && new URL(serviziHref).origin === origin ? serviziHref : r.finalUrl;
       r.ok = true;
       r.outcome = "logged-in";
       r.message = errorText;
@@ -523,8 +565,8 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       .catch(() => null);
     if (!href || new URL(href).origin !== origin) return { state: "app-scaduta", status: base.status, message: `Voce «${app.entry}» non trovata nei servizi.` };
     opDispatch = 1;
-    const res = await page.goto(href, { waitUntil: "domcontentloaded" }).catch((e: unknown) => e as Error);
-    await page.waitForLoadState("load").catch(() => null);
+    // Clic sulla voce vera del menu (come una persona), non l'indirizzo aperto a mano.
+    const res = await clickAndWait(page, page.locator("a[href]:visible").filter({ hasText: exactText(app.entry) }).first()).catch((e: unknown) => e as Error);
     await page.waitForTimeout(1_000);
     opDispatch = 0;
     if (res instanceof Error) return { state: "bloccata", status: null, message: res.message.split("\n")[0].slice(0, 200) };

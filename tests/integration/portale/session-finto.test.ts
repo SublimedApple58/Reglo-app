@@ -86,7 +86,7 @@ describe("sessione persistente", () => {
     const { s, f, store } = await setup();
     await s.run("uno", leggiServizi);
     await s.close();
-    const s2 = new PortaleSession({ companyId: "c1", origin: f.origin, deps, store, authWaitMs: 3_000, screenshots: false });
+    const s2 = new PortaleSession({ companyId: "c1", origin: f.origin, deps, store, authWaitMs: 3_000, screenshots: false, now: () => 0 });
     opened.push(s2);
     const r = await s2.run("dopo il riavvio", leggiServizi);
     expect(r.login).toBe("riusata");

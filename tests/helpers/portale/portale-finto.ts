@@ -32,6 +32,8 @@ export type FintoScenario = {
    * entrare in SUPE dopo Richiesta patenti) risponde 403 dal firewall.
    */
   serviziBlock?: boolean;
+  /** Portale vero (Tiziano, 24/12): dopo il PIN rimanda alla home. */
+  pinHome?: boolean;
   /** Sessione: scade dopo tanti ms senza richieste (predefinito: mai). */
   sessionIdleMs?: number;
   /** Sessione: scade comunque dopo tanti ms dal login (predefinito: mai). */
@@ -143,6 +145,7 @@ export type PortaleFinto = {
   origin: string;
   /** Richieste ricevute dal server (metodo + percorso). */
   hits: string[];
+  noReferer: string[];
   /** Fa scadere tutte le sessioni aperte (come un Portale che chiude la sessione). */
   expireSessions: () => void;
   /**
@@ -160,6 +163,8 @@ const esc = (v: string) => v.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 export async function startPortaleFinto(initial: FintoScenario, listenPort = 0): Promise<PortaleFinto> {
   const sc: FintoScenario = { ...initial };
   const hits: string[] = [];
+  /** GET di pagine arrivate SENZA pagina di provenienza (indirizzo aperto a mano). */
+  const noReferer: string[] = [];
   /** Invii ricevuti (anche quelli a cui non si è risposto). */
   const received: { tipo: string; cf: string; marca: string; protocollo: string }[] = [];
   const hanging: http.ServerResponse[] = [];
@@ -171,6 +176,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
     const url = new URL(req.url ?? "/", "http://x");
     const path = url.pathname;
     hits.push(`${req.method} ${path}`);
+    if (req.method === "GET" && !req.headers.referer && !/\.(png|css|js|ico)$/.test(path)) noReferer.push(path);
     const send = (status: number, html: string, headers: Record<string, string> = {}) => {
       res.writeHead(status, { "content-type": "text/html; charset=utf-8", ...headers });
       res.end(html);
@@ -221,7 +227,17 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         sessions.set(id, { created: now, lastSeen: now, pinOk: false });
         return redirect("/web/portale-automobilista/homepage-professionista", { "set-cookie": `FINTOSESS=${id}; Path=/; HttpOnly` });
       }
-      if (path === PUBLIC_HOME) return send(200, page("Il Portale dell'Automobilista", "<h1>Home</h1>"));
+      // Home pubblica: con la sessione viva il menu ha «Accesso ai servizi», altrimenti la voce del login.
+      if (path === PUBLIC_HOME)
+        return send(
+          200,
+          page(
+            "Il Portale dell'Automobilista",
+            authed
+              ? `<h1>Home</h1><a href="/web/portale-automobilista/accesso-ai-servizi?p_p_id=servizi&p_p_lifecycle=0">Accesso ai servizi</a>`
+              : `<h1>Home</h1><a href="/web/portale-automobilista/loginspid">Accedi</a>`,
+          ),
+        );
       if (!authed) return redirect("/web/portale-automobilista/loginspid");
       if (path === "/web/portale-automobilista/homepage-professionista")
         return send(200, page("Home", `<h1>Benvenuto</h1><a href="/web/portale-automobilista/accesso-ai-servizi">Accesso ai servizi</a>`));
@@ -259,6 +275,8 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.pin === "locked") return send(200, PIN_FORM("PIN bloccato: raggiunto il numero massimo di tentativi"));
         if (sc.pin === "wrong" || pin !== FINTO_PIN) return send(200, PIN_FORM("PIN errato"));
         sess!.pinOk = true;
+        // Portale vero (Tiziano, 24/12): dopo il PIN si torna alla home e si rientra da «Accesso ai servizi».
+        if (sc.pinHome) return redirect(PUBLIC_HOME);
         return redirect(PATENTI_LANDING());
       }
       if (path === "/RichiestaPatenti/menu/LoadMenu_execute.action" && pinOk) return send(200, APP_HOME);
@@ -365,6 +383,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
   return {
     origin: `http://127.0.0.1:${port}`,
     hits,
+    noReferer,
     expireSessions: () => sessions.clear(),
     expireApps: (failedEntries = Infinity) => {
       for (const x of sessions.values()) {

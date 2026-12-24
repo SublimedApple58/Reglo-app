@@ -117,6 +117,12 @@ export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState" |
    * controllo leggero, NON affidabile: solo per i test).
    */
   app?: PortaleApp | null;
+  /**
+   * Sessione salvata ferma da più di tanto (predefinito 30 min): la si considera
+   * morta e NON si fanno controlli con i suoi cookie, si va dritti al login
+   * (diagnosi del 24/12: i controlli a vuoto prima del login precedevano il 403).
+   */
+  staleAfterMs?: number;
   now?: () => number;
   log?: (line: string) => void;
 };
@@ -126,6 +132,8 @@ export class PortaleSession {
   private browser: PortaleBrowser | null = null;
   private servicesUrl: string | null = null;
   private loginAt: string | null = null;
+  /** Ultimo uso della sessione (salvataggio), nel tempo di `now()`. */
+  private lastUsedMs: number | null = null;
   private lastLoginMs: number | null = null;
   /** Motivo per cui la sessione è ferma: nessuna operazione finché non si crea una sessione nuova. */
   stopped: string | null = null;
@@ -155,6 +163,7 @@ export class PortaleSession {
     const saved = await this.opts.store.load(this.opts.companyId);
     this.servicesUrl = saved?.servicesUrl ?? null;
     this.loginAt = saved?.loginAt ?? null;
+    this.lastUsedMs = saved?.savedAt ? Date.parse(saved.savedAt) : null;
     this.browser = await openPortaleBrowser({ ...this.opts, deps: this.deps, storageState: saved?.storageState ?? null });
     return this.browser;
   }
@@ -167,6 +176,7 @@ export class PortaleSession {
       loginAt: this.loginAt,
       savedAt: new Date(this.now()).toISOString(),
     };
+    this.lastUsedMs = this.now();
     await this.opts.store.save(this.opts.companyId, state);
   }
 
@@ -208,6 +218,10 @@ export class PortaleSession {
       let probe: PortaleProbe | null = null;
       let rientro: PortaleProbe["state"] | undefined;
       let login: PortaleOpResult<T>["login"] = "riusata";
+      if (this.servicesUrl && this.lastUsedMs !== null && this.now() - this.lastUsedMs > (this.opts.staleAfterMs ?? 30 * 60_000)) {
+        this.log(`${name}: sessione ferma da ${Math.round((this.now() - this.lastUsedMs) / 60_000)} min: niente controllo, login`);
+        this.servicesUrl = null;
+      }
       if (this.servicesUrl) {
         this.stats.probes++;
         probe = await this.check(b, this.servicesUrl);

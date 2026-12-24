@@ -32,8 +32,8 @@ const PIN = "POST /SSO/SSOLogin/Pin_executePinValidation.action";
 const ALLOWED = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", PIN, `POST ${SUPE.situazione}`, `POST ${SUPE.prenCandidato}`];
 const opts = { pause: async () => undefined, today: new Date("2027-01-02T10:00:00Z") };
 
-async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly", serviziBlock?: boolean) {
-  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, serviziBlock });
+async function setup(supe: "ok" | "patenti-menu" = "ok", situazione?: "readonly", pinHome?: boolean) {
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe, situazione, pinHome });
   let clock = 0;
   session = new PortaleSession({
     companyId: "c1",
@@ -133,6 +133,30 @@ describe("percorso sulla sessione persistente", () => {
     expect(r).toMatchObject({ login: "riusata", outcome: "completo" });
     expect(r.steps[0]).toMatchObject({ step: "2 Richiesta patenti", path: "/RichiestaPatenti/menu/LoadMenu_execute.action" });
     expect(f.hits.filter((h) => h === `POST ${SUPE.situazione}`)).toHaveLength(1);
+  });
+
+  it("giro del 24/12 a clic: login dalla home, PIN → home → rientro, SUPE in nuova scheda, arrivo a Situazione Candidati, nessuna ricerca", async () => {
+    const { f, s } = await setup("patenti-menu", undefined, true);
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "arrivo-situazione" });
+    expect(r).toMatchObject({ login: "fatto", outcome: "completo", stop: null });
+    expect(r.steps.map((x) => x.step)).toEqual(["2 Richiesta patenti", "3 SUPE menu", "5 situazione candidati"]);
+    // Unici indirizzi aperti a mano: la home (inizio del giro e della scheda di SUPE).
+    expect([...new Set(f.noReferer)]).toEqual(["/web/portale-automobilista/home"]);
+    expect(f.noReferer).toHaveLength(2);
+    expect(f.hits).not.toContain(`POST ${SUPE.situazione}`);
+    expect(f.hits.filter((h) => h === PIN)).toHaveLength(1);
+    expect(f.logins()).toBe(1);
+  });
+
+  it("sessione salvata ferma da oltre 30 minuti: nessun controllo con i suoi cookie, si va dritti al login", async () => {
+    const { f, s, tick } = await setup("patenti-menu");
+    await s.run("accesso", async (page) => page.title());
+    const before = f.hits.length;
+    tick(31 * 60_000);
+    const r = await runPercorsoSuSessione(s, { ...opts, only: "arrivo-situazione" });
+    expect(r.login).toBe("fatto");
+    // Dopo la pausa, la prima richiesta è la home (verso il login), non un controllo delle app.
+    expect(f.hits[before]).toBe("GET /web/portale-automobilista/home");
   });
 
   it("campi data in sola lettura: stop subito col motivo, nessuna ricerca", async () => {

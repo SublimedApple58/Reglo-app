@@ -17,6 +17,7 @@
  *     scripts/gestionale/reg882-portale-situazione.ts [--date-nel-campo] [--con-sedute] [--login-se-serve] [--origin http://127.0.0.1:<porta>]
  *
  *   Giro delle 9:30 (approvato da Hiro il 23/12): --date-nel-campo --con-sedute --login-se-serve
+ *   Giro del 24/12 (percorso a clic): --arrivo-situazione --login-se-serve --cattura-errore <dir>
  */
 export {};
 const NodeModule = require("module");
@@ -75,7 +76,8 @@ async function main() {
     const readonlyDates = args.includes("--date-nel-campo") ? "dom" : undefined;
     // `--con-sedute` (giro delle 9:30): anche le sedute d'esame, nello stesso browser.
     // `--login-se-serve` (giro delle 9:30): se la sessione della notte è morta, UN login (regole della coda).
-    const only = args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
+    // `--arrivo-situazione` (24/12): dal menu fino alla pagina Situazione Candidati, nessuna ricerca.
+    const only = args.includes("--arrivo-situazione") ? "arrivo-situazione" : args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
     const noLogin = !args.includes("--login-se-serve");
     // `--cattura-errore <dir>`: a un errore, screenshot e testo (mascherato) della pagina (Tiziano, 24/12).
     const ci = args.indexOf("--cattura-errore");

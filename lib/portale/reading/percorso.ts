@@ -22,7 +22,7 @@
  */
 import type { Frame, Page, Response } from "@playwright/test";
 
-import { detectFirewallBlock, PUBLIC_HOME_PATH, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -124,7 +124,8 @@ type PercorsoOpts = {
   /** Chiamato quando l'operazione parte davvero (dopo l'attesa in coda). */
   onStart?: () => void;
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
-  only?: "situazione" | "sedute-situazione";
+  /** `arrivo-situazione` (24/12): dal menu fino alla pagina «Situazione Candidati» e stop, nessuna ricerca. */
+  only?: "situazione" | "sedute-situazione" | "arrivo-situazione";
   /**
    * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
    * controllo leggero). Serve quando la pagina aperta non è la home dopo il
@@ -192,23 +193,32 @@ function makePercorso(opts: PercorsoOpts) {
    * 23/12). L'arrivo si controlla poi su origine e percorso esatti.
    */
   const openLink = async (page: Page, origin: string, path: string, step: string) => {
-    let want: string | null = null;
+    // Si CLICCA la voce del menu che porta lì (con la sua query), mai l'indirizzo aperto a mano.
+    let target: { frame: Frame; index: number } | null = null;
     for (const fr of framesOf(page)) {
-      const hrefs = await fr.$$eval("a[href]", (els) => els.map((a) => (a as HTMLAnchorElement).href.split("#")[0])).catch(() => [] as string[]);
-      for (const h of hrefs) {
-        try {
-          const u = new URL(h);
-          if (!want && u.origin === origin && u.pathname === path) want = h;
-        } catch {
-          /* href non valido */
-        }
+      const index = await fr
+        .$$eval(
+          "a[href]",
+          (els, want) =>
+            els.findIndex((a) => {
+              try {
+                const u = new URL((a as HTMLAnchorElement).href);
+                return u.origin === want.origin && u.pathname === want.path;
+              } catch {
+                return false;
+              }
+            }),
+          { origin, path },
+        )
+        .catch(() => -1);
+      if (index >= 0) {
+        target = { frame: fr, index };
+        break;
       }
     }
-    if (!want) throw new Stop(`${step}: voce verso ${path} non trovata`);
+    if (!target) throw new Stop(`${step}: voce verso ${path} non trovata`);
     await pause();
-    const resp = await page.goto(want, { waitUntil: "domcontentloaded" });
-    await page.waitForLoadState("load").catch(() => null);
-    await page.waitForTimeout(1200);
+    const resp = await clickAndWait(page, target.frame.locator("a[href]").nth(target.index));
     const status = resp?.status() ?? null;
     await noteBlock(resp);
     await expectAt(page, origin, path, status, step);
@@ -336,69 +346,97 @@ function makePercorso(opts: PercorsoOpts) {
       }));
   };
 
-  const op = async (page: Page, helpers: PortaleAfterLoginHelpers): Promise<void> => {
+  const op = async (firstPage: Page, helpers: PortaleAfterLoginHelpers): Promise<void> => {
     opts.onStart?.();
+    // La scheda in uso: la prima, poi quella di SUPE (aperta qui e chiusa alla fine).
+    let page = firstPage;
+    let active = firstPage;
+    let supeTab: Page | null = null;
       const origin = new URL(page.url()).origin;
       try {
-        const servizi =
-          (await page.$$eval("a[href]", (els) => {
-            const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === "Accesso ai servizi");
-            return a ? (a as HTMLAnchorElement).href : null;
-          })) ?? opts.servicesUrl?.() ?? null;
-        if (!servizi || new URL(servizi).origin !== origin) throw new Stop("2: voce «Accesso ai servizi» non trovata");
-        const servicesPath = new URL(servizi).pathname;
-
-        const enterApp = async (entry: string, landing: string | readonly string[], step: string) => {
-          await pause();
-          const r = await page.goto(servizi, { waitUntil: "domcontentloaded" });
-          await page.waitForLoadState("load").catch(() => null);
+        /** La home del Portale: l'UNICO indirizzo che si apre a mano (inizio del giro o di una scheda). */
+        const openHome = async (p: Page, step: string) => {
+          const r = await p.goto(`${origin}${PUBLIC_HOME_PATH}`, { waitUntil: "domcontentloaded" });
+          await p.waitForLoadState("load").catch(() => null);
           await noteBlock(r);
-          await expectAt(page, origin, servicesPath, r?.status() ?? null, `${step} servizi`);
-          const href = await page.$$eval(
-            "a[href]",
-            (els, want) => {
-              const a = els.find((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim() === want);
-              return a ? (a as HTMLAnchorElement).href : null;
-            },
-            entry,
-          );
-          if (!href || new URL(href).origin !== origin) throw new Stop(`${step}: voce «${entry}» non trovata`);
-          await pause();
-          helpers.allowDispatch(1);
-          const resp = await page.goto(href, { waitUntil: "domcontentloaded" });
-          await page.waitForLoadState("load").catch(() => null);
-          await page.waitForTimeout(1500);
-          helpers.allowDispatch(0);
+          const fw = await detectFirewallBlock(p, r?.status() ?? null);
+          if (fw) throw new Stop(`${step} home: ${fw}`);
+        };
+        const hasServizi = async (p: Page) => (await p.locator("a[href]:visible").filter({ hasText: exactText("Accesso ai servizi") }).count()) > 0;
+        // Dopo il login si è già nella home col menu; con una sessione riusata, se il menu non c'è, si riparte dalla home.
+        if (!(await hasServizi(page))) await openHome(page, "1");
+
+        /** Clic su una voce visibile col testo esatto; nessuna voce = stop (mai l'indirizzo a mano). */
+        const clickVoce = async (p: Page, text: string, step: string) => {
+          const voce = p.locator("a[href]:visible").filter({ hasText: exactText(text) }).first();
+          if (!(await voce.count())) throw new Stop(`${step}: voce «${text}» non trovata`);
+          const href = await voce.evaluate((a) => (a as HTMLAnchorElement).href).catch(() => "");
+          if (!href || new URL(href).origin !== origin) throw new Stop(`${step}: voce «${text}» fuori dal Portale`);
+          const resp = await clickAndWait(p, voce);
           await noteBlock(resp);
-          const fw = await detectFirewallBlock(page, resp?.status() ?? null);
+          const fw = await detectFirewallBlock(p, resp?.status() ?? null);
           if (fw) throw new Stop(`${step}: ${fw}`);
-          if (await page.$("input[name='loginView.pin']")) {
-            const pin = await helpers.submitPin(page);
-            log(`PIN ${step} ${pin.outcome}`);
-            if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
-          }
-          if (new URL(page.url()).pathname === PUBLIC_HOME_PATH) throw new Stop(`${step}: app scadute (l'ingresso rimanda alla home pubblica)`);
-          await expectAt(page, origin, landing, null, step);
+          return resp;
         };
 
-        const solo = opts.only === "situazione";
+        /** Menu → «Accesso ai servizi» → voce dell'app, CLICCANDO, come una persona. */
+        const enterApp = async (p: Page, entry: string, landing: string | readonly string[], step: string) => {
+          const entra = async () => {
+            await pause();
+            await clickVoce(p, "Accesso ai servizi", `${step} servizi`);
+            await pause();
+            helpers.allowDispatch(1);
+            try {
+              await clickVoce(p, entry, step);
+              await p.waitForTimeout(500);
+            } finally {
+              helpers.allowDispatch(0);
+            }
+          };
+          await entra();
+          if (await p.$("input[name='loginView.pin']")) {
+            const pin = await helpers.submitPin(p);
+            log(`PIN ${step} ${pin.outcome}`);
+            if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
+            // Portale vero (Tiziano, 24/12): dopo il PIN si torna alla home; si rientra dal menu, una volta.
+            if (new URL(p.url()).pathname === PUBLIC_HOME_PATH) {
+              log(`DOPO PIN ${step}: home, si rientra da «Accesso ai servizi»`);
+              await entra();
+              if (await p.$("input[name='loginView.pin']")) throw new Stop(`${step}: il Portale chiede di nuovo il PIN`);
+            }
+          }
+          if (new URL(p.url()).pathname === PUBLIC_HOME_PATH) throw new Stop(`${step}: app scadute (l'ingresso rimanda alla home pubblica)`);
+          await expectAt(p, origin, landing, null, step);
+        };
+
+        const solo = opts.only === "situazione" || opts.only === "arrivo-situazione";
         // «sedute-situazione» (giro delle 9:30): sedute + Situazione candidati, poi stop (niente pren. candidato, verbali).
         const fermaDopo5 = Boolean(opts.only);
-        // 2. Richiesta patenti: solo la pagina d'ingresso. Resta anche nel giro «solo situazione»:
-        // è l'ingresso col PIN già provato sul Portale vero (W0/giro 1), poi SUPE non lo richiede.
-        // Due arrivi possibili: `index.jsp` (giro 1: «non disponibile») o il menu dell'app (servizio disponibile).
-        await enterApp("Richiesta patenti", [PERCORSO_PATHS.patentiHome, PERCORSO_PATHS.patentiMenu], "2 Richiesta patenti");
+        // 2. Richiesta patenti (col PIN). Due arrivi possibili: `index.jsp` («non disponibile») o il menu dell'app.
+        await enterApp(page, "Richiesta patenti", [PERCORSO_PATHS.patentiHome, PERCORSO_PATHS.patentiMenu], "2 Richiesta patenti");
         const down = UNAVAILABLE.test(await page.evaluate(() => document.body?.innerText ?? "").catch(() => ""));
         steps.push({ step: "2 Richiesta patenti", path: new URL(page.url()).pathname, status: null, note: down ? "non disponibile: saltata" : undefined });
         log(`PASSO 2 Richiesta patenti${down ? " (non disponibile: saltata)" : ""}`);
         await snapshot(page, "2 Richiesta patenti");
 
-
-        // 3. SUPE: menu.
-        await enterApp("Sistema Unico Prenotazione Esame", PERCORSO_PATHS.supeMenu, "3 SUPE");
+        // 3. SUPE in una NUOVA scheda, come Tiziano: home → «Accesso ai servizi» → «Sistema Unico Prenotazione Esame».
+        supeTab = await page.context().newPage();
+        active = supeTab;
+        page = supeTab;
+        await openHome(page, "3 SUPE");
+        await enterApp(page, "Sistema Unico Prenotazione Esame", PERCORSO_PATHS.supeMenu, "3 SUPE");
         steps.push({ step: "3 SUPE menu", path: PERCORSO_PATHS.supeMenu, status: null });
         log("PASSO 3 SUPE menu");
         await snapshot(page, "3 SUPE menu");
+
+        // Giro del 24/12: dal menu fino a «Situazione Candidati» e stop, nessuna ricerca.
+        if (opts.only === "arrivo-situazione") {
+          await openLink(page, origin, PERCORSO_PATHS.situazione, "5 situazione candidati");
+          const q = new URL(page.url()).searchParams.get("pageStatus");
+          log(`ARRIVO Situazione Candidati: pageStatus=${q ?? "(assente)"}`);
+          outcome = "completo";
+          return;
+        }
 
         // 4. Sedute d'esame.
         if (!solo) {
@@ -437,7 +475,7 @@ function makePercorso(opts: PercorsoOpts) {
         await openLink(page, origin, PERCORSO_PATHS.verbaliSvolti, "7 verbali svolti");
         outcome = "completo";
       } catch (e) {
-        if (opts.errorCaptureDir) await captureError(page, opts.errorCaptureDir, log);
+        if (opts.errorCaptureDir) await captureError(active, opts.errorCaptureDir, log);
         if (e instanceof Stop) {
           stop = e.message;
           log(`STOP ${stop}`);
@@ -445,6 +483,8 @@ function makePercorso(opts: PercorsoOpts) {
           return;
         }
         throw e;
+      } finally {
+        await supeTab?.close().catch(() => null);
       }
   };
 
