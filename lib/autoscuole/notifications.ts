@@ -19,6 +19,7 @@ export type AutoscuolaNotificationItem = {
   /** «Da fare»: la cosa è stata fatta. La riga resta, con «Risolta». */
   resolved: boolean;
   studentId: string | null;
+  appointmentId: string | null;
   /** ISO string of when the notification was created (i.e. the cancellation). */
   createdAt: string;
 };
@@ -66,6 +67,7 @@ export async function listAutoscuolaNotifications(
       read: n.readAt != null,
       resolved: n.resolvedAt != null,
       studentId: n.studentId,
+      appointmentId: n.appointmentId,
       createdAt: n.createdAt.toISOString(),
     })),
   };

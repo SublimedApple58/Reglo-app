@@ -269,7 +269,7 @@ export function LateView({ rows, onOpen, ...layer }: { rows: Lesson[]; onOpen: (
               key={l.id}
               title={`Guida ${when(l.startsAt).toLowerCase()}`}
               sub={st(l) === "no_show" ? "Nessun preavviso, assente" : hours > 0 ? `Annullata ${hours} h prima` : "Annullata all'ultimo"}
-              value={pending ? <span className="text-ink">Da decidere</span> : l.lateCancellationAction === "charged" ? "Addebitata" : "Non addebitata"}
+              value={pending ? <span className="text-ink">Da decidere</span> : l.creditApplied ? (l.lateCancellationAction === "charged" ? "Credito trattenuto" : "Credito restituito") : l.lateCancellationAction === "charged" ? "Segnata da pagare" : "Non fatta pagare"}
               chevron
               onClick={() => onOpen(l, pending)}
             />
@@ -288,9 +288,7 @@ export function LateOneView({ id, onDecided, ...layer }: { id: string; onDecided
     data,
     id,
     nameOrder: "nome_cognome",
-    solo: true,
     inProfile: true,
-    onOpen: () => undefined,
     onDecided: async () => {
       await Promise.all([reload(), onDecided()]);
       layer.onBack();

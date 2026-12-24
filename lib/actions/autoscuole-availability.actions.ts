@@ -1,5 +1,6 @@
 "use server";
 
+import { syncLateAfterChange } from "@/lib/autoscuole/late-notifications";
 import { isBookableLessonDuration } from "@/lib/autoscuole/lesson-duration";
 
 import { APP_BLOCKED_CODE, APP_BLOCKED_MESSAGE, isStudentAppBlocked } from "@/lib/autoscuole/fascicolo/app-block";
@@ -262,6 +263,7 @@ const WEEKDAY_TO_INDEX: Record<string, number> = {
 };
 
 const invalidateAgendaAndPaymentsCache = async (companyId: string) => {
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [

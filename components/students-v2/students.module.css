@@ -301,6 +301,60 @@
   font-weight: 500;
 }
 
+/* filtro di secondo livello («Da fare»): testo quieto, la scelta su un velo di grigio.
+   Più basso delle fasi e mai nero, così le due righe non si confondono */
+.subs {
+  display: flex;
+  gap: 4px;
+  margin: -16px 0 28px;
+}
+.sub {
+  position: relative;
+  flex: none;
+  height: 32px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--ink2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 180ms var(--ease),
+    color 180ms var(--ease);
+}
+/* area di tocco da 44 */
+.sub::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+.sub .num {
+  font-weight: 400;
+  color: var(--ink2);
+}
+.sub:hover {
+  color: var(--ink);
+}
+.subOn {
+  background: #f2f2f2;
+  color: var(--ink);
+}
+/* le due liste restano montate: tornando visibile la lista entra in dissolvenza */
+.part {
+  animation: fadeIn 180ms var(--ease) both;
+}
+.part[hidden] {
+  display: none;
+}
+
 /* card in evidenza, piatta come le tessere (Tiziano, 20/12) */
 .hero {
   border-radius: var(--r);

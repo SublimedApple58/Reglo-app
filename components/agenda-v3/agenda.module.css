@@ -188,50 +188,6 @@
   font-size: 15px;
   margin-left: 8px;
 }
-/* «Cancellazioni tardive»: entra in larghezza, il gap della barra compreso */
-.lateSlot {
-  display: grid;
-  grid-template-columns: 0fr;
-  margin-left: -12px;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    grid-template-columns 240ms var(--ease),
-    margin-left 240ms var(--ease),
-    opacity 200ms var(--ease),
-    visibility 0s linear 240ms;
-}
-.lateSlot > span {
-  min-width: 0;
-}
-.lateOn {
-  grid-template-columns: 1fr;
-  margin-left: 0;
-  opacity: 1;
-  visibility: visible;
-  transition:
-    grid-template-columns 240ms var(--ease),
-    margin-left 240ms var(--ease),
-    opacity 200ms var(--ease) 40ms,
-    visibility 0s;
-}
-.lateN {
-  position: absolute;
-  top: -2px;
-  right: -4px;
-  display: grid;
-  place-items: center;
-  min-width: 20px;
-  height: 20px;
-  padding: 0 5px;
-  border-radius: 10px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1;
-  box-shadow: 0 0 0 2px #fff;
-}
 .stage {
   flex: 1;
   min-height: 0;
@@ -1674,10 +1630,7 @@ button.it:active {
   .cta {
     margin-left: auto;
   }
-  .lateSlot:not(.lateOn) {
-    margin-left: -8px;
-  }
-  /* si stringe quando c'è anche «Cancellazioni tardive»: i comandi restano su una riga */
+  /* si stringe: i comandi restano su una riga */
   .segMd {
     flex: 1 1 140px;
     max-width: 190px;

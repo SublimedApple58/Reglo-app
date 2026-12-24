@@ -1,5 +1,6 @@
 "use server";
 
+import { syncLateAfterChange } from "@/lib/autoscuole/late-notifications";
 import { prisma as defaultPrisma } from "@/db/prisma";
 import { sendDynamicEmail } from "@/email";
 // REG-604: nome, orario e punto di invio unico.
@@ -352,6 +353,7 @@ export async function operationallyCancelAppointment({
     });
   }
 
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
@@ -470,6 +472,7 @@ export async function removeAppointmentFromRecord({
     }
   });
 
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
@@ -676,6 +679,7 @@ export async function annulFutureAppointment({
     });
   }
 
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
@@ -841,6 +845,7 @@ export async function cancelOpenLessonsForDeletedStudent({
   // Future lessons already invalidated the cache inside operationallyCancelAppointment;
   // do it for the companies that only had past "da confermare" lessons.
   for (const companyId of pastCompanies) {
+    syncLateAfterChange(companyId);
     await invalidateAutoscuoleCache({
       companyId,
       segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],

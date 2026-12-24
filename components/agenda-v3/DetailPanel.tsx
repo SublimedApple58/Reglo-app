@@ -663,8 +663,8 @@ export function CancelSheet({
               value={outcome}
               onChange={setOutcome}
               options={[
-                { value: "penalize", label: credit ? "Trattieni la guida" : "Addebita la guida", sub: credit ? `${first} la perde e la paga` : "Risulterà da pagare" },
-                { value: "waive", label: credit ? "Restituiscila" : "Non addebitarla", sub: credit ? "Torna tra le sue guide, senza costi" : `Niente a carico di ${first}` },
+                { value: "penalize", label: credit ? "Trattieni la guida" : "Segnala da pagare", sub: credit ? `${first} la perde e la paga` : "Risulterà da pagare" },
+                { value: "waive", label: credit ? "Restituiscila" : "Non fargliela pagare", sub: credit ? "Torna tra le sue guide, senza costi" : `Niente a carico di ${first}` },
                 { value: "defer", label: "Decidi più tardi", sub: "Resta in Cancellazioni tardive" },
               ]}
             />
@@ -1302,7 +1302,7 @@ export type PanelState =
   | { mode: "new"; seed: NewSeed }
   | { mode: "request"; req: ConsorzioGuideRequestDetail; slot: Slot }
   /** «Cancellazioni tardive»: l'elenco (`id` null) o una da decidere. */
-  | { mode: "late"; id: string | null };
+  | { mode: "late"; id: string; back: PanelState };
 
 const GUIDE_KINDS = new Set<BlockKind>(["guida", "proposta", "assente", "attesa", "rifiutata", "occupato"]);
 
@@ -1342,7 +1342,7 @@ export function AgendaPanel({
             vehiclesEnabled,
             onMove: hit.locked ? null : () => setState({ mode: "move", hit, to: { instructorId: hit.instructorId, day: hit.day, startMin: hit.startMin, endMin: hit.endMin }, via: "panel" }),
             onNew: (seed) => setState({ mode: "new", seed }),
-            onLate: pendingId ? () => setState({ mode: "late", id: pendingId }) : null,
+            onLate: pendingId && state ? () => setState({ mode: "late", id: pendingId, back: state }) : null,
           }
         : null,
     [hit, boot, nameOrder, onChanged, onClose, vehiclesEnabled, setState, pendingId],
@@ -1396,7 +1396,7 @@ export function AgendaPanel({
           data: late,
           id: state.id,
           nameOrder,
-          onOpen: (id) => setState({ mode: "late", id }),
+          onBack: () => setState(state.back),
           onDecided: onChanged,
         }
       : null,

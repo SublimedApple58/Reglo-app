@@ -1,3 +1,4 @@
+import { syncLateAfterChange } from "@/lib/autoscuole/late-notifications";
 import { Prisma } from "@prisma/client";
 
 import { prisma } from "@/db/prisma";
@@ -35,8 +36,10 @@ type Result<T> = { success: true; data: T } | { success: false; message: string;
 const ok = <T>(data: T): Result<T> => ({ success: true, data });
 const fail = (message: string, code?: string): Result<never> => ({ success: false, message, code });
 
-const invalidateAgenda = (companyId: string) =>
-  invalidateAutoscuoleCache({ companyId, segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA] }).catch(() => undefined);
+const invalidateAgenda = (companyId: string) => {
+  syncLateAfterChange(companyId); // un assente segnato da Road è una decisione da prendere
+  return invalidateAutoscuoleCache({ companyId, segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA] }).catch(() => undefined);
+};
 
 /** Dettaglio con roster e turni: la risposta di tutte le azioni di gruppo. */
 async function groupDetail(sessionId: string, resumed?: boolean) {

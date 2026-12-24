@@ -208,7 +208,7 @@ export function FormerDialog({
           )}
           {l.instructorName && <Row k="Istruttore">{l.instructorName}</Row>}
           {l.vehicleName && <Row k="Veicolo">{l.vehicleName}</Row>}
-          {l.lateCancellationAction === "charged" && <Row k="Annullata tardi">Addebitata</Row>}
+          {l.lateCancellationAction === "charged" && <Row k="Annullata tardi">Segnata da pagare</Row>}
         </Rows>
       </>
     );

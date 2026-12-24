@@ -1,21 +1,20 @@
 "use client";
 
 /**
- * «Cancellazioni tardive» nel pannello unico dell'Agenda (Tiziano, 24/12/2026:
- * si gestiscono dove si gestiscono le guide, non più in Allievi). Elenco «Da
- * decidere» e «Decise»; un tocco apre il racconto della guida con UNA CTA
- * primaria («Addebita»). I blocchi in griglia non cambiano.
+ * La decisione su una cancellazione tardiva: il racconto della guida e UNA CTA
+ * primaria («Segna da pagare»). Si apre dalla campanella, da Allievi › «Da
+ * fare», dalla scheda allievo e dalla guida annullata in Agenda (Tiziano,
+ * 24/12/2026: via l'elenco dall'Agenda).
  */
 
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { DataBody, DataList, DataRow, DataSection } from "@/components/ui/v2/data";
 import { resolveLateCancellation } from "@/lib/actions/autoscuole.actions";
 import { formatStoredName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 
-import { Btn, Face, Row, Rows, SidePanel, styles as s } from "./kit";
+import { Btn, Row, Rows, SidePanel, styles as s } from "./kit";
 import { Back, DAY_LONG, hhmm, MON_SHORT, typeLabel, type PanelContent } from "./panel-kit";
 
 export type LateCancellation = {
@@ -51,36 +50,50 @@ export type LateData = { pending: LateCancellation[]; decided: DecidedLate[] };
 
 const ENDPOINT = "/api/autoscuole/late-cancellations";
 const REFRESH_MS = 60_000;
-/** Tornando in Agenda l'icona c'è già, col numero di prima, mentre si rilegge. */
-let cached: { companyId: string; data: LateData | null } | null = null;
+/**
+ * Una copia sola per campanella, Allievi e Agenda: deciso in un posto, si
+ * aggiorna ovunque. `ready` = la prima lettura è finita (anche se è andata male).
+ */
+let store: { companyId: string; data: LateData | null } | null = null;
+const listeners = new Set<() => void>();
+
+async function readLate(companyId: string) {
+  const res = await fetch(ENDPOINT, { cache: "no-store" }).catch(() => null);
+  const same = store?.companyId === companyId ? store : null;
+  // rete giù: resta quello che c'è; 403 = non decide lui, l'entrata non compare
+  const kept = !res || (!res.ok && res.status !== 403);
+  const body = res?.ok ? await res.json().catch(() => null) : null;
+  const data = kept ? same?.data ?? null : body?.success ? (body.data as LateData) : null;
+  if (same && JSON.stringify(same.data) === JSON.stringify(data)) return;
+  store = { companyId, data };
+  listeners.forEach((l) => l());
+}
 
 export function useLateData(companyId: string | null) {
-  const [data, setData] = React.useState<LateData | null>(() => (cached && cached.companyId === companyId ? cached.data : null));
-  const company = React.useRef(companyId);
-  company.current = companyId;
+  const current = React.useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => void listeners.delete(l);
+    },
+    () => store,
+    () => null,
+  );
+  const mine = companyId && current?.companyId === companyId ? current : null;
   const reload = React.useCallback(async () => {
-    const asked = company.current;
-    const res = await fetch(ENDPOINT, { cache: "no-store" }).catch(() => null);
-    // rete giù: resta quello che c'è; 403 = non decide lui, l'entrata non compare
-    if (!asked || !res || (!res.ok && res.status !== 403)) return;
-    const body = res.ok ? await res.json().catch(() => null) : null;
-    if (asked !== company.current) return;
-    const next = body?.success ? (body.data as LateData) : null;
-    cached = { companyId: asked, data: next };
-    setData((prev) => (JSON.stringify(prev) === JSON.stringify(next) ? prev : next));
-  }, []);
+    if (companyId) await readLate(companyId);
+  }, [companyId]);
   React.useEffect(() => {
     if (!companyId) return;
     void reload();
     const visible = () => document.visibilityState === "visible" && void reload();
     document.addEventListener("visibilitychange", visible);
-    const t = window.setInterval(visible, REFRESH_MS);
+    const timer = window.setInterval(visible, REFRESH_MS);
     return () => {
       document.removeEventListener("visibilitychange", visible);
-      window.clearInterval(t);
+      window.clearInterval(timer);
     };
   }, [companyId, reload]);
-  return { data, reload };
+  return { data: mine?.data ?? null, ready: mine !== null, reload };
 }
 
 /* ── parole ───────────────────────────────────────────────────────────── */
@@ -104,7 +117,6 @@ export const when = (iso: string) => {
   const d = new Date(iso);
   return `${DAY_LONG[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON_SHORT[d.getMonth()]}, ${hhmm(d)}`;
 };
-const outcome = (c: DecidedLate) => (c.creditRefunded ? "Credito restituito" : c.action === "charged" ? "Addebitata" : "Non addebitata");
 const lessonType = (type: string) =>
   type === "esame" ? "Esame" : type === "group_lesson" || type === "group" ? "Guida di gruppo" : type === "guida" ? "Guida" : typeLabel([type]);
 
@@ -112,12 +124,10 @@ const lessonType = (type: string) =>
 
 export type LateCtx = {
   data: LateData | null;
-  /** La guida aperta; `null` = l'elenco. */
-  id: string | null;
+  id: string;
   nameOrder: StudentNameOrder;
-  onOpen: (id: string | null) => void;
-  /** Aperta da sola (campanella, scheda allievo): niente «Indietro» verso l'elenco. */
-  solo?: boolean;
+  /** Solo dove c'è un pannello prima (la guida annullata in Agenda). */
+  onBack?: () => void;
   /** Già nella scheda di quell'allievo: il nome non porta da nessuna parte. */
   inProfile?: boolean;
   /** Dopo una decisione: elenco e settimana si rileggono. */
@@ -133,7 +143,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
   const { data, nameOrder } = c;
   const nameOf = (n: string | null) => (n ? formatStoredName(n, nameOrder) : "Allievo sconosciuto");
   const openStudent = (id: string) => router.push(`${pathname}?tab=students&student=${id}&pane=lessons`);
-  const open = c.id ? data.pending.find((x) => x.id === c.id) ?? null : null;
+  const open = data.pending.find((x) => x.id === c.id) ?? null;
 
   if (open) {
     const name = nameOf(open.studentName);
@@ -155,7 +165,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
         toast.error({ description: res.message ?? "Non è andata. Riprova." });
         return;
       }
-      // la guida esce da «Da decidere» e il pannello torna da solo all'elenco
+      // la guida esce dalla coda e il pannello si chiude da solo
       await c.onDecided();
       setBusy(null);
       toast.success({ description: res.message ?? "Fatto." });
@@ -166,7 +176,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
       key: `late:${open.id}`,
       body: (
         <>
-          {c.solo ? null : <Back onClick={() => c.onOpen(null)} />}
+          {c.onBack ? <Back onClick={c.onBack} /> : null}
           <h2 className={s.ptitle}>{noShow ? "Assenza senza disdetta" : "Cancellazione tardiva"}</h2>
           <div className={s.sec}>
             <Rows>
@@ -186,7 +196,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
               {open.instructorName ? <Row k="Istruttore">{open.instructorName}</Row> : null}
               <Row k="Ultime 4 settimane">{count <= 1 ? "È la prima" : `${count} tra tardive e assenze`}</Row>
               <Row k="Pagamento" wrap>
-                {open.creditApplied ? "Coperta da un credito guida: puoi trattenerlo o restituirlo" : "Se la addebiti resta da pagare nella scheda dell'allievo"}
+                {open.creditApplied ? "Coperta da un credito guida: puoi trattenerlo o restituirlo" : "Se la segni, resta da pagare nella sua scheda. Nessun prelievo"}
               </Row>
             </Rows>
           </div>
@@ -195,72 +205,23 @@ export function useLate(c: LateCtx | null): PanelContent | null {
       footer: (
         <div className={s.footRow}>
           <Btn variant="secondary" size="lg" style={{ flex: 1 }} loading={busy === "dismiss"} disabled={busy === "charge"} onClick={() => void decide("dismiss")}>
-            {open.creditApplied ? "Restituisci" : "Non addebitare"}
+            {open.creditApplied ? "Restituisci" : "Non far pagare"}
           </Btn>
           <Btn variant="primary" size="lg" style={{ flex: 1 }} loading={busy === "charge"} disabled={busy === "dismiss"} onClick={() => void decide("charge")}>
-            {open.creditApplied ? "Trattieni" : "Addebita"}
+            {open.creditApplied ? "Trattieni" : "Segna da pagare"}
           </Btn>
         </div>
       ),
     };
   }
 
-  const { pending, decided } = data;
-  return {
-    key: "late",
-    body: (
-      <>
-        <h2 className={s.ptitle}>Cancellazioni tardive</h2>
-        {!pending.length && !decided.length ? (
-          <p className={s.psub}>Nessuna da decidere.</p>
-        ) : (
-          <DataBody>
-            <DataSection title="Da decidere" n={pending.length}>
-              <DataList shape="tardive" data-testid="late-pending">
-                {pending.map((x) => (
-                  <DataRow
-                    key={x.id}
-                    face={<Face name={nameOf(x.studentName)} userId={x.studentId} size={48} />}
-                    title={nameOf(x.studentName)}
-                    sub={
-                      <>
-                        Guida {when(x.startsAt).toLowerCase()}
-                        <br />
-                        {noticeShort(x)}
-                      </>
-                    }
-                    wrap
-                    chevron
-                    onClick={() => c.onOpen(x.id)}
-                  />
-                ))}
-              </DataList>
-            </DataSection>
-            <DataSection title="Decise" n={decided.length}>
-              <DataList>
-                {decided.map((x) => (
-                  <DataRow
-                    key={x.id}
-                    face={<Face name={nameOf(x.studentName)} userId={x.studentId} size={48} />}
-                    title={nameOf(x.studentName)}
-                    sub={`${when(x.startsAt)} · ${outcome(x).toLowerCase()}`}
-                    wrap
-                    onClick={() => openStudent(x.studentId)}
-                  />
-                ))}
-              </DataList>
-            </DataSection>
-          </DataBody>
-        )}
-      </>
-    ),
-  };
+  return null;
 }
 
 /** La sola decisione, nel pannello laterale, sopra la pagina in cui si è. */
 export function LateDecisionPanel({ data, id, nameOrder, onClose, onDecided }: { data: LateData | null; id: string | null; nameOrder: StudentNameOrder; onClose: () => void; onDecided: () => Promise<void> | void }) {
   const found = Boolean(id && data?.pending.some((x) => x.id === id));
-  const content = useLate(found ? { data, id, nameOrder, solo: true, onOpen: onClose, onDecided } : null);
+  const content = useLate(found && id ? { data, id, nameOrder, onDecided } : null);
   // decisa (o già decisa altrove): esce dalla coda e il pannello si chiude
   React.useEffect(() => {
     if (id && data && !found) onClose();

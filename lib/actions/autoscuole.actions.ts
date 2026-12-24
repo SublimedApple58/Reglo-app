@@ -133,6 +133,7 @@ import {
   pickActiveCase,
   pickCurrentCase,
 } from "@/lib/autoscuole/cases";
+import { syncLateAfterChange } from "@/lib/autoscuole/late-notifications";
 import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { DOSSIER_GATE_PENDING, approveDossier } from "@/lib/autoscuole/fascicolo/gate";
@@ -895,6 +896,8 @@ const notifyAppointmentRescheduled = async ({
 };
 
 const invalidateAgendaAndPaymentsCache = async (companyId: string) => {
+  // passa di qui ogni annullo, presenza e decisione: le tardive in campanella seguono
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [
@@ -5424,7 +5427,9 @@ export async function cancelAutoscuolaAppointment(
     if (
       isStudentActor &&
       appointment.type !== "esame" &&
-      appointment.startsAt.getTime() > Date.now()
+      appointment.startsAt.getTime() > Date.now() &&
+      // tardiva: in campanella c'è già la riga con la decisione, una sola per evento
+      !(appointment.penaltyCutoffAt && appointment.penaltyCutoffAt.getTime() < Date.now())
     ) {
       after(() =>
         createStudentCancellationNotification({
@@ -12466,6 +12471,7 @@ export async function removeGroupLessonParticipant(input: {
         manualPaymentStatus: null,
       },
     });
+    syncLateAfterChange(membership.companyId);
     return { success: true as const, message: "Allievo rimosso." };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
@@ -14187,7 +14193,7 @@ export async function resolveLateCancellation(
         data: { action: "dismissed" },
         message: refundCredit
           ? "Credito restituito all'allievo."
-          : "Cancellazione tardiva archiviata senza addebito.",
+          : "Fatto: non la paga.",
       };
     }
 
@@ -14196,6 +14202,7 @@ export async function resolveLateCancellation(
       companyId: membership.companyId,
     });
 
+    let creditTaken = appointment.creditApplied;
     if (config.enabled) {
       // TODO: implementare addebito Stripe per cancellazioni tardive
       await prisma.autoscuolaAppointment.update({
@@ -14237,6 +14244,7 @@ export async function resolveLateCancellation(
           appointmentId: appointment.id,
           actorUserId: membership.userId,
         });
+        creditTaken = applied.applied;
         await prisma.autoscuolaAppointment.update({
           where: { id: appointment.id },
           data: {
@@ -14266,7 +14274,7 @@ export async function resolveLateCancellation(
     return {
       success: true,
       data: { action: "charged" },
-      message: "Cancellazione tardiva addebitata.",
+      message: creditTaken ? "Credito trattenuto." : "Segnata da pagare.",
     };
   } catch (error) {
     return { success: false, message: formatError(error) };

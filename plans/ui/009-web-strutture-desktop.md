@@ -102,12 +102,12 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 24, risposte di Tiziano (24/12): Allievi con 5 pill e filtri APPROVATO, menu del profilo APPROVATO. «Cancellazioni tardive» in Agenda (icona col numero, voce in «…», pannello unico) e «Da fare» in campanella + push per titolare e istruttore-titolare; una notifica risolta resta come «Risolta». Migrazione additiva `20261224200000_notification_todo_state` su dev e staging. Tutto su STAGING.
   - Fase 24, push (24/12, Tiziano): nessuna push per gli arretrati, solo per i «Da fare» nati dopo il primo allineamento. Niente prod per ora: Tiziano prova prima su staging.
 - **In attesa di Tiziano**: controllo su staging di tardive e notifiche; poi l'eventuale prod (serve la migrazione prima del codice).
-- **In corso**: fase 24 (cornice A) su staging, in attesa del controllo di Tiziano. Prod solo col suo ok.
+- **In corso**: fase 24 (cornice A) su staging. Cancellazioni tardive spostate dall'Agenda a campanella + Allievi › «Da fare» (2 pill) + scheda allievo, con push per le nuove e parole «Segna da pagare» / «Non far pagare»: SOLO in locale, catture in attesa dell'ok di Tiziano. Prod solo col suo ok.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: aspettare il riscontro di Tiziano su staging. Road: non toccarla. Mai produzione senza il suo ok.
+- **Prossimo passo**: con l'ok di Tiziano sulle catture, merge di origin/staging, push su staging (nessuna migrazione nuova) e controllo del deploy. Road: non toccarla. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.

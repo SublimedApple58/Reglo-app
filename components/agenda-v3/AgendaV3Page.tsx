@@ -370,8 +370,6 @@ export function AgendaV3Page() {
           setSheet("print");
         }}
         onLegend={() => setSheet("legend")}
-        onLate={null}
-        lateCount={0}
         fullscreen={fullscreen}
         onFullscreen={() => {
           if (document.fullscreenElement) void document.exitFullscreen();

@@ -144,7 +144,7 @@ export function cancelledByLabel(by: { name: string | null; role: CancelledByRol
 }
 
 export function lateCancellationLabel(action: string | null | undefined) {
-  if (action === "charged") return "Penale addebitata";
+  if (action === "charged") return "Segnata da pagare";
   if (action === "dismissed") return "Penale condonata";
   return null;
 }

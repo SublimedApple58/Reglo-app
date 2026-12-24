@@ -183,10 +183,10 @@ export function AutoscuoleLateCancellationsPanel({
             action={
               <span className="flex items-center gap-2 max-sm:flex-col max-sm:items-stretch">
                 <Button variant="secondary" size="sm" disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "dismiss")}>
-                  {item.creditApplied ? "Restituisci il credito" : "Non addebitare"}
+                  {item.creditApplied ? "Restituisci il credito" : "Non far pagare"}
                 </Button>
                 <Button size="sm" loading={resolving === item.id} disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "charge")}>
-                  {item.creditApplied ? "Trattieni il credito" : "Addebita"}
+                  {item.creditApplied ? "Trattieni il credito" : "Segna da pagare"}
                 </Button>
               </span>
             }

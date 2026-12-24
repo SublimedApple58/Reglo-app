@@ -146,7 +146,7 @@ test.describe("Autoscuole smoke", () => {
     await page.getByRole("tab", { name: /Cancellazioni tardive/ }).click();
     await expect(
       page
-        .getByText(/Nessuna cancellazione tardiva|Addebita/)
+        .getByText(/Nessuna cancellazione tardiva|Segna da pagare|Trattieni/)
         .first(),
     ).toBeVisible({ timeout: 30000 });
   });

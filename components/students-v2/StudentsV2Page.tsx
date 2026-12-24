@@ -152,7 +152,8 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   }, [boot?.former, deferredQuery, sort]);
   const theory = boot?.quiz?.phasesEnabled.includes("TEORIA") ?? false;
 
-  const { data: late, reload: reloadLate } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  // la consorziata non ha tardive da decidere
+  const { data: late, ready: lateReady, reload: reloadLate } = useLateData(affiliate ? null : companyId);
   const [deciding, setDeciding] = React.useState<string | null>(null);
   const closeLate = React.useCallback(() => setDeciding(null), []);
   const lateN = late?.pending.length ?? 0;
@@ -164,7 +165,6 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });
     if (allGroups.patentati.length) t.push({ v: "patentati", label: "Patentati", n: groups.patentati.length });
     if ((boot?.former.length ?? 0) > 0) t.push({ v: "ex", label: "Ex allievi", n: former.length });
-    // le «Cancellazioni tardive» stanno in Agenda (`agenda-v3/LatePanel.tsx`, Tiziano 24/12/2026)
     return t;
   }, [gestionale, todo, lateN, theory, allGroups, groups, boot?.former.length, former.length]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
@@ -394,7 +394,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
 
   /* ── disegno ───────────────────────────────────────────────────────────── */
   // un solo «pronto» per la pagina: dati degli allievi e, col Gestionale, le cose da fare (il numero in «Da fare»)
-  const pageReady = Boolean(boot) && (!gestionale || todo !== null || todoFailed);
+  const pageReady = Boolean(boot) && (!gestionale || todo !== null || todoFailed) && (affiliate || lateReady);
   const nFilters = filterCount(filters);
   const body = (() => {
     if (!boot) {
@@ -421,7 +421,8 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             onOpen={(id) => openStudent(id, "fascicolo")}
             onGiveGo={setGiveGo}
             onBlock={setBlocking}
-            late={late?.pending ?? []}
+            gestionale={gestionale}
+            late={late?.pending ?? null}
             onLate={setDeciding}
           />
         );

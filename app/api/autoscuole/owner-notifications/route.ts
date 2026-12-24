@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAutoscuoleOrAffiliate } from "@/lib/service-access";
 import { isOwner } from "@/lib/autoscuole/roles";
+import { syncLateWhenDue } from "@/lib/autoscuole/late-notifications";
 import { syncTodoWhenDue } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { isGestionaleEnabled, normalizeCompanyServices } from "@/lib/services";
 import { formatError } from "@/lib/utils";
@@ -29,6 +30,7 @@ export async function GET() {
     // «Da fare» solo a titolare e istruttore-titolare, a modulo Gestionale acceso
     const withTodo = isOwner(membership.autoscuolaRole) && isGestionaleEnabled(normalizeCompanyServices(company.services));
     if (withTodo) syncTodoWhenDue(company);
+    syncLateWhenDue(membership.companyId);
     const data = await listAutoscuolaNotifications(membership.companyId, { withTodo });
     return NextResponse.json({ success: true, data });
   } catch (error) {

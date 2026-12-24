@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/db/prisma";
+import { syncLateWhenDue } from "@/lib/autoscuole/late-notifications";
 import { syncTodoWhenDue } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
@@ -640,6 +641,7 @@ export async function GET(request: Request) {
       if (isOwner(role)) {
         // «Da fare»: chi usa solo l'app riceve comunque la push delle scadenze (qui non si aggiungono righe)
         syncTodoWhenDue(company);
+        syncLateWhenDue(companyId);
         const nudge = await getExamReadyNudgeForCompany({ prisma, companyId, now: new Date() });
         if (nudge.count > 0) {
           notifications.push({

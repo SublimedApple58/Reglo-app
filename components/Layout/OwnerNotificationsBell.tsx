@@ -8,13 +8,14 @@ import * as Popover from "@radix-ui/react-popover";
 import { IconChecks } from "@tabler/icons-react";
 
 import { useAtomValue } from "jotai";
-import { LateDecisionPanel, noticeShort, useLateData, when, type LateCancellation } from "@/components/agenda-v3/LatePanel";
+import { LateDecisionPanel, useLateData } from "@/components/agenda-v3/LatePanel";
 import { companyAtom } from "@/atoms/company.store";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LineIcon } from "@/components/ui/line-icon";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { Reveal, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import { DataList, DataRow } from "@/components/ui/v2/data";
+import { LATE_NOTIFICATION_KIND, lateNoticeText, type LateNoticeMeta } from "@/lib/autoscuole/late-notices";
 import { TODO_NOTIFICATION_KIND, todoNoticeText, type TodoNoticeMeta } from "@/lib/autoscuole/fascicolo/todo-notices";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +31,7 @@ type NotificationItem = {
   /** «Da fare»: la cosa è stata fatta. */
   resolved?: boolean;
   studentId?: string | null;
+  appointmentId?: string | null;
   createdAt: string;
 };
 
@@ -127,7 +129,7 @@ export function OwnerNotificationsBell() {
             });
           } else if (top.kind !== "student_cancellation") {
             // cose da fare e risposte WhatsApp: le stesse parole della riga
-            const many = fresh.length > 1 && fresh.every((n) => n.kind === TODO_NOTIFICATION_KIND);
+            const many = fresh.length > 1 && fresh.every((n) => n.kind === TODO_NOTIFICATION_KIND || n.kind === LATE_NOTIFICATION_KIND);
             const d = describe(top);
             toast.info(many ? { title: "Da fare", description: `${fresh.length} cose nuove da fare` } : { title: d.title, description: d.sub });
           } else {
@@ -173,15 +175,21 @@ export function OwnerNotificationsBell() {
     }
   }, [fetchNotifications]);
 
-  const { data: late, reload: reloadLate } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  // tardive: la decisione si apre qui sopra; i dati partono con la campanella aperta
   const [deciding, setDeciding] = React.useState<string | null>(null);
+  const companyId = useAtomValue(companyAtom)?.id ?? null;
+  const { data: late, reload: reloadLate } = useLateData(open || deciding ? companyId : null);
   const closeLate = React.useCallback(() => setDeciding(null), []);
-  const lateItems = React.useMemo(() => (late?.pending ?? []).map(lateNotice), [late]);
+  const lateDecided = React.useCallback(async () => {
+    const id = deciding;
+    await reloadLate();
+    setItems((prev) => prev.map((n) => (n.kind === LATE_NOTIFICATION_KIND && n.appointmentId === id ? { ...n, read: true, resolved: true } : n)));
+    // il server chiude la riga subito dopo la risposta
+    window.setTimeout(() => void fetchNotifications(), 1500);
+  }, [deciding, reloadLate, fetchNotifications]);
   if (hidden) return null;
 
-  const all = [...items, ...lateItems].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
-  const groups = groupByDay(all);
-  const badge = unread + lateItems.filter((n) => !n.read).length;
+  const groups = groupByDay(items);
 
   return (
     <>
@@ -203,9 +211,9 @@ export function OwnerNotificationsBell() {
           className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-fill text-ink transition-[background-color,transform] duration-200 ease-v2 hover:bg-fill-pressed active:scale-[0.96]"
         >
           <LineIcon name="bell" size={20} />
-          {badge > 0 && (
+          {unread > 0 && (
             <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1.5 text-[11px] font-semibold leading-none text-white ring-2 ring-white">
-              {badge > 9 ? "9+" : badge}
+              {unread > 9 ? "9+" : unread}
             </span>
           )}
         </button>
@@ -246,7 +254,7 @@ export function OwnerNotificationsBell() {
           </div>
 
           <Reveal ready={loaded} skeleton={<InboxSkeleton />}>
-            {all.length === 0 ? (
+            {items.length === 0 ? (
               <div className="flex flex-col items-center px-6 pb-12 pt-8 text-center">
                 <Image
                   src="/images/settings/notifica-inviata.png"
@@ -269,11 +277,17 @@ export function OwnerNotificationsBell() {
                         n={n}
                         onOpen={(target) => {
                           setOpen(false);
-                          if ("lateId" in target) return setDeciding(target.lateId);
+                          if ("lateId" in target) {
+                            // appena arrivata: la coda in memoria può non averla ancora
+                            const { lateId } = target;
+                            if (late?.pending.some((x) => x.id === lateId)) setDeciding(lateId);
+                            else void reloadLate().then(() => setDeciding(lateId));
+                            return;
+                          }
                           // la richiesta apre lo slot; le altre notifiche con una guida aprono l'Agenda su quel giorno
                           router.push(
                             "studentId" in target
-                              ? `/${locale}/user/autoscuole?tab=students&student=${target.studentId}&pane=fascicolo`
+                              ? `/${locale}/user/autoscuole?tab=students&student=${target.studentId}&pane=${target.pane ?? "fascicolo"}`
                               : "requestId" in target
                               ? `/${locale}/user/autoscuole?tab=agenda&guideRequestId=${target.requestId}`
                               : `/${locale}/user/autoscuole?tab=agenda&date=${target.date}`,
@@ -290,7 +304,7 @@ export function OwnerNotificationsBell() {
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
-    <LateDecisionPanel data={late} id={deciding} nameOrder="nome_cognome" onClose={closeLate} onDecided={reloadLate} />
+    <LateDecisionPanel data={late} id={deciding} nameOrder="nome_cognome" onClose={closeLate} onDecided={lateDecided} />
     </>
   );
 }
@@ -338,30 +352,6 @@ function groupByDay(list: NotificationItem[]) {
   return groups;
 }
 
-const LATE_KIND = "late_decision";
-
-/** Una tardiva da decidere, come «Da fare»: chi, il preavviso e la domanda. */
-function lateNotice(c: LateCancellation): NotificationItem {
-  const name = c.studentName ?? "Un allievo";
-  const at = c.cancelledAt ?? new Date(new Date(c.startsAt).getTime() + c.durationMinutes * 60_000).toISOString();
-  const guide = when(c.startsAt).toLowerCase();
-  return {
-    id: c.id,
-    kind: LATE_KIND,
-    studentName: name,
-    startsAt: c.startsAt,
-    instructorName: null,
-    lessonType: null,
-    meta: {
-      title: c.kind === "no_show" ? `${name} assente, nessun preavviso` : `Guida di ${name} ${noticeShort(c).toLowerCase()}`,
-      sub: c.creditApplied ? `Trattieni il credito della guida di ${guide}?` : `Addebiti la guida di ${guide}?`,
-    },
-    read: Date.now() - new Date(at).getTime() > 14 * 86_400_000,
-    studentId: c.studentId,
-    createdAt: at,
-  };
-}
-
 /** Testo di ogni tipo: chi (volto), titolo, riga grigia e, se si apre, la richiesta. */
 function describe(n: NotificationItem): {
   person: string | null;
@@ -375,8 +365,11 @@ function describe(n: NotificationItem): {
   const who = n.studentName ? ` · ${n.studentName}` : "";
   const guide = formatGuida(n.startsAt);
   switch (n.kind) {
-    case LATE_KIND:
-      return { person: n.studentName ?? "", title: String(meta.title), sub: String(meta.sub), requestId: null };
+    // Tardiva da decidere: decisa, la riga resta e dice «Risolta».
+    case LATE_NOTIFICATION_KIND: {
+      const { title, sub } = lateNoticeText(n.studentName, n.startsAt, meta as LateNoticeMeta);
+      return { person: n.studentName ?? "", title, sub: n.resolved ? "Risolta" : sub, requestId: null };
+    }
     // Kind consorzio: la richiesta e il nuovo orario aprono l'agenda sullo slot.
     case "consortium_guide_request":
       return { person: null, title: `Richiesta guida${who}`, sub: [school, guide].filter(Boolean).join(" · "), requestId };
@@ -415,13 +408,13 @@ function describe(n: NotificationItem): {
  * La riga di tutte le liste (`DataRow`): volto 48, titolo 600 finché è da leggere
  * (poi 400 grigio), riga grigia, ora a destra.
  */
-type NoticeTarget = { lateId: string } | { requestId: string } | { date: string } | { studentId: string };
+type NoticeTarget = { lateId: string } | { requestId: string } | { date: string } | { studentId: string; pane?: "lessons" };
 
 function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: NoticeTarget) => void }) {
   const d = describe(n);
   const day = n.startsAt ? new Date(n.startsAt) : null;
-  const target: NoticeTarget | null = n.kind === LATE_KIND
-    ? { lateId: n.id }
+  const target: NoticeTarget | null = n.kind === LATE_NOTIFICATION_KIND
+    ? !n.resolved && n.appointmentId ? { lateId: n.appointmentId } : n.studentId ? { studentId: n.studentId, pane: "lessons" } : null
     : d.requestId
     ? { requestId: d.requestId }
     : n.kind === TODO_NOTIFICATION_KIND

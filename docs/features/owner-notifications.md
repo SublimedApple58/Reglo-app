@@ -29,6 +29,15 @@ Le cose di «Da fare» di Allievi (aspetta il via, fascicolo da controllare, doc
 - Limite: una scadenza che matura senza che nessuno scriva o apra niente si notifica alla prima apertura (nessun job notturno).
 - Tocco: `?tab=students&student=<id>&pane=fascicolo`.
 
+## Cancellazioni tardive (`late_cancellation`, 24/12/2026)
+Ogni annullo tardivo o assenza da decidere è una riga e, se è nuova, una push a titolare e istruttore-titolare. Vale per tutte le autoscuole, anche senza Gestionale.
+- `lib/autoscuole/todo-reconcile.ts`: il motore comune a «Da fare» e tardive (creare, risolvere, push, riga di segno, freno dei 10 minuti).
+- `lib/autoscuole/late-notices.ts` (puro): testi e push. `lib/autoscuole/late-notifications.ts`: `syncLateNotifications` legge la coda con gli stessi criteri di `getLateCancellations`.
+- Parte dopo ogni scrittura che annulla, segna la presenza o decide (`syncLateAfterChange`, dentro `invalidateAgendaAndPaymentsCache`, `operational-cancellation.ts` e Road di gruppo) e, come rete, quando si legge la campanella o l'elenco dell'app (`syncLateWhenDue`).
+- Arretrati: entrano già letti e al loro giorno, senza push; segno `dedupeKey = "late:start"`. Una tardiva degli ultimi 15 minuti vale come nuova anche al primo allineamento.
+- Un allievo che annulla in ritardo genera solo questa riga, non anche `student_cancellation`.
+- Tocco: da decidere apre `LateDecisionPanel` sopra la pagina; risolta apre le guide dell'allievo. Nessuna migrazione: usa le colonne di «Da fare».
+
 ## API / behavior
 - **GET** returns `{ items (last 50, desc), unreadCount }`. The bell polls it every **~25s** (plain `fetch` + `cache: "no-store"`, no TanStack Query — matches the out-of-availability pattern). Non-owners get **403** → the bell self-hides.
 - **POST** = "segna tutte lette" (double-check button). **DELETE** = clear all (trash button).
@@ -42,7 +51,7 @@ When the owner/instructor opens **Nuovo appuntamento** in the web agenda and pic
 
 ## Not this feature
 - `app/api/autoscuole/notifications/route.ts` is the **mobile recovery feed** (derived from other tables) — unrelated. The owner bell lives at `/api/autoscuole/owner-notifications`.
-- Late-cancellation **penalty** management is a separate feature (Agenda v3, `LatePanel.tsx`; `appointments.md` late cancellations); this bell is pure awareness, no actions on the guide.
+- Late-cancellation **penalty** management is a separate feature (`LatePanel.tsx`; `appointments.md` late cancellations); the bell only opens that decision.
 
 ## Connected features
 - **Appointments** — the trigger hooks the student cancel path in `cancelAutoscuolaAppointment`.

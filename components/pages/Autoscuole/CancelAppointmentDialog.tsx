@@ -295,7 +295,7 @@ export function CancelAppointmentDialog({
       ? `Mancano ${formatCountdown(now, target.startsAt)} alla guida (sotto il limite di ${cutoffHours ?? "?"}h). Di norma l'allievo perde il credito.`
       : coverage === "money"
         ? `Mancano ${formatCountdown(now, target.startsAt)} (sotto il limite di ${cutoffHours ?? "?"}h). L'allievo dovrebbe pagare comunque la guida.`
-        : `Mancano ${formatCountdown(now, target.startsAt)} alla guida (sotto il limite di ${cutoffHours ?? "?"}h). Di norma la guida viene addebitata all'allievo.`;
+        : `Mancano ${formatCountdown(now, target.startsAt)} alla guida (sotto il limite di ${cutoffHours ?? "?"}h). Di norma la guida resta da pagare.`;
 
   return (
     <Dialog open onOpenChange={(o) => !o && !busy && onClose()}>
@@ -360,7 +360,7 @@ export function CancelAppointmentDialog({
               <OptionRow
                 selected={lateOutcome === "penalize"}
                 onClick={() => setLateOutcome("penalize")}
-                title={coverage === "credit" ? "Trattieni il credito" : "Addebita la guida"}
+                title={coverage === "credit" ? "Trattieni il credito" : "Segna da pagare"}
                 sub={
                   coverage === "credit"
                     ? "Segui la regola: l'allievo perde la guida."
@@ -370,7 +370,7 @@ export function CancelAppointmentDialog({
               <OptionRow
                 selected={lateOutcome === "waive"}
                 onClick={() => setLateOutcome("waive")}
-                title={coverage === "credit" ? "Restituisci il credito" : "Non addebitare"}
+                title={coverage === "credit" ? "Restituisci il credito" : "Non far pagare"}
                 sub={
                   coverage === "credit"
                     ? `Condoni: ${student} riavrà il credito della guida.`

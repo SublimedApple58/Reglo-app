@@ -438,19 +438,69 @@ export function AwaitingList({
 
 /* ── Da fare ────────────────────────────────────────────────────────────── */
 
-export function TodayView({
-  todo,
-  failed,
-  order,
-  onRetry,
-  onOpen,
-  onGiveGo,
-  onBlock,
-  late,
-  onLate,
-}: {
-  late: LateCancellation[];
-  onLate: (id: string) => void;
+type TodayPart = "fascicoli" | "tardive";
+/** Per la sessione: tornando in «Da fare» si ritrova la parte lasciata. */
+let todayPart: TodayPart | null = null;
+
+/** Due parti, fascicoli e cancellazioni tardive: filtro di secondo livello, liste sempre montate. */
+export function TodayView({ gestionale, late, onLate, ...files }: FilesProps & { gestionale: boolean; /** `null` = non decide lui. */ late: LateCancellation[] | null; onLate: (id: string) => void }) {
+  const nFiles = files.todo?.count ?? 0;
+  // si apre dove c'è qualcosa da fare; poi comanda la scelta
+  const [part, setPart] = React.useState<TodayPart>(() => todayPart ?? (gestionale && (nFiles || !late?.length) ? "fascicoli" : "tardive"));
+  if (!late) return <FilesTodo {...files} />;
+  const list = late.length ? (
+    <DataList className={s.fadeIn}>
+      {late.map((c) => {
+        const name = c.studentName ? formatStoredName(c.studentName, files.order) : "Allievo";
+        return (
+          <DataRow
+            key={c.id}
+            face={<Face name={name} userId={c.studentId} size={48} />}
+            title={name}
+            sub={`Guida ${when(c.startsAt).toLowerCase()} · ${noticeShort(c).toLowerCase()}`}
+            wrap="phone"
+            chevron
+            onClick={() => onLate(c.id)}
+          />
+        );
+      })}
+    </DataList>
+  ) : (
+    <Empty title="Niente da decidere" sub="Le guide annullate tardi e le assenze compaiono qui." />
+  );
+  if (!gestionale) return list;
+  const pill = (k: TodayPart, label: string, n: number) => (
+    <button
+      type="button"
+      className={cn(s.sub, part === k && s.subOn)}
+      aria-pressed={part === k}
+      onClick={() => {
+        todayPart = k;
+        setPart(k);
+      }}
+    >
+      {label}
+      <span className={s.num}>{n}</span>
+    </button>
+  );
+  // un figlio solo: gli spazi tra pill e lista li decide `.subs`, non il corpo pagina
+  return (
+    <div>
+      <div className={s.subs} role="group" aria-label="Da fare">
+        {pill("fascicoli", "Fascicoli", nFiles)}
+        {pill("tardive", "Cancellazioni tardive", late.length)}
+      </div>
+      <div className={s.part} hidden={part !== "fascicoli"}>
+        <FilesTodo {...files} />
+      </div>
+      <div className={s.part} hidden={part !== "tardive"}>
+        {list}
+      </div>
+    </div>
+  );
+}
+
+type FilesProps = {
   todo: FascicoloTodo | null;
   failed: boolean;
   order: StudentNameOrder;
@@ -458,7 +508,9 @@ export function TodayView({
   onOpen: (id: string) => void;
   onGiveGo: (people: TodoPerson[]) => void;
   onBlock: (p: TodoPerson) => void;
-}) {
+};
+
+function FilesTodo({ todo, failed, order, onRetry, onOpen, onGiveGo, onBlock }: FilesProps) {
   if (!todo) {
     if (failed)
       return (
@@ -473,7 +525,7 @@ export function TodayView({
     return <GroupSkeleton />;
   }
   const { ready, notReady, toReview, expiring, sentBack } = todo;
-  if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length && !late.length)
+  if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length)
     return <Empty title="Niente da fare oggi" sub="Fascicoli da guardare e scadenze compaiono qui." />;
   const person = (p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
     const name = formatStudentName(p, order) || p.name;
@@ -507,21 +559,6 @@ export function TodayView({
       </DataSection>
       <DataSection title="Da guardare" n={toReview.length}>
         <DataList>{toReview.map((p) => person(p, p.reason))}</DataList>
-      </DataSection>
-      <DataSection title="Cancellazioni tardive" n={late.length}>
-        <DataList>
-          {late.map((c) => (
-            <DataRow
-              key={c.id}
-              face={<Face name={c.studentName ?? "Allievo"} userId={c.studentId} size={48} />}
-              title={c.studentName ?? "Allievo"}
-              sub={`Guida ${when(c.startsAt).toLowerCase()} · ${noticeShort(c).toLowerCase()}`}
-              wrap="phone"
-              chevron
-              onClick={() => onLate(c.id)}
-            />
-          ))}
-        </DataList>
       </DataSection>
       <DataSection title="In scadenza" n={expiring.length}>
         <DataList>{expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}</DataList>
