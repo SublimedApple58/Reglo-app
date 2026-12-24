@@ -121,7 +121,7 @@ async function learnNomi(page: Page, memo?: Map<string, string>) {
       return (leaves[i - 1].textContent ?? "").replace(/\s+/g, " ").trim();
     })
     .catch(() => "");
-  if (/^[A-ZÀ-Ù0-9 .'&-]{3,60}$/.test(primaDiProfilo) && !/^(home|faq|accessibilit|logout|chi siamo|assistenza|eventi)/i.test(primaDiProfilo) && !/^benvenuto/i.test(primaDiProfilo)) {
+  if (/^[\p{L}0-9 .'&-]{3,60}$/u.test(primaDiProfilo) && !/^(home|faq|accessibilit|logout|chi siamo|assistenza|eventi)/i.test(primaDiProfilo) && !/^benvenuto/i.test(primaDiProfilo)) {
     nomi.add(primaDiProfilo);
     for (const w of primaDiProfilo.split(" ")) if (w.length >= 4 && !NOMI_GENERICI.test(w)) nomi.add(w);
   }
@@ -168,6 +168,15 @@ async function maskPageData(page: Page, nomi: string[] = []) {
         const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         for (let n = w.nextNode(); n; n = w.nextNode())
           if (/\b[A-Z]{4} ?\d{6}\b/.test(n.textContent ?? "")) setText(n, (n.textContent ?? "").replace(/\b[A-Z]{4} ?\d{6}\b/g, "[UTENZA]"));
+      }
+      // Elemento da solo subito prima di «Profilo» (nome dell'autoscuola nelle app senza saluto): sempre
+      // coperto, anche quando il nome non è ancora stato imparato (24/12, Richiesta patenti).
+      {
+        const leaves = Array.from(document.querySelectorAll("body *")).filter((e) => e.children.length === 0 && (e.textContent ?? "").trim());
+        const i = leaves.findIndex((e) => /^profilo$/i.test((e.textContent ?? "").trim()));
+        const prev = i > 0 ? leaves[i - 1] : null;
+        const tx = (prev?.textContent ?? "").replace(/\s+/g, " ").trim();
+        if (prev && /^[\p{L}0-9 .'&\[\]-]{3,60}$/u.test(tx) && !/^(home|faq|accessibilit|logout|chi siamo|assistenza|eventi)/i.test(tx)) setText(prev, "[AUTOSCUOLA]");
       }
       // Nome dell'autoscuola ovunque nella pagina (imparato dal saluto, passato da fuori).
       if (nomi.length) {
@@ -1140,7 +1149,7 @@ function makePercorso(opts: PercorsoOpts) {
             helpers.allowDispatch(1);
             if (ricerca) {
               const f = found as { nome?: string; azione?: string };
-              if (f.nome && SEARCH_SUBMIT.test(f.nome)) {
+              if (f.nome && (SEARCH_SUBMIT.test(f.nome) || DETAIL_SUBMIT.test(f.nome))) {
                 // Modulo Struts (SUPE): POST di ricerca armato per nome, come in Situazione Candidati.
                 if (!helpers.armSearch(f.azione || page.url(), f.nome)) throw new Stop(`${step}: ricerca non armata (${f.nome})`);
               } else {
