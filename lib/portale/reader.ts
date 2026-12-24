@@ -493,6 +493,11 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       }
 
       const errorText = await readVisibleError(page);
+      // Guasto del Portale dopo l'invio (24/12 21:23: «Errore di sistema … java.lang.NullPointerException …
+      // LDAPAuthUtils»; servizio non disponibile; risposta 5xx): NON è un esito delle credenziali, quindi niente
+      // segno «ultimo accesso fallito». Si riprova dopo un'attesa (decisione di Tiziano, 24/12 22:00).
+      const systemError = portaleSystemError(nav.status(), `${errorText ?? ""} ${await visibleText(page)}`);
+      if (systemError) return { ...r, outcome: "portal-system-error", message: errorText ?? systemError };
       // Utenza bloccata, password scaduta, credenziali errate: stop, nessun nuovo tentativo.
       const failure = classifyPortaleAuthText(`${errorText ?? ""} ${await visibleText(page)}`, "login");
       if (failure && failure !== "pin-locked" && failure !== "pin-rejected") {
@@ -780,6 +785,17 @@ export async function runPortaleReader(
   } finally {
     await b?.close();
   }
+}
+
+/**
+ * Errore di sistema del Portale (non delle credenziali): risposta 5xx, eccezione Java/LDAP a schermo,
+ * servizio non disponibile. Restituisce la descrizione, o null se la pagina non lo è.
+ */
+export function portaleSystemError(status: number | null | undefined, text: string): string | null {
+  if (status && status >= 500) return `Il Portale ha risposto ${status} (errore del servizio)`;
+  if (/NullPointerException|java\.lang\.\w+Exception|LDAPAuthUtils|com\.sun\.identity\.\w+/.test(text)) return "Errore di sistema del Portale (eccezione del servizio di autenticazione)";
+  if (/servizio\s+(momentaneamente\s+|temporaneamente\s+)?non\s+disponibile|non\s+è\s+momentaneamente\s+disponibile|service\s+unavailable/i.test(text)) return "Servizio del Portale non disponibile";
+  return null;
 }
 
 /** Controlli prima di un login: credenziali, consenso, nessun fallimento precedente non corretto. */

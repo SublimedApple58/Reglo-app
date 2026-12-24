@@ -90,6 +90,14 @@ describe("lettore contro il Portale finto", () => {
     expect(posts(hits, "/SSO/SSOLogin/Login_initAction.action")).toBe(1);
   });
 
+  it.each([["system-error"], ["down-500"]] as const)("login %s (guasto del Portale): fermo SENZA segno di accesso fallito, si può riprovare", async (scenario) => {
+    const { res, checks, pinResult, hits } = await giro(scenario);
+    expect(res.outcome).toBe("portal-system-error");
+    expect(checks).toHaveLength(0);
+    expect(pinResult).toBeNull();
+    expect(posts(hits, "/SSO/SSOLogin/Login_initAction.action")).toBe(1);
+  });
+
   it("firewall al login: fermo senza registrare un accesso fallito", async () => {
     const { res, checks } = await giro("firewall");
     expect(res.outcome).toBe("firewall-blocked");

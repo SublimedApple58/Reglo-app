@@ -9,7 +9,7 @@
 import http from "http";
 import type { AddressInfo } from "net";
 
-export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "firewall";
+export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "firewall" | "system-error" | "down-500";
 export type PinScenario = "ok" | "wrong" | "locked" | "hang";
 /** Esito della conferma di un invio: accettato, rifiutato con un messaggio, nessuna risposta (ma ricevuto). */
 export type SubmitScenario = "ok" | "reject" | "hang";
@@ -242,6 +242,10 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
       if (req.method === "POST" && path === "/SSO/SSOLogin/Login_initAction.action") {
         if (sc.login === "hang") return void hanging.push(res);
         if (sc.login === "firewall") return send(403, page("403 Forbidden", "<h1>403 Forbidden</h1><p>Transaction ID: 0000</p>"));
+        // Come il vero il 24/12 alle 21:23: errore di sistema con lo stack Java, form di login ancora lì.
+        if (sc.login === "system-error")
+          return send(200, LOGIN_FORM("Errore di sistema: autenticazione dell'utente non riuscita. Login Failed java.lang.NullPointerException at com.sun.identity.authentication.modules.ldap.LDAPAuthUtils.authenticateUser(LDAPAuthUtils.java:483)"));
+        if (sc.login === "down-500") return send(500, LOGIN_FORM("Internal Server Error"));
         if (sc.login === "wrong") return send(200, LOGIN_FORM("Utente o password errati"));
         if (sc.login === "locked") return send(200, LOGIN_FORM("Utenza bloccata per troppi tentativi errati"));
         if (sc.login === "expired") return send(200, page("Cambio password", "<p>La password è scaduta: è necessario cambiare la password.</p>"));
