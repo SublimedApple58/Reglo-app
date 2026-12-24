@@ -4,7 +4,7 @@ import { SkBlock, SkCircle, SkTable, SkText } from "@/components/ui/skeleton-v2"
 export default function AdminUsersLoading() {
   return (
     <div className="w-full" aria-busy>
-      <div className="page-in-shell">
+      <div className="page-in-shell page-list">
         <div className="flex min-h-12 items-center gap-3 max-sm:flex-wrap max-sm:gap-2">
           <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
           <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
@@ -14,7 +14,7 @@ export default function AdminUsersLoading() {
           <SkCircle size={48} />
           <SkBlock className="h-12 w-[148px]" />
         </div>
-        <SkTable className="mt-8 hidden lg:block" cols={["50%", "22%", "28%"]} rows={10} />
+        <SkTable className="mt-8 hidden lg:table" cols={["50%", "22%", "28%"]} rows={10} />
         <div className="mt-6 lg:hidden">
           {Array.from({ length: 8 }, (_, i) => (
             <div key={i} className="flex min-h-[76px] items-center gap-4 py-3.5">

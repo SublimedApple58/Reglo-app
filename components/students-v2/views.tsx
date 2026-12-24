@@ -225,8 +225,7 @@ function StudentsTable({
   const allOn = list.length > 0 && list.every((st) => selected.has(st.id));
   return (
     <div className={s.fadeIn}>
-      <div className="v2-tcard mt-4">
-      <table className="w-full table-fixed border-collapse text-left" data-testid="students-table">
+      <table className="v2-table mt-4 w-full table-fixed border-collapse text-left" data-testid="students-table">
         <colgroup>
           {canSelect ? <col style={{ width: SELECT_COL }} /> : null}
           {/* review 1b: Patente, Ore e Istruttore strette, «Da fare» prende il resto e non si taglia */}
@@ -313,7 +312,6 @@ function StudentsTable({
           })}
         </tbody>
       </table>
-      </div>
       {rows.length > shown && (
         <div className={s.more}>
           <Btn variant="secondary" onClick={onMore}>
@@ -577,8 +575,7 @@ export function AwaitingList({
         return (
           <div
             key={st.id}
-            className={cn(s.trow, s.trowClick)}
-            style={{ gridTemplateColumns: "40px minmax(0,1fr) 200px auto" }}
+            className={cn(s.trow, s.trowWait, s.trowClick)}
             role="button"
             tabIndex={0}
             onClick={() => onOpen(st.id)}
@@ -700,7 +697,7 @@ export function TodayView({
           </Btn>
         </div>
       )}
-      {ready.length > 0 && <Group title="Pronti" n={ready.length} />}
+      <Section title="Pronti" n={ready.length}>
       {ready.map((p) =>
         person(
           p,
@@ -710,13 +707,17 @@ export function TodayView({
           </Btn>,
         ),
       )}
-      {toReview.length > 0 && <Group title="Da guardare" n={toReview.length} />}
+      </Section>
+      <Section title="Da guardare" n={toReview.length}>
       {toReview.map((p) => person(p, p.reason))}
-      {expiring.length > 0 && <Group title="In scadenza" n={expiring.length} />}
+      </Section>
+      <Section title="In scadenza" n={expiring.length}>
       {expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}
-      {notReady.length > 0 && <Group title="Via in sospeso" n={notReady.length} />}
+      </Section>
+      <Section title="Via in sospeso" n={notReady.length}>
       {notReady.map((p) => person(p, p.what))}
-      {sentBack.length > 0 && <Group title="In attesa dell'allievo" n={sentBack.length} />}
+      </Section>
+      <Section title="In attesa dell'allievo" n={sentBack.length}>
       {sentBack.map((p) =>
         person(
           p,
@@ -728,16 +729,22 @@ export function TodayView({
           ) : undefined,
         ),
       )}
+      </Section>
     </div>
   );
 }
 
-function Group({ title, n }: { title: string; n?: number }) {
+/** Una sezione della lista: titolo e righe insieme; senza righe non c'è. */
+function Section({ title, n, children }: { title: string; n: number; children: React.ReactNode }) {
+  if (!n) return null;
   return (
-    <div className={s.grp}>
-      <b>{title}</b>
-      {n != null && <span className={s.num}>{n}</span>}
-    </div>
+    <section>
+      <div className={s.grp}>
+        <b>{title}</b>
+        <span className={s.num}>{n}</span>
+      </div>
+      {children}
+    </section>
   );
 }
 
@@ -822,7 +829,7 @@ export function LateView({
               <b>Da decidere</b>
               <span className={s.num}>{items.length}</span>
             </div>
-            <table className="w-full table-fixed border-collapse text-left" data-testid="late-table">
+            <table className="v2-table w-full table-fixed border-collapse text-left" data-testid="late-table">
               <colgroup>
                 <col style={{ width: "28%" }} />
                 <col style={{ width: "24%" }} />
@@ -891,7 +898,7 @@ export function LateView({
               <b>Decise</b>
               <span className={s.num}>{decided.length}</span>
             </div>
-            <table className="w-full table-fixed border-collapse text-left">
+            <table className="v2-table w-full table-fixed border-collapse text-left">
               <colgroup>
                 <col style={{ width: "28%" }} />
                 <col style={{ width: "24%" }} />

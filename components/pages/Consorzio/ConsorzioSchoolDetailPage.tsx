@@ -120,7 +120,7 @@ function SchoolDetailSkeleton() {
         </div>
       </div>
       <div className="mt-7 grid gap-4 lg:grid-cols-[625px_minmax(0,1fr)]">
-        <div className="rounded-[16px] border border-[#ebebeb] bg-white px-6 py-[22px]">
+        <div className="lg:pr-8">
           <Skeleton className="h-3 w-28 rounded" />
           <div className="mt-4 space-y-0">
             {Array.from({ length: 6 }).map((_, i) => (
@@ -390,7 +390,7 @@ export function ConsorzioSchoolDetailPage({ schoolId }: { schoolId: string }) {
 
       <div className="mt-7 grid gap-4 lg:grid-cols-[625px_minmax(0,1fr)]">
         {/* Dati anagrafici */}
-        <div className="rounded-[16px] border border-[#ebebeb] bg-white px-6 py-[22px]">
+        <div className="lg:pr-8">
           <div className="flex items-center justify-between">
             <div className="text-[11px] font-bold uppercase tracking-[0.8px] text-[#929292]">
               Dati anagrafici

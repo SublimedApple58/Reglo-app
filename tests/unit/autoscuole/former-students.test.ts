@@ -85,6 +85,7 @@ import {
   archiveFormerStudentMemberships,
   asFormerStudentReason,
   realStudentName,
+  dedupeFormerStudents,
 } from "@/lib/autoscuole/former-students";
 
 const member = (companyId: string, role = "STUDENT"): Member => ({
@@ -185,5 +186,20 @@ describe("deleteAndAnonymizeUserAccount (REG-629)", () => {
     });
     const keys = r2Send.mock.calls.map(([cmd]) => (cmd as { input: { Key: string } }).input.Key);
     expect(keys).toEqual(["users/u1/photo.jpg", "users/u1/signature.png"]);
+  });
+});
+
+describe("dedupeFormerStudents", () => {
+  const row = (id: string, name: string | null, lessonsCount = 0) => ({ id, name, lessonsCount });
+  const ids = (rows: Array<{ id: string }>) => rows.map((r) => r.id);
+
+  it("unisce le uscite ripetute della stessa persona e tiene la più recente", () => {
+    expect(ids(dedupeFormerStudents([row("a", "Marta Riva"), row("b", "marta  riva "), row("c", "Luca Neri")]))).toEqual(["a", "c"]);
+  });
+  it("tiene la riga con le guide, non quella vuota", () => {
+    expect(ids(dedupeFormerStudents([row("a", "Marta Riva"), row("b", "Marta Riva", 3)]))).toEqual(["b"]);
+  });
+  it("non nasconde mai chi ha uno storico né chi è senza nome", () => {
+    expect(ids(dedupeFormerStudents([row("a", "Marta Riva", 2), row("b", "Marta Riva", 5), row("c", null), row("d", null)]))).toEqual(["a", "b", "c", "d"]);
   });
 });

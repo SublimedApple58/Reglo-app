@@ -14,6 +14,7 @@ import {
 } from "@/lib/autoscuole/lesson-unpaid";
 import {
   asFormerStudentReason,
+  dedupeFormerStudents,
   FORMER_STUDENT_NAME_MAX_LENGTH,
   type FormerStudentReason,
 } from "@/lib/autoscuole/former-students";
@@ -166,7 +167,7 @@ export async function getAutoscuolaFormerStudents() {
           unpaidCount,
         };
       });
-    return { success: true as const, data };
+    return { success: true as const, data: dedupeFormerStudents(data) };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }

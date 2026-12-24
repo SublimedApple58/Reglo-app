@@ -37,6 +37,9 @@
   /* cornice unica delle pagine (globals.css, `--page-gutter`) */
   .root {
     padding: 4px calc(var(--page-gutter) - var(--shell-pad)) 96px;
+    /* colonna unica, contenuta e centrata */
+    max-width: calc(var(--list-max) + 2 * (var(--page-gutter) - var(--shell-pad)));
+    margin-inline: auto;
   }
 }
 
@@ -193,16 +196,25 @@
 .lrow:hover::before {
   opacity: 1;
 }
-/* righe del mobile su due elenchi affiancati (piano ui/008): niente colonne-tabella */
+/* una sola colonna, sempre: ogni sezione è titolo + le sue righe (Tiziano, 24/12/2026) */
 .list {
   position: relative;
   isolation: isolate;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 56px;
 }
-.list > .more {
-  grid-column: 1 / -1;
+@media (min-width: 901px) {
+  /* righe larghe quanto la pagina: un filo le tiene leggibili, come nelle tabelle */
+  .list .trow:not(:last-child) {
+    border-bottom: 1px solid #ebebeb;
+    transition: border-color 150ms var(--ease);
+  }
+  .list button.trow:hover,
+  .list .trowClick:hover,
+  .list .trowOn,
+  .list .trow:has(+ button.trow:hover),
+  .list .trow:has(+ .trowClick:hover),
+  .list .trow:has(+ .trowOn) {
+    border-bottom-color: transparent;
+  }
 }
 .subTodo {
   color: var(--ink);
@@ -513,6 +525,10 @@
   border-top: 0;
   position: relative;
 }
+/* In attesa: quando si è iscritto e «Assegna quiz» in due colonne */
+.trowWait {
+  grid-template-columns: 48px minmax(0, 1fr) 200px auto;
+}
 button.trow,
 .trowClick {
   cursor: pointer;
@@ -804,8 +820,14 @@ button.trow:hover::before,
     padding: 20px;
   }
   .trow {
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 12px;
   }
+  /* riga che si apre: la freccia resta a destra, mai a capo */
+  button.trow {
+    grid-template-columns: 48px minmax(0, 1fr) auto;
+  }
+  .trowWait > .state,
   .trowActs {
     grid-column: 2;
   }
@@ -825,9 +847,6 @@ button.trow:hover::before,
   }
 }
 @media (max-width: 900px) {
-  .list {
-    grid-template-columns: 1fr;
-  }
   .leadMain {
     flex-wrap: wrap;
   }

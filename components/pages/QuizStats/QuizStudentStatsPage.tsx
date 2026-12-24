@@ -44,10 +44,10 @@ function StudentRow({ student }: { student: StudentOverview }) {
   return (
     <>
       <tr
-        className="border-b border-border/50 last:border-0 cursor-pointer hover:bg-gray-50/80 transition-colors"
+        className="v2-row border-b border-[#ebebeb]"
         onClick={() => setExpanded(!expanded)}
       >
-        <td className="px-4 py-3">
+        <td className="py-3 pr-4">
           <div>
             <p className="text-sm font-medium text-foreground">{formatStoredName(student.studentName, nameOrder)}</p>
             <p className="text-xs text-muted-foreground">{student.studentEmail}</p>
@@ -76,7 +76,7 @@ function StudentRow({ student }: { student: StudentOverview }) {
               })
             : "Mai"}
         </td>
-        <td className="px-4 py-3 text-center">
+        <td className="py-3 pl-4 text-center">
           {expanded ? (
             <ChevronUp className="h-4 w-4 text-muted-foreground inline" />
           ) : (
@@ -86,7 +86,7 @@ function StudentRow({ student }: { student: StudentOverview }) {
       </tr>
       {expanded && student.weakChapters.length > 0 && (
         <tr>
-          <td colSpan={7} className="px-4 py-3 bg-gray-50/60">
+          <td colSpan={7} className="pb-4 pt-3">
             <div className="space-y-2">
               <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
                 Capitoli deboli
@@ -160,17 +160,17 @@ export function QuizStudentStatsPage({
           </p>
         </div>
       ) : (
-        <div className="rounded-2xl border border-border bg-white shadow-[var(--shadow-card)] overflow-hidden">
-          <table className="w-full text-left">
+        <div className="-mx-4 overflow-x-auto px-4">
+          <table className="v2-table w-full text-left">
             <thead>
-              <tr className="border-b border-border bg-gray-50/80 text-xs text-muted-foreground">
-                <th className="px-4 py-3 font-medium">Studente</th>
-                <th className="px-4 py-3 font-medium text-center">Esami</th>
-                <th className="px-4 py-3 font-medium text-center">% Superati</th>
-                <th className="px-4 py-3 font-medium text-center">Prontezza</th>
-                <th className="px-4 py-3 font-medium">Capitoli deboli</th>
-                <th className="px-4 py-3 font-medium">Ultimo quiz</th>
-                <th className="px-4 py-3 w-8" />
+              <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
+                <th className="py-3 pr-4 font-normal">Studente</th>
+                <th className="px-4 py-3 font-normal text-center">Esami</th>
+                <th className="px-4 py-3 font-normal text-center">% Superati</th>
+                <th className="px-4 py-3 font-normal text-center">Prontezza</th>
+                <th className="px-4 py-3 font-normal">Capitoli deboli</th>
+                <th className="px-4 py-3 font-normal">Ultimo quiz</th>
+                <th className="w-8 py-3 pl-4" />
               </tr>
             </thead>
             <tbody>

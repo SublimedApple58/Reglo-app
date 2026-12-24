@@ -252,7 +252,7 @@ export function AdminUsersPage({
   return (
     <div className="w-full" data-testid="admin-users-page">
       {/* una sola dissolvenza al posto dello skeleton (`loading.tsx`), senza spostamenti */}
-      <div className="v2-reveal page-in-shell">
+      <div className="v2-reveal page-in-shell page-list">
         {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
         <div className="flex min-h-12 items-center gap-3 max-sm:flex-wrap max-sm:gap-2">
           <h1 className="mr-1 whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
@@ -351,8 +351,7 @@ export function AdminUsersPage({
 
         {/* Piano ui/009: sul desktop una tabella (gli inviti in cima), sul telefono le righe. */}
         {users.length ? (
-          <div className={cn("v2-tcard mt-8 hidden transition-opacity duration-200 ease-v2 lg:block", isRefetching && "pointer-events-none opacity-60")}>
-          <table className="w-full border-collapse text-left" data-testid="admin-users-table">
+          <table className={cn("v2-table mt-8 hidden w-full border-collapse text-left transition-opacity duration-200 ease-v2 lg:table", isRefetching && "pointer-events-none opacity-60")} data-testid="admin-users-table">
             <thead>
               <tr className="border-b border-[#ebebeb] text-[14px] leading-[18px] text-ink-2">
                 <th className="py-3 pr-4 font-normal">Utente</th>
@@ -386,7 +385,6 @@ export function AdminUsersPage({
               })}
             </tbody>
           </table>
-          </div>
         ) : null}
 
         {/* Righe — restano visibili (attenuate) durante il refetch */}

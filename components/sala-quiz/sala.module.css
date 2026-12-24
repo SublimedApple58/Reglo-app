@@ -391,10 +391,10 @@
   margin-bottom: 4px;
 }
 
+/* Le liste sono sempre a una colonna (Tiziano, 24/12/2026) */
 .rows {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  column-gap: 48px;
+  grid-template-columns: minmax(0, 1fr);
 }
 .rows1 {
   /* minmax(0, …): un nome lungo va a capo o si tronca, non allarga il foglio. */
@@ -1171,9 +1171,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
   }
-  .rows {
-    column-gap: 0;
-  }
   /* Telefono: la domanda in colonna non sta in un'altezza, scorre la zona. */
   .qstage {
     overflow-y: auto;
@@ -1356,8 +1353,8 @@
 /* Elenco dei temi di un argomento */
 .topicGrid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 20px 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
 }
 .topicCard {
   background: #fff;

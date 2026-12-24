@@ -128,13 +128,13 @@ button.card:hover {
   padding: 32px 0;
 }
 
-/* ── due colonne (Fascicolo, Quiz) ───────────────────────────────────────── */
+/* ── sezioni una sotto l'altra (Fascicolo) ───────────────────────────────────────── */
 
 .cols {
   isolation: isolate;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 48px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
 }
 .colTitle {
   font-size: 22px;
@@ -354,12 +354,6 @@ button.card:hover {
   .hero > :last-child {
     width: 100%;
     margin-top: 14px;
-  }
-  .cols {
-    grid-template-columns: 1fr;
-  }
-  .cols > * + * {
-    margin-top: 32px;
   }
   .topic {
     grid-template-columns: minmax(0, 1fr) 80px 40px;

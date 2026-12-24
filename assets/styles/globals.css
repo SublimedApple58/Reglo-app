@@ -881,6 +881,8 @@ html[data-crossfade]::view-transition-new(root) {
    quelle a tutta finestra (Ore guida) `.page-frame`. */
 :root {
   --page-max: 1440px;
+  /* pagine fatte di una lista (Allievi, Utenti, Ore guida): colonna contenuta e centrata */
+  --list-max: 1120px;
   --page-gutter: 16px;
   --shell-pad: 16px;
   /* testata delle sezioni secondarie, filo compreso (`SecondaryHeader`) */
@@ -908,6 +910,14 @@ html[data-crossfade]::view-transition-new(root) {
   width: 100%;
   padding-inline: max(0px, calc(var(--page-gutter) - var(--shell-pad)));
 }
+/* insieme a `.page-frame` o `.page-in-shell`: il contenuto si ferma a `--list-max` */
+.page-list {
+  max-width: calc(var(--list-max) + 2 * var(--page-gutter));
+  margin-inline: auto;
+}
+.page-in-shell.page-list {
+  max-width: calc(var(--list-max) + 2 * max(0px, var(--page-gutter) - var(--shell-pad)));
+}
 
 /* Una sola CTA primaria per schermata, pannelli compresi: col pannello laterale aperto
    sulla sua primaria, quella della pagina dietro si spegne in grigio (e torna alla chiusura). */
@@ -930,15 +940,9 @@ body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-ct
    dai due lati e ha gli angoli tondi, così comprende casella e testo e non si taglia mai a
    filo. Il filo sotto (e quello della riga prima) sparisce sotto la lastra. Righe vicine
    selezionate diventano una lastra sola. Selezionata/aperta = `data-on`. */
-/* Tabella v2 = oggetto chiuso (Tiziano, 24/12/2026): card con gli angoli del DS, le linee finiscono dentro i
-   margini e l'ultima riga non ne ha. La lastra del passaggio (`.v2-row`, 16 px) resta dentro il bordo. */
-.v2-tcard {
-  border: 1px solid #ebebeb;
-  border-radius: var(--radius-card);
-  background: #fff;
-  padding: 6px 24px 8px;
-}
-.v2-tcard tbody > tr:last-child {
+/* Tabella v2: le righe stanno sulla pagina bianca, mai dentro un riquadro (Tiziano, 24/12/2026).
+   L'ultima riga non ha il filo. */
+.v2-table tbody > tr:last-child {
   border-bottom-color: transparent;
 }
 .v2-row {

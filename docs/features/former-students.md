@@ -68,3 +68,7 @@ Eseguito su prod il 22/10/2026: **73 ex allievi** in 8 autoscuole (Macchiavello 
 
 - Agenda e sezione Pagamenti mostrano ancora «Account eliminato» per le guide di un ex allievo: il nome sta solo nella scheda Ex allievi.
 - Un allievo rimosso dall'ufficio **prima** di REG-629 e ancora iscritto ad altre autoscuole non è recuperabile (il vecchio flusso non lasciava traccia).
+
+## Una persona, una riga (24/12/2026)
+
+Chi si iscrive e cancella l'account più volte lascia ogni volta un account anonimo diverso: i contatti spariscono e resta solo il nome. `dedupeFormerStudents` (`lib/autoscuole/former-students.ts`, usata da `getAutoscuolaFormerStudents`) unisce le uscite con lo stesso nome **solo se senza guide**: chi ha uno storico o un debito resta sempre visibile, anche se omonimo. I record in tabella non si toccano.
