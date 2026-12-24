@@ -101,14 +101,14 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Menu del profilo stile Airbnb (24/12): quattro gruppi, «Novità» una voce sola con elenco, via «Inizia a guadagnare». SOLO in locale.
   - Fase 24, risposte di Tiziano (24/12): Allievi con 5 pill e filtri APPROVATO, menu del profilo APPROVATO. «Cancellazioni tardive» in Agenda (icona col numero, voce in «…», pannello unico) e «Da fare» in campanella + push per titolare e istruttore-titolare; una notifica risolta resta come «Risolta». Migrazione additiva `20261224200000_notification_todo_state` su dev e staging. Tutto su STAGING.
   - Fase 24, push (24/12, Tiziano): nessuna push per gli arretrati, solo per i «Da fare» nati dopo il primo allineamento. Niente prod per ora: Tiziano prova prima su staging.
-  - Fase 24, «In sospeso» (24/12, Tiziano): terza sezione di «Da fare», unisce «Via in sospeso» e «In attesa dell'allievo» (`pendingOf`), una riga per allievo, conta nella pill. «Dai il via a tutti» resta fuori. SOLO in locale.
+  - Fase 24, «In sospeso» (24/12, Tiziano): terza sezione di «Da fare», unisce «Via in sospeso» e «In attesa dell'allievo» (`pendingOf`), una riga per allievo, conta nella pill. «Dai il via a tutti» resta fuori. Vista APPROVATA, la pill resta «Da fare», colonna singola; su staging.
 - **In attesa di Tiziano**: controllo su staging di tardive e notifiche; poi l'eventuale prod (serve la migrazione prima del codice).
 - **In corso**: fase 24 (cornice A) su staging. Cancellazioni tardive spostate dall'Agenda a campanella + Allievi › «Da fare» (due sezioni a titolo, niente pill) + scheda allievo, con push per le nuove e parole «Segna da pagare» / «Non far pagare»: ok di Tiziano (24/12), pubblicato su staging; «Mostra tutte» unico in tutta la web app (`MoreRows`). Prod solo col suo ok.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: l'ok di Tiziano alla cattura con «In sospeso» e alla label della pill (al posto di «Da fare»), poi staging. Road: non toccarla. Mai produzione senza il suo ok.
+- **Prossimo passo**: aspettare il riscontro di Tiziano su staging. Road: non toccarla. Mai produzione senza il suo ok.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.
