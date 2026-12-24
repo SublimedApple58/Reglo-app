@@ -184,6 +184,35 @@ async function unmaskPageData(page: Page) {
  * Struttura di una schermata per la ricognizione: titoli, campi (etichetta, tipo, obbligatorio, voci),
  * bottoni, link e messaggi. Testi passati da `maskPersonalText`; voci di tendine «di persone» mascherate.
  */
+/**
+ * Valori distinti delle sole colonne «di stato» (Stato, Ambito, Urgente, Cumulativa, Tipo…, Esito),
+ * letti prima della maschera e messi da parte per `saveStructure`. Mai colonne di persone o codici.
+ */
+async function enumColumns(page: Page) {
+  await page
+    .evaluate(() => {
+      const t = (e: Element | null) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
+      const out: Record<string, string[]> = {};
+      for (const tab of Array.from(document.querySelectorAll("table"))) {
+        const heads = Array.from(tab.querySelectorAll("th")).map(t);
+        heads.forEach((h, i) => {
+          if (!/^(stato|ambito|urgente|cumulativa|tipo[a-z .]*|esito|tipo di incasso)$/i.test(h)) return;
+          const vals = new Set(out[h] ?? []);
+          for (const r of Array.from(tab.querySelectorAll("tbody tr"))) {
+            const v = t(r.children[i] ?? null);
+            if (v && v.length <= 30 && !/\d{4,}/.test(v)) vals.add(v);
+          }
+          out[h] = Array.from(vals).slice(0, 15);
+        });
+      }
+      (window as unknown as { __regloEnum?: Record<string, string[]> }).__regloEnum = out;
+    })
+    .catch(() => null);
+}
+
+/** Bottoni di sola ricerca che la ricognizione può premere (via di Tiziano, 24/12). */
+const READ_SUBMIT_LABELS = ["avvia ricerca"];
+
 async function saveStructure(page: Page, dir: string, name: string) {
   try {
     const raw = await page.evaluate(() => {
@@ -223,6 +252,8 @@ async function saveStructure(page: Page, dir: string, name: string) {
         link: Array.from(document.querySelectorAll("a[href]")).filter(vis).map((a) => t(a) || a.querySelector("img")?.getAttribute("alt") || "").filter(Boolean).slice(0, 150),
         messaggi: Array.from(document.querySelectorAll(".errorMessage, .actionError, .actionMessage, .alert, [role='alert']")).filter(vis).map(t).filter(Boolean),
         tabelle: Array.from(document.querySelectorAll("table")).filter((x) => x.querySelector("th")).map((x) => ({ intestazioni: Array.from(x.querySelectorAll("th")).map(t), righe: x.querySelectorAll("tbody tr").length })),
+        // Colonne «di stato» (valori ripresi PRIMA della maschera da `enumColumns`).
+        valori: (window as unknown as { __regloEnum?: Record<string, string[]> }).__regloEnum ?? {},
       };
     });
     const m = (x: string) => maskPersonalText(x);
@@ -235,6 +266,7 @@ async function saveStructure(page: Page, dir: string, name: string) {
       link: raw.link.map(m),
       messaggi: raw.messaggi.map(m),
       tabelle: raw.tabelle.map((x) => ({ intestazioni: x.intestazioni.map(m), righe: x.righe })),
+      valoriColonne: Object.fromEntries(Object.entries(raw.valori).map(([k, v]) => [m(k), v.map(m)])),
     };
     const fs = await import("fs");
     const nodePath = await import("path");
@@ -851,8 +883,10 @@ function makePercorso(opts: PercorsoOpts) {
           const dir = opts.ricognizioneDir ?? opts.errorCaptureDir;
           if (!dir) throw new Stop("ricognizione: manca la cartella delle catture");
           let n = 0;
+          let ricercheFatte = 0;
           const scatta = async (p: Page, voce: string) => {
             const name = `${String(n++).padStart(2, "0")}-${voce.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina"}`;
+            await enumColumns(p);
             await maskPageData(p);
             await captureError(p, dir, log, name);
             await saveStructure(p, dir, name);
@@ -861,8 +895,14 @@ function makePercorso(opts: PercorsoOpts) {
           await scatta(page, "partenza");
           for (const voce of opts.clic ?? []) {
             const step = `R${n} «${voce}»`;
+            // Voci speciali: «X» chiude la finestra aperta; «link-in-tabella» = primo link dentro una cella;
+            // «ricerca:Avvia Ricerca» = l'UNICO bottone di ricerca ammesso (via di Tiziano, 24/12), una volta.
+            const ricerca = /^ricerca:/i.test(voce);
+            const etichetta = ricerca ? voce.replace(/^ricerca:/i, "").trim() : voce;
+            if (ricerca && !READ_SUBMIT_LABELS.includes(etichetta.toLowerCase())) throw new Stop(`${step}: ricerca non ammessa`);
+            if (ricerca && ricercheFatte++ > 0) throw new Stop(`${step}: una sola ricerca per giro`);
             const found = await page.evaluate(
-              ({ voce, wordsSrc, hrefSrc }) => {
+              ({ voce, ricerca, wordsSrc, hrefSrc }) => {
                 const words = new RegExp(wordsSrc, "i");
                 const badHref = new RegExp(hrefSrc, "i");
                 const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -870,11 +910,37 @@ function makePercorso(opts: PercorsoOpts) {
                 document.querySelectorAll("[data-reglo-r]").forEach((e) => e.removeAttribute("data-reglo-r"));
                 const els = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], [role=button]")).filter(vis);
                 const label = (e: Element) => norm((e as HTMLInputElement).value || e.textContent || e.querySelector("img")?.getAttribute("alt") || e.getAttribute("title"));
+                if (voce === "X") {
+                  const closers = Array.from(
+                    document.querySelectorAll("button.close, button.btn-close, [data-dismiss=modal], [data-bs-dismiss=modal], [aria-label*=hiud i], [aria-label*=lose i]"),
+                  ).filter(vis);
+                  const x = closers[0] ?? els.find((e) => /^[×✕x]$/i.test(label(e)));
+                  if (!x) return { ok: false, why: "nessuna finestra da chiudere" };
+                  x.setAttribute("data-reglo-r", "1");
+                  return { ok: true, why: "chiudi" };
+                }
+                if (voce === "link-in-tabella") {
+                  const a = Array.from(document.querySelectorAll("table tbody td a[href]")).filter(vis)[0] as HTMLAnchorElement | undefined;
+                  if (!a) return { ok: false, why: "nessun link nella tabella" };
+                  const h = a.getAttribute("href") ?? "";
+                  if (/^javascript:/i.test(h) || badHref.test(h)) return { ok: false, why: "link della tabella che può scrivere: non si clicca" };
+                  a.setAttribute("data-reglo-r", "1");
+                  return { ok: true, why: "link" };
+                }
                 let hits = els.filter((e) => label(e) === norm(voce));
                 if (!hits.length) {
                   // Tessere col titolo e una descrizione: testo esatto in un elemento interno, poi il cliccabile che lo contiene.
                   const leaves = Array.from(document.querySelectorAll("body *")).filter((e) => e.children.length === 0 && norm(e.textContent) === norm(voce) && vis(e));
                   hits = leaves.map((e) => e.closest("a, button, [role=button]")).filter((e): e is Element => Boolean(e));
+                  if (!hits.length) {
+                    // Tessere fatte di div cliccabili (Portale dei pagamenti): il primo antenato con la manina.
+                    hits = leaves
+                      .map((e) => {
+                        for (let c: Element | null = e, k = 0; c && k < 5; c = c.parentElement, k++) if (getComputedStyle(c).cursor === "pointer") return c;
+                        return null;
+                      })
+                      .filter((e): e is Element => Boolean(e));
+                  }
                 }
                 if (!hits.length) return { ok: false, why: "non trovata" };
                 const e = hits[0];
@@ -882,12 +948,13 @@ function makePercorso(opts: PercorsoOpts) {
                 const href = isLink ? (e as HTMLAnchorElement).getAttribute("href") ?? "" : "";
                 if (!isLink && words.test(label(e))) return { ok: false, why: "bottone di scrittura: non si clicca" };
                 if (isLink && (/^javascript:/i.test(href) || badHref.test(href))) return { ok: false, why: `link che può scrivere (${href.split("?")[0].split("/").pop()}): non si clicca` };
-                if (!isLink && (e as HTMLInputElement).type === "submit") return { ok: false, why: "bottone che invia un modulo: non si clicca in ricognizione" };
+                if (!isLink && !ricerca && (e as HTMLInputElement).type === "submit") return { ok: false, why: "bottone che invia un modulo: non si clicca in ricognizione" };
                 e.setAttribute("data-reglo-r", "1");
                 return { ok: true, why: isLink ? "link" : e.tagName.toLowerCase() };
               },
               {
-                voce,
+                voce: etichetta,
+                ricerca,
                 wordsSrc: "\\b(conferm\\w*|invia|inoltr\\w*|paga|pagare|genera\\w*|salva|elimin\\w*|cancell\\w*|annull\\w*|stampa|prenota|aggiungi)\\b",
                 hrefSrc: "(execute|conferm|salva|invia|inoltr|genera|elimin|cancell|delete|save|annulla(?!ti))",
               },
@@ -895,9 +962,15 @@ function makePercorso(opts: PercorsoOpts) {
             if (!found.ok) throw new Stop(`${step}: ${found.why}`);
             await pause();
             helpers.allowDispatch(1);
+            if (ricerca) {
+              if (!helpers.armReadPost) throw new Stop(`${step}: ricerca non armabile`);
+              helpers.armReadPost();
+            }
             let opened: Awaited<ReturnType<typeof clickMaybeNewTab>>;
             try {
               opened = await clickMaybeNewTab(page, page.locator("[data-reglo-r='1']").first());
+              if (ricerca) await page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => null);
+              else await page.waitForTimeout(800);
             } finally {
               helpers.allowDispatch(0);
             }

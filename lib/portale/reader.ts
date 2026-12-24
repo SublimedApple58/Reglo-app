@@ -145,7 +145,17 @@ export type PortaleAfterLoginHelpers = {
    * `resetPinBudget` (cioè a ogni operazione).
    */
   allowDispatch: (n: number) => void;
+  /**
+   * Arma UN POST di sola RICERCA fatto dalle app nuove (Portale dei pagamenti, 24/12, via di Tiziano
+   * per «Avvia Ricerca» di I miei pagamenti): stessa origine, entro 20 s, percorso con un nome da
+   * lettura (`READ_POST_PATH`) e senza parole di scrittura. Uno solo, poi si spegne. Mai sul finto.
+   */
+  armReadPost?: () => void;
 };
+
+/** Percorsi dei POST di sola lettura ammessi una volta con `armReadPost`. */
+export const READ_POST_PATH = /(ricerc|search|cerca|visualizz|lista|list|find|read|filtr|consult)/i;
+export const WRITE_POST_PATH = /(conferm|salva|save|invia|inoltr|genera|generate|crea|create|insert|inserisci|aggiung|add|elimin|delete|remove|cancell|annull|paga|pay|checkout|carrello|cart|voucher|riscatt)/i;
 
 /** Bottoni Struts ammessi per le ricerche: solo letture con paginazione. */
 export const SEARCH_SUBMIT = /^action:Read[A-Za-z]*_paging[A-Za-z]*$/;
@@ -313,6 +323,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   let pinPostPermit: string | null = null;
   let submitPostPermit: string | null = null;
   let searchPostPermit: { target: string; submit: string } | null = null;
+  let readPostUntil = 0;
   let pinSubmits = 0;
   /** Passaggi SSO concessi dall'operazione in corso (`helpers.allowDispatch`). */
   let opDispatch = 0;
@@ -371,6 +382,11 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
           allowedPosts.push(`POST ${u.pathname} (ricerca ${permit.submit})`);
           return route.continue();
         }
+      }
+      if (method === "POST" && readPostUntil > Date.now() && u.origin === origin && READ_POST_PATH.test(u.pathname) && !WRITE_POST_PATH.test(u.pathname)) {
+        readPostUntil = 0;
+        allowedPosts.push(`POST ${u.pathname} (ricerca ammessa una volta)`);
+        return route.continue();
       }
       if (method === "POST" && pinPostPermit && `${u.origin}${u.pathname}` === pinPostPermit) {
         pinPostPermit = null;
@@ -654,6 +670,9 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
     allowDispatch: (n: number) => {
       opDispatch = Math.max(0, Math.min(2, Math.floor(n)));
     },
+    armReadPost: () => {
+      readPostUntil = Date.now() + 20_000;
+    },
     armSearch: (actionUrl: string, submitName: string) => {
       if (!SEARCH_SUBMIT.test(submitName) && !DETAIL_SUBMIT.test(submitName)) return false;
       const t = new URL(actionUrl, page.url());
@@ -678,6 +697,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       pinSubmits = 0;
       submitPostPermit = null;
       searchPostPermit = null;
+      readPostUntil = 0;
     },
     storageState: () => context.storageState(),
     close: async () => {
