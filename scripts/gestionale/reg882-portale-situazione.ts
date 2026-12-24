@@ -77,7 +77,12 @@ async function main() {
     // `--con-sedute` (giro delle 9:30): anche le sedute d'esame, nello stesso browser.
     // `--login-se-serve` (giro delle 9:30): se la sessione della notte è morta, UN login (regole della coda).
     // `--arrivo-situazione` (24/12): dal menu fino alla pagina Situazione Candidati, nessuna ricerca.
-    const only = args.includes("--ricerca-situazione") ? "ricerca-situazione" : args.includes("--arrivo-situazione") ? "arrivo-situazione" : args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
+    // `--ricognizione <dir> --clic "A>B>C"` (piano 015, fase 0): voci cliccate per etichetta, catture mascherate.
+    const ri = args.indexOf("--ricognizione");
+    const ricognizioneDir = ri >= 0 ? args[ri + 1] : undefined;
+    const ki = args.indexOf("--clic");
+    const clic = ki >= 0 ? args[ki + 1].split(">").map((x) => x.trim()).filter(Boolean) : undefined;
+    const only = ricognizioneDir ? "ricognizione" : args.includes("--ricerca-situazione") ? "ricerca-situazione" : args.includes("--arrivo-situazione") ? "arrivo-situazione" : args.includes("--con-sedute") ? "sedute-situazione" : "situazione";
     const noLogin = !args.includes("--login-se-serve");
     // `--cattura-errore <dir>`: a un errore, screenshot e testo (mascherato) della pagina (Tiziano, 24/12).
     const ci = args.indexOf("--cattura-errore");
@@ -90,7 +95,7 @@ async function main() {
     // `--guida-e-dettaglio` (24/12): GUIDA (QUIZ solo se GUIDA è vuota), poi «DETTAGLIO» di una seduta.
     const dettaglio = args.includes("--guida-e-dettaglio");
     const tipiEsame = dettaglio ? ["GUIDA", "QUIZ"] : args.includes("--quiz-e-guida") ? ["QUIZ", "GUIDA"] : undefined;
-    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, tipiEsame, dettaglio, log: (l: string) => console.log(`  ${l}`) });
+    const r = await runPercorsoSuSessione(session, { only, noLogin, readonlyDates, errorCaptureDir, filtriSituazione, tipiEsame, dettaglio, ricognizioneDir, clic, log: (l: string) => console.log(`  ${l}`) });
     console.log(
       JSON.stringify(
         {

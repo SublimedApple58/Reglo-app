@@ -172,6 +172,24 @@ describe("percorso sulla sessione persistente", () => {
     expect(JSON.stringify(r.steps)).not.toMatch(/XMPNUO|ESEMPIO|AUTOSCUOLA FINTA/);
   });
 
+  it("ricognizione: voci cliccate per etichetta, una cattura e una struttura per schermata, nessun POST di scrittura; bottoni di scrittura rifiutati", async () => {
+    const os = await import("os");
+    const fs = await import("fs");
+    const path = await import("path");
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ric-"));
+    finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu" });
+    session = new PortaleSession({ companyId: "c1", origin: finto.origin, deps, store: memoryStore(), authWaitMs: 3_000, screenshots: false, pinProvider: () => FINTO_PIN, maxPinSubmits: 2, now: () => 0 });
+    const r = await runPercorsoSuSessione(session, { ...opts, only: "ricognizione", ricognizioneDir: dir, clic: ["Accesso ai servizi", "Sistema Unico Prenotazione Esame", "Situazione Candidati", "Ricerca"] });
+    expect(r.outcome).toBe("fermo");
+    expect(r.stop).toMatch(/Ricerca.*non si clicca/);
+    const files = fs.readdirSync(dir).sort();
+    expect(files.filter((f) => f.endsWith(".json"))).toHaveLength(4);
+    const st = JSON.parse(fs.readFileSync(path.join(dir, files.find((f) => f.startsWith("03-") && f.endsWith(".json"))!), "utf8"));
+    expect(st.campi.some((c: { tipo: string }) => c.tipo === "tendina")).toBe(true);
+    expect(finto.hits.filter((h) => h.startsWith("POST /prenotazione/"))).toEqual([]);
+    expect(fs.readFileSync(path.join(dir, files.find((f) => f.startsWith("03-") && f.endsWith(".txt"))!), "utf8")).not.toMatch(/XMPNUO|AUTOSCUOLA FINTA/);
+  });
+
   it("sessione salvata ferma da oltre 30 minuti: nessun controllo con i suoi cookie, si va dritti al login", async () => {
     const { f, s, tick } = await setup("patenti-menu");
     await s.run("accesso", async (page) => page.title());

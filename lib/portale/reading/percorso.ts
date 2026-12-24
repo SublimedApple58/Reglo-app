@@ -153,6 +153,70 @@ async function unmaskPageData(page: Page) {
     .catch(() => null);
 }
 
+/**
+ * Struttura di una schermata per la ricognizione: titoli, campi (etichetta, tipo, obbligatorio, voci),
+ * bottoni, link e messaggi. Testi passati da `maskPersonalText`; voci di tendine «di persone» mascherate.
+ */
+async function saveStructure(page: Page, dir: string, name: string) {
+  try {
+    const raw = await page.evaluate(() => {
+      const vis = (e: Element) => (e as HTMLElement).getClientRects().length > 0;
+      const t = (e: Element | null) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
+      const all = Array.from(document.querySelectorAll("body *"));
+      const labelOf = (c: Element) => {
+        const id = c.getAttribute("id");
+        const lab = id ? document.querySelector(`label[for="${id}"]`) : null;
+        if (lab) return t(lab);
+        const i = all.indexOf(c);
+        for (let j = i - 1; j >= 0 && j > i - 40; j--) {
+          const e = all[j];
+          if (e.children.length === 0 && t(e) && !["OPTION", "SCRIPT", "STYLE"].includes(e.tagName)) return t(e);
+        }
+        return "";
+      };
+      return {
+        titoli: Array.from(document.querySelectorAll("h1, h2, h3, h4, legend")).filter(vis).map(t).filter(Boolean),
+        campi: Array.from(document.querySelectorAll("select, input:not([type=hidden]):not([type=submit]):not([type=button]), textarea"))
+          .filter(vis)
+          .map((c) => {
+            const i = c as HTMLInputElement;
+            const label = labelOf(c);
+            return {
+              etichetta: label,
+              tipo: c.tagName === "SELECT" ? "tendina" : i.type || c.tagName.toLowerCase(),
+              obbligatorio: i.required || /\*/.test(label),
+              bloccato: i.readOnly || i.disabled,
+              voci: c.tagName === "SELECT" ? Array.from((c as HTMLSelectElement).options).map((o) => o.text.trim()).slice(0, 40) : undefined,
+              nome: i.name || undefined,
+            };
+          }),
+        bottoni: Array.from(document.querySelectorAll("button, input[type=submit], input[type=button]"))
+          .filter(vis)
+          .map((b) => ({ testo: ((b as HTMLInputElement).value || t(b)).trim(), tipo: (b as HTMLInputElement).type, nome: (b as HTMLInputElement).name || undefined })),
+        link: Array.from(document.querySelectorAll("a[href]")).filter(vis).map((a) => t(a) || a.querySelector("img")?.getAttribute("alt") || "").filter(Boolean).slice(0, 150),
+        messaggi: Array.from(document.querySelectorAll(".errorMessage, .actionError, .actionMessage, .alert, [role='alert']")).filter(vis).map(t).filter(Boolean),
+        tabelle: Array.from(document.querySelectorAll("table")).filter((x) => x.querySelector("th")).map((x) => ({ intestazioni: Array.from(x.querySelectorAll("th")).map(t), righe: x.querySelectorAll("tbody tr").length })),
+      };
+    });
+    const m = (x: string) => maskPersonalText(x);
+    const persone = /candidat|allievo|nominativ|cognome|nome|intestatari|codice fiscale/i;
+    const out = {
+      url: new URL(page.url()).pathname,
+      titoli: raw.titoli.map(m),
+      campi: raw.campi.map((c) => ({ ...c, etichetta: m(c.etichetta), voci: c.voci?.map((v) => (persone.test(c.etichetta) ? shape(v) : m(v))) })),
+      bottoni: raw.bottoni.map((b) => ({ ...b, testo: m(b.testo) })),
+      link: raw.link.map(m),
+      messaggi: raw.messaggi.map(m),
+      tabelle: raw.tabelle.map((x) => ({ intestazioni: x.intestazioni.map(m), righe: x.righe })),
+    };
+    const fs = await import("fs");
+    const nodePath = await import("path");
+    fs.writeFileSync(nodePath.join(dir, `${name}.json`), JSON.stringify(out, null, 2));
+  } catch {
+    // la struttura è un di più: la cattura resta
+  }
+}
+
 async function captureError(page: Page, dir: string, log: (l: string) => void, name = "errore") {
   try {
     const fs = await import("fs");
@@ -197,7 +261,11 @@ type PercorsoOpts = {
   onStart?: () => void;
   /** «situazione»: ingresso (patenti + SUPE) → Situazione candidati con UNA ricerca; niente sedute, pren. candidato, verbali. */
   /** `arrivo-situazione` (24/12): dal menu fino alla pagina «Situazione Candidati» e stop, nessuna ricerca. */
-  only?: "situazione" | "sedute-situazione" | "arrivo-situazione" | "ricerca-situazione";
+  only?: "situazione" | "sedute-situazione" | "arrivo-situazione" | "ricerca-situazione" | "ricognizione";
+  /** `ricognizione` (piano 015, fase 0): voci da cliccare in ordine, per etichetta, dall'area riservata. */
+  clic?: string[];
+  /** `ricognizione`: cartella delle catture e delle strutture (mascherate), una per schermata. */
+  ricognizioneDir?: string;
   /**
    * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
    * controllo leggero). Serve quando la pagina aperta non è la home dopo il
@@ -611,7 +679,7 @@ function makePercorso(opts: PercorsoOpts) {
     let page = firstPage;
     let active = firstPage;
     let supeTab: Page | null = null;
-      const aClic = opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione";
+      const aClic = opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" || opts.only === "ricognizione";
       // Browser appena aperto: la pagina è vuota («about:blank»), l'origine viene dalla sessione.
       const origin = page.url().startsWith("http") ? new URL(page.url()).origin : opts.origin;
       if (!origin) throw new Error("Origine del Portale sconosciuta: fermo prima di qualsiasi richiesta.");
@@ -749,6 +817,83 @@ function makePercorso(opts: PercorsoOpts) {
           if (new URL(p.url()).pathname === PUBLIC_HOME_PATH) throw new Stop(`${step}: app scadute (l'ingresso rimanda alla home pubblica)`);
           await expectAt(p, origin, landing, null, step);
         };
+
+        // RICOGNIZIONE (piano 015, fase 0): solo clic su voci per etichetta, una cattura e una struttura
+        // mascherate per schermata. Mai bottoni dai nomi di scrittura; la rete blocca comunque i POST.
+        if (opts.only === "ricognizione") {
+          const dir = opts.ricognizioneDir ?? opts.errorCaptureDir;
+          if (!dir) throw new Stop("ricognizione: manca la cartella delle catture");
+          let n = 0;
+          const scatta = async (p: Page, voce: string) => {
+            const name = `${String(n++).padStart(2, "0")}-${voce.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "pagina"}`;
+            await maskPageData(p);
+            await captureError(p, dir, log, name);
+            await saveStructure(p, dir, name);
+            await unmaskPageData(p);
+          };
+          await scatta(page, "partenza");
+          for (const voce of opts.clic ?? []) {
+            const step = `R${n} «${voce}»`;
+            const found = await page.evaluate(
+              ({ voce, wordsSrc, hrefSrc }) => {
+                const words = new RegExp(wordsSrc, "i");
+                const badHref = new RegExp(hrefSrc, "i");
+                const norm = (t: string | null) => (t ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                const vis = (e: Element) => (e as HTMLElement).getClientRects().length > 0;
+                document.querySelectorAll("[data-reglo-r]").forEach((e) => e.removeAttribute("data-reglo-r"));
+                const els = Array.from(document.querySelectorAll("a, button, input[type=button], input[type=submit], [role=button]")).filter(vis);
+                const label = (e: Element) => norm((e as HTMLInputElement).value || e.textContent || e.querySelector("img")?.getAttribute("alt") || e.getAttribute("title"));
+                const hits = els.filter((e) => label(e) === norm(voce));
+                if (!hits.length) return { ok: false, why: "non trovata" };
+                const e = hits[0];
+                const isLink = e.tagName === "A";
+                const href = isLink ? (e as HTMLAnchorElement).getAttribute("href") ?? "" : "";
+                if (!isLink && words.test(label(e))) return { ok: false, why: "bottone di scrittura: non si clicca" };
+                if (isLink && (/^javascript:/i.test(href) || badHref.test(href))) return { ok: false, why: `link che può scrivere (${href.split("?")[0].split("/").pop()}): non si clicca` };
+                if (!isLink && (e as HTMLInputElement).type === "submit") return { ok: false, why: "bottone che invia un modulo: non si clicca in ricognizione" };
+                e.setAttribute("data-reglo-r", "1");
+                return { ok: true, why: isLink ? "link" : e.tagName.toLowerCase() };
+              },
+              {
+                voce,
+                wordsSrc: "\\b(conferm\\w*|invia|inoltr\\w*|paga|pagare|genera\\w*|salva|elimin\\w*|cancell\\w*|annull\\w*|stampa|prenota|aggiungi)\\b",
+                hrefSrc: "(execute|conferm|salva|invia|inoltr|genera|elimin|cancell|delete|save|annulla(?!ti))",
+              },
+            );
+            if (!found.ok) throw new Stop(`${step}: ${found.why}`);
+            await pause();
+            helpers.allowDispatch(1);
+            let opened: Awaited<ReturnType<typeof clickMaybeNewTab>>;
+            try {
+              opened = await clickMaybeNewTab(page, page.locator("[data-reglo-r='1']").first());
+            } finally {
+              helpers.allowDispatch(0);
+            }
+            if (opened.nuova) {
+              if (supeTab) await supeTab.close().catch(() => null);
+              supeTab = opened.page;
+            }
+            page = opened.page;
+            active = opened.page;
+            await noteBlock(opened.resp);
+            const fw = await detectFirewallBlock(page, opened.resp?.status() ?? null);
+            if (fw) throw new Stop(`${step}: ${fw}`);
+            if (await page.$("input[name='loginView.pin']")) {
+              const pin = await helpers.submitPin(page);
+              log(`PIN ${step} ${pin.outcome}`);
+              if (!pin.ok) throw new Stop(`${step}: PIN ${pin.outcome}`);
+            }
+            const err = await page
+              .$$eval(".errorMessage, .actionError, .alert-danger, [role='alert']", (els) => els.map((e) => (e.textContent ?? "").trim()).filter(Boolean).join(" · "))
+              .catch(() => "");
+            log(`PASSO ${step} → ${opened.nuova ? "scheda nuova " : ""}${new URL(page.url()).pathname}${err ? " (messaggio del Portale)" : ""}`);
+            steps.push({ step, path: new URL(page.url()).pathname, status: opened.resp?.status() ?? null });
+            await scatta(page, voce);
+            if (err) throw new Stop(`${step}: messaggio del Portale: ${maskPersonalText(err).slice(0, 160)}`);
+          }
+          outcome = "completo";
+          return;
+        }
 
         // Giro del 24/12 (a clic): già nel menu di SUPE → «Situazione Candidati» a sinistra; altrimenti
         // area riservata → «Accesso ai servizi» → «Sistema Unico Prenotazione Esame» (PIN se lo chiede).
@@ -961,7 +1106,7 @@ export async function runPercorsoSuSessione(
   opts: PercorsoOpts & { noLogin?: boolean } = {},
 ): Promise<PercorsoResult & { login: PortaleOpResult<void>["login"] }> {
   const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage, origin: session.origin });
-  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" });
+  const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" || opts.only === "ricognizione" });
   const net = session.traffic;
   const res = p.finish({
     mode: "login",
