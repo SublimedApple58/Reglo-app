@@ -16,7 +16,7 @@ import { resolveLateCancellation } from "@/lib/actions/autoscuole.actions";
 import { formatStoredName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 
 import { Btn, Face, Row, Rows, styles as s } from "./kit";
-import { Back, DAY_LONG, hhmm, MON_SHORT, MONTHS, stamp, typeLabel, type PanelContent } from "./panel-kit";
+import { Back, DAY_LONG, hhmm, MON_SHORT, typeLabel, type PanelContent } from "./panel-kit";
 
 export type LateCancellation = {
   id: string;
@@ -89,25 +89,20 @@ const span = (minutes: number) => {
   const m = Math.abs(minutes);
   const h = Math.floor(m / 60);
   const r = m % 60;
-  if (h >= 48) return `${Math.floor(h / 24)} giorni`;
   if (h > 0) return r ? `${h} h ${r} min` : `${h} h`;
   return `${r} min`;
 };
-/** Cosa è successo, corto, per la riga. */
-const happened = (c: LateCancellation) => {
-  if (c.kind === "no_show") return "assente, senza disdetta";
+/** Il preavviso dato, corto, per la riga. */
+const noticeShort = (c: LateCancellation) => {
+  if (c.kind === "no_show") return "nessun preavviso, assente";
   if (c.timeDeltaMinutes == null) return "annullata in ritardo";
-  if (c.timeDeltaMinutes <= 0) return "annullata dopo l'inizio";
+  if (c.timeDeltaMinutes <= 0) return "nessun preavviso, annullata dopo l'inizio";
   // in elenco bastano le ore: i minuti stanno nel dettaglio
   return `annullata ${span(c.timeDeltaMinutes >= 60 ? Math.floor(c.timeDeltaMinutes / 60) * 60 : c.timeDeltaMinutes)} prima`;
 };
 const when = (iso: string) => {
   const d = new Date(iso);
   return `${DAY_LONG[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON_SHORT[d.getMonth()]}, ${hhmm(d)}`;
-};
-const dayLong = (iso: string) => {
-  const d = new Date(iso);
-  return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
 };
 const outcome = (c: DecidedLate) => (c.creditRefunded ? "Credito restituito" : c.action === "charged" ? "Addebitata" : "Non addebitata");
 const lessonType = (type: string) =>
@@ -140,11 +135,13 @@ export function useLate(c: LateCtx | null): PanelContent | null {
     const name = nameOf(open.studentName);
     const noShow = open.kind === "no_show";
     const notice =
-      noShow || open.timeDeltaMinutes == null
-        ? null
-        : open.timeDeltaMinutes <= 0
-          ? `Nessuno: annullata ${span(open.timeDeltaMinutes)} dopo l'inizio`
-          : `${span(open.timeDeltaMinutes)} (minimo ${open.penaltyCutoffHours} h)`;
+      noShow
+        ? "Nessuno"
+        : open.timeDeltaMinutes == null
+          ? null
+          : open.timeDeltaMinutes <= 0
+            ? `Nessuno: annullata ${span(open.timeDeltaMinutes)} dopo l'inizio`
+            : `${span(open.timeDeltaMinutes)} (minimo ${open.penaltyCutoffHours} h)`;
     const count = open.studentLateCancellationsCount;
     const decide = async (action: "charge" | "dismiss") => {
       setBusy(action);
@@ -159,7 +156,8 @@ export function useLate(c: LateCtx | null): PanelContent | null {
       setBusy(null);
       toast.success({ description: res.message ?? "Fatto." });
     };
-    const start = new Date(open.startsAt);
+    // guida passata registrata a posteriori: «Prenotata il» viene dopo, e va detto
+    const bookedAfter = new Date(open.createdAt) > new Date(open.startsAt);
     return {
       key: `late:${open.id}`,
       body: (
@@ -171,14 +169,17 @@ export function useLate(c: LateCtx | null): PanelContent | null {
               <Row k="Allievo" face={{ name }} onClick={() => openStudent(open.studentId)}>
                 {name}
               </Row>
-              <Row k="Guida" sub={`${hhmm(start)} · ${open.durationMinutes} min`}>
-                {dayLong(open.startsAt)}
+              {/* il preavviso si legge in ordine di tempo: prenotata, prevista, annullata */}
+              <Row k="Prenotata il" sub={bookedAfter ? "Registrata dopo la guida" : undefined}>
+                {when(open.createdAt)}
               </Row>
+              <Row k="Guida prevista" sub={`${open.durationMinutes} min`}>
+                {when(open.startsAt)}
+              </Row>
+              <Row k="Annullata il">{noShow || !open.cancelledAt ? "Non annullata, assente" : when(open.cancelledAt)}</Row>
+              {notice ? <Row k="Preavviso">{notice}</Row> : null}
               <Row k="Tipo">{lessonType(open.lessonType)}</Row>
               {open.instructorName ? <Row k="Istruttore">{open.instructorName}</Row> : null}
-              <Row k="Prenotata il">{stamp(open.createdAt)}</Row>
-              {!noShow && open.cancelledAt ? <Row k="Annullata il">{stamp(open.cancelledAt)}</Row> : null}
-              {notice ? <Row k="Preavviso">{notice}</Row> : null}
               <Row k="Ultime 4 settimane">{count <= 1 ? "È la prima" : `${count} tra tardive e assenze`}</Row>
               <Row k="Pagamento" wrap>
                 {open.creditApplied ? "Coperta da un credito guida: puoi trattenerlo o restituirlo" : "Se la addebiti resta da pagare nella scheda dell'allievo"}
@@ -217,7 +218,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
                     key={x.id}
                     face={<Face name={nameOf(x.studentName)} userId={x.studentId} size={48} />}
                     title={nameOf(x.studentName)}
-                    sub={`${when(x.startsAt)} · ${happened(x)}`}
+                    sub={`${when(x.startsAt)} · ${noticeShort(x)}`}
                     wrap
                     chevron
                     onClick={() => c.onOpen(x.id)}
