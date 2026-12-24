@@ -1072,6 +1072,9 @@ function makePercorso(opts: PercorsoOpts) {
           const fw = await detectFirewallBlock(p, resp?.status() ?? null);
           if (fw) throw new Stop(`${step} HOME: ${fw}`);
           log(`PASSO ${step}: bottone HOME → ${new URL(p.url()).pathname}`);
+          // HOME che porta a «/» (pagina bianca, niente menu) = sessione chiusa (24/12 mattina e 18:27).
+          if (!(await hasServizi(p)) && new URL(p.url()).pathname === "/")
+            throw new Stop(NIENTE_LOGIN ? `${step}: sessione non più attiva dopo «HOME» (nessun login automatico)` : `${step}: sessione scaduta (HOME → /)`);
           if (!(await hasServizi(p))) throw new Stop(`${step}: dopo «HOME» la voce «Accesso ai servizi» non c'è`);
         };
         /**
