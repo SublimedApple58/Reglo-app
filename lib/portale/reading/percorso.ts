@@ -96,6 +96,20 @@ export function maskPersonalText(text: string) {
 async function maskPageData(page: Page) {
   await page
     .evaluate(() => {
+      // Originali, per rimettere la pagina com'era subito dopo la cattura (24/12 11:04: una pagina
+      // lasciata mascherata ha mandato al Portale il codice autoscuola mascherato nella ricerca dopo).
+      const saved: Array<() => void> = [];
+      (window as unknown as { __regloUnmask?: Array<() => void> }).__regloUnmask = saved;
+      const setText = (n: Node, v: string) => {
+        const o = n.textContent;
+        saved.push(() => (n.textContent = o));
+        n.textContent = v;
+      };
+      const setValue = (i: HTMLInputElement, v: string) => {
+        const o = i.value;
+        saved.push(() => (i.value = o));
+        i.value = v;
+      };
       const shape = (t: string) => t.replace(/[a-zà-ù]/g, "x").replace(/[A-ZÀ-Ù]/g, "X").replace(/[0-9]/g, "9");
       // Solo le tabelle di dati (con intestazioni o con righe di 3+ celle), non i menu impaginati in tabelle.
       const isData = (t: HTMLTableElement) => Boolean(t.querySelector("th")) || Array.from(t.rows).some((r) => r.cells.length >= 3);
@@ -104,13 +118,13 @@ async function maskPageData(page: Page) {
         .flatMap((t) => Array.from(t.querySelectorAll("td")));
       for (const td of dataTds) {
         const w = document.createTreeWalker(td, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) n.textContent = shape(n.textContent ?? "");
-        for (const i of Array.from(td.querySelectorAll("input"))) (i as HTMLInputElement).value = shape((i as HTMLInputElement).value);
+        for (let n = w.nextNode(); n; n = w.nextNode()) setText(n, shape(n.textContent ?? ""));
+        for (const i of Array.from(td.querySelectorAll("input"))) setValue(i as HTMLInputElement, shape((i as HTMLInputElement).value));
       }
       // Campi già compilati e bloccati (codice «Autoscuola», ufficio): si mascherano i valori.
       for (const i of Array.from(document.querySelectorAll("input"))) {
         const el = i as HTMLInputElement;
-        if ((el.readOnly || el.disabled) && ["text", ""].includes(el.type) && el.value) el.value = shape(el.value);
+        if ((el.readOnly || el.disabled) && ["text", ""].includes(el.type) && el.value) setValue(el, shape(el.value));
       }
       // Saluto «Benvenuto <autoscuola> <utenza>»: il nome sta in un elemento figlio (Portale vero 24/12),
       // quindi si riscrive l'elemento più piccolo che contiene tutto il saluto.
@@ -119,7 +133,22 @@ async function maskPageData(page: Page) {
         return /^Benvenuto\s*\S/.test(t) && t.length < 120 && !/portale/i.test(t);
       });
       const innermost = greet.filter((e) => !greet.some((o) => o !== e && e.contains(o)));
-      for (const e of innermost) e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
+      for (const e of innermost) {
+        const html = e.innerHTML;
+        saved.push(() => (e.innerHTML = html));
+        e.textContent = "Benvenuto [AUTOSCUOLA] [UTENZA]";
+      }
+    })
+    .catch(() => null);
+}
+
+/** Rimette la pagina com'era prima di `maskPageData` (in ordine inverso). */
+async function unmaskPageData(page: Page) {
+  await page
+    .evaluate(() => {
+      const w = window as unknown as { __regloUnmask?: Array<() => void> };
+      for (const f of (w.__regloUnmask ?? []).reverse()) f();
+      delete w.__regloUnmask;
     })
     .catch(() => null);
 }
@@ -464,9 +493,13 @@ function makePercorso(opts: PercorsoOpts) {
       .catch(() => null);
   };
 
+  /** Limite di giorni tra le date letto nell'ultimo messaggio del Portale. */
+  let maxGiorni: number | null = null;
   /** Campi che il Portale dice obbligatori nel messaggio della pagina. */
   const requiredMissing = async (page: Page) => {
     const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
+    const lim = /non pu(?:ò|o') superare (\d+) giorni/i.exec(text);
+    if (lim) maxGiorni = Math.max(1, Number(lim[1]));
     const out: string[] = [];
     for (const m of text.matchAll(/Il campo (.+?) (?:è|e') obbligatorio/gi)) out.push(m[1].replace(/['"]/g, "").trim());
     for (const m of text.matchAll(/I campi (.+?) sono obbligatori/gi))
@@ -480,6 +513,7 @@ function makePercorso(opts: PercorsoOpts) {
    */
   const searchSituazione = async (page: Page, helpers: PortaleAfterLoginHelpers, origin: string, campi: Record<string, string>, step: string) => {
     const valori = { ...campi };
+    maxGiorni = null;
     for (let giro = 0; giro <= 2; giro++) {
       for (const [k, v] of Object.entries(valori)) await setField(page, k, v, step);
       await search(page, helpers, origin, PERCORSO_PATHS.situazione, PERCORSO_SEARCHES.situazione, giro ? `${step} (rilancio ${giro})` : step, { defaults: true });
@@ -488,7 +522,8 @@ function makePercorso(opts: PercorsoOpts) {
       if (giro === 2) throw new Stop(`${step}: dopo 2 rilanci il Portale chiede ancora ${mancanti.join(", ")}`);
       for (const m of mancanti) {
         if (/data.*\(da\)/i.test(m)) valori[m] = ddmmyyyy(today);
-        else if (/data.*\(a\)/i.test(m)) valori[m] = ddmmyyyy(new Date(today.getTime() + 60 * 86_400_000));
+        // «(a)»: +60 giorni, o entro il limite che il Portale ha scritto nel messaggio (GUIDA: 7).
+        else if (/data.*\(a\)/i.test(m)) valori[m] = ddmmyyyy(new Date(today.getTime() + (maxGiorni ?? 60) * 86_400_000));
         else {
           const o = await firstOption(page, m);
           if (!o) throw new Stop(`${step}: campo obbligatorio «${m}» senza un valore ragionevole: fermo`);
@@ -703,6 +738,7 @@ function makePercorso(opts: PercorsoOpts) {
               if (opts.errorCaptureDir) {
                 await maskPageData(page);
                 await captureError(page, opts.errorCaptureDir, log, tipo ? `ricerca-${tipo.toLowerCase()}` : "ricerca");
+                await unmaskPageData(page);
               }
             }
           }
