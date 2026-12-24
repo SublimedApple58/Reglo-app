@@ -41,6 +41,8 @@ require("dotenv").config({ path: nodePath.join(REPO_ROOT, ".env.local"), overrid
 
 const COMPANY = "d1c62f9b-7120-4dc9-b599-852261194653";
 const KEYCHAIN_SERVICE = "reglo-portale-pin-reg882";
+// Nome dell'autoscuola da coprire ovunque (una riga per variante), mai in file o nel log (Tiziano, 24/12).
+const KEYCHAIN_NOMI = "reglo-portale-nomi-reg882";
 const CONTROL_FILE = nodePath.join(os.homedir(), ".reglo-portale", "ricognizione-browser.json");
 const MIN_GAP_MS = 5 * 60_000;
 
@@ -53,6 +55,18 @@ function pinFromKeychain(): string | null {
   } catch {
     return null;
   }
+}
+
+function nomiDaMascherare(): string[] {
+  let v = process.env.PORTALE_NOMI_MASCHERA ?? "";
+  if (!v) {
+    try {
+      v = execFileSync("security", ["find-generic-password", "-s", KEYCHAIN_NOMI, "-w"], { stdio: ["ignore", "pipe", "ignore"] }).toString();
+    } catch {
+      v = "";
+    }
+  }
+  return v.split(/[\n|]/).map((x) => x.trim()).filter((x) => x.length >= 3);
 }
 
 const romeHour = () => Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", hourCycle: "h23" }).format(new Date()));
@@ -74,6 +88,8 @@ async function main() {
     return require("../../lib/portale/reading/percorso").runPercorsoSuSessione;
   };
   const prisma = finto ? null : require("../../db/prisma").prisma;
+  const nomi = nomiDaMascherare();
+  if (!finto && !nomi.length) throw new Error(`Manca il nome dell'autoscuola da coprire (Portachiavi «${KEYCHAIN_NOMI}» o PORTALE_NOMI_MASCHERA): non si parte.`);
 
   const profileDir = fs.mkdtempSync(nodePath.join(os.tmpdir(), "reglo-ricognizione-"));
   fs.chmodSync(profileDir, 0o700);
@@ -144,6 +160,7 @@ async function main() {
         noLogin: false,
         ricognizioneDir: body.dir,
         memo,
+        nomiDaMascherare: nomi,
         errorCaptureDir: body.dir,
         clic,
         log: (l: string) => {
@@ -184,7 +201,7 @@ async function main() {
     const porta = server.address().port;
     fs.mkdirSync(nodePath.dirname(CONTROL_FILE), { recursive: true, mode: 0o700 });
     fs.writeFileSync(CONTROL_FILE, JSON.stringify({ porta, token, pid: process.pid }), { mode: 0o600 });
-    console.log(`browser della ricognizione pronto su 127.0.0.1:${porta} (token in ${CONTROL_FILE}); profilo temporaneo creato`);
+    console.log(`browser della ricognizione pronto su 127.0.0.1:${porta} (token in ${CONTROL_FILE}); profilo temporaneo creato; nomi da coprire: ${nomi.length} (solo in memoria)`);
   });
   for (const sig of ["SIGINT", "SIGTERM"]) {
     process.on(sig, async () => {

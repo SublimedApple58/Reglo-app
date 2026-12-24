@@ -101,6 +101,27 @@ export function maskPersonalText(text: string) {
  * solo nella barra in alto). Solo in memoria (`opts.memo` della ricognizione), mai in file o log.
  */
 const NOMI_KEY = "__nomi-autoscuola";
+/**
+ * Nomi dell'autoscuola passati DA FUORI all'avvio (Portachiavi o variabile d'ambiente; Tiziano, 24/12):
+ * coperti ovunque, nel DOM prima di ogni cattura e in ogni testo prima di scriverlo su file o nel log.
+ * Le regole su «Benvenuto» e «Profilo» restano solo come rete in più.
+ */
+let NOMI_FISSI: string[] = [];
+function setNomiFissi(nomi: string[] | undefined) {
+  const out = new Set<string>();
+  for (const n of nomi ?? []) {
+    const t = n.replace(/\s+/g, " ").trim();
+    if (t.length < 3) continue;
+    out.add(t);
+    for (const w of t.split(" ")) if (w.length >= 4 && !NOMI_GENERICI.test(w)) out.add(w);
+  }
+  NOMI_FISSI = [...out].sort((a, b) => b.length - a.length);
+}
+function maskNomi(s: string): string {
+  if (!NOMI_FISSI.length || !s) return s;
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return s.replace(new RegExp(NOMI_FISSI.map(esc).join("|"), "gi"), "[AUTOSCUOLA]");
+}
 const NOMI_GENERICI = /^(autoscuola|autoscuole|agenzia|pratiche|scuola|guida|snc|sas|srl|s\.r\.l\.|di|e|&)$/i;
 async function learnNomi(page: Page, memo?: Map<string, string>) {
   const saluto = await page
@@ -111,14 +132,27 @@ async function learnNomi(page: Page, memo?: Map<string, string>) {
       return t.sort((a, b) => a.length - b.length)[0] ?? "";
     })
     .catch(() => "");
-  const nomi = new Set((memo?.get(NOMI_KEY) ?? "").split("\n").filter(Boolean));
+  const nomi = new Set([...NOMI_FISSI, ...(memo?.get(NOMI_KEY) ?? "").split("\n").filter(Boolean)]);
   // Nelle app senza saluto (Richiesta patenti) il nome sta da solo subito prima di «Profilo», in alto.
   const primaDiProfilo = await page
     .evaluate(() => {
-      const leaves = Array.from(document.querySelectorAll("body *")).filter((e) => e.children.length === 0 && (e.textContent ?? "").trim());
-      const i = leaves.findIndex((e) => /^profilo$/i.test((e.textContent ?? "").trim()));
-      if (i <= 0) return "";
-      return (leaves[i - 1].textContent ?? "").replace(/\s+/g, " ").trim();
+      // «Profilo» può essere una scritta, un bottone o un'immagine (alt/title/value): 24/12.
+      const all = Array.from(document.querySelectorAll("body *"));
+      const isProf = (e: Element) => {
+        const v = [e.children.length === 0 ? e.textContent : "", e.getAttribute("alt"), e.getAttribute("title"), (e as HTMLInputElement).value]
+          .map((x) => (x ?? "").replace(/\s+/g, " ").trim());
+        return v.some((x) => /^profilo$/i.test(x));
+      };
+      const pi = all.findIndex(isProf);
+      let prevLeaf: Element | null = null;
+      for (let j = pi - 1; j >= 0; j--) {
+        const e = all[j];
+        if (e.children.length === 0 && (e.textContent ?? "").trim() && !["SCRIPT", "STYLE"].includes(e.tagName)) {
+          prevLeaf = e;
+          break;
+        }
+      }
+      return (prevLeaf?.textContent ?? "").replace(/\s+/g, " ").trim();
     })
     .catch(() => "");
   if (/^[\p{L}0-9 .'&-]{3,60}$/u.test(primaDiProfilo) && !/^(home|faq|accessibilit|logout|chi siamo|assistenza|eventi)/i.test(primaDiProfilo) && !/^benvenuto/i.test(primaDiProfilo)) {
@@ -172,9 +206,22 @@ async function maskPageData(page: Page, nomi: string[] = []) {
       // Elemento da solo subito prima di «Profilo» (nome dell'autoscuola nelle app senza saluto): sempre
       // coperto, anche quando il nome non è ancora stato imparato (24/12, Richiesta patenti).
       {
-        const leaves = Array.from(document.querySelectorAll("body *")).filter((e) => e.children.length === 0 && (e.textContent ?? "").trim());
-        const i = leaves.findIndex((e) => /^profilo$/i.test((e.textContent ?? "").trim()));
-        const prev = i > 0 ? leaves[i - 1] : null;
+        const all = Array.from(document.querySelectorAll("body *"));
+        const isProf = (e: Element) => {
+          const v = [e.children.length === 0 ? e.textContent : "", e.getAttribute("alt"), e.getAttribute("title"), (e as HTMLInputElement).value]
+            .map((x) => (x ?? "").replace(/\s+/g, " ").trim());
+          return v.some((x) => /^profilo$/i.test(x));
+        };
+        const pi = all.findIndex(isProf);
+        let prevLeaf: Element | null = null;
+        for (let j = pi - 1; j >= 0; j--) {
+          const e = all[j];
+          if (e.children.length === 0 && (e.textContent ?? "").trim() && !["SCRIPT", "STYLE"].includes(e.tagName)) {
+            prevLeaf = e;
+            break;
+          }
+        }
+        const prev = prevLeaf;
         const tx = (prev?.textContent ?? "").replace(/\s+/g, " ").trim();
         if (prev && /^[\p{L}0-9 .'&\[\]-]{3,60}$/u.test(tx) && !/^(home|faq|accessibilit|logout|chi siamo|assistenza|eventi)/i.test(tx)) setText(prev, "[AUTOSCUOLA]");
       }
@@ -332,7 +379,7 @@ async function saveStructure(page: Page, dir: string, name: string) {
     };
     const fs = await import("fs");
     const nodePath = await import("path");
-    fs.writeFileSync(nodePath.join(dir, `${name}.json`), JSON.stringify(out, null, 2));
+    fs.writeFileSync(nodePath.join(dir, `${name}.json`), maskNomi(JSON.stringify(out, null, 2)));
   } catch {
     // la struttura è un di più: la cattura resta
   }
@@ -347,7 +394,7 @@ async function captureError(page: Page, dir: string, log: (l: string) => void, n
     await page.screenshot({ path: png, fullPage: true });
     const text = await page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
     const u = new URL(page.url());
-    fs.writeFileSync(nodePath.join(dir, `${name}.txt`), `URL: ${u.origin}${u.pathname}\nTitolo: ${await page.title().catch(() => "")}\n\n${maskPersonalText(text)}\n`);
+    fs.writeFileSync(nodePath.join(dir, `${name}.txt`), maskNomi(`URL: ${u.origin}${u.pathname}\nTitolo: ${await page.title().catch(() => "")}\n\n${maskPersonalText(text)}\n`));
     log(`CATTURA ${name} salvata in ${dir}`);
   } catch {
     log("CATTURA errore non riuscita");
@@ -394,6 +441,8 @@ type PercorsoOpts = {
    * «candidato A», 24/12). Mai scritti in file, log o catture.
    */
   memo?: Map<string, string>;
+  /** Nomi dell'autoscuola da coprire ovunque (passati da fuori, solo in memoria). */
+  nomiDaMascherare?: string[];
   /**
    * Sessione persistente: la pagina «Accesso ai servizi» già nota (quella del
    * controllo leggero). Serve quando la pagina aperta non è la home dopo il
@@ -1131,7 +1180,10 @@ function makePercorso(opts: PercorsoOpts) {
                 if (!isLink && words.test(label(e))) return { ok: false, why: "bottone di scrittura: non si clicca" };
                 if (isLink && (/^javascript:/i.test(href) || badHref.test(href))) return { ok: false, why: `link che può scrivere (${href.split("?")[0].split("/").pop()}): non si clicca` };
                 if (!isLink && !ricerca && (e as HTMLInputElement).type === "submit") return { ok: false, why: "bottone che invia un modulo: non si clicca in ricognizione" };
-                e.setAttribute("data-reglo-r", "1");
+                // Link fatto solo di un'immagine (logo «Il portale dell'Automobilista»): si clicca l'immagine,
+                // il link vuoto non riceve il clic (24/12, timeout di 15 s).
+                const img = isLink && !(e.textContent ?? "").trim() ? e.querySelector("img") : null;
+                (img ?? e).setAttribute("data-reglo-r", "1");
                 const sub = e as HTMLInputElement;
                 return { ok: true, why: isLink ? "link" : e.tagName.toLowerCase(), nome: sub.name || "", azione: sub.form?.getAttribute("action") ?? "" };
               },
@@ -1408,7 +1460,9 @@ export async function runPercorsoSuSessione(
   session: PortaleSession,
   opts: PercorsoOpts & { noLogin?: boolean } = {},
 ): Promise<PercorsoResult & { login: PortaleOpResult<void>["login"] }> {
-  const p = makePercorso({ ...opts, servicesUrl: () => session.servicesPage, origin: session.origin });
+  setNomiFissi(opts.nomiDaMascherare);
+  const baseLog = opts.log;
+  const p = makePercorso({ ...opts, log: baseLog ? (l: string) => baseLog(maskNomi(l)) : baseLog, servicesUrl: () => session.servicesPage, origin: session.origin });
   const r = await session.run(opts.only ? `percorso-${opts.only}` : "percorso", p.op, { noLogin: opts.noLogin, noProbe: opts.only === "arrivo-situazione" || opts.only === "ricerca-situazione" || opts.only === "ricognizione" });
   const net = session.traffic;
   const res = p.finish({
