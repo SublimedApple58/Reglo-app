@@ -1115,6 +1115,8 @@ function makePercorso(opts: PercorsoOpts) {
             if (fw) throw new Stop(`${step}: ${fw}`);
             // Sessione scaduta mentre il browser era fermo: il Portale riporta al login o alla pagina iniziale.
             if ((await page.$("input[type=password]:not([name='loginView.pin']):visible")) || new URL(page.url()).pathname === "/") throw new Stop(`${step}: sessione scaduta`);
+            // Pagina SSO: il modulo del PIN può comparire dopo il caricamento (Richiesta patenti, 24/12).
+            if (/\/SSO\//.test(new URL(page.url()).pathname)) await page.waitForSelector("input[name='loginView.pin']", { timeout: 6_000 }).catch(() => null);
             if (await page.$("input[name='loginView.pin']")) {
               const pin = await helpers.submitPin(page);
               log(`PIN ${step} ${pin.outcome}`);

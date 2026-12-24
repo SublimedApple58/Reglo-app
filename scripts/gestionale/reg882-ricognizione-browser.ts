@@ -66,7 +66,13 @@ async function main() {
   if (fs.existsSync(CONTROL_FILE)) throw new Error(`C'è già un browser della ricognizione (${CONTROL_FILE}): mai due insieme.`);
 
   const { PortaleSession, memoryStore } = require("../../lib/portale/session");
-  const { runPercorsoSuSessione } = require("../../lib/portale/reading/percorso");
+  // Il codice dei giri si ricarica a ogni giro: una correzione allo strumento non chiede di riavviare
+  // il browser (e quindi un login in più). La sessione e il browser restano quelli.
+  const percorsoPath = require.resolve("../../lib/portale/reading/percorso");
+  const loadPercorso = () => {
+    delete require.cache[percorsoPath];
+    return require("../../lib/portale/reading/percorso").runPercorsoSuSessione;
+  };
   const prisma = finto ? null : require("../../db/prisma").prisma;
 
   const profileDir = fs.mkdtempSync(nodePath.join(os.tmpdir(), "reglo-ricognizione-"));
@@ -132,6 +138,7 @@ async function main() {
     const lines: string[] = [];
     try {
       const clic = body.clic.split(">").map((x) => x.trim()).filter(Boolean);
+      const runPercorsoSuSessione = loadPercorso();
       const giro = () => runPercorsoSuSessione(session, {
         only: "ricognizione",
         noLogin: false,
