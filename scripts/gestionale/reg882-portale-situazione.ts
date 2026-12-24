@@ -69,6 +69,8 @@ async function main() {
     screenshots: false,
     pinProvider: finto ? () => "000000" : pinFromKeychain,
     maxPinSubmits: 1,
+    // `--login-nuovo` (24/12): la sessione salvata non si usa, si parte da un login (dalla home, a clic).
+    staleAfterMs: process.argv.includes("--login-nuovo") ? 0 : undefined,
     log: (l: string) => console.log(`  · ${l}`),
   });
   try {
