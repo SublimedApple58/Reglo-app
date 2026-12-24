@@ -1302,6 +1302,19 @@
   background: var(--brand);
 }
 /* primo caricamento: stessa impalcatura, blocchi che compaiono in dissolvenza */
+/* cambio automatico (Aspetto): un filo interno nel colore scelto. Sta sopra al blocco, così l'ombra
+   (riposo, passaggio, aperto) resta quella di tutti */
+.auto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--auto);
+  pointer-events: none;
+}
+.auto.kFuori {
+  outline-offset: -4.5px;
+}
 .evIn {
   animation: evIn 180ms var(--ease) both;
 }

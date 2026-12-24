@@ -18,6 +18,7 @@
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
 import {
   AGENDA_COLOR_EXCEPTIONS,
+  DEFAULT_AUTOMATIC_MARKER_COLOR,
   durationColorEntry,
   licenseColorEntryForTag,
   resolveColorOverride,
@@ -68,7 +69,7 @@ export type GridBlock = {
   range: string;
   /** Guida di un collega vista da un istruttore semplice: niente «Sposta» né trascinamento (il server la rifiuterebbe). */
   locked?: boolean;
-  /** Patente della guida («B», «A2»…), accanto all'orario. */
+  /** Patente della guida («B», «A2»…), accanto all'orario; assente se spenta in Aspetto. */
   license?: string | null;
   /** «08:00»: l'ora d'inizio, per i blocchi stretti. */
   startLabel: string;
@@ -77,6 +78,8 @@ export type GridBlock = {
   endMin: number;
   /** Colore di «Aspetto agenda» (hex), reso vivo in CSS. */
   tint?: string;
+  /** Bordo delle guide col cambio automatico: il colore scelto in Aspetto. */
+  ring?: string;
   /** Guida fuori dalla disponibilità dell'istruttore. */
   outside?: boolean;
   appointmentIds: string[];
@@ -181,7 +184,7 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
   const history = new Map<string, NonNullable<Student["licenseHistory"]>>();
   for (const s of students) {
     flags.set(s.id, { moto: isMotoLicenseCategory(s.licenseCategory), examReady: Boolean(s.examReady) });
-    if (s.licenseCategory) license.set(s.id, licenseBlockTag(s.licenseCategory, s.transmission));
+    if (s.licenseCategory) license.set(s.id, licenseBlockTag(s.licenseCategory));
     if (s.licenseHistory?.length) history.set(s.id, s.licenseHistory);
   }
   const licenseTagFor = (a: Appointment): string | null => {
@@ -189,7 +192,7 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
     const h = history.get(a.student.id);
     if (h) {
       const path = pathForDate(h, a.startsAt);
-      if (path?.licenseCategory) return licenseBlockTag(path.licenseCategory, path.transmission);
+      if (path?.licenseCategory) return licenseBlockTag(path.licenseCategory);
     }
     return license.get(a.student.id) ?? null;
   };
@@ -197,7 +200,10 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
   const overrides = settings?.agendaColorOverrides ?? {};
   const exceptions = settings?.agendaColorExceptions ?? {};
 
-  const colorOf = (a: Appointment, minutes: number): { tint: string } => {
+  const marker = settings?.automaticLessonMarker ? settings.automaticLessonMarkerColor ?? DEFAULT_AUTOMATIC_MARKER_COLOR : undefined;
+
+  const colorOf = (a: Appointment, minutes: number): { tint: string; ring?: string } => {
+    const automatic = a.vehicle?.transmission === "automatic" || a.student?.transmission === "automatic";
     const f = flags.get(a.student.id);
     let tint: string | null = null;
     for (const exc of AGENDA_COLOR_EXCEPTIONS) {
@@ -216,7 +222,7 @@ function makeColorer(settings: AgendaSettings | null, students: Student[]) {
       const entry = durationColorEntry(Math.round(minutes));
       tint = overrides.durata?.[entry.key] ?? entry.bgHex;
     }
-    return { tint };
+    return { tint, ring: automatic ? marker : undefined };
   };
   return Object.assign(colorOf, { licenseTagFor });
 }
@@ -344,12 +350,13 @@ export function buildWeekModel(
       range: rangeLabel(s, e, whole),
       startLabel: hm(s),
       tint: color?.tint,
+      ring: color?.ring,
       outside: outsideIds.has(a.id),
       appointmentIds: [a.id],
       vehicle: boot.vehiclesEnabled === false ? null : agendaVehicleLabel(a),
       note: noteOf(a.notes),
       motoType: asMotoLessonType(a.motoLessonType),
-      license: colorFor.licenseTagFor(a),
+      license: settings?.agendaShowLicense === false ? null : colorFor.licenseTagFor(a),
       locked,
     }));
   }

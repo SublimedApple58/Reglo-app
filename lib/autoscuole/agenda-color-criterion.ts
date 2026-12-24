@@ -152,7 +152,7 @@ export function durationColorEntry(minutes: number): AgendaColorEntry {
 }
 
 /**
- * Risolve il tag patente mostrato sui blocchi agenda ("B", "B autom.", "AM",
+ * Risolve il tag patente mostrato sui blocchi agenda ("B", "AM",
  * "C1E", … da studentLicenseById) nella voce colore. Il suffisso " autom."
  * non cambia colore: "B autom." è una B (l'automatico lo dice il bordo).
  */

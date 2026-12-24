@@ -18,6 +18,7 @@ import {
   dropWeeksExcept,
   loadSettings,
   loadWeek,
+  onSettings,
   settingsCache,
   weeks,
   ymd,
@@ -67,6 +68,8 @@ export function useAgendaWeek(from: Date) {
       }
     });
   }, [key, refresh]);
+
+  React.useEffect(() => onSettings(setSettings), []);
 
   React.useEffect(() => {
     if (!settingsCache) void loadSettings().then((s) => s && setSettings(s));

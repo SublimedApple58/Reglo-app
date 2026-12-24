@@ -101,6 +101,16 @@ etichetta della home istruttore mobile).
   titolari e istruttori).
 - Test: `tests/unit/autoscuole/agenda-vehicle-label.test.ts`.
 
+## Patente nei blocchi (24/12/2026)
+
+Riga «Patente nei blocchi» (on/off, `agendaShowLicense`, **default acceso**). Spenta,
+i blocchi guida dell'agenda web (v3 e agenda di prima) non scrivono «B», «A2»…;
+il colore per patente resta. I titoli degli esami («Esame B») non cambiano. Solo
+web: l'app non la legge.
+
+Ogni salvataggio del pannello chiama `refreshSettings()` (`agenda-cache.ts`): l'Agenda
+v3 prende le preferenze nuove senza ricaricare la pagina.
+
 ## Data model
 
 - Nessuna migrazione: `agendaColorCriterion` (valori `"durata"` default |
@@ -117,6 +127,8 @@ etichetta della home istruttore mobile).
 - Ordine del nome allievo: `studentNameOrder` (`"nome_cognome"` default |
   `"cognome_nome"`) nello stesso JSON `limits`, normalizzato da
   `asStudentNameOrder`. Nessuna migrazione.
+- Patente nei blocchi: `agendaShowLicense` (boolean, default `true`) nello stesso
+  JSON `limits`. Nessuna migrazione.
 - Veicolo nei blocchi: `agendaShowVehicle` (boolean, default `false`) nello
   stesso JSON `limits` (REG-633). Nessuna migrazione.
 
@@ -138,8 +150,8 @@ etichetta della home istruttore mobile).
 
 - Criterio `"patente"`: SOLO le guide individuali normali prendono il colore
   della patente della guida, risolta via `licenseTagFor`/`studentLicenseById`
-  (categoria allievo + suffisso " autom."). Il suffisso " autom." NON cambia
-  colore (REG-622): una B automatica è una B, la distingue la patente scritta nel blocco (vedi
+  (categoria allievo). Il cambio automatico NON cambia
+  colore e non si scrive (REG-622): una B automatica è una B, la distingue il bordo (vedi
   sotto). Famiglie: B blu, BE indaco, AM lime,
   A1 smeraldo, A2 arancio, A rosa, C ambra, D fucsia, ADR ardesia, patente non
   impostata grigio. **REG-461**: una voce per OGNI patente gestita (anche
@@ -177,7 +189,7 @@ etichetta della home istruttore mobile).
   `guideBlockColorStyle` via `studentColorFlagsById`
   (directory allievi: `licenseCategory`/`isMotoLicenseCategory`, `examReady`).
 - **REG-622 — guide con mezzi automatici: un segno, non il colore** (2026-10-18; dal
-  24/12/2026 nell'Agenda v3 nessun segno: lo dice «B autom.» nel blocco. Il bordo resta nell'app e nell'agenda del consorzio).
+  24/12/2026 «autom.» non si scrive più sui blocchi: lo dice solo il bordo, 1,5 px nell'Agenda v3).
   Prima avevano un ciano pieno (eccezione `automatic` nel criterio durata, voce
   `autom` nel criterio patente). Ora prendono il colore normale come tutte e,
   se è acceso "Contrassegna le guide con mezzi automatici" (sezione propria in

@@ -576,10 +576,11 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // sotto i 50 px due righe entrano solo coi margini stretti
   const tight = !short && height < 50;
   const text = compact ? 14 + 17 + 16 : 16 + 18 + 17;
-  const style: React.CSSProperties & { "--t"?: string } = {
+  const style: React.CSSProperties & { "--t"?: string; "--auto"?: string } = {
     top: top + 1,
     height: height - 3,
     ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint), "--t": b.tint } : null),
+    ...(b.ring ? { "--auto": b.ring } : null),
     ...(lanes
       ? {
           left: `calc(var(--inset) + (100% - 2 * var(--inset)) * ${b.lane / b.lanes})`,
@@ -590,7 +591,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   };
   return (
     <div
-      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tight && s.tight, tiny && s.tiny)}
+      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tight && s.tight, tiny && s.tiny, b.ring && s.auto)}
       style={style}
       data-ids={b.appointmentIds.join(",") || undefined}
       data-key={b.baseKey}
@@ -602,7 +603,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       data-locked={b.locked ? "1" : undefined}
       role="button"
       tabIndex={-1}
-      title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}`}
+      title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}${b.ring ? " · cambio automatico" : ""}`}
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, !compact && s.num)}>{timeLine(b, compact)}</div>}

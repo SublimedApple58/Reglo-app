@@ -105,6 +105,7 @@ const ASPETTO: Section[] = [
       ["Colore delle guide", "Per durata della guida. Esami e gruppi hanno il loro colore.", "btn"],
       ["Guide con mezzi automatici", "Hanno un bordo in più.", "toggle"],
       ["Guide annullate non ancora sostituite", "Restano in agenda, rigate.", "toggle"],
+      ["Patente nei blocchi", null, "toggle"],
       ["Veicolo nei blocchi", null, "toggle"],
     ],
   },

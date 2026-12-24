@@ -109,6 +109,20 @@ export function loadSettings() {
   return settingsPromise;
 }
 
+const settingsListeners = new Set<(s: AgendaSettings) => void>();
+export function onSettings(cb: (s: AgendaSettings) => void) {
+  settingsListeners.add(cb);
+  return () => void settingsListeners.delete(cb);
+}
+/** Dopo un salvataggio in «Aspetto»: l'Agenda prende le preferenze nuove senza ricaricare la pagina. */
+export async function refreshSettings() {
+  const r = await getJson("/api/autoscuole/settings").catch(() => null);
+  if (!r?.body?.success || !r.body.data) return;
+  settingsCache = r.body.data as AgendaSettings;
+  settingsPromise = Promise.resolve(settingsCache);
+  settingsListeners.forEach((cb) => cb(settingsCache!));
+}
+
 /* ── avvio anticipato ──────────────────────────────────────────────────── */
 
 const FILTERS_KEY = "reglo-agenda-v3-filters";

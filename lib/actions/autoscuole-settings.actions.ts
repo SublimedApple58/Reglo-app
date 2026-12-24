@@ -582,6 +582,8 @@ const autoscuolaSettingsPatchSchema = z
     cancelledLessonBlocks: z.boolean().optional(),
     // Nome del veicolo nei blocchi guida dell'agenda (REG-633).
     agendaShowVehicle: z.boolean().optional(),
+    // Patente («B», «A2») nei blocchi guida dell'agenda web.
+    agendaShowLicense: z.boolean().optional(),
     // REG-638 Reglo Road: segnalazioni personalizzate (oltre alla lista base).
     roadCustomMarkers: z
       .array(
@@ -841,6 +843,8 @@ export type AutoscuolaSettingsData = {
   automaticLessonMarkerColor: string | null;
   cancelledLessonBlocks: boolean;
   agendaShowVehicle: boolean;
+  /** Patente nei blocchi guida dell'agenda web (Aspetto). Accesa finché non la si spegne. */
+  agendaShowLicense: boolean;
   /** Default dell'autoscuola per veicolo, allievi e note dentro i blocchi dell'agenda (la scelta in «Vista» del singolo utente vince). Si accende solo da DB/backoffice. */
   agendaBlockDetails: boolean;
   /** REG-638 Reglo Road: sola lettura, si accende dal backoffice. */
@@ -1283,6 +1287,8 @@ const resolveAutoscuolaSettingsData = async (
     cancelledLessonBlocks: limits.cancelledLessonBlocks === true,
     // REG-633: nasce SPENTO.
     agendaShowVehicle: limits.agendaShowVehicle === true,
+    // Nasce ACCESA (com'è sempre stata).
+    agendaShowLicense: limits.agendaShowLicense !== false,
     // Contenuto dei blocchi agenda: nasce SPENTO (acceso per Macchiavello, 21/12).
     agendaBlockDetails: limits.agendaBlockDetails === true,
     // REG-638: modulo Road, nasce SPENTO e si accende solo dal backoffice.
@@ -2138,6 +2144,7 @@ export async function updateAutoscuolaSettings(
       cancelledLessonBlocks:
         payload.cancelledLessonBlocks ?? limits.cancelledLessonBlocks === true,
       agendaShowVehicle: payload.agendaShowVehicle ?? limits.agendaShowVehicle === true,
+      agendaShowLicense: payload.agendaShowLicense ?? limits.agendaShowLicense !== false,
       roadCustomMarkers: payload.roadCustomMarkers ?? parseRoadCustomMarkers(limits.roadCustomMarkers),
       roadPlanEnabled: payload.roadPlanEnabled ?? limits.roadPlanEnabled !== false,
       roadPlanAlertsEnabled: payload.roadPlanAlertsEnabled ?? limits.roadPlanAlertsEnabled !== false,
@@ -2341,6 +2348,7 @@ export async function updateAutoscuolaSettings(
         automaticLessonMarkerColor: nextLimits.automaticLessonMarkerColor,
         cancelledLessonBlocks: nextLimits.cancelledLessonBlocks,
         agendaShowVehicle: nextLimits.agendaShowVehicle,
+        agendaShowLicense: nextLimits.agendaShowLicense,
         agendaInstructorOrder: nextLimits.agendaInstructorOrder,
         studentNameOrder: nextLimits.studentNameOrder,
       },

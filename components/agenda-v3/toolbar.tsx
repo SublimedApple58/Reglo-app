@@ -14,6 +14,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import {
   AGENDA_COLOR_EXCEPTIONS,
+  DEFAULT_AUTOMATIC_MARKER_COLOR,
   DURATION_COLOR_ENTRIES,
   licenseLegendEntries,
 } from "@/lib/autoscuole/agenda-color-criterion";
@@ -518,6 +519,12 @@ export function LegendSheet({ open, onClose, settings }: { open: boolean; onClos
             </span>
           </div>
         ))}
+        {settings?.automaticLessonMarker && (
+          <div className={s.it} style={{ cursor: "default" }}>
+            <span className={s.swatch} style={{ background: "#fff", boxShadow: `inset 0 0 0 1.5px ${settings.automaticLessonMarkerColor ?? DEFAULT_AUTOMATIC_MARKER_COLOR}` }} />
+            <span className={s.grow}>Bordo: cambio automatico</span>
+          </div>
+        )}
       </div>
       <p className={s.who}>Criterio e colori si cambiano in Impostazioni → Aspetto.</p>
     </Sheet>

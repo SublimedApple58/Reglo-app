@@ -373,16 +373,12 @@ export function licensePathPhrase(
 }
 
 /**
- * Etichetta corta sui blocchi dell'agenda («B», «B autom.», «CQC persone»).
+ * Etichetta corta sui blocchi dell'agenda («B», «CQC persone»). Il cambio
+ * automatico non si scrive: lo dice il bordo del blocco (Aspetto).
  * `licenseColorEntryForTag` la riconverte nella voce colore.
  */
-export function licenseBlockTag(
-  category: string | null | undefined,
-  transmission?: string | null,
-): string {
-  if (!category) return "";
-  if (category in QUALIFICATION_BASE_VEHICLES) return licenseCategoryShort(category);
-  return `${category}${transmission === "automatic" ? " autom." : ""}`;
+export function licenseBlockTag(category: string | null | undefined): string {
+  return licenseCategoryShort(category);
 }
 
 /**

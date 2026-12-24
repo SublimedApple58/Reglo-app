@@ -1443,6 +1443,8 @@ export function AutoscuoleAgendaPage({
   // REG-633: nome del veicolo nei blocchi guida (spento finché i settings non
   // arrivano, come gli altri setting di resa).
   const [agendaShowVehicle, setAgendaShowVehicle] = React.useState(false);
+  // Patente nei blocchi (Aspetto): accesa finché non la si spegne.
+  const [agendaShowLicense, setAgendaShowLicense] = React.useState(true);
   const showVehicleOnBlocks = agendaShowVehicle && vehiclesEnabled;
   // REG-624: la nota sul blocco annullato è dell'ufficio (titolare e segreteria).
   const [officeNotes, setOfficeNotes] = React.useState(false);
@@ -1453,6 +1455,7 @@ export function AutoscuoleAgendaPage({
       if (active && res.success && res.data) {
         setCancelledBlocksEnabled(res.data.cancelledLessonBlocks);
         setAgendaShowVehicle(res.data.agendaShowVehicle);
+        setAgendaShowLicense(res.data.agendaShowLicense);
         setAgendaColorCriterion(res.data.agendaColorCriterion);
         setAgendaColorOverrides(res.data.agendaColorOverrides);
         setAgendaColorExceptions(res.data.agendaColorExceptions);
@@ -3801,14 +3804,14 @@ export function AutoscuoleAgendaPage({
     [instructorColorMap],
   );
 
-  // Student license path shown on agenda blocks ("B", "AM", "B autom.", …).
+  // Student license path shown on agenda blocks ("B", "AM", …).
   // Appointment rows carry only name/email, so resolve via the bootstrap
   // students directory (same User-id space).
   const studentLicenseById = React.useMemo(() => {
     const map = new Map<string, string>();
     for (const s of students) {
       if (!s.licenseCategory) continue;
-      map.set(s.id, licenseBlockTag(s.licenseCategory, s.transmission));
+      map.set(s.id, licenseBlockTag(s.licenseCategory));
     }
     return map;
   }, [students]);
@@ -3832,7 +3835,7 @@ export function AutoscuoleAgendaPage({
       if (history) {
         const path = pathForDate(history, item.startsAt);
         if (path?.licenseCategory) {
-          return licenseBlockTag(path.licenseCategory, path.transmission);
+          return licenseBlockTag(path.licenseCategory);
         }
       }
       return studentLicenseById.get(item.student.id) ?? null;
@@ -4180,7 +4183,7 @@ export function AutoscuoleAgendaPage({
         const licenseByStudentId = new Map(studentLicenseById);
         for (const st of data.students ?? []) {
           if (!st.licenseCategory) continue;
-          licenseByStudentId.set(st.id, licenseBlockTag(st.licenseCategory, st.transmission));
+          licenseByStudentId.set(st.id, licenseBlockTag(st.licenseCategory));
         }
         return buildExamPrintDays(data.appointments ?? [], {
           licenseByStudentId,
@@ -5283,7 +5286,8 @@ export function AutoscuoleAgendaPage({
                           const sharedWithInstr = sharedWithNames(item, instr.instructorId);
                           const isCompact = height <= 40;
                           const isTinyInstr = height < AGENDA_TINY_BLOCK_PX;
-                          const licenseTag = licenseTagFor(item);
+                          const colorTag = licenseTagFor(item);
+                          const licenseTag = agendaShowLicense ? colorTag : null;
                           const vehicleLabelInstr = showVehicleOnBlocks ? agendaVehicleLabel(item) : null;
                           // Moto lesson type: individual lessons carry it on the
                           // appointment; group-moto lessons carry it on the container
@@ -5308,7 +5312,7 @@ export function AutoscuoleAgendaPage({
                             !isExamInstr &&
                             !isGroupLessonInstr &&
                             !usesStatusTint(statusLcInstr)
-                              ? guideBlockColorStyle(item, licenseTag)
+                              ? guideBlockColorStyle(item, colorTag)
                               : null;
                           const instrCardClass = isExamInstr
                             ? "bg-[#F5F0FF] [--agenda-card-shadow:rgba(139,92,246,0.22)]"
@@ -5875,7 +5879,8 @@ export function AutoscuoleAgendaPage({
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
                       const isTinyDay = height < AGENDA_TINY_BLOCK_PX;
-                      const licenseTag = licenseTagFor(item);
+                      const colorTag = licenseTagFor(item);
+                      const licenseTag = agendaShowLicense ? colorTag : null;
                       // In vista "colonne per Veicolo" il mezzo è già l'intestazione.
                       const vehicleLabelDay = showVehicleOnBlocks && !columnsByVehicle ? agendaVehicleLabel(item) : null;
                       const effMotoTypeDay = isGroupLessonDay ? (item.groupLessonMotoType ?? null) : (item.motoLessonType ?? null);
@@ -5926,7 +5931,7 @@ export function AutoscuoleAgendaPage({
                         !isExamDay &&
                         !isGroupLessonDay &&
                         !usesStatusTint(statusLcDay)
-                          ? guideBlockColorStyle(item, licenseTag)
+                          ? guideBlockColorStyle(item, colorTag)
                           : null;
                       const dayCardClass = isExamDay
                         ? "bg-[#F5F0FF] [--agenda-card-shadow:rgba(139,92,246,0.22)]"

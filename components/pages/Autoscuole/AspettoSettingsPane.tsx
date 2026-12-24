@@ -1,5 +1,6 @@
 "use client";
 
+import { refreshSettings } from "@/components/agenda-v3/agenda-cache";
 import { readSettings } from "@/lib/autoscuole/settings-read";
 import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { Reveal } from "@/components/ui/skeleton-v2";
@@ -174,6 +175,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   const [markerColor, setMarkerColor] = React.useState<string | null>(null);
   const [cancelledBlocks, setCancelledBlocks] = React.useState(false);
   // REG-633: veicolo nei blocchi, solo col modulo veicoli attivo.
+  const [showLicense, setShowLicense] = React.useState(true);
   const [showVehicle, setShowVehicle] = React.useState(false);
   const [vehiclesEnabled, setVehiclesEnabled] = React.useState(false);
   // Ordine custom delle colonne istruttore (REG-449). Vuoto = alfabetico.
@@ -198,6 +200,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         setMarkerEnabled(res.data.automaticLessonMarker);
         setMarkerColor(res.data.automaticLessonMarkerColor);
         setCancelledBlocks(res.data.cancelledLessonBlocks);
+        setShowLicense(res.data.agendaShowLicense);
         setShowVehicle(res.data.agendaShowVehicle);
         setVehiclesEnabled(res.data.vehiclesEnabled);
         setOrder(res.data.agendaInstructorOrder);
@@ -236,6 +239,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     set(pick(res.data));
+    void refreshSettings();
   };
 
   // Colore del bordo: il selettore aspetta la promise (trigger attenuato).
@@ -246,6 +250,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     setMarkerColor(res.data.automaticLessonMarkerColor);
+    void refreshSettings();
   };
 
   // Pannello colori: criterio, colori ed eccezioni in una sola richiesta.
@@ -266,6 +271,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
     setCriterion(res.data.agendaColorCriterion);
     setOverrides(res.data.agendaColorOverrides);
     setExceptions(res.data.agendaColorExceptions);
+    void refreshSettings();
     return true;
   };
 
@@ -289,6 +295,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     setOrder(res.data.agendaInstructorOrder);
+    void refreshSettings();
   };
 
   // Fine trascinamento: `rows` è già l'ordine nuovo; si persiste solo se è
@@ -321,6 +328,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     setOrder(res.data.agendaInstructorOrder);
+    void refreshSettings();
   };
 
   // Colore mostrato: custom oppure palette posizionale ALFABETICA (come in
@@ -353,7 +361,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="automatic-marker-setting"
           title="Guide con mezzi automatici"
-          sub="Nell'app hanno un bordo in più."
+          sub="Hanno un bordo in più."
           right={
             <Toggle
               checked={markerEnabled}
@@ -390,6 +398,19 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
               checked={cancelledBlocks}
               onChange={() =>
                 void saveNow("cancelled", !cancelledBlocks, cancelledBlocks, setCancelledBlocks, { cancelledLessonBlocks: !cancelledBlocks }, (d) => d.cancelledLessonBlocks)
+              }
+            />
+          }
+        />
+
+        <SettingRow
+          testId="agenda-license-setting"
+          title="Patente nei blocchi"
+          right={
+            <Toggle
+              checked={showLicense}
+              onChange={() =>
+                void saveNow("license", !showLicense, showLicense, setShowLicense, { agendaShowLicense: !showLicense }, (d) => d.agendaShowLicense)
               }
             />
           }
