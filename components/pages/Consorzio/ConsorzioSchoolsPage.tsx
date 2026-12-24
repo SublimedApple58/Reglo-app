@@ -21,7 +21,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { Reveal, SkBlock, SkList, SkTable, useSkSync, type SkCol } from "@/components/ui/skeleton-v2";
-import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell } from "@/components/ui/v2/data";
+import { DataBody, DataList, DataRow, DataSection, DataTable, MoreRows, PersonCell } from "@/components/ui/v2/data";
 import { EmptyState } from "@/components/ui/v2/empty-state";
 import {
   createConsorzioSchool,
@@ -116,7 +116,7 @@ import { AffiliateBulkInviteDialog } from "@/components/pages/Backoffice/Affilia
 import { ACCESS_LABEL, matchesAccessFilter, type AccessFilter } from "./school-access";
 
 /** Quanti allievi mostra la ricerca prima di "Mostra tutti". */
-const STUDENT_RESULTS_CAP = 6;
+const STUDENT_RESULTS_CAP = 5;
 
 /**
  * REG-756 — ricerca inversa: dal nome dell'allievo alla sua autoscuola.
@@ -133,16 +133,12 @@ function StudentSearchResults({
   onOpen: (student: ConsorzioSchoolStudentRef) => void;
 }) {
   const nameOrder = useStudentNameOrder();
-  const [expanded, setExpanded] = React.useState(false);
-  // Una ricerca nuova riparte compatta.
-  React.useEffect(() => setExpanded(false), [results]);
-  const shown = expanded ? results : results.slice(0, STUDENT_RESULTS_CAP);
-  const hidden = results.length - shown.length;
-
   return (
     <DataSection title="Allievi" n={results.length}>
-      <DataList>
-        {shown.map((student) => {
+      <MoreRows
+        cap={STUDENT_RESULTS_CAP}
+        resetOn={results}
+        rows={results.map((student) => {
           const school = schoolsById.get(student.schoolId);
           const name = formatStoredName(student.name, nameOrder);
           return (
@@ -156,14 +152,7 @@ function StudentSearchResults({
             />
           );
         })}
-      </DataList>
-      {hidden > 0 && (
-        <div>
-          <Button type="button" variant="secondary" size="sm" onClick={() => setExpanded(true)}>
-            Mostra tutti ({results.length})
-          </Button>
-        </div>
-      )}
+      />
     </DataSection>
   );
 }

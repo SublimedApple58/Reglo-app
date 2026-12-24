@@ -4,9 +4,10 @@ import * as React from "react";
 
 import { getRecentDeliveriesAction } from "@/lib/actions/autoscuole-settings.actions";
 import type { RecentDelivery } from "@/lib/autoscuole/recent-deliveries";
-import { SecondaryButton } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { SkBar } from "@/components/ui/skeleton-v2";
+import { MoreRows } from "@/components/ui/v2/data";
+import { cn } from "@/lib/utils";
 
 /**
  * «Ultimi invii» (REG-500): cosa è partito davvero, e su quale canale.
@@ -16,8 +17,8 @@ import { SkBar } from "@/components/ui/skeleton-v2";
  * non è arrivato, il perché detto in parole sue.
  *
  * v2 (piano 004 fase 9, tavola 13): data, nome con il tipo sotto, canale a
- * destra; «Non arrivato» in nero col motivo sotto. «Vedi tutti» è un bottone
- * secondario sotto la lista.
+ * destra; «Non arrivato» in nero col motivo sotto. Oltre le prime righe,
+ * «Mostra tutti» (`MoreRows`).
  */
 
 const COLLAPSED = 5;
@@ -41,7 +42,6 @@ const channelsLabel = (channels: RecentDelivery["channels"]) =>
 
 export function RecentDeliveries() {
   const [items, setItems] = React.useState<RecentDelivery[] | null>(null);
-  const [expanded, setExpanded] = React.useState(false);
 
   React.useEffect(() => {
     let alive = true;
@@ -78,39 +78,35 @@ export function RecentDeliveries() {
     );
   }
 
-  const visible = expanded ? items : items.slice(0, COLLAPSED);
   return (
-    <div data-testid="recent-deliveries" className={FADE}>
-      {visible.map((item, index) => (
-        <div key={`${item.at}-${index}`} className={ROW}>
-          <span className="text-[14px] leading-5 tabular-nums text-[#6a6a6a]">{timeLabel(item.at)}</span>
-          <div className="min-w-0 text-[16px] leading-5 text-[#222222]">
-            <span className="block truncate">{item.studentName ?? "Allievo"}</span>
-            <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-[#6a6a6a]">{item.label}</span>
-          </div>
-          {item.channels.length ? (
-            <span className="whitespace-nowrap text-right text-[14px] leading-5 text-[#6a6a6a]">
-              {channelsLabel(item.channels)}
-            </span>
-          ) : (
-            <div className="text-right text-[14px] leading-5">
-              <span className="block whitespace-nowrap font-semibold text-[#222222]">Non arrivato</span>
-              {item.reason ? (
-                <span className="mt-0.5 block text-[#6a6a6a]">
-                  {item.reason.charAt(0).toUpperCase() + item.reason.slice(1)}
-                </span>
-              ) : null}
+    <div data-testid="recent-deliveries" className={cn("v2-section", FADE)}>
+      <MoreRows
+        className="min-w-0"
+        cap={COLLAPSED}
+        rows={items.map((item, index) => (
+          <div key={`${item.at}-${index}`} className={ROW}>
+            <span className="text-[14px] leading-5 tabular-nums text-[#6a6a6a]">{timeLabel(item.at)}</span>
+            <div className="min-w-0 text-[16px] leading-5 text-[#222222]">
+              <span className="block truncate">{item.studentName ?? "Allievo"}</span>
+              <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-[#6a6a6a]">{item.label}</span>
             </div>
-          )}
-        </div>
-      ))}
-      {items.length > COLLAPSED ? (
-        <div className="mt-6">
-          <SecondaryButton onClick={() => setExpanded((prev) => !prev)}>
-            {expanded ? "Mostra meno" : "Vedi tutti"}
-          </SecondaryButton>
-        </div>
-      ) : null}
+            {item.channels.length ? (
+              <span className="whitespace-nowrap text-right text-[14px] leading-5 text-[#6a6a6a]">
+                {channelsLabel(item.channels)}
+              </span>
+            ) : (
+              <div className="text-right text-[14px] leading-5">
+                <span className="block whitespace-nowrap font-semibold text-[#222222]">Non arrivato</span>
+                {item.reason ? (
+                  <span className="mt-0.5 block text-[#6a6a6a]">
+                    {item.reason.charAt(0).toUpperCase() + item.reason.slice(1)}
+                  </span>
+                ) : null}
+              </div>
+            )}
+          </div>
+        ))}
+      />
     </div>
   );
 }

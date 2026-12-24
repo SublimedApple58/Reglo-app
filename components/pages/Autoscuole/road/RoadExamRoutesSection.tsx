@@ -13,11 +13,10 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Btn, Check, FieldInput, IcoDots, IconBtn, IcoPlus, Menu, MenuItem, MenuSep, SidePanel, TextLink } from "@/components/agenda-v3/kit";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { DataRow } from "@/components/ui/v2/data";
-import { cn } from "@/lib/utils";
+import { DataRow, Expand } from "@/components/ui/v2/data";
 import { km } from "./road-ui";
 import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
-import { FADE, LINK_PRIMARY, RoadEmpty, RoadSectionTitle } from "./road-v2";
+import { LINK_PRIMARY, RoadEmpty, RoadSectionTitle } from "./road-v2";
 import { RoadActions, RoadGroup, useRoadReady } from "./road-frame";
 import { RouteTile, hasRoute } from "./RouteTile";
 
@@ -143,8 +142,8 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
               <Btn variant="secondary" onClick={() => setShowArchived((v) => !v)} aria-expanded={showArchived}>
                 {showArchived ? "Nascondi archiviati" : `Archiviati (${archived.length})`}
               </Btn>
-              {showArchived ? (
-                <div className={cn("mt-3", FADE)} data-testid="road-exam-archived">
+              <Expand open={showArchived} data-testid="road-exam-archived">
+                <div className="pt-3">
                   {archived.map((r) => (
                     <Row key={r.id} route={r} muted>
                       <RowLink busy={busy === r.id} disabled={Boolean(busy)} onClick={() => void act(r, "restore")}>
@@ -153,7 +152,7 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
                     </Row>
                   ))}
                 </div>
-              ) : null}
+              </Expand>
             </div>
           ) : null}
         </div>

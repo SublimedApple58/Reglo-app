@@ -9,10 +9,10 @@
 
 import * as React from "react";
 
-import { Btn, Face, Row, Rows, TextLink } from "@/components/agenda-v3/kit";
+import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
 import { noticeShort, when, type LateCancellation } from "@/components/agenda-v3/LatePanel";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
-import { DataBody, DataList, DataRow, DataSection, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
+import { DataBody, DataList, DataRow, DataSection, MoreRows, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
 import { SkBar, SkBlock, SkCircle, SkList, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
@@ -438,27 +438,11 @@ export function AwaitingList({
 
 /* ── Da fare ────────────────────────────────────────────────────────────── */
 
-const SHOWN = 5;
-
-/** Una sezione di «Da fare»: le prime righe, le altre si aprono sotto. Vuota, non c'è. */
-function TodoSection({ title, rows }: { title: string; rows: React.ReactElement[] }) {
-  const [all, setAll] = React.useState(false);
-  const rest = rows.slice(SHOWN);
+/** Una sezione di «Da fare»: vuota, non c'è. */
+function TodoSection({ title, label, rows }: { title: string; label: string; rows: React.ReactElement[] }) {
   return (
     <DataSection title={title} n={rows.length}>
-      <DataList>
-        {rows.slice(0, SHOWN)}
-        {rest.length > 0 ? (
-          <div className={cn(s.extra, all && s.extraOpen)} inert={!all}>
-            <div>{rest}</div>
-          </div>
-        ) : null}
-      </DataList>
-      {rest.length > 0 ? (
-        <TextLink className={s.extraLink} aria-expanded={all} onClick={() => setAll(!all)}>
-          {all ? "Mostra meno" : `Mostra tutte (${rows.length})`}
-        </TextLink>
-      ) : null}
+      <MoreRows rows={rows} label={label} />
     </DataSection>
   );
 }
@@ -536,8 +520,8 @@ export function TodayView({
           </Btn>
         </div>
       ) : null}
-      <TodoSection title="Fascicoli da approvare" rows={files} />
-      <TodoSection title="Cancellazioni tardive" rows={lateRows} />
+      <TodoSection title="Fascicoli da approvare" label="Mostra tutti" rows={files} />
+      <TodoSection title="Cancellazioni tardive" label="Mostra tutte" rows={lateRows} />
     </>
   );
 }

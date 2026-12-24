@@ -36,7 +36,7 @@ Le opzioni sono ricavate dagli allievi stessi (nessuna fetch in più): compaiono
 
 ## Ricerca inversa allievo → autoscuola (REG-756)
 
-Con decine di consorziate, dato un nome il consorzio deve sapere da quale sede arriva l'allievo. La ricerca della pagina **Autoscuole** (`ConsorzioSchoolsPage`, «Cerca autoscuola, titolare, codice o allievo») trova anche gli allievi: sopra la tabella compare il gruppo **Allievi** con righe «Mario Rossi → Autoscuola X» (max 6, poi «Mostra tutti»), che rispetta il filtro Accedono/Da invitare. Il clic porta a `scuole/[schoolId]?allievo=<userId>`: `ConsorzioSchoolDetailPage` apre da sé il drawer dell'allievo e toglie il parametro dall'indirizzo.
+Con decine di consorziate, dato un nome il consorzio deve sapere da quale sede arriva l'allievo. La ricerca della pagina **Autoscuole** (`ConsorzioSchoolsPage`, «Cerca autoscuola, titolare, codice o allievo») trova anche gli allievi: sopra la tabella compare il gruppo **Allievi** con righe «Mario Rossi → Autoscuola X» (prime 5, poi «Mostra tutti (n)» che apre e «Nascondi» che richiude), che rispetta il filtro Accedono/Da invitare. Il clic porta a `scuole/[schoolId]?allievo=<userId>`: `ConsorzioSchoolDetailPage` apre da sé il drawer dell'allievo e toglie il parametro dall'indirizzo.
 
 - **Dati**: `listConsorzioSchools` restituisce anche `students` (`userId`, `name`, `schoolId`) — li leggeva già per i conteggi, nessuna query nuova. Solo allievi di autoscuole in elenco (le rimosse no).
 - **Regola di confronto**: `lib/consorzio/student-search.ts` — ogni parola della query deve essere l'inizio di una parola del nome, in qualunque ordine («Rossi Mario» trova «Mario Rossi»), senza maiuscole né accenti. Test: `tests/unit/consorzio/student-search.test.ts`.

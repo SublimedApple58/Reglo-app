@@ -5,6 +5,7 @@ import { IconChevronRight } from "@tabler/icons-react";
 
 import Link from "next/link";
 
+import { Button } from "@/components/ui/button";
 import { rememberShape } from "@/lib/ui/shape-memory";
 import { cn } from "@/lib/utils";
 
@@ -73,6 +74,54 @@ export function DataList({ className, shape, ...rest }: React.ComponentProps<"di
     if (shape && n) rememberShape(shape, { n });
   }, [shape, n]);
   return <div {...rest} className={cn("v2-list", className)} />;
+}
+
+/** Righe che si aprono in altezza e opacità, sempre montate. Chiuse, non si toccano né si leggono. */
+export function Expand({ open, children, ...rest }: { open: boolean; children: React.ReactNode; "data-testid"?: string }) {
+  return (
+    <div {...rest} className="v2-expand" data-open={open} inert={!open}>
+      <div>{children}</div>
+    </div>
+  );
+}
+
+/**
+ * L'unico «Mostra tutte» che apre sul posto (Tiziano, 24/12/2026): le prime righe, poi il
+ * bottone secondario grigio col totale; aperte, «Nascondi» richiude con lo stesso movimento.
+ */
+export function MoreRows({
+  rows,
+  cap = 5,
+  label = "Mostra tutti",
+  resetOn,
+  className,
+}: {
+  rows: React.ReactNode[];
+  cap?: number;
+  label?: string;
+  /** Quando cambia (es. una ricerca nuova) si riparte dalle prime righe. */
+  resetOn?: unknown;
+  /** Al posto di `v2-list`, per le liste con righe proprie. */
+  className?: string;
+}) {
+  const [open, setOpen] = React.useState(false);
+  React.useEffect(() => setOpen(false), [resetOn]);
+  const rest = rows.slice(cap);
+  return (
+    <>
+      <div className={className ?? "v2-list"}>
+        {rows.slice(0, cap)}
+        {rest.length ? <Expand open={open}>{rest}</Expand> : null}
+      </div>
+      {rest.length ? (
+        <div>
+          <Button type="button" variant="secondary" size="sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? "Nascondi" : `${label} (${rows.length})`}
+          </Button>
+        </div>
+      ) : null}
+    </>
+  );
 }
 
 const Check = ({ size = 14 }: { size?: number }) => (

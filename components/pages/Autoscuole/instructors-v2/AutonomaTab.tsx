@@ -44,7 +44,7 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { useUserPhotoUrl } from "@/components/ui/user-photo";
 import { SkList } from "@/components/ui/skeleton-v2";
-import { DataList, DataRow } from "@/components/ui/v2/data";
+import { DataRow, MoreRows } from "@/components/ui/v2/data";
 import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { Btn, Check, Choice, IcoSearch } from "@/components/agenda-v3/kit";
@@ -539,7 +539,6 @@ export function AutonomaTab({
       : MODE_TEXT[modeValue] ?? modeValue;
 
   // ── Allievi assegnati ──
-  const [showAll, setShowAll] = React.useState(false);
   const [removing, setRemoving] = React.useState<string | null>(null);
   const assigned = React.useMemo(
     () =>
@@ -554,7 +553,6 @@ export function AutonomaTab({
     assignedCount === 0
       ? `Nessun allievo seguito da ${first}`
       : `${assignedCount} ${assignedCount === 1 ? "allievo seguito" : "allievi seguiti"} da ${first}`;
-  const visible = showAll ? assigned : assigned.slice(0, 5);
 
   const applyAssignment = (nextIds: string[]) => {
     setAssignedIds(nextIds);
@@ -841,28 +839,23 @@ export function AutonomaTab({
               <SkList n={Math.min(5, Math.max(1, assignedCount))} className="!mb-0" />
             ) : (
               <div className={FADE}>
-                <DataList className="!mb-0">
-                  {visible.map((s) => (
-                    <DataRow
-                      key={s.id}
-                      face={<StudentAvatar student={s} size={48} />}
-                      title={fullName(s)}
-                      sub={licenseText(s)}
-                      action={
-                        <RowLink onClick={() => void removeStudent(s.id)} busy={removing === s.id} disabled={removing !== null}>
-                          Togli
-                        </RowLink>
-                      }
-                    />
-                  ))}
-                </DataList>
-                {assigned.length > 5 ? (
-                  <div className="border-b border-[#ebebeb] py-5">
-                    <RowLink onClick={() => setShowAll((v) => !v)}>
-                      {showAll ? "Mostra meno" : `Mostra tutti e ${assigned.length}`}
-                    </RowLink>
-                  </div>
-                ) : null}
+                <div className="v2-section border-b border-[#ebebeb] pb-6">
+                  <MoreRows
+                    rows={assigned.map((s) => (
+                      <DataRow
+                        key={s.id}
+                        face={<StudentAvatar student={s} size={48} />}
+                        title={fullName(s)}
+                        sub={licenseText(s)}
+                        action={
+                          <RowLink onClick={() => void removeStudent(s.id)} busy={removing === s.id} disabled={removing !== null}>
+                            Togli
+                          </RowLink>
+                        }
+                      />
+                    ))}
+                  />
+                </div>
               </div>
             )}
             <SettingRow

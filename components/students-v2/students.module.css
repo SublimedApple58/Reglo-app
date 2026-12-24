@@ -301,29 +301,6 @@
   font-weight: 500;
 }
 
-/* «Mostra tutte»: le righe in più si aprono in altezza; i lati restano larghi per la lastra dell'hover */
-.extra {
-  display: grid;
-  grid-template-rows: 0fr;
-  margin-inline: -16px;
-  opacity: 0;
-  transition:
-    grid-template-rows 280ms var(--ease),
-    opacity 200ms var(--ease);
-}
-.extra > div {
-  min-height: 0;
-  overflow: hidden;
-  padding-inline: 16px;
-}
-.extraOpen {
-  grid-template-rows: 1fr;
-  opacity: 1;
-}
-.extraLink {
-  align-self: flex-start;
-}
-
 /* card in evidenza, piatta come le tessere (Tiziano, 20/12) */
 .hero {
   border-radius: var(--r);
