@@ -29,7 +29,7 @@ import {
 import { ROAD_IMAGES } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import { forget, LIVE_KEY, loadLicenseOptions, loadLive, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
-import { RoadActions, RoadChildSkeleton, RoadGroup, RoadLink, RoadNums, RoadOverlay, useRoad, useRoadReady } from "./road-frame";
+import { RoadChildSkeleton, RoadFoot, RoadGroup, RoadLink, RoadNums, RoadOverlay, useRoad, useRoadReady } from "./road-frame";
 import { htmlElement, placeMarkerElement, toLngLat } from "./road-map";
 import { setStreetNames } from "./road-map-style";
 import { roadBase, roadViewHref, safeBack } from "./road-nav";
@@ -524,22 +524,16 @@ export function RoadExamRouteEditor({ source, back: backParam, active: on }: { s
   const title = source.kind === "edit" ? existing?.name ?? "Percorso d'esame" : "Nuovo percorso d'esame";
   const allCategories = [...new Set([...knownCategories, ...categories, ...(knownCategories.length ? [] : ["B"])])].sort();
   const hint = waypoints.length === 0 ? "Clicca sulla mappa dove parte il percorso" : waypoints.length === 1 ? "Ora clicca dove arriva" : null;
-  const saveBtn = (className: string, testId?: string) => (
-    <Btn variant="primary" size="lg" onClick={() => void save()} loading={saving} data-testid={testId} className={className}>
-      Salva percorso
-    </Btn>
-  );
 
   return (
     <div data-testid="road-exam-editor" className={FADE}>
       <EditorStyles />
-      {/* «Salva» sta in testata, sempre in vista; sul telefono in fondo allo schermo */}
-      <RoadActions active={on}>{saveBtn("max-lg:!hidden", "road-exam-save")}</RoadActions>
-      {on ? (
-        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#ebebeb] bg-white px-4 py-3 max-md:bottom-[calc(64px+env(safe-area-inset-bottom))] lg:hidden">
-          {saveBtn("w-full", "road-exam-save-phone")}
-        </div>
-      ) : null}
+      {/* «Salva» sta nel piede della colonna, sempre in vista */}
+      <RoadFoot active={on}>
+        <Btn variant="primary" size="lg" block onClick={() => void save()} loading={saving} data-testid="road-exam-save">
+          Salva percorso
+        </Btn>
+      </RoadFoot>
 
       <div className="flex h-11 items-center">
         <RoadBackLink href={backHref} label={backLabel} />
@@ -662,8 +656,6 @@ export function RoadExamRouteEditor({ source, back: backParam, active: on }: { s
           </RowLink>
         </div>
       ) : null}
-      {/* posto per la barra in fondo del telefono */}
-      <div className="h-20 lg:hidden" />
 
       {on && stage ? (
         <RoadOverlay>

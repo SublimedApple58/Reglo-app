@@ -71,7 +71,7 @@ export function RoadShell({ children }: { children?: React.ReactNode }) {
     const loc = parseRoadUrl(url);
     return (
       <div className={cn("grid grid-cols-[minmax(0,1fr)]", FRAME.root)}>
-        <RoadFrameSkeleton view={loc.view} child={loc.kind !== "list"} />
+        <RoadFrameSkeleton view={loc.view} child={loc.kind !== "list"} foot={loc.kind === "route" || (loc.kind === "list" && loc.view === "routes")} />
       </div>
     );
   }
@@ -193,10 +193,11 @@ function RoadFrame({ url }: { url: string }) {
   }, [screen, listView, point]);
 
   const [actions, setActions] = React.useState<HTMLElement | null>(null);
+  const [foot, setFoot] = React.useState<HTMLElement | null>(null);
   const [overlay, setOverlay] = React.useState<HTMLElement | null>(null);
   const ctx = React.useMemo(
-    () => ({ locale, go, goBack, openSession, stage, actions, overlay, setReady }),
-    [locale, go, goBack, openSession, stage, actions, overlay, setReady],
+    () => ({ locale, go, goBack, openSession, stage, actions, foot, overlay, setReady }),
+    [locale, go, goBack, openSession, stage, actions, foot, overlay, setReady],
   );
   const hrefFor = (v: RoadView) => {
     const q = queryOf(v);
@@ -208,7 +209,7 @@ function RoadFrame({ url }: { url: string }) {
       <RoadMarkerStyles />
       <style>{STAGE_CSS}</style>
       <div style={ROAD_VARS} data-testid="autoscuole-road-page">
-        <Reveal keepMounted ready={entered} className={FRAME.root} skeleton={<RoadFrameSkeleton view={loc.view} child={!listView} />}>
+        <Reveal keepMounted ready={entered} className={FRAME.root} skeleton={<RoadFrameSkeleton view={loc.view} child={!listView} foot={listView === "routes" || loc.kind === "route"} />}>
           <div className={FRAME.grid}>
             <div className={FRAME.aside}>
               <div className={FRAME.head}>
@@ -232,11 +233,12 @@ function RoadFrame({ url }: { url: string }) {
                 </RoadPane>
                 {/* elenco e punto scelto: i due piani li tiene la vista */}
                 <RoadHotspotsView active={listView === "hotspots"} query={queryOf("hotspots")} />
-                <RoadPane on={listView === "routes"}>
+                <RoadPane foot on={listView === "routes"}>
                   <RoadExamRoutesSection active={listView === "routes"} />
                 </RoadPane>
                 <RoadFadeStack
                   id={childId}
+                  foot={(id) => id.startsWith("r:")}
                   render={(id, on) => {
                     const q = new URLSearchParams(childQueries.current.get(id) ?? "");
                     return id.startsWith("s:") ? (
@@ -246,6 +248,7 @@ function RoadFrame({ url }: { url: string }) {
                     );
                   }}
                 />
+                <div ref={setFoot} />
               </div>
             </div>
             {/* `data-keep-panel`: spostare la mappa non chiude il pannello laterale */}

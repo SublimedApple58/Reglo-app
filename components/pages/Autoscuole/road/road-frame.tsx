@@ -37,6 +37,8 @@ type Ctx = {
   openSession: (id: string, from: RoadView, list?: string[]) => void;
   stage: RoadStage | null;
   actions: HTMLElement | null;
+  /** Il piede della colonna: la CTA principale della vista. */
+  foot: HTMLElement | null;
   overlay: HTMLElement | null;
   setReady: (k: RoadReadyKey) => void;
 };
@@ -88,6 +90,29 @@ export function RoadActions({ active, children }: { active: boolean; children: R
 }
 
 /**
+ * La CTA principale della vista: un piede fisso in fondo alla colonna, sempre
+ * in vista, mai attaccata alle pill (Tiziano, 25/12/2026). Sul telefono è la
+ * barra in fondo allo schermo. La vista che lo usa sta in un `RoadPane foot`.
+ */
+export function RoadFoot({ active, children }: { active: boolean; children: React.ReactNode }) {
+  const { foot } = useRoad();
+  if (!foot) return null;
+  return createPortal(
+    <div
+      inert={!active}
+      className={cn(
+        "grid bg-white transition-[opacity,visibility] duration-200 ease-v2 lg:absolute lg:inset-x-0 lg:bottom-0",
+        "max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-20 max-lg:border-t max-lg:border-[#ebebeb] max-lg:px-4 max-lg:py-3 max-md:bottom-[calc(64px+env(safe-area-inset-bottom))]",
+        active ? "visible opacity-100" : "invisible opacity-0",
+      )}
+    >
+      {children}
+    </div>,
+    foot,
+  );
+}
+
+/**
  * Il pannello laterale del kit, fuori dalla cornice: la colonna ha una maschera
  * (la riga in fondo sfuma) che taglierebbe anche lui.
  */
@@ -105,7 +130,7 @@ export function RoadOverlay({ children }: { children: React.ReactNode }) {
 
 /* ── colonna ─────────────────────────────────────────────────────────────── */
 
-export function RoadPane({ on, enter, children, testId }: { on: boolean; /** Arriva adesso: entra in dissolvenza. */ enter?: boolean; children: React.ReactNode; testId?: string }) {
+export function RoadPane({ on, enter, foot, children, testId }: { on: boolean; /** Lascia il posto al piede (`RoadFoot`). */ foot?: boolean; /** Arriva adesso: entra in dissolvenza. */ enter?: boolean; children: React.ReactNode; testId?: string }) {
   const ref = React.useRef<HTMLElement>(null);
   return (
     <section
@@ -119,6 +144,7 @@ export function RoadPane({ on, enter, children, testId }: { on: boolean; /** Arr
         enter && "animate-[v2-reveal_200ms_cubic-bezier(0.2,0,0,1)_backwards]",
         // la riga in fondo sfuma: si capisce che l'elenco continua
         "lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-9 lg:[mask-image:linear-gradient(#000_calc(100%-36px),transparent)] lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden",
+        foot && "max-lg:pb-24 lg:bottom-[60px]",
       )}
     >
       {children}
@@ -127,7 +153,7 @@ export function RoadPane({ on, enter, children, testId }: { on: boolean; /** Arr
 }
 
 /** Una pagina figlia per chiave: la vecchia resta montata il tempo di sfumare. */
-export function RoadFadeStack({ id, render }: { id: string | null; render: (id: string, on: boolean) => React.ReactNode }) {
+export function RoadFadeStack({ id, foot, render }: { id: string | null; /** Le pagine con il piede. */ foot?: (id: string) => boolean; render: (id: string, on: boolean) => React.ReactNode }) {
   const [ids, setIds] = React.useState<string[]>(() => (id ? [id] : []));
   const first = React.useRef(id);
   const list = id && !ids.includes(id) ? [...ids, id] : ids;
@@ -137,7 +163,7 @@ export function RoadFadeStack({ id, render }: { id: string | null; render: (id: 
     return () => window.clearTimeout(t);
   }, [id]);
   return list.map((x) => (
-    <RoadPane key={x} on={x === id} enter={x !== first.current}>
+    <RoadPane key={x} on={x === id} foot={foot?.(x)} enter={x !== first.current}>
       {render(x, x === id)}
     </RoadPane>
   ));
@@ -262,7 +288,7 @@ export const FRAME = {
 };
 
 /** Lo skeleton totale: testata, schede, elenco e mappa. */
-export function RoadFrameSkeleton({ view, child }: { view: RoadView; child: boolean }) {
+export function RoadFrameSkeleton({ view, child, foot }: { view: RoadView; child: boolean; foot?: boolean }) {
   const sync = useSkSync();
   return (
     <div style={sync} className={FRAME.grid}>
@@ -272,7 +298,7 @@ export function RoadFrameSkeleton({ view, child }: { view: RoadView; child: bool
             <span className={FRAME.title}>
               <SkGhost className="align-top">Road</SkGhost>
             </span>
-            {child || view === "today" ? null : view === "routes" ? <SkBlock className="h-12 w-[176px]" /> : <SkBlock className="size-11 !rounded-full" />}
+            {child || view === "today" || view === "routes" ? null : <SkBlock className="size-11 !rounded-full" />}
           </div>
           <div className="flex items-center gap-2 overflow-hidden pb-3 pt-3.5">
             {ROAD_VIEWS.map((v) => (
@@ -285,7 +311,9 @@ export function RoadFrameSkeleton({ view, child }: { view: RoadView; child: bool
             ))}
           </div>
         </div>
-        <div className={cn(FRAME.list, "lg:overflow-hidden")}>{child ? <RoadChildSkeleton /> : <RoadViewSkeleton view={view} />}</div>
+        <div className={cn(FRAME.list, "lg:overflow-hidden")}>{child ? <RoadChildSkeleton /> : <RoadViewSkeleton view={view} />}
+          {foot ? <div className="absolute inset-x-0 bottom-0 bg-white pt-3 max-lg:hidden"><SkBlock className="h-12 w-full" /></div> : null}
+        </div>
       </div>
       <div className={FRAME.map}>
         <SkBlock className={cn(FRAME.mapBox, "!rounded-card")} />

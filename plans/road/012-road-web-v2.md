@@ -99,6 +99,7 @@ La mappa dell'app: se la direzione piace, sarà un lavoro a parte su `reglo-mobi
 - I percorsi d'esame tratteggiati nei Punti critici restano (Tiziano, 25/12/2026).
 - «Dal vivo» e «Oggi» uniti in «Oggi»; via l'ingranaggio (Tiziano).
 - Le card sulla mappa hanno la CTA nera, come fogli e popover; lime solo «Nuovo percorso» e «Salva percorso».
+- CTA lime in un piede fisso in fondo alla colonna, non attaccata alle pill (Tiziano, 25/12/2026): «Salva percorso» e, per lo stesso principio, «Nuovo percorso».
 - Sul telefono niente bottoni zoom: si pizzica.
 - In piazzale, senza percorso, la mappa mostra la sede: la cornice è una sola e un riquadro vuoto sembrerebbe rotto.
 

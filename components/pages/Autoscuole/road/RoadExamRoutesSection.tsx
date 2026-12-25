@@ -18,7 +18,7 @@ import { mainArea, routeEnds, useRoadLines, useRoadLook, useRoadMarkers, type Ro
 import { km } from "./road-ui";
 import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
 import { FADE, LINK_PRIMARY, RoadSectionTitle } from "./road-v2";
-import { RoadActions, RoadGroup, RoadLink, RoadPanel, RoadViewSkeleton, useRoad, useRoadReady } from "./road-frame";
+import { RoadFoot, RoadGroup, RoadLink, RoadPanel, RoadViewSkeleton, useRoad, useRoadReady } from "./road-frame";
 import { RouteTile, hasRoute } from "./RouteTile";
 
 /**
@@ -108,13 +108,12 @@ export function RoadExamRoutesSection({ active: shown }: { active: boolean }) {
 
   return (
     <section data-testid="road-exam-routes">
-      <RoadActions active={shown}>
+      <RoadFoot active={shown}>
         <RoadLink href={routeEditorHref(locale, "nuovo")} data-testid="road-exam-new" data-cta="" className={LINK_PRIMARY}>
           <IcoPlus />
-          <span className="max-sm:hidden">Nuovo percorso</span>
-          <span className="sm:hidden">Nuovo</span>
+          Nuovo percorso
         </RoadLink>
-      </RoadActions>
+      </RoadFoot>
 
       {!routes ? <RoadViewSkeleton view="routes" /> : null}
       {routes && active.length === 0 ? (
