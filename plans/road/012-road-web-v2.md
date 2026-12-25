@@ -83,23 +83,30 @@ La mappa dell'app: se la direzione piace, sarà un lavoro a parte su `reglo-mobi
 
 ## Stato
 
-**Fatto**: ricognizione, tre risposte di Tiziano, prototipo cliccabile delle due direzioni, catture.
+**Fatto (Fase 1, commit cc84a557 solo locale)**: ricognizione, risposte di Tiziano, prototipo cliccabile delle due direzioni, 8 catture del nuovo e 3 tavole di oggi con le X. Nessun codice di produzione toccato.
 
-**In corso**: Fase 1, in attesa dell'ok sulle anteprime.
+**In corso**: niente. Si aspetta l'ok di Tiziano sulle anteprime, inviate il 25/12/2026.
 
-**Prossimo passo**: Tiziano sceglie A o B e risponde alle domande aperte. Poi Fase 2: `pnpm install` nel worktree e stile scelto in `components/pages/Autoscuole/road/road-map.ts`.
+**Manca**: Fasi 2, 3, 4, 5 e 6.
 
-**Decisioni**
-- Cornice unica con mappa che segue l'elenco (Tiziano, 25/12/2026).
-- «Dal vivo» e «Oggi» uniti, quattro pill (Tiziano, 25/12/2026). Nome scelto: «Oggi».
-- Via i pallini neri dei punti critici (Tiziano, 25/12/2026).
-- Nomi delle vie: solo da vicino e nell'editor (delegata a noi).
-- Margine laterale 40 px invece di 80, solo in Road: dà spazio alla mappa e si allinea al logo.
+**Prossimo passo**: avere le due risposte qui sotto. Poi Fase 2: `git fetch` e merge di `origin/staging` nel ramo, `pnpm install` nel worktree, stile scelto in `components/pages/Autoscuole/road/road-map.ts` copiando i valori da `proto/app.js` (oggetto `C`, `style`, `blds`, `names`), segnaposti da `proto/index.html`. Prima della Fase 3, prova di fluidità su un Mac vero.
 
-**Domande aperte**
-1. Direzione A o B?
-2. Nei Punti critici oggi si vedono anche i percorsi d'esame tratteggiati. Nell'anteprima non ci sono, perché la mappa segue l'elenco. Va bene, o si tiene un interruttore dentro Filtri?
+**Domande aperte per Tiziano**
+1. Direzione A (plastico, consigliata) o B (carta illustrata)?
+2. Percorsi d'esame tratteggiati nei Punti critici: tolti nell'anteprima, perché la mappa segue l'elenco. Consiglio: toglierli. Alternativa: opzione dentro Filtri.
 
-**Da verificare**: fluidità del plastico su una scheda grafica vera. Il prototipo è stato provato solo senza schermo, con grafica simulata.
+**Decisioni e perché**
+- Cornice unica, mappa che segue l'elenco e si inquadra da sola (Tiziano, 25/12/2026): risolve insieme mappa tagliata, salti fra le pill e pagine vuote.
+- «Dal vivo» e «Oggi» uniti in «Oggi», quattro pill (unione di Tiziano, 25/12/2026; nome scelto da noi).
+- Via i pallini neri dei punti critici (Tiziano, 25/12/2026: «orrendi»). Lime in piccole dosi, mai a contatto col nero: per questo il percorso è verde bosco `#4C6E12` e non nero.
+- Nomi delle vie solo da vicino e sempre nell'editor (delegata a noi): da lontano contano segnaposti e percorso.
+- Via l'ingranaggio (Tiziano): le impostazioni sono già in Impostazioni › Reglo Road.
+- Margine laterale 40 px invece di 80, solo in Road (nostra, si vede nelle anteprime): dà spazio alla mappa.
 
-**File toccati**: solo questo piano.
+**Verificato sul prototipo**: a 1440×900 e 1280×800 la pagina non scorre e la mappa è intera; cambiando pill elenchi e mappa restano gli stessi nodi; nessun errore di pagina.
+
+**Da verificare**: fluidità del plastico su una scheda grafica vera (provato solo headless, con grafica simulata). Card della guida in corso e righe di «Oggi» in produzione: su staging non c'erano guide di oggi, viste solo dal codice.
+
+**Dove sono le anteprime**: `/tmp/hiro-anteprime/road-web/` (`ricognizione.md`, `nuovo-A-*`, `nuovo-B-*`, `oggi-X-*`, cartella `proto/`). Sta in `/tmp`: un riavvio del Mac può cancellarla.
+
+**File toccati**: questo piano e `CLAUDE.md` (regole sulle mappe di Road).
