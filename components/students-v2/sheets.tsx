@@ -560,7 +560,7 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
             <IcoChev />
           </button>
         )}
-        <p className={s.legal}>La custodisce l&apos;autoscuola: Reglo non risponde di usi impropri. Se qualcuno entra senza permesso, scrivici.</p>
+        <p className={s.legal}>Custodiscila: Reglo non risponde di usi impropri.</p>
       </>
     ),
   };

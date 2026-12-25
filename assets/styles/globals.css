@@ -939,6 +939,14 @@ body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-ct
   --cta-hover: #000000;
 }
 
+/* Eccezione in una sezione secondaria: la CTA principale di una PAGINA di elenco (Utenti,
+   «Crea utente») è lime come «Nuovo allievo» (Tiziano, 25/12/2026). Avvolge solo il bottone. */
+[data-page-cta] {
+  --cta: var(--brand);
+  --cta-on: var(--brand-on);
+  --cta-hover: var(--brand-hover);
+}
+
 /* ── Riga di tabella o elenco che si tocca o si seleziona (Tiziano, 23/12/2026) ──
    Il fondo di hover e di selezione NON è il fondo della riga: è una lastra che esce di 16 px
    dai due lati e ha gli angoli tondi, così comprende casella e testo e non si taglia mai a

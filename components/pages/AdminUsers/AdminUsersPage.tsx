@@ -307,10 +307,12 @@ export function AdminUsersPage({
             </DropdownMenu>
           )}
           {isAdmin && (
-            <Button type="button" onClick={() => setCreateOpen(true)}>
-              <IconPlus aria-hidden size={20} stroke={1.8} />
-              Crea utente
-            </Button>
+            <span data-page-cta className="contents">
+              <Button type="button" onClick={() => setCreateOpen(true)}>
+                <IconPlus aria-hidden size={20} stroke={1.8} />
+                Crea utente
+              </Button>
+            </span>
           )}
         </div>
         {/* niente contatori sotto il titolo: solo gli inviti, che sono una cosa da fare */}
