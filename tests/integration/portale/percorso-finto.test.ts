@@ -100,6 +100,9 @@ describe("percorso fisso di lettura", () => {
   it("«Richiesta patenti» non disponibile: si salta e si prosegue", async () => {
     const { r } = await giro("patenti-down");
     expect(r.steps[0]).toMatchObject({ step: "2 Richiesta patenti", note: "non disponibile: saltata" });
+    // Pagina vera non ricognita: niente «HOME» inventato nel finto, SUPE saltata (Tiziano, 25/12).
+    expect(r.steps[1]).toMatchObject({ step: "3 SUPE", note: expect.stringMatching(/^saltata/) });
+    expect(r.steps).toHaveLength(2);
     expect(r.outcome).toBe("completo");
   });
 });

@@ -1728,6 +1728,16 @@ function makePercorso(opts: PercorsoOpts) {
         steps.push({ step: "2 Richiesta patenti", path: new URL(page.url()).pathname, status: null, note: down ? "non disponibile: saltata" : undefined });
         log(`PASSO 2 Richiesta patenti${down ? " (non disponibile: saltata)" : ""}`);
         await snapshot(page, "2 Richiesta patenti");
+        if (down) {
+          // La pagina vera «Richiesta patenti non disponibile» non è documentata nelle ricognizioni: non si sa
+          // se abbia «HOME» o la voce di SUPE (la sola pagina «non disponibile» vista, quella di SUPE del 25/12,
+          // non ha nessun link del Portale). Niente link inventati: SUPE si salta e il giro chiude qui.
+          // Da ricognire sul vero: i link di questa pagina (Tiziano, 25/12).
+          steps.push({ step: "3 SUPE", path: new URL(page.url()).pathname, status: null, note: "saltata: Richiesta patenti non disponibile («HOME» da ricognire)" });
+          log("PASSO 3 SUPE saltata (Richiesta patenti non disponibile, «HOME» da ricognire)");
+          outcome = "completo";
+          return;
+        }
 
         // 3. SUPE come Tiziano, senza indirizzi a mano: dal menu di Richiesta patenti
         //    (a) «Sistema Unico Prenotazione Esame» se c'è (scheda sua agganciata), altrimenti
