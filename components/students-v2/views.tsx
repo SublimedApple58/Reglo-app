@@ -477,7 +477,7 @@ export function TodayView({
   const unread = gestionale && !todo && failed;
   const person = (kind: string, p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
     const name = formatStudentName(p, order) || p.name;
-    return <DataRow key={`${kind}:${p.studentId}`} face={<Face name={name} size={48} />} title={name} sub={sub} action={action} onClick={() => onOpen(p.studentId)} />;
+    return <DataRow key={`${kind}:${p.studentId}`} face={<Face name={name} userId={p.studentId} size={48} />} title={name} sub={sub} action={action} onClick={() => onOpen(p.studentId)} />;
   };
   const files = todo
     ? [
