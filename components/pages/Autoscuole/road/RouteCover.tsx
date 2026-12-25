@@ -14,7 +14,7 @@ import type { GeoJSONSource } from "maplibre-gl";
 import { SkBlock } from "@/components/ui/skeleton-v2";
 import { roadApi, type RoadStudentItem } from "@/lib/autoscuole/road/client";
 import { cn } from "@/lib/utils";
-import { lineBounds, toLngLat, useRoadMap } from "./road-map";
+import { lineBounds, ROUTE_HALO, ROUTE_INK, toLngLat, useRoadMap } from "./road-map";
 
 const shots = new Map<string, string>();
 const MAX_SHOTS = 24;
@@ -90,18 +90,18 @@ function LiveMap({ item }: { item: RoadStudentItem }) {
       map.addSource("cover", { type: "geojson", data: route });
       map.addSource("cover-ends", { type: "geojson", data: ends });
       const layout = { "line-cap": "round" as const, "line-join": "round" as const };
-      map.addLayer({ id: "cover-c", type: "line", source: "cover", layout, paint: { "line-color": "#ffffff", "line-width": 8 } });
-      map.addLayer({ id: "cover-l", type: "line", source: "cover", layout, paint: { "line-color": "#222222", "line-width": 3.5 } });
-      // partenza vuota, arrivo pieno: come sulle mappe di Road, niente lime
+      map.addLayer({ id: "cover-c", type: "line", source: "cover", layout, paint: { "line-color": ROUTE_HALO, "line-width": 7 } });
+      map.addLayer({ id: "cover-l", type: "line", source: "cover", layout, paint: { "line-color": ROUTE_INK, "line-width": 3.4 } });
+      // partenza vuota, arrivo lime col bordo bianco: come sulle mappe di Road
       map.addLayer({
         id: "cover-e",
         type: "circle",
         source: "cover-ends",
         paint: {
           "circle-radius": 5,
-          "circle-color": ["case", ["==", ["get", "end"], 0], "#ffffff", "#222222"],
+          "circle-color": ["case", ["==", ["get", "end"], 0], "#ffffff", "#C8F169"],
           "circle-stroke-width": 2.5,
-          "circle-stroke-color": ["case", ["==", ["get", "end"], 0], "#222222", "#ffffff"],
+          "circle-stroke-color": ["case", ["==", ["get", "end"], 0], ROUTE_INK, "#ffffff"],
         },
       });
     }

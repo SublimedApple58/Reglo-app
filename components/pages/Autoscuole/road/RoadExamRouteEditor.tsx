@@ -33,7 +33,7 @@ import { Btn } from "@/components/agenda-v3/kit";
 import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
-import { addHtmlMarker, htmlElement, lineBounds, placeMarkerElement, toLngLat, useRoadMap } from "./road-map";
+import { addHtmlMarker, htmlElement, lineBounds, placeMarkerElement, ROUTE_HALO, ROUTE_INK, ROUTE_SOFT, routeWidth, toLngLat, useRoadMap } from "./road-map";
 import { km, ROAD_MAP_BOX_CLASS, RoadMapFallback, RoadMarkerStyles, ZoomControls } from "./road-ui";
 import { roadBase, roadViewHref, safeBack } from "./road-nav";
 import { RoadBackLink } from "./road-nav-ui";
@@ -270,7 +270,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
 
   // ── mappa ──
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const { handle, failed } = useRoadMap(containerRef, { center: FALLBACK_CENTER, zoom: 13 });
+  const { handle, failed } = useRoadMap(containerRef, { center: FALLBACK_CENTER, zoom: 13, relief: true });
   const markersRef = React.useRef(new Map<string, MlMarker>());
   const baseMarkerRef = React.useRef<MlMarker | null>(null);
   const fittedRef = React.useRef(false);
@@ -309,7 +309,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           source: "er-legs",
           filter: ["==", ["get", "snapped"], true],
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#ffffff", "line-width": 11 },
+          paint: { "line-color": ROUTE_HALO, "line-width": routeWidth(8) },
         });
         map.addLayer({
           id: "er-legs",
@@ -317,7 +317,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           source: "er-legs",
           filter: ["==", ["get", "snapped"], true],
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#222222", "line-width": 5.5 },
+          paint: { "line-color": ROUTE_INK, "line-width": routeWidth(4) },
         });
         map.addLayer({
           id: "er-legs-p",
@@ -325,7 +325,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
           source: "er-legs",
           filter: ["==", ["get", "snapped"], false],
           layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": "#6a6a6a", "line-width": 3.5, "line-dasharray": [1.2, 1.6] },
+          paint: { "line-color": ROUTE_SOFT, "line-width": 3.5, "line-dasharray": [1.2, 1.6] },
         });
         map.addLayer({
           id: "er-hit",

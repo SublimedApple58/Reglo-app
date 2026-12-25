@@ -19,6 +19,7 @@ import {
   placeMarkerElement,
   raiseRoute,
   removeRoute,
+  ROUTE_INK,
   toLngLat,
   upsertRoute,
   useRoadMap,
@@ -28,8 +29,6 @@ import {
   formatPlate,
   groupLine,
   hhmm,
-  initials,
-  instructorTint,
   km,
   LiveDot,
   minutesBetween,
@@ -176,7 +175,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
 
   // ── mappa ─────────────────────────────────────────────────────────────────
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const { handle, failed } = useRoadMap(containerRef, { center: ITALY, zoom: 5 });
+  const { handle, failed } = useRoadMap(containerRef, { center: ITALY, zoom: 5, relief: true });
   const mapSettled = useMapSettled(Boolean(handle) || failed);
   useRoadReady("live", (live !== null || loadError !== null) && mapSettled);
   const carsRef = React.useRef(new Map<string, CarEntry>());
@@ -213,8 +212,8 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
         `road-s-${s.id}`,
         line,
         selected
-          ? { width: 6.5, color: "#222222", opacity: 1 }
-          : { width: 4.5, color: instructorTint(s.lesson.instructor), opacity: 0.55 },
+          ? { width: 4, color: ROUTE_INK, opacity: 1 }
+          : { width: 3.4, color: ROUTE_INK, opacity: 0.9 },
       );
     }
     if (selectedId) raiseRoute(map, `road-s-${selectedId}`);
@@ -226,7 +225,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
     // sede
     if (live.base && !baseRef.current) {
       const el = htmlElement(
-        `<div class="road-sede"><img src="${ROAD_IMAGES.base}" alt=""><span>${escapeHtml(live.base.name)}</span></div>`,
+        `<div class="road-sede"><img src="${ROAD_IMAGES.base}" alt=""></div>`,
       );
       baseRef.current = addHtmlMarker(handle, toLngLat(live.base), el, "bottom");
     }
@@ -267,7 +266,6 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
     for (const s of sessions) {
       const at = carPosition(s, tracks.get(s.id), snapRef.current.line(s.id));
       if (!at) continue;
-      const tint = instructorTint(s.lesson.instructor);
       // REG-801: un mezzo per gruppo, «Chiara · Gruppo 3» (in auto col nome di chi guida).
       const label = s.lesson.group
         ? carLabel(s.lesson.instructor?.name, s.lesson.group.driver?.name ?? `Gruppo ${s.lesson.group.participantCount}`)
@@ -276,7 +274,7 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
       let car = carsRef.current.get(s.id);
       if (!car) {
         const el = htmlElement(
-          `<div class="road-car"><div class="halo"></div><div class="body"><img src="${roadCarImages(s.lesson.carColor).top}" alt=""></div><div class="lab"><i></i><span></span></div></div>`,
+          `<div class="road-car"><div class="halo"></div><div class="body"><img src="${roadCarImages(s.lesson.carColor).top}" alt=""></div><div class="lab"><span></span></div></div>`,
         );
         el.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -294,8 +292,6 @@ export function RoadLiveView({ onOpen, active = true }: { onOpen: (sessionId: st
       const carSrc = roadCarImages(s.lesson.carColor).top;
       if (carImg.getAttribute("src") !== carSrc) carImg.setAttribute("src", carSrc);
       const lab = car.el.querySelector(".lab") as HTMLElement;
-      (lab.querySelector("i") as HTMLElement).style.background = tint;
-      (lab.querySelector("i") as HTMLElement).textContent = initials(s.lesson.instructor?.name);
       (lab.querySelector("span") as HTMLElement).textContent = label;
       car.el.classList.toggle("sel", selected);
       // REG-695: segnale perso → auto grigia, senza alone.

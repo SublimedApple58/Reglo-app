@@ -287,7 +287,7 @@ export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => v
  * semitrasparente), e gli stili dei marker HTML (`.road-*`).
  */
 export const ROAD_MAP_BOX_CLASS = cn(
-  "relative overflow-hidden rounded-card bg-[#f7f7f7]",
+  "relative overflow-hidden rounded-card bg-[#f4ebdc] [&_.maplibregl-map]:!font-[inherit]",
   "[&_.maplibregl-ctrl-attrib]:!m-2 [&_.maplibregl-ctrl-attrib]:!rounded-[10px] [&_.maplibregl-ctrl-attrib]:!bg-white/80",
   "[&_.maplibregl-ctrl-attrib]:!text-[10.5px] [&_.maplibregl-ctrl-attrib]:!leading-[16px] [&_.maplibregl-ctrl-attrib]:!text-[#555]",
   "[&_.maplibregl-ctrl-attrib_a]:!text-[#555]",
@@ -298,27 +298,27 @@ export function RoadMarkerStyles() {
   return (
     <style>{`
 .road-car{width:0;height:0}
-.road-car .halo{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(17,17,17,.16) 0%,rgba(17,17,17,.06) 45%,rgba(17,17,17,0) 70%);pointer-events:none}
+.road-car .halo{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;background:rgba(200,241,105,.5);box-shadow:0 0 0 3px #fff;opacity:0;animation:road-pulse 2.6s cubic-bezier(.2,0,0,1) infinite;pointer-events:none}
+@keyframes road-pulse{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.25);opacity:0}}
 .road-car .body{position:absolute;left:-15px;top:-23px;width:30px;height:46px;cursor:pointer}
-.road-car .body img{width:30px;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.28))}
-.road-car .lab{position:absolute;left:0;top:-42px;transform:translate(-50%,-50%);white-space:nowrap;height:30px;padding:0 11px 0 4px;border-radius:15px;background:#fff;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.14);color:#111;cursor:pointer;font-family:inherit}
-.road-car .lab i{width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:9.5px;font-weight:600;display:grid;place-items:center}
-.road-car.sel .lab{background:#111;color:#fff;z-index:2}
+.road-car .body img{width:30px;display:block;filter:drop-shadow(0 4px 4px rgba(60,44,12,.35))}
+.road-car .lab{position:absolute;left:0;top:32px;transform:translateX(-50%);white-space:nowrap;padding:8px 12px;border-radius:12px;background:#fff;font-size:14px;line-height:18px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.035),0 6px 24px rgba(60,44,12,.18);color:#222;cursor:pointer;font-family:inherit}
 .road-car .body img,.road-car .halo{transition:filter .3s ease-out,opacity .3s ease-out}
 .road-car.stale .body img{filter:grayscale(1) drop-shadow(0 4px 4px rgba(0,0,0,.2));opacity:.6}
-.road-car.stale .halo{opacity:0}
-.road-sg{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.16)}
-.road-sg img{width:24px;height:24px;object-fit:contain}
-.road-sg.good{box-shadow:0 0 0 2.5px #16a34a,0 2px 8px rgba(0,0,0,.16)}
-.road-sg.bad{box-shadow:0 0 0 2.5px #dc2626,0 2px 8px rgba(0,0,0,.16)}
+.road-car.stale .halo{animation:none;opacity:0}
+.road-sg{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(60,44,12,.28)}
+.road-sg img{width:26px;height:26px;object-fit:contain}
+.road-sg.good::after,.road-sg.bad::after{content:"";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;background:#3f9a4c}
+.road-sg.bad::after{background:#c13515}
 .road-num{display:flex;align-items:center;gap:4px;transform:translateY(-22px)}
-.road-num b{width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:12.5px;font-weight:600;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit}
+.road-num b{width:26px;height:26px;border-radius:50%;background:#fff;color:#222;font-size:12.5px;font-weight:600;display:grid;place-items:center;box-shadow:0 2px 8px rgba(60,44,12,.28);font-family:inherit}
 .road-sede{display:flex;flex-direction:column;align-items:center}
-.road-sede img{width:58px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.road-sede img{width:64px;filter:drop-shadow(0 5px 5px rgba(60,44,12,.22))}
 .road-sede.small img{width:46px}
-.road-sede span{margin-top:-2px;height:26px;padding:0 10px;border-radius:13px;background:#111;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;white-space:nowrap;font-family:inherit}
-.road-start{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid #111;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.road-stop{width:12px;height:12px;border-radius:50%;background:#111;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+/* partenza vuota, arrivo lime: il bordo bianco tiene il lime staccato dalla grafite */
+.road-start{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #5b5a57;box-shadow:0 0 0 2px #fff,0 1px 5px 2px rgba(60,44,12,.3)}
+.road-end{width:20px;height:20px;border-radius:50%;background:#c8f169;border:4px solid #fff;box-shadow:0 1px 6px rgba(60,44,12,.42)}
+.road-stop{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(60,44,12,.45)}
 .road-luogo{display:flex;flex-direction:column;align-items:center;transform:translateY(15px);pointer-events:none}
 .road-luogo .pin{width:30px;height:30px;border-radius:50%;background:#fff;color:#3a3a3a;display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(17,17,17,.1),0 2px 8px rgba(0,0,0,.16)}
 .road-luogo .pin svg{width:16px;height:16px}

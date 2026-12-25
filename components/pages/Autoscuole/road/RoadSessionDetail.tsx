@@ -32,6 +32,8 @@ import {
   htmlElement,
   lineBounds,
   removeRoute,
+  ROUTE_INK,
+  ROUTE_SOFT,
   toLngLat,
   upsertExtents,
   upsertRoute,
@@ -219,7 +221,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
 
   // ── mappa ──
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const { handle, failed } = useRoadMap(containerRef, { center: [45.07, 7.68], zoom: 13 });
+  const { handle, failed } = useRoadMap(containerRef, { center: [45.07, 7.68], zoom: 13, relief: true });
   const markersRef = React.useRef<MlMarker[]>([]);
   const fittedRef = React.useRef(false);
   // Su/giù cambia guida senza smontare la pagina: si riparte da zero.
@@ -240,8 +242,8 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     const coords = detail.track.map((p) => toLngLat([p[0], p[1]]));
     // REG-801: con un allievo scelto l'uscita resta in chiaro e i suoi tratti sono pieni.
     const segs = share ? share.segments.map((g) => g.map((p) => toLngLat([p[0], p[1]]))) : [];
-    if (coords.length >= 2) upsertRoute(map, "road-detail", coords, { width: 6, color: share ? "#c3bcae" : "#222222", opacity: 1 });
-    segs.forEach((g, i) => upsertRoute(map, `road-seg-${i}`, g, { width: 6, color: "#222222", opacity: 1 }));
+    if (coords.length >= 2) upsertRoute(map, "road-detail", coords, { width: 4, color: share ? ROUTE_SOFT : ROUTE_INK, opacity: 1 });
+    segs.forEach((g, i) => upsertRoute(map, `road-seg-${i}`, g, { width: 4, color: ROUTE_INK, opacity: 1 }));
     for (let i = segs.length; i < segCountRef.current; i++) removeRoute(map, `road-seg-${i}`);
     segCountRef.current = segs.length;
     // R7: i tratti delle segnalazioni «zona» sopra la linea.
@@ -266,6 +268,9 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
           "bottom",
         ),
       );
+    }
+    if (detail.status !== "active" && coords.length > 1) {
+      markersRef.current.push(addHtmlMarker(handle, coords[coords.length - 1], htmlElement(`<div class="road-end"></div>`)));
     }
     shown.forEach((m, i) => {
       const el = htmlElement(
@@ -422,10 +427,10 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
     const { map } = handle;
     const track: LatLng[] = detail.track.map((p) => [p[0], p[1]]);
     const coords = track.map(toLngLat);
-    upsertRoute(map, "road-detail", coords, { width: 6, color: "#c3bcae", opacity: 1 });
+    upsertRoute(map, "road-detail", coords, { width: 4, color: ROUTE_SOFT, opacity: 1 });
     markersRef.current.forEach((m) => (m.getElement().style.visibility = "hidden"));
     const drawSel = (t: Trim) =>
-      upsertRoute(map, "road-trim", coords.slice(t.a, t.b + 1), { width: 6, color: "#222222", opacity: 1 });
+      upsertRoute(map, "road-trim", coords.slice(t.a, t.b + 1), { width: 4, color: ROUTE_INK, opacity: 1 });
     drawSel(trimRef.current!);
     // Tutto il tracciato in vista, sopra la card del tratto.
     const bounds = lineBounds(handle.lib, coords);
@@ -467,7 +472,7 @@ export function RoadSessionDetail({ sessionId, from }: { sessionId: string; from
       // Uscendo dalla pagina la mappa è già stata smontata: niente da ripristinare.
       try {
         removeRoute(map, "road-trim");
-        upsertRoute(map, "road-detail", coords, { width: 6, color: "#222222", opacity: 1 });
+        upsertRoute(map, "road-detail", coords, { width: 4, color: ROUTE_INK, opacity: 1 });
       } catch {
         /* mappa già rimossa */
       }

@@ -5,13 +5,14 @@ import { cn } from "@/lib/utils";
 /**
  * La miniatura di un percorso Road, IDENTICA a quella dell'app dell'allievo
  * (`RouteTile` + `MiniMapBackdrop` di reglo-mobile, Tiziano 13/12/2026): una
- * mappa minimale inventata, chiarissima, e sopra il tracciato nero col bordo
- * bianco, partenza vuota e arrivo pieno. Mai mappe vere né snapshot nelle liste: è un SVG,
+ * mappa minimale inventata, chiarissima, e sopra il tracciato grafite col bordo
+ * bianco, partenza vuota e arrivo lime (come sulle mappe di Road, 25/12/2026). Mai mappe vere né snapshot nelle liste: è un SVG,
  * si disegna subito. Le misure sono quelle del mobile su un lato di 64 e
  * crescono in proporzione (`k`).
  */
 
-const MAP = { bg: "#F7F7F4", casing: "#E7E6E0", road: "#FFFFFF", park: "#E2F0D6", water: "#DCEFEC" };
+const MAP = { bg: "#F5EDE0", casing: "#E8DCC6", road: "#FFFFFF", park: "#CFE4B0", water: "#B5DFDA" };
+const INK = "#5B5A57";
 const MAJOR = "M-6 48C18 42 40 30 70 20";
 const MINORS = "M20 -6C22 20 25 44 28 70M-6 14C20 12 44 8 70 4";
 const FLIP = [undefined, "translate(64 0) scale(-1 1)", "translate(0 64) scale(1 -1)"];
@@ -91,10 +92,10 @@ export const RouteTile = React.memo(function RouteTile({
         </g>
       </g>
       <path d={r.d} stroke="#FFFFFF" strokeWidth={7 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      <path d={r.d} stroke="#222222" strokeWidth={3 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {/* partenza vuota e arrivo pieno, come sulle mappe di Road: niente lime (Tiziano, 23/12/2026) */}
-      <circle cx={r.start[0]} cy={r.start[1]} r={3.6 * k} fill="#FFFFFF" stroke="#222222" strokeWidth={2 * k} />
-      <circle cx={r.end[0]} cy={r.end[1]} r={4.4 * k} fill="#222222" stroke="#FFFFFF" strokeWidth={2 * k} />
+      <path d={r.d} stroke={INK} strokeWidth={2.6 * k} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      {/* il lime solo nel punto d'arrivo, staccato dalla linea dal bordo bianco */}
+      <circle cx={r.start[0]} cy={r.start[1]} r={3.6 * k} fill="#FFFFFF" stroke={INK} strokeWidth={2 * k} />
+      <circle cx={r.end[0]} cy={r.end[1]} r={4.4 * k} fill="#C8F169" stroke="#FFFFFF" strokeWidth={2 * k} />
     </svg>
   );
 });

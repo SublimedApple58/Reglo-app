@@ -32,6 +32,9 @@ import {
   escapeHtml,
   htmlElement,
   lineBounds,
+  ROUTE_HALO,
+  ROUTE_SOFT,
+  routeWidth,
   toLngLat,
   upsertExtents,
   useRoadMap,
@@ -203,7 +206,7 @@ export function RoadHotspotsView({
 
   // ── mappa ──
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const { handle, failed } = useRoadMap(containerRef, { center: [45.07, 7.68], zoom: 13 });
+  const { handle, failed } = useRoadMap(containerRef, { center: [45.07, 7.68], zoom: 13, relief: true });
   const mapSettled = useMapSettled(Boolean(handle) || failed);
   const pinsRef = React.useRef<Map<string, { marker: MlMarker; el: HTMLElement }>>(new Map());
   const fitKeyRef = React.useRef<string | null>(null);
@@ -464,7 +467,7 @@ function drawExamRoutes(handle: RoadMapHandle, routes: RoadExamRoute[]) {
       type: "line",
       source: EXAM_SRC,
       layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": "#ffffff", "line-width": 6, "line-opacity": 0.9 },
+      paint: { "line-color": ROUTE_HALO, "line-width": routeWidth(6), "line-opacity": 0.85 },
     },
     before,
   );
@@ -474,7 +477,7 @@ function drawExamRoutes(handle: RoadMapHandle, routes: RoadExamRoute[]) {
       type: "line",
       source: EXAM_SRC,
       layout: { "line-cap": "butt", "line-join": "round" },
-      paint: { "line-color": "#3a3a3a", "line-width": 2.5, "line-dasharray": [2.2, 1.6] },
+      paint: { "line-color": ROUTE_SOFT, "line-width": routeWidth(2.6), "line-dasharray": [2.2, 1.6] },
     },
     before,
   );
