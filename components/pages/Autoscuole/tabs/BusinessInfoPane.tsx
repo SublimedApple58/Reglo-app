@@ -11,7 +11,8 @@ import { Camera } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { Button, buttonVariants } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { companyAtom } from "@/atoms/company.store";
 import { updateCompanyName } from "@/lib/actions/company.actions";
 import { updateProfile } from "@/lib/actions/user.actions";
@@ -167,7 +168,7 @@ export function BusinessInfoPane() {
   return (
     <div>
       {/* ── Foto profilo ── */}
-      <div className="mb-10 flex justify-start">
+      <div className="mb-4 flex justify-start">
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
@@ -218,7 +219,7 @@ export function BusinessInfoPane() {
             >
               {isEditing ? (
                 <div className="w-full">
-                  <p className="mb-2.5 text-base font-normal text-[#222222]">{field.label}</p>
+                  <p className="mb-2.5 text-[16px] font-semibold leading-5 text-ink">{field.label}</p>
                   <input
                     autoFocus
                     value={draft}
@@ -251,20 +252,14 @@ export function BusinessInfoPane() {
                   </div>
                 </div>
               ) : (
-                <div className="flex w-full items-start justify-between">
-                  <div>
-                    <p className="text-base font-normal text-[#222222]">{field.label}</p>
-                    <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
+                <div className="flex w-full items-start justify-between gap-6">
+                  <div className="min-w-0">
+                    <p className="text-[16px] font-semibold leading-5 text-ink">{field.label}</p>
+                    <p className="mt-1 text-[14px] leading-[18px] text-ink-2">
                       {hasValue ? field.value : "Non fornito"}
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => startEdit(field)}
-                    className={buttonVariants({ variant: "secondary", size: "sm", className: "ml-6" })}
-                  >
-                    {hasValue ? "Modifica" : "Aggiungi"}
-                  </button>
+                  <RowLink onClick={() => startEdit(field)}>{hasValue ? "Modifica" : "Aggiungi"}</RowLink>
                 </div>
               )}
             </div>
@@ -275,8 +270,8 @@ export function BusinessInfoPane() {
         <div className="border-b border-[#ebebeb] py-6">
           <div className="flex w-full items-start justify-between">
             <div>
-              <p className="text-base font-normal text-[#222222]">Indirizzo email</p>
-              <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
+              <p className="text-[16px] font-semibold leading-5 text-ink">Indirizzo email</p>
+              <p className="mt-1 text-[14px] leading-[18px] text-ink-2">
                 {profile?.email ? maskEmail(profile.email) : "Non fornito"}
               </p>
             </div>

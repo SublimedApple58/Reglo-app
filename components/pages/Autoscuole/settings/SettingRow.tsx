@@ -10,8 +10,8 @@ export const SETTING_SELECT_TRIGGER_CLASS =
   "h-12 max-w-full rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] font-normal text-[#222222] shadow-clay-sink focus:ring-0 focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus";
 
 /**
- * Riga setting flat (stile lista Airbnb): titolo 16 regolare + descrizione grigia 14,
- * toggle grande a destra. Solo il toggle è cliccabile.
+ * Riga setting flat (stile lista Airbnb): titolo 16/600 + descrizione grigia 14,
+ * toggle a destra. Solo il toggle è cliccabile.
  *
  * `stack` (REG-780): sotto i 640px il controllo va a tutta riga sotto il
  * testo, così una select non tronca il valore.
@@ -48,7 +48,7 @@ export function SettingRow({
       )}
     >
       <div className="min-w-0">
-        <div className="flex items-center gap-1.5 text-[16px] font-normal text-[#222222]">
+        <div className="flex items-center gap-1.5 text-[16px] font-semibold leading-5 text-ink">
           {title}
           {titleExtra}
         </div>

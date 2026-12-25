@@ -10,9 +10,10 @@ import { LineIcon } from "@/components/ui/line-icon";
 import { DataBody, DataList, DataRow, DataTable, PersonCell } from "@/components/ui/v2/data";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { CloseGlyph, EmptyState } from "@/components/ui/v2";
-import { FilterChip } from "@/components/ui/v2/filter-chip";
+import { IcoDots, IconBtn } from "@/components/agenda-v3/kit";
+import { UserFilters, type UserSort } from "@/components/pages/AdminUsers/UserFilters";
 import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR } from "@/components/ui/v2/menu";
-import { IconCheck, IconChevronLeft, IconChevronRight, IconDots, IconPlus, IconArrowsSort } from "@tabler/icons-react";
+import { IconChevronLeft, IconChevronRight, IconPlus } from "@tabler/icons-react";
 import { DetailPanel } from "@/components/ui/detail-panel";
 import { AdminUsersInviteDialog } from "@/components/pages/AdminUsers/AdminUsersInviteDialog";
 import { AdminUsersCreateDialog } from "@/components/pages/AdminUsers/AdminUsersCreateDialog";
@@ -113,9 +114,6 @@ const panelInputClass =
 
 // ─── Main component ──────────────────────────────────────────────────────────
 
-/** Comando solo icona della testata, nudo come la lente. */
-const ICON_BTN = "grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-[#f7f7f7]";
-
 export function AdminUsersPage({
   users,
   page,
@@ -131,7 +129,7 @@ export function AdminUsersPage({
   total: number;
   initialQuery: string;
   roleFilter: AutoscuolaRole | null;
-  sort: "recent" | "name";
+  sort: UserSort;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -218,10 +216,10 @@ export function AdminUsersPage({
     });
   };
 
-  const toggleSort = () => {
+  const setSort = (next: UserSort) => {
     pushParams((params) => {
-      if (sort === "name") params.delete("sort");
-      else params.set("sort", "name");
+      if (next === "name") params.set("sort", "name");
+      else params.delete("sort");
       params.set("page", "1");
     });
   };
@@ -260,12 +258,7 @@ export function AdminUsersPage({
         {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
         <div className="flex min-h-12 items-center gap-3 max-sm:flex-wrap max-sm:gap-2">
           <h1 className="mr-1 whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
-          {/* scelte attive: accanto al titolo sul desktop, in fila con i comandi sul telefono; la tabella non si sposta */}
-          <div className={cn("mr-auto flex items-center gap-2 max-sm:order-6 max-sm:mr-0", searching && "max-sm:hidden")}>
-            {roleFilter ? <FilterChip label={ROLE_LABELS[roleFilter]} onRemove={() => setRoleFilter(null)} /> : null}
-            {sort === "name" ? <FilterChip label="A-Z" onRemove={toggleSort} /> : null}
-          </div>
-          <span aria-hidden className="mr-auto hidden max-sm:block" />
+          <span aria-hidden className="mr-auto" />
           {/* sul telefono due righe: titolo e azioni, poi ricerca e filtri */}
           <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
           <ExpandingSearch
@@ -280,49 +273,21 @@ export function AdminUsersPage({
             placeholder="Cerca per nome o email"
             ariaLabel="Cerca utenti"
           />
-          <button
-            type="button"
-            onClick={toggleSort}
-            aria-pressed={sort === "name"}
-            aria-label={sort === "name" ? "Ordina dai più recenti" : "Ordina dalla A alla Z"}
-            title={sort === "name" ? "Ordina dai più recenti" : "Ordina dalla A alla Z"}
-            className={cn(ICON_BTN, "max-sm:order-4", searching && "max-sm:hidden")}
-          >
-            <IconArrowsSort aria-hidden size={22} stroke={1.6} />
-          </button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button type="button" aria-label="Filtra per ruolo" title="Filtri" className={cn(ICON_BTN, "max-sm:order-5", searching && "max-sm:hidden")}>
-                <LineIcon name="sliders" size={22} />
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[240px]")}>
-              {ROLE_OPTIONS.map((role) => (
-                <DropdownMenuItem
-                  key={role}
-                  onClick={() => setRoleFilter(roleFilter === role ? null : role)}
-                  className={cn(MENU_ITEM, roleFilter === role && "font-medium")}
-                >
-                  <span className="flex-1">{ROLE_LABELS[role]}</span>
-                  {roleFilter === role && <IconCheck aria-hidden size={20} stroke={1.8} />}
-                </DropdownMenuItem>
-              ))}
-              {roleFilter && (
-                <>
-                  <DropdownMenuSeparator className={MENU_SEPARATOR} />
-                  <DropdownMenuItem onClick={() => setRoleFilter(null)} className={MENU_ITEM}>
-                    Tutti i ruoli
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <span className={cn("max-sm:order-4", searching && "max-sm:hidden")}>
+            <UserFilters
+              sort={sort}
+              onSort={setSort}
+              role={roleFilter}
+              onRole={setRoleFilter}
+              roles={ROLE_OPTIONS.map((value) => ({ value, label: ROLE_LABELS[value] }))}
+            />
+          </span>
           {isAdmin && (
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button type="button" variant="secondary" size="iconLg" aria-label="Altre azioni">
-                  <IconDots aria-hidden size={22} stroke={1.6} />
-                </Button>
+                <IconBtn label="Altre azioni">
+                  <IcoDots />
+                </IconBtn>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[260px]")}>
                 <DropdownMenuItem onClick={() => setInviteOpen(true)} className={MENU_ITEM}>

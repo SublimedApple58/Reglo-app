@@ -58,7 +58,7 @@ export function VoiceInactiveState({ hideTitle }: { hideTitle?: boolean } = {}) 
           height={96}
           className="mb-5 select-none object-contain"
         />
-        {hideTitle ? null : <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Segretaria</h2>}
+        {hideTitle ? null : <h2 className="text-t-step tracking-normal text-ink">Segretaria</h2>}
         <p className="mt-2 max-w-[420px] text-[18px] leading-6 text-ink-2 [text-wrap:pretty]">
           Risponde al telefono al posto tuo, 24 ore su 24.
         </p>

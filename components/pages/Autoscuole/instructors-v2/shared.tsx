@@ -106,7 +106,10 @@ export const IcoCopy = ({ size = 18 }: { size?: number }) =>
 export const IcoChevL = ({ size = 18 }: { size?: number }) => svg(<path d="m15 18-6-6 6-6" />, size);
 export const IcoChevR = ({ size = 18 }: { size?: number }) => svg(<path d="m9 18 6-6-6-6" />, size);
 
-/** Comando delle righe (Modifica, Rimuovi…): bottone secondario grigio come il mobile (mai testo sottolineato, Tiziano 22/12/2026), coi tre puntini mentre lavora. */
+/** Il bersaglio resta alto 44: si allarga sopra e sotto senza spostare la riga. */
+export const ROW_LINK = "relative text-[14px] font-semibold leading-5 before:absolute before:-inset-x-2 before:-inset-y-3";
+
+/** Comando delle righe (Modifica, Rimuovi…): link sottolineato 14/600, come le Impostazioni account di Airbnb (Tiziano, 25/12/2026); coi tre puntini mentre lavora. */
 export function RowLink({
   children,
   onClick,
@@ -121,7 +124,7 @@ export function RowLink({
   disabled?: boolean;
 }) {
   return (
-    <Button type="button" variant="secondary" size="sm" onClick={onClick} loading={busy} disabled={disabled} className={className}>
+    <Button type="button" variant="link" size="bare" onClick={onClick} loading={busy} disabled={disabled} className={cn(ROW_LINK, className)}>
       {children}
     </Button>
   );

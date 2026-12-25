@@ -294,7 +294,7 @@ export function RoadSettingsPane() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={CUSTOM_MARKER_SYMBOL} alt="" className="size-10 shrink-0 object-contain" draggable={false} />
-            <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-[#222222]">{item.label}</span>
+            <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-ink">{item.label}</span>
             <RowLink onClick={() => openPanel({ kind: "rename", id: item.id })} disabled={removing === item.id}>
               Rinomina
             </RowLink>

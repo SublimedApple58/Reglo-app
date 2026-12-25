@@ -2,7 +2,7 @@
 
 import { readSettings } from "@/lib/autoscuole/settings-read";
 import { releaseSettingsCover } from "@/lib/ui/section-nav";
-import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { PaneSkeleton, SETTINGS_COLUMN, SETTINGS_NAV_ROW, SETTINGS_ROWS_FIRST } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { Reveal } from "@/components/ui/skeleton-v2";
 import { setInstructorColor } from "@/components/ui/instructor-colors-store";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
@@ -1750,7 +1750,7 @@ export function AutoscuoleResourcesPage({
           contenuto centrato nello spazio rimanente — regge ogni larghezza schermo. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* ── Sidebar ── */}
-          <div className="min-h-0 shrink-0 lg:w-[clamp(360px,27.8vw,476px)] lg:overflow-y-auto lg:border-r lg:border-[#ebebeb] lg:pb-12 lg:pl-[67px] lg:pr-10 lg:pt-[33px] xl:pr-[67px]">
+          <div className="min-h-0 shrink-0 lg:w-[clamp(360px,27.8vw,476px)] lg:overflow-y-auto lg:border-r lg:border-line lg:px-10 lg:pb-12 lg:pt-9 xl:px-[67px]">
             {/* REG-778: sotto lg le sezioni sono una tab bar come le altre. */}
             <UnderlineTabs
               ariaLabel="Sezioni delle impostazioni"
@@ -1761,7 +1761,7 @@ export function AutoscuoleResourcesPage({
               onChange={goToPane}
             />
             {/* Piano ui/009: navigazione laterale da desktop, senza la card del profilo del telefono. */}
-            <h1 className="mb-2 hidden text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink lg:block">Impostazioni</h1>
+            <h1 className="hidden text-t-step tracking-normal text-ink lg:block">Impostazioni</h1>
             {/* Lista piatta come le Impostazioni di Airbnb (Tiziano, 23/12/2026): nessun titolo di gruppo. */}
             <nav className="hidden lg:block" aria-label="Sezioni">
               <ListSection nav className="mt-6">
@@ -1773,7 +1773,7 @@ export function AutoscuoleResourcesPage({
                     onClick={() => goToPane(pane.key)}
                     aria-current={configTab === pane.key ? "page" : undefined}
                     chevron={false}
-                    className={cn("mx-0 min-h-[46px] w-full gap-[15px] px-[18px] py-2", configTab === pane.key && "bg-fill font-medium hover:bg-fill")}
+                    className={cn(SETTINGS_NAV_ROW, configTab === pane.key && "bg-fill hover:bg-fill [&_span]:font-semibold")}
                   />
                 ))}
               </ListSection>
@@ -1782,12 +1782,12 @@ export function AutoscuoleResourcesPage({
 
           {/* ── Content ── */}
           <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
-            {/* Istruttori e Veicoli: elenco a tutta larghezza, la scheda si apre nel dialog. */}
-            <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:pb-12", configTab === "instructors" || configTab === "vehicles" ? "max-w-[1120px] lg:pt-7" : "max-w-[860px] lg:pt-[33px]")}>
+            {/* Una sola colonna da 695 per tutti i riquadri: il titolo non salta da una voce all'altra. */}
+            <div className={SETTINGS_COLUMN}>
             {/* Istruttori e Veicoli v2 disegnano da sé la testata (titolo + ricerca e CTA). */}
             {!(configTab === "instructors" && (instructorsDetailOpen || !paneLocked)) &&
               !(configTab === "vehicles" && !paneLocked) && (
-              <h2 className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-foreground">
+              <h2 className={`text-t-step tracking-normal text-ink ${SETTINGS_ROWS_FIRST.has(configTab) ? "" : "mb-6"}`}>
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
             )}

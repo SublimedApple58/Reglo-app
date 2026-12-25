@@ -7,7 +7,6 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import { useAtomValue, useSetAtom } from "jotai";
 import { useSession } from "next-auth/react";
-import { IconCamera, IconDownload } from "@tabler/icons-react";
 
 import { userAvatarUrlAtom, userRefreshAtom, userSessionAtom } from "@/atoms/user.store";
 import { companyAtom } from "@/atoms/company.store";
@@ -16,7 +15,9 @@ import { LoadingDots } from "@/components/ui/loading-dots";
 import { LineIcon } from "@/components/ui/line-icon";
 import { Icon3D } from "@/components/ui/v2/icon-3d";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { EmptyState, ListRow, ListSection } from "@/components/ui/v2";
+import { EmptyState } from "@/components/ui/v2";
+import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { Input } from "@/components/ui/input";
 import {
   Dialog,
@@ -37,12 +38,9 @@ import { BILLING_PERIOD_SUFFIX, formatEuroCents } from "@/lib/company-plan";
 import { Button } from "@/components/ui/button";
 
 /**
- * «Il tuo profilo» = la tab «Tu» dell'app mobile (`MoreScreen`): in testa la
- * card protagonista del Profilo di Airbnb (`ProfileHeroCard`: volto con il
- * tondino lime che cambia la foto, nome 25/600, autoscuola in grigio), sotto
- * le righe dell'account (`ListSection`/`ListRow`). La password si reimposta in
- * un dialog con il codice di 6 cifre via email (stessi endpoint del mobile
- * `/api/mobile/auth/password-reset`).
+ * «Il tuo profilo»: le righe etichetta/valore di Airbnb, come gli altri riquadri. La
+ * password si reimposta in un dialog con il codice di 6 cifre via email (stessi
+ * endpoint del mobile `/api/mobile/auth/password-reset`).
  */
 export function ProfiloPane() {
   const toast = useFeedbackToast();
@@ -173,37 +171,31 @@ export function ProfiloPane() {
         className="hidden"
         onChange={handleAvatarChange}
       />
-      {/* La card del profilo sta in testa alla colonna «Tu»: qui le sezioni del Profilo mobile. */}
-      <ListSection title="Contatti" first className="v2-enter">
-        <ListRow
-          leading={
-            <span className="relative block size-12 shrink-0">
-              <NameAvatar name={name || "R"} src={avatarUrl} size={48} />
-              <span className="absolute -bottom-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full bg-cta text-cta-on shadow-[var(--shadow-thumb)]">
-                {uploading ? <LoadingDots className="scale-[0.4] text-cta-on" /> : <IconCamera aria-hidden size={11} stroke={2} />}
-              </span>
-            </span>
-          }
-          label="Foto profilo"
-          onClick={() => fileInputRef.current?.click()}
-          disabled={uploading}
-        />
-        <ListRow icon="person" label="Nome" value={name || "—"} valueEmpty={!name} />
-        <ListRow icon="mail" label="Email" value={email || "—"} valueEmpty={!email} />
-        <ListRow
-          icon="shield"
-          label="Password"
-          trailing={resetRequesting ? <LoadingDots className="min-h-5 text-ink" /> : undefined}
-          chevron={!resetRequesting}
-          onClick={requestResetCode}
-          disabled={resetRequesting || !email}
-        />
-      </ListSection>
-      {company?.name ? (
-        <ListSection title="Autoscuola" className="v2-enter [--i:1]">
-          <ListRow icon="home" label="Autoscuola" value={company.name} />
-        </ListSection>
-      ) : null}
+      <SettingRow
+        title="Foto profilo"
+        sub={
+          <span className="mt-2 block">
+            <NameAvatar name={name || "R"} src={avatarUrl} size={64} />
+          </span>
+        }
+        right={
+          <RowLink onClick={() => fileInputRef.current?.click()} busy={uploading}>
+            {avatarUrl ? "Modifica" : "Aggiungi"}
+          </RowLink>
+        }
+      />
+      <SettingRow title="Nome" sub={name || "Non fornito"} />
+      <SettingRow title="Email" sub={email || "Non fornita"} />
+      <SettingRow
+        title="Password"
+        sub="Si cambia con un codice via email"
+        right={
+          <RowLink onClick={requestResetCode} busy={resetRequesting} disabled={!email}>
+            Modifica
+          </RowLink>
+        }
+      />
+      {company?.name ? <SettingRow title="Autoscuola" sub={company.name} /> : null}
 
       <Dialog open={resetOpen} onOpenChange={(next) => (next ? setResetOpen(true) : cancelReset())}>
         <DialogContent className="max-w-[520px]">
@@ -316,17 +308,10 @@ export function DocumentiPane() {
   const dateLabel = (iso: string) =>
     new Date(iso).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" });
 
-  const DownloadButton = ({ doc }: { doc: CompanyDocumentDto }) => (
-    <button
-      type="button"
-      onClick={() => void download(doc)}
-      disabled={downloadingId === doc.id}
-      title="Scarica"
-      aria-label={`Scarica ${doc.title}`}
-      className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile disabled:pointer-events-none"
-    >
-      {downloadingId === doc.id ? <LoadingDots className="scale-[0.6]" /> : <IconDownload aria-hidden size={22} stroke={1.6} />}
-    </button>
+  const downloadLink = (doc: CompanyDocumentDto) => (
+    <RowLink onClick={() => void download(doc)} busy={downloadingId === doc.id}>
+      Scarica
+    </RowLink>
   );
 
   const docSub = (doc: CompanyDocumentDto) => `${dateLabel(doc.createdAt)} · ${formatDocumentSize(doc.sizeBytes)}`;
@@ -345,31 +330,26 @@ export function DocumentiPane() {
 
   return (
     <div>
-      <ListSection first>
-        <ListRow
-          icon="document"
-          label={contract?.title ?? "Contratto di servizio Reglo"}
-          sub={contract ? docSub(contract) : "Arriva qui appena lo carica il team Reglo"}
-          trailing={contract ? <DownloadButton doc={contract} /> : undefined}
-        />
-      </ListSection>
-
-      <ListSection title="Fatture">
+      <SettingRow
+        title={contract?.title ?? "Contratto di servizio Reglo"}
+        sub={contract ? docSub(contract) : "Arriva qui appena lo carica il team Reglo"}
+        right={contract ? downloadLink(contract) : undefined}
+      />
+      <section className="mt-12">
+        <SectionHead title="Fatture" />
         {invoices.length > 0 ? (
-          invoices.map((doc) => (
-            <ListRow key={doc.id} icon="card" label={doc.title} sub={docSub(doc)} trailing={<DownloadButton doc={doc} />} />
-          ))
+          invoices.map((doc) => <SettingRow key={doc.id} title={doc.title} sub={docSub(doc)} right={downloadLink(doc)} />)
         ) : (
-          <ListRow icon="card" label="Nessuna fattura" sub="Le fatture dell'abbonamento arrivano qui" />
+          <SettingRow title="Nessuna fattura" sub="Le fatture dell'abbonamento arrivano qui" />
         )}
-      </ListSection>
-
+      </section>
       {others.length > 0 && (
-        <ListSection title="Altri documenti">
+        <section className="mt-12">
+          <SectionHead title="Altri documenti" />
           {others.map((doc) => (
-            <ListRow key={doc.id} icon="document" label={doc.title} sub={docSub(doc)} trailing={<DownloadButton doc={doc} />} />
+            <SettingRow key={doc.id} title={doc.title} sub={docSub(doc)} right={downloadLink(doc)} />
           ))}
-        </ListSection>
+        </section>
       )}
     </div>
   );
@@ -462,21 +442,19 @@ export function AbbonamentoPane() {
   return (
     <div>
       {/* Col piano: la card 24 con le voci e il totale. Senza piano: una riga, mai una card fine a sé stessa (piano ui/009). */}
-      <div className={plan ? "max-w-[560px] rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]" : "border-b border-line pb-4"}>
-        {/* testata della `RowCard` del mobile: icona 3D, titolo e riga, comando secondario vero */}
-        <div className={plan ? "flex items-center gap-4" : "flex min-h-[72px] items-center gap-[13px] pt-4"}>
-          {/* senza piano è una riga come le altre delle Impostazioni: icona a linea, 16/14 */}
-          {plan ? <Icon3D name="certificato" size={56} /> : <LineIcon name="wallet" size={24} />}
-          <div className="min-w-0 flex-1">
-            <div className={plan ? "text-t-title text-ink" : "text-[16px] leading-5 text-ink"}>Il tuo piano</div>
-            <div className={plan ? "mt-0.5 text-t-meta text-ink-2" : "mt-0.5 text-[14px] leading-[18px] text-ink-2"}>{plan ? renewLabel : "Lo attiva il team Reglo"}</div>
+      {plan ? (
+        <div className="mt-6 rounded-hero bg-white p-6 shadow-[var(--shadow-v2-card)]">
+          {/* testata della `RowCard` del mobile: icona 3D, titolo e riga, comando secondario vero */}
+          <div className="flex items-center gap-4">
+            <Icon3D name="certificato" size={56} />
+            <div className="min-w-0 flex-1">
+              <div className="text-t-title text-ink">Il tuo piano</div>
+              <div className="mt-0.5 text-t-meta text-ink-2">{renewLabel}</div>
+            </div>
+            <Button type="button" variant="secondary" size="sm" onClick={() => router.push("/user/autoscuole/assistenza")}>
+              Gestisci
+            </Button>
           </div>
-          <Button type="button" variant="secondary" size="sm" onClick={() => router.push("/user/autoscuole/assistenza")}>
-            Gestisci
-          </Button>
-        </div>
-        {plan ? (
-          <>
             <div className="mt-4">
               {rows.map((row, i) => (
                 <React.Fragment key={row.key}>
@@ -499,25 +477,28 @@ export function AbbonamentoPane() {
                 {BILLING_PERIOD_SUFFIX[plan.billingPeriod]}
               </div>
             </div>
-          </>
-        ) : null}
-      </div>
+        </div>
+      ) : (
+        <SettingRow
+          title="Il tuo piano"
+          sub="Lo attiva il team Reglo"
+          right={<RowLink onClick={() => router.push("/user/autoscuole/assistenza")}>Gestisci</RowLink>}
+        />
+      )}
 
       {/* Acquisti una tantum: fuori dal totale ricorrente */}
       {purchases.length > 0 && (
-        <ListSection title="Acquisti una tantum">
+        <section className="mt-12">
+          <SectionHead title="Acquisti una tantum" />
           {purchases.map((purchase) => (
-            <ListRow
+            <SettingRow
               key={purchase.id}
-              icon="license"
-              label="Licenza formazione"
-              sub={`${purchase.seats} × ${formatEuroCents(purchase.seatPriceCents)} · ${new Date(
-                purchase.purchasedAt,
-              ).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}`}
-              value={formatEuroCents(purchase.totalCents)}
+              title="Licenza formazione"
+              sub={`${purchase.seats} × ${formatEuroCents(purchase.seatPriceCents)} · ${new Date(purchase.purchasedAt).toLocaleDateString("it-IT", { day: "numeric", month: "long", year: "numeric" })}`}
+              right={<span className="text-[16px] leading-5 tabular-nums text-ink">{formatEuroCents(purchase.totalCents)}</span>}
             />
           ))}
-        </ListSection>
+        </section>
       )}
     </div>
   );

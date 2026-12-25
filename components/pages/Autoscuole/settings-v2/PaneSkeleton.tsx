@@ -25,8 +25,17 @@ function Ctl({ kind }: { kind: Control }) {
   if (kind === "toggle") return <SkBlock className="h-8 w-12 shrink-0 !rounded-full" />;
   if (kind === "seg") return <SkBlock className="h-10 w-[170px] shrink-0 !rounded-full" />;
   if (kind === "step") return <SkBlock className="h-9 w-[210px] shrink-0 !rounded-full" />;
-  return <SkBlock className="h-10 w-[88px] shrink-0 !rounded-[12px]" />;
+  return <SkBlock className="h-[18px] w-[56px] shrink-0 !rounded-[6px]" />;
 }
+
+/* ── Misure della schermata «Impostazioni account» di Airbnb, prese col righello (Tiziano, 25/12/2026) ── */
+
+/** Voce della colonna: 56 di altezza, raggio 16, icona 24 a 16 dal bordo e a 16 dal testo. */
+export const SETTINGS_NAV_ROW = "mx-0 min-h-14 w-full gap-4 rounded-[16px] px-4 py-2 [&_.text-t-body]:leading-5";
+/** Contenuto: 695, centrato nello spazio che resta. */
+export const SETTINGS_COLUMN = "mx-auto w-full px-6 py-8 lg:max-w-[calc(695px+4rem)] lg:px-8 lg:pb-12 lg:pt-9";
+/** Riquadri che iniziano con le righe: il loro respiro (24) basta, niente margine sotto il titolo. */
+export const SETTINGS_ROWS_FIRST: ReadonlySet<string> = new Set(["profilo", "abbonamento", "documenti", "policy", "evaluation"]);
 
 const G = ({ children }: { children: React.ReactNode }) => <SkGhost className="align-top">{children}</SkGhost>;
 
@@ -145,27 +154,22 @@ const ROAD: Section[] = [
 function BusinessShape() {
   return (
     <div>
-      <SkCircle size={132} className="mb-10" />
-      {["Titolare", "Autoscuola", "Numero di telefono", "Indirizzo email"].map((label, i) => (
-        <div key={label} className="flex items-start justify-between border-b border-[#ebebeb] py-6">
-          <div className="min-w-0">
-            <p className="text-base">
-              <G>{label}</G>
-            </p>
-            <p className="mt-1 text-sm">
-              <G>Nome Cognome</G>
-            </p>
-          </div>
-          {i < 3 ? <SkBlock className="h-10 w-[88px] shrink-0 !rounded-[12px]" /> : null}
-        </div>
-      ))}
+      <SkCircle size={132} className="mb-4" />
+      <Rows
+        rows={[
+          ["Nome e cognome", "Nome Cognome", "btn"],
+          ["Nome Autoscuola", "Nome Cognome", "btn"],
+          ["Numero di telefono", "000 000 0000", "btn"],
+          ["Indirizzo email", "nome@mail.it", "none"],
+        ]}
+      />
     </div>
   );
 }
 
 function LocationsShape() {
   return (
-    <div className="mt-2">
+    <div>
       <Head title="Sede principale" />
       <SkBlock className="mt-4 aspect-[3/2] w-full !rounded-card sm:aspect-auto sm:h-[300px]" />
       <div className="mt-3 flex gap-4">
@@ -189,7 +193,7 @@ function LocationsShape() {
 
 function EvaluationShape() {
   return (
-    <div className="mt-2">
+    <div>
       <Rows rows={[["Pagellino", null, "toggle"]]} />
       <div className="mt-12">
         <Head title="Voci" action />
@@ -226,34 +230,14 @@ function SalaQuizShape() {
   );
 }
 
-/** Riga con l'icona a linea (`ListRow`): Abbonamento, Contratto e fattura. */
-function IconRow({ title, sub, btn }: { title: string; sub?: string; btn?: boolean }) {
-  return (
-    <div className="flex min-h-[72px] items-center gap-[13px] py-4">
-      <SkBlock className="size-6 !rounded-[6px]" />
-      <span className="min-w-0 flex-1">
-        <span className="block text-[16px] leading-5">
-          <G>{title}</G>
-        </span>
-        {sub ? (
-          <span className="mt-0.5 block text-[14px] leading-[18px]">
-            <G>{sub}</G>
-          </span>
-        ) : null}
-      </span>
-      {btn ? <Ctl kind="btn" /> : null}
-    </div>
-  );
-}
-
 /** Istruttori e Veicoli: testata, striscia se l'ultima volta c'era, elenco a tutta larghezza. */
 function PeopleList({ kind }: { kind: "instructors" | "vehicles" }) {
   const shape = useShape(kind, { lead: false });
   const people = kind === "instructors";
   return (
     <div>
-      <div className="flex min-h-12 items-center justify-between gap-4">
-        <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">{people ? "Istruttori" : "Veicoli"}</h2>
+      <div className="-mt-2 flex min-h-12 items-center justify-between gap-4">
+        <h2 className="text-t-step tracking-normal text-ink">{people ? "Istruttori" : "Veicoli"}</h2>
         <div className="flex items-center gap-3">
           {people ? <SkCircle size={40} /> : null}
           <SkBlock className="h-12 w-[190px] !rounded-[12px] max-sm:w-[128px]" />
@@ -302,28 +286,31 @@ export function PaneSkeleton({ pane }: { pane: string }) {
         return <SalaQuizShape />;
       case "aspetto":
         return (
-          <div className="mt-2">
-            <Sections list={ASPETTO} />
-          </div>
+          <Sections list={ASPETTO} />
         );
       case "profilo":
         return (
           <>
-            <IconRow title="Foto profilo" />
-            <IconRow title="Nome" sub="Nome Cognome" />
-            <IconRow title="Email" sub="nome@mail.it" />
+            <Rows
+              rows={[
+                ["Foto profilo", "La vedono gli allievi", "btn"],
+                ["Nome", "Nome Cognome", "none"],
+                ["Email", "nome@mail.it", "none"],
+                ["Password", "Si cambia con un codice via email", "btn"],
+              ]}
+            />
           </>
         );
       case "abbonamento":
-        return <IconRow title="Il tuo piano" sub="Si rinnova il 1 gennaio" btn />;
+        return <Rows rows={[["Il tuo piano", "Si rinnova il 1 gennaio", "btn"]]} />;
       case "documenti":
         return (
           <>
-            <IconRow title="Contratto di servizio Reglo" sub="1 gennaio · 120 KB" />
-            <div className="mt-10 text-[18px] font-semibold leading-6">
-              <G>Fatture</G>
+            <Rows rows={[["Contratto di servizio Reglo", "1 gennaio 2026 · 120 KB", "btn"]]} />
+            <div className="mt-12">
+              <Head title="Fatture" />
+              <Rows rows={[["Fattura di gennaio", "1 gennaio 2026 · 120 KB", "btn"]]} />
             </div>
-            <IconRow title="Fattura di gennaio" sub="1 gennaio · 120 KB" />
           </>
         );
       default:
@@ -342,15 +329,15 @@ export function SettingsPageSkeleton({ pane: asked }: { pane?: string } = {}) {
   const fromUrl = useSearchParams().get("pane") ?? "profilo";
   const pane = asked ?? fromUrl;
   const sync = useSkSync();
-  const wide = pane === "instructors" || pane === "vehicles";
+  const own = pane === "instructors" || pane === "vehicles";
   return (
     <div style={sync} aria-busy className="fixed inset-x-0 bottom-0 top-[var(--secondary-bar)] z-20 flex flex-col overflow-hidden bg-white lg:flex-row">
       <Pills widths={[110, 170, 120]} className="px-4 pt-3 lg:hidden" />
-      <div className="hidden shrink-0 border-r border-[#ebebeb] pb-12 pl-[67px] pr-10 pt-[33px] lg:block lg:w-[clamp(360px,27.8vw,476px)] xl:pr-[67px]">
-        <h1 className="mb-2 text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Impostazioni</h1>
+      <div className="hidden shrink-0 border-r border-line px-10 pb-12 pt-9 lg:block lg:w-[clamp(360px,27.8vw,476px)] xl:px-[67px]">
+        <h1 className="text-t-step tracking-normal text-ink">Impostazioni</h1>
         <div className="mt-6">
           {Array.from({ length: 14 }, (_, i) => (
-            <div key={i} className="flex min-h-[46px] items-center gap-[15px] px-[18px]">
+            <div key={i} className={cn("flex items-center", SETTINGS_NAV_ROW)}>
               <SkBlock className="size-6 !rounded-[6px]" />
               <span className="text-[16px] leading-5">
                 <G>{i % 2 ? "Informazioni aziendali" : "Sede e luoghi"}</G>
@@ -360,9 +347,9 @@ export function SettingsPageSkeleton({ pane: asked }: { pane?: string } = {}) {
         </div>
       </div>
       <div className="min-w-0 flex-1 overflow-hidden">
-        <div className={cn("mx-auto w-full px-6 py-8 lg:px-8 lg:pb-12", wide ? "max-w-[1120px] lg:pt-7" : "max-w-[860px] lg:pt-[33px]")}>
-          {wide ? null : (
-            <div className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px]">
+        <div className={SETTINGS_COLUMN}>
+          {own ? null : (
+            <div className={cn("text-t-step tracking-normal", !SETTINGS_ROWS_FIRST.has(pane) && "mb-6")}>
               <G>Titolo riquadro</G>
             </div>
           )}

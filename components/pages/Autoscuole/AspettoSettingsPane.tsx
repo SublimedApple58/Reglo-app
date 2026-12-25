@@ -348,7 +348,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   return (
     <div data-testid="aspetto-settings-pane">
       {/* ── Agenda ── */}
-      <section className="mt-2">
+      <section>
         <SectionHead title="Agenda" />
         <SettingRow
           testId="agenda-color-setting"

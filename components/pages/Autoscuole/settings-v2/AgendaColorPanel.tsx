@@ -18,6 +18,7 @@ import {
   type AgendaColorExceptions,
   type AgendaColorOverrides,
 } from "@/lib/autoscuole/agenda-color-criterion";
+import { ROW_LINK } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
 
@@ -25,7 +26,7 @@ import { cn } from "@/lib/utils";
 export const ChangeLink = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<"button"> & { saving?: boolean }>(
   function ChangeLink({ className, saving, children = "Cambia", ...props }, ref) {
     return (
-      <Button ref={ref} type="button" variant="secondary" size="sm" loading={saving} {...props} className={className}>
+      <Button ref={ref} type="button" variant="link" size="bare" loading={saving} {...props} className={cn(ROW_LINK, className)}>
         {children}
       </Button>
     );

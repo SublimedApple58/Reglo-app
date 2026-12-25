@@ -550,7 +550,7 @@ export function VoiceSettingsPane() {
 
   return (
     <div data-testid="voice-settings-pane" className={FADE}>
-      <section className="mt-2">
+      <section>
         <SectionHead title="Linea" />
         <SettingRow
           testId="voice-line"

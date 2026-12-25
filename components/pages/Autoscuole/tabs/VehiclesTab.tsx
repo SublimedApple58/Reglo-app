@@ -171,7 +171,7 @@ export default function VehiclesTab({
   const toggleRow = (title: string, description: string, checked: boolean, onToggle: () => void) => (
     <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
       <div className="min-w-0">
-        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
+        <div className="text-[16px] font-semibold leading-5 text-ink">{title}</div>
         <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{description}</div>
       </div>
       <Toggle checked={checked} onChange={onToggle} />
@@ -209,7 +209,7 @@ export default function VehiclesTab({
                     transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
                   >
                     <div className="border-b border-[#ebebeb] py-6">
-                      <div className="text-[16px] leading-5 text-[#222222]">Percorso patente di default</div>
+                      <div className="text-[16px] font-semibold leading-5 text-ink">Percorso patente di default</div>
                       <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                           <div className="mb-2 text-[14px] text-[#222222]">Categoria</div>
@@ -255,8 +255,8 @@ export default function VehiclesTab({
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="min-w-0 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Veicoli</h2>
+      <div className={`flex items-center justify-between gap-4 ${vehiclesEnabled ? "-mt-2" : ""}`}>
+        <h2 className="min-w-0 text-t-step tracking-normal text-ink">Veicoli</h2>
         {vehiclesEnabled ? (
           <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
             <IcoPlus size={16} />

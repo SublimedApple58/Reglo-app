@@ -594,26 +594,45 @@
   margin: 4px 0 16px;
 }
 .keyCard {
-  border-radius: var(--r-card);
+  border-radius: var(--r-hero, 24px);
   box-shadow: var(--shadow-v2-card);
-  min-height: 128px;
-  padding: 24px;
+  padding: 28px 24px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: 6px;
 }
-.keyCard span {
-  font-size: 14px;
-  color: var(--ink2);
+.keyCodeBox {
+  min-height: 48px;
+  margin: 12px 0 20px;
+  display: grid;
+  place-items: center;
 }
 .keyCode {
-  font-size: 40px;
-  line-height: 44px;
+  font-size: 44px;
+  line-height: 48px;
   font-weight: 600;
   letter-spacing: 6px;
   margin-right: -6px;
+  font-variant-numeric: tabular-nums;
+}
+.keyCopy {
+  width: 100%;
+}
+.keySec {
+  margin-top: 32px;
+}
+.keySec h3 {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  margin: 0;
+}
+.keySec p {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink2);
+  margin: 2px 0 4px;
 }
 .keyRow {
   display: flex;

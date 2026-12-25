@@ -17,7 +17,7 @@ export const TIME_FIELD =
 
 export const FADE = "animate-[settings-fade_240ms_cubic-bezier(0.25,0.1,0.25,1)]";
 
-/** Riga impostazione: titolo 16, sottotitolo 14 attaccato, controllo a destra. */
+/** Riga impostazione (misure di Airbnb): 24 · etichetta 16/20 a 600 · 4 · valore 14/18 grigio · 24, filo; comando a destra all'altezza dell'etichetta. */
 export function SettingRow({
   title,
   sub,
@@ -32,10 +32,10 @@ export function SettingRow({
   testId?: string;
 }) {
   return (
-    <div data-testid={testId} className={cn("flex flex-wrap justify-between gap-x-6 gap-y-4 border-b border-[#ebebeb] py-6", sub || children ? "items-start" : "items-center")}>
+    <div data-testid={testId} className={cn("flex flex-wrap justify-between gap-x-6 gap-y-4 border-b border-line py-6", sub || children ? "items-start" : "items-center")}>
       <div className="min-w-[220px] flex-1">
-        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
-        {sub ? <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</div> : null}
+        <div className="text-[16px] font-semibold leading-5 text-ink">{title}</div>
+        {sub ? <div className="mt-1 text-[14px] leading-[18px] text-ink-2">{sub}</div> : null}
         {children}
       </div>
       {right}

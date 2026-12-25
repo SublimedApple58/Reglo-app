@@ -210,16 +210,14 @@ export function SalaQuizSettingsPane() {
                 title={st.name}
                 sub={stationLine(st)}
                 action={
-                  <Button
-                    variant="secondary"
-                    size="sm"
+                  <RowLink
                     onClick={() => {
                       setRevokeFor(st);
                       setRevokeOpen(true);
                     }}
                   >
                     Scollega
-                  </Button>
+                  </RowLink>
                 }
               />
             ))}
@@ -242,9 +240,7 @@ export function SalaQuizSettingsPane() {
               sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "D'esame e per argomento"}
               action={
                 <span data-testid="sala-quiz-schede-regenerate">
-                  <Button variant="secondary" size="sm" onClick={() => setSchedeOpen(true)}>
-                    Rigenera
-                  </Button>
+                  <RowLink onClick={() => setSchedeOpen(true)}>Rigenera</RowLink>
                 </span>
               }
             />

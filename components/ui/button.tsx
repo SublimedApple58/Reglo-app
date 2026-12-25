@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
  * Bottone v2 = `Button` del mobile (piano ui/006): piatto, raggio 12.
  * Primaria = `brand` del mobile («Cerca orari»): lime PIENO `--brand`, testo e
  * icona verde scuro `--brand-on`, 600 (Tiziano, 23/12/2026); nelle sezioni
- * secondarie a tutto schermo è NERA #222 (token `--cta`, globals.css); una sola per
+ * secondarie a tutto schermo e in ogni foglio, pannello o dialog è NERA #222 (token
+ * `--cta`, globals.css): il lime è solo della CTA principale della pagina; una sola per
  * schermata, mai a contatto col nero. Secondaria = grigio pieno #F2F2F2 senza
  * bordo a OGNI misura (Tiziano, 23/12/2026: la bianca col filo non esiste più);
  * soli icona = tondi grigi (`icon`, `iconLg`) o nudi (`ghost`). `destructive`

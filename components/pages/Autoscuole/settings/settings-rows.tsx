@@ -118,7 +118,7 @@ export function SettingsRow({
 }) {
   const compact = React.useContext(SettingsDensityContext) === "compact";
   return (
-    <div className={compact ? "py-3" : "py-5"} data-testid={testId}>
+    <div className={compact ? "py-3" : "py-6"} data-testid={testId}>
       <div
         className={cn(
           "flex justify-between gap-x-6",
@@ -129,7 +129,7 @@ export function SettingsRow({
         <div className="min-w-0">
           <div
             className={cn(
-              "flex items-center gap-2.5 text-[16px] font-normal",
+              "flex items-center gap-2.5 text-[16px] font-semibold leading-5",
               dim ? "text-[#929292]" : "text-[#222222]",
             )}
           >

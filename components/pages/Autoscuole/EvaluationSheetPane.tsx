@@ -264,7 +264,7 @@ export function EvaluationSheetPane() {
   // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
   const body = () => {
   return (
-    <div className="mt-2" data-testid="evaluation-pane">
+    <div data-testid="evaluation-pane">
       <SettingRow
         testId="evaluation-enabled-row"
         title="Pagellino"

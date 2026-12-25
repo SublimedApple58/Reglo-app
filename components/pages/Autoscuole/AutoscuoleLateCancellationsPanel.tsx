@@ -11,6 +11,7 @@ import {
   getLateCancellations,
   resolveLateCancellation,
 } from "@/lib/actions/autoscuole.actions";
+import { LATE_PAY, type LatePayment } from "@/lib/autoscuole/late-payment";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { formatStoredName } from "@/lib/autoscuole/student-name-order";
 
@@ -30,6 +31,7 @@ type LateCancellation = {
   studentLateCancellationsCount: number;
   /** La guida era coperta da un credito guida (scalato alla prenotazione). */
   creditApplied: boolean;
+  payment: LatePayment;
 };
 
 const LESSON_TYPE_LABELS: Record<string, string> = {
@@ -166,7 +168,7 @@ export function AutoscuoleLateCancellationsPanel({
               <>
                 <span className="text-[#c13515]">{outcome}</span>
                 {count > 0 ? ` · ${count} ${count === 1 ? "tardiva" : "tardive"} in 4 settimane` : ""}
-                {item.creditApplied ? " · coperta da credito" : ""}
+                {item.creditApplied ? " · coperta da credito" : item.payment === "card_paid" ? " · penale già prelevata dalla carta" : item.payment === "card" ? " · la penale si preleva dalla carta" : ""}
                 {" · "}
                 {[
                   `guida del ${formatDateTime(item.startsAt)}`,
@@ -182,11 +184,13 @@ export function AutoscuoleLateCancellationsPanel({
             }
             action={
               <span className="flex items-center gap-2 max-sm:flex-col max-sm:items-stretch">
-                <Button variant="secondary" size="sm" disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "dismiss")}>
-                  {item.creditApplied ? "Restituisci il credito" : "Non far pagare"}
-                </Button>
+                {LATE_PAY[item.payment].no ? (
+                  <Button variant="secondary" size="sm" disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "dismiss")}>
+                    {item.creditApplied ? "Restituisci il credito" : LATE_PAY[item.payment].no}
+                  </Button>
+                ) : null}
                 <Button size="sm" loading={resolving === item.id} disabled={resolving === item.id} onClick={() => void handleResolve(item.id, "charge")}>
-                  {item.creditApplied ? "Trattieni il credito" : "Segna da pagare"}
+                  {item.creditApplied ? "Trattieni il credito" : LATE_PAY[item.payment].yes}
                 </Button>
               </span>
             }

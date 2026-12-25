@@ -235,7 +235,7 @@ function SubRow({ title, sub, right }: { title: string; sub?: React.ReactNode; r
   return (
     <div className={cn("mt-5 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[#ebebeb] pt-5", sub ? "items-start" : "items-center")}>
       <div className="min-w-[200px] flex-1">
-        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
+        <div className="text-[16px] font-semibold leading-5 text-ink">{title}</div>
         {sub ? <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</div> : null}
       </div>
       {right}
@@ -381,7 +381,7 @@ export function ExceptionsList({
           <div key={row.key} className={cn("border-b border-[#ebebeb]", compact ? "py-3 pl-5" : "py-5")}>
             <div className="flex items-start justify-between gap-6">
               <div className="min-w-0">
-                <div className="text-[16px] leading-5 text-[#222222]">{row.title}</div>
+                <div className="text-[16px] font-semibold leading-5 text-ink">{row.title}</div>
                 {!compact ? (
                   <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{row.description}</div>
                 ) : null}
@@ -763,7 +763,7 @@ export default function BookingsTab({
         <section className="mt-12">
           <SectionHead title="Guide" />
           <div className="border-b border-[#ebebeb] py-6">
-            <div className="text-[16px] leading-5 text-[#222222]">Durate che l&apos;allievo può scegliere</div>
+            <div className="text-[16px] font-semibold leading-5 text-ink">Durate che l&apos;allievo può scegliere</div>
             <Tiles
               items={BOOKING_DURATION_OPTIONS}
               selected={bookingSlotDurations}

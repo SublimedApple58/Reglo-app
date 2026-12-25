@@ -927,8 +927,13 @@ body:has([data-side-panel="open"] [data-cta]:is(:enabled, [aria-busy])) [data-ct
 
 /* Sezioni secondarie a tutto schermo (Impostazioni, Utenti, Ore guida, Centro assistenza):
    la CTA primaria è nera, mai lime (Tiziano, 23/12/2026). L'attributo lo mette `AutoscuoleShell`
-   sul guscio e su <html>, così vale anche per pannelli e dialog aperti da lì. */
-[data-section="secondary"] {
+   sul guscio e su <html>, così vale anche per pannelli e dialog aperti da lì.
+   Nera anche in OGNI foglio, pannello, dialog e popover di tutta la web app: lì è una CTA minore,
+   il lime è solo della CTA principale della pagina (Tiziano, 25/12/2026). */
+[data-section="secondary"],
+[data-side-panel],
+[role="dialog"],
+[role="alertdialog"] {
   --cta: #222222;
   --cta-on: #ffffff;
   --cta-hover: #000000;

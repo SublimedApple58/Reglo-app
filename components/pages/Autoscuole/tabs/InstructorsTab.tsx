@@ -162,8 +162,8 @@ export default function InstructorsTab({
   return (
     <div data-testid="instructors-pane">
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
-      <div className="flex items-center justify-between gap-4">
-        <h2 className="min-w-0 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-ink">Istruttori</h2>
+      <div className="-mt-2 flex items-center justify-between gap-4">
+        <h2 className="min-w-0 text-t-step tracking-normal text-ink">Istruttori</h2>
         <div className="flex items-center gap-3">
           <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
           <PrimaryButton onClick={() => setAdding(true)} testId="add-instructor">

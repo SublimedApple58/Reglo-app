@@ -332,7 +332,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
   return (
     <div>
       {/* ── Sede: copertina larga in alto e righe sotto, come la «Sede principale» del mobile ── */}
-      <section className="mt-2">
+      <section>
         <SectionHead title="Sede principale" />
         <div className="mt-4 flex flex-col gap-6">
           <SedeCoverCard

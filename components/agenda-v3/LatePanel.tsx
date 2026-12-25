@@ -12,6 +12,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { resolveLateCancellation } from "@/lib/actions/autoscuole.actions";
+import { LATE_PAY, type LatePayment } from "@/lib/autoscuole/late-payment";
 import { formatStoredName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 
 import { Btn, Row, Rows, SidePanel, styles as s } from "./kit";
@@ -32,6 +33,7 @@ export type LateCancellation = {
   durationMinutes: number;
   studentLateCancellationsCount: number;
   creditApplied: boolean;
+  payment: LatePayment;
 };
 
 export type DecidedLate = {
@@ -148,6 +150,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
   if (open) {
     const name = nameOf(open.studentName);
     const noShow = open.kind === "no_show";
+    const pay = LATE_PAY[open.payment];
     const notice =
       noShow
         ? "Nessuno"
@@ -196,7 +199,7 @@ export function useLate(c: LateCtx | null): PanelContent | null {
               {open.instructorName ? <Row k="Istruttore">{open.instructorName}</Row> : null}
               <Row k="Ultime 4 settimane">{count <= 1 ? "È la prima" : `${count} tra tardive e assenze`}</Row>
               <Row k="Pagamento" wrap>
-                {open.creditApplied ? "Coperta da un credito guida: puoi trattenerlo o restituirlo" : "Se la segni, resta da pagare nella sua scheda. Nessun prelievo"}
+                {pay.text}
               </Row>
             </Rows>
           </div>
@@ -204,11 +207,13 @@ export function useLate(c: LateCtx | null): PanelContent | null {
       ),
       footer: (
         <div className={s.footRow}>
-          <Btn variant="secondary" size="lg" style={{ flex: 1 }} loading={busy === "dismiss"} disabled={busy === "charge"} onClick={() => void decide("dismiss")}>
-            {open.creditApplied ? "Restituisci" : "Non far pagare"}
-          </Btn>
+          {pay.no ? (
+            <Btn variant="secondary" size="lg" style={{ flex: 1 }} loading={busy === "dismiss"} disabled={busy === "charge"} onClick={() => void decide("dismiss")}>
+              {pay.no}
+            </Btn>
+          ) : null}
           <Btn variant="primary" size="lg" style={{ flex: 1 }} loading={busy === "charge"} disabled={busy === "dismiss"} onClick={() => void decide("charge")}>
-            {open.creditApplied ? "Trattieni" : "Segna da pagare"}
+            {pay.yes}
           </Btn>
         </div>
       ),

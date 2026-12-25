@@ -11,6 +11,7 @@ import {
   weeklyLimitCountsGroupLessons,
   weeklyLimitFrom,
 } from "@/lib/autoscuole/weekly-lessons";
+import { latePaymentOf } from "@/lib/autoscuole/late-payment";
 import { CAR_COLOR_KEYS } from "@/lib/autoscuole/road/car-colors";
 import { randomUUID } from "crypto";
 import { after } from "next/server";
@@ -13944,6 +13945,9 @@ export async function getLateCancellations() {
         type: string;
         endsAt: Date | null;
         creditApplied: boolean;
+        paymentRequired: boolean;
+        manualPaymentStatus: string | null;
+        cardTaken: boolean;
       }>
     >`
       SELECT
@@ -13958,7 +13962,13 @@ export async function getLateCancellations() {
         i.name AS "instructorName",
         a.type,
         a."endsAt",
-        a."creditApplied"
+        a."creditApplied",
+        a."paymentRequired",
+        a."manualPaymentStatus",
+        (a."paidAmount" > 0 OR EXISTS (
+          SELECT 1 FROM "AutoscuolaAppointmentPayment" p
+          WHERE p."appointmentId" = a.id AND p.status IN ('processing', 'succeeded')
+        )) AS "cardTaken"
       FROM "AutoscuolaAppointment" a
       JOIN "User" u ON u.id = a."studentId"
       LEFT JOIN "AutoscuolaInstructor" i ON i.id = a."instructorId"
@@ -14040,6 +14050,7 @@ export async function getLateCancellations() {
         durationMinutes,
         studentLateCancellationsCount: lateCounts.get(c.studentId) ?? 0,
         creditApplied: c.creditApplied,
+        payment: latePaymentOf(c),
       };
     });
 
@@ -14154,13 +14165,39 @@ export async function resolveLateCancellation(
         creditUnit: true,
         startsAt: true,
         endsAt: true,
+        paymentRequired: true,
+        manualPaymentStatus: true,
+        paidAmount: true,
+        payments: { where: { status: { in: ["processing", "succeeded"] } }, select: { id: true }, take: 1 },
       },
     });
     if (!appointment) {
       return { success: false, message: "Cancellazione non trovata o già gestita." };
     }
+    const payment = latePaymentOf({
+      ...appointment,
+      cardTaken: Number(appointment.paidAmount) > 0 || appointment.payments.length > 0,
+    });
 
     if (payload.action === "dismiss") {
+      if (payment === "card_paid") {
+        return { success: false, message: "La penale è già stata prelevata dalla carta. Per ridarla serve un rimborso." };
+      }
+      if (payment === "card") {
+        // Senza questo il job preleverebbe la penale lo stesso.
+        await prisma.$transaction([
+          prisma.autoscuolaAppointment.update({
+            where: { id: appointment.id },
+            data: { lateCancellationAction: "dismissed", paymentStatus: "waived", invoiceStatus: "not_required" },
+          }),
+          prisma.autoscuolaAppointmentPayment.updateMany({
+            where: { appointmentId: appointment.id, status: { in: ["pending", "failed"] } },
+            data: { status: "abandoned", nextAttemptAt: null },
+          }),
+        ]);
+        await invalidateAgendaAndPaymentsCache(membership.companyId);
+        return { success: true, data: { action: "dismissed" }, message: "Fatto: non la paga." };
+      }
       // Se la guida era coperta da un credito (scalato alla prenotazione) e il
       // credito NON è ancora stato reso, "Non addebitare / Restituisci il credito"
       // deve RIDARLO davvero all'allievo (+1). Prima veniva solo archiviata e il
@@ -14203,13 +14240,13 @@ export async function resolveLateCancellation(
     });
 
     let creditTaken = appointment.creditApplied;
-    if (config.enabled) {
-      // TODO: implementare addebito Stripe per cancellazioni tardive
+    if (payment === "card" || payment === "card_paid") {
+      // La penale la preleva il job dei pagamenti: qui si registra solo la decisione.
       await prisma.autoscuolaAppointment.update({
         where: { id: appointment.id },
         data: { lateCancellationAction: "charged" },
       });
-    } else if (config.lessonCreditFlowEnabled) {
+    } else if (config.lessonCreditFlowEnabled || (config.enabled && appointment.creditApplied)) {
       // Credit flow: re-deduct the refunded credit. REG-783 (caso 4): esattamente
       // quanto era stato reso, se l'unità non è cambiata nel frattempo.
       if (
@@ -14274,7 +14311,11 @@ export async function resolveLateCancellation(
     return {
       success: true,
       data: { action: "charged" },
-      message: creditTaken ? "Credito trattenuto." : "Segnata da pagare.",
+      message: creditTaken
+        ? "Credito trattenuto."
+        : payment === "card" || payment === "card_paid"
+          ? "Fatto: la penale si paga con la carta."
+          : "Segnata da pagare.",
     };
   } catch (error) {
     return { success: false, message: formatError(error) };

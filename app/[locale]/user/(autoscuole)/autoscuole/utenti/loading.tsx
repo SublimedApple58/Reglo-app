@@ -11,8 +11,7 @@ export default function AdminUsersLoading() {
           <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
           <SkCircle size={44} className="max-sm:order-3" />
           <SkCircle size={44} className="max-sm:order-4" />
-          <SkCircle size={44} className="max-sm:order-5" />
-          <SkCircle size={48} />
+          <SkCircle size={44} />
           <SkBlock className="h-12 w-[148px]" />
         </div>
         <DataBody>

@@ -19,11 +19,12 @@ import { useRouter } from "next/navigation";
 import { useLocale } from "next-intl";
 
 import { Back, PickList } from "@/components/agenda-v3/panel-kit";
-import { Btn, Check, Choice, Face, FieldInput, Row, Rows, styles as kit } from "@/components/agenda-v3/kit";
+import { Btn, Check, Choice, Face, FieldInput, IcoChev, Row, Rows, styles as kit } from "@/components/agenda-v3/kit";
 import { useWhatsAppWelcomeContext } from "@/components/pages/Autoscuole/StudentWhatsAppButton";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SkBar } from "@/components/ui/skeleton-v2";
+import { Icon3D } from "@/components/ui/v2/icon-3d";
 import { createAffiliateStudent } from "@/lib/actions/affiliate.actions";
 import { getCompanyInviteCode, setManualPaymentStatus } from "@/lib/actions/autoscuole.actions";
 import {
@@ -502,35 +503,37 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
   if (!open) return null;
   const code = data?.code ?? null;
   const locations = data?.locations ?? [];
-  const instructorKeys = (boot?.instructors ?? []).some((i) => i.autonomousMode && i.inviteCode);
+  const instructorKeys = (boot?.instructors ?? []).filter((i) => i.autonomousMode && i.inviteCode).length;
   return {
     key: "invite",
     footer: (
-      <div className={s.pfRow}>
-        <Btn variant="secondary" size="lg" style={{ flex: 1 }} disabled={!code} onClick={() => code && copy(code)}>
-          {copied && copied === code ? "Copiato" : "Copia"}
-        </Btn>
-        <a className={buttonVariants()} style={{ flex: 1, textDecoration: "none" }} href={QR_PDF_HREF} download={QR_PDF_NAME}>
-          Scarica i QR in PDF
-        </a>
-      </div>
+      <a className={cn(buttonVariants({ size: "lg" }), "w-full")} style={{ textDecoration: "none" }} href={QR_PDF_HREF} download={QR_PDF_NAME}>
+        Scarica i QR in PDF
+      </a>
     ),
     body: (
       <>
         <div className={s.ptitle}>Chiave di accesso</div>
         <p className={s.plead}>Chi la scrive nell&apos;app si iscrive alla tua autoscuola.</p>
-        <div className={s.keyCard} data-testid="invite-code-value">
-          {code ? <b className={cn(s.keyCode, s.fadeIn)}>{code}</b> : <SkBar w={150} h={40} />}
-          {locations.length > 0 && <span>Tutte le sedi</span>}
+        {/* la protagonista: il codice. Tutto il resto scende a righe calme. */}
+        <div className={s.keyCard}>
+          <Icon3D name="chiavi" size={72} />
+          <div className={s.keyCodeBox} data-testid="invite-code-value">
+            {code ? <b className={cn(s.keyCode, s.fadeIn)}>{code}</b> : <SkBar w={180} h={40} />}
+          </div>
+          <Btn variant="secondary" size="lg" className={s.keyCopy} disabled={!code} onClick={() => code && copy(code)}>
+            {copied && copied === code ? "Copiato" : "Copia"}
+          </Btn>
         </div>
         {locations.length > 0 && (
-          <>
-            <div className={s.lbl}>Per sede</div>
+          <section className={s.keySec}>
+            <h3>Per sede</h3>
+            <p>Chi la usa vede solo le disponibilità di quella sede.</p>
             {locations.map((l) => (
               <button
                 key={l.id}
                 type="button"
-                className={s.keyRow}
+                className={cn(s.keyRow, "v2-row")}
                 disabled={!l.code}
                 onClick={() => l.code && copy(l.code)}
                 aria-label={`Copia il codice di ${l.name}`}
@@ -542,22 +545,22 @@ export function useInvite({ open, boot }: { open: boolean; boot: StudentsBoot | 
                 <span className={s.keyRowCode}>{copied && copied === l.code ? "Copiato" : l.code}</span>
               </button>
             ))}
-            <p className={cn(p.hint, s.hintSm)}>Con il codice di una sede vede solo le disponibilità di quella sede.</p>
-          </>
+          </section>
         )}
-        {instructorKeys && (
-          <div className={s.mt20}>
-            <Rows>
-              <Row k="Chiavi degli istruttori" onClick={() => router.push(`/${locale}/user/autoscuole?tab=settings&pane=instructors`)}>
-                In Istruttori
-              </Row>
-            </Rows>
-          </div>
+        {instructorKeys > 0 && (
+          <button
+            type="button"
+            className={cn(s.keyRow, "v2-row", locations.length === 0 && s.mt20)}
+            onClick={() => router.push(`/${locale}/user/autoscuole?tab=settings&pane=instructors`)}
+          >
+            <span className={s.keyName}>
+              Chiavi degli istruttori
+              <small>{instructorKeys === 1 ? "1 istruttore" : `${instructorKeys} istruttori`}</small>
+            </span>
+            <IcoChev />
+          </button>
         )}
-        <p className={s.legal}>
-          Custodire e distribuire il codice è a carico dell&apos;autoscuola: Reglo non risponde di usi impropri. Se qualcuno entra senza permesso, scrivici e
-          interveniamo subito.
-        </p>
+        <p className={s.legal}>La custodisce l&apos;autoscuola: Reglo non risponde di usi impropri. Se qualcuno entra senza permesso, scrivici.</p>
       </>
     ),
   };
