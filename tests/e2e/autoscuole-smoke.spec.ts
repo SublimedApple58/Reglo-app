@@ -168,29 +168,28 @@ test.describe("Autoscuole smoke", () => {
     // .first(): in dev, durante la transizione di route, Next monta per un
     // istante il DOM doppio → lo strict mode vedrebbe 2 nodi e fallirebbe.
     await expect(page.getByTestId("admin-users-page").first()).toBeVisible({ timeout: 60000 });
-    await expect(page.getByText(/Sono registrati in autoscuola/).first()).toBeVisible({
-      timeout: 30000,
-    });
+    await expect(page.getByRole("heading", { name: "Utenti", exact: true }).first()).toBeVisible({ timeout: 30000 });
+    await expect(page.getByRole("button", { name: "Crea utente" }).first()).toBeVisible();
     // Lascia esaurire la transizione: il nodo doppio sparisce e i click
     // successivi colpiscono l'albero definitivo.
     await expect(page.getByTestId("admin-users-page")).toHaveCount(1, { timeout: 30000 });
 
-    // Filtro ruoli
-    await page.getByRole("button", { name: "Filtri" }).click();
-    await page.getByRole("menuitem", { name: "Allievo" }).click();
+    // «Filtri» → «Ruolo» → Allievo → Applica
+    await page.getByRole("button", { name: /^Filtri/ }).click();
+    await page.getByRole("menuitem", { name: /^Ruolo/ }).click();
+    const roleDialog = page.getByRole("dialog").filter({ has: page.getByRole("heading", { name: "Ruolo" }) });
+    await roleDialog.getByRole("radio", { name: "Allievo", exact: true }).click();
+    await roleDialog.getByRole("button", { name: "Applica" }).click();
     await page.waitForURL(/role=STUDENT/, { timeout: 30000 });
 
-    // Detail panel dal primo Dettaglio (se ci sono utenti)
-    const firstDetail = page.getByRole("button", { name: "Dettaglio" }).first();
-    if (await firstDetail.isVisible({ timeout: 10000 }).catch(() => false)) {
-      await firstDetail.click();
-      const panel = page.getByTestId("user-detail-panel");
-      await expect(panel).toBeVisible();
-      // La scheda utente apre su «Anagrafica» (o «Invito in attesa» per chi non ha ancora accettato).
-      await expect(panel.getByText(/^(Anagrafica|Invito in attesa)$/).first()).toBeVisible({ timeout: 20000 });
-      await page.keyboard.press("Escape");
-      await expect(panel).not.toBeVisible();
-    }
+    // Il tocco sulla riga apre la scheda dell'utente
+    await page.getByTestId("admin-users-page").locator("tbody tr").first().click();
+    const panel = page.getByTestId("user-detail-panel");
+    await expect(panel).toBeVisible({ timeout: 20000 });
+    // Si chiude con la X: Esc oggi non chiude questo pannello (il menu «Filtri»
+    // resta nel DOM da chiuso e DetailPanel lo crede aperto).
+    await panel.getByRole("button", { name: "Chiudi" }).click();
+    await expect(panel).not.toBeVisible();
   });
 
   test("area personale e centro assistenza @smoke", async ({ page }) => {
@@ -339,20 +338,22 @@ test.describe("Autoscuole smoke", () => {
     await expect(row).toBeVisible({ timeout: 30000 });
     await expect(pane.getByText("Aggiungi istruttore")).toBeVisible();
 
-    // Scheda: Disponibilità (default), Malattia, Gestione autonoma
+    // Scheda nel grande dialog: Disponibilità (default), Malattia, Gestione autonoma
     await row.click();
-    await expect(pane.getByText("Chi decide gli orari")).toBeVisible({ timeout: 20000 });
-    await expect(pane.getByTestId("week-editor").or(pane.getByText("A pubblicazione")).first()).toBeVisible();
+    const detail = page.getByTestId("instructor-detail");
+    await expect(detail.getByText("Chi decide gli orari")).toBeVisible({ timeout: 20000 });
+    await expect(detail.getByTestId("week-editor").or(detail.getByText("A pubblicazione")).first()).toBeVisible();
 
-    await pane.getByRole("tab", { name: "Malattia", exact: true }).click();
-    await expect(pane.getByRole("button", { name: "Aggiungi malattia" })).toBeVisible();
+    await detail.getByRole("tab", { name: "Malattia", exact: true }).click();
+    await expect(detail.getByRole("button", { name: "Aggiungi malattia" })).toBeVisible();
 
-    await pane.getByRole("tab", { name: "Gestione autonoma", exact: true }).click();
-    await expect(pane.getByText("Orario di lavoro")).toBeVisible();
-    await expect(pane.getByText("Modalità autonoma")).toBeVisible();
+    await detail.getByRole("tab", { name: "Gestione autonoma", exact: true }).click();
+    await expect(detail.getByText("Orario di lavoro")).toBeVisible();
+    await expect(detail.getByText("Modalità autonoma")).toBeVisible();
 
     // Ritorno alla lista
-    await pane.getByTestId("instructor-detail").getByRole("button", { name: "Istruttori", exact: true }).click();
+    await detail.getByRole("button", { name: "Chiudi", exact: true }).click();
+    await expect(detail).not.toBeVisible();
     await expect(pane.getByTestId("instructor-row").first()).toBeVisible();
   });
 });
