@@ -252,7 +252,7 @@ schermata toccata; `data-testid` e `aria-label` invariati.
 - **Righe con hover o selezione** (Tiziano, 23/12/2026): classe `.v2-row` (`globals.css`), aperta/selezionata con `data-on`. La lastra esce di 16 px ai lati, ha angoli 14 e comprende la casella; mai il fondo sul `<tr>`. Righe vicine selezionate = una lastra sola.
 - **Pill e segmentato** (Tiziano, 23/12/2026): pill nere (`UnderlineTabs`) per passare da una sottosezione all'altra; `SegmentedControl` per filtrare dentro una sezione, a destra del titolo della lista. Mai due file di pill.
 - **Riga di una guida** (Tiziano, 23/12/2026): UN componente, `LessonItem` (`components/ui/v2/lesson-item.tsx`; una `DataRow`; skeleton `SkList face="tile"`). Quadratino 48 a sinistra (miniatura Road se c'è, altrimenti il giorno su #F2F2F2), titolo col giorno, sotto «orario · istruttore · veicolo», stato a destra. Mai colonne di tabella. Le righe che si aprono sul posto (`LessonRow`) usano lo stesso `LessonTile`.
-- **Percorso Road**: nelle liste `road/RouteTile.tsx` (mappa inventata chiara, linea nera, partenza vuota e arrivo pieno, niente lime); in cima a un pannello `road/RouteCover.tsx`, la mappa VERA ferma con «Apri su Road» dentro la cornice.
+- **Percorso Road**: nelle liste `road/RouteTile.tsx` (mappa inventata chiara, linea grafite, partenza vuota e arrivo lime col bordo bianco); in cima a un pannello `road/RouteCover.tsx`, la mappa VERA ferma con «Apri su Road» dentro la cornice.
 - **Pannelli di dettaglio** (Tiziano, 23/12/2026): niente card «Da pagare» né CTA lime per il pagamento: riga «Pagamento · Da pagare · in sede» con «Segna pagata» secondario (`Row right`). Il lime resta al solo «Salva». Niente righe che ripetono la copertina: km e segnalazioni stanno sotto il titolo.
 - **Impostazioni, skeleton**: uno per riquadro in `components/pages/Autoscuole/settings-v2/PaneSkeleton.tsx` (fatto con le righe vere). Un riquadro nuovo aggiunge lì la sua forma. Quante righe o se c'è la striscia si ricordano con `rememberShape`/`useShape` (`lib/ui/shape-memory.ts`: solo numeri, mai dati).
 - **Impostazioni, letture**: `readSettings("…")` (`lib/autoscuole/settings-read.ts`, GET `/api/autoscuole/settings-read/[what]`), mai server action in lettura dal client: Next le mette in fila. Le letture ammesse stanno in `settings-reads.server.ts`.
@@ -582,7 +582,7 @@ rimbalzo. Mai animazioni lente.
 - Niente `useReducedMotion()` per decidere se animare, niente `MotionConfig reducedMotion="user"`.
 - Niente `@media (prefers-reduced-motion: reduce)` che azzeri o accorci `animation`/`transition`, niente classi Tailwind `motion-reduce:` / `motion-safe:`.
 - Con `motion/react` lascia il default o, se serve essere espliciti, `<MotionConfig reducedMotion="never">`.
-- **MapLibre** (mappe di Reglo Road) di suo salta `easeTo` / `flyTo` / `fitBounds` con «Riduci movimento» attivo: passa sempre `essential: true` (REG-644; corretto anche `RoadLiveView`).
+- **MapLibre** (mappe di Reglo Road) di suo salta `easeTo` / `flyTo` / `fitBounds` con «Riduci movimento» attivo: passa sempre `essential: true` (REG-644; in Road ci pensa `road-stage.ts`).
 - Perché: con «Riduci movimento» attivo nel sistema e le transizioni spente l'interfaccia andava a scatti (hover della ciambella del Round pre-seed, 25/10).
 - Codice nato prima della regola che la rispetta ancora (da allineare quando ci si passa): `BackofficeKpiPage.tsx`, `kpi/KpiPrimitives.tsx`, `Autoscuole/NeverAccessedNudge.tsx`, `Investor/InvestorKpiPage.tsx`, e le media query di `globals.css` fuori dal Round (es. il megafono).
 

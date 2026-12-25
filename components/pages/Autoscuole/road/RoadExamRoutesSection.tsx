@@ -1,39 +1,38 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
 import { roadApi, type RoadExamRoute } from "@/lib/autoscuole/road/client";
 import { groupExamRoutesByExaminer, NO_EXAMINER_KEY } from "@/lib/autoscuole/road/road-exam";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Btn, Check, FieldInput, IcoDots, IconBtn, IcoPlus, Menu, MenuItem, MenuSep, SidePanel, TextLink } from "@/components/agenda-v3/kit";
+import { Btn, Check, FieldInput, IcoDots, IconBtn, IcoPlus, Menu, MenuItem, MenuSep } from "@/components/agenda-v3/kit";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { DataRow, Expand } from "@/components/ui/v2/data";
+import { EmptyState } from "@/components/ui/v2/empty-state";
+import { toLngLat } from "./road-map";
+import { routeEditorHref } from "./road-nav";
+import { mainArea, routeEnds, useRoadLines, useRoadLook, useRoadMarkers, type RoadLook } from "./road-stage";
 import { km } from "./road-ui";
 import { loadRoutes, peek, remember, ROUTES_KEY } from "./road-cache";
-import { LINK_PRIMARY, RoadEmpty, RoadSectionTitle } from "./road-v2";
-import { RoadActions, RoadGroup, useRoadReady } from "./road-frame";
+import { FADE, LINK_PRIMARY, RoadSectionTitle } from "./road-v2";
+import { RoadActions, RoadGroup, RoadLink, RoadPanel, RoadViewSkeleton, useRoad, useRoadReady } from "./road-frame";
 import { RouteTile, hasRoute } from "./RouteTile";
 
 /**
  * Road › «Percorsi d'esame» (REG-645; dal REG-716 è una tab di Road, prima
  * stava in Impostazioni › Reglo Road): lista dei
- * percorsi dell'autoscuola (nome, sede, patenti, km), apertura dell'editor a
- * pagina intera, archivio e ripristino. Archiviare non cancella: il percorso
+ * percorsi dell'autoscuola (nome, sede, patenti, km), tutti sulla mappa;
+ * editor, archivio e ripristino. Archiviare non cancella: il percorso
  * esce dalla mappa dei punti critici e dal giro.
- * UI v2: la riga intera apre l'editor, le altre azioni nel menu «…»; gli
- * esaminatori si assegnano nel pannello laterale.
+ * Il clic sulla riga porta la mappa su quel percorso; «Modifica» e le altre
+ * azioni stanno nel menu «…», gli esaminatori nel pannello laterale.
  */
-export function RoadExamRoutesSection({ active: shown = true }: { active?: boolean }) {
-  const locale = useLocale();
-  const router = useRouter();
+export function RoadExamRoutesSection({ active: shown }: { active: boolean }) {
+  const { locale, go, stage } = useRoad();
   const toast = useFeedbackToast();
-  const editorBase = `/${locale}/user/autoscuole/road/percorsi`;
   const [routes, setRoutes] = React.useState<RoadExamRoute[] | null>(() => peek<RoadExamRoute[]>(ROUTES_KEY) ?? null);
   const [showArchived, setShowArchived] = React.useState(false);
   const [busy, setBusy] = React.useState<string | null>(null);
@@ -52,8 +51,8 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
 
   React.useEffect(() => {
     // dato del prefetch subito, poi sempre fresco (l'editor può averlo cambiato)
-    void load(Boolean(peek(ROUTES_KEY)));
-  }, [load]);
+    if (shown) void load(Boolean(peek(ROUTES_KEY)));
+  }, [load, shown]);
 
   const active = React.useMemo(() => routes?.filter((r) => !r.archivedAt) ?? [], [routes]);
   // R4 (anteprima approvata il 10/11/2026): raggruppati per esaminatore; un
@@ -73,6 +72,25 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
   useRoadReady("routes", routes !== null);
   const archived = routes?.filter((r) => r.archivedAt) ?? [];
 
+  /* ── mappa: tutti i percorsi, quello scelto (o sotto il mouse) in primo piano ── */
+  const [picked, setPicked] = React.useState<string | null>(null);
+  const [hover, setHover] = React.useState<string | null>(null);
+  const drawn = React.useMemo(() => active.filter((r) => hasRoute(r.path)).map((r) => ({ id: r.id, line: r.path.map(toLngLat) })), [active]);
+  const chosen = drawn.find((r) => r.id === picked) ?? null;
+  const front = drawn.find((r) => r.id === hover) ?? chosen ?? (drawn.length === 1 ? drawn[0] : null);
+  const lines = React.useMemo(
+    () => ({ ink: front ? [front.line] : [], soft: drawn.filter((r) => r.id !== front?.id).map((r) => r.line) }),
+    [drawn, front],
+  );
+  useRoadLines(stage, shown, "routes", lines);
+  const markers = React.useMemo(() => (shown ? (front ? routeEnds("r", front.line) : []) : null), [shown, front]);
+  useRoadMarkers(stage, markers);
+  const look = React.useMemo<RoadLook | null>(() => {
+    if (chosen) return { scene: `route:${chosen.id}`, points: chosen.line, maxZoom: 14.8, pitch: 48 };
+    return drawn.length ? { scene: "routes", rev: String(drawn.length), points: mainArea(drawn.map((r) => r.line)).flat() } : null;
+  }, [chosen, drawn]);
+  useRoadLook(stage, shown, look);
+
   const act = async (r: RoadExamRoute, kind: "archive" | "restore") => {
     if (busy) return;
     setBusy(r.id);
@@ -91,37 +109,46 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
   return (
     <section data-testid="road-exam-routes">
       <RoadActions active={shown}>
-        <Link href={`${editorBase}/nuovo`} data-testid="road-exam-new" data-cta="" className={LINK_PRIMARY}>
+        <RoadLink href={routeEditorHref(locale, "nuovo")} data-testid="road-exam-new" data-cta="" className={LINK_PRIMARY}>
           <IcoPlus />
           <span className="max-sm:hidden">Nuovo percorso</span>
           <span className="sm:hidden">Nuovo</span>
-        </Link>
+        </RoadLink>
       </RoadActions>
 
+      {!routes ? <RoadViewSkeleton view="routes" /> : null}
       {routes && active.length === 0 ? (
-        <RoadEmpty testId="road-exam-routes-empty" title="Ancora nessun percorso d'esame">
-          Disegnalo sulla mappa, oppure ricavalo da una guida: apri una guida dello Storico e scegli «Usa come percorso
-          d&apos;esame» dal menu.
-        </RoadEmpty>
+        <EmptyState
+          data-testid="road-exam-routes-empty"
+          icon="pin"
+          title="Ancora nessun percorso d'esame"
+          text="Disegnalo sulla mappa, oppure apri una guida dello Storico e scegli «Usa come percorso d'esame»."
+        />
       ) : null}
 
       {routes ? (
-        <div>
+        <div className={FADE}>
           {groups.map((g) => (
             <RoadGroup
               key={g.key || "none"}
               testId="road-exam-group"
-              lead={g.name ? <NameAvatar name={g.name} size={40} /> : null}
+              lead={g.name ? <NameAvatar name={g.name} size={32} /> : null}
               title={g.name ?? "Senza esaminatore"}
               note={g.name && g.lastExamAt ? `Ultimo esame ${dayLabel(g.lastExamAt)}` : null}
             >
               {g.routes.map((r) => (
-                <Row key={`${g.key}:${r.id}`} route={r} href={`${editorBase}/${r.id}`}>
+                <Row
+                  key={`${g.key}:${r.id}`}
+                  route={r}
+                  on={picked === r.id}
+                  onClick={() => setPicked((cur) => (cur === r.id ? null : r.id))}
+                  onHover={(on) => setHover((cur) => (on ? r.id : cur === r.id ? null : cur))}
+                >
                   <RouteMenu
                     route={r}
                     busy={busy === r.id}
                     disabled={Boolean(busy)}
-                    onEdit={() => router.push(`${editorBase}/${r.id}`)}
+                    onEdit={() => go(routeEditorHref(locale, r.id))}
                     onAssign={
                       isOwner && g.key === NO_EXAMINER_KEY
                         ? () => {
@@ -158,7 +185,7 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
         </div>
       ) : null}
 
-      <SidePanel
+      <RoadPanel
         open={assignOpen}
         onClose={() => setAssignOpen(false)}
         contentKey={assigning?.id ?? "none"}
@@ -175,7 +202,7 @@ export function RoadExamRoutesSection({ active: shown = true }: { active?: boole
             }}
           />
         ) : null}
-      </SidePanel>
+      </RoadPanel>
     </section>
   );
 }
@@ -233,13 +260,17 @@ function RouteMenu({
 
 function Row({
   route,
-  href,
+  on,
+  onClick,
+  onHover,
   muted,
   children,
 }: {
   route: RoadExamRoute;
-  /** La riga intera apre l'editor (link steso sotto i comandi). */
-  href?: string;
+  /** Il percorso scelto sulla mappa. */
+  on?: boolean;
+  onClick?: () => void;
+  onHover?: (on: boolean) => void;
   muted?: boolean;
   children: React.ReactNode;
 }) {
@@ -251,10 +282,11 @@ function Row({
     .filter(Boolean)
     .join(" · ");
   return (
+    <div onPointerEnter={() => onHover?.(true)} onPointerLeave={() => onHover?.(false)}>
     <DataRow
       testId="road-exam-route-row"
-      href={href}
-      hrefLabel={`Modifica ${route.name}`}
+      on={on}
+      onClick={onClick}
       dimmed={muted}
       face={hasRoute(route.path) ? <RouteTile track={route.path} width={48} className="rounded-[12px]" /> : <RouteThumb path={route.path} muted={muted} width={48} height={48} />}
       title={route.name}
@@ -262,6 +294,7 @@ function Row({
       wrap="phone"
       action={children}
     />
+    </div>
   );
 }
 
@@ -386,7 +419,7 @@ export function RouteThumb({
   return (
     <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} className="shrink-0 rounded-[var(--radius)] bg-[#f7f7f7]" aria-hidden>
       {d ? (
-        <path d={d} fill="none" stroke={muted ? "#9a9a9a" : color ?? "#222222"} strokeWidth={color ? 2.4 : 2.2} strokeLinecap="round" strokeLinejoin="round" />
+        <path d={d} fill="none" stroke={muted ? "#9a9a9a" : color ?? "#5B5A57"} strokeWidth={color ? 2.4 : 2.2} strokeLinecap="round" strokeLinejoin="round" />
       ) : (
         <path d="M14 30c6-12 14 2 20-8s8-6 8-6" fill="none" stroke="#c9c2b3" strokeWidth={2.2} strokeDasharray="3 4" strokeLinecap="round" />
       )}

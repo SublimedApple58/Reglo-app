@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { roadApi, type RoadMarker } from "@/lib/autoscuole/road/client";
 import { CUSTOM_KIND_PREFIX, ROAD_BASE_MARKERS, type RoadCustomMarker } from "@/lib/autoscuole/road/catalog";
-import { Btn, Choice, IcoPrev, IconBtn, Rows, Row, Sheet, TextArea, TextLink } from "@/components/agenda-v3/kit";
+import { Btn, Choice, IcoPrev, IconBtn, Rows, Row, Sheet, TextArea } from "@/components/agenda-v3/kit";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";

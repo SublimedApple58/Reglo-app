@@ -7,7 +7,7 @@ import { CUSTOM_KIND_PREFIX, ROAD_BASE_MARKERS, type RoadCustomMarker } from "@/
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import { LoadingDots } from "@/components/ui/loading-dots";
-import { Btn, IcoPlus } from "@/components/agenda-v3/kit";
+import { Btn } from "@/components/agenda-v3/kit";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ROAD_FLOAT, RoadSectionTitle } from "./road-v2";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -32,12 +32,12 @@ export function RoadMarkerAddStyles() {
   return (
     <style>{`
 .road-add-cross{position:absolute;left:50%;top:50%;width:0;height:0;z-index:4;pointer-events:none;animation:road-add-fade 220ms ${EASE} backwards}
-.road-add-cross i{position:absolute;display:block;background:#111;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
+.road-add-cross i{position:absolute;display:block;background:#5b5a57;box-shadow:0 0 0 1.5px rgba(255,255,255,.9)}
 .road-add-cross .h{width:64px;height:2px;left:-32px;top:-1px}
 .road-add-cross .v{width:2px;height:64px;left:-1px;top:-32px}
-.road-add-cross .r{width:44px;height:44px;left:-22px;top:-22px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid #111;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.18)}
+.road-add-cross .r{width:44px;height:44px;left:-22px;top:-22px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid #5b5a57;box-shadow:0 0 0 1.5px rgba(255,255,255,.9),0 4px 14px rgba(0,0,0,.18)}
 .road-add-cross .d{width:6px;height:6px;left:-3px;top:-3px;border-radius:50%}
-.road-add-pin{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #111;box-shadow:0 2px 8px rgba(0,0,0,.28);animation:road-add-fade 220ms ${EASE} backwards}
+.road-add-pin{width:22px;height:22px;border-radius:50%;background:#fff;border:5px solid #5b5a57;box-shadow:0 2px 8px rgba(0,0,0,.28);animation:road-add-fade 220ms ${EASE} backwards}
 .road-add-card{animation:road-add-up 240ms ${EASE} backwards}
 .road-add-panel{animation:road-add-down 220ms ${EASE} backwards}
 @keyframes road-add-fade{from{opacity:0}to{opacity:1}}
@@ -51,7 +51,6 @@ export function RoadMarkerAddStyles() {
 export function RoadAddButton({ disabled, onClick }: { disabled?: boolean; onClick: () => void }) {
   return (
     <Btn variant="secondary" block onClick={onClick} disabled={disabled} data-testid="road-marker-add" className="!mt-4">
-      <IcoPlus />
       Aggiungi segnalazione
     </Btn>
   );
@@ -81,10 +80,12 @@ export function RoadAddWhere({
         <i className="d" />
       </div>
       <div
+        role="dialog"
+        aria-label="Dove è successo?"
         data-testid="road-add-where"
         className={cn(
           ROAD_FLOAT,
-          "road-add-card absolute bottom-3 left-3 right-3 z-[5] p-5 leading-[1.25] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]",
+          "road-add-card pointer-events-auto absolute bottom-3 left-3 right-3 z-[5] p-5 leading-[1.25] sm:bottom-4 sm:left-4 sm:right-auto sm:w-[380px]",
         )}
       >
         <b className="block text-[18px] font-semibold text-[#222222]">Dove è successo?</b>

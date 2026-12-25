@@ -53,6 +53,7 @@ export function LessonItem({
   off,
   on,
   onClick,
+  onHover,
   testId = "lesson-item",
   tile,
 }: {
@@ -71,6 +72,7 @@ export function LessonItem({
   /** Riga aperta nel pannello. */
   on?: boolean;
   onClick?: () => void;
+  onHover?: () => void;
   testId?: string;
 }) {
   const onRoad = Boolean(route && hasRoute(route.thumb));
@@ -88,6 +90,7 @@ export function LessonItem({
       on={on}
       // senza niente da aprire è una riga ferma, non un bottone morto
       onClick={onClick}
+      onHover={onHover}
     />
   );
 }

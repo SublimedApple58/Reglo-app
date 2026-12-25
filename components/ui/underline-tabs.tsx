@@ -44,7 +44,8 @@ export function UnderlineTabs<T extends string>({
   size?: "md" | "lg";
   items: ReadonlyArray<UnderlineTabItem<T>>;
   value: T;
-  onChange?: (key: T) => void;
+  /** Con `href` arriva anche il clic: chi naviga da sé chiama `preventDefault`. */
+  onChange?: (key: T, e?: React.MouseEvent<HTMLAnchorElement>) => void;
   fill?: boolean;
   /** Navigazione fra sezioni della pagina: linea sotto, schede a larghezza del testo, allineate a sinistra. */
   line?: boolean;
@@ -111,7 +112,7 @@ export function UnderlineTabs<T extends string>({
               key={item.key}
               href={item.href}
               scroll={false}
-              onClick={() => onChange?.(item.key)}
+              onClick={(e) => onChange?.(item.key, e)}
               aria-current={active ? "page" : undefined}
               data-active={active}
               data-testid={item.testId}

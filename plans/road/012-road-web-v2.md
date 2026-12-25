@@ -83,30 +83,27 @@ La mappa dell'app: se la direzione piace, sarà un lavoro a parte su `reglo-mobi
 
 ## Stato
 
-**Fatto (Fase 1, commit cc84a557 solo locale)**: ricognizione, risposte di Tiziano, prototipo cliccabile delle due direzioni, 8 catture del nuovo e 3 tavole di oggi con le X. Nessun codice di produzione toccato.
+**Fatto**
+- Fase 1: piano e anteprime (`cc84a557`).
+- Fase 2: stile «plastico» e segnaposti (`840f5c55`, `cd7191fe`).
+- Fasi 3, 4 e 5: cornice unica, dettaglio guida, editor e Impostazioni (un commit solo: condividono mappa e cornice).
+- Fase 6: vuoti, skeleton, 390 px, piazzale e gruppi, documenti, prove E2E.
 
-**In corso**: niente. Si aspetta l'ok di Tiziano sulle anteprime, inviate il 25/12/2026.
+**In corso**: rilascio su staging.
 
-**Manca**: Fasi 2, 3, 4, 5 e 6.
-
-**Prossimo passo**: avere le due risposte qui sotto. Poi Fase 2: `git fetch` e merge di `origin/staging` nel ramo, `pnpm install` nel worktree, stile scelto in `components/pages/Autoscuole/road/road-map.ts` copiando i valori da `proto/app.js` (oggetto `C`, `style`, `blds`, `names`), segnaposti da `proto/index.html`. Prima della Fase 3, prova di fluidità su un Mac vero.
-
-**Domande aperte per Tiziano**
-1. Direzione A (plastico, consigliata) o B (carta illustrata)?
-2. Percorsi d'esame tratteggiati nei Punti critici: tolti nell'anteprima, perché la mappa segue l'elenco. Consiglio: toglierli. Alternativa: opzione dentro Filtri.
+**Prossimo passo**: QA su `staging.reglo.it`, poi aspettare Tiziano. **In produzione non va nulla senza il suo via.**
 
 **Decisioni e perché**
-- Cornice unica, mappa che segue l'elenco e si inquadra da sola (Tiziano, 25/12/2026): risolve insieme mappa tagliata, salti fra le pill e pagine vuote.
-- «Dal vivo» e «Oggi» uniti in «Oggi», quattro pill (unione di Tiziano, 25/12/2026; nome scelto da noi).
-- Via i pallini neri dei punti critici (Tiziano, 25/12/2026: «orrendi»). Lime in piccole dosi, mai a contatto col nero: per questo il percorso è verde bosco `#4C6E12` e non nero.
-- Nomi delle vie solo da vicino e sempre nell'editor (delegata a noi): da lontano contano segnaposti e percorso.
-- Via l'ingranaggio (Tiziano): le impostazioni sono già in Impostazioni › Reglo Road.
-- Margine laterale 40 px invece di 80, solo in Road (nostra, si vede nelle anteprime): dà spazio alla mappa.
+- Direzione A, il plastico (Tiziano, 25/12/2026).
+- Tracciati neutri grafite con alone bianco e lime solo come accento (Tiziano, 25/12/2026): superano il verde bosco dell'anteprima. Per lo stesso motivo non c'è la luce lime che corre sul percorso: starebbe a contatto con lo scuro.
+- I percorsi d'esame tratteggiati nei Punti critici restano (Tiziano, 25/12/2026).
+- «Dal vivo» e «Oggi» uniti in «Oggi»; via l'ingranaggio (Tiziano).
+- Le card sulla mappa hanno la CTA nera, come fogli e popover; lime solo «Nuovo percorso» e «Salva percorso».
+- Sul telefono niente bottoni zoom: si pizzica.
+- In piazzale, senza percorso, la mappa mostra la sede: la cornice è una sola e un riquadro vuoto sembrerebbe rotto.
 
-**Verificato sul prototipo**: a 1440×900 e 1280×800 la pagina non scorre e la mappa è intera; cambiando pill elenchi e mappa restano gli stessi nodi; nessun errore di pagina.
+**Verificato in locale (dati di staging)**: tipi e lint; prove E2E 644, 645, 655, 657, 660, 713, 716; nessuno scroll di pagina a 1440×900 e 1280×800, nessuno orizzontale a 390; cambio scheda e aperture a 16,7 ms mediani (p95 sotto 19, qualche fotogramma singolo fra 50 e 100 ms col server di sviluppo).
 
-**Da verificare**: fluidità del plastico su una scheda grafica vera (provato solo headless, con grafica simulata). Card della guida in corso e righe di «Oggi» in produzione: su staging non c'erano guide di oggi, viste solo dal codice.
+**Solo simulato**: guide di oggi e in corso, guide di gruppo e in piazzale (su staging non ce ne sono). `reg638-road` è aggiornata ma non eseguita: scrive dati nel DB dev.
 
-**Dove sono le anteprime**: `/tmp/hiro-anteprime/road-web/` (`ricognizione.md`, `nuovo-A-*`, `nuovo-B-*`, `oggi-X-*`, cartella `proto/`). Sta in `/tmp`: un riavvio del Mac può cancellarla.
-
-**File toccati**: questo piano e `CLAUDE.md` (regole sulle mappe di Road).
+**File toccati**: `components/pages/Autoscuole/road/**`, le rotte in `app/[locale]/user/(autoscuole)/autoscuole/road/`, `RoadSettingsPane.tsx`, `components/ui/underline-tabs.tsx`, `components/ui/v2/{empty-state,lesson-item}.tsx`, prove E2E, documenti, `CLAUDE.md`.

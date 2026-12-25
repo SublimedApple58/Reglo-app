@@ -24,7 +24,8 @@ test("tab di sezione e percorsi d'esame dentro Road", async ({ page }) => {
   await page.getByTestId("road-tab-routes").click();
   await expect(page).toHaveURL(/view=routes/);
   await expect(page.getByTestId("road-exam-routes")).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByTestId("road-settings-link")).toHaveAttribute("href", /tab=settings&pane=road/);
+  // piano road/012: la mappa è una sola e resta la stessa fra le schede
+  await expect(page.getByTestId("road-map")).toHaveCount(1);
 });
 
 test("dettaglio: ritorno ai filtri dello Storico e su/giù", async ({ page }) => {

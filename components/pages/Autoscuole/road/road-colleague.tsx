@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { RoadApiError } from "@/lib/autoscuole/road/client";
 import { OTHER_INSTRUCTOR_CONFIRM_CODE } from "@/lib/autoscuole/lesson-sheet-text";
-import { Btn, Sheet, TextLink } from "@/components/agenda-v3/kit";
+import { Btn, Sheet } from "@/components/agenda-v3/kit";
 
 /** «Annulla» sull'avviso «Guida di <nome>»: non è un errore da mostrare. */
 export class RoadColleagueCancelled extends Error {}

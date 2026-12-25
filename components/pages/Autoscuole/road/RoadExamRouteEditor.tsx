@@ -1,16 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { buttonVariants } from "@/components/ui/button";
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
 import { X } from "lucide-react";
-import type { GeoJSONSource, MapMouseEvent, Marker as MlMarker } from "maplibre-gl";
+import type { MapMouseEvent, Map as MlMap, Marker as MlMarker } from "maplibre-gl";
 
 import { companyAtom } from "@/atoms/company.store";
-import { getAutoscuolaVehicles } from "@/lib/actions/autoscuole.actions";
+import { Btn } from "@/components/agenda-v3/kit";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { LoadingDots } from "@/components/ui/loading-dots";
 import { roadApi, RoadApiError, type RoadExamRoute, type RoadLive } from "@/lib/autoscuole/road/client";
 import {
   editorLengthMeters,
@@ -28,27 +27,27 @@ import {
   type LatLng,
 } from "@/lib/autoscuole/road/exam-routes";
 import { ROAD_IMAGES } from "@/lib/autoscuole/road/symbols";
-import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Btn } from "@/components/agenda-v3/kit";
-import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
-import { addHtmlMarker, htmlElement, lineBounds, placeMarkerElement, ROUTE_HALO, ROUTE_INK, ROUTE_SOFT, routeWidth, toLngLat, useRoadMap } from "./road-map";
-import { km, ROAD_MAP_BOX_CLASS, RoadMapFallback, RoadMarkerStyles, ZoomControls } from "./road-ui";
+import { forget, LIVE_KEY, loadLicenseOptions, loadLive, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
+import { RoadActions, RoadChildSkeleton, RoadGroup, RoadLink, RoadNums, RoadOverlay, useRoad, useRoadReady } from "./road-frame";
+import { htmlElement, placeMarkerElement, toLngLat } from "./road-map";
+import { setStreetNames } from "./road-map-style";
 import { roadBase, roadViewHref, safeBack } from "./road-nav";
 import { RoadBackLink } from "./road-nav-ui";
-import { forget } from "./road-cache";
-import { LINK_SECONDARY, ROAD_FLOAT, ROAD_VARS, RoadEmpty, RoadSectionTitle } from "./road-v2";
+import { markerHtml, useRoadLines, useRoadLook, useRoadMarkers, type LngLat, type RoadLook, type RoadMarkerItem } from "./road-stage";
+import { km } from "./road-ui";
+import { FADE, LINK_SECONDARY, ROAD_FLOAT, RoadEmpty } from "./road-v2";
 
 /** Campo di testo v2: alto 48, filo #b0b0b0, a fuoco filo pieno #222. */
 const FIELD =
-  "mt-2 h-12 w-full rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] text-[#222222] shadow-[inset_0_0_0_1px_#b0b0b0] outline-none transition-shadow duration-200 placeholder:text-[#929292] focus:shadow-[inset_0_0_0_2px_#222222]";
+  "mt-2 h-12 w-full rounded-[var(--radius)] border-0 bg-white px-4 text-[16px] text-ink shadow-[inset_0_0_0_1px_#b0b0b0] outline-none transition-shadow duration-200 placeholder:text-[#929292] focus:shadow-[inset_0_0_0_2px_#222222]";
 
 /** Attesa dopo l'ultima modifica prima di chiedere l'aggancio: più punti messi di fila = una richiesta. */
 const SNAP_DEBOUNCE_MS = 350;
 const EASE = "cubic-bezier(0.2, 0, 0, 1)";
 const MAP_EASE_MS = 260;
-const FALLBACK_CENTER: [number, number] = [45.07, 7.68];
+/** Quanto vicino alla linea (px) un clic aggiunge un punto in mezzo. */
+const HIT_PX = 12;
 
 type Waypoint = { id: string; at: LatLng };
 type SnapState = { kind: "idle" } | { kind: "busy" } | { kind: "error"; message: string };
@@ -63,7 +62,7 @@ export type ExamRouteEditorSource =
   | { kind: "session"; sessionId: string; fromMs: number | null; toMs: number | null };
 
 /**
- * Editor a pagina intera dei percorsi d'esame (REG-645, strada B).
+ * Editor dei percorsi d'esame (REG-645, strada B), nella colonna della cornice.
  *
  * Il titolare clicca la mappa per mettere i punti, li trascina, li toglie, o
  * clicca sulla linea per aggiungerne uno in mezzo. La linea segue le strade
@@ -73,16 +72,13 @@ export type ExamRouteEditorSource =
  * mancano: i tratti già agganciati stanno in memoria per coppia di punti.
  * I tratti non ancora agganciati si vedono dritti e tratteggiati.
  */
-export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource }) {
-  const locale = useLocale();
-  const router = useRouter();
+export function RoadExamRouteEditor({ source, back: backParam, active: on }: { source: ExamRouteEditorSource; back: string | null; active: boolean }) {
+  const { locale, go, stage } = useRoad();
   const toast = useFeedbackToast();
   const company = useAtomValue(companyAtom);
   const isOwner = company?.role === "admin";
-  // REG-716: l'editor è una pagina figlia della tab «Percorsi d'esame» di Road.
   const routesHref = roadViewHref(locale, "routes");
-  const searchParams = useSearchParams();
-  const back = safeBack(searchParams.get("back"));
+  const back = safeBack(backParam);
   const backHref = back ?? (source.kind === "session" ? `${roadBase(locale)}/${source.sessionId}` : routesHref);
   const backLabel = source.kind === "session" ? "Guida" : "Percorsi d'esame";
 
@@ -91,7 +87,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
   const [name, setName] = React.useState("");
   const [examSite, setExamSite] = React.useState("");
   const [categories, setCategories] = React.useState<string[]>([]);
-  const [knownCategories, setKnownCategories] = React.useState<string[]>([]);
+  const [knownCategories, setKnownCategories] = React.useState<string[]>(() => peek<RoadOption[]>("opt:licenses")?.map((o) => o.value) ?? []);
   const [sourceSessionId, setSourceSessionId] = React.useState<string | null>(null);
   const [existing, setExisting] = React.useState<RoadExamRoute | null>(null);
 
@@ -112,8 +108,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
   const snapTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const [saving, setSaving] = React.useState(false);
   const [archiving, setArchiving] = React.useState(false);
-  const [base, setBase] = React.useState<{ name: string; lat: number; lng: number } | null>(null);
-  const [places, setPlaces] = React.useState<NonNullable<RoadLive["places"]>>([]);
+  const [live, setLive] = React.useState<RoadLive | null>(() => peek<RoadLive>(LIVE_KEY) ?? null);
 
   const seedLegs = React.useCallback((path: LatLng[], wps: LatLng[]) => {
     const legs = splitPathAtWaypoints(path, wps);
@@ -122,54 +117,50 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
   }, []);
 
   // ── caricamento ──
+  /** Il percorso com'era all'apertura: si inquadra una volta, poi la mappa è di chi disegna. */
+  const [opened, setOpened] = React.useState<LngLat[] | null>(source.kind === "new" ? [] : null);
   React.useEffect(() => {
     const ctrl = new AbortController();
-    void getAutoscuolaVehicles().then((res) => {
-      if (!res.success || !res.data) return;
-      setKnownCategories([...new Set(res.data.map((v) => v.licenseCategory).filter(Boolean) as string[])].sort());
-    });
-    roadApi
-      .live(ctrl.signal)
-      .then((l) => {
-        setBase(l.base);
-        setPlaces(l.places ?? []);
-      })
-      .catch(() => undefined);
+    void loadLicenseOptions().then((l) => setKnownCategories(l.map((o) => o.value))).catch(() => undefined);
+    void loadLive().then(setLive).catch(() => undefined);
 
     const start = (wps: LatLng[], path: LatLng[]) => {
       basePathRef.current = path.length >= 2 ? path : null;
       seedLegs(path, wps);
       setWaypoints(wps.map(newWp));
       setLegsVersion((v) => v + 1);
+      setOpened((path.length >= 2 ? path : wps).map(toLngLat));
+      setLoaded(true);
+    };
+    const open = (r: RoadExamRoute) => {
+      setExisting(r);
+      setName(r.name);
+      setExamSite(r.examSite ?? "");
+      setCategories(r.licenseCategories);
+      setSourceSessionId(r.sourceSessionId);
+      start(r.waypoints, r.path);
     };
     if (source.kind === "edit") {
-      roadApi
-        .examRoutes(ctrl.signal, { archived: true })
-        .then((list) => {
-          const r = list.find((x) => x.id === source.id);
-          if (!r) throw new RoadApiError("Percorso non trovato.");
-          setExisting(r);
-          setName(r.name);
-          setExamSite(r.examSite ?? "");
-          setCategories(r.licenseCategories);
-          setSourceSessionId(r.sourceSessionId);
-          start(r.waypoints, r.path);
-          setLoaded(true);
-        })
-        .catch((e: unknown) => {
-          if (!ctrl.signal.aborted) setLoadError(e instanceof Error ? e.message : "Percorso non trovato.");
-        });
+      const known = peek<RoadExamRoute[]>(ROUTES_KEY)?.find((x) => x.id === source.id);
+      if (known) open(known);
+      else
+        roadApi
+          .examRoutes(ctrl.signal, { archived: true })
+          .then((list) => {
+            const r = list.find((x) => x.id === source.id);
+            if (!r) throw new RoadApiError("Percorso non trovato.");
+            open(r);
+          })
+          .catch((e: unknown) => {
+            if (!ctrl.signal.aborted) setLoadError(e instanceof Error ? e.message : "Percorso non trovato.");
+          });
     } else if (source.kind === "session") {
       roadApi
-        .examRouteFromSession(
-          { sessionId: source.sessionId, fromMs: source.fromMs, toMs: source.toMs },
-          ctrl.signal,
-        )
+        .examRouteFromSession({ sessionId: source.sessionId, fromMs: source.fromMs, toMs: source.toMs }, ctrl.signal)
         .then((d) => {
           setSourceSessionId(d.sourceSessionId);
           start(d.waypoints, d.path);
           setDirty(true);
-          setLoaded(true);
         })
         .catch((e: unknown) => {
           if (!ctrl.signal.aborted) setLoadError(e instanceof Error ? e.message : "Guida non trovata.");
@@ -178,6 +169,8 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
     return () => ctrl.abort();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  const denied = Boolean(company && !isOwner);
+  useRoadReady("child", loaded || loadError !== null || denied);
 
   // Patente di partenza: quella dei veicoli, se ce n'è una sola.
   React.useEffect(() => {
@@ -266,85 +259,73 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
         waypoints.map((w) => w.at),
         legs,
       );
-  const pendingLegs = showBase ? 0 : legs.filter((l) => !l).length;
 
   // ── mappa ──
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const { handle, failed } = useRoadMap(containerRef, { center: FALLBACK_CENTER, zoom: 13, relief: true });
-  const markersRef = React.useRef(new Map<string, MlMarker>());
-  const baseMarkerRef = React.useRef<MlMarker | null>(null);
-  const fittedRef = React.useRef(false);
+  const editable = on && loaded && !denied && loadError === null;
+  const sceneKey = `editor:${source.kind === "edit" ? source.id : source.kind}`;
 
-  /** Disegna i tratti; `override` = punti durante un trascinamento (niente state, niente rete). */
-  const draw = React.useCallback(
-    (override?: LatLng[]) => {
-      if (!handle) return;
-      const { map } = handle;
-      const wps = override ?? waypointsRef.current.map((w) => w.at);
-      const features: Array<GeoJSON.Feature<GeoJSON.LineString, { leg: number; snapped: boolean }>> = [];
-      if (!override && !geometryDirtyRef.current && basePathRef.current) {
-        features.push({
-          type: "Feature",
-          properties: { leg: -1, snapped: true },
-          geometry: { type: "LineString", coordinates: basePathRef.current.map(toLngLat) },
-        });
-      } else {
-        for (let i = 0; i + 1 < wps.length; i++) {
-          const seg = legCache.current.get(legKey(wps[i], wps[i + 1]));
-          features.push({
-            type: "Feature",
-            properties: { leg: i, snapped: Boolean(seg) },
-            geometry: { type: "LineString", coordinates: (seg ?? [wps[i], wps[i + 1]]).map(toLngLat) },
-          });
-        }
-      }
-      const data: GeoJSON.FeatureCollection = { type: "FeatureCollection", features };
-      const src = map.getSource("er-legs") as GeoJSONSource | undefined;
-      if (src) src.setData(data);
-      else {
-        map.addSource("er-legs", { type: "geojson", data });
-        map.addLayer({
-          id: "er-legs-c",
-          type: "line",
-          source: "er-legs",
-          filter: ["==", ["get", "snapped"], true],
-          layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": ROUTE_HALO, "line-width": routeWidth(8) },
-        });
-        map.addLayer({
-          id: "er-legs",
-          type: "line",
-          source: "er-legs",
-          filter: ["==", ["get", "snapped"], true],
-          layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": ROUTE_INK, "line-width": routeWidth(4) },
-        });
-        map.addLayer({
-          id: "er-legs-p",
-          type: "line",
-          source: "er-legs",
-          filter: ["==", ["get", "snapped"], false],
-          layout: { "line-cap": "round", "line-join": "round" },
-          paint: { "line-color": ROUTE_SOFT, "line-width": 3.5, "line-dasharray": [1.2, 1.6] },
-        });
-        map.addLayer({
-          id: "er-hit",
-          type: "line",
-          source: "er-legs",
-          paint: { "line-color": "#000000", "line-width": 22, "line-opacity": 0 },
-        });
-      }
-    },
-    [handle],
-  );
+  /** Le linee da disegnare; `override` = punti durante un trascinamento (niente state, niente rete). */
+  const linesFor = React.useCallback((override?: LatLng[]) => {
+    if (!override && !geometryDirtyRef.current && basePathRef.current) return { ink: [basePathRef.current.map(toLngLat)] };
+    const wps = override ?? waypointsRef.current.map((w) => w.at);
+    const ink: LngLat[][] = [];
+    const dash: LngLat[][] = [];
+    for (let i = 0; i + 1 < wps.length; i++) {
+      const seg = legCache.current.get(legKey(wps[i], wps[i + 1]));
+      if (seg) {
+        const line = seg.map(toLngLat);
+        ink.push(line);
+        // un punto messo fuori strada resta legato alla linea con un trattino
+        dash.push([toLngLat(wps[i]), line[0]], [line[line.length - 1], toLngLat(wps[i + 1])]);
+      } else dash.push([toLngLat(wps[i]), toLngLat(wps[i + 1])]);
+    }
+    return { ink, dash };
+  }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- i tratti stanno in un ref: li segnala `legsVersion`
+  const lines = React.useMemo(() => linesFor(), [linesFor, waypoints, legsVersion]);
+  useRoadLines(stage, editable, sceneKey, lines);
 
-  React.useEffect(() => draw(), [draw, waypoints, legsVersion]);
+  // Sede e luoghi dell'autoscuola come riferimento (REG-657).
+  const marks = React.useMemo<RoadMarkerItem[] | null>(() => {
+    if (!on) return null;
+    return [
+      ...(live?.base ? [{ key: "base", at: toLngLat(live.base), html: markerHtml.sede(ROAD_IMAGES.base), anchor: "bottom" as const, z: 1 }] : []),
+      ...(live?.places ?? []).map((p) => ({ key: `p:${p.id}`, at: toLngLat(p), html: placeMarkerElement(p.name).innerHTML, z: 1 })),
+    ];
+  }, [on, live]);
+  useRoadMarkers(stage, marks);
+
+  // Inquadratura iniziale: il percorso, altrimenti la sede; senza sede si resta dove si è.
+  const base = live?.base ?? null;
+  const look = React.useMemo<RoadLook | null>(() => {
+    if (!opened) return null;
+    if (opened.length) return { scene: sceneKey, points: opened, maxZoom: 16, pad: { top: 80 } };
+    return base ? { scene: sceneKey, points: [toLngLat(base)], zoom: 14.8 } : null;
+  }, [opened, base, sceneKey]);
+  useRoadLook(stage, editable, look);
+  React.useEffect(() => {
+    if (stage && editable && !look && live) stage.camera.release();
+  }, [stage, editable, look, live]);
+
+  // Chi disegna un percorso ha bisogno dei nomi delle vie a ogni zoom.
+  React.useEffect(() => {
+    if (!stage || !on) return;
+    setStreetNames(stage.map, "always");
+    return () => {
+      // uscendo da Road la mappa è già smontata
+      try {
+        setStreetNames(stage.map, "near");
+      } catch {
+        /* niente da ripristinare */
+      }
+    };
+  }, [stage, on]);
 
   // Puntine dei punti: una per punto (per id), trascinabili.
-  const selectRef = React.useRef(setSelected);
+  const pinsRef = React.useRef(new Map<string, MlMarker>());
   React.useEffect(() => {
-    if (!handle) return;
-    const live = markersRef.current;
+    if (!stage || !editable) return;
+    const live = pinsRef.current;
     const ids = new Set(waypoints.map((w) => w.id));
     for (const [id, m] of live) {
       if (!ids.has(id)) {
@@ -353,26 +334,25 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
       }
     }
     waypoints.forEach((w, i) => {
-      const label = i === 0 ? "P" : i === waypoints.length - 1 && waypoints.length > 1 ? "A" : String(i + 1);
+      const last = i === waypoints.length - 1 && waypoints.length > 1;
       let m = live.get(w.id);
       if (!m) {
-        const el = htmlElement(
-          `<div class="er-wp"><b data-testid="road-exam-wp" class="${fittedRef.current ? "new" : ""}"></b></div>`,
-        );
+        const el = htmlElement(`<div class="er-wp"><b data-testid="road-exam-wp"></b></div>`);
+        el.style.zIndex = "10";
         el.addEventListener("click", (e) => {
           e.stopPropagation();
-          selectRef.current(w.id);
+          setSelected(w.id);
         });
-        m = new handle.lib.Marker({ element: el, draggable: true, anchor: "center" }).setLngLat(toLngLat(w.at)).addTo(handle.map);
+        m = new stage.lib.Marker({ element: el, draggable: true, anchor: "center" }).setLngLat(toLngLat(w.at)).addTo(stage.map);
         m.on("dragstart", () => {
-          selectRef.current(w.id);
+          setSelected(w.id);
           el.classList.add("drag");
         });
         m.on("drag", () => {
           const ll = m!.getLngLat();
           const wps = waypointsRef.current.map((x) => (x.id === w.id ? ([ll.lat, ll.lng] as LatLng) : x.at));
           geometryDirtyRef.current = true;
-          draw(wps);
+          stage.lines.show(sceneKey, linesFor(wps));
         });
         m.on("dragend", () => {
           el.classList.remove("drag");
@@ -385,60 +365,31 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
         m.setLngLat(toLngLat(w.at));
       }
       const el = m.getElement();
-      el.querySelector("b")!.textContent = label;
+      el.querySelector("b")!.textContent = i === 0 || last ? "" : String(i + 1);
       el.classList.toggle("sel", selected === w.id);
-      el.classList.toggle("end", label === "P" || label === "A");
+      el.classList.toggle("start", i === 0);
+      el.classList.toggle("end", last);
     });
-  }, [handle, waypoints, selected, draw, commit]);
-
+  }, [stage, editable, waypoints, selected, linesFor, sceneKey, commit]);
   React.useEffect(() => {
-    const live = markersRef.current;
+    if (!stage || !on) return;
+    const live = pinsRef.current;
     return () => {
       live.forEach((m) => m.remove());
       live.clear();
-      baseMarkerRef.current?.remove();
     };
-  }, []);
-
-  // Sede dell'autoscuola come riferimento.
-  React.useEffect(() => {
-    if (!handle || !base) return;
-    baseMarkerRef.current?.remove();
-    baseMarkerRef.current = addHtmlMarker(
-      handle,
-      [base.lng, base.lat],
-      htmlElement(`<div class="road-sede small" style="pointer-events:none"><img src="${ROAD_IMAGES.base}" alt=""></div>`),
-      "bottom",
-    );
-  }, [handle, base]);
-
-  // REG-657: gli altri luoghi, col segnaposto diverso dalla sede.
-  React.useEffect(() => {
-    if (!handle || !places.length) return;
-    const markers = places.map((p) => addHtmlMarker(handle, [p.lng, p.lat], placeMarkerElement(p.name)));
-    return () => markers.forEach((m) => m.remove());
-  }, [handle, places]);
-
-  // Inquadratura iniziale: il percorso, altrimenti la sede.
-  React.useEffect(() => {
-    if (!handle || fittedRef.current || !loaded) return;
-    const pts = basePathRef.current ?? waypoints.map((w) => w.at);
-    if (pts.length >= 2) {
-      const b = lineBounds(handle.lib, pts.map(toLngLat));
-      if (b) handle.map.fitBounds(b, { padding: 70, duration: 0, maxZoom: 16 });
-      fittedRef.current = true;
-    } else if (base) {
-      handle.map.jumpTo({ center: [base.lng, base.lat], zoom: 14.5 });
-      fittedRef.current = true;
-    }
-  }, [handle, loaded, base, waypoints]);
+  }, [stage, on]);
 
   // Clic: sulla linea = punto in mezzo; altrove = punto in fondo.
   React.useEffect(() => {
-    if (!handle) return;
-    const { map } = handle;
+    if (!stage || !editable) return;
+    const { map } = stage;
+    const legAt = (p: { x: number; y: number }) => {
+      const wps = waypointsRef.current.map((w) => w.at);
+      if (!geometryDirtyRef.current && basePathRef.current) return nearLine(map, basePathRef.current, p) ? "base" : -1;
+      return wps.findIndex((w, i) => i + 1 < wps.length && nearLine(map, legCache.current.get(legKey(w, wps[i + 1])) ?? [w, wps[i + 1]], p));
+    };
     const onClick = (e: MapMouseEvent) => {
-      if (!loaded) return;
       if ((e.originalEvent.target as HTMLElement | null)?.closest?.(".er-wp")) return;
       const wps = waypointsRef.current;
       if (wps.length >= EXAM_ROUTE_MAX_WAYPOINTS) {
@@ -446,32 +397,28 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
         return;
       }
       const at: LatLng = [round6(e.lngLat.lat), round6(e.lngLat.lng)];
-      const hit = map.queryRenderedFeatures(
-        [
-          [e.point.x - 6, e.point.y - 6],
-          [e.point.x + 6, e.point.y + 6],
-        ],
-        { layers: ["er-hit"] },
-      );
-      let leg = hit.length ? Number(hit[0].properties?.leg ?? -1) : -1;
-      if (hit.length && leg < 0) leg = closestStraightLeg(wps.map((w) => w.at), at);
+      const hit = legAt(e.point);
+      const leg = hit === "base" ? closestStraightLeg(wps.map((w) => w.at), at) : hit;
       const wp = newWp(at);
-      const next = leg >= 0 ? [...wps.slice(0, leg + 1), wp, ...wps.slice(leg + 1)] : [...wps, wp];
       setSelected(wp.id);
-      commit(next);
+      commit(leg >= 0 ? [...wps.slice(0, leg + 1), wp, ...wps.slice(leg + 1)] : [...wps, wp]);
     };
-    const onEnter = () => (map.getCanvas().style.cursor = "copy");
-    const onLeave = () => (map.getCanvas().style.cursor = "crosshair");
-    map.getCanvas().style.cursor = "crosshair";
+    const canvas = map.getCanvas();
+    let raf = 0;
+    const onMove = (e: MapMouseEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => (canvas.style.cursor = legAt(e.point) === -1 ? "crosshair" : "copy"));
+    };
+    canvas.style.cursor = "crosshair";
     map.on("click", onClick);
-    map.on("mouseenter", "er-hit", onEnter);
-    map.on("mouseleave", "er-hit", onLeave);
+    map.on("mousemove", onMove);
     return () => {
+      cancelAnimationFrame(raf);
+      canvas.style.cursor = "";
       map.off("click", onClick);
-      map.off("mouseenter", "er-hit", onEnter);
-      map.off("mouseleave", "er-hit", onLeave);
+      map.off("mousemove", onMove);
     };
-  }, [handle, loaded, commit, toast]);
+  }, [stage, editable, commit, toast]);
 
   const remove = React.useCallback(
     (id: string) => {
@@ -483,6 +430,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
 
   // Canc / Backspace toglie il punto scelto; Esc lo deseleziona.
   React.useEffect(() => {
+    if (!on) return;
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement | null;
       if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
@@ -494,7 +442,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [selected, remove]);
+  }, [on, selected, remove]);
 
   // Modifiche non salvate: il browser chiede prima di uscire.
   React.useEffect(() => {
@@ -506,7 +454,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
 
   const focusPoint = (w: Waypoint) => {
     setSelected(w.id);
-    handle?.map.easeTo({ center: toLngLat(w.at), duration: MAP_EASE_MS, essential: true });
+    stage?.map.easeTo({ center: toLngLat(w.at), duration: MAP_EASE_MS, essential: true });
   };
 
   // ── salvataggio ──
@@ -546,7 +494,7 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
       setDirty(false);
       toast.success({ description: existing ? "Percorso aggiornato." : "Percorso d'esame salvato." });
       forget("routes");
-      router.push(routesHref);
+      go(routesHref, { replace: true });
     } catch (e) {
       toast.error({ description: e instanceof Error ? e.message : "Impossibile salvare il percorso." });
     } finally {
@@ -562,74 +510,166 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
       setDirty(false);
       toast.success({ description: "Percorso archiviato." });
       forget("routes");
-      router.push(routesHref);
+      go(routesHref, { replace: true });
     } catch (e) {
       toast.error({ description: e instanceof Error ? e.message : "Impossibile archiviare il percorso." });
       setArchiving(false);
     }
   };
 
-  if (company && !isOwner) {
-    return <Message text="Solo il titolare può modificare i percorsi d'esame." href={routesHref} />;
-  }
+  if (denied) return <Message text="Solo il titolare può modificare i percorsi d'esame" href={routesHref} />;
   if (loadError) return <Message text={loadError} href={routesHref} />;
+  if (!loaded) return <RoadChildSkeleton />;
 
-  const title =
-    source.kind === "edit" ? existing?.name ?? "Percorso d'esame" : "Nuovo percorso d'esame";
+  const title = source.kind === "edit" ? existing?.name ?? "Percorso d'esame" : "Nuovo percorso d'esame";
   const allCategories = [...new Set([...knownCategories, ...categories, ...(knownCategories.length ? [] : ["B"])])].sort();
-  const hint =
-    waypoints.length === 0
-      ? "Clicca sulla mappa dove parte il percorso."
-      : waypoints.length === 1
-        ? "Ora clicca dove arriva, o il prossimo punto da cui passa."
-        : null;
+  const hint = waypoints.length === 0 ? "Clicca sulla mappa dove parte il percorso" : waypoints.length === 1 ? "Ora clicca dove arriva" : null;
+  const saveBtn = (className: string, testId?: string) => (
+    <Btn variant="primary" size="lg" onClick={() => void save()} loading={saving} data-testid={testId} className={className}>
+      Salva percorso
+    </Btn>
+  );
 
   return (
-    <div className="w-full pb-24 lg:-mt-2.5 lg:px-10" style={ROAD_VARS} data-testid="road-exam-editor">
-      <RoadMarkerStyles />
+    <div data-testid="road-exam-editor" className={FADE}>
       <EditorStyles />
-      <RoadBackLink href={backHref} label={backLabel} />
+      {/* «Salva» sta in testata, sempre in vista; sul telefono in fondo allo schermo */}
+      <RoadActions active={on}>{saveBtn("max-lg:!hidden", "road-exam-save")}</RoadActions>
+      {on ? (
+        <div className="fixed inset-x-0 bottom-0 z-20 border-t border-[#ebebeb] bg-white px-4 py-3 max-md:bottom-[calc(64px+env(safe-area-inset-bottom))] lg:hidden">
+          {saveBtn("w-full", "road-exam-save-phone")}
+        </div>
+      ) : null}
 
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-6 pt-4">
-        <div className="min-w-0">
-          <h1 className="truncate text-[26px] font-semibold leading-8 tracking-[-0.6px] text-[#222222] md:text-[32px] md:leading-[38px]">{title}</h1>
-          <p className="mt-1 text-[16px] text-[#6a6a6a]">
-            {source.kind === "session"
-              ? "Dal percorso della guida: sposta, aggiungi o togli i punti se serve."
-              : "Metti i punti sulla mappa: la linea segue le strade."}
-          </p>
-        </div>
-        <div className="flex items-center gap-2.5">
-          <Link
-            href={backHref}
-            className="inline-flex h-12 items-center rounded-[var(--radius)] px-4 text-[16px] font-semibold text-[#222222] underline underline-offset-2 transition-colors duration-200 hover:bg-[#f7f7f7]"
-          >
-            Annulla
-          </Link>
-          <Btn
-            variant="primary"
-            size="lg"
-            onClick={() => void save()}
-            disabled={!loaded}
-            loading={saving}
-            data-testid="road-exam-save"
-            className="!min-w-[160px]"
-          >
-            Salva percorso
-          </Btn>
-        </div>
+      <div className="flex h-11 items-center">
+        <RoadBackLink href={backHref} label={backLabel} />
+      </div>
+      <h2 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px] text-ink">{title}</h2>
+      <RoadNums
+        className="mt-3.5"
+        items={[
+          { value: <span data-testid="road-exam-km">{waypoints.length >= 2 ? km(lengthMeters) : "–"}</span>, label: "km" },
+          { value: waypoints.length, label: waypoints.length === 1 ? "punto" : "punti" },
+        ]}
+      />
+
+      <label className="mt-5 block text-[16px] font-medium leading-5 text-ink" htmlFor="er-name">
+        Nome
+      </label>
+      <input
+        id="er-name"
+        value={name}
+        maxLength={EXAM_ROUTE_NAME_MAX}
+        onChange={(e) => {
+          setName(e.target.value);
+          setDirty(true);
+        }}
+        placeholder="Es. Giro della Motorizzazione"
+        className={FIELD}
+      />
+      <label className="mt-4 block text-[16px] font-medium leading-5 text-ink" htmlFor="er-site">
+        Sede d&apos;esame <span className="font-normal text-ink-2">(facoltativa)</span>
+      </label>
+      <input
+        id="er-site"
+        value={examSite}
+        maxLength={EXAM_ROUTE_SITE_MAX}
+        onChange={(e) => {
+          setExamSite(e.target.value);
+          setDirty(true);
+        }}
+        placeholder="Es. Motorizzazione, via Bertola"
+        className={FIELD}
+      />
+      <div className="mt-4 text-[16px] font-medium leading-5 text-ink">
+        Patenti {categories.length ? null : <span className="font-normal text-ink-2">(vale per tutte)</span>}
+      </div>
+      <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Patenti">
+        {allCategories.map((c) => {
+          const picked = categories.includes(c);
+          return (
+            <button
+              key={c}
+              type="button"
+              aria-pressed={picked}
+              onClick={() => {
+                setCategories((cur) => (picked ? cur.filter((x) => x !== c) : [...cur, c].sort()));
+                setDirty(true);
+              }}
+              className={cn(
+                "flex h-11 min-w-[64px] cursor-pointer items-center justify-center rounded-[var(--radius)] bg-white px-3 text-[14px] transition-[color,box-shadow] duration-200",
+                picked
+                  ? "text-ink shadow-[inset_0_0_0_1.5px_#222222]"
+                  : "text-ink-2 shadow-[inset_0_0_0_1px_#dddddd] hover:text-ink hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
+              )}
+            >
+              {c}
+            </button>
+          );
+        })}
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
-        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[440px] lg:h-[calc(100vh-270px)] lg:min-h-[540px]")}>
-          <div className="absolute inset-0">
-            <div ref={containerRef} className="h-full w-full" data-testid="road-exam-map" />
-          </div>
-          {!handle ? <RoadMapFallback failed={failed} /> : null}
-          {handle ? <ZoomControls onIn={() => handle.map.zoomIn()} onOut={() => handle.map.zoomOut()} /> : null}
-          <div className="pointer-events-none absolute left-3 right-3 top-3 z-[3] flex flex-col items-start gap-2 sm:left-4 sm:top-4">
-            {hint && loaded && handle ? (
-              <div key={hint} className={cn(ROAD_FLOAT, "er-card pointer-events-auto max-w-[340px] px-4 py-3 text-[15px] leading-[1.4] text-[#222222]")}>
+      {waypoints.length ? (
+        <RoadGroup testId="road-exam-points" title="Punti">
+          {waypoints.length > 1 ? (
+            <p className="pb-1 text-[14px] leading-[18px] text-ink-2">Trascina i punti, o clicca sulla linea per aggiungerne</p>
+          ) : null}
+          {waypoints.map((w, i) => {
+            const last = i === waypoints.length - 1 && i > 0;
+            const label = i === 0 ? "Partenza" : last ? "Arrivo" : `Punto ${i + 1}`;
+            const leg = i > 0 ? legs[i - 1] : null;
+            const prev = i > 0 ? waypoints[i - 1].at : null;
+            const meters = prev ? (leg ? pathLengthMeters(leg) : editorLengthMeters([prev, w.at], [null])) : 0;
+            return (
+              <div
+                key={w.id}
+                data-testid="road-exam-row"
+                className={cn(
+                  "-mx-3 flex min-h-[52px] items-center gap-3 rounded-[14px] pl-3 pr-1 transition-colors duration-200",
+                  selected === w.id ? "bg-[#f7f7f7]" : "hover:bg-[#f7f7f7]",
+                )}
+              >
+                <button type="button" onClick={() => focusPoint(w)} className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 self-stretch text-left">
+                  <span aria-hidden className={cn("er-dot", i === 0 && "start", last && "end")}>
+                    {i === 0 || last ? null : i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-ink">{label}</span>
+                  {i > 0 ? (
+                    <span className="shrink-0 text-[14px] tabular-nums text-ink-2">
+                      {leg || showBase ? "" : "≈ "}
+                      {km(meters)} km
+                    </span>
+                  ) : null}
+                </button>
+                <button
+                  type="button"
+                  aria-label={`Togli ${label}`}
+                  onClick={() => remove(w.id)}
+                  className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full text-ink-2 transition-colors duration-200 hover:bg-[#ebebeb] hover:text-ink"
+                >
+                  <X className="size-[18px]" strokeWidth={1.8} />
+                </button>
+              </div>
+            );
+          })}
+        </RoadGroup>
+      ) : null}
+
+      {existing && !existing.archivedAt ? (
+        <div className="pt-4">
+          <RowLink onClick={() => void archive()} busy={archiving}>
+            Archivia percorso
+          </RowLink>
+        </div>
+      ) : null}
+      {/* posto per la barra in fondo del telefono */}
+      <div className="h-20 lg:hidden" />
+
+      {on && stage ? (
+        <RoadOverlay>
+          <div className="absolute left-3 right-3 top-3 flex flex-col items-start gap-2 sm:left-4 sm:top-4">
+            {hint ? (
+              <div key={hint} className={cn(ROAD_FLOAT, "er-card max-w-[340px] px-4 py-3 text-[16px] leading-5 text-ink")}>
                 {hint}
               </div>
             ) : null}
@@ -637,187 +677,40 @@ export function RoadExamRouteEditor({ source }: { source: ExamRouteEditorSource 
               <div
                 key={snap.kind}
                 data-testid="road-exam-snap"
-                className={cn(ROAD_FLOAT, "er-card pointer-events-auto flex max-w-[360px] items-center gap-3 px-4 py-3 text-[15px] text-[#222222]")}
+                className={cn(ROAD_FLOAT, "er-card pointer-events-auto flex max-w-[400px] items-center gap-3 px-4 py-3 text-[16px] leading-5 text-ink")}
               >
                 {snap.kind === "busy" ? (
-                  <>
-                    <LoadingDots />
-                    Aggancio alle strade…
-                  </>
+                  <LoadingDots />
                 ) : (
                   <>
                     <span className="min-w-0">{snap.message}</span>
-                    <button
-                      type="button"
-                      onClick={() => void runSnap()}
-                      className={buttonVariants({ variant: "secondary", size: "sm" })}
-                    >
+                    <Btn variant="secondary" onClick={() => void runSnap()}>
                       Riprova
-                    </button>
+                    </Btn>
                   </>
                 )}
               </div>
             ) : null}
           </div>
-        </div>
-
-        <div className="grid content-start gap-6 leading-[1.3]">
-          <div className="border-b border-[#ebebeb] pb-6">
-            <label className="block text-[16px] font-medium text-[#222222]" htmlFor="er-name">
-              Nome
-            </label>
-            <input
-              id="er-name"
-              value={name}
-              maxLength={EXAM_ROUTE_NAME_MAX}
-              onChange={(e) => {
-                setName(e.target.value);
-                setDirty(true);
-              }}
-              placeholder="Es. Giro della Motorizzazione"
-              className={FIELD}
-            />
-            <label className="mt-5 block text-[16px] font-medium text-[#222222]" htmlFor="er-site">
-              Sede d&apos;esame <span className="font-normal text-[#6a6a6a]">(facoltativa)</span>
-            </label>
-            <input
-              id="er-site"
-              value={examSite}
-              maxLength={EXAM_ROUTE_SITE_MAX}
-              onChange={(e) => {
-                setExamSite(e.target.value);
-                setDirty(true);
-              }}
-              placeholder="Es. Motorizzazione, via Bertola"
-              className={FIELD}
-            />
-            <div className="mt-5 text-[16px] font-medium text-[#222222]">Patenti</div>
-            <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Patenti">
-              {allCategories.map((c) => {
-                const on = categories.includes(c);
-                return (
-                  <button
-                    key={c}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => {
-                      setCategories((cur) => (on ? cur.filter((x) => x !== c) : [...cur, c].sort()));
-                      setDirty(true);
-                    }}
-                    className={cn(
-                      // v2: caselle come ToggleChip (raggio unico, selezionata = filo 1,5px #222).
-                      "flex h-11 min-w-[64px] cursor-pointer items-center justify-center rounded-[var(--radius)] bg-white px-3 text-[14px] font-normal transition-[color,box-shadow] duration-200",
-                      on
-                        ? "text-[#222222] shadow-[inset_0_0_0_1.5px_#222222]"
-                        : "text-[#929292] shadow-[inset_0_0_0_1px_#dddddd] hover:text-[#222222] hover:shadow-[inset_0_0_0_1px_#b0b0b0]",
-                    )}
-                  >
-                    {c}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="mt-2 text-[14px] text-[#6a6a6a]">
-              {categories.length ? "Il giro proporrà il percorso agli allievi di queste patenti." : "Nessuna scelta: vale per tutte le patenti."}
-            </p>
-          </div>
-
-          <div className="border-b border-[#ebebeb] pb-6">
-            <div className="grid grid-cols-2">
-              <div>
-                <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]" data-testid="road-exam-km">
-                  {waypoints.length >= 2 ? km(lengthMeters) : "–"}
-                  <small className="ml-1 text-[14px] font-normal tracking-normal text-[#6a6a6a]">km</small>
-                </b>
-                <span className="text-[14px] text-[#6a6a6a]">Lunghezza</span>
-              </div>
-              <div className="border-l border-[#ebebeb] pl-4">
-                <b className="block text-[26px] font-semibold tabular-nums tracking-[-0.7px] text-[#222222]">
-                  {waypoints.length}
-                  <small className="ml-1 text-[14px] font-normal tracking-normal text-[#6a6a6a]">di {EXAM_ROUTE_MAX_WAYPOINTS}</small>
-                </b>
-                <span className="text-[14px] text-[#6a6a6a]">Punti</span>
-              </div>
-            </div>
-            <div className="mt-3 text-[14px] text-[#6a6a6a]">
-              {waypoints.length < 2 ? (
-                "Servono almeno partenza e arrivo."
-              ) : pendingLegs > 0 || snap.kind === "busy" ? (
-                <>
-                  {snap.kind === "error" ? "Alcuni tratti non seguono ancora le strade." : "Aggancio alle strade in corso."}
-                </>
-              ) : (
-                <span className="text-[#222222]">Segue le strade.</span>
-              )}
-            </div>
-          </div>
-
-          <div className="border-b border-[#ebebeb] pb-6" data-testid="road-exam-points">
-            <RoadSectionTitle title="Punti" aside="in ordine di passaggio" />
-            {waypoints.length === 0 ? (
-              <p className="py-3 text-[16px] leading-[1.45] text-[#6a6a6a]">
-                Ancora nessun punto. Clicca sulla mappa: il primo è la partenza, l&apos;ultimo l&apos;arrivo.
-              </p>
-            ) : (
-              <div className="mt-2 max-h-[360px] overflow-y-auto">
-                {waypoints.map((w, i) => {
-                  const label = i === 0 ? "Partenza" : i === waypoints.length - 1 ? "Arrivo" : `Punto ${i + 1}`;
-                  const leg = i > 0 ? legs[i - 1] : null;
-                  const prev = i > 0 ? waypoints[i - 1].at : null;
-                  const meters = prev ? (leg ? pathLengthMeters(leg) : editorLengthMeters([prev, w.at], [null])) : 0;
-                  return (
-                    <div
-                      key={w.id}
-                      data-testid="road-exam-row"
-                      className={cn(
-                        "er-row group grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-3 rounded-[var(--radius)] px-2 py-2.5 transition-colors duration-200",
-                        selected === w.id ? "bg-[#f2f2f2]" : "hover:bg-[#f7f7f7]",
-                      )}
-                    >
-                      <button
-                        type="button"
-                        onClick={() => focusPoint(w)}
-                        className={cn(
-                          "grid size-7 cursor-pointer place-items-center rounded-full text-[12.5px] font-semibold",
-                          i === 0 || i === waypoints.length - 1 ? "bg-[#222222] text-white" : "border-2 border-[#222222] bg-white text-[#222222]",
-                        )}
-                        aria-label={`Vai a ${label}`}
-                      >
-                        {i === 0 ? "P" : i === waypoints.length - 1 ? "A" : i + 1}
-                      </button>
-                      <button type="button" onClick={() => focusPoint(w)} className="min-w-0 cursor-pointer text-left">
-                        <b className="block text-[16px] font-normal text-[#222222]">{label}</b>
-                        <span className="text-[14px] tabular-nums text-[#6a6a6a]">
-                          {i === 0 ? "Inizio del percorso" : `${leg || showBase ? "" : "≈ "}${km(meters)} km dal punto prima`}
-                        </span>
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={`Togli ${label}`}
-                        onClick={() => remove(w.id)}
-                        className="grid size-10 cursor-pointer place-items-center rounded-full text-[#6a6a6a] transition-colors duration-200 hover:bg-[#e8e8e8] hover:text-[#222222]"
-                      >
-                        <X className="size-[18px]" strokeWidth={1.8} />
-                      </button>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-            <p className="mt-2 border-t border-[#ebebeb] pt-3 text-[14px] leading-[1.45] text-[#6a6a6a]">
-              Trascina un punto per spostarlo. Clicca sulla linea per aggiungerne uno in mezzo. Con un punto scelto, Canc lo toglie.
-            </p>
-          </div>
-
-          {existing && !existing.archivedAt ? (
-            <RowLink onClick={() => void archive()} busy={archiving} className="justify-self-start">
-              Archivia percorso
-            </RowLink>
-          ) : null}
-        </div>
-      </div>
+        </RoadOverlay>
+      ) : null}
     </div>
   );
+}
+
+/** Il punto dello schermo è sulla linea (entro `HIT_PX`)? */
+function nearLine(map: MlMap, line: LatLng[], p: { x: number; y: number }) {
+  let a = map.project(toLngLat(line[0]));
+  for (let i = 1; i < line.length; i++) {
+    const b = map.project(toLngLat(line[i]));
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const len2 = dx * dx + dy * dy;
+    const t = len2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+    if (Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy) <= HIT_PX) return true;
+    a = b;
+  }
+  return false;
 }
 
 /** Tratto (in linea d'aria) più vicino a un punto: per inserire sulla linea salvata. */
@@ -844,29 +737,31 @@ function Message({ text, href }: { text: string; href: string }) {
     <RoadEmpty
       title={text}
       action={
-        <Link href={href} className={LINK_SECONDARY}>
-          Torna a Reglo Road
-        </Link>
+        <RoadLink href={href} className={LINK_SECONDARY}>
+          Torna ai percorsi
+        </RoadLink>
       }
     />
   );
 }
 
-/** Puntine dell'editor e comparsa delle card: 220 ms, decelerate, senza rimbalzo. */
+/** Puntine dell'editor: partenza vuota, arrivo lime, in mezzo i numeri. Mai nere, il lime staccato dalla linea. */
 function EditorStyles() {
   return (
     <style>{`
 .er-wp{width:0;height:0;cursor:grab}
-.er-wp b{position:absolute;left:-15px;top:-15px;width:30px;height:30px;border-radius:50%;background:#fff;color:#111;border:2.5px solid #111;font-size:12.5px;font-weight:600;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.22);font-family:inherit;transition:transform 200ms ${EASE},box-shadow 200ms ${EASE}}
-.er-wp.end b{background:#111;color:#fff;border-color:#fff}
-.er-wp.sel b{transform:scale(1.16);box-shadow:0 0 0 4px rgba(17,17,17,.18),0 4px 12px rgba(0,0,0,.25)}
+.er-wp b,.er-dot{border-radius:50%;background:#fff;color:#222;font-size:13px;font-weight:600;display:grid;place-items:center;font-family:inherit}
+.er-wp b{position:absolute;left:-15px;top:-15px;width:30px;height:30px;box-shadow:0 2px 8px rgba(60,44,12,.34);transition:transform 200ms ${EASE},box-shadow 200ms ${EASE};animation:er-in 200ms ${EASE} backwards}
+.er-wp.start b{border:6px solid #5b5a57;box-shadow:0 0 0 2px #fff,0 2px 8px 2px rgba(60,44,12,.3)}
+.er-wp.end b{background:#c8f169;border:6px solid #fff}
+.er-wp.sel b{transform:scale(1.2)}
 .er-wp.drag{cursor:grabbing}
-.er-wp.drag b{transform:scale(1.22);box-shadow:0 0 0 6px rgba(17,17,17,.14),0 8px 18px rgba(0,0,0,.28)}
-.er-wp b.new{animation:er-pop 220ms ${EASE} backwards}
-@keyframes er-pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+.er-wp.drag b{transform:scale(1.28)}
+.er-dot{flex:none;width:28px;height:28px;background:#f2f2f2}
+.er-dot.start{background:#fff;border:5px solid #5b5a57;transform:scale(.72)}
+.er-dot.end{background:#c8f169;transform:scale(.72)}
 .er-card{animation:er-in 220ms ${EASE} both}
-.er-row{animation:er-in 200ms ${EASE} both}
-@keyframes er-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@keyframes er-in{from{opacity:0}to{opacity:1}}
 `}</style>
   );
 }

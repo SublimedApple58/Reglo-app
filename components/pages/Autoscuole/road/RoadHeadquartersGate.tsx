@@ -9,7 +9,6 @@ import { LoadingDots } from "@/components/ui/loading-dots";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { updateDefaultAutoscuolaLocation } from "@/lib/actions/autoscuola-locations.actions";
 import { roadApi, type RoadHeadquartersStatus } from "@/lib/autoscuole/road/client";
-import { cn } from "@/lib/utils";
 import { usePlacesAutocomplete, type PlaceSuggestion } from "../locations/use-places-autocomplete";
 import { Button, buttonVariants } from "@/components/ui/button";
 

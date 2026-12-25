@@ -5,8 +5,6 @@ import { readSettings } from "@/lib/autoscuole/settings-read";
 import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
-import Link from "next/link";
-import { useLocale } from "next-intl";
 
 import {
   updateAutoscuolaSettings,
@@ -59,7 +57,6 @@ const EARLY_SUMMARY = {
  */
 export function RoadSettingsPane() {
   const toast = useFeedbackToast();
-  const locale = useLocale();
   const [items, setItems] = React.useState<RoadCustomMarker[] | null>(null);
   const [plan, setPlan] = React.useState<Plan | null>(null);
   const [planSaving, setPlanSaving] = React.useState<PlanKey | null>(null);
@@ -315,22 +312,6 @@ export function RoadSettingsPane() {
             </button>
           </div>
         ))}
-      </section>
-
-      {/* ── Percorsi d'esame (REG-716): contenuti di Road, qui solo la strada ── */}
-      <section className="mt-6 border-t border-[#ebebeb]">
-        <SettingRow
-          title="Percorsi d'esame"
-          right={
-            <Link
-              href={`/${locale}/user/autoscuole/road?view=routes`}
-              data-testid="road-settings-exam-routes-link"
-              className={buttonVariants({ variant: "secondary", size: "sm" })}
-            >
-              Apri in Road
-            </Link>
-          }
-        />
       </section>
 
       <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={menuAnchor}>

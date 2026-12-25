@@ -1,6 +1,4 @@
-import { AutoscuoleRoadPage } from "@/components/pages/Autoscuole/road/AutoscuoleRoadPage";
-
-/** Reglo Road (REG-638): Dal vivo · Guide di oggi · Storico. */
+/** Reglo Road: Oggi, Storico, Punti critici, Percorsi d'esame. Disegna tutto `RoadShell` nel layout. */
 export default function AutoscuoleRoadRoute() {
-  return <AutoscuoleRoadPage />;
+  return null;
 }

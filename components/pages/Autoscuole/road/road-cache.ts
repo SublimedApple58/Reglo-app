@@ -9,7 +9,7 @@
  * - `load(key, fetcher)`: una sola richiesta in volo per chiave; il risultato
  *   resta in cache. Gli errori non restano: la volta dopo si riprova.
  * - `prefetchRoad()`: all'apertura di Road, in parallelo e a pagina ferma,
- *   partono le GET delle altre schede (Oggi, Storico predefinito, Percorsi).
+ *   partono le GET delle altre schede (Oggi, Storico e Punti critici predefiniti, Percorsi).
  *
  * La cache vive nel modulo: cambia solo con il ricaricamento della pagina o
  * con `forget` (dopo una scrittura).
@@ -50,6 +50,8 @@ export function forget(prefix: string) {
 /* ── chiavi e caricatori condivisi ──────────────────────────────────────── */
 
 export const TODAY_KEY = "today";
+export const LIVE_KEY = "live";
+export const sessionKey = (id: string) => `session:${id}`;
 export const ROUTES_KEY = "routes:all";
 export const HISTORY_PAGE = 20;
 
@@ -65,6 +67,33 @@ export function historyParams(f: HistoryFilters) {
     limit: HISTORY_PAGE,
   };
 }
+
+/** Di quanto l'orologio del server è avanti sul nostro: il «segnale perso» si conta col suo. */
+let skew = 0;
+export const serverNow = () => Date.now() + skew;
+export const loadLive = () =>
+  load(LIVE_KEY, async () => {
+    const d = await roadApi.live();
+    skew = new Date(d.now).getTime() - Date.now();
+    return d;
+  });
+export const loadSession = (id: string) => load(sessionKey(id), () => roadApi.session(id));
+/** Il dettaglio di una guida, chiesto in anticipo (mouse sulla riga, guida prima e dopo). */
+export const warmSession = (id: string | undefined) => {
+  if (id && !peek(sessionKey(id))) void loadSession(id).catch(() => undefined);
+};
+
+/* punti critici */
+export type HotspotFilters = { days: string; instructorId: string | null; license: string | null; kind: string | null };
+export const DEFAULT_HOTSPOT_FILTERS: HotspotFilters = { days: "90", instructorId: null, license: null, kind: null };
+export const hotspotsKey = (f: HotspotFilters) => `hotspots:${[f.days, f.instructorId, f.license, f.kind].map((x) => x ?? "").join(":")}`;
+export const hotspotParams = (f: HotspotFilters) => ({
+  from: new Date(Date.now() - Number(f.days) * 86_400_000).toISOString(),
+  instructorId: f.instructorId,
+  license: f.license,
+  kind: f.kind,
+});
+export const loadHotspots = (f: HotspotFilters) => load(hotspotsKey(f), () => roadApi.hotspots(hotspotParams(f)));
 
 export const loadToday = () => load(TODAY_KEY, () => roadApi.today());
 export const loadRoutes = () => load(ROUTES_KEY, () => roadApi.examRoutes(undefined, { archived: true }));
@@ -102,7 +131,9 @@ let prefetched = false;
 export function prefetchRoad() {
   if (prefetched || typeof window === "undefined") return;
   prefetched = true;
+  void loadLive().catch(() => undefined);
   void loadToday().catch(() => undefined);
+  void loadHotspots(DEFAULT_HOTSPOT_FILTERS).catch(() => undefined);
   void loadRoutes().catch(() => undefined);
   void loadHistory({ days: "30", instructorId: null, studentId: null }).catch(() => undefined);
 }

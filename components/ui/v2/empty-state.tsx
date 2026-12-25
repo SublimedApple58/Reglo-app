@@ -11,6 +11,7 @@ import { Icon3D, type Icon3DName } from "./icon-3d";
  */
 export function EmptyState({
   icon,
+  image,
   iconSize = 72,
   title,
   text,
@@ -19,6 +20,8 @@ export function EmptyState({
   "data-testid": testId,
 }: {
   icon?: Icon3DName;
+  /** Al posto di `icon`: un'icona 3D della barra di navigazione (es. il volante di Road). */
+  image?: string;
   iconSize?: number;
   title: React.ReactNode;
   text?: React.ReactNode;
@@ -29,6 +32,8 @@ export function EmptyState({
   return (
     <div data-testid={testId} className={cn("v2-enter flex flex-col items-center px-6 py-10 text-center", className)}>
       {icon ? <Icon3D name={icon} size={iconSize} className={iconSize > 72 ? "mb-[18px]" : "mb-4"} /> : null}
+      {/* eslint-disable-next-line @next/next/no-img-element -- PNG statico piccolo */}
+      {image ? <img src={image} alt="" width={iconSize} height={iconSize} draggable={false} className="mb-4 object-contain" /> : null}
       <h3 className="text-t-section text-ink">{title}</h3>
       {text ? <p className="mt-1.5 max-w-[420px] text-t-callout text-ink-2">{text}</p> : null}
       {action ? <div className="mt-5 flex justify-center">{action}</div> : null}

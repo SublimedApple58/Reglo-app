@@ -1,609 +1,333 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
-import type { GeoJSONSource, Marker as MlMarker } from "maplibre-gl";
 
 import { companyAtom } from "@/atoms/company.store";
-import { getServiceLimits } from "@/lib/services";
-import { CUSTOM_KIND_PREFIX, parseRoadCustomMarkers, ROAD_BASE_MARKERS } from "@/lib/autoscuole/road/catalog";
-import {
-  roadApi,
-  type RoadExamRoute,
-  type RoadHotspot,
-  type RoadHotspotDetail,
-  type RoadHotspots,
-} from "@/lib/autoscuole/road/client";
-import { IcoChev, IcoPrev } from "@/components/agenda-v3/kit";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { SkBar, SkList } from "@/components/ui/skeleton-v2";
-import { DataList, DataRow } from "@/components/ui/v2/data";
+import { SkGhost, SkList } from "@/components/ui/skeleton-v2";
+import { DataRow } from "@/components/ui/v2/data";
+import { EmptyState } from "@/components/ui/v2/empty-state";
 import { LessonItem } from "@/components/ui/v2/lesson-item";
+import { CUSTOM_KIND_PREFIX, parseRoadCustomMarkers, ROAD_BASE_MARKERS } from "@/lib/autoscuole/road/catalog";
+import { roadApi, type RoadExamRoute, type RoadHotspot, type RoadHotspotDetail, type RoadHotspots } from "@/lib/autoscuole/road/client";
+import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
+import { getServiceLimits } from "@/lib/services";
 import { cn } from "@/lib/utils";
-import { loadInstructorOptions, loadLicenseOptions, loadRoutes, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
-import { FADE, FilterButton, RoadEmpty, RoadFiltersSheet, RoadSectionTitle } from "./road-v2";
-import { ROAD_MAP_H, RoadActions, RoadChips, useMapSettled, useRoadReady, type RoadChip } from "./road-frame";
-import { studentHref } from "./road-nav";
+import { IcoPrev } from "@/components/agenda-v3/kit";
 import {
-  addHtmlMarker,
-  escapeHtml,
-  htmlElement,
-  lineBounds,
-  ROUTE_HALO,
-  ROUTE_SOFT,
-  routeWidth,
-  toLngLat,
-  upsertExtents,
-  useRoadMap,
-  type RoadMapHandle,
-} from "./road-map";
-import {
-  hhmm,
-  ROAD_MAP_BOX_CLASS,
-  RoadMapFallback,
-  SENTIMENT_BAD,
-  shortDay,
-  SymbolTile,
-  ZoomControls,
-} from "./road-ui";
+  DEFAULT_HOTSPOT_FILTERS,
+  hotspotParams,
+  hotspotsKey,
+  load,
+  loadHotspots,
+  loadInstructorOptions,
+  loadLicenseOptions,
+  loadRoutes,
+  peek,
+  ROUTES_KEY,
+  warmSession,
+  type HotspotFilters,
+  type RoadOption,
+} from "./road-cache";
+import { filterChips, RoadFilters, type RoadFilter } from "./road-filters";
+import { RoadActions, RoadChips, RoadFadeStack, RoadGroup, RoadLink, RoadNums, RoadPane, RoadViewSkeleton, useRoad, useRoadReady } from "./road-frame";
+import { toLngLat } from "./road-map";
+import { roadBase, routeEditorHref, studentHref } from "./road-nav";
+import { markerHtml, useRoadLines, useRoadLook, useRoadMarkers, type RoadLook, type RoadMarkerItem } from "./road-stage";
+import { hhmm, shortDay, SymbolTile } from "./road-ui";
+import { FADE, RoadError } from "./road-v2";
 
-const ALL = "all";
 const PERIODS: RoadOption[] = [
-  { value: "30", label: "30 giorni" },
-  { value: "90", label: "3 mesi" },
-  { value: "365", label: "Un anno" },
+  { value: "30", label: "Ultimi 30 giorni" },
+  { value: "90", label: "Ultimi 3 mesi" },
+  { value: "365", label: "Ultimo anno" },
 ];
-const PERIOD_TEXT: Record<string, string> = { "30": "Ultimi 30 giorni", "90": "Ultimi 3 mesi", "365": "Ultimo anno" };
-const DEFAULT_PERIOD = "90";
+const NO_LINES: [number, number][][] = [];
 
-/** Arancio caldo dei punti «con alcuni errori» (il rosso è quello di «da migliorare»). */
-const HOT_SOME = "#f59e0b";
-/** Curva unica delle transizioni: veloce, decelerata, senza rimbalzo. */
-const EASE = "cubic-bezier(0.2, 0, 0, 1)";
-const MAP_EASE_MS = 280;
+const nErrors = (n: number) => (n === 1 ? "1 errore" : `${n} errori`);
+const nStudents = (n: number) => (n === 1 ? "1 allievo" : `${n} allievi`);
 
-type Option = RoadOption;
+type Detail = { data: RoadHotspotDetail | null; error: string | null };
 
 /**
  * «Punti critici» (REG-644): dove gli allievi dell'autoscuola sbagliano più
- * spesso. Mappa di calore + lista numerata (dalle API REG-643); al tocco di un
- * punto il pannello mostra allievi e guide, e ogni guida apre il dettaglio.
- * Le animazioni (pannello, puntine, mappa) restano anche con «Riduci
- * movimento»: per MapLibre serve `essential: true`.
+ * spesso (API REG-643). Sulla mappa ogni punto è il cartello del suo errore col
+ * numero di volte; sotto, tratteggiati, i percorsi d'esame. Il punto aperto sta
+ * nell'URL (`?point=`): il ritorno da una guida e i link dagli altri posti di
+ * Road riaprono proprio quello.
  */
-export function RoadHotspotsView({
-  onOpen,
-  active = true,
-}: {
-  onOpen: (sessionId: string, list: string[]) => void;
-  active?: boolean;
-}) {
+export function RoadHotspotsView({ active, query }: { active: boolean; query: string }) {
+  const { locale, go, stage } = useRoad();
   const company = useAtomValue(companyAtom);
   // Le voci personalizzate stanno nei limits grezzi (`roadCustomMarkers`), non tipizzati in ServiceLimits.
   const rawCustom = (getServiceLimits(company?.services ?? null, "AUTOSCUOLE") as Record<string, unknown>).roadCustomMarkers;
-  const customMarkers = React.useMemo(() => parseRoadCustomMarkers(rawCustom), [rawCustom]);
-
-  const [period, setPeriod] = React.useState<string>(DEFAULT_PERIOD);
-  const [instructorId, setInstructorId] = React.useState(ALL);
-  const [license, setLicense] = React.useState(ALL);
-  const [kind, setKind] = React.useState(ALL);
-  const [instructors, setInstructors] = React.useState<Option[] | null>(() => peek<Option[]>("opt:instructors") ?? null);
-  const [licenses, setLicenses] = React.useState<Option[] | null>(() => peek<Option[]>("opt:licenses") ?? null);
-  const [sheet, setSheet] = React.useState(false);
-
-  const [data, setData] = React.useState<RoadHotspots | null>(null);
-  const [routes, setRoutes] = React.useState<RoadExamRoute[]>(
-    () => peek<RoadExamRoute[]>(ROUTES_KEY)?.filter((r) => !r.archivedAt) ?? [],
+  const kinds = React.useMemo<RoadOption[]>(
+    () => [
+      ...ROAD_BASE_MARKERS.filter((m) => m.key !== "altro").map((m) => ({ value: m.key, label: m.label })),
+      ...parseRoadCustomMarkers(rawCustom).map((c) => ({ value: `${CUSTOM_KIND_PREFIX}${c.id}`, label: c.label })),
+      { value: "altro", label: "Altro" },
+    ],
+    [rawCustom],
   );
+
+  const point = new URLSearchParams(query).get("point");
+  const setPoint = React.useCallback(
+    (p: string | null) => go(`${roadBase(locale)}?view=hotspots${p ? `&point=${encodeURIComponent(p)}` : ""}`, { replace: true }),
+    [go, locale],
+  );
+
+  /* ── dati ── */
+  const [filters, setFilters] = React.useState<HotspotFilters>(DEFAULT_HOTSPOT_FILTERS);
+  const key = hotspotsKey(filters);
+  const [shown, setShown] = React.useState<{ key: string; data: RoadHotspots } | null>(() => {
+    const data = peek<RoadHotspots>(key);
+    return data ? { key, data } : null;
+  });
   const [error, setError] = React.useState<string | null>(null);
-  // REG-716: il punto aperto sta nell'URL (`?point=`): il ritorno dal dettaglio
-  // guida e i link dagli altri punti di Road riaprono proprio quello.
-  const searchParams = useSearchParams();
-  const router = useRouter();
-  const pathname = usePathname();
-  // Con la scheda nascosta l'URL è di un'altra scheda: il punto aperto resta quello.
-  const urlPoint = searchParams.get("point");
-  const [selected, setSelectedState] = React.useState<string | null>(urlPoint);
-  React.useEffect(() => {
-    if (active) setSelectedState(urlPoint);
-  }, [active, urlPoint]);
-  const setSelected = React.useCallback(
-    (next: string | null | ((cur: string | null) => string | null)) => {
-      const cur = new URLSearchParams(window.location.search);
-      const value = typeof next === "function" ? next(cur.get("point")) : next;
-      setSelectedState(value);
-      if (value) cur.set("point", value);
-      else cur.delete("point");
-      router.replace(`${pathname}?${cur}`, { scroll: false });
-    },
-    [router, pathname],
-  );
-  const [detail, setDetail] = React.useState<RoadHotspotDetail | null>(null);
-  const [detailError, setDetailError] = React.useState<string | null>(null);
-
+  const [tick, setTick] = React.useState(0);
   React.useEffect(() => {
     let alive = true;
-    loadRoutes()
-      .then((r) => alive && setRoutes(r.filter((x) => !x.archivedAt)))
-      .catch(() => undefined);
-    // la patente compare nel foglio solo se ce n'è più d'una: serve saperlo subito
+    const cached = peek<RoadHotspots>(key);
+    if (cached) setShown({ key, data: cached });
+    setError(null);
+    loadHotspots(filters)
+      .then((data) => alive && setShown({ key, data }))
+      .catch((e: unknown) => alive && setError(e instanceof Error ? e.message : "Impossibile caricare i punti critici."));
+    return () => {
+      alive = false;
+    };
+  }, [key, filters, tick]);
+  // cambiando i filtri il punto aperto si chiude
+  const patch = (p: Partial<HotspotFilters>) => {
+    setFilters((cur) => ({ ...cur, ...p }));
+    if (point) setPoint(null);
+  };
+
+  const [routes, setRoutes] = React.useState<RoadExamRoute[]>(() => peek<RoadExamRoute[]>(ROUTES_KEY)?.filter((r) => !r.archivedAt) ?? []);
+  const [instructors, setInstructors] = React.useState<RoadOption[] | null>(() => peek<RoadOption[]>("opt:instructors") ?? null);
+  const [licenses, setLicenses] = React.useState<RoadOption[] | null>(() => peek<RoadOption[]>("opt:licenses") ?? null);
+  React.useEffect(() => {
+    if (!active) return;
+    let alive = true;
+    const cached = peek<RoadExamRoute[]>(ROUTES_KEY);
+    if (cached) setRoutes(cached.filter((x) => !x.archivedAt));
+    else loadRoutes().then((r) => alive && setRoutes(r.filter((x) => !x.archivedAt))).catch(() => undefined);
+    // la patente compare nei filtri solo se ce n'è più d'una: serve saperlo subito
     void loadLicenseOptions().then((l) => alive && setLicenses(l)).catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, []);
+  }, [active]);
   const warmOptions = React.useCallback(() => {
     void loadInstructorOptions().then(setInstructors).catch(() => setInstructors([]));
-    void loadLicenseOptions().then(setLicenses).catch(() => setLicenses([]));
   }, []);
-  React.useEffect(() => {
-    if (instructorId !== ALL) warmOptions();
-  }, [instructorId, warmOptions]);
 
-  const kinds = React.useMemo<Option[]>(
-    () => [
-      ...ROAD_BASE_MARKERS.filter((m) => m.key !== "altro").map((m) => ({ value: m.key, label: m.label })),
-      ...customMarkers.map((c) => ({ value: `${CUSTOM_KIND_PREFIX}${c.id}`, label: c.label })),
-      { value: "altro", label: "Altro" },
-    ],
-    [customMarkers],
+  const [details, setDetails] = React.useState<Record<string, Detail>>({});
+  React.useEffect(() => {
+    if (!point) return;
+    let alive = true;
+    const id = `${point}|${key}`;
+    load(`point:${id}`, () => roadApi.hotspot(point, hotspotParams(filters)))
+      .then((data) => alive && setDetails((d) => ({ ...d, [point]: { data, error: null } })))
+      .catch((e: unknown) => alive && setDetails((d) => ({ ...d, [point]: { data: null, error: e instanceof Error ? e.message : "Punto non trovato." } })));
+    return () => {
+      alive = false;
+    };
+  }, [point, key, filters]);
+
+  const hotspots = shown?.data.hotspots ?? null;
+  const stale = shown !== null && shown.key !== key && !error;
+  const current = hotspots?.find((h) => h.key === point) ?? null;
+  useRoadReady("hotspots", hotspots !== null || error !== null);
+
+  // un punto si ricorda anche mentre il suo pannello sfuma
+  const known = React.useRef(new Map<string, RoadHotspot>());
+  for (const h of hotspots ?? []) known.current.set(h.key, h);
+
+  /* ── mappa ── */
+  const [hover, setHover] = React.useState<string | null>(null);
+  const dash = React.useMemo(() => routes.map((r) => r.path.map(toLngLat)), [routes]);
+  const extents = details[point ?? ""]?.data?.extents;
+  // R7: nel punto aperto, i tratti delle segnalazioni «zona» di ogni guida
+  const extent = React.useMemo(() => (current && extents?.length ? extents.map((e) => e.line.map(toLngLat)) : NO_LINES), [current, extents]);
+  const lines = React.useMemo(() => ({ dash, extent }), [dash, extent]);
+  useRoadLines(stage, active, extent.length ? `hotspots:${point}` : "hotspots", lines);
+
+  const markers = React.useMemo<RoadMarkerItem[] | null>(
+    () =>
+      active
+        ? (hotspots ?? []).map((h, i) => ({
+            key: h.key,
+            at: toLngLat(h),
+            html: markerHtml.hotspot(roadMarkerSymbol(h.kind), h.errors, h.street ?? h.label, `${nErrors(h.errors)} · ${nStudents(h.students)}`),
+            cls: { sel: h.key === point, hov: h.key === hover },
+            z: h.key === point ? 900 : h.key === hover ? 899 : 500 - Math.min(i, 400),
+            onClick: () => setPoint(h.key === point ? null : h.key),
+          }))
+        : null,
+    [active, hotspots, point, hover, setPoint],
   );
+  useRoadMarkers(stage, markers);
 
-  const params = React.useMemo(
-    () => ({
-      from: new Date(Date.now() - Number(period) * 86_400_000).toISOString(),
-      instructorId: instructorId === ALL ? null : instructorId,
-      license: license === ALL ? null : license,
-      kind: kind === ALL ? null : kind,
-    }),
-    [period, instructorId, license, kind],
-  );
+  const look = React.useMemo<RoadLook | null>(() => {
+    if (current) return { scene: `hotspot:${current.key}`, points: [toLngLat(current)], zoom: 16.2, pitch: 55, bearing: -24 };
+    if (!hotspots) return null;
+    const points = hotspots.length ? hotspots.map((h) => toLngLat(h)) : dash.flat();
+    return points.length
+      ? { scene: `hotspots:${shown?.key}`, rev: hotspots.length ? "p" : `r${dash.length}`, points, zoom: 16.1, pad: { top: 120, right: 90, bottom: 100, left: 70 } }
+      : null;
+  }, [current, hotspots, dash, shown?.key]);
+  useRoadLook(stage, active, look);
 
-  // Cambiando i filtri il punto aperto si chiude (al primo giro no: viene dall'URL).
-  // la chiave sono i filtri, non `from` (un ricalcolo di Date.now() non deve chiudere il punto)
-  const paramsKey = [period, instructorId, license, kind].join("|");
-  const firstParamsRef = React.useRef(paramsKey);
-  React.useEffect(() => {
-    if (firstParamsRef.current !== paramsKey) {
-      firstParamsRef.current = "";
-      setSelected(null);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paramsKey]);
-
-  React.useEffect(() => {
-    const ctrl = new AbortController();
-    setError(null);
-    roadApi
-      .hotspots(params, ctrl.signal)
-      .then(setData)
-      .catch((e: unknown) => {
-        if (!ctrl.signal.aborted) setError(e instanceof Error ? e.message : "Impossibile caricare i punti critici.");
-      });
-    return () => ctrl.abort();
-  }, [params]);
-
-  React.useEffect(() => {
-    setDetail(null);
-    setDetailError(null);
-    if (!selected) return;
-    const ctrl = new AbortController();
-    roadApi
-      .hotspot(selected, params, ctrl.signal)
-      .then(setDetail)
-      .catch((e: unknown) => {
-        if (!ctrl.signal.aborted) setDetailError(e instanceof Error ? e.message : "Punto non trovato.");
-      });
-    return () => ctrl.abort();
-  }, [selected, params]);
-
-  const hotspots = data?.hotspots ?? null;
-  const index = React.useMemo(() => new Map((hotspots ?? []).map((h, i) => [h.key, i + 1])), [hotspots]);
-  const current = hotspots?.find((h) => h.key === selected) ?? null;
-
-  // ── mappa ──
-  const containerRef = React.useRef<HTMLDivElement>(null);
-  const { handle, failed } = useRoadMap(containerRef, { center: [45.07, 7.68], zoom: 13, relief: true });
-  const mapSettled = useMapSettled(Boolean(handle) || failed);
-  const pinsRef = React.useRef<Map<string, { marker: MlMarker; el: HTMLElement }>>(new Map());
-  const fitKeyRef = React.useRef<string | null>(null);
-
-  // Tornando sulla scheda la mappa riprende la misura del riquadro (era nascosta).
-  React.useEffect(() => {
-    if (active && handle) handle.map.resize();
-  }, [active, handle]);
-
-  React.useEffect(() => {
-    if (!handle) return;
-    drawExamRoutes(handle, routes);
-  }, [handle, routes]);
-
-  React.useEffect(() => {
-    if (!handle || !hotspots) return;
-    drawHeat(handle, hotspots);
-    pinsRef.current.forEach(({ marker }) => marker.remove());
-    pinsRef.current.clear();
-    hotspots.forEach((h, i) => {
-      const el = htmlElement(
-        `<div><button type="button" class="road-hs" aria-label="${escapeHtml(`${i + 1}. ${h.street ?? h.label}`)}"><b>${i + 1}</b></button></div>`,
-      );
-      el.querySelector("button")!.addEventListener("click", () => setSelected((cur) => (cur === h.key ? null : h.key)));
-      pinsRef.current.set(h.key, { marker: addHtmlMarker(handle, toLngLat(h), el), el });
-    });
-    // Inquadra ogni volta che cambiano i filtri (non quando si seleziona un punto).
-    const fitKey = JSON.stringify(params);
-    // scheda nascosta (misura 0): si inquadra al ritorno
-    if (fitKeyRef.current !== fitKey && active && handle.map.getContainer().clientWidth > 0) {
-      fitKeyRef.current = fitKey;
-      const pts = [
-        ...hotspots.map((h) => toLngLat(h)),
-        ...(hotspots.length ? [] : routes.flatMap((r) => r.path.map((p) => toLngLat(p)))),
-      ];
-      const b = pts.length > 1 ? lineBounds(handle.lib, pts) : null;
-      if (b) handle.map.fitBounds(b, { padding: 80, maxZoom: 16, duration: MAP_EASE_MS, essential: true });
-      else if (pts.length === 1) handle.map.easeTo({ center: pts[0], zoom: 15, duration: MAP_EASE_MS, essential: true });
-    }
-  }, [handle, hotspots, params, routes, setSelected, active]);
-
-  React.useEffect(() => {
-    pinsRef.current.forEach(({ el }, key) => el.querySelector("button")?.classList.toggle("sel", key === selected));
-    if (handle && current) {
-      handle.map.easeTo({ center: toLngLat(current), duration: MAP_EASE_MS, essential: true });
-    }
-  }, [selected, current, handle]);
-
-  React.useEffect(() => () => pinsRef.current.forEach(({ marker }) => marker.remove()), []);
-
-  // R7: nel punto critico aperto, i tratti delle segnalazioni «zona» di ogni guida.
-  React.useEffect(() => {
-    if (!handle) return;
-    const lines = detail && selected ? (detail.extents ?? []).map((e) => e.line.map((p) => toLngLat(p))) : [];
-    upsertExtents(handle.map, "road-hotspot-extents", lines);
-  }, [handle, detail, selected]);
-
-  // Sotto lg il pannello sta sotto la mappa: toccato un punto, lo porta in vista.
-  const panelRef = React.useRef<HTMLDivElement>(null);
-  React.useEffect(() => {
-    if (!selected || window.matchMedia("(min-width: 1024px)").matches) return;
-    panelRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }, [selected]);
-
-  const maxErrors = hotspots?.[0]?.errors ?? 0;
-  const nActive = (period !== DEFAULT_PERIOD ? 1 : 0) + (instructorId !== ALL ? 1 : 0) + (license !== ALL ? 1 : 0) + (kind !== ALL ? 1 : 0);
-  useRoadReady("hotspots", (hotspots !== null || error !== null) && mapSettled);
-  const chips: RoadChip[] = [
-    period === DEFAULT_PERIOD
-      ? { key: "p", label: PERIOD_TEXT[period], onClick: () => setSheet(true) }
-      : { key: "p", label: PERIOD_TEXT[period], onRemove: () => setPeriod(DEFAULT_PERIOD) },
-    ...(instructorId !== ALL ? [{ key: "i", label: instructors?.find((o) => o.value === instructorId)?.label ?? "Istruttore", onRemove: () => setInstructorId(ALL) }] : []),
-    ...(license !== ALL ? [{ key: "l", label: `Patente ${license}`, onRemove: () => setLicense(ALL) }] : []),
-    ...(kind !== ALL ? [{ key: "k", label: kinds.find((o) => o.value === kind)?.label ?? "Errore", onRemove: () => setKind(ALL) }] : []),
+  const clear = () => {
+    setFilters(DEFAULT_HOTSPOT_FILTERS);
+    if (point) setPoint(null);
+  };
+  const defs: RoadFilter[] = [
+    {
+      key: "period",
+      title: "Periodo",
+      fallback: DEFAULT_HOTSPOT_FILTERS.days,
+      value: filters.days,
+      options: PERIODS,
+      onChange: (v) => patch({ days: v ?? DEFAULT_HOTSPOT_FILTERS.days }),
+    },
+    {
+      key: "instructor",
+      title: "Istruttore",
+      allLabel: "Tutti gli istruttori",
+      value: filters.instructorId,
+      options: instructors,
+      placeholder: "Cerca un istruttore",
+      onChange: (v) => patch({ instructorId: v }),
+    },
+    ...((licenses?.length ?? 0) > 1
+      ? [{ key: "license", title: "Patente", allLabel: "Tutte le patenti", value: filters.license, options: licenses, onChange: (v: string | null) => patch({ license: v }) }]
+      : []),
+    {
+      key: "kind",
+      title: "Errore",
+      allLabel: "Tutti gli errori",
+      value: filters.kind,
+      options: kinds,
+      placeholder: "Cerca un tipo di errore",
+      onChange: (v) => patch({ kind: v }),
+    },
   ];
+  const chips = filterChips(defs);
+
+  // un punto che con questi filtri non c'è (link vecchio): si resta sull'elenco
+  const missing = Boolean(point && hotspots && !current);
+  const listOn = active && (!point || missing);
 
   return (
-    <div data-testid="road-hotspots">
-      <HotspotStyles />
+    <>
       <RoadActions active={active}>
-        <FilterButton
-          count={nActive}
-          onHover={warmOptions}
-          onClick={() => {
-            warmOptions();
-            setSheet(true);
-          }}
-        />
+        <RoadFilters filters={defs} cta="Mostra i punti" onWarm={warmOptions} onClear={clear} />
       </RoadActions>
-      <RoadChips active={active} items={chips} />
-
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-        <div className={cn(ROAD_MAP_BOX_CLASS, "h-[340px] sm:h-[420px]", ROAD_MAP_H)}>
-          <div className="absolute inset-0">
-            <div ref={containerRef} className="h-full w-full" data-testid="road-hotspots-map" />
-          </div>
-          {!handle ? <RoadMapFallback failed={failed} /> : null}
-          {handle ? <ZoomControls onIn={() => handle.map.zoomIn()} onOut={() => handle.map.zoomOut()} /> : null}
-          {handle && (hotspots?.length || routes.length) ? <Legend routes={routes.length > 0} /> : null}
-        </div>
-
-        <div ref={panelRef} className="relative min-h-[160px] scroll-mt-20 lg:max-h-[calc(100vh-244px)] lg:min-h-[520px] lg:overflow-y-auto">
-          {error ? <RoadEmpty title="Non siamo riusciti a caricare i punti critici">{error}</RoadEmpty> : null}
-
-          {hotspots && !current ? (
-            <div key="list" className={FADE} data-testid="road-hotspots-list">
+      <RoadPane on={listOn} testId="road-hotspots">
+        <RoadChips items={chips} />
+        {!hotspots && error ? <RoadError message={error} onRetry={() => setTick((t) => t + 1)} /> : null}
+        {!hotspots && !error ? <RoadViewSkeleton view="hotspots" /> : null}
+        {hotspots ? (
+          <div data-testid="road-hotspots-list" className={FADE}>
+            <div className={cn("transition-opacity duration-200 ease-v2", stale && "opacity-40")}>
               {hotspots.length === 0 ? (
-                <EmptyState totalErrors={data?.totalErrors ?? 0} />
+                <EmptyState
+                  data-testid="road-hotspots-empty"
+                  icon="pin"
+                  title="Ancora nessun punto critico"
+                  text={`Un punto compare quando almeno due allievi sbagliano nello stesso posto, tre volte in tutto. ${isolated(shown?.data.totalErrors ?? 0)}`}
+                />
               ) : (
-                <ol>
-                  {hotspots.map((h, i) => (
-                    <li key={h.key}>
-                      <HotspotRow n={i + 1} h={h} hot={h.errors >= Math.max(3, maxErrors / 2)} onSelect={() => setSelected(h.key)} />
-                    </li>
-                  ))}
-                </ol>
+                hotspots.map((h) => (
+                  <div key={h.key} onPointerEnter={() => setHover(h.key)} onPointerLeave={() => setHover((x) => (x === h.key ? null : x))}>
+                    <DataRow
+                      testId="road-hotspot-row"
+                      face={<SymbolTile kind={h.kind} size={48} />}
+                      title={h.street ?? h.label}
+                      sub={`${h.label} · ${h.examRoutes.length ? "sul percorso d'esame" : nStudents(h.students)}`}
+                      value={nErrors(h.errors)}
+                      strong
+                      onClick={() => setPoint(h.key)}
+                    />
+                  </div>
+                ))
               )}
+              {error ? <p className="pt-4 text-center text-[14px] text-[#c13515]">{error}</p> : null}
             </div>
-          ) : null}
-
-          {current ? (
-            <div key={current.key} className={FADE} data-testid="road-hotspot-detail">
-              <HotspotDetailPanel
-                n={index.get(current.key) ?? 0}
-                h={current}
-                detail={detail}
-                error={detailError}
-                onBack={() => setSelected(null)}
-                onOpen={onOpen}
-              />
-            </div>
-          ) : null}
-        </div>
-      </div>
-
-      <RoadFiltersSheet
-        open={sheet}
-        onClose={() => setSheet(false)}
-        active={nActive}
-        onClear={() => {
-          setPeriod(DEFAULT_PERIOD);
-          setInstructorId(ALL);
-          setLicense(ALL);
-          setKind(ALL);
+          </div>
+        ) : null}
+      </RoadPane>
+      <RoadFadeStack
+        id={active && point && !missing ? point : null}
+        render={(id) => {
+          const h = known.current.get(id);
+          return h ? <PointPanel h={h} detail={details[id]} onBack={() => setPoint(null)} /> : <RoadViewSkeleton view="hotspots" />;
         }}
-        cta="Mostra i punti"
-        filters={[
-          { kind: "segmented", key: "period", title: "Periodo", value: period, options: PERIODS, onChange: setPeriod },
-          {
-            kind: "pick",
-            key: "instructor",
-            title: "Istruttore",
-            allLabel: "Tutti gli istruttori",
-            value: instructorId === ALL ? null : instructorId,
-            options: instructors,
-            onChange: (v) => setInstructorId(v ?? ALL),
-            placeholder: "Cerca un istruttore",
-          },
-          // la patente solo se l'autoscuola ne ha più d'una (dalle categorie dei veicoli)
-          ...((licenses?.length ?? 0) > 1
-            ? [
-                {
-                  kind: "pick" as const,
-                  key: "license",
-                  title: "Patente",
-                  allLabel: "Tutte le patenti",
-                  value: license === ALL ? null : license,
-                  options: licenses,
-                  onChange: (v: string | null) => setLicense(v ?? ALL),
-                },
-              ]
-            : []),
-          {
-            kind: "pick",
-            key: "kind",
-            title: "Errore",
-            allLabel: "Tutti gli errori",
-            value: kind === ALL ? null : kind,
-            options: kinds,
-            onChange: (v) => setKind(v ?? ALL),
-            placeholder: "Cerca un tipo di errore",
-          },
-        ]}
       />
-    </div>
+    </>
   );
 }
 
-// ─── mappa: calore e percorsi d'esame ───────────────────────────────────────
+const isolated = (n: number) =>
+  n === 0
+    ? "In questo periodo non ci sono segnalazioni «da migliorare»."
+    : n === 1
+      ? "In questo periodo c'è 1 segnalazione «da migliorare», ancora isolata."
+      : `In questo periodo ci sono ${n} segnalazioni «da migliorare», ancora isolate.`;
 
-const HEAT_SRC = "road-hs-heat";
-const EXAM_SRC = "road-hs-exam";
-
-function drawHeat(handle: RoadMapHandle, hotspots: RoadHotspot[]) {
-  const { map } = handle;
-  const max = Math.max(1, ...hotspots.map((h) => h.errors));
-  const data = {
-    type: "FeatureCollection" as const,
-    features: hotspots.map((h) => ({
-      type: "Feature" as const,
-      properties: { w: h.errors / max, hot: h.errors >= Math.max(3, max / 2) ? 1 : 0 },
-      geometry: { type: "Point" as const, coordinates: toLngLat(h) },
-    })),
-  };
-  const src = map.getSource(HEAT_SRC) as GeoJSONSource | undefined;
-  if (src) {
-    src.setData(data);
-    return;
-  }
-  map.addSource(HEAT_SRC, { type: "geojson", data });
-  map.addLayer({
-    id: HEAT_SRC,
-    type: "circle",
-    source: HEAT_SRC,
-    paint: {
-      // Alone morbido: più errori = più largo; scala con lo zoom.
-      "circle-radius": [
-        "interpolate",
-        ["linear"],
-        ["zoom"],
-        11,
-        ["+", 10, ["*", 16, ["get", "w"]]],
-        15,
-        ["+", 34, ["*", 46, ["get", "w"]]],
-        18,
-        ["+", 70, ["*", 90, ["get", "w"]]],
-      ],
-      "circle-color": ["case", ["==", ["get", "hot"], 1], SENTIMENT_BAD, HOT_SOME],
-      "circle-opacity": ["+", 0.26, ["*", 0.22, ["get", "w"]]],
-      "circle-blur": 1,
-    },
-  });
-}
-
-function drawExamRoutes(handle: RoadMapHandle, routes: RoadExamRoute[]) {
-  const { map } = handle;
-  const data = {
-    type: "FeatureCollection" as const,
-    features: routes
-      .filter((r) => r.path.length >= 2)
-      .map((r) => ({
-        type: "Feature" as const,
-        properties: { name: r.name },
-        geometry: { type: "LineString" as const, coordinates: r.path.map((p) => toLngLat(p)) },
-      })),
-  };
-  const src = map.getSource(EXAM_SRC) as GeoJSONSource | undefined;
-  if (src) {
-    src.setData(data);
-    return;
-  }
-  map.addSource(EXAM_SRC, { type: "geojson", data });
-  // Sotto il calore: il tratteggio fa da sfondo, i punti restano leggibili.
-  const before = map.getLayer(HEAT_SRC) ? HEAT_SRC : undefined;
-  map.addLayer(
-    {
-      id: `${EXAM_SRC}-c`,
-      type: "line",
-      source: EXAM_SRC,
-      layout: { "line-cap": "round", "line-join": "round" },
-      paint: { "line-color": ROUTE_HALO, "line-width": routeWidth(6), "line-opacity": 0.85 },
-    },
-    before,
-  );
-  map.addLayer(
-    {
-      id: EXAM_SRC,
-      type: "line",
-      source: EXAM_SRC,
-      layout: { "line-cap": "butt", "line-join": "round" },
-      paint: { "line-color": ROUTE_SOFT, "line-width": routeWidth(2.6), "line-dasharray": [2.2, 1.6] },
-    },
-    before,
-  );
-}
-
-// ─── pannello ───────────────────────────────────────────────────────────────
-
-/** Riga piatta senza fili: lo spazio e il fondo al passaggio bastano. */
-
-/** Numero del punto: tondo nero come la puntina sulla mappa. */
-function PinNumber({ n, muted }: { n: number; muted?: boolean }) {
+function PointPanel({ h, detail, onBack }: { h: RoadHotspot; detail: Detail | undefined; onBack: () => void }) {
+  const { locale, openSession } = useRoad();
+  const d = detail?.data ?? null;
+  const ids = d?.sessions.map((s) => s.id) ?? [];
   return (
-    <span
-      className={cn(
-        "grid size-8 shrink-0 place-items-center rounded-full text-[13px] font-semibold tabular-nums",
-        muted ? "bg-[#f2f2f2] text-[#6a6a6a]" : "bg-[#222222] text-white",
-      )}
-    >
-      {n}
-    </span>
-  );
-}
-
-function HotspotRow({ n, h, hot, onSelect }: { n: number; h: RoadHotspot; hot: boolean; onSelect: () => void }) {
-  return (
-    <DataRow
-      testId="road-hotspot-row"
-      face={<PinNumber n={n} />}
-      title={h.street ?? h.label}
-      sub={
-        <>
-          {/* il colore è il dato della mappa: rosso molti errori, arancio alcuni */}
-          <i className="mr-1.5 inline-block size-2 rounded-full align-middle" style={{ background: hot ? SENTIMENT_BAD : HOT_SOME }} aria-hidden />
-          {h.label} · {h.students === 1 ? "1 allievo" : `${h.students} allievi`}
-          {h.examRoutes.length ? <span className="text-ink"> · sul percorso d&apos;esame</span> : null}
-        </>
-      }
-      value={h.errors === 1 ? "1 errore" : `${h.errors} errori`}
-      strong
-      onClick={onSelect}
-    />
-  );
-}
-
-function HotspotDetailPanel({
-  n,
-  h,
-  detail,
-  error,
-  onBack,
-  onOpen,
-}: {
-  n: number;
-  h: RoadHotspot;
-  detail: RoadHotspotDetail | null;
-  error: string | null;
-  onBack: () => void;
-  onOpen: (sessionId: string, list: string[]) => void;
-}) {
-  const locale = useLocale();
-  const ids = detail?.sessions.map((s) => s.id) ?? [];
-  return (
-    <div className="pb-5">
+    <div data-testid="road-hotspot-detail">
       <button
         type="button"
         onClick={onBack}
-        className="-ml-3 inline-flex h-11 cursor-pointer items-center gap-1 rounded-[var(--radius)] pl-2 pr-3 text-[16px] font-medium text-[#222222] transition-colors duration-200 hover:bg-[#f7f7f7]"
+        className="-ml-2.5 inline-flex h-11 cursor-pointer items-center gap-1 rounded-[var(--radius)] pl-1.5 pr-3 text-[16px] font-medium text-ink transition-colors duration-200 hover:bg-[#f7f7f7]"
       >
         <IcoPrev size={20} />
         Tutti i punti
       </button>
-
-      <div className="mt-3 flex items-start gap-3">
-        <SymbolTile kind={h.kind} size={40} sentiment="bad" />
-        <div className="min-w-0">
-          <h3 className="text-[22px] font-semibold leading-7 tracking-[-0.4px] text-[#222222]">
-            <span className="text-[#6a6a6a]">{n}.</span> {h.street ?? h.label}
-          </h3>
-          <p className="mt-0.5 text-[14px] text-[#6a6a6a]">
-            {h.label} · ultima volta {shortDay(h.lastAt).toLowerCase()}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-5 grid grid-cols-3 border-y border-[#ebebeb] py-4">
-        <Num value={h.errors} label="Errori" />
-        <Num value={h.students} label="Allievi" divided />
-        <Num value={h.sessions} label="Guide" divided />
-      </div>
-
+      <h2 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px] text-ink">{h.street ?? h.label}</h2>
+      <p className="mt-1 text-[16px] leading-5 text-ink-2">
+        {h.label} · ultima volta {shortDay(h.lastAt).toLowerCase()}
+      </p>
+      <RoadNums
+        className="mt-3.5"
+        items={[
+          { value: h.errors, label: h.errors === 1 ? "errore" : "errori" },
+          { value: h.students, label: h.students === 1 ? "allievo" : "allievi" },
+          { value: h.sessions, label: h.sessions === 1 ? "guida" : "guide" },
+        ]}
+      />
       {h.examRoutes.length ? (
-        <p className="mt-4 flex items-start gap-2.5 text-[14px] leading-[1.45] text-[#222222]">
-          <svg width="22" height="12" viewBox="0 0 22 12" className="mt-[4px] shrink-0" aria-hidden>
-            <path d="M1 6h20" stroke="#3a3a3a" strokeWidth="2.5" strokeDasharray="4.5 3.5" />
-          </svg>
-          <span>
-            Sta sul percorso d&apos;esame{" "}
-            {h.examRoutes.map((r, i) => (
-              <React.Fragment key={r.id}>
-                {i > 0 ? ", " : null}
-                <Link
-                  href={`/${locale}/user/autoscuole/road/percorsi/${r.id}`}
-                  className="font-medium text-[#222222] underline decoration-[#dddddd] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]"
-                >
-                  «{r.name}»
-                </Link>
-              </React.Fragment>
-            ))}
-            : vale la pena ripassarlo prima dell&apos;esame.
-          </span>
+        <p className="mt-3.5 text-[16px] leading-[22px] text-ink">
+          Sul percorso d&apos;esame{" "}
+          {h.examRoutes.map((r, i) => (
+            <React.Fragment key={r.id}>
+              {i > 0 ? ", " : null}
+              <RoadLink href={routeEditorHref(locale, r.id)} className="underline decoration-[#b0b0b0] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]">
+                {r.name}
+              </RoadLink>
+            </React.Fragment>
+          ))}
         </p>
       ) : null}
 
-      {error ? <p className="mt-4 text-[14px] text-[#c13515]">{error}</p> : null}
-      {!detail && !error ? (
-        <div className="mt-6 grid gap-5" aria-hidden>
-          <SkBar w={180} h={16} />
-          <SkList n={3} value />
-        </div>
+      {detail?.error ? <p className="mt-4 text-[14px] text-[#c13515]">{detail.error}</p> : null}
+      {!d && !detail?.error ? (
+        <RoadGroup title={<SkGhost className="align-top">Allievi che ci sbagliano</SkGhost>}>
+          <SkList n={3} value className="!my-0" />
+        </RoadGroup>
       ) : null}
-
-      {detail ? (
+      {d ? (
         <div className={FADE}>
-          <RoadSectionTitle title="Allievi che ci sbagliano" className="mt-6" />
-          <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
-            {detail.students.map((s) => (
+          <RoadGroup title="Allievi che ci sbagliano">
+            {d.students.map((s) => (
               <DataRow
                 key={s.id}
                 testId="road-hotspot-student"
@@ -614,87 +338,28 @@ function HotspotDetailPanel({
                 value={s.errors === 1 ? "1 volta" : `${s.errors} volte`}
               />
             ))}
-          </DataList>
-
-          <RoadSectionTitle title="Le guide" className="mt-6" />
-          <DataList className="!mt-[calc(var(--sp-title)-var(--row-inset))]">
-            {detail.sessions.map((s) => (
+          </RoadGroup>
+          <RoadGroup title="Le guide">
+            {d.sessions.map((s) => (
               <LessonItem
                 key={s.id}
                 testId="road-hotspot-session"
                 at={s.startedAt}
                 title={s.student?.name ?? "Allievo"}
-                sub={`${hhmm(s.startedAt)} · con ${s.instructor?.name ?? "istruttore"}`}
-                state={s.errors === 1 ? "1 errore" : `${s.errors} errori`}
-                onClick={() => onOpen(s.id, ids)}
+                sub={`${hhmm(s.startedAt)} · ${s.instructor?.name ?? "Istruttore"}`}
+                state={nErrors(s.errors)}
+                onHover={() => warmSession(s.id)}
+                onClick={() => openSession(s.id, "hotspots", ids)}
               />
             ))}
-          </DataList>
-          {detail.hiddenSessions > 0 ? (
-            <p className="mt-3 text-[14px] text-[#6a6a6a]">
-              {detail.hiddenSessions === 1 ? "Un'altra guida" : `Altre ${detail.hiddenSessions} guide`} di altri istruttori.
+          </RoadGroup>
+          {d.hiddenSessions > 0 ? (
+            <p className="mt-3 text-[14px] leading-[18px] text-ink-2">
+              {d.hiddenSessions === 1 ? "Un'altra guida" : `Altre ${d.hiddenSessions} guide`} di altri istruttori.
             </p>
           ) : null}
         </div>
       ) : null}
     </div>
-  );
-}
-
-function Num({ value, label, divided }: { value: number; label: string; divided?: boolean }) {
-  return (
-    <div className={cn(divided && "border-l border-[#ebebeb] pl-4")}>
-      <b className="block text-[26px] font-semibold tabular-nums leading-8 tracking-[-0.6px] text-[#222222]">{value}</b>
-      <span className="text-[14px] text-[#6a6a6a]">{label}</span>
-    </div>
-  );
-}
-
-function EmptyState({ totalErrors }: { totalErrors: number }) {
-  return (
-    <RoadEmpty testId="road-hotspots-empty" title="Ancora nessun punto critico" className="min-h-[320px]">
-      Un punto compare quando almeno due allievi sbagliano nello stesso posto, tre volte in tutto.{" "}
-      {totalErrors === 0
-        ? "In questo periodo non ci sono segnalazioni «da migliorare»."
-        : totalErrors === 1
-          ? "In questo periodo c'è 1 segnalazione «da migliorare», ancora isolata."
-          : `In questo periodo ci sono ${totalErrors} segnalazioni «da migliorare», ancora isolate.`}
-    </RoadEmpty>
-  );
-}
-
-function Legend({ routes }: { routes: boolean }) {
-  return (
-    <div className="absolute left-3 top-3 z-[3] flex max-w-[calc(100%-24px)] flex-wrap items-center gap-x-3.5 gap-y-1 rounded-[var(--radius)] bg-white px-3.5 py-2 text-[13px] text-[#222222] shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_2px_8px_rgba(0,0,0,0.1)] sm:bottom-4 sm:left-4 sm:top-auto sm:max-w-none">
-      <span className="flex items-center gap-1.5">
-        <i className="block size-2.5 rounded-full" style={{ background: SENTIMENT_BAD }} /> molti errori
-      </span>
-      <span className="flex items-center gap-1.5">
-        <i className="block size-2.5 rounded-full" style={{ background: HOT_SOME }} /> alcuni
-      </span>
-      {routes ? (
-        <span className="flex items-center gap-1.5">
-          <svg width="20" height="8" viewBox="0 0 20 8" aria-hidden>
-            <path d="M1 4h18" stroke="#3a3a3a" strokeWidth="2.2" strokeDasharray="4 3" />
-          </svg>
-          percorso d&apos;esame
-        </span>
-      ) : null}
-    </div>
-  );
-}
-
-/** Puntine e transizioni (200–260 ms, decelerate, senza overshoot; mai spente da «Riduci movimento»). */
-function HotspotStyles() {
-  return (
-    <style>{`
-@keyframes road-hs-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.hs-in{animation:road-hs-in 240ms ${EASE} both}
-.hs-row{transition:background-color 200ms ${EASE}}
-.road-hs{display:block;padding:0;border:0;background:none;cursor:pointer}
-.road-hs b{width:30px;height:30px;border-radius:50%;background:#111;color:#fff;font-size:13px;font-weight:600;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit;transition:transform 220ms ${EASE},box-shadow 220ms ${EASE}}
-.road-hs:hover b{transform:scale(1.08)}
-.road-hs.sel b{transform:scale(1.18);box-shadow:0 0 0 4px rgba(17,17,17,.14),0 4px 14px rgba(0,0,0,.3)}
-`}</style>
   );
 }

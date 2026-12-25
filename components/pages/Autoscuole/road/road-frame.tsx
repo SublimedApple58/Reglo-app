@@ -1,127 +1,295 @@
 "use client";
 
 /**
- * Road: la cornice delle viste (piano ui/009, principi di Tiziano).
+ * Road: i pezzi della cornice unica (piano road/012), come la ricerca di
+ * Airbnb: elenco a sinistra, mappa a destra, sempre la stessa.
  *
- * - `RoadActions`: i comandi della vista aperta stanno nella testata della
- *   pagina (filtri solo icona, CTA a destra), mai in una riga di servizio.
- * - `RoadChips`: i filtri attivi accanto alle schede, capsule nere con la X.
- * - `useRoadReady`: la vista dice quando ha tutto; fino ad allora sta sotto lo
- *   skeleton totale e poi entra con una sola dissolvenza.
+ * - `RoadCtx`: la navigazione dentro Road (immediata, senza passare dal
+ *   server), il palco della mappa e i due posti da riempire: i comandi in
+ *   testata e ciò che galleggia sulla mappa.
+ * - `RoadPane`: un elenco della colonna. Restano tutti montati uno sull'altro e
+ *   si scambiano in dissolvenza; da 1024 px in su scorre solo lui.
+ * - `RoadFadeStack`: le pagine figlie (dettaglio, editor), una per indirizzo:
+ *   quella vecchia resta finché non è sfumata.
  */
 
 import * as React from "react";
+import Link from "next/link";
 import { createPortal } from "react-dom";
 
-import { SkBlock, SkGhost, SkList } from "@/components/ui/skeleton-v2";
+import { SidePanel } from "@/components/agenda-v3/kit";
+import { SkBlock, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import { FilterChip } from "@/components/ui/v2/filter-chip";
 import { cn } from "@/lib/utils";
-import type { RoadView } from "./road-nav";
+import { ROAD_VIEWS, type RoadView } from "./road-nav";
+import type { RoadStage } from "./road-stage";
 
-type Frame = { actions: HTMLElement | null; chips: HTMLElement | null; setReady: (v: RoadView) => void };
-export const RoadFrameCtx = React.createContext<Frame>({ actions: null, chips: null, setReady: () => undefined });
+export const PANE_FADE_MS = 200;
 
-export function RoadActions({ active, children }: { active: boolean; children: React.ReactNode }) {
-  const { actions } = React.useContext(RoadFrameCtx);
-  return active && actions ? createPortal(children, actions) : null;
-}
+export type RoadReadyKey = RoadView | "child";
 
-export type RoadChip = {
-  key: string;
-  label: string;
-  /** Filtro scelto = capsula nera, la X lo toglie; senza, è solo una scorciatoia al foglio dei filtri. */
-  onRemove?: () => void;
-  onClick?: () => void;
+type Ctx = {
+  locale: string;
+  /** Va a un indirizzo: dentro Road subito, fuori con il router. */
+  go: (href: string, opts?: { replace?: boolean }) => void;
+  /** Torna a `href`: con la cronologia se la pagina prima è quella. */
+  goBack: (href: string) => void;
+  openSession: (id: string, from: RoadView, list?: string[]) => void;
+  stage: RoadStage | null;
+  actions: HTMLElement | null;
+  overlay: HTMLElement | null;
+  setReady: (k: RoadReadyKey) => void;
 };
 
-export function RoadChips({ active, items }: { active: boolean; items: RoadChip[] }) {
-  const { chips } = React.useContext(RoadFrameCtx);
-  if (!active || !chips || !items.length) return null;
-  return createPortal(
-    <>
-      <span aria-hidden className="mx-1 h-6 w-px shrink-0 self-center bg-[#dddddd] max-md:hidden" />
-      {items.map((c) => (
-        <FilterChip key={c.key} label={c.label} onRemove={c.onRemove} onClick={c.onClick} />
-      ))}
-    </>,
-    chips,
-  );
+export const RoadCtx = React.createContext<Ctx | null>(null);
+export function useRoad() {
+  const ctx = React.useContext(RoadCtx);
+  if (!ctx) throw new Error("useRoad va usato dentro RoadShell");
+  return ctx;
 }
 
 /** Da chiamare nella vista: `ready` = ha tutto quello che si vede. */
-export function useRoadReady(view: RoadView, ready: boolean) {
-  const { setReady } = React.useContext(RoadFrameCtx);
+export function useRoadReady(key: RoadReadyKey, ready: boolean) {
+  const { setReady } = useRoad();
   React.useEffect(() => {
-    if (ready) setReady(view);
-  }, [ready, setReady, view]);
+    if (ready) setReady(key);
+  }, [ready, setReady, key]);
 }
 
-/** La mappa conta per «pronta» quando si vede; se la rete è lenta non tiene ferma la pagina oltre 3 s. */
-export function useMapSettled(shown: boolean) {
-  const [late, setLate] = React.useState(false);
-  React.useEffect(() => {
-    const t = window.setTimeout(() => setLate(true), 3000);
-    return () => window.clearTimeout(t);
-  }, []);
-  return shown || late;
-}
-
-export const ROAD_MAP_H = "lg:h-[calc(100vh-244px)] lg:min-h-[520px]";
-
-/* ── skeleton: la forma vera di ogni vista ───────────────────────────────── */
-
-export function RoadViewSkeleton({ view }: { view: RoadView }) {
-  if (view !== "live" && view !== "hotspots")
-    return (
-      <>
-        {(view === "history" ? [1, 1, 2] : [3, 2]).map((n, g) => (
-          <RoadGroup key={g} title={<SkGhost className="align-top">{view === "today" ? "Pomeriggio" : view === "routes" ? "Nome Cognome" : "Giovedì 10 dicembre"}</SkGhost>}>
-            <SkList n={n} face="tile" value={view !== "routes"} className="!my-0" />
-          </RoadGroup>
-        ))}
-      </>
-    );
-  const map = <SkBlock className={cn("rounded-card", view === "live" ? "h-[460px]" : "h-[340px] sm:h-[420px]", ROAD_MAP_H)} />;
-  if (view === "live")
-    return (
-      <div className="grid gap-6 lg:grid-cols-[380px_minmax(0,1fr)]">
-        <div>
-          <h2 className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px]">
-            <SkGhost className="align-top">In giro adesso</SkGhost>
-          </h2>
-          <SkList n={1} face="tile" sub={false} className="!my-0" />
-          <div className="mt-6 text-[18px] leading-6">
-            <SkGhost className="align-top">In sede</SkGhost>
-          </div>
-          <SkList n={5} face="tile" className="!mt-[calc(var(--sp-title)-var(--row-inset))]" />
-        </div>
-        {map}
-      </div>
-    );
+/** Link dentro Road: è un link vero (nuova scheda compresa), ma il clic normale è immediato. */
+export function RoadLink({ href, onClick, ...rest }: React.ComponentProps<typeof Link> & { href: string }) {
+  const { go } = useRoad();
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_400px]">
-      {map}
-      <div>
-        <SkList n={5} value className="!my-0" />
+    <Link
+      {...rest}
+      href={href}
+      onClick={(e) => {
+        onClick?.(e);
+        if (e.defaultPrevented || !plainClick(e)) return;
+        e.preventDefault();
+        go(href);
+      }}
+    />
+  );
+}
+
+export const plainClick = (e: React.MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0);
+
+/** I comandi della vista stanno in testata, sempre nello stesso posto: cambiano in dissolvenza. */
+export function RoadActions({ active, children }: { active: boolean; children: React.ReactNode }) {
+  const { actions } = useRoad();
+  if (!actions) return null;
+  return createPortal(
+    <div inert={!active} className={cn("justify-self-end transition-[opacity,visibility] duration-200 ease-v2 [grid-area:1/1]", active ? "visible opacity-100" : "invisible opacity-0")}>
+      {children}
+    </div>,
+    actions,
+  );
+}
+
+/**
+ * Il pannello laterale del kit, fuori dalla cornice: la colonna ha una maschera
+ * (la riga in fondo sfuma) che taglierebbe anche lui.
+ */
+export function RoadPanel(props: React.ComponentProps<typeof SidePanel>) {
+  const [host, setHost] = React.useState<HTMLElement | null>(null);
+  React.useEffect(() => setHost(document.body), []);
+  return host ? createPortal(<SidePanel {...props} />, host) : null;
+}
+
+/** Ciò che galleggia sulla mappa (mirino, tratto, suggerimento). */
+export function RoadOverlay({ children }: { children: React.ReactNode }) {
+  const { overlay } = useRoad();
+  return overlay ? createPortal(children, overlay) : null;
+}
+
+/* ── colonna ─────────────────────────────────────────────────────────────── */
+
+export function RoadPane({ on, enter, children, testId }: { on: boolean; /** Arriva adesso: entra in dissolvenza. */ enter?: boolean; children: React.ReactNode; testId?: string }) {
+  const ref = React.useRef<HTMLElement>(null);
+  return (
+    <section
+      ref={ref}
+      data-testid={testId}
+      data-pane={on ? "on" : "off"}
+      inert={!on}
+      className={cn(
+        "-mx-4 px-4 transition-[opacity,visibility] duration-200 ease-v2",
+        on ? "visible relative opacity-100" : "invisible absolute inset-0 opacity-0 max-lg:overflow-hidden",
+        enter && "animate-[v2-reveal_200ms_cubic-bezier(0.2,0,0,1)_backwards]",
+        // la riga in fondo sfuma: si capisce che l'elenco continua
+        "lg:absolute lg:inset-0 lg:overflow-y-auto lg:overscroll-contain lg:pb-9 lg:[mask-image:linear-gradient(#000_calc(100%-36px),transparent)] lg:[scrollbar-width:none] lg:[&::-webkit-scrollbar]:hidden",
+      )}
+    >
+      {children}
+    </section>
+  );
+}
+
+/** Una pagina figlia per chiave: la vecchia resta montata il tempo di sfumare. */
+export function RoadFadeStack({ id, render }: { id: string | null; render: (id: string, on: boolean) => React.ReactNode }) {
+  const [ids, setIds] = React.useState<string[]>(() => (id ? [id] : []));
+  const first = React.useRef(id);
+  const list = id && !ids.includes(id) ? [...ids, id] : ids;
+  if (list !== ids) setIds(list);
+  React.useEffect(() => {
+    const t = window.setTimeout(() => setIds((cur) => (cur.some((x) => x !== id) ? cur.filter((x) => x === id) : cur)), PANE_FADE_MS + 60);
+    return () => window.clearTimeout(t);
+  }, [id]);
+  return list.map((x) => (
+    <RoadPane key={x} on={x === id} enter={x !== first.current}>
+      {render(x, x === id)}
+    </RoadPane>
+  ));
+}
+
+/** Titolo di un gruppo e le sue righe sotto. */
+export function RoadGroup({
+  title,
+  note,
+  lead,
+  children,
+  testId,
+}: {
+  title: React.ReactNode;
+  note?: React.ReactNode;
+  lead?: React.ReactNode;
+  children: React.ReactNode;
+  testId?: string;
+}) {
+  return (
+    <section data-testid={testId} className="pt-3.5 first:pt-2">
+      <div className="flex min-h-6 items-center gap-3">
+        {lead}
+        <h2 className="min-w-0 flex-1 truncate text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">{title}</h2>
+        {note ? <span className="shrink-0 text-[14px] leading-[18px] text-ink-2">{note}</span> : null}
       </div>
+      <div>{children}</div>
+    </section>
+  );
+}
+
+export type RoadChip = { key: string; label: string; onRemove: () => void };
+
+/** I filtri diversi dal solito, in cima all'elenco che filtrano. */
+export function RoadChips({ items }: { items: RoadChip[] }) {
+  if (!items.length) return null;
+  return (
+    <div className="flex flex-wrap gap-2 pb-2 pt-1">
+      {items.map((c) => (
+        <FilterChip key={c.key} label={c.label} onRemove={c.onRemove} className="v2-fade" />
+      ))}
     </div>
   );
 }
 
-/* ── elenchi: un gruppo a sinistra (giorno, parte del giorno, esaminatore), le sue righe a destra ─── */
+export type RoadNum = { value: React.ReactNode; label: string };
 
-export function RoadGroup({ title, note, lead, children, testId }: { title: React.ReactNode; note?: React.ReactNode; lead?: React.ReactNode; children: React.ReactNode; testId?: string }) {
+/** I numeri di una guida o di un percorso: una card grigia sola. */
+export function RoadNums({ items, className }: { items: RoadNum[]; className?: string }) {
   return (
-    <section data-testid={testId} className="grid gap-x-10 lg:grid-cols-[280px_minmax(0,1fr)] [&+&]:mt-6 lg:[&+&]:mt-8">
-      {/* alto come una riga: il titolo sta all'altezza della prima guida */}
-      <div className="flex min-h-14 items-center gap-3 lg:h-[var(--row-list)]">
-        {lead}
-        <div className="min-w-0">
-          <h3 className="truncate text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">{title}</h3>
-          {note ? <p className="truncate text-[14px] leading-[18px] text-ink-2">{note}</p> : null}
+    <div className={cn("grid auto-cols-fr grid-flow-col rounded-card bg-[#f7f7f7] py-3.5", className)}>
+      {items.map((n) => (
+        <div key={n.label} className="min-w-0 px-4 [&+&]:border-l [&+&]:border-[#dddddd]">
+          <b className="block truncate text-[20px] font-semibold leading-[26px] tabular-nums tracking-[-0.3px] text-ink">{n.value}</b>
+          <span className="block truncate text-[13px] leading-5 text-ink-2">{n.label}</span>
         </div>
+      ))}
+    </div>
+  );
+}
+
+/* ── skeleton: la forma vera ─────────────────────────────────────────────── */
+
+const GHOST: Record<RoadView, Array<[string | null, number]>> = {
+  today: [["In giro adesso", 2], ["Più tardi", 3], ["Finite", 2]],
+  history: [["Giovedì 10 dicembre", 2], ["Mercoledì 9 dicembre", 3], ["Venerdì 4 dicembre", 2]],
+  hotspots: [[null, 7]],
+  routes: [["Nome Cognome", 2], ["Senza esaminatore", 3]],
+};
+
+export function RoadViewSkeleton({ view }: { view: RoadView }) {
+  return (
+    <div>
+      {GHOST[view].map(([title, n], i) =>
+        title ? (
+          <RoadGroup key={i} title={<SkGhost className="align-top">{title}</SkGhost>}>
+            <SkList n={n} face="tile" value={view !== "routes"} className="!my-0" />
+          </RoadGroup>
+        ) : (
+          <SkList key={i} n={n} face="tile" value className="!my-0" />
+        ),
+      )}
+    </div>
+  );
+}
+
+export function RoadChildSkeleton() {
+  return (
+    <div>
+      <div className="flex h-11 items-center text-[16px] leading-5">
+        <SkGhost>Punti critici</SkGhost>
       </div>
-      <div className="min-w-0">{children}</div>
-    </section>
+      <div className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px]">
+        <SkGhost className="align-top">Nome Cognome</SkGhost>
+      </div>
+      <div className="mt-1 text-[16px] leading-5">
+        <SkGhost className="align-top">Giovedì 10 dicembre, 17:02–17:58</SkGhost>
+      </div>
+      <div className="mt-0.5 text-[16px] leading-5">
+        <SkGhost className="align-top">Nome Cognome · Fiat Panda</SkGhost>
+      </div>
+      <SkBlock className="mt-3.5 h-[74px] !rounded-card" />
+      <RoadGroup title={<SkGhost className="align-top">Segnalazioni</SkGhost>}>
+        <SkList n={3} face="tile" value className="!my-0" />
+      </RoadGroup>
+    </div>
+  );
+}
+
+/** Le misure della cornice, uguali per lo skeleton e per la pagina vera. */
+export const FRAME = {
+  // annulla i margini della shell: testata 84 + cornice = una finestra esatta, la pagina non scorre
+  root: "lg:-mb-12 lg:-mt-8 lg:h-[calc(100dvh-84px)] lg:grid-rows-[minmax(0,1fr)]",
+  grid: "flex flex-col lg:grid lg:h-full lg:grid-cols-[380px_minmax(0,1fr)] lg:gap-8 lg:py-6 xl:grid-cols-[420px_minmax(0,1fr)]",
+  aside: "max-lg:contents lg:flex lg:min-h-0 lg:flex-col",
+  head: "max-lg:order-1",
+  title: "mr-auto whitespace-nowrap text-[26px] font-semibold leading-8 tracking-[-0.6px] text-ink md:text-[32px] md:leading-[38px]",
+  // telefono: la mappa resta in vista sotto la testata mentre l'elenco scorre
+  map: "max-lg:sticky max-lg:top-16 max-lg:z-10 max-lg:order-2 max-lg:-mx-4 max-lg:bg-white max-lg:px-4 max-lg:pb-2 max-lg:pt-2 lg:min-h-0",
+  mapBox: "relative h-[240px] overflow-hidden rounded-card sm:h-[320px] lg:h-full",
+  list: "relative max-lg:order-3 max-lg:pt-1 lg:min-h-0 lg:flex-1",
+};
+
+/** Lo skeleton totale: testata, schede, elenco e mappa. */
+export function RoadFrameSkeleton({ view, child }: { view: RoadView; child: boolean }) {
+  const sync = useSkSync();
+  return (
+    <div style={sync} className={FRAME.grid}>
+      <div className={FRAME.aside}>
+        <div className={FRAME.head}>
+          <div className="flex h-12 items-center gap-2">
+            <span className={FRAME.title}>
+              <SkGhost className="align-top">Road</SkGhost>
+            </span>
+            {child || view === "today" ? null : view === "routes" ? <SkBlock className="h-12 w-[176px]" /> : <SkBlock className="size-11 !rounded-full" />}
+          </div>
+          <div className="flex items-center gap-2 overflow-hidden pb-3 pt-3.5">
+            {ROAD_VIEWS.map((v) => (
+              <span
+                key={v.value}
+                className="my-0.5 flex h-10 shrink-0 animate-[v2-pulse_1.4s_ease-in-out_infinite] items-center whitespace-nowrap rounded-full bg-[#f2f2f2] px-[15px] text-[13px] font-medium text-transparent [animation-delay:var(--sk-sync,0ms)]"
+              >
+                {v.label}
+              </span>
+            ))}
+          </div>
+        </div>
+        <div className={cn(FRAME.list, "lg:overflow-hidden")}>{child ? <RoadChildSkeleton /> : <RoadViewSkeleton view={view} />}</div>
+      </div>
+      <div className={FRAME.map}>
+        <SkBlock className={cn(FRAME.mapBox, "!rounded-card")} />
+      </div>
+    </div>
   );
 }

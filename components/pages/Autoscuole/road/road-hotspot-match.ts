@@ -2,11 +2,10 @@
 
 import * as React from "react";
 
-import { roadApi, type RoadHotspot } from "@/lib/autoscuole/road/client";
+import type { RoadHotspot, RoadHotspots } from "@/lib/autoscuole/road/client";
 import { haversineMeters } from "@/lib/autoscuole/road/geo";
+import { DEFAULT_HOTSPOT_FILTERS, hotspotsKey, loadHotspots, peek } from "./road-cache";
 
-/** Stesso periodo di default della tab Punti critici: il link apre un punto che c'è. */
-const HOTSPOT_DAYS = 90;
 /** Una segnalazione «cade» su un punto critico entro questa distanza (= raggio dei punti, `HOTSPOT_RADIUS_M`). */
 const HOTSPOT_MATCH_M = 60;
 
@@ -17,15 +16,17 @@ const HOTSPOT_MATCH_M = 60;
  * dello stesso tipo più vicino entro 60 m.
  */
 export function useCompanyHotspots(enabled: boolean) {
-  const [list, setList] = React.useState<RoadHotspot[]>([]);
+  // stesso periodo di partenza della scheda Punti critici: il link apre un punto che c'è
+  const [list, setList] = React.useState<RoadHotspot[]>(() => (enabled ? peek<RoadHotspots>(hotspotsKey(DEFAULT_HOTSPOT_FILTERS))?.hotspots ?? [] : []));
   React.useEffect(() => {
     if (!enabled) return;
-    const ctrl = new AbortController();
-    roadApi
-      .hotspots({ from: new Date(Date.now() - HOTSPOT_DAYS * 86_400_000).toISOString() }, ctrl.signal)
-      .then((d) => setList(d.hotspots))
+    let alive = true;
+    loadHotspots(DEFAULT_HOTSPOT_FILTERS)
+      .then((d) => alive && setList(d.hotspots))
       .catch(() => undefined);
-    return () => ctrl.abort();
+    return () => {
+      alive = false;
+    };
   }, [enabled]);
   return React.useMemo(() => {
     const index = new Map(list.map((h, i) => [h.key, i + 1]));
