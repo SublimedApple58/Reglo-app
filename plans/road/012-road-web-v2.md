@@ -90,11 +90,11 @@ La mappa dell'app: se la direzione piace, sarà un lavoro a parte su `reglo-mobi
 - Fase 6: vuoti, skeleton, 390 px, piazzale e gruppi, documenti, prove E2E.
 
 - In produzione dal 25/12/2026 (`d79b1329`).
-- Secondo giro (26/12/2026, ramo `fix/road-web-v3`): dettaglio più calmo, camera unica, pill senza lampeggi. Scritto e provato in locale.
+- Secondo giro (26/12/2026, ramo `fix/road-web-v3`, `89eaa959`): dettaglio più calmo, camera unica, pill senza lampeggi. Su staging dal 26/12/2026, non in produzione.
 
-**In corso**: ok di Tiziano sul nuovo dettaglio (3 catture).
+**In corso**: in attesa dell'ok di Tiziano sul secondo giro (3 catture mostrate da Hiro).
 
-**Prossimo passo**: dopo l'ok, `git fetch` e merge di `origin/staging`, tipi e lint, push su staging, verifica del deploy. Produzione solo col via di Tiziano; poi togliere worktree, ramo e `/tmp/hiro-anteprime/road-web-v3/`.
+**Prossimo passo**: col via di Tiziano, controllare `git log origin/main..origin/staging`, portare staging in `main`, verificare deploy e log; poi togliere worktree `road-web-v3`, ramo locale e `/tmp/hiro-anteprime/road-web-v3/`. Se chiede ritocchi: stesso ramo, poi di nuovo staging.
 
 **Decisioni e perché**
 - Direzione A, il plastico (Tiziano, 25/12/2026).
