@@ -102,7 +102,7 @@ La mappa dell'app: se la direzione piace, sarà un lavoro a parte su `reglo-mobi
 - Sul telefono niente bottoni zoom: si pizzica.
 - In piazzale, senza percorso, la mappa mostra la sede: la cornice è una sola e un riquadro vuoto sembrerebbe rotto.
 
-**Verificato in locale (dati di staging)**: tipi e lint; prove E2E 644, 645, 655, 657, 660, 713, 716; nessuno scroll di pagina a 1440×900 e 1280×800, nessuno orizzontale a 390; cambio scheda e aperture a 16,7 ms mediani (p95 sotto 19, qualche fotogramma singolo fra 50 e 100 ms col server di sviluppo).
+**Verificato in locale (dati di staging)**: tipi e lint; prove E2E 644, 645, 655, 657, 660, 713, 716; nessuno scroll di pagina a 1440×900 e 1280×800, nessuno orizzontale a 390; con la build di produzione ogni cambio scheda e apertura sta a 16,7 ms mediani, p95 17,6, nessun fotogramma oltre 34 ms, nessun errore di pagina.
 
 **Solo simulato**: guide di oggi e in corso, guide di gruppo e in piazzale (su staging non ce ne sono). `reg638-road` è aggiornata ma non eseguita: scrive dati nel DB dev.
 
