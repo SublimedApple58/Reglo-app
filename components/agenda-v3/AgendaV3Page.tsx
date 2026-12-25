@@ -22,7 +22,7 @@ import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Auto
 import type { OutOfAvailabilityAppointment } from "@/components/pages/Autoscuole/OutOfAvailabilitySheet";
 import { OutsideSheet } from "./OutsideSheet";
 import { useAgendaWeek } from "./use-agenda-data";
-import { HOUR_PX, rememberLayout } from "./agenda-cache";
+import { rememberLayout } from "./agenda-cache";
 import { AgendaGridSkeleton } from "./AgendaSkeleton";
 import { SkeletonSwap } from "@/components/ui/skeleton-v2";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
@@ -119,7 +119,7 @@ export function AgendaV3Page() {
   // impalcatura di questa visita: la prossima volta lo skeleton parte uguale
   React.useEffect(() => {
     if (!week) return;
-    rememberLayout({ n: model.columns.length, h0: model.h0, h1: model.h1, hourPx: Math.round(HOUR_PX * filters.zoom), names: model.columns.map((c) => c.name) });
+    rememberLayout({ n: model.columns.length, h0: model.h0, h1: model.h1, hh: Math.round(64 * filters.zoom), names: model.columns.map((c) => c.name) });
   }, [week, model.columns, model.h0, model.h1, filters.zoom]);
 
   /* toolbar */

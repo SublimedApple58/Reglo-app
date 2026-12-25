@@ -550,13 +550,12 @@ const ghostTint = (durMin: number) => ({
   dotClass:
     durMin <= 30 ? "bg-[#3b82f6]" : durMin <= 45 ? "bg-[#84cc16]" : durMin <= 60 ? "bg-[#f59e0b]" : durMin <= 90 ? "bg-[#d946ef]" : "bg-[#f43f5e]",
 });
-// Scala base della griglia (px per minuto) = altezza riga oraria / 60. 1.31 ⇒ 79px/h (il minimo
-// perché una guida da 45 minuti mostri nome, orario e veicolo),
+// Scala base della griglia (px per minuto) = altezza riga oraria / 60. 1.2 ⇒ 72px/h,
 // densità stile Google Calendar (prima era 1.6 ⇒ 96px/h, agenda troppo estesa in
 // verticale). Il componente ombreggia questa costante col fattore di zoom scelto
 // dall'utente (persistito), così le righe orarie scalano con lo zoom; qui resta la
 // base usata dallo skeleton.
-const BASE_PIXELS_PER_MINUTE = 1.31;
+const BASE_PIXELS_PER_MINUTE = 1.2;
 const PIXELS_PER_MINUTE = BASE_PIXELS_PER_MINUTE;
 // Limiti dello zoom verticale dell'agenda (moltiplicatore della densità base).
 // REG-764: minimo sceso da 70% a 40% (0.7 → 0.55 → 0.4).
@@ -5916,11 +5915,10 @@ export function AutoscuoleAgendaPage({
                       // Il veicolo ha una riga sua, prima della patente: se coi margini
                       // normali non entrano tutte e due, il blocco usa quelli stretti; se
                       // non basta, la patente va sulla riga dell'orario.
-                      // Il nome è alto 15 / 16,5 px veri (interlinea 1,5).
                       const rowsNeedDay = (padY: number, gap: number, withLicense: boolean) =>
                         padY +
                         gap * (withLicense ? 3 : 2) +
-                        ((isCompact ? 15 : 16.5) + 13.75 + 12.5 + (withLicense ? 12.5 : 0)) * blockTextScale;
+                        ((isCompact ? 12.5 : 13.75) + 13.75 + 12.5 + (withLicense ? 12.5 : 0)) * blockTextScale;
                       const ownLicenseDay = !isCompact && Boolean(licenseTag);
                       const snugDay =
                         isCompact || (Boolean(vehicleLabelDay) && rowsNeedDay(16, 4, ownLicenseDay) > height + 0.5);
@@ -6018,8 +6016,7 @@ export function AutoscuoleAgendaPage({
                                   <div className={cn("shrink-0 truncate whitespace-nowrap text-[11px] leading-tight", isExamDay ? "text-violet-600" : isGroupLessonDay ? glTintDay.time : "text-muted-foreground")}>
                                     {isRoadLesson(item) ? "Road · " : ""}
                                     {formatTimeRange(start, end)}
-                                    {/* con la patente su questa riga la durata lascia il posto a lei */}
-                                    {!isCompact && !(licenseTag && showVehicleRowDay && !showLicenseRowDay) ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
+                                    {!isCompact ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
                                     {!isExamDay && !isGroupLessonDay ? ` · ${item.type}` : ""}
                                     {licenseTag && !showLicenseRowDay ? ` · ${licenseTag}` : ""}
                                     {vehicleLabelDay && !showVehicleRowDay ? ` · ${vehicleLabelDay}` : ""}

@@ -5,7 +5,7 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
  * REG-633 — nome del veicolo nei blocchi guida dell'agenda, dietro
  * l'impostazione «Mostra il veicolo nei blocchi delle guide» (Aspetto, spenta
  * di default). Prepara su un giorno lontano una guida da un'ora (blocco alto:
- * riga propria) e una da mezz'ora (riga propria in Settimana, accodato all'orario nel Giorno),
+ * riga propria) e una da mezz'ora (blocco basso: veicolo accodato all'orario),
  * accende il setting e verifica blocchi, tooltip e vista Giorno; poi lo spegne
  * e controlla che il veicolo sparisca. Rimette il setting com'era.
  *
@@ -162,14 +162,15 @@ test.describe("REG-633 veicolo nei blocchi dell'agenda", () => {
     await api.dispose();
   });
 
-  test("settimana: riga propria nel blocco da un'ora e da mezz'ora, tooltip", async ({ page }) => {
+  test("settimana: riga propria nel blocco alto, accodato all'orario nel basso, tooltip", async ({ page }) => {
     fs.mkdirSync(SHOTS, { recursive: true });
     await page.setViewportSize({ width: 1440, height: 1000 });
     await goToTargetDay(page, "Settimana");
     const tall = block(page, ctx.students[0].name);
     const low = block(page, ctx.students[1].name);
     await expect(tall.locator("[data-agenda-vehicle]")).toHaveText(ctx.vehicle.name);
-    await expect(low.locator("[data-agenda-vehicle]")).toHaveText(ctx.vehicle.name);
+    await expect(low.locator("[data-agenda-vehicle]")).toHaveCount(0);
+    await expect(low).toContainText(` · ${ctx.vehicle.name}`);
     expect(await tall.getAttribute("title")).toContain(ctx.vehicle.name);
     await tall.scrollIntoViewIfNeeded();
     await page.waitForTimeout(300);

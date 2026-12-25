@@ -158,12 +158,9 @@ export function prefetchAgenda() {
 /* ── impalcatura dell'ultima visita, per lo skeleton ───────────────────── */
 
 /** Impalcatura della griglia: colonne, ore, altezza dell'ora e nomi (che danno la larghezza alle testate). */
-/** Altezza di un'ora con le righe al 100%: la minima che dà a una guida da 45 minuti nome, orario e veicolo interi. */
-export const HOUR_PX = 86;
-/** `hourPx`: altezza dell'ora dell'ultima visita (il vecchio `hh` era sulla scala da 64: ignorato). */
-export type AgendaLayout = { n: number; h0: number; h1: number; hourPx?: number; names?: string[] };
+export type AgendaLayout = { n: number; h0: number; h1: number; hh?: number; names?: string[] };
 const LAYOUT_KEY = "reglo-agenda-v3-layout";
-const DEFAULT_LAYOUT: AgendaLayout = { n: 4, h0: 7, h1: 21, hourPx: HOUR_PX };
+const DEFAULT_LAYOUT: AgendaLayout = { n: 4, h0: 7, h1: 21, hh: 64 };
 export function rememberLayout(l: AgendaLayout) {
   try {
     if (l.n > 0) window.localStorage.setItem(LAYOUT_KEY, JSON.stringify(l));
@@ -180,7 +177,7 @@ export function lastLayout(): AgendaLayout {
         n: p.n!,
         h0: p.h0!,
         h1: p.h1!,
-        hourPx: ok(p.hourPx, 24, 200) ? p.hourPx : HOUR_PX,
+        hh: ok(p.hh, 24, 200) ? p.hh : 64,
         names: Array.isArray(p.names) ? p.names.filter((x): x is string => typeof x === "string").slice(0, 40) : undefined,
       };
   } catch {
