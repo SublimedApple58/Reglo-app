@@ -12,14 +12,8 @@
  * Solo la PRIMA pagina delle tabelle: i bottoni di pagina non sono ancora stati provati sul vero.
  */
 import { entraInApp } from "../ingresso";
-import { BotStop, chiudiFinestra, clicCella, clicVoce, esitoRicerca, invia, righe, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, chiudiFinestra, clicCella, clicVoce, esitoRicerca, invia, righe, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
 import { dataPortale, finestreDiSetteGiorni } from "../regole";
-
-const paginaDi = (ctx: BotCtx) =>
-  ctx.page.evaluate(() => {
-    const m = /Pagina\s*(\d+)\s*di\s*(\d+)/i.exec(document.body?.innerText ?? "");
-    return m ? { pagina: Number(m[1]), di: Number(m[2]) } : null;
-  });
 
 export type TariffaDaAbbinare = {
   ambito: string;
@@ -52,7 +46,7 @@ export async function verificaPagamenti(ctx: BotCtx, o: { estremi?: boolean } = 
   await clicVoce(ctx, "Verifiche", "1 menu verifiche");
   await clicVoce(ctx, "Verifica Pagamenti", "1 verifica pagamenti");
   const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_SALDO);
-  if (!t) throw new BotStop("pagina", "1: tabella di Verifica Pagamenti non trovata");
+  if (!t) throw new BotStop("escalation", "1: tabella di Verifica Pagamenti non trovata");
   const tariffe: TariffaDaAbbinare[] = righe(t).map((r) => ({
     ambito: r["Ambito"] ?? "",
     tariffa: r["Tariffa"] ?? "",
@@ -72,8 +66,8 @@ export async function verificaPagamenti(ctx: BotCtx, o: { estremi?: boolean } = 
       }
     }
   }
-  const p = await paginaDi(ctx);
-  ctx.log(`1: ${tariffe.length} tariffe da abbinare${p && p.di > 1 ? ` (pagina 1 di ${p.di}, le altre non lette)` : ""}`);
+  const p = await altrePagine(ctx, "1 verifica pagamenti");
+  ctx.log(`1: ${tariffe.length} tariffe da abbinare`);
   return { tariffe, altrePagine: Boolean(p && p.di > 1) };
 }
 
@@ -115,9 +109,34 @@ export async function mieiPagamenti(ctx: BotCtx, q: { da: Date; a: Date; maxFine
       };
       if (x.idRichiesta) viste.set(x.idRichiesta, x);
     }
-    const p = await paginaDi(ctx);
+    const p = await altrePagine(ctx, `1 ricerca ${i + 1}`);
     if (p && p.di > 1) pagineNonLette += p.di - 1;
   }
   ctx.log(`1: ${viste.size} richieste in ${finestre.length} finestre${pagineNonLette ? `, ${pagineNonLette} pagine non lette` : ""}`);
   return { richieste: [...viste.values()], finestre: finestre.length, pagineNonLette };
+}
+
+// ------------------------------------------------------------------ IUV Disaggregati
+
+export type IuvDisaggregato = { codiceIuv: string; tipoIncasso: string; importo: string; dataPagamento: string };
+
+const INTESTAZIONI_IUV = ["Codice Iuv", "Tipo di Incasso", "Importo", "Data Pagamento"];
+
+/**
+ * Pagamenti → IUV Disaggregati: gli IUV disaggregati ancora disponibili. Nessuna ricerca da inviare: la
+ * tabella c'è subito [VERO 24/12: colonne Codice Iuv, Tipo di Incasso, Importo, Data Pagamento; 0
+ * elementi, «Pagina0 di 0»]. Righe piene mai viste sul vero [FINTO]. Solo la prima pagina.
+ */
+export async function iuvDisaggregati(ctx: BotCtx): Promise<{ iuv: IuvDisaggregato[]; altrePagine: boolean }> {
+  await entraInApp(ctx, "pagamenti", "1");
+  await clicVoce(ctx, "Pagamenti", "1 menu pagamenti");
+  await clicVoce(ctx, "IUV Disaggregati", "1 iuv");
+  const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_IUV);
+  if (!t) throw new BotStop("escalation", "1: tabella degli IUV disaggregati non trovata");
+  const iuv = righe(t)
+    .filter((r) => (r["Codice Iuv"] ?? "").trim())
+    .map((r) => ({ codiceIuv: r["Codice Iuv"] ?? "", tipoIncasso: r["Tipo di Incasso"] ?? "", importo: r["Importo"] ?? "", dataPagamento: r["Data Pagamento"] ?? "" }));
+  const p = await altrePagine(ctx, "1 iuv");
+  ctx.log(`1: ${iuv.length} IUV disaggregati`);
+  return { iuv, altrePagine: Boolean(p && p.di > 1) };
 }

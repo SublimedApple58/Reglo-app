@@ -13,14 +13,34 @@ import fs from "fs";
 import os from "os";
 import path from "path";
 
+import type { Page } from "@playwright/test";
+
 import type { PortaleSession } from "@/lib/portale/session";
 
-import { BotStop, type BotCtx, type BotStopTipo } from "./pagina";
-import { PORTALE_NON_DISPONIBILE } from "./regole";
+import { preparaEscalation, type BotEscalation } from "./escalation";
+import { daAgente, ESITI, esitoDelLogin, type AzioneEsito } from "./esiti";
+import { BotStop, type AvvisoBot, type BotCtx, type BotStopTipo } from "./pagina";
+
+type Comune = {
+  login: "riusata" | "fatto" | "nessuno";
+  passi: string[];
+  postPassati: string[];
+  bloccate: string[];
+  /** Escalation leggere: il flusso è andato avanti ma qualcosa resta da ricognire (es. altre pagine non lette). */
+  avvisi: AvvisoBot[];
+};
 
 export type EsitoBot<T> =
-  | { ok: true; valore: T; login: "riusata" | "fatto" | "nessuno"; passi: string[]; postPassati: string[]; bloccate: string[] }
-  | { ok: false; tipo: BotStopTipo | "login" | "errore"; errore: string; login: "riusata" | "fatto" | "nessuno"; passi: string[]; postPassati: string[]; bloccate: string[] };
+  | ({ ok: true; valore: T } & Comune)
+  | ({
+      ok: false;
+      tipo: BotStopTipo;
+      /** Cosa fa chi chiama (dal catalogo `esiti.ts`). */
+      azione: AzioneEsito;
+      errore: string;
+      /** Solo per gli esiti che passano all'agente: contesto e cattura mascherata. */
+      escalation: BotEscalation | null;
+    } & Comune);
 
 export type FlussoBot<T> = (ctx: BotCtx) => Promise<T>;
 
@@ -28,23 +48,49 @@ export function nienteLoginAttivo(home = os.homedir()) {
   return fs.existsSync(path.join(home, ".reglo-portale", "niente-login"));
 }
 
-export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, flusso: FlussoBot<T>, o: { noLogin?: boolean; log?: (l: string) => void } = {}): Promise<EsitoBot<T>> {
+export type OpzioniBot = {
+  noLogin?: boolean;
+  log?: (l: string) => void;
+  /** Nomi dell'autoscuola da coprire nelle catture dell'escalation (Portachiavi, mai in file). */
+  nomiDaMascherare?: string[];
+  /** Dove consegnare l'escalation (l'agente supervisore, fase 4 del piano 015). Oggi nessuno: torna a chi chiama. */
+  onEscalation?: (e: BotEscalation) => void | Promise<void>;
+};
+
+export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, flusso: FlussoBot<T>, o: OpzioniBot = {}): Promise<EsitoBot<T>> {
   const passi: string[] = [];
   const log = (l: string) => {
     passi.push(l);
     o.log?.(l);
   };
+  const avvisi: AvvisoBot[] = [];
+  const avviso = (a: AvvisoBot) => {
+    if (!avvisi.some((x) => x.codice === a.codice && x.passo === a.passo)) avvisi.push(a);
+  };
   const prima = session.traffic;
   let fermo: BotStop | null = null;
+  let escalation: BotEscalation | null = null;
+  const escala = async (page: Page | null, esito: BotStopTipo, motivo: string) => {
+    escalation = await preparaEscalation({ page, esito, flusso: nome, motivo, passi, nomiDaMascherare: o.nomiDaMascherare });
+  };
   const r = await session.run(
     `bot-${nome}`,
     async (page, helpers) => {
       try {
-        return await flusso({ page, origin: session.origin, helpers, log });
+        return await flusso({ page, origin: session.origin, helpers, log, avviso });
       } catch (e) {
         // Il blocco ferma la sessione (lo fa `session.run` vedendo 403/firewall nel messaggio): si rilancia.
         if (e instanceof BotStop && e.tipo !== "blocco") {
           fermo = e;
+          // La cattura si prende ORA, con la pagina ancora quella del problema.
+          if (daAgente(e.tipo)) await escala(page, e.tipo, e.message);
+          return undefined as T;
+        }
+        // Eccezione che il bot non conosce (timeout, selettore…): anche questa è un'escalation, mai un nuovo tentativo.
+        if (!(e instanceof BotStop) && !/firewall|403|429/i.test(e instanceof Error ? e.message : String(e))) {
+          const msg = e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : String(e);
+          fermo = new BotStop("escalation", `eccezione: ${msg}`);
+          await escala(page, "escalation", fermo.message);
           return undefined as T;
         }
         throw e;
@@ -53,27 +99,37 @@ export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, 
     { noProbe: true, noLogin: o.noLogin || nienteLoginAttivo() },
   );
   const dopo = session.traffic;
-  const traffico = { postPassati: dopo.allowedPosts.slice(prima.allowedPosts.length), bloccate: dopo.blockedRequests.filter((x) => !prima.blockedRequests.includes(x)) };
+  const comune = {
+    login: r.login,
+    passi,
+    postPassati: dopo.allowedPosts.slice(prima.allowedPosts.length),
+    bloccate: dopo.blockedRequests.filter((x) => !prima.blockedRequests.includes(x)),
+    avvisi,
+  };
   const stop = fermo as BotStop | null;
+  const fine = async (tipo: BotStopTipo, errore: string): Promise<EsitoBot<T>> => {
+    log(`STOP ${tipo}: ${errore}`);
+    if (daAgente(tipo) && !escalation) await escala(null, tipo, errore);
+    const esc = escalation as BotEscalation | null;
+    if (esc) await o.onEscalation?.(esc);
+    return { ok: false, tipo, azione: ESITI[tipo].azione, errore, escalation: esc, ...comune };
+  };
   if (stop) {
-    log(`STOP ${stop.tipo}: ${stop.message}`);
     // Login ricomparso durante il flusso: il prossimo flusso farà UN login (regole di `PortaleSession`).
     if (stop.tipo === "sessione") await session.forget();
-    return { ok: false, tipo: stop.tipo, errore: stop.message, login: r.login, passi, ...traffico };
+    return fine(stop.tipo, stop.message);
   }
   if (!r.ok) {
-    const tipo = /firewall|403|429/i.test(r.error ?? "")
+    const err = r.error ?? "errore";
+    const tipo: BotStopTipo = /firewall|403|429/i.test(err)
       ? "blocco"
-      : r.loginOutcome === "portal-system-error"
-        ? // Guasto del Portale al login: mai «login fallito» (Tiziano, 25/12).
-          PORTALE_NON_DISPONIBILE.test(r.error ?? "") || /non disponibile/i.test(r.error ?? "")
-          ? "portale-non-disponibile"
-          : "sistema"
-        : r.loginOutcome || r.login === "nessuno"
-          ? "login"
-          : "errore";
-    log(`STOP ${tipo}: ${r.error ?? "?"}`);
-    return { ok: false, tipo, errore: r.error ?? "errore", login: r.login, passi, ...traffico };
+      : r.loginOutcome
+        ? esitoDelLogin(r.loginOutcome, err)
+        : r.login === "nessuno"
+          ? // Niente login (blocco `niente-login`, sessione assente o ferma): l'operazione dopo potrà farlo.
+            "sessione"
+          : "escalation";
+    return fine(tipo, err);
   }
-  return { ok: true, valore: r.value as T, login: r.login, passi, ...traffico };
+  return { ok: true, valore: r.value as T, ...comune };
 }

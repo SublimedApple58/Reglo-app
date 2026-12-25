@@ -16,21 +16,15 @@ import { clickAndWait, detectFirewallBlock, PUBLIC_HOME_PATH, type PortaleAfterL
 import { maskPersonalText } from "@/lib/portale/reading/percorso";
 import { TABLE_EXTRACTOR, type PortaleTable } from "@/lib/portale/reading/parse";
 
+import { esitoDelMessaggio, type CodiceEsito } from "./esiti";
 import { invioAmmesso, linkVietato, NESSUN_DATO, paginaPortaleNonDisponibile, SERVIZIO_NON_DISPONIBILE, tastoVietato } from "./regole";
 
 /**
- * Perché il bot si è fermato. Decide cosa fa chi lo chiama:
- * - `portale-non-disponibile`: la pagina «Il Portale dell'Automobilista non è momentaneamente disponibile»
- *   (Tiziano, 25/12: problema del Portale, non nostro) → non è un login fallito, credenziali intatte, si riprova più tardi;
- * - `sistema`: altro errore del Portale (5xx, servizio non disponibile) → attesa e nuovo tentativo più tardi, nessun segno;
- * - `sessione`: il login è ricomparso → l'operazione dopo farà UN login;
- * - `app-scaduta`: l'ingresso nell'app rimanda alla home pubblica anche dopo il rientro;
- * - `blocco`: 403/429/firewall → stop di tutto (sezione 403 del piano 015);
- * - `portale`: il Portale ha risposto con un messaggio che il bot non conosce → stop, lo guarda una persona;
- * - `pagina`: la pagina non è quella attesa (voce o campo mancante) → stop, lo guarda una persona;
- * - `vietato`: il flusso avrebbe toccato un tasto o un invio fuori dalle regole → stop (errore nostro).
+ * Perché il bot si è fermato: un codice del catalogo unico (`esiti.ts`), che dice anche cosa fa chi lo
+ * chiama. Tutto ciò che il bot non conosce è `escalation` (passa all'agente con contesto e cattura
+ * mascherata): mai improvvisare un'altra strada.
  */
-export type BotStopTipo = "portale-non-disponibile" | "sistema" | "sessione" | "app-scaduta" | "blocco" | "portale" | "pagina" | "vietato";
+export type BotStopTipo = CodiceEsito;
 
 export class BotStop extends Error {
   constructor(
@@ -47,7 +41,12 @@ export type BotCtx = {
   helpers: PortaleAfterLoginHelpers;
   /** Solo passi, percorsi e numeri: mai valori letti. */
   log: (line: string) => void;
+  /** Cose «da ricognire» che non fermano il flusso (escalation leggera): finiscono in `EsitoBot.avvisi`. */
+  avviso?: (a: AvvisoBot) => void;
 };
+
+/** Escalation leggera: il bot ha letto quello che poteva e dice cosa ha lasciato fuori. */
+export type AvvisoBot = { codice: "paginazione-da-ricognire"; passo: string; motivo: string };
 
 export const percorso = (page: Page) => {
   try {
@@ -65,6 +64,12 @@ const testoPagina = (page: Page) => page.evaluate(() => (document.body?.innerTex
  */
 export async function controlla(ctx: BotCtx, resp: Response | null, passo: string) {
   const status = resp?.status() ?? null;
+  // [VERO 24/12] Il Tariffario del Portale dei pagamenti chiede un CAPTCHA dentro l'app (menu dei pagamenti
+  // presente, nessun 403): non è la sfida di Radware. Il bot non lo affronta mai, passa all'agente.
+  if (status !== 403 && status !== 429 && percorso(ctx.page).startsWith("/sistema-pagamenti")) {
+    const captcha = await ctx.page.$("img[src*=captcha i], input[name*=captcha i], [id*=captcha i]").catch(() => null);
+    if (captcha) throw new BotStop("captcha", `${passo}: la pagina chiede un CAPTCHA (${percorso(ctx.page)})`);
+  }
   const fw = await detectFirewallBlock(ctx.page, status);
   if (fw) throw new BotStop("blocco", `${passo}: ${fw}`);
   if (await ctx.page.$("input[type=password]:not([name='loginView.pin'])")) throw new BotStop("sessione", `${passo}: il Portale chiede di nuovo il login`);
@@ -77,7 +82,7 @@ export async function controlla(ctx: BotCtx, resp: Response | null, passo: strin
   // [VERO 24/12 mattina e 18:27] HOME che porta a «/» con una pagina bianca = sessione chiusa.
   if (percorso(ctx.page) === "/" && !text.trim()) throw new BotStop("sessione", `${passo}: sessione chiusa (pagina bianca)`);
   try {
-    if (new URL(ctx.page.url()).origin !== ctx.origin) throw new BotStop("pagina", `${passo}: pagina fuori dal Portale`);
+    if (new URL(ctx.page.url()).origin !== ctx.origin) throw new BotStop("escalation", `${passo}: pagina fuori dal Portale`);
   } catch (e) {
     if (e instanceof BotStop) throw e;
   }
@@ -149,7 +154,7 @@ export type OpzioniVoce = {
 export async function clicVoce(ctx: BotCtx, etichetta: string, passo: string, o: OpzioniVoce = {}) {
   if (tastoVietato(etichetta)) throw new BotStop("vietato", `${passo}: «${etichetta}» è tra i tasti che il bot non preme`);
   const t = await segna(ctx.page, etichetta, o.n ?? 1, o.href ?? null, "voci");
-  if (!t.ok) throw new BotStop("pagina", `${passo}: voce «${etichetta}» ${t.why} (${percorso(ctx.page)})`);
+  if (!t.ok) throw new BotStop("escalation", `${passo}: voce «${etichetta}» ${t.why} (${percorso(ctx.page)})`);
   if (t.tag === "a") {
     if (linkVietato(t.href) && !/^javascript:void|^#/i.test(t.href.trim())) throw new BotStop("vietato", `${passo}: il link di «${etichetta}» porta a una pagina vietata`);
     if (t.href && !t.href.startsWith("#") && !/^javascript:/i.test(t.href)) {
@@ -183,17 +188,17 @@ export async function invia(ctx: BotCtx, etichetta: string, nome: string | null,
   if (nome !== null && !invioAmmesso(nome)) throw new BotStop("vietato", `${passo}: invio ${nome} non ammesso nel bot`);
   if (tastoVietato(etichetta)) throw new BotStop("vietato", `${passo}: «${etichetta}» è tra i tasti che il bot non preme`);
   const t = await segna(ctx.page, etichetta, 1, null, "invii");
-  if (!t.ok) throw new BotStop("pagina", `${passo}: bottone «${etichetta}» ${t.why} (${percorso(ctx.page)})`);
+  if (!t.ok) throw new BotStop("escalation", `${passo}: bottone «${etichetta}» ${t.why} (${percorso(ctx.page)})`);
   const el = ctx.page.locator("[data-reglo-bot='1']").first();
   const form = await el.evaluate((b) => {
     const f = (b as HTMLInputElement).form;
     return f ? { action: f.action || location.href, method: (f.getAttribute("method") ?? "get").toLowerCase(), nome: (b as HTMLInputElement).name ?? "" } : null;
   });
-  if (!form) throw new BotStop("pagina", `${passo}: «${etichetta}» non sta in un modulo`);
+  if (!form) throw new BotStop("escalation", `${passo}: «${etichetta}» non sta in un modulo`);
   if (nome === null) {
     if (form.method !== "get") throw new BotStop("vietato", `${passo}: «${etichetta}» invia in POST un modulo che il bot conosce solo in GET`);
   } else {
-    if (form.nome !== nome) throw new BotStop("pagina", `${passo}: il bottone «${etichetta}» non è quello atteso (${form.nome || "senza nome"})`);
+    if (form.nome !== nome) throw new BotStop("escalation", `${passo}: il bottone «${etichetta}» non è quello atteso (${form.nome || "senza nome"})`);
     const action = new URL(form.action, ctx.page.url());
     action.search = "";
     action.hash = "";
@@ -248,7 +253,7 @@ export async function clicCella(ctx: BotCtx, intestazioni: string[], indice: num
     },
     { want: intestazioni, indice, colonna },
   );
-  if (ok !== "ok") throw new BotStop("pagina", `${passo}: ${ok}`);
+  if (ok !== "ok") throw new BotStop("escalation", `${passo}: ${ok}`);
   await ctx.page.locator("[data-reglo-cella='1']").first().click({ timeout: 15_000 });
   await ctx.page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => null);
   await ctx.page.waitForTimeout(600);
@@ -261,7 +266,7 @@ export async function chiudiFinestra(ctx: BotCtx, passo: string) {
   const x = ctx.page
     .locator("button.close:visible, button.btn-close:visible, [data-dismiss=modal]:visible, [data-bs-dismiss=modal]:visible, [aria-label*='hiud' i]:visible, [aria-label*='lose' i]:visible")
     .first();
-  if (!(await x.count())) throw new BotStop("pagina", `${passo}: nessuna finestra da chiudere`);
+  if (!(await x.count())) throw new BotStop("escalation", `${passo}: nessuna finestra da chiudere`);
   await x.click({ timeout: 10_000 });
   await ctx.page.waitForTimeout(400);
 }
@@ -315,9 +320,9 @@ async function segnaCampo(page: Page, etichetta: string, n: number): Promise<Cam
 /** Scrive in un campo di testo per etichetta. Il valore non va mai nei log. */
 export async function compila(ctx: BotCtx, etichetta: string, valore: string, passo: string, n = 1) {
   const c = await segnaCampo(ctx.page, etichetta, n);
-  if (!c.ok) throw new BotStop("pagina", `${passo}: campo «${etichetta}» ${c.why}`);
-  if (c.tipo === "select") throw new BotStop("pagina", `${passo}: «${etichetta}» è una tendina`);
-  if (c.bloccato) throw new BotStop("pagina", `${passo}: campo «${etichetta}» bloccato`);
+  if (!c.ok) throw new BotStop("escalation", `${passo}: campo «${etichetta}» ${c.why}`);
+  if (c.tipo === "select") throw new BotStop("escalation", `${passo}: «${etichetta}» è una tendina`);
+  if (c.bloccato) throw new BotStop("escalation", `${passo}: campo «${etichetta}» bloccato`);
   await ctx.page.locator("[data-reglo-campo='1']").first().fill(valore);
   ctx.log(`${passo}: «${etichetta}» compilato`);
 }
@@ -329,7 +334,7 @@ export async function compila(ctx: BotCtx, etichetta: string, valore: string, pa
  */
 export async function scriviData(ctx: BotCtx, etichetta: string, gma: string, passo: string, n = 1) {
   const c = await segnaCampo(ctx.page, etichetta, n);
-  if (!c.ok) throw new BotStop("pagina", `${passo}: campo data «${etichetta}» ${c.why}`);
+  if (!c.ok) throw new BotStop("escalation", `${passo}: campo data «${etichetta}» ${c.why}`);
   const [g, m, a] = gma.split("/");
   const valore = c.tipo === "date" ? `${a}-${m}-${g}` : gma;
   const loc = ctx.page.locator("[data-reglo-campo='1']").first();
@@ -347,14 +352,14 @@ export async function scriviData(ctx: BotCtx, etichetta: string, gma: string, pa
 /** Sceglie una voce di una tendina per etichetta (testo esatto, senza maiuscole). */
 export async function scegli(ctx: BotCtx, etichetta: string, voce: string, passo: string, n = 1) {
   const c = await segnaCampo(ctx.page, etichetta, n);
-  if (!c.ok) throw new BotStop("pagina", `${passo}: tendina «${etichetta}» ${c.why}`);
-  if (c.tipo !== "select") throw new BotStop("pagina", `${passo}: «${etichetta}» non è una tendina`);
+  if (!c.ok) throw new BotStop("escalation", `${passo}: tendina «${etichetta}» ${c.why}`);
+  if (c.tipo !== "select") throw new BotStop("escalation", `${passo}: «${etichetta}» non è una tendina`);
   const loc = ctx.page.locator("[data-reglo-campo='1']").first();
   const valore = await loc.evaluate((s, voce) => {
     const o = Array.from((s as HTMLSelectElement).options).find((x) => x.text.replace(/\s+/g, " ").trim().toLowerCase() === voce.toLowerCase());
     return o ? o.value : null;
   }, voce);
-  if (valore === null) throw new BotStop("pagina", `${passo}: nella tendina «${etichetta}» manca la voce «${voce}»`);
+  if (valore === null) throw new BotStop("escalation", `${passo}: nella tendina «${etichetta}» manca la voce «${voce}»`);
   await loc.selectOption({ label: await loc.evaluate((s, v) => Array.from((s as HTMLSelectElement).options).find((x) => x.value === v)!.text, valore) });
   // Situazione Candidati: «Tipo Esame» compare dopo la scelta di «Stato Candidati» [VERO 24/12 20:37].
   await ctx.page.waitForTimeout(300);
@@ -364,7 +369,7 @@ export async function scegli(ctx: BotCtx, etichetta: string, voce: string, passo
 /** Voci di una tendina (stati, lingue, turni). */
 export async function vociTendina(ctx: BotCtx, etichetta: string, passo: string, n = 1): Promise<string[]> {
   const c = await segnaCampo(ctx.page, etichetta, n);
-  if (!c.ok || c.tipo !== "select") throw new BotStop("pagina", `${passo}: tendina «${etichetta}» non trovata`);
+  if (!c.ok || c.tipo !== "select") throw new BotStop("escalation", `${passo}: tendina «${etichetta}» non trovata`);
   return ctx.page
     .locator("[data-reglo-campo='1']")
     .first()
@@ -401,6 +406,39 @@ export async function campiLetti(ctx: BotCtx): Promise<Record<string, string>> {
     }
     return out;
   });
+}
+
+/**
+ * Dopo una ricerca su una pagina i cui risultati sul vero si sono visti SOLO vuoti: se compare una tabella
+ * con righe, le colonne non sono mai state ricognite e il bot non le interpreta (decisione 9 del piano 015):
+ * escalation all'agente, con la cattura mascherata. Le tabelle del modulo (etichetta + campo) non contano.
+ */
+export async function risultatiMaiVisti(ctx: BotCtx, passo: string, cosa: string): Promise<never> {
+  const tabs = (await tabelle(ctx)).filter((t) => t.headers.filter(Boolean).length >= 2 && t.rows.length > 0);
+  throw new BotStop("escalation", `${passo}: ${cosa}: ${tabs.length ? `risultati con colonne mai ricognite (${tabs[0].headers.filter(Boolean).join(", ")})` : "né «nessun dato» né una tabella riconoscibile"}`);
+}
+
+/** «Pagina N di M» (anche «Pagina0 di 0» degli IUV [VERO 24/12]) nel testo visibile della pagina. */
+export async function paginazione(ctx: BotCtx): Promise<{ pagina: number; di: number } | null> {
+  return ctx.page.evaluate(() => {
+    const m = /Pagina\s*(\d+)\s*di\s*(\d+)/i.exec(document.body?.innerText ?? "");
+    return m ? { pagina: Number(m[1]), di: Number(m[2]) } : null;
+  });
+}
+
+/**
+ * Tabella su più pagine: sul vero si sono visti «Pagina 1 di 2» (Verifica Pagamenti, 11 righe) e la
+ * paginazione di I miei pagamenti (10 per pagina) [VERO 24/12], ma i BOTTONI di pagina non sono mai
+ * stati provati. Il bot non li inventa: legge la pagina che ha davanti e lascia un avviso
+ * «paginazione-da-ricognire» (escalation leggera, il flusso continua).
+ */
+export async function altrePagine(ctx: BotCtx, passo: string): Promise<{ pagina: number; di: number } | null> {
+  const p = await paginazione(ctx);
+  if (p && p.di > 1) {
+    ctx.avviso?.({ codice: "paginazione-da-ricognire", passo, motivo: `pagina ${p.pagina} di ${p.di}: lette solo le righe di questa pagina (bottoni di pagina da ricognire sul vero)` });
+    ctx.log(`${passo}: pagina ${p.pagina} di ${p.di}, le altre non lette`);
+  }
+  return p;
 }
 
 /** Tutte le tabelle visibili della pagina, come testo (intestazioni + celle). */
@@ -465,7 +503,7 @@ export async function spuntaRiga(ctx: BotCtx, intestazioni: string[], indice: nu
     },
     { want: intestazioni, indice },
   );
-  if (ok !== "ok") throw new BotStop("pagina", `${passo}: ${ok}`);
+  if (ok !== "ok") throw new BotStop("escalation", `${passo}: ${ok}`);
   await ctx.page.locator("[data-reglo-riga='1']").first().check({ timeout: 10_000 });
   ctx.log(`${passo}: riga ${indice + 1} spuntata`);
 }
@@ -496,6 +534,10 @@ export async function esitoRicerca(ctx: BotCtx, passo: string): Promise<{ vuota:
   const vuota = m.some((x) => NESSUN_DATO.test(x));
   const errori = m.filter((x) => !NESSUN_DATO.test(x) && !/campi non obbligatori/i.test(x));
   const errorePortale = await ctx.page.$(".errorMessage:visible, .actionError:visible, .swal2-icon-error:visible").catch(() => null);
-  if (errori.length && errorePortale) throw new BotStop("portale", `${passo}: messaggio del Portale: ${errori[0]}`);
+  if (errori.length && errorePortale) {
+    // Messaggi noti del Portale → il loro esito; ogni altro messaggio → escalation all'agente (decisione 9).
+    const noto = errori.map(esitoDelMessaggio).find(Boolean) ?? null;
+    throw new BotStop(noto ?? "escalation", `${passo}: messaggio del Portale: ${errori[0]}`);
+  }
   return { vuota, messaggi: m };
 }

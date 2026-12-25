@@ -428,6 +428,18 @@ async function azioniNelleRighe(page: Page): Promise<string[]> {
 
 async function saveStructure(page: Page, dir: string, name: string, azioniRighe?: string[]) {
   try {
+    const out = await readStructure(page, azioniRighe);
+    const fs = await import("fs");
+    const nodePath = await import("path");
+    fs.writeFileSync(nodePath.join(dir, `${name}.json`), maskNomi(JSON.stringify(out, null, 2)));
+  } catch {
+    // la struttura è un di più: la cattura resta
+  }
+}
+
+/** Struttura MASCHERATA della pagina (titoli, campi, bottoni, link, messaggi, intestazioni e numero di righe delle tabelle). */
+async function readStructure(page: Page, azioniRighe?: string[]) {
+  {
     const raw = await page.evaluate(() => {
       const vis = (e: Element) => (e as HTMLElement).getClientRects().length > 0;
       const t = (e: Element | null) => (e?.textContent ?? "").replace(/\s+/g, " ").trim();
@@ -483,11 +495,83 @@ async function saveStructure(page: Page, dir: string, name: string, azioniRighe?
       valoriColonne: Object.fromEntries(Object.entries(raw.valori).map(([k, v]) => [m(k), v.map(m)])),
       ...(azioniRighe ? { azioniNelleRighe: azioniRighe } : {}),
     };
-    const fs = await import("fs");
-    const nodePath = await import("path");
-    fs.writeFileSync(nodePath.join(dir, `${name}.json`), maskNomi(JSON.stringify(out, null, 2)));
+    return JSON.parse(maskNomi(JSON.stringify(out))) as typeof out;
+  }
+}
+
+/**
+ * Parole in MAIUSCOLO che il Portale usa per stati, tipi e voci (viste nelle ricognizioni del 24/12): restano
+ * leggibili. Ogni altra parola tutta maiuscola nei MESSAGGI può essere un nome o un cognome (il Portale li
+ * scrive in maiuscolo) e nell'escalation diventa «[NOME]».
+ */
+const VOCI_PORTALE = new Set(
+  (
+    "DA PRENOTARE PRENOTATI PRENOTATO ATTIVA ATTIVO SCADUTA SCADUTO APPROVATA APERTA APERTO CHIUSO CHIUSA BLOCCATA BLOCCATO ANNULLATA ANNULLATO " +
+    "INSERITA RIFIUTATA RILASCIATA IRREVERSIBILE RIPETERE RIVEDERE PAGATA BRUCIATA CONSEGUIMENTO PATENTE CQC TEORIA GUIDA QUIZ ORALE SCRITTO " +
+    "RICHIESTA ATTESA CERTIFICATO MEDICO PAGAMENTO CREDITO AG AU UP U.P. CON DI E NAZIONALE TRENTO BOLZANO SICILIA AOSTA FVG SI NO PAGOPA " +
+    "PIN SSO LDAP HTTP ERRORE ATTENZIONE AVVISO SUPE CIA UMC CML ID IUV IVA"
+  ).split(/\s+/),
+);
+export function mascheraMaiuscole(t: string): string {
+  return t.replace(/\b[A-ZÀ-Ý][A-ZÀ-Ý'.]{1,}\b/g, (w) => (VOCI_PORTALE.has(w) || /^[A-Z]{1,3}\d/.test(w) ? w : "[NOME]"));
+}
+
+/** Testo mascherato: dati personali e nomi dell'autoscuola passati da fuori. */
+export function mascheraTesto(t: string, nomiDaMascherare?: string[]) {
+  if (nomiDaMascherare) setNomiFissi(nomiDaMascherare);
+  return maskNomi(maskPersonalText(t));
+}
+
+export type StrutturaMascherata = Awaited<ReturnType<typeof readStructure>>;
+
+/**
+ * Cattura MASCHERATA in memoria per l'escalation del bot all'agente (piano 016): la struttura della
+ * pagina e una schermata presa con la pagina coperta (righe delle tabelle, campi compilati, nomi,
+ * foto e firma), poi la pagina torna com'era. Niente su disco. Se dopo la maschera uno dei nomi è
+ * ancora visibile, la schermata non si prende (`png: null`), come nella ricognizione.
+ */
+export async function catturaMascherata(page: Page, nomiDaMascherare: string[] = []): Promise<{ struttura: StrutturaMascherata | null; png: Buffer | null; motivoSenzaPng: string | null }> {
+  setNomiFissi(nomiDaMascherare);
+  let azioni: string[] = [];
+  try {
+    azioni = await azioniNelleRighe(page);
   } catch {
-    // la struttura è un di più: la cattura resta
+    azioni = [];
+  }
+  const struttura = await readStructure(page, azioni).catch(() => null);
+  try {
+    await maskPageData(page, nomiDaMascherare);
+    // In più per l'escalation: i messaggi del Portale (dove compare il nome del candidato) coperti con la
+    // stessa regola del testo, e rimessi com'erano con il resto (`__regloUnmask`).
+    await page
+      .evaluate((voci: string[]) => {
+        const set = new Set(voci);
+        const w = window as unknown as { __regloUnmask?: Array<() => void> };
+        w.__regloUnmask = w.__regloUnmask ?? [];
+        const sel = ".errorMessage, .actionError, .actionMessage, .alert, .invalid-feedback, .swal2-html-container, [role=alert], .messaggio, .errore";
+        for (const el of Array.from(document.querySelectorAll(sel))) {
+          const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+            const o = n.textContent ?? "";
+            const v = o
+              .replace(/\b[A-Z]{6}\d{2}[A-Z]\d{2}[A-Z]\d{3}[A-Z]\b/gi, "[CF]")
+              .replace(/\b[A-ZÀ-Ý][A-ZÀ-Ý'.]{1,}\b/g, (x) => (set.has(x) || /^[A-Z]{1,3}\d/.test(x) ? x : "[NOME]"));
+            if (v !== o) {
+              const node = n;
+              w.__regloUnmask.push(() => (node.textContent = o));
+              n.textContent = v;
+            }
+          }
+        }
+      }, [...VOCI_PORTALE])
+      .catch(() => null);
+    if (await nomeAncoraVisibile(page)) return { struttura, png: null, motivoSenzaPng: "un nome è ancora visibile dopo la maschera" };
+    const png = await page.screenshot({ fullPage: true, timeout: 15_000 });
+    return { struttura, png, motivoSenzaPng: null };
+  } catch {
+    return { struttura, png: null, motivoSenzaPng: "schermata non riuscita" };
+  } finally {
+    await unmaskPageData(page);
   }
 }
 

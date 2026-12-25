@@ -74,6 +74,11 @@ export const INVII_DEL_BOT = {
   verbaliRicerca: "action:ReadConseguimento_pagingConseguimento",
   praticaRicerca: "action:Read_paging",
   prenotazioniPatenteRicerca: "action:Read_paging",
+  // [VERO 24/12] Sessioni Quiz Interne e Sessioni Guide - Orali - Scritti: «Ricerca» = `action:Read_paging`.
+  quizInterneRicerca: "action:Read_paging",
+  guideOraliRicerca: "action:Read_paging",
+  // [VERO 25/12 giro 53] Esercitazioni di Guida: «Ricerca».
+  esercitazioniRicerca: "action:SearchEsGuida_pagingEsercitazioniGuida",
 } as const;
 
 /** Invii che il bot NON fa mai: se il codice li cercasse, si ferma (difesa in più oltre alla rete). */

@@ -11,6 +11,7 @@
 import { clickAndWait, PUBLIC_HOME_PATH } from "@/lib/portale/reader";
 
 import { BotStop, clicVoce, controlla, inHomePubblica, percorso, type BotCtx, type OpzioniVoce } from "./pagina";
+import { esitoDelLogin } from "./esiti";
 import { paginaPortaleNonDisponibile } from "./regole";
 
 export type BotApp = {
@@ -109,7 +110,7 @@ export async function vaiAreaRiservata(ctx: BotCtx, passo: string) {
     await clicVoce(ctx, logo, `${passo} uscita dall'app`, { stessaScheda: true });
   }
   if (await visibile(ctx, "Accesso ai servizi")) return;
-  if (!inHomePubblica(ctx.page)) throw new BotStop("pagina", `${passo}: né «Accesso ai servizi» né la home pubblica (${percorso(ctx.page)})`);
+  if (!inHomePubblica(ctx.page)) throw new BotStop("escalation", `${passo}: né «Accesso ai servizi» né la home pubblica (${percorso(ctx.page)})`);
   if (!(await segnaHome(ctx))) {
     // Home pubblica senza HOME = non si è collegati.
     throw new BotStop("sessione", `${passo}: home pubblica senza il bottone HOME (non collegati)`);
@@ -117,7 +118,7 @@ export async function vaiAreaRiservata(ctx: BotCtx, passo: string) {
   const r = await clickAndWait(ctx.page, ctx.page.locator("[data-reglo-bot='1']").first());
   await controlla(ctx, r, `${passo} HOME`);
   ctx.log(`${passo}: HOME → ${percorso(ctx.page)}`);
-  if (!(await visibile(ctx, "Accesso ai servizi"))) throw new BotStop("pagina", `${passo}: dopo HOME manca «Accesso ai servizi»`);
+  if (!(await visibile(ctx, "Accesso ai servizi"))) throw new BotStop("escalation", `${passo}: dopo HOME manca «Accesso ai servizi»`);
 }
 
 async function entraUnaVolta(ctx: BotCtx, app: BotApp, passo: string) {
@@ -145,10 +146,14 @@ export async function entraInApp(ctx: BotCtx, nome: BotAppNome, passo: string) {
   if (app.pin && (await ctx.page.$("input[name='loginView.pin']"))) {
     const pin = await ctx.helpers.submitPin(ctx.page);
     ctx.log(`${passo}: PIN ${pin.outcome}`);
-    if (!pin.ok) throw new BotStop(pin.outcome === "pin-timeout" ? "sistema" : "portale", `${passo}: PIN ${pin.outcome}`);
+    // PIN rifiutato o bloccato: credenziali da sistemare (mai un secondo PIN); senza risposta: guasto del Portale.
+    if (!pin.ok) {
+      const e = esitoDelLogin(pin.outcome, pin.message);
+      throw new BotStop(e === "login" ? "escalation" : e, `${passo}: PIN ${pin.outcome}`);
+    }
     if (inHomePubblica(ctx.page)) {
       await entraUnaVolta(ctx, app, `${passo} dopo il PIN`);
-      if (await ctx.page.$("input[name='loginView.pin']")) throw new BotStop("portale", `${passo}: il Portale chiede di nuovo il PIN`);
+      if (await ctx.page.$("input[name='loginView.pin']")) throw new BotStop("escalation", `${passo}: il Portale chiede di nuovo il PIN`);
     }
   }
   if (inHomePubblica(ctx.page)) {
@@ -163,9 +168,9 @@ export async function entraInApp(ctx: BotCtx, nome: BotAppNome, passo: string) {
     if (paginaPortaleNonDisponibile({ percorso: percorso(ctx.page), testo, conMenu: false }))
       throw new BotStop("portale-non-disponibile", `${passo}: il Portale dell'Automobilista non è momentaneamente disponibile (${percorso(ctx.page)})`);
   }
-  if (!percorso(ctx.page).startsWith(app.prefisso)) throw new BotStop("pagina", `${passo}: arrivati a ${percorso(ctx.page)} invece che nell'app`);
+  if (!percorso(ctx.page).startsWith(app.prefisso)) throw new BotStop("escalation", `${passo}: arrivati a ${percorso(ctx.page)} invece che nell'app`);
   // [VERO 24/12 22:40] login e PIN ok ma `/prenotazione` senza menu: SUPE chiusa (pagina di servizio).
-  if (!(await dentroApp(ctx, app))) throw new BotStop("sistema", `${passo}: «${app.voce}» aperta ma senza il suo menu`);
+  if (!(await dentroApp(ctx, app))) throw new BotStop("escalation", `${passo}: «${app.voce}» aperta ma senza il suo menu`);
 }
 
 /**

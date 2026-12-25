@@ -9,7 +9,7 @@
  * e «Ristampa», «Modifica», «Anteprima Patente», «Visualizza» (TT2112, serve un via), «Nuovo rec. credito».
  */
 import { voceApp } from "../ingresso";
-import { BotStop, campiLetti, compila, esitoRicerca, invia, percorso, righe, scegli, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, campiLetti, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
 import { dataPortale, INVII_DEL_BOT } from "../regole";
 
 export type PraticaLetta = {
@@ -20,7 +20,39 @@ export type PraticaLetta = {
   foglioRosa: { codice: string | null; emissione: string | null; scadenza: string | null };
   /** Durata delle esercitazioni di guida (minuti), se compilata. */
   durataEsercitazioni: string | null;
+  /** Sezione «Dati Richiesta» [VERO 24/12 18:0x: etichette; FINTO: valori]. */
+  datiRichiesta: { ufficioOperativo: string | null; codiceOperatore: string | null; codiceCia: string | null; dataIscrizione: string | null; marcaOperativaPrecedente: string | null };
+  /**
+   * Tabella «Abilitazioni» (possedute/richieste, da eliminare, Indicatore Esame Teoria, Annotazioni, Data
+   * abilitazione) [VERO 24/12: le colonne; le intestazioni esatte non sono state salvate, si tengono come
+   * le scrive il Portale]. Dati medici, foto e firma restano fuori dal bot (privacy).
+   */
+  abilitazioni: Record<string, string>[];
 };
+
+/**
+ * Chiavi della ricerca in Richiesta Esame → Gestione. [VERO 24/12] Il Portale vuole «in alternativa o la
+ * Marca Operativa, o la Patente, o il CodiceFiscale, o i DatiAnagrafici (Cognome, DataNascita, Luogo di
+ * nascita)». I dati anagrafici chiedono provincia e comune di nascita da tendine che si caricano a
+ * vicenda (mai provate): il bot non li usa. Lo Stato Richiesta è solo un filtro in più, mai da solo.
+ */
+export type ChiavePratica = ({ marcaOperativa: string } | { patente: string } | { codiceFiscale: string }) & {
+  statoRichiesta?: (typeof STATI_RICHIESTA)[number];
+};
+
+/** Stati cercabili in Richiesta Esame → Gestione [VERO 24/12, voci della tendina]. */
+export const STATI_RICHIESTA = ["ANNULLATO AG-AU CON CREDITO", "ANNULLATO UP CON CREDITO", "PAGAMENTO DA RIPETERE", "ATTESA CERTIFICATO MEDICO"] as const;
+
+/**
+ * Controllo dei criteri PRIMA dell'invio (così il Portale non rifiuta): etichetta → valore della chiave,
+ * o null se manca una chiave che il Portale accetta (es. solo Stato Richiesta, sole date).
+ */
+export function campiChiavePratica(q: Partial<{ marcaOperativa: string; patente: string; codiceFiscale: string }>): [string, string][] | null {
+  if (q.marcaOperativa?.trim()) return [["Marca Operativa/Protocollo Richiesta", q.marcaOperativa.trim()]];
+  if (q.patente?.trim()) return [["Patente", q.patente.trim()]];
+  if (q.codiceFiscale?.trim()) return [["Codice Fiscale", q.codiceFiscale.trim().toUpperCase()]];
+  return null;
+}
 
 export type RicercaPratica = { esito: "dettaglio"; pratica: PraticaLetta } | { esito: "nessuna" } | { esito: "elenco"; righe: Record<string, string>[] };
 
@@ -35,11 +67,13 @@ const v = (c: Record<string, string>, k: string) => {
  * con più risultati un elenco [FINTO: mai visto sul vero].
  * La ricerca per sole date è rifiutata dal Portale [VERO 24/12 18:0x]: il bot non la fa.
  */
-export async function cercaPratica(ctx: BotCtx, q: { marcaOperativa: string }): Promise<RicercaPratica> {
-  if (!q.marcaOperativa.trim()) throw new BotStop("vietato", "6: Marca Operativa vuota (il Portale rifiuta la ricerca senza criteri)");
+export async function cercaPratica(ctx: BotCtx, q: ChiavePratica): Promise<RicercaPratica> {
+  const campi = campiChiavePratica(q as Partial<{ marcaOperativa: string; patente: string; codiceFiscale: string }>);
+  if (!campi) throw new BotStop("criteri-insufficienti", "6: manca Marca Operativa, Patente o Codice Fiscale (il Portale rifiuta la ricerca)");
   await voceApp(ctx, "patenti", "Gestione", "6 richiesta esame", { n: 2 });
-  if (!percorso(ctx.page).endsWith("/richiestaEsame/Read_initAction.action")) throw new BotStop("pagina", `6: «Gestione» n. 2 non è Richiesta Esame (${percorso(ctx.page)})`);
-  await compila(ctx, "Marca Operativa/Protocollo Richiesta", q.marcaOperativa.trim(), "6 marca");
+  if (!percorso(ctx.page).endsWith("/richiestaEsame/Read_initAction.action")) throw new BotStop("escalation", `6: «Gestione» n. 2 non è Richiesta Esame (${percorso(ctx.page)})`);
+  for (const [etichetta, valore] of campi) await compila(ctx, etichetta, valore, "6 chiave");
+  if (q.statoRichiesta) await scegli(ctx, "Stato Richiesta", q.statoRichiesta, "6 stato");
   await invia(ctx, "Ricerca", INVII_DEL_BOT.praticaRicerca, "6 ricerca");
   const e = await esitoRicerca(ctx, "6 ricerca");
   if (e.vuota) return { esito: "nessuna" };
@@ -48,19 +82,29 @@ export async function cercaPratica(ctx: BotCtx, q: { marcaOperativa: string }): 
   const titolo = await ctx.page.evaluate(() => /Dettaglio Richiesta per Esame/i.test(document.body?.innerText ?? ""));
   if (titolo || "Codice Statino" in c) {
     const pratica: PraticaLetta = {
-      marcaOperativa: v(c, "Marca Operativa") ?? q.marcaOperativa.trim(),
+      marcaOperativa: v(c, "Marca Operativa") ?? ("marcaOperativa" in q ? q.marcaOperativa.trim() : ""),
       statoRichiesta: v(c, "Stato Richiesta") ?? "",
       tipologiaPagamento: v(c, "Tipologia pagamento"),
       estremoPagamento: v(c, "Estremo pagamento"),
       foglioRosa: { codice: v(c, "Codice Statino"), emissione: v(c, "Data Emissione Statino"), scadenza: v(c, "Data Scadenza Statino") },
       durataEsercitazioni: v(c, "Durata (minuti)"),
+      datiRichiesta: {
+        ufficioOperativo: v(c, "Uff. Operativo"),
+        codiceOperatore: v(c, "Codice Operatore"),
+        codiceCia: v(c, "Prov./Codice CIA"),
+        dataIscrizione: v(c, "Data Iscrizione"),
+        marcaOperativaPrecedente: v(c, "Marca Operativa Precedente"),
+      },
+      abilitazioni: [],
     };
+    const ta = (await tabelle(ctx)).find((t) => t.headers.some((h) => /data abilitazione/i.test(h)) && t.headers.some((h) => /esame teoria/i.test(h)));
+    pratica.abilitazioni = ta ? righe(ta) : [];
     ctx.log(`6: dettaglio letto (foglio rosa ${pratica.foglioRosa.codice ? "presente" : "assente"})`);
     return { esito: "dettaglio", pratica };
   }
   const t = tabellaCon(await tabelle(ctx), ["Marca Operativa"]);
   if (t && t.rows.length) return { esito: "elenco", righe: righe(t) };
-  throw new BotStop("pagina", `6: dopo la ricerca né dettaglio né elenco (${percorso(ctx.page)})`);
+  throw new BotStop("escalation", `6: dopo la ricerca né dettaglio né elenco (${percorso(ctx.page)})`);
 }
 
 /** Stati cercabili in Prenotazione → Gestione [VERO 24/12, voci della tendina]. */
@@ -96,7 +140,7 @@ export type PrenotazionePatente = {
  */
 export async function cercaPrenotazioniPatente(ctx: BotCtx, q: { stato: (typeof STATI_PRENOTAZIONE)[number]; da: Date; a: Date }): Promise<PrenotazionePatente[]> {
   await voceApp(ctx, "patenti", "Gestione", "6 prenotazioni", { n: 1 });
-  if (!percorso(ctx.page).endsWith("/prenotazionePatente/Read_initAction.action")) throw new BotStop("pagina", `6: «Gestione» n. 1 non è Prenotazione (${percorso(ctx.page)})`);
+  if (!percorso(ctx.page).endsWith("/prenotazionePatente/Read_initAction.action")) throw new BotStop("escalation", `6: «Gestione» n. 1 non è Prenotazione (${percorso(ctx.page)})`);
   await scegli(ctx, "Stato Prenotazione", q.stato, "6 stato");
   await scriviData(ctx, "Data Variazione Stato (da)", dataPortale(q.da), "6 da");
   await scriviData(ctx, "Data Variazione Stato (a)", dataPortale(q.a), "6 a");
@@ -104,7 +148,8 @@ export async function cercaPrenotazioniPatente(ctx: BotCtx, q: { stato: (typeof 
   const e = await esitoRicerca(ctx, "6 ricerca prenotazioni");
   if (e.vuota) return [];
   const t = tabellaCon(await tabelle(ctx), ["Marca Operativa", "Stato Prenotazione", "Data Variazione Stato"]);
-  if (!t) throw new BotStop("pagina", "6: tabella delle prenotazioni non trovata");
+  if (!t) throw new BotStop("escalation", "6: tabella delle prenotazioni non trovata");
+  await altrePagine(ctx, "6 prenotazioni");
   const out = righe(t).map((r) => ({
     marcaOperativa: r["Marca Operativa"] ?? "",
     stato: r["Stato Prenotazione"] ?? "",
@@ -118,4 +163,26 @@ export async function cercaPrenotazioniPatente(ctx: BotCtx, q: { stato: (typeof 
   }));
   ctx.log(`6: ${out.length} prenotazioni`);
   return out;
+}
+
+// ------------------------------------------------------------------ Esercitazioni di Guida (processo 4)
+
+/**
+ * Richiesta patenti → Esercitazioni di Guida: Cognome + Marca Operativa → «Ricerca»
+ * (`action:SearchEsGuida_pagingEsercitazioniGuida`). [VERO 25/12 giro 53] l'unica risposta vista è
+ * «Nessun elemento presente in archivio…». Le colonne dei risultati non si sono mai viste: una tabella
+ * con righe va all'agente (escalation), il bot non la interpreta.
+ */
+export async function esercitazioniGuida(ctx: BotCtx, q: { cognome: string; marcaOperativa: string }): Promise<never[]> {
+  if (!q.cognome.trim() || !q.marcaOperativa.trim()) throw new BotStop("criteri-insufficienti", "4: servono Cognome e Marca Operativa");
+  await voceApp(ctx, "patenti", "Esercitazioni di Guida", "4 esercitazioni");
+  await compila(ctx, "Cognome", q.cognome.trim(), "4 cognome");
+  await compila(ctx, "Marca Operativa", q.marcaOperativa.trim(), "4 marca");
+  await invia(ctx, "Ricerca", INVII_DEL_BOT.esercitazioniRicerca, "4 ricerca");
+  const e = await esitoRicerca(ctx, "4 ricerca");
+  if (e.vuota) {
+    ctx.log("4: nessuna esercitazione registrata");
+    return [];
+  }
+  return risultatiMaiVisti(ctx, "4", "Esercitazioni di Guida");
 }

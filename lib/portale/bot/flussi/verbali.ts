@@ -8,7 +8,7 @@
  * «Dettaglio Prenotazione» del candidato (`verbaliCandidato` in `supe.ts`).
  */
 import { voceApp } from "../ingresso";
-import { BotStop, esitoRicerca, invia, righe, scegli, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, esitoRicerca, invia, righe, scegli, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
 import { dataPortale, INVII_DEL_BOT } from "../regole";
 
 export type VerbaleSvolto = {
@@ -35,7 +35,8 @@ export async function verbaliSvolti(ctx: BotCtx, f: { tipoEsame: "QUIZ" | "GUIDA
   if (e.vuota) return [];
   // La prima colonna è «Sel.» (nelle strutture salvate è coperta): si riconosce dalle altre.
   const t = tabellaCon(await tabelle(ctx), ["Data Verb.", "Esame", "Verb.", "Stato Verb."]);
-  if (!t) throw new BotStop("pagina", "7: tabella dei verbali non trovata");
+  if (!t) throw new BotStop("escalation", "7: tabella dei verbali non trovata");
+  await altrePagine(ctx, "7 verbali");
   const out = righe(t).map((r) => ({
     data: r["Data Verb."] ?? "",
     esame: r["Esame"] ?? "",

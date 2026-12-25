@@ -11,12 +11,12 @@ import path from "path";
 import { eseguiFlussoBot } from "@/lib/portale/bot/esegui";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
 import { riscontroBot } from "@/lib/portale/bot/messaggi";
-import { mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
-import { cercaPratica, cercaPrenotazioniPatente } from "@/lib/portale/bot/flussi/pratica";
-import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
+import { iuvDisaggregati, mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
+import { cercaPratica, cercaPrenotazioniPatente, esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
+import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, sessioniGuideOraliScritti, sessioniQuizInterne, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
 import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { entraInApp } from "@/lib/portale/bot/ingresso";
-import { clicVoce } from "@/lib/portale/bot/pagina";
+import { clicVoce, esitoRicerca, invia, scriviData } from "@/lib/portale/bot/pagina";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
 import { closeAllPortaleSessions, memoryStore, PortaleSession } from "@/lib/portale/session";
 
@@ -91,7 +91,7 @@ describe("bot, base e processo 0 (mappa dei servizi)", () => {
     try {
       const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
       expect(r.ok).toBe(false);
-      if (!r.ok) expect(r.tipo).toBe("login");
+      if (!r.ok) expect(r.tipo).toBe("sessione");
       expect(f.logins()).toBe(0);
     } finally {
       fs.rmSync(path.join(dir, "niente-login"));
@@ -170,6 +170,8 @@ describe("bot, processo 6 (pratica e prenotazioni)", () => {
         estremoPagamento: "EP0000000001",
         foglioRosa: { codice: "FR0000001", emissione: "10/11/2026", scadenza: "10/11/2027" },
         durataEsercitazioni: "120",
+        datiRichiesta: { ufficioOperativo: "TO", codiceOperatore: "TO0000", codiceCia: "TO 000", dataIscrizione: "05/11/2026", marcaOperativaPrecedente: null },
+        abilitazioni: [{ Abilitazione: "B", "Possedute/Richieste": "RICHIESTA", "Da eliminare": "NO", "Indicatore Esame Teoria": "S", Annotazioni: "", "Data abilitazione": "" }],
       },
     });
     // Nessun valore letto nei passi (solo percorsi e numeri).
@@ -227,7 +229,11 @@ describe("bot, processo 2 (SUPE)", () => {
     const { f, s } = await setup({ bot: { dettaglioSituazioneKo: true } });
     const c = await eseguiFlussoBot(s, "candidati", (ctx) => candidatiDelGruppo(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "GUIDA" }, 0));
     expect(c.ok).toBe(false);
-    if (!c.ok) expect(c.tipo).toBe("portale");
+    if (!c.ok) {
+      expect(c.tipo).toBe("dettaglio-non-aperto");
+      expect(c.azione).toBe("riprova-dopo");
+      expect(c.escalation).toBeNull();
+    }
     expect(f.hits.filter((h) => h.includes("ReadSituazioneCandidati_pagingSituazioneCandidati"))).toHaveLength(1);
   });
 
@@ -282,7 +288,7 @@ describe("bot, processo 2 (SUPE)", () => {
     // Il candidato A ha già una prenotazione: niente «Nuova Prenotazione», stop senza clic.
     const a = await eseguiFlussoBot(s, "anteprima", (ctx) => anteprimaPrenotazione(ctx, { marcaOperativa: "99XX000001", sessione: () => 0 }));
     expect(a.ok).toBe(false);
-    if (!a.ok) expect(a.tipo).toBe("portale");
+    if (!a.ok) expect([a.tipo, a.azione]).toEqual(["non-prenotabile", "nessuna"]);
     expect(f.scritture).toEqual([]);
   });
 });
@@ -330,5 +336,218 @@ describe("bot, processo 1 (Portale dei pagamenti, sola lettura)", () => {
     if (!lungo.ok) expect(lungo.tipo).toBe("vietato");
     expect(altriPost(f)).toEqual([]);
     expect(f.scritture).toEqual([]);
+  });
+});
+
+describe("bot, esiti noti ed escalation all'agente (piano 016, fase 2)", () => {
+  const NOMI = ["AUTOSCUOLA FINTA"];
+
+  it.each([
+    ["wrong", "credenziali", "stop-credenziali"],
+    ["locked", "utenza-bloccata", "stop-credenziali"],
+    ["expired", "password-scaduta", "stop-credenziali"],
+    ["system-error", "sistema", "riprova-dopo"],
+    ["down-500", "sistema", "riprova-dopo"],
+    ["firewall", "blocco", "stop-tutto"],
+  ] as const)("login %s → «%s» (%s), nessuna escalation", async (login, tipo, azione) => {
+    const { s } = await setup({ login });
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect([r.tipo, r.azione]).toEqual([tipo, azione]);
+      expect(r.escalation).toBeNull();
+    }
+  });
+
+  it.each([
+    ["wrong", "pin-errato"],
+    ["locked", "pin-bloccato"],
+  ] as const)("PIN %s → «%s», un solo invio del PIN", async (pin, tipo) => {
+    const { f, s } = await setup({ pin });
+    const r = await eseguiFlussoBot(s, "supe", (ctx) => entraInApp(ctx, "supe", "2"));
+    expect(!r.ok && [r.tipo, r.azione]).toEqual([tipo, "stop-credenziali"]);
+    expect(f.hits.filter((h) => h.startsWith("POST /SSO/SSOLogin/Pin_execute"))).toHaveLength(1);
+  });
+
+  it("messaggio del Portale mai visto → escalation con contesto e cattura mascherata (niente nomi, niente codice fiscale)", async () => {
+    const { s } = await setup({ bot: { messaggioIgnoto: true } });
+    const consegnate: unknown[] = [];
+    const r = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA" }), {
+      nomiDaMascherare: NOMI,
+      onEscalation: (e) => void consegnate.push(e),
+    });
+    expect(r.ok).toBe(false);
+    if (r.ok) return;
+    expect([r.tipo, r.azione]).toEqual(["escalation", "agente"]);
+    const e = r.escalation!;
+    expect(consegnate).toEqual([e]);
+    expect(e).toMatchObject({ esito: "escalation", flusso: "situazione", percorso: expect.stringContaining("/prenotazione/") });
+    expect(e.struttura?.titoli).toEqual(expect.arrayContaining(["Situazione Candidati"]));
+    expect(e.struttura?.bottoni.length).toBeGreaterThan(0);
+    expect(e.catturaPng).toMatch(/^iVBOR/); // PNG
+    const tutto = JSON.stringify({ ...e, catturaPng: null });
+    expect(tutto).not.toMatch(/ESEMPIO|ALFA|XMPLFA90A01L219X|AUTOSCUOLA FINTA/);
+    expect(tutto).toContain("[NOME]");
+    expect(tutto).toContain("codice anomalia 77");
+  });
+
+  it("CAPTCHA del Tariffario → «captcha», passa all'agente, nessun POST", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(
+      s,
+      "tariffario",
+      async (ctx) => {
+        await entraInApp(ctx, "pagamenti", "1");
+        await clicVoce(ctx, "Tariffario", "1 tariffario");
+      },
+      { nomiDaMascherare: NOMI },
+    );
+    expect(!r.ok && [r.tipo, r.azione]).toEqual(["captcha", "agente"]);
+    if (!r.ok) expect(r.escalation?.percorso).toBe("/sistema-pagamenti/tariffario");
+    expect(altriPost(f)).toEqual([]);
+  });
+
+  it("I miei pagamenti con 8 giorni → messaggio noto «finestra-troppo-lunga» (errore nostro), non escalation", async () => {
+    const { s } = await setup();
+    const r = await eseguiFlussoBot(s, "miei", async (ctx) => {
+      await entraInApp(ctx, "pagamenti", "1");
+      await clicVoce(ctx, "Pagamenti", "1 menu");
+      await clicVoce(ctx, "I Miei Pagamenti", "1 miei");
+      await scriviData(ctx, "Data Creazione Richiesta (Da)", "17/12/2026", "1");
+      await scriviData(ctx, "Data Creazione Richiesta (A)", "24/12/2026", "1");
+      await invia(ctx, "Avvia Ricerca", null, "1 ricerca", { senzaPagina: true });
+      await esitoRicerca(ctx, "1 ricerca");
+    });
+    expect(!r.ok && [r.tipo, r.azione, r.escalation]).toEqual(["finestra-troppo-lunga", "errore-nostro", null]);
+  });
+
+  it("eccezione che il bot non conosce → escalation, nessun nuovo tentativo", async () => {
+    const { s } = await setup();
+    let volte = 0;
+    const r = await eseguiFlussoBot(s, "rotto", async () => {
+      volte++;
+      throw new Error("selettore introvabile");
+    });
+    expect(volte).toBe(1);
+    expect(!r.ok && [r.tipo, r.escalation?.motivo]).toEqual(["escalation", "eccezione: selettore introvabile"]);
+  });
+});
+
+describe("bot, pagine e campi ricogniti che mancavano (piano 016, fase 3)", () => {
+  const da = new Date("2026-12-25T10:00:00Z");
+  const a = new Date("2027-01-01T10:00:00Z");
+
+  it("Info collegamento nella mappa dei servizi", async () => {
+    const { s } = await setup();
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r.ok && r.valore.ultimoCollegamento).toBe("24/12/2026 18:21");
+  });
+
+  it("Sessioni Quiz Interne e Guide - Orali - Scritti: «nessun dato» = []; righe mai viste → escalation", async () => {
+    const { f, s } = await setup();
+    const q = await eseguiFlussoBot(s, "quiz-interne", (ctx) => sessioniQuizInterne(ctx, { da, a }));
+    expect(q.ok && q.valore).toEqual([]);
+    const g = await eseguiFlussoBot(s, "guide-orali", (ctx) => sessioniGuideOraliScritti(ctx, { da, a, tipoEsame: "GUIDA", stato: "APERTA" }));
+    expect(g.ok && g.valore).toEqual([]);
+    expect(altriPost(f)).toEqual(["POST /prenotazione/disponibilitaSessioneEsameEP/Read_initActionSessioniQuizInterne.action", "POST /prenotazione/disponibilitaSessioneEsameEP/Read_initActionSessioniGuideOrali.action"]);
+    await fetch(`${f.origin}/__scenario`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bot: { righeMaiViste: true } }) });
+    const x = await eseguiFlussoBot(s, "quiz-interne", (ctx) => sessioniQuizInterne(ctx, { da, a }), { nomiDaMascherare: ["AUTOSCUOLA FINTA"] });
+    expect(!x.ok && [x.tipo, x.azione]).toEqual(["escalation", "agente"]);
+    if (!x.ok) expect(x.escalation?.motivo).toMatch(/colonne mai ricognite \(Sel\., Data Sess\., Colonna Nuova, Stato\)/);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("Esercitazioni di Guida: «Nessun elemento» = []; righe mai viste → escalation; chiave incompleta → criteri-insufficienti senza invio", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "esercitazioni", (ctx) => esercitazioniGuida(ctx, { cognome: "ESEMPIO", marcaOperativa: "99XX000001" }));
+    expect(r.ok && r.valore).toEqual([]);
+    expect(JSON.stringify(r.passi)).not.toMatch(/ESEMPIO|99XX000001/);
+    const vuota = await eseguiFlussoBot(s, "esercitazioni", (ctx) => esercitazioniGuida(ctx, { cognome: "", marcaOperativa: "99XX000001" }));
+    expect(!vuota.ok && [vuota.tipo, vuota.azione, vuota.escalation]).toEqual(["criteri-insufficienti", "errore-nostro", null]);
+    expect(altriPost(f)).toHaveLength(1);
+    await fetch(`${f.origin}/__scenario`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bot: { righeMaiViste: true } }) });
+    const x = await eseguiFlussoBot(s, "esercitazioni", (ctx) => esercitazioniGuida(ctx, { cognome: "ESEMPIO", marcaOperativa: "99XX000001" }));
+    expect(!x.ok && x.tipo).toBe("escalation");
+    if (!x.ok) expect(JSON.stringify({ ...x.escalation, catturaPng: null })).not.toMatch(/ISTRUTTORE UNO|99XX000001/);
+  });
+
+  it("Situazione Candidati con Stato Richiesta: PRENOTATI, ATTIVA; SCADUTA = nessun gruppo", async () => {
+    const { s } = await setup();
+    const p = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "TEORIA", statoRichiesta: "ATTIVA" }));
+    expect(p.ok && p.valore.map((g) => [g.abilitazione, g.candidati, g.stato])).toEqual([["B", 1, "PRENOTATI"]]);
+    const sc = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA", statoRichiesta: "SCADUTA" }));
+    expect(sc.ok && sc.valore).toEqual([]);
+  });
+
+  it.each([
+    ["Codice Statino + Cognome", { codiceStatino: "FR0000002", cognome: "esempio" }],
+    ["Numero Patente", { patente: "TO0000002X" }],
+    ["Codice Fiscale", { codiceFiscale: "xmpbte90a01l219x" }],
+    ["anagrafici", { cognome: "ESEMPIO", nome: "BETA", dataNascita: "01/01/1990" }],
+  ] as const)("Pren. Esame da Candidato per %s: lo stesso candidato B", async (_n, chiave) => {
+    const { s } = await setup();
+    const r = await eseguiFlussoBot(s, "candidato", (ctx) => candidatoPrenotazione(ctx, chiave));
+    expect(r.ok && r.valore?.riga["Marca Operativa"]).toBe("99XX000002");
+    expect(r.ok && r.valore?.nuovaPrenotazione).toBe(true);
+    expect(JSON.stringify(r.passi)).not.toMatch(/FR0000002|TO0000002X|XMPBTE|BETA/i);
+  });
+
+  it("Pren. Esame da Candidato con chiave incompleta: criteri-insufficienti, nessuna ricerca", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "candidato", (ctx) => candidatoPrenotazione(ctx, { cognome: "ESEMPIO", nome: "BETA", dataNascita: "1990-01-01" }));
+    expect(!r.ok && r.tipo).toBe("criteri-insufficienti");
+    expect(altriPost(f)).toEqual([]);
+  });
+
+  it("Richiesta Esame → Gestione per Patente e Codice Fiscale; con Stato Richiesta come filtro; solo stato → criteri-insufficienti PRIMA dell'invio", async () => {
+    const { f, s } = await setup();
+    const p = await eseguiFlussoBot(s, "pratica", (ctx) => cercaPratica(ctx, { patente: "TO0000001X" }));
+    expect(p.ok && p.valore.esito === "dettaglio" && p.valore.pratica.marcaOperativa).toBe("99XX000001");
+    const c = await eseguiFlussoBot(s, "pratica", (ctx) => cercaPratica(ctx, { codiceFiscale: "xmplfa90a01l219x" }));
+    expect(c.ok && c.valore.esito).toBe("dettaglio");
+    const st = await eseguiFlussoBot(s, "pratica", (ctx) => cercaPratica(ctx, { marcaOperativa: "99XX000001", statoRichiesta: "ATTESA CERTIFICATO MEDICO" }));
+    expect(st.ok && st.valore).toEqual({ esito: "nessuna" });
+    const prima = altriPost(f).length;
+    const solo = await eseguiFlussoBot(s, "pratica", (ctx) => cercaPratica(ctx, { marcaOperativa: " ", statoRichiesta: "PAGAMENTO DA RIPETERE" }));
+    expect(!solo.ok && [solo.tipo, solo.azione]).toEqual(["criteri-insufficienti", "errore-nostro"]);
+    expect(altriPost(f)).toHaveLength(prima);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("dettaglio seduta: testata completa", async () => {
+    const { s } = await setup();
+    const d = await eseguiFlussoBot(s, "seduta", (ctx) => dettaglioSeduta(ctx, { tipoEsame: "QUIZ", da, a }, 0));
+    expect(d.ok).toBe(true);
+    if (d.ok)
+      expect(d.valore.testata).toMatchObject({ "Capienza Aula": "30", "Num. Esaminatori": "1", "Tipo Seduta": "Q", "Num. Domande": "30", "Orario Inizio Primo Turno": "08:30", "Giorni limite prenotazione": "7", "Indicatore Conto": "CONTO STATO" });
+  });
+
+  it("IUV Disaggregati: righe della tabella, nessun POST", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "iuv", iuvDisaggregati);
+    expect(r.ok && r.valore).toEqual({ iuv: [{ codiceIuv: "000000000000000001", tipoIncasso: "N001", importo: "16,00", dataPagamento: "20/12/2026" }], altrePagine: false });
+    expect(altriPost(f)).toEqual([]);
+  });
+});
+
+describe("bot, tabelle su più pagine (piano 016, fase 4)", () => {
+  it("«Pagina 1 di N»: legge la prima pagina, avviso «paginazione-da-ricognire», nessun bottone di pagina premuto", async () => {
+    const { f, s } = await setup({ bot: { piuPagine: true } });
+    const v = await eseguiFlussoBot(s, "verifica", (ctx) => verificaPagamenti(ctx));
+    expect(v.ok).toBe(true);
+    if (!v.ok) return;
+    expect(v.valore.altrePagine).toBe(true);
+    expect(v.valore.tariffe).toHaveLength(2);
+    expect(v.avvisi).toEqual([{ codice: "paginazione-da-ricognire", passo: "1 verifica pagamenti", motivo: expect.stringContaining("pagina 1 di 2") }]);
+    const g = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA" }));
+    expect(g.ok && g.valore).toHaveLength(2);
+    expect(g.avvisi.map((a) => [a.codice, a.passo])).toEqual([["paginazione-da-ricognire", "2 situazione"]]);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("una pagina sola: nessun avviso", async () => {
+    const { s } = await setup();
+    const v = await eseguiFlussoBot(s, "verifica", (ctx) => verificaPagamenti(ctx));
+    expect(v.ok && v.avvisi).toEqual([]);
   });
 });

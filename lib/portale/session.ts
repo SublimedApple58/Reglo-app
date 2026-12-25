@@ -146,6 +146,7 @@ export class PortaleSession {
   private lastLoginMs: number | null = null;
   /** Portale non disponibile al login (Tiziano, 25/12): niente login prima di questo istante, ma la sessione NON si ferma. */
   private portaleGiuFinoMs: number | null = null;
+  private portaleGiuMotivo = "";
   /** Motivo per cui la sessione è ferma: nessuna operazione finché non si crea una sessione nuova. */
   stopped: string | null = null;
   readonly stats = { logins: 0, probes: 0, ops: 0 };
@@ -267,7 +268,7 @@ export class PortaleSession {
           return { ok: false, login: "nessuno" as const, probe, rientro, error };
         }
         if (this.portaleGiuFinoMs !== null && this.now() < this.portaleGiuFinoMs) {
-          const error = `Portale dell'Automobilista non disponibile: si riprova dopo ${new Date(this.portaleGiuFinoMs).toISOString()}.`;
+          const error = `${this.portaleGiuMotivo} (si riprova dopo ${new Date(this.portaleGiuFinoMs).toISOString()})`;
           return { ok: false, login: "nessuno" as const, probe, rientro, error, loginOutcome: "portal-system-error" };
         }
         if (this.lastLoginMs !== null && this.now() - this.lastLoginMs < (this.opts.minLoginGapMs ?? 10 * 60_000)) {
@@ -289,6 +290,7 @@ export class PortaleSession {
           // una volta, dopo `portaleGiuRiprovaMs` (mai raffiche).
           this.lastLoginMs = null;
           this.portaleGiuFinoMs = this.now() + (this.opts.portaleGiuRiprovaMs ?? 30 * 60_000);
+          this.portaleGiuMotivo = r.message ?? "Guasto del Portale";
           return { ok: false, login: "fatto" as const, probe, error: r.message ?? r.outcome, loginOutcome: r.outcome };
         }
         if (!r.ok) {

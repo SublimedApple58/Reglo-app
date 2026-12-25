@@ -7,7 +7,7 @@
  * ripete la prima voce di ogni sezione: per la voce vera si usa la seconda [VERO 24/12].
  */
 import { voceApp } from "../ingresso";
-import { BotStop, campiLetti, clicVoce, compila, esitoRicerca, invia, percorso, righe, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, campiLetti, clicVoce, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
 import { dataPortale, INVII_DEL_BOT } from "../regole";
 
 // ------------------------------------------------------------------ Situazione Candidati
@@ -17,6 +17,11 @@ export type FiltriSituazione = {
   /** Compare dopo la scelta dello stato [VERO 24/12 20:37]. */
   tipoEsame?: "TEORIA" | "GUIDA";
   conseguimento?: "PATENTE" | "CQC";
+  /**
+   * Compare con Tipo Esame dopo la scelta dello stato [VERO 24/12 14:12: voce ATTIVA vista; SCADUTA è la
+   * seconda voce della tendina]. Senza, il Portale tiene la sua predefinita.
+   */
+  statoRichiesta?: "ATTIVA" | "SCADUTA";
 };
 
 export type GruppoSituazione = { indice: number; ufficio: string; tipoEsame: string; abilitazione: string; candidati: number; stato: string };
@@ -29,12 +34,14 @@ async function ricercaSituazione(ctx: BotCtx, f: FiltriSituazione): Promise<Grup
   await scegli(ctx, "Tipo Sessione", "CONSEGUIMENTO", "2 filtri");
   await scegli(ctx, "Conseguimento Esame", f.conseguimento ?? "PATENTE", "2 filtri");
   await scegli(ctx, "Stato Candidati", f.statoCandidati, "2 filtri");
+  if (f.statoRichiesta) await scegli(ctx, "Stato Richiesta", f.statoRichiesta, "2 filtri");
   if (f.tipoEsame) await scegli(ctx, "Tipo Esame", f.tipoEsame, "2 filtri");
   await invia(ctx, "Ricerca", INVII_DEL_BOT.situazioneRicerca, "2 ricerca");
   const e = await esitoRicerca(ctx, "2 ricerca");
   if (e.vuota) return [];
   const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_SITUAZIONE);
-  if (!t) throw new BotStop("pagina", "2: tabella di Situazione Candidati non trovata");
+  if (!t) throw new BotStop("escalation", "2: tabella di Situazione Candidati non trovata");
+  await altrePagine(ctx, "2 situazione");
   return righe(t).map((r, indice) => ({
     indice,
     ufficio: r["Uff. Prov."] ?? "",
@@ -74,12 +81,13 @@ export type CandidatoDaPrenotare = {
  */
 export async function candidatiDelGruppo(ctx: BotCtx, f: FiltriSituazione, indice: number): Promise<CandidatoDaPrenotare[]> {
   const gruppi = await ricercaSituazione(ctx, f);
-  if (!gruppi[indice]) throw new BotStop("pagina", `2: il gruppo ${indice + 1} non c'è (${gruppi.length} gruppi)`);
+  if (!gruppi[indice]) throw new BotStop("escalation", `2: il gruppo ${indice + 1} non c'è (${gruppi.length} gruppi)`);
   await spuntaRiga(ctx, INTESTAZIONI_SITUAZIONE, indice, "2 riga");
   await invia(ctx, "Dettaglio", INVII_DEL_BOT.situazioneDettaglio, "2 dettaglio");
-  if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("portale", "2: il Dettaglio di Situazione Candidati non si è aperto (viewErrorSelectingElement), problema IN SOSPESO");
+  if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("dettaglio-non-aperto", "2: il Dettaglio di Situazione Candidati non si è aperto (viewErrorSelectingElement), problema IN SOSPESO");
   const t = tabellaCon(await tabelle(ctx), ["Marca Operativa", "Cognome", "Nome", "Scadenza"]);
-  if (!t) throw new BotStop("pagina", `2: elenco dei candidati non trovato (${percorso(ctx.page)})`);
+  if (!t) throw new BotStop("escalation", `2: elenco dei candidati non trovato (${percorso(ctx.page)})`);
+  await altrePagine(ctx, "2 candidati del gruppo");
   const out = righe(t).map((r) => {
     const k = Object.keys(r);
     // La 4ª colonna (codice fiscale) è coperta nelle strutture salvate: si prende per posizione.
@@ -131,7 +139,8 @@ async function ricercaApprovate(ctx: BotCtx, f: FiltriSedute): Promise<SedutaApp
   const e = await esitoRicerca(ctx, "2 ricerca sedute");
   if (e.vuota) return [];
   const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_APPROVATE);
-  if (!t) throw new BotStop("pagina", "2: tabella delle sedute approvate non trovata");
+  if (!t) throw new BotStop("escalation", "2: tabella delle sedute approvate non trovata");
+  await altrePagine(ctx, "2 sedute approvate");
   return righe(t).map((r, indice) => ({
     indice,
     data: r["Data Ses."] ?? "",
@@ -172,19 +181,25 @@ export type DettaglioSeduta = {
  */
 export async function dettaglioSeduta(ctx: BotCtx, f: FiltriSedute, indice: number): Promise<DettaglioSeduta> {
   const sedute = await ricercaApprovate(ctx, f);
-  if (!sedute[indice]) throw new BotStop("pagina", `2: la seduta ${indice + 1} non c'è (${sedute.length} sedute)`);
+  if (!sedute[indice]) throw new BotStop("escalation", `2: la seduta ${indice + 1} non c'è (${sedute.length} sedute)`);
   await spuntaRiga(ctx, INTESTAZIONI_APPROVATE, indice, "2 riga seduta");
   await invia(ctx, "Dettaglio", INVII_DEL_BOT.approvateDettaglio, "2 dettaglio seduta");
-  if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("portale", "2: il Dettaglio della seduta non si è aperto (viewErrorSelectingElement)");
+  if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("dettaglio-non-aperto", "2: il Dettaglio della seduta non si è aperto (viewErrorSelectingElement)");
   const tabs = await tabelle(ctx);
   const tt = tabellaCon(tabs, ["Turno", "Esaminatore", "Minuti turno"]);
   const tc = tabellaCon(tabs, ["Nr.", "Marca Operativa", "Cognome", "Turno"]);
-  if (!tc) throw new BotStop("pagina", "2: elenco dei candidati della seduta non trovato");
+  if (!tc) throw new BotStop("escalation", "2: elenco dei candidati della seduta non trovato");
+  await altrePagine(ctx, "2 candidati della seduta");
   const tutti = righe(tc);
   const nostri = tutti.filter((r) => (r["Marca Operativa"] ?? "").trim());
   const c = await campiLetti(ctx);
+  // Testata: TUTTI i campi bloccati della pagina [VERO 24/12 13:48: Tipo Esame, Ufficio Prov., Data Sess.,
+  // Data Limite Pren., Fascia Oraria, Località, Aula, Capienza Aula, Num. Esaminatori, Num. Turni, Tipo
+  // Seduta, Num. Domande, Gruppo, Autoscuola, Orario Inizio Primo Turno, posti riservati U.P. per turno,
+  // max posti Autoscuola per sessione e per turno, Giorni limite prenotazione, Indicatore Conto]. Le
+  // etichette dei posti non sono state salvate parola per parola: si prendono come le scrive il Portale.
   const testata: Record<string, string> = {};
-  for (const k of ["Tipo Esame", "Ufficio Prov.", "Data Sess.", "Data Limite Pren.", "Fascia Oraria", "Località", "Aula", "Num. Turni"]) if (c[k]) testata[k] = c[k];
+  for (const [k, v] of Object.entries(c)) if (v) testata[k] = v;
   const out: DettaglioSeduta = {
     testata,
     turni: (tt ? righe(tt) : []).map((r) => ({ turno: r["Turno"] ?? "", esaminatore: r["Esaminatore"] ?? "", orario: r["OrarioInizio Turno"] ?? r["Orario Inizio Turno"] ?? "", minuti: r["Minuti turno"] ?? "" })),
@@ -214,16 +229,56 @@ export type CandidatoPrenotazione = {
   dettaglioPrenotazione: boolean;
 };
 
-async function cercaCandidato(ctx: BotCtx, marcaOperativa: string): Promise<CandidatoPrenotazione | null> {
-  if (!marcaOperativa.trim()) throw new BotStop("vietato", "2: Marca Operativa vuota");
-  // [VERO 24/12 13:54 e 17:07] «Pren. Esame da Candidato» n. 2 → Marca Operativa → «Ricerca candidato».
+/**
+ * Chiavi di ricerca di «Pren. Esame da Candidato» [VERO 24/12 13:54, campi del modulo]: Marca Operativa;
+ * Codice Statino con Cognome; Numero Patente; Codice Fiscale; Cognome esteso, Nome esteso e Data di Nascita.
+ * Sul vero si è cercato solo per Marca Operativa [VERO]; le altre chiavi sono provate solo sul finto [FINTO].
+ */
+export type ChiaveCandidato =
+  | { marcaOperativa: string }
+  | { codiceStatino: string; cognome: string }
+  | { patente: string }
+  | { codiceFiscale: string }
+  | { cognome: string; nome: string; dataNascita: string };
+
+/** Etichetta → valore della chiave, o null se la chiave è incompleta (il bot non manda una ricerca vuota). */
+export function campiChiaveCandidato(k: ChiaveCandidato): [string, string][] | null {
+  const t = (v: string) => v.trim();
+  const campi: [string, string][] =
+    "marcaOperativa" in k
+      ? [["Marca Operativa", t(k.marcaOperativa)]]
+      : "codiceStatino" in k
+        ? [
+            ["Codice Statino", t(k.codiceStatino)],
+            ["Cognome", t(k.cognome)],
+          ]
+        : "patente" in k
+          ? [["Numero Patente, Patente CQC o CQC", t(k.patente)]]
+          : "codiceFiscale" in k
+            ? [["Codice Fiscale", t(k.codiceFiscale).toUpperCase()]]
+            : [
+                ["Cognome esteso", t(k.cognome)],
+                ["Nome esteso", t(k.nome)],
+                ["Data di Nascita", t(k.dataNascita)],
+              ];
+  if (campi.some(([, v]) => !v)) return null;
+  if ("dataNascita" in k && !/^\d{2}\/\d{2}\/\d{4}$/.test(t(k.dataNascita))) return null;
+  return campi;
+}
+
+async function cercaCandidato(ctx: BotCtx, chiave: ChiaveCandidato): Promise<CandidatoPrenotazione | null> {
+  const campi = campiChiaveCandidato(chiave);
+  if (!campi) throw new BotStop("criteri-insufficienti", "2: chiave di ricerca del candidato incompleta");
+  // [VERO 24/12 13:54 e 17:07] «Pren. Esame da Candidato» n. 2 → chiave → «Ricerca candidato».
   await voceApp(ctx, "supe", "Pren. Esame da Candidato", "2 pren. candidato", { n: 2 });
-  await compila(ctx, "Marca Operativa", marcaOperativa.trim(), "2 marca");
+  for (const [etichetta, valore] of campi) await compila(ctx, etichetta, valore, "2 chiave");
   await invia(ctx, "Ricerca candidato", INVII_DEL_BOT.prenCandidatoRicerca, "2 ricerca candidato");
   const e = await esitoRicerca(ctx, "2 ricerca candidato");
   if (e.vuota) return null;
   const t = tabellaCon(await tabelle(ctx), ["Marca Operativa", "Cognome", "Nome", "Data di Nascita"]);
-  if (!t || !t.rows.length) throw new BotStop("pagina", "2: riga del candidato non trovata");
+  if (!t || !t.rows.length) throw new BotStop("escalation", "2: riga del candidato non trovata");
+  // Più candidati per la stessa chiave non si sono mai visti [VERO: sempre «Un solo elemento trovato»].
+  if (t.rows.length > 1) throw new BotStop("escalation", `2: ${t.rows.length} candidati per la stessa chiave (mai visto sul vero)`);
   const r = righe(t)[0];
   const icone = await ctx.page.evaluate(() => {
     const alt = Array.from(document.querySelectorAll("table tbody a img")).map((i) => (i.getAttribute("alt") ?? i.getAttribute("title") ?? "").trim());
@@ -234,8 +289,8 @@ async function cercaCandidato(ctx: BotCtx, marcaOperativa: string): Promise<Cand
 }
 
 /** Il candidato in «Pren. Esame da Candidato»: prenotazione esistente o icona per una nuova. */
-export async function candidatoPrenotazione(ctx: BotCtx, q: { marcaOperativa: string }): Promise<CandidatoPrenotazione | null> {
-  const c = await cercaCandidato(ctx, q.marcaOperativa);
+export async function candidatoPrenotazione(ctx: BotCtx, q: ChiaveCandidato): Promise<CandidatoPrenotazione | null> {
+  const c = await cercaCandidato(ctx, q);
   ctx.log(`2: candidato ${c ? (c.nuovaPrenotazione ? "prenotabile" : `con prenotazione${c.stato ? ` ${c.stato}` : ""}`) : "non trovato"}`);
   return c;
 }
@@ -248,11 +303,12 @@ export type VerbaleCandidato = { marcaOperativa: string; dataVerbale: string; nu
  * senza sedute: «Non ci sono verbali associati al candidato.»
  */
 export async function verbaliCandidato(ctx: BotCtx, q: { marcaOperativa: string }): Promise<VerbaleCandidato[] | null> {
-  const c = await cercaCandidato(ctx, q.marcaOperativa);
+  const c = await cercaCandidato(ctx, { marcaOperativa: q.marcaOperativa });
   if (!c) return null;
-  if (!c.dettaglioPrenotazione) throw new BotStop("pagina", "2: nella riga manca «Dettaglio Prenotazione»");
+  if (!c.dettaglioPrenotazione) throw new BotStop("escalation", "2: nella riga manca «Dettaglio Prenotazione»");
   await clicVoce(ctx, "Dettaglio Prenotazione", "2 dettaglio prenotazione");
   const t = tabellaCon(await tabelle(ctx), ["Data Verbale", "Tipo Esame", "Esito Esame"]);
+  await altrePagine(ctx, "2 verbali del candidato");
   const out = (t ? righe(t) : []).map((r) => ({
     marcaOperativa: r["Marca Operativa"] ?? "",
     dataVerbale: r["Data Verbale"] ?? "",
@@ -305,11 +361,12 @@ const INTESTAZIONI_SESSIONI = ["Sel.", "Data Sess.", "Tipo Esame", "Cand. Possib
  * `sessione`: quale sessione portare al riepilogo (indice in `sessioni`); null = solo l'elenco.
  */
 export async function anteprimaPrenotazione(ctx: BotCtx, q: { marcaOperativa: string; sessione: ((s: SessioneDisponibile[]) => number | null) | null }): Promise<AnteprimaPrenotazione | null> {
-  const c = await cercaCandidato(ctx, q.marcaOperativa);
+  const c = await cercaCandidato(ctx, { marcaOperativa: q.marcaOperativa });
   if (!c) return null;
-  if (!c.nuovaPrenotazione) throw new BotStop("portale", `2: il candidato non è prenotabile da qui${c.stato ? ` (prenotazione ${c.stato})` : ""}`);
+  if (!c.nuovaPrenotazione) throw new BotStop("non-prenotabile", `2: il candidato non è prenotabile da qui${c.stato ? ` (prenotazione ${c.stato})` : ""}`);
   await clicVoce(ctx, "Nuova Prenotazione", "2 nuova prenotazione");
   const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_SESSIONI);
+  await altrePagine(ctx, "2 sessioni disponibili");
   const sessioni: SessioneDisponibile[] = (t ? righe(t) : []).map((r, indice) => ({
     indice,
     data: r["Data Sess."] ?? "",
@@ -327,10 +384,10 @@ export async function anteprimaPrenotazione(ctx: BotCtx, q: { marcaOperativa: st
   ctx.log(`2: ${sessioni.length} sessioni disponibili`);
   const scelta = q.sessione ? q.sessione(sessioni) : null;
   if (scelta === null || scelta === undefined) return { sessioni, riepilogo: null };
-  if (!sessioni[scelta]) throw new BotStop("pagina", `2: la sessione ${scelta + 1} non c'è`);
+  if (!sessioni[scelta]) throw new BotStop("escalation", `2: la sessione ${scelta + 1} non c'è`);
   await spuntaRiga(ctx, INTESTAZIONI_SESSIONI, scelta, "2 sessione");
   await invia(ctx, "Avanti", INVII_DEL_BOT.nuovaPrenotazioneAvanti, "2 avanti");
-  if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("portale", "2: «Avanti» non ha aperto il riepilogo (viewErrorSelectingElement)");
+  if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("dettaglio-non-aperto", "2: «Avanti» non ha aperto il riepilogo (viewErrorSelectingElement)");
   const campi = await campiLetti(ctx);
   const leggi: Record<string, string> = {};
   for (const k of ["Codice Statino", "Marca Operativa", "Ufficio Prov.", "Data Sess.", "Tipo Esame", "F.O", "Indirizzo", "Num. Turni", "Cand. Possibili", "Cand. Prenotati", "Stato"]) if (campi[k]) leggi[k] = campi[k];
@@ -344,4 +401,46 @@ export async function anteprimaPrenotazione(ctx: BotCtx, q: { marcaOperativa: st
   };
   ctx.log(`2: riepilogo letto (${riepilogo.turni.length} turni), «Conferma» non premuto`);
   return { sessioni, riepilogo };
+}
+
+// ------------------------------------------------------------------ Sessioni Quiz Interne, Guide - Orali - Scritti
+
+export type FiltriSessioni = {
+  da: Date;
+  a: Date;
+  /** [VERO 24/12] APERTA è la predefinita; BLOCCATA e ANNULLATA le altre voci. */
+  stato?: "APERTA" | "BLOCCATA" | "ANNULLATA";
+  fascia?: "Mattutina" | "Pomeridiana";
+};
+
+/**
+ * Le due pagine delle sedute dell'Ufficio, prima dell'approvazione [VERO 24/12, ricognizione 02-03]:
+ * filtri Stato, Data Sess. da/a, Fascia Oraria (Ufficio Prov. bloccato, Località e le due caselle CIA
+ * lasciate come sono). Sul vero, da oggi a +7, solo «Non è presente nessun dato…»: le COLONNE dei
+ * risultati non si sono mai viste. Quindi: nessun dato → []; una tabella → escalation all'agente.
+ */
+async function ricercaSessioni(ctx: BotCtx, voce: string, passo: string, f: FiltriSessioni, tipoEsame?: string): Promise<never[]> {
+  await voceApp(ctx, "supe", voce, `${passo} menu`);
+  if (tipoEsame) await scegli(ctx, "Tipo Esame", tipoEsame, `${passo} filtri`);
+  if (f.stato) await scegli(ctx, "Stato", f.stato, `${passo} filtri`);
+  await scriviData(ctx, "Data Sess. (da)", dataPortale(f.da), `${passo} filtri`);
+  await scriviData(ctx, "Data Sess. (a)", dataPortale(f.a), `${passo} filtri`);
+  if (f.fascia) await scegli(ctx, "Fascia Oraria", f.fascia, `${passo} filtri`);
+  await invia(ctx, "Ricerca", tipoEsame ? INVII_DEL_BOT.guideOraliRicerca : INVII_DEL_BOT.quizInterneRicerca, `${passo} ricerca`);
+  const e = await esitoRicerca(ctx, `${passo} ricerca`);
+  if (e.vuota) {
+    ctx.log(`${passo}: nessuna seduta`);
+    return [];
+  }
+  return risultatiMaiVisti(ctx, passo, voce);
+}
+
+/** Sessioni Quiz Interne (`Read_initActionSessioniQuizInterne`). */
+export function sessioniQuizInterne(ctx: BotCtx, f: FiltriSessioni) {
+  return ricercaSessioni(ctx, "Sessioni Quiz Interne", "3 quiz interne", f);
+}
+
+/** Sessioni Guide - Orali - Scritti (`Read_initActionSessioniGuideOrali`), con Tipo Esame GUIDA / ORALE / SCRITTO. */
+export function sessioniGuideOraliScritti(ctx: BotCtx, f: FiltriSessioni & { tipoEsame: "GUIDA" | "ORALE" | "SCRITTO" }) {
+  return ricercaSessioni(ctx, "Sessioni Guide - Orali - Scritti", "3 guide orali", f, f.tipoEsame);
 }

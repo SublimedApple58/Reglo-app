@@ -27,6 +27,12 @@ export type BotFintoOpzioni = {
   supeChiusa?: boolean;
   /** Il Dettaglio di Situazione Candidati va sempre in errore (come sul vero il 24/12 20:43). */
   dettaglioSituazioneKo?: boolean;
+  /** La ricerca di Situazione Candidati risponde con un messaggio d'errore mai visto (con un nome dentro, per la maschera). */
+  messaggioIgnoto?: boolean;
+  /** Sessioni Quiz Interne / Guide - Orali - Scritti ed Esercitazioni di Guida rispondono con righe (colonne mai viste sul vero). */
+  righeMaiViste?: boolean;
+  /** Tabelle su più pagine: Verifica Pagamenti «Pagina 1 di 2» [VERO 24/12, 11 righe], Situazione Candidati «Pagina 1 di 3» [FINTO]. */
+  piuPagine?: boolean;
 };
 
 export type BotFintoRisposta = { status: number; html: string; location?: string };
@@ -78,7 +84,8 @@ const areaRiservata = (conServizi: boolean) =>
     `<h1>Professionista</h1><p>Benvenuto AUTOSCUOLA FINTA</p>
     <nav><a href="${AREA}">Profilo</a><a href="${AREA}?servizi=1">Accesso ai servizi</a>
     ${conServizi ? `<ul id="servizi">${APP_SERVIZI.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}
-    <a href="#">Modulistica</a></nav>`,
+    <a href="#">Modulistica</a></nav>
+    <aside><h3>Info collegamento</h3><p>Ultimo collegamento: 24/12/2026 18:21</p></aside>`,
   );
 
 // ---------------------------------------------------------------- SUPE
@@ -93,6 +100,8 @@ export const SUPE_BOT = {
   nuovaPrenotazione: "/prenotazione/prenotazioneCandidatoEP/Select_viewNuovaPrenotazione.action",
   dettaglioPrenotazione: "/prenotazione/prenotazioneCandidatoEP/Select_viewDetailElement.action",
   verbaliSvolti: "/prenotazione/sessioneEsameAbilitazioneEP/Read_initActionVerbaliSvoltiConseguimento.action",
+  quizInterne: "/prenotazione/disponibilitaSessioneEsameEP/Read_initActionSessioniQuizInterne.action",
+  guideOrali: "/prenotazione/disponibilitaSessioneEsameEP/Read_initActionSessioniGuideOrali.action",
 };
 
 const supeMenu = () => `<header><a href="${AREA}">Il portale dell'Automobilista</a><a href="${SUPE_BOT.menu}">Home</a><a href="#">Sessioni Guida Scadute</a></header>
@@ -100,7 +109,8 @@ const supeMenu = () => `<header><a href="${AREA}">Il portale dell'Automobilista<
   <a href="#" class="titolo">Situazione Candidati</a><a href="${SUPE_BOT.situazione}?menu=1">Situazione Candidati</a>
   <a href="#" class="titolo">Pren. Esame da Candidato</a><a href="${SUPE_BOT.prenCandidato}">Pren. Esame da Candidato</a>
   <a href="#" class="titolo">Conseguimento Patente</a>
-  <a href="/prenotazione/disponibilitaSessioneEsameEP/Read_initActionSessioniQuizInterne.action">Sessioni Quiz Interne</a>
+  <a href="${SUPE_BOT.quizInterne}">Sessioni Quiz Interne</a>
+  <a href="${SUPE_BOT.guideOrali}">Sessioni Guide - Orali - Scritti</a>
   <a href="${SUPE_BOT.approvate}">Sessioni Approvate - Cons.</a>
   <a href="/prenotazione/disponibilitaSessioneEsameEP/Read_initActionSpostaDaSessione.action">Sposta Da Sessione - Cons.</a>
   <a href="${SUPE_BOT.verbaliSvolti}">Verbali Svolti - Cons.</a>
@@ -123,7 +133,7 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
     ${riga("Ufficio Prov.", testo("uff", "TO", true))}
     ${riga("Stato Candidati", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoCandidati", ["Selezionare", "DA PRENOTARE", "PRENOTATI"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoCandidati") ?? undefined, `onchange="document.getElementById('altri').style.display=''"`))}
     <tbody id="altri" style="${b ? "" : "display:none"}">
-    ${riga("Stato Richiesta", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta", ["ATTIVA", "SCADUTA"]))}
+    ${riga("Stato Richiesta", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta", ["ATTIVA", "SCADUTA"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta") ?? undefined))}
     ${riga("Tipo Esame", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare", ["TEORIA", "GUIDA"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare") ?? undefined))}
     </tbody></table>`;
   if (b?.has("action:SelectSituazioneCandidati_viewElementSituazioneCandidati")) {
@@ -142,15 +152,20 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
     };
   }
   let risultati = "";
-  if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")) {
+  if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati") && ctx.opzioni.messaggioIgnoto)
+    risultati = `<div class="errorMessage">Elaborazione interrotta per il candidato ESEMPIO ALFA (XMPLFA90A01L219X): codice anomalia 77</div>`;
+  else if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")) {
     const tipo = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare") ?? "TEORIA";
-    const gruppi = SITUAZIONE.filter((g) => g.esame === tipo);
+    const statoC = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoCandidati") ?? "";
+    const scadute = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta") === "SCADUTA";
+    // PRENOTATI: un gruppo solo (TEORIA B, 1 candidato) [FINTO]; Stato Richiesta SCADUTA: nessun dato [FINTO].
+    const gruppi = scadute ? [] : statoC === "PRENOTATI" ? SITUAZIONE.filter((g) => g.esame === tipo).slice(0, 1).map((g) => ({ ...g, candidati: g.candidati.slice(0, 1) })) : SITUAZIONE.filter((g) => g.esame === tipo);
     risultati = gruppi.length
       ? `<form method="post" action="${SUPE_BOT.situazioneDettaglio}"><input type="hidden" name="tipoEsame" value="${tipo}">
         ${tabella(
           ["Sel.", "Uff. Prov.", "Autoscuola", "Tipo Esame", "Abilitazione Richiesta", "Nr. Candidati", "Stato Candidati"],
-          gruppi.map((g, i) => [`<input type="radio" name="richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.selectRowId" value="${i}">`, "TO", "TO0000", g.esame, g.abil, String(g.candidati.length), "DA PRENOTARE"]),
-        )}${invio("action:SelectSituazioneCandidati_viewElementSituazioneCandidati", "Dettaglio")}${invio("action:ReadSituazioneCandidati_esportaExcel", "Esporta Excel")}</form>`
+          gruppi.map((g, i) => [`<input type="radio" name="richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.selectRowId" value="${i}">`, "TO", "TO0000", g.esame, g.abil, String(g.candidati.length), statoC || "DA PRENOTARE"]),
+        )}${ctx.opzioni.piuPagine ? `<span>Pagina 1 di 3</span><a href="#" onclick="return false">Pagina successiva</a>` : ""}${invio("action:SelectSituazioneCandidati_viewElementSituazioneCandidati", "Dettaglio")}${invio("action:ReadSituazioneCandidati_esportaExcel", "Esporta Excel")}</form>`
       : nessunDato;
   }
   return {
@@ -187,7 +202,7 @@ function approvate(ctx: BotFintoCtx): BotFintoRisposta {
 
 function approvateDettaglio(ctx: BotFintoCtx): BotFintoRisposta {
   if (ctx.body?.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova") !== "0") return { status: 200, html: supe("Errore", "<p>Selezionare un elemento</p>") };
-  const testata = `<table>${riga("Tipo Esame", testo("a", "QUIZ", true))}${riga("Ufficio Prov.", testo("b", "TORINO", true))}${riga("Data Sess.", testo("c", "15/01/2027", true))}${riga("Data Limite Pren.", testo("d", "08/01/2027", true))}${riga("Località", testo("e", "SEDE DI PROVA", true))}${riga("Aula", testo("f", "1", true))}${riga("Num. Turni", testo("g", "5", true))}</table>`;
+  const testata = `<table>${riga("Tipo Esame", testo("a", "QUIZ", true))}${riga("Ufficio Prov.", testo("b", "TORINO", true))}${riga("Data Sess.", testo("c", "15/01/2027", true))}${riga("Data Limite Pren.", testo("d", "08/01/2027", true))}${riga("Località", testo("e", "SEDE DI PROVA", true))}${riga("Aula", testo("f", "1", true))}${riga("Capienza Aula", testo("h", "30", true))}${riga("Num. Esaminatori", testo("i", "1", true))}${riga("Num. Turni", testo("g", "5", true))}${riga("Tipo Seduta", testo("j", "Q", true))}${riga("Num. Domande", testo("k", "30", true))}${riga("Orario Inizio Primo Turno", testo("l", "08:30", true))}${riga("Giorni limite prenotazione", testo("m", "7", true))}${riga("Indicatore Conto", testo("n", "CONTO STATO", true))}</table>`;
   const turni = tabella(["Turno", "Esaminatore", "Ufficio Operativo", "OrarioInizio Turno", "Minuti turno", "Cod. Tipo Seduta", "Categorie Ammesse", "Desc. Specializzazione", "Num. Domande"], [["1", "ESAMINATORE UNO", "TO", "08:30", "30", "Q", "B", "", "30"], ["2", "ESAMINATORE UNO", "TO", "09:00", "30", "Q", "B", "", "30"]]);
   const cand = tabella(
     ["Nr.", "Sel.", "Marca Operativa", "Patente", "Abilitazione", "Autoscuola", "Cognome", "Nome", "Lingua", "Supporto Audio", "Turno", "Esaminatore", "Ente", ""],
@@ -205,22 +220,47 @@ function approvateDettaglio(ctx: BotFintoCtx): BotFintoRisposta {
   };
 }
 
-/** Candidati per Marca Operativa: A ha già una seduta APPROVATA, B no [VERO 24/12, due forme di riga]. */
-const CANDIDATI: Record<string, "A" | "B"> = { "99XX000001": "A", "99XX000002": "B" };
+/** Candidati [VERO 24/12, due forme di riga]: A ha già una seduta APPROVATA, B no. Dati inventati. */
+const CANDIDATI_FINTI = [
+  { chi: "A" as const, marca: "99XX000001", statino: "FR0000001", cognome: "ESEMPIO", nome: "ALFA", nascita: "01/01/1990", patente: "", cf: "XMPLFA90A01L219X" },
+  { chi: "B" as const, marca: "99XX000002", statino: "FR0000002", cognome: "ESEMPIO", nome: "BETA", nascita: "01/01/1990", patente: "TO0000002X", cf: "XMPBTE90A01L219X" },
+];
+const PC = "prenotazioneCandidatoEPView.prenotazioneCandidatoEPFrom.theRichiestaEmissioneDocumentoAbilitazioneEP.";
+const CAMPI_PREN_CANDIDATO: [string, string][] = [
+  [`${PC}marcaOperativa`, "Marca Operativa"],
+  [`${PC}codiceFoglioRosa`, "Codice Statino"],
+  [`${PC}descrizioneCognomePersonaFisica`, "Cognome"],
+  [`${PC}codicePatente`, "Numero Patente, Patente CQC o CQC"],
+  [`${PC}thePersonaFisica.descrizioneCognomePersonaFisica`, "Cognome esteso"],
+  [`${PC}thePersonaFisica.descrizioneNomePersonaFisica`, "Nome esteso"],
+  [`${PC}thePersonaFisica.dataNascitaPersonaFisica`, "Data di Nascita"],
+  [`${PC}thePersonaFisica.codiceFiscalePersonaFisica`, "Codice Fiscale"],
+];
+function trovaCandidato(b: URLSearchParams) {
+  const g = (k: string) => (b.get(PC + k) ?? "").trim().toUpperCase();
+  return CANDIDATI_FINTI.find(
+    (c) =>
+      (g("marcaOperativa") && g("marcaOperativa") === c.marca) ||
+      (g("codiceFoglioRosa") && g("codiceFoglioRosa") === c.statino && g("descrizioneCognomePersonaFisica") === c.cognome) ||
+      (g("codicePatente") && g("codicePatente") === c.patente) ||
+      (g("thePersonaFisica.codiceFiscalePersonaFisica") && g("thePersonaFisica.codiceFiscalePersonaFisica") === c.cf) ||
+      (g("thePersonaFisica.descrizioneCognomePersonaFisica") === c.cognome && g("thePersonaFisica.descrizioneNomePersonaFisica") === c.nome && g("thePersonaFisica.dataNascitaPersonaFisica") === c.nascita),
+  );
+}
 
 const candidatoBloccato = `<table>${riga("Cognome esteso", testo("c1", "ESEMPIO", true))}${riga("Nome esteso", testo("c2", "BETA", true))}${riga("Data di Nascita", testo("c3", "01/01/1990", true))}</table>`;
 
 function prenCandidato(ctx: BotFintoCtx): BotFintoRisposta {
   const f = (n: string, l: string) => riga(l, testo(n));
   const modulo = `<form method="post" action="${SUPE_BOT.prenCandidato}"><table>
-    ${f("prenotazioneCandidatoEPView.prenotazioneCandidatoEPFrom.theRichiestaEmissioneDocumentoAbilitazioneEP.marcaOperativa", "Marca Operativa")}
-    ${f("cs", "Codice Statino")}${f("cg", "Cognome")}${f("np", "Numero Patente, Patente CQC o CQC")}${f("ce", "Cognome esteso")}${f("ne", "Nome esteso")}${f("dn", "Data di Nascita")}${f("cf", "Codice Fiscale")}
+    ${CAMPI_PREN_CANDIDATO.map(([n, l]) => f(n, l)).join("")}
     ${f("d1", "Data Sess. (da) (*)")}${f("d2", "Data Sess. (a) (*)")}</table><p>(*)campi non obbligatori</p>
     ${invio("action:Read_paging", "Ricerca candidato")}${invio("action:Read_clearSearch", "Annulla")}</form>`;
   let risultati = "";
   if (ctx.body?.has("action:Read_paging")) {
-    const marca = (ctx.body.get("prenotazioneCandidatoEPView.prenotazioneCandidatoEPFrom.theRichiestaEmissioneDocumentoAbilitazioneEP.marcaOperativa") ?? "").trim();
-    const chi = CANDIDATI[marca];
+    const c = trovaCandidato(ctx.body);
+    const chi = c?.chi;
+    const marca = c?.marca ?? "";
     const dett = `<a href="${SUPE_BOT.dettaglioPrenotazione}?prenotazioneCandidatoEPView.selectRowId=${chi}"> <img alt="Dettaglio Prenotazione" src="dett.gif"> </a>`;
     if (chi === "A")
       risultati = `<p>Un solo elemento trovato</p>${tabella(
@@ -287,6 +327,28 @@ function nuovaPrenotazione(ctx: BotFintoCtx): BotFintoRisposta {
   };
 }
 
+/** Sessioni Quiz Interne / Guide - Orali - Scritti [VERO 24/12: filtri e nomi; sul vero solo «nessun dato»]. */
+function sessioniInterne(ctx: BotFintoCtx, guide: boolean): BotFintoRisposta {
+  const D = "disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.";
+  const filtri = `<table>
+    ${guide ? riga("Tipo Esame", tendina(`${D}indicatoreTipoProvaEsame`, ["GUIDA", "ORALE", "SCRITTO"])) : ""}
+    ${riga("Stato", tendina(`${D}theStatoDisponibilitaSessioneEsameEP.selectRowId`, ["selezionare", "APERTA", "BLOCCATA", "ANNULLATA"], "APERTA"))}
+    ${riga("Data Sess. (da)", testo(`${D}dataDisponibiltaEsaminatore`))}
+    ${riga("Data Sess. (a)", testo("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPTo.dataDisponibiltaEsaminatore"))}
+    ${riga("Fascia Oraria", tendina(`${D}indicatoreFasciaOrariaEsaminatore`, ["selezionare", "Mattutina", "Pomeridiana"]))}
+    ${riga("Ufficio Prov.", testo("u", "TO", true))}${riga("Località", testo("loc"))}</table>`;
+  let risultati = "";
+  if (ctx.body?.has("action:Read_paging"))
+    risultati = ctx.opzioni.righeMaiViste
+      ? tabella(["Sel.", "Data Sess.", "Colonna Nuova", "Stato"], [[`<input type="radio" name="s" value="0">`, "20/01/2027", "X", "APERTA"]])
+      : `<div class="actionMessage">Non è presente nessun dato in archivio per il criterio di ricerca selezionato</div>`;
+  const path = guide ? SUPE_BOT.guideOrali : SUPE_BOT.quizInterne;
+  return {
+    status: 200,
+    html: supe(guide ? "Ricerca Sessioni Guide - Orali - Scritti" : "Ricerca Sessioni Quiz Interne", `<form method="post" action="${path}">${filtri}${invio("action:Read_paging", "Ricerca")}${invio("action:Read_clearSearch", "Annulla")}</form>${risultati}`),
+  };
+}
+
 function verbaliSvolti(ctx: BotFintoCtx): BotFintoRisposta {
   const b = ctx.body;
   const filtri = `<table>${riga("Tipo Esame", tendina("sessioneEsameAbilitazioneEPView.tipo", ["QUIZ", "GUIDA", "ORALE", "SCRITTO"]))}${riga("Data Verbale (da)", testo("sessioneEsameAbilitazioneEPView.da"))}${riga("Data Verbale (a)", testo("sessioneEsameAbilitazioneEPView.a"))}${riga("Fascia Oraria", tendina("fo", ["selezionare", "Mattutina", "Pomeridiana"]))}${riga("Numero Verbale", testo("nv"))}${riga("Ufficio Prov.", testo("u", "TO", true))}</table>`;
@@ -315,19 +377,30 @@ export const PATENTI_BOT = {
   prenotazione: "/RichiestaPatenti/prenotazionePatente/Read_initAction.action",
   prenotazionePaging: "/RichiestaPatenti/prenotazionePatente/Read_paging.action",
   stampa: "/RichiestaPatenti/foglioRosa/Read_initActionStampa.action",
+  esercitazioni: "/RichiestaPatenti/richiestaEsame/Read_initEsercitazioniGuida.action",
 };
 
 const patentiMenu = () => `<header><a href="${HOME_PUBBLICA}" target="_blank">Il portale dell'Automobilista</a><a href="${PATENTI_BOT.menu}">Home</a></header>
 <nav>
   <b>Prenotazione</b><a href="/RichiestaPatenti/prenotazionePatente/Insert_initAction.action">Inserimento</a><a href="${PATENTI_BOT.prenotazione}">Gestione</a>
-  <b>Richiesta Esame</b><a href="/RichiestaPatenti/richiestaEsame/Insert_initAction.action">Inserimento</a><a href="${PATENTI_BOT.richiestaEsame}">Gestione</a><a href="/RichiestaPatenti/richiestaEsame/Read_initEsercitazioniGuida.action">Esercitazioni di Guida</a>
+  <b>Richiesta Esame</b><a href="/RichiestaPatenti/richiestaEsame/Insert_initAction.action">Inserimento</a><a href="${PATENTI_BOT.richiestaEsame}">Gestione</a><a href="${PATENTI_BOT.esercitazioni}">Esercitazioni di Guida</a>
   <b>Foglio Rosa</b><a href="${PATENTI_BOT.stampa}?pageStatus=1">Stampa</a><a href="/RichiestaPatenti/foglioRosa/Read_initActionRistampa.action?pageStatus=1&menu=1">Ristampa</a>
 </nav>`;
 const patenti = (title: string, body: string) => pagina(title, `${patentiMenu()}<h2>${title}</h2>${body}`);
 
-const PRATICHE: Record<string, { stato: string; statino: string; emissione: string; scadenza: string }> = {
-  "99XX000001": { stato: "ATTIVO", statino: "FR0000001", emissione: "10/11/2026", scadenza: "10/11/2027" },
+const PRATICHE: Record<string, { stato: string; statino: string; emissione: string; scadenza: string; patente: string; cf: string }> = {
+  "99XX000001": { stato: "ATTIVO", statino: "FR0000001", emissione: "10/11/2026", scadenza: "10/11/2027", patente: "TO0000001X", cf: "XMPLFA90A01L219X" },
 };
+
+/** Esercitazioni di Guida [VERO 25/12 giro 53: campi, bottoni e «Nessun elemento…»]. */
+function esercitazioni(ctx: BotFintoCtx): BotFintoRisposta {
+  const modulo = `<form method="post" action="${PATENTI_BOT.esercitazioni}"><table>${riga("Cognome", testo("richiestaPerEsameView.cognome"))}${riga("Marca Operativa", testo("richiestaPerEsameView.richiestaFrom.marcaOperativa"))}${riga("Caratteri speciali", `<input type="checkbox" name="richiestaPerEsameView.tipoAnagraficheSpeciali">`)}</table>
+    ${invio("action:SearchEsGuida_pagingEsercitazioniGuida", "Ricerca")}${invio("action:SearchEsGuida_clearEsercitazioniSearch", "Annulla")}</form>`;
+  let risultati = "";
+  if (ctx.body?.has("action:SearchEsGuida_pagingEsercitazioniGuida"))
+    risultati = ctx.opzioni.righeMaiViste ? tabella(["Data Guida", "Istruttore", "Minuti"], [["20/12/2026", "ISTRUTTORE UNO", "60"]]) : nessunDato.replace("selezionata", "selezionato");
+  return { status: 200, html: patenti("Ricerca Esercitazioni Guida", `${modulo}${risultati}`) };
+}
 
 function richiestaEsame(ctx: BotFintoCtx): BotFintoRisposta {
   const b = ctx.body;
@@ -335,20 +408,25 @@ function richiestaEsame(ctx: BotFintoCtx): BotFintoRisposta {
     patenti(
       "Ricerca Richiesta per Esame",
       `${msg}<form method="post" action="${PATENTI_BOT.richiestaEsamePaging}"><table>
-      ${riga("Codice Operatore", testo("co", "TO0000", true))}${riga("Marca Operativa/Protocollo Richiesta", testo("richiestaPerEsameView.richiestaFrom.marcaOperativa"))}${riga("Patente", testo("p"))}${riga("Codice Fiscale", testo("cf"))}${riga("Cognome", testo("cg"))}
-      ${riga("Stato Richiesta", tendina("st", ["Selezionare Stato Richiesta", "ANNULLATO AG-AU CON CREDITO", "ANNULLATO UP CON CREDITO", "PAGAMENTO DA RIPETERE", "ATTESA CERTIFICATO MEDICO"]))}
+      ${riga("Codice Operatore", testo("co", "TO0000", true))}${riga("Marca Operativa/Protocollo Richiesta", testo("richiestaPerEsameView.richiestaFrom.marcaOperativa"))}${riga("Patente", testo("richiestaPerEsameView.richiestaFrom.patente"))}${riga("Codice Fiscale", testo("richiestaPerEsameView.richiestaFrom.theAnagrafica.codiceFiscale"))}${riga("Cognome", testo("cg"))}
+      ${riga("Stato Richiesta", tendina("richiestaPerEsameView.richiestaFrom.theTipoStatoRichiesta.codiceStatoRichiesta", ["Selezionare Stato Richiesta", "ANNULLATO AG-AU CON CREDITO", "ANNULLATO UP CON CREDITO", "PAGAMENTO DA RIPETERE", "ATTESA CERTIFICATO MEDICO"]))}
       ${riga("Data Inserimento (da)", testo("d1"))}${riga("Data Inserimento (a)", testo("d2"))}</table>
       ${invio("action:Read_paging", "Ricerca")}${invio("action:Read_pagingRicercaRecuperoCredito", "Ricerca per rec. credito")}${invio("action:Read_clearSearch", "Annulla")}</form>`,
     );
   if (!b?.has("action:Read_paging")) return { status: 200, html: modulo() };
-  const marca = (b.get("richiestaPerEsameView.richiestaFrom.marcaOperativa") ?? "").trim();
-  if (!marca)
+  const marcaCercata = (b.get("richiestaPerEsameView.richiestaFrom.marcaOperativa") ?? "").trim();
+  const patente = (b.get("richiestaPerEsameView.richiestaFrom.patente") ?? "").trim();
+  const cf = (b.get("richiestaPerEsameView.richiestaFrom.theAnagrafica.codiceFiscale") ?? "").trim();
+  const stato = b.get("richiestaPerEsameView.richiestaFrom.theTipoStatoRichiesta.codiceStatoRichiesta") ?? "";
+  const marca = marcaCercata || Object.keys(PRATICHE).find((m) => (patente && PRATICHE[m].patente === patente) || (cf && PRATICHE[m].cf === cf)) || "";
+  if (!marcaCercata && !patente && !cf)
     return {
       status: 200,
       html: modulo(`<div class="errorMessage">Per l'operazione richiesta è necessario popolare in alternativa o la Marca Operativa, o la Patente, o il CodiceFiscale, o i DatiAnagrafici (Cognome, DataNascita, Luogo di nascita)</div>`),
     };
   const p = PRATICHE[marca];
-  if (!p) return { status: 200, html: modulo(nessunDato) };
+  // Stato Richiesta come filtro in più: la pratica finta è ATTIVO, quindi ogni stato cercato non la trova.
+  if (!p || (stato && !/^Selezionare/.test(stato))) return { status: 200, html: modulo(nessunDato) };
   const ro = (l: string, v: string) => riga(l, testo(l, v, true));
   return {
     status: 200,
@@ -357,9 +435,12 @@ function richiestaEsame(ctx: BotFintoCtx): BotFintoRisposta {
       `<form method="post" action="${PATENTI_BOT.richiestaEsamePaging}">
       <h3>Dati pagamento</h3><table>${ro("Tipologia pagamento", "PAGOPA")}${ro("Estremo pagamento", "EP0000000001")}</table>
       <h3>Dati Marca Operativa</h3><table>${ro("Marca Operativa", marca)}${ro("Stato Richiesta", p.stato)}</table>
+      <h3>Dati Richiesta</h3><table>${ro("Uff. Operativo", "TO")}${ro("Codice Operatore", "TO0000")}${ro("Prov./Codice CIA", "TO 000")}${ro("Data Iscrizione", "05/11/2026")}${ro("Marca Operativa Precedente", "")}</table>
       <h3>Dati Anagrafici</h3><table>${ro("Cognome", "ESEMPIO")}${ro("Nome", "ALFA")}${ro("Codice Fiscale", "XMPLFA90A01L219X")}</table>
       <h3>Dati Foglio Rosa/Ricevuta</h3><table>${ro("Codice Statino", p.statino)}${ro("Data Emissione Statino", p.emissione)}${ro("Data Scadenza Statino", p.scadenza)}</table>
       <h3>Durata Esercitazione Guida</h3><table>${riga("Durata (minuti)", tendina("durata", ["Selezionare", "60", "120"], "120", "disabled"))}</table>
+      <h3>Abilitazioni</h3>${tabella(["Abilitazione", "Possedute/Richieste", "Da eliminare", "Indicatore Esame Teoria", "Annotazioni", "Data abilitazione"], [["B", "RICHIESTA", "NO", "S", "", ""]])}
+      <h3>Foto e Firma</h3><img alt="foto" src="foto.jpg"><img alt="firma" src="firma.jpg">
       <a href="${PATENTI_BOT.richiestaEsamePaging}#abil">DATI ABILITAZIONE</a>
       ${invio("action:Select_viewEditingElement", "Modifica")}${invio("action:ViewFacsimileEmessa_creaAnteprima", "Anteprima Patente")}<input type="button" value="Chiudi"></form>`,
     ),
@@ -397,17 +478,19 @@ export const PAGAMENTI_BOT = {
   home: "/sistema-pagamenti/",
   verifica: "/sistema-pagamenti/cassetto/saldoCompleto",
   miei: "/sistema-pagamenti/cassetto/visualizzaRichieste",
+  tariffario: "/sistema-pagamenti/tariffario",
+  iuv: "/sistema-pagamenti/iuvDisaggregati",
 };
 
 const pagamentiMenu = () => `<header><a href="${AREA}">Portale dell'automobilista</a><span>[UTENZA FINTA]</span></header>
 <nav>
   <a href="${PAGAMENTI_BOT.home}">Home</a>
   <a href="#" onclick="document.getElementById('m-pag').style.display='block';return false">Pagamenti</a>
-  <ul id="m-pag" style="display:none"><li><a href="/sistema-pagamenti/pratica/nuova">Nuovo Pagamento</a></li><li><a href="${PAGAMENTI_BOT.miei}">I Miei Pagamenti</a></li><li><a href="/sistema-pagamenti/iuvDisaggregati">IUV Disaggregati</a></li></ul>
+  <ul id="m-pag" style="display:none"><li><a href="/sistema-pagamenti/pratica/nuova">Nuovo Pagamento</a></li><li><a href="${PAGAMENTI_BOT.miei}">I Miei Pagamenti</a></li><li><a href="${PAGAMENTI_BOT.iuv}">IUV Disaggregati</a></li></ul>
   <a href="/sistema-pagamenti/consultaBollettini">Bollettini</a>
   <a href="#" onclick="document.getElementById('m-ver').style.display='block';return false">Verifiche</a>
   <ul id="m-ver" style="display:none"><li><a href="${PAGAMENTI_BOT.verifica}">Verifica Pagamenti</a></li><li><a href="/sistema-pagamenti/verificaPratiche">Verifica Corrispondenza Tariffe</a></li></ul>
-  <a href="/sistema-pagamenti/rimborsi">Riscatto voucher</a><a href="/sistema-pagamenti/carrello">Carrello</a>
+  <a href="/sistema-pagamenti/rimborsi">Riscatto voucher</a><a href="/sistema-pagamenti/carrello">Carrello</a><a href="${PAGAMENTI_BOT.tariffario}">Tariffario</a>
 </nav>`;
 const pagamenti = (title: string, body: string) => pagina(title, `${pagamentiMenu()}<h2>${title}</h2>${body}`);
 
@@ -416,7 +499,7 @@ const SALDO: [string, string, number, number][] = [
   ["NAZIONALE", "N002 - Duplicato", 0, 1],
 ];
 
-function verificaPagamenti(): BotFintoRisposta {
+function verificaPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
   const estremi = (i: number, tipo: "a" | "m") => {
     const n = tipo === "a" ? SALDO[i][2] : SALDO[i][3];
     return Array.from({ length: n }, (_, k) => [`EP${tipo.toUpperCase()}${i}${String(k + 1).padStart(8, "0")}`]);
@@ -433,7 +516,7 @@ function verificaPagamenti(): BotFintoRisposta {
     html: pagamenti(
       "Verifica Pagamenti Disponibili",
       `<p>Di seguito viene mostrato il numero di richieste del proprio cassetto in stato PAGATA e pronte ad essere abbinate.</p>
-      ${tabella(["Ambito", "Tariffa", "Abbinamento Automatico", "Abbinamento Manuale"], SALDO.map((r, i) => [r[0], r[1], num(i, "a", r[2]), num(i, "m", r[3])]))}<p>Pagina 1 di 1</p>${finestre}`,
+      ${tabella(["Ambito", "Tariffa", "Abbinamento Automatico", "Abbinamento Manuale"], SALDO.map((r, i) => [r[0], r[1], num(i, "a", r[2]), num(i, "m", r[3])]))}<p>Pagina 1 di ${ctx.opzioni.piuPagine ? 2 : 1}</p>${ctx.opzioni.piuPagine ? `<button type="button">Pagina successiva</button>` : ""}${finestre}`,
     ),
   };
 }
@@ -484,8 +567,26 @@ export function botRoute(ctx: BotFintoCtx): BotFintoRisposta | null {
   }
   if (path === "/web/portale-automobilista/accesso-ai-servizi" || path === AREA) return { status: 200, html: areaRiservata(path === AREA ? ctx.query.has("servizi") : true) };
   if (path === "/sistema-pagamenti/" || path === "/sistema-pagamenti") return { status: 200, html: pagamenti("Portale Pagamenti", "<p>Tariffe Veloci</p>") };
-  if (path === PAGAMENTI_BOT.verifica) return verificaPagamenti();
+  if (path === PAGAMENTI_BOT.verifica) return verificaPagamenti(ctx);
   if (path === PAGAMENTI_BOT.miei) return mieiPagamenti(ctx);
+  // [VERO 24/12] Colonne e paginazione vere (sul vero 0 elementi, «Pagina0 di 0»); una riga inventata [FINTO].
+  if (path === PAGAMENTI_BOT.iuv)
+    return {
+      status: 200,
+      html: pagamenti(
+        "IUV Disaggregati",
+        `<p>Attraverso questa pagina è possibile visualizzare gli IUV disaggregati ancora disponibili</p>${tabella(["Codice Iuv", "Tipo di Incasso", "Importo", "Data Pagamento"], [["000000000000000001", "N001", "16,00", "20/12/2026"]])}<button>Inizio</button><button>Pagina precedente</button><span>Pagina 1 di 1</span><button>Pagina successiva</button><button>Fine</button>`,
+      ),
+    };
+  // [VERO 24/12] «Lista delle tariffe» chiede un CAPTCHA (l'immagine si genera con un POST, che la guardia blocca).
+  if (path === PAGAMENTI_BOT.tariffario)
+    return {
+      status: 200,
+      html: pagamenti(
+        "Lista delle tariffe",
+        `<p>Verifica il captcha per poter visualizzare la lista delle tariffe</p><img id="captcha-img" src="/pagamenti/noauth/captcha/image" alt="captcha"><input name="captcha" type="text"><button type="button">Verifica</button>`,
+      ),
+    };
   if (path.startsWith("/sistema-pagamenti/")) {
     if (method === "POST") ctx.scritture.push(path);
     return { status: 200, html: pagamenti("Pagina", "<p>Pagina non usata dal bot</p>") };
@@ -508,6 +609,9 @@ export function botRoute(ctx: BotFintoCtx): BotFintoRisposta | null {
   if (path === SUPE_BOT.dettaglioPrenotazione) return dettaglioPrenotazione(ctx);
   if (path === SUPE_BOT.nuovaPrenotazione) return nuovaPrenotazione(ctx);
   if (path === SUPE_BOT.verbaliSvolti) return verbaliSvolti(ctx);
+  if (path === SUPE_BOT.quizInterne) return sessioniInterne(ctx, false);
+  if (path === SUPE_BOT.guideOrali) return sessioniInterne(ctx, true);
+  if (path === PATENTI_BOT.esercitazioni) return esercitazioni(ctx);
   if (path === PATENTI_BOT.menu) return { status: 200, html: patenti("Richiesta patenti", "<p>Menu</p>") };
   if (path === PATENTI_BOT.richiestaEsame || path === PATENTI_BOT.richiestaEsamePaging) return richiestaEsame(ctx);
   if (path === PATENTI_BOT.prenotazione || path === PATENTI_BOT.prenotazionePaging) return prenotazioniPatente(ctx);
