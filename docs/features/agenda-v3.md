@@ -7,7 +7,7 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
 | File | Cosa fa |
 |------|---------|
 | `AgendaV3Page.tsx` | Toolbar, stato del pannello unico (`detail | move | new | request`), bozza in griglia, `?date=`, `?guideRequestId=` |
-| `Grid.tsx` | Giorno, Settimana con tutti, Settimana di un istruttore. Gesti sul DOM (trascina, allunga, disegna, scorrimento ai bordi, quarti d'ora), `zoom` = altezza righe |
+| `Grid.tsx` | Giorno, Settimana con tutti, Settimana di un istruttore. Gesti sul DOM (trascina, allunga, disegna, scorrimento ai bordi, quarti d'ora), `zoom` = altezza righe, `useHourZoom` = zoom con i gesti |
 | `model.ts` | Dal bootstrap ai blocchi: colori di Aspetto, corsie, fasce fuori disponibilità |
 | `agenda-cache.ts` | Cache per settimana e richieste (bootstrap, `GET /api/autoscuole/agenda/availability`, `GET /api/autoscuole/settings`, in parallelo: niente server action, che Next mette in fila). `prefetchAgenda()` parte dal guscio delle schede prima del codice dell'Agenda; impalcatura dell'ultima visita per lo skeleton (`reglo-agenda-v3-layout`) |
 | `use-agenda-data.ts` | Hook della settimana sopra la cache: settimane vicine, rinfreschi silenziosi, «fuori disponibilità»; al primo caricamento aspetta anche le impostazioni (colori) |
@@ -41,7 +41,8 @@ Agenda del titolare riprogettata da zero (piano `plans/ui/002-agenda-v3.md`, dic
   - «Allievi» di Vista: un allievo per riga (`GridBlock.peopleList`) finché c'è spazio, poi «+N altri»; mai una lista troncata a metà;
   - ore non disponibili: velo grigio pieno (`.off`, dal 24/12/2026 senza diagonali), le ore libere restano bianche;
   - default di Vista per autoscuola: `limits.agendaBlockDetails` (acceso per Macchiavello e Robatto), accende veicolo, allievi e note; la scelta del singolo utente vince.
-  - veicolo (25/12/2026): lo accende anche `agendaShowVehicle` (Aspetto). Da un'ora in su, con le righe al 100%, ha sempre una riga sua sotto l'orario: se coi margini normali non entra, il blocco usa quelli stretti (`squeeze` in `Grid.tsx`); se c'è posto per una riga sola viene prima di «Birilli»/«Strada».
+  - veicolo (25/12/2026): lo accende anche `agendaShowVehicle` (Aspetto). Da un'ora in su, con le righe al 100% (da 50 minuti al 120%, da 45 al 134%), ha sempre una riga sua sotto l'orario: se coi margini normali non entra, il blocco usa quelli stretti (`squeeze` in `Grid.tsx`); se c'è posto per una riga sola viene prima di «Birilli»/«Strada».
+- Zoom delle ore (25/12/2026), solo Agenda v3: pinch sul trackpad, ctrl/cmd + rotella sulla griglia, o «Altezza righe» − / + nel menu «…». Livelli `HOUR_LEVELS` 45 / 64 / 77 / 86 px l'ora (`agenda-cache.ts`): il gesto è continuo e al rilascio si aggancia al più vicino; l'ora sotto il puntatore resta ferma (coi bottoni, quella al centro). Le misure verticali sono in ore (`vh()` = `calc(var(--hh) * …)`): durante il gesto `useHourZoom` scrive solo `--hh` e lo scorrimento, React ridisegna una volta sola a griglia ferma. Quindi in `Grid.tsx` mai `top`/`height` in px calcolati da `HH`. Salvato nel browser con i filtri (`zoom`, rapporto con `HOUR_PX`).
 - Gruppi, nota per allievo (`GroupPanel`, `SeatNote`): sotto ogni partecipante «Aggiungi nota» o la nota in grigio; il tocco apre il campo nella riga (altezza che scorre, 180 ms) e «Salva» scrive `notes` sul posto con `updateAutoscuolaAppointmentDetails`, come il vecchio `GroupLessonManageDialog`.
 - Fix New Drive (22/12/2026):
   - durate di «Nuova guida» e «Gruppo» = quelle configurate (`lessonDurations` in `panel-kit`: istruttore autonomo → `bookingSlotDurations` dell'autoscuola → `BOOKABLE_LESSON_DURATIONS`), dal campo `bookingDurations` del bootstrap; una durata fuori lista compare in fondo già scelta (`durationOptions`);

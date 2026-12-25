@@ -155,6 +155,18 @@ export function prefetchAgenda() {
   }
 }
 
+/* ── zoom delle ore ────────────────────────────────────────────────────── */
+
+/** Altezza di un'ora al 100%. */
+export const HOUR_PX = 64;
+/** I livelli dello zoom (px l'ora): compatto, normale, veicolo da 50 minuti in su, veicolo da 45. */
+export const HOUR_LEVELS = [45, 64, 77, 86];
+/** Il livello più vicino, a rapporto: salire e scendere si sentono uguali. */
+export const nearestLevel = (px: number) => HOUR_LEVELS.reduce((a, b) => (Math.abs(Math.log(b / px)) < Math.abs(Math.log(a / px)) ? b : a));
+/** Il livello dopo (`dir` 1) o prima (−1); agli estremi resta lì. */
+export const nextLevel = (px: number, dir: 1 | -1) =>
+  HOUR_LEVELS[Math.min(HOUR_LEVELS.length - 1, Math.max(0, HOUR_LEVELS.indexOf(nearestLevel(px)) + dir))];
+
 /* ── impalcatura dell'ultima visita, per lo skeleton ───────────────────── */
 
 /** Impalcatura della griglia: colonne, ore, altezza dell'ora e nomi (che danno la larghezza alle testate). */

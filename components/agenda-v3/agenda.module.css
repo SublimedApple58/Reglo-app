@@ -1132,7 +1132,8 @@
   transition:
     transform 200ms var(--ease),
     box-shadow 200ms var(--ease),
-    opacity 200ms var(--ease);
+    opacity 200ms var(--ease),
+    padding 180ms var(--ease);
 }
 .ev:hover {
   box-shadow: var(--sh-ev-up);
@@ -1161,6 +1162,10 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+/* riga comparsa con lo zoom */
+.evDin {
+  animation: evIn 180ms var(--ease) both;
 }
 .tight {
   padding-block: 5px;

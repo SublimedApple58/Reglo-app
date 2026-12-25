@@ -24,6 +24,7 @@ import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, 
 import { FilterChecklist, FilterDialog, FilterMenuButton, type FilterEntry } from "./filter-menu";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { TIME_FIELD } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { HOUR_LEVELS, HOUR_PX, nearestLevel, nextLevel } from "./agenda-cache";
 import { hm, type GridBlock, type WeekModel } from "./model";
 import type { AgendaSettings } from "./use-agenda-data";
 import type { Boot } from "./panel-kit";
@@ -79,7 +80,8 @@ export function readFilters(): Filters {
       days: days.length ? days : DEFAULT_FILTERS.days,
       startHour: sh,
       endHour: eh,
-      zoom: typeof p.zoom === "number" && p.zoom >= 0.6 && p.zoom <= 1.6 ? p.zoom : 1,
+      // sempre su un livello: le percentuali salvate prima dei livelli vanno al più vicino
+      zoom: typeof p.zoom === "number" && p.zoom >= 0.6 && p.zoom <= 1.6 ? nearestLevel(p.zoom * HOUR_PX) / HOUR_PX : 1,
       blockVeh: typeof p.blockVeh === "boolean" ? p.blockVeh : undefined,
       blockPeople: typeof p.blockPeople === "boolean" ? p.blockPeople : undefined,
       blockNotes: typeof p.blockNotes === "boolean" ? p.blockNotes : undefined,
@@ -437,7 +439,8 @@ export function AgendaMenu({
   onClose: () => void;
   anchor: React.RefObject<HTMLElement | null>;
   zoom: number;
-  onZoom: (z: number) => void;
+  /** Un livello su o giù: la griglia si anima da sé e poi salva. */
+  onZoom: (dir: 1 | -1) => void;
   onDayNote: () => void;
   onHoliday: () => void;
   onPrint: () => void;
@@ -450,7 +453,14 @@ export function AgendaMenu({
     onClose();
     fn();
   };
-  const pct = Math.round(zoom * 100);
+  // il numero cambia al tocco, la preferenza arriva a griglia ferma
+  const [level, setLevel] = React.useState(() => nearestLevel(zoom * HOUR_PX));
+  React.useEffect(() => setLevel(nearestLevel(zoom * HOUR_PX)), [zoom]);
+  const pct = Math.round((level / HOUR_PX) * 100);
+  const step = (dir: 1 | -1) => () => {
+    setLevel(nextLevel(level, dir));
+    onZoom(dir);
+  };
   return (
     <Menu open={open} onClose={onClose} anchor={anchor}>
       <MenuItem icon={mIco(<path d="M6 4h9l3 3v13H6zM9 10h6M9 14h6" />)} sub="Un promemoria in testa al giorno" onClick={go(onDayNote)}>
@@ -473,13 +483,13 @@ export function AgendaMenu({
         icon={mIco(<path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4" />)}
         trailing={
           <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            <IconBtn label="Righe più basse" style={{ width: 36, height: 36 }} disabled={pct <= 60} onClick={() => onZoom(Math.max(0.6, Math.round((zoom - 0.1) * 10) / 10))}>
+            <IconBtn label="Righe più basse" style={{ width: 36, height: 36 }} disabled={level === HOUR_LEVELS[0]} onClick={step(-1)}>
               −
             </IconBtn>
             <span className={s.num} style={{ width: 44, textAlign: "center" }}>
               {pct}%
             </span>
-            <IconBtn label="Righe più alte" style={{ width: 36, height: 36 }} disabled={pct >= 160} onClick={() => onZoom(Math.min(1.6, Math.round((zoom + 0.1) * 10) / 10))}>
+            <IconBtn label="Righe più alte" style={{ width: 36, height: 36 }} disabled={level === HOUR_LEVELS[HOUR_LEVELS.length - 1]} onClick={step(1)}>
               +
             </IconBtn>
           </span>

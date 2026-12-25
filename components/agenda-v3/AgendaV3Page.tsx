@@ -85,6 +85,8 @@ export function AgendaV3Page() {
     saveFilters(f);
   }, []);
 
+  const stepZoom = React.useRef<((dir: 1 | -1) => void) | null>(null);
+
   // il Giorno legge la settimana a cui appartiene; la Settimana di domenica guarda avanti
   // («7 giorni da oggi»: la settimana parte dal giorno in vista)
   const dataFromKey = ymd(view === "day" ? mondayOf(anchor) : filters.weekMode === "rolling" ? startOfDay(anchor) : weekStartFor(anchor));
@@ -345,6 +347,8 @@ export function AgendaV3Page() {
             onDraw={onDraw}
             onDraftChange={onDraftChange}
             zoom={filters.zoom}
+            onZoom={(zoom) => setFilters({ ...filters, zoom })}
+            stepZoom={stepZoom}
             details={blockDetailsMask(filters, settings?.agendaBlockDetails === true, vehicleOnBlocks)}
           />
         </SkeletonSwap>
@@ -355,7 +359,7 @@ export function AgendaV3Page() {
         onClose={() => setMenuOpen(false)}
         anchor={moreRef}
         zoom={filters.zoom}
-        onZoom={(zoom) => setFilters({ ...filters, zoom })}
+        onZoom={(dir) => stepZoom.current?.(dir)}
         onDayNote={() => setSheet("note")}
         onHoliday={() => setSheet("holiday")}
         onPrint={() => {

@@ -16,13 +16,18 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
-import { CW_DAY, CW_WEEK, DAY_GAP, HCW, dayName, fitColumns } from "./agenda-cache";
+import { CW_DAY, CW_WEEK, DAY_GAP, HCW, HOUR_LEVELS, HOUR_PX, dayName, fitColumns, nearestLevel, nextLevel } from "./agenda-cache";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
 
-/** Altezza di un'ora in px: 64 × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
-let HH = 64;
+/** Altezza di un'ora in px: `HOUR_PX` × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
+let HH = HOUR_PX;
+/**
+ * Misure verticali in ore, non in px: durante lo zoom cambia solo `--hh` sulla griglia e il browser
+ * sposta tutto da sé, senza un render di React.
+ */
+const vh = (minutes: number, px = 0) => `calc(var(--hh) * ${minutes / 60}${px ? ` ${px < 0 ? "-" : "+"} ${Math.abs(px)}px` : ""})`;
 const CW_ONE = 180;
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
 
@@ -41,8 +46,12 @@ const KIND_CLASS: Partial<Record<GridBlock["kind"], string>> = {
 type Origin = { x: number; y: number };
 
 export type GridProps = {
-  /** «Altezza righe» (1 = 64 px l'ora). */
+  /** «Altezza righe» (1 = `HOUR_PX` px l'ora). */
   zoom?: number;
+  /** Fine di uno zoom (gesto o − / +): il livello scelto, in rapporto a `HOUR_PX`. */
+  onZoom?: (zoom: number) => void;
+  /** La griglia ci mette la funzione dei bottoni − / +. */
+  stepZoom?: React.MutableRefObject<((dir: 1 | -1) => void) | null>;
   /** Righe in più nei blocchi (Filtri → Vista), maschera: 1 veicolo, 2 allievi, 4 note. */
   details?: number;
   view: GridView;
@@ -134,8 +143,8 @@ function settle(v: HTMLElement) {
 /** Larghezza del pannello laterale: il blocco toccato non deve finirci sotto. */
 const PANEL_W = 440;
 
-export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange, zoom = 1, details = 0 }: GridProps) {
-  HH = Math.round(64 * zoom);
+export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange, zoom = 1, onZoom, stepZoom, details = 0 }: GridProps) {
+  HH = Math.round(HOUR_PX * zoom);
   DETAILS = details;
   const refs = {
     day: React.useRef<HTMLDivElement>(null),
@@ -178,6 +187,9 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
     return () => ro.disconnect();
   }, [perDay]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  /** Zoom in corso (gesto o scatto al livello): niente trascinamenti finché la griglia non è ferma. */
+  const zooming = useHourZoom({ refs, view, committed: HH, onZoom, stepZoom });
+
   /* tocco su un blocco: un solo ascoltatore per vista, niente handler per blocco */
   const onViewClick = React.useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     if (suppressClick.current) {
@@ -207,7 +219,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
 
   /* ── gesti (src/agenda.html): trascina, allunga, disegna; bozza sul DOM durante il gesto ── */
   const onViewPointerDown = React.useCallback((e: React.PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0 || e.pointerType === "touch") return;
+    if (e.button !== 0 || e.pointerType === "touch" || zooming.current) return;
     const viewEl = e.currentTarget;
     const target = e.target as HTMLElement;
     const L = latest.current;
@@ -470,6 +482,7 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   }, [weekKey, model]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const cols = model?.columns ?? [];
+  // le viste non lo leggono: serve a ridisegnarle quando cambiano le ore o il livello
   const H = ((model?.h1 ?? 21) - h0) * HH;
 
   return (
@@ -490,6 +503,167 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   );
 }
 
+/* ── zoom delle ore: pinch sul trackpad, ctrl/cmd + rotella, − / + ─────── */
+
+const MIN_HOUR = HOUR_LEVELS[0];
+const MAX_HOUR = HOUR_LEVELS[HOUR_LEVELS.length - 1];
+/** Quanto può valere un solo evento di rotella: uno scatto del mouse = un livello, il pinch resta fine. */
+const WHEEL_CAP = 18;
+/** La rotella non dice quando finisce: dopo questa pausa la griglia si aggancia. */
+const WHEEL_IDLE = 140;
+const SNAP_MS = 200;
+
+/**
+ * Durante il gesto si scrive solo `--hh` sulla griglia in vista (al più una volta per fotogramma) e lo
+ * scorrimento che tiene ferma l'ora sotto il puntatore. Al rilascio si scivola sul livello più vicino e
+ * solo allora React ridisegna i blocchi, già alla misura giusta.
+ */
+function useHourZoom({
+  refs,
+  view,
+  committed,
+  onZoom,
+  stepZoom,
+}: {
+  refs: Record<GridView, React.RefObject<HTMLDivElement | null>>;
+  view: GridView;
+  committed: number;
+  onZoom?: (zoom: number) => void;
+  stepZoom?: React.MutableRefObject<((dir: 1 | -1) => void) | null>;
+}) {
+  const busy = React.useRef(false);
+  const last = React.useRef({ committed, onZoom });
+  last.current = { committed, onZoom };
+  React.useEffect(() => {
+    const viewEl = refs[view].current;
+    const cal = viewEl?.firstElementChild as HTMLElement | null;
+    if (!viewEl || !cal) return;
+    let hh = 0;
+    /** Livello verso cui si sta scivolando (i tocchi ripetuti su + partono da lì). */
+    let target: number | null = null;
+    /** Punto fermo: `y` nel riquadro, `hour` l'ora che ci sta sotto. */
+    let anchor = { y: 0, hour: 0 };
+    let raf = 0;
+    let idle = 0;
+
+    const headH = () => (cal.firstElementChild as HTMLElement).offsetHeight;
+    const hold = (y: number) => {
+      anchor = { y, hour: (viewEl.scrollTop + y - headH()) / hh };
+    };
+    const paint = () => {
+      const head = headH();
+      cal.style.setProperty("--hh", `${hh}px`);
+      viewEl.scrollTop = head + anchor.hour * hh - anchor.y;
+    };
+    const begin = (y: number) => {
+      const fresh = !busy.current;
+      if (fresh) {
+        busy.current = true;
+        hh = last.current.committed;
+      }
+      if (target !== null) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        target = null;
+      }
+      if (fresh || Math.abs(y - anchor.y) > 2) hold(y);
+    };
+    const schedule = () => {
+      raf ||= requestAnimationFrame(() => {
+        raf = 0;
+        paint();
+      });
+    };
+    const glide = (to: number) => {
+      window.clearTimeout(idle);
+      cancelAnimationFrame(raf);
+      target = to;
+      const from = hh;
+      let t0 = 0;
+      const frame = (t: number) => {
+        t0 ||= t;
+        const k = Math.min(1, (t - t0) / SNAP_MS);
+        hh = from + (to - from) * (1 - (1 - k) ** 3);
+        paint();
+        if (k < 1) {
+          raf = requestAnimationFrame(frame);
+          return;
+        }
+        raf = 0;
+        target = null;
+        busy.current = false;
+        if (to !== last.current.committed) last.current.onZoom?.(to / HOUR_PX);
+      };
+      raf = requestAnimationFrame(frame);
+    };
+    const release = () => glide(nearestLevel(hh));
+    const clamp = (px: number) => Math.min(MAX_HOUR, Math.max(MIN_HOUR, px));
+    const yOf = (clientY: number) => clientY - viewEl.getBoundingClientRect().top;
+    /** Un trascinamento in corso ha la precedenza. */
+    const dragging = () => document.body.classList.contains(s.gesturing);
+
+    // il pinch del trackpad arriva come rotella con ctrl (Chrome, Edge, Firefox)
+    const onWheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      if (dragging()) return;
+      begin(yOf(e.clientY));
+      const d = Math.max(-WHEEL_CAP, Math.min(WHEEL_CAP, e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY));
+      hh = clamp(hh * Math.exp(-d / 100));
+      schedule();
+      window.clearTimeout(idle);
+      idle = window.setTimeout(release, WHEEL_IDLE);
+    };
+    // Safari: il pinch ha i suoi eventi, con la scala dall'inizio del gesto
+    let base = 0;
+    const onGestureStart = (e: Event) => {
+      e.preventDefault();
+      base = 0;
+      if (dragging()) return;
+      begin(yOf((e as MouseEvent).clientY));
+      base = hh;
+    };
+    const onGestureChange = (e: Event) => {
+      e.preventDefault();
+      if (!base) return;
+      hh = clamp(base * (e as Event & { scale: number }).scale);
+      schedule();
+    };
+    const onGestureEnd = (e: Event) => {
+      e.preventDefault();
+      if (base) release();
+      base = 0;
+    };
+    viewEl.addEventListener("wheel", onWheel, { passive: false });
+    // solo trackpad: al tocco il pinch resta quello del telefono
+    const trackpad = window.matchMedia("(pointer: fine)").matches;
+    if (trackpad) {
+      viewEl.addEventListener("gesturestart", onGestureStart);
+      viewEl.addEventListener("gesturechange", onGestureChange);
+      viewEl.addEventListener("gestureend", onGestureEnd);
+    }
+    // − / +: resta ferma l'ora al centro
+    if (stepZoom)
+      stepZoom.current = (dir) => {
+        const from = target ?? (busy.current ? hh : last.current.committed);
+        begin((viewEl.clientHeight + headH()) / 2);
+        glide(nextLevel(from, dir));
+      };
+    return () => {
+      viewEl.removeEventListener("wheel", onWheel);
+      viewEl.removeEventListener("gesturestart", onGestureStart);
+      viewEl.removeEventListener("gesturechange", onGestureChange);
+      viewEl.removeEventListener("gestureend", onGestureEnd);
+      window.clearTimeout(idle);
+      cancelAnimationFrame(raf);
+      // vista cambiata a metà zoom: si torna alla misura salvata
+      if (busy.current) cal.style.setProperty("--hh", `${last.current.committed}px`);
+      busy.current = false;
+    };
+  }, [view]); // eslint-disable-line react-hooks/exhaustive-deps
+  return busy;
+}
+
 /* ── pezzi comuni ─────────────────────────────────────────────────────── */
 
 const nowMinOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
@@ -501,16 +675,16 @@ function HourCol({ h0, h1, now }: { h0: number; h1: number; now: Date | null }) 
   for (let x = h0 + 1; x < h1; x++) {
     if (showNow && Math.abs(x * 60 - nowMin!) < 18) continue;
     labels.push(
-      <span key={x} className={s.num} style={{ top: (x - h0) * HH }}>
+      <span key={x} className={s.num} style={{ top: vh((x - h0) * 60) }}>
         {x}:00
       </span>,
     );
   }
   return (
-    <div className={s.hcol} style={{ height: (h1 - h0) * HH }}>
+    <div className={s.hcol} style={{ height: vh((h1 - h0) * 60) }}>
       {labels}
       {showNow && (
-        <span className={cn(s.num, s.nowT)} style={{ top: ((nowMin! - h0 * 60) / 60) * HH }}>
+        <span className={cn(s.num, s.nowT)} style={{ top: vh(nowMin! - h0 * 60) }}>
           {hm(nowMin!)}
         </span>
       )}
@@ -522,7 +696,8 @@ function NowLine({ h0, h1, now }: { h0: number; h1: number; now: Date }) {
   const m = nowMinOf(now);
   if (m < h0 * 60 || m > h1 * 60) return null;
   // al pixel intero: su una frazione il filo da 1,5 px cambierebbe spessore da un minuto all'altro
-  return <div className={s.nowL} style={{ top: Math.round(((m - h0 * 60) / 60) * HH) }} />;
+  const at = ((m - h0 * 60) / 60) * HH;
+  return <div className={s.nowL} style={{ top: vh(m - h0 * 60, Math.round(at) - at) }} />;
 }
 
 // `H` non si legge: c'è perché il blocco si ridisegni quando cambia l'altezza delle righe
@@ -560,8 +735,8 @@ function detailLines(b: GridBlock, room: number): Line[] {
 
 // `H` e `D` non si leggono: ci sono perché il blocco si ridisegni quando cambiano altezza righe e righe in più
 const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: number; compact: boolean; H: number; D: number }) {
-  const top = ((Math.max(b.startMin, h0 * 60) - h0 * 60) / 60) * HH;
-  const height = Math.max(18, ((b.endMin - Math.max(b.startMin, h0 * 60)) / 60) * HH);
+  const from = Math.max(b.startMin, h0 * 60);
+  const height = Math.max(18, ((b.endMin - from) / 60) * HH);
   const short = b.endMin - b.startMin <= 30;
   // sotto i 26 px non ci stanno due righe: solo il titolo, centrato, mai lettere tagliate a metà
   const tiny = height - 3 < 26;
@@ -576,9 +751,15 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   const wanted = DETAILS & 1 && b.vehicle ? (b.motoType ? 2 : 1) : 0;
   const squeeze = !short && !tight && Math.floor(room / DETAIL_LINE) < wanted && Math.floor((room + 6) / DETAIL_LINE) > Math.max(0, Math.floor(room / DETAIL_LINE));
   if (squeeze) room += 6;
+  const details = !tiny && !short ? detailLines(b, room) : [];
+  // le righe che si aggiungono dopo lo zoom entrano in dissolvenza; quelle del primo disegno col blocco
+  const shown = React.useRef(details.length);
+  React.useEffect(() => {
+    shown.current = details.length;
+  }, [details.length]);
   const style: React.CSSProperties & { "--t"?: string; "--auto"?: string } = {
-    top: top + 1,
-    height: height - 3,
+    top: vh(from - h0 * 60, 1),
+    height: `max(15px, ${vh(b.endMin - from, -3)})`,
     ...(b.tint && !KIND_CLASS[b.kind] ? { background: vividColor(b.tint), "--t": b.tint } : null),
     ...(b.ring ? { "--auto": b.ring } : null),
     ...(lanes
@@ -607,8 +788,8 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, compact ? (b.license?.length ?? 0) > 1 && s.evTag : s.num)}>{timeLine(b, compact)}</div>}
-      {!tiny && !short && detailLines(b, room).map((line, i) => (
-        <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
+      {details.map((line, i) => (
+        <div key={i} className={cn(s.evD, line.moto && s.evMoto, i >= shown.current && s.evDin)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
           {line.text}
         </div>
@@ -649,13 +830,13 @@ const Col = React.memo(function Col({
   const blocks = React.useMemo(() => capLanes(raw ?? [], compact ? 2 : 4), [raw, compact]);
   const off = model?.off?.get(`${id}|${d.ymd}`) ?? (model?.off ? [[0, 24 * 60] as [number, number]] : []);
   return (
-    <div className={cn(s.col, d.holiday && s.holiday)} style={{ height: H }} data-cell={`${id}|${d.ymd}`}>
+    <div className={cn(s.col, d.holiday && s.holiday)} style={{ height: vh((h1 - h0) * 60) }} data-cell={`${id}|${d.ymd}`}>
       {!d.holiday &&
         off.map(([a, b]) => {
           const top = Math.max(a, h0 * 60);
           const bot = Math.min(b, h1 * 60);
           if (bot <= top) return null;
-          return <div key={a} className={s.off} style={{ top: ((top - h0 * 60) / 60) * HH, height: ((bot - top) / 60) * HH }} />;
+          return <div key={a} className={s.off} style={{ top: vh(top - h0 * 60), height: vh(bot - top) }} />;
         })}
       {blocks.map((b) => (
         <Block key={b.key} b={b} h0={h0} compact={compact} H={H} D={DETAILS} />
@@ -667,11 +848,9 @@ const Col = React.memo(function Col({
 
 /** La bozza grigia ferma: si trascina, si allunga dal bordo basso. */
 function DraftBlock({ d, h0, compact }: { d: Draft; h0: number; compact: boolean }) {
-  const top = ((d.startMin - h0 * 60) / 60) * HH;
-  const height = ((d.endMin - d.startMin) / 60) * HH;
-  const tiny = height - 3 < 26;
+  const tiny = ((d.endMin - d.startMin) / 60) * HH - 3 < 26;
   return (
-    <div className={cn(s.ev, s.draft, d.endMin - d.startMin <= 30 && s.short, tiny && s.tiny)} style={{ top: top + 1, height: height - 3 }} data-draft="1">
+    <div className={cn(s.ev, s.draft, d.endMin - d.startMin <= 30 && s.short, tiny && s.tiny)} style={{ top: vh(d.startMin - h0 * 60, 1), height: vh(d.endMin - d.startMin, -3) }} data-draft="1">
       <div className={s.evN}>{d.title}</div>
       {!tiny && <div className={cn(s.evS, s.num)}>{compact ? tightRange(`${hm(d.startMin)} – ${hm(d.endMin)}`) : `${hm(d.startMin)} – ${hm(d.endMin)}`}</div>}
       <span className={s.rz} data-rz="1" />
