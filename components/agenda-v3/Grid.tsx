@@ -534,6 +534,8 @@ function detailLines(b: GridBlock, room: number): Line[] {
   let n = Math.floor(room / DETAIL_LINE);
   if (n <= 0) return [];
   const lines: Line[] = [];
+  // una riga sola: se è acceso, il veicolo viene prima di tutto
+  if (n === 1 && DETAILS & 1 && b.vehicle) return [{ text: b.vehicle }];
   // Birilli / Strada: sempre, sulle guide moto col tipo impostato
   if (b.motoType) {
     lines.push({ text: MOTO_LESSON_TYPE_LABELS[b.motoType], moto: b.motoType });
@@ -569,6 +571,11 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // sotto i 50 px due righe entrano solo coi margini stretti
   const tight = !short && height < 50;
   const text = compact ? 14 + 17 + 16 : 16 + 18 + 17;
+  // veicolo acceso (blocco da un'ora): se coi margini stretti entra la sua riga, si stringono quelli
+  let room = height - 3 - text;
+  const wanted = DETAILS & 1 && b.vehicle ? (b.motoType ? 2 : 1) : 0;
+  const squeeze = !short && !tight && Math.floor(room / DETAIL_LINE) < wanted && Math.floor((room + 6) / DETAIL_LINE) > Math.max(0, Math.floor(room / DETAIL_LINE));
+  if (squeeze) room += 6;
   const style: React.CSSProperties & { "--t"?: string; "--auto"?: string } = {
     top: top + 1,
     height: height - 3,
@@ -584,7 +591,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   };
   return (
     <div
-      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, tight && s.tight, tiny && s.tiny, b.ring && s.auto)}
+      className={cn(s.ev, s.evIn, KIND_CLASS[b.kind], b.outside && s.kFuori, short && s.short, (tight || squeeze) && s.tight, tiny && s.tiny, b.ring && s.auto)}
       style={style}
       data-ids={b.appointmentIds.join(",") || undefined}
       data-key={b.baseKey}
@@ -600,7 +607,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     >
       <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
       {!tiny && <div className={cn(s.evS, compact ? (b.license?.length ?? 0) > 1 && s.evTag : s.num)}>{timeLine(b, compact)}</div>}
-      {!tiny && !short && detailLines(b, height - 3 - text).map((line, i) => (
+      {!tiny && !short && detailLines(b, room).map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
           {line.text}

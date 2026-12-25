@@ -99,6 +99,8 @@ export function AgendaV3Page() {
     await Promise.all([reloadLate(), reloadWeek()]);
   }, [reloadLate, reloadWeek]);
   const data = week?.boot ?? null;
+  // veicolo nei blocchi: lo accendono «Veicolo nei blocchi» (Aspetto) o il default di Vista dell'autoscuola
+  const vehicleOnBlocks = settings?.agendaShowVehicle === true || settings?.agendaBlockDetails === true;
   if (data) registerInstructorColors(data.instructors);
   const nameOrder = useStudentNameOrder();
   const lastColumns = React.useRef<Column[]>([]);
@@ -302,6 +304,7 @@ export function AgendaV3Page() {
           vehicles={data?.vehiclesEnabled === false ? [] : data?.vehicles ?? []}
           countFor={(f) => applyFilters(fullModel, data, f, deferredQuery).count}
           blockDefault={settings?.agendaBlockDetails === true}
+          vehicleDefault={vehicleOnBlocks}
         />
         <IconBtn label="Altro" ref={moreRef} onClick={() => setMenuOpen((o) => !o)}>
           <IcoDots />
@@ -342,7 +345,7 @@ export function AgendaV3Page() {
             onDraw={onDraw}
             onDraftChange={onDraftChange}
             zoom={filters.zoom}
-            details={blockDetailsMask(filters, settings?.agendaBlockDetails === true)}
+            details={blockDetailsMask(filters, settings?.agendaBlockDetails === true, vehicleOnBlocks)}
           />
         </SkeletonSwap>
       </div>

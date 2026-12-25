@@ -1196,6 +1196,8 @@ export function AutoscuoleAgendaPage({
   const agendaZoomFactor = agendaZoom;
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const PIXELS_PER_MINUTE = BASE_PIXELS_PER_MINUTE * agendaZoomFactor;
+  /** A schermo intero il testo dei blocchi cresce con lo zoom (`--agenda-fs-scale`). */
+  const blockTextScale = isAgendaFullscreen ? Math.max(AGENDA_FS_SCALE_MIN, agendaZoomFactor) : 1;
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const calendarHeight = totalMinutes * PIXELS_PER_MINUTE;
   const agendaFrameClass = isAgendaFullscreen
@@ -5299,7 +5301,18 @@ export function AutoscuoleAgendaPage({
                           const hasNotesInstr = noteTextInstr.length > 0;
                           // Righe di nota che entrano nello spazio residuo del blocco
                           // (multi-riga fino a riempire; "…" solo su ciò che non ci sta).
-                          const headerPxInstr = 14 + 11 + (!isCompact && licenseTag ? 12 : 0) + (!isCompact && vehicleLabelInstr ? 11 : 0) + (motoTypeLabelInstr ? 20 : 0) + 6;
+                          // Il veicolo ha la sua riga ogni volta che ci sta intera (dopo
+                          // nome e orario); la patente la tiene se entra anche lei, altrimenti
+                          // va sulla riga dell'orario.
+                          const vehicleNeedInstr =
+                            (isCompact ? 4 : 8) +
+                            (12.5 + 10 + 10.7 + (consortiumStatusLabel(item.status, statusMeta) ? 11.25 : 0)) * blockTextScale;
+                          const showVehicleRowInstr = Boolean(vehicleLabelInstr) && vehicleNeedInstr <= height;
+                          const showLicenseRowInstr =
+                            !isCompact &&
+                            Boolean(licenseTag) &&
+                            (!showVehicleRowInstr || vehicleNeedInstr + 11.25 * blockTextScale <= height);
+                          const headerPxInstr = 14 + 11 + (showLicenseRowInstr ? 12 : 0) + (showVehicleRowInstr ? 11 : 0) + (motoTypeLabelInstr ? 20 : 0) + 6;
                           // REG-764: se non entra nemmeno una riga la nota non si mostra (resta
                           // al passaggio del mouse): prima schiacciava la riga dell'orario.
                           const noteFillLinesInstr = hasNotesInstr ? Math.max(0, Math.floor((height - headerPxInstr) / 10)) : 0;
@@ -5355,11 +5368,11 @@ export function AutoscuoleAgendaPage({
                                       {sharedWithInstr.length ? <Link2 className="size-2.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
                                       <span className="truncate">{isExamInstr ? "🎓 " : ""}{isGroupLessonInstr ? item.student.firstName : formatStudentNameShort(item.student, studentNameOrder)}</span>
                                     </div>
-                                    <div className={cn("shrink-0 text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{isCompact && licenseTag ? ` · ${licenseTag}` : ""}{isCompact && vehicleLabelInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
-                                    {!isCompact && licenseTag ? (
+                                    <div className={cn("shrink-0 text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{licenseTag && !showLicenseRowInstr ? ` · ${licenseTag}` : ""}{vehicleLabelInstr && !showVehicleRowInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
+                                    {showLicenseRowInstr ? (
                                       <div className={cn("text-[9px] font-semibold truncate", isExamInstr ? "text-violet-700" : "text-foreground/70")}>Patente {licenseTag}</div>
                                     ) : null}
-                                    {!isCompact && vehicleLabelInstr ? (
+                                    {showVehicleRowInstr ? (
                                       <div className={cn("truncate text-[8.5px] font-medium", isExamInstr ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>{vehicleLabelInstr}</div>
                                     ) : null}
                                     {motoTypeLabelInstr ? (
@@ -5899,8 +5912,20 @@ export function AutoscuoleAgendaPage({
                       // entrano: orario, patente/veicolo, colleghi, tipo moto, nota.
                       // La prima che non entra chiude la fila (mai righe a metà). Le
                       // altezze sono quelle delle righe qui sotto (leading-tight).
-                      const padYDay = isTinyDay ? 0 : height < 44 ? 6 : isCompact ? 12 : 16;
-                      const gapDay = isCompact ? 2 : 4;
+                      // Il veicolo ha una riga sua, prima della patente: se coi margini
+                      // normali non entrano tutte e due, il blocco usa quelli stretti; se
+                      // non basta, la patente va sulla riga dell'orario.
+                      const rowsNeedDay = (padY: number, gap: number, withLicense: boolean) =>
+                        padY +
+                        gap * (withLicense ? 3 : 2) +
+                        ((isCompact ? 12.5 : 13.75) + 13.75 + 12.5 + (withLicense ? 12.5 : 0)) * blockTextScale;
+                      const ownLicenseDay = !isCompact && Boolean(licenseTag);
+                      const snugDay =
+                        isCompact || (Boolean(vehicleLabelDay) && rowsNeedDay(16, 4, ownLicenseDay) > height + 0.5);
+                      const padYDay = isTinyDay ? 0 : height < 44 ? 6 : snugDay ? 12 : 16;
+                      const gapDay = snugDay ? 2 : 4;
+                      const showVehicleRowDay =
+                        Boolean(vehicleLabelDay) && rowsNeedDay(padYDay, gapDay, false) <= height + 0.5;
                       const availDay = height - padYDay + 0.5;
                       let usedDay = isCompact ? 12.5 : 13.75;
                       let rowsOpenDay = true;
@@ -5914,14 +5939,15 @@ export function AutoscuoleAgendaPage({
                         return true;
                       };
                       const showTimeDay = takeRowDay(true, 13.75);
-                      const wantsLicenseRowDay = !isCompact && Boolean(licenseTag || vehicleLabelDay);
-                      const showLicenseRowDay = takeRowDay(wantsLicenseRowDay, 12.5);
+                      if (showVehicleRowDay) takeRowDay(true, 12.5);
+                      const showLicenseRowDay =
+                        ownLicenseDay &&
+                        (!showVehicleRowDay || rowsNeedDay(padYDay, gapDay, true) <= height + 0.5) &&
+                        takeRowDay(true, 12.5);
                       const showSharedDay = takeRowDay(sharedWithDay.length > 0, 12.5);
                       const showMotoDay = takeRowDay(Boolean(motoTypeLabelDay), 16);
                       const noteFillLinesDay =
                         hasNotesDay && rowsOpenDay ? Math.max(0, Math.floor((availDay - usedDay - gapDay) / 13.75)) : 0;
-                      // Patente e veicolo senza riga propria stanno su quella dell'orario.
-                      const licenseInlineDay = !showLicenseRowDay;
                       const isPendingAction = pendingEventActionId === item.id;
                       const glTintDay = groupLessonTint(item);
                       // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5951,7 +5977,7 @@ export function AutoscuoleAgendaPage({
                               type="button"
                               className={cn(
                                 "agenda-card group absolute left-1 right-1 z-10 box-border flex flex-col rounded-[10px] text-left text-[11px] transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:z-30",
-                                isTinyDay ? "px-1.5 py-0" : height < 44 ? "px-1.5 py-[3px]" : isCompact ? "p-1.5" : "p-2",
+                                isTinyDay ? "px-1.5 py-0" : height < 44 ? "px-1.5 py-[3px]" : isCompact ? "p-1.5" : snugDay ? "px-2 py-1.5" : "p-2",
                                 isPendingAction ? "pointer-events-none opacity-75" : "",
                                 dayCardClass,
                               )}
@@ -5970,7 +5996,7 @@ export function AutoscuoleAgendaPage({
                                 if (hasNotesDay) setHoveredNoteId((c) => (c === item.id ? null : c));
                               }}
                             >
-                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", !showTimeDay ? "justify-center" : "")}>
+                              <div className={cn("flex h-full flex-col overflow-hidden", snugDay ? "gap-0.5" : "gap-1", !showTimeDay ? "justify-center" : "")}>
                               {isPendingAction ? (
                                 <>
                                   <div className="flex items-center justify-between gap-2">
@@ -5992,21 +6018,18 @@ export function AutoscuoleAgendaPage({
                                     {formatTimeRange(start, end)}
                                     {!isCompact ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
                                     {!isExamDay && !isGroupLessonDay ? ` · ${item.type}` : ""}
-                                    {licenseInlineDay && licenseTag ? ` · ${licenseTag}` : ""}
-                                    {licenseInlineDay && vehicleLabelDay ? ` · ${vehicleLabelDay}` : ""}
+                                    {licenseTag && !showLicenseRowDay ? ` · ${licenseTag}` : ""}
+                                    {vehicleLabelDay && !showVehicleRowDay ? ` · ${vehicleLabelDay}` : ""}
                                   </div>
                                   ) : null}
-                                  {/* Il blocco da un'ora non ha posto per una riga in più:
-                                      il veicolo sta sulla riga della patente. */}
                                   {showLicenseRowDay ? (
                                     <div className={cn("shrink-0 truncate whitespace-nowrap text-[10px] leading-tight", isExamDay ? "text-violet-700" : "text-foreground/70")}>
-                                      {licenseTag ? <span className="font-semibold">Patente {licenseTag}</span> : null}
-                                      {licenseTag && vehicleLabelDay ? <span className="opacity-60"> · </span> : null}
-                                      {vehicleLabelDay ? (
-                                        <span className={cn("font-medium", isExamDay ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>
-                                          {vehicleLabelDay}
-                                        </span>
-                                      ) : null}
+                                      <span className="font-semibold">Patente {licenseTag}</span>
+                                    </div>
+                                  ) : null}
+                                  {showVehicleRowDay ? (
+                                    <div className={cn("shrink-0 truncate whitespace-nowrap text-[10px] font-medium leading-tight", isExamDay ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>
+                                      {vehicleLabelDay}
                                     </div>
                                   ) : null}
                                   {/* REG-585: lo stesso blocco sta anche nella colonna dei colleghi. */}

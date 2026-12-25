@@ -97,8 +97,8 @@ export function saveFilters(f: Filters) {
 }
 
 /** Righe in più nei blocchi (maschera per la griglia): la scelta dell'utente, altrimenti il default dell'autoscuola. */
-export function blockDetailsMask(f: Filters, autoscuolaDefault: boolean) {
-  return ((f.blockVeh ?? autoscuolaDefault) ? 1 : 0) | ((f.blockPeople ?? autoscuolaDefault) ? 2 : 0) | ((f.blockNotes ?? autoscuolaDefault) ? 4 : 0);
+export function blockDetailsMask(f: Filters, autoscuolaDefault: boolean, vehicleDefault: boolean) {
+  return ((f.blockVeh ?? vehicleDefault) ? 1 : 0) | ((f.blockPeople ?? autoscuolaDefault) ? 2 : 0) | ((f.blockNotes ?? autoscuolaDefault) ? 4 : 0);
 }
 
 /** Voci del filtro Tipo: le guide per tipo, poi esami, gruppi, eventi. */
@@ -217,6 +217,7 @@ export function AgendaFilters({
   vehicles,
   countFor,
   blockDefault = false,
+  vehicleDefault = false,
 }: {
   value: Filters;
   onChange: (f: Filters) => void;
@@ -225,6 +226,8 @@ export function AgendaFilters({
   countFor: (f: Filters) => number;
   /** Default dell'autoscuola per le righe dentro i blocchi. */
   blockDefault?: boolean;
+  /** Veicolo nei blocchi: anche «Veicolo nei blocchi» di Aspetto lo accende. */
+  vehicleDefault?: boolean;
 }) {
   const [open, setOpen] = React.useState<FilterKey | null>(null);
   const [shownKey, setShownKey] = React.useState<FilterKey>("ins");
@@ -376,7 +379,7 @@ export function AgendaFilters({
             <div className={s.fsub}>Dentro i blocchi</div>
             <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
               {vehicles.length > 0 && (
-                <Switch checked={draft.blockVeh ?? blockDefault} onChange={(v) => setDraft((d) => ({ ...d, blockVeh: v }))}>
+                <Switch checked={draft.blockVeh ?? vehicleDefault} onChange={(v) => setDraft((d) => ({ ...d, blockVeh: v }))}>
                   Veicolo delle guide
                 </Switch>
               )}

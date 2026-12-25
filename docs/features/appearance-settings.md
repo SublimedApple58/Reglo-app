@@ -85,14 +85,16 @@ una guida moto con altri mezzi diventa «Moto + moto extra + Auto al seguito»
 (`agendaVehicleLabel` in `lib/autoscuole/agenda-vehicle-label.ts`, stessa
 etichetta della home istruttore mobile).
 
-- **Web** (`AutoscuoleAgendaPage`): colonne istruttore della Settimana e vista
-  Giorno, per chiunque apra l'agenda web (titolare e segreteria). Settimana,
-  blocco alto: riga propria sotto «Patente X»; vista Giorno: sulla riga della
-  patente («Patente B · Fiat Panda»), perché nel blocco da un'ora una riga in
-  più non entra; blocco basso (compatto), in entrambe: accodato alla riga
-  dell'orario come la patente. Tooltip (`title`) del blocco con il veicolo in
-  coda. Nella vista «colonne per Veicolo» del consorzio non si ripete (il mezzo
-  è già l'intestazione).
+- **Web**, Agenda v3 (`components/agenda-v3/`): accende la riga «Veicolo delle
+  guide» di Vista (la scelta del singolo utente vince), in tutte e tre le viste.
+- **Web**, agenda di consorzi e affiliate (`AutoscuoleAgendaPage`): colonne
+  istruttore e vista Giorno.
+- In entrambe (25/12/2026) il veicolo ha una riga sua ogni volta che nome, orario
+  e veicolo entrano interi nell'altezza del blocco: a zoom 100% da un'ora in su.
+  Nei blocchi più bassi: v3 solo nome e orario; agenda di consorzi e affiliate,
+  accodato all'orario. Lì la patente ha una riga sua solo se entra anche lei,
+  altrimenti va sulla riga dell'orario. Nella vista «colonne per Veicolo» del
+  consorzio non si ripete (il mezzo è già l'intestazione).
 - **Mobile**: `DayItinerary` (durata · veicolo) e griglia `WeeklyAgendaView`
   (terza riga, solo nei blocchi da un'ora in su). Allievo escluso. Interruttore
   in `Altro → Aspetto agenda`, sezione «Veicolo».
