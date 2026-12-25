@@ -110,3 +110,36 @@ Login al Portale **solo di giorno** (8-20, ora di Roma), mai di notte: alle 1:50
   - **Worker:** stesso lavoro della stessa autoscuola già in coda o in corso = stesso id (`giaInCoda`); due «letture» della stessa autoscuola almeno a `PORTALE_LETTURA_INTERVALLO_MIN` (predefinita 15) l'una dall'altra, altrimenti 429 con `riprovaTraSec`; `POST /sessioni/:companyId/chiudi` chiude la sessione e cancella lo stato salvato (file o DB). Prima di ogni lavoro il worker ricontrolla consenso e credenziali: se mancano chiude e cancella senza toccare il Portale.
   - **Revoca / «Togli credenziali»** (`portale.actions.ts`): dopo la cancellazione nel DB, `closePortaleWorkerSession` dice al worker di chiudere; se il worker non risponde l'azione riesce lo stesso (avviso nel log) e ci pensa il controllo prima del lavoro successivo.
   - **Prova:** test `tests/unit/portale/worker-client.test.ts`, `tests/unit/portale/aggiorna-route.test.ts`, `tests/integration/portale/worker-finto.test.ts` (doppioni, intervallo, chiudi, consenso revocato). Prova dalla UI con `scripts/gestionale/reg882-worker-cattura.mjs`: dev :3882 → pacchetto del worker :8090 (store `file`, DB dev) → Portale finto :3883, dati FINTI su «Fascicolo Prova» con `scripts/gestionale/reg882-worker-prova.ts seed|cleanup`.
+
+## Bot del Portale (piani 015 e 016; SOLO Portale finto, niente login automatici sul vero)
+Regole per chi ci lavora: `lib/portale/CLAUDE.md`. La tabella di copertura ricognizione → codice è nel piano `plans/gestionale/016-bot-allineato-alle-ricognizioni.md`.
+
+| File | Ruolo |
+|---|---|
+| `lib/portale/bot/regole.ts` (puro) | Tasti, link e invii vietati; invii ammessi per nome (`INVII_DEL_BOT`); «nessun dato»; pagina «non è momentaneamente disponibile»; date del Portale; finestre di 7 giorni |
+| `lib/portale/bot/esiti.ts` (puro) | **Catalogo unico** degli esiti (`CodiceEsito`), con causa e azione per chi chiama; esiti del login e del PIN; messaggi noti del Portale |
+| `lib/portale/bot/escalation.ts` | `BotEscalation`: contesto e cattura MASCHERATA per l'agente supervisore |
+| `lib/portale/bot/messaggi.ts` (puro) | Riscontro all'utente per ogni esito (non ancora collegato a schermate) |
+| `lib/portale/bot/pagina.ts`, `ingresso.ts` | Clic, campi, tabelle, messaggi e controlli di ogni pagina; area riservata, ingresso nelle app col PIN, rientro una volta se l'app scade |
+| `lib/portale/bot/esegui.ts` | `eseguiFlussoBot`: un flusso sulla sessione persistente, esito tipizzato con `azione`, `escalation` e `avvisi` |
+| `lib/portale/bot/flussi/servizi.ts` | P0: mappa dei servizi e Info collegamento |
+| `lib/portale/bot/flussi/pagamenti.ts` | P1: Verifica Pagamenti, I miei pagamenti (finestre di 7 giorni), IUV Disaggregati |
+| `lib/portale/bot/flussi/supe.ts` | P2/P3: Situazione Candidati, Sessioni Approvate e dettaglio, Sessioni Quiz Interne, Guide - Orali - Scritti, Pren. Esame da Candidato (5 chiavi), verbali del candidato, anteprima della prenotazione fermata prima di «Conferma» |
+| `lib/portale/bot/flussi/pratica.ts` | P4/P6: Richiesta Esame → Gestione (Marca Operativa, Patente, Codice Fiscale, con Stato Richiesta), dettaglio della pratica senza dati medici, foto e firma, Prenotazione → Gestione, Esercitazioni di Guida |
+| `lib/portale/bot/flussi/verbali.ts` | P7: Verbali Svolti - Cons. |
+| `tests/helpers/portale/portale-finto-bot.ts` | Pagine finte con etichette, percorsi e nomi dei bottoni del vero; trappole di scrittura in `scritture` |
+| `tests/integration/portale/bot-finto.test.ts`, `tests/unit/portale/bot-*.test.ts` | Prove sul finto per ogni flusso, ogni esito e l'escalation |
+
+- **Esiti.** Ogni stop è un `CodiceEsito`:
+  - guasti del Portale (`portale-non-disponibile`, `sistema`, `dettaglio-non-aperto`): si riprova dopo, le credenziali restano intatte;
+  - credenziali, utenza e PIN: stop finché il titolare non interviene;
+  - `blocco` (403): stop di tutto;
+  - errori nostri (`criteri-insufficienti`, `finestra-troppo-lunga`, `vietato`);
+  - `non-prenotabile`: è un dato, non un errore;
+  - all'agente: `escalation`, `captcha`, `login` dal motivo sconosciuto.
+- **Escalation.** Pagina, messaggio o tabella mai visti fermano il bot. La `BotEscalation` contiene:
+  - flusso, motivo e passi mascherati (anche le parole in maiuscolo fuori dal vocabolario del Portale);
+  - percorso, titoli e struttura;
+  - cattura PNG con la pagina coperta, solo in memoria.
+  Consegna con `onEscalation`, senza nessun nuovo tentativo.
+- **Da ricognire sul vero.** Righe di Sessioni Quiz Interne, Guide - Orali - Scritti ed Esercitazioni di Guida: sul vero si sono viste solo vuote, quindi una tabella piena va all'agente. Gli altri punti aperti stanno nel piano 016.

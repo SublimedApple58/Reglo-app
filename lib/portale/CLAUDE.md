@@ -1,0 +1,55 @@
+# lib/portale — regole per chi ci lavora (REG-882)
+
+Collegamento al Portale dell'Automobilista **in sola lettura**. Doc della feature: `docs/features/portale-automobilista.md`.
+Piani: `~/Developer/reglo/plans/gestionale/015-bot-e-agente-supervisore.md` (bot e agente) e `016-bot-allineato-alle-ricognizioni.md` (copertura).
+Ricognizioni del Portale vero: `~/Developer/reglo/plans/gestionale/ricognizione/*.md`.
+
+## Il bot sta SEMPRE al passo con le ricognizioni (decisione 9 del piano 015, Tiziano 25/12/2026)
+- Ogni scoperta di una ricognizione (pagina, percorso, campo, messaggio, esito, errore, caso limite) diventa codice del bot **nello stesso giro**:
+  - flusso in `bot/flussi/*`;
+  - esito nel catalogo `bot/esiti.ts`;
+  - pagina identica nel finto `tests/helpers/portale/portale-finto-bot.ts`;
+  - prova in `tests/integration/portale/bot-finto.test.ts`;
+  - riga nella tabella di copertura del piano 016.
+- Nei commenti ogni passo dice da dove viene: `[VERO gg/mm hh:mm]` se è stato visto sul Portale vero, `[FINTO]` se è provato solo sul finto. Ciò che non si è visto non si inventa: si segnala.
+
+## L'agente interviene solo quando il bot non è competente
+- Il catalogo unico è `bot/esiti.ts` (`CodiceEsito`, `ESITI`). Ogni codice dice la causa e cosa fa chi chiama: `riprova-dopo`, `login-dopo`, `stop-credenziali`, `stop-tutto`, `errore-nostro`, `nessuna`, `agente`.
+- Tutto ciò che non è nel catalogo diventa `escalation`, cioè `BotStop("escalation", …)`:
+  - pagina, voce, bottone, campo o tabella mai visti;
+  - messaggio del Portale fuori da `MESSAGGI_NOTI`;
+  - righe in una tabella le cui colonne si sono viste solo vuote (`risultatiMaiVisti`);
+  - un'eccezione qualsiasi.
+- `eseguiFlussoBot` prepara la `BotEscalation` con la pagina ancora aperta:
+  - flusso, motivo e passi, mascherati;
+  - percorso senza query;
+  - struttura mascherata;
+  - cattura PNG in memoria con la pagina coperta;
+  - la consegna a `onEscalation`.
+- Il bot non improvvisa mai: niente nuovi tentativi né strade diverse. Anche `captcha` e `login` (motivo sconosciuto) vanno all'agente.
+- Le cose «da ricognire» che non bloccano, come le tabelle su più pagine, sono `avvisi` dell'esito. Il bot legge ciò che può e lo dice.
+- Il riscontro all'utente per ogni codice è in `bot/messaggi.ts` (`riscontroBot`). Mai dettagli tecnici nei testi.
+
+## Regole ferme (sempre)
+- Sola lettura:
+  - niente Conferma, invii, modifiche, stampe, esportazioni o pagamenti;
+  - `TASTI_VIETATI`, `LINK_VIETATI`, `INVII_VIETATI` in `bot/regole.ts`;
+  - la rete del browser ammette solo i POST di ricerca e dettaglio per nome (`SEARCH_SUBMIT`, `DETAIL_SUBMIT` in `reader.ts`).
+- Un POST nuovo che non è una ricerca si chiede prima a Tiziano.
+- Solo clic: l'unico indirizzo digitato è la home del Portale (`vaiAreaRiservata` esce dal logo, e con la pagina «non disponibile» torna alla home).
+- Mai «Stampa» o «Ristampa» del Foglio Rosa (chiude la sessione), «Anteprima Patente», «Modifica», «Nuovo rec. credito». Mai «Visualizza» del TT2112 senza un via apposito.
+- Dati: niente nomi, codici fiscali o codici nei log, nei file, nei plans o in chat. I passi riportano solo percorsi e numeri. Le catture si salvano solo mascherate (`catturaMascherata`; il nome dell'autoscuola viene dal Portachiavi).
+- Credenziali e PIN:
+  - le credenziali stanno solo cifrate nel DB (`PortaleCredential`);
+  - il PIN sta solo in memoria o nel Portachiavi;
+  - al primo «credenziali errate» ci si ferma (`stop-credenziali`).
+- Ritmo:
+  - un giro ogni 5–10 minuti sul vero;
+  - al 403 Radware stop di tutto (`blocco`);
+  - con la pagina «non è momentaneamente disponibile» si aspetta (`portale-non-disponibile`, decisione 8): non è un errore di login.
+- Il blocco `~/.reglo-portale/niente-login` ferma i login automatici. I test si lanciano con `HOME=$(mktemp -d)`.
+
+## Prove
+- Unitarie: `npx jest --config jest.unit.config.ts tests/unit/portale`.
+- Finto: `HOME=$(mktemp -d) PLAYWRIGHT_BROWSERS_PATH=~/Library/Caches/ms-playwright npx jest --config jest.integration.config.ts tests/integration/portale/bot-finto.test.ts`. Una suite col browser alla volta.
+- Nel finto ogni scrittura finisce in `f.scritture`, che deve restare vuoto; `altriPost(f)` elenca i POST oltre a login, SSO e PIN.
