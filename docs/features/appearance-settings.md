@@ -90,7 +90,7 @@ etichetta della home istruttore mobile).
 - **Web**, agenda di consorzi e affiliate (`AutoscuoleAgendaPage`): colonne
   istruttore e vista Giorno.
 - In entrambe (25/12/2026) il veicolo ha una riga sua ogni volta che nome, orario
-  e veicolo entrano interi nell'altezza del blocco: a zoom 100% da un'ora in su.
+  e veicolo entrano interi nell'altezza del blocco: a zoom 100% da 45 minuti in su (ora alta 86 px nella v3, 79 nell'altra).
   Nei blocchi più bassi: v3 solo nome e orario; agenda di consorzi e affiliate,
   accodato all'orario. Lì la patente ha una riga sua solo se entra anche lei,
   altrimenti va sulla riga dell'orario. Nella vista «colonne per Veicolo» del

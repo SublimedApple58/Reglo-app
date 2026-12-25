@@ -15,7 +15,7 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 import { SkBar, SkBlock, SkCircle, SkGhost } from "@/components/ui/skeleton-v2";
-import { CW_DAY, CW_WEEK, DAY_GAP, HCW, addDays, dayName, fitColumns, lastLayout, type AgendaLayout } from "./agenda-cache";
+import { HOUR_PX, CW_DAY, CW_WEEK, DAY_GAP, HCW, addDays, dayName, fitColumns, lastLayout, type AgendaLayout } from "./agenda-cache";
 import s from "./agenda.module.css";
 
 // blocchi fantasma fissi (ora d'inizio relativa, durata in ore): sempre gli stessi, niente sfarfallio
@@ -71,8 +71,8 @@ export function AgendaGridSkeleton({
   days: Date[];
   layout?: AgendaLayout;
 }) {
-  const { n, h0, h1, hh, names } = layout ?? lastLayout();
-  const HH = hh ?? 64;
+  const { n, h0, h1, hourPx, names } = layout ?? lastLayout();
+  const HH = hourPx ?? HOUR_PX;
   const H = (h1 - h0) * HH;
   const today = startOfDay(new Date()).getTime();
   const cols = Array.from({ length: view === "one" ? 1 : n }, (_, i) => i);

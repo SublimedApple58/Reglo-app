@@ -16,13 +16,13 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
-import { CW_DAY, CW_WEEK, DAY_GAP, HCW, dayName, fitColumns } from "./agenda-cache";
+import { CW_DAY, CW_WEEK, DAY_GAP, HCW, HOUR_PX, dayName, fitColumns } from "./agenda-cache";
 import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
 
-/** Altezza di un'ora in px: 64 × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
-let HH = 64;
+/** Altezza di un'ora in px: `HOUR_PX` × «Altezza righe» del menu «…». La imposta `Grid` a ogni disegno. */
+let HH = HOUR_PX;
 const CW_ONE = 180;
 const firstName = (n: string) => n.trim().split(/\s+/)[0] ?? n;
 
@@ -41,7 +41,7 @@ const KIND_CLASS: Partial<Record<GridBlock["kind"], string>> = {
 type Origin = { x: number; y: number };
 
 export type GridProps = {
-  /** «Altezza righe» (1 = 64 px l'ora). */
+  /** «Altezza righe» (1 = `HOUR_PX` px l'ora). */
   zoom?: number;
   /** Righe in più nei blocchi (Filtri → Vista), maschera: 1 veicolo, 2 allievi, 4 note. */
   details?: number;
@@ -135,7 +135,7 @@ function settle(v: HTMLElement) {
 const PANEL_W = 440;
 
 export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne, onAll, onBlock, selectedKey, onHoverBlock, draft, liftedKey, onDrop, onDraw, onDraftChange, zoom = 1, details = 0 }: GridProps) {
-  HH = Math.round(64 * zoom);
+  HH = Math.round(HOUR_PX * zoom);
   DETAILS = details;
   const refs = {
     day: React.useRef<HTMLDivElement>(null),
@@ -571,7 +571,7 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   // sotto i 50 px due righe entrano solo coi margini stretti
   const tight = !short && height < 50;
   const text = compact ? 14 + 17 + 16 : 16 + 18 + 17;
-  // veicolo acceso (blocco da un'ora): se coi margini stretti entra la sua riga, si stringono quelli
+  // veicolo acceso (guide da 45 minuti a un'ora): se coi margini stretti entra la sua riga, si stringono quelli
   let room = height - 3 - text;
   const wanted = DETAILS & 1 && b.vehicle ? (b.motoType ? 2 : 1) : 0;
   const squeeze = !short && !tight && Math.floor(room / DETAIL_LINE) < wanted && Math.floor((room + 6) / DETAIL_LINE) > Math.max(0, Math.floor(room / DETAIL_LINE));
