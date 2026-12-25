@@ -117,6 +117,8 @@ export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState"> 
   store: PortaleSessionStore;
   /** Una sessione rifatta che muore di nuovo prima di questo intervallo ferma tutto (niente raffiche). Predefinito 10 min. */
   minLoginGapMs?: number;
+  /** Portale non disponibile al login (guasto del Portale, non delle credenziali): dopo quanto si può riprovare. Predefinito 30 minuti. */
+  portaleGiuRiprovaMs?: number;
   /**
    * App su cui si fa il controllo (predefinita SUPE): il controllo entra davvero
    * nell'app, perché «servizi raggiungibili» non vuol dire «app utilizzabili»
@@ -142,6 +144,8 @@ export class PortaleSession {
   /** Ultimo uso della sessione (salvataggio), nel tempo di `now()`. */
   private lastUsedMs: number | null = null;
   private lastLoginMs: number | null = null;
+  /** Portale non disponibile al login (Tiziano, 25/12): niente login prima di questo istante, ma la sessione NON si ferma. */
+  private portaleGiuFinoMs: number | null = null;
   /** Motivo per cui la sessione è ferma: nessuna operazione finché non si crea una sessione nuova. */
   stopped: string | null = null;
   readonly stats = { logins: 0, probes: 0, ops: 0 };
@@ -262,6 +266,10 @@ export class PortaleSession {
           const error = !probe ? "Nessuna sessione salvata: niente login." : probe.state === "app-scaduta" ? "App scadute anche dopo il rientro: niente login." : "Sessione scaduta: niente login.";
           return { ok: false, login: "nessuno" as const, probe, rientro, error };
         }
+        if (this.portaleGiuFinoMs !== null && this.now() < this.portaleGiuFinoMs) {
+          const error = `Portale dell'Automobilista non disponibile: si riprova dopo ${new Date(this.portaleGiuFinoMs).toISOString()}.`;
+          return { ok: false, login: "nessuno" as const, probe, rientro, error, loginOutcome: "portal-system-error" };
+        }
         if (this.lastLoginMs !== null && this.now() - this.lastLoginMs < (this.opts.minLoginGapMs ?? 10 * 60_000)) {
           this.stop("La sessione è scaduta poco dopo il login: niente nuovo login (mai raffiche).");
           return { ok: false, login: "nessuno" as const, probe, rientro, error: this.stopped! };
@@ -275,12 +283,21 @@ export class PortaleSession {
         this.lastLoginMs = this.now();
         const r = await b.login(pre.secret);
         this.log(`${name}: login ${r.outcome}`);
+        if (!r.ok && r.outcome === "portal-system-error") {
+          // Guasto del Portale (pagina «non è momentaneamente disponibile», eccezione LDAP, 5xx): NON è un login
+          // fallito (Tiziano, 25/12). La sessione non si ferma e le credenziali restano buone: si riprova più tardi,
+          // una volta, dopo `portaleGiuRiprovaMs` (mai raffiche).
+          this.lastLoginMs = null;
+          this.portaleGiuFinoMs = this.now() + (this.opts.portaleGiuRiprovaMs ?? 30 * 60_000);
+          return { ok: false, login: "fatto" as const, probe, error: r.message ?? r.outcome, loginOutcome: r.outcome };
+        }
         if (!r.ok) {
           this.stop(r.message ?? r.outcome);
           await this.opts.store.clear(this.opts.companyId);
           return { ok: false, login: "fatto" as const, probe, error: this.stopped!, loginOutcome: r.outcome };
         }
         login = "fatto";
+        this.portaleGiuFinoMs = null;
         this.servicesUrl = r.servicesUrl;
         this.loginAt = new Date(this.now()).toISOString();
         await this.persist();

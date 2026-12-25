@@ -9,7 +9,7 @@
 import http from "http";
 import type { AddressInfo } from "net";
 
-import { botRoute, type BotFintoOpzioni } from "./portale-finto-bot";
+import { botRoute, PAGINA_PORTALE_NON_DISPONIBILE, type BotFintoOpzioni } from "./portale-finto-bot";
 
 export type LoginScenario = "ok" | "wrong" | "locked" | "expired" | "hang" | "firewall" | "system-error" | "down-500";
 export type PinScenario = "ok" | "wrong" | "locked" | "hang";
@@ -51,6 +51,8 @@ export type FintoScenario = {
   sessionMaxMs?: number;
   /** Pagine del BOT (piano 015, fase 1): `portale-finto-bot.ts`, con le etichette vere della ricognizione. */
   bot?: boolean | BotFintoOpzioni;
+  /** Il Portale intero mostra la pagina «non è momentaneamente disponibile» al posto della home pubblica (prima del login). */
+  portaleGiu?: boolean;
 };
 
 /** Messaggio di rifiuto del Portale finto (inventato, stile Struts). */
@@ -260,6 +262,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         sessions.set(id, { created: now, lastSeen: now, pinOk: false });
         return redirect(sc.loginPubblica ? PUBLIC_HOME : "/web/portale-automobilista/homepage-professionista", { "set-cookie": `FINTOSESS=${id}; Path=/; HttpOnly` });
       }
+      if (sc.portaleGiu && path === PUBLIC_HOME) return send(200, PAGINA_PORTALE_NON_DISPONIBILE);
       // Home pubblica: con la sessione viva il menu ha «Accesso ai servizi», altrimenti la voce del login.
       if (path === PUBLIC_HOME)
         return send(
@@ -314,7 +317,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         }
         const app = new URLSearchParams(body).get("app");
         sess!.lastApp = app ?? undefined;
-        if (app === "supe" && pinOk) return redirect(SUPE.menu);
+        if (app === "supe" && pinOk) return redirect(typeof sc.bot === "object" && sc.bot.supeChiusa ? "/prenotazione" : SUPE.menu);
         return pinOk ? redirect(PATENTI_LANDING()) : send(200, PIN_FORM());
       }
       if (req.method === "POST" && path === "/SSO/SSOLogin/Pin_executePinValidation.action") {

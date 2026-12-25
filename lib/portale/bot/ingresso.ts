@@ -11,6 +11,7 @@
 import { clickAndWait, PUBLIC_HOME_PATH } from "@/lib/portale/reader";
 
 import { BotStop, clicVoce, controlla, inHomePubblica, percorso, type BotCtx, type OpzioniVoce } from "./pagina";
+import { paginaPortaleNonDisponibile } from "./regole";
 
 export type BotApp = {
   /** Voce in «Accesso ai servizi». */
@@ -87,6 +88,12 @@ export async function vaiAreaRiservata(ctx: BotCtx, passo: string) {
   } catch {
     fuori = true;
   }
+  // Dalla pagina «non è momentaneamente disponibile» non c'è nessun link del Portale (solo quello del Ministero,
+  // [VERO 25/12]): si riparte dalla home, come all'apertura del browser [FINTO].
+  if (!fuori) {
+    const testo = await ctx.page.evaluate(() => (document.body?.innerText ?? "").slice(0, 4000)).catch(() => "");
+    if (paginaPortaleNonDisponibile({ percorso: qui, testo, conMenu: false })) fuori = true;
+  }
   if (fuori) {
     // Browser appena aperto (sessione ripresa dallo store): l'unico indirizzo aperto a mano è la home.
     const r = await ctx.page.goto(`${ctx.origin}${PUBLIC_HOME_PATH}`, { waitUntil: "domcontentloaded" });
@@ -150,6 +157,12 @@ export async function entraInApp(ctx: BotCtx, nome: BotAppNome, passo: string) {
     if (inHomePubblica(ctx.page)) throw new BotStop("app-scaduta", `${passo}: l'ingresso in «${app.voce}» rimanda alla home pubblica`);
   }
   await controlla(ctx, null, passo);
+  // [VERO 25/12 10:57] `/prenotazione` senza menu: la pagina del Portale non disponibile, riconosciuta anche dall'indirizzo.
+  if (!(await dentroApp(ctx, app))) {
+    const testo = await ctx.page.evaluate(() => (document.body?.innerText ?? "").slice(0, 4000)).catch(() => "");
+    if (paginaPortaleNonDisponibile({ percorso: percorso(ctx.page), testo, conMenu: false }))
+      throw new BotStop("portale-non-disponibile", `${passo}: il Portale dell'Automobilista non è momentaneamente disponibile (${percorso(ctx.page)})`);
+  }
   if (!percorso(ctx.page).startsWith(app.prefisso)) throw new BotStop("pagina", `${passo}: arrivati a ${percorso(ctx.page)} invece che nell'app`);
   // [VERO 24/12 22:40] login e PIN ok ma `/prenotazione` senza menu: SUPE chiusa (pagina di servizio).
   if (!(await dentroApp(ctx, app))) throw new BotStop("sistema", `${passo}: «${app.voce}» aperta ma senza il suo menu`);

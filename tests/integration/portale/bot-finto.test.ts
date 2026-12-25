@@ -10,6 +10,7 @@ import path from "path";
 
 import { eseguiFlussoBot } from "@/lib/portale/bot/esegui";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
+import { riscontroBot } from "@/lib/portale/bot/messaggi";
 import { mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { cercaPratica, cercaPrenotazioniPatente } from "@/lib/portale/bot/flussi/pratica";
 import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
@@ -23,11 +24,13 @@ import { FINTO_PIN, startPortaleFinto, type FintoScenario, type PortaleFinto } f
 
 jest.setTimeout(180_000);
 
+const controlli: [string, boolean, string | null][] = [];
 const deps = {
   getStatus: async () => ({ configured: true, consent: { textVersion: "t", acceptedAt: "", acceptedByName: null }, lastCheckOk: null }),
   loadSecret: async () => ({ username: "UTENTE", password: "segreta" }),
-  recordCheck: async () => undefined,
+  recordCheck: async (c: string, ok: boolean, m: string | null) => void controlli.push([c, ok, m]),
 } as unknown as PortaleReaderDeps;
+beforeEach(() => void controlli.splice(0));
 
 let finto: PortaleFinto | null = null;
 let session: PortaleSession | null = null;
@@ -47,9 +50,10 @@ beforeAll(() => {
 const LOGIN = "POST /SSO/SSOLogin/Login_initAction.action";
 const SEMPRE_AMMESSI = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", "POST /SSO/SSOLogin/Pin_executePinValidation.action"];
 
-async function setup(extra: Partial<FintoScenario> = {}) {
+async function setup(extra: Partial<FintoScenario> = {}, sessione: { portaleGiuRiprovaMs?: number } = {}) {
   finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", bot: true, ...extra });
   session = new PortaleSession({
+    ...sessione,
     companyId: "c1",
     origin: finto.origin,
     deps,
@@ -94,11 +98,48 @@ describe("bot, base e processo 0 (mappa dei servizi)", () => {
     }
   });
 
-  it("SUPE chiusa (pagina di servizio): errore di sistema, nessun altro passo", async () => {
+  it("SUPE chiusa (la pagina vera del 25/12 su `/prenotazione`): «portale-non-disponibile», non un login fallito", async () => {
     const { f, s } = await setup({ bot: { supeChiusa: true } });
     const r = await eseguiFlussoBot(s, "supe", (ctx) => entraInApp(ctx, "supe", "2"));
     expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.tipo).toBe("sistema");
+    if (!r.ok) {
+      expect(r.tipo).toBe("portale-non-disponibile");
+      expect(r.login).toBe("fatto");
+      expect(riscontroBot(r.tipo)).toMatchObject({ riprovaDaSolo: true, daGuardare: false });
+    }
+    expect(f.hits).toContain("GET /prenotazione");
+    expect(f.logins()).toBe(1);
+    // Credenziali intatte: nessun «ultimo accesso fallito», sessione viva.
+    expect(controlli.filter((c) => !c[1])).toEqual([]);
+    expect(s.stopped).toBeNull();
+    // Il Portale riapre: stessa sessione, nessun login nuovo.
+    await fetch(`${f.origin}/__scenario`, { method: "POST", body: JSON.stringify({ bot: true }) });
+    const r2 = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r2.ok && r2.login).toBe("riusata");
+    expect(f.logins()).toBe(1);
+  });
+
+  it("Portale giù già al posto della home (prima del login): «portale-non-disponibile», credenziali intatte, si riprova più tardi", async () => {
+    const { f, s } = await setup({ portaleGiu: true }, { portaleGiuRiprovaMs: 60 * 60_000 });
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.tipo).toBe("portale-non-disponibile");
+    expect(f.logins()).toBe(0);
+    expect(controlli.filter((c) => !c[1])).toEqual([]);
+    expect(s.stopped).toBeNull();
+    // Subito dopo: niente nuovo tentativo di login (si aspetta), stesso esito.
+    const r2 = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(!r2.ok && r2.tipo).toBe("portale-non-disponibile");
+    expect(f.hits.filter((h) => h === "GET /web/portale-automobilista/home")).toHaveLength(1);
+  });
+
+  it("Portale giù e poi di nuovo su: passata l'attesa, UN login e si legge", async () => {
+    const { f, s } = await setup({ portaleGiu: true }, { portaleGiuRiprovaMs: 0 });
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(!r.ok && r.tipo).toBe("portale-non-disponibile");
+    await fetch(`${f.origin}/__scenario`, { method: "POST", body: JSON.stringify({ portaleGiu: false }) });
+    const r2 = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r2.ok && r2.login).toBe("fatto");
     expect(f.logins()).toBe(1);
   });
 

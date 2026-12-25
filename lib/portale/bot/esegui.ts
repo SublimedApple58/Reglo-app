@@ -16,6 +16,7 @@ import path from "path";
 import type { PortaleSession } from "@/lib/portale/session";
 
 import { BotStop, type BotCtx, type BotStopTipo } from "./pagina";
+import { PORTALE_NON_DISPONIBILE } from "./regole";
 
 export type EsitoBot<T> =
   | { ok: true; valore: T; login: "riusata" | "fatto" | "nessuno"; passi: string[]; postPassati: string[]; bloccate: string[] }
@@ -61,7 +62,16 @@ export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, 
     return { ok: false, tipo: stop.tipo, errore: stop.message, login: r.login, passi, ...traffico };
   }
   if (!r.ok) {
-    const tipo = /firewall|403|429/i.test(r.error ?? "") ? "blocco" : r.loginOutcome || r.login === "nessuno" ? "login" : "errore";
+    const tipo = /firewall|403|429/i.test(r.error ?? "")
+      ? "blocco"
+      : r.loginOutcome === "portal-system-error"
+        ? // Guasto del Portale al login: mai «login fallito» (Tiziano, 25/12).
+          PORTALE_NON_DISPONIBILE.test(r.error ?? "") || /non disponibile/i.test(r.error ?? "")
+          ? "portale-non-disponibile"
+          : "sistema"
+        : r.loginOutcome || r.login === "nessuno"
+          ? "login"
+          : "errore";
     log(`STOP ${tipo}: ${r.error ?? "?"}`);
     return { ok: false, tipo, errore: r.error ?? "errore", login: r.login, passi, ...traffico };
   }

@@ -430,7 +430,12 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
         LOGIN_PAGE_PATH,
       )
       .catch(() => -1);
-    if (voce < 0) return { ok: false, outcome: "error", message: "Nella home del Portale non c'è la voce che porta al login: fermo." };
+    if (voce < 0) {
+      // Home sostituita dalla pagina di servizio (o 5xx): guasto del Portale, non nostro né delle credenziali.
+      const down = portaleSystemError(home?.status() ?? null, await visibleText(page));
+      if (down) return { ok: false, outcome: "portal-system-error", message: down };
+      return { ok: false, outcome: "error", message: "Nella home del Portale non c'è la voce che porta al login: fermo." };
+    }
     const first = await clickAndWait(page, page.locator("a[href]").nth(voce));
     const blocked = await detectFirewallBlock(page, first?.status() ?? null);
     if (blocked) return { ok: false, outcome: "firewall-blocked", message: blocked };
@@ -794,6 +799,8 @@ export async function runPortaleReader(
 export function portaleSystemError(status: number | null | undefined, text: string): string | null {
   if (status && status >= 500) return `Il Portale ha risposto ${status} (errore del servizio)`;
   if (/NullPointerException|java\.lang\.\w+Exception|LDAPAuthUtils|com\.sun\.identity\.\w+/.test(text)) return "Errore di sistema del Portale (eccezione del servizio di autenticazione)";
+  // Tiziano, 25/12: questa pagina è un problema del Portale, non nostro (esito «portale non disponibile» del bot).
+  if (/Il\s+Portale\s+dell.Automobilista\s+non\s+(è|e')\s+momentaneamente\s+disponibile/i.test(text)) return "Il Portale dell'Automobilista non è momentaneamente disponibile";
   if (/servizio\s+(momentaneamente\s+|temporaneamente\s+)?non\s+disponibile|non\s+è\s+momentaneamente\s+disponibile|service\s+unavailable/i.test(text)) return "Servizio del Portale non disponibile";
   return null;
 }

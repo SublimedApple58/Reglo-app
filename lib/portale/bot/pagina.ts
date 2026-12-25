@@ -16,11 +16,13 @@ import { clickAndWait, detectFirewallBlock, PUBLIC_HOME_PATH, type PortaleAfterL
 import { maskPersonalText } from "@/lib/portale/reading/percorso";
 import { TABLE_EXTRACTOR, type PortaleTable } from "@/lib/portale/reading/parse";
 
-import { invioAmmesso, linkVietato, NESSUN_DATO, SERVIZIO_NON_DISPONIBILE, tastoVietato } from "./regole";
+import { invioAmmesso, linkVietato, NESSUN_DATO, paginaPortaleNonDisponibile, SERVIZIO_NON_DISPONIBILE, tastoVietato } from "./regole";
 
 /**
  * Perché il bot si è fermato. Decide cosa fa chi lo chiama:
- * - `sistema`: errore del Portale (pagina di servizio, 5xx) → attesa e nuovo tentativo più tardi, nessun segno;
+ * - `portale-non-disponibile`: la pagina «Il Portale dell'Automobilista non è momentaneamente disponibile»
+ *   (Tiziano, 25/12: problema del Portale, non nostro) → non è un login fallito, credenziali intatte, si riprova più tardi;
+ * - `sistema`: altro errore del Portale (5xx, servizio non disponibile) → attesa e nuovo tentativo più tardi, nessun segno;
  * - `sessione`: il login è ricomparso → l'operazione dopo farà UN login;
  * - `app-scaduta`: l'ingresso nell'app rimanda alla home pubblica anche dopo il rientro;
  * - `blocco`: 403/429/firewall → stop di tutto (sezione 403 del piano 015);
@@ -28,7 +30,7 @@ import { invioAmmesso, linkVietato, NESSUN_DATO, SERVIZIO_NON_DISPONIBILE, tasto
  * - `pagina`: la pagina non è quella attesa (voce o campo mancante) → stop, lo guarda una persona;
  * - `vietato`: il flusso avrebbe toccato un tasto o un invio fuori dalle regole → stop (errore nostro).
  */
-export type BotStopTipo = "sistema" | "sessione" | "app-scaduta" | "blocco" | "portale" | "pagina" | "vietato";
+export type BotStopTipo = "portale-non-disponibile" | "sistema" | "sessione" | "app-scaduta" | "blocco" | "portale" | "pagina" | "vietato";
 
 export class BotStop extends Error {
   constructor(
@@ -67,7 +69,9 @@ export async function controlla(ctx: BotCtx, resp: Response | null, passo: strin
   if (fw) throw new BotStop("blocco", `${passo}: ${fw}`);
   if (await ctx.page.$("input[type=password]:not([name='loginView.pin'])")) throw new BotStop("sessione", `${passo}: il Portale chiede di nuovo il login`);
   const text = await testoPagina(ctx.page);
-  // [VERO 24/12 22:08 e 22:40] SUPE → `/prenotazione` «Il Portale dell'Automobilista non è momentaneamente disponibile».
+  // [VERO 24/12 22:08 e 22:40, 25/12 10:57] SUPE → `/prenotazione` «Il Portale dell'Automobilista non è momentaneamente disponibile».
+  if (paginaPortaleNonDisponibile({ percorso: percorso(ctx.page), testo: text, conMenu: false }))
+    throw new BotStop("portale-non-disponibile", `${passo}: il Portale dell'Automobilista non è momentaneamente disponibile (${percorso(ctx.page)})`);
   if (SERVIZIO_NON_DISPONIBILE.test(text)) throw new BotStop("sistema", `${passo}: servizio del Portale non disponibile (${percorso(ctx.page)})`);
   if (status !== null && status >= 500) throw new BotStop("sistema", `${passo}: il Portale ha risposto ${status}`);
   // [VERO 24/12 mattina e 18:27] HOME che porta a «/» con una pagina bianca = sessione chiusa.

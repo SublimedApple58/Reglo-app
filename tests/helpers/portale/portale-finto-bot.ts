@@ -45,6 +45,18 @@ const invio = (name: string, value: string) => `<input type="submit" name="${nam
 const nessunDato = `<div class="actionMessage">Nessun elemento presente in archivio per il criterio di ricerca selezionato</div>`;
 
 const AREA = "/web/portale-automobilista/homepage-professionista";
+
+/**
+ * Copia della pagina vera «non è momentaneamente disponibile» [VERO 25/12 10:57, `/prenotazione`; la stessa
+ * il 24/12 alle 22:08 e alle 22:40, vista anche da Tiziano a mano]: titolo, intestazione, testo del Call
+ * Center e l'unico link, parola per parola. Nessun menu, nessun campo, nessun bottone.
+ */
+export const PAGINA_PORTALE_NON_DISPONIBILE = pagina(
+  "Titolo pagina - Il portale dell'Automobilista",
+  `<header><a href="https://www.mit.gov.it/">Vai a Ministero delle Infrastrutture e dei Trasporti</a></header>
+  <main><h1>Il Portale dell'Automobilista non è momentaneamente disponibile</h1>
+  <p>Per informazioni sui servizi offerti, contatta il Call Center del Portale dell'Automobilista attivo dal lunedì al venerdì dalle 8.00 alle 20.00 e il sabato dalle 8.00 alle 14.00</p></main>`,
+);
 const HOME_PUBBLICA = "/web/portale-automobilista/home";
 
 /** Elenco delle app in «Accesso ai servizi» [VERO 24/12 12:02], con gli ingressi che il finto sa aprire. */
@@ -479,7 +491,9 @@ export function botRoute(ctx: BotFintoCtx): BotFintoRisposta | null {
     return { status: 200, html: pagamenti("Pagina", "<p>Pagina non usata dal bot</p>") };
   }
   if (!ctx.pinOk) return null;
-  if (path.startsWith("/prenotazione/") && ctx.opzioni.supeChiusa) return { status: 200, html: pagina("Titolo pagina", "<h1>Il Portale dell'Automobilista non è momentaneamente disponibile</h1><p>Call Center</p>") };
+  // [VERO 25/12 10:57] Con SUPE chiusa l'ingresso porta a `/prenotazione` (senza nient'altro), con la pagina di servizio.
+  if (ctx.opzioni.supeChiusa && (path === "/prenotazione" || path.startsWith("/prenotazione/")))
+    return path === "/prenotazione" ? { status: 200, html: PAGINA_PORTALE_NON_DISPONIBILE } : { status: 302, html: "", location: "/prenotazione" };
   if (path === SUPE_BOT.menu) return { status: 200, html: supe("Sistema Unico Prenotazione Esame", "<p>Menu</p>") };
   if (path === SUPE_BOT.situazione || path === SUPE_BOT.situazioneDettaglio) {
     const r = situazione(ctx);

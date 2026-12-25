@@ -87,6 +87,25 @@ export function invioAmmesso(nome: string): boolean {
 export const SERVIZIO_NON_DISPONIBILE = /non (è|e') momentaneamente disponibile|momentaneamente non disponibile|servizio (temporaneamente |momentaneamente )?non disponibile/i;
 
 /**
+ * La pagina «Il Portale dell'Automobilista non è momentaneamente disponibile» [VERO 24/12 22:08, 22:40;
+ * 25/12 10:57, vista anche da Tiziano a mano]: indirizzo `/prenotazione` senza menu, titolo
+ * «Titolo pagina - Il portale dell'Automobilista», il rimando al Call Center e un solo link
+ * («Vai a Ministero delle Infrastrutture e dei Trasporti»).
+ * Decisione di Tiziano (25/12): è un problema DEL PORTALE, non nostro. Esito a sé
+ * (`portale-non-disponibile`): non è un login fallito, non blocca le credenziali, si riprova più tardi.
+ */
+export const PORTALE_NON_DISPONIBILE = /Il Portale dell.Automobilista non (è|e') momentaneamente disponibile/i;
+
+/** Si riconosce dal testo, oppure da `/prenotazione` (senza nient'altro nel percorso) senza menu e col rimando al Call Center. */
+export function paginaPortaleNonDisponibile(p: { percorso: string; testo: string; conMenu: boolean }): boolean {
+  if (PORTALE_NON_DISPONIBILE.test(p.testo)) return true;
+  return /^\/prenotazione\/?$/.test(p.percorso) && !p.conMenu && /Call Center/i.test(p.testo) && SERVIZIO_NON_DISPONIBILE.test(p.testo);
+}
+
+/** Dopo quanto il bot riprova da solo quando il Portale non è disponibile. */
+export const RIPROVA_PORTALE_NON_DISPONIBILE_MS = 30 * 60_000;
+
+/**
  * Risposte «nessun dato» del Portale: NON sono errori, la ricerca è andata e non ha trovato niente.
  * [VERO 24/12]: «Nessun elemento presente in archivio per il criterio di ricerca selezionato»
  * (Esercitazioni di Guida, Richiesta Esame), «Non è presente nessun dato in archivio…» (sedute).
