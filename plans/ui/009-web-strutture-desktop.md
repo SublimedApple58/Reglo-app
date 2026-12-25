@@ -103,13 +103,14 @@ Criterio di accettazione di ogni pagina da qui in avanti: prima di mostrarla o p
   - Fase 24, push (24/12, Tiziano): nessuna push per gli arretrati, solo per i «Da fare» nati dopo il primo allineamento. Niente prod per ora: Tiziano prova prima su staging.
   - Fase 24, «In sospeso» (24/12, Tiziano): terza sezione di «Da fare», unisce «Via in sospeso» e «In attesa dell'allievo» (`pendingOf`), una riga per allievo, conta nella pill. «Dai il via a tutti» resta fuori. Vista APPROVATA, la pill resta «Da fare», colonna singola; su staging.
   - Fase 25 (25/12, Tiziano): Impostazioni sulle misure di Airbnb (695, voci 56, titoli 26, comandi di riga a link); Utenti con puntini nudi e «Ordina per» nei filtri; CTA nere in ogni foglio e pannello, lime solo in pagina; pannello «Chiave di accesso» rifatto; tardive con i pagamenti automatici (`lib/autoscuole/late-payment.ts`: guida con la carta = preleva il job, «Non far pagare» ferma il prelievo).
-- **In attesa di Tiziano**: controllo su staging di tardive e notifiche; poi l'eventuale prod (serve la migrazione prima del codice).
-- **In corso**: fase 24 (cornice A) su staging. Cancellazioni tardive spostate dall'Agenda a campanella + Allievi › «Da fare» (due sezioni a titolo, niente pill) + scheda allievo, con push per le nuove e parole «Segna da pagare» / «Non far pagare»: ok di Tiziano (24/12), pubblicato su staging; «Mostra tutte» unico in tutta la web app (`MoreRows`). Prod solo col suo ok.
+  - Fase 26, PRODUZIONE (25/12, via di Tiziano): catture della fase 25 approvate, con due ritocchi (testo della chiave su una riga, «Crea utente» lime con `data-page-cta`). Migrazione `20261224200000_notification_todo_state` su prod, `main` = `staging` = `36548aec`, job Trigger.dev `20261225.1`.
+- **In attesa di Tiziano**: niente. Da sapere: `test-e2e-smoke` di `web-tests.yml` è rosso su `main` (test Utenti vecchio in `tests/e2e/autoscuole-smoke.spec.ts`), da riscrivere.
+- **In corso**: niente, tutto in produzione.
   - Scheda allievo per stato: approvata da Tiziano il 23/12 (staging `1b5e9785`).
   - Sezioni secondarie a tutto schermo con «Fatto», navigazioni senza fili, Utenti spostata sotto il guscio (`/user/autoscuole/utenti`): `lib/ui/section-nav.ts`, `AutoscuoleShell`.
   - Sezioni secondarie e navigazione senza fili: approvate da Tiziano il 23/12 (staging `48926fd8`).
   - `SecondaryHeader` 1:1 Airbnb: approvato da Tiziano il 23/12 (staging `6309fbaa`).
-- **Prossimo passo**: Fase 26, produzione, dopo il controllo delle catture: rifare `git cherry` staging/main, `pnpm migrate:prod` (`20261224200000_notification_todo_state`), merge di staging in main, verifica su app.reglo.it, main e staging sullo stesso commit.
+- **Prossimo passo**: nessuno. Un nuovo giro parte da `origin/staging` aggiornato.
 - **Decisioni**:
   - Dialog scheda: URL resta `?student=` (link esistenti); nessun pannello laterale sopra; Esc e freccia tornano di un livello, Indietro del browser chiude.
   - Restano col filo solo scelte (tessere, chip patente), campi, capsule-filtro di Allievi e Road e il menu profilo della testata.
