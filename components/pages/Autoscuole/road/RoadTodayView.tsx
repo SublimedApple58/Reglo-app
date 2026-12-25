@@ -166,12 +166,13 @@ export function RoadTodayView({ active }: { active: boolean }) {
     () => done.flatMap((i) => (i.road?.thumb && hasRoute(i.road.thumb) ? [{ id: i.road.id, line: i.road.thumb.map(toLngLat) }] : [])),
     [done],
   );
+  const all = React.useMemo(() => routes.map((r) => r.line), [routes]);
   const lines = React.useMemo(
     () => ({
       ink: [...(cars ?? []).map((c) => c.line), ...routes.filter((r) => r.id === hover).map((r) => r.line)],
-      soft: routes.filter((r) => r.id !== hover).map((r) => r.line),
+      soft: all,
     }),
-    [cars, routes, hover],
+    [cars, routes, all, hover],
   );
   useRoadLines(stage, active, "today", lines);
 

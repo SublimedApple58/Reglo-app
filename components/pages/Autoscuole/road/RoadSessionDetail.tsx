@@ -3,13 +3,11 @@
 import * as React from "react";
 import Link from "next/link";
 import { useAtomValue } from "jotai";
-import { Star } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
-import { Btn, IcoChev, IcoDots, IconBtn, Menu, MenuItem, MenuSep } from "@/components/agenda-v3/kit";
+import { Btn } from "@/components/agenda-v3/kit";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DataRow } from "@/components/ui/v2/data";
 import { LessonTimeTile } from "@/components/ui/v2/lesson-item";
 import { parseRoadCustomMarkers } from "@/lib/autoscuole/road/catalog";
@@ -22,27 +20,21 @@ import { studentShare, type TrackPoint } from "@/lib/autoscuole/road/road-group"
 import { ROAD_IMAGES, roadCarImages, roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
 import { getServiceLimits } from "@/lib/services";
 import { cn } from "@/lib/utils";
-import { RoadAddButton, RoadAddKindPanel, RoadAddWhere, RoadMarkerAddStyles, type RoadAddPoint } from "./RoadMarkerAdd";
+import { RoadAddKindPanel, RoadAddWhere, RoadMarkerAddStyles, type RoadAddPoint } from "./RoadMarkerAdd";
 import { RoadMarkerEditor } from "./RoadMarkerEditor";
 import { returnInfo } from "./RoadLiveReturn";
-import { LIVE_KEY, loadLive, loadSession, peek, remember, serverNow, sessionKey, warmSession } from "./road-cache";
+import { LIVE_KEY, loadLive, loadSession, peek, remember, serverNow, sessionKey } from "./road-cache";
 import { RoadColleagueCancelled, useRoadColleagueConfirm } from "./road-colleague";
-import { RoadChildSkeleton, RoadGroup, RoadLink, RoadNums, RoadOverlay, RoadPanel, useRoad, useRoadReady, type RoadNum } from "./road-frame";
+import { RoadChildSkeleton, RoadFineprint, RoadHead, RoadLink, RoadOverlay, RoadPanel, RoadSection, RoadTextAction, useRoad, useRoadReady } from "./road-frame";
 import { useCompanyHotspots } from "./road-hotspot-match";
 import { htmlElement, toLngLat } from "./road-map";
 import {
   hotspotHref,
-  readList,
   rememberPrev,
-  ROAD_VIEW_LABEL,
   roadViewHref,
   routeEditorHref,
-  safeBack,
-  sessionHref,
   studentHref,
-  type RoadFrom,
 } from "./road-nav";
-import { RoadBackLink } from "./road-nav-ui";
 import { markerHtml, routeEnds, useRoadLines, useRoadLook, useRoadMarkers, type LngLat, type RoadLook, type RoadMarkerItem } from "./road-stage";
 import {
   allieviLabel,
@@ -55,9 +47,7 @@ import {
   longDay,
   minutesBetween,
   roadSessionName,
-  romeYmd,
   signalLostLabel,
-  SymbolTile,
 } from "./road-ui";
 import { FADE, LINK_SECONDARY, ROAD_FLOAT, RoadEmpty } from "./road-v2";
 
@@ -70,25 +60,35 @@ type Trim = { a: number; b: number };
 
 const linkClass = "underline decoration-transparent underline-offset-[3px] transition-colors duration-200 hover:decoration-current";
 
+/** Ciò che la riga in alto (`RoadSessions`) deve sapere della guida aperta. */
+export type RoadSessionInfo = {
+  studentId: string | null;
+  studentName: string | null;
+  startsAt: string;
+  /** «Usa come percorso d'esame», quando si può. */
+  useAsExam: (() => void) | null;
+};
+
 /**
- * Dettaglio di una guida registrata con Road (W2), nella colonna della cornice:
- * i numeri, le segnalazioni in ordine di tempo, il pagellino. Sulla mappa il
- * percorso; un clic su una segnalazione la apre e ci porta la mappa. Se la
- * guida è ancora in corso si aggiorna da sola ogni 5 s (a scheda visibile).
+ * Dettaglio di una guida registrata con Road (W2), nella colonna della cornice.
+ * Tre livelli (Tiziano, 25/12/2026): il nome da solo in primo piano, poi le
+ * segnalazioni e il pagellino, in fondo e in piccolo le note di servizio. Sulla
+ * mappa il percorso; un clic su una segnalazione la apre e ci porta la mappa.
+ * Se la guida è ancora in corso si aggiorna da sola ogni 5 s (a scheda visibile).
  */
 export function RoadSessionDetail({
   sessionId,
-  from,
-  back: backParam,
+  backHref,
   initialWho,
   active: on,
+  onInfo,
 }: {
   sessionId: string;
-  from: RoadFrom;
-  back: string | null;
+  backHref: string;
   initialWho: string | null;
   /** In scena; `false` mentre sfuma via. */
   active: boolean;
+  onInfo: (info: RoadSessionInfo | null) => void;
 }) {
   const { locale, go, stage } = useRoad();
   const company = useAtomValue(companyAtom);
@@ -96,38 +96,11 @@ export function RoadSessionDetail({
   const [trim, setTrim] = React.useState<Trim | null>(null);
   const [detail, setDetailState] = React.useState<RoadDetail | null>(() => peek<RoadDetail>(sessionKey(sessionId)) ?? null);
   const [error, setError] = React.useState<string | null>(null);
-  const back = safeBack(backParam);
+  // con il dato già in mano la dissolvenza è una sola: quella della pagina
+  const [warm] = React.useState(() => detail !== null);
   const hotspots = useCompanyHotspots(isOwner);
 
-  // Su/giù tra le guide della lista da cui si è aperto il dettaglio (REG-719).
-  const [list] = React.useState<string[]>(() => readList());
-  const pos = list.indexOf(sessionId);
-  const prevId = pos > 0 ? list[pos - 1] : undefined;
-  const nextId = pos >= 0 && pos < list.length - 1 ? list[pos + 1] : undefined;
-  const goTo = React.useCallback(
-    (id: string | undefined) => {
-      if (id) go(sessionHref(locale, id, from, back), { replace: true });
-    },
-    [go, locale, from, back],
-  );
-  React.useEffect(() => {
-    if (!on) return;
-    const onKey = (e: KeyboardEvent) => {
-      const t = e.target as HTMLElement | null;
-      if (e.metaKey || e.ctrlKey || e.altKey || (t && /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)) || t?.isContentEditable) return;
-      if (e.key === "k") goTo(prevId);
-      if (e.key === "j") goTo(nextId);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [on, goTo, prevId, nextId]);
-  // le vicine arrivano prima del clic
   const loaded = detail !== null;
-  React.useEffect(() => {
-    if (!on || !loaded) return;
-    warmSession(nextId);
-    warmSession(prevId);
-  }, [on, loaded, nextId, prevId]);
 
   // Road novembre R3: segnalazione in modifica e «Sposta sulla mappa» (un clic sulla mappa).
   const [editingId, setEditingId] = React.useState<string | null>(null);
@@ -155,8 +128,8 @@ export function RoadSessionDetail({
   });
   const writeMarker = colleague.write;
 
-  // ── REG-801: guida di gruppo. Selettore «Tutti · Luca · Marta»: con un allievo
-  // scelto si vedono solo i suoi tratti (pieni sopra l'uscita in chiaro), le sue
+  // ── REG-801: guida di gruppo. Con un allievo scelto nell'elenco
+  // si vedono solo i suoi tratti (pieni sopra l'uscita in chiaro), le sue
   // segnalazioni, i suoi numeri e il suo pagellino. Tutto dal dettaglio già caricato.
   const [who, setWho] = React.useState<string | null>(initialWho);
   const isGroup = detail?.mode === "group";
@@ -388,7 +361,7 @@ export function RoadSessionDetail({
       }
     }
     if (best) {
-      map.easeTo({ center: [best[1], best[0]], zoom: Math.max(map.getZoom(), 16), duration: 260, essential: true });
+      stage.camera.glide({ center: [best[1], best[0]], zoom: Math.max(map.getZoom(), 16) }, 420);
     }
     read();
     map.on("moveend", read);
@@ -465,11 +438,31 @@ export function RoadSessionDetail({
   };
 
   const studentId = detail?.lesson.student?.id ?? sel?.studentId ?? null;
-  const backLabel = from === "student" ? detail?.lesson.student?.name ?? "Allievo" : ROAD_VIEW_LABEL[from];
-  const backHref =
-    back ?? (from === "student" && studentId ? studentHref(locale, studentId) : roadViewHref(locale, from === "student" ? "history" : from));
+  const studentName = detail?.lesson.student?.name ?? sel?.name ?? null;
+  const startsAt = detail?.lesson.startsAt ?? null;
+  const lastIndex = (detail?.track.length ?? 0) - 1;
+  const canExam = isOwner && !running && lastIndex >= 1 && !trimming;
+  React.useEffect(() => {
+    if (!on) return;
+    onInfo(
+      startsAt
+        ? {
+            studentId,
+            studentName,
+            startsAt,
+            useAsExam: canExam
+              ? () => {
+                  setEditingId(null);
+                  setAdding(null);
+                  setTrim({ a: 0, b: lastIndex });
+                }
+              : null,
+          }
+        : null,
+    );
+  }, [on, onInfo, studentId, studentName, startsAt, canExam, lastIndex]);
 
-  if (!detail && !error) return <RoadChildSkeleton />;
+  if (!detail && !error) return <RoadChildSkeleton late nav={false} />;
   if (!detail)
     return (
       <RoadEmpty
@@ -498,20 +491,14 @@ export function RoadSessionDetail({
   const lost = running ? signalLostLabel(detail, new Date(now).toISOString()) : null;
   const back2base = running ? returnInfo(detail, now) : null;
   const phone = running ? lesson.instructor?.phone : null;
-  const good = shown.filter((m) => m.sentiment === "good").length;
-  const bad = shown.filter((m) => m.sentiment === "bad").length;
-  const nums: RoadNum[] = [
-    ...(yard ? [] : [{ value: km(meters), label: "km" }]),
-    { value: minutes, label: yard ? "minuti in piazzale" : "minuti" },
-    // senza segnale la velocità è vecchia: non la si mostra
-    ...(running && !yard && !lost && detail.last?.speed != null
-      ? [{ value: Math.round(detail.last.speed * 3.6), label: "km/h adesso" }]
-      : [{ value: shown.length, label: shown.length === 1 ? "segnalazione" : "segnalazioni" }]),
-  ];
-  const agendaHref = `/${locale}/user/autoscuole?tab=agenda&date=${romeYmd(lesson.startsAt)}`;
+  // senza segnale la velocità è vecchia: non la si mostra
+  const speed = running && !yard && !lost && detail.last?.speed != null ? `${Math.round(detail.last.speed * 3.6)} km/h` : null;
+  const facts = [yard ? null : `${km(meters)} km`, `${minutes} min${yard ? " in piazzale" : ""}`, isGroup ? allieviLabel(people.length) : null, speed].filter(Boolean).join(" · ");
+  const canAdd = Boolean(detail.edit?.allowed) && !yard;
+  const hasPagellino = !isGroup || sel != null;
 
   return (
-    <div data-testid="road-detail" className={FADE}>
+    <div data-testid="road-detail" className={warm ? undefined : FADE}>
       <RoadMarkerAddStyles />
       {colleague.dialog}
       <style>{`
@@ -526,99 +513,46 @@ export function RoadSessionDetail({
 @keyframes road-trim-in{from{opacity:0}to{opacity:1}}
 `}</style>
 
-      {/* REG-716: niente breadcrumb. Un solo ritorno e, se si arriva da una lista, su/giù. */}
-      <div className="flex h-11 items-center gap-1">
-        <RoadBackLink href={backHref} label={backLabel} className="mr-auto" />
-        {pos >= 0 && list.length > 1 ? (
-          <div className="flex items-center" data-testid="road-detail-stepper">
-            <span className="mr-1 whitespace-nowrap text-[14px] tabular-nums text-ink-2">
-              {pos + 1} di {list.length}
-            </span>
-            <StepButton label="Guida prima nella lista (K)" disabled={!prevId} onClick={() => goTo(prevId)}>
-              <IcoChev size={18} className="-rotate-90 !text-current" />
-            </StepButton>
-            <StepButton label="Guida dopo nella lista (J)" disabled={!nextId} onClick={() => goTo(nextId)}>
-              <IcoChev size={18} className="rotate-90 !text-current" />
-            </StepButton>
-          </div>
-        ) : null}
-        <DetailMenu
-          canUseAsExam={isOwner && !running && detail.track.length >= 2 && !trimming}
-          onUseAsExam={() => {
-            setEditingId(null);
-            setAdding(null);
-            setTrim({ a: 0, b: detail.track.length - 1 });
-          }}
-          studentName={studentId ? firstName(student) : null}
-          onAgenda={() => {
-            rememberPrev();
-            go(agendaHref);
-          }}
-          onAllGuides={() => {
-            if (!studentId) return;
-            rememberPrev();
-            go(roadViewHref(locale, "history", { student: studentId, days: "all" }));
-          }}
-          onStudent={() => {
-            if (!studentId) return;
-            rememberPrev();
-            go(studentHref(locale, studentId));
-          }}
-        />
-      </div>
-
-      <h2 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px] text-ink">
-        {studentId && !isGroup ? (
-          <Link href={studentHref(locale, studentId)} onClick={rememberPrev} data-testid="road-detail-student" className={linkClass}>
-            {student}
-          </Link>
-        ) : (
-          sessionName
-        )}
-      </h2>
-      <p className="mt-1 text-[16px] leading-5 tabular-nums text-ink-2">
-        {longDay(detail.startedAt)}, {hhmm(detail.startedAt)}
-        {detail.endedAt ? `–${hhmm(detail.endedAt)}` : null}
-        {/* finita è la regola: si scrive solo se si è chiusa da sola */}
-        {detail.status === "abandoned" ? " · chiusa in automatico" : null}
-      </p>
-      <p className="mt-0.5 text-[16px] leading-5 text-ink-2">
-        {lesson.instructor ? (
-          <RoadLink href={roadViewHref(locale, "history", { instructor: lesson.instructor.id })} onClick={rememberPrev} className={linkClass}>
-            {lesson.instructor.name}
-          </RoadLink>
-        ) : (
-          "Istruttore"
-        )}
-        {[vehicle, isGroup ? allieviLabel(people.length) : null, yard ? "in piazzale" : null]
-          .filter(Boolean)
-          .map((x) => ` · ${x}`)
-          .join("")}
-      </p>
+      <RoadHead
+        title={
+          studentId && !isGroup ? (
+            <Link href={studentHref(locale, studentId)} onClick={rememberPrev} data-testid="road-detail-student" className={linkClass}>
+              {student}
+            </Link>
+          ) : (
+            sessionName
+          )
+        }
+        sub={
+          <>
+            {longDay(detail.startedAt)}, {hhmm(detail.startedAt)}
+            {detail.endedAt ? `–${hhmm(detail.endedAt)}` : null}
+            {lesson.instructor ? (
+              <>
+                {" · "}
+                <RoadLink href={roadViewHref(locale, "history", { instructor: lesson.instructor.id })} onClick={rememberPrev} className={linkClass}>
+                  {lesson.instructor.name}
+                </RoadLink>
+              </>
+            ) : null}
+          </>
+        }
+        facts={facts}
+      />
       {running ? (
-        <p className="mt-2 flex items-center gap-2 text-[16px] leading-5 text-ink" data-testid="road-detail-live">
+        <p className="mt-3 flex items-center gap-2 text-[16px] leading-[22px] text-ink" data-testid="road-detail-live">
           {lost ? null : <LiveDot />}
           <span data-testid={lost ? "road-detail-signal" : undefined}>{lost ?? "In corso"}</span>
           {back2base ? <span className={back2base.late ? "text-ink" : "text-ink-2"}>· {back2base.text}</span> : null}
+          {phone ? (
+            <a
+              href={`tel:${phone.replace(/\s+/g, "")}`}
+              className="-my-3 ml-auto inline-flex h-11 items-center text-[14px] font-medium underline decoration-[#b0b0b0] underline-offset-[3px] transition-colors duration-200 hover:decoration-[#222222]"
+            >
+              Chiama {firstName(lesson.instructor?.name)}
+            </a>
+          ) : null}
         </p>
-      ) : null}
-
-      {isGroup && people.length ? (
-        <div data-testid="road-detail-who" className="-mx-4 mt-3.5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <SegmentedControl
-            className="min-w-max"
-            value={sel?.studentId ?? ALL_WHO}
-            onChange={(v) => setWho(v === ALL_WHO ? null : v)}
-            options={[{ value: ALL_WHO, label: "Tutti" }, ...people.map((p) => ({ value: p.studentId, label: firstName(p.name) }))]}
-          />
-        </div>
-      ) : null}
-
-      <RoadNums className="mt-3.5" items={nums} />
-      {phone ? (
-        <a href={`tel:${phone.replace(/\s+/g, "")}`} className={cn(LINK_SECONDARY, "mt-3 w-full")}>
-          Chiama {firstName(lesson.instructor?.name)}
-        </a>
       ) : null}
 
       {isGroup ? (
@@ -642,65 +576,70 @@ export function RoadSessionDetail({
         />
       ) : null}
 
-      <RoadGroup testId="road-detail-markers" title="Segnalazioni" note={sentimentNote(good, bad)}>
-        {shown.length === 0 ? (
-          <p className="py-3 text-[16px] leading-5 text-ink-2">
-            {sel ? `Nessuna segnalazione per ${firstName(sel.name)}` : "Nessuna segnalazione"}
-          </p>
-        ) : null}
-        {shown.map((m) => (
-          <div key={m.id} onPointerEnter={() => setHover(m.id)} onPointerLeave={() => setHover((h) => (h === m.id ? null : h))}>
-            <DataRow
-              testId="road-marker-edit"
-              face={<SymbolTile kind={m.kind} size={48} />}
-              title={m.label}
-              sub={
-                <MarkerSub
-                  m={m}
-                  // nei gruppi, con «Tutti», di chi è la segnalazione
-                  who={isGroup && !sel ? firstName(nameOf(m.studentId)) || null : null}
-                  street={yard ? null : m.street}
-                  hotspot={m.sentiment === "good" ? null : hotspots.find(m)}
-                  locale={locale}
-                />
-              }
-              wrap
-              value={<span className="text-[14px]">{hhmm(m.recordedAt)}</span>}
-              on={editingId === m.id}
-              onClick={() => openMarker(m.id)}
-            />
-          </div>
-        ))}
-        {detail.edit?.allowed && !yard ? <RoadAddButton disabled={adding != null || trimming} onClick={startAdd} /> : null}
-      </RoadGroup>
+      {shown.length || canAdd ? (
+        <RoadSection
+          testId="road-detail-markers"
+          title={shown.length ? "Segnalazioni" : "Nessuna segnalazione"}
+          action={
+            canAdd ? (
+              <RoadTextAction data-testid="road-marker-add" aria-label="Aggiungi segnalazione" disabled={adding != null || trimming} onClick={startAdd}>
+                Aggiungi
+              </RoadTextAction>
+            ) : null
+          }
+        >
+          {shown.map((m) => (
+            <div key={m.id} onPointerEnter={() => setHover(m.id)} onPointerLeave={() => setHover((h) => (h === m.id ? null : h))}>
+              <DataRow
+                testId="road-marker-edit"
+                face={<SymbolIcon kind={m.kind} />}
+                title={m.label}
+                sub={
+                  <MarkerSub
+                    m={m}
+                    // nei gruppi, con «Tutti», di chi è la segnalazione
+                    who={isGroup && !sel ? firstName(nameOf(m.studentId)) || null : null}
+                    street={yard ? null : m.street}
+                    hotspot={m.sentiment === "good" ? null : hotspots.find(m)}
+                    locale={locale}
+                  />
+                }
+                wrap
+                value={<span className="text-[14px]">{hhmm(m.recordedAt)}</span>}
+                on={editingId === m.id}
+                onClick={() => openMarker(m.id)}
+              />
+            </div>
+          ))}
+        </RoadSection>
+      ) : null}
 
       {detail.hotspotChecks?.length ? <RoadHotspotChecksBlock checks={detail.hotspotChecks} /> : null}
 
-      {isGroup && !sel ? null : (
-        <RoadGroup
-          title={sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"}
-          note={evaluation ? `${firstName(lesson.instructor?.name) || "Istruttore"}, ${hhmm(evaluation.updatedAt)}` : null}
-        >
-          {evaluation ? (
-            evaluation.items.map((it) => (
-              <div key={it.label} className="flex items-center justify-between gap-3 py-[7px] text-[16px] leading-5 text-ink">
-                <span className="min-w-0 truncate">{it.label}</span>
-                {it.notApplicable || it.score == null ? (
-                  <span className="shrink-0 text-[14px] text-ink-2">Non valutata</span>
-                ) : (
-                  <span className="flex shrink-0 gap-0.5" role="img" aria-label={`${it.score} su ${it.scaleMax}`}>
-                    {Array.from({ length: it.scaleMax }, (_, i) => (
-                      <Star key={i} width={15} height={15} strokeWidth={0} className={i < (it.score ?? 0) ? "fill-[#222222]" : "fill-[#dddddd]"} />
-                    ))}
-                  </span>
-                )}
+      {hasPagellino && evaluation ? (
+        <RoadSection title={sel ? `Pagellino di ${firstName(sel.name)}` : "Pagellino"} testId="road-detail-pagellino">
+          <dl className="mt-1">
+            {evaluation.items.map((it) => (
+              <div key={it.label} className="flex items-center justify-between gap-3 py-[7px] text-[16px] leading-[22px]">
+                <dt className="min-w-0 truncate text-ink-2">{it.label}</dt>
+                <dd className={cn("shrink-0 tabular-nums", it.notApplicable || it.score == null ? "text-ink-2" : "text-ink")}>
+                  {it.notApplicable || it.score == null ? "Non valutata" : `${it.score} su ${it.scaleMax}`}
+                </dd>
               </div>
-            ))
-          ) : (
-            <p className="py-1.5 text-[16px] leading-5 text-ink-2">Non compilato</p>
-          )}
-        </RoadGroup>
-      )}
+            ))}
+          </dl>
+        </RoadSection>
+      ) : null}
+
+      <RoadFineprint
+        items={[
+          vehicle,
+          !shown.length && !canAdd ? "Nessuna segnalazione" : null,
+          hasPagellino && !running ? (evaluation ? `Pagellino di ${firstName(lesson.instructor?.name) || "Istruttore"}, ${hhmm(evaluation.updatedAt)}` : "Pagellino non compilato") : null,
+          // finita è la regola: si scrive solo se si è chiusa da sola
+          detail.status === "abandoned" ? "Chiusa in automatico" : null,
+        ]}
+      />
 
       {on ? (
         <RoadOverlay>
@@ -790,10 +729,9 @@ export function RoadSessionDetail({
   );
 }
 
-const ALL_WHO = "__all";
-
-const sentimentNote = (good: number, bad: number) =>
-  [good ? `${good} ${good === 1 ? "positiva" : "positive"}` : null, bad ? `${bad} da migliorare` : null].filter(Boolean).join(", ") || null;
+/** Il cartello da solo, senza riquadro. */
+// eslint-disable-next-line @next/next/no-img-element
+const SymbolIcon = ({ kind }: { kind: string }) => <img src={roadMarkerSymbol(kind)} alt="" draggable={false} className="size-10 object-contain" />;
 
 /** «Luca · via Roma · da migliorare · punto critico · «nota»». */
 function MarkerSub({ m, who, street, hotspot, locale }: { m: RoadMarker; who: string | null; street: string | null; hotspot: RoadHotspot | null; locale: string }) {
@@ -840,60 +778,10 @@ function PlaceLink({ href, testId, children }: { href: string; testId?: string; 
   );
 }
 
-/** «…» della testata: menu del kit ancorato al bottone. */
-function DetailMenu({
-  canUseAsExam,
-  onUseAsExam,
-  studentName,
-  onAllGuides,
-  onStudent,
-  onAgenda,
-}: {
-  canUseAsExam: boolean;
-  onUseAsExam: () => void;
-  studentName: string | null;
-  onAllGuides: () => void;
-  onStudent: () => void;
-  onAgenda: () => void;
-}) {
-  const ref = React.useRef<HTMLButtonElement>(null);
-  const [open, setOpen] = React.useState(false);
-  const run = (fn: () => void) => () => {
-    setOpen(false);
-    fn();
-  };
-  return (
-    <>
-      <IconBtn
-        ref={ref}
-        label="Altre azioni"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        data-testid="road-detail-more"
-        onClick={() => setOpen((v) => !v)}
-        className="!size-11 -mr-2.5 shrink-0"
-      >
-        <IcoDots />
-      </IconBtn>
-      <Menu open={open} onClose={() => setOpen(false)} anchor={ref}>
-        {canUseAsExam ? (
-          <MenuItem onClick={run(onUseAsExam)} sub="Scegli il tratto sulla mappa">
-            <span data-testid="road-use-as-exam">Usa come percorso d&apos;esame</span>
-          </MenuItem>
-        ) : null}
-        {canUseAsExam ? <MenuSep /> : null}
-        <MenuItem onClick={run(onAgenda)}>Apri in agenda</MenuItem>
-        {studentName ? <MenuItem onClick={run(onAllGuides)}>Tutte le guide di {studentName}</MenuItem> : null}
-        {studentName ? <MenuItem onClick={run(onStudent)}>Scheda di {studentName}</MenuItem> : null}
-      </Menu>
-    </>
-  );
-}
-
 /**
  * REG-801 — gli allievi dell'uscita: per ognuno i minuti alla guida (o in
  * piazzale), le sue segnalazioni e il pagellino. Un clic lo sceglie nel
- * selettore. Gli assenti in fondo, in grigio.
+ * percorso (un altro clic, o «Mostra tutti», torna all'uscita intera). Gli assenti in fondo, in grigio.
  */
 function GroupPeopleBlock({
   people,
@@ -920,7 +808,7 @@ function GroupPeopleBlock({
         .reduce((a, t) => a + Math.max(0, (t.endedAt ? new Date(t.endedAt).getTime() : end) - new Date(t.startedAt).getTime()), 0) / 60000,
     );
   return (
-    <RoadGroup testId="road-detail-people" title="Allievi">
+    <RoadSection testId="road-detail-people" title="Allievi" action={sel ? <RoadTextAction onClick={() => onPick(null)}>Mostra tutti</RoadTextAction> : null}>
       {people.map((p) => {
         const mine = markers.filter((m) => m.studentId === p.studentId);
         const bad = mine.filter((m) => m.sentiment === "bad").length;
@@ -928,7 +816,7 @@ function GroupPeopleBlock({
         const done = p.evaluation ? p.evaluation.items.filter((it) => it.score != null || it.notApplicable).length : 0;
         const line = [
           turns.length ? (min ? `${min} min alla guida` : "non ha guidato") : null,
-          mine.length ? (mine.length === 1 ? "1 segnalazione" : `${mine.length} segnalazioni`) : "nessuna segnalazione",
+          mine.length ? (mine.length === 1 ? "1 segnalazione" : `${mine.length} segnalazioni`) : null,
           bad ? `${bad} da migliorare` : null,
           p.evaluation ? (done ? `pagellino ${done} su ${p.evaluation.items.length}` : "pagellino da compilare") : null,
           p.attendance === "left" && p.leftAt && (!endedAt || p.leftAt < endedAt) ? `ha finito alle ${hhmm(p.leftAt)}` : null,
@@ -953,22 +841,7 @@ function GroupPeopleBlock({
       {absent.map((p) => (
         <DataRow key={p.studentId} dimmed face={<NameAvatar name={p.name} userId={p.studentId} size={48} />} title={p.name} sub="Assente" />
       ))}
-    </RoadGroup>
-  );
-}
-
-function StepButton({ label, disabled, onClick, children }: { label: string; disabled: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-label={label}
-      title={label}
-      disabled={disabled}
-      onClick={onClick}
-      className="grid h-11 w-9 cursor-pointer place-items-center rounded-[var(--radius)] text-ink transition-[background-color,opacity] duration-200 hover:bg-[#f7f7f7] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-transparent max-lg:w-11"
-    >
-      {children}
-    </button>
+    </RoadSection>
   );
 }
 
@@ -978,18 +851,18 @@ function StepButton({ label, disabled, onClick, children }: { label: string; dis
  */
 function RoadHotspotChecksBlock({ checks }: { checks: NonNullable<RoadDetail["hotspotChecks"]> }) {
   return (
-    <RoadGroup testId="road-detail-hotspot-checks" title="Ripassi sui punti critici">
+    <RoadSection testId="road-detail-hotspot-checks" title="Ripassi sui punti critici">
       {checks.map((c) => (
         <DataRow
           key={c.id}
-          face={<SymbolTile kind={c.kind} size={48} />}
+          face={<SymbolIcon kind={c.kind} />}
           title={c.label}
           sub={hhmm(c.recordedAt)}
           value={c.outcome === "better" ? "Meglio" : "Ancora no"}
           strong={c.outcome === "better"}
         />
       ))}
-    </RoadGroup>
+    </RoadSection>
   );
 }
 
@@ -1013,10 +886,10 @@ function RoadPlanBlock({
 }) {
   const done = reached ? reached.reached.length : null;
   return (
-    <RoadGroup
+    <RoadSection
       testId="road-detail-plan"
       title="Giro"
-      note={done == null ? `${plan.stops.length} ${plan.stops.length === 1 ? "tappa" : "tappe"}, circa ${plan.minutes} min` : `${done} su ${reached!.total} raggiunte`}
+      action={<span className="shrink-0 text-[14px] leading-[18px] text-ink-2">{done == null ? `${plan.stops.length} ${plan.stops.length === 1 ? "tappa" : "tappe"}, circa ${plan.minutes} min` : `${done} su ${reached!.total} raggiunte`}</span>}
     >
       {plan.stops.map((stop, i) => {
         const ok = reached?.reached.includes(stop.key) ?? null;
@@ -1032,7 +905,7 @@ function RoadPlanBlock({
           />
         );
       })}
-    </RoadGroup>
+    </RoadSection>
   );
 }
 

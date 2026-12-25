@@ -31,7 +31,7 @@ import {
   type RoadOption,
 } from "./road-cache";
 import { filterChips, RoadFilters, type RoadFilter } from "./road-filters";
-import { RoadActions, RoadChips, RoadFadeStack, RoadGroup, RoadLink, RoadNums, RoadPane, RoadViewSkeleton, useRoad, useRoadReady } from "./road-frame";
+import { RoadActions, RoadChips, RoadFadeStack, RoadFineprint, RoadHead, RoadLink, RoadPane, RoadSection, RoadViewSkeleton, useRoad, useRoadReady } from "./road-frame";
 import { toLngLat } from "./road-map";
 import { roadBase, routeEditorHref, studentHref } from "./road-nav";
 import { markerHtml, useRoadLines, useRoadLook, useRoadMarkers, type RoadLook, type RoadMarkerItem } from "./road-stage";
@@ -152,7 +152,7 @@ export function RoadHotspotsView({ active, query }: { active: boolean; query: st
   // R7: nel punto aperto, i tratti delle segnalazioni «zona» di ogni guida
   const extent = React.useMemo(() => (current && extents?.length ? extents.map((e) => e.line.map(toLngLat)) : NO_LINES), [current, extents]);
   const lines = React.useMemo(() => ({ dash, extent }), [dash, extent]);
-  useRoadLines(stage, active, extent.length ? `hotspots:${point}` : "hotspots", lines);
+  useRoadLines(stage, active, "hotspots", lines);
 
   const markers = React.useMemo<RoadMarkerItem[] | null>(
     () =>
@@ -292,20 +292,9 @@ function PointPanel({ h, detail, onBack }: { h: RoadHotspot; detail: Detail | un
         <IcoPrev size={20} />
         Tutti i punti
       </button>
-      <h2 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px] text-ink">{h.street ?? h.label}</h2>
-      <p className="mt-1 text-[16px] leading-5 text-ink-2">
-        {h.label} · ultima volta {shortDay(h.lastAt).toLowerCase()}
-      </p>
-      <RoadNums
-        className="mt-3.5"
-        items={[
-          { value: h.errors, label: h.errors === 1 ? "errore" : "errori" },
-          { value: h.students, label: h.students === 1 ? "allievo" : "allievi" },
-          { value: h.sessions, label: h.sessions === 1 ? "guida" : "guide" },
-        ]}
-      />
+      <RoadHead title={h.street ?? h.label} sub={h.label} facts={`${nErrors(h.errors)} · ${nStudents(h.students)} · ${h.sessions === 1 ? "1 guida" : `${h.sessions} guide`}`} />
       {h.examRoutes.length ? (
-        <p className="mt-3.5 text-[16px] leading-[22px] text-ink">
+        <p className="mt-0.5 text-[16px] leading-[22px] text-ink-2">
           Sul percorso d&apos;esame{" "}
           {h.examRoutes.map((r, i) => (
             <React.Fragment key={r.id}>
@@ -320,13 +309,13 @@ function PointPanel({ h, detail, onBack }: { h: RoadHotspot; detail: Detail | un
 
       {detail?.error ? <p className="mt-4 text-[14px] text-[#c13515]">{detail.error}</p> : null}
       {!d && !detail?.error ? (
-        <RoadGroup title={<SkGhost className="align-top">Allievi che ci sbagliano</SkGhost>}>
+        <RoadSection title={<SkGhost className="align-top">Allievi che ci sbagliano</SkGhost>}>
           <SkList n={3} value className="!my-0" />
-        </RoadGroup>
+        </RoadSection>
       ) : null}
       {d ? (
         <div className={FADE}>
-          <RoadGroup title="Allievi che ci sbagliano">
+          <RoadSection title="Allievi che ci sbagliano">
             {d.students.map((s) => (
               <DataRow
                 key={s.id}
@@ -338,8 +327,8 @@ function PointPanel({ h, detail, onBack }: { h: RoadHotspot; detail: Detail | un
                 value={s.errors === 1 ? "1 volta" : `${s.errors} volte`}
               />
             ))}
-          </RoadGroup>
-          <RoadGroup title="Le guide">
+          </RoadSection>
+          <RoadSection title="Le guide">
             {d.sessions.map((s) => (
               <LessonItem
                 key={s.id}
@@ -352,14 +341,15 @@ function PointPanel({ h, detail, onBack }: { h: RoadHotspot; detail: Detail | un
                 onClick={() => openSession(s.id, "hotspots", ids)}
               />
             ))}
-          </RoadGroup>
-          {d.hiddenSessions > 0 ? (
-            <p className="mt-3 text-[14px] leading-[18px] text-ink-2">
-              {d.hiddenSessions === 1 ? "Un'altra guida" : `Altre ${d.hiddenSessions} guide`} di altri istruttori.
-            </p>
-          ) : null}
+          </RoadSection>
         </div>
       ) : null}
+      <RoadFineprint
+        items={[
+          `Ultima volta ${shortDay(h.lastAt).toLowerCase()}`,
+          d && d.hiddenSessions > 0 ? (d.hiddenSessions === 1 ? "Un'altra guida di altri istruttori" : `Altre ${d.hiddenSessions} guide di altri istruttori`) : null,
+        ]}
+      />
     </div>
   );
 }

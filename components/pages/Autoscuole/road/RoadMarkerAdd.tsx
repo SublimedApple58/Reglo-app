@@ -47,15 +47,6 @@ export function RoadMarkerAddStyles() {
   );
 }
 
-/** Il comando sotto la lista «Segnalazioni»: secondario vero, largo quanto la colonna. */
-export function RoadAddButton({ disabled, onClick }: { disabled?: boolean; onClick: () => void }) {
-  return (
-    <Btn variant="secondary" block onClick={onClick} disabled={disabled} data-testid="road-marker-add" className="!mt-4">
-      Aggiungi segnalazione
-    </Btn>
-  );
-}
-
 /** Passo 1, sopra la mappa: mirino al centro e card «Dove è successo?». */
 export function RoadAddWhere({
   street,

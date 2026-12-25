@@ -7,7 +7,7 @@
  *   Una vista che si apre con il dato già in mano lo mostra subito, senza
  *   skeleton, e intanto lo rinfresca.
  * - `load(key, fetcher)`: una sola richiesta in volo per chiave; il risultato
- *   resta in cache. Gli errori non restano: la volta dopo si riprova.
+ *   resta in cache (lo stesso oggetto, se non è cambiato niente). Gli errori non restano: la volta dopo si riprova.
  * - `prefetchRoad()`: all'apertura di Road, in parallelo e a pagina ferma,
  *   partono le GET delle altre schede (Oggi, Storico e Punti critici predefiniti, Percorsi).
  *
@@ -30,6 +30,9 @@ export function load<T>(key: string, fetcher: () => Promise<T>): Promise<T> {
   if (running) return running;
   const p = fetcher()
     .then((v) => {
+      // se non è cambiato niente resta l'oggetto di prima: né l'elenco né la mappa si ridisegnano
+      const was = store.get(key) as T | undefined;
+      if (was !== undefined && JSON.stringify(was) === JSON.stringify(v)) return was;
       store.set(key, v);
       return v;
     })

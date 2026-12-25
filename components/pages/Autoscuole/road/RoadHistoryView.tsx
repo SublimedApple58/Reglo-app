@@ -176,10 +176,12 @@ export function RoadHistoryView({ active, query }: { active: boolean; query: str
     () => (items ?? []).flatMap((s) => (s.thumb && hasRoute(s.thumb) ? [{ id: s.id, line: s.thumb.map(toLngLat) }] : [])),
     [items],
   );
+  // lo sfondo resta fermo: sotto il mouse cambia solo la linea in primo piano
+  const all = React.useMemo(() => routes.map((r) => r.line), [routes]);
   const one = routes.length === 1 ? routes[0].id : hover;
   const lines = React.useMemo(
-    () => ({ ink: routes.filter((r) => r.id === one).map((r) => r.line), soft: routes.filter((r) => r.id !== one).map((r) => r.line) }),
-    [routes, one],
+    () => ({ ink: routes.filter((r) => r.id === one).map((r) => r.line), soft: all }),
+    [routes, all, one],
   );
   const scene = `history:${shown?.key ?? ""}`;
   useRoadLines(stage, active, scene, lines);

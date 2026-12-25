@@ -89,9 +89,12 @@ La mappa dell'app: se la direzione piace, sarà un lavoro a parte su `reglo-mobi
 - Fasi 3, 4 e 5: cornice unica, dettaglio guida, editor e Impostazioni (un commit solo: condividono mappa e cornice).
 - Fase 6: vuoti, skeleton, 390 px, piazzale e gruppi, documenti, prove E2E.
 
-**In corso**: rilascio su staging.
+- In produzione dal 25/12/2026 (`d79b1329`).
+- Secondo giro (26/12/2026, ramo `fix/road-web-v3`): dettaglio più calmo, camera unica, pill senza lampeggi. Scritto e provato in locale.
 
-**Prossimo passo**: QA su `staging.reglo.it`, poi aspettare Tiziano. **In produzione non va nulla senza il suo via.**
+**In corso**: ok di Tiziano sul nuovo dettaglio (3 catture).
+
+**Prossimo passo**: dopo l'ok, `git fetch` e merge di `origin/staging`, tipi e lint, push su staging, verifica del deploy. Produzione solo col via di Tiziano; poi togliere worktree, ramo e `/tmp/hiro-anteprime/road-web-v3/`.
 
 **Decisioni e perché**
 - Direzione A, il plastico (Tiziano, 25/12/2026).

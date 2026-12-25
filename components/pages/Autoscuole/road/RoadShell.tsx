@@ -13,7 +13,7 @@ import { RoadExamRouteEditor, type ExamRouteEditorSource } from "./RoadExamRoute
 import { RoadExamRoutesSection } from "./RoadExamRoutesSection";
 import { RoadHistoryView } from "./RoadHistoryView";
 import { RoadHotspotsView } from "./RoadHotspotsView";
-import { RoadSessionDetail } from "./RoadSessionDetail";
+import { RoadSessions } from "./RoadSessions";
 import { RoadTodayView } from "./RoadTodayView";
 import { prefetchRoad } from "./road-cache";
 import { FRAME, RoadCtx, RoadFadeStack, RoadFrameSkeleton, RoadPane, type RoadReadyKey } from "./road-frame";
@@ -21,7 +21,6 @@ import { useRoadMap } from "./road-map";
 import {
   canGoBackTo,
   currentUrl,
-  normalizeRoadFrom,
   parseRoadUrl,
   rememberList,
   rememberPrev,
@@ -35,6 +34,13 @@ import { RoadTabs } from "./road-nav-ui";
 import { createRoadStage, STAGE_CSS, type RoadStage } from "./road-stage";
 import { RoadMapFallback, RoadMarkerStyles, ZoomControls } from "./road-ui";
 import { ROAD_VARS } from "./road-v2";
+
+/** Cambiando sezione si ridisegnano solo quella che esce e quella che entra. */
+const Today = React.memo(RoadTodayView);
+const History = React.memo(RoadHistoryView);
+const Hotspots = React.memo(RoadHotspotsView);
+const Routes = React.memo(RoadExamRoutesSection);
+const Sessions = React.memo(RoadSessions);
 
 /** Milano: si vede solo finché non c'è niente da inquadrare, sotto lo skeleton. */
 const START: [number, number] = [45.4642, 9.19];
@@ -88,27 +94,29 @@ function RoadFrame({ url }: { url: string }) {
   const router = useRouter();
 
   /* ── dove siamo: il clic vale subito, l'indirizzo lo segue ── */
-  const [target, setTarget] = React.useState<string | null>(null);
-  React.useEffect(() => setTarget((t) => (t === url ? null : t)), [url]);
+  const [here, setHere] = React.useState(url);
   React.useEffect(() => {
-    const onPop = () => setTarget(normalize(currentUrl()));
-    window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
-  }, []);
-  const here = target ?? url;
+    // Fa fede la barra degli indirizzi, mai `url`: con clic rapidi Next consegna
+    // gli indirizzi in ritardo e uno di prima riaccendeva per un attimo la pill vecchia.
+    const sync = () => setHere(normalize(currentUrl()));
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, [url]);
   const loc = React.useMemo(() => parseRoadUrl(here), [here]);
   const query = here.split("?")[1] ?? "";
   const listView = loc.kind === "list" ? loc.view : null;
-  const childId = loc.kind === "session" ? `s:${loc.id}` : loc.kind === "route" ? `r:${loc.id}` : null;
+  const sessionId = loc.kind === "session" ? loc.id : null;
+  const routeId = loc.kind === "route" ? loc.id : null;
 
   // l'ultimo indirizzo di ogni scheda (filtri, punto aperto): tornandoci è com'era
   const [queries, setQueries] = React.useState<Partial<Record<RoadView, string>>>({});
   if (listView && queries[listView] !== query) setQueries({ ...queries, [listView]: query });
   const queryOf = (v: RoadView) => (listView === v ? query : queries[v] ?? "");
 
-  // l'indirizzo di ogni pagina figlia, anche mentre sfuma via
-  const childQueries = React.useRef(new Map<string, string>());
-  if (childId) childQueries.current.set(childId, query);
+  // l'indirizzo dell'editor, anche mentre sfuma via
+  const routeQueries = React.useRef(new Map<string, string>());
+  if (routeId) routeQueries.current.set(routeId, query);
 
   const go = React.useCallback(
     (href: string, opts?: { replace?: boolean }) => {
@@ -116,9 +124,9 @@ function RoadFrame({ url }: { url: string }) {
       const base = roadBase(locale);
       if (!(next === base || next.startsWith(`${base}/`) || next.startsWith(`${base}?`))) return router.push(href);
       if (next === normalize(currentUrl())) return;
-      setTarget(next);
       // dentro Road il server non serve: Next tiene allineati indirizzo e cronologia
       window.history[opts?.replace ? "replaceState" : "pushState"](null, "", next);
+      setHere(next);
     },
     [router, locale],
   );
@@ -154,6 +162,7 @@ function RoadFrame({ url }: { url: string }) {
     setStage(s);
     return () => {
       s.lines.destroy();
+      s.camera.destroy();
       map.off("zoom", near);
       setStage(null);
     };
@@ -176,7 +185,7 @@ function RoadFrame({ url }: { url: string }) {
 
   /* ── telefono: scorre la pagina, e ogni elenco ricorda dov'era ── */
   const point = listView === "hotspots" ? new URLSearchParams(queryOf("hotspots")).get("point") : null;
-  const screen = point ? `point:${point}` : listView ?? childId ?? "";
+  const screen = point ? `point:${point}` : listView ?? sessionId ?? routeId ?? "";
   const screenRef = React.useRef(screen);
   const scrolls = React.useRef<Record<string, number>>({});
   React.useEffect(() => {
@@ -226,26 +235,23 @@ function RoadFrame({ url }: { url: string }) {
               </div>
               <div className={FRAME.list}>
                 <RoadPane on={listView === "today"}>
-                  <RoadTodayView active={listView === "today"} />
+                  <Today active={listView === "today"} />
                 </RoadPane>
                 <RoadPane on={listView === "history"}>
-                  <RoadHistoryView active={listView === "history"} query={queryOf("history")} />
+                  <History active={listView === "history"} query={queryOf("history")} />
                 </RoadPane>
                 {/* elenco e punto scelto: i due piani li tiene la vista */}
-                <RoadHotspotsView active={listView === "hotspots"} query={queryOf("hotspots")} />
+                <Hotspots active={listView === "hotspots"} query={queryOf("hotspots")} />
                 <RoadPane foot on={listView === "routes"}>
-                  <RoadExamRoutesSection active={listView === "routes"} />
+                  <Routes active={listView === "routes"} />
                 </RoadPane>
+                <Sessions id={sessionId} query={sessionId ? query : ""} />
                 <RoadFadeStack
-                  id={childId}
-                  foot={(id) => id.startsWith("r:")}
+                  id={routeId}
+                  foot={() => true}
                   render={(id, on) => {
-                    const q = new URLSearchParams(childQueries.current.get(id) ?? "");
-                    return id.startsWith("s:") ? (
-                      <RoadSessionDetail sessionId={id.slice(2)} from={normalizeRoadFrom(q.get("from"))} back={q.get("back")} initialWho={q.get("who")} active={on} />
-                    ) : (
-                      <RoadExamRouteEditor source={editorSource(id.slice(2), q)} back={q.get("back")} active={on} />
-                    );
+                    const q = new URLSearchParams(routeQueries.current.get(id) ?? "");
+                    return <RoadExamRouteEditor source={editorSource(id, q)} back={q.get("back")} active={on} />;
                   }}
                 />
                 <div ref={setFoot} />

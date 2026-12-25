@@ -22,9 +22,12 @@ import {
  *
  * - `RoadLines`: le linee stanno in due strati gemelli. Una scena nuova si
  *   disegna in quello libero e i due si scambiano in dissolvenza; la stessa
- *   scena che si aggiorna (guida dal vivo) cambia sul posto.
- * - `RoadCamera`: si muove solo quando cambia ciò che si guarda. Se l'utente ha
- *   spostato la mappa, un aggiornamento della stessa scena non gliela riporta via.
+ *   scena che si aggiorna (guida dal vivo) cambia sul posto. Lo sfondo e il
+ *   primo piano sono due sorgenti: accendere una riga non ridisegna le altre.
+ * - `RoadCamera`: un movimento solo alla volta. Una richiesta nuova prende il
+ *   posto di quella in corso e riparte da dov'è la mappa, con la velocità che
+ *   ha. Se l'utente ha spostato la mappa, un aggiornamento della stessa scena
+ *   non gliela riporta via.
  * - `useRoadMarkers`: segnaposti per chiave, entrano ed escono in dissolvenza.
  */
 
@@ -48,9 +51,14 @@ export type RoadSceneLines = {
 
 const EMPTY: GeoJSON.FeatureCollection = { type: "FeatureCollection", features: [] };
 
-function toCollection(lines: RoadSceneLines): GeoJSON.FeatureCollection {
+/** Le due sorgenti di ogni gemello: ciò che sta fermo e ciò che si accende. */
+const PLANES = { back: ["soft", "dash"], front: ["ink", "extent"] } as const;
+type Plane = keyof typeof PLANES;
+const planeOf = (k: keyof RoadSceneLines): Plane => (k === "soft" || k === "dash" ? "back" : "front");
+
+function toCollection(lines: RoadSceneLines, plane: Plane): GeoJSON.FeatureCollection {
   const features: GeoJSON.Feature[] = [];
-  for (const k of ["soft", "dash", "ink", "extent"] as const)
+  for (const k of PLANES[plane])
     for (const coordinates of lines[k] ?? [])
       if (coordinates.length >= 2) features.push({ type: "Feature", properties: { k }, geometry: { type: "LineString", coordinates } });
   return { type: "FeatureCollection", features };
@@ -68,19 +76,23 @@ const LAYERS: Array<[string, keyof RoadSceneLines, Record<string, unknown>, numb
   ["extent", "extent", { "line-color": "#C13515", "line-width": 4.5 }, 1, "round"],
 ];
 
+const NO_SCENE: RoadSceneLines = {};
+
 export class RoadLines {
   private cur = 0;
   private key: string | null = null;
   private wipe: number | undefined;
+  /** Che cosa c'è disegnato in ciascun gemello. */
+  private drawn: [RoadSceneLines, RoadSceneLines] = [NO_SCENE, NO_SCENE];
 
   constructor(private map: MlMap) {
     for (const b of [0, 1]) {
-      map.addSource(`rd${b}`, { type: "geojson", data: EMPTY });
+      for (const p of ["back", "front"]) map.addSource(`rd${b}-${p}`, { type: "geojson", data: EMPTY });
       for (const [name, kind, paint, , cap] of LAYERS)
         map.addLayer({
           id: `rd${b}-${name}`,
           type: "line",
-          source: `rd${b}`,
+          source: `rd${b}-${planeOf(kind)}`,
           filter: ["==", ["get", "k"], kind],
           layout: { "line-cap": cap, "line-join": "round" },
           paint: { ...paint, "line-opacity": 0, "line-opacity-transition": { duration: STAGE_FADE_MS, delay: 0 } },
@@ -88,8 +100,13 @@ export class RoadLines {
     }
   }
 
-  private data(b: number, d: GeoJSON.FeatureCollection) {
-    (this.map.getSource(`rd${b}`) as GeoJSONSource | undefined)?.setData(d);
+  /** Scrive solo ciò che è cambiato davvero. */
+  private draw(b: 0 | 1, lines: RoadSceneLines) {
+    const was = this.drawn[b];
+    this.drawn[b] = lines;
+    for (const plane of ["back", "front"] as const)
+      if (PLANES[plane].some((k) => was[k] !== lines[k] && (was[k]?.length || lines[k]?.length)))
+        (this.map.getSource(`rd${b}-${plane}`) as GeoJSONSource | undefined)?.setData(toCollection(lines, plane));
   }
 
   private fade(b: number, on: boolean) {
@@ -97,15 +114,16 @@ export class RoadLines {
   }
 
   show(key: string, lines: RoadSceneLines) {
-    if (key === this.key) return this.data(this.cur, toCollection(lines));
+    if (key === this.key) return this.draw(this.cur as 0 | 1, lines);
     this.key = key;
-    const old = this.cur;
-    this.cur = 1 - old;
+    const old = this.cur as 0 | 1;
+    const next = (1 - old) as 0 | 1;
+    this.cur = next;
     window.clearTimeout(this.wipe);
-    this.data(this.cur, toCollection(lines));
-    this.fade(this.cur, true);
+    this.draw(next, lines);
+    this.fade(next, true);
     this.fade(old, false);
-    this.wipe = window.setTimeout(() => this.data(old, EMPTY), STAGE_FADE_MS + 80);
+    this.wipe = window.setTimeout(() => this.draw(old, NO_SCENE), STAGE_FADE_MS + 80);
   }
 
   destroy() {
@@ -133,41 +151,193 @@ export type RoadLook = {
 };
 
 const PAD: Pad = { top: 90, right: 80, bottom: 80, left: 70 };
-const LOOK_MS = 620;
-const lookEase = (t: number) => 1 - Math.pow(1 - t, 3.2);
+/** Clic a raffica: il primo muove subito, poi si aspetta che le dita si fermino. */
+const BURST_MS = 170;
+const SETTLE_MS = 110;
+
+type Pose = { x: number; y: number; zoom: number; pitch: number; bearing: number };
+type Aim = { center?: LngLat; zoom?: number; pitch?: number; bearing?: number };
+
+/** Parte morbida, è veloce in mezzo, si posa. */
+const glideEase = (t: number) => 1 - (1 - t) ** 4 * (1 + 4 * t);
+const worldPx = (zoom: number) => 512 * 2 ** zoom;
+
+/**
+ * La strada fra due inquadrature (van Wijk): vicine si scorre, lontane ci si
+ * alza un po' e si ridiscende, senza spazzare la città a tutta velocità.
+ */
+function flight(a: Pose, b: Pose, span: number) {
+  const rho = 1.15;
+  const w0 = span / worldPx(a.zoom);
+  const w1 = span / worldPx(b.zoom);
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const d = Math.hypot(dx, dy);
+  const zoomAt = (w: number) => Math.log2(span / (512 * w));
+  if (d < 1e-10) {
+    const len = Math.log(w1 / w0) / rho;
+    return { length: Math.abs(len), at: (k: number) => ({ x: a.x + dx * k, y: a.y + dy * k, zoom: zoomAt(w0 * Math.exp(rho * len * k)) }) };
+  }
+  const r2 = rho * rho;
+  const r0 = -Math.asinh((w1 * w1 - w0 * w0 + r2 * r2 * d * d) / (2 * w0 * r2 * d));
+  const r1 = -Math.asinh((w1 * w1 - w0 * w0 - r2 * r2 * d * d) / (2 * w1 * r2 * d));
+  const length = (r1 - r0) / rho;
+  return {
+    length,
+    at: (k: number) => {
+      if (k >= 1) return { x: b.x, y: b.y, zoom: b.zoom };
+      const s = rho * length * k + r0;
+      const u = (w0 / (r2 * d)) * (Math.cosh(r0) * Math.tanh(s) - Math.sinh(r0));
+      return { x: a.x + u * dx, y: a.y + u * dy, zoom: zoomAt((w0 * Math.cosh(r0)) / Math.cosh(s)) };
+    },
+  };
+}
 
 export class RoadCamera {
   private scene: string | null = null;
   private rev: string | undefined;
   private moved = false;
   private framed = false;
+  private raf = 0;
+  /** Dove sta andando, finché ci va. */
+  private goal: Pose | null = null;
+  /** Velocità del movimento in corso: pixel, zoom e gradi al millisecondo. */
+  private speed: Pose | null = null;
+  private asked = -Infinity;
+  private wait: number | undefined;
 
   constructor(
     private handle: RoadMapHandle,
     private onFramed: () => void,
   ) {
+    // la mano sulla mappa vince sempre: il movimento in corso si ferma lì
     const mark = (e: { originalEvent?: unknown }) => {
-      if (e.originalEvent) this.moved = true;
+      if (!e.originalEvent) return;
+      this.moved = true;
+      this.halt();
     };
     handle.map.on("dragstart", mark);
     handle.map.on("zoomstart", mark);
   }
 
-  /** Zoom dai bottoni: è una scelta dell'utente come la rotella. */
+  /* ── il movimento: uno solo, che si può sempre deviare ── */
+
+  private pose(): Pose {
+    const { map, lib } = this.handle;
+    const c = lib.MercatorCoordinate.fromLngLat(map.getCenter());
+    return { x: c.x, y: c.y, zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing() };
+  }
+
+  private put(p: Pose) {
+    const { map, lib } = this.handle;
+    const tr = map.transform;
+    const zoomed = tr.zoom !== p.zoom;
+    tr.zoom = p.zoom;
+    tr.pitch = p.pitch;
+    tr.bearing = p.bearing;
+    tr.center = new lib.MercatorCoordinate(p.x, p.y).toLngLat();
+    map.fire("move");
+    if (zoomed) map.fire("zoom");
+  }
+
+  private halt() {
+    window.clearTimeout(this.wait);
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.goal = null;
+    this.speed = null;
+  }
+
+  private fly(to: Pose, ms?: number) {
+    const { map } = this.handle;
+    const carry = this.speed;
+    this.halt();
+    map.stop();
+    const from = this.pose();
+    const turn = ((((to.bearing - from.bearing) % 360) + 540) % 360) - 180;
+    const { clientWidth, clientHeight } = map.getContainer();
+    const path = flight(from, to, Math.max(clientWidth, clientHeight, 1));
+    const still = path.length < 1e-4 && Math.abs(turn) < 0.01 && Math.abs(to.pitch - from.pitch) < 0.01;
+    if (still && !carry) return;
+    const total = ms ?? Math.min(900, 400 + path.length * 170);
+    this.goal = to;
+    map.fire("movestart");
+    let t0 = 0;
+    let prev = from;
+    let prevT = 0;
+    const step = (now: number) => {
+      if (!t0) t0 = prevT = now - 16;
+      const t = Math.min(1, (now - t0) / total);
+      const k = glideEase(t);
+      const p: Pose = { ...path.at(k), pitch: from.pitch + (to.pitch - from.pitch) * k, bearing: from.bearing + turn * k };
+      if (carry) {
+        // lo slancio di prima si spegne piano: chi devia non frena di colpo
+        const h = Math.min(total, 450) * t * (1 - t) ** 5;
+        const px = worldPx(p.zoom);
+        p.x += (carry.x * h) / px;
+        p.y += (carry.y * h) / px;
+        p.zoom += carry.zoom * h;
+        p.pitch = Math.max(0, p.pitch + carry.pitch * h);
+        p.bearing += carry.bearing * h;
+      }
+      const dt = Math.max(1, now - prevT);
+      const px = worldPx(p.zoom);
+      this.speed = { x: ((p.x - prev.x) * px) / dt, y: ((p.y - prev.y) * px) / dt, zoom: (p.zoom - prev.zoom) / dt, pitch: (p.pitch - prev.pitch) / dt, bearing: (p.bearing - prev.bearing) / dt };
+      prev = p;
+      prevT = now;
+      this.put(p);
+      if (t < 1) this.raf = requestAnimationFrame(step);
+      else {
+        this.halt();
+        map.fire("moveend");
+      }
+    };
+    this.raf = requestAnimationFrame(step);
+  }
+
+  /** Porta la mappa lì, dal punto in cui è adesso. Tutto in Road passa da qui: mai `easeTo` o `fitBounds`. */
+  glide({ center, zoom, pitch, bearing }: Aim, ms?: number) {
+    const { lib } = this.handle;
+    const base = this.goal ?? this.pose();
+    const c = center ? lib.MercatorCoordinate.fromLngLat(center) : base;
+    this.fly({ x: c.x, y: c.y, zoom: zoom ?? base.zoom, pitch: pitch ?? base.pitch, bearing: bearing ?? base.bearing }, ms);
+  }
+
+  /** Zoom dai bottoni: è una scelta dell'utente come la rotella. I clic si sommano. */
   zoomBy(delta: number) {
     this.moved = true;
     const { map } = this.handle;
-    map.easeTo({ zoom: map.getZoom() + delta, duration: 300, easing: lookEase, essential: true });
+    const z = (this.goal ?? this.pose()).zoom + delta;
+    this.glide({ zoom: Math.min(map.getMaxZoom(), Math.max(map.getMinZoom(), z)) }, 340);
   }
 
-  look({ scene, rev, points, zoom = 15.7, maxZoom = 15.4, pitch = ROAD_PITCH, bearing = ROAD_BEARING, pad }: RoadLook) {
+  look(look: RoadLook) {
+    const { scene, rev, points } = look;
     if (!points.length || (scene === this.scene && rev === this.rev)) return;
     const again = scene === this.scene;
     this.rev = rev;
     if (again && this.moved) return;
     this.scene = scene;
     this.moved = false;
+    window.clearTimeout(this.wait);
+    if (!this.framed) {
+      this.halt();
+      this.handle.map.stop();
+      this.put(this.poseOf(look));
+      this.handle.map.fire("moveend");
+      this.framed = true;
+      this.onFramed();
+      return;
+    }
+    const now = performance.now();
+    const burst = now - this.asked < BURST_MS;
+    this.asked = now;
+    if (burst) this.wait = window.setTimeout(() => this.fly(this.poseOf(look)), SETTLE_MS);
+    else this.fly(this.poseOf(look));
+  }
 
+  /** L'inquadratura che fa stare i punti nel riquadro. */
+  private poseOf({ points, zoom = 15.7, maxZoom = 15.4, pitch = ROAD_PITCH, bearing = ROAD_BEARING, pad }: RoadLook): Pose {
     const { map, lib } = this.handle;
     const box = map.getContainer();
     // riquadri piccoli (telefono): margini a metà, altrimenti non resta mappa
@@ -178,27 +348,34 @@ export class RoadCamera {
     points.forEach((c) => bounds.extend(c));
     const single = Math.abs(bounds.getEast() - bounds.getWest()) < 1e-5 && Math.abs(bounds.getNorth() - bounds.getSouth()) < 1e-5;
     const fit = single ? undefined : map.cameraForBounds(bounds, { padding, maxZoom, bearing });
-    const to = fit ? { center: fit.center, zoom: fit.zoom } : { center: bounds.getCenter(), zoom, offset: [(padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2] as [number, number] };
-    const first = !this.framed;
-    map.easeTo({ ...to, pitch, bearing, duration: first ? 0 : LOOK_MS, easing: lookEase, essential: true });
-    if (first) {
-      this.framed = true;
-      this.onFramed();
+    if (fit?.center && fit.zoom != null) {
+      const c = lib.MercatorCoordinate.fromLngLat(fit.center);
+      return { x: c.x, y: c.y, zoom: fit.zoom, pitch, bearing };
     }
+    // un punto solo: sta al centro della parte di mappa libera, contando l'inclinazione
+    const tr = map.transform.clone();
+    tr.zoom = zoom;
+    tr.pitch = pitch;
+    tr.bearing = bearing;
+    tr.center = bounds.getCenter();
+    tr.setLocationAtPoint(bounds.getCenter(), tr.centerPoint.add(new lib.Point((padding.left - padding.right) / 2, (padding.top - padding.bottom) / 2)));
+    const c = lib.MercatorCoordinate.fromLngLat(tr.center);
+    return { x: c.x, y: c.y, zoom, pitch, bearing };
   }
 
   /** L'auto seguita non esce dal riquadro, se la mappa la sta guidando Road e non l'utente. */
   follow(scene: string, at: LngLat) {
-    if (scene !== this.scene || this.moved) return;
+    if (scene !== this.scene || this.moved || this.goal) return;
     const { map } = this.handle;
     const p = map.project(at);
     const { clientWidth: w, clientHeight: h } = map.getContainer();
     if (p.x > 90 && p.x < w - 90 && p.y > 90 && p.y < h - 90) return;
-    map.easeTo({ center: at, duration: 900, easing: lookEase, essential: true });
+    this.glide({ center: at }, 900);
   }
 
   /** Chi muove la mappa per conto suo (mirino, editor) lascia libera la scena: la prossima si inquadra di sicuro. */
   release() {
+    window.clearTimeout(this.wait);
     this.scene = null;
     this.rev = undefined;
     this.moved = false;
@@ -206,6 +383,10 @@ export class RoadCamera {
       this.framed = true;
       this.onFramed();
     }
+  }
+
+  destroy() {
+    this.halt();
   }
 }
 
@@ -245,6 +426,8 @@ class MarkerSet {
       e.root.classList.add("off");
       e.gone = window.setTimeout(() => this.drop(key), STAGE_FADE_MS + 40);
     }
+    let fresh: HTMLElement | null = null;
+    const list: Entry[] = [];
     for (const item of items) {
       let e = this.live.get(item.key);
       if (!e) {
@@ -259,8 +442,7 @@ class MarkerSet {
           entry.item.onClick();
         });
         this.live.set(item.key, e);
-        // il browser vede prima lo stato spento, poi l'acceso: entra in dissolvenza
-        void root.offsetWidth;
+        fresh = root;
       } else {
         if (e.gone) {
           window.clearTimeout(e.gone);
@@ -270,12 +452,15 @@ class MarkerSet {
         if (item.at[0] !== e.item.at[0] || item.at[1] !== e.item.at[1] || (item.heading ?? 0) !== (e.item.heading ?? 0)) this.move(e, item);
       }
       e.item = item;
-      e.root.classList.remove("off");
+      list.push(e);
       e.root.style.zIndex = String(item.z ?? 1);
       const el = e.root.firstElementChild;
       for (const [c, on] of Object.entries(item.cls ?? {})) el?.classList.toggle(c, on);
       if (item.heading != null) this.turn(e, e.raf ? e.heading : item.heading);
     }
+    // il browser vede prima lo stato spento, poi l'acceso: entrano in dissolvenza (una misura sola per tutti)
+    if (fresh) void (fresh as HTMLElement).offsetWidth;
+    for (const e of list) e.root.classList.remove("off");
   }
 
   private turn(e: Entry, deg: number) {

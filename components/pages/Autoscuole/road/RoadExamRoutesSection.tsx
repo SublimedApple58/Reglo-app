@@ -76,11 +76,12 @@ export function RoadExamRoutesSection({ active: shown }: { active: boolean }) {
   const [picked, setPicked] = React.useState<string | null>(null);
   const [hover, setHover] = React.useState<string | null>(null);
   const drawn = React.useMemo(() => active.filter((r) => hasRoute(r.path)).map((r) => ({ id: r.id, line: r.path.map(toLngLat) })), [active]);
+  const all = React.useMemo(() => drawn.map((r) => r.line), [drawn]);
   const chosen = drawn.find((r) => r.id === picked) ?? null;
   const front = drawn.find((r) => r.id === hover) ?? chosen ?? (drawn.length === 1 ? drawn[0] : null);
   const lines = React.useMemo(
-    () => ({ ink: front ? [front.line] : [], soft: drawn.filter((r) => r.id !== front?.id).map((r) => r.line) }),
-    [drawn, front],
+    () => ({ ink: front ? [front.line] : [], soft: all }),
+    [all, front],
   );
   useRoadLines(stage, shown, "routes", lines);
   const markers = React.useMemo(() => (shown ? (front ? routeEnds("r", front.line) : []) : null), [shown, front]);

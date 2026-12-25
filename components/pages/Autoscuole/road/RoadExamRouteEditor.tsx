@@ -29,7 +29,7 @@ import {
 import { ROAD_IMAGES } from "@/lib/autoscuole/road/symbols";
 import { cn } from "@/lib/utils";
 import { forget, LIVE_KEY, loadLicenseOptions, loadLive, peek, ROUTES_KEY, type RoadOption } from "./road-cache";
-import { RoadChildSkeleton, RoadFoot, RoadGroup, RoadLink, RoadNums, RoadOverlay, useRoad, useRoadReady } from "./road-frame";
+import { RoadChildSkeleton, RoadFoot, RoadGroup, RoadHead, RoadLink, RoadOverlay, useRoad, useRoadReady } from "./road-frame";
 import { htmlElement, placeMarkerElement, toLngLat } from "./road-map";
 import { setStreetNames } from "./road-map-style";
 import { roadBase, roadViewHref, safeBack } from "./road-nav";
@@ -454,7 +454,7 @@ export function RoadExamRouteEditor({ source, back: backParam, active: on }: { s
 
   const focusPoint = (w: Waypoint) => {
     setSelected(w.id);
-    stage?.map.easeTo({ center: toLngLat(w.at), duration: MAP_EASE_MS, essential: true });
+    stage?.camera.glide({ center: toLngLat(w.at) }, MAP_EASE_MS);
   };
 
   // ── salvataggio ──
@@ -538,13 +538,13 @@ export function RoadExamRouteEditor({ source, back: backParam, active: on }: { s
       <div className="flex h-11 items-center">
         <RoadBackLink href={backHref} label={backLabel} />
       </div>
-      <h2 className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px] text-ink">{title}</h2>
-      <RoadNums
-        className="mt-3.5"
-        items={[
-          { value: <span data-testid="road-exam-km">{waypoints.length >= 2 ? km(lengthMeters) : "–"}</span>, label: "km" },
-          { value: waypoints.length, label: waypoints.length === 1 ? "punto" : "punti" },
-        ]}
+      <RoadHead
+        title={title}
+        facts={
+          <>
+            <span data-testid="road-exam-km">{waypoints.length >= 2 ? km(lengthMeters) : "–"}</span> km · {waypoints.length} {waypoints.length === 1 ? "punto" : "punti"}
+          </>
+        }
       />
 
       <label className="mt-5 block text-[16px] font-medium leading-5 text-ink" htmlFor="er-name">

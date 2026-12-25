@@ -152,21 +152,83 @@ export function RoadPane({ on, enter, foot, children, testId }: { on: boolean; /
   );
 }
 
-/** Una pagina figlia per chiave: la vecchia resta montata il tempo di sfumare. */
-export function RoadFadeStack({ id, foot, render }: { id: string | null; /** Le pagine con il piede. */ foot?: (id: string) => boolean; render: (id: string, on: boolean) => React.ReactNode }) {
+/**
+ * Una pagina figlia per chiave: la vecchia resta montata il tempo di sfumare.
+ * `held`: il contenitore entra ed esce già in dissolvenza, quindi la prima
+ * pagina non ne aggiunge una sua.
+ */
+export function RoadFadeStack({ id, foot, held, render }: { id: string | null; /** Le pagine con il piede. */ foot?: (id: string) => boolean; held?: boolean; render: (id: string, on: boolean) => React.ReactNode }) {
   const [ids, setIds] = React.useState<string[]>(() => (id ? [id] : []));
-  const first = React.useRef(id);
+  const still = React.useRef<string | null>(id);
   const list = id && !ids.includes(id) ? [...ids, id] : ids;
+  if (held && id && !ids.length) still.current = id;
   if (list !== ids) setIds(list);
   React.useEffect(() => {
     const t = window.setTimeout(() => setIds((cur) => (cur.some((x) => x !== id) ? cur.filter((x) => x === id) : cur)), PANE_FADE_MS + 60);
     return () => window.clearTimeout(t);
   }, [id]);
   return list.map((x) => (
-    <RoadPane key={x} on={x === id} foot={foot?.(x)} enter={x !== first.current}>
+    <RoadPane key={x} on={x === id} foot={foot?.(x)} enter={x !== still.current}>
       {render(x, x === id)}
     </RoadPane>
   ));
+}
+
+/**
+ * Una parte di un dettaglio (guida, punto critico): un filo sopra, il titolo e,
+ * se serve, un'azione leggera alla sua destra. Le righe dentro non hanno fili.
+ */
+export function RoadSection({ title, action, children, testId }: { title: React.ReactNode; action?: React.ReactNode; children?: React.ReactNode; testId?: string }) {
+  return (
+    <section data-testid={testId} className="mt-6 border-t border-[#ebebeb] pt-5 [&_.v2-item]:!border-transparent">
+      <div className="flex min-h-7 items-center gap-3">
+        <h3 className="min-w-0 flex-1 truncate text-[18px] font-semibold leading-6 tracking-[-0.2px] text-ink">{title}</h3>
+        {action}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+/** L'azione leggera di una sezione: testo sottolineato, come nei dettagli di Airbnb. */
+export function RoadTextAction({ className, ...rest }: React.ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      {...rest}
+      className={cn(
+        "-my-2 -mr-2 h-11 shrink-0 cursor-pointer rounded-[var(--radius)] px-2 text-[14px] font-medium leading-[18px] text-ink underline decoration-[#b0b0b0] underline-offset-[3px] transition-[text-decoration-color,opacity] duration-200 hover:decoration-[#222222] disabled:cursor-default disabled:opacity-40",
+        className,
+      )}
+    />
+  );
+}
+
+/** La testata di un dettaglio: il nome da solo in primo piano, sotto due righe calme. */
+export function RoadHead({ title, sub, facts }: { title: React.ReactNode; sub?: React.ReactNode; facts?: React.ReactNode }) {
+  return (
+    <header className="pt-2">
+      <h2 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-ink">{title}</h2>
+      {sub ? <p className="mt-1.5 text-[16px] leading-[22px] tabular-nums text-ink-2">{sub}</p> : null}
+      {facts ? <p className="mt-0.5 text-[16px] leading-[22px] tabular-nums text-ink">{facts}</p> : null}
+    </header>
+  );
+}
+
+/** Le note di servizio (mezzo, chiusura automatica…): in fondo, piccole. */
+export function RoadFineprint({ items }: { items: Array<React.ReactNode | null | false | undefined> }) {
+  const shown = items.filter(Boolean);
+  if (!shown.length) return null;
+  return (
+    <p className="mt-6 border-t border-[#ebebeb] pt-4 text-[14px] leading-5 text-ink-2">
+      {shown.map((x, i) => (
+        <React.Fragment key={i}>
+          {i ? " · " : null}
+          {x}
+        </React.Fragment>
+      ))}
+    </p>
+  );
 }
 
 /** Titolo di un gruppo e le sue righe sotto. */
@@ -209,22 +271,6 @@ export function RoadChips({ items }: { items: RoadChip[] }) {
   );
 }
 
-export type RoadNum = { value: React.ReactNode; label: string };
-
-/** I numeri di una guida o di un percorso: una card grigia sola. */
-export function RoadNums({ items, className }: { items: RoadNum[]; className?: string }) {
-  return (
-    <div className={cn("grid auto-cols-fr grid-flow-col rounded-card bg-[#f7f7f7] py-3.5", className)}>
-      {items.map((n) => (
-        <div key={n.label} className="min-w-0 px-4 [&+&]:border-l [&+&]:border-[#dddddd]">
-          <b className="block truncate text-[20px] font-semibold leading-[26px] tabular-nums tracking-[-0.3px] text-ink">{n.value}</b>
-          <span className="block truncate text-[13px] leading-5 text-ink-2">{n.label}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 /* ── skeleton: la forma vera ─────────────────────────────────────────────── */
 
 const GHOST: Record<RoadView, Array<[string | null, number]>> = {
@@ -250,25 +296,19 @@ export function RoadViewSkeleton({ view }: { view: RoadView }) {
   );
 }
 
-export function RoadChildSkeleton() {
+/** `late`: compare solo se l'attesa si sente, così un dato veloce non lampeggia. `nav`: con la riga di ritorno. */
+export function RoadChildSkeleton({ late, nav = true }: { late?: boolean; nav?: boolean }) {
   return (
-    <div>
-      <div className="flex h-11 items-center text-[16px] leading-5">
-        <SkGhost>Punti critici</SkGhost>
-      </div>
-      <div className="mt-1 text-[26px] font-semibold leading-8 tracking-[-0.5px]">
-        <SkGhost className="align-top">Nome Cognome</SkGhost>
-      </div>
-      <div className="mt-1 text-[16px] leading-5">
-        <SkGhost className="align-top">Giovedì 10 dicembre, 17:02–17:58</SkGhost>
-      </div>
-      <div className="mt-0.5 text-[16px] leading-5">
-        <SkGhost className="align-top">Nome Cognome · Fiat Panda</SkGhost>
-      </div>
-      <SkBlock className="mt-3.5 h-[74px] !rounded-card" />
-      <RoadGroup title={<SkGhost className="align-top">Segnalazioni</SkGhost>}>
+    <div className={late ? "animate-[v2-reveal_200ms_cubic-bezier(0.2,0,0,1)_160ms_backwards]" : undefined}>
+      {nav ? (
+        <div className="flex h-11 items-center text-[16px] leading-5">
+          <SkGhost>Punti critici</SkGhost>
+        </div>
+      ) : null}
+      <RoadHead title={<SkGhost className="align-top">Nome Cognome</SkGhost>} sub={<SkGhost className="align-top">Giovedì 10 dicembre, 17:02 · Nome</SkGhost>} facts={<SkGhost className="align-top">12,4 km · 58 min</SkGhost>} />
+      <RoadSection title={<SkGhost className="align-top">Segnalazioni</SkGhost>}>
         <SkList n={3} face="tile" value className="!my-0" />
-      </RoadGroup>
+      </RoadSection>
     </div>
   );
 }
