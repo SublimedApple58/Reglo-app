@@ -174,6 +174,12 @@ test.describe("Autoscuole smoke", () => {
     // successivi colpiscono l'albero definitivo.
     await expect(page.getByTestId("admin-users-page")).toHaveCount(1, { timeout: 30000 });
 
+    // Esc chiude il menu «Filtri», che da chiuso non resta nella pagina
+    await page.getByRole("button", { name: /^Filtri/ }).click();
+    await expect(page.getByRole("menuitem", { name: /^Ruolo/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator('[role="menu"]')).toHaveCount(0);
+
     // «Filtri» → «Ruolo» → Allievo → Applica
     await page.getByRole("button", { name: /^Filtri/ }).click();
     await page.getByRole("menuitem", { name: /^Ruolo/ }).click();
@@ -186,9 +192,7 @@ test.describe("Autoscuole smoke", () => {
     await page.getByTestId("admin-users-page").locator("tbody tr").first().click();
     const panel = page.getByTestId("user-detail-panel");
     await expect(panel).toBeVisible({ timeout: 20000 });
-    // Si chiude con la X: Esc oggi non chiude questo pannello (il menu «Filtri»
-    // resta nel DOM da chiuso e DetailPanel lo crede aperto).
-    await panel.getByRole("button", { name: "Chiudi" }).click();
+    await page.keyboard.press("Escape");
     await expect(panel).not.toBeVisible();
   });
 

@@ -357,6 +357,28 @@ function usePortal() {
   return el;
 }
 
+/**
+ * Menu e fogli stanno nella pagina solo da aperti (e finché dura l'uscita, `ms`):
+ * uno chiuso ma presente fa credere agli altri strati che ci sia ancora qualcosa
+ * sopra, e Esc non li chiude. L'entrata parte nello stesso fotogramma del tocco.
+ */
+function usePresence(open: boolean, ref: React.RefObject<HTMLElement | null>, ms: number) {
+  const [linger, setLinger] = React.useState(open);
+  const [shown, setShown] = React.useState(false);
+  React.useLayoutEffect(() => {
+    if (open) {
+      ref.current?.getBoundingClientRect(); // fissa lo stato di partenza della transizione
+      setLinger(true);
+      setShown(true);
+      return;
+    }
+    setShown(false);
+    const t = window.setTimeout(() => setLinger(false), ms);
+    return () => window.clearTimeout(t);
+  }, [open, ref, ms]);
+  return { present: open || linger, shown: open && shown };
+}
+
 /* ── Pannello laterale ancorato (440) ──────────────────────────────────── */
 
 
@@ -510,12 +532,14 @@ export function Sheet({
 }) {
   useEscape(open, onClose);
   const host = usePortal();
-  if (!host) return null;
+  const box = React.useRef<HTMLElement>(null);
+  const { present, shown } = usePresence(open, box, 280);
+  if (!host || !present) return null;
   return createPortal(
     <div className={s.layer}>
-      <div className={cn(s.scrim, open && s.scrimOpen)} onClick={onClose} />
+      <div className={cn(s.scrim, shown && s.scrimOpen)} onClick={onClose} />
       <div className={s.sheetWrap}>
-        <section role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, narrow && s.narrow, open && s.sheetOpen)}>
+        <section ref={box} role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, narrow && s.narrow, shown && s.sheetOpen)}>
           <div className={cn(s.sh, title && s.lined)}>
             <IconBtn label="Chiudi" onClick={onClose}>
               <IcoClose />
@@ -548,6 +572,7 @@ export function Menu({
   const host = usePortal();
   const ref = React.useRef<HTMLDivElement>(null);
   const [pos, setPos] = React.useState<{ top: number; right: number }>({ top: 0, right: 0 });
+  const { present, shown } = usePresence(open, ref, 220);
 
   React.useLayoutEffect(() => {
     if (!open || !anchor.current) return;
@@ -568,10 +593,10 @@ export function Menu({
     return () => window.removeEventListener("pointerdown", h, true);
   }, [open, onClose, anchor]);
 
-  if (!host) return null;
+  if (!host || !present) return null;
   return createPortal(
     <div className={s.layer}>
-      <div ref={ref} role="menu" aria-hidden={!open} className={cn(s.menu, open && s.menuOpen)} style={pos}>
+      <div ref={ref} role="menu" aria-hidden={!open} className={cn(s.menu, shown && s.menuOpen)} style={pos}>
         {children}
       </div>
     </div>,
