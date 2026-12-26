@@ -12,9 +12,8 @@ import { DAY_LONG, MONTHS, durLabel, pad } from "./panel-kit";
  * REG-1005 — «Quando» (Tiziano, 27/12/2026): la sotto-vista sceglie SOLO il
  * giorno, sul calendario senza cornice col giorno lime (come il calendario v2
  * del mobile, `reglo-mobile/src/components/v2/MonthsCalendar.tsx`). L'orario sta
- * nel modulo: capsule di durata e accanto «Inizio» e «Fine» col
- * `TimePickerInput` di sempre. Le capsule mettono la fine partendo
- * dall'inizio; una fine scelta a mano spegne le capsule. Vale per «Nuovo» e
+ * nel modulo: un solo campo «inizio – fine» col `TimePickerInput` di sempre e
+ * sotto le capsule di durata, scorciatoie dello stesso intervallo. Vale per «Nuovo» e
  * per «Sposta».
  */
 
@@ -46,58 +45,53 @@ const toMin = (t: string) => {
 };
 const hhmm = (min: number) => `${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
 
-/** Capsule di durata e, accanto, «Inizio» e «Fine» (`TimePickerInput`). */
+/**
+ * Un solo controllo per l'orario: «09:00 – 10:00» nello stesso campo (due
+ * `TimePickerInput` a testo, uniti dal trattino) con la durata in grigio, e
+ * subito sotto le capsule di durata come scorciatoie. La capsula è accesa
+ * quando l'intervallo dura esattamente così; una fine diversa le spegne tutte.
+ */
 export function TimeAndDuration({ slot, onPick, durations = DEFAULT_DURATIONS }: { slot: Slot; onPick: (x: Slot) => void; durations?: number[] }) {
-  // una fine scelta a mano spegne le capsule, anche se cade su una durata della lista
-  const [manual, setManual] = React.useState(false);
   const dur = slot.endMin - slot.startMin;
   return (
-    <>
-      <DurationChips
-        slot={slot}
-        durations={durations}
-        manual={manual}
-        onPick={(x) => {
-          setManual(false);
-          onPick(x);
-        }}
-      />
-      <div className={s.footRow} style={{ marginTop: 16 }}>
-        <div style={{ flex: 1 }}>
-          <p className={s.lbl}>Inizio</p>
-          <TimePickerInput
-            value={hhmm(slot.startMin)}
-            onChange={(v) => {
-              const st = toMin(v);
-              onPick({ ...slot, startMin: st, endMin: Math.min(DAY_END, st + dur) });
-            }}
-          />
-        </div>
-        <div style={{ flex: 1 }}>
-          <p className={s.lbl}>Fine</p>
-          <TimePickerInput
-            value={hhmm(slot.endMin)}
-            minTime={hm(slot.startMin + 15)}
-            onChange={(v) => {
-              const f = toMin(v);
-              if (f <= slot.startMin) return;
-              setManual(true);
-              onPick({ ...slot, endMin: f });
-            }}
-          />
-        </div>
+    <div className={s.trBlock}>
+      <div className={s.trField}>
+        <TimePickerInput
+          variant="text"
+          className={s.trTime}
+          value={hhmm(slot.startMin)}
+          onChange={(v) => {
+            const st = toMin(v);
+            onPick({ ...slot, startMin: st, endMin: Math.min(DAY_END, st + dur) });
+          }}
+        />
+        <span className={s.trDash} aria-hidden>
+          –
+        </span>
+        <TimePickerInput
+          variant="text"
+          className={s.trTime}
+          value={hhmm(slot.endMin)}
+          minTime={hm(slot.startMin + 15)}
+          onChange={(v) => {
+            const f = toMin(v);
+            if (f > slot.startMin) onPick({ ...slot, endMin: f });
+          }}
+        />
+        <span className={cn(s.trDur, s.num)}>{durLabel(dur)}</span>
       </div>
-    </>
+      <DurationChips slot={slot} durations={durations} onPick={onPick} />
+    </div>
   );
 }
 
 /** Preset di durata: capsule, la scelta è nera piena. */
-function DurationChips({ slot, onPick, durations, manual }: { slot: Slot; onPick: (x: Slot) => void; durations: number[]; manual: boolean }) {
+function DurationChips({ slot, onPick, durations }: { slot: Slot; onPick: (x: Slot) => void; durations: number[] }) {
   const dur = slot.endMin - slot.startMin;
   return (
     <div className={s.wfChips} role="radiogroup" aria-label="Durata">
       {durations.map((m) => {
-        const on = !manual && m === dur;
+        const on = m === dur;
         return (
           <button
             key={m}

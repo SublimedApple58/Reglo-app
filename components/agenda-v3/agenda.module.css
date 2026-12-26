@@ -2131,6 +2131,40 @@ button.seatHead {
   font-weight: 600;
   box-shadow: none;
 }
+.trBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* un solo campo per l'intervallo, come la riga «Quando» sopra */
+.trField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px var(--field);
+  transition: box-shadow 200ms var(--ease);
+}
+.trField:focus-within,
+.trField:has([data-state="open"]) {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.trTime {
+  height: 40px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.trDash {
+  color: var(--ink3);
+  font-size: 17px;
+}
+.trDur {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--ink2);
+}
 .wfChips {
   display: flex;
   flex-wrap: wrap;
