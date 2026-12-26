@@ -20,7 +20,7 @@ import {
 } from "@/lib/autoscuole/agenda-color-criterion";
 import { vividColor } from "@/lib/autoscuole/instructor-colors";
 import type { AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
-import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, TipIconBtn, styles as s } from "./kit";
+import { Btn, Check, IcoDown, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, TipIconBtn, styles as s } from "./kit";
 import { FilterChecklist, FilterDialog, FilterMenuButton, type FilterEntry } from "./filter-menu";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { TIME_FIELD } from "@/components/pages/Autoscuole/settings-v2/atoms";
@@ -589,4 +589,75 @@ export function buildPrintData(args: {
     columns,
     totalCount: model.count,
   };
+}
+
+/* ── vista: agenda e periodo in un solo bottone (REG-1005, opzione A) ──────── */
+
+const ViewCheck = ({ on }: { on: boolean }) => (
+  <span className={s.vmCheck} aria-hidden>
+    {on && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+    )}
+  </span>
+);
+
+/**
+ * Al posto del segmentato «Giorno | Settimana»: un bottone grigio con la vista
+ * in corso e un menu con l'agenda (Istruttori / Impegni) e il periodo. Quando
+ * oggi c'è almeno un impegno e si guarda l'agenda degli istruttori, un pallino
+ * lime sull'angolo del bottone (sul grigio, mai sul testo); nel menu il numero
+ * accanto a «Impegni». Tutto dai dati già caricati.
+ */
+export function ViewMenu({
+  commitments,
+  period,
+  todayCount,
+  onMode,
+  onPeriod,
+}: {
+  commitments: boolean;
+  period: "day" | "week";
+  todayCount: number;
+  onMode: (commitments: boolean) => void;
+  onPeriod: (p: "day" | "week") => void;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLButtonElement>(null);
+  const periodLabel = period === "day" ? "Giorno" : "Settimana";
+  const pick = (fn: () => void) => () => {
+    setOpen(false);
+    fn();
+  };
+  const dot = !commitments && todayCount > 0;
+  return (
+    <>
+      <Btn ref={ref} className={s.vmBtn} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className={s.vmLabel}>
+          {commitments ? `Impegni · ${periodLabel}` : periodLabel}
+          <IcoDown />
+        </span>
+        {dot && <span className={s.vmDot} aria-label={todayCount === 1 ? "1 impegno oggi" : `${todayCount} impegni oggi`} />}
+      </Btn>
+      <Menu open={open} onClose={() => setOpen(false)} anchor={ref}>
+        <div className={s.vmHead}>Agenda</div>
+        <MenuItem trailing={<ViewCheck on={!commitments} />} sub="Guide, gruppi ed esami accompagnati" onClick={pick(() => onMode(false))}>
+          Istruttori
+        </MenuItem>
+        <MenuItem trailing={<ViewCheck on={commitments} />} sub="Esami senza accompagnatore, visite mediche" onClick={pick(() => onMode(true))}>
+          Impegni
+          {todayCount > 0 && <span className={s.vmCount}> · {todayCount} oggi</span>}
+        </MenuItem>
+        <MenuSep />
+        <div className={s.vmHead}>Periodo</div>
+        <MenuItem trailing={<ViewCheck on={period === "day"} />} onClick={pick(() => onPeriod("day"))}>
+          Giorno
+        </MenuItem>
+        <MenuItem trailing={<ViewCheck on={period === "week"} />} onClick={pick(() => onPeriod("week"))}>
+          Settimana
+        </MenuItem>
+      </Menu>
+    </>
+  );
 }

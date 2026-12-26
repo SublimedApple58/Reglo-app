@@ -49,6 +49,8 @@ export type OtherCtx = {
   studentId?: string | null;
   /** Tipo d'esame già scelto (dalla scheda allievo). */
   examKind?: ExamKind;
+  /** «Nuovo impegno» (REG-1005): l'esame parte con «Accompagna · Nessuno». */
+  noEscort?: boolean;
 };
 
 const dateOf = (day: string, min: number) => {
@@ -174,16 +176,17 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   const ask = useAsk();
   const seedStudent = c?.studentId ?? null;
   const seedKind = c?.examKind ?? "driving";
+  const seedNoEscort = c?.noEscort === true;
   React.useEffect(() => {
     if (!active) return;
     setKind(seedKind);
     setIds(seedStudent ? [seedStudent] : []);
     setNotes("");
-    setEscort(undefined);
+    setEscort(seedNoEscort ? null : undefined);
     setVehicleId(null);
     setSub(null);
     setErr(null);
-  }, [active, seedStudent, seedKind]);
+  }, [active, seedStudent, seedKind, seedNoEscort]);
   if (!c) return null;
   const { boot, slot } = c;
   const theory = theoryOn && kind === "theory";
