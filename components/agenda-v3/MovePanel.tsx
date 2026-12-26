@@ -26,6 +26,7 @@ import {
   updateGroupLesson,
   updateInstructorBlock,
 } from "@/lib/actions/autoscuole.actions";
+import { WhenFields } from "./WhenFields";
 import { Btn, FieldButton, Row, Rows, Switch, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import { sameSlot, type BlockHit, type Slot } from "./Grid";
@@ -250,50 +251,16 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
 }
 
 /** Sotto-vista «Nuovo orario» / «Quando»: giorno sul calendario, inizio e fine a quarti d'ora. */
-export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario" }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string }) {
+export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario", durations }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string; durations?: number[] }) {
   return (
     <>
       <Back onClick={onBack} />
       <h2 className={s.ptitle}>{title}</h2>
-      <div className={s.sec} style={{ marginTop: 20 }}>
-        <WhenFields slot={slot} onPick={onPick} />
+      <div className={s.sec} style={{ marginTop: 12 }}>
+        <WhenFields slot={slot} onPick={onPick} durations={durations} />
       </div>
     </>
   );
 }
 
-/** Giorno, Inizio e Fine in linea (pannello «Sposta» e sotto-vista «Quando»). */
-export function WhenFields({ slot, onPick }: { slot: Slot; onPick: (x: Slot) => void }) {
-  const dur = slot.endMin - slot.startMin;
-  return (
-    <>
-      <p className={s.lbl}>Giorno</p>
-      <DatePicker value={slot.day} onChange={(v) => onPick({ ...slot, day: v.slice(0, 10) })} />
-      <div style={{ marginTop: 16 }}>
-        <div className={s.footRow}>
-          <div style={{ flex: 1 }}>
-            <p className={s.lbl}>Inizio</p>
-            <TimePickerInput
-              value={`${pad(Math.floor(slot.startMin / 60))}:${pad(slot.startMin % 60)}`}
-              onChange={(v) => {
-                const st = toMin(v);
-                onPick({ ...slot, startMin: st, endMin: Math.min(24 * 60, st + dur) });
-              }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <p className={s.lbl}>Fine</p>
-            <TimePickerInput
-              value={`${pad(Math.floor(slot.endMin / 60))}:${pad(slot.endMin % 60)}`}
-              minTime={hm(slot.startMin + 15)}
-              onChange={(v) => {
-                const f = toMin(v);
-                if (f > slot.startMin) onPick({ ...slot, endMin: f });
-              }}
-            />
-          </div>
-        </div>
-      </div>
-    </>
-  );
-}
+export { WhenFields } from "./WhenFields";

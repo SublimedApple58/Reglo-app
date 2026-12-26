@@ -30,6 +30,8 @@ import { Btn, Check, Choice, FieldButton, FieldInput, IcoSearch, Row, Rows, Shee
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
+import { KindSub } from "./KindSwitch";
+import { DurationChips, EXAM_DURATIONS } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
@@ -65,7 +67,6 @@ export const slotLabel = (x: Slot) => {
 /** «Quando»: campo che apre calendario e orari, più le durate tipiche. */
 function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; durations: number[]; onOpen: () => void; availability?: boolean }) {
   const { slot } = c;
-  const dur = slot.endMin - slot.startMin;
   return (
     <div className={s.sec}>
       <p className={s.lbl}>Quando</p>
@@ -73,12 +74,7 @@ function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; dur
         <span className={s.num}>{slotLabel(slot)}</span>
       </FieldButton>
       <div style={{ marginTop: 12 }}>
-        <SegmentedControl
-          fluid
-          value={String(dur)}
-          onChange={(v) => c.onSlot({ ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) })}
-          options={durationOptions(durations, dur)}
-        />
+        <DurationChips slot={slot} onPick={c.onSlot} durations={durations} />
       </div>
       {availability && c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
     </div>
@@ -238,7 +234,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} durations={EXAM_DURATIONS} />;
   else if (sub === "istruttore")
     body = (
       <>
@@ -295,23 +291,20 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
       <>
         {c.head}
         {theoryOn && (
-          <div style={{ marginTop: 12 }}>
-            <SegmentedControl
-              fluid
-              value={kind}
-              onChange={(v) => {
-                setKind(v);
-                setErr(null);
-              }}
-              options={[
-                { value: "driving", label: examLabel("driving") },
-                { value: "theory", label: examLabel("theory") },
-              ]}
-            />
-          </div>
+          <KindSub
+            value={kind}
+            onChange={(v) => {
+              setKind(v);
+              setErr(null);
+            }}
+            items={[
+              { value: "driving", label: examLabel("driving") },
+              { value: "theory", label: examLabel("theory") },
+            ]}
+          />
         )}
         <div key={theory ? "t" : "d"} className={s.fadeIn}>
-          <When c={c} durations={lessonDurations(c.boot, slot.instructorId)} onOpen={() => setSub("quando")} />
+          <When c={c} durations={EXAM_DURATIONS} onOpen={() => setSub("quando")} />
           <Rows>
             <Row k="Allievi" onClick={() => setSub("allievi")}>
               {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
@@ -449,7 +442,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} durations={[15, 30, 60, 120]} />;
   else if (sub === "presenti")
     body = (
       <>
@@ -664,7 +657,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} durations={[60, 120, 180, 240]} />;
   else if (sub === "istruttore")
     body = pick(
       "Istruttore",
@@ -752,17 +745,14 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
       <>
         {c.head}
         {c.vehiclesEnabled && motos.length > 0 && (
-          <div className={s.sec}>
-            <SegmentedControl
-              fluid
-              value={kind}
-              onChange={(k) => setKind(k as "standard" | "moto")}
-              options={[
-                { value: "standard", label: "Auto" },
-                { value: "moto", label: "Moto" },
-              ]}
-            />
-          </div>
+          <KindSub
+            value={kind}
+            onChange={(k) => setKind(k as "standard" | "moto")}
+            items={[
+              { value: "standard", label: "Auto" },
+              { value: "moto", label: "Moto" },
+            ]}
+          />
         )}
         <When c={c} durations={[60, 120, 180, 240]} availability onOpen={() => setSub("quando")} />
         <Rows>
