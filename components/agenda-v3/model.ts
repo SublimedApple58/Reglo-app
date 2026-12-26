@@ -28,6 +28,15 @@ import { asMotoLessonType, type MotoLessonType } from "@/lib/autoscuole/moto-les
 import { agendaInstructorComparator } from "@/lib/autoscuole/agenda-instructor-order";
 import { findCancelledLessonBlocks } from "@/lib/autoscuole/cancelled-lesson-blocks";
 import { isMotoLicenseCategory, licenseBlockTag } from "@/lib/autoscuole/license";
+import { examKindOf, examLabel, isAnyExam, type ExamKind } from "@/lib/autoscuole/exam-kind";
+
+/**
+ * Colonna «Senza accompagnatore» (REG-1005): ci vanno gli esami senza
+ * istruttore (sempre possibile sulla teoria). Compare solo se ce n'è uno; non
+ * si disegna, non ci si trascina dentro e non apre la settimana di nessuno.
+ */
+export const NO_INSTRUCTOR_COLUMN = "_senza-accompagnatore";
+export const NO_INSTRUCTOR_LABEL = "Senza accompagnatore";
 import { pathForDate } from "@/lib/autoscuole/license-paths";
 import {
   formatStudentName,
@@ -91,6 +100,8 @@ export type GridBlock = {
   peopleList?: string[];
   /** Guide moto (singole e di gruppo): «birilli» / «strada», riga sempre visibile. */
   motoType?: MotoLessonType | null;
+  /** Esami (REG-1005): la teoria ha il segno del libro accanto al titolo. */
+  examKind?: ExamKind;
   lane: number;
   lanes: number;
 };
@@ -322,8 +333,10 @@ export function buildWeekModel(
   const groups = new Map<string, Appointment[]>();
   const regular: Appointment[] = [];
   for (const a of boot.appointments) {
-    if (a.type === "esame" && a.status !== "cancelled") {
-      const key = `${toDate(a.startsAt).toISOString()}|${a.endsAt ? toDate(a.endsAt).toISOString() : ""}|${a.instructor?.id ?? "none"}`;
+    if (isAnyExam(a.type) && a.status !== "cancelled") {
+      // la teoria e la guida alla stessa ora con lo stesso istruttore restano due esami
+      const kindTag = examKindOf(a.type) === "theory" ? "t|" : "";
+      const key = `${kindTag}${toDate(a.startsAt).toISOString()}|${a.endsAt ? toDate(a.endsAt).toISOString() : ""}|${a.instructor?.id ?? "none"}`;
       exams.set(key, [...(exams.get(key) ?? []), a]);
     } else if (a.type === "group_lesson" && a.status !== "cancelled" && a.groupLessonId) {
       groups.set(a.groupLessonId, [...(groups.get(a.groupLessonId) ?? []), a]);
@@ -390,10 +403,13 @@ export function buildWeekModel(
     const ids = new Set<string>();
     if (first.instructor?.id) ids.add(first.instructor.id);
     for (const r of rows) for (const co of r.coInstructors ?? []) ids.add(co.id);
-    if (!ids.size) continue;
+    if (!ids.size) ids.add(NO_INSTRUCTOR_COLUMN);
+    const examKind = examKindOf(first.type) ?? "driving";
     const real = rows.filter((r) => !String(r.student.id).startsWith("exam-empty"));
     const cats = new Set(real.map((r) => students.find((s) => s.id === r.student.id)?.licenseCategory).filter(Boolean));
-    const title = cats.size === 1 ? `Esame ${[...cats][0]}` : "Esame";
+    const cat = examKind === "driving" && cats.size === 1 ? ` ${[...cats][0]}` : "";
+    const title = `${examLabel(examKind, "cell")}${cat}`;
+    const titleShort = `${examLabel(examKind, "short")}${cat}`;
     const short = real.length === 1 ? formatStudentNameShort(real[0].student, nameOrder) : real.length ? `${real.length} allievi` : "Nessun allievo";
     const hasTime = Boolean(first.endsAt);
     const start = toDate(first.startsAt);
@@ -403,8 +419,9 @@ export function buildWeekModel(
     place([...ids], start, end, (s, e, whole) => ({
       key: `ex:${key}`,
       kind: "esame",
+      examKind,
       title,
-      titleShort: title,
+      titleShort,
       range: hasTime ? `${rangeLabel(s, e, whole)} · ${short}` : "Orario da definire",
       startLabel: hasTime ? hm(s) : "Orario da definire",
       tint: EXAM_TINT,
@@ -456,6 +473,7 @@ export function buildWeekModel(
   for (const c of source) byId.set(c.id, { ...c, color: colorOf.get(c.id) ?? null });
   for (const cell of cells.keys()) {
     const id = cell.split("|")[0];
+    if (id === NO_INSTRUCTOR_COLUMN) continue;
     if (!byId.has(id)) {
       const found =
         boot.instructors.find((i) => i.id === id) ??
@@ -464,6 +482,8 @@ export function buildWeekModel(
     }
   }
   const columns = [...byId.values()].sort(agendaInstructorComparator(settings?.agendaInstructorOrder ?? []));
+  if ([...cells.keys()].some((k) => k.startsWith(`${NO_INSTRUCTOR_COLUMN}|`)))
+    columns.push({ id: NO_INSTRUCTOR_COLUMN, name: NO_INSTRUCTOR_LABEL, color: null });
 
   /* fuori disponibilità: complemento delle fasce, solo se l'autoscuola le usa */
   const off = availabilityOff(availability, days);

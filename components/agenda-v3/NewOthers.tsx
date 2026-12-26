@@ -9,6 +9,10 @@
 
 import * as React from "react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
+import { useAtomValue } from "jotai";
+import { companyAtom } from "@/atoms/company.store";
+import { isTheoryEnabled } from "@/lib/services";
+import { examLabel, type ExamKind } from "@/lib/autoscuole/exam-kind";
 import {
   createExamEvent,
   createGroupLesson,
@@ -150,26 +154,40 @@ const namesLabel = (ids: string[], nameOf: (id: string) => string) =>
 
 export function useNewExam(c: OtherCtx | null): PanelContent | null {
   const nameOrder = useStudentNameOrder();
+  const company = useAtomValue(companyAtom);
+  const theoryOn = isTheoryEnabled(company?.services ?? null);
   const active = Boolean(c);
+  const [kind, setKind] = React.useState<ExamKind>("driving");
   const [ids, setIds] = React.useState<string[]>([]);
   const [notes, setNotes] = React.useState("");
-  const [sub, setSub] = React.useState<null | "quando" | "allievi" | "istruttore">(null);
+  /** undefined = l'istruttore della colonna; null = senza accompagnatore (solo teoria). */
+  const [escort, setEscort] = React.useState<string | null | undefined>(undefined);
+  const [vehicleId, setVehicleId] = React.useState<string | null>(null);
+  const [sub, setSub] = React.useState<null | "quando" | "allievi" | "istruttore" | "auto">(null);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
+  const readiness = useQuizReadiness(active && theoryOn);
   const ask = useAsk();
   React.useEffect(() => {
     if (!active) return;
+    setKind("driving");
     setIds([]);
     setNotes("");
+    setEscort(undefined);
+    setVehicleId(null);
     setSub(null);
     setErr(null);
   }, [active]);
   if (!c) return null;
   const { boot, slot } = c;
+  const theory = theoryOn && kind === "theory";
+  const instructorId = escort === undefined ? slot.instructorId : escort;
   const nameOf = (id: string) => {
     const st = boot.students.find((x) => x.id === id);
     return st ? formatStudentName(st, nameOrder) : "Allievo";
   };
+  const vehicles = c.vehiclesEnabled ? boot.vehicles ?? [] : [];
+  const vehicle = vehicles.find((v) => v.id === vehicleId) ?? null;
 
   const create = async () => {
     if (!ids.length) return;
@@ -177,12 +195,14 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     setBusy(true);
     setErr(null);
     const res = await createExamEvent({
+      kind: theory ? "theory" : "driving",
       studentIds: ids,
       startsAt: dateOf(slot.day, slot.startMin).toISOString(),
       endsAt: dateOf(slot.day, slot.endMin).toISOString(),
-      instructorId: slot.instructorId,
+      instructorId: instructorId || null,
+      ...(!theory && vehicleId ? { vehicleId } : {}),
       notes: notes.trim() || undefined,
-    });
+    } as Parameters<typeof createExamEvent>[0]);
     const e = fail(res);
     if (e) {
       setBusy(false);
@@ -193,19 +213,58 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     c.onCreated(null);
   };
 
+  /* allievi: per la teoria prima chi è in Teoria, dal più pronto ai quiz */
+  const studentList = () => {
+    const rows = boot.students.map((st) => {
+      const score = readiness?.get(st.id);
+      const inTheory = st.studentPhase === "TEORIA";
+      const subLine = theory && inTheory
+        ? score === undefined
+          ? "In teoria"
+          : `Prontezza quiz ${score}%${score >= READY_SCORE ? " · pronto per l'esame" : ""}`
+        : licensePathPhrase(st.licenseCategory, st.transmission) || undefined;
+      return { id: st.id, name: formatStudentName(st, nameOrder), sub: subLine, rank: theory ? (inTheory ? 1000 + (score ?? 0) : 0) : 0 };
+    });
+    return theory ? [...rows].sort((a, b) => b.rank - a.rank) : rows;
+  };
+
   let body: React.ReactNode;
   if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
   else if (sub === "istruttore")
     body = (
       <>
         <Back onClick={() => setSub(null)} />
-        <h2 className={s.ptitle}>Istruttore</h2>
+        <h2 className={s.ptitle}>{theory ? "Accompagna" : "Istruttore"}</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
-          <PickList
-            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
-            value={slot.instructorId}
+          <PickList<string>
+            items={[
+              ...(theory ? [{ value: "", label: "Nessuno", sub: "L'esame non occupa nessun istruttore" }] : []),
+              ...boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color })),
+            ]}
+            value={instructorId ?? ""}
             onPick={(id) => {
-              c.onSlot({ ...slot, instructorId: id });
+              if (!id) setEscort(null);
+              else {
+                setEscort(undefined);
+                c.onSlot({ ...slot, instructorId: id });
+              }
+              setSub(null);
+            }}
+          />
+        </div>
+      </>
+    );
+  else if (sub === "auto")
+    body = (
+      <>
+        <Back onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Auto</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <PickList<string>
+            items={[{ value: "", label: "Nessuna" }, ...vehicles.map((v) => ({ value: v.id, label: v.name }))]}
+            value={vehicleId ?? ""}
+            onPick={(id) => {
+              setVehicleId(id || null);
               setSub(null);
             }}
           />
@@ -218,11 +277,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
         <Back onClick={() => setSub(null)} />
         <h2 className={s.ptitle}>Allievi</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
-          <StudentPicker
-            list={boot.students.map((st) => ({ id: st.id, name: formatStudentName(st, nameOrder), sub: licensePathPhrase(st.licenseCategory, st.transmission) || undefined }))}
-            value={ids}
-            onChange={setIds}
-          />
+          <StudentPicker list={studentList()} value={ids} onChange={setIds} />
         </div>
       </>
     );
@@ -230,15 +285,44 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     body = (
       <>
         {c.head}
-        <When c={c} durations={lessonDurations(c.boot, slot.instructorId)} onOpen={() => setSub("quando")} />
-        <Rows>
-          <Row k="Allievi" onClick={() => setSub("allievi")}>
-            {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
-          </Row>
-          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
-            {c.instructorName(slot.instructorId)}
-          </Row>
-        </Rows>
+        {theoryOn && (
+          <div style={{ marginTop: 12 }}>
+            <SegmentedControl
+              fluid
+              value={kind}
+              onChange={(v) => {
+                setKind(v);
+                setErr(null);
+              }}
+              options={[
+                { value: "driving", label: examLabel("driving") },
+                { value: "theory", label: examLabel("theory") },
+              ]}
+            />
+          </div>
+        )}
+        <div key={theory ? "t" : "d"} className={s.fadeIn}>
+          <When c={c} durations={lessonDurations(c.boot, slot.instructorId)} onOpen={() => setSub("quando")} />
+          <Rows>
+            <Row k="Allievi" onClick={() => setSub("allievi")}>
+              {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
+            </Row>
+            {instructorId ? (
+              <Row k={theory ? "Accompagna" : "Istruttore"} face={{ name: c.instructorName(instructorId), color: instructorColor(instructorId) }} onClick={() => setSub("istruttore")}>
+                {c.instructorName(instructorId)}
+              </Row>
+            ) : (
+              <Row k="Accompagna" onClick={() => setSub("istruttore")}>
+                Nessuno
+              </Row>
+            )}
+            {!theory && vehicles.length > 0 && (
+              <Row k="Auto" onClick={() => setSub("auto")}>
+                {vehicle?.name ?? <span className={s.muted}>Nessuna</span>}
+              </Row>
+            )}
+          </Rows>
+        </div>
         <div className={s.sec}>
           <p className={s.lbl}>Nota</p>
           <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
@@ -263,6 +347,32 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
       ),
     sheet: ask.sheet,
   };
+}
+
+/** Soglia di «pronto per l'esame» dei quiz (D10): come la sala quiz. */
+const READY_SCORE = 70;
+
+/**
+ * Prontezza ai quiz per allievo (0-100), dalla GET della sala quiz. Avviata
+ * all'apertura del modulo, così l'elenco degli allievi è già ordinato quando
+ * si apre. Solo il titolare la riceve: per gli altri resta vuota e l'elenco
+ * mette comunque prima chi è in Teoria.
+ */
+function useQuizReadiness(enabled: boolean): Map<string, number> | null {
+  const [map, setMap] = React.useState<Map<string, number> | null>(null);
+  const started = React.useRef(false);
+  React.useEffect(() => {
+    if (!enabled || started.current) return;
+    started.current = true;
+    void fetch("/api/autoscuole/quiz/stats/owner")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res: { success?: boolean; data?: { studentId: string; readinessScore: number }[] } | null) => {
+        if (!res?.success || !Array.isArray(res.data)) return;
+        setMap(new Map(res.data.map((x) => [x.studentId, x.readinessScore])));
+      })
+      .catch(() => undefined);
+  }, [enabled]);
+  return map;
 }
 
 /* ══ Nuovo blocco (pausa, ferie, malattia, lezione teorica) ═════════════ */

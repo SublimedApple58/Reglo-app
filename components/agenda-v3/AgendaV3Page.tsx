@@ -42,6 +42,7 @@ import {
   weekStartFor,
   ymd,
   type Column,
+  NO_INSTRUCTOR_COLUMN,
 } from "./model";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 
@@ -145,16 +146,26 @@ export function AgendaV3Page() {
   const [panel, setPanel] = React.useState<PanelState | null>(null);
   const onBlock = React.useCallback((h: BlockHit) => setPanel({ mode: "detail", hit: h }), []);
   const onDrop = React.useCallback(
-    (h: BlockHit, to: Slot, how: "move" | "resize") => setPanel({ mode: "move", hit: h, to, via: how === "resize" ? "resize" : "drag" }),
+    (h: BlockHit, to: Slot, how: "move" | "resize") => {
+      // nella colonna «Senza accompagnatore» si sposta solo l'esame che ci sta già
+      if (to.instructorId === NO_INSTRUCTOR_COLUMN && h.instructorId !== NO_INSTRUCTOR_COLUMN) return;
+      setPanel({ mode: "move", hit: h, to, via: how === "resize" ? "resize" : "drag" });
+    },
     [],
   );
   const onDraw = React.useCallback(
-    (slot: Slot) => setPanel((p) => ({ mode: "new", seed: { slot, type: p?.mode === "new" ? p.seed.type : "guida" } })),
+    (slot: Slot) => {
+      if (slot.instructorId === NO_INSTRUCTOR_COLUMN) return;
+      setPanel((p) => ({ mode: "new", seed: { slot, type: p?.mode === "new" ? p.seed.type : "guida" } }));
+    },
     [],
   );
   const onDraftChange = React.useCallback(
     (slot: Slot) =>
-      setPanel((p) => (p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p)),
+      setPanel((p) =>
+        slot.instructorId === NO_INSTRUCTOR_COLUMN && !(p?.mode === "move" && p.hit.instructorId === NO_INSTRUCTOR_COLUMN)
+          ? p
+          : p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p),
     [],
   );
   // richiesta guida del consorzio (`?guideRequestId=` dalla campanella): una volta sola,
@@ -255,6 +266,7 @@ export function AgendaV3Page() {
     setView("day");
   }, []);
   const onOne = React.useCallback((id: string) => {
+    if (id === NO_INSTRUCTOR_COLUMN) return;
     setOneId(id);
     setView("one");
   }, []);

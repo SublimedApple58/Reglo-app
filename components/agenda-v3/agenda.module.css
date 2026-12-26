@@ -1147,6 +1147,18 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+.evSign {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: -2px 3px 0 0;
+  vertical-align: middle;
+  color: #6d4fd8;
+}
+.face.noFace {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px #c1c1c1;
+}
 .evS {
   font-size: 13px;
   line-height: 17px;

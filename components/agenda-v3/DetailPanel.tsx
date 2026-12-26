@@ -46,7 +46,8 @@ import {
   updateInstructorBlock,
 } from "@/lib/actions/autoscuole.actions";
 import { getAppointmentEvaluation } from "@/lib/actions/autoscuole-evaluation.actions";
-import { asExamOutcome, canRecordExamOutcome, type ExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { asExamOutcome, canRecordExamOutcome, pinkSheetExpiry, type ExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { examKindOf, examLabel } from "@/lib/autoscuole/exam-kind";
 import { normalizeExaminers } from "@/lib/autoscuole/exam-examiners";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
@@ -702,7 +703,10 @@ export function CancelSheet({
 
 /* ══ Esame ════════════════════════════════════════════════════════════ */
 
-type ExamSub = null | "accompagna" | "con" | "allievi" | "esaminatori";
+/** «11 gennaio 2028». */
+const longDate = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+
+type ExamSub = null | "accompagna" | "con" | "allievi" | "esaminatori" | "auto";
 const isPlaceholder = (a: Appointment) => String(a.student.id).startsWith("exam-empty");
 
 function useExam(ctx: Ctx | null): PanelContent | null {
@@ -718,6 +722,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   const [students, setStudents] = React.useState<string[] | undefined>(undefined);
   const [examiners, setExaminers] = React.useState<string[] | undefined>(undefined);
   const [notes, setNotes] = React.useState<string | undefined>(undefined);
+  const [vehicleId, setVehicleId] = React.useState<string | null | undefined>(undefined);
   const [q, setQ] = React.useState("");
   const [newExaminer, setNewExaminer] = React.useState("");
   const [busy, setBusy] = React.useState(false);
@@ -732,6 +737,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     setStudents(undefined);
     setExaminers(undefined);
     setNotes(undefined);
+    setVehicleId(undefined);
     setErr(null);
   }, [key]);
 
@@ -743,7 +749,14 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   const end = endOf(first);
   const hasTime = Boolean(first.endsAt);
   const cats = new Set(real.map((r) => boot.students.find((x) => x.id === r.student.id)?.licenseCategory).filter(Boolean));
-  const title = cats.size === 1 ? `Esame di guida ${[...cats][0]}` : "Esame di guida";
+  const examKind = examKindOf(first.type) ?? "driving";
+  const theory = examKind === "theory";
+  const title = !theory && cats.size === 1 ? `${examLabel("driving")} ${[...cats][0]}` : examLabel(examKind);
+  const hasOutcome = real.some((r) => asExamOutcome(r.examOutcome) !== null);
+  const vehicleOptions = boot.vehiclesEnabled === false ? [] : boot.vehicles ?? [];
+  const origVehicleId = first.vehicle?.id ?? null;
+  const curVehicleId = vehicleId !== undefined ? vehicleId : origVehicleId;
+  const curVehicle = vehicleOptions.find((v) => v.id === curVehicleId) ?? (curVehicleId && first.vehicle ? first.vehicle : null);
 
   const origStudents = real.map((r) => r.student.id);
   const curStudents = students ?? origStudents;
@@ -760,7 +773,9 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     !sameList([...curStudents].sort(), [...origStudents].sort()) ||
     (instructorId !== undefined && instructorId !== (first.instructor?.id ?? null)) ||
     (coIds !== undefined && !sameList([...curCo].sort(), [...origCo].sort()));
-  const detailsChanged = (notes !== undefined && notes !== (first.notes ?? "")) || (examiners !== undefined && !sameList(curExaminers, origExaminers));
+  const vehicleChanged = !theory && vehicleId !== undefined && vehicleId !== origVehicleId;
+  const detailsChanged =
+    (notes !== undefined && notes !== (first.notes ?? "")) || (examiners !== undefined && !sameList(curExaminers, origExaminers)) || vehicleChanged;
   const dirty = changedOutcomes.length > 0 || peopleChanged || detailsChanged;
   const onlyOutcomes = changedOutcomes.length > 0 && !peopleChanged && !detailsChanged;
 
@@ -784,15 +799,24 @@ function useExam(ctx: Ctx | null): PanelContent | null {
             startsAt: start.toISOString(),
             endsAt: hasTime ? end.toISOString() : null,
             instructorId: curInstructorId,
-            coInstructorIds: curCo,
+            coInstructorIds: theory ? [] : curCo,
             notes: curNotes || undefined,
-            examiners: curExaminers,
+            examiners: theory ? [] : curExaminers,
+            kind: examKind,
+            ...(!theory && curVehicleId ? { vehicleId: curVehicleId } : {}),
           } as Parameters<typeof addExamStudent>[0]),
         );
         if (e) return e;
       }
       if (detailsChanged) {
-        const e = fail(await updateExamDetails({ appointmentIds: ids, notes: curNotes.trim() || null, examiners: curExaminers }));
+        const e = fail(
+          await updateExamDetails({
+            appointmentIds: ids,
+            notes: curNotes.trim() || null,
+            ...(theory ? {} : { examiners: curExaminers }),
+            ...(vehicleChanged ? { vehicleId: curVehicleId } : {}),
+          } as Parameters<typeof updateExamDetails>[0]),
+        );
         if (e) return e;
       }
       for (const [appointmentId, outcome] of changedOutcomes) {
@@ -811,6 +835,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     setStudents(undefined);
     setExaminers(undefined);
     setNotes(undefined);
+    setVehicleId(undefined);
   };
 
   const k = `e:${ctx.hit.key}`;
@@ -821,11 +846,14 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         <>
           <h2 className={s.ptitle}>Accompagna</h2>
           <div className={s.sec} style={{ marginTop: 16 }}>
-            <PickList
-              items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
+            <PickList<string>
+              items={[
+                ...(theory ? [{ value: "", label: "Nessuno", sub: "L'esame non occupa nessun istruttore" }] : []),
+                ...boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color })),
+              ]}
               value={curInstructorId ?? ""}
               onPick={(v) => {
-                setInstructorId(v);
+                setInstructorId(v || null);
                 setSub(null);
               }}
             />
@@ -871,6 +899,22 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         </>
       );
     }
+    if (sub === "auto")
+      body = (
+        <>
+          <h2 className={s.ptitle}>Auto</h2>
+          <div className={s.sec} style={{ marginTop: 16 }}>
+            <PickList<string>
+              items={[{ value: "", label: "Nessuna" }, ...vehicleOptions.map((v) => ({ value: v.id, label: v.name }))]}
+              value={curVehicleId ?? ""}
+              onPick={(v) => {
+                setVehicleId(v || null);
+                setSub(null);
+              }}
+            />
+          </div>
+        </>
+      );
     if (sub === "esaminatori")
       body = (
         <>
@@ -908,7 +952,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         </>
       ),
       footer:
-        sub !== "accompagna" ? (
+        sub !== "accompagna" && sub !== "auto" ? (
           <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
             Fatto
           </Btn>
@@ -933,9 +977,11 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         <Btn variant="secondary" disabled title="Arriva col menu «…» (fase 7)">
           Stampa
         </Btn>
-        <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
-          Annulla esame
-        </Btn>
+        {!hasOutcome && (
+          <Btn variant="secondary" onClick={() => setCancelOpen(true)}>
+            Annulla esame
+          </Btn>
+        )}
       </div>
       <div className={s.sec}>
         <p className={s.lbl}>{real.some((r) => canRecordExamOutcome({ type: r.type, status: r.status, studentId: r.student.id, startsAt: r.startsAt })) ? "Esito" : "Allievi"}</p>
@@ -944,24 +990,39 @@ function useExam(ctx: Ctx | null): PanelContent | null {
           {shownStudents.map(({ sid, row, name, cat }) => {
             const can = row ? canRecordExamOutcome({ type: row.type, status: row.status, studentId: row.student.id, startsAt: row.startsAt }) : false;
             const value = row ? outcomes[row.id] ?? asExamOutcome(row.examOutcome) : null;
+            const saved = row ? asExamOutcome(row.examOutcome) : null;
+            const effect =
+              !row || !value || value === saved
+                ? null
+                : value === "idoneo"
+                  ? theory
+                    ? `Passa in Pratica. Foglio rosa fino al ${longDate(pinkSheetExpiry(start))}.`
+                    : "Passa in Patentati."
+                  : value === "respinto"
+                    ? "Riceve un avviso per riprovare."
+                    : "Conta come tentativo, senza avvisi.";
             return (
-              <div key={sid} className={s.it}>
-                <Face name={name} />
-                <span className={s.grow}>
-                  {name}
-                  <small>{row ? (cat ? `Patente ${cat}` : "") : "Da aggiungere"}</small>
-                </span>
+              <div key={sid}>
+                <div className={s.it}>
+                  <Face name={name} />
+                  <span className={s.grow}>
+                    {name}
+                    <small>{row ? (cat ? `Patente ${cat}` : "") : "Da aggiungere"}</small>
+                  </span>
+                </div>
                 {can && row && (
                   <SegmentedControl
-                    className={s.segOut}
+                    className={cn(s.segOut, s.segFull)}
                     value={value}
                     onChange={(v) => setOutcomes((o) => ({ ...o, [row.id]: v }))}
                     options={[
                       { value: "idoneo", label: "Idoneo" },
                       { value: "respinto", label: "Respinto" },
+                      { value: "assente", label: "Assente" },
                     ]}
                   />
                 )}
+                {effect && <p className={cn(s.who, s.fadeIn)}>{effect}</p>}
               </div>
             );
           })}
@@ -972,19 +1033,27 @@ function useExam(ctx: Ctx | null): PanelContent | null {
       </div>
       <Rows>
         <Row k="Accompagna" face={curInstructor ? { name: curInstructor.name } : undefined} onClick={() => setSub("accompagna")}>
-          {curInstructor?.name ?? "Da scegliere"}
+          {curInstructor?.name ?? (theory ? "Nessuno" : "Da scegliere")}
         </Row>
-        <Row
-          k="Con"
-          face={curCo.length === 1 ? { name: boot.instructors.find((i) => i.id === curCo[0])?.name ?? "" } : undefined}
-          onClick={() => setSub("con")}
-        >
-          {curCo.length ? curCo.map((id) => boot.instructors.find((i) => i.id === id)?.name ?? "Istruttore").join(", ") : "Nessuno"}
-        </Row>
-        <Row k="Esaminatori" onClick={() => setSub("esaminatori")}>
-          {curExaminers.length ? curExaminers.join(", ") : "Da scegliere"}
-        </Row>
-        {first.vehicle && <Row k="Veicolo">{first.vehicle.name}</Row>}
+        {!theory && (
+          <>
+            <Row
+              k="Con"
+              face={curCo.length === 1 ? { name: boot.instructors.find((i) => i.id === curCo[0])?.name ?? "" } : undefined}
+              onClick={() => setSub("con")}
+            >
+              {curCo.length ? curCo.map((id) => boot.instructors.find((i) => i.id === id)?.name ?? "Istruttore").join(", ") : "Nessuno"}
+            </Row>
+            <Row k="Esaminatori" onClick={() => setSub("esaminatori")}>
+              {curExaminers.length ? curExaminers.join(", ") : "Da scegliere"}
+            </Row>
+            {(vehicleOptions.length > 0 || curVehicle) && (
+              <Row k="Auto" onClick={vehicleOptions.length ? () => setSub("auto") : undefined}>
+                {curVehicle?.name ?? "Nessuna"}
+              </Row>
+            )}
+          </>
+        )}
       </Rows>
       <div className={s.sec}>
         <p className={s.lbl}>Nota</p>

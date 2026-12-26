@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
 import { CW_DAY, CW_WEEK, DAY_GAP, HCW, HOUR_LEVELS, HOUR_PX, dayName, fitColumns, nearestLevel, nextLevel } from "./agenda-cache";
-import { capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
+import { NO_INSTRUCTOR_COLUMN, capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
 
@@ -786,7 +786,10 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       tabIndex={-1}
       title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}${b.ring ? " · cambio automatico" : ""}`}
     >
-      <div className={s.evN}>{compact ? b.titleShort : b.title}</div>
+      <div className={s.evN}>
+        {b.examKind === "theory" && <IcoBook />}
+        {compact ? b.titleShort : b.title}
+      </div>
       {!tiny && <div className={cn(s.evS, compact ? (b.license?.length ?? 0) > 1 && s.evTag : s.num)}>{timeLine(b, compact)}</div>}
       {details.map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto, i >= shown.current && s.evDin)}>
@@ -798,6 +801,22 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     </div>
   );
 });
+
+/** Il segno dell'esame di teoria (D7): stesso viola della guida, col libro. */
+function IcoBook() {
+  return (
+    <svg className={s.evSign} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z" />
+      <path d="M12 6.5v13" />
+    </svg>
+  );
+}
+
+/** Testata di colonna: il volto dell'istruttore, o un tondo vuoto per «Senza accompagnatore». */
+function ColFace({ id, name, color }: { id: string; name: string; color?: string | null }) {
+  if (id !== NO_INSTRUCTOR_COLUMN) return <Face name={name} color={color} />;
+  return <span className={cn(s.face, s.noFace)} aria-hidden />;
+}
 
 const tightRange = (r: string) => r.replace(" – ", "–").replace(/(^|–)0(\d:)/g, "$1$2");
 
@@ -905,7 +924,7 @@ const WeekView = React.memo(function WeekView({
               <div className={s.subs}>
                 {cols.map((c) => (
                   <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
-                    <Face name={c.name} color={c.color} />
+                    <ColFace id={c.id} name={c.name} color={c.color} />
                     <span className={s.ihName}>{firstName(c.name)}</span>
                   </button>
                 ))}
@@ -963,7 +982,7 @@ const DayView = React.memo(function DayView({
         <div className={s.corner} />
         {cols.map((c) => (
           <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
-            <Face name={c.name} color={c.color} />
+            <ColFace id={c.id} name={c.name} color={c.color} />
             <span className={s.ihName}>{c.name}</span>
           </button>
         ))}
