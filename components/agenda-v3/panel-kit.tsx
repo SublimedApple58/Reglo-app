@@ -9,7 +9,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
-import { Face, IcoPrev, TextLink, styles as s } from "./kit";
+import { Face, IcoPrev, TextArea, TextLink, styles as s } from "./kit";
 
 export type Boot = AgendaBootstrapPayload;
 export type Appointment = Boot["appointments"][number];
@@ -121,6 +121,62 @@ export function PickList<T extends string | null>({
   );
 }
 
+
+/* ── pannelli «Nuovo» a step (Tiziano, 27/12/2026) ─────────────────────
+   Prima la scelta principale (step 1), poi i dettagli (step 2) che stanno
+   nel pannello senza scorrere a 1440×900: in cima la riga della scelta, che
+   si tocca per cambiarla. Il passaggio è la stessa dissolvenza delle
+   sotto-pagine (cambia la `key` del contenuto). */
+
+/** Step 1: titolo e voci; toccare una voce porta da soli allo step 2. */
+export function ChoiceStep<T extends string | null>({
+  head,
+  title,
+  items,
+  value,
+  onPick,
+}: {
+  head: React.ReactNode;
+  title: string;
+  items: { value: T; label: string; sub?: string; face?: boolean; color?: string | null }[];
+  value: T;
+  onPick: (v: T) => void;
+}) {
+  return (
+    <>
+      {head}
+      <div className={s.sec}>
+        <p className={s.lbl}>{title}</p>
+        <PickList items={items} value={value} onPick={onPick} />
+      </div>
+    </>
+  );
+}
+
+/** Sotto-pagina di testo dello step 2 (Nota, Descrizione): nel modulo resta una riga. */
+export function TextStep({ title, value, onChange, onBack, maxLength = 500 }: { title: string; value: string; onChange: (v: string) => void; onBack: () => void; maxLength?: number }) {
+  return (
+    <>
+      <Back onClick={onBack} />
+      <h2 className={s.ptitle}>{title}</h2>
+      <div className={s.sec} style={{ marginTop: 20 }}>
+        <TextArea value={value} maxLength={maxLength} placeholder="Facoltativa" autoFocus onChange={(e) => onChange(e.target.value)} />
+      </div>
+    </>
+  );
+}
+
+/** «Ripeti» come riga: 1 = solo questa. */
+export const repeatLabel = (weeks: number) => (weeks > 1 ? `Ogni settimana, ${weeks} sett.` : "No");
+export const repeatItems = (options: readonly number[]) => [
+  { value: "1", label: "Non ripetere" },
+  ...options.map((w) => ({ value: String(w), label: `Ogni settimana, per ${w} settimane` })),
+];
+/** Testo corto di una nota nella sua riga. */
+export const noteLabel = (v: string) => {
+  const t = v.trim().replace(/\s+/g, " ");
+  return t ? (t.length > 32 ? `${t.slice(0, 31)}…` : t) : null;
+};
 
 /** Motivi dei blocchi: stesse parole nel dettaglio e nella creazione. */
 export const BLOCK_REASONS = [
