@@ -17,6 +17,7 @@ import {
   type LessonCreditUnit,
 } from "@/lib/autoscuole/lesson-credit-unit";
 import { generateAndUploadReceipt } from "@/lib/autoscuole/receipt";
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 type PrismaClientLike = typeof defaultPrisma | Prisma.TransactionClient;
 
@@ -1086,7 +1087,7 @@ export async function applyLessonCreditToExistingAppointment({
   if (
     !appointment ||
     appointment.creditApplied ||
-    appointment.type === "esame" ||
+    isAnyExam(appointment.type) ||
     appointment.type === "group_lesson"
   ) {
     return { applied: false };
@@ -1107,7 +1108,7 @@ export async function applyLessonCreditToExistingAppointment({
   const credit = await consumeLessonCreditIfAvailable({
     prisma,
     companyId: appointment.companyId,
-    // Non-null: the `type === "esame"` guard above already excluded studentless
+    // Non-null: the exam guard above already excluded studentless
     // exam placeholders.
     studentId: appointment.studentId!,
     cost,

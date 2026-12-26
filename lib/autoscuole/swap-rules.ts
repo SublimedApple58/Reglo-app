@@ -1,3 +1,4 @@
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 /**
  * Swap eligibility rules — which appointments may NOT enter the student/instructor
  * swap engine. Pure + framework-free so both swap entry points share one source
@@ -17,7 +18,7 @@ export function appointmentSwapBlockReason(appt: {
   hasFollowCar?: boolean;
 }): SwapBlockReason | null {
   if (appt.groupLessonId || appt.type === "group_lesson") return "group_lesson";
-  if (appt.type === "esame") return "exam";
+  if (isAnyExam(appt.type)) return "exam";
   if (appt.hasFollowCar) return "follow_car";
   return null;
 }

@@ -1,4 +1,5 @@
 import { prisma } from "@/db/prisma";
+import { DRIVING_EXAM_TYPE } from "@/lib/autoscuole/exam-kind";
 
 export const DEFAULT_EXAM_PRIORITY_DAYS_BEFORE = 14;
 
@@ -71,7 +72,7 @@ export async function getExamPriorityInfo(
     where: {
       companyId,
       studentId,
-      type: "esame",
+      type: DRIVING_EXAM_TYPE,
       status: "scheduled",
       startsAt: { gte: now, lte: windowEnd },
     },
@@ -117,7 +118,7 @@ async function findClosestExamDate(
     where: {
       companyId,
       studentId,
-      type: "esame",
+      type: DRIVING_EXAM_TYPE,
       status: "scheduled",
       startsAt: { gte: now },
     },
@@ -256,7 +257,7 @@ async function getExamEndTimesOnDay(
     where: {
       companyId,
       studentId: { in: studentIds },
-      type: "esame",
+      type: DRIVING_EXAM_TYPE,
       status: { in: ["scheduled", "confirmed", "checked_in"] },
       startsAt: { gte: dayStart, lt: dayEnd },
     },

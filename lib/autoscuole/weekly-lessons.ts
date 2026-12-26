@@ -1,6 +1,7 @@
 import { prisma as defaultPrisma } from "@/db/prisma";
 
 import { exceedsWeeklyLimit, lessonMinutes, type WeeklyLimit } from "./weekly-limit";
+import { ANY_EXAM_TYPES, isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 /**
  * REG-781 — il conteggio settimanale delle guide di un allievo, in un posto
@@ -18,7 +19,8 @@ import { exceedsWeeklyLimit, lessonMinutes, type WeeklyLimit } from "./weekly-li
  * La settimana va da lunedì 00:00 a lunedì 00:00 in UTC, come prima.
  */
 
-const EXAM_TYPE = "esame";
+// REG-1005: nessuno dei due esami conta (teoria compresa).
+const EXAM_TYPES = [...ANY_EXAM_TYPES];
 
 /** Lunedì 00:00 UTC della settimana di `date`, e il lunedì dopo. */
 export function weekBoundsUtc(date: Date): { weekStart: Date; weekEnd: Date } {
@@ -41,7 +43,7 @@ export function countsTowardWeeklyLimit(
   appointment: { type?: string | null; groupLessonId?: string | null },
   { includeGroupLessons = true }: { includeGroupLessons?: boolean } = {},
 ): boolean {
-  if ((appointment.type ?? "").trim().toLowerCase() === EXAM_TYPE) return false;
+  if (isAnyExam(appointment.type)) return false;
   return includeGroupLessons || !appointment.groupLessonId;
 }
 
@@ -79,7 +81,7 @@ export async function countStudentWeeklyLessons({
       status: { notIn: ["cancelled"] },
       startsAt: { gte: weekStart, lt: weekEnd },
       ...(includeGroupLessons ? {} : { groupLessonId: null }),
-      NOT: { type: { equals: EXAM_TYPE, mode: "insensitive" } },
+      NOT: { type: { in: EXAM_TYPES } },
       ...(excludeAppointmentId ? { id: { not: excludeAppointmentId } } : {}),
     },
     select: { startsAt: true, endsAt: true },
@@ -124,7 +126,7 @@ export async function studentWeeklyUsageByWeek({
       status: { notIn: ["cancelled"] },
       startsAt: { gte: weekBoundsUtc(from).weekStart, lt: weekBoundsUtc(to).weekEnd },
       ...(includeGroupLessons ? {} : { groupLessonId: null }),
-      NOT: { type: { equals: EXAM_TYPE, mode: "insensitive" } },
+      NOT: { type: { in: EXAM_TYPES } },
     },
     select: { startsAt: true, endsAt: true },
   });
