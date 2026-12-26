@@ -1,3 +1,5 @@
+import { DRIVING_EXAM_TYPE, isAnyExam, isDrivingExam, isTheoryExam } from "@/lib/autoscuole/exam-kind";
+
 /**
  * Esito di un esame: **idoneo** o **respinto**.
  *
@@ -13,7 +15,12 @@
  * righe con due esiti. Lo storico non si sovrascrive mai.
  */
 
-export const EXAM_OUTCOMES = ["idoneo", "respinto"] as const;
+/**
+ * REG-1005 (D12): «assente» è il terzo esito. Non cambia la fase, non dà il
+ * foglio rosa e non avvisa l'allievo, ma conta come tentativo usato (per legge
+ * l'assenza fa perdere la prova: da verificare, ed è solo un conteggio).
+ */
+export const EXAM_OUTCOMES = ["idoneo", "respinto", "assente"] as const;
 export type ExamOutcome = (typeof EXAM_OUTCOMES)[number];
 
 export function isExamOutcome(value: unknown): value is ExamOutcome {
@@ -28,6 +35,7 @@ export function asExamOutcome(value: unknown): ExamOutcome | null {
 export const EXAM_OUTCOME_LABELS: Record<ExamOutcome, string> = {
   idoneo: "Idoneo",
   respinto: "Respinto",
+  assente: "Assente",
 };
 
 export function examOutcomeLabel(value: unknown): string | null {
@@ -54,7 +62,7 @@ export function canRecordExamOutcome(
   },
   now: Date = new Date(),
 ): boolean {
-  if (appointment.type !== "esame") return false;
+  if (!isAnyExam(appointment.type)) return false;
   if (!appointment.studentId) return false;
   if (appointment.status === "cancelled") return false;
   const startsAt =
@@ -75,8 +83,61 @@ export function canRecordExamOutcome(
  *
  * Il respinto NON tocca la fase: chi non passa resta dov'è, e ripeterà.
  */
-export function phaseAfterExamOutcome(outcome: ExamOutcome): "PATENTATO" | null {
-  return outcome === "idoneo" ? "PATENTATO" : null;
+export function phaseAfterExamOutcome(
+  outcome: ExamOutcome,
+  type: string | null | undefined = DRIVING_EXAM_TYPE,
+): "PATENTATO" | "PRATICA" | null {
+  if (outcome !== "idoneo") return null;
+  // REG-1005 (D3): l'idoneo di teoria porta in PRATICA, senza conferma.
+  if (isTheoryExam(type)) return "PRATICA";
+  return isDrivingExam(type) ? "PATENTATO" : null;
+}
+
+/**
+ * La fase cambia solo in avanti: un idoneo di teoria registrato tardi, su un
+ * allievo già in PRATICA o PATENTATO, non lo riporta indietro.
+ */
+const PHASE_ORDER = ["AWAITING", "TEORIA", "PRATICA", "PATENTATO"] as const;
+export function isForwardPhase(from: string | null | undefined, to: string): boolean {
+  const a = PHASE_ORDER.indexOf((from ?? "AWAITING") as (typeof PHASE_ORDER)[number]);
+  const b = PHASE_ORDER.indexOf(to as (typeof PHASE_ORDER)[number]);
+  return b > (a < 0 ? 0 : a);
+}
+
+/**
+ * Durata del foglio rosa (autorizzazione a esercitarsi): 12 mesi dalla data
+ * dell'esame di teoria superato. Costante in un punto solo, da verificare per
+ * legge (D4: è un'informazione, mai un blocco).
+ */
+export const PINK_SHEET_VALIDITY_MONTHS = 12;
+export function pinkSheetExpiry(issuedAt: Date): Date {
+  const out = new Date(issuedAt);
+  out.setMonth(out.getMonth() + PINK_SHEET_VALIDITY_MONTHS);
+  return out;
+}
+
+/** Esiti che consumano un tentativo: tutti e tre (anche l'assenza, D12). */
+export const isAttemptOutcome = (value: unknown) => asExamOutcome(value) !== null;
+
+/**
+ * Il numero del tentativo di ogni riga d'esame, per tipo: 1°, 2°… contando solo
+ * le righe con un esito, in ordine di data. Le righe senza esito non hanno numero.
+ */
+export function examAttemptNumbers(
+  rows: Array<{ id: string; type: string; startsAt: Date | string; examOutcome: string | null }>,
+): Map<string, number> {
+  const out = new Map<string, number>();
+  const counters = new Map<string, number>();
+  const sorted = [...rows]
+    .filter((r) => isAnyExam(r.type) && isAttemptOutcome(r.examOutcome))
+    .sort((a, b) => new Date(a.startsAt).getTime() - new Date(b.startsAt).getTime());
+  for (const row of sorted) {
+    const key = isTheoryExam(row.type) ? "theory" : "driving";
+    const n = (counters.get(key) ?? 0) + 1;
+    counters.set(key, n);
+    out.set(row.id, n);
+  }
+  return out;
 }
 
 /**
@@ -87,8 +148,9 @@ export function phaseAfterExamOutcome(outcome: ExamOutcome): "PATENTATO" | null 
 export function normalizeLicenseNumber(
   outcome: ExamOutcome,
   raw: string | null | undefined,
+  type: string | null | undefined = DRIVING_EXAM_TYPE,
 ): string | null {
-  if (outcome !== "idoneo") return null;
+  if (outcome !== "idoneo" || !isDrivingExam(type)) return null;
   const trimmed = (raw ?? "").trim();
   return trimmed.length > 0 ? trimmed : null;
 }

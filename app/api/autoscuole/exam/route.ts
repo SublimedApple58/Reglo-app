@@ -3,7 +3,9 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
-import { createExamEvent, updateExamTime, updateExamInstructor, updateExamDetails, materializeExamSlot, notifyExamStudentsOnCreate } from "@/lib/actions/autoscuole.actions";
+import { createExamEvent, updateExamTime, updateExamInstructor, updateExamDetails, materializeExamSlot, notifyExamStudentsOnCreate, validateExamExtras } from "@/lib/actions/autoscuole.actions";
+import { syncCaseExamDatesFor } from "@/lib/autoscuole/case-exam-sync";
+import { EXAM_KINDS, examTypeFor, type ExamKind } from "@/lib/autoscuole/exam-kind";
 import { examinersSchema } from "@/lib/autoscuole/exam-examiners";
 import { after } from "next/server";
 import {
@@ -21,11 +23,16 @@ const createExamSchema = z.object({
   notes: z.string().optional(),
   /** REG-640: esaminatori esterni, nomi liberi. */
   examiners: examinersSchema.optional(),
+  /** REG-1005: "driving" (default, app di prima) | "theory". */
+  kind: z.enum(EXAM_KINDS).optional(),
+  /** REG-1005 (D8): auto dell'esame di guida, facoltativa. */
+  vehicleId: z.string().uuid().optional().nullable(),
 });
 
 export async function POST(request: Request) {
   try {
-    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    const context = await requireServiceAccess("AUTOSCUOLE");
+    const { membership } = context;
 
     // Allow INSTRUCTOR and OWNER (not just OWNER like the server action)
     if (
@@ -66,16 +73,31 @@ export async function POST(request: Request) {
         );
       }
 
+      const kind: ExamKind = payload.kind ?? "driving";
+      const isTheory = kind === "theory";
+      const extrasError = await validateExamExtras({
+        companyId,
+        services: context.company.services,
+        kind,
+        vehicleId: payload.vehicleId,
+        startsAt,
+        endsAt,
+      });
+      if (extrasError) {
+        return NextResponse.json({ success: false, message: extrasError }, { status: 400 });
+      }
+
       // Auto-assign the creating instructor if not explicitly provided,
-      // so the exam shows up in the creator's agenda.
+      // so the exam shows up in the creator's agenda. REG-1005 (D2): l'esame di
+      // teoria può non avere accompagnatore, quindi lì non si assegna da sé.
       let resolvedInstructorId: string | null = payload.instructorId ?? null;
-      if (!resolvedInstructorId) {
+      if (!resolvedInstructorId && !isTheory) {
         const selfInstructor = await prisma.autoscuolaInstructor.findFirst({
           where: { companyId, userId: membership.userId, status: { not: "inactive" } },
           select: { id: true },
         });
         resolvedInstructorId = selfInstructor?.id ?? null;
-      } else {
+      } else if (resolvedInstructorId) {
         const instr = await prisma.autoscuolaInstructor.findFirst({
           where: { id: resolvedInstructorId, companyId, status: { not: "inactive" } },
           select: { id: true },
@@ -135,7 +157,7 @@ export async function POST(request: Request) {
               // Exclude THIS exam's own rows (same slot+instructor): adding a
               // student to an exam the instructor already accompanies — incl. an
               // empty exam's placeholder — is not a real conflict.
-              NOT: { type: "esame", instructorId: resolvedInstructorId, startsAt, endsAt },
+              NOT: { type: examTypeFor(kind), instructorId: resolvedInstructorId, startsAt, endsAt },
             },
             select: { id: true },
           });
@@ -169,6 +191,8 @@ export async function POST(request: Request) {
       // existing placeholder for this slot on first add (see materializeExamSlot).
       const count = await materializeExamSlot({
         companyId,
+        kind,
+        vehicleId: isTheory ? null : payload.vehicleId ?? null,
         studentIds: payload.studentIds,
         startsAt,
         endsAt,
@@ -181,6 +205,7 @@ export async function POST(request: Request) {
         companyId,
         segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
       });
+      await syncCaseExamDatesFor(companyId, payload.studentIds);
 
       // REG-604: questo ramo (istruttore da mobile) chiama `materializeExamSlot`
       // direttamente, non `createExamEvent` — quindi la notifica va mandata
@@ -194,13 +219,14 @@ export async function POST(request: Request) {
             studentIds: examStudentIds,
             startsAt,
             endsAt,
+            examKind: kind,
           }),
         );
       }
 
       return NextResponse.json({
         success: true,
-        data: { count },
+        data: { count, kind },
       });
     }
 
@@ -225,6 +251,8 @@ const updateExamDetailsSchema = z.object({
   appointmentIds: z.array(z.string().uuid()).min(1),
   notes: z.string().max(2000).nullable().optional(),
   examiners: examinersSchema.optional(),
+  /** REG-1005: auto dell'esame di guida (null = toglila). */
+  vehicleId: z.string().uuid().nullable().optional(),
 });
 
 const updateExamInstructorSchema = z.object({
@@ -255,7 +283,8 @@ export async function PATCH(request: Request) {
       const result = await updateExamInstructor(updateExamInstructorSchema.parse(body));
       return NextResponse.json(result, { status: actionHttpStatus(result) });
     }
-    // REG-640: senza orario né accompagnatori è la modifica di note/esaminatori.
+    // REG-640: senza orario né accompagnatori è la modifica di note/esaminatori
+    // (REG-1005: e dell'auto dell'esame di guida).
     if (body && typeof body === "object" && !("startsAt" in body)) {
       const result = await updateExamDetails(updateExamDetailsSchema.parse(body));
       return NextResponse.json(result, { status: actionHttpStatus(result) });

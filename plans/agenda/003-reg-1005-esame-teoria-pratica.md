@@ -32,11 +32,13 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 1 (ca5b64f0): `exam-kind.ts`, guardia `tests/unit/autoscuole/exam-kind-guard.test.ts`, tutti i punti di `lib/` che escludono gli esami ora escludono anche la teoria.
 
+- Fase 2: azioni d'esame con `kind` (creazione, allievo aggiunto/tolto, orario, accompagnatore, dettagli, annullamento), `validateExamExtras` (teoria solo con fase TEORIA; auto dell'esame di guida attiva e libera), annullamento rifiutato con esito, testi delle notifiche per tipo (teoria senza WhatsApp), `case-exam-sync.ts` agganciato a ogni scrittura.
+
 **In corso**
-- Fase 2.
+- Fase 3.
 
 **Prossimo passo**
-- `kind` in `createExamEvent` / `materializeExamSlot` / `addExamStudent` e filtri `type` delle azioni d'esame su `ANY_EXAM_TYPES`.
+- `setExamOutcome` per tipo (teoria → PRATICA + foglio rosa, assente, push `exam_failed`, `effects`), poi `/me` e `/profile`.
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.
@@ -44,6 +46,8 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 - **Job Trigger**: il job dei promemoria in prod tratta come «guida» ogni tipo che non è `"esame"`. Un `esame_teoria` riceverebbe «Promemoria guida» / «Oggi hai la guida». Va sistemato in `communications.ts` e deployato con `trigger:deploy:prod` **insieme** al rilascio web. Su staging non succede niente (i job leggono solo prod). Si chiede l'ok a Tiziano prima di toccarlo.
 
 - **App vecchie** (verifica 0.3 sul codice mobile di `master`): niente crash, ma un `esame_teoria` lo trattano come una guida (da pagare coi crediti obbligatori, «Cedi», conteggio settimanale, esito presenza). Il backend non ha un'intestazione di versione per richiesta e le rotte che rendono appuntamenti sono decine: niente traduzione lato server. **Ordine di rilascio obbligato: prima l'OTA mobile che conosce `esame_teoria` (entrambi i runtime), poi il web in prod.** In più l'«Esame teoria» si crea solo con la fase TEORIA accesa. La nuova push `exam_failed` va solo alle app che la dichiarano in `?supports=` (stesso meccanismo del fascicolo).
+
+- **1.5, esame di guida senza istruttore (analisi, decide Tiziano).** Lato server è già possibile: `createExamEvent` accetta `instructorId` vuoto da sempre (solo i colleghi richiedono un principale); è l'app istruttore che si mette da sé come accompagnatore. Cosa dà per scontato l'istruttore su un `esame`: Road Exam (la sessione è dell'istruttore che la avvia: senza accompagnatore non si avvia, giusto così), promemoria all'istruttore (salta se manca), stampa «Solo esami» (colonna vuota), colonna istruttore dell'agenda v3 e giorno della scuola sul mobile (l'esame senza istruttore va in una riga «Senza istruttore», la stessa della teoria), ore istruttore (gli esami sono già esclusi). Proposta: ammetterlo anche per la guida con la stessa resa della teoria; nessun cambio di dati.
 
 **File toccati**
 - (in aggiornamento)
