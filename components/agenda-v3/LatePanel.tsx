@@ -7,6 +7,7 @@
  * 24/12/2026: via l'elenco dall'Agenda).
  */
 
+import { examLabelForType } from "@/lib/autoscuole/exam-kind";
 import * as React from "react";
 import { usePathname, useRouter } from "next/navigation";
 
@@ -120,7 +121,7 @@ export const when = (iso: string) => {
   return `${DAY_LONG[d.getDay()].slice(0, 3)} ${d.getDate()} ${MON_SHORT[d.getMonth()]}, ${hhmm(d)}`;
 };
 const lessonType = (type: string) =>
-  type === "esame" ? "Esame" : type === "group_lesson" || type === "group" ? "Guida di gruppo" : type === "guida" ? "Guida" : typeLabel([type]);
+  examLabelForType(type) ?? (type === "group_lesson" || type === "group" ? "Guida di gruppo" : type === "guida" ? "Guida" : typeLabel([type]));
 
 /* ── pannello ─────────────────────────────────────────────────────────── */
 

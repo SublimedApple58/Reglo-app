@@ -42,7 +42,8 @@ import {
   updateAutoscuolaAppointmentStatus,
 } from "@/lib/actions/autoscuole.actions";
 import { studentEvaluationLevels } from "@/lib/autoscuole/evaluation-sheet";
-import { canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { asExamOutcome, canRecordExamOutcome, examOutcomeLabel, type ExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { examKindOf, examLabel, isAnyExam } from "@/lib/autoscuole/exam-kind";
 import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
 import { roadMarkerSymbol } from "@/lib/autoscuole/road/symbols";
@@ -81,7 +82,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const hm = (d: Date) => `${d.getHours()}:${pad(d.getMinutes())}`;
 const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
 const st = (l: Lesson) => (l.status ?? "").toLowerCase();
-const isExam = (l: Lesson) => l.type === "esame";
+const isExam = (l: Lesson) => isAnyExam(l.type);
 const isCancelled = (l: Lesson) => st(l) === "cancelled";
 const isDone = (l: Lesson) => st(l) === "completed" || st(l) === "checked_in";
 const endOf = (l: Lesson) => (l.endsAt ? new Date(l.endsAt) : new Date(new Date(l.startsAt).getTime() + 60 * 60_000));
@@ -100,8 +101,8 @@ function lessonState(l: Lesson, manual: boolean, now: number): { label: string; 
   if (s === "cancelled") return { label: "Annullata", todo: false };
   if (s === "proposal") return { label: "Proposta", todo: false };
   if (isExam(l)) {
-    if (l.examOutcome === "idoneo") return { label: "Promossa", todo: false };
-    if (l.examOutcome === "respinto") return { label: "Bocciata", todo: false };
+    const o = asExamOutcome(l.examOutcome);
+    if (o) return { label: examOutcomeLabel(o) ?? "", todo: false };
     return new Date(l.startsAt).getTime() <= now ? { label: "Esito da segnare", todo: true } : { label: "Prenotata", todo: false };
   }
   if (isLessonUnpaid(l, manual)) return { label: "Da pagare", todo: true };
@@ -357,7 +358,7 @@ type RoadItem = NonNullable<ReturnType<ReturnType<typeof useStudentRoad>["byLess
 export function LessonLine({ l, road, manual, now, stateless, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; /** La sezione dice già lo stato. */ stateless?: boolean; onOpen: () => void }) {
   const d = new Date(l.startsAt);
   const state = lessonState(l, manual, now);
-  const kind = isExam(l) ? "Esame" : l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null;
+  const kind = isExam(l) ? examLabel(examKindOf(l.type) ?? "driving", "cell") : l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null;
   return (
     <LessonItem
       at={l.startsAt}
@@ -507,7 +508,7 @@ function useLessonPanel({
   const [busy, setBusy] = React.useState<null | "save" | "pay" | "presence" | "credit">(null);
   const [menu, setMenu] = React.useState(false);
   const [cancelOpen, setCancelOpen] = React.useState(false);
-  const [outcome, setOutcome] = React.useState<"idoneo" | "respinto" | null | undefined>(undefined);
+  const [outcome, setOutcome] = React.useState<ExamOutcome | null | undefined>(undefined);
   const [license, setLicense] = React.useState<string | undefined>(undefined);
   const dots = React.useRef<HTMLButtonElement>(null);
   React.useEffect(() => {
@@ -577,26 +578,36 @@ function useLessonPanel({
       }}
     />
   );
-  const title = `${exam ? "Esame" : "Guida"} di ${DAY_LONG[start.getDay()]} ${start.getDate()}`;
+  const examKind = examKindOf(l.type) ?? "driving";
+  const title = `${exam ? examLabel(examKind) : "Guida"}, ${DAY_LONG[start.getDay()]} ${start.getDate()}`;
   const dateLine = `${start.getDate()} ${MONTHS[start.getMonth()]}${yearTail(start)}, ${exam || l.durationKnown === false ? hm(start) : `${hm(start)} – ${hm(end)}`}`;
   const withLine = [l.instructorName, l.vehicleName].filter(Boolean).join(" · ");
 
   /* ── esame: esito ── */
   if (exam) {
     const recordable = canRecordExamOutcome({ type: l.type, status: l.status, studentId, startsAt: l.startsAt });
-    const saved = (l.examOutcome === "idoneo" || l.examOutcome === "respinto" ? l.examOutcome : null) as "idoneo" | "respinto" | null;
+    const saved: ExamOutcome | null = asExamOutcome(l.examOutcome);
+    const theory = examKind === "theory";
     const cur = outcome !== undefined ? outcome : saved;
     const curLicense = license ?? "";
-    const dirty = (outcome !== undefined && outcome !== saved) || (cur === "idoneo" && license !== undefined && license.trim() !== "");
+    const dirty = (outcome !== undefined && outcome !== saved) || (!theory && cur === "idoneo" && license !== undefined && license.trim() !== "");
     const saveOutcome = async () => {
       if (!cur) return;
       setBusy("save");
-      const r = await setExamOutcome({ appointmentId: l.id, outcome: cur, ...(cur === "idoneo" && curLicense.trim() ? { licenseNumber: curLicense.trim() } : {}) } as Parameters<typeof setExamOutcome>[0]);
+      const r = await setExamOutcome({ appointmentId: l.id, outcome: cur, ...(!theory && cur === "idoneo" && curLicense.trim() ? { licenseNumber: curLicense.trim() } : {}) } as Parameters<typeof setExamOutcome>[0]);
       setBusy(null);
       if (failMsg(r)) return;
       patchLesson(l.id, { examOutcome: cur });
-      toast.success({ description: cur === "idoneo" ? `${firstName} è promosso.` : "Esito salvato." });
-      onChanged(cur === "idoneo" ? { studentPhase: "PATENTATO", ...(curLicense.trim() ? { licenseNumber: curLicense.trim() } : {}) } : undefined);
+      const msg = (r as { message?: string }).message;
+      toast.success({ description: msg || "Esito salvato." });
+      const phaseAfter = (r as { data?: { effects?: { phase?: string | null } } }).data?.effects?.phase ?? null;
+      onChanged(
+        phaseAfter === "PATENTATO"
+          ? { studentPhase: "PATENTATO", ...(curLicense.trim() ? { licenseNumber: curLicense.trim() } : {}) }
+          : phaseAfter === "PRATICA"
+            ? { studentPhase: "PRATICA" }
+            : undefined,
+      );
       setOutcome(undefined);
       setLicense(undefined);
       quiet();
@@ -621,12 +632,21 @@ function useLessonPanel({
                   value={cur}
                   onChange={(v) => setOutcome(v)}
                   options={[
-                    { value: "idoneo", label: "Promossa" },
-                    { value: "respinto", label: "Bocciata" },
+                    { value: "idoneo", label: "Idoneo" },
+                    { value: "respinto", label: "Respinto" },
+                    { value: "assente", label: "Assente" },
                   ]}
                 />
               </div>
-              {cur === "idoneo" && (
+              {theory && cur === "idoneo" && phase === "TEORIA" && saved !== "idoneo" && (
+                <div className={cn(kit.sec, t.fade)}>
+                  <div className={t.flat}>
+                    <h3>{firstName} passa in Pratica</h3>
+                    <p>Il foglio rosa parte dal giorno dell&apos;esame e vale 12 mesi.</p>
+                  </div>
+                </div>
+              )}
+              {!theory && cur === "idoneo" && (
                 <div className={cn(kit.sec, t.fade)}>
                   <p className={kit.lbl}>Numero della patente</p>
                   <FieldInput value={curLicense} placeholder="Facoltativo" onChange={(e) => setLicense(e.target.value)} />

@@ -1,5 +1,6 @@
 "use client";
 
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 import { useLessonCreditsConfirm } from "@/components/pages/Autoscuole/dialogs/LessonCreditsConfirmDialog";
 import React from "react";
 import Link from "next/link";
@@ -282,7 +283,7 @@ type ExamGroup = {
 // keep the exam slot visible/manageable but must be excluded from the real
 // student list, counts and the manage panel. See materializeExamSlot (backend).
 const isExamPlaceholder = (a: AppointmentRow) =>
-  a.type === "esame" && a.student.id.startsWith("exam-empty");
+  isAnyExam(a.type) && a.student.id.startsWith("exam-empty");
 
 /**
  * Sorgente alternativa dell'agenda (REG-429).
@@ -1733,7 +1734,7 @@ export function AutoscuoleAgendaPage({
     // `gl-empty:` row (0 participants).
     const glMap = new Map<string, AppointmentRow[]>();
     for (const a of appointments) {
-      if (a.type === "esame" && a.status !== "cancelled") {
+      if (isAnyExam(a.type) && a.status !== "cancelled") {
         // Group by time AND instructor: an exam session is one accompanying
         // instructor + N students. Two exams at the same time with DIFFERENT
         // instructors must stay separate (own card on each instructor column) —
@@ -5282,7 +5283,7 @@ export function AutoscuoleAgendaPage({
                           const top = offsetMin * PIXELS_PER_MINUTE;
                           const height = durMin * PIXELS_PER_MINUTE;
                           const statusMeta = getStatusMeta(item.status, item, new Date(nowTick));
-                          const isExamInstr = item.type === "esame";
+                          const isExamInstr = isAnyExam(item.type);
                           const isGroupLessonInstr = item.type === "group_lesson";
                           // REG-585: colleghi con cui la guida è condivisa, visti da
                           // questa colonna. Qui lo spazio è poco: solo l'icona, i nomi
@@ -5890,7 +5891,7 @@ export function AutoscuoleAgendaPage({
                       const top = offsetMinutes * PIXELS_PER_MINUTE;
                       const height = durationMinutes * PIXELS_PER_MINUTE;
                       const statusMeta = getStatusMeta(item.status, item, new Date(nowTick));
-                      const isExamDay = item.type === "esame";
+                      const isExamDay = isAnyExam(item.type);
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
                       const isTinyDay = height < AGENDA_TINY_BLOCK_PX;

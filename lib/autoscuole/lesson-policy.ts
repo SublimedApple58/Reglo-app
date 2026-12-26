@@ -298,7 +298,8 @@ export const getLessonPolicyTypeLabel = (type: string) => {
     parcheggio: "Parcheggio",
     altro: "Altro",
     guida: "Guida",
-    esame: "Esame",
+    esame: "Esame di guida",
+    esame_teoria: "Esame di teoria",
   };
   return labels[normalized] ?? type;
 };

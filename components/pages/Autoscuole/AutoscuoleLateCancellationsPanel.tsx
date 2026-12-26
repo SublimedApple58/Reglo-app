@@ -43,7 +43,8 @@ const LESSON_TYPE_LABELS: Record<string, string> = {
   parcheggio: "Parcheggio",
   altro: "Altro",
   guida: "Guida",
-  esame: "Esame",
+  esame: "Esame di guida",
+  esame_teoria: "Esame di teoria",
 };
 
 const formatLessonType = (value: string) =>

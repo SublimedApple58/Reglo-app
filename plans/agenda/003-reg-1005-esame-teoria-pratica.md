@@ -36,11 +36,13 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 3: `setExamOutcome` per tipo (teoria → PRATICA + foglio rosa sulla pratica corrente, assente, fase solo in avanti, push `exam_failed` al primo respinto, `effects` nella risposta); `student-exams.ts` (prossimo esame per tipo, esiti con tentativo) su `/me` e sul registro guide; recupero inbox `exam_failed` con `?supports=`.
 
+- Fase 4: scheda guide dell'allievo con «Idoneo / Respinto / Assente», titolo «Esame di teoria / di guida», numero patente solo sulla guida, avviso «passa in Pratica» sulla teoria, fase aggiornata da `effects`; «Teoria tra N giorni» in Allievi; mappe dei tipi con «Esame di guida» / «Esame di teoria»; agenda vecchia (consorzi/affiliate) riconosce anche la teoria come esame. Consorzio: le tariffe sono in Fase 7.
+
 **In corso**
-- Fase 4 (parole sul web).
+- Fase 5 (agenda web).
 
 **Prossimo passo**
-- Etichette «di teoria» / «di guida» nell'interfaccia web (agenda, scheda allievo, impostazioni, consorzio), «Promossa / Bocciata» → «Idoneo / Respinto».
+- Anteprime HTML a 1440 in `/tmp/hiro-anteprime/reg-1005/` (nuovo esame Guida/Teoria, blocco teoria in griglia, pannello teoria con esito), poi implementazione in `NewOthers.tsx`, `model.ts`, `DetailPanel.tsx`.
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.

@@ -244,20 +244,20 @@ export function pendingOf(todo: FascicoloTodo): Array<TodoPerson & { why: string
   ];
 }
 
-/** Esame di teoria: «Tra 12 giorni · 8 gen», «Oggi», «Da fissare». */
+/** Esame di teoria: «Teoria tra 12 giorni · 8 gen», «Teoria oggi», «Teoria da fissare». */
 export function theoryOf(s: Student): { label: string; strong: boolean } {
-  if (!s.theoryExamAt) return { label: "Esame da fissare", strong: false };
+  if (!s.theoryExamAt) return { label: "Teoria da fissare", strong: false };
   const exam = new Date(s.theoryExamAt);
-  if (Number.isNaN(exam.getTime())) return { label: "Esame da fissare", strong: false };
+  if (Number.isNaN(exam.getTime())) return { label: "Teoria da fissare", strong: false };
   const now = new Date();
   const a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
   const b = new Date(exam.getFullYear(), exam.getMonth(), exam.getDate()).getTime();
   const days = Math.round((b - a) / 86_400_000);
   const date = exam.toLocaleDateString("it-IT", { day: "numeric", month: "short" });
-  if (days < 0) return { label: `Esame passato · ${date}`, strong: false };
-  if (days === 0) return { label: "Esame oggi", strong: true };
-  if (days === 1) return { label: "Esame domani", strong: true };
-  return { label: `Esame tra ${days} giorni · ${date}`, strong: days <= 7 };
+  if (days < 0) return { label: `Esame teoria · ${date}`, strong: false };
+  if (days === 0) return { label: "Teoria oggi", strong: true };
+  if (days === 1) return { label: "Teoria domani", strong: true };
+  return { label: `Teoria tra ${days} giorni · ${date}`, strong: days <= 7 };
 }
 
 export const dayMonth = (iso: string | null | undefined) => {
