@@ -603,6 +603,11 @@ const ViewCheck = ({ on }: { on: boolean }) => (
   </span>
 );
 
+/** Pallino lime degli impegni di oggi: lo stesso sul bottone e nel menu. */
+const TodayDot = ({ className, label }: { className?: string; label?: string }) => (
+  <span className={className ? `${s.vmDot} ${className}` : s.vmDot} aria-label={label} aria-hidden={label ? undefined : true} />
+);
+
 /**
  * Al posto del segmentato «Giorno | Settimana»: un bottone grigio con la vista
  * in corso e un menu con l'agenda (Istruttori / Impegni) e il periodo. Quando
@@ -638,7 +643,7 @@ export function ViewMenu({
           {commitments ? `Impegni · ${periodLabel}` : periodLabel}
           <IcoDown />
         </span>
-        {dot && <span className={s.vmDot} aria-label={todayCount === 1 ? "1 impegno oggi" : `${todayCount} impegni oggi`} />}
+        {dot && <TodayDot className={s.vmDotCorner} label={todayCount === 1 ? "1 impegno oggi" : `${todayCount} impegni oggi`} />}
       </Btn>
       <Menu open={open} onClose={() => setOpen(false)} anchor={ref}>
         <div className={s.vmHead}>Agenda</div>
@@ -646,8 +651,11 @@ export function ViewMenu({
           Istruttori
         </MenuItem>
         <MenuItem trailing={<ViewCheck on={commitments} />} sub="Esami senza accompagnatore, visite mediche" onClick={pick(() => onMode(true))}>
-          Impegni
-          {todayCount > 0 && <span className={s.vmCount}> · {todayCount} oggi</span>}
+          <span className={s.vmItem}>
+            Impegni
+            {todayCount > 0 && <span className={s.vmCount}>· {todayCount} oggi</span>}
+            {todayCount > 0 && <TodayDot />}
+          </span>
         </MenuItem>
         <MenuSep />
         <div className={s.vmHead}>Periodo</div>
