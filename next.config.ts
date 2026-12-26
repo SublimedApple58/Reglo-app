@@ -48,6 +48,9 @@ if (r2EndpointPattern) {
 
 const nextConfig: NextConfig = {
   devIndicators: false,
+  // libheif-js (dentro heic-convert) è un JS da qualche MB: si carica da
+  // node_modules invece di passare dal bundler.
+  serverExternalPackages: ['heic-convert'],
   experimental: {
     // Le immagini slide di Reglo Aula passano per una server action come base64;
     // il default di 1MB è troppo basso per le foto. Rete di sicurezza: l'editor
