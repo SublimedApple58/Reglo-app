@@ -562,6 +562,12 @@ model CompanyMember {
   dossierRevokedAt               DateTime?              @db.Timestamp(6)
   dossierRevokedById             String?                @db.Uuid
   dossierRevokeNote              String?
+  /// Piano gestionale/012 — «Attiva il fascicolo» per un già iscritto con la
+  /// scelta «non disturbarli»: da qui il fascicolo vale per lui come per gli
+  /// altri (il cancello resta aperto). Null = non attivato. Si svuota con
+  /// «Disattiva il fascicolo».
+  dossierActivatedAt             DateTime?              @db.Timestamp(6)
+  dossierActivatedById           String?                @db.Uuid
   createdAt                      DateTime               @default(now()) @db.Timestamp(6)
   updatedAt                      DateTime               @updatedAt
 
@@ -3374,7 +3380,8 @@ model AutoscuolaDossierRedo {
   /// Codici dei motivi rapidi scelti.
   reasons       String[]
   note          String?
-  /// Impronta del contenuto della voce al momento della richiesta.
+  /// Impronta del contenuto della voce al momento della richiesta. Vuota = la
+  /// voce non c'era: è una richiesta «da caricare» (piano gestionale/012).
   snapshot      String
   requestedById String?   @db.Uuid
   requestedAt   DateTime  @default(now()) @db.Timestamp(6)

@@ -372,7 +372,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       expect(view.reviews).toEqual([]);
       expect(view.entries.photo).toMatchObject({ review: "none", action: null });
       expect(view.entries.photo.redo).toEqual([
-        { target: "photo", message: "Foto da rifare: il viso non si vede bene.", requestedOn: "10 dicembre", requestedBy: "Anna" },
+        { target: "photo", kind: "redo", message: "Foto da rifare: il viso non si vede bene.", requestedOn: "10 dicembre", requestedBy: "Anna" },
       ]);
       // «Dai il via» avvisa: non è più un fascicolo completo.
       expect(view.lead).toMatchObject({ kind: "go", complete: false });

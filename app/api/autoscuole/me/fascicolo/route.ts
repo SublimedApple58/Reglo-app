@@ -10,7 +10,7 @@ import {
   effectiveDossierGate,
   existingStudentsPolicy,
 } from "@/lib/autoscuole/fascicolo/existing-students";
-import { dossierAccessStatus, dossierOutstanding } from "@/lib/autoscuole/fascicolo/access";
+import { dossierAccessStatus, dossierOutstanding, requestsOnlyDossier } from "@/lib/autoscuole/fascicolo/access";
 import { dossierGateOf } from "@/lib/autoscuole/fascicolo/gate";
 import { isGestionaleEnabledInLimits } from "@/lib/autoscuole/gestionale";
 import { loadAppDossier } from "@/lib/autoscuole/student-checks/load-app-dossier";
@@ -51,11 +51,25 @@ function fascicoloErrorStatus(error: unknown): 400 | 401 | 500 {
  *                 all'allievo (le voci in verifica non ci sono).
  * Contratto completo: `plans/gestionale/reg-981-contratto-api.md`.
  *
+ * Piano gestionale/012 — richieste singole ai già iscritti «non disturbarli».
+ * Solo per le app che lo dichiarano (`?supports=requests`): con almeno una
+ * richiesta aperta la risposta è `scope: "requests"`, con dentro SOLO le voci
+ * richieste, cancello aperto e `access.status: "inside"`. Alle app di oggi
+ * resta `{ enabled: false }`. Con `supports=requests` la risposta piena ha
+ * `scope: "full"`. Contratto: `plans/gestionale/012-fascicolo-richieste-singole.md`.
+ *
  * A modulo spento risponde subito, senza toccare il DB oltre alla cache delle
  * impostazioni: per le altre autoscuole l'app non mostra niente.
  * Solo lettura: lo stato della pratica (`applyCaseReadiness`) non si scrive da qui.
  */
-export async function GET() {
+/** Cosa sa mostrare l'app: `?supports=requests` (piano 012), come le notifiche (REG-965). */
+function supportsOf(request?: Request): Set<string> {
+  if (!request?.url) return new Set();
+  const raw = new URL(request.url).searchParams.get("supports") ?? "";
+  return new Set(raw.split(",").map((v) => v.trim()).filter(Boolean));
+}
+
+export async function GET(request?: Request) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     if (membership.autoscuolaRole !== "STUDENT") {
@@ -78,18 +92,46 @@ export async function GET() {
         dossierRevokedAt: true,
         dossierRevokedById: true,
         dossierRevokeNote: true,
+        dossierActivatedAt: true,
         createdAt: true,
       },
     });
+    const supportsRequests = supportsOf(request).has("requests");
     // REG-872: già iscritto all'accensione e l'autoscuola ha scelto di non
     // disturbarlo → per l'app il fascicolo non c'è, come a modulo spento.
     const policy = existingStudentsPolicy(limits);
-    if (member && !dossierActiveFor(member, policy)) {
-      return NextResponse.json({ success: true, data: { enabled: false } });
-    }
     const extraLabels = Object.fromEntries(
       documentSettings(limits?.gestionaleDocuments).extra.map((extra) => [`other:${extra.key}`, extra.label]),
     );
+    if (member && !dossierActiveFor(member, policy)) {
+      // Piano 012: le richieste singole, solo alle app che le sanno mostrare.
+      const open = supportsRequests
+        ? await prisma.autoscuolaDossierRedo.count({
+            where: { companyId: membership.companyId, studentId: membership.userId, closedAt: null },
+          })
+        : 0;
+      if (!open) return NextResponse.json({ success: true, data: { enabled: false } });
+      const full = await loadAppDossier({
+        companyId: membership.companyId,
+        studentId: membership.userId,
+        licenseCategory: membership.licenseCategory ?? null,
+        extraLabels,
+        signedOnPaper: signedOnPaperFor(member, policy),
+      });
+      const only = requestsOnlyDossier(full);
+      if (!only) return NextResponse.json({ success: true, data: { enabled: false } });
+      return NextResponse.json({
+        success: true,
+        data: {
+          ...only,
+          scope: "requests",
+          gate: "approved",
+          approvedAt: null,
+          access: { status: "inside", revokedAt: null, revokedBy: null, revokeNote: null },
+          outstanding: { ...dossierOutstanding(only), waiting: [] },
+        },
+      });
+    }
 
     const dossier = await loadAppDossier({
       companyId: membership.companyId,
@@ -110,6 +152,7 @@ export async function GET() {
         : null;
     const data = {
       ...dossier,
+      ...(supportsRequests ? { scope: "full" as const } : {}),
       gate,
       approvedAt: member?.dossierApprovedAt?.toISOString() ?? null,
       access: {

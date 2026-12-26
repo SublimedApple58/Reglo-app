@@ -24,7 +24,7 @@ import {
 } from "@/lib/autoscuole/student-checks/load-app-dossier";
 import { getServiceLimits, normalizeCompanyServices } from "@/lib/services";
 
-import { dossierActiveFor, signedOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
+import { canToggleDossier, dossierActiveFor, signedOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
 import { awaitsApproval } from "./gate";
 import { activeRedos, type RedoRow } from "./redo";
 import { redoContentOf } from "./redo-content";
@@ -79,8 +79,12 @@ export type FascicoloStudentRows = {
     dossierRevokedAt?: Date | null;
     dossierRevokedById?: string | null;
     dossierRevokeNote?: string | null;
-    /** REG-872: false = già iscritto con «Lasciali come sono», il fascicolo non vale. */
+    /** REG-872: false = già iscritto con «Lasciali come sono», il fascicolo non vale (piano 012: salvo attivazione). */
     dossierActive?: boolean;
+    /** Piano 012: già iscritto «non disturbarli», il fascicolo si attiva e disattiva a mano. */
+    dossierToggle?: boolean;
+    dossierActivatedAt?: Date | null;
+    dossierActivatedById?: string | null;
   };
   /** REG-872: già iscritto all'accensione, contratto (e genitore) firmati su carta. */
   signedOnPaper?: boolean;
@@ -137,6 +141,8 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
       dossierRevokedAt: true,
       dossierRevokedById: true,
       dossierRevokeNote: true,
+      dossierActivatedAt: true,
+      dossierActivatedById: true,
       createdAt: true,
     },
   });
@@ -228,6 +234,9 @@ export async function fetchFascicoloRows(company: FascicoloCompany, studentIds?:
         dossierRevokedById: member.dossierRevokedById,
         dossierRevokeNote: member.dossierRevokeNote,
         dossierActive: dossierActiveFor(member, policy),
+        dossierToggle: canToggleDossier(member, policy),
+        dossierActivatedAt: member.dossierActivatedAt,
+        dossierActivatedById: member.dossierActivatedById,
       },
       signedOnPaper: signedOnPaperFor(member, policy),
       pathCategory: pathsOf.get(member.userId)?.[0]?.licenseCategory ?? null,
@@ -348,6 +357,12 @@ export function assembleStaffFascicolo(
       awaitingGo: awaitsApproval(member),
       // REG-981: si toglie solo a chi ha il via e il fascicolo attivo.
       canRevoke: !awaitsApproval(member) && member.dossierActive !== false,
+      dossier: {
+        active: member.dossierActive !== false,
+        toggle: member.dossierToggle === true,
+        activatedOn: romeDay(member.dossierActivatedAt ?? null),
+        activatedBy: nameOf(member.dossierActivatedById),
+      },
       revoked:
         awaitsApproval(member) && member.dossierRevokedAt
           ? {
@@ -419,5 +434,6 @@ export function reviewerIdsOf(rows: FascicoloStudentRows): string[] {
     ...rows.signatures.map((s) => s.reviewedById),
     ...rows.redos.map((r) => r.requestedById),
     rows.member.dossierRevokedById,
+    rows.member.dossierActivatedById,
   ].filter((id): id is string => Boolean(id));
 }

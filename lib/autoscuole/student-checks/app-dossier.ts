@@ -59,6 +59,22 @@ export type AppDossierRedo = {
   requestedBy: string | null;
 };
 
+/**
+ * Piano gestionale/012 — una voce che mancava e che la segreteria ha chiesto
+ * di caricare («da caricare»). Sta in `requests` della voce, non in `redo`:
+ * per l'allievo è una cosa da fare, non da rifare.
+ */
+export type AppDossierRequest = {
+  target: string;
+  /** Il campo dell'app da aprire (link diretto REG-877). */
+  field: string;
+  note: string | null;
+  /** La frase pronta: «Certificato medico da caricare. Entro venerdì.» */
+  message: string;
+  requestedAt: string;
+  requestedBy: string | null;
+};
+
 export type AppDossierItem = {
   key: AppDossierItemKey;
   title: string;
@@ -72,6 +88,8 @@ export type AppDossierItem = {
   issues: AppDossierIssue[];
   /** Cose da rifare su questa voce; lista vuota se non ce ne sono. */
   redo: AppDossierRedo[];
+  /** Cose che mancavano e che la segreteria ha chiesto di caricare (piano 012); lista vuota se non ce ne sono. */
+  requests: AppDossierRequest[];
 };
 
 /**
@@ -86,8 +104,10 @@ export type AppDossierExtraDocument = {
   label: string | null;
   /** `todo` = da ricaricare; `review` = ricaricato, la segreteria lo sta guardando. */
   state: "todo" | "review";
-  /** Perché va rifatto; `null` quando è già stato ricaricato. */
+  /** Perché va rifatto; `null` quando è già stato ricaricato o quando mancava. */
   redo: AppDossierRedo | null;
+  /** Mancava e la segreteria ha chiesto di caricarlo (piano 012); `null` altrimenti. */
+  request: AppDossierRequest | null;
 };
 
 export type AppDossier = {
@@ -215,6 +235,7 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
       fields: APP_DOSSIER_FIELDS[key],
       issues,
       redo: [],
+      requests: [],
     });
 
   const reviewValue = (state: AppDossierItemState) => (state === "review" ? "In verifica" : null);
@@ -300,14 +321,24 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
   // segreteria non conferma. Ancora da rifare: come mancante, con il motivo.
   const extraDocuments: AppDossierExtraDocument[] = [];
   for (const redo of input.redos ?? []) {
+    const asRequest = (field: string): AppDossierRequest => ({
+      target: redo.target,
+      field,
+      note: redo.note,
+      message: redo.message,
+      requestedAt: redo.requestedAt.toISOString(),
+      requestedBy: redo.requestedBy ?? null,
+    });
+    const missing = redo.kind === "missing";
     if (redo.target.startsWith("other:")) {
       // Documento in più: non ha una voce nel semaforo, sta nel suo elenco.
       extraDocuments.push({
         requirement: redo.target,
         label: input.extraLabels?.[redo.target] ?? null,
         state: redo.state === "resubmitted" ? "review" : "todo",
+        request: missing && redo.state === "open" ? asRequest(redo.target) : null,
         redo:
-          redo.state === "resubmitted"
+          redo.state === "resubmitted" || missing
             ? null
             : {
                 target: redo.target,
@@ -329,6 +360,11 @@ export function buildAppDossier(input: AppDossierInput): AppDossier {
         item.state = "review";
         item.value = "In verifica";
       }
+      continue;
+    }
+    if (missing) {
+      // Da caricare: la voce resta «da fare» com'è, con chi l'ha chiesto e perché.
+      item.requests.push(asRequest(target.field));
       continue;
     }
     item.redo.push({

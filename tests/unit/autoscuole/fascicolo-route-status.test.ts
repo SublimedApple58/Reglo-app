@@ -29,9 +29,11 @@ const mockMember = {
   dossierRevokedAt: null as Date | null,
   dossierRevokedById: null as string | null,
   dossierRevokeNote: null as string | null,
+  dossierActivatedAt: null as Date | null,
   createdAt: new Date("2026-12-16T00:00:00Z"),
 };
 const mockUserFindUnique = jest.fn();
+const mockRedoCount = jest.fn();
 jest.mock("@/lib/company-context", () => ({
   ACTIVE_COMPANY_REQUIRED: "ACTIVE_COMPANY_REQUIRED",
   NO_COMPANY_FOUND: "NO_COMPANY_FOUND",
@@ -41,6 +43,8 @@ jest.mock("@/lib/maintenance", () => ({ COMPANY_MAINTENANCE: "COMPANY_MAINTENANC
 jest.mock("@/db/prisma", () => ({
   prisma: {
     companyMember: { findFirst: () => Promise.resolve({ ...mockMember }) },
+    // Piano 012: le richieste aperte di un già iscritto «non disturbarli».
+    autoscuolaDossierRedo: { count: () => mockRedoCount() },
     // REG-981: il nome di chi ha tolto il via.
     user: { findUnique: (args: unknown) => mockUserFindUnique(args) },
   },
@@ -187,7 +191,7 @@ describe("REG-981: il via e cosa resta da fare", () => {
     expect(data).toMatchObject({ gate: "approved", access: { status: "inside" } });
     expect(data.outstanding).toEqual({
       any: true,
-      todo: [{ key: "tax_code", title: "tax_code", field: "tax_code.first" }],
+      todo: [{ key: "tax_code", title: "tax_code", field: "tax_code.first", target: null, requestedAt: null, requestedBy: null, note: null, message: null }],
       redo: [
         { ...redo, key: "photo_signature" },
         { ...redo, target: "other:patente", field: "other:patente", key: "other:patente" },
@@ -219,5 +223,74 @@ describe("REG-981: il via e cosa resta da fare", () => {
     mockFindUnique.mockResolvedValue({ enabled: true, done: 1, total: 1, complete: true, items: [item("tax_code", "done")], extraDocuments: [] });
     const res = await call();
     expect((res.body.data as Record<string, unknown>).outstanding).toEqual({ any: false, todo: [], redo: [], waiting: [] });
+  });
+});
+
+describe("piano 012: richieste singole a un già iscritto «non disturbarli»", () => {
+  const photoItem = (over: Record<string, unknown> = {}) => ({
+    key: "photo_signature",
+    title: "Foto e firma",
+    state: "todo",
+    detail: null,
+    value: "Da rifare",
+    fields: ["photo", "signature"],
+    issues: [],
+    redo: [
+      { target: "photo", field: "photo", reasons: [], note: null, message: "Foto da rifare.", requestedAt: "2026-12-26T08:00:00.000Z", requestedBy: "Marta" },
+    ],
+    requests: [],
+    ...over,
+  });
+  const taxItem = { key: "tax_code", title: "Codice fiscale", state: "todo", detail: null, value: null, fields: ["taxCode"], issues: [], redo: [], requests: [] };
+  const withSupports = async (supports?: string) =>
+    (await GET(new Request(`https://app.reglo.it/api/autoscuole/me/fascicolo${supports ? `?supports=${supports}` : ""}`))) as unknown as {
+      status: number;
+      body: { success: boolean; data: Record<string, unknown> };
+    };
+
+  beforeEach(() => {
+    mockRequireServiceAccess.mockResolvedValue(student);
+    mockIsGestionaleEnabled.mockResolvedValue(true);
+    mockLimits.mockReturnValue({ gestionaleExistingStudents: "skip" });
+    Object.assign(mockMember, { dossierGate: null, createdAt: new Date("2026-11-01T00:00:00Z") });
+    mockFindUnique.mockResolvedValue({ enabled: true, done: 0, total: 2, complete: false, items: [photoItem(), taxItem], extraDocuments: [] });
+  });
+  afterAll(() => {
+    Object.assign(mockMember, { dossierGate: "pending_review", createdAt: new Date("2026-12-16T00:00:00Z"), dossierActivatedAt: null });
+  });
+
+  it("le app di oggi (senza supports) ricevono sempre enabled: false", async () => {
+    mockRedoCount.mockResolvedValue(1);
+    expect((await withSupports()).body.data).toEqual({ enabled: false });
+    expect(mockRedoCount).not.toHaveBeenCalled();
+  });
+
+  it("con supports=requests ma nessuna richiesta aperta: enabled: false", async () => {
+    mockRedoCount.mockResolvedValue(0);
+    expect((await withSupports("requests")).body.data).toEqual({ enabled: false });
+  });
+
+  it("con supports=requests e una richiesta aperta: scope requests, solo quella voce, dentro l'app", async () => {
+    mockRedoCount.mockResolvedValue(1);
+    const data = (await withSupports("requests")).body.data;
+    expect(data).toMatchObject({
+      enabled: true,
+      scope: "requests",
+      gate: "approved",
+      approvedAt: null,
+      access: { status: "inside", revokedAt: null, revokedBy: null, revokeNote: null },
+      total: 1,
+      complete: false,
+    });
+    expect((data.items as Array<{ key: string }>).map((i) => i.key)).toEqual(["photo_signature"]);
+    expect(data.outstanding).toMatchObject({ any: true, todo: [], waiting: [], redo: [expect.objectContaining({ key: "photo_signature", target: "photo" })] });
+  });
+
+  it("attivato (totale): risposta piena con scope full", async () => {
+    Object.assign(mockMember, { dossierActivatedAt: new Date("2026-12-26T09:00:00Z") });
+    const data = (await withSupports("requests")).body.data;
+    expect(data).toMatchObject({ enabled: true, scope: "full", gate: "approved", access: { status: "inside" } });
+    expect((data.items as unknown[]).length).toBe(2);
+    Object.assign(mockMember, { dossierActivatedAt: null });
   });
 });

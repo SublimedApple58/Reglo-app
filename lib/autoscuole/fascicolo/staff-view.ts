@@ -18,7 +18,8 @@ import type { StudentDocumentItem } from "@/lib/autoscuole/documents/service";
 import type { PersonalDataView } from "@/lib/autoscuole/personal-data";
 import { italianDate, romeDay, type AppDossier } from "@/lib/autoscuole/student-checks/app-dossier";
 
-import { redoReasonsFor, redoTargetName, type ActiveRedo, type RedoReason, type RedoTarget } from "./redo";
+import { isRedoTarget, redoReasonsFor, redoTargetName, type ActiveRedo, type RedoKind, type RedoReason, type RedoTarget } from "./redo";
+import type { DossierScope } from "./existing-students";
 
 /* ------------------------------------------------------------------ tipi */
 
@@ -94,8 +95,14 @@ export type FascicoloEntry = {
   action: FascicoloEntryAction | null;
   /** Cosa si può chiedere di rifare da questa voce, con i motivi rapidi adatti. */
   redoOptions: Array<{ target: string; name: string; reasons: RedoReason[] }>;
-  /** Richieste «da rifare» ancora aperte su questa voce: si aspetta l'allievo. */
-  redo: Array<{ target: string; message: string; requestedOn: string; requestedBy: string | null }>;
+  /**
+   * Piano 012: cosa mancava e si può chiedere di caricare da questa voce. Solo
+   * per un già iscritto «non disturbarli» col fascicolo non attivato: agli
+   * altri le voci che mancano le chiede già il fascicolo.
+   */
+  askOptions: Array<{ target: string; name: string }>;
+  /** Richieste ancora aperte su questa voce (da rifare o, piano 012, da caricare): si aspetta l'allievo. */
+  redo: Array<{ target: string; kind: RedoKind; message: string; requestedOn: string; requestedBy: string | null }>;
   /** Le immagini che la segreteria può caricare o sostituire da qui; vuoto = nessuna. */
   uploads: FascicoloUpload[];
 };
@@ -119,6 +126,8 @@ export type FascicoloRow = {
 
 export type FascicoloLead =
   | { kind: "review"; title: string; text: string; cta: string; entry: string }
+  /** Piano 012: già iscritto «non disturbarli», nessuna richiesta: il fascicolo non lo riguarda. */
+  | { kind: "off"; title: string; text: string }
   /** Aspetta il via (REG-866). `complete: false` = manca ancora qualcosa: il via si dà lo stesso (REG-981). */
   | { kind: "go"; title: string; text: string; complete: boolean }
   | { kind: "missing"; title: string; text: string }
@@ -134,6 +143,18 @@ export type StaffFascicolo = {
   /** La fase di adesso: chi ne ha già una la tiene quando gli si dà il via (REG-965). */
   studentPhase: string | null;
   lead: FascicoloLead;
+  /** Piano 012: quanto del fascicolo vale per l'allievo (`full` per tutti tranne i già iscritti «non disturbarli»). */
+  scope: DossierScope;
+  /**
+   * Piano 012: «Attiva il fascicolo» (tutto o solo alcune voci) e «Disattiva il
+   * fascicolo», solo per un già iscritto «non disturbarli». `line` = «Fascicolo
+   * attivato da Marta · 26 dicembre».
+   */
+  activation: { canActivate: boolean; canDeactivate: boolean; line: string | null };
+  /** Piano 012: le richieste vive, dalla più vecchia (aperte o rifatte e da confermare). */
+  requests: Array<{ target: string; name: string; kind: RedoKind; state: "open" | "resubmitted"; message: string; requestedOn: string }>;
+  /** Piano 012: le voci che si possono scegliere nell'attivazione parziale (senza richiesta aperta). */
+  askable: Array<{ target: string; name: string; present: boolean }>;
   /** Quante cose restano all'allievo: la scheda web le conta soltanto, l'elenco è già nelle righe. */
   todoCount: { load: number; redo: number };
   /** I nomi di ciò che manca (senza le voci rimandate): «Certificato medico», «Firma del genitore». */
@@ -181,6 +202,12 @@ export type StaffFascicoloInput = {
     /** REG-981 */
     canRevoke?: boolean;
     revoked?: { on: string | null; by: string | null; note: string | null } | null;
+    /**
+     * Piano 012. `active` = il fascicolo vale tutto (assente = sì); `toggle` = già
+     * iscritto «non disturbarli», si attiva e disattiva a mano; `activatedOn`/`By`
+     * = attivato a mano (`YYYY-MM-DD`, nome di battesimo).
+     */
+    dossier?: { active: boolean; toggle: boolean; activatedOn: string | null; activatedBy: string | null };
   };
   personal: PersonalDataView;
   /** Il nome dello stato di cittadinanza («Italia», «Albania»), se si conosce. */
@@ -332,6 +359,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     doneLine: null,
     action: { kind: "personal" },
     redoOptions: [],
+    askOptions: [],
     redo: [],
     uploads: [],
   });
@@ -485,6 +513,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       doneLine: !needs && health.document?.confirmedAt ? `Confermata il ${dayLabel(health.document.confirmedAt, today)}` : null,
       action: { kind: "document", requirement: "health_card", withPersonalData: true },
       redoOptions: [],
+      askOptions: [],
       redo: [],
       uploads: documentUploads(health),
     };
@@ -531,6 +560,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
           : null,
       action: { kind: "document", requirement: item.requirement.key, withPersonalData: false },
       redoOptions: [],
+      askOptions: [],
       redo: [],
       uploads: documentUploads(item),
     };
@@ -596,6 +626,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         : null,
       action: { kind: "medical", caseId: medical.caseId, receipt: Boolean(receipt?.document) },
       redoOptions: [],
+      askOptions: [],
       redo: [],
       uploads: receipt
         ? [{ slot: "front", label: "Ricevuta", cta: "Carica la ricevuta", url: receipt.document?.front ?? null }]
@@ -641,6 +672,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         : null,
       action: photo.present ? { kind: "photo" } : null,
       redoOptions: [],
+      askOptions: [],
       redo: [],
       uploads: [
         { slot: "photo", label: "Foto", cta: "Carica la foto", url: photo.url },
@@ -676,6 +708,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         : null,
       action: { kind: "guardian" },
       redoOptions: [],
+      askOptions: [],
       redo: [],
       uploads: [],
     };
@@ -698,6 +731,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       doneLine: null,
       action: null,
       redoOptions: [],
+      askOptions: [],
       redo: [],
       uploads: [],
     };
@@ -709,6 +743,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
 
   /* --- «Chiedi di rifare»: cosa si può rimandare da ogni voce e cosa è già stato rimandato */
   const redos = input.redos ?? [];
+  const access = input.student.dossier ?? { active: true, toggle: false, activatedOn: null, activatedBy: null };
+  const scope: DossierScope = access.active ? "full" : redos.length ? "requests" : "off";
   const targetsOf = (key: string): string[] =>
     key === "medical"
       ? // Ciò che non è ancora stato scritto non si può «rifare».
@@ -723,17 +759,39 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
             docOf(key)?.document
             ? [key]
             : [];
+  /** Piano 012: ciò che manca e si può chiedere di caricare (le voci con un passo nell'app). */
+  const missingOf = (key: string): string[] =>
+    key === "medical"
+      ? medicalDone
+        ? []
+        : ["medical_certificate"]
+      : key === "photo"
+        ? [...(photo.present ? [] : ["photo"]), ...(signature.present ? [] : ["signature"])]
+        : isRedoTarget(key) && docOf(key) && !docOf(key)?.document
+          ? [key]
+          : [];
+  const openOn = (target: string) => redos.some((r) => r.state === "open" && r.target === target);
+  const askable: StaffFascicolo["askable"] = [];
   for (const entry of Object.values(entries)) {
     const targets = targetsOf(entry.key);
+    const missingTargets = missingOf(entry.key);
     entry.redoOptions = targets.map((target) => ({
       target,
       name: redoTargetName(target as RedoTarget, entry.title),
       reasons: redoReasonsFor(target as RedoTarget),
     }));
+    entry.askOptions =
+      scope === "full"
+        ? []
+        : missingTargets.filter((target) => !openOn(target)).map((target) => ({ target, name: redoTargetName(target as RedoTarget, entry.title) }));
+    for (const target of [...targets, ...missingTargets]) {
+      if (!openOn(target)) askable.push({ target, name: redoTargetName(target as RedoTarget, entry.title), present: targets.includes(target) });
+    }
     entry.redo = redos
-      .filter((r) => r.state === "open" && targets.includes(r.target))
+      .filter((r) => r.state === "open" && (targets.includes(r.target) || missingTargets.includes(r.target)))
       .map((r) => ({
         target: r.target,
+        kind: r.kind ?? "redo",
         message: r.message,
         requestedOn: dayLabel(romeDay(r.requestedAt), today),
         requestedBy: r.requestedBy ?? null,
@@ -773,7 +831,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     if (entry.redo.length) {
       return {
         ...item,
-        description: `Chiesto di rifare il ${entry.redo[0].requestedOn}. ${entry.redo.map((r) => r.message).join(" ")}`,
+        description: `Chiesto di ${entry.redo[0].kind === "missing" ? "caricare" : "rifare"} il ${entry.redo[0].requestedOn}. ${entry.redo.map((r) => r.message).join(" ")}`,
         value: `In attesa di ${firstName}`,
         strong: false,
         sentBack: true,
@@ -1004,6 +1062,14 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   } else {
     lead = { kind: "complete", title: "Fascicolo completo", text: "Dati e documenti controllati." };
   }
+  // Piano 012: per un già iscritto «non disturbarli» conta solo ciò che gli è stato chiesto.
+  if (scope === "off") {
+    lead = { kind: "off", title: "Fascicolo non attivo", text: `${firstName} era già iscritto prima del gestionale: l'app non gli chiede niente.` };
+  } else if (scope === "requests" && lead.kind !== "review") {
+    lead = sentBack.length
+      ? { kind: "waiting", title: `In attesa di ${firstName}`, text: `Chiesto il ${sentBack[0].requestedOn}. ${sentBack.map((r) => r.message).join(" ")}` }
+      : { kind: "complete", title: "Richieste completate", text: "Ha risposto a tutto." };
+  }
 
   return {
     studentId: input.student.id,
@@ -1011,6 +1077,26 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     studentFirstName: firstName,
     studentPhase: input.student.phase,
     lead,
+    scope,
+    activation: {
+      canActivate: access.toggle && scope !== "full",
+      canDeactivate: access.toggle && scope !== "off",
+      line:
+        access.toggle && access.active && access.activatedOn
+          ? `Fascicolo attivato${access.activatedBy ? ` da ${access.activatedBy}` : ""} · ${dayLabel(access.activatedOn, today)}`
+          : null,
+    },
+    requests: [...redos]
+      .sort((x, y) => x.requestedAt.getTime() - y.requestedAt.getTime())
+      .map((r) => ({
+        target: r.target,
+        name: redoTargetName(r.target, entries[r.target]?.title ?? null),
+        kind: r.kind ?? "redo",
+        state: r.state,
+        message: r.message,
+        requestedOn: dayLabel(romeDay(r.requestedAt), today),
+      })),
+    askable,
     todoCount: { load: toLoad, redo: sentBack.length },
     missingTitles: [...todo.filter((i) => i.redo.length === 0), ...waiting].map((i) => i.title),
     sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },

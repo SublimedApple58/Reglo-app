@@ -29,7 +29,7 @@ export async function loadExistingStudentsPolicy(companyId: string): Promise<Exi
  */
 export async function loadEffectiveDossierGate(
   companyId: string,
-  member: { dossierGate: string | null; createdAt: Date },
+  member: { dossierGate: string | null; createdAt: Date; dossierActivatedAt?: Date | null; dossierRevokedAt?: Date | null },
 ): Promise<string | null> {
   const policy = await loadExistingStudentsPolicy(companyId);
   return policy ? effectiveDossierGate(member, policy) : member.dossierGate;

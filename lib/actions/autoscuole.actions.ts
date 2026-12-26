@@ -9893,7 +9893,7 @@ export async function updateStudentPhase(
         userId: payload.studentId,
         autoscuolaRole: "STUDENT",
       },
-      select: { studentPhase: true, quizSeatGrantedAt: true, dossierGate: true, createdAt: true },
+      select: { studentPhase: true, quizSeatGrantedAt: true, dossierGate: true, dossierRevokedAt: true, dossierActivatedAt: true, createdAt: true },
     });
     if (!studentMember) {
       return { success: false, message: "Allievo non valido per questa company." };

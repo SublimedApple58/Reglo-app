@@ -229,8 +229,15 @@ export function pendingOf(todo: FascicoloTodo): Array<TodoPerson & { why: string
   }
   return [
     ...[...redo.values()].map((items) => {
-      // «Foto da rifare: il viso non si vede bene.» → «Foto da rifare»: il resto è nel fascicolo
-      const what = items.length > 1 ? `${items.length} voci da rifare` : items[0].what.replace(/( da rifare)[:.][\s\S]*$/, "$1");
+      // «Foto da rifare: il viso non si vede bene.» → «Foto da rifare» (piano 012: anche «Foto da caricare»): il resto è nel fascicolo
+      const verb = (w: string) => (/ da caricare[:.]/.test(w) ? "da caricare" : "da rifare");
+      const verbs = new Set(items.map((i) => verb(i.what)));
+      const what =
+        items.length > 1
+          ? verbs.size === 1
+            ? `${items.length} voci ${[...verbs][0]}`
+            : `${items.length} richieste`
+          : items[0].what.replace(/( da (?:rifare|caricare))[:.][\s\S]*$/, "$1");
       return { ...items[0], why: `${what} · ${items[0].since.toLowerCase()}` };
     }),
     ...todo.notReady.filter((p) => !redo.has(p.studentId)).map((p) => ({ ...p, why: p.what })),

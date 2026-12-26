@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { prisma } from "@/db/prisma";
 import {
+  MISSING_SNAPSHOT,
   REDO_NOTE_MAX,
   REDO_REASONS_MAX,
   isRedoTarget,
@@ -28,6 +29,11 @@ import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notificatio
  *
  *   PUT    { reasons?: string[], note?: string }  → rimanda la voce (sostituisce una richiesta già aperta)
  *   DELETE                                         → la segreteria ci ha ripensato
+ *
+ * Piano gestionale/012: per un già iscritto «non disturbarli» col fascicolo non
+ * attivato si chiede anche ciò che manca («da caricare», solo nota facoltativa):
+ * la richiesta nasce con l'impronta vuota e si chiude quando la voce arriva.
+ * Agli altri le voci che mancano le chiede già il fascicolo (409 come prima).
  *
  * L'allievo riceve una push con il motivo. Non c'è una chiamata per «rimandare
  * la voce rifatta»: la richiesta si chiude da sola quando il contenuto cambia
@@ -75,25 +81,33 @@ export async function PUT(request: Request, params: Params) {
   if (codes.some((code) => !known.includes(code))) {
     return NextResponse.json({ error: "Motivo non valido per questa voce" }, { status: 400 });
   }
-  if (!codes.length && !note) {
-    return NextResponse.json({ error: "Scegli un motivo o scrivi una nota" }, { status: 400 });
-  }
 
   // Il contenuto di adesso: senza niente di caricato non c'è niente da rifare.
   const bundle = await fetchFascicoloRows(context.company, [studentId]);
   const rows = bundle.students.get(studentId);
   if (!rows) return NextResponse.json({ error: "Allievo non trovato" }, { status: 404 });
+  if (target.startsWith("other:") && !bundle.settings.extra.some((extra) => `other:${extra.key}` === target)) {
+    return NextResponse.json({ error: "Voce sconosciuta" }, { status: 404 });
+  }
   const content = redoContentOf({
     studentId,
     user: rows.user,
     documents: rows.documents.filter((d) => d.holder === "student"),
     currentCase: rows.currentCase,
   })(target);
-  if (!content?.snapshot) {
+  // Piano 012: la voce vuota si chiede «da caricare» solo a chi il fascicolo non lo ha tutto.
+  const kind = content?.snapshot ? "redo" : "missing";
+  if (kind === "missing" && rows.member.dossierActive !== false) {
     return NextResponse.json(
       { error: "L'allievo non ha ancora caricato questa voce", code: "nothing_to_redo" },
       { status: 409 },
     );
+  }
+  if (kind === "missing" && codes.length) {
+    return NextResponse.json({ error: "Per una voce da caricare basta la nota" }, { status: 400 });
+  }
+  if (kind === "redo" && !codes.length && !note) {
+    return NextResponse.json({ error: "Scegli un motivo o scrivi una nota" }, { status: 400 });
   }
 
   const now = new Date();
@@ -112,7 +126,7 @@ export async function PUT(request: Request, params: Params) {
         target,
         reasons: codes,
         note,
-        snapshot: content.snapshot,
+        snapshot: content?.snapshot ?? MISSING_SNAPSHOT,
         requestedById: context.membership.userId,
         requestedAt: now,
       },
@@ -121,7 +135,7 @@ export async function PUT(request: Request, params: Params) {
 
   const reasons = resolveRedoReasons(target, codes);
   const otherLabel = bundle.settings.extra.find((extra) => `other:${extra.key}` === target)?.label ?? null;
-  const message = redoMessage(target, reasons, note, otherLabel);
+  const message = redoMessage(target, reasons, note, otherLabel, kind);
   const app = redoAppTarget(target);
   // Non lancia mai e rispetta manutenzione e invii spenti (staging).
   await notifyAutoscuolaUser({
@@ -131,12 +145,14 @@ export async function PUT(request: Request, params: Params) {
     recipient: { userId: studentId },
     supports: PUSH_ONLY,
     channels: PUSH_ONLY,
-    title: "Una cosa da rifare",
+    title: kind === "missing" ? "Una cosa da caricare" : "Una cosa da rifare",
     body: message,
     // `redoId` e `message` servono all'elenco notifiche dell'app (REG-965):
     // stessa riga di `GET /api/autoscuole/notifications`, id `fascicolo_redo_<redoId>`.
     data: {
       redoId,
+      // Piano 012: `data.kind` è già il tipo della push (`fascicolo_redo`).
+      requestKind: kind,
       item: app?.item ?? null,
       field: app?.field ?? null,
       target,
@@ -150,6 +166,7 @@ export async function PUT(request: Request, params: Params) {
     {
       redo: {
         target,
+        kind,
         reasons,
         note,
         message,

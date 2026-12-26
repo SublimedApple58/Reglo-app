@@ -25,7 +25,7 @@ export async function isStudentAppBlocked(companyId: string, studentId: string):
   if (!isGestionaleEnabledInLimits(limits)) return false;
   const member = await prisma.companyMember.findFirst({
     where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
-    select: { dossierGate: true, dossierRevokedAt: true, createdAt: true },
+    select: { dossierGate: true, dossierRevokedAt: true, dossierActivatedAt: true, createdAt: true },
   });
   if (!member?.dossierRevokedAt) return false;
   const policy = existingStudentsPolicy(limits);

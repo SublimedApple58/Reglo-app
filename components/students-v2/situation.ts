@@ -26,7 +26,7 @@ export type SituationInput = {
   gestionale: boolean;
   /** null = fascicolo non letto. Ignorato senza Gestionale. */
   dossier: {
-    lead: "review" | "go" | "missing" | "waiting" | "complete";
+    lead: "review" | "go" | "missing" | "waiting" | "complete" | "off";
     awaitingGo: boolean;
     revoked: boolean;
     /** Ha il via ma qualcosa manca, e il fascicolo per questo allievo conta (`canRevoke`). */

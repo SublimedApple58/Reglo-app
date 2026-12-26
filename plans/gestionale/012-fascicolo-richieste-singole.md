@@ -79,12 +79,15 @@ Allineato alla proposta della chat mobile (`reglo-mobile-worktrees/fascicolo-rif
 - I campi nuovi di `todo` ci sono anche con `scope: "full"` (null quando nessuno l'ha chiesta). Le app li leggono in modo tollerante.
 
 ### Push e recupero
-- Una sola famiglia: push **`fascicolo_redo`** (handler e recupero di oggi). Nel `data` di oggi (`redoId, item, field, target, message, requestedAt`) entra **`kind: "redo" | "missing"`**.
+- Una sola famiglia: push **`fascicolo_redo`** (handler e recupero di oggi). Nel `data` di oggi (`redoId, item, field, target, message, requestedAt`) entra **`requestKind: "redo" | "missing"`**. Non si chiama `kind`, perché `data.kind` è già il tipo della push (`fascicolo_redo`), messo da `notifyAutoscuolaUser`.
   - `redo`: titolo «Una cosa da rifare» (invariato).
   - `missing`: titolo «Una cosa da caricare», `message` «Foto da caricare. <nota>».
-- `GET /api/autoscuole/notifications?supports=fascicolo_redo`: stesse righe, con `kind`.
+- `GET /api/autoscuole/notifications?supports=fascicolo_redo`: stesse righe, con `requestKind`.
 - Le app di oggi che ricevono la push di un già iscritto ottengono `enabled: false` e restano sulla Home (fix del 26/12): niente skeleton, nessun danno. Le app nuove aprono dritto il passo.
-- Attivazione del fascicolo: push nuova **`fascicolo_activated`**, «Completa il tuo fascicolo», con riga di recupero se l'app la dichiara in `supports`. Solo se Tiziano la vuole (domanda 3).
+- Attivazione del fascicolo (totale o parziale): push nuova **`fascicolo_activated`**, titolo «Completa il tuo fascicolo». `data: { mode: "full" | "partial", targets: RedoTarget[], activatedAt }`. Le voci della parziale non mandano anche la loro push `fascicolo_redo`: ne parte una sola.
+- Recupero (`?supports=fascicolo_activated`): una riga `fascicolo_activated_<companyId>` per l'attivazione totale. La parziale si recupera con le righe `fascicolo_redo` delle sue voci (`requestKind` incluso).
+- **Per il mobile la parziale non cambia la forma**: è `scope: "requests"` con più voci, identica a N richieste singole. Cambia solo la push (una `fascicolo_activated` con `mode: "partial"` al posto di N `fascicolo_redo`). Il tocco porta alla Home, dove ci sono le card delle richieste.
+- **Disattiva il fascicolo**: chiude le richieste aperte e azzera l'attivazione. Niente push; alla rilettura l'app riceve `{ enabled: false }`.
 
 ## Fasi
 1. **Backend: modello e regole.** Migrazione additiva; `dossierActiveFor` con attivazione e richieste; stato `off/requests/full` in un file puro, con test; `redoState` per `missing`.
@@ -94,17 +97,23 @@ Allineato alla proposta della chat mobile (`reglo-mobile-worktrees/fascicolo-rif
 5. **Web UI** dalle anteprime approvate: protagonista, voce aperta, attivazione, skeleton totale invariato; registrazione delle transizioni col bundle di produzione.
 6. **Docs e staging.** `fascicolo-web.md`, `allievi-gia-iscritti.md`, impact-map, contratto in `plans/gestionale/` per il mobile; merge di staging, ship, migrazione su staging, QA. Stop: la prod la decide Tiziano.
 
-## Domande aperte (per Tiziano)
-1. ~~Quali voci~~: deciso, tutte quelle con un passo nell'app (le 6 + documenti in più), da rifare e da caricare.
-2. **«Ne esce quando ha risposto»**: proposta. Esce da «In sospeso» appena carica; se la voce va guardata passa in «Fascicoli da approvare» finché la segreteria non conferma (la firma no, esce e basta).
-3. **Fascicolo attivato:** l'allievo resta dentro l'app, con il cancello aperto (proposta), oppure aspetta il via come con la scelta `dossier`? Al momento dell'attivazione gli si manda la push?
-4. **Scadenze** (documenti, certificato) dei già iscritti `skip`: le togliamo anche quelle dai «Da fare» (proposta: sì, se non c'è richiesta né attivazione)?
-5. Attivazione reversibile («Disattiva il fascicolo») solo se non c'è niente in sospeso?
+## Decisioni di Tiziano (26/12, risposte alle domande)
+1. Rifatta o caricata → passa a «Fascicoli da approvare» finché la segreteria non conferma (la firma esce subito).
+2. Push `fascicolo_activated` «Completa il tuo fascicolo», sia per l'attivazione totale sia per quella parziale. **Attivazione parziale**: la segreteria sceglie più voci insieme. Si riusa il modello delle richieste (una richiesta per voce, mandate insieme), non un modello nuovo. L'app riceve `scope: "requests"` con quelle voci.
+3. I già iscritti `skip` non stanno nei «Da fare», scadenze comprese. Con l'attivazione (totale o parziale) o con una richiesta compaiono come gli altri, scadenze comprese.
+4. «Disattiva il fascicolo» si può sempre: chiude anche le richieste aperte, l'allievo esce dai «Da fare» e l'app riceve `enabled: false`.
+
+## Scelte tecniche
+- Una sola colonna nuova di stato: `CompanyMember.dossierActivatedAt` (+ `dossierActivatedById`). Niente colonna `kind` sulle richieste: «da caricare» = richiesta con `snapshot = ""` (l'impronta di una voce vuota). Stato aperto finché la voce è vuota, chiusura automatica come le redo.
+- Stato per allievo (puro, `dossierScopeFor`): `full` (nuovo iscritto, scelta `dossier`, attivato), `requests` (skip con richieste vive), `off`.
+- Attivato: cancello aperto. «Blocca app» torna possibile, con revoca valida solo se successiva all'attivazione.
+- Attivazione parziale: si possono scegliere tutte le voci con un passo nell'app; quelle già caricate diventano «da rifare» senza motivo, quelle vuote «da caricare».
 
 ## Stato
-- **Fatto:** ricognizione (diagnosi, `me/fascicolo`, `redo/[target]`, `redo.ts`, `staff-rows.ts`, `staff-view.ts` lead, `todo.ts`, `pendingOf`, recupero notifiche); piano.
-- **In corso:** niente, in attesa del via e delle risposte alle domande aperte.
-- **Contratto:** finale il 26/12, allineato al piano mobile 018 (capability `?supports=requests`, niente header di versione).
-- **Prossimo passo:** fase 1. Migrazione `add_dossier_activation_and_redo_kind` (2 colonne su `CompanyMember`, 1 su `AutoscuolaDossierRedo`), poi `dossierScopeFor()` puro in `lib/autoscuole/fascicolo/existing-students.ts` con test.
-- **Decisioni:** nessuna impostazione nuova: il default nasce dalla scelta `skip` che c'è già. Le richieste per le voci mancanti stanno nella stessa tabella delle redo (`kind`), così push, recupero e chiusura automatica restano uno solo. La forma `scope: "requests"` va solo alle app che la dichiarano (`?supports=requests`); alle app di oggi resta `enabled: false`, perché il loro cancello o `useContinueDossier` potrebbero aprire il percorso. La richiesta aperta di serena diventa valida da sola: nessuna scrittura in prod.
-- **File toccati:** questo piano.
+- **Fatto:**
+  - fasi 1-3 (backend): migrazione `20261226120000_dossier_activation`, regole pure (`dossierScopeFor`, `canToggleDossier`, cancello degli attivati), richieste «da caricare» (impronta vuota), `/me/fascicolo?supports=requests`, PUT `redo/[target]` per le voci mancanti, rotta `fascicolo/activation` (POST totale/parziale, DELETE), push e recupero `fascicolo_activated`, `requestKind` nelle push e nel recupero, «Da fare» senza gli `off`, `pendingOf` con «da caricare»;
+  - test unitari: `fascicolo-requests.test.ts` + route `/me/fascicolo`, suite unit verde.
+- **In corso:** fase 5, UI web della scheda (protagonista dello stato del fascicolo, «Chiedi di caricarla» nella voce, attivazione totale e parziale, «Disattiva»).
+- **Prossimo passo:** `DialogFascicolo.tsx` (protagonista in testa alla tab), `FascicoloEntryDialog.tsx` (pannello «da caricare»), `fascicolo-save.ts` (activate/deactivate), poi docs, merge di staging, ship, `pnpm migrate:staging`, cattura a 1440.
+- **Decisioni:** nessuna impostazione nuova: il default nasce dalla scelta `skip` che c'è già. Niente colonna `kind`: «da caricare» = impronta vuota. La forma `scope: "requests"` va solo alle app con `?supports=requests`: alle app di oggi resta `enabled: false`. `data.requestKind` e non `data.kind`, che è il tipo della push. La richiesta aperta di serena diventa valida da sola: nessuna scrittura in prod. Il `node_modules` del worktree è suo, non più un collegamento a `reglo/`, perché `prisma generate` non tocchi il client della copia principale.
+- **File toccati:** `prisma/schema.prisma` + migrazione; `lib/autoscuole/fascicolo/{existing-students,existing-students-server,redo,access,staff-rows,staff-view,todo,notifications,app-block}.ts`; `lib/autoscuole/student-checks/app-dossier.ts`; `lib/actions/{autoscuole,autoscuole-fascicolo}.actions.ts`; `app/api/autoscuole/{me/fascicolo,notifications}/route.ts`; `app/api/students/[studentUserId]/{redo/[target],fascicolo/activation}/route.ts`; `app/api/mobile/profile/route.ts`; `components/students-v2/{model,situation}.ts`; test.

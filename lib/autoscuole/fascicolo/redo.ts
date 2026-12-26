@@ -101,17 +101,31 @@ export const resolveRedoReasons = (target: RedoTarget, codes: readonly string[])
   return codes.map((code) => known.find((r) => r.code === code)).filter((r): r is RedoReason => Boolean(r));
 };
 
-/** «Foto da rifare: il viso non si vede bene, occhiali scuri o cappello. Senza occhiali da sole, grazie.» */
+/**
+ * Piano gestionale/012 — la richiesta è di rifare ciò che c'è (`redo`) o di
+ * caricare ciò che manca (`missing`). Non ha una colonna: «da caricare» è la
+ * richiesta nata su una voce vuota, cioè con l'impronta vuota.
+ */
+export type RedoKind = "redo" | "missing";
+export const MISSING_SNAPSHOT = "";
+export const redoKindOf = (row: { snapshot: string }): RedoKind => (row.snapshot === MISSING_SNAPSHOT ? "missing" : "redo");
+
+/**
+ * «Foto da rifare: il viso non si vede bene, occhiali scuri o cappello. Senza occhiali da sole, grazie.»
+ * Da caricare (piano 012): «Certificato medico da caricare. Entro venerdì, grazie.»
+ */
 export function redoMessage(
   target: RedoTarget,
   reasons: readonly RedoReason[],
   note: string | null | undefined,
   otherLabel?: string | null,
+  kind: RedoKind = "redo",
 ): string {
   const name = redoTargetName(target, otherLabel);
   const why = reasons.map((r) => lowerFirst(r.label)).join(", ");
   const cleanNote = note?.trim();
-  const head = why ? `${name} da rifare: ${why}.` : `${name} da rifare.`;
+  const verb = kind === "missing" ? "da caricare" : "da rifare";
+  const head = why ? `${name} ${verb}: ${why}.` : `${name} ${verb}.`;
   return cleanNote ? `${head} ${/[.!?]$/.test(cleanNote) ? cleanNote : `${cleanNote}.`}` : head;
 }
 
@@ -146,7 +160,8 @@ export type RedoState = "open" | "resubmitted" | "closed";
 
 export function redoState(row: RedoRow, content: RedoContent): RedoState {
   if (row.closedAt) return "closed";
-  if (content.snapshot !== null && content.snapshot === row.snapshot) return "open";
+  // Una voce vuota ha l'impronta vuota: così «da caricare» resta aperta finché non arriva.
+  if ((content.snapshot ?? MISSING_SNAPSHOT) === row.snapshot) return "open";
   if (!content.verifiable) return "closed";
   return content.confirmedBySchoolAt && content.confirmedBySchoolAt > row.requestedAt ? "closed" : "resubmitted";
 }
@@ -157,6 +172,8 @@ export const redoSnapshot = (parts: Array<string | null | undefined>) => parts.m
 /** La richiesta più recente per voce, con il suo stato (quelle chiuse si saltano). */
 export type ActiveRedo = {
   target: RedoTarget;
+  /** Assente = `redo` (le richieste di prima del piano 012). */
+  kind?: RedoKind;
   state: Exclude<RedoState, "closed">;
   reasons: RedoReason[];
   note: string | null;
@@ -183,12 +200,14 @@ export function activeRedos(
     const state = redoState(row, content);
     if (state === "closed") continue;
     const reasons = resolveRedoReasons(row.target, row.reasons);
+    const kind = redoKindOf(row);
     out.push({
       target: row.target,
+      kind,
       state,
       reasons,
       note: row.note,
-      message: redoMessage(row.target, reasons, row.note, otherLabel(row.target)),
+      message: redoMessage(row.target, reasons, row.note, otherLabel(row.target), kind),
       requestedAt: row.requestedAt,
       requestedById: row.requestedById,
     });

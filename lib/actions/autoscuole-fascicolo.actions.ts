@@ -151,7 +151,7 @@ export async function approveStudentsDossier(input: z.infer<typeof approveSchema
     const members = (
       await prisma.companyMember.findMany({
         where: { companyId, userId: { in: payload.studentIds }, autoscuolaRole: "STUDENT" },
-        select: { userId: true, studentPhase: true, dossierGate: true, createdAt: true },
+        select: { userId: true, studentPhase: true, dossierGate: true, dossierRevokedAt: true, dossierActivatedAt: true, createdAt: true },
       })
     )
       // REG-872: per i già iscritti il cancello lo decide la scelta dell'autoscuola.
@@ -235,7 +235,7 @@ export async function revokeStudentDossierGo(input: z.infer<typeof revokeSchema>
     const [member, service] = await Promise.all([
       prisma.companyMember.findFirst({
         where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
-        select: { userId: true, studentPhase: true, dossierGate: true, createdAt: true },
+        select: { userId: true, studentPhase: true, dossierGate: true, dossierRevokedAt: true, dossierActivatedAt: true, createdAt: true },
       }),
       prisma.companyService.findFirst({ where: { companyId, serviceKey: "AUTOSCUOLE" }, select: { limits: true } }),
     ]);

@@ -23,6 +23,7 @@ import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import {
   FASCICOLO_APPROVED_KIND,
   FASCICOLO_REVOKED_KIND,
+  FASCICOLO_ACTIVATED_KIND,
   FASCICOLO_REDO_KIND,
   loadFascicoloNotifications,
 } from "@/lib/autoscuole/fascicolo/notifications";
@@ -406,7 +407,8 @@ export async function GET(request: Request) {
       if (
         (supportedKinds.has(FASCICOLO_REDO_KIND) ||
           supportedKinds.has(FASCICOLO_APPROVED_KIND) ||
-          supportedKinds.has(FASCICOLO_REVOKED_KIND)) &&
+          supportedKinds.has(FASCICOLO_REVOKED_KIND) ||
+          supportedKinds.has(FASCICOLO_ACTIVATED_KIND)) &&
         (await isGestionaleEnabled(companyId))
       ) {
         notifications.push(

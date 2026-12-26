@@ -41,6 +41,7 @@ describe("notifiche del fascicolo nell'elenco dell'app (REG-965)", () => {
         kind: "fascicolo_redo",
         data: {
           redoId: "r1",
+          requestKind: "redo",
           target: "photo",
           item: "photo_signature",
           field: "photo",
@@ -54,6 +55,7 @@ describe("notifiche del fascicolo nell'elenco dell'app (REG-965)", () => {
         kind: "fascicolo_redo",
         data: {
           redoId: "r2",
+          requestKind: "redo",
           target: "other:patente_b",
           item: null,
           field: null,

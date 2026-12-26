@@ -119,6 +119,9 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
   };
 
   for (const student of students) {
+    // Piano 012 (Tiziano, 26/12/2026): un già iscritto «non disturbarli» senza
+    // attivazione né richieste non sta nei «Da fare», scadenze comprese.
+    if (student.view.scope === "off") continue;
     const person: TodoPerson = {
       studentId: student.view.studentId,
       name: student.view.studentName,
