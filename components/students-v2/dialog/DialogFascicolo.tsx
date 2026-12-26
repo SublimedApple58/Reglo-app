@@ -123,11 +123,15 @@ export function FascicoloTab({
     }
   };
   // Piano 012: lo stato del fascicolo di un già iscritto «non disturbarli», in testa alla tab.
-  const state = activation.canActivate ? (
+  const state = activation.canActivate || activation.canDeactivate ? (
     <section className={t.state} data-testid="fascicolo-state" data-scope={view.scope}>
-      <h3 className={t.colTitle}>{view.lead.kind === "off" || view.lead.kind === "waiting" ? view.lead.title : view.scope === "requests" ? "Richieste" : view.lead.title}</h3>
+      <h3 className={t.colTitle}>
+        {view.scope === "full" ? "Fascicolo attivo" : view.lead.kind === "off" || view.lead.kind === "waiting" ? view.lead.title : "Richieste"}
+      </h3>
       {view.scope === "off" ? (
         <p className={t.stateText}>{view.lead.text}</p>
+      ) : view.scope === "full" ? (
+        <p className={t.stateText}>{activation.line ?? "L'app gli chiede tutto il fascicolo."}</p>
       ) : (
         <div>
           {view.requests.map((r) => (
@@ -141,18 +145,25 @@ export function FascicoloTab({
         </div>
       )}
       <div className={t.stateBtns}>
+        {activation.canActivate && (
         <Btn variant="secondary" loading={busy === "full"} disabled={busy !== null} onClick={() => void run("full")} data-testid="fascicolo-activate-full">
           {view.scope === "off" ? "Attiva il fascicolo" : "Attiva tutto il fascicolo"}
         </Btn>
-        {view.askable.length > 0 && (
+        )}
+        {activation.canActivate && view.askable.length > 0 && (
           <Btn variant="secondary" disabled={busy !== null} onClick={onAsk} data-testid="fascicolo-activate-partial">
             {view.scope === "off" ? "Scegli cosa chiedere" : "Chiedi altro"}
+          </Btn>
+        )}
+        {activation.canDeactivate && (
+          <Btn variant="secondary" loading={busy === "off"} disabled={busy !== null} onClick={() => void run("off")} data-testid="fascicolo-deactivate">
+            {view.scope === "full" ? "Disattiva il fascicolo" : "Ritira le richieste"}
           </Btn>
         )}
       </div>
     </section>
   ) : null;
-  const foot = view.revokedLine || view.canRevoke || activation.canDeactivate;
+  const foot = view.revokedLine || view.canRevoke;
 
   return (
     <div className={t.pane}>
@@ -171,16 +182,11 @@ export function FascicoloTab({
       {foot && (
         <div className={t.foot}>
           <div>
-            {view.revokedLine ? <b>{view.revokedLine}</b> : activation.line ? <b>{activation.line}</b> : null}
+            {view.revokedLine && <b>{view.revokedLine}</b>}
             {view.revoked?.note && <span>«{view.revoked.note}»</span>}
           </div>
           <div className={t.footBtns}>
             {view.canRevoke && <Btn variant="secondary" onClick={() => onBlock(view)}>Blocca l&apos;app</Btn>}
-            {activation.canDeactivate && (
-              <Btn variant="secondary" loading={busy === "off"} disabled={busy !== null} onClick={() => void run("off")} data-testid="fascicolo-deactivate">
-                {view.scope === "full" ? "Disattiva il fascicolo" : "Ritira le richieste"}
-              </Btn>
-            )}
           </div>
         </div>
       )}

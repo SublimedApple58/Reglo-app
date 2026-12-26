@@ -242,7 +242,7 @@ export function EntryBody({
           </p>
         </div>
       ) : null}
-      {isDataOnly(entry) ? null : entry.uploads.length ? (
+      {isDataOnly(entry) || mode === "ask" ? null : entry.uploads.length ? (
         <UploadMedia
           shape={entry.key === "photo" ? "portrait" : "card"}
           slots={entry.uploads}
