@@ -27,6 +27,7 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 ## Stato
 
 **Fatto**
+- Fix 26/12 notte (bug di Tiziano su staging): nella Settimana di Impegni la testata del giorno prendeva la larghezza dal testo (niente sottocolonne) e scivolava di 4-8 px rispetto alla griglia. Ora `.dgFit` le dà la stessa base della colonna (`--cw`) e la riga sotto il giorno usa gli stessi margini delle righe delle ore: filo e righe allineati al pixel a 1440 e 1280 (misurati con Playwright). Vista Giorno di Impegni senza separatori, invariata; Istruttori invariata.
 - Worktree `reglo-worktrees/reg-1005`, branch `feat/reg-1005-esame-teoria-pratica` da `origin/staging` (dc04df42, contiene REG-1004).
 - Decisioni D6-D12 registrate in §7 del grooming, stima ≈ 69 punti (web + backend ≈ 48).
 

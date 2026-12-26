@@ -928,7 +928,7 @@ const WeekView = React.memo(function WeekView({
         {days.map((d) => {
           const note = d.holiday ?? d.note;
           return (
-            <div key={d.ymd} className={cn(s.dg, d.ymd === today && s.today)} data-day={d.ymd}>
+            <div key={d.ymd} className={cn(s.dg, isCommitments(cols) && s.dgFit, d.ymd === today && s.today)} data-day={d.ymd}>
               <div className={s.dl} onClick={(e) => onZoom(d.date, e)} role="button" aria-label={`Apri ${d.date.toLocaleDateString("it-IT", { weekday: "long", day: "numeric" })}`}>
                 <span className={s.stick}>
                   <span className={s.dname}>{dayName(d.date, cols.length > 1)}</span>
