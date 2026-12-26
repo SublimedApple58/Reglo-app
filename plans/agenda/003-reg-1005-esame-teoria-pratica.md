@@ -42,11 +42,13 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 6: «Com'è andata la teoria?» apre l'esame in agenda per l'esito (idoneo → Pratica da solo); nuova protagonista «Esame di teoria da rifissare» dopo respinto/assente; «Fissa l'esame» apre «Nuovo esame» già su Teoria con l'allievo scelto (`?newType=esame_teoria`); riga «Esame di teoria» dall'agenda, riga «Foglio rosa · Fino al …»; «2° tentativo» nello storico; il banner «all'esame di teoria» solo per chi è in Teoria. Test in `student-situation.test.ts`.
 
+- Fase 7: KPI backoffice «Esami di guida» / «Esami di teoria» con «Idonei N% su M esiti» (solo backoffice, D11). Consorzio: `examFeeTheory` accanto a `examFee` (che resta la tariffa della guida) nel JSON `limits.consorzioPricing`, **nessuna migrazione**; vuota = come la guida; `examPrice(pricing, type)` nei quattro punti di fatturazione; Prezzi con «Esame di guida» / «Esame di teoria»; storico modifiche prezzi con le due voci. Test `tests/unit/consorzio/exam-price.test.ts`.
+
 **In corso**
-- Fase 7 (numeri).
+- Fase 8 (chiusura).
 
 **Prossimo passo**
-- KPI backoffice per tipo d'esame con gli idonei; consorzio con due tariffe d'esame (`examFeeTheory` / `examFeeDriving`, migrazione additiva).
+- Docs (`docs/features/exam-outcome.md`, nuovo `docs/features/exam-kind.md`, INDEX, impact-map), `pnpm lint`, test di integrazione, `git merge origin/staging`, push su staging, verifica del deploy. Stop prima della produzione.
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.

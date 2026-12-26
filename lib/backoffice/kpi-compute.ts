@@ -1,4 +1,6 @@
 import { z } from "zod";
+import { EXAM_KINDS, examKindOf } from "@/lib/autoscuole/exam-kind";
+import { asExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { prisma } from "@/db/prisma";
 import { APP_ENV } from "@/lib/app-env";
 import { getRedis } from "@/lib/cache/redis";
@@ -369,6 +371,7 @@ async function computeKpisFresh(
           type: true,
           studentId: true,
           instructorId: true,
+          examOutcome: true,
         },
       }),
       // Guide PRENOTATE nel periodo → domanda e canale.
@@ -621,13 +624,17 @@ async function computeKpisFresh(
 
     // ── Adozione feature ──────────────────────────────────────────────────
     const evaluationCompanies = new Set(evaluations.map((e) => e.appointment.companyId));
-    const examCompanies = new Set<string>();
-    let examCount = 0;
+    // REG-1005: due serie, esame di guida ed esame di teoria, con gli idonei (D11: solo backoffice)
+    const examStats = { driving: newExamStat(), theory: newExamStat() };
     for (const row of startedRows) {
-      if ((row.type ?? "") === "esame") {
-        examCompanies.add(row.companyId);
-        examCount += 1;
-      }
+      const kind = examKindOf(row.type);
+      if (!kind || row.status === "cancelled") continue;
+      const stat = examStats[kind];
+      stat.companies.add(row.companyId);
+      stat.events += 1;
+      const outcome = asExamOutcome(row.examOutcome);
+      if (outcome) stat.outcomes += 1;
+      if (outcome === "idoneo") stat.passed += 1;
     }
     const fromGroups = (
       rows: Array<{ companyId: string | null; _count: { _all: number } }>,
@@ -643,13 +650,13 @@ async function computeKpisFresh(
         description: "Lezioni collettive create nel periodo",
         ...fromGroups(groupLessons),
       },
-      {
-        key: "exam",
-        label: "Esami in agenda",
-        description: "Appuntamenti di tipo esame",
-        companies: examCompanies.size,
-        events: examCount,
-      },
+      ...EXAM_KINDS.map((kind) => ({
+        key: kind === "theory" ? "exam_theory" : "exam",
+        label: kind === "theory" ? "Esami di teoria" : "Esami di guida",
+        description: examStatDescription(examStats[kind]),
+        companies: examStats[kind].companies.size,
+        events: examStats[kind].events,
+      })),
       {
         key: "evaluation",
         label: "Pagellino",
@@ -1048,4 +1055,13 @@ async function computeKpisFresh(
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }
+}
+
+type ExamStat = { companies: Set<string>; events: number; outcomes: number; passed: number };
+const newExamStat = (): ExamStat => ({ companies: new Set(), events: 0, outcomes: 0, passed: 0 });
+
+/** «Idonei 72% su 25 esiti», o «Nessun esito registrato». */
+export function examStatDescription(stat: Pick<ExamStat, "outcomes" | "passed">): string {
+  if (!stat.outcomes) return "Nessun esito registrato";
+  return `Idonei ${Math.round((stat.passed / stat.outcomes) * 100)}% su ${stat.outcomes} ${stat.outcomes === 1 ? "esito" : "esiti"}`;
 }
