@@ -30,16 +30,20 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 - Worktree `reglo-worktrees/reg-1005`, branch `feat/reg-1005-esame-teoria-pratica` da `origin/staging` (dc04df42, contiene REG-1004).
 - Decisioni D6-D12 registrate in §7 del grooming, stima ≈ 69 punti (web + backend ≈ 48).
 
+- Fase 1 (ca5b64f0): `exam-kind.ts`, guardia `tests/unit/autoscuole/exam-kind-guard.test.ts`, tutti i punti di `lib/` che escludono gli esami ora escludono anche la teoria.
+
 **In corso**
-- Fase 1.
+- Fase 2.
 
 **Prossimo passo**
-- Scrivere `lib/autoscuole/exam-kind.ts` e la guardia `tests/unit/exam-kind-guard.test.ts`, poi classificare le occorrenze di `"esame"` in `lib/`.
+- `kind` in `createExamEvent` / `materializeExamSlot` / `addExamStudent` e filtri `type` delle azioni d'esame su `ANY_EXAM_TYPES`.
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.
 - 1.6: un esame con esito non si annulla (prima «Togli esito»); il server rifiuta.
 - **Job Trigger**: il job dei promemoria in prod tratta come «guida» ogni tipo che non è `"esame"`. Un `esame_teoria` riceverebbe «Promemoria guida» / «Oggi hai la guida». Va sistemato in `communications.ts` e deployato con `trigger:deploy:prod` **insieme** al rilascio web. Su staging non succede niente (i job leggono solo prod). Si chiede l'ok a Tiziano prima di toccarlo.
+
+- **App vecchie** (verifica 0.3 sul codice mobile di `master`): niente crash, ma un `esame_teoria` lo trattano come una guida (da pagare coi crediti obbligatori, «Cedi», conteggio settimanale, esito presenza). Il backend non ha un'intestazione di versione per richiesta e le rotte che rendono appuntamenti sono decine: niente traduzione lato server. **Ordine di rilascio obbligato: prima l'OTA mobile che conosce `esame_teoria` (entrambi i runtime), poi il web in prod.** In più l'«Esame teoria» si crea solo con la fase TEORIA accesa. La nuova push `exam_failed` va solo alle app che la dichiarano in `?supports=` (stesso meccanismo del fascicolo).
 
 **File toccati**
 - (in aggiornamento)
