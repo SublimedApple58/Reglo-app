@@ -44,11 +44,13 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 7: KPI backoffice «Esami di guida» / «Esami di teoria» con «Idonei N% su M esiti» (solo backoffice, D11). Consorzio: `examFeeTheory` accanto a `examFee` (che resta la tariffa della guida) nel JSON `limits.consorzioPricing`, **nessuna migrazione**; vuota = come la guida; `examPrice(pricing, type)` nei quattro punti di fatturazione; Prezzi con «Esame di guida» / «Esame di teoria»; storico modifiche prezzi con le due voci. Test `tests/unit/consorzio/exam-price.test.ts`.
 
-**In corso**
-- Fase 8 (chiusura).
+- Fase 8: docs (`docs/features/exam-kind.md` nuovo, `exam-outcome.md`, INDEX, impact-map); `pnpm lint` ok (solo avvisi vecchi); unit 2950 ok; integrazione 283/286: i 3 rossi sono `student-documents.test.ts` (mock R2 senza `send`, dal lavoro HEIC già su staging, non da questo ramo); merge di `origin/staging` (solo piani REG-1004); push su `staging` `ff311062`. Nessuna migrazione.
 
-**Prossimo passo**
-- Docs (`docs/features/exam-outcome.md`, nuovo `docs/features/exam-kind.md`, INDEX, impact-map), `pnpm lint`, test di integrazione, `git merge origin/staging`, push su staging, verifica del deploy. Stop prima della produzione.
+**In corso**
+- Niente: fermo prima della produzione.
+
+**Prossimo passo (serve Tiziano)**
+- QA su staging.allievo e titolare; ok ai testi `exam_failed` (anteprime da fare se servono); ok a toccare il job Trigger `communications.ts` (va in prod con `trigger:deploy:prod` insieme al web); OTA mobile PRIMA del rilascio web.
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.
