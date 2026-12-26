@@ -41,6 +41,7 @@ import { grantQuizSeat } from "@/lib/actions/autoscuole-settings.actions";
 import { getNewLicensePathPreview, startNewLicensePath, type NewLicensePathPreviewDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import { setStudentLocations } from "@/lib/actions/autoscuole-student-locations.actions";
 import { canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 import { blockUntilDateToInstant, blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCredits } from "@/lib/autoscuole/lesson-credit-unit";
 import { LICENSE_CATEGORIES, TRANSMISSIONS, licenseCategoryShort, type LicenseCategory, type Transmission } from "@/lib/autoscuole/license";
@@ -87,6 +88,7 @@ import {
   LateView,
   lateLessons,
   LessonLine,
+  lessonAttempts,
   LessonView,
   LevelsView,
   SpotsView,
@@ -588,7 +590,7 @@ export function StudentDialog({
     const q = new URLSearchParams(params);
     router.push(`${pathname}?${q.toString()}`, { scroll: true });
   };
-  const book = (type: "guida" | "esame") => go({ tab: "agenda", newFor: studentId, ...(type === "esame" ? { newType: "esame" } : {}) });
+  const book = (type: "guida" | "esame" | "esame_teoria") => go({ tab: "agenda", newFor: studentId, ...(type !== "guida" ? { newType: type } : {}) });
   /* i dati delle sezioni partono subito, in parallelo; `pane` nell'URL segue la pill (il ritorno da Road la ritrova) */
   const entered = React.useRef(false);
   const quizData = useQuiz(studentId);
@@ -659,7 +661,8 @@ export function StudentDialog({
     .filter((l) => !l.cancelledAt && !l.cancellationKind && new Date(l.startsAt).getTime() <= now)
     .sort((a, b) => b.startsAt.localeCompare(a.startsAt))[0];
   const examToRecord =
-    lastDone?.type === "esame" && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
+    isAnyExam(lastDone?.type) && lastDone && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
+  const lastTheory = reg?.examResults?.find((r) => r.kind === "theory") ?? null;
   const situation = studentSituation({
     phase,
     quiz,
@@ -679,6 +682,7 @@ export function StudentDialog({
     unpaidBlock,
     hasNextExam: Boolean(exam),
     examToRecord: Boolean(examToRecord),
+    theoryRetry: Boolean(lastTheory && (lastTheory.outcome === "respinto" || lastTheory.outcome === "assente") && !reg?.nextTheoryExam),
     examReady,
     hoursDone: Boolean(summary?.isCompleted),
     hasUpcoming: Boolean(upcoming?.length),
@@ -755,10 +759,18 @@ export function StudentDialog({
                   <Row k="Fase" onClick={() => open("fase")}>
                     {PHASE_LABEL[phase]}
                   </Row>
-                  {phase === "TEORIA" && (
-                    <Row k="Esame di teoria" onClick={() => open("fase")}>
-                      {reg.theoryExamAt ? dayMonthLong(reg.theoryExamAt) : "Da fissare"}
-                    </Row>
+                  {phase === "TEORIA" &&
+                    (reg.nextTheoryExam ? (
+                      <Row k="Esame di teoria" onClick={() => go({ tab: "agenda", date: toYmd(reg.nextTheoryExam!.startsAt) })}>
+                        {dayMonthLong(reg.nextTheoryExam.startsAt)}
+                      </Row>
+                    ) : (
+                      <Row k="Esame di teoria" onClick={() => open("fase")}>
+                        {reg.theoryExamAt ? dayMonthLong(reg.theoryExamAt) : "Da fissare"}
+                      </Row>
+                    ))}
+                  {phase !== "AWAITING" && phase !== "TEORIA" && reg.pinkSheet?.expiresAt && (
+                    <Row k="Foglio rosa">Fino al {dayMonthLong(reg.pinkSheet.expiresAt)} {new Date(reg.pinkSheet.expiresAt).getFullYear()}</Row>
                   )}
                 </Rows>
                 {phase === "AWAITING" && (
@@ -1480,8 +1492,9 @@ export function StudentDialog({
       phase: reg?.studentPhase ?? row?.studentPhase ?? null,
       goNote,
     });
+  const attempts = lessonAttempts(lessons);
   const line = (l: Lesson, stateless = false) => (
-    <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} stateless={stateless} onOpen={() => openLesson(l.id)} />
+    <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} stateless={stateless} attempt={attempts.get(l.id)} onOpen={() => openLesson(l.id)} />
   );
   const all = (label: string, n: number, f: GuideFilter) => (
     <Btn variant="secondary" className={d.more} onClick={() => push({ k: "guides", f })}>
@@ -1499,8 +1512,10 @@ export function StudentDialog({
       case "seat":
         return void grantSeat();
       case "to-theory":
-      case "theory-date":
         return openPhase("TEORIA");
+      case "theory-date":
+        // REG-1005: l'esame di teoria si fissa in agenda (la data della pratica la segue da sola)
+        return book("esame_teoria");
       case "to-practice":
         return openPhase("PRATICA");
       case "unblock":
@@ -1527,7 +1542,7 @@ export function StudentDialog({
     seat: "Assegna la licenza",
     "to-theory": "Passa a Teoria",
     "to-practice": "Passa a Foglio rosa",
-    "theory-date": "Scegli la data",
+    "theory-date": "Fissa l'esame",
     unblock: "Sblocca",
     agenda: "Apri in agenda",
     outcome: "Segna l'esito",
@@ -1578,12 +1593,18 @@ export function StudentDialog({
       }
       case "theory-done":
         return { img: v2("calendario"), title: "Com'è andata la teoria?", text: theoryAt ? `L'esame era ${dayOf(theoryAt)}` : "" };
+      case "theory-retry":
+        return {
+          img: v2("calendario"),
+          title: "Esame di teoria da rifissare",
+          text: lastTheory ? `${lastTheory.outcome === "assente" ? "Assente" : "Respinto"} ${dayOf(lastTheory.startsAt)} · ${lastTheory.attempt}° tentativo` : "",
+        };
       case "blocked":
         return { img: v2("barriera"), title: "Prenotazioni bloccate", text: blockUntil ? `Fino al ${blockUntilInstantToDateLabel(blockUntil)}` : `Finché non sblocchi ${firstName}` };
       case "unpaid":
         return { img: v2("barriera"), title: unpaidTitle, text: "Finché non paga non prenota dall'app" };
       case "exam":
-        return { img: "/images/3d/esame-3d.png", title: `Esame ${exam ? dayOf(exam.startsAt) : ""}`, text: exam ? [timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ") : "" };
+        return { img: "/images/3d/esame-3d.png", title: `Esame di guida ${exam ? dayOf(exam.startsAt) : ""}`, text: exam ? [timeOf(exam.startsAt), exam.place, exam.instructorName].filter(Boolean).join(" · ") : "" };
       case "exam-outcome":
         return { img: "/images/3d/esame-3d.png", title: "Com'è andato l'esame?", text: examToRecord ? `Era ${dayOf(examToRecord.startsAt)}` : "" };
       case "ready":
@@ -1639,7 +1660,7 @@ export function StudentDialog({
       case "unpaid":
         return { title: unpaidTitle, text: "Finché non paga non prenota dall'app" };
       case "exam":
-        return { title: "Esame", text: exam ? `${weekdayLong(exam.startsAt)}, ${timeOf(exam.startsAt)}` : "" };
+        return { title: "Esame di guida", text: exam ? `${weekdayLong(exam.startsAt)}, ${timeOf(exam.startsAt)}` : "" };
       case "exam-outcome":
         return { title: "Com'è andato l'esame?", text: examToRecord ? `Era ${dayOf(examToRecord.startsAt)}` : "" };
       case "book-exam":

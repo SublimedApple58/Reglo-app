@@ -45,6 +45,10 @@ export type OtherCtx = {
   onChanged: () => Promise<void> | void;
   onCreated: (hit: BlockHit | null) => void;
   vehiclesEnabled: boolean;
+  /** Allievo già scelto (dalla scheda allievo). */
+  studentId?: string | null;
+  /** Tipo d'esame già scelto (dalla scheda allievo). */
+  examKind?: ExamKind;
 };
 
 const dateOf = (day: string, min: number) => {
@@ -168,16 +172,18 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   const [err, setErr] = React.useState<string | null>(null);
   const readiness = useQuizReadiness(active && theoryOn);
   const ask = useAsk();
+  const seedStudent = c?.studentId ?? null;
+  const seedKind = c?.examKind ?? "driving";
   React.useEffect(() => {
     if (!active) return;
-    setKind("driving");
-    setIds([]);
+    setKind(seedKind);
+    setIds(seedStudent ? [seedStudent] : []);
     setNotes("");
     setEscort(undefined);
     setVehicleId(null);
     setSub(null);
     setErr(null);
-  }, [active]);
+  }, [active, seedStudent, seedKind]);
   if (!c) return null;
   const { boot, slot } = c;
   const theory = theoryOn && kind === "theory";

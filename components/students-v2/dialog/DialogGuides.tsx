@@ -42,7 +42,7 @@ import {
   updateAutoscuolaAppointmentStatus,
 } from "@/lib/actions/autoscuole.actions";
 import { studentEvaluationLevels } from "@/lib/autoscuole/evaluation-sheet";
-import { asExamOutcome, canRecordExamOutcome, examOutcomeLabel, type ExamOutcome } from "@/lib/autoscuole/exam-outcome";
+import { asExamOutcome, canRecordExamOutcome, examAttemptNumbers, examOutcomeLabel, type ExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { examKindOf, examLabel, isAnyExam } from "@/lib/autoscuole/exam-kind";
 import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
 import type { PaymentHistoryEvent } from "@/lib/autoscuole/payment-history";
@@ -186,6 +186,7 @@ export function GuidesView({ lessons, manual, road, start, onOpen, ...layer }: {
   const [filter, setFilter] = React.useState<GuideFilter>(start);
   const now = Date.now();
   const sorted = React.useMemo(() => [...lessons].sort((a, b) => new Date(b.startsAt).getTime() - new Date(a.startsAt).getTime()), [lessons]);
+  const attempts = React.useMemo(() => lessonAttempts(lessons), [lessons]);
   const counts = React.useMemo(() => {
     const c: Record<GuideFilter, number> = { all: 0, future: 0, unpaid: 0, done: 0, cancelled: 0 };
     for (const l of sorted) for (const f of FILTERS) if (f.test(l, manual, now)) c[f.k] += 1;
@@ -219,7 +220,7 @@ export function GuidesView({ lessons, manual, road, start, onOpen, ...layer }: {
             <p className={t.month}>{m.label}</p>
             <DataList>
             {m.rows.map((l) => (
-              <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} onOpen={() => onOpen(l.id)} />
+              <LessonLine key={l.id} l={l} road={road.byLesson.get(l.id) ?? null} manual={manual} now={now} attempt={attempts.get(l.id)} onOpen={() => onOpen(l.id)} />
             ))}
             </DataList>
           </section>
@@ -355,7 +356,11 @@ export function LessonView({ onBack, open, covered, initial, ...rest }: Paramete
 
 type RoadItem = NonNullable<ReturnType<ReturnType<typeof useStudentRoad>["byLesson"]["get"]>>;
 
-export function LessonLine({ l, road, manual, now, stateless, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; /** La sezione dice già lo stato. */ stateless?: boolean; onOpen: () => void }) {
+/** REG-1005: «2° tentativo» sugli esami con un esito, contati per tipo. */
+export const lessonAttempts = (lessons: Lesson[]) =>
+  examAttemptNumbers(lessons.map((l) => ({ id: l.id, type: l.type ?? "", startsAt: l.startsAt, examOutcome: l.examOutcome ?? null })));
+
+export function LessonLine({ l, road, manual, now, stateless, attempt, onOpen }: { l: Lesson; road: RoadItem | null; manual: boolean; now: number; /** La sezione dice già lo stato. */ stateless?: boolean; /** Esami: numero del tentativo (dal secondo in poi). */ attempt?: number; onOpen: () => void }) {
   const d = new Date(l.startsAt);
   const state = lessonState(l, manual, now);
   const kind = isExam(l) ? examLabel(examKindOf(l.type) ?? "driving", "cell") : l.group ? (l.group.kind === "moto" ? "Gruppo moto" : "Guida di gruppo") : null;
@@ -365,6 +370,7 @@ export function LessonLine({ l, road, manual, now, stateless, onOpen }: { l: Les
       route={road}
       sub={[
         kind,
+        attempt && attempt > 1 ? `${attempt}° tentativo` : null,
         l.durationKnown === false || isExam(l) ? hhmm(d) : `${hhmm(d)} – ${hhmm(endOf(l))}`,
         l.instructorName,
         l.vehicleName,

@@ -85,6 +85,14 @@ describe("il punto della situazione dell'allievo", () => {
     expect(run(t)).toMatchObject({ drives: false, showGuides: false, showQuiz: true });
   });
 
+  it("Teoria con l'esame in agenda (REG-1005): esito da segnare, poi da rifissare se non è andata", () => {
+    const t = { phase: "TEORIA" as const, hasSeat: true, theoryExamAt: "2026-12-10T00:00:00Z" };
+    expect(run({ ...t, examToRecord: true }).hero).toEqual({ kind: "theory-done", action: "outcome" });
+    expect(run({ ...t, theoryRetry: true }).hero).toEqual({ kind: "theory-retry", action: "theory-date" });
+    // senza licenze né possibilità di fissarla, niente bottone
+    expect(run({ ...t, theoryRetry: true, hasSeat: false, quiz: { ...quiz, available: 0 } }).hero).toEqual({ kind: "theory-retry", action: null });
+  });
+
   it("Foglio rosa: blocco, esame, esito, pronto, guide, in quest'ordine", () => {
     const all = { manualBlock: true, hasNextExam: true, examToRecord: true, examReady: true, hasUpcoming: true };
     expect(run(all).hero?.kind).toBe("blocked");

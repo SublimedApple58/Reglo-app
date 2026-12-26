@@ -39,6 +39,8 @@ export type NewSeed = {
   type: NewType;
   /** «Assegna sostituto», richiesta di guida: allievo già scelto. */
   studentId?: string | null;
+  /** REG-1005: «Fissa l'esame di teoria» dalla scheda allievo. */
+  examKind?: "driving" | "theory";
 };
 
 export type NewCtx = {
@@ -179,6 +181,8 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           onChanged: c.onChanged,
           onCreated: c.onCreated,
           vehiclesEnabled,
+          studentId: c.seed.studentId ?? null,
+          examKind: c.seed.examKind,
         }
       : null;
   const exam = useNewExam(other("esame"));

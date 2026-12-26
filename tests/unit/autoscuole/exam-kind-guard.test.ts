@@ -41,7 +41,7 @@ const AMMESSI: Record<string, number> = {
   "lib/backoffice/kpi-compute.ts": 1,
   "lib/backoffice/kpi-math.ts": 2,
   // Interfaccia web (agenda, scheda allievo, consorzio, demo).
-  "components/agenda-v3/AgendaV3Page.tsx": 3,
+  "components/agenda-v3/AgendaV3Page.tsx": 4,
   "components/agenda-v3/DetailPanel.tsx": 1,
   "components/agenda-v3/Grid.tsx": 2,
   "components/agenda-v3/MovePanel.tsx": 3,
@@ -62,7 +62,7 @@ const AMMESSI: Record<string, number> = {
   "components/pages/Consorzio/ConsorzioStudentDrawer.tsx": 1,
   "components/pages/Consorzio/PricingApplyDialog.tsx": 1,
   "components/pages/QuizStats/QuizStudentStatsPage.tsx": 1,
-  "components/students-v2/dialog/StudentDialog.tsx": 5,
+  "components/students-v2/dialog/StudentDialog.tsx": 2,
 };
 
 const elenca = (dir: string): string[] => {

@@ -321,7 +321,8 @@ function soonestExam(list: Student[]) {
   const now = Date.now();
   let best: { st: Student; at: Date } | null = null;
   for (const st of list) {
-    if (!st.theoryExamAt) continue;
+    // chi ha già passato la teoria (idoneo → Pratica, REG-1005) non è «all'esame»
+    if (!st.theoryExamAt || (st.studentPhase && st.studentPhase !== "TEORIA")) continue;
     const at = new Date(st.theoryExamAt);
     const d = at.getTime() - now;
     if (Number.isNaN(d) || d < -12 * 3_600_000 || d > 30 * 86_400_000) continue;
