@@ -65,6 +65,7 @@ import {
   IcoSearch,
   Menu,
   MenuItem,
+  MenuSep,
   Row,
   Rows,
   Sheet,
@@ -706,6 +707,17 @@ export function CancelSheet({
 /** «11 gennaio 2028». */
 const longDate = (d: Date) => `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
 
+/** Quanto resta «Annulla» dopo un esito, prima di scriverlo. */
+const UNDO_MS = 5000;
+const outSvg = (d: React.ReactNode) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    {d}
+  </svg>
+);
+const OutCheck = () => outSvg(<path d="M5 12.5l4.5 4.5L19 7.5" />);
+const OutCross = () => outSvg(<path d="M7 7l10 10M17 7L7 17" />);
+const OutDash = () => outSvg(<path d="M7 12h10" />);
+
 type ExamSub = null | "accompagna" | "con" | "allievi" | "esaminatori" | "auto";
 const isPlaceholder = (a: Appointment) => String(a.student.id).startsWith("exam-empty");
 
@@ -716,7 +728,30 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   );
   const key = ctx ? `e:${ctx.hit.key}` : null;
   const [sub, setSub] = React.useState<ExamSub>(null);
-  const [outcomes, setOutcomes] = React.useState<Record<string, ExamOutcome>>({});
+  // Esito (REG-1005, variante B): spunta e X sulla riga. Il tocco mostra
+  // subito l'esito e lascia qualche secondo per «Annulla»; solo dopo si scrive,
+  // così un tocco sbagliato non manda né la notifica né il cambio di fase.
+  const [pending, setPending] = React.useState<Record<string, ExamOutcome | null>>({});
+  const [writing, setWriting] = React.useState<Record<string, true>>({});
+  const [menuRow, setMenuRow] = React.useState<string | null>(null);
+  const menuAnchor = React.useRef<HTMLElement | null>(null);
+  const pendingRef = React.useRef(pending);
+  pendingRef.current = pending;
+  const timers = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const onChangedRef = React.useRef<(() => Promise<void> | void) | null>(null);
+  onChangedRef.current = ctx?.onChanged ?? null;
+  const commitOutcome = React.useCallback(async (id: string) => {
+    if (!(id in pendingRef.current)) return;
+    const outcome = pendingRef.current[id];
+    clearTimeout(timers.current[id]);
+    delete timers.current[id];
+    setWriting((w) => ({ ...w, [id]: true }));
+    const e = fail(await setExamOutcome({ appointmentId: id, outcome }));
+    await onChangedRef.current?.();
+    setWriting(({ [id]: _w, ...rest }) => rest);
+    setPending(({ [id]: _p, ...rest }) => rest);
+    if (e) setErr(e);
+  }, []);
   const [instructorId, setInstructorId] = React.useState<string | null | undefined>(undefined);
   const [coIds, setCoIds] = React.useState<string[] | undefined>(undefined);
   const [students, setStudents] = React.useState<string[] | undefined>(undefined);
@@ -731,7 +766,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   const [cancelBusy, setCancelBusy] = React.useState(false);
   React.useEffect(() => {
     setSub(null);
-    setOutcomes({});
+    setMenuRow(null);
     setInstructorId(undefined);
     setCoIds(undefined);
     setStudents(undefined);
@@ -740,11 +775,34 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     setVehicleId(undefined);
     setErr(null);
   }, [key]);
+  // chiudendo il pannello (o passando a un altro esame) l'esito in attesa si scrive subito
+  React.useEffect(
+    () => () => {
+      for (const id of Object.keys(pendingRef.current)) void commitOutcome(id);
+    },
+    [key, commitOutcome],
+  );
 
   if (!ctx || !rows.length) return null;
   const { boot, nameOrder, onChanged } = ctx;
   const first = rows[0];
   const real = rows.filter((r) => !isPlaceholder(r));
+  const markOutcome = (id: string, outcome: ExamOutcome | null, wait: boolean) => {
+    setErr(null);
+    setMenuRow(null);
+    pendingRef.current = { ...pendingRef.current, [id]: outcome };
+    setPending(pendingRef.current);
+    clearTimeout(timers.current[id]);
+    if (wait) timers.current[id] = setTimeout(() => void commitOutcome(id), UNDO_MS);
+    else void commitOutcome(id);
+  };
+  const undoOutcome = (id: string) => {
+    clearTimeout(timers.current[id]);
+    delete timers.current[id];
+    const { [id]: _p, ...rest } = pendingRef.current;
+    pendingRef.current = rest;
+    setPending(rest);
+  };
   const start = toDate(first.startsAt);
   const end = endOf(first);
   const hasTime = Boolean(first.endsAt);
@@ -752,7 +810,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   const examKind = examKindOf(first.type) ?? "driving";
   const theory = examKind === "theory";
   const title = !theory && cats.size === 1 ? `${examLabel("driving")} ${[...cats][0]}` : examLabel(examKind);
-  const hasOutcome = real.some((r) => asExamOutcome(r.examOutcome) !== null);
+  const hasOutcome = real.some((r) => asExamOutcome(r.examOutcome) !== null || pending[r.id] != null);
   const vehicleOptions = boot.vehiclesEnabled === false ? [] : boot.vehicles ?? [];
   const origVehicleId = first.vehicle?.id ?? null;
   const curVehicleId = vehicleId !== undefined ? vehicleId : origVehicleId;
@@ -768,7 +826,6 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   const curExaminers = examiners ?? origExaminers;
   const curNotes = notes ?? first.notes ?? "";
 
-  const changedOutcomes = Object.entries(outcomes).filter(([apptId, o]) => asExamOutcome(rows.find((r) => r.id === apptId)?.examOutcome) !== o);
   const peopleChanged =
     !sameList([...curStudents].sort(), [...origStudents].sort()) ||
     (instructorId !== undefined && instructorId !== (first.instructor?.id ?? null)) ||
@@ -776,8 +833,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
   const vehicleChanged = !theory && vehicleId !== undefined && vehicleId !== origVehicleId;
   const detailsChanged =
     (notes !== undefined && notes !== (first.notes ?? "")) || (examiners !== undefined && !sameList(curExaminers, origExaminers)) || vehicleChanged;
-  const dirty = changedOutcomes.length > 0 || peopleChanged || detailsChanged;
-  const onlyOutcomes = changedOutcomes.length > 0 && !peopleChanged && !detailsChanged;
+  const dirty = peopleChanged || detailsChanged;
 
   const save = async () => {
     setBusy(true);
@@ -819,17 +875,12 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         );
         if (e) return e;
       }
-      for (const [appointmentId, outcome] of changedOutcomes) {
-        const e = fail(await setExamOutcome({ appointmentId, outcome }));
-        if (e) return e;
-      }
       return null;
     };
     const e = await run();
     await onChanged();
     setBusy(false);
     if (e) return setErr(e);
-    setOutcomes({});
     setInstructorId(undefined);
     setCoIds(undefined);
     setStudents(undefined);
@@ -986,49 +1037,123 @@ function useExam(ctx: Ctx | null): PanelContent | null {
         )}
       </div>
       <div className={s.sec}>
-        <p className={s.lbl}>{real.some((r) => canRecordExamOutcome({ type: r.type, status: r.status, studentId: r.student.id, startsAt: r.startsAt })) ? "Esito" : "Allievi"}</p>
+        {(() => {
+          const canAny = real.some((r) => canRecordExamOutcome({ type: r.type, status: r.status, studentId: r.student.id, startsAt: r.startsAt }));
+          return (
+            <>
+              <p className={s.lbl}>{canAny ? "Esito" : "Allievi"}</p>
+              {!canAny && real.length > 0 && first.status !== "cancelled" && (
+                <p className={s.who}>
+                  L&apos;esito si segna da {DAY_LONG[start.getDay()].toLowerCase()} {start.getDate()} {MONTHS[start.getMonth()]}
+                  {hasTime ? ` alle ${hhmm(start)}` : ""}.
+                </p>
+              )}
+            </>
+          );
+        })()}
         <div className={s.list}>
           {shownStudents.length === 0 && <p className={s.psub}>Nessun allievo.</p>}
           {shownStudents.map(({ sid, row, name, cat }) => {
             const can = row ? canRecordExamOutcome({ type: row.type, status: row.status, studentId: row.student.id, startsAt: row.startsAt }) : false;
-            const value = row ? outcomes[row.id] ?? asExamOutcome(row.examOutcome) : null;
             const saved = row ? asExamOutcome(row.examOutcome) : null;
-            const effect =
-              !row || !value || value === saved
-                ? null
-                : value === "idoneo"
-                  ? theory
-                    ? `Passa in Pratica. Foglio rosa fino al ${longDate(pinkSheetExpiry(start))}.`
-                    : "Passa in Patentati."
-                  : value === "respinto"
-                    ? "Riceve un avviso per riprovare."
-                    : "Conta come tentativo, senza avvisi.";
+            const isPending = !!row && row.id in pending;
+            const value = row ? (isPending ? pending[row.id] : saved) : null;
+            const isWriting = !!row && !!writing[row.id];
+            const done =
+              value === "idoneo"
+                ? theory
+                  ? "Idoneo · in Pratica"
+                  : "Idoneo · patentato"
+                : value === "respinto"
+                  ? "Respinto · avvisato"
+                  : value === "assente"
+                    ? "Assente"
+                    : null;
             return (
-              <div key={sid}>
-                <div className={s.it}>
+              <div key={sid} className={s.it}>
+                <span className={s.outFace}>
                   <Face name={name} />
-                  <span className={s.grow}>
-                    {name}
-                    <small>{row ? (cat ? `Patente ${cat}` : "") : "Da aggiungere"}</small>
-                  </span>
-                </div>
+                  {value && (
+                    <span key={value} className={cn(s.outBadge, value === "idoneo" ? s.ok : value === "respinto" ? s.ko : s.ab)} aria-hidden>
+                      {value === "idoneo" ? <OutCheck /> : value === "respinto" ? <OutCross /> : <OutDash />}
+                    </span>
+                  )}
+                </span>
+                <span className={s.grow}>
+                  {name}
+                  <small key={done ?? "cat"} className={done ? s.outSub : undefined}>
+                    {done ?? (row ? (cat ? `Patente ${cat}` : "") : "Da aggiungere")}
+                  </small>
+                </span>
                 {can && row && (
-                  <SegmentedControl
-                    className={cn(s.segOut, s.segFull)}
-                    value={value}
-                    onChange={(v) => setOutcomes((o) => ({ ...o, [row.id]: v }))}
-                    options={[
-                      { value: "idoneo", label: "Idoneo" },
-                      { value: "respinto", label: "Respinto" },
-                      { value: "assente", label: "Assente" },
-                    ]}
-                  />
+                  <span key={isWriting ? "w" : isPending ? "p" : value ? "d" : "t"} className={s.outActs}>
+                    {isWriting ? (
+                      <span className={s.outDots} aria-label="Salvataggio">
+                        <i />
+                        <i />
+                        <i />
+                      </span>
+                    ) : isPending && value ? (
+                      <button type="button" className={s.outUndo} onClick={() => undoOutcome(row.id)}>
+                        Annulla
+                      </button>
+                    ) : (
+                      <>
+                        {!value && (
+                          <>
+                            <button type="button" className={cn(s.outBtn, s.yes)} aria-label={`${name}: idoneo`} onClick={() => markOutcome(row.id, "idoneo", true)}>
+                              <OutCheck />
+                            </button>
+                            <button type="button" className={cn(s.outBtn, s.no)} aria-label={`${name}: respinto`} onClick={() => markOutcome(row.id, "respinto", true)}>
+                              <OutCross />
+                            </button>
+                          </>
+                        )}
+                        <button
+                          type="button"
+                          className={cn(s.outBtn, s.more)}
+                          aria-label={`Altro per ${name}`}
+                          onClick={(e) => {
+                            menuAnchor.current = e.currentTarget;
+                            setMenuRow((m) => (m === row.id ? null : row.id));
+                          }}
+                        >
+                          <IcoDots />
+                        </button>
+                      </>
+                    )}
+                  </span>
                 )}
-                {effect && <p className={cn(s.who, s.fadeIn)}>{effect}</p>}
               </div>
             );
           })}
         </div>
+        {(() => {
+          const row = real.find((r) => r.id === menuRow);
+          const cur = row ? (row.id in pending ? pending[row.id] : asExamOutcome(row.examOutcome)) : null;
+          const opts: Array<{ v: ExamOutcome; label: string; sub?: string }> = [
+            { v: "idoneo", label: "Idoneo", sub: theory ? `Passa in Pratica, foglio rosa fino al ${longDate(pinkSheetExpiry(start))}` : "Passa in Patentati" },
+            { v: "respinto", label: "Respinto", sub: "Riceve un avviso per riprovare" },
+            { v: "assente", label: "Assente", sub: "Conta come tentativo, senza avvisi" },
+          ];
+          return (
+            <Menu open={!!row} onClose={() => setMenuRow(null)} anchor={menuAnchor}>
+              {opts
+                .filter((o) => o.v !== cur)
+                .map((o) => (
+                  <MenuItem key={o.v} sub={o.sub} onClick={() => row && markOutcome(row.id, o.v, false)}>
+                    {o.label}
+                  </MenuItem>
+                ))}
+              {cur && (
+                <>
+                  <MenuSep />
+                  <MenuItem onClick={() => row && markOutcome(row.id, null, false)}>Togli l&apos;esito</MenuItem>
+                </>
+              )}
+            </Menu>
+          );
+        })()}
         <TextLink style={{ marginTop: 8 }} onClick={() => setSub("allievi")}>
           Aggiungi allievo
         </TextLink>
@@ -1072,7 +1197,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
     body,
     footer: (
       <Btn variant="primary" size="lg" block disabled={!dirty} loading={busy} onClick={() => void save()}>
-        {onlyOutcomes ? "Salva l'esito" : "Salva"}
+        Salva
       </Btn>
     ),
     sheet: (
