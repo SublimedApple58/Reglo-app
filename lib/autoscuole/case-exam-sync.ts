@@ -22,6 +22,7 @@
 import { prisma as defaultPrisma } from "@/db/prisma";
 import { ANY_EXAM_TYPES, isTheoryExam } from "@/lib/autoscuole/exam-kind";
 import { isAttemptOutcome } from "@/lib/autoscuole/exam-outcome";
+import { findCurrentCase } from "@/lib/autoscuole/cases";
 
 type PrismaLike = typeof defaultPrisma;
 
@@ -92,28 +93,15 @@ export async function syncCaseExamDates(
   { prisma = defaultPrisma, now = new Date() }: { prisma?: PrismaLike; now?: Date } = {},
 ): Promise<void> {
   try {
-    const member = await prisma.companyMember.findFirst({
-      where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
-      select: { activeLicensePathId: true },
-    });
-    const pathId = member?.activeLicensePathId ?? null;
-    const theCase = pathId
-      ? await prisma.autoscuolaCase.findFirst({
-          where: { companyId, studentId, licensePathId: pathId },
-          select: { id: true },
-        })
-      : await prisma.autoscuolaCase.findFirst({
-          where: { companyId, studentId },
-          orderBy: { createdAt: "desc" },
-          select: { id: true },
-        });
+    // Stessa pratica che leggono `/me` e la scheda (REG-847): quella del
+    // percorso aperto, altrimenti la più recente.
+    const theCase = await findCurrentCase(
+      prisma,
+      { companyId, studentId },
+      { id: true, licensePath: { select: { startedAt: true } } },
+    );
     if (!theCase) return;
-    const path = pathId
-      ? await prisma.autoscuolaLicensePath.findFirst({
-          where: { id: pathId },
-          select: { startedAt: true },
-        })
-      : null;
+    const path = theCase.licensePath;
     const rows = await prisma.autoscuolaAppointment.findMany({
       where: { companyId, studentId, type: { in: [...ANY_EXAM_TYPES] } },
       select: { type: true, status: true, startsAt: true, examOutcome: true },

@@ -5,6 +5,7 @@ import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 import { resolveSignupStartPhase } from "@/lib/autoscuole/signup-start-phase";
+import { loadStudentExamsOverview } from "@/lib/autoscuole/student-exams";
 
 export async function GET() {
   try {
@@ -22,7 +23,7 @@ export async function GET() {
     // quizSeatGrantedAt, licenseCategory, transmission — are already in hand. No
     // need to re-query CompanyMember. The two remaining reads (service config +
     // latest case) are independent → one parallel wave instead of two awaits.
-    const [limits, latestCase, licensePaths] = await Promise.all([
+    const [limits, latestCase, licensePaths, exams] = await Promise.all([
       // Per-company configuration: which phases are active and whether
       // auto-assign on signup is enabled. Read through the Redis SETTINGS cache
       // (5min TTL) — same limits object slots/booking already share — instead of
@@ -33,7 +34,7 @@ export async function GET() {
       findCurrentCase(
         prisma,
         { companyId: membership.companyId, studentId: membership.userId },
-        { theoryExamAt: true, drivingExamAt: true },
+        { theoryExamAt: true, drivingExamAt: true, pinkSheetIssuedAt: true, pinkSheetExpiresAt: true },
       ),
       // REG-458 — TUTTI i percorsi patente dell'allievo, non solo quelli
       // conseguiti. I conseguiti servono a non raccontargli che sta
@@ -56,6 +57,9 @@ export async function GET() {
         },
         orderBy: { startedAt: "asc" },
       }),
+      // REG-1005: il prossimo esame per tipo (ora, sede, accompagnatore) e
+      // gli esiti, letti dall'agenda.
+      loadStudentExamsOverview(membership.companyId, membership.userId),
     ]);
     const phasesEnabled: ("TEORIA" | "PRATICA")[] = Array.isArray(limits.phasesEnabled)
       ? limits.phasesEnabled.filter(
@@ -88,6 +92,13 @@ export async function GET() {
         autoAssignQuizOnSignup,
         theoryExamAt: theoryExamAt ? theoryExamAt.toISOString() : null,
         drivingExamAt: drivingExamAt ? drivingExamAt.toISOString() : null,
+        /// REG-1005: oggetti completi (null se non c'è un esame in agenda).
+        nextTheoryExam: exams.nextTheoryExam,
+        nextDrivingExam: exams.nextDrivingExam,
+        /// REG-1005 (D5): l'allievo vede i propri esiti, col tentativo.
+        examResults: exams.examResults,
+        pinkSheetIssuedAt: latestCase?.pinkSheetIssuedAt?.toISOString() ?? null,
+        pinkSheetExpiresAt: latestCase?.pinkSheetExpiresAt?.toISOString() ?? null,
         licenseCategory: membership.licenseCategory ?? null,
         transmission: membership.transmission ?? null,
         needsLicensePath,

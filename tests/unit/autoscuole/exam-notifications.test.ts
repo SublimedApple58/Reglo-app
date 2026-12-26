@@ -244,3 +244,13 @@ describe("guide: niente regressioni", () => {
     expect(locationChangedText(guida, "Sede centrale").title).toBe("📍 Luogo guida aggiornato");
   });
 });
+
+describe("REG-1005: testi per l'esame di teoria", () => {
+  const n = jest.requireActual("@/lib/autoscuole/exam-notifications");
+  it("dice «esame di teoria» e non «di guida»", () => {
+    const t = n.examCreatedText({ type: "esame_teoria", startsAt: new Date("2027-01-14T08:00:00Z"), endsAt: null });
+    expect(t.body).toMatch(/^Il tuo esame di teoria è fissato/);
+    const g = n.examCreatedText({ startsAt: new Date("2027-01-14T08:00:00Z"), endsAt: null });
+    expect(g.body).toMatch(/^Il tuo esame di guida è fissato/);
+  });
+});

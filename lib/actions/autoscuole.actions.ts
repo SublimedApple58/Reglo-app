@@ -117,6 +117,11 @@ import { LICENSE_CATEGORIES, TRANSMISSIONS, isMotoLicenseCategory, vehicleServes
 import { exceedsMaxLessonDuration, LESSON_TOO_LONG_MESSAGE } from "@/lib/autoscuole/lesson-duration";
 import {
   EXAM_OUTCOMES,
+  asExamOutcome,
+  examAttemptNumbers,
+  isForwardPhase,
+  pinkSheetExpiry,
+  type ExamOutcome,
   canRecordExamOutcome,
   normalizeLicenseNumber,
   phaseAfterExamOutcome,
@@ -259,6 +264,8 @@ import {
 } from "@/lib/autoscuole/mandatory-lessons";
 import { ROLE_FORBIDDEN_MESSAGE, isOwnerMember, isStaffMember } from "@/lib/autoscuole/access";
 import { syncCaseExamDatesFor } from "@/lib/autoscuole/case-exam-sync";
+import { studentExamsOverview } from "@/lib/autoscuole/student-exams";
+import { notifyExamFailed } from "@/lib/autoscuole/exam-result-notifications";
 import { isTheoryEnabled, normalizeCompanyServices } from "@/lib/services";
 import {
   ANY_EXAM_TYPES,
@@ -2853,6 +2860,8 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
           status: true,
           category: true,
           theoryExamAt: true,
+          pinkSheetIssuedAt: true,
+          pinkSheetExpiresAt: true,
           createdAt: true,
           updatedAt: true,
         },
@@ -2892,6 +2901,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
           creditApplied: true,
           lateCancellationAction: true,
           examOutcome: true,
+          examOutcomeAt: true,
           notes: true,
           createdAt: true,
           groupLessonId: true,
@@ -3003,9 +3013,13 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
     });
 
     // REG-847: la data dell'esame di teoria e' quella della pratica corrente.
-    const latestCaseTheoryExamAt =
-      pickCurrentCase(cases, licensePaths.find((p) => p.status === "active")?.id)
-        ?.theoryExamAt ?? null;
+    const currentCase = pickCurrentCase(
+      cases,
+      licensePaths.find((p) => p.status === "active")?.id,
+    );
+    const latestCaseTheoryExamAt = currentCase?.theoryExamAt ?? null;
+    // REG-1005: esami per tipo, dall'agenda.
+    const examsOverview = studentExamsOverview(lessons);
 
     return {
       success: true,
@@ -3068,6 +3082,15 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
         theoryExamAt: latestCaseTheoryExamAt
           ? latestCaseTheoryExamAt.toISOString()
           : null,
+        /// REG-1005: il prossimo esame di teoria (stessa forma di `nextExam`,
+        /// che resta quello di guida per le app di prima) e gli esiti.
+        nextTheoryExam: examsOverview.nextTheoryExam,
+        nextDrivingExam: examsOverview.nextDrivingExam,
+        examResults: examsOverview.examResults,
+        pinkSheet: {
+          issuedAt: currentCase?.pinkSheetIssuedAt?.toISOString() ?? null,
+          expiresAt: currentCase?.pinkSheetExpiresAt?.toISOString() ?? null,
+        },
         activeCase: register.activeCase,
         licensePaths: register.licensePaths,
         summary: register.summary,
@@ -10189,24 +10212,29 @@ export async function setExamOutcome(input: z.infer<typeof setExamOutcomeSchema>
     if (!canRecordExamOutcome(appointment)) {
       return {
         success: false as const,
-        message:
-          appointment.type !== "esame"
-            ? "Questo appuntamento non è un esame."
-            : appointment.status === "cancelled"
-              ? "L'esame è annullato: non si può registrarne l'esito."
-              : !appointment.studentId
-                ? "Questo esame non ha ancora iscritti."
-                : "L'esame non è ancora iniziato.",
+        message: !isAnyExam(appointment.type)
+          ? "Questo appuntamento non è un esame."
+          : appointment.status === "cancelled"
+            ? "L'esame è annullato: non si può registrarne l'esito."
+            : !appointment.studentId
+              ? "Questo esame non ha ancora iscritti."
+              : "L'esame non è ancora iniziato.",
       };
     }
     const studentId = appointment.studentId as string;
+    const companyId = membership.companyId;
+    // REG-1005: gli effetti dipendono dall'esame. Guida: idoneo → PATENTATO,
+    // chiude il percorso, numero patente. Teoria: idoneo → PRATICA e foglio
+    // rosa; niente percorso chiuso, niente numero.
+    const isTheory = isTheoryExam(appointment.type);
+    const previousOutcome = asExamOutcome(appointment.examOutcome);
 
     const now = new Date();
     // Distinguere "non toccare" da "cancella" è ciò che permette di correggere
     // un numero digitato male: senza, si poteva solo sovrascriverlo.
-    const touchesNumber = payload.licenseNumber !== undefined;
+    const touchesNumber = !isTheory && payload.licenseNumber !== undefined;
     const licenseNumber = payload.outcome
-      ? normalizeLicenseNumber(payload.outcome, payload.licenseNumber)
+      ? normalizeLicenseNumber(payload.outcome, payload.licenseNumber, appointment.type)
       : null;
 
     await prisma.autoscuolaAppointment.update({
@@ -10218,92 +10246,116 @@ export async function setExamOutcome(input: z.infer<typeof setExamOutcomeSchema>
       },
     });
 
-    // Un idoneo chiude il percorso: l'allievo diventa PATENTATO, senza chiedere
-    // conferma (decisione di Tiziano). Da qui in poi non compare più nel picker
-    // allievo dell'app istruttore, che mostra solo la fase PRATICA (REG-499).
-    const nextPhase = payload.outcome ? phaseAfterExamOutcome(payload.outcome) : null;
+    // Un idoneo fa avanzare la fase senza chiedere conferma (decisioni di
+    // Tiziano: guida → PATENTATO il 23/09, teoria → PRATICA il 26/12). Mai
+    // indietro: un idoneo di teoria segnato tardi su chi è già in PRATICA non
+    // tocca niente.
+    const nextPhase = payload.outcome
+      ? phaseAfterExamOutcome(payload.outcome, appointment.type)
+      : null;
     let promoted = false;
-    if (nextPhase || touchesNumber) {
-      const student = await prisma.companyMember.findFirst({
-        where: {
-          companyId: membership.companyId,
-          userId: studentId,
-          autoscuolaRole: "STUDENT",
-        },
-        select: { studentPhase: true },
-      });
-      if (student) {
-        promoted = Boolean(nextPhase) && student.studentPhase !== nextPhase;
-        await prisma.$transaction(async (tx) => {
-          if (nextPhase) {
-            await tx.companyMember.updateMany({
-              where: {
-                companyId: membership.companyId,
-                userId: studentId,
-                autoscuolaRole: "STUDENT",
-              },
-              data: {
-                studentPhase: nextPhase,
-                phaseClassifiedAt: now,
-                // "Pronto per l'esame" non ha più senso: l'esame è stato dato.
-                examReady: false,
-                examReadyAt: null,
-                examReadyBy: null,
-              },
-            });
-          }
-
-          // REG-458: un idoneo chiude il PERCORSO, non solo la fase. Numero e
-          // data di conseguimento vanno sulla riga del percorso — e' li' che
-          // restano quando l'allievo ne aprira' un secondo — e da li'
-          // `closeActivePath` riallinea lo specchio su `CompanyMember`, che e'
-          // quello che legge tutto il resto del prodotto.
-          //
-          // `licenseNumber` assente (`touchesNumber` falso) = non toccare quello
-          // gia' registrato: un idoneo scelto senza digitare niente non cancella
-          // il numero inserito prima, svuotare il campo si'.
-          if (payload.outcome === "idoneo") {
-            await ensureActivePath(tx, {
-              companyId: membership.companyId,
-              studentId,
-            });
-            await closeActivePath(tx, {
-              companyId: membership.companyId,
-              studentId,
-              outcome: "obtained",
-              licenseNumber: touchesNumber ? licenseNumber : undefined,
-              at: now,
-            });
-          } else if (touchesNumber) {
-            // Respinto o esito rimosso: il percorso resta aperto, ma il numero
-            // digitato per errore va comunque ripulito dove vive davvero.
-            const open = await ensureActivePath(tx, {
-              companyId: membership.companyId,
-              studentId,
-            });
-            await tx.autoscuolaLicensePath.update({
-              where: { id: open.id },
-              data: { licenseNumber, obtainedAt: licenseNumber ? now : null },
-            });
-            await syncMemberMirror(tx, {
-              companyId: membership.companyId,
-              studentId,
-            });
-          }
-        });
-        if (promoted && nextPhase) {
-          void notifyStudentPhaseChange({
-            companyId: membership.companyId,
-            studentUserId: studentId,
-            fromPhase: student.studentPhase as
-              | "AWAITING"
-              | "TEORIA"
-              | "PRATICA"
-              | "PATENTATO",
-            toPhase: nextPhase,
+    let pinkSheetExpiresAt: Date | null = null;
+    const student =
+      nextPhase || touchesNumber || isTheory
+        ? await prisma.companyMember.findFirst({
+            where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
+            select: { studentPhase: true },
+          })
+        : null;
+    if (student && (nextPhase || touchesNumber)) {
+      promoted =
+        Boolean(nextPhase) && isForwardPhase(student.studentPhase, nextPhase as string);
+      await prisma.$transaction(async (tx) => {
+        if (nextPhase && promoted) {
+          await tx.companyMember.updateMany({
+            where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
+            data: {
+              studentPhase: nextPhase,
+              phaseClassifiedAt: now,
+              // "Pronto per l'esame" (di guida) non ha più senso: l'esame è
+              // stato dato. Sulla teoria resta com'è.
+              ...(isTheory ? {} : { examReady: false, examReadyAt: null, examReadyBy: null }),
+            },
           });
         }
+
+        // REG-458: un idoneo di GUIDA chiude il PERCORSO, non solo la fase.
+        // Numero e data di conseguimento vanno sulla riga del percorso — e' li'
+        // che restano quando l'allievo ne aprira' un secondo — e da li'
+        // `closeActivePath` riallinea lo specchio su `CompanyMember`.
+        //
+        // `licenseNumber` assente (`touchesNumber` falso) = non toccare quello
+        // gia' registrato: un idoneo scelto senza digitare niente non cancella
+        // il numero inserito prima, svuotare il campo si'.
+        if (payload.outcome === "idoneo" && !isTheory) {
+          await ensureActivePath(tx, { companyId, studentId });
+          await closeActivePath(tx, {
+            companyId,
+            studentId,
+            outcome: "obtained",
+            licenseNumber: touchesNumber ? licenseNumber : undefined,
+            at: now,
+          });
+        } else if (touchesNumber) {
+          // Respinto o esito rimosso: il percorso resta aperto, ma il numero
+          // digitato per errore va comunque ripulito dove vive davvero.
+          const open = await ensureActivePath(tx, { companyId, studentId });
+          await tx.autoscuolaLicensePath.update({
+            where: { id: open.id },
+            data: { licenseNumber, obtainedAt: licenseNumber ? now : null },
+          });
+          await syncMemberMirror(tx, { companyId, studentId });
+        }
+      });
+      if (promoted && nextPhase) {
+        // TEORIA → PRATICA manda «🚗 Hai il foglio rosa!», guida → PATENTATO
+        // «Sei patentato!»: nessun doppione con la notifica d'esito.
+        void notifyStudentPhaseChange({
+          companyId,
+          studentUserId: studentId,
+          fromPhase: student.studentPhase as "AWAITING" | "TEORIA" | "PRATICA" | "PATENTATO",
+          toPhase: nextPhase,
+        });
       }
+    }
+
+    // REG-1005: foglio rosa all'idoneo di teoria, sulla pratica del percorso
+    // aperto (se c'è). Rilascio = giorno dell'esame, scadenza = +12 mesi
+    // (`PINK_SHEET_VALIDITY_MONTHS`, da verificare per legge, D4). Togliendo
+    // l'esito si toglie solo il foglio rosa nato da QUESTO esame.
+    if (isTheory) {
+      pinkSheetExpiresAt = await writePinkSheetFromTheoryExam({
+        companyId,
+        studentId,
+        examStartsAt: appointment.startsAt,
+        outcome: payload.outcome,
+        previousOutcome,
+      });
+    }
+
+    await syncCaseExamDatesFor(companyId, [studentId]);
+
+    // Il numero del tentativo, per i messaggi e per l'app.
+    const examRows = await prisma.autoscuolaAppointment.findMany({
+      where: { companyId, studentId, type: appointment.type },
+      select: { id: true, type: true, startsAt: true, examOutcome: true },
+    });
+    const attempt = examAttemptNumbers(examRows).get(appointment.id) ?? null;
+
+    // REG-1005 (D5): il respinto avvisa l'allievo, una volta sola (non a ogni
+    // nuovo salvataggio dello stesso esito).
+    if (payload.outcome === "respinto" && previousOutcome !== "respinto") {
+      const startsAt = appointment.startsAt;
+      after(() =>
+        notifyExamFailed({
+          companyId,
+          studentUserId: studentId,
+          appointmentId: appointment.id,
+          examType: appointment.type,
+          startsAt,
+          attempt,
+        }),
+      );
     }
 
     // L'agenda serve il bootstrap da una cache Redis: senza questo bump il
@@ -10311,24 +10363,84 @@ export async function setExamOutcome(input: z.infer<typeof setExamOutcomeSchema>
     // È il bug trovato in QA su staging il 23/09 — la action girava, la
     // modalina restava identica.
     await invalidateAutoscuoleCache({
-      companyId: membership.companyId,
+      companyId,
       segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA],
     });
 
+    const kind = examKindOf(appointment.type) ?? "driving";
     return {
       success: true as const,
-      data: { outcome: payload.outcome, licenseNumber, promoted },
-      message: !payload.outcome
-        ? "Esito rimosso."
-        : payload.outcome === "idoneo"
-          ? promoted
-            ? "Esame superato. L'allievo è ora patentato."
-            : "Esame superato."
-          : "Esito registrato.",
+      data: {
+        outcome: payload.outcome,
+        licenseNumber,
+        promoted,
+        examKind: kind,
+        /** REG-1005: cosa è successo, per il messaggio del client. */
+        effects: {
+          phase: promoted ? nextPhase : null,
+          pinkSheetExpiresAt: pinkSheetExpiresAt ? pinkSheetExpiresAt.toISOString() : null,
+          attempt,
+        },
+      },
+      message: examOutcomeMessage(kind, payload.outcome, promoted),
     };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }
+}
+
+function examOutcomeMessage(
+  kind: ExamKind,
+  outcome: ExamOutcome | null,
+  promoted: boolean,
+): string {
+  if (!outcome) return "Esito rimosso.";
+  if (outcome === "assente") return "Assenza registrata.";
+  if (outcome === "respinto") return "Esito registrato.";
+  if (kind === "theory") {
+    return promoted ? "Teoria superata. L'allievo è ora in pratica." : "Teoria superata.";
+  }
+  return promoted ? "Esame superato. L'allievo è ora patentato." : "Esame superato.";
+}
+
+/**
+ * Foglio rosa dall'esito di teoria. Restituisce la scadenza scritta (null se
+ * non scrive niente). Non crea pratiche: senza pratica il dato resta
+ * nell'agenda (l'esame idoneo) e si potrà riportare dopo.
+ */
+async function writePinkSheetFromTheoryExam(params: {
+  companyId: string;
+  studentId: string;
+  examStartsAt: Date;
+  outcome: ExamOutcome | null;
+  previousOutcome: ExamOutcome | null;
+}): Promise<Date | null> {
+  const { companyId, studentId, examStartsAt } = params;
+  const theCase = await findCurrentCase(
+    prisma,
+    { companyId, studentId },
+    { id: true, pinkSheetIssuedAt: true },
+  );
+  if (!theCase) return null;
+  if (params.outcome === "idoneo") {
+    const expiresAt = pinkSheetExpiry(examStartsAt);
+    await prisma.autoscuolaCase.update({
+      where: { id: theCase.id },
+      data: { pinkSheetIssuedAt: examStartsAt, pinkSheetExpiresAt: expiresAt },
+    });
+    return expiresAt;
+  }
+  // Esito tolto o cambiato: si ripulisce solo il foglio rosa nato da questo esame.
+  if (
+    params.previousOutcome === "idoneo" &&
+    theCase.pinkSheetIssuedAt?.getTime() === examStartsAt.getTime()
+  ) {
+    await prisma.autoscuolaCase.update({
+      where: { id: theCase.id },
+      data: { pinkSheetIssuedAt: null, pinkSheetExpiresAt: null },
+    });
+  }
+  return null;
 }
 
 /**
