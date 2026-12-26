@@ -147,7 +147,7 @@ export function AgendaV3Page() {
   const onBlock = React.useCallback((h: BlockHit) => setPanel({ mode: "detail", hit: h }), []);
   const onDrop = React.useCallback(
     (h: BlockHit, to: Slot, how: "move" | "resize") => {
-      // nella colonna «Senza accompagnatore» si sposta solo l'esame che ci sta già
+      // nella colonna «Senza istruttore» si sposta solo l'esame che ci sta già
       if (to.instructorId === NO_INSTRUCTOR_COLUMN && h.instructorId !== NO_INSTRUCTOR_COLUMN) return;
       setPanel({ mode: "move", hit: h, to, via: how === "resize" ? "resize" : "drag" });
     },

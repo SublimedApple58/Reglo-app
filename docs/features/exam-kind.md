@@ -8,7 +8,7 @@ D1-D12) e sviluppo `plans/agenda/003-reg-1005-esame-teoria-pratica.md`.
 
 | `type` | Cos'è | Differenze |
 |---|---|---|
-| `esame` | esame di guida (invariato) | esaminatori, colleghi, auto facoltativa (se c'è risulta occupata), Road Exam, idoneo → PATENTATO |
+| `esame` | esame di guida (invariato) | esaminatori, colleghi (solo con un istruttore principale), auto facoltativa (se c'è risulta occupata), Road Exam, idoneo → PATENTATO; istruttore facoltativo (decisione 26/12) |
 | `esame_teoria` | esame di teoria | niente esaminatori, colleghi, auto e Road; accompagnatore (`instructorId`) facoltativo; idoneo → PRATICA + foglio rosa |
 
 Nessuna colonna nuova: è un `type` in più su `AutoscuolaAppointment`. **Nessuna migrazione.**
@@ -36,7 +36,7 @@ Parole (D6), `examLabel(kind, size)`: `full` «Esame di teoria / di guida», `ce
 
 ## Dove si vede
 
-- **Agenda v3**: «Nuovo esame» con «Esame di guida / Esame di teoria» (solo con la fase Teoria attiva, `isTheoryEnabled`), allievi in Teoria prima ordinati per prontezza quiz (GET `/api/autoscuole/quiz/stats/owner`, solo titolare, soglia 70), accompagnatore «Nessuno», «Auto» sulla guida. Blocco «Esame teoria» con il libro viola (D7), colonna «Senza accompagnatore» se serve (`NO_INSTRUCTOR_COLUMN` in `components/agenda-v3/model.ts`). Pannello: esito a tre con l'effetto sotto.
+- **Agenda v3**: «Nuovo esame» con «Esame di guida / Esame di teoria» (solo con la fase Teoria attiva, `isTheoryEnabled`), allievi in Teoria prima ordinati per prontezza quiz (GET `/api/autoscuole/quiz/stats/owner`, solo titolare, soglia 70), riga «Accompagna» con «Nessuno» su entrambi gli esami («L'esame non occupa nessun istruttore»), «Auto» sulla guida. Blocco «Esame teoria» con il libro viola (D7). **Esame senza istruttore** (teoria o guida): va nella colonna «Senza istruttore» (`NO_INSTRUCTOR_COLUMN` in `components/agenda-v3/model.ts`), testata con un tondo tratteggiato vuoto, PRIMA colonna del giorno e solo se ce n'è uno; il blocco è lo stesso viola degli altri esami. Lì non si disegna e non ci si trascina dentro. Nel pannello: «Accompagna · Nessuno», e sulla guida sparisce «Con» (senza principale niente colleghi). Pannello: esito a tre con l'effetto sotto.
 - **Agenda vecchia** (consorzi/affiliate): riconosce la teoria come esame, non la crea.
 - **Scheda allievo**: «Com'è andata la teoria?» apre l'esame per l'esito, «Esame di teoria da rifissare», «Fissa l'esame» (`?newType=esame_teoria`), riga «Foglio rosa», «2° tentativo» nello storico.
 - **Stampa «Solo esami»**: il tipo sotto l'orario.

@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
 import { CW_DAY, CW_WEEK, DAY_GAP, HCW, HOUR_LEVELS, HOUR_PX, dayName, fitColumns, nearestLevel, nextLevel } from "./agenda-cache";
-import { NO_INSTRUCTOR_COLUMN, capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
+import { NO_INSTRUCTOR_COLUMN, NO_INSTRUCTOR_LABEL, capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
 
@@ -812,7 +812,7 @@ function IcoBook() {
   );
 }
 
-/** Testata di colonna: il volto dell'istruttore, o un tondo vuoto per «Senza accompagnatore». */
+/** Testata di colonna: il volto dell'istruttore, o un tondo tratteggiato vuoto per «Senza istruttore». */
 function ColFace({ id, name, color }: { id: string; name: string; color?: string | null }) {
   if (id !== NO_INSTRUCTOR_COLUMN) return <Face name={name} color={color} />;
   return <span className={cn(s.face, s.noFace)} aria-hidden />;
@@ -925,7 +925,7 @@ const WeekView = React.memo(function WeekView({
                 {cols.map((c) => (
                   <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
                     <ColFace id={c.id} name={c.name} color={c.color} />
-                    <span className={s.ihName}>{firstName(c.name)}</span>
+                    <span className={s.ihName}>{c.id === NO_INSTRUCTOR_COLUMN ? NO_INSTRUCTOR_LABEL : firstName(c.name)}</span>
                   </button>
                 ))}
               </div>

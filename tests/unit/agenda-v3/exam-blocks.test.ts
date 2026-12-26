@@ -43,10 +43,10 @@ describe("esami in Agenda v3", () => {
     expect(driving?.title).toBe("Esame guida");
   });
 
-  it("l'esame senza accompagnatore va nella colonna «Senza accompagnatore», in fondo", () => {
-    const m = model([exam("c", "esame_teoria", null)]);
-    expect(m.cells.get(`${NO_INSTRUCTOR_COLUMN}|2027-01-11`)).toHaveLength(1);
-    expect(m.columns.at(-1)).toEqual({ id: NO_INSTRUCTOR_COLUMN, name: NO_INSTRUCTOR_LABEL, color: null });
+  it("l'esame senza istruttore, di teoria o di guida, va nella colonna «Senza istruttore», per prima", () => {
+    const m = model([exam("c", "esame_teoria", null), exam("d", "esame", null)]);
+    expect(m.cells.get(`${NO_INSTRUCTOR_COLUMN}|2027-01-11`)).toHaveLength(2);
+    expect(m.columns[0]).toEqual({ id: NO_INSTRUCTOR_COLUMN, name: NO_INSTRUCTOR_LABEL, color: null });
   });
 
   it("senza esami orfani la colonna non c'è", () => {

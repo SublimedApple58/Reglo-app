@@ -1157,7 +1157,8 @@
 }
 .face.noFace {
   background: transparent;
-  box-shadow: inset 0 0 0 1.5px #c1c1c1;
+  box-shadow: none;
+  border: 1.5px dashed #b0b0b0;
 }
 .evS {
   font-size: 13px;

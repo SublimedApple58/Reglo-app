@@ -164,7 +164,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   const [kind, setKind] = React.useState<ExamKind>("driving");
   const [ids, setIds] = React.useState<string[]>([]);
   const [notes, setNotes] = React.useState("");
-  /** undefined = l'istruttore della colonna; null = senza accompagnatore (solo teoria). */
+  /** undefined = l'istruttore della colonna; null = senza accompagnatore (teoria e guida, decisione 26/12). */
   const [escort, setEscort] = React.useState<string | null | undefined>(undefined);
   const [vehicleId, setVehicleId] = React.useState<string | null>(null);
   const [sub, setSub] = React.useState<null | "quando" | "allievi" | "istruttore" | "auto">(null);
@@ -240,11 +240,11 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     body = (
       <>
         <Back onClick={() => setSub(null)} />
-        <h2 className={s.ptitle}>{theory ? "Accompagna" : "Istruttore"}</h2>
+        <h2 className={s.ptitle}>Accompagna</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
           <PickList<string>
             items={[
-              ...(theory ? [{ value: "", label: "Nessuno", sub: "L'esame non occupa nessun istruttore" }] : []),
+              { value: "", label: "Nessuno", sub: "L'esame non occupa nessun istruttore" },
               ...boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color })),
             ]}
             value={instructorId ?? ""}
@@ -314,7 +314,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
               {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
             </Row>
             {instructorId ? (
-              <Row k={theory ? "Accompagna" : "Istruttore"} face={{ name: c.instructorName(instructorId), color: instructorColor(instructorId) }} onClick={() => setSub("istruttore")}>
+              <Row k="Accompagna" face={{ name: c.instructorName(instructorId), color: instructorColor(instructorId) }} onClick={() => setSub("istruttore")}>
                 {c.instructorName(instructorId)}
               </Row>
             ) : (
