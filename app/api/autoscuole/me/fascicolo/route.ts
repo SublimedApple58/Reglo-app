@@ -63,13 +63,13 @@ function fascicoloErrorStatus(error: unknown): 400 | 401 | 500 {
  * Solo lettura: lo stato della pratica (`applyCaseReadiness`) non si scrive da qui.
  */
 /** Cosa sa mostrare l'app: `?supports=requests` (piano 012), come le notifiche (REG-965). */
-function supportsOf(request?: Request): Set<string> {
+function supportsOf(request: Request): Set<string> {
   if (!request?.url) return new Set();
   const raw = new URL(request.url).searchParams.get("supports") ?? "";
   return new Set(raw.split(",").map((v) => v.trim()).filter(Boolean));
 }
 
-export async function GET(request?: Request) {
+export async function GET(request: Request) {
   try {
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     if (membership.autoscuolaRole !== "STUDENT") {

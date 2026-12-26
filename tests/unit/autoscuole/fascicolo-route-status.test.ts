@@ -62,7 +62,7 @@ beforeEach(() => {
   jest.spyOn(console, "error").mockImplementation(() => {});
 });
 
-const call = async () => (await GET()) as unknown as { status: number; body: Record<string, unknown> };
+const call = async () => (await GET(new Request("https://app.reglo.it/api/autoscuole/me/fascicolo"))) as unknown as { status: number; body: Record<string, unknown> };
 
 it("senza login risponde 401", async () => {
   mockRequireServiceAccess.mockRejectedValue(new Error("USER_NOT_AUTHENTICATED"));
