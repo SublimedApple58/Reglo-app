@@ -129,6 +129,7 @@ Decisioni di Tiziano del 26/12/2026. Piano e contratto completo: `plans/gestiona
 - **Push**: `fascicolo_redo` con `data.requestKind: "redo" | "missing"` (`data.kind` resta il tipo della push). Le stesse righe arrivano nel recupero (`/api/autoscuole/notifications`), più la riga `fascicolo_activated_<companyId>` per l'attivazione totale.
 - **Tab nella scheda v2** (fix del 26/12, segnalazione di Tiziano): ogni riga di «Richieste» apre la sua voce (`requests[].entry`: `signature` → `photo`, `medical_certificate` → `medical`), cioè la stessa conferma di «Documenti e firme» (conferma / «Chiedi di rifare», ritiro se si aspetta l'allievo). Fuori dal fascicolo pieno (`scope` `requests` o `off`) «Dati» e «Documenti e firme» mostrano solo le voci chieste e ciò che l'allievo ha già, senza «Manca» (`FascicoloRow.missing` + `calm()` in `staff-view.ts`; una voce che manca a metà resta senza valore); una sezione vuota non si mostra. Col fascicolo pieno tutto come prima.
 - **Protagonista «da confermare»**: ha la CTA nera vera (`lead.cta`: «Conferma la foto», «Conferma il documento»…) che apre la conferma della prima voce; dopo la conferma la protagonista passa da sola alla voce successiva. Il passo «Da confermare» non c'è più (sarebbe un doppione).
+- **Voce aperta nel pannello**: l'immagine è alta al massimo 220 px (`--fasc-media-max`), così «Conferma» e «Chiedi di rifare» stanno sopra la piega a 1440×900.
 
 ## Contratto per l'app
 

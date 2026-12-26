@@ -231,7 +231,11 @@ export function EntryBody({
   })();
 
   return (
-    <div className={cn("grid gap-7", !isDataOnly(entry) && !inPanel && "md:grid-cols-[1.15fr_1fr]", inPanel && "gap-6")}>
+    <div
+      className={cn("grid gap-7", !isDataOnly(entry) && !inPanel && "md:grid-cols-[1.15fr_1fr]", inPanel && "gap-6")}
+      // Nel pannello della scheda l'immagine resta bassa: «Conferma» e «Chiedi di rifare» stanno sopra la piega a 1440×900.
+      style={inPanel ? ({ "--fasc-media-max": "220px" } as React.CSSProperties) : undefined}
+    >
       {inPanel ? (
         <div className="min-w-0">
           <h2 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">
@@ -837,7 +841,7 @@ function UploadMedia({
         {photo ? (
           photoUrl ? (
             <DropZone className="relative" disabled={disabled} onFile={(file) => accept("photo", file)}>
-              <MediaFrame key={photoUrl} url={photoUrl} alt={photo.label} className="aspect-[1.586]" fit="contain" />
+              <MediaFrame key={photoUrl} url={photoUrl} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
               {/* La foto è in piedi dentro un riquadro largo: l'angolo è libero. */}
               {replaceButton(photo, "absolute bottom-3 right-3")}
             </DropZone>
@@ -884,7 +888,7 @@ function UploadMedia({
       {input}
       {currentUrl ? (
         <DropZone disabled={disabled} onFile={(file) => accept(current.slot, file)}>
-          <MediaFrame key={currentUrl} url={currentUrl} alt={current.label} className="aspect-[1.586]" fit="contain" />
+          <MediaFrame key={currentUrl} url={currentUrl} alt={current.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
         </DropZone>
       ) : (
         <EmptyFrame
@@ -995,7 +999,7 @@ function EmptyFrame({
 }) {
   return (
     <DropZone disabled={disabled} onFile={onFile}>
-      <div className={cn("flex aspect-[1.586] flex-col items-center justify-center gap-3 px-6", FRAME_SURFACE)}>
+      <div className={cn("flex aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)] flex-col items-center justify-center gap-3 px-6", FRAME_SURFACE)}>
         <Button
           type="button"
           size="bare"
@@ -1033,7 +1037,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
 
   if (media.kind === "none" || media.items.length === 0) {
     return (
-      <div className="flex aspect-[1.586] items-center justify-center rounded-[18px] bg-[#F7F7F7]">
+      <div className="flex aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)] items-center justify-center rounded-[18px] bg-[#F7F7F7]">
         <p className="text-[14px] font-medium text-[#6a6a6a]">Nessuna immagine caricata</p>
       </div>
     );
@@ -1043,7 +1047,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
     const [photo, ...others] = media.items;
     return (
       <div className="flex flex-col gap-3.5">
-        <MediaFrame url={photo.url} alt={photo.label} className="aspect-[1.586]" fit="contain" />
+        <MediaFrame url={photo.url} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
         {others.map((item) => (
           <div key={item.label} className="flex h-[92px] items-center justify-center rounded-[18px] bg-white px-6 shadow-clay-sink">
             <img src={item.url} alt={item.label} className="max-h-[64px] max-w-full object-contain" />
@@ -1056,7 +1060,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
   const current = media.items[Math.min(index, media.items.length - 1)];
   return (
     <div>
-      <MediaFrame key={current.url} url={current.url} alt={current.label} className="aspect-[1.586]" fit="contain" />
+      <MediaFrame key={current.url} url={current.url} alt={current.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
       {media.items.length > 1 ? (
         <div className="mt-3.5 flex gap-2.5">
           {media.items.map((item, i) => (
