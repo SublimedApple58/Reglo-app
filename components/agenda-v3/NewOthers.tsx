@@ -34,7 +34,7 @@ import { KindSub } from "./KindSwitch";
 import { EXAM_DURATIONS, TimeAndDuration, dayLabel } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
-import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
+import { Back, BLOCK_REASONS, ChoiceStep, TextStep, noteLabel, repeatItems, repeatLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
   boot: Boot;
@@ -387,7 +387,9 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const [desc, setDesc] = React.useState("");
   const [repeat, setRepeat] = React.useState(false);
   const [weeks, setWeeks] = React.useState<number>(12);
-  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti">(null);
+  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti" | "ripeti" | "descrizione">(null);
+  // step 1 «Che cos'è», step 2 i dettagli (Tiziano 27/12: niente modulo lungo da scorrere)
+  const [step, setStep] = React.useState<1 | 2>(1);
   const [present, setPresent] = React.useState<string[]>([]);
   // ordine dell'elenco fissato all'apertura della scelta: spuntare non sposta le righe
   const [pickOrder, setPickOrder] = React.useState<string[]>([]);
@@ -401,6 +403,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     setRepeat(false);
     setWeeks(12);
     setSub(null);
+    setStep(1);
     setPresent([]);
     setErr(null);
   }, [active]);
@@ -470,61 +473,80 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         </div>
       </>
     );
+  else if (sub === "ripeti")
+    body = (
+      <>
+        <Back onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Ripeti</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <PickList
+            items={repeatItems(WEEKS)}
+            value={repeat ? String(weeks) : "1"}
+            onPick={(v) => {
+              const n = Number(v);
+              setRepeat(n > 1);
+              if (n > 1) setWeeks(n);
+              setSub(null);
+            }}
+          />
+        </div>
+      </>
+    );
+  else if (sub === "descrizione") body = <TextStep title="Descrizione" value={desc} onChange={setDesc} onBack={() => setSub(null)} />;
+  else if (step === 1)
+    body = (
+      <ChoiceStep
+        head={c.head}
+        title="Che cos'è"
+        items={BLOCK_REASONS.map((r) => ({ value: r.value as string, label: r.label }))}
+        value={reason}
+        onPick={(v) => {
+          setReason(v);
+          setStep(2);
+        }}
+      />
+    );
   else
     body = (
       <>
-        {c.head}
-        <div className={s.sec}>
-          <p className={s.lbl}>Che cos&apos;è</p>
-          <Choice value={reason} onChange={setReason} options={BLOCK_REASONS.map((r) => ({ value: r.value, label: r.label }))} />
-        </div>
+        <h2 className={s.ptitle}>{theory ? "Nuova lezione teorica" : `Nuovo blocco`}</h2>
+        <Rows>
+          <Row k="Che cos'è" onClick={() => setStep(1)}>
+            {label}
+          </Row>
+        </Rows>
         <When c={c} durations={[15, 30, 60, 120]} onOpen={() => setSub("quando")} />
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
           </Row>
           {theory && (
-            <div className={s.fadeIn}>
-              <Row
-                k="Presenti"
-                onClick={() => {
-                  setPickOrder(present);
-                  setSub("presenti");
-                }}
-              >
-                {presentLabel(present, nameOf) ?? <span className={s.muted}>Nessuno</span>}
-              </Row>
-            </div>
+            <Row
+              k="Presenti"
+              onClick={() => {
+                setPickOrder(present);
+                setSub("presenti");
+              }}
+            >
+              {presentLabel(present, nameOf) ?? <span className={s.muted}>Nessuno</span>}
+            </Row>
           )}
+          <Row k="Ripeti" onClick={() => setSub("ripeti")}>
+            {repeat ? repeatLabel(weeks) : <span className={s.muted}>No</span>}
+          </Row>
+          <Row k="Descrizione" onClick={() => setSub("descrizione")}>
+            {noteLabel(desc) ?? <span className={s.muted}>Facoltativa</span>}
+          </Row>
         </Rows>
-        <div className={s.sec}>
-          <Switch checked={repeat} onChange={setRepeat}>
-            Ripeti ogni settimana
-          </Switch>
-          {repeat && (
-            <div style={{ marginTop: 12 }}>
-              <SegmentedControl
-                fluid
-                value={String(weeks)}
-                onChange={(v) => setWeeks(Number(v))}
-                options={WEEKS.map((w) => ({ value: String(w), label: `${w} sett.` }))}
-              />
-            </div>
-          )}
-        </div>
-        <div className={s.sec}>
-          <p className={s.lbl}>Descrizione</p>
-          <TextArea value={desc} maxLength={500} placeholder="Facoltativa" onChange={(e) => setDesc(e.target.value)} />
-        </div>
         {err && <p className={s.err}>{err}</p>}
       </>
     );
 
   return {
-    key: `new:${sub ?? ""}`,
+    key: `new:${sub ?? ""}:${step}`,
     body,
     footer:
-      sub === "presenti" ? (
+      step === 1 && !sub ? undefined : sub === "presenti" ? (
         <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
           {present.length ? `Fatto · ${present.length}` : "Fatto"}
         </Btn>
