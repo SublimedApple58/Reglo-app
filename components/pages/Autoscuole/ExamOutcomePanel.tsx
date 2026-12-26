@@ -45,6 +45,8 @@ export type ExamOutcomeRow = {
 const TONE: Record<ExamOutcome, { border: string; bg: string; ink: string; wash: string }> = {
   idoneo: { border: "#c5e8d4", bg: "#f0faf4", ink: "#1a7f50", wash: "rgba(26,127,80,.07)" },
   respinto: { border: "#fad4cc", bg: "#fff4f2", ink: "#c13515", wash: "rgba(193,53,21,.07)" },
+  // REG-1005: l'assenza è un fatto, non un giudizio: tinta neutra.
+  assente: { border: "#dddddd", bg: "#f7f7f7", ink: "#222222", wash: "rgba(34,34,34,.05)" },
 };
 
 function OutcomeButton({

@@ -258,6 +258,8 @@ import {
   type StudentDrivingProgress,
 } from "@/lib/autoscuole/mandatory-lessons";
 import { ROLE_FORBIDDEN_MESSAGE, isOwnerMember, isStaffMember } from "@/lib/autoscuole/access";
+import { syncCaseExamDatesFor } from "@/lib/autoscuole/case-exam-sync";
+import { isTheoryEnabled, normalizeCompanyServices } from "@/lib/services";
 import {
   ANY_EXAM_TYPES,
   DRIVING_EXAM_TYPE,
@@ -10472,11 +10474,21 @@ export async function assignStudentToInstructor(input: {
  * instructor API route, single add) funnels through here so the invariant
  * "0 students ⇒ exactly 1 placeholder, ≥1 student ⇒ no placeholder" always holds.
  *
- * Slot identity = (companyId, type "esame", startsAt, endsAt, instructorId).
+ * Slot identity = (companyId, type dell'esame, startsAt, endsAt, instructorId).
  * Returns the count of real (studentful) rows created/attached by this call.
+ *
+ * REG-1005: `kind` sceglie l'esame (default guida, come prima). L'esame di
+ * teoria nasce senza esaminatori, colleghi né auto: l'accompagnatore è
+ * facoltativo e, se manca, l'evento non occupa nessuno.
  */
 export async function materializeExamSlot(params: {
   companyId: string;
+  kind?: ExamKind;
+  /**
+   * REG-1005 (D8): auto dell'esame di guida, facoltativa. `undefined` = eredita
+   * quella già sull'esame (allievo aggiunto dopo); `null` = nessuna auto.
+   */
+  vehicleId?: string | null;
   studentIds: string[];
   startsAt: Date;
   endsAt: Date | null;
@@ -10492,36 +10504,49 @@ export async function materializeExamSlot(params: {
   examiners?: string[];
 }): Promise<number> {
   const { companyId, studentIds, startsAt, endsAt, instructorId, notes } = params;
-  const examiners =
-    params.examiners !== undefined
+  const kind: ExamKind = params.kind ?? "driving";
+  const examType = examTypeFor(kind);
+  const isTheory = kind === "theory";
+  const sibling =
+    params.examiners === undefined || params.vehicleId === undefined
+      ? await prisma.autoscuolaAppointment.findFirst({
+          where: {
+            companyId,
+            type: examType,
+            startsAt,
+            endsAt: endsAt ?? null,
+            instructorId: instructorId ?? null,
+            status: { not: "cancelled" },
+          },
+          select: { examiners: true, vehicleId: true },
+        })
+      : null;
+  const examiners = isTheory
+    ? []
+    : params.examiners !== undefined
       ? normalizeExaminers(params.examiners)
-      : (
-          await prisma.autoscuolaAppointment.findFirst({
-            where: {
-              companyId,
-              type: "esame",
-              startsAt,
-              endsAt: endsAt ?? null,
-              instructorId: instructorId ?? null,
-              status: { not: "cancelled" },
-            },
-            select: { examiners: true },
-          })
-        )?.examiners ?? [];
+      : sibling?.examiners ?? [];
+  const vehicleId = isTheory
+    ? null
+    : params.vehicleId !== undefined
+      ? params.vehicleId
+      : sibling?.vehicleId ?? null;
   // Il principale non si duplica nel join: lì stanno solo i colleghi.
-  const coInstructorIds = Array.from(
-    new Set((params.coInstructorIds ?? []).filter((id) => id && id !== instructorId)),
-  );
+  const coInstructorIds = isTheory
+    ? []
+    : Array.from(
+        new Set((params.coInstructorIds ?? []).filter((id) => id && id !== instructorId)),
+      );
 
   const base = {
     companyId,
     bookingSource: BOOKING_SOURCE.exam,
-    type: "esame",
+    type: examType,
     startsAt,
     endsAt,
     status: "scheduled",
     instructorId: instructorId ?? null,
-    vehicleId: null,
+    vehicleId,
     paymentRequired: false,
     examiners,
     // Un esame è una riga PER ALLIEVO: gli istruttori aggiuntivi vanno su
@@ -10535,7 +10560,7 @@ export async function materializeExamSlot(params: {
   const placeholders = await prisma.autoscuolaAppointment.findMany({
     where: {
       companyId,
-      type: "esame",
+      type: examType,
       studentId: null,
       startsAt,
       endsAt: endsAt ?? null,
@@ -10569,6 +10594,7 @@ export async function materializeExamSlot(params: {
             studentId: studentIds[i],
             ...(notes != null ? { notes } : {}),
             examiners,
+            vehicleId,
             // REG-585: riallinea gli istruttori aggiuntivi del placeholder a
             // quelli richiesti ora (il titolare può averli cambiati nel mentre).
             coInstructors: {
@@ -10617,12 +10643,15 @@ const notifyExamStudents = async ({
   text,
   kind,
   reason,
+  examType = DRIVING_EXAM_TYPE,
 }: {
   companyId: string;
   studentIds: string[];
   appointmentId?: string | null;
   startsAt: Date;
   endsAt: Date | null;
+  /** REG-1005: quale esame. Default guida (chiamanti di prima). */
+  examType?: string;
   text: { title: string; body: string };
   kind: "exam_scheduled" | "appointment_cancelled" | "appointment_rescheduled";
   reason?: "created" | "time_set" | "time_cleared";
@@ -10649,7 +10678,10 @@ const notifyExamStudents = async ({
     name: string | null;
     email: string | null;
   }): Record<string, string> | null => {
-    const examWhen = describeWhen({ type: "esame", startsAt, endsAt });
+    // REG-1005: i template approvati dicono «esame di guida». Per la teoria
+    // niente WhatsApp finché Meta non approva un template suo: push + email.
+    if (isTheoryExam(examType)) return null;
+    const examWhen = describeWhen({ type: DRIVING_EXAM_TYPE, startsAt, endsAt });
     const nome = firstNameFor(user);
     if (kind === "exam_scheduled") return { nome, quando: examWhen.when };
     if (kind === "appointment_cancelled") {
@@ -10674,6 +10706,7 @@ const notifyExamStudents = async ({
       data: {
         startsAt: startsAt.toISOString(),
         isExam: true,
+        examKind: examKindOf(examType) ?? "driving",
         timeSet: endsAt !== null,
         ...(reason ? { reason } : {}),
         ...(appointmentId ? { appointmentId } : {}),
@@ -10694,21 +10727,26 @@ export const notifyExamStudentsOnCreate = async ({
   studentIds,
   startsAt,
   endsAt,
+  examKind = "driving",
 }: {
   companyId: string;
   studentIds: string[];
   startsAt: Date;
   endsAt: Date | null;
-}) =>
-  notifyExamStudents({
+  examKind?: ExamKind;
+}) => {
+  const examType = examTypeFor(examKind);
+  return notifyExamStudents({
     companyId,
     studentIds,
     startsAt,
     endsAt,
+    examType,
     kind: "exam_scheduled",
     reason: "created",
-    text: examCreatedText({ type: "esame", startsAt, endsAt }),
+    text: examCreatedText({ type: examType, startsAt, endsAt }),
   });
+};
 
 const createExamEventSchema = z.object({
   studentIds: z.array(z.string().uuid()),
@@ -10720,17 +10758,63 @@ const createExamEventSchema = z.object({
   notes: z.string().optional(),
   /** REG-640: esaminatori esterni, nomi liberi. */
   examiners: examinersSchema.optional(),
+  /** REG-1005: quale esame. Assente = guida (client di prima). */
+  kind: z.enum(EXAM_KINDS).optional(),
+  /** REG-1005 (D8): auto dell'esame di guida, facoltativa. Ignorata sulla teoria. */
+  vehicleId: z.string().uuid().optional().nullable(),
 });
+
+/**
+ * REG-1005: controlli comuni a chi crea un esame (titolare dal web, istruttore
+ * dall'app). L'esame di teoria esiste solo con la fase TEORIA accesa; l'auto
+ * dell'esame di guida dev'essere dell'autoscuola, attiva e libera.
+ */
+export async function validateExamExtras(params: {
+  companyId: string;
+  services: unknown;
+  kind: ExamKind;
+  vehicleId: string | null | undefined;
+  startsAt: Date;
+  endsAt: Date | null;
+}): Promise<string | null> {
+  if (params.kind === "theory" && !isTheoryEnabled(normalizeCompanyServices(params.services as never))) {
+    return "L'esame di teoria si usa con la fase Teoria attiva.";
+  }
+  if (params.kind === "theory" || !params.vehicleId) return null;
+  const vehicle = await prisma.autoscuolaVehicle.findFirst({
+    where: { id: params.vehicleId, companyId: params.companyId, status: { not: "inactive" } },
+    select: { id: true },
+  });
+  if (!vehicle) return "Auto non trovata.";
+  if (!params.endsAt) return null;
+  const busy = await prisma.autoscuolaAppointment.findFirst({
+    where: {
+      companyId: params.companyId,
+      vehicleId: params.vehicleId,
+      status: { in: ["scheduled", "confirmed", "proposal", "checked_in"] },
+      startsAt: { lt: params.endsAt },
+      endsAt: { gt: params.startsAt },
+      // Le righe dello stesso esame (un allievo aggiunto dopo) non sono un conflitto.
+      NOT: { type: DRIVING_EXAM_TYPE, startsAt: params.startsAt, endsAt: params.endsAt },
+    },
+    select: { id: true },
+  });
+  return busy ? "L'auto ha già un impegno in quell'orario." : null;
+}
 
 export async function createExamEvent(
   input: z.infer<typeof createExamEventSchema>,
 ) {
   try {
-    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    const context = await requireServiceAccess("AUTOSCUOLE");
+    const { membership } = context;
     if (membership.role !== "admin" && membership.autoscuolaRole !== "OWNER") {
       return { success: false as const, message: "Solo il titolare può creare esami." };
     }
     const payload = createExamEventSchema.parse(input);
+    const kind: ExamKind = payload.kind ?? "driving";
+    const examType = examTypeFor(kind);
+    const isTheory = kind === "theory";
     const companyId = membership.companyId;
     const startsAt = new Date(payload.startsAt);
     const hasTime = Boolean(payload.endsAt);
@@ -10752,10 +10836,22 @@ export async function createExamEvent(
       if (!instr) return { success: false as const, message: "Istruttore non trovato." };
     }
     // REG-585: stessi controlli sugli aggiuntivi. Il principale, se ripetuto,
-    // viene semplicemente scartato invece di dare errore.
-    const coInstructorIds = Array.from(
-      new Set((payload.coInstructorIds ?? []).filter((id) => id !== payload.instructorId)),
-    );
+    // viene semplicemente scartato invece di dare errore. REG-1005: la teoria
+    // ha al più un accompagnatore, niente colleghi.
+    const coInstructorIds = isTheory
+      ? []
+      : Array.from(
+          new Set((payload.coInstructorIds ?? []).filter((id) => id !== payload.instructorId)),
+        );
+    const extrasError = await validateExamExtras({
+      companyId,
+      services: context.company.services,
+      kind,
+      vehicleId: payload.vehicleId,
+      startsAt,
+      endsAt,
+    });
+    if (extrasError) return { success: false as const, message: extrasError };
     if (coInstructorIds.length) {
       if (!payload.instructorId) {
         return {
@@ -10821,7 +10917,7 @@ export async function createExamEvent(
             // Exclude THIS exam's own rows (same slot+instructor): adding a
             // student to an exam the instructor already accompanies — incl. an
             // empty exam's placeholder — is not a real conflict.
-            NOT: { type: "esame", startsAt, endsAt },
+            NOT: { type: examType, startsAt, endsAt },
           },
           select: { id: true },
         });
@@ -10844,16 +10940,21 @@ export async function createExamEvent(
     // when no students were selected (see materializeExamSlot).
     const count = await materializeExamSlot({
       companyId,
+      kind,
+      vehicleId: isTheory ? null : payload.vehicleId ?? null,
       studentIds: payload.studentIds,
       startsAt,
       endsAt,
       instructorId: payload.instructorId ?? null,
       coInstructorIds,
       notes: payload.notes ?? null,
-      examiners: payload.examiners,
+      examiners: isTheory ? [] : payload.examiners,
     });
 
     await invalidateAgendaAndPaymentsCache(companyId);
+    if (payload.studentIds.length) {
+      await syncCaseExamDatesFor(companyId, payload.studentIds);
+    }
 
     // REG-604: «🎓 Esame fissato». Prima di questo, prenotare un esame non
     // mandava niente a nessuno.
@@ -10865,11 +10966,12 @@ export async function createExamEvent(
           studentIds: examStudentIds,
           startsAt,
           endsAt,
+          examKind: kind,
         }),
       );
     }
 
-    return { success: true as const, data: { count } };
+    return { success: true as const, data: { count, kind } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }
@@ -10889,6 +10991,10 @@ const addExamStudentSchema = z.object({
   notes: z.string().optional(),
   /** REG-640: esaminatori esterni, nomi liberi. */
   examiners: examinersSchema.optional(),
+  /** REG-1005: quale esame. Assente = guida. */
+  kind: z.enum(EXAM_KINDS).optional(),
+  /** REG-1005: assente = eredita l'auto dell'esame. */
+  vehicleId: z.string().uuid().optional().nullable(),
 });
 
 export async function addExamStudent(
@@ -10910,8 +11016,11 @@ export async function addExamStudent(
 
     // Consumes a null placeholder for this slot if present (empty exam → first
     // student), otherwise adds a new row alongside the existing participants.
+    const addKind: ExamKind = payload.kind ?? "driving";
     await materializeExamSlot({
       companyId,
+      kind: addKind,
+      vehicleId: payload.vehicleId,
       studentIds: [payload.studentId],
       startsAt: new Date(payload.startsAt),
       endsAt: payload.endsAt ? new Date(payload.endsAt) : null,
@@ -10923,6 +11032,7 @@ export async function addExamStudent(
     });
 
     await invalidateAgendaAndPaymentsCache(companyId);
+    await syncCaseExamDatesFor(companyId, [payload.studentId]);
 
     // REG-604: un allievo aggiunto a un esame già in agenda riceve lo stesso
     // «Esame fissato» di chi c'era dall'inizio — per lui la notizia è nuova.
@@ -10935,6 +11045,7 @@ export async function addExamStudent(
         studentIds: [addedStudentId],
         startsAt: addedStartsAt,
         endsAt: addedEndsAt,
+        examKind: addKind,
       }),
     );
 
@@ -10952,13 +11063,14 @@ export async function removeExamStudent(appointmentId: string) {
     }
 
     const appt = await prisma.autoscuolaAppointment.findFirst({
-      where: { id: appointmentId, companyId: membership.companyId, type: "esame" },
+      where: { id: appointmentId, companyId: membership.companyId, type: { in: [...ANY_EXAM_TYPES] } },
       select: { id: true, studentId: true, startsAt: true, endsAt: true, type: true },
     });
     if (!appt) return { success: false as const, message: "Appuntamento esame non trovato." };
 
     await prisma.autoscuolaAppointment.delete({ where: { id: appointmentId } });
     await invalidateAgendaAndPaymentsCache(membership.companyId);
+    await syncCaseExamDatesFor(membership.companyId, [appt.studentId]);
 
     // REG-604: la riga viene cancellata davvero (hard delete), e prima di oggi
     // l'allievo non lo sapeva. Dal suo punto di vista l'esame è annullato.
@@ -10971,6 +11083,7 @@ export async function removeExamStudent(appointmentId: string) {
           studentIds: [removedStudentId],
           startsAt: appt.startsAt,
           endsAt: appt.endsAt,
+          examType: appt.type,
           kind: "appointment_cancelled",
           text: cancelledText(appt),
         }),
@@ -11018,7 +11131,7 @@ export async function updateExamInstructor(
         where: {
           id: { in: payload.appointmentIds },
           companyId,
-          type: "esame",
+          type: { in: [...ANY_EXAM_TYPES] },
           OR: [
             { instructorId: ownInstructorId },
             { coInstructors: { some: { instructorId: ownInstructorId } } },
@@ -11034,7 +11147,7 @@ export async function updateExamInstructor(
       // lista degli accompagnatori.
       if (payload.instructorId !== undefined) {
         const principal = await prisma.autoscuolaAppointment.findFirst({
-          where: { id: { in: payload.appointmentIds }, companyId, type: "esame" },
+          where: { id: { in: payload.appointmentIds }, companyId, type: { in: [...ANY_EXAM_TYPES] } },
           select: { instructorId: true },
         });
         if (principal && payload.instructorId !== principal.instructorId) {
@@ -11052,6 +11165,16 @@ export async function updateExamInstructor(
           );
 
     if (coInstructorIds?.length) {
+      // REG-1005: l'esame di teoria ha al più un accompagnatore.
+      const theoryRows = await prisma.autoscuolaAppointment.count({
+        where: { id: { in: payload.appointmentIds }, companyId, type: THEORY_EXAM_TYPE },
+      });
+      if (theoryRows) {
+        return {
+          success: false as const,
+          message: "L'esame di teoria ha un solo accompagnatore.",
+        };
+      }
       const found = await prisma.autoscuolaInstructor.findMany({
         where: { id: { in: coInstructorIds }, companyId, status: { not: "inactive" } },
         select: { id: true },
@@ -11063,7 +11186,7 @@ export async function updateExamInstructor(
 
     await prisma.$transaction(async (tx) => {
       await tx.autoscuolaAppointment.updateMany({
-        where: { id: { in: payload.appointmentIds }, companyId, type: "esame" },
+        where: { id: { in: payload.appointmentIds }, companyId, type: { in: [...ANY_EXAM_TYPES] } },
         data: { instructorId: payload.instructorId ?? null },
       });
       if (coInstructorIds === null) {
@@ -11071,7 +11194,7 @@ export async function updateExamInstructor(
         // dei colleghi va tolto dal join: se no comparirebbe due volte.
         if (payload.instructorId) {
           const own = await tx.autoscuolaAppointment.findMany({
-            where: { id: { in: payload.appointmentIds }, companyId, type: "esame" },
+            where: { id: { in: payload.appointmentIds }, companyId, type: { in: [...ANY_EXAM_TYPES] } },
             select: { id: true },
           });
           await tx.autoscuolaAppointmentInstructor.deleteMany({
@@ -11085,7 +11208,7 @@ export async function updateExamInstructor(
       }
       // Le righe sono una per allievo: il join va riscritto su tutte.
       const rows = await tx.autoscuolaAppointment.findMany({
-        where: { id: { in: payload.appointmentIds }, companyId, type: "esame" },
+        where: { id: { in: payload.appointmentIds }, companyId, type: { in: [...ANY_EXAM_TYPES] } },
         select: { id: true },
       });
       await tx.autoscuolaAppointmentInstructor.deleteMany({
@@ -11151,17 +11274,21 @@ export async function updateExamTime(
       where: {
         id: { in: payload.appointmentIds },
         companyId: membership.companyId,
-        type: "esame",
+        type: { in: [...ANY_EXAM_TYPES] },
       },
       select: { id: true, studentId: true, startsAt: true, endsAt: true, type: true },
     });
 
     await prisma.autoscuolaAppointment.updateMany({
-      where: { id: { in: payload.appointmentIds }, companyId: membership.companyId, type: "esame" },
+      where: { id: { in: payload.appointmentIds }, companyId: membership.companyId, type: { in: [...ANY_EXAM_TYPES] } },
       data: { startsAt, endsAt },
     });
 
     await invalidateAgendaAndPaymentsCache(membership.companyId);
+    await syncCaseExamDatesFor(
+      membership.companyId,
+      before.map((row) => row.studentId),
+    );
 
     const companyId = membership.companyId;
     const changed = before.filter(
@@ -11178,7 +11305,7 @@ export async function updateExamTime(
           // definito, orario ritirato, o spostamento vero. E restituisce
           // `null` quando le due etichette coincidono — cambiata solo la
           // durata, o esame senza orario rimasto nello stesso giorno.
-          const text = movedText(row, { type: "esame", startsAt, endsAt });
+          const text = movedText(row, { type: row.type, startsAt, endsAt });
           if (!text) continue;
           const wasTimeless = row.endsAt === null;
           await notifyExamStudents({
@@ -11187,6 +11314,7 @@ export async function updateExamTime(
             appointmentId: row.id,
             startsAt,
             endsAt,
+            examType: row.type,
             kind: wasTimeless && endsAt ? "exam_scheduled" : "appointment_rescheduled",
             reason: wasTimeless && endsAt ? "time_set" : undefined,
             text,
@@ -11206,6 +11334,8 @@ const updateExamDetailsSchema = z.object({
   notes: z.string().max(2000).nullable().optional(),
   /** REG-640: assente = non toccarli. */
   examiners: examinersSchema.optional(),
+  /** REG-1005 (D8): auto dell'esame di guida. Assente = non toccarla, null = toglila. */
+  vehicleId: z.string().uuid().nullable().optional(),
 });
 
 /**
@@ -11225,17 +11355,42 @@ export async function updateExamDetails(
       return { success: false as const, message: "Operazione non consentita." };
     }
     const payload = updateExamDetailsSchema.parse(input);
-    const data: Prisma.AutoscuolaAppointmentUpdateManyMutationInput = {};
+    const data: Prisma.AutoscuolaAppointmentUncheckedUpdateManyInput = {};
     if (payload.notes !== undefined) {
       data.notes = payload.notes?.trim() ? payload.notes.trim() : null;
     }
     if (payload.examiners !== undefined) {
       data.examiners = normalizeExaminers(payload.examiners);
     }
+    if (payload.vehicleId !== undefined) {
+      const rows = await prisma.autoscuolaAppointment.findMany({
+        where: {
+          id: { in: payload.appointmentIds },
+          companyId: membership.companyId,
+          type: { in: [...ANY_EXAM_TYPES] },
+        },
+        select: { type: true, startsAt: true, endsAt: true },
+      });
+      if (rows.some((row) => !isDrivingExam(row.type))) {
+        return { success: false as const, message: "L'auto si registra solo sull'esame di guida." };
+      }
+      if (payload.vehicleId && rows[0]) {
+        const error = await validateExamExtras({
+          companyId: membership.companyId,
+          services: null,
+          kind: "driving",
+          vehicleId: payload.vehicleId,
+          startsAt: rows[0].startsAt,
+          endsAt: rows[0].endsAt,
+        });
+        if (error) return { success: false as const, message: error };
+      }
+      data.vehicleId = payload.vehicleId;
+    }
     if (!Object.keys(data).length) return { success: true as const };
 
     await prisma.autoscuolaAppointment.updateMany({
-      where: { id: { in: payload.appointmentIds }, companyId: membership.companyId, type: "esame" },
+      where: { id: { in: payload.appointmentIds }, companyId: membership.companyId, type: { in: [...ANY_EXAM_TYPES] } },
       data,
     });
 
@@ -11297,18 +11452,40 @@ export async function cancelExamEvent(appointmentIds: string[]) {
       where: {
         id: { in: appointmentIds },
         companyId: membership.companyId,
-        type: "esame",
+        type: { in: [...ANY_EXAM_TYPES] },
         status: { not: "cancelled" },
       },
-      select: { id: true, studentId: true, startsAt: true, endsAt: true, type: true },
+      select: {
+        id: true,
+        studentId: true,
+        startsAt: true,
+        endsAt: true,
+        type: true,
+        examOutcome: true,
+      },
     });
 
+    // REG-1005 (1.6): un esame con un esito non si annulla. L'esito è un fatto
+    // (idoneo, respinto, assente) e ha già spostato fase, foglio rosa e
+    // tentativi: prima si toglie l'esito, poi si annulla. Caso nato in prod
+    // (Scuola Guida Ricca, esame annullato con esito idoneo).
+    if (rows.some((row) => row.examOutcome)) {
+      return {
+        success: false as const,
+        message: "C'è già un esito: toglilo prima di annullare l'esame.",
+      };
+    }
+
     await prisma.autoscuolaAppointment.updateMany({
-      where: { id: { in: appointmentIds }, companyId: membership.companyId, type: "esame" },
+      where: { id: { in: appointmentIds }, companyId: membership.companyId, type: { in: [...ANY_EXAM_TYPES] } },
       data: { status: "cancelled", cancelledAt: new Date(), cancelledByUserId: membership.userId },
     });
 
     await invalidateAgendaAndPaymentsCache(membership.companyId);
+    await syncCaseExamDatesFor(
+      membership.companyId,
+      rows.map((row) => row.studentId),
+    );
 
     // Solo gli esami futuri: annullare a posteriori un esame già svolto è una
     // correzione di registro, e avvisare l'allievo lo confonderebbe.
@@ -11325,6 +11502,7 @@ export async function cancelExamEvent(appointmentIds: string[]) {
             appointmentId: row.id,
             startsAt: row.startsAt,
             endsAt: row.endsAt,
+            examType: row.type,
             kind: "appointment_cancelled",
             text: cancelledText(row),
           });

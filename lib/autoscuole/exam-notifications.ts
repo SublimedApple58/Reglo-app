@@ -1,4 +1,8 @@
-import { isAnyExam } from "@/lib/autoscuole/exam-kind";
+import { DRIVING_EXAM_TYPE, isAnyExam, isTheoryExam } from "@/lib/autoscuole/exam-kind";
+
+/** Senza tipo vale l'esame di guida (chiamanti di prima di REG-1005). */
+const examNounOf = (type: string | null | undefined) =>
+  isTheoryExam(type) ? "esame di teoria" : "esame di guida";
 /**
  * I testi delle comunicazioni su guide ed esami (REG-604).
  *
@@ -58,15 +62,17 @@ export const formatTimeShort = (when: Date) =>
  */
 export const describeWhen = (appointment: AppointmentLike) => {
   const isExam = isExamType(appointment.type);
+  // REG-1005: «esame di teoria» o «esame di guida», mai «esame» da solo.
+  const examNoun = isTheoryExam(appointment.type) ? "esame di teoria" : "esame di guida";
   const timeKnown = hasDefinedTime(appointment);
   const dateLabel = formatDateLong(appointment.startsAt);
   return {
     isExam,
     timeKnown,
-    /** «esame di guida» | «guida» */
-    noun: isExam ? "esame di guida" : "guida",
-    /** «il tuo esame di guida» | «la tua guida» */
-    subject: isExam ? "il tuo esame di guida" : "la tua guida",
+    /** «esame di guida» | «esame di teoria» | «guida» */
+    noun: isExam ? examNoun : "guida",
+    /** «il tuo esame di guida» | «il tuo esame di teoria» | «la tua guida» */
+    subject: isExam ? `il tuo ${examNoun}` : "la tua guida",
     /** «martedì 14 ottobre alle 09:00» | «martedì 14 ottobre» */
     when: timeKnown
       ? `${dateLabel} alle ${formatTimeShort(appointment.startsAt)}`
@@ -97,10 +103,12 @@ export type NotificationText = { title: string; body: string };
 // ---------------------------------------------------------------------------
 
 export const examCreatedText = (appointment: AppointmentLike): NotificationText => {
-  const { when, timeKnown } = describeWhen({ ...appointment, type: "esame" });
+  // Senza tipo vale l'esame di guida, come prima di REG-1005.
+  const type = isExamType(appointment.type) ? appointment.type : DRIVING_EXAM_TYPE;
+  const { when, timeKnown, subject } = describeWhen({ ...appointment, type });
   return {
     title: "🎓 Esame fissato",
-    body: `Il tuo esame di guida è fissato per ${when}. ${examTail(timeKnown)}`,
+    body: `${capitalize(subject)} è fissato per ${when}. ${examTail(timeKnown)}`,
   };
 };
 
@@ -111,10 +119,11 @@ export const examCreatedText = (appointment: AppointmentLike): NotificationText 
 export const examTimeSetText = (appointment: {
   startsAt: Date;
   endsAt: Date;
+  type?: string | null;
 }): NotificationText => ({
   title: "🎓 Orario dell'esame definito",
   body:
-    `L'orario del tuo esame di guida di ${formatDateLong(appointment.startsAt)} ` +
+    `L'orario del tuo ${examNounOf(appointment.type)} di ${formatDateLong(appointment.startsAt)} ` +
     `è stato definito: alle ${formatTimeShort(appointment.startsAt)}. ` +
     examTail(true),
 });
@@ -122,10 +131,11 @@ export const examTimeSetText = (appointment: {
 /** L'orario c'era e non c'è più: va detto, altrimenti l'allievo resta con il vecchio. */
 export const examTimeClearedText = (appointment: {
   startsAt: Date;
+  type?: string | null;
 }): NotificationText => ({
   title: "🎓 Orario dell'esame da definire",
   body:
-    `L'orario del tuo esame di guida di ${formatDateLong(appointment.startsAt)} ` +
+    `L'orario del tuo ${examNounOf(appointment.type)} di ${formatDateLong(appointment.startsAt)} ` +
     `è da definire: te lo comunicherà l'autoscuola.`,
 });
 
@@ -163,14 +173,14 @@ export const movedText = (
 
   // Da senza-orario a con-orario, stesso giorno: è l'orario che arriva.
   if (!from.timeKnown && to.timeKnown && from.dateLabel === to.dateLabel && to.isExam) {
-    return examTimeSetText({ startsAt: after.startsAt, endsAt: after.endsAt! });
+    return examTimeSetText({ startsAt: after.startsAt, endsAt: after.endsAt!, type: after.type });
   }
 
   if (to.isExam) {
     const tail = to.timeKnown ? "" : ` ${examTail(false)}`;
     return {
       title: "🎓 Esame spostato",
-      body: `Il tuo esame di guida di ${from.when} è stato spostato a ${to.when}.${tail}`,
+      body: `${capitalize(to.subject)} di ${from.when} è stato spostato a ${to.when}.${tail}`,
     };
   }
 
