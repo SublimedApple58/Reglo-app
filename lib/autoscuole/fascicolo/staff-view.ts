@@ -114,6 +114,12 @@ export type FascicoloRow = {
   value: string | null;
   /** Valore in nero: tocca alla segreteria (o è scaduto). */
   strong: boolean;
+  /**
+   * Cosa manca: `all` = la voce intera, `part` = una parte (la firma senza la
+   * foto, il luogo di nascita). Fuori dal fascicolo pieno (piano 012, «non
+   * disturbarli») le voci che mancano e non sono chieste non si mostrano.
+   */
+  missing?: "all" | "part";
   thumb: { url: string | null; shape: "card" | "round" } | null;
   /** La voce che la riga apre. */
   entry: string | null;
@@ -152,7 +158,16 @@ export type StaffFascicolo = {
    */
   activation: { canActivate: boolean; canDeactivate: boolean; line: string | null };
   /** Piano 012: le richieste vive, dalla più vecchia (aperte o rifatte e da confermare). */
-  requests: Array<{ target: string; name: string; kind: RedoKind; state: "open" | "resubmitted"; message: string; requestedOn: string }>;
+  requests: Array<{
+    target: string;
+    name: string;
+    kind: RedoKind;
+    state: "open" | "resubmitted";
+    message: string;
+    requestedOn: string;
+    /** La voce che la riga apre (conferma, «Chiedi di rifare», ritiro): `null` se non c'è. */
+    entry: string | null;
+  }>;
   /** Piano 012: le voci che si possono scegliere nell'attivazione parziale (senza richiesta aperta). */
   askable: Array<{ target: string; name: string; present: boolean }>;
   /** Quante cose restano all'allievo: la scheda web le conta soltanto, l'elenco è già nelle righe. */
@@ -313,12 +328,12 @@ const ENTRY_NAMES: Record<string, string> = {
 };
 
 const ENTRY_CTA: Record<string, string> = {
-  health_card: "Guarda la tessera",
-  identity: "Guarda il documento",
-  residence_permit: "Guarda il permesso",
-  medical: "Guarda il certificato",
-  photo: "Guarda la foto",
-  guardian: "Guarda la firma",
+  health_card: "Conferma la tessera",
+  identity: "Conferma il documento",
+  residence_permit: "Conferma il permesso",
+  medical: "Conferma il certificato",
+  photo: "Conferma la foto",
+  guardian: "Conferma la firma",
 };
 
 /* ------------------------------------------------------------ costruzione */
@@ -842,7 +857,11 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   };
 
   /* ------------------------------------------------------------- righe */
-  const missingValue = (text = "Manca"): Pick<FascicoloRow, "value" | "strong"> => ({ value: text, strong: false });
+  const missingValue = (text = "Manca", part = false): Pick<FascicoloRow, "value" | "strong" | "missing"> => ({
+    value: text,
+    strong: false,
+    missing: part ? "part" : "all",
+  });
   const confirmValue = (text = "Da confermare"): Pick<FascicoloRow, "value" | "strong"> => ({ value: text, strong: true });
   const noValue: Pick<FascicoloRow, "value" | "strong"> = { value: null, strong: false };
 
@@ -864,7 +883,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       f.birthDate ? (born === "Nascita" ? `Nascita, ${italianDate(f.birthDate)}` : `${born} il ${italianDate(f.birthDate)}`) : "Data e luogo di nascita",
       birthPlaceText ? `a ${birthPlaceText}` : null,
       !f.birthDate || !birthPlaceText
-        ? missingValue()
+        ? missingValue("Manca", Boolean(f.birthDate))
         : dataReview
           ? confirmValue()
           : input.personalConfirmedBySchool || health?.status === "ok"
@@ -935,11 +954,11 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       !photo.present && !signature.present
         ? missingValue("Mancano")
         : !photo.present
-          ? missingValue("Manca la foto")
+          ? missingValue("Manca la foto", true)
           : photoNeeds
             ? confirmValue()
             : !signature.present
-              ? missingValue("Manca la firma")
+              ? missingValue("Manca la firma", true)
               : noValue,
       { url: photo.url, shape: "round" },
       entries.photo ? "photo" : null,
@@ -1027,6 +1046,21 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         : "Il fascicolo non è completo.";
   };
 
+  /** La voce di una richiesta: foto e firma stanno insieme, il certificato è `medical`. */
+  const entryOfTarget = (target: string): string | null => {
+    const key = target === "signature" ? "photo" : target === "medical_certificate" ? "medical" : target;
+    return entries[key] ? key : null;
+  };
+  /**
+   * Piano 012, «non disturbarli»: fuori dal fascicolo pieno restano le voci
+   * chieste (in attesa o da confermare) e ciò che l'allievo ha già, senza
+   * allarmi. Ciò che manca e nessuno ha chiesto non si mostra.
+   */
+  const calm = (rows: FascicoloRow[]): FascicoloRow[] =>
+    scope === "full"
+      ? rows
+      : rows.flatMap((r) => (!r.missing || r.sentBack || r.strong ? [r] : r.missing === "part" ? [{ ...r, value: null }] : []));
+
   let lead: FascicoloLead;
   if (reviews.length) {
     const first = reviews[0];
@@ -1044,7 +1078,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
           ? `${dataIssues[0].message}${missing.length ? "" : " Il resto è a posto."}`
           : (entries[first].note ?? `${firstName} l'ha caricata dall'app: guardala accanto ai dati.`)
         : `${upperFirst(joinList(reviews.map((key) => ENTRY_NAMES[key] ?? lowerFirst(entries[key].title))))}.`,
-      cta: ENTRY_CTA[first] ?? "Guarda il documento",
+      cta: ENTRY_CTA[first] ?? "Conferma il documento",
       entry: first,
     };
   } else if (awaitingGo) {
@@ -1095,11 +1129,12 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         state: r.state,
         message: r.message,
         requestedOn: dayLabel(romeDay(r.requestedAt), today),
+        entry: entryOfTarget(r.target),
       })),
     askable,
     todoCount: { load: toLoad, redo: sentBack.length },
     missingTitles: [...todo.filter((i) => i.redo.length === 0), ...waiting].map((i) => i.title),
-    sections: { data, documents: docRows.map(followEntry), signatures: signatures.map(followEntry) },
+    sections: { data: calm(data), documents: calm(docRows.map(followEntry)), signatures: calm(signatures.map(followEntry)) },
     entries,
     reviews,
     missing,
@@ -1142,9 +1177,9 @@ function row(
   id: string,
   label: string,
   description: string | null,
-  state: Pick<FascicoloRow, "value" | "strong">,
+  state: Pick<FascicoloRow, "value" | "strong" | "missing">,
   thumb: FascicoloRow["thumb"] = null,
   entry: string | null = null,
 ): FascicoloRow {
-  return { id, label, description, value: state.value, strong: state.strong, thumb, entry };
+  return { id, label, description, value: state.value, strong: state.strong, ...(state.missing ? { missing: state.missing } : {}), thumb, entry };
 }

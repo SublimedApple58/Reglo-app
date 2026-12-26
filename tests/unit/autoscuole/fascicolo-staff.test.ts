@@ -153,7 +153,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
   it("codice fiscale che non torna col luogo: un dato da confermare sulla tessera", () => {
     // Stesso allievo, ma nel codice c'è Milano (F205) invece di Roma.
     const view = buildStaffFascicolo(input({}, { ...LUCA, taxCode: "RSSLCU04P03F205I" }));
-    expect(view.lead).toMatchObject({ kind: "review", title: "Un dato da confermare", cta: "Guarda la tessera", entry: "health_card" });
+    expect(view.lead).toMatchObject({ kind: "review", title: "Un dato da confermare", cta: "Conferma la tessera", entry: "health_card" });
     expect(view.sections.data.find((r) => r.id === "birth")).toMatchObject({ value: "Da confermare", strong: true });
     const entry = view.entries.health_card;
     expect(entry.review).toBe("todo");
@@ -171,7 +171,7 @@ describe("fascicolo per la segreteria (REG-865)", () => {
   it("foto da verificare: una voce da confermare, come il certificato", () => {
     const view = buildStaffFascicolo(input({ photo: { url: null, present: true, verifiedAt: null, verifiedBy: null } }));
     expect(view.reviews).toEqual(["photo"]);
-    expect(view.lead).toMatchObject({ kind: "review", title: "Foto da confermare", cta: "Guarda la foto" });
+    expect(view.lead).toMatchObject({ kind: "review", title: "Foto da confermare", cta: "Conferma la foto" });
     expect(view.sections.documents.find((r) => r.id === "photo")).toMatchObject({ value: "Da confermare", strong: true });
     expect(view.entries.photo.action).toEqual({ kind: "photo" });
   });
@@ -186,6 +186,66 @@ describe("fascicolo per la segreteria (REG-865)", () => {
     expect(view.reviews).toEqual(["identity", "photo"]);
     expect(view.lead).toMatchObject({ kind: "review", title: "2 voci da confermare", entry: "identity" });
     expect(view.reviewSummary).toBe("Documento d'identità e foto da confermare");
+  });
+
+  describe("già iscritto «non disturbarli» con richieste (piano 012)", () => {
+    const LONE: PersonalDataRow = { ...LUCA, taxCode: null, birthMunicipalityCode: null, birthProvince: null };
+    const photoAsked = {
+      target: "photo" as const,
+      kind: "redo" as const,
+      state: "resubmitted" as const,
+      reasons: [],
+      note: null,
+      message: "Foto da rifare.",
+      requestedAt: new Date("2026-12-09T08:00:00Z"),
+      requestedById: "staff-1",
+      requestedBy: "Marta",
+    };
+    const view = buildStaffFascicolo(
+      input(
+        {
+          student: { id: "stu-1", name: "Luca Rossi", firstName: "Luca", phase: "PRATICA", dossier: { active: false, toggle: true, activatedOn: null, activatedBy: null } },
+          documents: [doc("identity", "identity", "missing"), doc("health_card", "health_card", "ok")],
+          medical: null,
+          photo: { url: "https://example.test/p.jpg", present: true, verifiedAt: null, verifiedBy: null },
+          signature: { url: null, present: false },
+          contract: { signedAt: null, docs: [] },
+          redos: [photoAsked],
+        },
+        LONE,
+      ),
+    );
+
+    it("la richiesta apre la sua voce e la protagonista la fa confermare", () => {
+      expect(view.scope).toBe("requests");
+      expect(view.requests).toEqual([expect.objectContaining({ target: "photo", state: "resubmitted", entry: "photo" })]);
+      expect(view.lead).toMatchObject({ kind: "review", cta: "Conferma la foto", entry: "photo" });
+    });
+
+    it("niente «Manca» su ciò che non è stato chiesto: resta ciò che ha, senza allarmi", () => {
+      const all = [...view.sections.data, ...view.sections.documents, ...view.sections.signatures];
+      expect(all.map((r) => r.value)).not.toContain("Manca");
+      expect(all.map((r) => r.id)).not.toContain("taxCode");
+      expect(all.map((r) => r.id)).not.toContain("identity");
+      expect(all.map((r) => r.id)).not.toContain("contract");
+      // la data di nascita c'è, il luogo no: riga tenuta, senza valore
+      expect(view.sections.data.find((r) => r.id === "birth")).toMatchObject({ value: null });
+      // la foto richiesta resta, da confermare (la firma mancante non è un allarme)
+      expect(view.sections.documents.find((r) => r.id === "photo")).toMatchObject({ value: "Da confermare", strong: true });
+      expect(view.sections.documents.find((r) => r.id === "health_card")).toBeTruthy();
+    });
+
+    it("col fascicolo attivato tutto resta come prima", () => {
+      const full = buildStaffFascicolo(
+        input(
+          { documents: [doc("identity", "identity", "missing"), doc("health_card", "health_card", "ok")], contract: { signedAt: null, docs: [] } },
+          LONE,
+        ),
+      );
+      expect(full.scope).toBe("full");
+      expect(full.sections.data.find((r) => r.id === "taxCode")).toMatchObject({ value: "Manca" });
+      expect(full.sections.documents.find((r) => r.id === "identity")).toMatchObject({ value: "Manca" });
+    });
   });
 
   describe("carica e sostituisci (REG-965)", () => {

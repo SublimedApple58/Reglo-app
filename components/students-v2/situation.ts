@@ -68,8 +68,11 @@ export type HeroKind =
   | "licensed";
 
 export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz";
-/** Navigazioni: solo nei passi. */
-export type HeroAction = Exclude<SituationAction, "entry" | "agenda" | "dossier" | "quiz">;
+/**
+ * Navigazioni: solo nei passi. «entry» no: apre la conferma della voce
+ * (conferma o chiedi di rifare), è l'azione vera della protagonista «da confermare».
+ */
+export type HeroAction = Exclude<SituationAction, "agenda" | "dossier" | "quiz">;
 export type StepKind = "review" | "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
 
 export type Situation = {
@@ -105,8 +108,8 @@ export function studentSituation(i: SituationInput): Situation {
   let hero: Situation["hero"];
 
   if (dossier?.lead === "review") {
-    hero = { kind: "review", action: null };
-    steps.push({ kind: "review", action: "entry" });
+    // L'azione è nella protagonista («Conferma la foto»): niente passo doppio.
+    hero = { kind: "review", action: "entry" };
     if (dossier.awaitingGo) steps.push({ kind: "missing", action: "dossier" }, { kind: "go", action: goAction });
   } else if (dossier?.awaitingGo) {
     hero = { kind: "go", action: goAction };

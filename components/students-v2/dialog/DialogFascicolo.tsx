@@ -134,13 +134,21 @@ export function FascicoloTab({
         <p className={t.stateText}>{activation.line ?? "L'app gli chiede tutto il fascicolo."}</p>
       ) : (
         <div>
+          {/* Ogni richiesta apre la sua voce: conferma o «Chiedi di rifare» se è tornata, ritiro se si aspetta. */}
           {view.requests.map((r) => (
-            <div key={r.target} className={cn(t.item, t.itemStatic)}>
+            <button
+              key={r.target}
+              type="button"
+              className={cn(t.item, !r.entry && t.itemStatic)}
+              onClick={r.entry ? () => onEntry(r.entry!) : undefined}
+              tabIndex={r.entry ? 0 : -1}
+              data-testid="fascicolo-request"
+            >
               <span>{r.name}</span>
               <span className={cn(r.state === "resubmitted" && t.todo)}>
                 {r.state === "resubmitted" ? "Da confermare" : `${r.kind === "missing" ? "Da caricare" : "Da rifare"} · ${r.requestedOn}`}
               </span>
-            </div>
+            </button>
           ))}
         </div>
       )}
@@ -164,20 +172,28 @@ export function FascicoloTab({
     </section>
   ) : null;
   const foot = view.revokedLine || view.canRevoke;
+  // Fuori dal fascicolo pieno (piano 012) le righe sono solo ciò che è chiesto o che ha già: una sezione può restare vuota.
+  const docs = [...sections.documents, ...sections.signatures];
 
   return (
     <div className={t.pane}>
       {state}
-      <div className={t.cols}>
-        <section>
-          <h3 className={t.colTitle}>Dati</h3>
-          {sections.data.map(row)}
-        </section>
-        <section>
-          <h3 className={t.colTitle}>Documenti e firme</h3>
-          {[...sections.documents, ...sections.signatures].map(row)}
-        </section>
-      </div>
+      {(sections.data.length > 0 || docs.length > 0) && (
+        <div className={t.cols}>
+          {sections.data.length > 0 && (
+            <section>
+              <h3 className={t.colTitle}>Dati</h3>
+              {sections.data.map(row)}
+            </section>
+          )}
+          {docs.length > 0 && (
+            <section>
+              <h3 className={t.colTitle}>Documenti e firme</h3>
+              {docs.map(row)}
+            </section>
+          )}
+        </div>
+      )}
 
       {foot && (
         <div className={t.foot}>

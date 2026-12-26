@@ -32,10 +32,10 @@ describe("il punto della situazione dell'allievo", () => {
     }
   });
 
-  it("un documento da controllare viene prima del via", () => {
+  it("un documento da controllare viene prima del via, e la protagonista lo fa confermare", () => {
     const s = run({ phase: "AWAITING", gestionale: true, dossier: { ...dossier, lead: "review" } });
-    expect(s.hero).toEqual({ kind: "review", action: null });
-    expect(kinds(s)).toEqual(["review", "missing", "go"]);
+    expect(s.hero).toEqual({ kind: "review", action: "entry" });
+    expect(kinds(s)).toEqual(["missing", "go"]);
   });
 
   it("chi parte da Teoria senza licenze libere: il via resterebbe spento, si propone il Foglio rosa", () => {
@@ -44,7 +44,7 @@ describe("il punto della situazione dell'allievo", () => {
   });
 
   it("la protagonista non naviga mai: solo azioni vere o nessuna CTA", () => {
-    const nav = ["entry", "agenda", "dossier", "quiz"];
+    const nav = ["agenda", "dossier", "quiz"];
     const bools = [true, false];
     for (const phase of ["AWAITING", "TEORIA", "PRATICA", "PATENTATO"] as const)
       for (const lead of [null, "review", "go", "missing", "complete"] as const)
