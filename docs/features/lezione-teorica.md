@@ -4,10 +4,12 @@
 Nuovo tipo di evento in agenda: un blocco legato a un istruttore che occupa una
 fascia oraria e la rende **indisponibile in modo duro**. In quella fascia gli
 allievi non vedono slot prenotabili e non è possibile inserire guide, esami o
-guide di gruppo sovrapposte per quell'istruttore. Si crea **solo da web app**
-(titolare/segreteria) da due punti: il menu **＋** in alto a destra e il popover
-di **prenotazione veloce** (clic sulla colonna dell'istruttore). Ha durata
-(`DurationField`) e ricorrenza settimanale, niente allievi/argomento/note.
+guide di gruppo sovrapposte per quell'istruttore. Si crea dal web (Agenda v3:
+«Nuovo blocco» → «Lezione teorica») e dall'app (istruttore per sé, titolare per
+chiunque). Ha durata, ricorrenza settimanale e descrizione facoltativa.
+
+**Presenti (REG-1004)**: si segnano in creazione e nel pannello della lezione,
+e il QR del quiz in Aula li propone. Vedi `features/presenze-teoria.md`.
 
 ## Data model
 Riusa `AutoscuolaInstructorBlock` (stessa tabella di Malattia/Ferie/blocco
@@ -53,7 +55,7 @@ delete (istruttore solo i propri, titolare tutti). Esposto anche via
     generico.
 
 ## Colour palette (shared web ↔ mobile)
-Indaco: sfondo `#E6E9FF`, testo `#3730a3`, accento `#4F46E5`. Su **web** con
+(Storico: oggi web v3 e mobile sono neutri.) Indaco: sfondo `#E6E9FF`, testo `#3730a3`, accento `#4F46E5`. Su **web** con
 righe diagonali (hatch CSS, `repeating-linear-gradient`); su **mobile** tinta
 piena (RN non ha il pattern a righe). Distinta dalle tinte già in uso: esame
 `#F5F0FF`, gruppo auto `#ECFDF5`, gruppo moto `#FFEDD5`, blocco generico grigio.

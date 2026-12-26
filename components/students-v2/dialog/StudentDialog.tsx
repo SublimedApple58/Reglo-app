@@ -1458,6 +1458,7 @@ export function StudentDialog({
   const meta = `${PHASE_LABEL[phase]} · ${licenseLine(license)}`;
   const readiness = quizData.data?.detail && (hasSeat || quizData.data.detail.hasQuizAccess) && situation.showQuiz ? quizData.data.detail.readinessScore : null;
 
+  const hasTheoryLessons = (quizData.data?.theoryLessons?.length ?? 0) > 0;
   /* ── UN solo stato di caricamento: la scheda entra quando c'è tutto, e poi resta ── */
   const loaded =
     Boolean(profile && boot) &&
@@ -1827,7 +1828,8 @@ export function StudentDialog({
         </>
       ),
     }] : []),
-    ...(situation.showQuiz || (!ready && picked === "quiz")
+    // REG-1004: anche chi non fa quiz ma ha seguito lezioni di teoria (il tab mostra solo quelle)
+    ...(situation.showQuiz || hasTheoryLessons || (!ready && picked === "quiz")
       ? [
           {
             key: "quiz" as const,
@@ -1837,6 +1839,7 @@ export function StudentDialog({
                 quiz={quizData}
                 firstName={firstName}
                 theoryEnabled={theoryEnabled}
+                onlyTheoryLessons={!situation.showQuiz && hasTheoryLessons}
                 hasSeat={hasSeat}
                 onSala={() => push({ k: "sala" })}
                 canGrant={situation.canGrantSeat}

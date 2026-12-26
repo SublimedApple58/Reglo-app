@@ -83,14 +83,16 @@ const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
  * REG-1004 — «Lezioni di teoria»: le presenze confermate, in sola lettura (si cambiano
  * dalla lezione in agenda). Le ultime tre, poi «Vedi tutte» allarga sul posto.
  */
-function TheoryLessons({ lessons }: { lessons: TheoryLesson[] }) {
+function TheoryLessons({ lessons, first = false }: { lessons: TheoryLesson[]; first?: boolean }) {
   const [all, setAll] = React.useState(false);
   if (!lessons.length) return null;
   const now = new Date().getFullYear();
   const shown = all ? lessons : lessons.slice(0, 3);
   return (
     <>
-      <h3 className={t.qzTitle}>Lezioni di teoria · {lessons.length}</h3>
+      <h3 className={t.qzTitle} style={first ? { marginTop: 0 } : undefined}>
+        Lezioni di teoria · {lessons.length}
+      </h3>
       <DataList>
         {shown.map((l) => {
           const a = new Date(l.startsAt);
@@ -126,8 +128,11 @@ export function QuizTab({
   onGrantSeat,
   granting,
   canGrant,
+  onlyTheoryLessons = false,
 }: {
   quiz: Quiz;
+  /** REG-1004: l'allievo non fa quiz ma ha seguito lezioni di teoria: il tab mostra solo quelle. */
+  onlyTheoryLessons?: boolean;
   firstName: string;
   /** null finché non si sa (skeleton). */
   theoryEnabled: boolean | null;
@@ -141,6 +146,12 @@ export function QuizTab({
   const { data } = quiz;
   const d = data?.detail ?? null;
 
+  if (onlyTheoryLessons || (theoryEnabled === false && data?.theoryLessons?.length))
+    return (
+      <div className={cn(t.pane, t.qzFade)}>
+        <TheoryLessons first lessons={data?.theoryLessons ?? []} />
+      </div>
+    );
   if (theoryEnabled === false)
     return (
       <div className={t.pane}>

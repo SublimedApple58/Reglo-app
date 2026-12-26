@@ -164,7 +164,7 @@ export async function readTheoryLessonAttendance(companyId: string, blockId: str
       markedBy: a.markedByUserId ? { id: a.markedByUserId, name: markerName.get(a.markedByUserId) ?? "" } : null,
       markedAt: a.markedAt?.toISOString() ?? null,
     }))
-    .sort((a, b) => a.name.localeCompare(b.name, "it"));
+    .sort((a, b) => `${a.lastName ?? ""} ${a.firstName ?? a.name}`.localeCompare(`${b.lastName ?? ""} ${b.firstName ?? b.name}`, "it"));
   return {
     lesson: {
       id: block.id,
