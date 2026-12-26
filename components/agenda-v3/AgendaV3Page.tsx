@@ -190,19 +190,39 @@ export function AgendaV3Page() {
     },
     [],
   );
+  /* agenda Impegni: la bozza sta nella sua colonna, ma il pannello lavora su un istruttore vero
+     (durate, mezzi): il primo, come «Nuovo impegno» dalla toolbar; l'esame parte senza accompagnatore */
+  const firstInsRef = React.useRef("");
+  firstInsRef.current = instructorsModel.columns[0]?.id ?? data?.instructors[0]?.id ?? "";
   const onDraw = React.useCallback(
     (slot: Slot) => {
-      if (slot.instructorId === COMMITMENTS_COLUMN) return;
+      if (slot.instructorId === COMMITMENTS_COLUMN) {
+        setPanel((p) => ({
+          mode: "new",
+          seed: {
+            slot: { ...slot, instructorId: p?.mode === "new" ? p.seed.slot.instructorId : firstInsRef.current },
+            type: "esame",
+            studentId: p?.mode === "new" ? p.seed.studentId ?? null : null,
+            noEscort: true,
+          },
+        }));
+        return;
+      }
       setPanel((p) => ({ mode: "new", seed: { slot, type: p?.mode === "new" ? p.seed.type : "guida" } }));
     },
     [],
   );
   const onDraftChange = React.useCallback(
     (slot: Slot) =>
-      setPanel((p) =>
-        slot.instructorId === COMMITMENTS_COLUMN && !(p?.mode === "move" && p.hit.instructorId === COMMITMENTS_COLUMN)
-          ? p
-          : p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p),
+      setPanel((p) => {
+        if (slot.instructorId === COMMITMENTS_COLUMN) {
+          // la bozza di un impegno si sposta solo nel tempo: l'istruttore del pannello resta
+          if (p?.mode === "new") return { ...p, seed: { ...p.seed, slot: { ...slot, instructorId: p.seed.slot.instructorId } } };
+          if (p?.mode === "move" && p.hit.instructorId === COMMITMENTS_COLUMN) return { ...p, to: slot };
+          return p;
+        }
+        return p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p;
+      }),
     [],
   );
   // richiesta guida del consorzio (`?guideRequestId=` dalla campanella): una volta sola,
@@ -239,10 +259,11 @@ export function AgendaV3Page() {
       const k = panel.hit.kind;
       return { ...panel.to, title: panel.hit.title, lock: k === "esame" || k === "blocco" || k === "teoria" ? panel.hit.instructorId : null };
     }
-    if (panel?.mode === "new") return { ...panel.seed.slot, title: NEW_TITLE[panel.seed.type] };
+    if (panel?.mode === "new")
+      return { ...panel.seed.slot, ...(commitments ? { instructorId: COMMITMENTS_COLUMN } : {}), title: NEW_TITLE[panel.seed.type] };
     if (panel?.mode === "request") return { ...panel.slot, title: panel.req.studentName };
     return null;
-  }, [panel]);
+  }, [panel, commitments]);
   const instructorName = React.useCallback(
     (id: string) => model.columns.find((c) => c.id === id)?.name ?? data?.instructors.find((i) => i.id === id)?.name ?? "Istruttore",
     [model, data],
