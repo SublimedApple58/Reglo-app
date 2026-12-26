@@ -177,6 +177,11 @@
   min-height: 0;
   overflow: hidden;
   padding: 20px 24px 0;
+  transition: padding-top 240ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1));
+}
+/* il padding dell'ombra si ritira insieme al margine: niente rimbalzo delle pill */
+.heroFold[data-away] .heroFoldIn {
+  padding-top: 0;
 }
 .heroTx {
   flex: 1;
