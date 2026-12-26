@@ -1,5 +1,6 @@
 import "server-only";
 
+import { proposeTheoryAttendanceFromAula } from "@/lib/autoscuole/theory-attendance";
 import { createHash } from "crypto";
 import { ZodError } from "zod";
 import { MAINTENANCE_PUBLIC_MESSAGE } from "@/lib/maintenance";
@@ -172,6 +173,17 @@ export async function appJoinLive(rawCode: string) {
       userId: student.userId,
       names: await displayNames(student.userId),
     });
+  }
+  // REG-1004: durante una lezione teorica del docente, l'ingresso propone la presenza.
+  // Non deve mai impedire di entrare nel quiz.
+  try {
+    await proposeTheoryAttendanceFromAula({
+      companyId: student.companyId,
+      teacherUserId: session.teacherId,
+      studentUserId: student.userId,
+    });
+  } catch (error) {
+    console.error("[aula] proposta presenza teoria non riuscita", error);
   }
   return { name: participant.name, snapshot: await appSnapshot(code, participant) };
 }

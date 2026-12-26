@@ -101,6 +101,7 @@ import {
   invalidateAutoscuoleCache,
 } from "@/lib/autoscuole/cache";
 import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
+import { replaceTheoryAttendance, THEORY_LESSON_REASON } from "@/lib/autoscuole/theory-attendance";
 import {
   CONCLUDED_INSTRUCTOR_CHANGE_DAYS,
   isConcludedForInstructorChange,
@@ -9232,6 +9233,8 @@ const createInstructorBlockSchema = z.object({
   description: z.string().max(500).optional(),
   recurring: z.boolean().optional(),
   recurringWeeks: z.number().int().min(2).max(52).optional(),
+  /** REG-1004: presenti della lezione teorica (solo sulla prima occorrenza). */
+  studentIds: z.array(z.string().uuid()).max(500).optional(),
 });
 
 export async function createInstructorBlock(
@@ -9370,6 +9373,16 @@ export async function createInstructorBlock(
       ),
     );
 
+    // REG-1004: i presenti scelti in creazione vanno solo sulla prima occorrenza.
+    if (payload.reason === THEORY_LESSON_REASON && payload.studentIds?.length && blocks[0]) {
+      await replaceTheoryAttendance({
+        companyId: membership.companyId,
+        blockId: blocks[0].id,
+        studentIds: payload.studentIds,
+        markedByUserId: membership.userId,
+      });
+    }
+
     await invalidateAgendaAndPaymentsCache(membership.companyId);
 
     return { success: true as const, data: blocks[0], count: blocks.length };
@@ -9384,6 +9397,8 @@ const updateInstructorBlockSchema = z.object({
   endsAt: z.string().optional(),
   reason: z.string().optional(),
   description: z.string().max(500).nullable().optional(),
+  /** REG-1004: presenti della lezione teorica (sostituzione completa). */
+  studentIds: z.array(z.string().uuid()).max(500).optional(),
 });
 
 /**
@@ -9496,6 +9511,15 @@ export async function updateInstructorBlock(
           : {}),
       },
     });
+
+    if (payload.studentIds !== undefined && updated.reason === THEORY_LESSON_REASON) {
+      await replaceTheoryAttendance({
+        companyId: membership.companyId,
+        blockId: block.id,
+        studentIds: payload.studentIds,
+        markedByUserId: membership.userId,
+      });
+    }
 
     await invalidateAgendaAndPaymentsCache(membership.companyId);
     return { success: true as const, data: updated };

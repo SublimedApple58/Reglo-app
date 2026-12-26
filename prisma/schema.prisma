@@ -209,6 +209,7 @@ model User {
   supportMessages                      SupportMessage[]
   productFeedback                      ProductFeedback[]
   autoscuolaFormerStudents             AutoscuolaFormerStudent[]
+  autoscuolaTheoryAttendances          AutoscuolaTheoryAttendance[]
 
   @@index([phone])
   @@index([taxCode], map: "user_tax_code_idx")
@@ -328,6 +329,7 @@ model Company {
   autoscuolaAppointments               AutoscuolaAppointment[]
   autoscuolaInstructors                AutoscuolaInstructor[]
   autoscuolaInstructorBlocks           AutoscuolaInstructorBlock[]
+  autoscuolaTheoryAttendances          AutoscuolaTheoryAttendance[]
   autoscuolaVehicles                   AutoscuolaVehicle[]
   autoscuolaAvailabilitySlots          AutoscuolaAvailabilitySlot[]
   autoscuolaWeeklyAvailabilities       AutoscuolaWeeklyAvailability[]
@@ -1178,10 +1180,34 @@ model AutoscuolaInstructorBlock {
 
   company    Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
   instructor AutoscuolaInstructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  attendance AutoscuolaTheoryAttendance[]
 
   @@index([companyId, instructorId, startsAt])
   @@index([instructorId, startsAt])
   @@index([recurrenceGroupId])
+}
+
+/// REG-1004 — presenze degli allievi a una lezione teorica (blocco `reason = "theory_lesson"`).
+/// `status`: `present` (confermata) | `proposed` (dal QR del quiz in Aula, da confermare: non conta).
+/// `source`: `manual` | `aula_qr`. Chi ha segnato e quando: `markedByUserId` / `markedAt`.
+model AutoscuolaTheoryAttendance {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId      String    @db.Uuid
+  blockId        String    @db.Uuid
+  studentId      String    @db.Uuid
+  status         String
+  source         String
+  markedByUserId String?   @db.Uuid
+  markedAt       DateTime? @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt      DateTime  @updatedAt
+
+  company Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  block   AutoscuolaInstructorBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  student User                      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([blockId, studentId])
+  @@index([companyId, studentId])
 }
 
 model AutoscuolaVehicle {
