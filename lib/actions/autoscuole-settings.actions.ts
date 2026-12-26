@@ -364,6 +364,9 @@ const autoscuolaSettingsPatchSchema = z
     studentReminderMorningTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
     studentReminderDayBeforeEnabled: z.boolean().optional(),
     studentReminderDayBeforeTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+    /** REG-1003: promemoria due giorni prima. Spento di default. */
+    studentReminderTwoDaysBeforeEnabled: z.boolean().optional(),
+    studentReminderTwoDaysBeforeTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
     /** REG-758: avviso «guida fissata» all'allievo. Spento di default. */
     studentCreationNoticeEnabled: z.boolean().optional(),
     /** REG-742: avviso all'istruttore quando un allievo prenota. Spento di default. */
@@ -711,6 +714,8 @@ export type AutoscuolaSettingsData = {
   studentReminderMorningTime: string;
   studentReminderDayBeforeEnabled: boolean;
   studentReminderDayBeforeTime: string;
+  studentReminderTwoDaysBeforeEnabled: boolean;
+  studentReminderTwoDaysBeforeTime: string;
   studentCreationNoticeEnabled: boolean;
   /** REG-767: già risolto (il default quando l'azienda non l'ha cambiato). */
   studentWelcomeWhatsappTemplate: string;
@@ -908,6 +913,11 @@ const resolveAutoscuolaSettingsData = async (
   const studentReminderDayBeforeTime =
     typeof limits.studentReminderDayBeforeTime === "string" && /^\d{2}:\d{2}$/.test(limits.studentReminderDayBeforeTime)
       ? limits.studentReminderDayBeforeTime
+      : "19:00";
+  const studentReminderTwoDaysBeforeEnabled = limits.studentReminderTwoDaysBeforeEnabled === true;
+  const studentReminderTwoDaysBeforeTime =
+    typeof limits.studentReminderTwoDaysBeforeTime === "string" && /^\d{2}:\d{2}$/.test(limits.studentReminderTwoDaysBeforeTime)
+      ? limits.studentReminderTwoDaysBeforeTime
       : "19:00";
   const studentCreationNoticeEnabled = limits.studentCreationNoticeEnabled === true;
   const studentWelcomeWhatsappTemplate = resolveWelcomeTemplate(
@@ -1159,6 +1169,8 @@ const resolveAutoscuolaSettingsData = async (
     studentReminderMorningTime,
     studentReminderDayBeforeEnabled,
     studentReminderDayBeforeTime,
+    studentReminderTwoDaysBeforeEnabled,
+    studentReminderTwoDaysBeforeTime,
     studentCreationNoticeEnabled,
     studentWelcomeWhatsappTemplate,
     messageChannels: messageChannelsForSettings(limits as Record<string, unknown>),
@@ -1440,6 +1452,7 @@ export async function getRecentDeliveriesAction(limit = 20) {
       "appointment_reminder_student",
       "morning_reminder_student",
       "day_before_reminder_student",
+      "two_days_before_reminder_student",
       "appointment_reminder_instructor",
       "appointment_cancelled",
       "appointment_rescheduled",
@@ -1993,6 +2006,10 @@ export async function updateAutoscuolaSettings(
         payload.studentReminderDayBeforeEnabled ?? (limits.studentReminderDayBeforeEnabled === true),
       studentReminderDayBeforeTime:
         payload.studentReminderDayBeforeTime ?? (typeof limits.studentReminderDayBeforeTime === "string" ? limits.studentReminderDayBeforeTime : "19:00"),
+      studentReminderTwoDaysBeforeEnabled:
+        payload.studentReminderTwoDaysBeforeEnabled ?? (limits.studentReminderTwoDaysBeforeEnabled === true),
+      studentReminderTwoDaysBeforeTime:
+        payload.studentReminderTwoDaysBeforeTime ?? (typeof limits.studentReminderTwoDaysBeforeTime === "string" ? limits.studentReminderTwoDaysBeforeTime : "19:00"),
       studentCreationNoticeEnabled:
         payload.studentCreationNoticeEnabled ?? (limits.studentCreationNoticeEnabled === true),
       instructorBookingNoticeEnabled:
@@ -2254,6 +2271,8 @@ export async function updateAutoscuolaSettings(
         studentReminderMorningTime: nextLimits.studentReminderMorningTime,
         studentReminderDayBeforeEnabled: nextLimits.studentReminderDayBeforeEnabled,
         studentReminderDayBeforeTime: nextLimits.studentReminderDayBeforeTime,
+        studentReminderTwoDaysBeforeEnabled: nextLimits.studentReminderTwoDaysBeforeEnabled,
+        studentReminderTwoDaysBeforeTime: nextLimits.studentReminderTwoDaysBeforeTime,
         studentCreationNoticeEnabled: nextLimits.studentCreationNoticeEnabled,
         studentWelcomeWhatsappTemplate: resolveWelcomeTemplate(
           nextLimits.studentWelcomeWhatsappTemplate,

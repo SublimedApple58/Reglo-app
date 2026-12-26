@@ -68,7 +68,7 @@ const REMINDER_TABS = (
 ).map((tab) => ({ ...tab, testId: `reminders-tab-${tab.key}` }));
 const REMINDER_TAB_KEYS = REMINDER_TABS.map((tab) => tab.key);
 
-type WhenKind = "student-minutes" | "instructor-minutes" | "morning" | "day-before";
+type WhenKind = "student-minutes" | "instructor-minutes" | "morning" | "day-before" | "two-days-before";
 type Message = {
   key: MessageChannelKey;
   title: string;
@@ -84,6 +84,7 @@ const STUDENT_REMINDERS: Message[] = [
   { key: "appointment_reminder_student", title: "Prima della guida", panelSub: "Il promemoria all'allievo prima di ogni guida.", reminder: true, when: "student-minutes" },
   { key: "morning_reminder_student", title: "La mattina della guida", panelSub: "Il promemoria all'allievo la mattina della guida.", reminder: true, when: "morning" },
   { key: "day_before_reminder_student", title: "Il giorno prima", panelSub: "Il promemoria all'allievo il giorno prima della guida.", reminder: true, when: "day-before" },
+  { key: "two_days_before_reminder_student", title: "Due giorni prima", panelSub: "Il promemoria all'allievo due giorni prima della guida.", reminder: true, when: "two-days-before" },
 ];
 const STUDENT_NOTICES: Message[] = [
   { key: "appointment_created", title: "Guida fissata", panelSub: "Più guide fissate di fila arrivano in un messaggio solo." },
@@ -122,6 +123,7 @@ export type RemindersPaneProps = {
   studentReminderMinutes: string;
   studentReminderMorningTime: string;
   studentReminderDayBeforeTime: string;
+  studentReminderTwoDaysBeforeTime: string;
   studentWelcomeWhatsappTemplate: string;
   saveStudentWelcomeWhatsappTemplate: (next: string | null) => Promise<boolean>;
   instructorReminderMinutes: string;
@@ -134,6 +136,7 @@ export type RemindersPaneProps = {
     instructorReminderMinutes?: number;
     studentReminderMorningTime?: string;
     studentReminderDayBeforeTime?: string;
+    studentReminderTwoDaysBeforeTime?: string;
     studentReminderChannels?: ChannelValue[];
   }) => Promise<void>;
   emptySlotNotificationEnabled: boolean;
@@ -149,6 +152,7 @@ export function RemindersPane({
   studentReminderMinutes,
   studentReminderMorningTime,
   studentReminderDayBeforeTime,
+  studentReminderTwoDaysBeforeTime,
   studentWelcomeWhatsappTemplate,
   saveStudentWelcomeWhatsappTemplate,
   instructorReminderMinutes,
@@ -182,6 +186,7 @@ export function RemindersPane({
     if (kind === "instructor-minutes") return { minutes: Number(instructorReminderMinutes) || 60, time: "" };
     if (kind === "morning") return { minutes: 0, time: studentReminderMorningTime };
     if (kind === "day-before") return { minutes: 0, time: studentReminderDayBeforeTime };
+    if (kind === "two-days-before") return { minutes: 0, time: studentReminderTwoDaysBeforeTime };
     return { minutes: 0, time: "" };
   };
   const whenText = (kind: WhenKind | undefined) => {
@@ -235,6 +240,7 @@ export function RemindersPane({
       if (shown.when === "instructor-minutes") await updateReminderSettings({ instructorReminderMinutes: draft.minutes });
       if (shown.when === "morning") await updateReminderSettings({ studentReminderMorningTime: draft.time });
       if (shown.when === "day-before") await updateReminderSettings({ studentReminderDayBeforeTime: draft.time });
+      if (shown.when === "two-days-before") await updateReminderSettings({ studentReminderTwoDaysBeforeTime: draft.time });
     }
     if (!sameChannels(nextChannels, current)) await updateMessageChannels(shown.key, nextChannels);
     setSaving(false);

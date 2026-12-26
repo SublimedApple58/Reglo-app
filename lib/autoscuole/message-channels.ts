@@ -40,6 +40,7 @@ export const MESSAGE_CHANNEL_KEYS = [
   "appointment_reminder_student",
   "morning_reminder_student",
   "day_before_reminder_student",
+  "two_days_before_reminder_student",
   "appointment_created",
   "appointment_cancelled",
   "appointment_rescheduled",
@@ -62,6 +63,7 @@ export const MESSAGE_AUDIENCE: Record<MessageChannelKey, "student" | "instructor
   appointment_reminder_student: "student",
   morning_reminder_student: "student",
   day_before_reminder_student: "student",
+  two_days_before_reminder_student: "student",
   appointment_created: "student",
   appointment_cancelled: "student",
   appointment_rescheduled: "student",
@@ -87,6 +89,8 @@ export const MESSAGE_AUDIENCE: Record<MessageChannelKey, "student" | "instructor
 export const MESSAGE_ENABLED_FLAG: Partial<Record<MessageChannelKey, string>> = {
   morning_reminder_student: "studentReminderMorningEnabled",
   day_before_reminder_student: "studentReminderDayBeforeEnabled",
+  // REG-1003: spento di default, come il giorno prima.
+  two_days_before_reminder_student: "studentReminderTwoDaysBeforeEnabled",
   appointment_created: "studentCreationNoticeEnabled",
   appointment_reminder_instructor: "instructorReminderEnabled",
   // REG-742: spenta di default (non sta in FLAG_DEFAULT_ON): ~5 avvisi al
@@ -149,9 +153,19 @@ export function effectiveMessageChannels(
  * aggiunte da REG-771) mostrano solo App ed Email.
  */
 export function whatsappTemplateReady(key: MessageChannelKey): boolean {
-  const template = (WHATSAPP_TEMPLATES as Record<string, WhatsAppTemplate>)[key];
+  const template = (WHATSAPP_TEMPLATES as Record<string, WhatsAppTemplate>)[
+    WHATSAPP_TEMPLATE_FOR_MESSAGE[key] ?? key
+  ];
   return template ? sendableTemplateName(template) !== null : false;
 }
+
+/**
+ * Righe che mandano su WhatsApp il modello approvato di un'altra (REG-1003):
+ * «due giorni prima» riusa quello «prima della guida», che porta data e durata.
+ */
+const WHATSAPP_TEMPLATE_FOR_MESSAGE: Partial<Record<MessageChannelKey, string>> = {
+  two_days_before_reminder_student: "appointment_reminder_student",
+};
 
 /** Per la pagina: i canali accesi di ogni riga (vuota = spenta). */
 export function messageChannelsForSettings(

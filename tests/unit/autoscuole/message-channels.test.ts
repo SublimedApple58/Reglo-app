@@ -62,7 +62,7 @@ describe("effectiveMessageChannels", () => {
 describe("per la pagina", () => {
   it("dà una lista per ogni comunicazione del catalogo", () => {
     const all = messageChannelsForSettings({});
-    expect(Object.keys(all)).toHaveLength(13);
+    expect(Object.keys(all)).toHaveLength(14);
     // REG-742: «Nuova prenotazione» degli istruttori è spenta di default
     expect(all.student_booked).toEqual([]);
     // REG-771: la riga istruttori dello spostamento parte con solo l'App

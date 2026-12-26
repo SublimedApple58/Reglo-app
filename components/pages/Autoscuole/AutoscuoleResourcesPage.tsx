@@ -539,6 +539,8 @@ export function AutoscuoleResourcesPage({
   const [studentReminderMorningTime, setStudentReminderMorningTime] = React.useState("08:00");
   const [studentReminderDayBeforeEnabled, setStudentReminderDayBeforeEnabled] = React.useState(false);
   const [studentReminderDayBeforeTime, setStudentReminderDayBeforeTime] = React.useState("19:00");
+  const [studentReminderTwoDaysBeforeEnabled, setStudentReminderTwoDaysBeforeEnabled] = React.useState(false);
+  const [studentReminderTwoDaysBeforeTime, setStudentReminderTwoDaysBeforeTime] = React.useState("19:00");
   const [studentCreationNoticeEnabled, setStudentCreationNoticeEnabled] = React.useState(false);
   const [studentWelcomeWhatsappTemplate, setStudentWelcomeWhatsappTemplate] =
     React.useState(DEFAULT_WELCOME_TEMPLATE);
@@ -801,6 +803,8 @@ export function AutoscuoleResourcesPage({
     setStudentReminderMorningTime(res.data.studentReminderMorningTime ?? "08:00");
     setStudentReminderDayBeforeEnabled(res.data.studentReminderDayBeforeEnabled ?? false);
     setStudentReminderDayBeforeTime(res.data.studentReminderDayBeforeTime ?? "19:00");
+    setStudentReminderTwoDaysBeforeEnabled(res.data.studentReminderTwoDaysBeforeEnabled ?? false);
+    setStudentReminderTwoDaysBeforeTime(res.data.studentReminderTwoDaysBeforeTime ?? "19:00");
     setStudentCreationNoticeEnabled(res.data.studentCreationNoticeEnabled ?? false);
     setStudentWelcomeWhatsappTemplate(
       res.data.studentWelcomeWhatsappTemplate ?? DEFAULT_WELCOME_TEMPLATE,
@@ -1247,6 +1251,8 @@ export function AutoscuoleResourcesPage({
     studentReminderMorningTime?: string;
     studentReminderDayBeforeEnabled?: boolean;
     studentReminderDayBeforeTime?: string;
+    studentReminderTwoDaysBeforeEnabled?: boolean;
+    studentReminderTwoDaysBeforeTime?: string;
     studentCreationNoticeEnabled?: boolean;
     slotFillChannels?: ChannelValue[];
     studentReminderChannels?: ChannelValue[];
@@ -1268,6 +1274,8 @@ export function AutoscuoleResourcesPage({
       studentReminderMorningTime,
       studentReminderDayBeforeEnabled,
       studentReminderDayBeforeTime,
+      studentReminderTwoDaysBeforeEnabled,
+      studentReminderTwoDaysBeforeTime,
       studentCreationNoticeEnabled,
       slotFillChannels,
       studentReminderChannels,
@@ -1287,6 +1295,10 @@ export function AutoscuoleResourcesPage({
       setStudentReminderDayBeforeEnabled(patch.studentReminderDayBeforeEnabled);
     if (patch.studentReminderDayBeforeTime !== undefined)
       setStudentReminderDayBeforeTime(patch.studentReminderDayBeforeTime);
+    if (patch.studentReminderTwoDaysBeforeEnabled !== undefined)
+      setStudentReminderTwoDaysBeforeEnabled(patch.studentReminderTwoDaysBeforeEnabled);
+    if (patch.studentReminderTwoDaysBeforeTime !== undefined)
+      setStudentReminderTwoDaysBeforeTime(patch.studentReminderTwoDaysBeforeTime);
     if (patch.studentCreationNoticeEnabled !== undefined)
       setStudentCreationNoticeEnabled(patch.studentCreationNoticeEnabled);
     if (patch.slotFillChannels !== undefined) setSlotFillChannels(patch.slotFillChannels);
@@ -1317,6 +1329,12 @@ export function AutoscuoleResourcesPage({
       ...(patch.studentReminderDayBeforeTime !== undefined
         ? { studentReminderDayBeforeTime: patch.studentReminderDayBeforeTime }
         : {}),
+      ...(patch.studentReminderTwoDaysBeforeEnabled !== undefined
+        ? { studentReminderTwoDaysBeforeEnabled: patch.studentReminderTwoDaysBeforeEnabled }
+        : {}),
+      ...(patch.studentReminderTwoDaysBeforeTime !== undefined
+        ? { studentReminderTwoDaysBeforeTime: patch.studentReminderTwoDaysBeforeTime }
+        : {}),
       ...(patch.studentCreationNoticeEnabled !== undefined
         ? { studentCreationNoticeEnabled: patch.studentCreationNoticeEnabled }
         : {}),
@@ -1336,6 +1354,8 @@ export function AutoscuoleResourcesPage({
       setStudentReminderMorningTime(prev.studentReminderMorningTime);
       setStudentReminderDayBeforeEnabled(prev.studentReminderDayBeforeEnabled);
       setStudentReminderDayBeforeTime(prev.studentReminderDayBeforeTime);
+      setStudentReminderTwoDaysBeforeEnabled(prev.studentReminderTwoDaysBeforeEnabled);
+      setStudentReminderTwoDaysBeforeTime(prev.studentReminderTwoDaysBeforeTime);
       setStudentCreationNoticeEnabled(prev.studentCreationNoticeEnabled);
       setSlotFillChannels(prev.slotFillChannels);
       setStudentReminderChannels(prev.studentReminderChannels);
@@ -1365,6 +1385,7 @@ export function AutoscuoleResourcesPage({
     }
     if (flag === "studentReminderMorningEnabled") setStudentReminderMorningEnabled(on);
     if (flag === "studentReminderDayBeforeEnabled") setStudentReminderDayBeforeEnabled(on);
+    if (flag === "studentReminderTwoDaysBeforeEnabled") setStudentReminderTwoDaysBeforeEnabled(on);
     if (flag === "studentCreationNoticeEnabled") setStudentCreationNoticeEnabled(on);
     if (flag === "instructorReminderEnabled") setInstructorReminderEnabled(on);
     if (res.data?.messageChannels) setMessageChannels(res.data.messageChannels);
@@ -1708,6 +1729,8 @@ export function AutoscuoleResourcesPage({
             studentReminderMorningTime={studentReminderMorningTime}
             studentReminderDayBeforeEnabled={studentReminderDayBeforeEnabled}
             studentReminderDayBeforeTime={studentReminderDayBeforeTime}
+            studentReminderTwoDaysBeforeEnabled={studentReminderTwoDaysBeforeEnabled}
+            studentReminderTwoDaysBeforeTime={studentReminderTwoDaysBeforeTime}
             studentCreationNoticeEnabled={studentCreationNoticeEnabled}
             studentWelcomeWhatsappTemplate={studentWelcomeWhatsappTemplate}
             saveStudentWelcomeWhatsappTemplate={saveStudentWelcomeWhatsappTemplate}

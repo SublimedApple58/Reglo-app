@@ -87,6 +87,8 @@ export type SettingsTabProps = {
   studentReminderMorningTime: string;
   studentReminderDayBeforeEnabled: boolean;
   studentReminderDayBeforeTime: string;
+  studentReminderTwoDaysBeforeEnabled: boolean;
+  studentReminderTwoDaysBeforeTime: string;
   /** REG-758: avviso «guida fissata» all'allievo. */
   studentCreationNoticeEnabled: boolean;
   /** REG-767: testo del «Messaggio di benvenuto» (già risolto). */
@@ -112,6 +114,8 @@ export type SettingsTabProps = {
     studentReminderMorningTime?: string;
     studentReminderDayBeforeEnabled?: boolean;
     studentReminderDayBeforeTime?: string;
+    studentReminderTwoDaysBeforeEnabled?: boolean;
+    studentReminderTwoDaysBeforeTime?: string;
     studentCreationNoticeEnabled?: boolean;
     slotFillChannels?: ChannelValue[];
     studentReminderChannels?: ChannelValue[];
@@ -254,6 +258,8 @@ function SettingsTab({
   studentReminderMorningTime,
   studentReminderDayBeforeEnabled,
   studentReminderDayBeforeTime,
+  studentReminderTwoDaysBeforeEnabled,
+  studentReminderTwoDaysBeforeTime,
   studentCreationNoticeEnabled,
   studentWelcomeWhatsappTemplate,
   saveStudentWelcomeWhatsappTemplate,
@@ -305,6 +311,7 @@ function SettingsTab({
             studentReminderMinutes={studentReminderMinutes}
             studentReminderMorningTime={studentReminderMorningTime}
             studentReminderDayBeforeTime={studentReminderDayBeforeTime}
+            studentReminderTwoDaysBeforeTime={studentReminderTwoDaysBeforeTime}
             studentWelcomeWhatsappTemplate={studentWelcomeWhatsappTemplate}
             saveStudentWelcomeWhatsappTemplate={saveStudentWelcomeWhatsappTemplate}
             instructorReminderMinutes={instructorReminderMinutes}

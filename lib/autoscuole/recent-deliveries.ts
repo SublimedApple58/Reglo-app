@@ -35,6 +35,7 @@ const KIND_LABELS: Record<string, string> = {
   appointment_reminder_student: "Promemoria guida",
   morning_reminder_student: "Promemoria mattutino",
   day_before_reminder_student: "Promemoria del giorno prima",
+  two_days_before_reminder_student: "Promemoria di due giorni prima",
   appointment_reminder_instructor: "Promemoria all'istruttore",
   appointment_cancelled: "Guida annullata",
   appointment_rescheduled: "Guida spostata",
