@@ -194,7 +194,7 @@ export function RoadTodayView({ active }: { active: boolean }) {
         heading: c.heading,
         html: markerHtml.car(roadCarImages(s.lesson.carColor).top, carLabel(s.lesson.instructor?.name, who)),
         cls: { stale: signalLostLabel(s, new Date(serverNow()).toISOString()) != null, hov: hover === s.id },
-        z: hover === s.id ? 6 : 5,
+        z: hover === s.id ? 9 : 8,
         onClick: () => open(s.id),
       });
     }

@@ -557,13 +557,16 @@ export const markerHtml = {
   stop: (minutes: number) => `<div class="road-stop" title="Sosta di ${minutes} minuti"><span>Sosta ${minutes} min</span></div>`,
 };
 
-/** Partenza e arrivo di un percorso. */
+/**
+ * Partenza e arrivo di un percorso: sopra le segnalazioni ferme (Tiziano,
+ * 26/12/2026), sotto auto, segnalazione evidenziata o in modifica e mirino.
+ */
 export const routeEnds = (key: string, line: LngLat[]): RoadMarkerItem[] =>
   line.length < 2
     ? []
     : [
-        { key: `${key}:a`, at: line[0], html: markerHtml.start(), z: 3 },
-        { key: `${key}:b`, at: line[line.length - 1], html: markerHtml.end(), z: 4 },
+        { key: `${key}:a`, at: line[0], html: markerHtml.start(), z: 6 },
+        { key: `${key}:b`, at: line[line.length - 1], html: markerHtml.end(), z: 7 },
       ];
 
 /**
