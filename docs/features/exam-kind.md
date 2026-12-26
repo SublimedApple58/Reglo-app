@@ -47,6 +47,8 @@ Parole (D6), `examLabel(kind, size)`: `full` «Esame di teoria / di guida», `ce
 
 Elenco completo in `plans/agenda/003-reg-1005-esame-teoria-pratica.md` § «API che cambiano». In breve: `POST/PATCH /api/autoscuole/exam` con `kind` e `vehicleId`; `exam-outcome` accetta `assente` e risponde con `effects`; `/me` e `/students/[id]/profile` con `nextTheoryExam`, `nextDrivingExam`, `examResults`, foglio rosa; notifiche con `data.examKind`; push nuova `exam_failed` (recupero inbox con `?supports=exam_failed`).
 
+**Segnale di supporto per l'app**: `GET /api/autoscuole/settings` risponde con `data.examKinds: ["driving", "theory"]`, sempre presente (staff e allievi) sul backend che conosce l'esame di teoria. Se il campo manca (backend vecchio), l'app non offre l'esame di teoria né l'esito «Assente». Aggiunto nella rotta (`app/api/autoscuole/settings/route.ts`), non nell'azione.
+
 ## Da sapere prima del rilascio
 
 - **Ordine obbligato**: prima l'OTA mobile che conosce `esame_teoria`, poi il web in prod (le app di oggi lo tratterebbero come una guida).
