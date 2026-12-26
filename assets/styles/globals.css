@@ -230,6 +230,11 @@
   --brand-hover: color-mix(in srgb, var(--brand) 95%, black);
   --brand-soft: oklch(from var(--brand) calc(l * 1.045) calc(c * 0.55) h);
   --brand-edge: oklch(from var(--brand) calc(l * 0.87) c h);
+  /* REG-1005: il «no» accanto al lime (esito respinto). Un corallo tenue
+     ricavato dal lime stesso (stessa luminosità di partenza, tinta 28°): mai
+     un rosso pieno accanto alla spunta lime. */
+  --ko: oklch(from var(--brand) calc(l * 0.74) 0.13 28);
+  --ko-soft: oklch(from var(--ko) 0.955 calc(c * 0.28) h);
   --cta: var(--brand);
   --cta-on: var(--brand-on);
   --cta-hover: var(--brand-hover);
