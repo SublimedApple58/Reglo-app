@@ -104,6 +104,9 @@ import {
   type PanelContent,
   BLOCK_REASONS,
 } from "./panel-kit";
+import { StudentPicker } from "./NewOthers";
+import { cachedTheoryAttendance, loadTheoryAttendance, presentLabel, setTheoryAttendance, theoryStudentList } from "./theory-attendance";
+import type { TheoryLessonAttendance } from "@/lib/autoscuole/theory-attendance";
 import {
   loadLocations,
   loadPaymentMode,
@@ -1164,22 +1167,58 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
   const [err, setErr] = React.useState<string | null>(null);
   const [delOpen, setDelOpen] = React.useState(false);
   const [delScope, setDelScope] = React.useState<"one" | "all">("one");
+  // REG-1004: presenti della lezione teorica (undefined = come sul server)
+  const isTheory = b?.reason === "theory_lesson";
+  const [att, setAtt] = React.useState<TheoryLessonAttendance | null | undefined>(undefined);
+  const [present, setPresent] = React.useState<string[] | undefined>(undefined);
+  const [sub, setSub] = React.useState<null | "presenti">(null);
+  const [pickOrder, setPickOrder] = React.useState<string[]>([]);
   React.useEffect(() => {
     setReason(undefined);
     setDesc(undefined);
     setErr(null);
     setDelScope("one");
-  }, [blockId]);
+    setPresent(undefined);
+    setSub(null);
+    if (!blockId || !isTheory) return setAtt(undefined);
+    setAtt(cachedTheoryAttendance(blockId));
+    let live = true;
+    void loadTheoryAttendance(blockId, true).then((x) => live && setAtt(x));
+    return () => {
+      live = false;
+    };
+  }, [blockId, isTheory]);
   if (!ctx || !b) return null;
+  const stored = att?.rows.map((r) => r.studentId) ?? [];
+  const proposed = att?.rows.filter((r) => r.status === "proposed") ?? [];
+  const curPresent = present ?? stored;
+  const nameOfStudent = (id: string) => {
+    const st = ctx.boot.students.find((x) => x.id === id);
+    return st ? formatStudentName(st, ctx.nameOrder) : att?.rows.find((r) => r.studentId === id)?.name || "Allievo";
+  };
+  // i proposti dal quiz in aula arrivano spuntati: «Salva» li conferma
+  const presentDirty = isTheory && att != null && (present !== undefined ? present.length !== stored.length || present.some((id) => !stored.includes(id)) || proposed.length > 0 : proposed.length > 0);
   const known = REASONS.some((r) => r.value === (b.reason ?? ""));
   const origReason = known ? b.reason ?? "" : null; // titolo libero: resta com'è
   const curReason = reason ?? origReason;
   const curDesc = desc ?? b.description ?? "";
   const title = curReason == null ? blockReasonLabel(b.reason) : REASONS.find((r) => r.value === curReason)?.label ?? "Blocco";
   const ins = ctx.boot.instructors.find((i) => i.id === b.instructorId);
-  const dirty = (reason !== undefined && reason !== origReason) || (desc !== undefined && desc !== (b.description ?? ""));
+  const dirty = (reason !== undefined && reason !== origReason) || (desc !== undefined && desc !== (b.description ?? "")) || presentDirty;
 
-  const body = (
+  const body = sub === "presenti" ? (
+    <>
+      <Back onClick={() => setSub(null)} />
+      <h2 className={s.ptitle}>Presenti</h2>
+      <div className={s.sec} style={{ marginTop: 20 }}>
+        <StudentPicker
+          list={theoryStudentList(ctx.boot, ctx.nameOrder, pickOrder, new Set(proposed.map((r) => r.studentId)))}
+          value={curPresent}
+          onChange={setPresent}
+        />
+      </div>
+    </>
+  ) : (
     <>
       <h2 className={s.ptitle}>{title}</h2>
       <p className={cn(s.psub, s.num)}>{whenLabel(toDate(b.startsAt), toDate(b.endsAt))}</p>
@@ -1201,6 +1240,28 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
           </Row>
         )}
         {b.recurrenceGroupId && <Row k="Ripeti">Ogni settimana</Row>}
+        {isTheory && (
+          <Row
+            k="Presenti"
+            sub={att && proposed.length ? <span className={s.fadeIn}>{proposed.length === 1 ? "1 dal quiz in aula" : `${proposed.length} dal quiz in aula`}</span> : undefined}
+            onClick={
+              att === null
+                ? undefined
+                : () => {
+                    setPickOrder(curPresent);
+                    setSub("presenti");
+                  }
+            }
+          >
+            {att === undefined ? (
+              <span style={{ opacity: 0 }}>…</span>
+            ) : att === null ? (
+              <span className={s.muted}>Non disponibili</span>
+            ) : (
+              <span className={s.fadeIn}>{presentLabel(curPresent, nameOfStudent) ?? <span className={s.muted}>Nessuno</span>}</span>
+            )}
+          </Row>
+        )}
       </Rows>
       {curReason != null && (
         <div className={s.sec}>
@@ -1221,9 +1282,14 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
     </>
   );
   return {
-    key: `bl:${b.id}`,
+    key: `bl:${b.id}${sub ? ":presenti" : ""}`,
     body,
-    footer: (
+    footer:
+      sub === "presenti" ? (
+        <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
+          {curPresent.length ? `Fatto · ${curPresent.length}` : "Fatto"}
+        </Btn>
+      ) : (
       <Btn
         variant="primary"
         size="lg"
@@ -1238,24 +1304,36 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
               blockId: b.id,
               ...(reason !== undefined ? { reason } : {}),
               ...(desc !== undefined ? { description: desc.trim() || null } : {}),
+              ...(presentDirty ? { studentIds: curPresent } : {}),
             }),
           );
+          if (!e && presentDirty) {
+            const fresh = await loadTheoryAttendance(b.id, true);
+            setTheoryAttendance(b.id, fresh);
+            setAtt(fresh);
+          }
           if (!e) await ctx.onChanged();
           setBusy(null);
           if (e) return setErr(e);
           setReason(undefined);
           setDesc(undefined);
+          setPresent(undefined);
         }}
       >
         Salva
       </Btn>
-    ),
+      ),
     sheet: (
       <Sheet open={delOpen} onClose={() => busy !== "del" && setDelOpen(false)}>
         <h2 className={s.stitle}>Eliminare {title.toLowerCase()}?</h2>
         <p className={s.scall}>
           {ins ? `${ins.name}, ` : ""}
           {whenLabel(toDate(b.startsAt), toDate(b.endsAt)).toLowerCase()}.
+          {isTheory && delScope === "all" && b.recurrenceGroupId
+            ? " Si cancellano anche le presenze segnate."
+            : isTheory && att && att.presentCount > 0
+              ? ` Si cancellano anche ${att.presentCount === 1 ? "la presenza segnata" : `le ${att.presentCount} presenze segnate`}.`
+              : ""}
         </p>
         {b.recurrenceGroupId && (
           <div className={s.sec} style={{ marginTop: 24 }}>

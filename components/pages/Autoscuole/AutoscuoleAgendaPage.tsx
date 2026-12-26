@@ -353,6 +353,8 @@ export type AgendaBootstrapPayload = {
     phone?: string | null;
     licenseCategory?: string | null;
     transmission?: string | null;
+    /** Fase dell'allievo (TEORIA, PRATICA…): l'elenco dei presenti alla teoria mette prima la Teoria. */
+    studentPhase?: "AWAITING" | "TEORIA" | "PRATICA" | "PATENTATO";
     assignedInstructorId?: string | null;
     lastInstructorId?: string | null;
     // Ultimo veicolo con cui l'allievo ha guidato (REG-586): precompila il

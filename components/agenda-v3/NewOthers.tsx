@@ -27,6 +27,7 @@ import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { loadLocations, useOnce, type Location } from "./detail-data";
+import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
@@ -102,8 +103,8 @@ function useAsk() {
 const pastOk = async (slot: Slot, confirm: ReturnType<typeof useAsk>["confirm"], what: string) =>
   dateOf(slot.day, slot.startMin).getTime() >= Date.now() || confirm(`${what} è nel passato`, `${slotLabel(slot)}. La registri lo stesso?`, "Registrala");
 
-/** Lista di allievi con ricerca e caselle (esame e gruppo). */
-function StudentPicker({
+/** Lista di allievi con ricerca e caselle (esame, gruppo, presenti alla teoria). */
+export function StudentPicker({
   list,
   value,
   onChange,
@@ -274,9 +275,13 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const [desc, setDesc] = React.useState("");
   const [repeat, setRepeat] = React.useState(false);
   const [weeks, setWeeks] = React.useState<number>(12);
-  const [sub, setSub] = React.useState<null | "quando" | "istruttore">(null);
+  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti">(null);
+  const [present, setPresent] = React.useState<string[]>([]);
+  // ordine dell'elenco fissato all'apertura della scelta: spuntare non sposta le righe
+  const [pickOrder, setPickOrder] = React.useState<string[]>([]);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
+  const nameOrder = useStudentNameOrder();
   React.useEffect(() => {
     if (!active) return;
     setReason("");
@@ -284,11 +289,17 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     setRepeat(false);
     setWeeks(12);
     setSub(null);
+    setPresent([]);
     setErr(null);
   }, [active]);
   if (!c) return null;
   const { boot, slot } = c;
   const label = BLOCK_REASONS.find((r) => r.value === reason)?.label ?? "Blocco";
+  const theory = reason === "theory_lesson";
+  const nameOf = (id: string) => {
+    const st = boot.students.find((x) => x.id === id);
+    return st ? formatStudentName(st, nameOrder) : "Allievo";
+  };
 
   const create = async () => {
     setBusy(true);
@@ -301,6 +312,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
       description: desc.trim() || undefined,
       recurring: repeat,
       recurringWeeks: repeat ? weeks : undefined,
+      studentIds: theory && present.length ? present : undefined,
     });
     const e = fail(res);
     if (e) {
@@ -319,6 +331,16 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
 
   let body: React.ReactNode;
   if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  else if (sub === "presenti")
+    body = (
+      <>
+        <Back onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Presenti</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <StudentPicker list={theoryStudentList(boot, nameOrder, pickOrder)} value={present} onChange={setPresent} />
+        </div>
+      </>
+    );
   else if (sub === "istruttore")
     body = (
       <>
@@ -349,6 +371,19 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
           </Row>
+          {theory && (
+            <div className={s.fadeIn}>
+              <Row
+                k="Presenti"
+                onClick={() => {
+                  setPickOrder(present);
+                  setSub("presenti");
+                }}
+              >
+                {presentLabel(present, nameOf) ?? <span className={s.muted}>Nessuno</span>}
+              </Row>
+            </div>
+          )}
         </Rows>
         <div className={s.sec}>
           <Switch checked={repeat} onChange={setRepeat}>
@@ -376,11 +411,16 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   return {
     key: `new:${sub ?? ""}`,
     body,
-    footer: sub ? undefined : (
-      <Btn variant="primary" size="lg" block loading={busy} onClick={() => void create()}>
-        {reason === "theory_lesson" ? "Crea lezione" : `Crea ${label.toLowerCase()}`}
-      </Btn>
-    ),
+    footer:
+      sub === "presenti" ? (
+        <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
+          {present.length ? `Fatto · ${present.length}` : "Fatto"}
+        </Btn>
+      ) : sub ? undefined : (
+        <Btn variant="primary" size="lg" block loading={busy} onClick={() => void create()}>
+          {theory ? "Crea lezione" : `Crea ${label.toLowerCase()}`}
+        </Btn>
+      ),
   };
 }
 

@@ -26,7 +26,8 @@ import dl from "./dialog.module.css";
 import t from "../tabs.module.css";
 
 type Sala = { code: string | null; schede: { regeneratedAt?: string | null; done: number; total: number } | null } | null;
-type QuizData = { detail: StudentQuizDetail | null; sala: Sala };
+type TheoryLesson = { blockId: string; startsAt: string; endsAt: string; instructor: { id: string; name: string } };
+type QuizData = { detail: StudentQuizDetail | null; sala: Sala; theoryLessons?: TheoryLesson[] };
 
 const cache = new Map<string, { data?: QuizData | null; inflight?: Promise<QuizData | null> }>();
 export function loadQuiz(studentId: string, force = false) {
@@ -75,6 +76,45 @@ function when(iso: string) {
   if (d.toDateString() === y.toDateString()) return `Ieri, ${time}`;
   return `${d.getDate()} ${MONTHS[d.getMonth()]}${d.getFullYear() !== today.getFullYear() ? ` ${d.getFullYear()}` : ""}, ${time}`;
 }
+const DAYS = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+/**
+ * REG-1004 — «Lezioni di teoria»: le presenze confermate, in sola lettura (si cambiano
+ * dalla lezione in agenda). Le ultime tre, poi «Vedi tutte» allarga sul posto.
+ */
+function TheoryLessons({ lessons }: { lessons: TheoryLesson[] }) {
+  const [all, setAll] = React.useState(false);
+  if (!lessons.length) return null;
+  const now = new Date().getFullYear();
+  const shown = all ? lessons : lessons.slice(0, 3);
+  return (
+    <>
+      <h3 className={t.qzTitle}>Lezioni di teoria · {lessons.length}</h3>
+      <DataList>
+        {shown.map((l) => {
+          const a = new Date(l.startsAt);
+          const b = new Date(l.endsAt);
+          return (
+            <DataRow
+              key={l.blockId}
+              title={`${DAYS[a.getDay()]} ${a.getDate()} ${MONTHS[a.getMonth()]}${a.getFullYear() !== now ? ` ${a.getFullYear()}` : ""}`}
+              sub={`${hhmm(a)} – ${hhmm(b)} · ${l.instructor.name}`}
+            />
+          );
+        })}
+      </DataList>
+      {lessons.length > 3 && !all && (
+        <div style={{ marginTop: 16 }}>
+          <Btn variant="secondary" onClick={() => setAll(true)}>
+            Vedi tutte
+          </Btn>
+        </div>
+      )}
+    </>
+  );
+}
+
 const minutes = (a: string, b: string | null) => (b ? Math.max(1, Math.round((new Date(b).getTime() - new Date(a).getTime()) / 60_000)) : null);
 
 export function QuizTab({
@@ -122,6 +162,7 @@ export function QuizTab({
             ) : undefined
           }
         />
+        <TheoryLessons lessons={data?.theoryLessons ?? []} />
       </div>
     );
   if (data === undefined || theoryEnabled === null) return null; // lo skeleton lo tiene la scheda (`Reveal`)
@@ -226,6 +267,7 @@ export function QuizTab({
           </DataList>
         </>
       )}
+      <TheoryLessons lessons={data?.theoryLessons ?? []} />
     </div>
   );
 }
