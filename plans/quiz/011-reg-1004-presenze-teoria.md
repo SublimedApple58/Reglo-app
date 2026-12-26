@@ -24,7 +24,8 @@ Fuori dal lavoro: corsi con monte ore, assenti e giustificati, attestati, promem
 
 ## Stato
 - Fatto: fasi 1-5. Backend + API + QR (2ac7b694), UI agenda v3 e scheda allievo (99db15fe), tab Quiz anche con sole presenze + documenti (dc04df42). Su staging il 26/12 (push ff dc04df42, Vercel success, `migrate:staging` applicata, prova autenticata in sola lettura ok).
-- In corso: niente. In attesa dell'ok di Tiziano per la produzione.
-- Prossimo passo: con l'ok, cherry-pick dei 3 commit su `origin/main` aggiornato, `pnpm migrate:prod` (nessun job Trigger toccato). La UI mobile la fa un'altra chat (API in `docs/features/presenze-teoria.md`).
+- In produzione il 26/12: push ff `dc04df42` su `main` (staging conteneva solo i 3 commit del task, quindi niente cherry-pick), Vercel prod success, `migrate:prod` applicata (solo 20261226180000_theory_attendance), rotte nuove presenti su app.reglo.it. main e staging allineati.
+- In corso: niente. Lavoro chiuso.
+- Prossimo passo: nessuno sul web. La UI mobile la fa un'altra chat (API in `docs/features/presenze-teoria.md`).
 - Decisioni in corso d'opera: il tab Quiz compare anche per chi non fa quiz ma ha presenze (sennò un allievo in Pratica non le vedrebbe mai); `theoryLessons` arriva nella GET del tab Quiz (una sola dissolvenza) e c'è anche `students/[id]/theory-attendance` per l'app; il modulo «Nuovo blocco» era già più alto di 900 px prima di questo lavoro, quindi la riga «Presenti» si raggiunge scorrendo.
 - File toccati: prisma (schema + migrazione 20261226180000_theory_attendance), lib/autoscuole/theory-attendance.ts, lib/actions/theory-attendance.actions.ts, lib/actions/autoscuole.actions.ts, lib/aula/live-app.ts, 3 rotte nuove + students/[id]/quiz, components/agenda-v3 (NewOthers, DetailPanel, theory-attendance.ts), AutoscuoleAgendaPage (tipo), students-v2 (DialogQuiz, StudentDialog), docs, tests/unit/theory-attendance.test.ts.
