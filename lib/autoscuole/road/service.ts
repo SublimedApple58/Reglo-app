@@ -78,6 +78,7 @@ import {
   planWithExamStop,
   roadSessionMode,
 } from "@/lib/autoscuole/road/road-exam";
+import { ANY_EXAM_TYPES, isAnyExam, isTheoryExam } from "@/lib/autoscuole/exam-kind";
 
 /**
  * REG-638 Reglo Road — logica server. Le route in `app/api/autoscuole/road/**`
@@ -149,7 +150,7 @@ type EligibilityInput = {
 export function isRoadEligibleLesson(a: EligibilityInput) {
   if (!a.studentId) return false;
   if (a.groupLessonId) return false;
-  if (a.type === "esame" || a.type === "group_lesson") return false;
+  if (isAnyExam(a.type) || a.type === "group_lesson") return false;
   return true;
 }
 
@@ -159,6 +160,7 @@ export function isRoadEligibleLesson(a: EligibilityInput) {
  * Ricca 11/12/2026).
  */
 export function roadNotEligibleMessage(a: Pick<EligibilityInput, "type" | "groupLessonId">) {
+  if (isTheoryExam(a.type)) return "Road non si usa sull'esame di teoria.";
   if (a.type === "esame") return "Per gli esami usa «Avvia Road Exam» dalla scheda dell'esame.";
   if (a.groupLessonId || a.type === "group_lesson") return "Le guide di gruppo si avviano in Road dalla loro scheda.";
   return "Road si avvia dalle guide singole con un allievo, in auto o in moto.";
@@ -2449,7 +2451,7 @@ export async function getRoadFreeStartOptions() {
         where: {
           companyId: ctx.companyId,
           instructorId,
-          type: { notIn: ["esame", "group_lesson"] },
+          type: { notIn: [...ANY_EXAM_TYPES, "group_lesson"] },
           groupLessonId: null,
           status: { notIn: ["cancelled"] },
           startsAt: { lt: new Date(now.getTime() + 24 * 60 * 60 * 1000) },
@@ -2465,7 +2467,7 @@ export async function getRoadFreeStartOptions() {
           companyId: ctx.companyId,
           instructorId,
           // Le guide di oggi: l'esame non è una guida (una riga per allievo).
-          type: { not: "esame" },
+          type: { notIn: [...ANY_EXAM_TYPES] },
           startsAt: { gte: day.start, lt: day.end },
           status: { notIn: ["cancelled", "proposal"] },
         },
@@ -2762,7 +2764,7 @@ async function roadTabExtras(
         instructorId,
         studentId: { not: null },
         groupLessonId: null,
-        type: { notIn: ["esame", "group_lesson"] },
+        type: { notIn: [...ANY_EXAM_TYPES, "group_lesson"] },
         status: { notIn: ["cancelled", "proposal"] },
         startsAt: { gte: since, lt: now },
       },
@@ -2810,7 +2812,7 @@ async function roadTabExtras(
         where: {
           companyId: ctx.companyId,
           studentId: { in: ids },
-          type: { notIn: ["esame"] },
+          type: { notIn: [...ANY_EXAM_TYPES] },
           status: { in: ["completed", "checked_in"] },
           startsAt: { lt: now },
         },

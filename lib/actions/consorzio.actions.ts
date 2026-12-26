@@ -36,6 +36,7 @@ import {
 import { displayEmail } from "@/lib/users/placeholder-email";
 import { formatError } from "@/lib/utils";
 import { creationNoticeFor } from "@/lib/autoscuole/creation-notice-queue";
+import { ANY_EXAM_TYPES, isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 // Server actions della sezione consorzio (autoscuole consorziate, codici
 // contabili). Ogni action apre con requireConsortium(): company AUTOSCUOLE
@@ -1024,8 +1025,8 @@ export async function getConsorzioStudentDetail(userId: string) {
         appt.status !== "cancelled" ||
         isBillableAbsence(appt, pricing.lateCancellationCutoffHours),
     );
-    const guideAppointments = billable.filter((appt) => appt.type !== "esame");
-    const examAppointments = billable.filter((appt) => appt.type === "esame");
+    const guideAppointments = billable.filter((appt) => !isAnyExam(appt.type));
+    const examAppointments = billable.filter((appt) => isAnyExam(appt.type));
 
     let certifiedMinutes = 0;
     let guidesAmount = 0;
@@ -1280,7 +1281,7 @@ export async function getConsorzioPricingChangeImpact(
         appt.status !== "cancelled" ||
         isBillableAbsence(appt, prev.lateCancellationCutoffHours),
     );
-    const exams = billable.filter((a) => a.type === "esame").length;
+    const exams = billable.filter((a) => isAnyExam(a.type)).length;
     const lessons = billable.length - exams;
 
     return {
@@ -1353,7 +1354,7 @@ const freezeConsorzioPastPrices = async (
     // Stessa regola della Fatturazione e del drawer: un'assenza costa la
     // penale, non il prezzo pieno della guida.
     const price =
-      appt.type === "esame"
+      isAnyExam(appt.type)
         ? examPrice(pricing)
         : absence
           ? absencePrice(pricing, member.licenseCategory, minutes)
@@ -1395,7 +1396,7 @@ const freezeConsorzioPastPrices = async (
         companyId,
         studentId: { in: courseMembers.map((m) => m.userId) },
         status: { not: "cancelled" },
-        type: { notIn: ["esame", "group_lesson"] },
+        type: { notIn: [...ANY_EXAM_TYPES, "group_lesson"] },
       },
       _min: { startsAt: true },
     });
@@ -1685,7 +1686,7 @@ export async function getConsorzioBilling(input: z.infer<typeof billingMonthSche
       // è il comportamento di sempre per gli annullamenti operativi e le
       // pulizie di storico.
       if (appt.status === "cancelled" && !isAbsence) continue;
-      const isExam = appt.type === "esame";
+      const isExam = isAnyExam(appt.type);
       const includedInCourse =
         !isExam && !isAbsence && billingModeFor(pricing, member.licenseCategory) === "course";
       const billing = appt.consorzioBilling;
@@ -1760,7 +1761,7 @@ export async function getConsorzioBilling(input: z.infer<typeof billingMonthSche
             companyId,
             studentId: { in: courseUserIds },
             status: { not: "cancelled" },
-            type: { notIn: ["esame", "group_lesson"] },
+            type: { notIn: [...ANY_EXAM_TYPES, "group_lesson"] },
           },
           _min: { startsAt: true },
         })
@@ -1924,7 +1925,7 @@ export async function setConsorzioLessonBillingFlags(
     } else {
       const pricing = readPricing(company);
       const price =
-        appointment.type === "esame"
+        isAnyExam(appointment.type)
           ? examPrice(pricing)
           : guidePrice(
               pricing,

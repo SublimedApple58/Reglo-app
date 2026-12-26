@@ -28,6 +28,7 @@ import {
   loadFascicoloNotifications,
 } from "@/lib/autoscuole/fascicolo/notifications";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { ANY_EXAM_TYPES, examKindOf, isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 /**
  * Server-side notification aggregator.
@@ -172,7 +173,8 @@ export async function GET(request: Request) {
             instructorName: appt.instructor?.name ?? "",
             cancellationKind: appt.cancellationKind ?? "manual_cancel",
             // REG-604: l'inbox rende l'orario solo se c'è.
-            isExam: appt.type === "esame",
+            isExam: isAnyExam(appt.type),
+            examKind: examKindOf(appt.type),
             timeSet: appt.endsAt !== null,
           },
           createdAt: (appt.cancelledAt ?? appt.updatedAt).toISOString(),
@@ -364,7 +366,8 @@ export async function GET(request: Request) {
             oldStartsAt: appt.rescheduledFromStartsAt?.toISOString() ?? "",
             // REG-604: senza questi due l'inbox scrive "00:00" su un esame
             // senza orario. Li manda anche la push, questa è la via di recupero.
-            isExam: appt.type === "esame",
+            isExam: isAnyExam(appt.type),
+            examKind: examKindOf(appt.type),
             timeSet: appt.endsAt !== null,
           },
           createdAt: appt.rescheduledAt!.toISOString(),
@@ -377,7 +380,7 @@ export async function GET(request: Request) {
         where: {
           companyId,
           studentId: userId,
-          type: "esame",
+          type: { in: [...ANY_EXAM_TYPES] },
           status: { notIn: ["cancelled"] },
           startsAt: { gte: new Date() },
           createdAt: { gte: since },
@@ -393,6 +396,7 @@ export async function GET(request: Request) {
             appointmentId: exam.id,
             startsAt: exam.startsAt.toISOString(),
             isExam: true,
+            examKind: examKindOf(exam.type),
             timeSet: exam.endsAt !== null,
             reason: "created",
           },

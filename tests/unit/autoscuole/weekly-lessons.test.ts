@@ -80,7 +80,7 @@ describe("countStudentWeeklyLessons", () => {
       companyId: "c1",
       studentId: "s1",
       status: { notIn: ["cancelled"] },
-      NOT: { type: { equals: "esame", mode: "insensitive" } },
+      NOT: { type: { in: ["esame", "esame_teoria"] } },
       startsAt: {
         gte: new Date("2026-11-23T00:00:00.000Z"),
         lt: new Date("2026-11-30T00:00:00.000Z"),

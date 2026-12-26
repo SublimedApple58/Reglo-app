@@ -1,3 +1,4 @@
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 // ─────────────────────────────────────────────────────────────────────────────
 // Blocchi delle guide annullate non ancora sostituite (REG-623).
 //
@@ -54,7 +55,7 @@ const instructorOf = (a: CancelledBlockAppointment) => a.instructorId ?? a.instr
 export function isCancelledBlockCandidate(a: CancelledBlockAppointment) {
   if ((a.status ?? "").toLowerCase() !== "cancelled") return false;
   if (a.agendaDismissedAt) return false;
-  if (a.type === "esame" || a.type === "group_lesson" || a.groupLessonId) return false;
+  if (isAnyExam(a.type) || a.type === "group_lesson" || a.groupLessonId) return false;
   if (!instructorOf(a)) return false;
   const studentId = a.student?.id ?? "";
   if (!studentId || studentId.startsWith("exam-empty") || studentId.startsWith("gl-empty")) return false;

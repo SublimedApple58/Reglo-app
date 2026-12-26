@@ -258,6 +258,18 @@ import {
   type StudentDrivingProgress,
 } from "@/lib/autoscuole/mandatory-lessons";
 import { ROLE_FORBIDDEN_MESSAGE, isOwnerMember, isStaffMember } from "@/lib/autoscuole/access";
+import {
+  ANY_EXAM_TYPES,
+  DRIVING_EXAM_TYPE,
+  THEORY_EXAM_TYPE,
+  EXAM_KINDS,
+  examKindOf,
+  examTypeFor,
+  isAnyExam,
+  isDrivingExam,
+  isTheoryExam,
+  type ExamKind,
+} from "@/lib/autoscuole/exam-kind";
 
 const createStudentSchema = z.object({
   firstName: z.string().min(1),
@@ -605,7 +617,7 @@ const getOwnInstructorProfile = async (companyId: string, userId: string) =>
 const LESSON_TYPE_OPTIONS = LESSON_ALL_ALLOWED_TYPES;
 const LESSON_TYPE_SET = new Set<string>(LESSON_TYPE_OPTIONS);
 const INSTRUCTOR_ALLOWED_STATUSES = new Set(["checked_in", "no_show"]);
-const DRIVING_LESSON_EXCLUDED_TYPES = new Set(["esame"]);
+const DRIVING_LESSON_EXCLUDED_TYPES = new Set<string>(ANY_EXAM_TYPES);
 const OPERATIONAL_CANCELLABLE_STATUSES = [
   "scheduled",
   "confirmed",
@@ -1454,7 +1466,7 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           });
           const clusterStudentIds = clusterMembers.map((m) => m.userId);
           examVisibilityClause = {
-            type: "esame",
+            type: { in: [...ANY_EXAM_TYPES] },
             OR: [
               { instructorId: instructorRecord.id },
               // REG-585: anche gli esami in cui è istruttore aggiunto.
@@ -1466,7 +1478,7 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           };
         } else {
           // Non-autonomous: see all exams
-          examVisibilityClause = { type: "esame" };
+          examVisibilityClause = { type: { in: [...ANY_EXAM_TYPES] } };
         }
       }
     }
@@ -3034,7 +3046,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
           const next = lessons
             .filter(
               (l) =>
-                l.type === "esame" &&
+                isDrivingExam(l.type) &&
                 l.status !== "cancelled" &&
                 !l.cancelledAt &&
                 (l.endsAt ? l.endsAt.getTime() : l.startsAt.getTime() + 24 * 60 * 60 * 1000) > now,
@@ -3404,7 +3416,7 @@ const buildAppointmentGridFlags = async (
   }>,
 ): Promise<Map<string, { mandatoryLesson: boolean; examNextDay: boolean }>> => {
   const flags = new Map<string, { mandatoryLesson: boolean; examNextDay: boolean }>();
-  const guides = appointments.filter((a) => a.type !== "esame");
+  const guides = appointments.filter((a) => !isAnyExam(a.type));
   if (!guides.length) return flags;
   const studentIds = [
     ...new Set(guides.map((a) => a.studentId).filter((id): id is string => id != null)),
@@ -3418,7 +3430,7 @@ const buildAppointmentGridFlags = async (
       where: {
         companyId,
         studentId: { in: studentIds },
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         status: { notIn: ["cancelled", "no_show"] },
       },
       select: { id: true, studentId: true, status: true, startsAt: true, endsAt: true },
@@ -3436,7 +3448,7 @@ const buildAppointmentGridFlags = async (
       where: {
         companyId,
         studentId: { in: studentIds },
-        type: "esame",
+        type: DRIVING_EXAM_TYPE,
         status: { not: "cancelled" },
       },
       select: { studentId: true, startsAt: true },
@@ -4122,7 +4134,7 @@ export async function createAutoscuolaAppointment(
     // REG-784: crediti obbligatori. L'allievo senza crediti non prenota; lo
     // staff viene avvisato e può confermare (la guida nasce «da pagare»).
     // Gli esami non usano crediti.
-    if (requestedType !== "esame") {
+    if (!isAnyExam(requestedType)) {
       const creditsBlock = await lessonCreditsGate({
         companyId,
         studentId: payload.studentId,
@@ -4436,7 +4448,7 @@ export async function createAutoscuolaAppointment(
       // REG-725: senza luogo e con la scelta ambigua (più luoghi fanno patente
       // e cambio della guida, sede esclusa) si rifiuta, come fa la UI.
       if (
-        requestedType !== "esame" &&
+        !isAnyExam(requestedType) &&
         payload.locationOptional !== true &&
         (await isStaffLessonLocationAmbiguous({
           companyId,
@@ -5131,7 +5143,7 @@ export async function createAutoscuolaAppointmentBatch(
     }
 
     // REG-784: crediti obbligatori — il costo è la somma delle guide.
-    if (resolvedTypes[0] !== "esame") {
+    if (!isAnyExam(resolvedTypes[0])) {
       const { lessonCreditUnit } = await getAutoscuolaPaymentConfig({ companyId });
       const creditsBlock = await lessonCreditsGate({
         companyId,
@@ -5345,7 +5357,7 @@ export async function cancelAutoscuolaAppointment(
         };
       }
       // Skip governance checks for exams — booking mode rules don't apply
-      if (appointment.type !== "esame") {
+      if (!isAnyExam(appointment.type)) {
         // Governance resolved with cascade cluster → company for this instructor.
         const governance = await getBookingGovernanceForInstructor(membership.companyId, ownInstructor.id);
         if (!isInstructorAppBookingEnabled(governance)) {
@@ -5394,7 +5406,7 @@ export async function cancelAutoscuolaAppointment(
     });
 
     // Skip refund and notification for exams
-    if (appointment.type !== "esame") {
+    if (!isAnyExam(appointment.type)) {
     await refundLessonCreditIfEligible({
       appointmentId: appointment.id,
       cancelledByAutoscuola: false,
@@ -5406,7 +5418,7 @@ export async function cancelAutoscuolaAppointment(
       actorUserId: membership.userId,
       appointment: {
         id: appointment.id,
-        // Non-null in this branch: guarded by `type !== "esame"`, and only
+        // Non-null in this branch: guarded by the exam guard, and only
         // exam placeholders are studentless.
         studentId: appointment.studentId!,
         startsAt: appointment.startsAt,
@@ -5428,7 +5440,7 @@ export async function cancelAutoscuolaAppointment(
       !isInstructor(membership.autoscuolaRole);
     if (
       isStudentActor &&
-      appointment.type !== "esame" &&
+      !isAnyExam(appointment.type) &&
       appointment.startsAt.getTime() > Date.now() &&
       // tardiva: in campanella c'è già la riga con la decisione, una sola per evento
       !(appointment.penaltyCutoffAt && appointment.penaltyCutoffAt.getTime() < Date.now())
@@ -5865,7 +5877,7 @@ export async function rescheduleAutoscuolaAppointment(
     const instructorChange =
       payload.instructorId !== undefined && payload.instructorId !== appointment.instructorId;
     if (instructorChange) {
-      if (appointment.groupLessonId || normalizeLessonType(appointment.type) === "esame") {
+      if (appointment.groupLessonId || isAnyExam(appointment.type)) {
         return {
           success: false,
           message: "L'istruttore di gruppi ed esami si cambia dal loro pannello.",
@@ -5987,7 +5999,7 @@ export async function rescheduleAutoscuolaAppointment(
         ? (serviceLimits.examPriorityDaysBeforeExam as number)
         : 14;
 
-    const appointmentIsExam = normalizeLessonType(appointment.type) === "esame";
+    const appointmentIsExam = isAnyExam(appointment.type);
 
     if (weeklyLimitEnabled && weekChanged && !appointmentIsExam) {
       const memberRecord = await prisma.companyMember.findFirst({
@@ -7108,7 +7120,7 @@ export async function updateAutoscuolaAppointmentDetails(
       }
       if (concluded) {
         const canManage = membership.role === "admin" || isOwner(membership.autoscuolaRole);
-        if (!canManage || appointment.groupLessonId || normalizeLessonType(appointment.type) === "esame") {
+        if (!canManage || appointment.groupLessonId || isAnyExam(appointment.type)) {
           return {
             success: false,
             message: "Non puoi cambiare l'istruttore di una guida già conclusa.",
@@ -13851,7 +13863,7 @@ export async function coverAppointmentWithLessonCredit(input: { appointmentId: s
     if (!appointment) {
       return { success: false, message: "Guida non trovata." };
     }
-    if (appointment.type === "esame") {
+    if (isAnyExam(appointment.type)) {
       return { success: false, message: "Gli esami non usano i crediti guida." };
     }
     if (appointment.creditApplied) {
@@ -14370,7 +14382,7 @@ export async function getStudentsDrivingProgress(studentId?: string | null) {
           studentId: studentId ? studentId : { not: null },
           status: "completed",
           endsAt: { not: null },
-          type: { not: "esame" },
+          type: { notIn: [...ANY_EXAM_TYPES] },
         },
         select: { studentId: true, startsAt: true, endsAt: true },
       }),
@@ -14425,7 +14437,7 @@ export async function getStudentsCompletedDrivingMinutes() {
       where: {
         companyId,
         status: { in: ["completed", "checked_in"] },
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
       },
       select: {
         studentId: true,
@@ -14676,7 +14688,7 @@ export async function getInstructorDrivingHours(input: {
           { coInstructors: { some: { instructorId: { in: instructorIds } } } },
         ],
         status: { in: ["completed", "checked_in", "no_show"] },
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         startsAt: { gte: rangeStart, lt: rangeEnd },
       },
       select: {
@@ -14722,7 +14734,7 @@ export async function getInstructorDrivingHours(input: {
         companyId,
         instructorId: { in: instructorIds },
         status: "cancelled",
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         startsAt: { gte: rangeStart, lt: rangeEnd },
         cancelledAt: { not: null },
         penaltyCutoffAt: { not: null },
@@ -15085,7 +15097,7 @@ export async function getInstructorDrivingHoursRange(input: {
           { coInstructors: { some: { instructorId: { in: instructorIds } } } },
         ],
         status: { in: ["completed", "checked_in", "no_show"] },
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         startsAt: { gte: rangeStartDate, lt: rangeEndExclusive },
       },
       select: {
@@ -15129,7 +15141,7 @@ export async function getInstructorDrivingHoursRange(input: {
         companyId,
         instructorId: { in: instructorIds },
         status: "cancelled",
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         startsAt: { gte: rangeStartDate, lt: rangeEndExclusive },
         cancelledAt: { not: null },
         penaltyCutoffAt: { not: null },

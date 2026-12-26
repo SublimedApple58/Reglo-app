@@ -2,6 +2,7 @@ import { prisma } from "@/db/prisma";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import { pickActiveCase } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
 
 export const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -15,7 +16,7 @@ export const LESSON_POLICY_TYPES = [
   "altro",
 ] as const;
 
-export const LESSON_ALL_ALLOWED_TYPES = [...LESSON_POLICY_TYPES, "guida", "esame"] as const;
+export const LESSON_ALL_ALLOWED_TYPES = [...LESSON_POLICY_TYPES, "guida", ...ANY_EXAM_TYPES] as const;
 
 export type LessonPolicyType = (typeof LESSON_POLICY_TYPES)[number];
 
@@ -42,7 +43,7 @@ const BOOKING_SLOT_DURATION_SET = new Set<number>(BOOKING_SLOT_DURATION_OPTIONS)
 
 const LESSON_POLICY_TYPE_SET = new Set<string>(LESSON_POLICY_TYPES);
 const LESSON_ALL_ALLOWED_TYPE_SET = new Set<string>(LESSON_ALL_ALLOWED_TYPES);
-const EXCLUDED_DRIVING_LESSON_TYPES = new Set<string>(["esame"]);
+const EXCLUDED_DRIVING_LESSON_TYPES = new Set<string>(ANY_EXAM_TYPES);
 
 const WEEKDAY_TO_INDEX: Record<string, number> = {
   Sun: 0,

@@ -167,6 +167,7 @@ import {
   resolveSlotAssignmentForStudent,
 } from "@/lib/autoscuole/slot-assignment";
 import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
 
 const slotSchema = z.object({
   ownerType: z.enum(["student", "instructor", "vehicle"]),
@@ -6194,7 +6195,7 @@ export async function getOutOfAvailabilityAppointments(
     const appointments = await prisma.autoscuolaAppointment.findMany({
       where: {
         companyId,
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         startsAt: { gt: new Date() },
         status: { in: ["scheduled", "confirmed", "checked_in"] },
         availabilityOverrideApproved: false,

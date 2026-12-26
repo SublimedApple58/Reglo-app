@@ -70,6 +70,7 @@ import {
   swapOfferPushText,
   swapWeeklyLimitText,
 } from "@/lib/autoscuole/swap-texts";
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -522,7 +523,7 @@ export async function respondSwapOffer(
     // even for offers created before this guard existed (see createSwapOffer).
     if (
       offer.appointment.groupLessonId ||
-      ["group_lesson", "esame"].includes(offer.appointment.type)
+      (offer.appointment.type === "group_lesson" || isAnyExam(offer.appointment.type))
     ) {
       return { success: false, message: SWAP_ERRORS.notTakeable };
     }

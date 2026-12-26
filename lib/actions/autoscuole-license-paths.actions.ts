@@ -19,6 +19,7 @@ import {
   openNewPath,
 } from "@/lib/autoscuole/license-path-writes";
 import { notifyNewLicensePath } from "@/lib/autoscuole/student-phase-notifications";
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 /**
  * Percorsi patente dell'allievo (REG-458): lettura dello storico e apertura di
@@ -165,7 +166,7 @@ export async function getNewLicensePathPreview(input: { studentId: string }) {
         id: a.id,
         startsAt: a.startsAt.toISOString(),
         kind:
-          a.type === "esame"
+          isAnyExam(a.type)
             ? "exam"
             : a.groupLesson
               ? a.groupLesson.kind === "moto"

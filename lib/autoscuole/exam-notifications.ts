@@ -1,3 +1,4 @@
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 /**
  * I testi delle comunicazioni su guide ed esami (REG-604).
  *
@@ -27,8 +28,8 @@ export type AppointmentLike = {
   endsAt: Date | null;
 };
 
-export const isExamType = (type: string | null | undefined) =>
-  (type ?? "").trim().toLowerCase() === "esame";
+/** REG-1005: vale per entrambi gli esami (teoria e guida). */
+export const isExamType = (type: string | null | undefined) => isAnyExam(type);
 
 /** L'orario è stato definito dall'autoscuola? */
 export const hasDefinedTime = (appointment: { endsAt: Date | null }) =>

@@ -15,6 +15,7 @@ import {
   invalidateAutoscuoleCache,
 } from "@/lib/autoscuole/cache";
 import { refundLessonCreditIfEligible, refundAppointmentCredit } from "@/lib/autoscuole/payments";
+import { ANY_EXAM_TYPES, isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 // Operational cancellation. When a lesson can no longer take place for an
 // organizational reason (owner deletes it, the instructor/vehicle is made
@@ -416,7 +417,7 @@ export async function removeAppointmentFromRecord({
   if (!appointment) {
     return { success: false, message: "Guida non trovata." };
   }
-  if (appointment.type === "esame" || appointment.type === "group_lesson") {
+  if (isAnyExam(appointment.type) || appointment.type === "group_lesson") {
     return {
       success: false,
       message: "Questo tipo di evento non può essere rimosso da qui.",
@@ -560,7 +561,7 @@ export async function annulFutureAppointment({
   if (!appointment) {
     return { success: false, message: "Guida non trovata." };
   }
-  if (appointment.type === "esame" || appointment.type === "group_lesson") {
+  if (isAnyExam(appointment.type) || appointment.type === "group_lesson") {
     return {
       success: false,
       message: "Esami e guide di gruppo si annullano dai loro flussi dedicati.",
@@ -715,7 +716,7 @@ export async function hardCleanupAppointmentsByStudent({
       studentId,
       status: { in: [...ACTIVE_CANCELLABLE_STATUSES] },
       startsAt: { gt: now },
-      type: { notIn: ["esame", "group_lesson"] },
+      type: { notIn: [...ANY_EXAM_TYPES, "group_lesson"] },
     },
     select: { id: true },
   });

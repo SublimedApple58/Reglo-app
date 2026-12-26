@@ -6,6 +6,7 @@ import {
   loadLocationAssignmentContext,
   studentCanTakeLocation,
 } from "@/lib/autoscuole/location-booking";
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
 
 /**
  * Le guide di Passaguida che un allievo vede in «Prendi»: UNA sola regola per
@@ -108,7 +109,7 @@ export async function listSwapOffersVisibleTo(params: {
         // Posti delle guide di gruppo ed esami non si cedono: nascondi anche le
         // offerte vecchie nate prima del controllo in createSwapOffer.
         groupLessonId: null,
-        type: { notIn: ["group_lesson", "esame"] },
+        type: { notIn: ["group_lesson", ...ANY_EXAM_TYPES] },
       },
     },
     include: {
