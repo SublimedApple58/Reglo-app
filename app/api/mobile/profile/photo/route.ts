@@ -1,8 +1,8 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/db/prisma';
 import { parseBearerToken, getMobileToken } from '@/lib/mobile-auth';
-import { getR2Bucket, getR2Client, getSignedAssetUrl } from '@/lib/storage/r2';
-import { PutObjectCommand } from '@aws-sdk/client-s3';
+import { getSignedAssetUrl } from '@/lib/storage/r2';
+import { putUserImage } from '@/lib/storage/user-image';
 import { randomUUID } from 'crypto';
 import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 import { saveAvatarVariant } from '@/lib/storage/avatar';
@@ -16,6 +16,7 @@ const IMAGE_TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/webp': 'webp',
   'image/heic': 'heic',
+  'image/heif': 'heic',
 };
 
 export async function POST(request: Request) {
@@ -63,17 +64,13 @@ export async function POST(request: Request) {
 
     // L'originale viene salvato esattamente com'è stato caricato:
     // nessun resize/compressione in upload (richiesta esplicita).
-    const key = `users/${mobileToken.userId}/photo-${randomUUID()}.${extension}`;
-    const buffer = Buffer.from(await file.arrayBuffer());
-
-    await getR2Client().send(
-      new PutObjectCommand({
-        Bucket: getR2Bucket(),
-        Key: key,
-        Body: buffer,
-        ContentType: file.type,
-      })
-    );
+    // Un HEIC resta su R2 com'è, ma la chiave usata è il JPEG accanto (Chrome
+    // non apre l'HEIC): vedi lib/storage/user-image.ts.
+    const { key, buffer } = await putUserImage({
+      key: `users/${mobileToken.userId}/photo-${randomUUID()}.${extension}`,
+      buffer: Buffer.from(await file.arrayBuffer()),
+      contentType: file.type,
+    });
 
     await prisma.user.update({
       where: { id: mobileToken.userId },
