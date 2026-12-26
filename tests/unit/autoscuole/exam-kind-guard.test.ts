@@ -34,7 +34,7 @@ const AMMESSI: Record<string, number> = {
   "lib/autoscuole/exam-ready-nudge.ts": 1,
   "lib/actions/autoscuola-communications.actions.ts": 2,
   // Testi e helper già legati alla sola guida o ai suoi tipi.
-  "lib/autoscuole/exam-print.ts": 2,
+  "lib/autoscuole/exam-print.ts": 1,
   "lib/autoscuole/operational-cancellation.ts": 1,
   "lib/autoscuole/weekly-lessons.ts": 1,
   // Chiavi dei KPI del backoffice (dominio a sé, non il tipo d'appuntamento).
@@ -46,7 +46,7 @@ const AMMESSI: Record<string, number> = {
   "components/agenda-v3/Grid.tsx": 2,
   "components/agenda-v3/MovePanel.tsx": 3,
   "components/agenda-v3/NewPanel.tsx": 4,
-  "components/agenda-v3/model.ts": 3,
+  "components/agenda-v3/model.ts": 2,
   "components/agenda-v3/toolbar.tsx": 1,
   "components/pages/Autoscuole/AgendaExamPrint.tsx": 2,
   "components/pages/Autoscuole/AutoscuoleAgendaPage.tsx": 4,

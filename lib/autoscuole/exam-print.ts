@@ -1,4 +1,5 @@
 import { examOutcomeLabel } from "@/lib/autoscuole/exam-outcome";
+import { examLabel, examLabelForType, isAnyExam, isTheoryExam } from "@/lib/autoscuole/exam-kind";
 import {
   formatStudentName,
   studentNameComparator,
@@ -61,6 +62,8 @@ export type ExamPrintStudent = { id: string; name: string; license: string | nul
 
 export type ExamPrintRow = {
   key: string;
+  /** REG-1005: «Esame di teoria» / «Esame di guida». */
+  kindLabel: string;
   /** "09:00 – 10:30", oppure null se l'orario è da definire. */
   timeLabel: string | null;
   instructor: string | null;
@@ -95,10 +98,11 @@ export function buildExamPrintDays(
   const byName = studentNameComparator(options.nameOrder);
   const sessions = new Map<string, ExamPrintAppointment[]>();
   for (const a of appointments) {
-    if (a.type !== "esame" || a.status === "cancelled") continue;
+    if (!isAnyExam(a.type) || a.status === "cancelled") continue;
     const start = new Date(a.startsAt).toISOString();
     const end = a.endsAt ? new Date(a.endsAt).toISOString() : "";
-    const key = `${start}|${end}|${a.instructor?.id ?? "none"}`;
+    const kindTag = isTheoryExam(a.type) ? "t|" : "";
+    const key = `${kindTag}${start}|${end}|${a.instructor?.id ?? "none"}`;
     const list = sessions.get(key) ?? [];
     list.push(a);
     sessions.set(key, list);
@@ -128,6 +132,7 @@ export function buildExamPrintDays(
     const notes = list.map((a) => a.notes?.trim()).find((n) => !!n) ?? null;
     const row = {
       key,
+      kindLabel: examLabelForType(first.type) ?? examLabel("driving"),
       timeLabel: end ? `${hm(start)} – ${hm(end)}` : null,
       instructor: first.instructor?.name ?? null,
       coInstructors: Array.from(coById.values()),

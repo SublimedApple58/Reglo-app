@@ -38,11 +38,13 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 4: scheda guide dell'allievo con «Idoneo / Respinto / Assente», titolo «Esame di teoria / di guida», numero patente solo sulla guida, avviso «passa in Pratica» sulla teoria, fase aggiornata da `effects`; «Teoria tra N giorni» in Allievi; mappe dei tipi con «Esame di guida» / «Esame di teoria»; agenda vecchia (consorzi/affiliate) riconosce anche la teoria come esame. Consorzio: le tariffe sono in Fase 7.
 
+- Fase 5: anteprime `/tmp/hiro-anteprime/reg-1005/01-04` e catture vere `10-15` (dev, invii esterni spenti). «Nuovo esame» con «Esame di guida / Esame di teoria» (solo con la Teoria attiva), accompagnatore «Nessuno» sulla teoria, «Auto» facoltativa sulla guida, allievi in Teoria prima e ordinati per prontezza quiz (GET `/api/autoscuole/quiz/stats/owner`, solo titolare, soglia 70). Griglia: «Esame teoria» / «Es. teoria» col libro viola, teoria e guida alla stessa ora restano due blocchi, colonna «Senza accompagnatore» solo se serve (niente disegno, trascinamento dentro o settimana). Pannello: variante teoria (niente Con, Esaminatori, Auto), esito a tre con l'effetto sotto («Passa in Pratica. Foglio rosa fino al …»), «Annulla esame» nascosto con un esito, auto modificabile sulla guida. Stampa «Solo esami» con il tipo sotto l'orario. Test `tests/unit/agenda-v3/exam-blocks.test.ts`.
+
 **In corso**
-- Fase 5 (agenda web).
+- Fase 6 (scheda allievo web).
 
 **Prossimo passo**
-- Anteprime HTML a 1440 in `/tmp/hiro-anteprime/reg-1005/` (nuovo esame Guida/Teoria, blocco teoria in griglia, pannello teoria con esito), poi implementazione in `NewOthers.tsx`, `model.ts`, `DetailPanel.tsx`.
+- In `components/students-v2/`: «Com'è andata la teoria?» con l'esito vero, prossimo esame per tipo, riga foglio rosa, storico esami con il tentativo (dati: `studentExamsOverview` nel profilo).
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.
