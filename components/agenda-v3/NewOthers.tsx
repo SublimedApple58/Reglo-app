@@ -8,7 +8,6 @@
  */
 
 import * as React from "react";
-import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useAtomValue } from "jotai";
 import { companyAtom } from "@/atoms/company.store";
 import { isTheoryEnabled } from "@/lib/services";
@@ -26,12 +25,12 @@ import { resolveGroupPrefilledLocation } from "@/lib/autoscuole/location-for-lic
 import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { Btn, Check, Choice, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, styles as s, instructorColor } from "./kit";
+import { Btn, Check, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindSub } from "./KindSwitch";
-import { EXAM_DURATIONS, TimeAndDuration, dayLabel } from "./WhenFields";
+import { EXAM_DURATIONS, StepDetails } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { Back, BLOCK_REASONS, ChoiceStep, TextStep, noteLabel, repeatItems, repeatLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
@@ -65,22 +64,6 @@ export const slotLabel = (x: Slot) => {
 };
 
 /** «Quando»: campo che apre calendario e orari, più le durate tipiche. */
-function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; durations: number[]; onOpen: () => void; availability?: boolean }) {
-  const { slot } = c;
-  return (
-    <div className={s.sec}>
-      <p className={s.lbl}>Quando</p>
-      <FieldButton onClick={onOpen}>
-        <span>{dayLabel(slot.day)}</span>
-      </FieldButton>
-      <div style={{ marginTop: 12 }}>
-        <TimeAndDuration slot={slot} onPick={c.onSlot} durations={durations} />
-      </div>
-      {availability && c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
-    </div>
-  );
-}
-
 /** Conferma in un foglio del kit (mai `window.confirm`). */
 function useAsk() {
   const [ask, setAsk] = React.useState<{ title: string; text: string; cta: string; resolve: (ok: boolean) => void } | null>(null);
@@ -165,7 +148,8 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   /** undefined = l'istruttore della colonna; null = senza accompagnatore (teoria e guida, decisione 26/12). */
   const [escort, setEscort] = React.useState<string | null | undefined>(undefined);
   const [vehicleId, setVehicleId] = React.useState<string | null>(null);
-  const [sub, setSub] = React.useState<null | "quando" | "allievi" | "istruttore" | "auto">(null);
+  const [sub, setSub] = React.useState<null | "quando" | "allievi" | "istruttore" | "auto" | "nota">(null);
+  const [step, setStep] = React.useState<1 | 2>(1);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
   const readiness = useQuizReadiness(active && theoryOn);
@@ -181,6 +165,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     setEscort(seedNoEscort ? null : undefined);
     setVehicleId(null);
     setSub(null);
+    setStep(1);
     setErr(null);
   }, [active, seedStudent, seedKind, seedNoEscort]);
   if (!c) return null;
@@ -286,63 +271,67 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
         </div>
       </>
     );
+  else if (sub === "nota") body = <TextStep title="Nota" value={notes} onChange={setNotes} onBack={() => setSub(null)} />;
+  else if (step === 1)
+    body = (
+      <ChoiceStep
+        head={c.head}
+        title="Che esame"
+        items={(theoryOn ? (["driving", "theory"] as ExamKind[]) : (["driving"] as ExamKind[])).map((v) => ({ value: v, label: examLabel(v) }))}
+        value={kind}
+        onPick={(v) => {
+          setKind(v);
+          setErr(null);
+          setStep(2);
+        }}
+      />
+    );
   else
     body = (
-      <>
-        {c.head}
-        {theoryOn && (
-          <KindSub
-            value={kind}
-            onChange={(v) => {
-              setKind(v);
-              setErr(null);
-            }}
-            items={[
-              { value: "driving", label: examLabel("driving") },
-              { value: "theory", label: examLabel("theory") },
-            ]}
-          />
-        )}
-        <div key={theory ? "t" : "d"} className={s.fadeIn}>
-          <When c={c} durations={EXAM_DURATIONS} onOpen={() => setSub("quando")} />
-          <Rows>
-            <Row k="Allievi" onClick={() => setSub("allievi")}>
-              {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
+      <StepDetails
+        title="Nuovo esame"
+        choice={{ k: "Che esame", value: examLabel(theory ? "theory" : "driving"), onClick: () => setStep(1) }}
+        slot={slot}
+        onDay={() => setSub("quando")}
+        onPick={c.onSlot}
+        durations={EXAM_DURATIONS}
+      >
+        <Rows>
+          <Row k="Allievi" onClick={() => setSub("allievi")}>
+            {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
+          </Row>
+          {instructorId ? (
+            <Row k="Accompagna" face={{ name: c.instructorName(instructorId), color: instructorColor(instructorId) }} onClick={() => setSub("istruttore")}>
+              {c.instructorName(instructorId)}
             </Row>
-            {instructorId ? (
-              <Row k="Accompagna" face={{ name: c.instructorName(instructorId), color: instructorColor(instructorId) }} onClick={() => setSub("istruttore")}>
-                {c.instructorName(instructorId)}
-              </Row>
-            ) : (
-              <Row k="Accompagna" onClick={() => setSub("istruttore")}>
-                Nessuno
-              </Row>
-            )}
-            {!theory && vehicles.length > 0 && (
-              <Row k="Auto" onClick={() => setSub("auto")}>
-                {vehicle?.name ?? <span className={s.muted}>Nessuna</span>}
-              </Row>
-            )}
-          </Rows>
-        </div>
-        <div className={s.sec}>
-          <p className={s.lbl}>Nota</p>
-          <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
-        </div>
+          ) : (
+            <Row k="Accompagna" onClick={() => setSub("istruttore")}>
+              Nessuno
+            </Row>
+          )}
+          {!theory && vehicles.length > 0 && (
+            <Row k="Auto" onClick={() => setSub("auto")}>
+              {vehicle?.name ?? <span className={s.muted}>Nessuna</span>}
+            </Row>
+          )}
+          <Row k="Nota" onClick={() => setSub("nota")}>
+            {noteLabel(notes) ?? <span className={s.muted}>Facoltativa</span>}
+          </Row>
+        </Rows>
         {ids.length > 0 && <p className={s.who}>{ids.length === 1 ? "L'allievo riceve" : "Gli allievi ricevono"} una notifica.</p>}
         {err && <p className={s.err}>{err}</p>}
-      </>
+      </StepDetails>
     );
 
   return {
-    key: `new:${sub ?? ""}`,
+    key: `new:${sub ?? ""}:${step}`,
     body,
     footer:
       sub === "allievi" ? (
         <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
           {ids.length ? `Fatto · ${ids.length}` : "Fatto"}
         </Btn>
-      ) : sub ? undefined : (
+      ) : sub || step === 1 ? undefined : (
         <Btn variant="primary" size="lg" block disabled={!ids.length} loading={busy} onClick={() => void create()}>
           Crea esame
         </Btn>
@@ -380,6 +369,8 @@ function useQuizReadiness(enabled: boolean): Map<string, number> | null {
 /* ══ Nuovo blocco (pausa, ferie, malattia, lezione teorica) ═════════════ */
 
 const WEEKS = [4, 8, 12, 26] as const;
+/** Posti di una guida di gruppo (step 1). */
+const GROUP_SEATS = [2, 3, 4, 5, 6, 7, 8] as const;
 
 export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const active = Boolean(c);
@@ -508,14 +499,14 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     );
   else
     body = (
-      <>
-        <h2 className={s.ptitle}>{theory ? "Nuova lezione teorica" : `Nuovo blocco`}</h2>
-        <Rows>
-          <Row k="Che cos'è" onClick={() => setStep(1)}>
-            {label}
-          </Row>
-        </Rows>
-        <When c={c} durations={[15, 30, 60, 120]} onOpen={() => setSub("quando")} />
+      <StepDetails
+        title={theory ? "Nuova lezione teorica" : "Nuovo blocco"}
+        choice={{ k: "Che cos'è", value: label, onClick: () => setStep(1) }}
+        slot={slot}
+        onDay={() => setSub("quando")}
+        onPick={c.onSlot}
+        durations={[15, 30, 60, 120]}
+      >
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
@@ -539,7 +530,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
           </Row>
         </Rows>
         {err && <p className={s.err}>{err}</p>}
-      </>
+      </StepDetails>
     );
 
   return {
@@ -561,7 +552,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
 /* ══ Nuova guida di gruppo ═════════════════════════════════════════════ */
 
 type Opted = { id: string; name: string | null; licenseCategory: string | null; transmission: string | null; defaultLocationId?: string | null };
-type GSub = null | "quando" | "istruttore" | "veicolo" | "moto" | "seguito" | "tipo" | "posti" | "allievi" | "luogo";
+type GSub = null | "quando" | "istruttore" | "veicolo" | "moto" | "seguito" | "tipo" | "allievi" | "luogo" | "nota";
 
 export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   const locations = useOnce(loadLocations, [] as Location[]);
@@ -578,6 +569,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   const [invite, setInvite] = React.useState(true);
   const [notes, setNotes] = React.useState("");
   const [sub, setSub] = React.useState<GSub>(null);
+  const [step, setStep] = React.useState<1 | 2>(1);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
   const ask = useAsk();
@@ -594,6 +586,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
     setInvite(true);
     setNotes("");
     setSub(null);
+    setStep(1);
     setErr(null);
     let live = true;
     void listOptedInGroupLessonStudents().then((r) => live && setOpted(r.success && r.data ? (r.data as Opted[]) : []));
@@ -716,15 +709,6 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
         onPick={close((v: string) => setMotoType((v || null) as "birilli" | "strada" | null))}
       />,
     );
-  else if (sub === "posti")
-    body = pick(
-      "Posti",
-      <PickList
-        items={Array.from({ length: 12 }, (_, i) => ({ value: String(i + 1), label: i === 0 ? "1 posto" : `${i + 1} posti` }))}
-        value={String(capacity)}
-        onPick={close((v: string) => setCapacity(Number(v)))}
-      />,
-    );
   else if (sub === "allievi")
     body = pick(
       "Allievi",
@@ -761,8 +745,8 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
         onPick={close((id: string | null) => setLocTouched(id))}
       />,
     );
-  } else {
-    const free = capacity - chosen.length;
+  } else if (sub === "nota") body = <TextStep title="Nota" value={notes} onChange={setNotes} onBack={() => setSub(null)} />;
+  else if (step === 1)
     body = (
       <>
         {c.head}
@@ -776,7 +760,31 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
             ]}
           />
         )}
-        <When c={c} durations={[60, 120, 180, 240]} availability onOpen={() => setSub("quando")} />
+        <div className={s.sec}>
+          <p className={s.lbl}>Quanti posti</p>
+          <PickList
+            items={GROUP_SEATS.map((n) => ({ value: String(n), label: `${n} posti` }))}
+            value={String(capacity)}
+            onPick={(v) => {
+              setCapacity(Number(v));
+              setStep(2);
+            }}
+          />
+        </div>
+      </>
+    );
+  else {
+    const free = capacity - chosen.length;
+    body = (
+      <StepDetails
+        title="Nuova guida di gruppo"
+        choice={{ k: "Posti", value: `${capacity}${isMoto ? " · moto" : ""}`, onClick: () => setStep(1) }}
+        slot={slot}
+        onDay={() => setSub("quando")}
+        onPick={c.onSlot}
+        durations={[60, 120, 180, 240]}
+        note={c.isOutside(slot) ? <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p> : null}
+      >
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(ins), color: instructorColor(ins) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(ins)}
@@ -799,9 +807,6 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
               </Row>
             </>
           )}
-          <Row k="Posti" onClick={() => setSub("posti")}>
-            {capacity}
-          </Row>
           <Row k="Allievi" onClick={() => setSub("allievi")}>
             {namesLabel(chosen, nameOf) ?? <span className={s.muted}>Nessuno</span>}
           </Row>
@@ -810,6 +815,9 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
               {locationId ? locations.find((l) => l.id === locationId)?.name ?? "Sede" : <span className={s.muted}>Da scegliere</span>}
             </Row>
           )}
+          <Row k="Nota" onClick={() => setSub("nota")}>
+            {noteLabel(notes) ?? <span className={s.muted}>Facoltativa</span>}
+          </Row>
         </Rows>
         {free > 0 && (
           <div className={s.sec}>
@@ -818,24 +826,20 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
             </Switch>
           </div>
         )}
-        <div className={s.sec}>
-          <p className={s.lbl}>Nota</p>
-          <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
-        </div>
         {err && <p className={s.err}>{err}</p>}
-      </>
+      </StepDetails>
     );
   }
 
   return {
-    key: `new:${sub ?? ""}`,
+    key: `new:${sub ?? ""}:${step}`,
     body,
     footer:
       sub === "allievi" || sub === "moto" ? (
         <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
           Fatto
         </Btn>
-      ) : sub ? undefined : (
+      ) : sub || step === 1 ? undefined : (
         <Btn variant="primary" size="lg" block disabled={missing || locMissing} loading={busy} onClick={() => void create()}>
           Crea guida di gruppo
         </Btn>

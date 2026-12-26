@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { styles as s } from "./kit";
+import { Row, Rows, styles as s } from "./kit";
 import { hm } from "./model";
 import type { Slot } from "./Grid";
 import { TimePickerInput } from "@/components/ui/time-picker";
@@ -33,6 +33,52 @@ export const dayLabel = (day: string) => {
   const date = new Date(y, m - 1, d);
   return `${DAY_LONG[date.getDay()]} ${d} ${MONTHS[m - 1]}`;
 };
+
+/**
+ * Step 2 dei pannelli «Nuovo» (Tiziano, 27/12/2026), uguale per Guida, Gruppo,
+ * Esame e Blocco: titolo, la riga della scelta dello step 1 (si tocca per
+ * cambiarla), «Quando» col giorno, il blocco orario e poi le righe dei
+ * dettagli. Righe a 56 e spazi corti: a 1440×900 sta tutto senza scorrere.
+ */
+export function StepDetails({
+  title,
+  choice,
+  slot,
+  onDay,
+  onPick,
+  durations,
+  note,
+  children,
+}: {
+  title: string;
+  choice: { k: string; value: React.ReactNode; face?: { name: string; color?: string | null }; onClick: () => void };
+  slot: Slot;
+  onDay: () => void;
+  onPick: (x: Slot) => void;
+  durations?: number[];
+  /** Avvisi sotto l'orario (fuori disponibilità, allievo già impegnato). */
+  note?: React.ReactNode;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className={s.stepForm}>
+      <h2 className={s.ptitle}>{title}</h2>
+      <Rows>
+        <Row k={choice.k} face={choice.face} onClick={choice.onClick}>
+          {choice.value}
+        </Row>
+        <Row k="Quando" onClick={onDay}>
+          {dayLabel(slot.day)}
+        </Row>
+      </Rows>
+      <div style={{ marginTop: 16 }}>
+        <TimeAndDuration slot={slot} onPick={onPick} durations={durations} />
+      </div>
+      {note}
+      {children}
+    </div>
+  );
+}
 
 /** Il giorno sul calendario (sotto-vista «Quando» e pannello «Sposta»). */
 export function WhenFields({ slot, onPick }: { slot: Slot; onPick: (x: Slot) => void }) {
