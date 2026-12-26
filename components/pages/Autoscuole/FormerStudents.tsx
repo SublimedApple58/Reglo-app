@@ -239,7 +239,8 @@ const STATUS_LABELS: Record<string, string> = {
 
 const TYPE_LABELS: Record<string, string> = {
   guida: "Guida",
-  esame: "Esame",
+  esame: "Esame di guida",
+  esame_teoria: "Esame di teoria",
   manovre: "Manovre",
   urbano: "Urbano",
   extraurbano: "Extraurbano",

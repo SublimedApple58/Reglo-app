@@ -91,7 +91,7 @@ const STUDENT_NOTICES: Message[] = [
   { key: "appointment_cancelled", title: "Guida annullata", panelSub: "L'avviso all'allievo quando una sua guida viene annullata." },
   { key: "appointment_rescheduled", title: "Guida spostata", panelSub: "Anche negli scambi di guida tra due allievi.", note: "anche negli scambi tra allievi" },
   { key: "appointment_location_changed", title: "Cambio di luogo", panelSub: "L'avviso all'allievo quando cambia il luogo della guida." },
-  { key: "exam_scheduled", title: "Esame fissato", panelSub: "L'avviso all'allievo quando gli viene fissato l'esame." },
+  { key: "exam_scheduled", title: "Esame fissato", panelSub: "L'avviso all'allievo quando gli viene fissato un esame, di teoria o di guida." },
 ];
 const INSTRUCTOR_MESSAGES: Message[] = [
   { key: "appointment_reminder_instructor", title: "Prima della guida", panelSub: "Il promemoria all'istruttore prima di ogni sua guida.", reminder: true, when: "instructor-minutes" },

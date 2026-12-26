@@ -44,13 +44,12 @@ const AMMESSI: Record<string, number> = {
   "components/agenda-v3/AgendaV3Page.tsx": 3,
   "components/agenda-v3/DetailPanel.tsx": 1,
   "components/agenda-v3/Grid.tsx": 2,
-  "components/agenda-v3/LatePanel.tsx": 1,
   "components/agenda-v3/MovePanel.tsx": 3,
   "components/agenda-v3/NewPanel.tsx": 4,
   "components/agenda-v3/model.ts": 3,
   "components/agenda-v3/toolbar.tsx": 1,
   "components/pages/Autoscuole/AgendaExamPrint.tsx": 2,
-  "components/pages/Autoscuole/AutoscuoleAgendaPage.tsx": 8,
+  "components/pages/Autoscuole/AutoscuoleAgendaPage.tsx": 4,
   "components/pages/Autoscuole/AutoscuoleCommunicationsPage.tsx": 3,
   "components/pages/Autoscuole/AutoscuoleStudentsPage.tsx": 2,
   "components/pages/Autoscuole/EditAppointmentDialog.tsx": 2,
@@ -63,7 +62,6 @@ const AMMESSI: Record<string, number> = {
   "components/pages/Consorzio/ConsorzioStudentDrawer.tsx": 1,
   "components/pages/Consorzio/PricingApplyDialog.tsx": 1,
   "components/pages/QuizStats/QuizStudentStatsPage.tsx": 1,
-  "components/students-v2/dialog/DialogGuides.tsx": 1,
   "components/students-v2/dialog/StudentDialog.tsx": 5,
 };
 
