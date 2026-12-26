@@ -29,6 +29,7 @@ import {
 } from "@/lib/autoscuole/fascicolo/notifications";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
 import { ANY_EXAM_TYPES, examKindOf, isAnyExam } from "@/lib/autoscuole/exam-kind";
+import { EXAM_FAILED_KIND } from "@/lib/autoscuole/exam-result-notifications";
 
 /**
  * Server-side notification aggregator.
@@ -402,6 +403,36 @@ export async function GET(request: Request) {
           },
           createdAt: exam.createdAt.toISOString(),
         });
+      }
+
+      // 7-ter. REG-1005 (D5): esame respinto, solo per le build che lo
+      // dichiarano (`?supports=exam_failed`). Le altre vedono la push del
+      // sistema ma non saprebbero disegnare la riga.
+      if (supportedKinds.has(EXAM_FAILED_KIND)) {
+        const failedExams = await prisma.autoscuolaAppointment.findMany({
+          where: {
+            companyId,
+            studentId: userId,
+            type: { in: [...ANY_EXAM_TYPES] },
+            examOutcome: "respinto",
+            examOutcomeAt: { gte: since },
+          },
+          orderBy: { examOutcomeAt: "desc" },
+          take: limit,
+          select: { id: true, type: true, startsAt: true, examOutcomeAt: true },
+        });
+        for (const exam of failedExams) {
+          notifications.push({
+            id: `exam_failed_${exam.id}`,
+            kind: EXAM_FAILED_KIND,
+            data: {
+              appointmentId: exam.id,
+              examKind: examKindOf(exam.type),
+              startsAt: exam.startsAt.toISOString(),
+            },
+            createdAt: (exam.examOutcomeAt ?? exam.startsAt).toISOString(),
+          });
+        }
       }
 
       // 7-bis. REG-965: le notifiche del fascicolo, solo per le app che le

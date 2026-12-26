@@ -101,3 +101,65 @@ describe("normalizeLicenseNumber", () => {
     expect(normalizeLicenseNumber("idoneo", undefined)).toBeNull();
   });
 });
+
+describe("REG-1005: esiti per tipo d'esame", () => {
+  const {
+    phaseAfterExamOutcome: phase,
+    isForwardPhase,
+    pinkSheetExpiry,
+    examAttemptNumbers,
+    canRecordExamOutcome: can,
+    normalizeLicenseNumber: num,
+    isExamOutcome,
+  } = jest.requireActual("@/lib/autoscuole/exam-outcome");
+
+  it("idoneo di teoria → PRATICA, di guida → PATENTATO, assente e respinto → niente", () => {
+    expect(phase("idoneo", "esame_teoria")).toBe("PRATICA");
+    expect(phase("idoneo", "esame")).toBe("PATENTATO");
+    expect(phase("idoneo")).toBe("PATENTATO");
+    expect(phase("respinto", "esame_teoria")).toBeNull();
+    expect(phase("assente", "esame")).toBeNull();
+  });
+
+  it("la fase va solo avanti", () => {
+    expect(isForwardPhase("TEORIA", "PRATICA")).toBe(true);
+    expect(isForwardPhase("PRATICA", "PRATICA")).toBe(false);
+    expect(isForwardPhase("PATENTATO", "PRATICA")).toBe(false);
+    expect(isForwardPhase(null, "PRATICA")).toBe(true);
+  });
+
+  it("assente è un esito valido", () => {
+    expect(isExamOutcome("assente")).toBe(true);
+  });
+
+  it("l'esito si registra anche sull'esame di teoria", () => {
+    const past = new Date(Date.now() - 60 * 60 * 1000);
+    expect(can({ type: "esame_teoria", status: "scheduled", studentId: "s", startsAt: past })).toBe(true);
+    expect(can({ type: "guida", status: "scheduled", studentId: "s", startsAt: past })).toBe(false);
+  });
+
+  it("il numero di patente solo sull'idoneo di guida", () => {
+    expect(num("idoneo", " AB123 ", "esame")).toBe("AB123");
+    expect(num("idoneo", "AB123", "esame_teoria")).toBeNull();
+  });
+
+  it("foglio rosa: 12 mesi", () => {
+    expect(pinkSheetExpiry(new Date("2026-03-10T09:00:00Z")).toISOString()).toBe(
+      "2027-03-10T09:00:00.000Z",
+    );
+  });
+
+  it("tentativi contati per tipo, solo con esito, in ordine di data", () => {
+    const rows = [
+      { id: "t2", type: "esame_teoria", startsAt: "2026-05-01", examOutcome: "idoneo" },
+      { id: "t1", type: "esame_teoria", startsAt: "2026-04-01", examOutcome: "respinto" },
+      { id: "t0", type: "esame_teoria", startsAt: "2026-03-01", examOutcome: null },
+      { id: "g1", type: "esame", startsAt: "2026-09-01", examOutcome: "assente" },
+    ];
+    const n = examAttemptNumbers(rows);
+    expect(n.get("t1")).toBe(1);
+    expect(n.get("t2")).toBe(2);
+    expect(n.has("t0")).toBe(false);
+    expect(n.get("g1")).toBe(1);
+  });
+});

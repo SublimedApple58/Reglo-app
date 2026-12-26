@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { setExamOutcome } from "@/lib/actions/autoscuole.actions";
 import { actionHttpStatus } from "@/lib/autoscuole/access";
+import { isExamOutcome } from "@/lib/autoscuole/exam-outcome";
 
 /**
  * Esito esame dall'app istruttore (REG-513, fase mobile).
@@ -22,8 +23,8 @@ export async function POST(
   };
   const res = await setExamOutcome({
     appointmentId: id,
-    outcome:
-      body.outcome === "idoneo" || body.outcome === "respinto" ? body.outcome : null,
+    // REG-1005: anche «assente». Qualunque altro valore = togli l'esito.
+    outcome: isExamOutcome(body.outcome) ? body.outcome : null,
     // Assente = non toccare il numero già registrato; presente = scrivilo o
     // cancellalo. Stessa semantica del web.
     licenseNumber:

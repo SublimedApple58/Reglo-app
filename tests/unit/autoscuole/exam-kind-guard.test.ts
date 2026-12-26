@@ -25,7 +25,7 @@ const MODULO = "lib/autoscuole/exam-kind.ts";
 const AMMESSI: Record<string, number> = {
   // Solo esame di guida: Road Exam, esaminatori, PATENTATO, precedenza,
   // «pronto per l'esame», slot dell'esame di guida.
-  "lib/actions/autoscuole.actions.ts": 3,
+  "lib/actions/autoscuole.actions.ts": 2,
   "lib/autoscuole/exam-priority.ts": 1,
   "lib/autoscuole/road/service.ts": 4,
   // Job Trigger (promemoria e nudge): si toccano solo col deploy dei job,

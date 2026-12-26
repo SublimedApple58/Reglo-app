@@ -22,7 +22,7 @@ jest.mock("next/server", () => {
 });
 jest.mock("@/lib/utils", () => ({ formatError: (e: unknown) => String(e) }));
 jest.mock("@/lib/service-access", () => ({
-  requireServiceAccess: jest.fn(async () => ({ membership })),
+  requireServiceAccess: jest.fn(async () => ({ membership, company: { services: [] } })),
 }));
 jest.mock("@/lib/autoscuole/cache", () => ({
   AUTOSCUOLE_CACHE_SEGMENTS: { AGENDA: "agenda", PAYMENTS: "payments" },
@@ -35,7 +35,9 @@ jest.mock("@/lib/actions/autoscuole.actions", () => ({
   updateExamTime: jest.fn(),
   updateExamInstructor: jest.fn(),
   updateExamDetails: jest.fn(),
+  validateExamExtras: jest.fn(async () => null),
 }));
+jest.mock("@/lib/autoscuole/case-exam-sync", () => ({ syncCaseExamDatesFor: jest.fn() }));
 jest.mock("@/db/prisma", () => ({
   prisma: {
     autoscuolaInstructor: {

@@ -34,11 +34,13 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 2: azioni d'esame con `kind` (creazione, allievo aggiunto/tolto, orario, accompagnatore, dettagli, annullamento), `validateExamExtras` (teoria solo con fase TEORIA; auto dell'esame di guida attiva e libera), annullamento rifiutato con esito, testi delle notifiche per tipo (teoria senza WhatsApp), `case-exam-sync.ts` agganciato a ogni scrittura.
 
+- Fase 3: `setExamOutcome` per tipo (teoria → PRATICA + foglio rosa sulla pratica corrente, assente, fase solo in avanti, push `exam_failed` al primo respinto, `effects` nella risposta); `student-exams.ts` (prossimo esame per tipo, esiti con tentativo) su `/me` e sul registro guide; recupero inbox `exam_failed` con `?supports=`.
+
 **In corso**
-- Fase 3.
+- Fase 4 (parole sul web).
 
 **Prossimo passo**
-- `setExamOutcome` per tipo (teoria → PRATICA + foglio rosa, assente, push `exam_failed`, `effects`), poi `/me` e `/profile`.
+- Etichette «di teoria» / «di guida» nell'interfaccia web (agenda, scheda allievo, impostazioni, consorzio), «Promossa / Bocciata» → «Idoneo / Respinto».
 
 **Decisioni**
 - `type = "esame_teoria"` e non una colonna: tutti i punti che devono escludere la teoria (PATENTATO, Road, esaminatori, `examNextDay`, precedenza) restano giusti senza toccarli.
@@ -53,4 +55,36 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 - (in aggiornamento)
 
 ## API che cambiano (per la chat del mobile)
-- (in aggiornamento a fine fase 3)
+
+Tutto retrocompatibile: senza i campi nuovi le app di oggi continuano come prima. Ma vedi «App vecchie» nelle Decisioni: **l'OTA va prima del rilascio web**, perché le app di oggi trattano `esame_teoria` come una guida.
+
+**Tipo nuovo negli appuntamenti** (agenda, storico guide, giorno della scuola, `/me`, notifiche): `type: "esame_teoria"`. Va trattato come `"esame"` dove l'app esclude gli esami (crediti, «Da pagare», scambi, conteggio settimanale, presenza, Road, penali di cancellazione), con queste differenze: niente esaminatori, niente auto, niente Road Exam, accompagnatore (`instructorId`) facoltativo. Testi: `examLabel` di `lib/autoscuole/exam-kind.ts` («Esame di teoria» / «Esame di guida», celle: «Esame teoria» / «Esame guida», strette «Es. teoria» / «Es. guida»). Colore: lo stesso viola dell'esame di guida con un segno (D7).
+
+**`POST /api/autoscuole/exam`** (creazione): campi nuovi facoltativi
+- `kind: "driving" | "theory"` (assente = `driving`);
+- `vehicleId: uuid | null`, solo per la guida: l'auto risulta occupata. Errori nuovi: «Auto non trovata.», «L'auto ha già un impegno in quell'orario.»;
+- con `kind: "theory"` il ramo istruttore **non** si mette più da sé come accompagnatore: per accompagnare va passato `instructorId`. `coInstructorIds` ed `examiners` sono ignorati;
+- errore «L'esame di teoria si usa con la fase Teoria attiva.» se l'autoscuola non ha la Teoria;
+- risposta: `data: { count, kind }`.
+
+**`PATCH /api/autoscuole/exam`**: nel ramo dettagli (senza `startsAt` e senza `coInstructorIds`) accetta `vehicleId: uuid | null` (solo esame di guida; sulla teoria: «L'auto si registra solo sull'esame di guida.»). Nel ramo accompagnatori, `coInstructorIds` non vuoto su un esame di teoria: «L'esame di teoria ha un solo accompagnatore.». Tutti i rami ora accettano anche le righe `esame_teoria`.
+
+**`POST /api/autoscuole/appointments/[id]/exam-outcome`**:
+- `outcome` accetta anche `"assente"` (D12). **Attenzione**: come prima, un valore sconosciuto vale «togli l'esito»;
+- vale anche sull'esame di teoria: idoneo → l'allievo passa in PRATICA (solo in avanti) e la pratica riceve il foglio rosa (rilascio = giorno dell'esame, scadenza +12 mesi);
+- `licenseNumber` ignorato sulla teoria;
+- risposta, campi nuovi in `data`: `examKind`, `effects: { phase: "PRATICA" | "PATENTATO" | null, pinkSheetExpiresAt: ISO | null, attempt: number | null }`. Messaggi nuovi: «Teoria superata. L'allievo è ora in pratica.», «Assenza registrata.».
+
+**Annullamento di un esame** (azione `cancelExamEvent`, usata anche dal mobile se passa da lì): con un esito su una delle righe ora risponde «C'è già un esito: toglilo prima di annullare l'esame.». In UI: niente «Annulla esame» finché c'è un esito.
+
+**`GET /api/autoscuole/me`** (allievo), campi nuovi:
+- `nextTheoryExam`, `nextDrivingExam`: `{ appointmentId, kind, startsAt, endsAt (null = orario da definire), place, examiners, instructorName (null = senza accompagnatore), vehicleName } | null`;
+- `examResults`: `[{ appointmentId, kind, startsAt, outcome: "idoneo" | "respinto" | "assente", outcomeAt, attempt }]`, dal più recente;
+- `pinkSheetIssuedAt`, `pinkSheetExpiresAt`: ISO | null;
+- `theoryExamAt` / `drivingExamAt` restano e ora sono allineati all'agenda (specchio).
+
+**Registro guide dello staff** (`GET /api/autoscuole/students/[id]/profile` → `register`): campi nuovi `nextTheoryExam`, `nextDrivingExam`, `examResults`, `pinkSheet: { issuedAt, expiresAt }`. `nextExam` resta il prossimo esame **di guida** (forma invariata). Le righe `lessons` ora includono anche `esame_teoria`.
+
+**Notifiche**:
+- `exam_scheduled`, `appointment_rescheduled`, `appointment_cancelled` su un esame: `data.examKind: "driving" | "theory"` in più (anche nel recupero `GET /api/autoscuole/notifications`). Testi «esame di teoria» sulla teoria. Per la teoria niente WhatsApp (solo push ed email) finché non c'è un template approvato;
+- **kind nuovo `exam_failed`** (push all'allievo al primo «Respinto»): `data: { appointmentId, examKind, startsAt, attempt? }`. Titoli: «Esame di teoria: si riprova» / «Esame di guida: si riprova». Nel recupero inbox solo con `?supports=exam_failed`. Serve gestore overlay + riga inbox (checklist `reglo-mobile/docs/features/notifications.md`). Il tocco apre il dettaglio dell'esame.
