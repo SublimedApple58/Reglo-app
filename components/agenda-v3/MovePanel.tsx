@@ -26,7 +26,7 @@ import {
   updateGroupLesson,
   updateInstructorBlock,
 } from "@/lib/actions/autoscuole.actions";
-import { WhenFields } from "./WhenFields";
+import { TimeAndDuration, WhenFields } from "./WhenFields";
 import { Btn, FieldButton, Row, Rows, Switch, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import { sameSlot, type BlockHit, type Slot } from "./Grid";
@@ -204,6 +204,9 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
         <p className={s.psub}>Trascinala nell&apos;agenda o scegli qui.</p>
         <div className={s.sec} style={{ marginTop: 24 }}>
           <WhenFields slot={to} onPick={(x) => m.onTo(x)} />
+          <div style={{ marginTop: 24 }}>
+            <TimeAndDuration slot={to} onPick={(x) => m.onTo(x)} />
+          </div>
           {warn}
         </div>
         <Rows>
@@ -250,14 +253,14 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
   return { key: `mv:${hit.key}:${via === "panel" ? "panel" : "drop"}:${sub ?? ""}`, body, footer };
 }
 
-/** Sotto-vista «Nuovo orario» / «Quando»: giorno sul calendario, inizio e fine a quarti d'ora. */
-export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario", durations }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string; durations?: number[] }) {
+/** Sotto-vista «Quando»: solo il giorno, sul calendario (l'orario sta nel modulo). */
+export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario" }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string }) {
   return (
     <>
       <Back onClick={onBack} />
       <h2 className={s.ptitle}>{title}</h2>
       <div className={s.sec} style={{ marginTop: 12 }}>
-        <WhenFields slot={slot} onPick={onPick} durations={durations} />
+        <WhenFields slot={slot} onPick={onPick} />
       </div>
     </>
   );

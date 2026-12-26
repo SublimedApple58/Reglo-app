@@ -31,7 +31,7 @@ import { cn } from "@/lib/utils";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindTop } from "./KindSwitch";
-import { DurationChips } from "./WhenFields";
+import { TimeAndDuration, dayLabel } from "./WhenFields";
 import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
@@ -422,7 +422,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
       "Allievo",
     );
   } else if (sub === "quando") {
-    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} durations={lessonDurations(boot, slot.instructorId)} />;
+    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} />;
   } else if (sub === "istruttore") {
     body = pick(
       <PickList
@@ -537,10 +537,10 @@ export function useNew(c: NewCtx | null): PanelContent | null {
         <div className={s.sec}>
           <p className={s.lbl}>Quando</p>
           <FieldButton onClick={() => setSub("quando")}>
-            <span className={s.num}>{slotLabel(slot)}</span>
+            <span>{dayLabel(slot.day)}</span>
           </FieldButton>
           <div style={{ marginTop: 12 }}>
-            <DurationChips slot={slot} onPick={(x) => c.onSeed({ ...seed, slot: x })} durations={lessonDurations(boot, slot.instructorId)} />
+            <TimeAndDuration slot={slot} onPick={(x) => c.onSeed({ ...seed, slot: x })} durations={lessonDurations(boot, slot.instructorId)} />
           </div>
           {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
           {(() => {
