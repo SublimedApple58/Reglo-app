@@ -49,9 +49,7 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 - Decisioni di Tiziano (26/12 sera): design ok; testo `exam_failed` ok; fix del job `communications.ts` da deployare INSIEME al web in prod (non prima); esame di guida senza istruttore «come la teoria». Fatto: «Nessuno» in «Accompagna» anche sulla guida (nuovo esame e pannello; scegliendo «Nessuno» si tolgono i colleghi), colonna rinominata «Senza istruttore», messa per prima del giorno, tondo tratteggiato. Catture `20`-`23` in `/tmp/hiro-anteprime/reg-1005/`.
 
 **In corso**
-- In attesa della scelta di Tiziano (26/12 sera) su due proposte, anteprime in `/tmp/hiro-anteprime/reg-1005/proposte/` (`index.html`, hash `alt=1|2|3`, `panel=A1..B3|F`):
-  - esito nel pannello: A «Com'è andata?» (sotto-vista con tre scelte e una CTA) / B «un tocco» (✓ ✕ ⋯ sulla riga, scrive subito, «Annulla» sulla riga). Preferita: B.
-  - impegni che non vincolano istruttori né auto (esami senza accompagnatore, visite mediche): 1 fascia «Impegni allievi» sopra la griglia con l'orario + avviso di sovrapposizione sulla guida / 2 vista «Allievi» commutabile / 3 pannello del giorno a destra. Preferita: 1. Non piace la colonna «Senza istruttore» (oggi su staging): si toglie quando lui sceglie.
+- Scelte di Tiziano (26/12 sera): esito variante B (✓ ✕ ⋯ sulla riga) con stato discreto dopo, spunta nella famiglia del lime (`--brand` / `--brand-soft`, contenuto in `--brand-on`), X in un rosso tenue derivato (`--ko`, `--ko-soft`). Impegni senza istruttore: agenda parallela classica «Impegni» commutabile da «Istruttori» (giorno/settimana, blocchi), conflitti come avviso sul blocco e nella creazione della guida; via la colonna «Senza istruttore». Anteprime in `/tmp/hiro-anteprime/reg-1005/scelte/` in attesa di ok prima di implementare.
 - Fermo prima della produzione.
 
 **Prossimo passo (serve Tiziano)**
