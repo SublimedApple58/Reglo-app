@@ -170,6 +170,11 @@ export type StaffFascicolo = {
   }>;
   /** Piano 012: le voci che si possono scegliere nell'attivazione parziale (senza richiesta aperta). */
   askable: Array<{ target: string; name: string; present: boolean }>;
+  /**
+   * Piano 012: ogni voce richiedibile ha una richiesta viva (aperta o da
+   * confermare): chiesto tutto, la tab si vede intera come col fascicolo attivo.
+   */
+  allAsked: boolean;
   /** Quante cose restano all'allievo: la scheda web le conta soltanto, l'elenco è già nelle righe. */
   todoCount: { load: number; redo: number };
   /** I nomi di ciò che manca (senza le voci rimandate): «Certificato medico», «Firma del genitore». */
@@ -787,6 +792,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
           : [];
   const openOn = (target: string) => redos.some((r) => r.state === "open" && r.target === target);
   const askable: StaffFascicolo["askable"] = [];
+  const requestable = new Set<string>();
   for (const entry of Object.values(entries)) {
     const targets = targetsOf(entry.key);
     const missingTargets = missingOf(entry.key);
@@ -800,6 +806,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         ? []
         : missingTargets.filter((target) => !openOn(target)).map((target) => ({ target, name: redoTargetName(target as RedoTarget, entry.title) }));
     for (const target of [...targets, ...missingTargets]) {
+      requestable.add(target);
       if (!openOn(target)) askable.push({ target, name: redoTargetName(target as RedoTarget, entry.title), present: targets.includes(target) });
     }
     entry.redo = redos
@@ -1132,6 +1139,7 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         entry: entryOfTarget(r.target),
       })),
     askable,
+    allAsked: scope === "requests" && requestable.size > 0 && [...requestable].every((target) => redos.some((r) => r.target === target)),
     todoCount: { load: toLoad, redo: sentBack.length },
     missingTitles: [...todo.filter((i) => i.redo.length === 0), ...waiting].map((i) => i.title),
     sections: { data: calm(data), documents: calm(docRows.map(followEntry)), signatures: calm(signatures.map(followEntry)) },

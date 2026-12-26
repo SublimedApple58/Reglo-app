@@ -128,7 +128,8 @@ export function FascicoloTab({
    * 26/12: «se non l'ho chiesto non lo devo vedere»; nome e cognome stanno già
    * nella scheda accanto).
    */
-  const onlyAsked = view.scope !== "full";
+  // Chiesto tutto (con «Chiedi altro») = si vede tutto, come con «Attiva tutto il fascicolo» (Tiziano, 26/12).
+  const onlyAsked = view.scope !== "full" && !view.allAsked;
   const docs = onlyAsked ? [] : [...sections.documents, ...sections.signatures];
   const data = onlyAsked ? [] : sections.data;
   // La voce che la protagonista fa confermare sta solo lì: in «Richieste» niente doppione.

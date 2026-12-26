@@ -235,6 +235,30 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       expect(view.sections.documents.find((r) => r.id === "health_card")).toBeTruthy();
     });
 
+    it("solo alcune voci chieste: allAsked falso", () => {
+      expect(view.allAsked).toBe(false);
+    });
+
+    it("chiesto tutto con «Chiedi altro»: allAsked, la tab si vede intera", () => {
+      const ask = (target: "photo" | "signature" | "identity" | "health_card") => ({ ...photoAsked, target, state: "open" as const, kind: "missing" as const });
+      const all = buildStaffFascicolo(
+        input(
+          {
+            student: { id: "stu-1", name: "Luca Rossi", firstName: "Luca", phase: "PRATICA", dossier: { active: false, toggle: true, activatedOn: null, activatedBy: null } },
+            documents: [doc("identity", "identity", "missing"), doc("health_card", "health_card", "ok")],
+            medical: null,
+            photo: { url: "https://example.test/p.jpg", present: true, verifiedAt: null, verifiedBy: null },
+            signature: { url: null, present: false },
+            contract: { signedAt: null, docs: [] },
+            redos: [photoAsked, ask("signature"), ask("identity"), ask("health_card")],
+          },
+          LONE,
+        ),
+      );
+      expect(all.scope).toBe("requests");
+      expect(all.allAsked).toBe(true);
+    });
+
     it("col fascicolo attivato tutto resta come prima", () => {
       const full = buildStaffFascicolo(
         input(
