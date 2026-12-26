@@ -263,6 +263,133 @@ describe("fascicolo per la segreteria (REG-865)", () => {
       expect(all.allAsked).toBe(true);
     });
 
+    describe("voci composte e voci confermate (fix 26/12)", () => {
+      const existing = { id: "stu-1", name: "Serena Ruggiero", firstName: "Serena", phase: "PRATICA" as const, dossier: { active: false, toggle: true, activatedOn: null, activatedBy: null } };
+      const base = {
+        student: existing,
+        documents: [doc("identity", "identity", "missing"), doc("health_card", "health_card", "ok")],
+        medical: null,
+        contract: { signedAt: null, docs: [] },
+      };
+      const signatureAsked = { ...photoAsked, target: "signature" as const, kind: "missing" as const, state: "open" as const, message: "Firma da caricare.", requestedAt: new Date("2026-12-09T08:01:00Z") };
+
+      it("foto e firma chieste, foto rifatta e firma che manca: una riga «Foto e firma», in attesa della firma", () => {
+        const v = buildStaffFascicolo(
+          input(
+            {
+              ...base,
+              photo: { url: "https://example.test/p.jpg", present: true, verifiedAt: null, verifiedBy: null },
+              signature: { url: null, present: false },
+              redos: [photoAsked, signatureAsked],
+            },
+            LONE,
+          ),
+        );
+        expect(v.requests).toHaveLength(1);
+        expect(v.requests[0]).toMatchObject({ target: "photo", name: "Foto e firma", state: "open", strong: false, entry: "photo", parts: ["photo", "signature"] });
+        expect(v.requests[0].value).toMatch(/^Firma da caricare · /);
+        // con la firma chiesta che manca la riga non dice «Da confermare» pieno
+        expect(v.sections.documents.find((r) => r.id === "photo")?.value).not.toBe("Da confermare");
+      });
+
+      it("firma arrivata, foto da confermare: «Foto e firma · Da confermare» e la card dice lo stesso nome", () => {
+        const v = buildStaffFascicolo(
+          input(
+            {
+              ...base,
+              photo: { url: "https://example.test/p.jpg", present: true, verifiedAt: null, verifiedBy: null },
+              signature: { url: "https://example.test/s.png", present: true },
+              redos: [photoAsked],
+              answeredRedos: [{ target: "signature", requestedAt: new Date("2026-12-09T08:01:00Z"), confirmed: false }],
+            },
+            LONE,
+          ),
+        );
+        expect(v.requests).toEqual([expect.objectContaining({ name: "Foto e firma", value: "Da confermare", strong: true, state: "resubmitted" })]);
+        expect(v.lead).toMatchObject({ kind: "review", title: "Foto e firma da confermare" });
+      });
+
+      it("confermate: la voce resta nel fascicolo, «Confermate», cliccabile; niente «Fascicolo non attivo»", () => {
+        const v = buildStaffFascicolo(
+          input(
+            {
+              ...base,
+              photo: { url: "https://example.test/p.jpg", present: true, verifiedAt: "2026-12-10", verifiedBy: "Marta" },
+              signature: { url: "https://example.test/s.png", present: true },
+              redos: [],
+              answeredRedos: [
+                { target: "photo", requestedAt: new Date("2026-12-09T08:00:00Z"), confirmed: true },
+                { target: "signature", requestedAt: new Date("2026-12-09T08:01:00Z"), confirmed: false },
+              ],
+            },
+            LONE,
+          ),
+        );
+        expect(v.scope).toBe("requests");
+        expect(v.lead.kind).not.toBe("off");
+        expect(v.requests).toEqual([expect.objectContaining({ name: "Foto e firma", value: "Confermate", state: "done", entry: "photo" })]);
+        // niente di vivo da ritirare, ma si può ancora chiedere altro
+        expect(v.activation.canDeactivate).toBe(false);
+        expect(v.activation.canActivate).toBe(true);
+      });
+
+      it("una voce sola confermata: genere giusto", () => {
+        const v = buildStaffFascicolo(
+          input(
+            {
+              ...base,
+              documents: [doc("identity", "identity", "ok"), doc("health_card", "health_card", "ok")],
+              photo: { url: null, present: false, verifiedAt: null, verifiedBy: null },
+              signature: { url: null, present: false },
+              redos: [],
+              answeredRedos: [{ target: "identity", requestedAt: new Date("2026-12-09T08:00:00Z"), confirmed: true }],
+            },
+            LONE,
+          ),
+        );
+        expect(v.requests).toEqual([expect.objectContaining({ name: "Documento d'identità", value: "Confermato" })]);
+      });
+
+      it("mai chiesto niente: «Fascicolo non attivo» con una frase senza maschile fisso", () => {
+        const v = buildStaffFascicolo(
+          input(
+            {
+              ...base,
+              photo: { url: null, present: false, verifiedAt: null, verifiedBy: null },
+              signature: { url: null, present: false },
+              redos: [],
+            },
+            LONE,
+          ),
+        );
+        expect(v.scope).toBe("off");
+        expect(v.lead).toMatchObject({ kind: "off", title: "Fascicolo non attivo" });
+        expect(v.lead.text).not.toMatch(/iscritto|gli chiede/);
+        expect(v.lead.text).toContain("Serena");
+      });
+    });
+
+    it("fascicolo attivo: foto da confermare e firma che manca → «Manca la firma», non «Da confermare» pieno", () => {
+      const v = buildStaffFascicolo(
+        input({
+          photo: { url: "https://example.test/p.jpg", present: true, verifiedAt: null, verifiedBy: null },
+          signature: { url: null, present: false },
+        }),
+      );
+      expect(v.sections.documents.find((r) => r.id === "photo")).toMatchObject({ value: "Manca la firma", description: "Foto da confermare" });
+    });
+
+    it("documento a due facce con solo il fronte → «Manca il retro»; il passaporto non ha retro", () => {
+      const v = buildStaffFascicolo(
+        input({ documents: [doc("identity", "identity", "review", { hasFront: true, hasBack: false }), doc("health_card", "health_card", "ok")] }),
+      );
+      expect(v.sections.documents.find((r) => r.id === "identity")).toMatchObject({ value: "Manca il retro" });
+      const passport = buildStaffFascicolo(
+        input({ documents: [doc("identity", "identity", "review", { documentType: "passport", hasFront: true, hasBack: false }), doc("health_card", "health_card", "ok")] }),
+      );
+      expect(passport.sections.documents.find((r) => r.id === "identity")).toMatchObject({ value: "Da confermare" });
+    });
+
     it("col fascicolo attivato tutto resta come prima", () => {
       const full = buildStaffFascicolo(
         input(

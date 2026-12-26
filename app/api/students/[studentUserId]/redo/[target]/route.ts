@@ -14,6 +14,7 @@ import {
   resolveRedoReasons,
 } from "@/lib/autoscuole/fascicolo/redo";
 import { redoContentOf } from "@/lib/autoscuole/fascicolo/redo-content";
+import { withdrawLiveRedos } from "@/lib/autoscuole/fascicolo/redo-withdraw";
 import { fetchFascicoloRows } from "@/lib/autoscuole/fascicolo/staff-rows";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
 import { firstNameOf } from "@/lib/autoscuole/student-checks/load-app-dossier";
@@ -182,9 +183,7 @@ export async function DELETE(_request: Request, params: Params) {
   const access = await schoolAccess(params);
   if ("response" in access) return access.response;
   const { context, studentId, target } = access;
-  await prisma.autoscuolaDossierRedo.updateMany({
-    where: { companyId: context.membership.companyId, studentId, target, closedAt: null },
-    data: { closedAt: new Date() },
-  });
+  // Si ritira solo se è ancora viva: una voce già confermata resta nel fascicolo.
+  await withdrawLiveRedos({ company: context.company, studentId, targets: [target] });
   return NextResponse.json({ ok: true }, { headers: { "Cache-Control": "no-store" } });
 }

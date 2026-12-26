@@ -26,7 +26,7 @@ import { getServiceLimits, normalizeCompanyServices } from "@/lib/services";
 
 import { canToggleDossier, dossierActiveFor, signedOnPaperFor, existingStudentsPolicy, withEffectiveGate } from "./existing-students";
 import { awaitsApproval } from "./gate";
-import { activeRedos, type RedoRow } from "./redo";
+import { activeRedos, answeredRedos, type RedoRow } from "./redo";
 import { redoContentOf } from "./redo-content";
 import { buildStaffFascicolo, type StaffFascicolo } from "./staff-view";
 
@@ -284,9 +284,11 @@ export function assembleStaffFascicolo(
       .filter((id): id is string => Boolean(id))
       .map((id) => [id, firstNameOf(nameOf(id))]),
   );
+  const redoContent = redoContentOf({ studentId, user, documents: studentDocuments, currentCase });
+  const answered = answeredRedos(rows.redos, redoContent);
   const redos = activeRedos(
     rows.redos,
-    redoContentOf({ studentId, user, documents: studentDocuments, currentCase }),
+    redoContent,
     (target) => bundle.settings.extra.find((extra) => `other:${extra.key}` === target)?.label ?? null,
   ).map((redo) => ({ ...redo, requestedBy: (redo.requestedById && redoRequesters[redo.requestedById]) || null }));
 
@@ -331,6 +333,8 @@ export function assembleStaffFascicolo(
             readData: doc.readData,
             front: doc.frontKey ? url(doc.frontKey) : null,
             back: doc.backKey ? url(doc.backKey) : null,
+            hasFront: Boolean(doc.frontKey),
+            hasBack: Boolean(doc.backKey),
           }
         : null,
     };
@@ -422,6 +426,7 @@ export function assembleStaffFascicolo(
     guardianOnPaper: rows.signedOnPaper === true && guardian?.status !== "completed",
     dossier,
     redos,
+    answeredRedos: answered,
     today,
   });
 }

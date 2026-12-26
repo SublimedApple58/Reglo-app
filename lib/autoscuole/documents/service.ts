@@ -52,6 +52,9 @@ export type StudentDocumentItem = {
     readData: unknown;
     front: string | null;
     back: string | null;
+    /** Le immagini ci sono (gli URL possono mancare dove non si firmano, es. «Da fare oggi»). */
+    hasFront?: boolean;
+    hasBack?: boolean;
   } | null;
 };
 

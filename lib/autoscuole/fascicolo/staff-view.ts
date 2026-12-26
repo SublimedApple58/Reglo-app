@@ -159,10 +159,19 @@ export type StaffFascicolo = {
   activation: { canActivate: boolean; canDeactivate: boolean; line: string | null };
   /** Piano 012: le richieste vive, dalla più vecchia (aperte o rifatte e da confermare). */
   requests: Array<{
+    /** La voce (`photo` per foto e firma), o il bersaglio se non ha una voce. */
     target: string;
+    /** Ciò che è stato chiesto: «Foto e firma», «Foto», «Firma», «Tessera sanitaria»… */
     name: string;
     kind: RedoKind;
-    state: "open" | "resubmitted";
+    /** `open`: almeno una parte aspetta l'allievo; `resubmitted`: da confermare; `done`: confermata. */
+    state: "open" | "resubmitted" | "done";
+    /** Lo stato a destra, già scritto: «Firma da caricare · oggi», «Da confermare», «Confermata». */
+    value: string;
+    /** In nero: tocca alla segreteria. */
+    strong: boolean;
+    /** Le richieste dentro la riga (`photo`, `signature`…). */
+    parts: string[];
     message: string;
     requestedOn: string;
     /** La voce che la riga apre (conferma, «Chiedi di rifare», ritiro): `null` se non c'è. */
@@ -267,6 +276,8 @@ export type StaffFascicoloInput = {
   dossier: AppDossier;
   /** Richieste «da rifare» vive (`redo.ts`): aperte, oppure rifatte e da confermare. */
   redos?: ReadonlyArray<ActiveRedo & { requestedBy?: string | null }>;
+  /** Richieste a cui l'allievo ha risposto, confermate o (firma) fatte (`answeredRedos`): restano nel fascicolo. */
+  answeredRedos?: ReadonlyArray<{ target: string; requestedAt: Date; confirmed: boolean }>;
   /** Oggi a Roma, `YYYY-MM-DD`. */
   today: string;
 };
@@ -302,6 +313,10 @@ export const joinList = (items: string[]) =>
 
 const lowerFirst = (s: string) => (s ? s[0].toLowerCase() + s.slice(1) : s);
 const upperFirst = (s: string) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+/** «Confermata» / «Confermato» / «Confermate» secondo il nome della voce. */
+const FEMININE = /^(foto|firma|tessera|carta|patente|ricevuta|fototessera|dichiarazione|autorizzazione|copia)\b/i;
+export const doneWord = (name: string) =>
+  / e /.test(name) ? "Confermate" : FEMININE.test(name.trim()) ? "Confermata" : "Confermato";
 
 /** L'affidabilità con cui il telefono ha letto un campo (REG-850), se c'è. */
 function readConfidence(readData: unknown, field: string): string | null {
@@ -764,7 +779,10 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   /* --- «Chiedi di rifare»: cosa si può rimandare da ogni voce e cosa è già stato rimandato */
   const redos = input.redos ?? [];
   const access = input.student.dossier ?? { active: true, toggle: false, activatedOn: null, activatedBy: null };
-  const scope: DossierScope = access.active ? "full" : redos.length ? "requests" : "off";
+  const answered = input.answeredRedos ?? [];
+  // «Non attivo» solo se non è mai stato chiesto niente: ciò che è stato chiesto e
+  // poi confermato resta nel fascicolo (Tiziano, 26/12/2026).
+  const scope: DossierScope = access.active ? "full" : redos.length || answered.length ? "requests" : "off";
   const targetsOf = (key: string): string[] =>
     key === "medical"
       ? // Ciò che non è ancora stato scritto non si può «rifare».
@@ -859,11 +877,15 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         sentBack: true,
       };
     }
-    if (entry.review === "todo" && !item.strong) return { ...item, value: "Da confermare", strong: true };
+    // Una parte che manca (firma, retro) vince: «Da confermare» pieno sarebbe falso.
+    if (entry.review === "todo" && !item.strong && !item.missing) return { ...item, value: "Da confermare", strong: true };
     return item;
   };
 
   /* ------------------------------------------------------------- righe */
+  /** Una parte conta nello stato di una voce se il fascicolo è attivo o se è stata chiesta. */
+  const askedTargets = new Set([...redos.map((r) => r.target), ...answered.map((r) => r.target)]);
+  const partCounts = (target: string) => scope === "full" || askedTargets.has(target);
   const missingValue = (text = "Manca", part = false): Pick<FascicoloRow, "value" | "strong" | "missing"> => ({
     value: text,
     strong: false,
@@ -902,6 +924,9 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     row("residence", "Residenza", null, residenceText ? { value: residenceText, strong: false } : missingValue(), null, "residence"),
   ];
 
+  /** Fronte e retro: il retro serve ai documenti a due facce, non al passaporto. */
+  const lacksBack = (item: StudentDocumentItem) =>
+    item.requirement.twoSided && item.document?.documentType !== "passport" && item.document?.hasFront === true && item.document?.hasBack === false;
   const documentRow = (item: StudentDocumentItem, key: string, label: string, description: string | null): FascicoloRow =>
     row(
       key,
@@ -911,9 +936,11 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
         ? missingValue()
         : item.status === "expired"
           ? { value: "Scaduto", strong: true }
-          : item.status === "review" || (key === "health_card" && dataReview)
-            ? confirmValue()
-            : noValue,
+          : lacksBack(item)
+            ? missingValue("Manca il retro", true)
+            : item.status === "review" || (key === "health_card" && dataReview)
+              ? confirmValue()
+              : noValue,
       { url: item.document?.front ?? null, shape: "card" },
       entries[key] ? key : null,
     );
@@ -957,15 +984,27 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     row(
       "photo",
       "Foto e firma",
-      photo.present && signature.present ? (photo.verifiedAt ? "Foto confermata, firma fatta" : "Foto e firma caricate") : null,
+      photo.present && signature.present
+        ? photo.verifiedAt
+          ? "Foto confermata, firma fatta"
+          : "Foto e firma caricate"
+        : photo.present
+          ? photo.verifiedAt
+            ? "Foto confermata"
+            : "Foto da confermare"
+          : signature.present
+            ? "Firma fatta"
+            : null,
+      // Lo stato guarda le parti chieste (tutte, a fascicolo attivo): con la firma
+      // chiesta che manca non è «Da confermare» pieno; se la firma non è stata chiesta non conta.
       !photo.present && !signature.present
         ? missingValue("Mancano")
         : !photo.present
           ? missingValue("Manca la foto", true)
-          : photoNeeds
-            ? confirmValue()
-            : !signature.present
-              ? missingValue("Manca la firma", true)
+          : !signature.present && partCounts("signature")
+            ? missingValue("Manca la firma", true)
+            : photoNeeds
+              ? confirmValue()
               : noValue,
       { url: photo.url, shape: "round" },
       entries.photo ? "photo" : null,
@@ -1068,6 +1107,70 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       ? rows
       : rows.flatMap((r) => (!r.missing || r.sentBack || r.strong ? [r] : r.missing === "part" ? [{ ...r, value: null }] : []));
 
+  /**
+   * Piano 012 + fix 26/12: una riga per VOCE, non per richiesta. Foto e firma
+   * stanno nella stessa voce: il nome dice ciò che è stato chiesto davvero
+   * («Foto e firma», «Foto», «Firma») e lo stato tiene conto di tutte le parti:
+   * se una aspetta l'allievo si dice quella («Firma da caricare · oggi»),
+   * «Da confermare» solo quando non aspetta più niente, «Confermata» quando è
+   * tutto fatto. Le voci chieste e confermate restano (Tiziano, 26/12/2026).
+   */
+  type Part = { target: string; state: "open" | "resubmitted" | "answered"; kind: RedoKind; requestedAt: Date };
+  const groups = new Map<string, Part[]>();
+  const addPart = (part: Part) => {
+    const key = entryOfTarget(part.target) ?? part.target;
+    groups.set(key, [...(groups.get(key) ?? []), part]);
+  };
+  for (const r of redos) addPart({ target: r.target, state: r.state, kind: r.kind ?? "redo", requestedAt: r.requestedAt });
+  for (const r of answered) addPart({ target: r.target, state: "answered", kind: "redo", requestedAt: r.requestedAt });
+  const partName = (target: string) => redoTargetName(target as RedoTarget, entries[target]?.title ?? null);
+  const groupName = (parts: Part[]) => {
+    const targets = new Set(parts.map((p) => p.target));
+    if (targets.has("photo") && targets.has("signature")) return "Foto e firma";
+    return partName(parts[0].target);
+  };
+  const groupNames = new Map([...groups].map(([key, parts]) => [key, groupName(parts)]));
+  const requests: StaffFascicolo["requests"] = [...groups.entries()]
+    .map(([key, parts]) => {
+      const oldest = parts.reduce((a, b) => (a.requestedAt <= b.requestedAt ? a : b));
+      const open = parts.filter((p) => p.state === "open").sort((a, b) => a.requestedAt.getTime() - b.requestedAt.getTime());
+      const name = groupNames.get(key)!;
+      const verb = (kind: RedoKind) => (kind === "missing" ? "da caricare" : "da rifare");
+      let value: string;
+      let strong = false;
+      if (open.length) {
+        const on = dayLabel(romeDay(open[0].requestedAt), today);
+        value =
+          open.length === parts.length && new Set(open.map((p) => p.kind)).size === 1
+            ? `${upperFirst(verb(open[0].kind))} · ${on}`
+            : `${upperFirst(joinList(open.map((p, i) => `${i ? lowerFirst(partName(p.target)) : partName(p.target)} ${verb(p.kind)}`)))} · ${on}`;
+      } else if (parts.some((p) => p.state === "resubmitted")) {
+        value = "Da confermare";
+        strong = true;
+      } else {
+        value = doneWord(name);
+      }
+      const first = open[0] ?? parts.find((p) => p.state === "resubmitted") ?? parts[0];
+      return {
+        target: key,
+        name,
+        kind: first.kind,
+        state: open.length ? ("open" as const) : parts.some((p) => p.state === "resubmitted") ? ("resubmitted" as const) : ("done" as const),
+        value,
+        strong,
+        parts: parts.map((p) => p.target),
+        message: redos.filter((r) => parts.some((p) => p.target === r.target)).map((r) => r.message).join(" "),
+        requestedOn: dayLabel(romeDay(oldest.requestedAt), today),
+        requestedAt: oldest.requestedAt.getTime(),
+        entry: entryOfTarget(parts[0].target),
+      };
+    })
+    .sort((a, b) => a.requestedAt - b.requestedAt)
+    .map(({ requestedAt: _requestedAt, ...rest }) => rest);
+  /** Nella card in alto, per un già iscritto: il nome della voce com'è stata chiesta. */
+  const reviewName = (key: string) =>
+    scope === "requests" && groupNames.has(key) ? lowerFirst(groupNames.get(key)!) : (ENTRY_NAMES[key] ?? lowerFirst(entries[key]?.title ?? "documento"));
+
   let lead: FascicoloLead;
   if (reviews.length) {
     const first = reviews[0];
@@ -1078,13 +1181,13 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
       title: single
         ? firstIsData
           ? "Un dato da confermare"
-          : `${upperFirst(ENTRY_NAMES[first] ?? "documento")} da confermare`
+          : `${upperFirst(reviewName(first))} da confermare`
         : `${reviews.length} voci da confermare`,
       text: single
         ? firstIsData
           ? `${dataIssues[0].message}${missing.length ? "" : " Il resto è a posto."}`
           : (entries[first].note ?? `${firstName} l'ha caricata dall'app: guardala accanto ai dati.`)
-        : `${upperFirst(joinList(reviews.map((key) => ENTRY_NAMES[key] ?? lowerFirst(entries[key].title))))}.`,
+        : `${upperFirst(joinList(reviews.map(reviewName)))}.`,
       // Più voci: «Vai al fascicolo» porta alla tab, dove stanno tutte in «Richieste» (Tiziano, 26/12).
       cta: single ? (ENTRY_CTA[first] ?? "Conferma il documento") : "Vai al fascicolo",
       entry: first,
@@ -1106,7 +1209,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
   }
   // Piano 012: per un già iscritto «non disturbarli» conta solo ciò che gli è stato chiesto.
   if (scope === "off") {
-    lead = { kind: "off", title: "Fascicolo non attivo", text: `${firstName} era già iscritto prima del gestionale: l'app non gli chiede niente.` };
+    // Senza maschile fisso: non sappiamo se è un allievo o un'allieva.
+    lead = { kind: "off", title: "Fascicolo non attivo", text: `Iscrizione di prima del gestionale: l'app non chiede niente a ${firstName}.` };
   } else if (scope === "requests" && lead.kind !== "review") {
     lead = sentBack.length
       ? { kind: "waiting", title: `In attesa di ${firstName}`, text: `Chiesto il ${sentBack[0].requestedOn}. ${sentBack.map((r) => r.message).join(" ")}` }
@@ -1122,25 +1226,19 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
     scope,
     activation: {
       canActivate: access.toggle && scope !== "full",
-      canDeactivate: access.toggle && scope !== "off",
+      // Con le sole voci già confermate non c'è niente da ritirare: quelle restano.
+      canDeactivate: access.toggle && (scope === "full" || redos.length > 0),
       line:
         access.toggle && access.active && access.activatedOn
           ? `Fascicolo attivato${access.activatedBy ? ` da ${access.activatedBy}` : ""} · ${dayLabel(access.activatedOn, today)}`
           : null,
     },
-    requests: [...redos]
-      .sort((x, y) => x.requestedAt.getTime() - y.requestedAt.getTime())
-      .map((r) => ({
-        target: r.target,
-        name: redoTargetName(r.target, entries[r.target]?.title ?? null),
-        kind: r.kind ?? "redo",
-        state: r.state,
-        message: r.message,
-        requestedOn: dayLabel(romeDay(r.requestedAt), today),
-        entry: entryOfTarget(r.target),
-      })),
+    requests,
     askable,
-    allAsked: scope === "requests" && requestable.size > 0 && [...requestable].every((target) => redos.some((r) => r.target === target)),
+    allAsked:
+      scope === "requests" &&
+      requestable.size > 0 &&
+      [...requestable].every((target) => redos.some((r) => r.target === target) || answered.some((r) => r.target === target)),
     todoCount: { load: toLoad, redo: sentBack.length },
     missingTitles: [...todo.filter((i) => i.redo.length === 0), ...waiting].map((i) => i.title),
     sections: { data: calm(data), documents: calm(docRows.map(followEntry)), signatures: calm(signatures.map(followEntry)) },

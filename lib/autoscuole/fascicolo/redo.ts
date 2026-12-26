@@ -182,6 +182,41 @@ export type ActiveRedo = {
   requestedById: string | null;
 };
 
+/**
+ * Le richieste a cui l'allievo ha risposto e che si sono chiuse da sole col
+ * contenuto: confermate dalla segreteria, oppure (firma, che non si conferma)
+ * rifatte o caricate. Non sono più vive ma erano state chieste: per un già
+ * iscritto la voce resta nel fascicolo, «Confermata» (Tiziano, 26/12/2026).
+ * Le ritirate e le sostituite hanno `closedAt` e qui non ci sono.
+ */
+export type AnsweredRedo = { target: RedoTarget; requestedAt: Date; confirmed: boolean };
+
+export function answeredRedos(
+  rows: readonly RedoRow[],
+  contentOf: (target: RedoTarget) => RedoContent | null,
+): AnsweredRedo[] {
+  const latest = new Map<string, RedoRow>();
+  for (const row of rows) {
+    const current = latest.get(row.target);
+    if (!current || row.requestedAt > current.requestedAt) latest.set(row.target, row);
+  }
+  const out: AnsweredRedo[] = [];
+  for (const row of latest.values()) {
+    if (row.closedAt || !isRedoTarget(row.target)) continue;
+    const content = contentOf(row.target);
+    if (!content || redoState(row, content) !== "closed") continue;
+    out.push({ target: row.target, requestedAt: row.requestedAt, confirmed: content.verifiable });
+  }
+  return out;
+}
+
+/** Richiesta ancora viva (aperta, o rifatta e da confermare): solo queste si ritirano. */
+export function isLiveRedo(row: RedoRow, contentOf: (target: RedoTarget) => RedoContent | null): boolean {
+  if (row.closedAt || !isRedoTarget(row.target)) return false;
+  const content = contentOf(row.target);
+  return !content || redoState(row, content) !== "closed";
+}
+
 export function activeRedos(
   rows: readonly RedoRow[],
   contentOf: (target: RedoTarget) => RedoContent | null,

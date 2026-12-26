@@ -146,7 +146,7 @@ export function FascicoloTab({
         <p className={t.stateText}>{activation.line ?? "L'app gli chiede tutto il fascicolo."}</p>
       ) : (
         <div>
-          {/* Ogni richiesta apre la sua voce: conferma o «Chiedi di rifare» se è tornata, ritiro se si aspetta. */}
+          {/* Ogni voce chiesta apre la sua finestra: conferma, «Chiedi di rifare», sostituisci o ritiro; anche quando è già confermata. */}
           {view.requests.map((r) => (
             <button
               key={r.target}
@@ -157,9 +157,8 @@ export function FascicoloTab({
               data-testid="fascicolo-request"
             >
               <span>{r.name}</span>
-              <span className={cn(r.state === "resubmitted" && t.todo)}>
-                {r.state === "resubmitted" ? "Da confermare" : `${r.kind === "missing" ? "Da caricare" : "Da rifare"} · ${r.requestedOn}`}
-              </span>
+              {/* Lo stato lo scrive il server guardando tutte le parti chieste (foto e firma insieme). */}
+              <span className={cn(r.strong && t.todo)}>{r.value}</span>
             </button>
           ))}
         </div>

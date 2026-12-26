@@ -1,5 +1,7 @@
 import {
   activeRedos,
+  answeredRedos,
+  isLiveRedo,
   isRedoTarget,
   redoAppTarget,
   redoMessage,
@@ -197,5 +199,41 @@ describe("«Chiedi di rifare» (REG-865)", () => {
       const item = d.items.find((i) => i.key === "photo_signature")!;
       expect(item).toMatchObject({ state: "review", value: "In verifica", redo: [] });
     });
+  });
+});
+
+describe("risposte e ritiro (fix 26/12): una voce confermata non sparisce", () => {
+  const row = (target: string, snapshot: string, closedAt: Date | null = null) => ({
+    target,
+    reasons: [],
+    note: null,
+    snapshot,
+    requestedAt: new Date("2026-12-26T04:11:00Z"),
+    requestedById: "staff-1",
+    closedAt,
+  });
+  const content = {
+    photo: { snapshot: "users/s/photo-new.jpg", confirmedBySchoolAt: new Date("2026-12-26T05:00:00Z"), verifiable: true },
+    signature: { snapshot: "users/s/signature-1.png", confirmedBySchoolAt: null, verifiable: false },
+    identity: { snapshot: "front|back", confirmedBySchoolAt: null, verifiable: true },
+  } as const;
+  const contentOf = (target: string) => (content as Record<string, (typeof content)[keyof typeof content]>)[target] ?? null;
+
+  it("confermata e firma fatta: risposte, non vive; la ritirata non conta", () => {
+    const rows = [row("photo", "users/s/photo-old.heic"), row("signature", ""), row("identity", "", new Date())];
+    expect(answeredRedos(rows, contentOf)).toEqual([
+      expect.objectContaining({ target: "photo", confirmed: true }),
+      expect.objectContaining({ target: "signature", confirmed: false }),
+    ]);
+    expect(rows.map((r) => isLiveRedo(r, contentOf))).toEqual([false, false, false]);
+  });
+
+  it("aperta e rifatta da confermare: vive, si ritirano", () => {
+    const open = row("identity", "front|back");
+    const resubmitted = row("photo", "users/s/photo-old.heic");
+    const notYetConfirmed = (t: string) => (t === "photo" ? { ...content.photo, confirmedBySchoolAt: null } : contentOf(t));
+    expect(isLiveRedo(open, contentOf)).toBe(true);
+    expect(isLiveRedo(resubmitted, notYetConfirmed)).toBe(true);
+    expect(answeredRedos([open], contentOf)).toEqual([]);
   });
 });

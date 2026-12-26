@@ -6,6 +6,7 @@ import { canToggleDossier, existingStudentsPolicy } from "@/lib/autoscuole/fasci
 import { FASCICOLO_ACTIVATED_KIND } from "@/lib/autoscuole/fascicolo/notifications";
 import { MISSING_SNAPSHOT, REDO_NOTE_MAX, isRedoTarget, redoTargetName, type RedoTarget } from "@/lib/autoscuole/fascicolo/redo";
 import { redoContentOf } from "@/lib/autoscuole/fascicolo/redo-content";
+import { withdrawLiveRedos } from "@/lib/autoscuole/fascicolo/redo-withdraw";
 import { fetchFascicoloRows } from "@/lib/autoscuole/fascicolo/staff-rows";
 import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { PUSH_ONLY, notifyAutoscuolaUser } from "@/lib/autoscuole/notify";
@@ -20,8 +21,8 @@ import { resolveStudentAccess } from "@/lib/gestionale/student-access";
  *
  *   POST { mode: "full" }                                  → il fascicolo vale tutto, come per gli altri
  *   POST { mode: "partial", targets: RedoTarget[], note? } → una richiesta per voce, mandate insieme
- *   DELETE                                                 → «Disattiva il fascicolo»: sempre; chiude
- *                                                            anche le richieste aperte
+ *   DELETE                                                 → «Disattiva il fascicolo»: sempre; ritira
+ *                                                            le richieste vive (le confermate restano)
  *
  * Totale o parziale, all'allievo parte una sola push `fascicolo_activated`
  * («Completa il tuo fascicolo»). Il cancello resta aperto: non lo blocca.
@@ -146,15 +147,14 @@ export async function POST(request: Request, params: Params) {
 export async function DELETE(_request: Request, params: Params) {
   const access = await schoolAccess(params);
   if ("response" in access) return access.response;
-  const { companyId, studentId } = access;
+  const { context, companyId, studentId } = access;
   const now = new Date();
-  await prisma.$transaction([
-    prisma.companyMember.updateMany({
-      where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
-      data: { dossierActivatedAt: null, dossierActivatedById: null },
-    }),
-    prisma.autoscuolaDossierRedo.updateMany({ where: { companyId, studentId, closedAt: null }, data: { closedAt: now } }),
-  ]);
+  await prisma.companyMember.updateMany({
+    where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
+    data: { dossierActivatedAt: null, dossierActivatedById: null },
+  });
+  // Solo le richieste vive: le voci già confermate restano nel fascicolo.
+  await withdrawLiveRedos({ company: context.company, studentId, now });
   return NextResponse.json({ ok: true }, noStore);
 }
 
