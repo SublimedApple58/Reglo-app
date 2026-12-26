@@ -31,12 +31,14 @@ import { isMotoLicenseCategory, licenseBlockTag } from "@/lib/autoscuole/license
 import { examKindOf, examLabel, isAnyExam, type ExamKind } from "@/lib/autoscuole/exam-kind";
 
 /**
- * Colonna «Senza accompagnatore» (REG-1005): ci vanno gli esami senza
- * istruttore (sempre possibile sulla teoria). Compare solo se ce n'è uno; non
- * si disegna, non ci si trascina dentro e non apre la settimana di nessuno.
+ * Colonna «Senza istruttore» (REG-1005): ci vanno gli esami, di teoria e di
+ * guida, che non impegnano nessun istruttore (decisione di Tiziano, 26/12).
+ * Compare solo se ce n'è uno, ed è la PRIMA colonna di ogni giorno, così si
+ * vede senza scorrere. Non si disegna, non ci si trascina dentro e non apre la
+ * settimana di nessuno.
  */
 export const NO_INSTRUCTOR_COLUMN = "_senza-accompagnatore";
-export const NO_INSTRUCTOR_LABEL = "Senza accompagnatore";
+export const NO_INSTRUCTOR_LABEL = "Senza istruttore";
 import { pathForDate } from "@/lib/autoscuole/license-paths";
 import {
   formatStudentName,
@@ -483,7 +485,7 @@ export function buildWeekModel(
   }
   const columns = [...byId.values()].sort(agendaInstructorComparator(settings?.agendaInstructorOrder ?? []));
   if ([...cells.keys()].some((k) => k.startsWith(`${NO_INSTRUCTOR_COLUMN}|`)))
-    columns.push({ id: NO_INSTRUCTOR_COLUMN, name: NO_INSTRUCTOR_LABEL, color: null });
+    columns.unshift({ id: NO_INSTRUCTOR_COLUMN, name: NO_INSTRUCTOR_LABEL, color: null });
 
   /* fuori disponibilità: complemento delle fasce, solo se l'autoscuola le usa */
   const off = availabilityOff(availability, days);

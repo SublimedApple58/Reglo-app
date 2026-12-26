@@ -46,6 +46,8 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Fase 8: docs (`docs/features/exam-kind.md` nuovo, `exam-outcome.md`, INDEX, impact-map); `pnpm lint` ok (solo avvisi vecchi); unit 2950 ok; integrazione 283/286: i 3 rossi sono `student-documents.test.ts` (mock R2 senza `send`, dal lavoro HEIC già su staging, non da questo ramo); merge di `origin/staging` (solo piani REG-1004); push su `staging` `ff311062`. Nessuna migrazione.
 
+- Decisioni di Tiziano (26/12 sera): design ok; testo `exam_failed` ok; fix del job `communications.ts` da deployare INSIEME al web in prod (non prima); esame di guida senza istruttore «come la teoria». Fatto: «Nessuno» in «Accompagna» anche sulla guida (nuovo esame e pannello; scegliendo «Nessuno» si tolgono i colleghi), colonna rinominata «Senza istruttore», messa per prima del giorno, tondo tratteggiato. Catture `20`-`23` in `/tmp/hiro-anteprime/reg-1005/`.
+
 **In corso**
 - Niente: fermo prima della produzione.
 

@@ -848,12 +848,14 @@ function useExam(ctx: Ctx | null): PanelContent | null {
           <div className={s.sec} style={{ marginTop: 16 }}>
             <PickList<string>
               items={[
-                ...(theory ? [{ value: "", label: "Nessuno", sub: "L'esame non occupa nessun istruttore" }] : []),
+                { value: "", label: "Nessuno", sub: "L'esame non occupa nessun istruttore" },
                 ...boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color })),
               ]}
               value={curInstructorId ?? ""}
               onPick={(v) => {
                 setInstructorId(v || null);
+                // senza istruttore principale non ci sono colleghi (il server li rifiuta)
+                if (!v) setCoIds([]);
                 setSub(null);
               }}
             />
@@ -1033,10 +1035,11 @@ function useExam(ctx: Ctx | null): PanelContent | null {
       </div>
       <Rows>
         <Row k="Accompagna" face={curInstructor ? { name: curInstructor.name } : undefined} onClick={() => setSub("accompagna")}>
-          {curInstructor?.name ?? (theory ? "Nessuno" : "Da scegliere")}
+          {curInstructor?.name ?? "Nessuno"}
         </Row>
         {!theory && (
           <>
+            {curInstructor && (
             <Row
               k="Con"
               face={curCo.length === 1 ? { name: boot.instructors.find((i) => i.id === curCo[0])?.name ?? "" } : undefined}
@@ -1044,6 +1047,7 @@ function useExam(ctx: Ctx | null): PanelContent | null {
             >
               {curCo.length ? curCo.map((id) => boot.instructors.find((i) => i.id === id)?.name ?? "Istruttore").join(", ") : "Nessuno"}
             </Row>
+            )}
             <Row k="Esaminatori" onClick={() => setSub("esaminatori")}>
               {curExaminers.length ? curExaminers.join(", ") : "Da scegliere"}
             </Row>
