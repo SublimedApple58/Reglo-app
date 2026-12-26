@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { Btn, Face, IcoCone, IcoRoute, styles as s } from "./kit";
 import { MOTO_LESSON_TYPE_LABELS } from "@/lib/autoscuole/moto-lesson-type";
 import { CW_DAY, CW_WEEK, DAY_GAP, HCW, HOUR_LEVELS, HOUR_PX, dayName, fitColumns, nearestLevel, nextLevel } from "./agenda-cache";
-import { NO_INSTRUCTOR_COLUMN, NO_INSTRUCTOR_LABEL, capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
+import { COMMITMENTS_COLUMN, capLanes, hm, ymd, type DayInfo, type GridBlock, type WeekModel } from "./model";
 
 export type GridView = "day" | "week" | "one";
 
@@ -173,19 +173,21 @@ export function Grid({ view, model, weekDays, day, oneId, now, onZoomDay, onOne,
   const allFromOne = React.useCallback((e: React.MouseEvent) => latest.current.onAll(remember(e, refs.one.current)), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const perDay = model?.columns.length ?? 0;
+  const commit = model ? isCommitments(model.columns) : false;
+  const weekCount = weekDays.length;
   /* colonne sempre intere: la larghezza si adatta al contenitore (sul DOM, prima di ogni scorrimento) */
   React.useLayoutEffect(() => {
-    const all: Array<[HTMLDivElement, number, number]> = [
-      [refs.day.current!, CW_DAY, 0],
-      [refs.week.current!, CW_WEEK, perDay],
-      [refs.one.current!, CW_ONE, 0],
+    const all: Array<[HTMLDivElement, number, number, number]> = [
+      [refs.day.current!, CW_DAY, 0, commit ? 1 : 0],
+      [refs.week.current!, CW_WEEK, perDay, commit ? weekCount : 0],
+      [refs.one.current!, CW_ONE, 0, 0],
     ];
-    const fit = () => all.forEach(([el, min, n]) => fitColumns(el, min, n));
+    const fit = () => all.forEach(([el, min, n, total]) => fitColumns(el, min, n, total));
     fit();
     const ro = new ResizeObserver(fit);
     all.forEach(([el]) => ro.observe(el));
     return () => ro.disconnect();
-  }, [perDay]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [perDay, commit, weekCount]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Zoom in corso (gesto o scatto al livello): niente trascinamenti finché la griglia non è ferma. */
   const zooming = useHourZoom({ refs, view, committed: HH, onZoom, stepZoom });
@@ -751,7 +753,9 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   const wanted = DETAILS & 1 && b.vehicle ? (b.motoType ? 2 : 1) : 0;
   const squeeze = !short && !tight && Math.floor(room / DETAIL_LINE) < wanted && Math.floor((room + 6) / DETAIL_LINE) > Math.max(0, Math.floor(room / DETAIL_LINE));
   if (squeeze) room += 6;
-  const details = !tiny && !short ? detailLines(b, room) : [];
+  // l'avviso di conflitto (REG-1005) prende la prima riga libera, prima dei dettagli
+  const warnLine = Boolean(b.warn) && !compact && !tiny && room >= DETAIL_LINE;
+  const details = !tiny && !short ? detailLines(b, warnLine ? room - DETAIL_LINE : room) : [];
   // le righe che si aggiungono dopo lo zoom entrano in dissolvenza; quelle del primo disegno col blocco
   const shown = React.useRef(details.length);
   React.useEffect(() => {
@@ -784,13 +788,20 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       data-locked={b.locked ? "1" : undefined}
       role="button"
       tabIndex={-1}
-      title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}${b.ring ? " · cambio automatico" : ""}`}
+      title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}${b.ring ? " · cambio automatico" : ""}${b.warn ? ` · ${b.warn}` : ""}`}
     >
       <div className={s.evN}>
+        {b.warn && (compact || tiny || room < DETAIL_LINE) && <IcoWarn />}
         {b.examKind === "theory" && <IcoBook />}
         {compact ? b.titleShort : b.title}
       </div>
       {!tiny && <div className={cn(s.evS, compact ? (b.license?.length ?? 0) > 1 && s.evTag : s.num)}>{timeLine(b, compact)}</div>}
+      {b.warn && !compact && !tiny && room >= DETAIL_LINE && (
+        <div className={s.evWarn}>
+          <IcoWarn />
+          {b.warn}
+        </div>
+      )}
       {details.map((line, i) => (
         <div key={i} className={cn(s.evD, line.moto && s.evMoto, i >= shown.current && s.evDin)}>
           {line.moto && (line.moto === "birilli" ? <IcoCone /> : <IcoRoute />)}
@@ -812,10 +823,16 @@ function IcoBook() {
   );
 }
 
-/** Testata di colonna: il volto dell'istruttore, o un tondo tratteggiato vuoto per «Senza istruttore». */
-function ColFace({ id, name, color }: { id: string; name: string; color?: string | null }) {
-  if (id !== NO_INSTRUCTOR_COLUMN) return <Face name={name} color={color} />;
-  return <span className={cn(s.face, s.noFace)} aria-hidden />;
+/** L'agenda «Impegni» (REG-1005) è un calendario classico: una colonna sola, senza volti in testata. */
+const isCommitments = (cols: { id: string }[]) => cols.length === 1 && cols[0].id === COMMITMENTS_COLUMN;
+
+function IcoWarn() {
+  return (
+    <svg className={s.evWarnI} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7.5v5.5M12 16.5v.01" />
+    </svg>
+  );
 }
 
 const tightRange = (r: string) => r.replace(" – ", "–").replace(/(^|–)0(\d:)/g, "$1$2");
@@ -921,14 +938,16 @@ const WeekView = React.memo(function WeekView({
                   {note && <span className={s.dnote}>{note}</span>}
                 </span>
               </div>
-              <div className={s.subs}>
-                {cols.map((c) => (
-                  <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
-                    <ColFace id={c.id} name={c.name} color={c.color} />
-                    <span className={s.ihName}>{c.id === NO_INSTRUCTOR_COLUMN ? NO_INSTRUCTOR_LABEL : firstName(c.name)}</span>
-                  </button>
-                ))}
-              </div>
+              {!isCommitments(cols) && (
+                <div className={s.subs}>
+                  {cols.map((c) => (
+                    <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
+                      <Face name={c.name} color={c.color} />
+                      <span className={s.ihName}>{firstName(c.name)}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           );
         })}
@@ -978,15 +997,18 @@ const DayView = React.memo(function DayView({
   const isToday = key === today;
   return (
     <div className={s.cal} style={{ "--cw": `var(--fit, ${CW_DAY}px)`, "--hh": `${HH}px`, "--inset": "3px" } as React.CSSProperties}>
-      <div className={s.chead}>
-        <div className={s.corner} />
-        {cols.map((c) => (
-          <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
-            <ColFace id={c.id} name={c.name} color={c.color} />
-            <span className={s.ihName}>{c.name}</span>
-          </button>
-        ))}
-      </div>
+      {/* agenda Impegni: niente testata, il giorno è già nel titolo */}
+      {!isCommitments(cols) && (
+        <div className={s.chead}>
+          <div className={s.corner} />
+          {cols.map((c) => (
+            <button key={c.id} type="button" className={s.ih} onClick={(e) => onOne(c.id, e)}>
+              <Face name={c.name} color={c.color} />
+              <span className={s.ihName}>{c.name}</span>
+            </button>
+          ))}
+        </div>
+      )}
       <div className={s.cbody}>
         <HourCol h0={h0} h1={h1} now={isToday ? now : null} />
         <div className={s.cols}>

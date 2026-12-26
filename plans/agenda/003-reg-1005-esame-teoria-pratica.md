@@ -48,8 +48,11 @@ Fuori da questo ramo finché Tiziano non dà l'ok: promemoria del job Trigger (`
 
 - Decisioni di Tiziano (26/12 sera): design ok; testo `exam_failed` ok; fix del job `communications.ts` da deployare INSIEME al web in prod (non prima); esame di guida senza istruttore «come la teoria». Fatto: «Nessuno» in «Accompagna» anche sulla guida (nuovo esame e pannello; scegliendo «Nessuno» si tolgono i colleghi), colonna rinominata «Senza istruttore», messa per prima del giorno, tondo tratteggiato. Catture `20`-`23` in `/tmp/hiro-anteprime/reg-1005/`.
 
+- Esito variante B fatto (2ebc7a1e): ✓ ✕ ⋯ sulla riga, Annulla 5 s prima di scrivere, verificato su dev.
+- Agenda «Impegni» fatta: esami senza istruttore fuori dalle colonne istruttori, agenda parallela giorno/settimana, «Nuovo impegno», avviso di conflitto in «Nuova guida» con CTA spenta (il server rifiuta stesso allievo stessa ora), avviso sui blocchi per dati vecchi. Commutatore opzione A (Tiziano 26/12): bottone vista con menu Agenda/Periodo, pallino lime se oggi ci sono impegni, «Impegni · N oggi». Catture `/tmp/hiro-anteprime/reg-1005/commutatore/`. Antonio Sala su dev: già in PRATICA, nessuna scrittura serviva. Dato di prova su dev: esame di guida senza accompagnatore di Antonio lun 28/12 9:00.
+
 **In corso**
-- Scelte di Tiziano (26/12 sera): esito variante B (✓ ✕ ⋯ sulla riga) con stato discreto dopo, spunta nella famiglia del lime (`--brand` / `--brand-soft`, contenuto in `--brand-on`), X in un rosso tenue derivato (`--ko`, `--ko-soft`). Impegni senza istruttore: agenda parallela classica «Impegni» commutabile da «Istruttori» (giorno/settimana, blocchi), conflitti come avviso sul blocco e nella creazione della guida; via la colonna «Senza istruttore». Anteprime in `/tmp/hiro-anteprime/reg-1005/scelte/` in attesa di ok prima di implementare.
+- In attesa dell'ok di Hiro alle catture del commutatore prima dello ship su staging.
 - Fermo prima della produzione.
 
 **Prossimo passo (serve Tiziano)**

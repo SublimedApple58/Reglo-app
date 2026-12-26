@@ -26,7 +26,8 @@ import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, TypeFade, styles as s, instructorColor } from "./kit";
-import { hm } from "./model";
+import { examClashFor, hm } from "./model";
+import { cn } from "@/lib/utils";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
@@ -41,6 +42,8 @@ export type NewSeed = {
   studentId?: string | null;
   /** REG-1005: «Fissa l'esame di teoria» dalla scheda allievo. */
   examKind?: "driving" | "theory";
+  /** REG-1005: «Nuovo impegno» dall'agenda Impegni: l'esame nasce senza accompagnatore. */
+  noEscort?: boolean;
 };
 
 export type NewCtx = {
@@ -183,6 +186,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           vehiclesEnabled,
           studentId: c.seed.studentId ?? null,
           examKind: c.seed.examKind,
+          noEscort: c.seed.noEscort,
         }
       : null;
   const exam = useNewExam(other("esame"));
@@ -191,6 +195,8 @@ export function useNew(c: NewCtx | null): PanelContent | null {
   const needFollow = vehiclesEnabled && mode === "moto" && Object.values(boot?.followCarRules ?? {}).some((r) => r?.enabled === true);
 
   if (!c || !boot || !slot) return null;
+  // l'allievo all'esame in quell'orario: il server rifiuta la guida (stesso allievo, stessa ora), quindi non si propone
+  const clash = examClashFor(boot.appointments, studentId, slot.day, slot.startMin, slot.endMin);
   const { seed } = c;
 
   // il pannello resta fermo al cambio di tipo: sfumano solo i campi e l'etichetta del bottone
@@ -541,6 +547,17 @@ export function useNew(c: NewCtx | null): PanelContent | null {
             />
           </div>
           {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
+          {(() => {
+            return clash && student ? (
+              <p className={cn(s.warnTxt, s.fadeIn)}>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7.5v5.5M12 16.5v.01" />
+                </svg>
+                {student.firstName} è all&apos;{clash.noun} dalle {clash.at}: scegli un altro orario.
+              </p>
+            ) : null;
+          })()}
         </div>
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
@@ -598,7 +615,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     key: `new:${sub ?? ""}`,
     body,
     footer: sub ? undefined : (
-      <Btn variant="primary" size="lg" block disabled={Boolean(missing)} loading={busy} onClick={() => void create()}>
+      <Btn variant="primary" size="lg" block disabled={Boolean(missing) || Boolean(clash)} loading={busy} onClick={() => void create()}>
         {weeks > 1 ? `Crea ${weeks} guide` : "Crea guida"}
       </Btn>
     ),

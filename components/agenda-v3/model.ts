@@ -28,17 +28,21 @@ import { asMotoLessonType, type MotoLessonType } from "@/lib/autoscuole/moto-les
 import { agendaInstructorComparator } from "@/lib/autoscuole/agenda-instructor-order";
 import { findCancelledLessonBlocks } from "@/lib/autoscuole/cancelled-lesson-blocks";
 import { isMotoLicenseCategory, licenseBlockTag } from "@/lib/autoscuole/license";
-import { examKindOf, examLabel, isAnyExam, type ExamKind } from "@/lib/autoscuole/exam-kind";
+import { examKindOf, examLabel, examNounFor, isAnyExam, type ExamKind } from "@/lib/autoscuole/exam-kind";
 
 /**
- * Colonna «Senza istruttore» (REG-1005): ci vanno gli esami, di teoria e di
- * guida, che non impegnano nessun istruttore (decisione di Tiziano, 26/12).
- * Compare solo se ce n'è uno, ed è la PRIMA colonna di ogni giorno, così si
- * vede senza scorrere. Non si disegna, non ci si trascina dentro e non apre la
- * settimana di nessuno.
+ * Agenda «Impegni» (REG-1005, scelta di Tiziano del 26/12): accanto
+ * all'agenda degli istruttori c'è un calendario classico con gli impegni
+ * dell'autoscuola che non occupano né istruttori né auto. Oggi sono gli esami
+ * senza accompagnatore (teoria o guida); domani visite mediche e simili: un
+ * tipo nuovo entra da `isCommitment` e dal suo blocco, la vista non cambia.
+ *
+ * Il calendario è la stessa griglia con UNA colonna: la settimana diventa
+ * sette giorni con le ore, il giorno una colonna sola. In quella colonna non
+ * si disegnano guide e non si trascina dentro niente che venga da fuori.
  */
-export const NO_INSTRUCTOR_COLUMN = "_senza-accompagnatore";
-export const NO_INSTRUCTOR_LABEL = "Senza istruttore";
+export const COMMITMENTS_COLUMN = "_impegni";
+export type AgendaMode = "instructors" | "commitments";
 import { pathForDate } from "@/lib/autoscuole/license-paths";
 import {
   formatStudentName,
@@ -104,6 +108,8 @@ export type GridBlock = {
   motoType?: MotoLessonType | null;
   /** Esami (REG-1005): la teoria ha il segno del libro accanto al titolo. */
   examKind?: ExamKind;
+  /** Conflitto con un allievo (REG-1005): «Antonio S. è in guida fino alle 20:30». Solo avviso. */
+  warn?: string | null;
   lane: number;
   lanes: number;
 };
@@ -269,14 +275,44 @@ function layLanes(list: GridBlock[]) {
 
 /* ── modello della settimana ──────────────────────────────────────────── */
 
+/**
+ * Nuova guida (REG-1005): l'esame dello stesso allievo che si sovrappone alla
+ * bozza, per l'avviso «Antonio è all'esame di teoria dalle 20:00». Solo avviso:
+ * la guida si crea lo stesso.
+ */
+export function examClashFor(appointments: Appointment[], studentId: string | null, day: string, startMin: number, endMin: number) {
+  if (!studentId) return null;
+  const [y, m, d] = day.split("-").map(Number);
+  const s0 = new Date(y, m - 1, d, 0, startMin).getTime();
+  const e0 = new Date(y, m - 1, d, 0, endMin).getTime();
+  const hit = appointments.find(
+    (a) =>
+      isAnyExam(a.type) &&
+      a.status !== "cancelled" &&
+      a.endsAt &&
+      a.student?.id === studentId &&
+      toDate(a.startsAt).getTime() < e0 &&
+      endOf(a).getTime() > s0,
+  );
+  if (!hit) return null;
+  return { noun: examNounFor(examKindOf(hit.type) ?? "driving"), at: hm(minutesOf(toDate(hit.startsAt))) };
+}
+
+/** Un esame che non occupa nessun istruttore è un impegno dell'autoscuola. */
+export function isCommitment(rows: Appointment[]) {
+  return rows.every((r) => !r.instructor?.id && !(r.coInstructors ?? []).length);
+}
+
 export function buildWeekModel(
   week: WeekData,
   weekFrom: Date,
   settings: AgendaSettings | null,
   nameOrder: StudentNameOrder,
   outsideIds: Set<string>,
+  mode: AgendaMode = "instructors",
 ): WeekModel {
   const { boot, availability } = week;
+  const commitments = mode === "commitments";
   const students = boot.students as Student[];
   const colorFor = makeColorer(settings, students);
   // null = chi guarda sposta tutto (titolare, admin); altrimenti l'id del suo istruttore ("" = nessuno)
@@ -345,7 +381,43 @@ export function buildWeekModel(
     } else regular.push(a);
   }
 
-  for (const a of regular) {
+  /* conflitti con gli allievi (REG-1005): un esame e una guida dello stesso
+     allievo che si sovrappongono restano dove sono, con un avviso su entrambi */
+  type Span = { s: number; e: number; label: string };
+  const examsOf = new Map<string, Span[]>();
+  const lessonsOf = new Map<string, Span[]>();
+  const push = (m: Map<string, Span[]>, id: string, x: Span) => m.set(id, [...(m.get(id) ?? []), x]);
+  for (const rows of exams.values())
+    for (const r of rows) {
+      if (!r.endsAt || String(r.student.id).startsWith("exam-empty")) continue;
+      push(examsOf, r.student.id, { s: toDate(r.startsAt).getTime(), e: endOf(r).getTime(), label: examNounFor(examKindOf(r.type) ?? "driving") });
+    }
+  const lessonRows = [
+    ...regular.filter((a) => (a.status ?? "").toLowerCase() !== "cancelled" && a.cancellationKind !== "record_cleanup" && kindForStatus(a.status ?? "") === "guida"),
+    ...[...groups.values()].flat().filter((r) => !String(r.id).startsWith("gl-empty:")),
+  ];
+  for (const a of lessonRows) if (a.student?.id) push(lessonsOf, a.student.id, { s: toDate(a.startsAt).getTime(), e: endOf(a).getTime(), label: formatStudentNameShort(a.student, nameOrder) });
+  const clock = (ms: number) => hm(minutesOf(new Date(ms)));
+  /** Sulla guida: «All'esame di teoria alle 20:00». */
+  const lessonWarn = (a: Appointment) => {
+    const s0 = toDate(a.startsAt).getTime();
+    const e0 = endOf(a).getTime();
+    const x = (examsOf.get(a.student?.id ?? "") ?? []).find((x) => x.s < e0 && x.e > s0);
+    return x ? `All'${x.label} alle ${clock(x.s)}` : null;
+  };
+  /** Sull'esame: «Antonio S. è in guida fino alle 20:30». */
+  const examWarn = (rows: Appointment[]) => {
+    for (const r of rows) {
+      if (!r.endsAt) continue;
+      const s0 = toDate(r.startsAt).getTime();
+      const e0 = endOf(r).getTime();
+      const x = (lessonsOf.get(r.student.id) ?? []).find((x) => x.s < e0 && x.e > s0);
+      if (x) return x.s <= s0 ? `${x.label} è in guida fino alle ${clock(x.e)}` : `${x.label} ha una guida alle ${clock(x.s)}`;
+    }
+    return null;
+  };
+
+  for (const a of commitments ? [] : regular) {
     const status = (a.status ?? "").toLowerCase();
     if (status === "cancelled" || a.cancellationKind === "record_cleanup") continue;
     const ids = [a.instructor?.id, ...(a.coInstructors ?? []).map((c) => c.id)].filter(Boolean) as string[];
@@ -373,10 +445,11 @@ export function buildWeekModel(
       motoType: asMotoLessonType(a.motoLessonType),
       license: settings?.agendaShowLicense === false ? null : colorFor.licenseTagFor(a),
       locked,
+      warn: kind === "guida" ? lessonWarn(a) : null,
     }));
   }
 
-  for (const [glId, rows] of groups) {
+  for (const [glId, rows] of commitments ? [] : groups) {
     const rep = rows[0];
     const filled = rows.filter((r) => !String(r.id).startsWith("gl-empty:")).length;
     const moto = rep.groupLessonKind === "moto";
@@ -405,7 +478,9 @@ export function buildWeekModel(
     const ids = new Set<string>();
     if (first.instructor?.id) ids.add(first.instructor.id);
     for (const r of rows) for (const co of r.coInstructors ?? []) ids.add(co.id);
-    if (!ids.size) ids.add(NO_INSTRUCTOR_COLUMN);
+    // senza nessun istruttore l'esame è un impegno: sta nell'agenda «Impegni», non tra gli istruttori
+    if (commitments !== isCommitment(rows)) continue;
+    if (commitments) ids.add(COMMITMENTS_COLUMN);
     const examKind = examKindOf(first.type) ?? "driving";
     const real = rows.filter((r) => !String(r.student.id).startsWith("exam-empty"));
     const cats = new Set(real.map((r) => students.find((s) => s.id === r.student.id)?.licenseCategory).filter(Boolean));
@@ -431,11 +506,12 @@ export function buildWeekModel(
       people: namesOf(real),
       peopleList: listOf(real),
       note: noteOf(first.notes),
+      warn: examWarn(real),
     }));
   }
 
   /* guide annullate che restano in agenda (impostazione dell'autoscuola) */
-  if (settings?.cancelledLessonBlocks) {
+  if (settings?.cancelledLessonBlocks && !commitments) {
     for (const b of findCancelledLessonBlocks(boot.appointments)) {
       const a = b.appointment;
       place([b.instructorId], toDate(a.startsAt), a.endsAt ? toDate(a.endsAt) : new Date(toDate(a.startsAt).getTime() + 3_600_000), (s, e, whole) => ({
@@ -451,7 +527,7 @@ export function buildWeekModel(
   }
 
   /* eventi bloccanti (già uno per ricorrenza) */
-  for (const raw of boot.instructorBlocks ?? []) {
+  for (const raw of commitments ? [] : boot.instructorBlocks ?? []) {
     const b = raw as { id: string; instructorId: string; startsAt: string; endsAt: string; reason: string | null };
     const label = blockReasonLabel(b.reason);
     place([b.instructorId], toDate(b.startsAt), toDate(b.endsAt), (s, e, whole) => ({
@@ -475,7 +551,7 @@ export function buildWeekModel(
   for (const c of source) byId.set(c.id, { ...c, color: colorOf.get(c.id) ?? null });
   for (const cell of cells.keys()) {
     const id = cell.split("|")[0];
-    if (id === NO_INSTRUCTOR_COLUMN) continue;
+    if (id === COMMITMENTS_COLUMN) continue;
     if (!byId.has(id)) {
       const found =
         boot.instructors.find((i) => i.id === id) ??
@@ -483,12 +559,12 @@ export function buildWeekModel(
       byId.set(id, { id, name: found?.name ?? "Istruttore", color: colorOf.get(id) ?? null });
     }
   }
-  const columns = [...byId.values()].sort(agendaInstructorComparator(settings?.agendaInstructorOrder ?? []));
-  if ([...cells.keys()].some((k) => k.startsWith(`${NO_INSTRUCTOR_COLUMN}|`)))
-    columns.unshift({ id: NO_INSTRUCTOR_COLUMN, name: NO_INSTRUCTOR_LABEL, color: null });
+  const columns = commitments
+    ? [{ id: COMMITMENTS_COLUMN, name: "Impegni", color: null }]
+    : [...byId.values()].sort(agendaInstructorComparator(settings?.agendaInstructorOrder ?? []));
 
   /* fuori disponibilità: complemento delle fasce, solo se l'autoscuola le usa */
-  const off = availabilityOff(availability, days);
+  const off = commitments ? null : availabilityOff(availability, days);
 
   for (const list of cells.values()) layLanes(list);
   const h0 = Math.max(0, Math.floor(minMin / 60));

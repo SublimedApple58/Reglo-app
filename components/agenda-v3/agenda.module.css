@@ -1155,11 +1155,6 @@
   vertical-align: middle;
   color: #6d4fd8;
 }
-.face.noFace {
-  background: transparent;
-  box-shadow: none;
-  border: 1.5px dashed #b0b0b0;
-}
 .evS {
   font-size: 13px;
   line-height: 17px;
@@ -1917,4 +1912,114 @@ button.seatHead {
 }
 .outSub {
   animation: outIn 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+/* ── Conflitto con un allievo nel blocco (REG-1005): solo avviso ─────────── */
+
+.evWarn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--danger);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.evWarnI {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--danger);
+}
+.evN .evWarnI {
+  display: inline-block;
+  margin: -2px 4px 0 0;
+  vertical-align: middle;
+}
+.warnTxt {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--danger);
+}
+.warnTxt svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+}
+
+/* ── Bottone della vista (REG-1005, opzione A) ─────────────────────────────── */
+
+.vmBtn {
+  position: relative;
+}
+.vmLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vmLabel svg {
+  width: 16px;
+  height: 16px;
+  transform: none;
+}
+.vmDot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: outPop 220ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.vmHead {
+  padding: 10px 18px 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.vmCheck {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-flex;
+}
+.vmCheck svg {
+  width: 20px;
+  height: 20px;
+}
+.vmCount {
+  color: var(--ink2);
+}
+/* passando da un'agenda all'altra la griglia sfuma, senza rimontare niente */
+.modeA,
+.modeB {
+  animation: modeFade 180ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.modeB {
+  animation-name: modeFadeB;
+}
+@keyframes modeFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modeFadeB {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
 }
