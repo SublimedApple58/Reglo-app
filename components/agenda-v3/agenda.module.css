@@ -1024,6 +1024,17 @@
   height: 28px;
   font-size: 11px;
 }
+/* agenda Impegni: senza sottocolonne la testata del giorno prenderebbe la larghezza dal testo;
+   stessa base della colonna sotto, così filo e righe stanno sulla stessa x al pixel */
+.dgFit {
+  flex: 1 0 var(--cw);
+  min-width: var(--cw);
+}
+.dgFit .dl::after {
+  /* +1: la colonna ha un bordo sinistro trasparente, le righe delle ore partono dopo */
+  left: calc(var(--inset, 3px) + 1px);
+  right: var(--inset, 3px);
+}
 .dgBody {
   display: flex;
   flex: 1 0 auto;
