@@ -5,16 +5,17 @@ import { cn } from "@/lib/utils";
 import { styles as s } from "./kit";
 import { hm } from "./model";
 import type { Slot } from "./Grid";
-import { durLabel, pad } from "./panel-kit";
+import { TimePickerInput } from "@/components/ui/time-picker";
+import { DAY_LONG, MONTHS, durLabel, pad } from "./panel-kit";
 
 /**
- * REG-1005 — «Quando» come il «Quando?» di Airbnb e del calendario v2 del
- * mobile (`reglo-mobile/src/components/v2/MonthsCalendar.tsx`): calendario
- * senza cornice, giorno scelto in lime col numero verde scuro; l'orario è un
- * intervallo sulla fila dei quarti d'ora (clic sull'inizio, clic o shift-clic
- * sulla fine, oppure trascinamento), i preset di durata lo scelgono da soli.
- * Niente controlli nativi del browser (Tiziano, 27/12/2026). Lo usano la sotto-vista
- * «Quando» del pannello «Nuovo» e il pannello «Sposta».
+ * REG-1005 — «Quando» (Tiziano, 27/12/2026): la sotto-vista sceglie SOLO il
+ * giorno, sul calendario senza cornice col giorno lime (come il calendario v2
+ * del mobile, `reglo-mobile/src/components/v2/MonthsCalendar.tsx`). L'orario sta
+ * nel modulo: capsule di durata e accanto «Inizio» e «Fine» col
+ * `TimePickerInput` di sempre. Le capsule mettono la fine partendo
+ * dall'inizio; una fine scelta a mano spegne le capsule. Vale per «Nuovo» e
+ * per «Sposta».
  */
 
 const MONTHS_LC = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
@@ -27,28 +28,76 @@ export const DEFAULT_DURATIONS = [30, 60, 90, 120];
 /** Esami: dalla teoria (mezz'ora) alla mattinata di guida con più allievi. */
 export const EXAM_DURATIONS = [30, 60, 120, 180, 240];
 
-export function WhenFields({ slot, onPick, durations = DEFAULT_DURATIONS }: { slot: Slot; onPick: (x: Slot) => void; durations?: number[] }) {
+/** «Sabato 26 dicembre»: la riga «Quando» del modulo mostra solo il giorno. */
+export const dayLabel = (day: string) => {
+  const [y, m, d] = day.split("-").map(Number);
+  const date = new Date(y, m - 1, d);
+  return `${DAY_LONG[date.getDay()]} ${d} ${MONTHS[m - 1]}`;
+};
+
+/** Il giorno sul calendario (sotto-vista «Quando» e pannello «Sposta»). */
+export function WhenFields({ slot, onPick }: { slot: Slot; onPick: (x: Slot) => void }) {
+  return <MonthGrid value={slot.day} onPick={(day) => onPick({ ...slot, day })} />;
+}
+
+const toMin = (t: string) => {
+  const [h, m] = t.split(":").map(Number);
+  return (h || 0) * 60 + (m || 0);
+};
+const hhmm = (min: number) => `${pad(Math.floor(min / 60))}:${pad(min % 60)}`;
+
+/** Capsule di durata e, accanto, «Inizio» e «Fine» (`TimePickerInput`). */
+export function TimeAndDuration({ slot, onPick, durations = DEFAULT_DURATIONS }: { slot: Slot; onPick: (x: Slot) => void; durations?: number[] }) {
+  // una fine scelta a mano spegne le capsule, anche se cade su una durata della lista
+  const [manual, setManual] = React.useState(false);
+  const dur = slot.endMin - slot.startMin;
   return (
     <>
-      <MonthGrid value={slot.day} onPick={(day) => onPick({ ...slot, day })} />
-      <div className={s.wfSec}>
-        <RangeStrip start={slot.startMin} end={slot.endMin} onPick={(startMin, endMin) => onPick({ ...slot, startMin, endMin })} />
-      </div>
-      <div className={s.wfSec}>
-        <p className={s.lbl}>Durata</p>
-        <DurationChips slot={slot} onPick={onPick} durations={durations} />
+      <DurationChips
+        slot={slot}
+        durations={durations}
+        manual={manual}
+        onPick={(x) => {
+          setManual(false);
+          onPick(x);
+        }}
+      />
+      <div className={s.footRow} style={{ marginTop: 16 }}>
+        <div style={{ flex: 1 }}>
+          <p className={s.lbl}>Inizio</p>
+          <TimePickerInput
+            value={hhmm(slot.startMin)}
+            onChange={(v) => {
+              const st = toMin(v);
+              onPick({ ...slot, startMin: st, endMin: Math.min(DAY_END, st + dur) });
+            }}
+          />
+        </div>
+        <div style={{ flex: 1 }}>
+          <p className={s.lbl}>Fine</p>
+          <TimePickerInput
+            value={hhmm(slot.endMin)}
+            minTime={hm(slot.startMin + 15)}
+            onChange={(v) => {
+              const f = toMin(v);
+              if (f <= slot.startMin) return;
+              setManual(true);
+              onPick({ ...slot, endMin: f });
+            }}
+          />
+        </div>
       </div>
     </>
   );
 }
 
-/** Preset di durata: capsule, la scelta è nera piena. Una durata fuori lista resta libera (l'intervallo si sceglie sulla fila degli orari). */
-export function DurationChips({ slot, onPick, durations = DEFAULT_DURATIONS }: { slot: Slot; onPick: (x: Slot) => void; durations?: number[] }) {
+/** Preset di durata: capsule, la scelta è nera piena. */
+function DurationChips({ slot, onPick, durations, manual }: { slot: Slot; onPick: (x: Slot) => void; durations: number[]; manual: boolean }) {
   const dur = slot.endMin - slot.startMin;
   return (
     <div className={s.wfChips} role="radiogroup" aria-label="Durata">
       {durations.map((m) => {
-        const on = m === dur;
+        const on = !manual && m === dur;
         return (
           <button
             key={m}
@@ -138,180 +187,3 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
 }
 
 /* ── orari ────────────────────────────────────────────────────────────── */
-
-const Q = 15;
-
-/**
- * Fila dei quarti d'ora a intervallo: ogni casella è un quarto [m, m+15).
- * - clic: l'intervallo si sposta lì tenendo la durata, e quella casella diventa
- *   l'inizio; il clic dopo, più avanti, fissa la fine;
- * - shift-clic: la fine (o l'inizio, se è prima) arriva fin lì;
- * - trascinamento col mouse: l'intervallo va dalla casella premuta a quella
- *   sotto il puntatore, e la fila scorre da sola vicino ai bordi.
- */
-function RangeStrip({ start, end, onPick }: { start: number; end: number; onPick: (start: number, end: number) => void }) {
-  const ref = React.useRef<HTMLDivElement>(null);
-  const times = React.useMemo(() => {
-    const from = Math.min(6 * 60, start);
-    const to = Math.max(22 * 60 + 45, end - Q);
-    const list: number[] = [];
-    for (let m = from - (from % Q); m <= to; m += Q) list.push(m);
-    return list;
-  }, [start, end]);
-  /** Inizio fissato dal primo clic: il clic dopo, più avanti, mette la fine. */
-  const anchor = React.useRef<number | null>(null);
-  const drag = React.useRef<{ from: number; moved: boolean } | null>(null);
-  const pick = React.useRef(onPick);
-  pick.current = onPick;
-
-  const [edges, setEdges] = React.useState({ l: false, r: true });
-  const readEdges = React.useCallback(() => {
-    const el = ref.current;
-    if (!el) return;
-    setEdges({ l: el.scrollLeft > 4, r: el.scrollLeft + el.clientWidth < el.scrollWidth - 4 });
-  }, []);
-  // l'intervallo scelto resta in vista: tutto, se ci sta, altrimenti dall'inizio
-  // (al primo disegno senza animazione, mai mentre si trascina)
-  const mounted = React.useRef(false);
-  React.useLayoutEffect(() => {
-    const el = ref.current;
-    const a = el?.querySelector<HTMLElement>(`[data-m="${start}"]`);
-    const z = el?.querySelector<HTMLElement>(`[data-m="${end - Q}"]`) ?? a;
-    if (el && a && z && !drag.current) {
-      const left = a.offsetLeft;
-      const right = z.offsetLeft + z.offsetWidth;
-      const pad = 24;
-      const visible = left >= el.scrollLeft + pad && right <= el.scrollLeft + el.clientWidth - pad;
-      if (!mounted.current || !visible) {
-        const target = right - left <= el.clientWidth - 2 * pad ? left - (el.clientWidth - (right - left)) / 2 : left - pad;
-        el.scrollTo({ left: target, behavior: mounted.current ? "smooth" : "auto" });
-      }
-    }
-    mounted.current = true;
-    readEdges();
-  }, [start, end, readEdges]);
-  // rotella verticale → scorrimento orizzontale
-  React.useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-      e.preventDefault();
-      el.scrollLeft += e.deltaY;
-    };
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => el.removeEventListener("wheel", onWheel);
-  }, []);
-
-  const span = (a: number, b: number) => pick.current(Math.min(a, b), Math.max(a, b) + Q);
-  const click = (m: number, shift: boolean) => {
-    if (shift) {
-      if (m >= start) pick.current(start, m + Q);
-      else pick.current(m, end);
-      anchor.current = null;
-      return;
-    }
-    // l'inizio del primo clic vale finché nessun altro (preset, giorno) ha cambiato l'intervallo
-    if (anchor.current !== null && anchor.current === start && m > anchor.current) {
-      span(anchor.current, m);
-      anchor.current = null;
-      return;
-    }
-    anchor.current = m;
-    pick.current(m, Math.min(24 * 60, m + (end - start)));
-  };
-  const chipAt = (x: number, y: number) => {
-    const el = document.elementFromPoint(x, y)?.closest<HTMLElement>("[data-m]");
-    return el && ref.current?.contains(el) ? Number(el.dataset.m) : null;
-  };
-  const scrollTimer = React.useRef<number | null>(null);
-  const stopEdgeScroll = () => {
-    if (scrollTimer.current) window.clearInterval(scrollTimer.current);
-    scrollTimer.current = null;
-  };
-  React.useEffect(() => stopEdgeScroll, []);
-
-  const page = (dir: -1 | 1) => ref.current?.scrollBy({ left: dir * (ref.current.clientWidth - 80), behavior: "smooth" });
-  return (
-    <>
-      <div className={s.wfMonth}>
-        <span>Orario</span>
-        <span className={s.wfNav}>
-          <button type="button" className={s.wfNavBtn} aria-label="Orari prima" disabled={!edges.l} onClick={() => page(-1)}>
-            <Chevron dir="left" />
-          </button>
-          <button type="button" className={s.wfNavBtn} aria-label="Orari dopo" disabled={!edges.r} onClick={() => page(1)}>
-            <Chevron dir="right" />
-          </button>
-        </span>
-      </div>
-      <div
-        ref={ref}
-        className={s.wfStrip}
-        onScroll={readEdges}
-        role="group"
-        aria-label="Orario"
-        style={{ marginTop: 8 }}
-        onPointerDown={(e) => {
-          const m = chipAt(e.clientX, e.clientY);
-          if (m === null || e.button !== 0) return;
-          if (e.pointerType === "mouse") e.preventDefault();
-          drag.current = { from: m, moved: false };
-        }}
-        onPointerMove={(e) => {
-          const d = drag.current;
-          if (!d || e.pointerType !== "mouse" || !(e.buttons & 1)) return;
-          const m = chipAt(e.clientX, e.clientY);
-          if (m !== null && (d.moved || m !== d.from)) {
-            d.moved = true;
-            span(d.from, m);
-          }
-          // vicino ai bordi la fila scorre da sola
-          const r = ref.current!.getBoundingClientRect();
-          const dir = e.clientX < r.left + 40 ? -1 : e.clientX > r.right - 40 ? 1 : 0;
-          stopEdgeScroll();
-          if (dir && d.moved) scrollTimer.current = window.setInterval(() => ref.current?.scrollBy({ left: dir * 12 }), 16);
-        }}
-        onPointerUp={(e) => {
-          const d = drag.current;
-          drag.current = null;
-          stopEdgeScroll();
-          if (!d) return;
-          if (d.moved) {
-            anchor.current = null;
-            return;
-          }
-          click(d.from, e.shiftKey);
-        }}
-        onPointerCancel={() => {
-          drag.current = null;
-          stopEdgeScroll();
-        }}
-      >
-        {times.map((m) => {
-          const inside = m >= start && m < end;
-          return (
-            <button
-              key={m}
-              type="button"
-              data-m={m}
-              aria-pressed={inside}
-              className={cn(s.wfTime, s.num, inside && s.wfTimeIn, inside && m === start && s.wfTimeFirst, inside && m + Q >= end && s.wfTimeLast)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  click(m, e.shiftKey);
-                }
-              }}
-            >
-              <span>{hm(m)}</span>
-            </button>
-          );
-        })}
-      </div>
-      <p className={cn(s.wfRange, s.num)}>
-        {hm(start)} – {hm(end)} · {durLabel(end - start)}
-      </p>
-    </>
-  );
-}

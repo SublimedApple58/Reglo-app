@@ -31,7 +31,7 @@ import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindSub } from "./KindSwitch";
-import { DurationChips, EXAM_DURATIONS } from "./WhenFields";
+import { EXAM_DURATIONS, TimeAndDuration, dayLabel } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { Back, BLOCK_REASONS, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
@@ -71,10 +71,10 @@ function When({ c, durations, onOpen, availability = false }: { c: OtherCtx; dur
     <div className={s.sec}>
       <p className={s.lbl}>Quando</p>
       <FieldButton onClick={onOpen}>
-        <span className={s.num}>{slotLabel(slot)}</span>
+        <span>{dayLabel(slot.day)}</span>
       </FieldButton>
       <div style={{ marginTop: 12 }}>
-        <DurationChips slot={slot} onPick={c.onSlot} durations={durations} />
+        <TimeAndDuration slot={slot} onPick={c.onSlot} durations={durations} />
       </div>
       {availability && c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
     </div>
@@ -234,7 +234,7 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} durations={EXAM_DURATIONS} />;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
   else if (sub === "istruttore")
     body = (
       <>
@@ -442,7 +442,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} durations={[15, 30, 60, 120]} />;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
   else if (sub === "presenti")
     body = (
       <>
@@ -657,7 +657,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} durations={[60, 120, 180, 240]} />;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
   else if (sub === "istruttore")
     body = pick(
       "Istruttore",
