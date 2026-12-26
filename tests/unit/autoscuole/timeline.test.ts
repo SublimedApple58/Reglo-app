@@ -62,4 +62,13 @@ describe("timeline", () => {
     const items = orderTimeline(composeTimeline(base({ exams: [exam("t1", "esame_teoria", "2027-01-10T00:00:00Z", null, null)], lessons: [], pinkSheet: { issuedAt: null, expiresAt: null } })));
     expect(items.find((i) => i.kind === "theory_exam")).toMatchObject({ timeTbd: true, state: "next" });
   });
+
+  it("esami vecchi senza esito: resta solo l'ultimo; l'iscrizione mai dopo la prima guida", () => {
+    const items = orderTimeline(composeTimeline(base({
+      enrolledAt: d("2026-12-02T00:00:00Z"),
+      exams: [exam("t1", "esame_teoria", "2026-11-26T08:00:00Z", "idoneo"), exam("g0", "esame", "2026-07-14T08:30:00Z", null), exam("g1", "esame", "2027-01-14T08:30:00Z", null)],
+    })));
+    expect(items.filter((i) => i.kind === "driving_exam").map((i) => i.ref?.id)).toEqual(["g1"]);
+    expect(items[0].kind).toBe("enrollment");
+  });
 });

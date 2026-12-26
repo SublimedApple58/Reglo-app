@@ -146,7 +146,10 @@ const iso = (d: Date | null | undefined) => (d ? d.toISOString() : null);
 function examItems(kind: "theory_exam" | "driving_exam", rows: ExamRow[], now: Date, closedBeforeReglo: boolean): DraftItem[] {
   const own = rows.filter((r) => isTheoryExam(r.type) === (kind === "theory_exam") && r.status !== "cancelled" && !r.cancelledAt);
   const attempts = examAttemptNumbers(own);
-  const sorted = [...own].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  const byTime = [...own].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime());
+  // un esame senza esito resta solo se è l'ultimo: quelli vecchi rimasti senza esito non sono tentativi
+  const lastOpen = [...byTime].reverse().find((r) => !asExamOutcome(r.examOutcome));
+  const sorted = byTime.filter((r) => asExamOutcome(r.examOutcome) || r === lastOpen);
   const out: DraftItem[] = [];
   let n = 0;
   let passed = false;
@@ -179,7 +182,10 @@ function examItems(kind: "theory_exam" | "driving_exam", rows: ExamRow[], now: D
 export function composeTimeline(input: TimelineInput): DraftItem[] {
   const { now } = input;
   const items: DraftItem[] = [];
-  items.push({ id: "enrollment", kind: "enrollment", at: iso(input.enrolledAt), done: true, schoolName: input.schoolName, ...(input.enrolledAt ? {} : { beforeReglo: true }) });
+  // l'iscrizione viene prima di tutto: allievi creati dopo le prime guide (importati) non la spostano in mezzo
+  const firstActivity = [...input.exams, ...input.lessons].reduce<Date | null>((min, r) => (!min || r.startsAt < min ? r.startsAt : min), null);
+  const enrolledAt = input.enrolledAt && firstActivity && firstActivity < input.enrolledAt ? firstActivity : input.enrolledAt;
+  items.push({ id: "enrollment", kind: "enrollment", at: iso(enrolledAt), done: true, schoolName: input.schoolName, ...(enrolledAt ? {} : { beforeReglo: true }) });
 
   if (input.dossier) {
     items.push({ id: "dossier", kind: "dossier_complete", at: iso(input.dossier.approvedAt), done: Boolean(input.dossier.approvedAt) });
