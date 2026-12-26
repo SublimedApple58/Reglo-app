@@ -1,0 +1,54 @@
+# Esame di teoria ed esame di guida (REG-1005)
+
+Dal 26/12/2026 l'agenda distingue i due esami della patente. Piani: grooming
+`plans/grooming/REG-1005-esame-teoria-pratica.md` (copia principale, decisioni
+D1-D12) e sviluppo `plans/agenda/003-reg-1005-esame-teoria-pratica.md`.
+
+## Modello
+
+| `type` | Cos'è | Differenze |
+|---|---|---|
+| `esame` | esame di guida (invariato) | esaminatori, colleghi, auto facoltativa (se c'è risulta occupata), Road Exam, idoneo → PATENTATO |
+| `esame_teoria` | esame di teoria | niente esaminatori, colleghi, auto e Road; accompagnatore (`instructorId`) facoltativo; idoneo → PRATICA + foglio rosa |
+
+Nessuna colonna nuova: è un `type` in più su `AutoscuolaAppointment`. **Nessuna migrazione.**
+
+Regola per il codice: mai un `"esame"` letterale fuori da `lib/autoscuole/exam-kind.ts`.
+- vale per entrambi (niente crediti, scambi, limite settimanale, presenza; esito; notifiche) → `isAnyExam` / `ANY_EXAM_TYPES`;
+- solo guida (PATENTATO, Road, esaminatori, precedenza, «pronto per l'esame», `examNextDay`) → `isDrivingExam` / `DRIVING_EXAM_TYPE`.
+
+La guardia `tests/unit/autoscuole/exam-kind-guard.test.ts` conta i letterali per file: un letterale nuovo fa fallire il test.
+
+Parole (D6), `examLabel(kind, size)`: `full` «Esame di teoria / di guida», `cell` «Esame teoria / guida», `short` «Es. teoria / guida», `tiny` «Teoria / Guida».
+
+## Esiti (`lib/autoscuole/exam-outcome.ts`)
+
+- `idoneo` / `respinto` / `assente` (D12). Assente conta come tentativo e non avvisa nessuno.
+- Teoria idonea → `PRATICA` solo in avanti (`isForwardPhase`) + foglio rosa sulla pratica corrente (`pinkSheetIssuedAt` = giorno dell'esame, `pinkSheetExpiresAt` +12 mesi). Togliere l'esito toglie solo il foglio rosa nato da quell'esame.
+- Guida idonea → `PATENTATO` come prima (numero patente facoltativo).
+- Respinto (la prima volta) → push `exam_failed` (`lib/autoscuole/exam-result-notifications.ts`).
+- Un esame con un esito non si annulla (`cancelExamEvent` rifiuta; in UI niente «Annulla esame»).
+- Tentativi: `examAttemptNumbers` (per tipo, solo righe con un esito).
+
+## Specchio sulla pratica (`lib/autoscuole/case-exam-sync.ts`)
+
+`AutoscuolaCase.theoryExamAt` / `drivingExamAt` / `theoryAttempts` / `drivingAttempts` si ricalcolano dall'agenda a ogni creazione, spostamento, annullamento ed esito (`syncCaseExamDates`). Senza esami di un tipo il campo resta com'è (date storiche).
+
+## Dove si vede
+
+- **Agenda v3**: «Nuovo esame» con «Esame di guida / Esame di teoria» (solo con la fase Teoria attiva, `isTheoryEnabled`), allievi in Teoria prima ordinati per prontezza quiz (GET `/api/autoscuole/quiz/stats/owner`, solo titolare, soglia 70), accompagnatore «Nessuno», «Auto» sulla guida. Blocco «Esame teoria» con il libro viola (D7), colonna «Senza accompagnatore» se serve (`NO_INSTRUCTOR_COLUMN` in `components/agenda-v3/model.ts`). Pannello: esito a tre con l'effetto sotto.
+- **Agenda vecchia** (consorzi/affiliate): riconosce la teoria come esame, non la crea.
+- **Scheda allievo**: «Com'è andata la teoria?» apre l'esame per l'esito, «Esame di teoria da rifissare», «Fissa l'esame» (`?newType=esame_teoria`), riga «Foglio rosa», «2° tentativo» nello storico.
+- **Stampa «Solo esami»**: il tipo sotto l'orario.
+- **Backoffice KPI**: «Esami di guida» / «Esami di teoria» con gli idonei (D11: solo backoffice).
+- **Consorzio**: `examFeeTheory` nel JSON `consorzioPricing` (vuota = come la guida), `examPrice(pricing, type)`.
+
+## API (contratto col mobile)
+
+Elenco completo in `plans/agenda/003-reg-1005-esame-teoria-pratica.md` § «API che cambiano». In breve: `POST/PATCH /api/autoscuole/exam` con `kind` e `vehicleId`; `exam-outcome` accetta `assente` e risponde con `effects`; `/me` e `/students/[id]/profile` con `nextTheoryExam`, `nextDrivingExam`, `examResults`, foglio rosa; notifiche con `data.examKind`; push nuova `exam_failed` (recupero inbox con `?supports=exam_failed`).
+
+## Da sapere prima del rilascio
+
+- **Ordine obbligato**: prima l'OTA mobile che conosce `esame_teoria`, poi il web in prod (le app di oggi lo tratterebbero come una guida).
+- **Job Trigger** `communications.ts`: tratta come «guida» ogni tipo diverso da `esame` → un esame di teoria riceverebbe «Promemoria guida». Da sistemare e deployare con `trigger:deploy:prod` insieme al web, con l'ok di Tiziano. Su staging non succede (i job leggono solo prod).
+- Teoria senza WhatsApp finché non c'è un template approvato (invio a Meta: serve l'ok).
