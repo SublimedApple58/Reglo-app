@@ -122,6 +122,18 @@ export function FascicoloTab({
       setBusy(null);
     }
   };
+  /**
+   * Fuori dal fascicolo pieno (piano 012, «non disturbarli») la tab mostra solo
+   * ciò che è stato chiesto: niente «Dati» né «Documenti e firme» (Tiziano,
+   * 26/12: «se non l'ho chiesto non lo devo vedere»; nome e cognome stanno già
+   * nella scheda accanto).
+   */
+  const onlyAsked = view.scope !== "full";
+  const docs = onlyAsked ? [] : [...sections.documents, ...sections.signatures];
+  const data = onlyAsked ? [] : sections.data;
+  // La voce che la protagonista fa confermare sta solo lì: in «Richieste» niente doppione.
+  const heroEntry = view.lead.kind === "review" ? view.lead.entry : null;
+  const shownRequests = view.requests.filter((r) => !(r.state === "resubmitted" && r.entry && r.entry === heroEntry));
   // Piano 012: lo stato del fascicolo di un già iscritto «non disturbarli», in testa alla tab.
   const state = activation.canActivate || activation.canDeactivate ? (
     <section className={t.state} data-testid="fascicolo-state" data-scope={view.scope}>
@@ -135,7 +147,7 @@ export function FascicoloTab({
       ) : (
         <div>
           {/* Ogni richiesta apre la sua voce: conferma o «Chiedi di rifare» se è tornata, ritiro se si aspetta. */}
-          {view.requests.map((r) => (
+          {shownRequests.map((r) => (
             <button
               key={r.target}
               type="button"
@@ -172,18 +184,16 @@ export function FascicoloTab({
     </section>
   ) : null;
   const foot = view.revokedLine || view.canRevoke;
-  // Fuori dal fascicolo pieno (piano 012) le righe sono solo ciò che è chiesto o che ha già: una sezione può restare vuota.
-  const docs = [...sections.documents, ...sections.signatures];
 
   return (
     <div className={t.pane}>
       {state}
-      {(sections.data.length > 0 || docs.length > 0) && (
+      {(data.length > 0 || docs.length > 0) && (
         <div className={t.cols}>
-          {sections.data.length > 0 && (
+          {data.length > 0 && (
             <section>
               <h3 className={t.colTitle}>Dati</h3>
-              {sections.data.map(row)}
+              {data.map(row)}
             </section>
           )}
           {docs.length > 0 && (
