@@ -70,6 +70,8 @@ Tutto retrocompatibile: senza i campi nuovi le app di oggi continuano come prima
 
 **Tipo nuovo negli appuntamenti** (agenda, storico guide, giorno della scuola, `/me`, notifiche): `type: "esame_teoria"`. Va trattato come `"esame"` dove l'app esclude gli esami (crediti, «Da pagare», scambi, conteggio settimanale, presenza, Road, penali di cancellazione), con queste differenze: niente esaminatori, niente auto, niente Road Exam, accompagnatore (`instructorId`) facoltativo. Testi: `examLabel` di `lib/autoscuole/exam-kind.ts` («Esame di teoria» / «Esame di guida», celle: «Esame teoria» / «Esame guida», strette «Es. teoria» / «Es. guida»). Colore: lo stesso viola dell'esame di guida con un segno (D7).
 
+**`GET /api/autoscuole/settings`**: campo nuovo `data.examKinds: ["driving", "theory"]` (array di stringhe, allo stesso livello degli altri campi delle impostazioni dentro `data`), sempre presente sul backend che conosce l'esame di teoria, per staff e allievi. È il segnale per l'app: se manca, niente esame di teoria e niente «Assente».
+
 **`POST /api/autoscuole/exam`** (creazione): campi nuovi facoltativi
 - `kind: "driving" | "theory"` (assente = `driving`);
 - `vehicleId: uuid | null`, solo per la guida: l'auto risulta occupata. Errori nuovi: «Auto non trovata.», «L'auto ha già un impegno in quell'orario.»;
