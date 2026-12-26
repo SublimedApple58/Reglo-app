@@ -185,6 +185,8 @@ describe("fascicolo per la segreteria (REG-865)", () => {
     );
     expect(view.reviews).toEqual(["identity", "photo"]);
     expect(view.lead).toMatchObject({ kind: "review", title: "2 voci da confermare", entry: "identity" });
+    // più voci: la CTA porta alla tab Fascicolo, dove stanno tutte in «Richieste» (Tiziano, 26/12)
+    expect(view.lead).toMatchObject({ cta: "Vai al fascicolo" });
     expect(view.reviewSummary).toBe("Documento d'identità e foto da confermare");
   });
 

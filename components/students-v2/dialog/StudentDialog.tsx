@@ -77,7 +77,7 @@ import {
   type Phase,
   type Register,
 } from "../profile-model";
-import { studentSituation, type SituationAction } from "../situation";
+import { heroAwayOn, reviewCtaTarget, studentSituation, type SituationAction } from "../situation";
 import { patchBoot } from "../students-cache";
 import { AskView, FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
 import {
@@ -1491,7 +1491,8 @@ export function StudentDialog({
   const goTo = (action: SituationAction) => {
     switch (action) {
       case "entry":
-        return fasc?.lead.kind === "review" ? push({ k: "entry", key: fasc.lead.entry }) : setTab("fascicolo");
+        // Una voce: si apre la sua conferma. Più voci: «Vai al fascicolo», dove stanno tutte in «Richieste» (Tiziano, 26/12).
+        return fasc?.lead.kind === "review" && reviewCtaTarget(fasc.reviews.length) === "entry" ? push({ k: "entry", key: fasc.lead.entry }) : setTab("fascicolo");
       case "go":
         return fasc ? giveGo(fasc.goNote, fasc) : undefined;
       case "seat":
@@ -1867,6 +1868,13 @@ export function StudentDialog({
   ];
   // una pill che in questo stato non c'è (link, o fase appena cambiata) apre la Panoramica
   const tab = tabs.some((x) => x.key === picked) ? picked : "panoramica";
+  // Sulla tab Fascicolo la protagonista «da confermare» si ritira in dissolvenza: lì le voci sono già in «Richieste».
+  const heroAway = heroAwayOn(tab, heroState?.kind);
+  const heroFold = hero ? (
+    <div className={p.heroFold} data-away={heroAway || undefined} inert={heroAway || undefined} data-testid="student-hero-fold">
+      <div className={p.heroFoldIn}>{hero}</div>
+    </div>
+  ) : null;
 
   const renderRoute = (route: Route, st: LayerState) => {
     const layer = { ...st, onBack: pop };
@@ -1971,7 +1979,7 @@ export function StudentDialog({
         />
       }
     >
-      <TabsLayer lead={hero} label="Scheda allievo" tabs={tabs} value={tab} onChange={setTab} covered={nav.depth > 0} />
+      <TabsLayer lead={heroFold} label="Scheda allievo" tabs={tabs} value={tab} onChange={setTab} covered={nav.depth > 0} />
       {nav.items.map((it) => (
         <React.Fragment key={it.id}>{renderRoute(it.route, { open: it.open, covered: it.covered, initial: it.initial })}</React.Fragment>
       ))}

@@ -1085,7 +1085,8 @@ export function buildStaffFascicolo(input: StaffFascicoloInput): StaffFascicolo 
           ? `${dataIssues[0].message}${missing.length ? "" : " Il resto è a posto."}`
           : (entries[first].note ?? `${firstName} l'ha caricata dall'app: guardala accanto ai dati.`)
         : `${upperFirst(joinList(reviews.map((key) => ENTRY_NAMES[key] ?? lowerFirst(entries[key].title))))}.`,
-      cta: ENTRY_CTA[first] ?? "Conferma il documento",
+      // Più voci: «Vai al fascicolo» porta alla tab, dove stanno tutte in «Richieste» (Tiziano, 26/12).
+      cta: single ? (ENTRY_CTA[first] ?? "Conferma il documento") : "Vai al fascicolo",
       entry: first,
     };
   } else if (awaitingGo) {

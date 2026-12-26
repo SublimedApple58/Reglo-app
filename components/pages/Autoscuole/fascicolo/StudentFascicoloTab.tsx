@@ -156,7 +156,8 @@ export function StudentFascicoloTab({
                     data-testid="fascicolo-lead-cta"
                     onClick={() => setOpenEntry(lead.entry)}
                   >
-                    {lead.cta}
+                    {/* qui si è già nel fascicolo: con più voci si apre la prima */}
+                    {view.reviews.length > 1 ? "Conferma le voci" : lead.cta}
                   </Button>
                   {blockButton}
                 </>

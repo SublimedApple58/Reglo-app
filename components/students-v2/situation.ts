@@ -175,3 +175,16 @@ export function studentSituation(i: SituationInput): Situation {
     canGrantSeat,
   };
 }
+
+/**
+ * La protagonista si ritira (dissolvenza) sulla tab Fascicolo quando è «da confermare»:
+ * lì le voci stanno già in «Richieste», cliccabili (Tiziano, 26/12/2026).
+ */
+export function heroAwayOn(tab: string, heroKind: string | null | undefined): boolean {
+  return tab === "fascicolo" && heroKind === "review";
+}
+
+/** CTA della protagonista «da confermare»: una voce apre la sua conferma, più voci portano alla tab Fascicolo. */
+export function reviewCtaTarget(reviewCount: number): "entry" | "tab" {
+  return reviewCount === 1 ? "entry" : "tab";
+}

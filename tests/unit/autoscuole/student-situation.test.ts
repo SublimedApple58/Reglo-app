@@ -1,4 +1,4 @@
-import { studentSituation, type SituationInput } from "@/components/students-v2/situation";
+import { heroAwayOn, reviewCtaTarget, studentSituation, type SituationInput } from "@/components/students-v2/situation";
 
 const quiz = { available: 3, phasesEnabled: ["TEORIA", "PRATICA"] as Array<"TEORIA" | "PRATICA">, signupStartPhase: "AWAITING" as const };
 const base: SituationInput = {
@@ -122,5 +122,18 @@ describe("il punto della situazione dell'allievo", () => {
     const s = run({ gestionale: true, dossier: { ...dossier, lead: "missing", awaitingGo: false, incomplete: true } });
     expect(s.hero?.kind).toBe("no-lesson");
     expect(kinds(s)).toContain("dossier");
+  });
+});
+
+describe("protagonista «da confermare» e tab Fascicolo (Tiziano, 26/12)", () => {
+  it("si ritira solo sulla tab Fascicolo e solo se è «da confermare»", () => {
+    expect(heroAwayOn("fascicolo", "review")).toBe(true);
+    expect(heroAwayOn("panoramica", "review")).toBe(false);
+    expect(heroAwayOn("fascicolo", "lesson")).toBe(false);
+    expect(heroAwayOn("fascicolo", null)).toBe(false);
+  });
+  it("una voce apre la sua conferma, più voci portano alla tab", () => {
+    expect(reviewCtaTarget(1)).toBe("entry");
+    expect(reviewCtaTarget(2)).toBe("tab");
   });
 });

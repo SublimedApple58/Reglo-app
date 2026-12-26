@@ -152,6 +152,32 @@
   gap: 24px;
   margin-bottom: 24px;
 }
+/*
+ * Contenitore che ritira la protagonista (sulla tab Fascicolo, se è «da confermare»):
+ * la riga della griglia scende a 0 e la card sfuma, le pill salgono morbide.
+ * Il margine negativo + padding lascia spazio all'ombra dentro l'overflow.
+ */
+.heroFold {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin: -20px -24px 0;
+  opacity: 1;
+  transition:
+    grid-template-rows 240ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1)),
+    margin-top 240ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1)),
+    opacity 180ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1));
+}
+.heroFold[data-away] {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.heroFoldIn {
+  min-height: 0;
+  overflow: hidden;
+  padding: 20px 24px 0;
+}
 .heroTx {
   flex: 1;
   min-width: 0;
