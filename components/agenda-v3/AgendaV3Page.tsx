@@ -219,14 +219,14 @@ export function AgendaV3Page() {
     [model],
   );
   /** «Nuova guida» dalla toolbar: bozza di un'ora nel giorno in vista, al prossimo quarto d'ora se è oggi. */
-  const newFromToolbar = (studentId?: string, type: NewType = "guida") => {
+  const newFromToolbar = (studentId?: string, type: NewType = "guida", examKind?: "driving" | "theory") => {
     const todayKey = ymd(now);
     const dayKey = view === "day" ? ymd(anchor) : weekDays.some((d) => d.ymd === todayKey) ? todayKey : weekDays[0]?.ymd ?? todayKey;
     const h0 = model.h0 * 60;
     const nowMin = now.getHours() * 60 + now.getMinutes();
     const startMin = dayKey === todayKey ? Math.min(model.h1 * 60 - 60, Math.max(h0, Math.ceil(nowMin / 15) * 15)) : Math.max(h0, 9 * 60);
     const instructorId = (view === "one" ? oneId : null) ?? model.columns[0]?.id ?? "";
-    setPanel({ mode: "new", seed: { slot: { instructorId, day: dayKey, startMin, endMin: startMin + 60 }, type, studentId: studentId ?? null } });
+    setPanel({ mode: "new", seed: { slot: { instructorId, day: dayKey, startMin, endMin: startMin + 60 }, type, studentId: studentId ?? null, ...(examKind ? { examKind } : {}) } });
   };
   // «Prenota una guida» dalla scheda allievo (`?newFor=<id>[&newType=esame]`): la
   // Nuova guida con l'allievo già scelto, una volta sola; il parametro esce subito
@@ -239,11 +239,12 @@ export function AgendaV3Page() {
     const id = url.searchParams.get("newFor");
     if (!id) return;
     newForDone.current = true;
-    const type: NewType = url.searchParams.get("newType") === "esame" ? "esame" : "guida";
+    const rawType = url.searchParams.get("newType");
+    const type: NewType = rawType === "esame" || rawType === "esame_teoria" ? "esame" : "guida";
     url.searchParams.delete("newFor");
     url.searchParams.delete("newType");
     window.history.replaceState(null, "", url.toString());
-    newForRef.current(id, type);
+    newForRef.current(id, type, rawType === "esame_teoria" ? "theory" : rawType === "esame" ? "driving" : undefined);
   }, [data, model.columns.length]);
   const appointmentsRef = React.useRef(data?.appointments ?? []);
   appointmentsRef.current = data?.appointments ?? [];

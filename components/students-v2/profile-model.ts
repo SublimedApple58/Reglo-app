@@ -5,6 +5,7 @@
  * (`AutoscuoleStudentsPage`, «Riepilogo»).
  */
 
+import type { ExamResultSummary, NextExamSummary } from "@/lib/autoscuole/student-exams";
 import type { StudentLicensePathDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import { blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCreditDelta, formatCredits, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
@@ -72,6 +73,11 @@ export type Register = {
     examiners: string[];
     instructorName: string | null;
   } | null;
+  /** REG-1005: prossimo esame per tipo, esiti col tentativo, foglio rosa della pratica. */
+  nextTheoryExam?: NextExamSummary | null;
+  nextDrivingExam?: NextExamSummary | null;
+  examResults?: ExamResultSummary[];
+  pinkSheet?: { issuedAt: string | null; expiresAt: string | null } | null;
   licensePaths?: StudentLicensePathDto[];
   summary: {
     completedLessons: number;

@@ -39,8 +39,10 @@ export type SituationInput = {
   /** Prenotazioni ferme per guide non pagate (`unpaid_threshold`): si sblocca pagando. */
   unpaidBlock: boolean;
   hasNextExam: boolean;
-  /** Esame di guida passato, senza esito e senza guide dopo. */
+  /** Esame passato, senza esito e senza guide dopo (in Teoria è quello di teoria). */
   examToRecord: boolean;
+  /** REG-1005: l'ultimo esame di teoria è andato male (respinto o assente) e il prossimo non c'è. */
+  theoryRetry?: boolean;
   examReady: boolean;
   hoursDone: boolean;
   hasUpcoming: boolean;
@@ -58,6 +60,7 @@ export type HeroKind =
   | "theory-date"
   | "theory-exam"
   | "theory-done"
+  | "theory-retry"
   | "blocked"
   | "unpaid"
   | "exam"
@@ -133,7 +136,12 @@ export function studentSituation(i: SituationInput): Situation {
     const at = i.theoryExamAt ? new Date(i.theoryExamAt) : null;
     // il giorno dell'esame vale ancora come «fissato»
     const over = at !== null && at.setHours(23, 59, 59, 999) < now;
-    if (over) {
+    if (i.examToRecord) {
+      // l'esame di teoria è in agenda e manca l'esito: lo si segna lì (idoneo → Pratica da solo)
+      hero = { kind: "theory-done", action: "outcome" };
+    } else if (i.theoryRetry) {
+      hero = { kind: "theory-retry", action: canDate ? "theory-date" : null };
+    } else if (over) {
       hero = { kind: "theory-done", action: toPractice };
       if (canDate) steps.push({ kind: "theory-date", action: "theory-date" });
     } else {
