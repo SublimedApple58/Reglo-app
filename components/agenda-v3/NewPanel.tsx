@@ -30,6 +30,8 @@ import { examClashFor, hm } from "./model";
 import { cn } from "@/lib/utils";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
+import { KindTop } from "./KindSwitch";
+import { DurationChips } from "./WhenFields";
 import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
@@ -80,14 +82,13 @@ function TypeSeg({ value, onChange, groups }: { value: NewType; onChange: (t: Ne
   const [shown, setShown] = React.useState(value);
   React.useEffect(() => setShown(value), [value]);
   return (
-    <SegmentedControl
-      fluid
+    <KindTop
       value={shown}
       onChange={(t) => {
         setShown(t);
         React.startTransition(() => onChange(t));
       }}
-      options={[
+      items={[
         { value: "guida", label: "Guida" },
         // gruppi solo col modulo attivo: mai offrire ciò che il server rifiuta
         ...(groups ? [{ value: "gruppo" as const, label: "Gruppo" }] : []),
@@ -421,7 +422,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
       "Allievo",
     );
   } else if (sub === "quando") {
-    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} />;
+    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} durations={lessonDurations(boot, slot.instructorId)} />;
   } else if (sub === "istruttore") {
     body = pick(
       <PickList
@@ -539,12 +540,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
             <span className={s.num}>{slotLabel(slot)}</span>
           </FieldButton>
           <div style={{ marginTop: 12 }}>
-            <SegmentedControl
-              fluid
-              value={String(dur)}
-              onChange={(v) => c.onSeed({ ...seed, slot: { ...slot, endMin: Math.min(24 * 60, slot.startMin + Number(v)) } })}
-              options={durationOptions(lessonDurations(boot, slot.instructorId), dur)}
-            />
+            <DurationChips slot={slot} onPick={(x) => c.onSeed({ ...seed, slot: x })} durations={lessonDurations(boot, slot.instructorId)} />
           </div>
           {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
           {(() => {
