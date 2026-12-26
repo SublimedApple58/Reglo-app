@@ -2131,6 +2131,16 @@ button.seatHead {
   font-weight: 600;
   box-shadow: none;
 }
+/* step 2 dei pannelli «Nuovo»: più fitto, sta senza scorrere a 1440×900 */
+.stepForm .row {
+  min-height: 56px;
+}
+.stepForm .rows {
+  margin-top: 16px;
+}
+.stepForm .sec {
+  margin-top: 20px;
+}
 .trBlock {
   display: flex;
   flex-direction: column;
