@@ -15,7 +15,9 @@
  */
 
 import * as React from "react";
-import { Btn } from "@/components/agenda-v3/kit";
+import { Btn, Check, TextArea, styles as kit } from "@/components/agenda-v3/kit";
+import { useFeedbackToast } from "@/components/ui/feedback-toast";
+import { activateFascicolo, deactivateFascicolo } from "@/components/pages/Autoscuole/fascicolo/fascicolo-save";
 import { EntryBody } from "@/components/pages/Autoscuole/fascicolo/FascicoloEntryDialog";
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
@@ -74,7 +76,25 @@ export function EntryView({ view, entryKey, onSaved, onBack, ...layer }: { view:
   );
 }
 
-export function FascicoloTab({ view, reload, onEntry, onBlock }: { view: StaffFascicolo | null | undefined; reload: () => Promise<unknown>; onEntry: (key: string) => void; onBlock: (view: StaffFascicolo) => void }) {
+export function FascicoloTab({
+  view,
+  reload,
+  onEntry,
+  onBlock,
+  onAsk,
+  onChanged,
+}: {
+  view: StaffFascicolo | null | undefined;
+  reload: () => Promise<unknown>;
+  onEntry: (key: string) => void;
+  onBlock: (view: StaffFascicolo) => void;
+  /** Piano 012: apre «Cosa chiedere» (attivazione parziale). */
+  onAsk: () => void;
+  /** Dopo un'attivazione o una disattivazione: la riga dell'allievo e i «Da fare» cambiano. */
+  onChanged: () => void;
+}) {
+  const toast = useFeedbackToast();
+  const [busy, setBusy] = React.useState<"full" | "off" | null>(null);
   if (view === undefined) return null; // lo skeleton lo tiene la scheda (`Reveal`)
   if (view === null)
     return (
@@ -86,11 +106,57 @@ export function FascicoloTab({ view, reload, onEntry, onBlock }: { view: StaffFa
       </div>
     );
 
-  const { sections } = view;
+  const { sections, activation } = view;
   const row = (r: FascicoloRow) => <FascRow key={r.id} r={r} onEntry={onEntry} />;
+  const run = async (what: "full" | "off") => {
+    if (busy) return;
+    setBusy(what);
+    try {
+      if (what === "full") await activateFascicolo(view.studentId, { mode: "full" });
+      else await deactivateFascicolo(view.studentId);
+      await reload();
+      onChanged();
+    } catch (error) {
+      toast.error({ description: error instanceof Error ? error.message : "Non siamo riusciti a salvare. Riprova." });
+    } finally {
+      setBusy(null);
+    }
+  };
+  // Piano 012: lo stato del fascicolo di un già iscritto «non disturbarli», in testa alla tab.
+  const state = activation.canActivate ? (
+    <section className={t.state} data-testid="fascicolo-state" data-scope={view.scope}>
+      <h3 className={t.colTitle}>{view.lead.kind === "off" || view.lead.kind === "waiting" ? view.lead.title : view.scope === "requests" ? "Richieste" : view.lead.title}</h3>
+      {view.scope === "off" ? (
+        <p className={t.stateText}>{view.lead.text}</p>
+      ) : (
+        <div>
+          {view.requests.map((r) => (
+            <div key={r.target} className={cn(t.item, t.itemStatic)}>
+              <span>{r.name}</span>
+              <span className={cn(r.state === "resubmitted" && t.todo)}>
+                {r.state === "resubmitted" ? "Da confermare" : `${r.kind === "missing" ? "Da caricare" : "Da rifare"} · ${r.requestedOn}`}
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+      <div className={t.stateBtns}>
+        <Btn variant="secondary" loading={busy === "full"} disabled={busy !== null} onClick={() => void run("full")} data-testid="fascicolo-activate-full">
+          {view.scope === "off" ? "Attiva il fascicolo" : "Attiva tutto il fascicolo"}
+        </Btn>
+        {view.askable.length > 0 && (
+          <Btn variant="secondary" disabled={busy !== null} onClick={onAsk} data-testid="fascicolo-activate-partial">
+            {view.scope === "off" ? "Scegli cosa chiedere" : "Chiedi altro"}
+          </Btn>
+        )}
+      </div>
+    </section>
+  ) : null;
+  const foot = view.revokedLine || view.canRevoke || activation.canDeactivate;
 
   return (
     <div className={t.pane}>
+      {state}
       <div className={t.cols}>
         <section>
           <h3 className={t.colTitle}>Dati</h3>
@@ -102,15 +168,78 @@ export function FascicoloTab({ view, reload, onEntry, onBlock }: { view: StaffFa
         </section>
       </div>
 
-      {(view.revokedLine || view.canRevoke) && (
+      {foot && (
         <div className={t.foot}>
           <div>
-            {view.revokedLine && <b>{view.revokedLine}</b>}
+            {view.revokedLine ? <b>{view.revokedLine}</b> : activation.line ? <b>{activation.line}</b> : null}
             {view.revoked?.note && <span>«{view.revoked.note}»</span>}
           </div>
-          {view.canRevoke && <Btn variant="secondary" onClick={() => onBlock(view)}>Blocca l&apos;app</Btn>}
+          <div className={t.footBtns}>
+            {view.canRevoke && <Btn variant="secondary" onClick={() => onBlock(view)}>Blocca l&apos;app</Btn>}
+            {activation.canDeactivate && (
+              <Btn variant="secondary" loading={busy === "off"} disabled={busy !== null} onClick={() => void run("off")} data-testid="fascicolo-deactivate">
+                {view.scope === "full" ? "Disattiva il fascicolo" : "Ritira le richieste"}
+              </Btn>
+            )}
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Piano 012 — «Cosa chiedere»: l'attivazione parziale. Più voci insieme, una
+ * nota facoltativa; all'allievo parte una sola notifica.
+ */
+export function AskView({
+  view,
+  onBack,
+  onDone,
+  ...layer
+}: { view: StaffFascicolo | null | undefined; onBack: () => void; onDone: () => void } & LayerState) {
+  const toast = useFeedbackToast();
+  const [picked, setPicked] = React.useState<string[]>([]);
+  const [note, setNote] = React.useState("");
+  const [sending, setSending] = React.useState(false);
+  const firstName = view?.studentFirstName ?? "";
+  const send = async () => {
+    if (!view || !picked.length || sending) return;
+    setSending(true);
+    try {
+      await activateFascicolo(view.studentId, { mode: "partial", targets: picked, note: note.trim() || null });
+      onDone();
+    } catch (error) {
+      toast.error({ description: error instanceof Error ? error.message : "Non siamo riusciti a salvare. Riprova." });
+    } finally {
+      setSending(false);
+    }
+  };
+  return (
+    <Layer
+      {...layer}
+      onBack={() => !sending && onBack()}
+      footer={
+        <Btn variant="primary" size="lg" block disabled={!picked.length} loading={sending} onClick={() => void send()} data-testid="fascicolo-ask-send">
+          {firstName ? `Chiedi a ${firstName}` : "Chiedi"}
+        </Btn>
+      }
+    >
+      <h2 className={kit.ptitle}>Cosa chiedere</h2>
+      <p className={kit.psub}>Riceve una notifica e nell&apos;app vede solo queste voci.</p>
+      <div className={t.askList}>
+        {(view?.askable ?? []).map((a) => (
+          <Check
+            key={a.target}
+            checked={picked.includes(a.target)}
+            onChange={(on) => setPicked((prev) => (on ? [...prev, a.target] : prev.filter((x) => x !== a.target)))}
+          >
+            {a.name}
+            <small className={kit.small}>{a.present ? "Da rifare" : "Da caricare"}</small>
+          </Check>
+        ))}
+      </div>
+      <TextArea value={note} maxLength={300} rows={3} disabled={sending} placeholder="Nota facoltativa: la legge l'allievo" onChange={(e) => setNote(e.target.value)} className={t.askNote} />
+    </Layer>
   );
 }

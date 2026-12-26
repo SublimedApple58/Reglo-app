@@ -154,7 +154,7 @@ export function EntryBody({
   // Le immagini scelte: restano qui finché non si preme «Salva».
   const [files, setFiles] = React.useState<FascicoloFiles>({});
   const hasFiles = Object.keys(files).length > 0;
-  const [mode, setMode] = React.useState<"data" | "redo">("data");
+  const [mode, setMode] = React.useState<"data" | "redo" | "ask">("data");
   const [withdrawing, setWithdrawing] = React.useState(false);
   const waitingRedo = entry.redo.length > 0;
 
@@ -235,10 +235,10 @@ export function EntryBody({
       {inPanel ? (
         <div className="min-w-0">
           <h2 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">
-            {mode === "redo" ? "Cosa non va?" : entry.title}
+            {mode === "redo" ? "Cosa non va?" : mode === "ask" ? "Chiedi di caricarla" : entry.title}
           </h2>
           <p className="mt-1.5 text-[17px] leading-6 text-[#6a6a6a]">
-            {mode === "redo" ? `${entry.title} · ${studentName}` : studentName}
+            {mode !== "data" ? `${entry.title} · ${studentName}` : studentName}
           </p>
         </div>
       ) : null}
@@ -247,7 +247,7 @@ export function EntryBody({
           shape={entry.key === "photo" ? "portrait" : "card"}
           slots={entry.uploads}
           files={files}
-          disabled={saving || mode === "redo"}
+          disabled={saving || mode !== "data"}
           onPick={(slot, file) => setFiles((prev) => ({ ...prev, [slot]: file }))}
         />
       ) : (
@@ -259,10 +259,10 @@ export function EntryBody({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <DialogPrimitive.Title className="text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#222222]">
-              {mode === "redo" ? "Cosa non va?" : entry.title}
+              {mode === "redo" ? "Cosa non va?" : mode === "ask" ? "Chiedi di caricarla" : entry.title}
             </DialogPrimitive.Title>
             <p className="mt-[3px] text-[14px] font-medium text-[#6a6a6a]">
-              {mode === "redo" ? `${entry.title} · ${studentName}` : studentName}
+              {mode !== "data" ? `${entry.title} · ${studentName}` : studentName}
             </p>
           </div>
           <DialogPrimitive.Close
@@ -280,9 +280,9 @@ export function EntryBody({
         )}
 
         <AnimatePresence mode="wait" initial={false}>
-          {mode === "redo" ? (
+          {mode !== "data" ? (
             <motion.div
-              key="redo"
+              key={mode}
               className="flex min-h-0 flex-1 flex-col"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -291,7 +291,8 @@ export function EntryBody({
             >
               <RedoPanel
                 studentId={studentId}
-                options={entry.redoOptions}
+                ask={mode === "ask"}
+                options={mode === "ask" ? entry.askOptions.map((o) => ({ ...o, reasons: [] })) : entry.redoOptions}
                 onBack={() => setMode("data")}
                 onDone={() => {
                   onSaved();
@@ -347,7 +348,7 @@ export function EntryBody({
         {waitingRedo ? (
           <div data-testid="fascicolo-entry-redo" className="mt-[18px] rounded-[18px] p-4 shadow-clay-sink">
             <p className="text-[14px] font-semibold text-[#222222]">
-              Chiesto di rifare il {entry.redo[0].requestedOn}
+              Chiesto di {entry.redo[0].kind === "missing" ? "caricare" : "rifare"} il {entry.redo[0].requestedOn}
               {entry.redo[0].requestedBy ? ` da ${entry.redo[0].requestedBy}` : ""}
             </p>
             {entry.redo.map((redo) => (
@@ -356,13 +357,13 @@ export function EntryBody({
               </p>
             ))}
             <p className="mt-2 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]">
-              {studentName.split(" ")[0]} ha ricevuto la notifica. Quando la rifà dall&apos;app torna qui da confermare.
+              {studentName.split(" ")[0]} ha ricevuto la notifica. Quando la {entry.redo[0].kind === "missing" ? "carica" : "rifà"} dall&apos;app torna qui da confermare.
             </p>
           </div>
         ) : null}
 
         {/* Il piede c'è solo se ha qualcosa da dire o da fare. */}
-        {(entry.doneLine && !dirty) || waitingRedo || entry.redoOptions.length > 0 || canConfirm ? (
+        {(entry.doneLine && !dirty) || waitingRedo || entry.redoOptions.length > 0 || entry.askOptions.length > 0 || canConfirm ? (
         <div className={footerClass}>
           {entry.doneLine && !dirty ? (
             <p data-testid="fascicolo-entry-done" className="mr-auto text-[13px] font-medium text-[#6a6a6a]">
@@ -393,6 +394,18 @@ export function EntryBody({
             >
               Chiedi di rifare
             </Button>
+          ) : entry.askOptions.length ? (
+            <Button
+              type="button"
+              variant="secondary"
+              size="bare"
+              className={fascicoloButtonClass}
+              data-testid="fascicolo-entry-ask-open"
+              disabled={saving}
+              onClick={() => setMode("ask")}
+            >
+              Chiedi di caricarla
+            </Button>
           ) : null}
           {/* «Conferma» quando tocca alla segreteria; «Salva» compare solo se cambi qualcosa. */}
           {canConfirm ? (
@@ -419,14 +432,19 @@ export function EntryBody({
 
 /* ------------------------------------------------------------ da rifare */
 
-/** Motivi rapidi adatti alla voce, nota libera, e via la richiesta all'allievo. */
+/**
+ * Motivi rapidi adatti alla voce, nota libera, e via la richiesta all'allievo.
+ * `ask` (piano 012): la voce manca e si chiede di caricarla, solo con la nota.
+ */
 function RedoPanel({
   studentId,
+  ask = false,
   options,
   onBack,
   onDone,
 }: {
   studentId: string;
+  ask?: boolean;
   options: FascicoloEntry["redoOptions"];
   onBack: () => void;
   onDone: () => void;
@@ -442,7 +460,7 @@ function RedoPanel({
 
   const toggle = (code: string) =>
     setReasons((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
-  const canSend = reasons.length > 0 || note.trim().length > 0;
+  const canSend = ask || reasons.length > 0 || note.trim().length > 0;
 
   const handleSend = async () => {
     if (!canSend || sending) return;
@@ -472,6 +490,7 @@ function RedoPanel({
         </div>
       ) : null}
 
+      {ask ? null : (
       <div className={cn("divide-y divide-[#efefef]", options.length > 1 ? "mt-3" : "mt-[14px]")} data-testid="fascicolo-redo-reasons">
         {option.reasons.map((reason) => (
           <label
@@ -483,6 +502,7 @@ function RedoPanel({
           </label>
         ))}
       </div>
+      )}
 
       <label htmlFor={noteId} className="mb-[7px] ml-0.5 mt-4 block text-[14px] font-medium text-[#222222]">
         Nota
@@ -511,7 +531,7 @@ function RedoPanel({
           loading={sending}
           onClick={() => void handleSend()}
         >
-          Chiedi di rifare
+          {ask ? "Chiedi di caricarla" : "Chiedi di rifare"}
         </Button>
       </div>
     </>

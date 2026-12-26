@@ -644,7 +644,8 @@ autoscuole-reminders.ts → communications.ts →
 - → **Primo accesso** (`api/mobile/auth/first-access/complete`): `applyFirstAccessGate` chiude il cancello a chi è creato dalla segreteria, se il fascicolo non è completo e tutto caricato da lei. Non blocca mai l'attivazione
 - → **Registrazione dall'app** (`student-register`): a modulo acceso nasce «In attesa» con `dossierGate = pending_review`
 - → **Notifications**: push `fascicolo_redo` e `fascicolo_approved`; recupero in `api/autoscuole/notifications` solo con `?supports=` e modulo acceso
-- → **App allievo** (`GET /api/autoscuole/me/fascicolo`): campi `gate`, `approvedAt`, `items[].redo`, `extraDocuments`. Se cambia la forma va aggiornato `reglo-mobile` (contratto in `fascicolo-web.md`)
+- → **App allievo** (`GET /api/autoscuole/me/fascicolo`, piano 012 anche `?supports=requests` → `scope`, `items[].requests`, `extraDocuments[].request`, `outstanding.todo[].target/requestedAt/…`): campi `gate`, `approvedAt`, `items[].redo`, `extraDocuments`. Se cambia la forma va aggiornato `reglo-mobile` (contratto in `fascicolo-web.md`)
+- → **Push e recupero** (piano 012): `fascicolo_redo` con `data.requestKind`, nuovo `fascicolo_activated` (rotta `app/api/students/[studentUserId]/fascicolo/activation`); «Da fare» e campanella non vedono più i già iscritti «non disturbarli» senza richieste
 - ← **Lista allievi** (`AutoscuoleStudentsPage`): monta scheda, «Da fare» e la finestra del via
 - ⚠️ `gate-phase.ts`, `staff-view.ts`, `todo.ts`, `redo.ts` sono puri e li importa anche il browser: niente import del server lì dentro (con `gate.ts` la pagina si rompe con «global is not defined»)
 

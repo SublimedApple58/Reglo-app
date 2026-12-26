@@ -79,7 +79,7 @@ import {
 } from "../profile-model";
 import { studentSituation, type SituationAction } from "../situation";
 import { patchBoot } from "../students-cache";
-import { FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
+import { AskView, FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
 import {
   GuideExtraLines,
   GuidesView,
@@ -177,7 +177,8 @@ type Route =
   | { k: "late" }
   | { k: "lateOne"; id: string }
   | { k: "sala" }
-  | { k: "entry"; key: string };
+  | { k: "entry"; key: string }
+  | { k: "ask" };
 type Tab = "panoramica" | "guide" | "quiz" | "fascicolo";
 /** `&pane=` nell'URL (lo usano Road e i link di prima). */
 const tabFromPane = (pane: string | null): Tab =>
@@ -665,7 +666,13 @@ export function StudentDialog({
     hasSeat,
     gestionale,
     dossier: fasc
-      ? { lead: fasc.lead.kind, awaitingGo: fasc.awaitingGo, revoked: Boolean(fasc.revoked), incomplete: fasc.canRevoke }
+      ? {
+          lead: fasc.lead.kind,
+          awaitingGo: fasc.awaitingGo,
+          revoked: Boolean(fasc.revoked),
+          incomplete: fasc.canRevoke,
+          waiting: fasc.scope === "requests" && fasc.sentBack.length > 0,
+        }
       : null,
     theoryExamAt: reg ? reg.theoryExamAt ?? null : row?.theoryExamAt ?? null,
     manualBlock,
@@ -1616,6 +1623,9 @@ export function StudentDialog({
         return { title: "Da confermare", text: "Guarda, poi conferma o chiedi di rifare" };
       case "missing":
       case "dossier":
+        // piano 012: un già iscritto con richieste aperte aspetta solo quelle
+        if (fasc?.scope === "requests")
+          return { title: `In attesa di ${firstName}`, text: fasc.sentBack.map((r) => r.message.replace(/( da (?:rifare|caricare))[:.][\s\S]*$/, "$1")).join(", ") };
         return missingCount
           ? {
               title: fasc?.missingTitles.length ? "Manca nel fascicolo" : "Da rifare",
@@ -1842,7 +1852,14 @@ export function StudentDialog({
             key: "fascicolo" as const,
             label: "Fascicolo",
             content: (
-              <FascicoloTab view={fascicolo.view} reload={fascicolo.reload} onEntry={(key) => push({ k: "entry", key })} onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })} />
+              <FascicoloTab
+                view={fascicolo.view}
+                reload={fascicolo.reload}
+                onEntry={(key) => push({ k: "entry", key })}
+                onBlock={(v) => onBlockApp({ studentId, firstName: v.studentFirstName })}
+                onAsk={() => push({ k: "ask" })}
+                onChanged={onChanged}
+              />
             ),
           },
         ]
@@ -1901,6 +1918,18 @@ export function StudentDialog({
         return <LateOneView {...layer} id={route.id} onDecided={reload} />;
       case "sala":
         return <SalaView {...layer} studentId={studentId} quiz={quizData} />;
+      case "ask":
+        return (
+          <AskView
+            {...layer}
+            view={fascicolo.view}
+            onDone={() => {
+              void fascicolo.reload();
+              onChanged();
+              nav.pop();
+            }}
+          />
+        );
       case "entry":
         return (
           <EntryView

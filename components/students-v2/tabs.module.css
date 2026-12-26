@@ -201,6 +201,36 @@ button.card:hover {
   font-size: 16px;
   font-weight: 400;
 }
+.footBtns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+/* ── piano 012: stato del fascicolo di un già iscritto, in testa alla tab ─── */
+.state {
+  margin-bottom: 40px;
+}
+.stateText {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink2);
+  margin: 0;
+  max-width: 560px;
+}
+.stateBtns {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+.askList {
+  margin: 24px 0 20px;
+}
+.askNote {
+  margin-bottom: 8px;
+}
 .foot span {
   font-size: 14px;
   color: var(--ink2);

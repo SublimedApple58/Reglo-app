@@ -72,6 +72,9 @@ Nessuna migrazione: tutto sta nei `limits` (JSON) e nei campi già presenti.
 - `PATCH /api/mobile/profile`: nuovo campo `phoneSaved` nel 403 (l'app vecchia mostra già `message`).
 - **Da provare con l'app nuova** (chi segue il mobile): un allievo in Pratica col cancello `pending_review` ricavato (scelta `dossier`) deve passare dal flusso di iscrizione come chi è creato dalla segreteria (REG-965).
 
+## Richieste singole e attivazione (piano gestionale/012, 26/12/2026)
+Con la scelta `skip` la segreteria può comunque chiedere singole voci a un già iscritto (da rifare o da caricare), oppure attivargli il fascicolo, tutto o solo alcune voci. Si può sempre disattivare. Regole in `existing-students.ts` (`dossierScopeFor`, `canToggleDossier`, `dossierActiveFor` con `dossierActivatedAt`); dettagli in `fascicolo-web.md`, sezione «Richieste singole e attivazione».
+
 ## Test
 
 - `tests/unit/autoscuole/fascicolo-existing-students.test.ts`: regole pure, firme su carta (contratto e genitore) nel fascicolo dell'app

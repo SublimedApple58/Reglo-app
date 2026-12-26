@@ -150,3 +150,24 @@ export async function withdrawFascicoloRedo(studentId: string, targets: string[]
     await send("DELETE", `/api/students/${studentId}/redo/${encodeURIComponent(target)}`);
   }
 }
+
+/**
+ * Piano gestionale/012 — «Attiva il fascicolo» per un già iscritto «non
+ * disturbarli»: tutto, oppure solo alcune voci (una richiesta per voce).
+ */
+export async function activateFascicolo(
+  studentId: string,
+  body: { mode: "full" } | { mode: "partial"; targets: string[]; note: string | null },
+) {
+  const response = await fetch(`/api/students/${studentId}/fascicolo/activation`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (response.ok) return;
+  const payload = (await response.json().catch(() => null)) as { error?: string } | null;
+  throw new Error(payload?.error ?? "Non siamo riusciti a salvare. Riprova.");
+}
+
+/** «Disattiva il fascicolo»: chiude anche le richieste aperte. */
+export const deactivateFascicolo = (studentId: string) => send("DELETE", `/api/students/${studentId}/fascicolo/activation`);

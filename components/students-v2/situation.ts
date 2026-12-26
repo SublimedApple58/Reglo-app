@@ -31,6 +31,8 @@ export type SituationInput = {
     revoked: boolean;
     /** Ha il via ma qualcosa manca, e il fascicolo per questo allievo conta (`canRevoke`). */
     incomplete: boolean;
+    /** Piano 012: già iscritto «non disturbarli» con richieste aperte: si aspetta lui. */
+    waiting?: boolean;
   } | null;
   theoryExamAt: string | null;
   manualBlock: boolean;
@@ -158,7 +160,7 @@ export function studentSituation(i: SituationInput): Situation {
   // un blocco si vede sempre: se la protagonista è un'altra, è un passo
   if (i.manualBlock && hero?.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });
   if (i.unpaidBlock && hero?.kind !== "unpaid") steps.push({ kind: "unpaid", action: null });
-  if (dossier?.incomplete && !dossier.awaitingGo) steps.push({ kind: "dossier", action: "dossier" });
+  if ((dossier?.incomplete || dossier?.waiting) && !dossier.awaitingGo) steps.push({ kind: "dossier", action: "dossier" });
 
   return {
     hero,

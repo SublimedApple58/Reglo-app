@@ -113,6 +113,21 @@ Voci (`target`): `photo`, `signature`, `identity`, `residence_permit`, `health_c
 
 Foto verificata (migrazione `20261210010000_reg865_photo_verified`): `User.photoVerifiedKey`, `photoVerifiedAt`, `photoVerifiedById`. La foto è verificata quando `photoVerifiedKey === User.image`: una foto nuova ha una chiave nuova e torna «in verifica» da sola.
 
+## Richieste singole e attivazione per i già iscritti «non disturbarli» (piano gestionale/012)
+
+Decisioni di Tiziano del 26/12/2026. Piano e contratto completo: `plans/gestionale/012-fascicolo-richieste-singole.md`.
+
+- **Di default** un già iscritto con la scelta `skip` non sta nei «Da fare», scadenze comprese (`buildFascicoloTodo` salta `view.scope === "off"`). Nella scheda la tab Fascicolo dice «Fascicolo non attivo».
+- **Richiesta singola** (scheda → voce): «Chiedi di rifare» come sempre. In più, «Chiedi di caricarla» per ciò che manca (`entry.askOptions`, solo se il fascicolo non vale tutto), con la sola nota. È una richiesta con l'impronta vuota (`MISSING_SNAPSHOT` in `redo.ts`): aperta finché la voce è vuota, poi da confermare, chiusa alla conferma come le altre.
+- **Attivazione** (`POST /api/students/[id]/fascicolo/activation`):
+  - `{ mode: "full" }` → `CompanyMember.dossierActivatedAt`. Il fascicolo vale tutto, il cancello resta aperto e «Blocca app» torna possibile (la revoca conta solo se è dopo l'attivazione);
+  - `{ mode: "partial", targets, note }` → una richiesta per voce, mandate insieme (vista «Cosa chiedere», `AskView`).
+  - In tutti e due i casi parte una sola push `fascicolo_activated` «Completa il tuo fascicolo».
+- **Disattiva** (`DELETE` della stessa rotta): si può sempre. Azzera l'attivazione e chiude le richieste aperte, e l'allievo torna fuori dai «Da fare».
+- **Stato** (`dossierScopeFor`, puro): `full` | `requests` (richieste vive) | `off`. Lo leggono la vista (`StaffFascicolo.scope`, `activation`, `requests`, `askable`) e `/me/fascicolo`.
+- **App**: `GET /api/autoscuole/me/fascicolo?supports=requests` → `scope: "requests"` con solo le voci richieste; senza `supports` resta `{ enabled: false }`. Le voci da caricare stanno in `items[].requests` / `extraDocuments[].request` e in `outstanding.todo` (con `target`, `requestedAt`, `requestedBy`, `note`, `message`).
+- **Push**: `fascicolo_redo` con `data.requestKind: "redo" | "missing"` (`data.kind` resta il tipo della push). Le stesse righe arrivano nel recupero (`/api/autoscuole/notifications`), più la riga `fascicolo_activated_<companyId>` per l'attivazione totale.
+
 ## Contratto per l'app
 
 `GET /api/autoscuole/me/fascicolo` (vedi [controlli-allievo.md](controlli-allievo.md)) risponde `{ enabled: false }` a modulo spento, e anche (REG-872) all'allievo già iscritto all'accensione quando l'autoscuola ha scelto di lasciarli come sono. Acceso:
