@@ -132,9 +132,8 @@ export function FascicoloTab({
   const onlyAsked = view.scope !== "full" && !view.allAsked;
   const docs = onlyAsked ? [] : [...sections.documents, ...sections.signatures];
   const data = onlyAsked ? [] : sections.data;
-  // La voce che la protagonista fa confermare sta solo lì: in «Richieste» niente doppione.
-  const heroEntry = view.lead.kind === "review" ? view.lead.entry : null;
-  const shownRequests = view.requests.filter((r) => !(r.state === "resubmitted" && r.entry && r.entry === heroEntry));
+  // «Richieste» elenca TUTTE le richieste, anche quella che la protagonista fa confermare:
+  // con una sola richiesta la sezione vuota sembrava «niente da fare» (Tiziano, 26/12).
   // Piano 012: lo stato del fascicolo di un già iscritto «non disturbarli», in testa alla tab.
   const state = activation.canActivate || activation.canDeactivate ? (
     <section className={t.state} data-testid="fascicolo-state" data-scope={view.scope}>
@@ -148,7 +147,7 @@ export function FascicoloTab({
       ) : (
         <div>
           {/* Ogni richiesta apre la sua voce: conferma o «Chiedi di rifare» se è tornata, ritiro se si aspetta. */}
-          {shownRequests.map((r) => (
+          {view.requests.map((r) => (
             <button
               key={r.target}
               type="button"

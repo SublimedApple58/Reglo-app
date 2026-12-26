@@ -218,6 +218,8 @@ describe("fascicolo per la segreteria (REG-865)", () => {
 
     it("la richiesta apre la sua voce e la protagonista la fa confermare", () => {
       expect(view.scope).toBe("requests");
+      // la tab mostra in «Richieste» anche la voce della protagonista: niente filtro sul doppione
+      expect(view.requests.map((r) => r.entry)).toContain(view.lead.kind === "review" ? view.lead.entry : "");
       expect(view.requests).toEqual([expect.objectContaining({ target: "photo", state: "resubmitted", entry: "photo" })]);
       expect(view.lead).toMatchObject({ kind: "review", cta: "Conferma la foto", entry: "photo" });
     });
