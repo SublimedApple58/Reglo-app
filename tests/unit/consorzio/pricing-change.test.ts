@@ -10,6 +10,7 @@ const base: ConsorzioPricing = {
   billingModeByCategory: { CQC: "course" },
   courseByCategory: { CQC: 1250 },
   examFee: null,
+  examFeeTheory: null,
   lateCancellationCutoffHours: 48,
   lateCancellationPenaltyPct: 100,
   lateCancellationMode: "percent",
@@ -28,7 +29,7 @@ describe("diffConsorzioPricing", () => {
     // È il caso di Tiziano: esame a 0 perché non impostato, poi 20 €.
     const changes = diffConsorzioPricing(base, con({ examFee: 20 }));
     expect(changes).toEqual([
-      { key: "examFee", label: "Tariffa esame", from: null, to: 20, unit: "eur" },
+      { key: "examFee", label: "Tariffa esame di guida", from: null, to: 20, unit: "eur" },
     ]);
   });
 

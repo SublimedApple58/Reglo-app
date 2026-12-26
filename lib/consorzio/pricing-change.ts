@@ -72,7 +72,8 @@ export function diffConsorzioPricing(
     );
   }
 
-  push("examFee", "Tariffa esame", num(prev.examFee), num(next.examFee), "eur");
+  push("examFee", "Tariffa esame di guida", num(prev.examFee), num(next.examFee), "eur");
+  push("examFeeTheory", "Tariffa esame di teoria", num(prev.examFeeTheory), num(next.examFeeTheory), "eur");
 
   // Le penali sono tariffe a tutti gli effetti: un'assenza addebitata è una
   // voce di costo come le altre (deciso da Tiziano il 23/09).

@@ -90,6 +90,7 @@ export function ConsorzioPrezziPane() {
       }
     }
     next.examFee = value.examFee !== null ? String(value.examFee) : "";
+    next.examFeeTheory = value.examFeeTheory !== null ? String(value.examFeeTheory) : "";
     next.lateCancellationFixedAmount = String(value.lateCancellationFixedAmount);
     return next;
   }, []);
@@ -150,6 +151,7 @@ export function ConsorzioPrezziPane() {
         ]),
       ) as Record<ConsortiumLicenseCategory, ConsorzioBillingMode>,
       examFee: next.examFee,
+      examFeeTheory: next.examFeeTheory,
       lateCancellationCutoffHours: next.lateCancellationCutoffHours,
       lateCancellationPenaltyPct: next.lateCancellationPenaltyPct,
       lateCancellationMode: next.lateCancellationMode,
@@ -243,17 +245,18 @@ export function ConsorzioPrezziPane() {
     persist((current) => ({ ...current, lateCancellationFixedAmount: value }));
   };
 
-  const commitExamFee = () => {
+  /** REG-1005: due tariffe, esame di guida (`examFee`) ed esame di teoria (vuota = come la guida). */
+  const commitExamFee = (field: "examFee" | "examFeeTheory" = "examFee") => {
     if (!pricing) return;
-    const raw = (drafts.examFee ?? "").trim().replace(",", ".");
+    const raw = (drafts[field] ?? "").trim().replace(",", ".");
     const parsed = raw === "" ? null : Number(raw);
     const value =
       parsed !== null && Number.isFinite(parsed) && parsed >= 0
         ? Math.round(parsed * 100) / 100
         : null;
-    setDrafts((prev) => ({ ...prev, examFee: value !== null ? String(value) : "" }));
-    if (value === pricing.examFee) return;
-    persist((current) => ({ ...current, examFee: value }));
+    setDrafts((prev) => ({ ...prev, [field]: value !== null ? String(value) : "" }));
+    if (value === pricing[field]) return;
+    persist((current) => ({ ...current, [field]: value }));
   };
 
   const setMode = (category: ConsortiumLicenseCategory, mode: ConsorzioBillingMode) => {
@@ -436,32 +439,37 @@ export function ConsorzioPrezziPane() {
           Fatturazione e nel riepilogo dell&apos;allievo è una voce a sé, separata dalle
           guide, anche per le patenti a percorso.
         </p>
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3">
-          <div className="min-w-[180px] flex-1">
-            <div className="text-[15px] font-semibold text-[#222222]">Tariffa esame</div>
-            <div className="text-sm font-medium text-[#929292]">
-              Prezzo fisso, uguale per tutte le patenti.
+        {(
+          [
+            { field: "examFee", label: "Esame di guida", sub: "Prezzo fisso, uguale per tutte le patenti.", placeholder: "—", testId: "exam-fee-input" },
+            { field: "examFeeTheory", label: "Esame di teoria", sub: "Vuota vale come l'esame di guida.", placeholder: "Come la guida", testId: "exam-fee-theory-input" },
+          ] as const
+        ).map((row) => (
+          <div key={row.field} className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2.5 py-3">
+            <div className="min-w-[180px] flex-1">
+              <div className="text-[15px] font-semibold text-[#222222]">{row.label}</div>
+              <div className="text-sm font-medium text-[#929292]">{row.sub}</div>
+            </div>
+            <div className="relative ml-auto w-[190px] shrink-0">
+              <input
+                inputMode="decimal"
+                aria-label={`Tariffa ${row.label.toLowerCase()}`}
+                data-testid={row.testId}
+                value={drafts[row.field] ?? ""}
+                onChange={(e) => setDrafts((prev) => ({ ...prev, [row.field]: e.target.value }))}
+                onBlur={() => commitExamFee(row.field)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                }}
+                placeholder={row.placeholder}
+                className="h-[46px] w-full rounded-[14px] border-0 bg-white shadow-clay-sink pl-4 pr-[92px] text-[15px] font-semibold text-[#222222] outline-none transition-shadow duration-200 focus:shadow-clay-focus"
+              />
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#a0a0a0]">
+                € / esame
+              </span>
             </div>
           </div>
-          <div className="relative ml-auto w-[190px] shrink-0">
-            <input
-              inputMode="decimal"
-              aria-label="Tariffa esame"
-              data-testid="exam-fee-input"
-              value={drafts.examFee ?? ""}
-              onChange={(e) => setDrafts((prev) => ({ ...prev, examFee: e.target.value }))}
-              onBlur={commitExamFee}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") (e.target as HTMLInputElement).blur();
-              }}
-              placeholder="—"
-              className="h-[46px] w-full rounded-[14px] border-0 bg-white shadow-clay-sink pl-4 pr-[92px] text-[15px] font-semibold text-[#222222] outline-none transition-shadow duration-200 focus:shadow-clay-focus"
-            />
-            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-[#a0a0a0]">
-              € / esame
-            </span>
-          </div>
-        </div>
+        ))}
       </div>
 
       {/* Tariffe per patente: criterio (a ore / percorso) + importo */}

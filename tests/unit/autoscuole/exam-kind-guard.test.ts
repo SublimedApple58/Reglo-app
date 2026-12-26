@@ -38,7 +38,6 @@ const AMMESSI: Record<string, number> = {
   "lib/autoscuole/operational-cancellation.ts": 1,
   "lib/autoscuole/weekly-lessons.ts": 1,
   // Chiavi dei KPI del backoffice (dominio a sé, non il tipo d'appuntamento).
-  "lib/backoffice/kpi-compute.ts": 1,
   "lib/backoffice/kpi-math.ts": 2,
   // Interfaccia web (agenda, scheda allievo, consorzio, demo).
   "components/agenda-v3/AgendaV3Page.tsx": 4,

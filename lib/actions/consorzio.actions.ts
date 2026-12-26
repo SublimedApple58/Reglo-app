@@ -1066,7 +1066,7 @@ export async function getConsorzioStudentDetail(userId: string) {
       instructorName: appt.instructor?.name ?? null,
       price: appt.consorzioBilling
         ? decimalToNumber(appt.consorzioBilling.priceAmount)
-        : examPrice(pricing),
+        : examPrice(pricing, appt.type),
       settled: Boolean(appt.consorzioBilling?.settledAt),
       outcome: appt.examOutcome,
     }));
@@ -1148,6 +1148,7 @@ const pricingSchema = z.object({
   ),
   courseByCategory: amountByCategorySchema,
   examFee: z.number().min(0).max(1_000_000).nullable(),
+  examFeeTheory: z.number().min(0).max(1_000_000).nullable().optional(),
   lateCancellationCutoffHours: z.number().int().min(0).max(336),
   lateCancellationPenaltyPct: z.number().int().min(0).max(100),
   lateCancellationMode: z.enum(LATE_CANCELLATION_MODES),
@@ -1355,7 +1356,7 @@ const freezeConsorzioPastPrices = async (
     // penale, non il prezzo pieno della guida.
     const price =
       isAnyExam(appt.type)
-        ? examPrice(pricing)
+        ? examPrice(pricing, appt.type)
         : absence
           ? absencePrice(pricing, member.licenseCategory, minutes)
           : guidePrice(pricing, member.licenseCategory, minutes);
@@ -1495,6 +1496,7 @@ export async function updateConsorzioPricing(
             billingModeByCategory,
             courseByCategory,
             examFee: payload.examFee,
+            examFeeTheory: payload.examFeeTheory ?? null,
             lateCancellationCutoffHours: payload.lateCancellationCutoffHours,
             lateCancellationPenaltyPct: payload.lateCancellationPenaltyPct,
             lateCancellationMode: payload.lateCancellationMode,
@@ -1712,7 +1714,7 @@ export async function getConsorzioBilling(input: z.infer<typeof billingMonthSche
           : isAbsence
             ? absencePrice(pricing, member.licenseCategory, durationMinutes)
             : isExam
-              ? examPrice(pricing)
+              ? examPrice(pricing, appt.type)
               : guidePrice(pricing, member.licenseCategory, durationMinutes),
         includedInCourse,
         settled: Boolean(billing?.settledAt),
@@ -1926,7 +1928,7 @@ export async function setConsorzioLessonBillingFlags(
       const pricing = readPricing(company);
       const price =
         isAnyExam(appointment.type)
-          ? examPrice(pricing)
+          ? examPrice(pricing, appointment.type)
           : guidePrice(
               pricing,
               member.licenseCategory,
