@@ -28,9 +28,14 @@ export function isHeic(contentType: string | null | undefined, buffer?: Buffer):
   return HEIC_BRANDS.has(buffer.toString("ascii", 8, 12));
 }
 
-/** Chiave del JPEG accanto all'originale HEIC: stessa base, estensione `.jpg`. */
-export function heicJpegKey(heicKey: string): string {
-  return /\.(heic|heif)$/i.test(heicKey) ? heicKey.replace(/\.(heic|heif)$/i, ".jpg") : `${heicKey}.jpg`;
+/**
+ * Chiave del JPEG accanto all'originale HEIC: stessa base con `.jpg`. Se
+ * l'originale ha già un altro nome (l'app dichiara `image/jpeg` ma i byte sono
+ * HEIC) si aggiunge `-view`, così l'originale non viene mai sovrascritto.
+ */
+export function heicJpegKey(originalKey: string): string {
+  if (/\.(heic|heif)$/i.test(originalKey)) return originalKey.replace(/\.(heic|heif)$/i, ".jpg");
+  return originalKey.replace(/(\.[a-z0-9]+)?$/i, "-view.jpg");
 }
 
 /** HEIC → JPEG a piena risoluzione (la rotazione del file è già applicata). */

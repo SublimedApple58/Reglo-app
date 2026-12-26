@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { prisma } from '@/db/prisma';
 import { parseBearerToken, getMobileToken } from '@/lib/mobile-auth';
 import { getSignedAssetUrl } from '@/lib/storage/r2';
-import { putUserImage } from '@/lib/storage/user-image';
+import { storeViewableUpload } from '@/lib/storage/viewable-upload';
 import { randomUUID } from 'crypto';
 import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 import { saveAvatarVariant } from '@/lib/storage/avatar';
@@ -65,8 +65,8 @@ export async function POST(request: Request) {
     // L'originale viene salvato esattamente com'è stato caricato:
     // nessun resize/compressione in upload (richiesta esplicita).
     // Un HEIC resta su R2 com'è, ma la chiave usata è il JPEG accanto (Chrome
-    // non apre l'HEIC): vedi lib/storage/user-image.ts.
-    const { key, buffer } = await putUserImage({
+    // non apre l'HEIC): vedi lib/storage/viewable-upload.ts.
+    const { key, buffer } = await storeViewableUpload({
       key: `users/${mobileToken.userId}/photo-${randomUUID()}.${extension}`,
       buffer: Buffer.from(await file.arrayBuffer()),
       contentType: file.type,

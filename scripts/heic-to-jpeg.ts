@@ -1,5 +1,5 @@
 /**
- * fix/foto-fascicolo-app (26/12/2026) — foto e firme GIÀ salvate in HEIC.
+ * fix/foto-fascicolo-app (26/12/2026) — file del fascicolo GIÀ salvati in HEIC.
  *
  * Chrome non apre l'HEIC: nel fascicolo web la foto dà «L'immagine non si
  * apre» e la copia avatar 512 non si è mai creata (sharp non decodifica HEVC).
@@ -9,7 +9,11 @@
  *   - foto: `image` → JPEG; `photoUploadedKey` e `photoVerifiedKey` seguono il
  *     JPEG solo se erano quelli dell'HEIC (autore e conferma restano); copia
  *     avatar 512 rifatta dal JPEG e registrata su `imageAvatar`;
- *   - firma: `signatureKey` → JPEG; `signatureUploadedKey` lo segue se era l'HEIC.
+ *   - firma: `signatureKey` → JPEG; `signatureUploadedKey` lo segue se era l'HEIC;
+ *   - documenti del fascicolo (`AutoscuolaDocument.frontKey`/`backKey`: identità,
+ *     patente, tessera, permesso, ricevuta, documenti extra, anche del genitore):
+ *     l'HEIC si riconosce dai BYTE (l'app lo carica anche come `.jpg`); la chiave
+ *     passa al JPEG accanto (`<uuid>.jpg` o `<uuid>-view.jpg`).
  * Gli aggiornamenti valgono solo se la chiave è ancora l'HEIC (un caricamento
  * nel frattempo vince). Ogni modifica finisce in un file JSON per il ritorno.
  *
@@ -29,7 +33,7 @@ import { PrismaClient } from "@prisma/client";
 import sharp from "sharp";
 
 import { AVATAR_CACHE_CONTROL, avatarVariantKey, buildAvatarJpeg } from "../lib/images/avatar-variant";
-import { heicJpegKey, heicToJpeg } from "../lib/images/heic";
+import { heicJpegKey, heicToJpeg, isHeic } from "../lib/images/heic";
 
 const args = process.argv.slice(2);
 const APPLY = args.includes("--apply");
@@ -42,8 +46,10 @@ const prisma = new PrismaClient();
 const HEIC = /\.(heic|heif)$/i;
 
 type Change = {
+  table?: "User" | "AutoscuolaDocument";
   userId: string;
-  field: "photo" | "signature";
+  documentId?: string;
+  field: "photo" | "signature" | "frontKey" | "backKey";
   heicKey: string;
   jpegKey: string;
   before: Record<string, string | null>;
@@ -79,12 +85,8 @@ async function main() {
   const users = await prisma.user.findMany({
     where: {
       ...(ONLY_USER ? { id: ONLY_USER } : {}),
-      OR: [
-        { image: { endsWith: ".heic", mode: "insensitive" } },
-        { image: { endsWith: ".heif", mode: "insensitive" } },
-        { signatureKey: { endsWith: ".heic", mode: "insensitive" } },
-        { signatureKey: { endsWith: ".heif", mode: "insensitive" } },
-      ],
+      // Tutte le foto e firme su R2 (non gli URL esterni): l'HEIC si riconosce dai byte.
+      OR: [{ image: { startsWith: "users/" } }, { signatureKey: { startsWith: "users/" } }],
     },
     select: {
       id: true,
@@ -99,7 +101,7 @@ async function main() {
     },
     orderBy: { updatedAt: "desc" },
   });
-  console.log(`${users.length} utenti con foto o firma in HEIC\n`);
+  console.log(`${users.length} utenti con foto o firma su R2 da controllare\n`);
 
   const changes: Change[] = [];
   let failed = 0;
@@ -107,9 +109,14 @@ async function main() {
     const school = u.companyMembers.map((m) => m.company.name).join(", ") || "—";
     for (const field of ["photo", "signature"] as const) {
       const heicKey = field === "photo" ? u.image : u.signatureKey;
-      if (!heicKey || !HEIC.test(heicKey)) continue;
+      if (!heicKey || !heicKey.startsWith("users/")) continue;
       const jpegKey = heicJpegKey(heicKey);
       try {
+        if (!HEIC.test(heicKey)) {
+          const head = await client.send(new GetObjectCommand({ Bucket: bucket, Key: heicKey, Range: "bytes=0-63" }));
+          const first = await head.Body?.transformToByteArray();
+          if (!first || !isHeic(null, Buffer.from(first))) continue;
+        }
         const obj = await client.send(new GetObjectCommand({ Bucket: bucket, Key: heicKey }));
         const bytes = await obj.Body?.transformToByteArray();
         if (!bytes) throw new Error("oggetto vuoto");
@@ -191,6 +198,8 @@ async function main() {
     }
   }
 
+  failed += await documents(client, changes);
+
   console.log(`\n${changes.length} da convertire${failed ? `, ${failed} con errore` : ""}.`);
   if (APPLY && changes.length) {
     const dir = join(homedir(), "Developer", "reglo", "backups");
@@ -207,10 +216,74 @@ async function main() {
 async function revert(file: string) {
   const changes = JSON.parse(readFileSync(file, "utf8")) as Change[];
   for (const c of changes) {
+    if (c.table === "AutoscuolaDocument" && c.documentId) {
+      const field = c.field as "frontKey" | "backKey";
+      const res = await prisma.autoscuolaDocument.updateMany({ where: { id: c.documentId, [field]: c.jpegKey }, data: c.before });
+      console.log(`documento ${c.documentId} ${field}: ${res.count ? "ripristinato" : "saltato (chiave cambiata nel frattempo)"}`);
+      continue;
+    }
     const where = c.field === "photo" ? { id: c.userId, image: c.jpegKey } : { id: c.userId, signatureKey: c.jpegKey };
     const res = await prisma.user.updateMany({ where, data: c.before });
     console.log(`${c.userId} ${c.field}: ${res.count ? "ripristinato" : "saltato (chiave cambiata nel frattempo)"}`);
   }
+}
+
+/**
+ * Documenti del fascicolo: ogni fronte e retro si guarda nei primi 64 byte
+ * (Range), perché l'estensione non basta. Restituisce quanti errori.
+ */
+async function documents(client: S3Client, changes: Change[]): Promise<number> {
+  const bucket = process.env.R2_DOCUMENTS_BUCKET || process.env.R2_BUCKET_NAME || process.env.R2_BUCKET!;
+  const docs = await prisma.autoscuolaDocument.findMany({
+    where: {
+      ...(ONLY_USER ? { studentId: ONLY_USER } : {}),
+      OR: [{ frontKey: { not: null } }, { backKey: { not: null } }],
+    },
+    select: { id: true, studentId: true, name: true, kind: true, holder: true, frontKey: true, backKey: true, company: { select: { name: true } } },
+  });
+  console.log(`\n${docs.length} documenti con immagini da controllare (bucket documenti)`);
+  let failed = 0;
+  for (const d of docs) {
+    for (const field of ["frontKey", "backKey"] as const) {
+      const heicKey = d[field];
+      if (!heicKey || heicKey.endsWith("-view.jpg")) continue;
+      try {
+        const head = await client.send(new GetObjectCommand({ Bucket: bucket, Key: heicKey, Range: "bytes=0-63" }));
+        const first = await head.Body?.transformToByteArray();
+        if (!first || !isHeic(null, Buffer.from(first))) continue;
+        const obj = await client.send(new GetObjectCommand({ Bucket: bucket, Key: heicKey }));
+        const bytes = await obj.Body?.transformToByteArray();
+        if (!bytes) throw new Error("oggetto vuoto");
+        const jpeg = await heicToJpeg(Buffer.from(bytes));
+        const meta = await sharp(jpeg).metadata();
+        const jpegKey = heicJpegKey(heicKey);
+        const change: Change = {
+          table: "AutoscuolaDocument",
+          userId: d.studentId,
+          documentId: d.id,
+          field,
+          heicKey,
+          jpegKey,
+          before: { [field]: heicKey },
+          after: { [field]: jpegKey },
+        };
+        console.log(`• documento ${d.id} · ${d.name} (${d.kind}, ${d.holder}) · allievo ${d.studentId} · ${d.company.name} · ${field === "frontKey" ? "fronte" : "retro"}`);
+        console.log(`    HEIC ${(bytes.length / 1024 / 1024).toFixed(1)} MB → JPEG ${meta.width}×${meta.height} ${(jpeg.length / 1024 / 1024).toFixed(1)} MB`);
+        console.log(`    ${field}: ${heicKey}\n      → ${jpegKey}`);
+        if (APPLY) {
+          await client.send(new PutObjectCommand({ Bucket: bucket, Key: jpegKey, Body: jpeg, ContentType: "image/jpeg" }));
+          const res = await prisma.autoscuolaDocument.updateMany({ where: { id: d.id, [field]: heicKey }, data: { [field]: jpegKey } });
+          if (!res.count) throw new Error("il documento è cambiato nel frattempo: saltato");
+          console.log("    ✓ scritto");
+        }
+        changes.push(change);
+      } catch (error) {
+        failed++;
+        console.warn(`  ! documento ${d.id} ${field}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+  }
+  return failed;
 }
 
 main()

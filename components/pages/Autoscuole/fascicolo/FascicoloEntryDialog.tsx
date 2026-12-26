@@ -4,7 +4,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Plus } from "lucide-react";
+import { FileText, Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
@@ -20,11 +20,12 @@ import type {
   FascicoloUpload,
   FascicoloUploadSlot,
 } from "@/lib/autoscuole/fascicolo/staff-view";
+import { fileKindOfUrl } from "@/lib/files/file-kind";
 import { cn } from "@/lib/utils";
 
 import { requestFascicoloRedo, saveFascicoloEntry, withdrawFascicoloRedo } from "./fascicolo-save";
 import { FASCICOLO_EASE, fascicoloButtonClass, fascicoloRowButtonClass } from "./fascicolo-ui";
-import { UPLOAD_ACCEPT, uploadProblem, type FascicoloFiles } from "./fascicolo-upload";
+import { UPLOAD_ACCEPT, isHeicFile, uploadProblem, type FascicoloFiles } from "./fascicolo-upload";
 
 /**
  * REG-865 — la finestra del documento (anteprima w03): a sinistra l'immagine
@@ -785,6 +786,11 @@ function UploadMedia({
   }, [files]);
   React.useEffect(() => () => Object.values(previews).forEach((url) => URL.revokeObjectURL(url)), [previews]);
   const urlOf = (slot: FascicoloUpload) => previews[slot.slot] ?? slot.url;
+  // Un HEIC scelto dal Mac Chrome non lo mostra: lo converte il server al salvataggio.
+  const noteOf = (slot: FascicoloUpload) => {
+    const file = files[slot.slot];
+    return file && isHeicFile(file) ? "Foto HEIC scelta: si vede dopo «Salva»." : undefined;
+  };
 
   const accept = (slot: FascicoloUploadSlot, file: File | null | undefined) => {
     if (!file || disabled) return;
@@ -841,7 +847,7 @@ function UploadMedia({
         {photo ? (
           photoUrl ? (
             <DropZone className="relative" disabled={disabled} onFile={(file) => accept("photo", file)}>
-              <MediaFrame key={photoUrl} url={photoUrl} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
+              <MediaFrame key={photoUrl} url={photoUrl} note={noteOf(photo)} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
               {/* La foto è in piedi dentro un riquadro largo: l'angolo è libero. */}
               {replaceButton(photo, "absolute bottom-3 right-3")}
             </DropZone>
@@ -858,7 +864,7 @@ function UploadMedia({
             {signatureUrl ? (
               <>
                 <div className="flex min-w-0 flex-1 items-center justify-center">
-                  <img key={signatureUrl} src={signatureUrl} alt={signature.label} className="max-h-[64px] max-w-full object-contain" />
+                  <SmallPreview key={signatureUrl} url={signatureUrl} note={noteOf(signature)} alt={signature.label} />
                 </div>
                 {replaceButton(signature, "shrink-0")}
               </>
@@ -888,7 +894,7 @@ function UploadMedia({
       {input}
       {currentUrl ? (
         <DropZone disabled={disabled} onFile={(file) => accept(current.slot, file)}>
-          <MediaFrame key={currentUrl} url={currentUrl} alt={current.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
+          <MediaFrame key={currentUrl} url={currentUrl} note={noteOf(current)} alt={current.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
         </DropZone>
       ) : (
         <EmptyFrame
@@ -929,7 +935,7 @@ function UploadMedia({
                     )}
                   >
                     {url ? (
-                      <img src={url} alt="" className="size-full object-cover" />
+                      <MiniThumb url={url} pending={Boolean(noteOf(slot))} />
                     ) : (
                       <Plus aria-hidden className="size-4 text-[#6a6a6a]" strokeWidth={2} />
                     )}
@@ -1050,7 +1056,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
         <MediaFrame url={photo.url} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
         {others.map((item) => (
           <div key={item.label} className="flex h-[92px] items-center justify-center rounded-[18px] bg-white px-6 shadow-clay-sink">
-            <img src={item.url} alt={item.label} className="max-h-[64px] max-w-full object-contain" />
+            <SmallPreview url={item.url} alt={item.label} />
           </div>
         ))}
       </div>
@@ -1076,7 +1082,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
                 i === index ? "shadow-[0_0_0_2px_#222222]" : "opacity-70 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] hover:opacity-100",
               )}
             >
-              <img src={item.url} alt="" className="size-full object-cover" />
+              <MiniThumb url={item.url} />
             </button>
           ))}
         </div>
@@ -1085,24 +1091,75 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
   );
 }
 
-/** L'immagine intera e centrata sul fondo sfumato, con lo skeleton finché carica. */
-function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; className?: string; fit: "contain" | "cover" }) {
+/**
+ * Il file intero sul fondo sfumato, con lo skeleton finché carica. Immagine:
+ * centrata. PDF: l'anteprima del browser e «Apri il file». Altro (es. un HEIC
+ * rimasto) o immagine che non si apre: «Apri il file», mai un vicolo cieco.
+ */
+function MediaFrame({
+  url,
+  alt,
+  className,
+  fit,
+  note,
+}: {
+  url: string;
+  alt: string;
+  className?: string;
+  fit: "contain" | "cover";
+  /** Al posto dell'anteprima (es. un HEIC appena scelto, non ancora salvato). */
+  note?: string;
+}) {
+  const kind = fileKindOfUrl(url);
   const [loaded, setLoaded] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
+  const frame = cn("relative overflow-hidden rounded-[18px] bg-[#F7F7F7]", className);
+
+  if (note) {
+    return (
+      <div className={frame}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
+          <FileText aria-hidden className="size-6 text-[#6a6a6a]" strokeWidth={1.6} />
+          <p className="text-[14px] font-medium text-[#6a6a6a]">{note}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "pdf") {
+    return (
+      <div className={frame}>
+        {!loaded ? <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" /> : null}
+        <iframe
+          src={`${url}#toolbar=0&navpanes=0&view=FitH`}
+          title={alt}
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            "absolute inset-0 size-full bg-white transition-opacity duration-[240ms]",
+            FASCICOLO_EASE,
+            loaded ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <OpenFileButton url={url} className="absolute bottom-3 left-3" />
+      </div>
+    );
+  }
+
+  if (kind === "file" || failed) {
+    return (
+      <div className={frame}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+          <FileText aria-hidden className="size-6 text-[#6a6a6a]" strokeWidth={1.6} />
+          <p className="text-[14px] font-medium text-[#6a6a6a]">Anteprima non disponibile</p>
+          <OpenFileButton url={url} />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden rounded-[18px] bg-[#F7F7F7]",
-        className,
-      )}
-    >
-      {failed ? (
-        <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-[14px] font-medium text-[#6a6a6a]">
-          L&apos;immagine non si apre. Riapri la finestra per riprovare.
-        </p>
-      ) : !loaded ? (
-        <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" />
-      ) : null}
+    <div className={frame}>
+      {!loaded ? <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" /> : null}
       <img
         src={url}
         alt={alt}
@@ -1117,4 +1174,32 @@ function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; cl
       />
     </div>
   );
+}
+
+/** «Apri il file» in una scheda nuova: bottone secondario vero, non un testo grigio. */
+function OpenFileButton({ url, className }: { url: string; className?: string }) {
+  return (
+    <Button asChild variant="secondary" size="bare" className={cn(fascicoloRowButtonClass, "inline-flex items-center", className)}>
+      <a href={url} target="_blank" rel="noopener noreferrer" data-testid="fascicolo-open-file">
+        Apri il file
+      </a>
+    </Button>
+  );
+}
+
+/** Miniatura nella fila sotto il riquadro: l'immagine, o l'icona del file. */
+function MiniThumb({ url, pending }: { url: string; pending?: boolean }) {
+  const [failed, setFailed] = React.useState(false);
+  if (pending || failed || fileKindOfUrl(url) !== "image") {
+    return <FileText aria-hidden className="size-4 text-[#6a6a6a]" strokeWidth={1.6} />;
+  }
+  return <img src={url} alt="" onError={() => setFailed(true)} className="size-full object-cover" />;
+}
+
+/** Firma (o altra immagine piccola) nella striscia bianca; un file non immagine si apre a parte. */
+function SmallPreview({ url, alt, note }: { url: string; alt: string; note?: string }) {
+  const [failed, setFailed] = React.useState(false);
+  if (note) return <p className="text-[14px] font-medium text-[#6a6a6a]">{note}</p>;
+  if (failed || fileKindOfUrl(url) !== "image") return <OpenFileButton url={url} />;
+  return <img src={url} alt={alt} onError={() => setFailed(true)} className="max-h-[64px] max-w-full object-contain" />;
 }

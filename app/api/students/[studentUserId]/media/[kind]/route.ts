@@ -12,7 +12,7 @@ import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { randomUUID } from 'crypto';
 import { getSignedAssetUrl } from '@/lib/storage/r2';
 import { saveAvatarVariant } from '@/lib/storage/avatar';
-import { putUserImage } from '@/lib/storage/user-image';
+import { storeViewableUpload } from '@/lib/storage/viewable-upload';
 import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 
 export const runtime = 'nodejs';
@@ -229,8 +229,8 @@ export async function POST(
 
     syncTodoAfterChange(membership.companyId);
     // Un HEIC resta su R2 com'è, ma la chiave usata è il JPEG accanto (Chrome
-    // non apre l'HEIC): vedi lib/storage/user-image.ts.
-    const { key, buffer: original } = await putUserImage({
+    // non apre l'HEIC): vedi lib/storage/viewable-upload.ts.
+    const { key, buffer: original } = await storeViewableUpload({
       key: `users/${studentUserId}/${kind}-${randomUUID()}.${extension}`,
       buffer: Buffer.from(await file.arrayBuffer()),
       contentType: file.type,

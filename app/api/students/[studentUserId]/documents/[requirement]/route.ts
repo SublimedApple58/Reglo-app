@@ -13,7 +13,8 @@ import {
 } from "@/lib/autoscuole/documents/service";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
-import { isDocumentKeyOf } from "@/lib/storage/document-files";
+import { documentsBucket, isDocumentKeyOf } from "@/lib/storage/document-files";
+import { ensureViewableKey } from "@/lib/storage/viewable-upload";
 import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
@@ -77,6 +78,12 @@ export async function PUT(request: Request, { params }: Params) {
       return NextResponse.json({ error: "File non ancora caricato" }, { status: 409 });
     }
   }
+  // L'app carica direttamente su R2 e dichiara `image/jpeg` anche quando i byte
+  // sono HEIC (iPhone, dalla libreria): si collega il JPEG accanto, l'originale resta.
+  const viewable = async (key: string | null | undefined) =>
+    key ? ensureViewableKey({ key, bucket: documentsBucket() }) : key;
+  body.frontKey = await viewable(body.frontKey);
+  body.backKey = await viewable(body.backKey);
 
   const docs = await prisma.autoscuolaDocument.findMany({
     where: { companyId, studentId: access.studentId },
