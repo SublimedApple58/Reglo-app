@@ -9,7 +9,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
-import { Face, IcoPrev, TextArea, TextLink, styles as s } from "./kit";
+import { Face, IcoChev, IcoPrev, TextArea, TextLink, styles as s } from "./kit";
 
 export type Boot = AgendaBootstrapPayload;
 export type Appointment = Boot["appointments"][number];
@@ -128,8 +128,12 @@ export function PickList<T extends string | null>({
    si tocca per cambiarla. Il passaggio è la stessa dissolvenza delle
    sotto-pagine (cambia la `key` del contenuto). */
 
-/** Step 1: titolo e voci; toccare una voce porta da soli allo step 2. */
-export function ChoiceStep<T extends string | null>({
+/**
+ * Step 1: titolo e voci. Nessuna voce parte scelta (Tiziano 27/12): ognuna ha
+ * il chevron come le righe che aprono qualcosa e il tocco porta allo step 2.
+ * Tornando dallo step 2 la voce scelta resta evidenziata, senza avanzare da sola.
+ */
+export function ChoiceStep<T extends string>({
   head,
   title,
   items,
@@ -138,8 +142,9 @@ export function ChoiceStep<T extends string | null>({
 }: {
   head: React.ReactNode;
   title: string;
-  items: { value: T; label: string; sub?: string; face?: boolean; color?: string | null }[];
-  value: T;
+  items: { value: T; label: string; sub?: string }[];
+  /** La voce scelta prima (null all'apertura: niente preselezione). */
+  value: T | null;
   onPick: (v: T) => void;
 }) {
   return (
@@ -147,9 +152,30 @@ export function ChoiceStep<T extends string | null>({
       {head}
       <div className={s.sec}>
         <p className={s.lbl}>{title}</p>
-        <PickList items={items} value={value} onPick={onPick} />
+        <div className={s.list}>
+          {items.map((it) => (
+            <button key={it.value} type="button" className={cn(s.it, it.value === value && s.itOn)} onClick={() => onPick(it.value)}>
+              <span className={s.grow}>
+                {it.label}
+                {it.sub && <small>{it.sub}</small>}
+              </span>
+              <IcoChev />
+            </button>
+          ))}
+        </div>
       </div>
     </>
+  );
+}
+
+/** Freccia nuda in alto a sinistra dello step 2: torna allo step 1. */
+export function StepBack({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className={s.stepBack} aria-label="Indietro" onClick={onClick}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
+    </button>
   );
 }
 

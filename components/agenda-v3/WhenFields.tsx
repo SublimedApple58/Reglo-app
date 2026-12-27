@@ -7,7 +7,7 @@ import { hm } from "./model";
 import type { Slot } from "./Grid";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { DAY_LONG, MONTHS, durLabel, pad } from "./panel-kit";
+import { DAY_LONG, MONTHS, StepBack, durLabel, pad } from "./panel-kit";
 
 /**
  * REG-1005 — «Quando» (Tiziano, 27/12/2026): la sotto-vista sceglie SOLO il
@@ -50,8 +50,11 @@ export function StepDetails({
   durations,
   note,
   repeat,
+  onBack,
   children,
 }: {
+  /** Freccia indietro allo step 1. */
+  onBack?: () => void;
   title: string;
   choice: { k: string; value: React.ReactNode; face?: { name: string; color?: string | null }; onClick: () => void };
   slot: Slot;
@@ -66,6 +69,7 @@ export function StepDetails({
 }) {
   return (
     <div className={s.stepForm}>
+      {onBack && <StepBack onClick={onBack} />}
       <h2 className={s.ptitle}>{title}</h2>
       <Rows>
         <Row k={choice.k} face={choice.face} onClick={choice.onClick}>

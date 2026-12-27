@@ -14,6 +14,7 @@
  */
 
 import * as React from "react";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { checkAutoscuolaAppointmentBatch, createAutoscuolaAppointment, createAutoscuolaAppointmentBatch } from "@/lib/actions/autoscuole.actions";
 import {
   resolveCreateVehicleId,
@@ -24,16 +25,16 @@ import { resolvePrefilledLocation } from "@/lib/autoscuole/location-for-license"
 import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
-import { Btn, Check, Face, FieldInput, IcoSearch, Row, Rows, Sheet, TypeFade, styles as s, instructorColor } from "./kit";
+import { Btn, Check, Face, FieldButton, FieldInput, IcoSearch, Row, Rows, Sheet, Switch, TextArea, TypeFade, styles as s, instructorColor } from "./kit";
 import { examClashFor, hm } from "./model";
 import { cn } from "@/lib/utils";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindTop } from "./KindSwitch";
-import { RepeatPick, StepDetails } from "./WhenFields";
+import { TimeAndDuration, dayLabel } from "./WhenFields";
 import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
-import { Back, TextStep, noteLabel, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
+import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type NewType = "guida" | "gruppo" | "esame" | "blocco";
 export type NewSeed = {
@@ -71,7 +72,7 @@ const slotLabel = (x: Slot) => {
   return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${hm(x.startMin)} – ${hm(x.endMin)}`;
 };
 
-type Sub = null | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto" | "nota";
+type Sub = null | "allievo" | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto";
 type Ask = { title: string; text: string; cta: string; resolve: (ok: boolean) => void };
 
 /** Il segmentato in cima: cambia il modulo senza chiudere il pannello. */
@@ -113,8 +114,6 @@ export function useNew(c: NewCtx | null): PanelContent | null {
   /** Prenotazione multipla: la stessa guida per N settimane (1 = solo questa). */
   const [weeks, setWeeks] = React.useState(1);
   const [sub, setSub] = React.useState<Sub>(null);
-  // step 1 l'allievo, step 2 i dettagli (Tiziano 27/12: niente modulo lungo da scorrere)
-  const [step, setStep] = React.useState<1 | 2>(1);
   const [busy, setBusy] = React.useState(false);
   const [err, setErr] = React.useState<string | null>(null);
   const [ask, setAsk] = React.useState<Ask | null>(null);
@@ -133,7 +132,6 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     setNotes("");
     setWeeks(1);
     setSub(null);
-    setStep(seedStudent ? 2 : 1);
     setErr(null);
   }, [active, seedStudent]);
   React.useEffect(() => setErr(null), [c?.seed.slot.startMin, c?.seed.slot.endMin, c?.seed.slot.day, c?.seed.slot.instructorId, studentId]);
@@ -387,17 +385,14 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     </>
   );
   const offered = boot.vehicles.filter((v) => vehicleOfferedInCreate(v, student, mode));
-  if (step === 1 && !sub) {
+  if (sub === "allievo") {
     // scelta a parte (riscontro di Tiziano, 20/12): il modulo non si muove mai; suggeriti subito, prima di scrivere
     const ql = q.trim().toLowerCase();
     const list = ql
       ? boot.students.filter((st) => `${st.firstName} ${st.lastName}`.toLowerCase().includes(ql) || `${st.lastName} ${st.firstName}`.toLowerCase().includes(ql))
       : boot.students;
-    body = (
+    body = pick(
       <>
-        {headOf("guida")}
-        <div className={s.sec}>
-        <p className={s.lbl}>Allievo</p>
         <FieldInput icon={<IcoSearch />} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cerca un allievo" autoFocus />
         <div className={s.list} style={{ marginTop: 8 }}>
           {list.slice(0, 40).map((st) => {
@@ -410,7 +405,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
                 onClick={() => {
                   setStudentId(st.id);
                   setQ("");
-                  setStep(2);
+                  setSub(null);
                 }}
               >
                 <Face name={nm} />
@@ -423,17 +418,11 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           })}
           {ql && !list.length && <p className={s.who}>Nessun allievo con questo nome.</p>}
         </div>
-        </div>
-      </>
+      </>,
+      "Allievo",
     );
-  } else if (sub === "nota") {
-    body = <TextStep title="Nota" value={notes} onChange={setNotes} onBack={() => setSub(null)} maxLength={1000} />;
   } else if (sub === "quando") {
-    body = (
-      <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })}>
-        <RepeatPick value={weeks} options={[2, 4, 6, 8]} onChange={setWeeks} />
-      </WhenPicker>
-    );
+    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} />;
   } else if (sub === "istruttore") {
     body = pick(
       <PickList
@@ -521,25 +510,41 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     /* ── il modulo (anteprima agenda-create) ── */
     const dur = slot.endMin - slot.startMin;
     const locName = locationId ? locations.find((l) => l.id === locationId)?.name ?? "Sede" : "Da scegliere";
-    const nm = student ? formatStudentName(student, nameOrder) : null;
     body = (
-      <StepDetails
-        title="Nuova guida"
-        choice={{
-          k: "Allievo",
-          value: nm ?? <span className={s.muted}>Da scegliere</span>,
-          face: nm ? { name: nm } : undefined,
-          onClick: () => setStep(1),
-        }}
-        slot={slot}
-        onDay={() => setSub("quando")}
-        onPick={(x) => c.onSeed({ ...seed, slot: x })}
-        durations={lessonDurations(boot, slot.instructorId)}
-        repeat={weeks}
-        note={
-          <>
-            {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
-            {clash && student && (
+      <>
+        {headOf("guida")}
+        <div className={s.sec} style={{ marginTop: 28 }}>
+          <p className={s.lbl}>Allievo</p>
+          <FieldButton onClick={() => setSub("allievo")}>
+            {student ? (
+              <span className={s.fieldFace}>
+                <Face name={formatStudentName(student, nameOrder)} />
+                <span className={s.grow}>
+                  {formatStudentName(student, nameOrder)}
+                  {student.licenseCategory && <small className={s.small}>{licensePathPhrase(student.licenseCategory, student.transmission)}</small>}
+                </span>
+              </span>
+            ) : (
+              <span className={s.fieldFace}>
+                <IcoSearch />
+                <span className={s.grow} style={{ color: "var(--ink3)" }}>
+                  Scegli l&apos;allievo
+                </span>
+              </span>
+            )}
+          </FieldButton>
+        </div>
+        <div className={s.sec}>
+          <p className={s.lbl}>Quando</p>
+          <FieldButton onClick={() => setSub("quando")}>
+            <span>{dayLabel(slot.day)}</span>
+          </FieldButton>
+          <div style={{ marginTop: 12 }}>
+            <TimeAndDuration slot={slot} onPick={(x) => c.onSeed({ ...seed, slot: x })} durations={lessonDurations(boot, slot.instructorId)} />
+          </div>
+          {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
+          {(() => {
+            return clash && student ? (
               <p className={cn(s.warnTxt, s.fadeIn)}>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden>
                   <circle cx="12" cy="12" r="9" />
@@ -547,10 +552,9 @@ export function useNew(c: NewCtx | null): PanelContent | null {
                 </svg>
                 {student.firstName} è all&apos;{clash.noun} dalle {clash.at}: scegli un altro orario.
               </p>
-            )}
-          </>
-        }
-      >
+            ) : null;
+          })()}
+        </div>
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(slot.instructorId)}
@@ -578,19 +582,35 @@ export function useNew(c: NewCtx | null): PanelContent | null {
               {locationId ? locName : <span className={s.muted}>Da scegliere</span>}
             </Row>
           )}
-          <Row k="Nota" onClick={() => setSub("nota")}>
-            {noteLabel(notes) ?? <span className={s.muted}>Facoltativa</span>}
-          </Row>
         </Rows>
+        <div className={s.sec}>
+          <Switch checked={weeks > 1} onChange={(on) => setWeeks(on ? 4 : 1)}>
+            Ripeti ogni settimana
+          </Switch>
+          {weeks > 1 && (
+            <div style={{ marginTop: 12 }}>
+              <SegmentedControl
+                fluid
+                value={String(weeks)}
+                onChange={(v) => setWeeks(Number(v))}
+                options={[2, 4, 6, 8].map((w) => ({ value: String(w), label: `${w} sett.` }))}
+              />
+            </div>
+          )}
+        </div>
+        <div className={s.sec}>
+          <p className={s.lbl}>Nota</p>
+          <TextArea value={notes} placeholder="Facoltativa" onChange={(e) => setNotes(e.target.value)} />
+        </div>
         {err && <p className={s.err}>{err}</p>}
-      </StepDetails>
+      </>
     );
   }
 
   return faded({
-    key: `new:${sub ?? ""}:${step}`,
+    key: `new:${sub ?? ""}`,
     body,
-    footer: sub || step === 1 ? undefined : (
+    footer: sub ? undefined : (
       <Btn variant="primary" size="lg" block disabled={Boolean(missing) || Boolean(clash)} loading={busy} onClick={() => void create()}>
         {weeks > 1 ? `Crea ${weeks} guide` : "Crea guida"}
       </Btn>
