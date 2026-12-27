@@ -102,8 +102,9 @@ export function RepeatPick({ value, options, onChange }: { value: number; option
 
 /**
  * Intervallo di giorni interi (ferie, malattia, chiusura dell'autoscuola):
- * primo tocco = primo giorno, secondo tocco = ultimo; i giorni in mezzo si
- * colorano. Un tocco prima del primo giorno ricomincia da lì.
+ * il primo tocco sceglie un giorno ed è già un intervallo valido (1 giorno);
+ * il secondo su un giorno dopo lo estende, sullo stesso resta un giorno solo;
+ * un tocco prima del primo giorno, o dopo aver esteso, ricomincia da lì.
  */
 /** «29 – 31 dicembre», «30 dicembre – 2 gennaio». */
 const shortSpan = (from: string, to: string) => {
@@ -131,7 +132,7 @@ export function DayRange({ from, to, onChange }: { from: string; to: string; onC
         }}
       />
       <p className={cn(s.wfRangeTxt, s.num)}>
-        {days === 1 ? `${dayLabel(from)}, giornata intera` : `${shortSpan(from, to)} · ${days} giorni`}
+        {days === 1 ? `${Number(from.slice(8))} ${MONTHS[Number(from.slice(5, 7)) - 1]} · 1 giorno` : `${shortSpan(from, to)} · ${days} giorni`}
       </p>
     </>
   );

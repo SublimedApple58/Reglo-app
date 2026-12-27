@@ -19,7 +19,7 @@ import {
   listOptedInGroupLessonStudents,
 } from "@/lib/actions/autoscuole.actions";
 import { inviteToGroupLesson } from "@/lib/actions/autoscuole-availability.actions";
-import { createHolidayRange } from "@/lib/actions/autoscuole-holidays.actions";
+import { countHolidayRangeAppointments, createHolidayRange } from "@/lib/actions/autoscuole-holidays.actions";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { instructorCanUseVehicle } from "@/lib/autoscuole/group-moto";
@@ -205,7 +205,6 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
     setBusy(false);
     c.onCreated(null);
   };
-
   /* allievi: per la teoria prima chi è in Teoria, dal più pronto ai quiz */
   const studentList = () => {
     const rows = boot.students.map((st) => {
@@ -386,7 +385,8 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const [range, setRange] = React.useState<{ from: string; to: string } | null>(null);
   const [sickFrom, setSickFrom] = React.useState<string | null>(null);
   const [closeName, setCloseName] = React.useState("");
-  const [cancelLessons, setCancelLessons] = React.useState(true);
+  // chiusura con guide in quei giorni: la domanda arriva al momento di chiudere (Tiziano 27/12)
+  const [closeAsk, setCloseAsk] = React.useState<number | null>(null);
   const company = useAtomValue(companyAtom);
   const canClose = company?.role === "admin" || isOwner(company?.autoscuolaRole ?? null);
   // step 1 «Che cos'è», step 2 i dettagli (Tiziano 27/12: niente modulo lungo da scorrere)
@@ -409,7 +409,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     setRange(null);
     setSickFrom(null);
     setCloseName("");
-    setCancelLessons(true);
+    setCloseAsk(null);
     setErr(null);
   }, [active]);
   if (!c) return null;
@@ -421,12 +421,12 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const days = range ?? { from: slot.day, to: slot.day };
 
   /** Ferie e malattia: le rotte della scheda Assenze (blocchi a giornata, guide annullate con notifica). */
-  const createDays = async () => {
+  const createDays = async (cancelAppointments = false) => {
     setBusy(true);
     setErr(null);
     let e: string | null = null;
     if (closure) {
-      e = fail(await createHolidayRange({ from: days.from, to: days.to, label: closeName.trim() || undefined, cancelAppointments: cancelLessons }));
+      e = fail(await createHolidayRange({ from: days.from, to: days.to, label: closeName.trim() || undefined, cancelAppointments }));
     } else {
       const res = await fetch(reason === "ferie" ? "/api/autoscuole/instructor-vacation" : "/api/autoscuole/instructor-sick-leave", {
         method: "POST",
@@ -444,6 +444,23 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     await c.onChanged();
     setBusy(false);
     c.onCreated(null);
+  };
+  /** «Chiudi l'autoscuola»: senza guide chiude subito, altrimenti chiede che fare. */
+  const closeSchool = async () => {
+    setBusy(true);
+    setErr(null);
+    const res = await countHolidayRangeAppointments({ from: days.from, to: days.to });
+    const e = fail(res);
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    const n = (res as { data?: { count?: number } }).data?.count ?? 0;
+    if (n > 0) {
+      setBusy(false);
+      return setCloseAsk(n);
+    }
+    await createDays(false);
   };
   const nameOf = (id: string) => {
     const st = boot.students.find((x) => x.id === id);
@@ -570,15 +587,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
             </Row>
           )}
         </Rows>
-        {closure ? (
-          <div className={s.sec}>
-            <Switch checked={cancelLessons} onChange={setCancelLessons}>
-              Annulla le guide di quei giorni
-            </Switch>
-          </div>
-        ) : (
-          <p className={s.who}>Le guide di quei giorni vengono annullate e gli allievi ricevono una notifica.</p>
-        )}
+        {!closure && <p className={s.who}>Le guide di quei giorni vengono annullate e gli allievi ricevono una notifica.</p>}
         {err && <p className={s.err}>{err}</p>}
       </div>
     );
@@ -625,7 +634,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
           {present.length ? `Fatto · ${present.length}` : "Fatto"}
         </Btn>
       ) : sub ? undefined : byDays ? (
-        <Btn variant="primary" size="lg" block loading={busy} onClick={() => void createDays()}>
+        <Btn variant="primary" size="lg" block loading={busy} onClick={() => void (closure ? closeSchool() : createDays())}>
           {closure ? "Chiudi l'autoscuola" : reason === "ferie" ? "Aggiungi ferie" : "Aggiungi malattia"}
         </Btn>
       ) : (
@@ -633,6 +642,37 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
           {theory ? "Crea lezione" : `Crea ${label.toLowerCase()}`}
         </Btn>
       ),
+    sheet: (
+      <Sheet open={closeAsk !== null} onClose={() => setCloseAsk(null)}>
+        <h2 className={s.stitle}>{closeAsk === 1 ? "C'è una guida in quei giorni" : `Ci sono ${closeAsk ?? 0} guide in quei giorni`}</h2>
+        <p className={s.scall}>Cosa ne facciamo? L&apos;autoscuola resta chiusa in ogni caso.</p>
+        <div style={{ display: "grid", gap: 8, marginTop: 24 }}>
+          <Btn
+            variant="primary"
+            size="lg"
+            block
+            loading={busy}
+            onClick={() => {
+              setCloseAsk(null);
+              void createDays(true);
+            }}
+          >
+            Annulla le guide e avvisa gli allievi
+          </Btn>
+          <Btn
+            variant="secondary"
+            size="lg"
+            block
+            onClick={() => {
+              setCloseAsk(null);
+              void createDays(false);
+            }}
+          >
+            Lasciale in agenda
+          </Btn>
+        </div>
+      </Sheet>
+    ),
   };
 }
 
