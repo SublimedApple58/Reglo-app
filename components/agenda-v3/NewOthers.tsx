@@ -30,10 +30,10 @@ import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindSub } from "./KindSwitch";
-import { EXAM_DURATIONS, StepDetails } from "./WhenFields";
+import { EXAM_DURATIONS, RepeatPick, StepDetails } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
-import { Back, BLOCK_REASONS, ChoiceStep, TextStep, noteLabel, repeatItems, repeatLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
+import { Back, BLOCK_REASONS, ChoiceStep, TextStep, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
   boot: Boot;
@@ -378,7 +378,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const [desc, setDesc] = React.useState("");
   const [repeat, setRepeat] = React.useState(false);
   const [weeks, setWeeks] = React.useState<number>(12);
-  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti" | "ripeti" | "descrizione">(null);
+  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti" | "descrizione">(null);
   // step 1 «Che cos'è», step 2 i dettagli (Tiziano 27/12: niente modulo lungo da scorrere)
   const [step, setStep] = React.useState<1 | 2>(1);
   const [present, setPresent] = React.useState<string[]>([]);
@@ -436,7 +436,19 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  if (sub === "quando")
+    body = (
+      <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot}>
+        <RepeatPick
+          value={repeat ? weeks : 1}
+          options={WEEKS}
+          onChange={(n) => {
+            setRepeat(n > 1);
+            if (n > 1) setWeeks(n);
+          }}
+        />
+      </WhenPicker>
+    );
   else if (sub === "presenti")
     body = (
       <>
@@ -458,25 +470,6 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
             value={slot.instructorId}
             onPick={(id) => {
               c.onSlot({ ...slot, instructorId: id });
-              setSub(null);
-            }}
-          />
-        </div>
-      </>
-    );
-  else if (sub === "ripeti")
-    body = (
-      <>
-        <Back onClick={() => setSub(null)} />
-        <h2 className={s.ptitle}>Ripeti</h2>
-        <div className={s.sec} style={{ marginTop: 20 }}>
-          <PickList
-            items={repeatItems(WEEKS)}
-            value={repeat ? String(weeks) : "1"}
-            onPick={(v) => {
-              const n = Number(v);
-              setRepeat(n > 1);
-              if (n > 1) setWeeks(n);
               setSub(null);
             }}
           />
@@ -506,6 +499,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         onDay={() => setSub("quando")}
         onPick={c.onSlot}
         durations={[15, 30, 60, 120]}
+        repeat={repeat ? weeks : 1}
       >
         <Rows>
           <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
@@ -522,9 +516,6 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
               {presentLabel(present, nameOf) ?? <span className={s.muted}>Nessuno</span>}
             </Row>
           )}
-          <Row k="Ripeti" onClick={() => setSub("ripeti")}>
-            {repeat ? repeatLabel(weeks) : <span className={s.muted}>No</span>}
-          </Row>
           <Row k="Descrizione" onClick={() => setSub("descrizione")}>
             {noteLabel(desc) ?? <span className={s.muted}>Facoltativa</span>}
           </Row>
@@ -731,6 +722,13 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
             onChange={setIds}
             max={capacity}
           />
+          {capacity - chosen.length > 0 && (
+            <div className={s.sec}>
+              <Switch checked={invite} onChange={setInvite}>
+                Invita gli allievi ai {capacity - chosen.length === 1 ? "posto libero" : `${capacity - chosen.length} posti liberi`}
+              </Switch>
+            </div>
+          )}
         </>
       ),
       `Al massimo ${capacity}.`,
@@ -774,7 +772,6 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
       </>
     );
   else {
-    const free = capacity - chosen.length;
     body = (
       <StepDetails
         title="Nuova guida di gruppo"
@@ -819,13 +816,6 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
             {noteLabel(notes) ?? <span className={s.muted}>Facoltativa</span>}
           </Row>
         </Rows>
-        {free > 0 && (
-          <div className={s.sec}>
-            <Switch checked={invite} onChange={setInvite}>
-              Invita gli allievi ai {free === 1 ? "posto libero" : `${free} posti liberi`}
-            </Switch>
-          </div>
-        )}
         {err && <p className={s.err}>{err}</p>}
       </StepDetails>
     );
