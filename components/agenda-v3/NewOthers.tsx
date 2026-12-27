@@ -19,6 +19,9 @@ import {
   listOptedInGroupLessonStudents,
 } from "@/lib/actions/autoscuole.actions";
 import { inviteToGroupLesson } from "@/lib/actions/autoscuole-availability.actions";
+import { createHolidayRange } from "@/lib/actions/autoscuole-holidays.actions";
+import { isOwner } from "@/lib/autoscuole/roles";
+import { TimePickerInput } from "@/components/ui/time-picker";
 import { instructorCanUseVehicle } from "@/lib/autoscuole/group-moto";
 import { isMotoLicenseCategory, licensePathPhrase, vehicleServesLicense } from "@/lib/autoscuole/license";
 import { resolveGroupPrefilledLocation } from "@/lib/autoscuole/location-for-license";
@@ -30,7 +33,7 @@ import { hm } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindSub } from "./KindSwitch";
-import { EXAM_DURATIONS, RepeatPick, StepDetails } from "./WhenFields";
+import { DayRange, EXAM_DURATIONS, RepeatPick, StepDetails } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { Back, BLOCK_REASONS, ChoiceStep, TextStep, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
@@ -378,7 +381,14 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
   const [desc, setDesc] = React.useState("");
   const [repeat, setRepeat] = React.useState(false);
   const [weeks, setWeeks] = React.useState<number>(12);
-  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti" | "descrizione">(null);
+  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "presenti" | "descrizione" | "nome">(null);
+  // Ferie, Malattia e Chiusura sono a GIORNI interi (Tiziano 27/12): dal / al, niente orario
+  const [range, setRange] = React.useState<{ from: string; to: string } | null>(null);
+  const [sickFrom, setSickFrom] = React.useState<string | null>(null);
+  const [closeName, setCloseName] = React.useState("");
+  const [cancelLessons, setCancelLessons] = React.useState(true);
+  const company = useAtomValue(companyAtom);
+  const canClose = company?.role === "admin" || isOwner(company?.autoscuolaRole ?? null);
   // step 1 «Che cos'è», step 2 i dettagli (Tiziano 27/12: niente modulo lungo da scorrere)
   const [step, setStep] = React.useState<1 | 2>(1);
   const [present, setPresent] = React.useState<string[]>([]);
@@ -396,12 +406,45 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
     setSub(null);
     setStep(1);
     setPresent([]);
+    setRange(null);
+    setSickFrom(null);
+    setCloseName("");
+    setCancelLessons(true);
     setErr(null);
   }, [active]);
   if (!c) return null;
   const { boot, slot } = c;
-  const label = BLOCK_REASONS.find((r) => r.value === reason)?.label ?? "Blocco";
+  const closure = reason === "closure";
+  const label = closure ? "Chiusura autoscuola" : BLOCK_REASONS.find((r) => r.value === reason)?.label ?? "Blocco";
   const theory = reason === "theory_lesson";
+  const byDays = closure || reason === "ferie" || reason === "sick_leave";
+  const days = range ?? { from: slot.day, to: slot.day };
+
+  /** Ferie e malattia: le rotte della scheda Assenze (blocchi a giornata, guide annullate con notifica). */
+  const createDays = async () => {
+    setBusy(true);
+    setErr(null);
+    let e: string | null = null;
+    if (closure) {
+      e = fail(await createHolidayRange({ from: days.from, to: days.to, label: closeName.trim() || undefined, cancelAppointments: cancelLessons }));
+    } else {
+      const res = await fetch(reason === "ferie" ? "/api/autoscuole/instructor-vacation" : "/api/autoscuole/instructor-sick-leave", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ instructorId: slot.instructorId, startDate: days.from, endDate: days.to, startTime: reason === "sick_leave" && sickFrom ? sickFrom : undefined }),
+      })
+        .then((r) => r.json())
+        .catch(() => ({ success: false, message: "Connessione assente. Riprova." }));
+      e = res?.success ? null : res?.message ?? "Errore nel salvataggio.";
+    }
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    await c.onChanged();
+    setBusy(false);
+    c.onCreated(null);
+  };
   const nameOf = (id: string) => {
     const st = boot.students.find((x) => x.id === id);
     return st ? formatStudentName(st, nameOrder) : "Allievo";
@@ -477,18 +520,67 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
       </>
     );
   else if (sub === "descrizione") body = <TextStep title="Descrizione" value={desc} onChange={setDesc} onBack={() => setSub(null)} />;
+  else if (sub === "nome") body = <TextStep title="Nome" value={closeName} onChange={setCloseName} onBack={() => setSub(null)} maxLength={80} />;
   else if (step === 1)
     body = (
       <ChoiceStep
         head={c.head}
         title="Che cos'è"
-        items={BLOCK_REASONS.map((r) => ({ value: r.value as string, label: r.label }))}
+        items={[
+          ...BLOCK_REASONS.map((r) => ({ value: r.value as string, label: r.label })),
+          ...(canClose ? [{ value: "closure", label: "Chiusura autoscuola", sub: "Per tutta l'autoscuola" }] : []),
+        ]}
         value={reason}
         onPick={(v) => {
           setReason(v);
           setStep(2);
         }}
       />
+    );
+  else if (byDays)
+    body = (
+      <div className={s.stepForm}>
+        <h2 className={s.ptitle}>{label}</h2>
+        <Rows>
+          <Row k="Che cos'è" onClick={() => setStep(1)}>
+            {label}
+          </Row>
+        </Rows>
+        <div className={s.sec}>
+          <DayRange from={days.from} to={days.to} onChange={(from, to) => setRange({ from, to })} />
+        </div>
+        <Rows>
+          {closure ? (
+            <Row k="Nome" onClick={() => setSub("nome")}>
+              {closeName.trim() || <span className={s.muted}>Facoltativo</span>}
+            </Row>
+          ) : (
+            <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+              {c.instructorName(slot.instructorId)}
+            </Row>
+          )}
+          {reason === "sick_leave" && (
+            <Row
+              k="Dalle"
+              right={
+                <TimePickerInput variant="text" value={sickFrom} placeholder="Giornata intera" onChange={setSickFrom} onClear={() => setSickFrom(null)} clearLabel="Giornata intera" />
+              }
+            >
+              <span className={s.muted}>{sickFrom ? "Il primo giorno" : ""}</span>
+            </Row>
+          )}
+        </Rows>
+        {closure ? (
+          <div className={s.sec}>
+            <Switch checked={cancelLessons} onChange={setCancelLessons}>
+              Annulla le guide di quei giorni
+            </Switch>
+          </div>
+        ) : (
+          <p className={s.who}>Le guide di quei giorni vengono annullate e gli allievi ricevono una notifica.</p>
+        )}
+        {err && <p className={s.err}>{err}</p>}
+      </div>
     );
   else
     body = (
@@ -532,7 +624,11 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
           {present.length ? `Fatto · ${present.length}` : "Fatto"}
         </Btn>
-      ) : sub ? undefined : (
+      ) : sub ? undefined : byDays ? (
+        <Btn variant="primary" size="lg" block loading={busy} onClick={() => void createDays()}>
+          {closure ? "Chiudi l'autoscuola" : reason === "ferie" ? "Aggiungi ferie" : "Aggiungi malattia"}
+        </Btn>
+      ) : (
         <Btn variant="primary" size="lg" block loading={busy} onClick={() => void create()}>
           {theory ? "Crea lezione" : `Crea ${label.toLowerCase()}`}
         </Btn>
