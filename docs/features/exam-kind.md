@@ -52,5 +52,5 @@ Elenco completo in `plans/agenda/003-reg-1005-esame-teoria-pratica.md` § «API 
 ## Da sapere prima del rilascio
 
 - **Ordine obbligato**: prima l'OTA mobile che conosce `esame_teoria`, poi il web in prod (le app di oggi lo tratterebbero come una guida).
-- **Job Trigger** `communications.ts`: tratta come «guida» ogni tipo diverso da `esame` → un esame di teoria riceverebbe «Promemoria guida». Da sistemare e deployare con `trigger:deploy:prod` insieme al web, con l'ok di Tiziano. Su staging non succede (i job leggono solo prod).
+- **Job Trigger** `communications.ts` (+ `day-ahead-reminder.ts`): l'esame di teoria è un esame (`isAnyExam`): niente orario nel testo, «l'esame di teoria» su push ed email (allievo: prima, mattina, giorno prima e due giorni prima; istruttore: «Promemoria esame di teoria con …»). Niente WhatsApp per l'esame di teoria: i modelli Meta approvati dicono «esame di guida»/«guida» (uno nuovo va approvato). Deploy con `trigger:deploy:prod` insieme al web.
 - Teoria senza WhatsApp finché non c'è un template approvato (invio a Meta: serve l'ok).

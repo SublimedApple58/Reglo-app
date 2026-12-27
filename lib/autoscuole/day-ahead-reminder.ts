@@ -52,15 +52,18 @@ export type DayAheadTexts = { title: string; body: string; subject: string };
 export function dayAheadTexts(input: {
   daysAhead: 1 | 2;
   isExam: boolean;
+  /** REG-1005: esame di teoria (testo «l'esame di teoria»). */
+  theory?: boolean;
   startsAt: Date;
   durationMinutes: number;
 }): DayAheadTexts {
   const time = romeTimeLabel(input.startsAt);
+  const exam = input.theory ? "l'esame di teoria" : "l'esame di guida";
   if (input.daysAhead === 1) {
     return input.isExam
       ? {
           title: "Esame domani",
-          body: `Promemoria: domani hai l'esame di guida. ${EXAM_SUFFIX}`,
+          body: `Promemoria: domani hai ${exam}. ${EXAM_SUFFIX}`,
           subject: "Domani hai l'esame — Reglo",
         }
       : {
@@ -73,7 +76,7 @@ export function dayAheadTexts(input: {
   return input.isExam
     ? {
         title: "Esame dopodomani",
-        body: `Promemoria: ${date} hai l'esame di guida. ${EXAM_SUFFIX}`,
+        body: `Promemoria: ${date} hai ${exam}. ${EXAM_SUFFIX}`,
         subject: "Tra due giorni hai l'esame — Reglo",
       }
     : {

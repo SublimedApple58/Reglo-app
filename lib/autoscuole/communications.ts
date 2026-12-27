@@ -19,6 +19,7 @@ import {
   type DayAheadKind,
 } from "@/lib/autoscuole/day-ahead-reminder";
 import { deliverToEach } from "@/lib/autoscuole/channel-cascade";
+import { isAnyExam, isTheoryExam } from "@/lib/autoscuole/exam-kind";
 import { sendAutoscuolaPushToUsers } from "@/lib/autoscuole/push";
 import { companyNotClosedToEveryone, isAudienceSilenced } from "@/lib/autoscuole/maintenance-gate";
 import {
@@ -111,6 +112,13 @@ const formatAutoscuolaDateOnly = (value?: Date | string | null) => {
 // convocazione e luogo (autoscuola o piazzale), a volte il giorno stesso.
 const EXAM_REMINDER_SUFFIX =
   "Orario e luogo di presentazione ti verranno comunicati dall'autoscuola.";
+
+/**
+ * REG-1005: «l'esame di teoria» / «l'esame di guida». Per l'esame di teoria
+ * niente WhatsApp: i modelli Meta approvati dicono «esame di guida» (o «guida»)
+ * e uno nuovo va prima approvato. Push ed email portano il testo giusto.
+ */
+const examPhrase = (type: string) => (isTheoryExam(type) ? "l'esame di teoria" : "l'esame di guida");
 
 const DEADLINE_LABELS: Record<string, string> = {
   PINK_SHEET_EXPIRES: "Foglio rosa",
@@ -786,7 +794,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
        * il giorno in cui la adotta, cioè adesso. Il promemoria mattutino e
        * quello del giorno prima partono a ora fissa e restano.
        */
-      if (appointment.type === "esame" && !appointment.endsAt) continue;
+      if (isAnyExam(appointment.type) && !appointment.endsAt) continue;
       const studentProfile = mapStudentFromUser(appointment.student);
       const startsAtLabel = formatAutoscuolaDateTime(appointment.startsAt);
       const durationMinutes = Math.max(
@@ -800,9 +808,10 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
       );
       // Esame: niente orario nel testo (richiesta Macchiavello 31/07) — la
       // convocazione la comunica l'autoscuola, l'orario in agenda è indicativo.
-      const isExam = appointment.type === "esame";
+      const isExam = isAnyExam(appointment.type);
+      const noWhatsApp = isTheoryExam(appointment.type);
       const body = isExam
-        ? `Promemoria: ${formatAutoscuolaDateOnly(appointment.startsAt)} hai l'esame di guida. ${EXAM_REMINDER_SUFFIX}`
+        ? `Promemoria: ${formatAutoscuolaDateOnly(appointment.startsAt)} hai ${examPhrase(appointment.type)}. ${EXAM_REMINDER_SUFFIX}`
         : `Promemoria guida il ${startsAtLabel}. Durata ${durationMinutes} minuti.`;
       // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
       await deliverToEach(studentChannels, {
@@ -833,7 +842,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
                 ),
             }
           : {}),
-        ...(studentProfile.phone
+        ...(studentProfile.phone && !noWhatsApp
           ? {
               whatsapp: () =>
                 deliverWhatsApp(
@@ -891,7 +900,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
       if (!instructor) continue;
       if (!appointment.student) continue; // studentless exam placeholder — nobody to message
       // REG-604: stessa esclusione dell'allievo, stesso motivo (push alle 23:00).
-      if (appointment.type === "esame" && !appointment.endsAt) continue;
+      if (isAnyExam(appointment.type) && !appointment.endsAt) continue;
       const studentProfile = mapStudentFromUser(appointment.student);
       const startsAtLabel = formatAutoscuolaDateTime(appointment.startsAt);
       const durationMinutes = Math.max(
@@ -906,9 +915,10 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
       const studentName = `${studentProfile.firstName} ${studentProfile.lastName}`.trim();
       // REG-604: anche all'istruttore diceva "guida" su un esame. L'orario a
       // lui si può dire — è lui che deve esserci — ma il nome va giusto.
-      const instrIsExam = appointment.type === "esame";
+      const instrIsExam = isAnyExam(appointment.type);
+      const instrNoWhatsApp = isTheoryExam(appointment.type);
       const body = instrIsExam
-        ? `Promemoria esame con ${studentName} il ${startsAtLabel}.`
+        ? `Promemoria ${isTheoryExam(appointment.type) ? "esame di teoria" : "esame"} con ${studentName} il ${startsAtLabel}.`
         : `Promemoria guida con ${studentName} il ${startsAtLabel}. Durata ${durationMinutes} minuti.`;
       // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
       await deliverToEach(instructorChannels, {
@@ -939,7 +949,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
                 ),
             }
           : {}),
-        ...(instructor.phone
+        ...(instructor.phone && !instrNoWhatsApp
           ? {
               whatsapp: () =>
                 deliverWhatsApp(
@@ -1060,9 +1070,10 @@ export const processAutoscuolaMorningReminders = async ({
         ),
       );
       // Esame: niente orario (vedi EXAM_REMINDER_SUFFIX).
-      const isExam = appointment.type === "esame";
+      const isExam = isAnyExam(appointment.type);
+      const noWhatsApp = isTheoryExam(appointment.type);
       const body = isExam
-        ? `Buongiorno! Oggi hai l'esame di guida. ${EXAM_REMINDER_SUFFIX}`
+        ? `Buongiorno! Oggi hai ${examPhrase(appointment.type)}. ${EXAM_REMINDER_SUFFIX}`
         : `Buongiorno! Hai una guida oggi alle ${romeTimeLabel(appointment.startsAt)}. Durata ${durationMinutes} minuti.`;
 
       // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
@@ -1094,7 +1105,7 @@ export const processAutoscuolaMorningReminders = async ({
                 ),
             }
           : {}),
-        ...(studentProfile.phone
+        ...(studentProfile.phone && !noWhatsApp
           ? {
               whatsapp: () =>
                 deliverWhatsApp(
@@ -1245,9 +1256,10 @@ const sendDayAheadReminder = async ({
   };
 }) => {
   const studentProfile = mapStudentFromUser(appointment.student);
-  const isExam = appointment.type === "esame";
+  const isExam = isAnyExam(appointment.type);
+  const noWhatsApp = isTheoryExam(appointment.type);
   const durationMinutes = reminderDurationMinutes(appointment.startsAt, appointment.endsAt);
-  const texts = dayAheadTexts({ daysAhead, isExam, startsAt: appointment.startsAt, durationMinutes });
+  const texts = dayAheadTexts({ daysAhead, isExam, theory: noWhatsApp, startsAt: appointment.startsAt, durationMinutes });
   const { body } = texts;
   const quando = formatAutoscuolaDateTime(appointment.startsAt);
 
@@ -1294,7 +1306,7 @@ const sendDayAheadReminder = async ({
             ),
         }
       : {}),
-    ...(studentProfile.phone
+    ...(studentProfile.phone && !noWhatsApp
       ? {
           whatsapp: () =>
             deliverWhatsApp(
