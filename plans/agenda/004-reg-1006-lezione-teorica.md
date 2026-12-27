@@ -24,6 +24,7 @@ argomento dell'Aula collegato (facoltativo, modificabile dopo).
 ## Stato
 - Fatto: worktree e piano.
 - In corso: Fase 1, anteprime FATTE (/tmp/hiro-anteprime/reg-1006/1-agenda-varianti.png, 2-pannello-dettaglio.png): varianti A lavagna, B bianco col filo dell'istruttore, C lime tenue; argomento = riga piccola maiuscola «LEZIONE TEORICA» + titolo argomento. Pannello: Quando, blocco orario, Istruttore, Argomento (facoltativo, sotto-pagina con ricerca), Presenti, Nota; Salva nero spento + «Elimina lezione» secondario; niente Motivo.
-- Prossimo passo: ok di Tiziano su variante e pannello, poi Fase 2.
+- Correzioni già decise (27/12, da applicare alla ripartenza): via l'occhiello maiuscolo «LEZIONE TEORICA» dal blocco in agenda; via il sottotitolo «Ogni lunedì · 8 presenti» sotto il titolo del pannello; pagina Argomento con freccia indietro NUDA senza «Indietro» (come `StepBack` di REG-1005).
+- Prossimo passo: attendere la scelta di Tiziano sulla variante (A/B/C), poi Fase 2.
 - Decisioni: vedi sopra.
 - File toccati: —
