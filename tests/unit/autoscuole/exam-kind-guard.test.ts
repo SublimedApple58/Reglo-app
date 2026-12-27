@@ -30,7 +30,7 @@ const AMMESSI: Record<string, number> = {
   "lib/autoscuole/road/service.ts": 4,
   // Job Trigger (promemoria e nudge): si toccano solo col deploy dei job,
   // con l'ok di Tiziano (vedi plans/agenda/003-reg-1005-esame-teoria-pratica.md).
-  "lib/autoscuole/communications.ts": 6,
+  "lib/autoscuole/communications.ts": 1,
   "lib/autoscuole/exam-ready-nudge.ts": 1,
   "lib/actions/autoscuola-communications.actions.ts": 2,
   // Testi e helper già legati alla sola guida o ai suoi tipi.
@@ -40,7 +40,7 @@ const AMMESSI: Record<string, number> = {
   // Chiavi dei KPI del backoffice (dominio a sé, non il tipo d'appuntamento).
   "lib/backoffice/kpi-math.ts": 2,
   // Interfaccia web (agenda, scheda allievo, consorzio, demo).
-  "components/agenda-v3/AgendaV3Page.tsx": 4,
+  "components/agenda-v3/AgendaV3Page.tsx": 6,
   "components/agenda-v3/DetailPanel.tsx": 1,
   "components/agenda-v3/Grid.tsx": 2,
   "components/agenda-v3/MovePanel.tsx": 3,

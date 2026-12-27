@@ -84,3 +84,18 @@ describe("REG-1003 doppi invii e impostazioni", () => {
     expect(whatsappTemplateReady("two_days_before_reminder_student")).toBe(true);
   });
 });
+
+describe("REG-1005 promemoria dell'esame di teoria", () => {
+  const at = new Date("2027-01-12T08:30:00.000Z");
+  it("dice «esame di teoria», mai guida", () => {
+    for (const daysAhead of [1, 2] as const) {
+      const t = dayAheadTexts({ daysAhead, isExam: true, theory: true, startsAt: at, durationMinutes: 30 });
+      expect(t.body).toContain("l'esame di teoria");
+      expect(`${t.title} ${t.body} ${t.subject}`).not.toMatch(/guida/i);
+    }
+  });
+  it("l'esame di guida resta com'era", () => {
+    const t = dayAheadTexts({ daysAhead: 1, isExam: true, startsAt: at, durationMinutes: 60 });
+    expect(t.body).toContain("l'esame di guida");
+  });
+});
