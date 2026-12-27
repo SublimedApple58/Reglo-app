@@ -2,7 +2,8 @@
 /**
  * REG-1006 — l'argomento della lezione teorica: facoltativo, si cambia quando si
  * vuole. I temi sono quelli dell'Aula (`GET /api/autoscuole/theory-lessons/topics`),
- * con l'icona 3D del capitolo (la stessa di Aula, sala quiz e app), NUDA.
+ * ognuno con la SUA miniatura (la stessa di Aula e sala quiz: figura del banco o
+ * fotogramma della scena), NUDA; l'icona del capitolo solo se il tema non ne ha.
  *
  * La sotto-pagina «Argomento»: freccia nuda, ricerca sempre aperta, «Nessun
  * argomento», poi «Fatti di recente» (lezioni dell'autoscuola) e «Tutti gli
@@ -14,13 +15,16 @@ import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import { FieldInput, IcoSearch, styles as s } from "./kit";
 import { StepBack, MONTHS } from "./panel-kit";
 
-export type TheoryTopic = { id: string; title: string; chapterNumber: number; chapterTitle: string; lastLessonAt?: string };
+export type TheoryTopic = { id: string; title: string; chapterNumber: number; chapterTitle: string; coverUrl?: string | null; lastLessonAt?: string };
 export type TheoryTopics = { recent: TheoryTopic[]; all: TheoryTopic[] };
 
 let topicsP: Promise<TheoryTopics> | null = null;
-/** Una sola lettura per sessione; `fresh` dopo un salvataggio (cambiano i «recenti»). */
+let topicsAt = 0;
+/** Una lettura ogni 45 minuti (le miniature del banco possono essere URL firmati da 1 ora);
+ *  `fresh` dopo un salvataggio (cambiano i «recenti»). */
 export const loadTheoryTopics = (fresh = false) => {
-  if (fresh) topicsP = null;
+  if (fresh || Date.now() - topicsAt > 45 * 60_000) topicsP = null;
+  if (!topicsP) topicsAt = Date.now();
   return (topicsP ??= fetch("/api/autoscuole/theory-lessons/topics", { cache: "no-store" })
     .then((r) => r.json().catch(() => null))
     .then((r: { success?: boolean; data?: TheoryTopics } | null) => (r?.success && r.data ? r.data : { recent: [], all: [] }))
@@ -43,20 +47,20 @@ export function useTheoryTopics(active: boolean) {
   return v;
 }
 
-/** Icona del capitolo, nuda (PNG 3D trasparente). Senza icona: niente. */
-export function TopicIcon({ chapterNumber, size = 32 }: { chapterNumber: number; size?: number }) {
-  const src = quizChapterIconSrc(chapterNumber);
-  if (!src) return null;
+/** Miniatura del tema, nuda; senza miniatura l'icona 3D del capitolo; senza nessuna delle due niente. */
+export function TopicIcon({ topic, size = 32 }: { topic: Pick<TheoryTopic, "chapterNumber" | "coverUrl">; size?: number }) {
+  const src = topic.coverUrl || quizChapterIconSrc(topic.chapterNumber);
+  if (!src) return <span style={{ width: size, height: size, flex: "none" }} aria-hidden />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={src} alt="" width={size} height={size} className={s.topicIco} draggable={false} />;
+  return <img src={src} alt="" width={size} height={size} className={s.topicIco} draggable={false} loading="lazy" decoding="async" />;
 }
 
 /** Valore della riga «Argomento» nel riepilogo. */
-export function TopicValue({ topic }: { topic: Pick<TheoryTopic, "title" | "chapterNumber"> | null }) {
+export function TopicValue({ topic }: { topic: Pick<TheoryTopic, "title" | "chapterNumber" | "coverUrl"> | null }) {
   if (!topic) return <span className={s.muted}>Facoltativo</span>;
   return (
     <span className={s.topicVal}>
-      <TopicIcon chapterNumber={topic.chapterNumber} size={28} />
+      <TopicIcon topic={topic} size={32} />
       <span className={s.topicValT}>{topic.title}</span>
     </span>
   );
@@ -83,7 +87,7 @@ export function TopicStep({
   const found = query && topics ? topics.all.filter((t) => matchesPersonSearch(`${t.title} ${t.chapterTitle}`, query)).slice(0, 60) : null;
   const item = (t: TheoryTopic, recent = false) => (
     <button key={(recent ? "r:" : "a:") + t.id} type="button" className={s.topicIt} aria-pressed={value === t.id} onClick={() => onPick(t)}>
-      <TopicIcon chapterNumber={t.chapterNumber} size={36} />
+      <TopicIcon topic={t} size={44} />
       <span className={s.topicTx}>
         <span className={s.topicT}>{t.title}</span>
         <span className={s.topicS}>

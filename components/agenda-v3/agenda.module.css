@@ -2255,9 +2255,11 @@ button.seatHead {
 /* ── REG-1006: argomento della lezione teorica ─────────────────────────────
    righe ariose come le righe Profilo di Airbnb: 72 px, icona 3D nuda 36 px,
    16 px tra icona e testo, 2 px tra titolo e sottotitolo, 32 px tra le sezioni */
+/* figure del banco con il fondo bianco: multiply le rende nude sul bianco, come in Aula */
 .topicIco {
   flex: none;
   object-fit: contain;
+  mix-blend-mode: multiply;
   user-select: none;
 }
 .topicVal {
