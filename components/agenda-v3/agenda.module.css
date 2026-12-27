@@ -2149,6 +2149,23 @@ button.seatHead {
   font-size: 15px;
   color: var(--ink2);
 }
+/* freccia indietro dello step 2: nuda, niente tondo né fondo */
+.stepBack {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 0 8px -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 200ms var(--ease);
+}
+.stepBack:hover {
+  opacity: 0.6;
+}
 /* step 2 dei pannelli «Nuovo»: più fitto, sta senza scorrere a 1440×900 */
 .stepForm .row {
   min-height: 56px;
