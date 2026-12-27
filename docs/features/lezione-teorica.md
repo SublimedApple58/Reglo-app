@@ -5,11 +5,48 @@ Nuovo tipo di evento in agenda: un blocco legato a un istruttore che occupa una
 fascia oraria e la rende **indisponibile in modo duro**. In quella fascia gli
 allievi non vedono slot prenotabili e non è possibile inserire guide, esami o
 guide di gruppo sovrapposte per quell'istruttore. Si crea dal web (Agenda v3:
-«Nuovo blocco» → «Lezione teorica») e dall'app (istruttore per sé, titolare per
+pill «Teoria» del pannello Nuovo, REG-1006) e dall'app (istruttore per sé, titolare per
 chiunque). Ha durata, ricorrenza settimanale e descrizione facoltativa.
 
 **Presenti (REG-1004)**: si segnano in creazione e nel pannello della lezione,
 e il QR del quiz in Aula li propone. Vedi `features/presenze-teoria.md`.
+
+## Tipo a sé (REG-1006, 27/12/2026)
+- **Agenda v3**: blocco lime tenue pieno col testo verde scuro del brand
+  (`.kTeoria`, variante C1 scelta da Tiziano), niente icone. Titolo «Lezione
+  teorica», sotto l'argomento (`.evTopic`), poi «orario · N presenti».
+  L'esame di teoria non ha più il libro (solo la tinta viola).
+- **Pannello Nuovo**: pill «Teoria» (Guida · Gruppo · Esame · Teoria · Blocco),
+  modulo unico `useNewTheory` (`NewOthers.tsx`): Quando + orario, Istruttore,
+  Argomento, Presenti, Nota, «Ripeti ogni settimana». «Lezione teorica» non è più
+  fra le scelte di Blocco.
+- **Pannello dedicato** `TheoryLessonPanel.tsx`: niente «Motivo». Quando +
+  blocco orario, Istruttore (cambiabile solo da titolare/admin), Argomento,
+  Presenti, Nota; tutto in attesa, scrive «Salva» (nera, spenta finché non cambi);
+  «Elimina lezione» secondario.
+- **Argomento** facoltativo e modificabile dopo: colonna `topicId` →
+  `QuizTheoryTopic` (temi pubblicati dell'Aula, `kind TOPIC`), `onDelete SetNull`.
+  Icona = icona 3D del capitolo (`quizChapterIconSrc`), nuda. Sotto-pagina
+  `theory-topic.tsx`: ricerca, «Nessun argomento», «Fatti di recente» (ultime
+  lezioni dell'autoscuola con argomento, max 5), «Tutti gli argomenti».
+- **Motivo bloccato** (`theoryReasonChangeError`, `lib/autoscuole/theory-lesson-topics.ts`):
+  una lezione non diventa un altro evento e un evento non diventa lezione.
+
+### API (web + app)
+- `GET /api/autoscuole/theory-lessons/topics` (staff) → `{ recent, all }`, voci
+  `{ id, title, chapterNumber, chapterTitle, lastLessonAt? }`.
+- `POST /api/autoscuole/instructor-blocks`: `topicId?: uuid|null` (solo con
+  `reason: "theory_lesson"`, altrimenti 400).
+- `PATCH /api/autoscuole/instructor-blocks/[id]`: `topicId?: uuid|null` (null
+  toglie), `instructorId?: uuid` (solo lezioni, solo titolare/admin, rifà i
+  conflitti sul nuovo istruttore); `reason` che cambia tipo → errore.
+- `GET /api/autoscuole/instructor-blocks`: ogni blocco ha `topicId` e
+  `topic { id, title, chapter { chapterNumber, description } } | null`.
+- Bootstrap agenda (`instructorBlocks`): `topicId`, `topic { id, title,
+  chapterNumber, chapterTitle } | null`, `presentCount` (presenze confermate).
+
+**Migrazione `20261227200000_theory_lesson_topic`** (additiva): `topicId UUID`
+nullable + indice + FK `ON DELETE SET NULL`.
 
 ## Data model
 Riusa `AutoscuolaInstructorBlock` (stessa tabella di Malattia/Ferie/blocco
