@@ -105,6 +105,13 @@ export function RepeatPick({ value, options, onChange }: { value: number; option
  * primo tocco = primo giorno, secondo tocco = ultimo; i giorni in mezzo si
  * colorano. Un tocco prima del primo giorno ricomincia da lì.
  */
+/** «29 – 31 dicembre», «30 dicembre – 2 gennaio». */
+const shortSpan = (from: string, to: string) => {
+  const [, fm, fd] = from.split("-").map(Number);
+  const [, tm, td] = to.split("-").map(Number);
+  return fm === tm ? `${fd} – ${td} ${MONTHS[tm - 1]}` : `${fd} ${MONTHS[fm - 1]} – ${td} ${MONTHS[tm - 1]}`;
+};
+
 export function DayRange({ from, to, onChange }: { from: string; to: string; onChange: (from: string, to: string) => void }) {
   const [pickEnd, setPickEnd] = React.useState(false);
   const days = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
@@ -124,7 +131,7 @@ export function DayRange({ from, to, onChange }: { from: string; to: string; onC
         }}
       />
       <p className={cn(s.wfRangeTxt, s.num)}>
-        {days === 1 ? `${dayLabel(from)}, giornata intera` : `Dal ${dayLabel(from)} al ${dayLabel(to)} · ${days} giorni`}
+        {days === 1 ? `${dayLabel(from)}, giornata intera` : `${shortSpan(from, to)} · ${days} giorni`}
       </p>
     </>
   );
