@@ -30,17 +30,18 @@ argomento dell'Aula collegato (facoltativo, modificabile dopo).
 - Fatto Fase 2: migrazione `20261227200000_theory_lesson_topic` (applicata a mano su dev + resolve), `topicId` in create/update (solo lezioni, tema TOPIC verificato), `theoryReasonChangeError`, bootstrap agenda con `topic {id,title,chapterNumber,chapterTitle}` + `presentCount`, GET instructor-blocks con `topic`, nuovo `GET /api/autoscuole/theory-lessons/topics` → `{recent, all}`; test `tests/unit/theory-lesson-topics.test.ts, components/agenda-v3/{model.ts,Grid.tsx,agenda.module.css,NewPanel.tsx,NewOthers.tsx,DetailPanel.tsx,TheoryLessonPanel.tsx,theory-topic.tsx}`.
 - Fatto Fase 3: blocco lime C1 (`.kTeoria`, titolo, argomento `.evTopic`, «N presenti» in coda all'orario), libro tolto dall'esame di teoria, pill «Teoria» (`useNewTheory`, modulo unico), «Lezione teorica» tolta da Blocco, pannello `TheoryLessonPanel.tsx` (Quando + orario, Istruttore solo titolare, Argomento, Presenti, Nota; Salva + «Elimina lezione»), sotto-pagina `theory-topic.tsx` ariosa con icona nuda. Backend: `instructorId` nella PATCH (solo lezioni, solo titolare/admin, conflitti sul nuovo istruttore).
 - Fatto Fase 4: docs (lezione-teorica.md, INDEX, impact-map), staging `a1ca828c` (Vercel success) + `migrate:staging` applicata, catture `5-staging-blocco-agenda.png` e `6-staging-argomento.png`, spec mobile qui sotto.
-- Prossimo passo: QA di Tiziano su staging; prod solo col suo via, DOPO REG-1005 (cherry-pick dei soli commit REG-1006 + `migrate:prod`; nessun job Trigger.dev toccato).
+- 27/12 feedback Tiziano: (1) icone uguali = icona del CAPITOLO e i primi temi erano tutti del capitolo 1 → ora miniatura del TEMA (`coverMedia` di `theoryOverview` forApp, come Aula/sala quiz; `lib/autoscuole/theory-lesson-topics-list.ts`, campo `coverUrl`), su staging `898eed42`. (2) blocco più distinguibile: varianti A barra lime a sinistra, B righe diagonali lime, C avatar dei presenti, catture in `/tmp/hiro-anteprime/reg-1006/v2/` (CSS solo nel browser della cattura, niente in codice).
+- Prossimo passo: attendere la variante scelta, implementarla, staging. Poi QA di Tiziano; prod solo col suo via, DOPO REG-1005 (cherry-pick dei soli commit REG-1006 + `migrate:prod`; nessun job Trigger.dev toccato).
 - Decisioni: vedi sopra.
 - File toccati: prisma/schema.prisma, migrazione, lib/actions/autoscuole.actions.ts, lib/autoscuole/theory-lesson-topics.ts, app/api/autoscuole/theory-lessons/topics/route.ts, app/api/autoscuole/instructor-blocks/route.ts, tests/unit/theory-lesson-topics.test.ts, components/agenda-v3/{model.ts,Grid.tsx,agenda.module.css,NewPanel.tsx,NewOthers.tsx,DetailPanel.tsx,TheoryLessonPanel.tsx,theory-topic.tsx}
 
 ## Spec mobile (per l'altra chat, non toccata da qui)
 **API** (su staging da `a1ca828c`):
-- `GET /api/autoscuole/theory-lessons/topics` (staff) → `{ recent: Topic[], all: Topic[] }`, `Topic = { id, title, chapterNumber, chapterTitle, lastLessonAt? }`. `recent` = ultimi 5 temi usati nelle lezioni dell'autoscuola.
+- `GET /api/autoscuole/theory-lessons/topics` (staff) → `{ recent: Topic[], all: Topic[] }`, `Topic = { id, title, chapterNumber, chapterTitle, coverUrl, lastLessonAt? }`. `coverUrl` = miniatura del TEMA (la stessa `coverMedia.url` dell'elenco temi dell'app), da mostrare nuda; se null, icona del capitolo. `recent` = ultimi 5 temi usati nelle lezioni dell'autoscuola.
 - `POST /api/autoscuole/instructor-blocks`: nuovo `topicId?: uuid | null` (solo con `reason: "theory_lesson"`, altrimenti 400).
 - `PATCH /api/autoscuole/instructor-blocks/[id]`: nuovo `topicId?: uuid | null` (null toglie) e `instructorId?: uuid` (solo lezioni teoriche, solo titolare/admin). Mandare `reason` che cambia tipo (lezione ↔ altro) ora dà errore: l'app oggi non lo fa (ok).
 - `GET /api/autoscuole/instructor-blocks`: ogni blocco ha `topicId` e `topic: { id, title, chapter: { chapterNumber, description } } | null`.
-- Icona dell'argomento = icona del capitolo: già nell'app (`CHAPTER_ICONS` di `TopicListScreen`, `assets/icons/chapters/chapter-NN.png`) per `chapterNumber`.
+- Icona dell'argomento = `coverUrl` del tema (come la lista temi dell'app); solo se manca, icona del capitolo (`CHAPTER_ICONS` di `TopicListScreen`).
 
 **Comportamento**:
 - La lezione teorica è un tipo a sé: si crea come tipo proprio (non più «Blocco → Lezione teorica»), il tipo non si cambia dopo.
