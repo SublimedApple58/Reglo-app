@@ -1,9 +1,9 @@
 "use client";
 /**
- * REG-1006 — l'argomento della lezione teorica: facoltativo, si cambia quando si
- * vuole. I temi sono quelli dell'Aula (`GET /api/autoscuole/theory-lessons/topics`),
- * ognuno con la SUA miniatura (la stessa di Aula e sala quiz: figura del banco o
- * fotogramma della scena), NUDA; l'icona del capitolo solo se il tema non ne ha.
+ * REG-1006 — l'argomento della lezione teorica è un CAPITOLO ministeriale (gli
+ * «argomenti» di Aula e sala quiz), facoltativo, si cambia quando si vuole.
+ * Elenco da `GET /api/autoscuole/theory-lessons/chapters`, ognuno con la sua
+ * icona 3D del capitolo, NUDA.
  *
  * La sotto-pagina «Argomento»: freccia nuda, ricerca sempre aperta, «Nessun
  * argomento», poi «Fatti di recente» (lezioni dell'autoscuola) e «Tutti gli
@@ -15,31 +15,28 @@ import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import { FieldInput, IcoSearch, styles as s } from "./kit";
 import { StepBack, MONTHS } from "./panel-kit";
 
-export type TheoryTopic = { id: string; title: string; chapterNumber: number; chapterTitle: string; coverUrl?: string | null; lastLessonAt?: string };
-export type TheoryTopics = { recent: TheoryTopic[]; all: TheoryTopic[] };
+export type TheoryChapter = { id: string; chapterNumber: number; title: string; lastLessonAt?: string };
+export type TheoryChapters = { recent: TheoryChapter[]; all: TheoryChapter[] };
 
-let topicsP: Promise<TheoryTopics> | null = null;
-let topicsAt = 0;
-/** Una lettura ogni 45 minuti (le miniature del banco possono essere URL firmati da 1 ora);
- *  `fresh` dopo un salvataggio (cambiano i «recenti»). */
-export const loadTheoryTopics = (fresh = false) => {
-  if (fresh || Date.now() - topicsAt > 45 * 60_000) topicsP = null;
-  if (!topicsP) topicsAt = Date.now();
-  return (topicsP ??= fetch("/api/autoscuole/theory-lessons/topics", { cache: "no-store" })
+let chaptersP: Promise<TheoryChapters> | null = null;
+/** Una lettura per sessione; `fresh` dopo un salvataggio (cambiano i «recenti»). */
+export const loadTheoryChapters = (fresh = false) => {
+  if (fresh) chaptersP = null;
+  return (chaptersP ??= fetch("/api/autoscuole/theory-lessons/chapters", { cache: "no-store" })
     .then((r) => r.json().catch(() => null))
-    .then((r: { success?: boolean; data?: TheoryTopics } | null) => (r?.success && r.data ? r.data : { recent: [], all: [] }))
+    .then((r: { success?: boolean; data?: TheoryChapters } | null) => (r?.success && r.data ? r.data : { recent: [], all: [] }))
     .catch(() => {
-      topicsP = null;
+      chaptersP = null;
       return { recent: [], all: [] };
     }));
 };
 
-export function useTheoryTopics(active: boolean) {
-  const [v, setV] = React.useState<TheoryTopics | null>(null);
+export function useTheoryChapters(active: boolean) {
+  const [v, setV] = React.useState<TheoryChapters | null>(null);
   React.useEffect(() => {
     if (!active) return;
     let live = true;
-    void loadTheoryTopics().then((x) => live && setV(x));
+    void loadTheoryChapters().then((x) => live && setV(x));
     return () => {
       live = false;
     };
@@ -47,21 +44,21 @@ export function useTheoryTopics(active: boolean) {
   return v;
 }
 
-/** Miniatura del tema, nuda; senza miniatura l'icona 3D del capitolo; senza nessuna delle due niente. */
-export function TopicIcon({ topic, size = 32 }: { topic: Pick<TheoryTopic, "chapterNumber" | "coverUrl">; size?: number }) {
-  const src = topic.coverUrl || quizChapterIconSrc(topic.chapterNumber);
+/** Icona 3D del capitolo, nuda (la stessa di Aula, sala quiz e app). */
+export function ChapterIcon({ chapter, size = 32 }: { chapter: Pick<TheoryChapter, "chapterNumber">; size?: number }) {
+  const src = quizChapterIconSrc(chapter.chapterNumber);
   if (!src) return <span style={{ width: size, height: size, flex: "none" }} aria-hidden />;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="" width={size} height={size} className={s.topicIco} draggable={false} loading="lazy" decoding="async" />;
 }
 
 /** Valore della riga «Argomento» nel riepilogo. */
-export function TopicValue({ topic }: { topic: Pick<TheoryTopic, "title" | "chapterNumber" | "coverUrl"> | null }) {
-  if (!topic) return <span className={s.muted}>Facoltativo</span>;
+export function ChapterValue({ chapter }: { chapter: Pick<TheoryChapter, "title" | "chapterNumber"> | null }) {
+  if (!chapter) return <span className={s.muted}>Facoltativo</span>;
   return (
     <span className={s.topicVal}>
-      <TopicIcon topic={topic} size={32} />
-      <span className={s.topicValT}>{topic.title}</span>
+      <ChapterIcon chapter={chapter} size={32} />
+      <span className={s.topicValT}>{chapter.title}</span>
     </span>
   );
 }
@@ -71,27 +68,27 @@ const shortDay = (iso: string) => {
   return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
 };
 
-export function TopicStep({
-  topics,
+export function ChapterStep({
+  chapters: topics,
   value,
   onPick,
   onBack,
 }: {
-  topics: TheoryTopics | null;
+  chapters: TheoryChapters | null;
   value: string | null;
-  onPick: (t: TheoryTopic | null) => void;
+  onPick: (c: TheoryChapter | null) => void;
   onBack: () => void;
 }) {
   const [q, setQ] = React.useState("");
   const query = q.trim();
-  const found = query && topics ? topics.all.filter((t) => matchesPersonSearch(`${t.title} ${t.chapterTitle}`, query)).slice(0, 60) : null;
-  const item = (t: TheoryTopic, recent = false) => (
+  const found = query && topics ? topics.all.filter((t) => matchesPersonSearch(`${t.title} capitolo ${t.chapterNumber}`, query)) : null;
+  const item = (t: TheoryChapter, recent = false) => (
     <button key={(recent ? "r:" : "a:") + t.id} type="button" className={s.topicIt} aria-pressed={value === t.id} onClick={() => onPick(t)}>
-      <TopicIcon topic={t} size={44} />
+      <ChapterIcon chapter={t} size={44} />
       <span className={s.topicTx}>
         <span className={s.topicT}>{t.title}</span>
         <span className={s.topicS}>
-          {t.chapterTitle}
+          Capitolo {t.chapterNumber}
           {recent && t.lastLessonAt ? ` · fatto il ${shortDay(t.lastLessonAt)}` : ""}
         </span>
       </span>

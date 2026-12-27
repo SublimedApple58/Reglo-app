@@ -36,7 +36,7 @@ import { KindSub } from "./KindSwitch";
 import { DayRange, EXAM_DURATIONS, RepeatPick, StepDetails, TimeAndDuration, dayLabel } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
-import { TopicStep, TopicValue, loadTheoryTopics, useTheoryTopics, type TheoryTopic } from "./theory-topic";
+import { ChapterStep, ChapterValue, loadTheoryChapters, useTheoryChapters, type TheoryChapter } from "./theory-chapter";
 import { Back, BLOCK_REASONS, ChoiceStep, StepBack, TextStep, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
@@ -709,7 +709,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
  */
 export function useNewTheory(c: OtherCtx | null): PanelContent | null {
   const active = Boolean(c);
-  const [topic, setTopic] = React.useState<TheoryTopic | null>(null);
+  const [topic, setTopic] = React.useState<TheoryChapter | null>(null);
   const [present, setPresent] = React.useState<string[]>([]);
   const [pickOrder, setPickOrder] = React.useState<string[]>([]);
   const [desc, setDesc] = React.useState("");
@@ -719,7 +719,7 @@ export function useNewTheory(c: OtherCtx | null): PanelContent | null {
   const [err, setErr] = React.useState<string | null>(null);
   const nameOrder = useStudentNameOrder();
   // gli argomenti partono appena si apre il modulo: la sotto-pagina arriva già piena
-  const topics = useTheoryTopics(active);
+  const topics = useTheoryChapters(active);
   React.useEffect(() => {
     if (!active) return;
     setTopic(null);
@@ -749,14 +749,14 @@ export function useNewTheory(c: OtherCtx | null): PanelContent | null {
       recurring: weeks > 1,
       recurringWeeks: weeks > 1 ? weeks : undefined,
       studentIds: present.length ? present : undefined,
-      topicId: topic?.id ?? null,
+      chapterId: topic?.id ?? null,
     });
     const e = fail(res);
     if (e) {
       setBusy(false);
       return setErr(e);
     }
-    if (topic) void loadTheoryTopics(true);
+    if (topic) void loadTheoryChapters(true);
     await c.onChanged();
     setBusy(false);
     const id = (res as { data?: { id?: string } }).data?.id;
@@ -771,8 +771,8 @@ export function useNewTheory(c: OtherCtx | null): PanelContent | null {
   if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
   else if (sub === "argomento")
     body = (
-      <TopicStep
-        topics={topics}
+      <ChapterStep
+        chapters={topics}
         value={topic?.id ?? null}
         onBack={() => setSub(null)}
         onPick={(t) => {
@@ -819,7 +819,7 @@ export function useNewTheory(c: OtherCtx | null): PanelContent | null {
             {c.instructorName(slot.instructorId)}
           </Row>
           <Row k="Argomento" onClick={() => setSub("argomento")}>
-            <TopicValue topic={topic} />
+            <ChapterValue chapter={topic} />
           </Row>
           <Row
             k="Presenti"

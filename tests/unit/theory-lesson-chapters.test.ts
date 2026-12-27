@@ -1,4 +1,4 @@
-import { pickRecentTopics, theoryReasonChangeError } from "@/lib/autoscuole/theory-lesson-topics";
+import { pickRecentChapters, theoryReasonChangeError } from "@/lib/autoscuole/theory-lesson-chapters";
 
 jest.mock("@/db/prisma", () => ({ prisma: {} }));
 
@@ -20,25 +20,25 @@ describe("REG-1006 theoryReasonChangeError", () => {
   });
 });
 
-describe("REG-1006 pickRecentTopics", () => {
-  const t = (id: string) => ({ id, title: id, chapterNumber: 5, chapterTitle: "Segnali di precedenza" });
+describe("REG-1006 pickRecentChapters", () => {
+  const t = (id: string) => ({ id, title: "Segnali di precedenza", chapterNumber: 5 });
   const all = [t("a"), t("b"), t("c")];
   const d = (day: number) => new Date(Date.UTC(2026, 11, day));
 
-  it("dal più recente, senza doppioni, salta temi sconosciuti o vuoti", () => {
-    const r = pickRecentTopics(all, [
-      { topicId: "b", startsAt: d(21) },
-      { topicId: null, startsAt: d(20) },
-      { topicId: "b", startsAt: d(14) },
-      { topicId: "x", startsAt: d(13) },
-      { topicId: "a", startsAt: d(7) },
+  it("dal più recente, senza doppioni, salta capitoli sconosciuti o vuoti", () => {
+    const r = pickRecentChapters(all, [
+      { chapterId: "b", startsAt: d(21) },
+      { chapterId: null, startsAt: d(20) },
+      { chapterId: "b", startsAt: d(14) },
+      { chapterId: "x", startsAt: d(13) },
+      { chapterId: "a", startsAt: d(7) },
     ]);
     expect(r.map((x) => x.id)).toEqual(["b", "a"]);
     expect(r[0].lastLessonAt).toBe(d(21).toISOString());
   });
 
   it("al massimo max", () => {
-    const used = ["a", "b", "c"].map((id, i) => ({ topicId: id, startsAt: d(20 - i) }));
-    expect(pickRecentTopics(all, used, 2)).toHaveLength(2);
+    const used = ["a", "b", "c"].map((id, i) => ({ chapterId: id, startsAt: d(20 - i) }));
+    expect(pickRecentChapters(all, used, 2)).toHaveLength(2);
   });
 });

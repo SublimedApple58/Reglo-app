@@ -102,7 +102,7 @@ import {
 } from "@/lib/autoscuole/cache";
 import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
 import { replaceTheoryAttendance, THEORY_LESSON_REASON } from "@/lib/autoscuole/theory-attendance";
-import { theoryReasonChangeError } from "@/lib/autoscuole/theory-lesson-topics";
+import { theoryReasonChangeError } from "@/lib/autoscuole/theory-lesson-chapters";
 import {
   CONCLUDED_INSTRUCTOR_CHANGE_DAYS,
   isConcludedForInstructorChange,
@@ -1656,7 +1656,7 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           description: true,
           recurrenceGroupId: true,
           // REG-1006: argomento e quanti presenti, per il blocco in agenda.
-          topic: { select: { id: true, title: true, chapter: { select: { chapterNumber: true, description: true } } } },
+          chapter: { select: { id: true, chapterNumber: true, description: true } },
           _count: { select: { attendance: { where: { status: "present" } } } },
           createdAt: true,
           updatedAt: true,
@@ -1974,13 +1974,11 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
         groupLessonsEnabled: agendaGroupLessonsEnabled,
         followCarRules: agendaFollowCarRules,
         bookingDurations: agendaBookingDurations,
-        // REG-1006: argomento appiattito + presenti confermati della lezione teorica.
-        instructorBlocks: instructorBlocks.map(({ topic, _count, ...b }) => ({
+        // REG-1006: argomento (capitolo) appiattito + presenti confermati della lezione teorica.
+        instructorBlocks: instructorBlocks.map(({ chapter, _count, ...b }) => ({
           ...b,
-          topicId: topic?.id ?? null,
-          topic: topic
-            ? { id: topic.id, title: topic.title, chapterNumber: topic.chapter.chapterNumber, chapterTitle: topic.chapter.description }
-            : null,
+          chapterId: chapter?.id ?? null,
+          chapter: chapter ? { id: chapter.id, chapterNumber: chapter.chapterNumber, title: chapter.description } : null,
           presentCount: _count.attendance,
         })),
         holidays: holidays.map((h) => ({
@@ -9284,14 +9282,14 @@ const createInstructorBlockSchema = z.object({
   recurringWeeks: z.number().int().min(2).max(52).optional(),
   /** REG-1004: presenti della lezione teorica (solo sulla prima occorrenza). */
   studentIds: z.array(z.string().uuid()).max(500).optional(),
-  /** REG-1006: argomento di teoria (solo lezioni teoriche), facoltativo. */
-  topicId: z.string().uuid().nullable().optional(),
+  /** REG-1006: argomento = capitolo ministeriale (solo lezioni teoriche), facoltativo. */
+  chapterId: z.string().uuid().nullable().optional(),
 });
 
-/** REG-1006: l'argomento esiste ed è un tema di teoria (TOPIC)? */
-async function theoryTopicExists(topicId: string) {
-  const t = await prisma.quizTheoryTopic.findFirst({ where: { id: topicId, kind: "TOPIC" }, select: { id: true } });
-  return Boolean(t);
+/** REG-1006: l'argomento (capitolo) esiste? */
+async function theoryChapterExists(chapterId: string) {
+  const c = await prisma.quizChapter.findUnique({ where: { id: chapterId }, select: { id: true } });
+  return Boolean(c);
 }
 
 export async function createInstructorBlock(
@@ -9301,10 +9299,10 @@ export async function createInstructorBlock(
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = createInstructorBlockSchema.parse(input);
     const isOwnerOrAdmin = membership.role === "admin" || isOwner(membership.autoscuolaRole);
-    if (payload.topicId && payload.reason !== THEORY_LESSON_REASON) {
+    if (payload.chapterId && payload.reason !== THEORY_LESSON_REASON) {
       return { success: false as const, message: "L'argomento si sceglie solo per una lezione teorica." };
     }
-    if (payload.topicId && !(await theoryTopicExists(payload.topicId))) {
+    if (payload.chapterId && !(await theoryChapterExists(payload.chapterId))) {
       return { success: false as const, message: "Argomento non trovato." };
     }
 
@@ -9430,7 +9428,7 @@ export async function createInstructorBlock(
             endsAt: new Date(endsAt.getTime() + i * WEEK_MS),
             reason: payload.reason ?? null,
             description: payload.description?.trim() || null,
-            topicId: payload.reason === THEORY_LESSON_REASON ? payload.topicId ?? null : null,
+            chapterId: payload.reason === THEORY_LESSON_REASON ? payload.chapterId ?? null : null,
             recurrenceGroupId,
           },
         }),
@@ -9463,8 +9461,8 @@ const updateInstructorBlockSchema = z.object({
   description: z.string().max(500).nullable().optional(),
   /** REG-1004: presenti della lezione teorica (sostituzione completa). */
   studentIds: z.array(z.string().uuid()).max(500).optional(),
-  /** REG-1006: argomento della lezione teorica; null lo toglie. */
-  topicId: z.string().uuid().nullable().optional(),
+  /** REG-1006: argomento (capitolo) della lezione teorica; null lo toglie. */
+  chapterId: z.string().uuid().nullable().optional(),
   /** REG-1006: istruttore della lezione teorica (solo titolare/admin). */
   instructorId: z.string().uuid().optional(),
 });
@@ -9494,11 +9492,11 @@ export async function updateInstructorBlock(
     const isTheory = block.reason === THEORY_LESSON_REASON;
     const reasonError = theoryReasonChangeError(block.reason, payload.reason);
     if (reasonError) return { success: false as const, message: reasonError };
-    if (payload.topicId !== undefined && payload.topicId !== null) {
+    if (payload.chapterId !== undefined && payload.chapterId !== null) {
       if (!isTheory) {
         return { success: false as const, message: "L'argomento si sceglie solo per una lezione teorica." };
       }
-      if (!(await theoryTopicExists(payload.topicId))) {
+      if (!(await theoryChapterExists(payload.chapterId))) {
         return { success: false as const, message: "Argomento non trovato." };
       }
     }
@@ -9606,7 +9604,7 @@ export async function updateInstructorBlock(
         ...(payload.description !== undefined
           ? { description: (payload.description ?? "").trim() || null }
           : {}),
-        ...(payload.topicId !== undefined && isTheory ? { topicId: payload.topicId } : {}),
+        ...(payload.chapterId !== undefined && isTheory ? { chapterId: payload.chapterId } : {}),
       },
     });
 

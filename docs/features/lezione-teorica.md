@@ -24,29 +24,36 @@ e il QR del quiz in Aula li propone. Vedi `features/presenze-teoria.md`.
   blocco orario, Istruttore (cambiabile solo da titolare/admin), Argomento,
   Presenti, Nota; tutto in attesa, scrive «Salva» (nera, spenta finché non cambi);
   «Elimina lezione» secondario.
-- **Argomento** facoltativo e modificabile dopo: colonna `topicId` →
-  `QuizTheoryTopic` (temi pubblicati dell'Aula, `kind TOPIC`), `onDelete SetNull`.
-  Icona = icona 3D del capitolo (`quizChapterIconSrc`), nuda. Sotto-pagina
-  `theory-topic.tsx`: ricerca, «Nessun argomento», «Fatti di recente» (ultime
-  lezioni dell'autoscuola con argomento, max 5), «Tutti gli argomenti».
-- **Motivo bloccato** (`theoryReasonChangeError`, `lib/autoscuole/theory-lesson-topics.ts`):
+- **Aspetto in agenda** (`.kTeoria`): righe diagonali lime sottilissime su lime
+  tenue, testo verde scuro, nessuna icona né bordo (variante B scelta da Tiziano
+  il 27/12), uguale in Giorno, Settimana e nei blocchi corti.
+- **Argomento** = CAPITOLO ministeriale (gli «argomenti» di Aula e sala quiz),
+  facoltativo e modificabile dopo: colonna `chapterId` → `QuizChapter`,
+  `onDelete SetNull` (solo i 25 capitoli con icona, fuori i demo). Icona = icona
+  3D del capitolo (`quizChapterIconSrc`), nuda. Sotto-pagina `theory-chapter.tsx`:
+  ricerca, «Nessun argomento», «Fatti di recente» (ultime lezioni dell'autoscuola
+  con argomento, max 5), «Tutti gli argomenti» (sottotitolo «Capitolo N»).
+  La colonna `topicId` (→ `QuizTheoryTopic`, primo giro sui temi) resta nel DB
+  ma non è più né scritta né letta.
+- **Motivo bloccato** (`theoryReasonChangeError`, `lib/autoscuole/theory-lesson-chapters.ts`):
   una lezione non diventa un altro evento e un evento non diventa lezione.
 
 ### API (web + app)
-- `GET /api/autoscuole/theory-lessons/topics` (staff) → `{ recent, all }`, voci
-  `{ id, title, chapterNumber, chapterTitle, lastLessonAt? }`.
-- `POST /api/autoscuole/instructor-blocks`: `topicId?: uuid|null` (solo con
+- `GET /api/autoscuole/theory-lessons/chapters` (staff) → `{ recent, all }`, voci
+  `{ id, chapterNumber, title, lastLessonAt? }`.
+- `POST /api/autoscuole/instructor-blocks`: `chapterId?: uuid|null` (solo con
   `reason: "theory_lesson"`, altrimenti 400).
-- `PATCH /api/autoscuole/instructor-blocks/[id]`: `topicId?: uuid|null` (null
+- `PATCH /api/autoscuole/instructor-blocks/[id]`: `chapterId?: uuid|null` (null
   toglie), `instructorId?: uuid` (solo lezioni, solo titolare/admin, rifà i
   conflitti sul nuovo istruttore); `reason` che cambia tipo → errore.
-- `GET /api/autoscuole/instructor-blocks`: ogni blocco ha `topicId` e
-  `topic { id, title, chapter { chapterNumber, description } } | null`.
-- Bootstrap agenda (`instructorBlocks`): `topicId`, `topic { id, title,
-  chapterNumber, chapterTitle } | null`, `presentCount` (presenze confermate).
+- `GET /api/autoscuole/instructor-blocks`: ogni blocco ha `chapterId` e
+  `chapter { id, chapterNumber, description } | null`.
+- Bootstrap agenda (`instructorBlocks`): `chapterId`, `chapter { id,
+  chapterNumber, title } | null`, `presentCount` (presenze confermate).
 
-**Migrazione `20261227200000_theory_lesson_topic`** (additiva): `topicId UUID`
-nullable + indice + FK `ON DELETE SET NULL`.
+**Migrazioni** (additive): `20261227200000_theory_lesson_topic` (`topicId`, non
+più usata) e `20261227210000_theory_lesson_chapter` (`chapterId UUID` nullable +
+indice + FK `ON DELETE SET NULL`).
 
 ## Data model
 Riusa `AutoscuolaInstructorBlock` (stessa tabella di Malattia/Ferie/blocco
