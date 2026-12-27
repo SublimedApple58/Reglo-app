@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
-import { listTheoryLessonTopics } from "@/lib/autoscuole/theory-lesson-topics";
+import { listTheoryLessonTopics } from "@/lib/autoscuole/theory-lesson-topics-list";
 
 /** REG-1006: argomenti sceglibili per una lezione teorica (web + app). Solo staff. */
 export async function GET() {

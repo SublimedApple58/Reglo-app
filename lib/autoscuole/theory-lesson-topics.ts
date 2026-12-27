@@ -1,38 +1,20 @@
-import { prisma } from "@/db/prisma";
 import { THEORY_LESSON_REASON } from "@/lib/autoscuole/theory-attendance";
 
 /**
- * REG-1006 — argomenti per la lezione teorica: i temi di teoria pubblicati
- * (quelli dell'Aula), con il capitolo per l'icona (`quizChapterIconSrc`).
- * `recent` = temi già usati nelle lezioni dell'autoscuola, dal più recente.
+ * REG-1006 — argomenti per la lezione teorica: logica pura (lettura in
+ * `theory-lesson-topics-list.ts`). `recent` = temi già usati nelle lezioni
+ * dell'autoscuola, dal più recente.
  */
 export type TheoryLessonTopic = {
   id: string;
   title: string;
   chapterNumber: number;
   chapterTitle: string;
+  /** Miniatura del TEMA, la stessa di Aula e sala quiz (figura del banco o scena), null se manca. */
+  coverUrl?: string | null;
   /** Ultima lezione dell'autoscuola con questo argomento (ISO), solo in `recent`. */
   lastLessonAt?: string;
 };
-
-export async function listTheoryLessonTopics(companyId: string) {
-  const [topics, used] = await Promise.all([
-    prisma.quizTheoryTopic.findMany({
-      where: { kind: "TOPIC", publishedVersionId: { not: null } },
-      select: { id: true, title: true, order: true, chapter: { select: { chapterNumber: true, description: true } } },
-    }),
-    prisma.autoscuolaInstructorBlock.findMany({
-      where: { companyId, reason: THEORY_LESSON_REASON, topicId: { not: null }, startsAt: { lte: new Date() } },
-      select: { topicId: true, startsAt: true },
-      orderBy: { startsAt: "desc" },
-      take: 200,
-    }),
-  ]);
-  const all: TheoryLessonTopic[] = topics
-    .sort((a, b) => a.chapter.chapterNumber - b.chapter.chapterNumber || a.order - b.order)
-    .map((t) => ({ id: t.id, title: t.title, chapterNumber: t.chapter.chapterNumber, chapterTitle: t.chapter.description }));
-  return { recent: pickRecentTopics(all, used), all };
-}
 
 /** Temi già usati nelle lezioni (`used` dal più recente), senza doppioni, al massimo `max`. */
 export function pickRecentTopics(

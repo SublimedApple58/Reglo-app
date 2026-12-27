@@ -93,7 +93,9 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const slotChanged = !sameSlot(slot, base);
   const insChanged = slot.instructorId !== base.instructorId;
   const timeChanged = slot.day !== base.day || slot.startMin !== base.startMin || slot.endMin !== base.endMin;
-  const curTopic = topic === undefined ? b.topic ?? null : topic;
+  const curTopicRaw = topic === undefined ? b.topic ?? null : topic;
+  // la miniatura del tema arriva con l'elenco degli argomenti (già letto all'apertura)
+  const curTopic = curTopicRaw && { ...curTopicRaw, coverUrl: topics?.all.find((t) => t.id === curTopicRaw.id)?.coverUrl ?? null };
   const topicChanged = topic !== undefined && (topic?.id ?? null) !== (b.topic?.id ?? null);
   const curDesc = desc ?? b.description ?? "";
   const descChanged = desc !== undefined && desc.trim() !== (b.description ?? "").trim();
