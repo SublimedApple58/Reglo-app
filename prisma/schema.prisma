@@ -1175,16 +1175,20 @@ model AutoscuolaInstructorBlock {
   reason            String?
   description       String?
   recurrenceGroupId String?  @db.Uuid
+  /// REG-1006: argomento di teoria della lezione (solo `reason = "theory_lesson"`), facoltativo.
+  topicId           String?  @db.Uuid
   createdAt         DateTime @default(now()) @db.Timestamp(6)
   updatedAt         DateTime @updatedAt
 
   company    Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
   instructor AutoscuolaInstructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  topic      QuizTheoryTopic?     @relation(fields: [topicId], references: [id], onDelete: SetNull)
   attendance AutoscuolaTheoryAttendance[]
 
   @@index([companyId, instructorId, startsAt])
   @@index([instructorId, startsAt])
   @@index([recurrenceGroupId])
+  @@index([topicId])
 }
 
 /// REG-1004 — presenze degli allievi a una lezione teorica (blocco `reason = "theory_lesson"`).
@@ -3486,6 +3490,7 @@ model QuizTheoryTopic {
   arguments        QuizArgument[]
   companyCopies    QuizTheoryCompanyTopic[]
   quizSessions     QuizSession[]
+  theoryLessons    AutoscuolaInstructorBlock[]
 
   @@unique([chapterId, slug])
   @@index([chapterId, order])
