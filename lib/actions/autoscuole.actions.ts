@@ -9465,6 +9465,8 @@ const updateInstructorBlockSchema = z.object({
   studentIds: z.array(z.string().uuid()).max(500).optional(),
   /** REG-1006: argomento della lezione teorica; null lo toglie. */
   topicId: z.string().uuid().nullable().optional(),
+  /** REG-1006: istruttore della lezione teorica (solo titolare/admin). */
+  instructorId: z.string().uuid().optional(),
 });
 
 /**
@@ -9512,6 +9514,20 @@ export async function updateInstructorBlock(
       }
     }
 
+    // REG-1006: la lezione teorica può passare a un altro istruttore (solo titolare/admin).
+    const nextInstructorId = payload.instructorId ?? block.instructorId;
+    const instructorChanged = nextInstructorId !== block.instructorId;
+    if (instructorChanged) {
+      if (!isTheory || !isOwnerOrAdmin) {
+        return { success: false as const, message: "L'istruttore si cambia solo sulle lezioni teoriche, dal titolare." };
+      }
+      const target = await prisma.autoscuolaInstructor.findFirst({
+        where: { id: nextInstructorId, companyId: membership.companyId, status: { not: "inactive" } },
+        select: { id: true },
+      });
+      if (!target) return { success: false as const, message: "Istruttore non trovato." };
+    }
+
     const nextStart = payload.startsAt ? new Date(payload.startsAt) : block.startsAt;
     const nextEnd = payload.endsAt ? new Date(payload.endsAt) : block.endsAt;
     if (nextEnd <= nextStart) {
@@ -9519,7 +9535,7 @@ export async function updateInstructorBlock(
     }
 
     const timeChanged = payload.startsAt !== undefined || payload.endsAt !== undefined;
-    if (timeChanged) {
+    if (timeChanged || instructorChanged) {
       const formatDayItaly = (d: Date) =>
         d.toLocaleDateString("it-IT", { day: "2-digit", month: "2-digit", timeZone: "Europe/Rome" });
       const formatTimeItaly = (d: Date) =>
@@ -9531,8 +9547,8 @@ export async function updateInstructorBlock(
           companyId: membership.companyId,
           // REG-591: conta anche quello che l'istruttore accompagna.
           OR: [
-            { instructorId: block.instructorId },
-            { coInstructors: { some: { instructorId: block.instructorId } } },
+            { instructorId: nextInstructorId },
+            { coInstructors: { some: { instructorId: nextInstructorId } } },
           ],
           status: { notIn: ["cancelled"] },
           startsAt: { lt: nextEnd },
@@ -9555,7 +9571,7 @@ export async function updateInstructorBlock(
       const blockConflict = await prisma.autoscuolaInstructorBlock.findFirst({
         where: {
           companyId: membership.companyId,
-          instructorId: block.instructorId,
+          instructorId: nextInstructorId,
           id: { not: block.id },
           startsAt: { lt: nextEnd },
           endsAt: { gt: nextStart },
@@ -9585,6 +9601,7 @@ export async function updateInstructorBlock(
       data: {
         startsAt: nextStart,
         endsAt: nextEnd,
+        ...(instructorChanged ? { instructorId: nextInstructorId } : {}),
         ...(payload.reason !== undefined ? { reason: payload.reason.trim() || null } : {}),
         ...(payload.description !== undefined
           ? { description: (payload.description ?? "").trim() || null }

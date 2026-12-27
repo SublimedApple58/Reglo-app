@@ -32,11 +32,11 @@ import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindTop } from "./KindSwitch";
 import { TimeAndDuration, dayLabel } from "./WhenFields";
-import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
+import { useNewBlock, useNewExam, useNewGroup, useNewTheory, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { Back, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
-export type NewType = "guida" | "gruppo" | "esame" | "blocco";
+export type NewType = "guida" | "gruppo" | "esame" | "teoria" | "blocco";
 export type NewSeed = {
   slot: Slot;
   type: NewType;
@@ -61,7 +61,7 @@ export type NewCtx = {
   vehiclesEnabled: boolean;
 };
 
-export const NEW_TITLE: Record<NewType, string> = { guida: "Nuova guida", gruppo: "Nuova guida di gruppo", esame: "Nuovo esame", blocco: "Nuovo blocco" };
+export const NEW_TITLE: Record<NewType, string> = { guida: "Nuova guida", gruppo: "Nuova guida di gruppo", esame: "Nuovo esame", teoria: "Nuova lezione teorica", blocco: "Nuovo blocco" };
 
 const dateOf = (day: string, min: number) => {
   const [y, m, d] = day.split("-").map(Number);
@@ -93,6 +93,7 @@ function TypeSeg({ value, onChange, groups }: { value: NewType; onChange: (t: Ne
         // gruppi solo col modulo attivo: mai offrire ciò che il server rifiuta
         ...(groups ? [{ value: "gruppo" as const, label: "Gruppo" }] : []),
         { value: "esame", label: "Esame" },
+        { value: "teoria", label: "Teoria" },
         { value: "blocco", label: "Blocco" },
       ]}
     />
@@ -192,6 +193,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
       : null;
   const exam = useNewExam(other("esame"));
   const block = useNewBlock(other("blocco"));
+  const theory = useNewTheory(other("teoria"));
   const group = useNewGroup(groups ? other("gruppo") : null);
   const needFollow = vehiclesEnabled && mode === "moto" && Object.values(boot?.followCarRules ?? {}).some((r) => r?.enabled === true);
 
@@ -213,6 +215,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
     };
   if (seed.type === "esame") return faded(exam);
   if (seed.type === "blocco") return faded(block);
+  if (seed.type === "teoria") return faded(theory);
   if (seed.type === "gruppo") return faded(group);
 
   const confirmAsk = (title: string, text: string, cta: string) => new Promise<boolean>((resolve) => setAsk({ title, text, cta, resolve }));

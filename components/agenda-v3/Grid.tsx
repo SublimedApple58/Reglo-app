@@ -755,7 +755,11 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
   if (squeeze) room += 6;
   // l'avviso di conflitto (REG-1005) prende la prima riga libera, prima dei dettagli
   const warnLine = Boolean(b.warn) && !compact && !tiny && room >= DETAIL_LINE;
-  const details = !tiny && !short ? detailLines(b, warnLine ? room - DETAIL_LINE : room) : [];
+  if (warnLine) room -= DETAIL_LINE;
+  // l'argomento della lezione teorica (REG-1006) sta sotto il titolo, se la riga entra intera
+  const topicLine = Boolean(b.topic) && !tiny && !short && room >= DETAIL_LINE;
+  if (topicLine) room -= DETAIL_LINE;
+  const details = !tiny && !short ? detailLines(b, room) : [];
   // le righe che si aggiungono dopo lo zoom entrano in dissolvenza; quelle del primo disegno col blocco
   const shown = React.useRef(details.length);
   React.useEffect(() => {
@@ -791,12 +795,12 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
       title={`${b.title} · ${b.range}${b.license ? ` · ${b.license}` : ""}${b.ring ? " · cambio automatico" : ""}${b.warn ? ` · ${b.warn}` : ""}`}
     >
       <div className={s.evN}>
-        {b.warn && (compact || tiny || room < DETAIL_LINE) && <IcoWarn />}
-        {b.examKind === "theory" && <IcoBook />}
+        {b.warn && !warnLine && <IcoWarn />}
         {compact ? b.titleShort : b.title}
       </div>
+      {topicLine && <div className={s.evTopic}>{b.topic}</div>}
       {!tiny && <div className={cn(s.evS, compact ? (b.license?.length ?? 0) > 1 && s.evTag : s.num)}>{timeLine(b, compact)}</div>}
-      {b.warn && !compact && !tiny && room >= DETAIL_LINE && (
+      {warnLine && (
         <div className={s.evWarn}>
           <IcoWarn />
           {b.warn}
@@ -812,16 +816,6 @@ const Block = React.memo(function Block({ b, h0, compact }: { b: GridBlock; h0: 
     </div>
   );
 });
-
-/** Il segno dell'esame di teoria (D7): stesso viola della guida, col libro. */
-function IcoBook() {
-  return (
-    <svg className={s.evSign} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-      <path d="M3 5.5C5.5 4.5 8.5 4.5 12 6.5c3.5-2 6.5-2 9-1v13c-2.5-1-5.5-1-9 1-3.5-2-6.5-2-9-1z" />
-      <path d="M12 6.5v13" />
-    </svg>
-  );
-}
 
 /** L'agenda «Impegni» (REG-1005) è un calendario classico: una colonna sola, senza volti in testata. */
 const isCommitments = (cols: { id: string }[]) => cols.length === 1 && cols[0].id === COMMITMENTS_COLUMN;
@@ -840,7 +834,9 @@ const tightRange = (r: string) => r.replace(" – ", "–").replace(/(^|–)0(\d
 /** Riga dell'orario: sempre inizio – fine e patente; nelle colonne strette senza spazi né zero iniziale («9:00–9:50 · B»). */
 function timeLine(b: GridBlock, compact: boolean) {
   const range = compact ? tightRange(b.range) : b.range;
-  return b.license ? `${range}${compact ? "\u2009·\u2009" : " · "}${b.license}` : range;
+  const sep = compact ? "\u2009·\u2009" : " · ";
+  const tail = b.license ?? b.tail;
+  return tail ? `${range}${sep}${tail}` : range;
 }
 
 const Col = React.memo(function Col({
