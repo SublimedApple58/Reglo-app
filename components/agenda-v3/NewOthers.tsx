@@ -36,6 +36,7 @@ import { KindSub } from "./KindSwitch";
 import { DayRange, EXAM_DURATIONS, RepeatPick, StepDetails, TimeAndDuration, dayLabel } from "./WhenFields";
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
+import { TopicStep, TopicValue, loadTheoryTopics, useTheoryTopics, type TheoryTopic } from "./theory-topic";
 import { Back, BLOCK_REASONS, ChoiceStep, StepBack, TextStep, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
@@ -565,7 +566,7 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         head={c.head}
         title="Che cos'è"
         items={[
-          ...BLOCK_REASONS.map((r) => ({ value: r.value as string, label: r.label })),
+          ...BLOCK_REASONS.filter((r) => r.value !== "theory_lesson").map((r) => ({ value: r.value as string, label: r.label })),
           ...(canClose ? [{ value: "closure", label: "Chiusura autoscuola", sub: "Per tutta l'autoscuola" }] : []),
         ]}
         value={picked ? reason : null}
@@ -697,6 +698,160 @@ export function useNewBlock(c: OtherCtx | null): PanelContent | null {
         </div>
       </Sheet>
     ),
+  };
+}
+
+/* ══ Nuova lezione teorica (REG-1006) ══════════════════════════════════ */
+
+/**
+ * La lezione teorica è un tipo a sé (pill «Teoria»): modulo unico come Guida e
+ * Gruppo, argomento dell'Aula facoltativo, presenti, ricorrenza settimanale.
+ */
+export function useNewTheory(c: OtherCtx | null): PanelContent | null {
+  const active = Boolean(c);
+  const [topic, setTopic] = React.useState<TheoryTopic | null>(null);
+  const [present, setPresent] = React.useState<string[]>([]);
+  const [pickOrder, setPickOrder] = React.useState<string[]>([]);
+  const [desc, setDesc] = React.useState("");
+  const [weeks, setWeeks] = React.useState(1);
+  const [sub, setSub] = React.useState<null | "quando" | "istruttore" | "argomento" | "presenti" | "nota">(null);
+  const [busy, setBusy] = React.useState(false);
+  const [err, setErr] = React.useState<string | null>(null);
+  const nameOrder = useStudentNameOrder();
+  // gli argomenti partono appena si apre il modulo: la sotto-pagina arriva già piena
+  const topics = useTheoryTopics(active);
+  React.useEffect(() => {
+    if (!active) return;
+    setTopic(null);
+    setPresent([]);
+    setDesc("");
+    setWeeks(1);
+    setSub(null);
+    setErr(null);
+  }, [active]);
+  React.useEffect(() => setErr(null), [c?.slot.startMin, c?.slot.endMin, c?.slot.day, c?.slot.instructorId]);
+  if (!c) return null;
+  const { boot, slot } = c;
+  const nameOf = (id: string) => {
+    const st = boot.students.find((x) => x.id === id);
+    return st ? formatStudentName(st, nameOrder) : "Allievo";
+  };
+
+  const create = async () => {
+    setBusy(true);
+    setErr(null);
+    const res = await createInstructorBlock({
+      instructorId: slot.instructorId,
+      startsAt: dateOf(slot.day, slot.startMin).toISOString(),
+      endsAt: dateOf(slot.day, slot.endMin).toISOString(),
+      reason: "theory_lesson",
+      description: desc.trim() || undefined,
+      recurring: weeks > 1,
+      recurringWeeks: weeks > 1 ? weeks : undefined,
+      studentIds: present.length ? present : undefined,
+      topicId: topic?.id ?? null,
+    });
+    const e = fail(res);
+    if (e) {
+      setBusy(false);
+      return setErr(e);
+    }
+    if (topic) void loadTheoryTopics(true);
+    await c.onChanged();
+    setBusy(false);
+    const id = (res as { data?: { id?: string } }).data?.id;
+    c.onCreated(
+      id
+        ? { key: `bl:${id}`, kind: "teoria", ids: [id], instructorId: slot.instructorId, day: slot.day, startMin: slot.startMin, endMin: slot.endMin, title: "Lezione teorica" }
+        : null,
+    );
+  };
+
+  let body: React.ReactNode;
+  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  else if (sub === "argomento")
+    body = (
+      <TopicStep
+        topics={topics}
+        value={topic?.id ?? null}
+        onBack={() => setSub(null)}
+        onPick={(t) => {
+          setTopic(t);
+          setSub(null);
+        }}
+      />
+    );
+  else if (sub === "presenti")
+    body = (
+      <>
+        <StepBack onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Presenti</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <StudentPicker list={theoryStudentList(boot, nameOrder, pickOrder)} value={present} onChange={setPresent} />
+        </div>
+      </>
+    );
+  else if (sub === "istruttore")
+    body = (
+      <>
+        <StepBack onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Istruttore</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          <PickList
+            items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))}
+            value={slot.instructorId}
+            onPick={(id) => {
+              c.onSlot({ ...slot, instructorId: id });
+              setSub(null);
+            }}
+          />
+        </div>
+      </>
+    );
+  else if (sub === "nota") body = <TextStep title="Nota" value={desc} onChange={setDesc} onBack={() => setSub(null)} />;
+  else
+    body = (
+      <>
+        {c.head}
+        <When c={c} durations={[60, 90, 120]} onOpen={() => setSub("quando")} />
+        <Rows>
+          <Row k="Istruttore" face={{ name: c.instructorName(slot.instructorId), color: instructorColor(slot.instructorId) }} onClick={() => setSub("istruttore")}>
+            {c.instructorName(slot.instructorId)}
+          </Row>
+          <Row k="Argomento" onClick={() => setSub("argomento")}>
+            <TopicValue topic={topic} />
+          </Row>
+          <Row
+            k="Presenti"
+            onClick={() => {
+              setPickOrder(present);
+              setSub("presenti");
+            }}
+          >
+            {presentLabel(present, nameOf) ?? <span className={s.muted}>Nessuno</span>}
+          </Row>
+          <Row k="Nota" onClick={() => setSub("nota")}>
+            {noteLabel(desc) ?? <span className={s.muted}>Facoltativa</span>}
+          </Row>
+        </Rows>
+        <RepeatPick value={weeks} options={WEEKS} onChange={setWeeks} />
+        {err && <p className={s.err}>{err}</p>}
+      </>
+    );
+
+  return {
+    key: `newT:${sub ?? ""}`,
+    body,
+    footer:
+      sub === "presenti" ? (
+        <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
+          {present.length ? `Fatto · ${present.length}` : "Fatto"}
+        </Btn>
+      ) : sub ? undefined : (
+        <Btn variant="primary" size="lg" block loading={busy} onClick={() => void create()}>
+          {weeks > 1 ? `Crea ${weeks} lezioni` : "Crea lezione"}
+        </Btn>
+      ),
   };
 }
 

@@ -107,6 +107,7 @@ import {
   BLOCK_REASONS,
 } from "./panel-kit";
 import { StudentPicker } from "./NewOthers";
+import { useTheoryLesson } from "./TheoryLessonPanel";
 import { cachedTheoryAttendance, loadTheoryAttendance, presentLabel, setTheoryAttendance, theoryStudentList } from "./theory-attendance";
 import type { TheoryLessonAttendance } from "@/lib/autoscuole/theory-attendance";
 import {
@@ -1468,7 +1469,7 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
             value={curReason}
             onChange={setReason}
             // la lezione teorica ha un suo flusso (titolo, ricorrenza): non si ottiene cambiando motivo a un blocco
-            options={REASONS.filter((r) => r.value !== "theory_lesson" || b.reason === "theory_lesson").map((r) => ({ value: r.value, label: r.label }))}
+            options={REASONS.filter((r) => r.value !== "theory_lesson").map((r) => ({ value: r.value, label: r.label }))}
           />
         </div>
       )}
@@ -1629,7 +1630,9 @@ export function AgendaPanel({
   const exam = useExam(ctx && kind === "esame" ? ctx : null);
   const group = useGroup(ctx && kind === "gruppo" ? ctx : null);
   const cancelled = useCancelled(ctx && kind === "annullata" ? ctx : null);
-  const block = useBlock(ctx && (kind === "blocco" || kind === "teoria") ? ctx : null);
+  const block = useBlock(ctx && kind === "blocco" ? ctx : null);
+  // REG-1006: la lezione teorica ha il suo pannello (niente «Motivo»)
+  const theory = useTheoryLesson(ctx && kind === "teoria" ? ctx : null);
   const move = useMove(
     state?.mode === "move" && boot
       ? {
@@ -1677,7 +1680,7 @@ export function AgendaPanel({
         }
       : null,
   );
-  const content = guide ?? exam ?? group ?? cancelled ?? block ?? move ?? create ?? request ?? lateContent;
+  const content = guide ?? exam ?? group ?? cancelled ?? block ?? theory ?? move ?? create ?? request ?? lateContent;
 
   // il blocco può sparire (annullato, eliminato, settimana cambiata): il pannello si chiude
   const open = Boolean(state && content);

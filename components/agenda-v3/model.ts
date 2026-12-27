@@ -106,8 +106,11 @@ export type GridBlock = {
   peopleList?: string[];
   /** Guide moto (singole e di gruppo): «birilli» / «strada», riga sempre visibile. */
   motoType?: MotoLessonType | null;
-  /** Esami (REG-1005): la teoria ha il segno del libro accanto al titolo. */
+  /** Esami (REG-1005): teoria o guida (REG-1006: senza segni, solo la tinta). */
   examKind?: ExamKind;
+  /** Lezione teorica (REG-1006): argomento sotto il titolo, presenti in coda all'orario. */
+  topic?: string | null;
+  tail?: string | null;
   /** Conflitto con un allievo (REG-1005): «Antonio S. è in guida fino alle 20:30». Solo avviso. */
   warn?: string | null;
   lane: number;
@@ -528,16 +531,29 @@ export function buildWeekModel(
 
   /* eventi bloccanti (già uno per ricorrenza) */
   for (const raw of commitments ? [] : boot.instructorBlocks ?? []) {
-    const b = raw as { id: string; instructorId: string; startsAt: string; endsAt: string; reason: string | null };
+    const b = raw as {
+      id: string;
+      instructorId: string;
+      startsAt: string;
+      endsAt: string;
+      reason: string | null;
+      topic?: { title: string } | null;
+      presentCount?: number;
+    };
     const label = blockReasonLabel(b.reason);
+    const theory = b.reason === "theory_lesson";
+    const present = b.presentCount ?? 0;
     place([b.instructorId], toDate(b.startsAt), toDate(b.endsAt), (s, e, whole) => ({
       key: `bl:${b.id}`,
-      kind: b.reason === "theory_lesson" ? "teoria" : "blocco",
+      kind: theory ? "teoria" : "blocco",
       title: label,
-      titleShort: label,
+      titleShort: theory ? "Teoria" : label,
       range: rangeLabel(s, e, whole),
       startLabel: whole ? "Tutto il giorno" : hm(s),
       appointmentIds: [],
+      ...(theory
+        ? { topic: b.topic?.title ?? null, tail: present ? `${present} ${present === 1 ? "presente" : "presenti"}` : null }
+        : null),
     }));
   }
 

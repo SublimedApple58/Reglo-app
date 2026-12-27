@@ -1158,13 +1158,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.evSign {
-  display: inline-block;
-  width: 14px;
-  height: 14px;
-  margin: -2px 3px 0 0;
-  vertical-align: middle;
-  color: #6d4fd8;
+.evTopic {
+  font-size: 13px;
+  line-height: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .evS {
   font-size: 13px;
@@ -1287,8 +1286,18 @@
 .kBlocco .evS {
   color: var(--ink2);
 }
+/* lezione teorica (REG-1006, variante C1): tinta lime tenue piena, testo verde scuro del brand.
+   Mai accanto al nero: niente bordi né segni scuri. */
 .kTeoria {
-  background: #e6e6e6;
+  --t: color-mix(in srgb, var(--brand) 70%, #5a7a20);
+  --teoria-ink: var(--brand-on);
+  background: color-mix(in srgb, var(--brand) 38%, #fff);
+  color: var(--teoria-ink);
+}
+.kTeoria .evS,
+.kTeoria .evD,
+.kTeoria .evTopic {
+  color: color-mix(in srgb, var(--teoria-ink) 82%, #fff);
 }
 /* proposta e fuori orario: il tratteggio è un'informazione, leggero e in tinta */
 .kProposta {
@@ -2241,4 +2250,79 @@ button.seatHead {
 .wfChipOn:hover {
   background: var(--ink);
   color: #fff;
+}
+
+/* ── REG-1006: argomento della lezione teorica ─────────────────────────────
+   righe ariose come le righe Profilo di Airbnb: 72 px, icona 3D nuda 36 px,
+   16 px tra icona e testo, 2 px tra titolo e sottotitolo, 32 px tra le sezioni */
+.topicIco {
+  flex: none;
+  object-fit: contain;
+  user-select: none;
+}
+.topicVal {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.topicValT {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topicList {
+  margin-top: 12px;
+}
+.topicSec {
+  margin: 32px 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--ink2);
+}
+.topicIt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease);
+}
+.topicIt:active {
+  opacity: 0.6;
+}
+.topicTx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.topicT {
+  font-size: 16px;
+  line-height: 20px;
+}
+.topicIt[aria-pressed="true"] .topicT {
+  font-weight: 600;
+}
+.topicS {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topicTick {
+  flex: none;
+  color: var(--ink);
 }
