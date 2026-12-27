@@ -29,6 +29,26 @@ argomento dell'Aula collegato (facoltativo, modificabile dopo).
 - 27/12: tinta C1 LIME approvata. Pannello approvato con: lista argomenti ariosa (righe tipo Profilo Airbnb), icona NUDA senza quadratino (anche riga Argomento e «Nessun argomento» senza riquadro). Via allo sviluppo Fasi 2-4 di fila + 2 catture staging + spec mobile.
 - Fatto Fase 2: migrazione `20261227200000_theory_lesson_topic` (applicata a mano su dev + resolve), `topicId` in create/update (solo lezioni, tema TOPIC verificato), `theoryReasonChangeError`, bootstrap agenda con `topic {id,title,chapterNumber,chapterTitle}` + `presentCount`, GET instructor-blocks con `topic`, nuovo `GET /api/autoscuole/theory-lessons/topics` → `{recent, all}`; test `tests/unit/theory-lesson-topics.test.ts, components/agenda-v3/{model.ts,Grid.tsx,agenda.module.css,NewPanel.tsx,NewOthers.tsx,DetailPanel.tsx,TheoryLessonPanel.tsx,theory-topic.tsx}`.
 - Fatto Fase 3: blocco lime C1 (`.kTeoria`, titolo, argomento `.evTopic`, «N presenti» in coda all'orario), libro tolto dall'esame di teoria, pill «Teoria» (`useNewTheory`, modulo unico), «Lezione teorica» tolta da Blocco, pannello `TheoryLessonPanel.tsx` (Quando + orario, Istruttore solo titolare, Argomento, Presenti, Nota; Salva + «Elimina lezione»), sotto-pagina `theory-topic.tsx` ariosa con icona nuda. Backend: `instructorId` nella PATCH (solo lezioni, solo titolare/admin, conflitti sul nuovo istruttore).
-- In corso: Fase 4 (docs, spec mobile, staging, catture).
+- Fatto Fase 4: docs (lezione-teorica.md, INDEX, impact-map), staging `a1ca828c` (Vercel success) + `migrate:staging` applicata, catture `5-staging-blocco-agenda.png` e `6-staging-argomento.png`, spec mobile qui sotto.
+- Prossimo passo: QA di Tiziano su staging; prod solo col suo via, DOPO REG-1005 (cherry-pick dei soli commit REG-1006 + `migrate:prod`; nessun job Trigger.dev toccato).
 - Decisioni: vedi sopra.
 - File toccati: prisma/schema.prisma, migrazione, lib/actions/autoscuole.actions.ts, lib/autoscuole/theory-lesson-topics.ts, app/api/autoscuole/theory-lessons/topics/route.ts, app/api/autoscuole/instructor-blocks/route.ts, tests/unit/theory-lesson-topics.test.ts, components/agenda-v3/{model.ts,Grid.tsx,agenda.module.css,NewPanel.tsx,NewOthers.tsx,DetailPanel.tsx,TheoryLessonPanel.tsx,theory-topic.tsx}
+
+## Spec mobile (per l'altra chat, non toccata da qui)
+**API** (su staging da `a1ca828c`):
+- `GET /api/autoscuole/theory-lessons/topics` (staff) → `{ recent: Topic[], all: Topic[] }`, `Topic = { id, title, chapterNumber, chapterTitle, lastLessonAt? }`. `recent` = ultimi 5 temi usati nelle lezioni dell'autoscuola.
+- `POST /api/autoscuole/instructor-blocks`: nuovo `topicId?: uuid | null` (solo con `reason: "theory_lesson"`, altrimenti 400).
+- `PATCH /api/autoscuole/instructor-blocks/[id]`: nuovo `topicId?: uuid | null` (null toglie) e `instructorId?: uuid` (solo lezioni teoriche, solo titolare/admin). Mandare `reason` che cambia tipo (lezione ↔ altro) ora dà errore: l'app oggi non lo fa (ok).
+- `GET /api/autoscuole/instructor-blocks`: ogni blocco ha `topicId` e `topic: { id, title, chapter: { chapterNumber, description } } | null`.
+- Icona dell'argomento = icona del capitolo: già nell'app (`CHAPTER_ICONS` di `TopicListScreen`, `assets/icons/chapters/chapter-NN.png`) per `chapterNumber`.
+
+**Comportamento**:
+- La lezione teorica è un tipo a sé: si crea come tipo proprio (non più «Blocco → Lezione teorica»), il tipo non si cambia dopo.
+- Argomento facoltativo, mai obbligatorio, cambiabile quando si vuole; «Nessun argomento» lo toglie.
+- Nel foglio della lezione: Quando (+ orario), Istruttore (cambiabile solo dal titolare), Argomento, Presenti, Nota; niente «Motivo». Come oggi su app: tutto in attesa, un solo «Salva» (una PATCH).
+- Scelta argomento: pagina con ricerca sempre aperta, «Nessun argomento», «Fatti di recente» (sottotitolo «capitolo · fatto il 21 dicembre»), «Tutti gli argomenti» (sottotitolo = capitolo).
+
+**Aspetto**:
+- In agenda: tinta lime tenue piena (`brandSoft`/lime ~38% su bianco), testo verde scuro `V2.onBrand`, nessuna icona, nessun bordo scuro. Titolo «Lezione teorica», sotto l'argomento, poi «orario · N presenti».
+- Esame di teoria: via il libro (resta la tinta viola).
+- Righe argomento: icona 3D nuda (senza riquadro grigio) 36, 16 pt tra icona e testo, titolo 16 / sottotitolo 14 grigio con 2 pt fra loro, riga ≥ 72, 32 pt tra le sezioni; nel riepilogo icona 28 accanto al titolo. Freccia indietro nuda (`BackArrow`).
