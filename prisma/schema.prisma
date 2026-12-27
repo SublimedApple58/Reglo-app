@@ -1175,20 +1175,24 @@ model AutoscuolaInstructorBlock {
   reason            String?
   description       String?
   recurrenceGroupId String?  @db.Uuid
-  /// REG-1006: argomento di teoria della lezione (solo `reason = "theory_lesson"`), facoltativo.
+  /// REG-1006: primo giro (tema dell'Aula), sostituito da `chapterId`: non più scritto né letto.
   topicId           String?  @db.Uuid
+  /// REG-1006: argomento della lezione = CAPITOLO ministeriale (solo `reason = "theory_lesson"`), facoltativo.
+  chapterId         String?  @db.Uuid
   createdAt         DateTime @default(now()) @db.Timestamp(6)
   updatedAt         DateTime @updatedAt
 
-  company    Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  instructor AutoscuolaInstructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
-  topic      QuizTheoryTopic?     @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  company    Company                      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  instructor AutoscuolaInstructor         @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  topic      QuizTheoryTopic?             @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  chapter    QuizChapter?                 @relation(fields: [chapterId], references: [id], onDelete: SetNull)
   attendance AutoscuolaTheoryAttendance[]
 
   @@index([companyId, instructorId, startsAt])
   @@index([instructorId, startsAt])
   @@index([recurrenceGroupId])
   @@index([topicId])
+  @@index([chapterId])
 }
 
 /// REG-1004 — presenze degli allievi a una lezione teorica (blocco `reason = "theory_lesson"`).
@@ -2031,11 +2035,12 @@ model QuizChapter {
   description   String
   createdAt     DateTime @default(now()) @db.Timestamp(6)
 
-  questions    QuizQuestion[]
-  sessions     QuizSession[]
-  schede       QuizScheda[]
-  arguments    QuizArgument[]
-  theoryTopics QuizTheoryTopic[]
+  questions     QuizQuestion[]
+  sessions      QuizSession[]
+  schede        QuizScheda[]
+  arguments     QuizArgument[]
+  theoryTopics  QuizTheoryTopic[]
+  theoryLessons AutoscuolaInstructorBlock[]
 }
 
 model QuizScheda {
@@ -3484,9 +3489,9 @@ model QuizTheoryTopic {
   createdAt          DateTime            @default(now()) @db.Timestamp(6)
   updatedAt          DateTime            @updatedAt
 
-  chapter          QuizChapter              @relation(fields: [chapterId], references: [id])
-  publishedVersion QuizTheoryVersion?       @relation("QuizTheoryTopicPublished", fields: [publishedVersionId], references: [id], onDelete: SetNull)
-  versions         QuizTheoryVersion[]      @relation("QuizTheoryTopicVersions")
+  chapter          QuizChapter                 @relation(fields: [chapterId], references: [id])
+  publishedVersion QuizTheoryVersion?          @relation("QuizTheoryTopicPublished", fields: [publishedVersionId], references: [id], onDelete: SetNull)
+  versions         QuizTheoryVersion[]         @relation("QuizTheoryTopicVersions")
   arguments        QuizArgument[]
   companyCopies    QuizTheoryCompanyTopic[]
   quizSessions     QuizSession[]

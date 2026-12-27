@@ -537,7 +537,7 @@ export function buildWeekModel(
       startsAt: string;
       endsAt: string;
       reason: string | null;
-      topic?: { title: string } | null;
+      chapter?: { title: string } | null;
       presentCount?: number;
     };
     const label = blockReasonLabel(b.reason);
@@ -552,7 +552,7 @@ export function buildWeekModel(
       startLabel: whole ? "Tutto il giorno" : hm(s),
       appointmentIds: [],
       ...(theory
-        ? { topic: b.topic?.title ?? null, tail: present ? `${present} ${present === 1 ? "presente" : "presenti"}` : null }
+        ? { topic: b.chapter?.title ?? null, tail: present ? `${present} ${present === 1 ? "presente" : "presenti"}` : null }
         : null),
     }));
   }

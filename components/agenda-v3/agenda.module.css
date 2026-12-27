@@ -1291,7 +1291,13 @@
 .kTeoria {
   --t: color-mix(in srgb, var(--brand) 70%, #5a7a20);
   --teoria-ink: var(--brand-on);
-  background: color-mix(in srgb, var(--brand) 38%, #fff);
+  /* REG-1006 variante B (Tiziano 27/12): righe diagonali lime sottilissime su lime tenue,
+     da «evento speciale»; uguali in Giorno, Settimana e nei blocchi corti. */
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand) 72%, #fff) 0 1.5px,
+    color-mix(in srgb, var(--brand) 32%, #fff) 1.5px 8px
+  );
   color: var(--teoria-ink);
 }
 .kTeoria .evS,

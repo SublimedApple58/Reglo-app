@@ -22,7 +22,7 @@ import { TimeAndDuration, dayLabel } from "./WhenFields";
 import { StudentPicker } from "./NewOthers";
 import { PickList, StepBack, TextStep, fail, noteLabel, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
 import { cachedTheoryAttendance, loadTheoryAttendance, presentLabel, setTheoryAttendance, theoryStudentList } from "./theory-attendance";
-import { TopicStep, TopicValue, loadTheoryTopics, useTheoryTopics, type TheoryTopic } from "./theory-topic";
+import { ChapterStep, ChapterValue, loadTheoryChapters, useTheoryChapters, type TheoryChapter } from "./theory-chapter";
 
 export type TheoryCtx = {
   boot: Boot;
@@ -39,7 +39,7 @@ type Lesson = {
   endsAt: string;
   description?: string | null;
   recurrenceGroupId?: string | null;
-  topic?: { id: string; title: string; chapterNumber: number; chapterTitle: string } | null;
+  chapter?: { id: string; chapterNumber: number; title: string } | null;
 };
 
 const minOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
@@ -57,7 +57,7 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const company = useAtomValue(companyAtom);
   const canPickInstructor = company?.role === "admin" || isOwner(company?.autoscuolaRole ?? null);
   const [when, setWhen] = React.useState<Slot | undefined>(undefined);
-  const [topic, setTopic] = React.useState<TheoryTopic | null | undefined>(undefined);
+  const [topic, setTopic] = React.useState<TheoryChapter | null | undefined>(undefined);
   const [desc, setDesc] = React.useState<string | undefined>(undefined);
   const [present, setPresent] = React.useState<string[] | undefined>(undefined);
   const [att, setAtt] = React.useState<TheoryLessonAttendance | null | undefined>(undefined);
@@ -67,7 +67,7 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const [err, setErr] = React.useState<string | null>(null);
   const [delOpen, setDelOpen] = React.useState(false);
   const [delScope, setDelScope] = React.useState<"one" | "all">("one");
-  const topics = useTheoryTopics(Boolean(b));
+  const topics = useTheoryChapters(Boolean(b));
   React.useEffect(() => {
     setWhen(undefined);
     setTopic(undefined);
@@ -93,10 +93,8 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const slotChanged = !sameSlot(slot, base);
   const insChanged = slot.instructorId !== base.instructorId;
   const timeChanged = slot.day !== base.day || slot.startMin !== base.startMin || slot.endMin !== base.endMin;
-  const curTopicRaw = topic === undefined ? b.topic ?? null : topic;
-  // la miniatura del tema arriva con l'elenco degli argomenti (già letto all'apertura)
-  const curTopic = curTopicRaw && { ...curTopicRaw, coverUrl: topics?.all.find((t) => t.id === curTopicRaw.id)?.coverUrl ?? null };
-  const topicChanged = topic !== undefined && (topic?.id ?? null) !== (b.topic?.id ?? null);
+  const curTopic = topic === undefined ? b.chapter ?? null : topic;
+  const topicChanged = topic !== undefined && (topic?.id ?? null) !== (b.chapter?.id ?? null);
   const curDesc = desc ?? b.description ?? "";
   const descChanged = desc !== undefined && desc.trim() !== (b.description ?? "").trim();
   const stored = att?.rows.map((r) => r.studentId) ?? [];
@@ -121,7 +119,7 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
         blockId: b.id,
         ...(timeChanged ? { startsAt: dateOf(slot.day, slot.startMin).toISOString(), endsAt: dateOf(slot.day, slot.endMin).toISOString() } : {}),
         ...(insChanged ? { instructorId: slot.instructorId } : {}),
-        ...(topicChanged ? { topicId: topic?.id ?? null } : {}),
+        ...(topicChanged ? { chapterId: topic?.id ?? null } : {}),
         ...(descChanged ? { description: (desc ?? "").trim() || null } : {}),
         ...(presentDirty ? { studentIds: curPresent } : {}),
       }),
@@ -131,7 +129,7 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
       setTheoryAttendance(b.id, fresh);
       setAtt(fresh);
     }
-    if (!e && topicChanged) void loadTheoryTopics(true);
+    if (!e && topicChanged) void loadTheoryChapters(true);
     if (!e) await ctx.onChanged();
     setBusy(null);
     if (e) return setErr(e);
@@ -145,8 +143,8 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => setWhen(x)} />;
   else if (sub === "argomento")
     body = (
-      <TopicStep
-        topics={topics}
+      <ChapterStep
+        chapters={topics}
         value={curTopic?.id ?? null}
         onBack={() => setSub(null)}
         onPick={(t) => {
@@ -200,7 +198,7 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
             {insName}
           </Row>
           <Row k="Argomento" onClick={() => setSub("argomento")}>
-            <TopicValue topic={curTopic} />
+            <ChapterValue chapter={curTopic} />
           </Row>
           <Row
             k="Presenti"

@@ -77,7 +77,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Instructor Absences**: stesso modello/rendering (`blockTint`/`formatBlockReason`) ma NON è un'assenza (niente cancellazione guide)
 - → **Creazione**: solo web (`AutoscuoleAgendaPage` menu ＋ + popover veloce, `blockKind`), riusa `createInstructorBlock`
 - → **Mobile**: visualizza + crea (istruttore per sé); dot calendario indaco; `weeklyAgenda.ts` `BLOCK_PRESENTATION.theory`
-- → **Reglo Aula / temi di teoria** (REG-1006): `topicId` → `QuizTheoryTopic` (facoltativo, `SetNull`); icona del capitolo `quizChapterIconSrc`; elenco `GET /api/autoscuole/theory-lessons/topics`
+- → **Quiz / capitoli** (REG-1006): argomento della lezione = `chapterId` → `QuizChapter` (facoltativo, `SetNull`); icona del capitolo `quizChapterIconSrc`; elenco `GET /api/autoscuole/theory-lessons/chapters`
 - → **Presenze teoria** (REG-1004): `presentCount` nel bootstrap agenda per la riga «N presenti» del blocco
 - → **Agenda v3** (REG-1006): tipo a sé (`kind "teoria"`, pill «Teoria», `TheoryLessonPanel`); `updateInstructorBlock` rifiuta il cambio di tipo (`theoryReasonChangeError`)
 
