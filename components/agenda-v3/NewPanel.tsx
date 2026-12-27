@@ -30,10 +30,10 @@ import { cn } from "@/lib/utils";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { KindTop } from "./KindSwitch";
-import { StepDetails } from "./WhenFields";
+import { RepeatPick, StepDetails } from "./WhenFields";
 import { useNewBlock, useNewExam, useNewGroup, type OtherCtx } from "./NewOthers";
 import { loadLocations, useOnce, type Location } from "./detail-data";
-import { Back, TextStep, noteLabel, repeatItems, repeatLabel, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
+import { Back, TextStep, noteLabel, DAY_LONG, LESSON_TYPES, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type NewType = "guida" | "gruppo" | "esame" | "blocco";
 export type NewSeed = {
@@ -71,7 +71,7 @@ const slotLabel = (x: Slot) => {
   return `${DAY_LONG[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}, ${hm(x.startMin)} – ${hm(x.endMin)}`;
 };
 
-type Sub = null | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto" | "ripeti" | "nota";
+type Sub = null | "quando" | "istruttore" | "veicolo" | "seguito" | "tipo" | "luogo" | "moto" | "nota";
 type Ask = { title: string; text: string; cta: string; resolve: (ok: boolean) => void };
 
 /** Il segmentato in cima: cambia il modulo senza chiudere il pannello. */
@@ -426,22 +426,14 @@ export function useNew(c: NewCtx | null): PanelContent | null {
         </div>
       </>
     );
-  } else if (sub === "ripeti") {
-    body = pick(
-      <PickList
-        items={repeatItems([2, 4, 6, 8])}
-        value={String(weeks)}
-        onPick={(v) => {
-          setWeeks(Number(v));
-          setSub(null);
-        }}
-      />,
-      "Ripeti",
-    );
   } else if (sub === "nota") {
     body = <TextStep title="Nota" value={notes} onChange={setNotes} onBack={() => setSub(null)} maxLength={1000} />;
   } else if (sub === "quando") {
-    body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })} />;
+    body = (
+      <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => c.onSeed({ ...seed, slot: x })}>
+        <RepeatPick value={weeks} options={[2, 4, 6, 8]} onChange={setWeeks} />
+      </WhenPicker>
+    );
   } else if (sub === "istruttore") {
     body = pick(
       <PickList
@@ -543,6 +535,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
         onDay={() => setSub("quando")}
         onPick={(x) => c.onSeed({ ...seed, slot: x })}
         durations={lessonDurations(boot, slot.instructorId)}
+        repeat={weeks}
         note={
           <>
             {c.isOutside(slot) && <p className={s.who}>Fuori dalla disponibilità di {c.instructorName(slot.instructorId)}.</p>}
@@ -585,9 +578,6 @@ export function useNew(c: NewCtx | null): PanelContent | null {
               {locationId ? locName : <span className={s.muted}>Da scegliere</span>}
             </Row>
           )}
-          <Row k="Ripeti" onClick={() => setSub("ripeti")}>
-            {weeks > 1 ? repeatLabel(weeks) : <span className={s.muted}>No</span>}
-          </Row>
           <Row k="Nota" onClick={() => setSub("nota")}>
             {noteLabel(notes) ?? <span className={s.muted}>Facoltativa</span>}
           </Row>

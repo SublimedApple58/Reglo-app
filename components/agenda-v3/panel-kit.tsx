@@ -166,12 +166,6 @@ export function TextStep({ title, value, onChange, onBack, maxLength = 500 }: { 
   );
 }
 
-/** «Ripeti» come riga: 1 = solo questa. */
-export const repeatLabel = (weeks: number) => (weeks > 1 ? `Ogni settimana, ${weeks} sett.` : "No");
-export const repeatItems = (options: readonly number[]) => [
-  { value: "1", label: "Non ripetere" },
-  ...options.map((w) => ({ value: String(w), label: `Ogni settimana, per ${w} settimane` })),
-];
 /** Testo corto di una nota nella sua riga. */
 export const noteLabel = (v: string) => {
   const t = v.trim().replace(/\s+/g, " ");

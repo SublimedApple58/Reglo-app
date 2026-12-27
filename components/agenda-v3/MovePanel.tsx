@@ -254,7 +254,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
 }
 
 /** Sotto-vista «Quando»: solo il giorno, sul calendario (l'orario sta nel modulo). */
-export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario" }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string }) {
+export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario", children }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string; children?: React.ReactNode }) {
   return (
     <>
       <Back onClick={onBack} />
@@ -262,6 +262,7 @@ export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario" }: { s
       <div className={s.sec} style={{ marginTop: 12 }}>
         <WhenFields slot={slot} onPick={onPick} />
       </div>
+      {children}
     </>
   );
 }

@@ -6,6 +6,7 @@ import { Row, Rows, styles as s } from "./kit";
 import { hm } from "./model";
 import type { Slot } from "./Grid";
 import { TimePickerInput } from "@/components/ui/time-picker";
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DAY_LONG, MONTHS, durLabel, pad } from "./panel-kit";
 
 /**
@@ -48,6 +49,7 @@ export function StepDetails({
   onPick,
   durations,
   note,
+  repeat,
   children,
 }: {
   title: string;
@@ -56,6 +58,8 @@ export function StepDetails({
   onDay: () => void;
   onPick: (x: Slot) => void;
   durations?: number[];
+  /** Settimane di ripetizione (si scelgono nella pagina «Quando», sotto il calendario). */
+  repeat?: number;
   /** Avvisi sotto l'orario (fuori disponibilità, allievo già impegnato). */
   note?: React.ReactNode;
   children: React.ReactNode;
@@ -69,6 +73,7 @@ export function StepDetails({
         </Row>
         <Row k="Quando" onClick={onDay}>
           {dayLabel(slot.day)}
+          {repeat && repeat > 1 ? `, per ${repeat} settimane` : ""}
         </Row>
       </Rows>
       <div style={{ marginTop: 16 }}>
@@ -76,6 +81,21 @@ export function StepDetails({
       </div>
       {note}
       {children}
+    </div>
+  );
+}
+
+/** «Ripeti ogni settimana» nella pagina «Quando», sotto il calendario: 1 = solo questa. */
+export function RepeatPick({ value, options, onChange }: { value: number; options: readonly number[]; onChange: (weeks: number) => void }) {
+  return (
+    <div className={s.sec}>
+      <p className={s.lbl}>Ripeti ogni settimana</p>
+      <SegmentedControl
+        fluid
+        value={String(value)}
+        onChange={(v) => onChange(Number(v))}
+        options={[{ value: "1", label: "No" }, ...options.map((w) => ({ value: String(w), label: `${w} sett.` }))]}
+      />
     </div>
   );
 }
