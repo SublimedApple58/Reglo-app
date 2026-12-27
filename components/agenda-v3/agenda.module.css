@@ -2131,6 +2131,24 @@ button.seatHead {
   font-weight: 600;
   box-shadow: none;
 }
+/* intervallo di giorni: banda lime tenue fra i due giorni pieni */
+.wfDayIn {
+  background: color-mix(in srgb, var(--brand) 32%, #fff);
+}
+.wfDayFrom {
+  background: linear-gradient(90deg, transparent 50%, color-mix(in srgb, var(--brand) 32%, #fff) 50%);
+}
+.wfDayTo {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 32%, #fff) 50%, transparent 50%);
+}
+.wfDay {
+  transition: background 200ms var(--ease);
+}
+.wfRangeTxt {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--ink2);
+}
 /* step 2 dei pannelli «Nuovo»: più fitto, sta senza scorrere a 1440×900 */
 .stepForm .row {
   min-height: 56px;

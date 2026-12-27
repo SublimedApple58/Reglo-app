@@ -100,6 +100,36 @@ export function RepeatPick({ value, options, onChange }: { value: number; option
   );
 }
 
+/**
+ * Intervallo di giorni interi (ferie, malattia, chiusura dell'autoscuola):
+ * primo tocco = primo giorno, secondo tocco = ultimo; i giorni in mezzo si
+ * colorano. Un tocco prima del primo giorno ricomincia da lì.
+ */
+export function DayRange({ from, to, onChange }: { from: string; to: string; onChange: (from: string, to: string) => void }) {
+  const [pickEnd, setPickEnd] = React.useState(false);
+  const days = Math.round((Date.parse(to) - Date.parse(from)) / 86400000) + 1;
+  return (
+    <>
+      <MonthGrid
+        value={from}
+        to={to}
+        onPick={(d) => {
+          if (pickEnd && d >= from) {
+            onChange(from, d);
+            setPickEnd(false);
+          } else {
+            onChange(d, d);
+            setPickEnd(true);
+          }
+        }}
+      />
+      <p className={cn(s.wfRangeTxt, s.num)}>
+        {days === 1 ? `${dayLabel(from)}, giornata intera` : `Dal ${dayLabel(from)} al ${dayLabel(to)} · ${days} giorni`}
+      </p>
+    </>
+  );
+}
+
 /** Il giorno sul calendario (sotto-vista «Quando» e pannello «Sposta»). */
 export function WhenFields({ slot, onPick }: { slot: Slot; onPick: (x: Slot) => void }) {
   return <MonthGrid value={slot.day} onPick={(day) => onPick({ ...slot, day })} />;
@@ -178,7 +208,7 @@ function DurationChips({ slot, onPick, durations }: { slot: Slot; onPick: (x: Sl
 
 /* ── calendario ───────────────────────────────────────────────────────── */
 
-function MonthGrid({ value, onPick }: { value: string; onPick: (day: string) => void }) {
+function MonthGrid({ value, to, onPick }: { value: string; /** Fine di un intervallo di giorni (ferie, chiusure). */ to?: string; onPick: (day: string) => void }) {
   const [vy, vm] = value.split("-").map(Number);
   const [view, setView] = React.useState({ y: vy, m: vm - 1 });
   // il giorno scelto da fuori (trascinamento sulla griglia) riporta il mese in vista
@@ -226,9 +256,23 @@ function MonthGrid({ value, onPick }: { value: string; onPick: (day: string) => 
         {cells.map((d, i) => {
           if (d === null) return <span key={`e${i}`} />;
           const iso = isoOf(view.y, view.m, d);
-          const on = iso === value;
+          const end = to ?? value;
+          const on = iso === value || iso === end;
+          const span = end > value;
           return (
-            <button key={iso} type="button" className={cn(s.wfDay, on && s.wfDayOn)} aria-pressed={on} onClick={() => onPick(iso)}>
+            <button
+              key={iso}
+              type="button"
+              className={cn(
+                s.wfDay,
+                on && s.wfDayOn,
+                span && iso > value && iso < end && s.wfDayIn,
+                span && iso === value && s.wfDayFrom,
+                span && iso === end && s.wfDayTo,
+              )}
+              aria-pressed={on}
+              onClick={() => onPick(iso)}
+            >
               <span className={s.num}>{d}</span>
             </button>
           );
