@@ -102,6 +102,7 @@ import {
 } from "@/lib/autoscuole/cache";
 import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
 import { replaceTheoryAttendance, THEORY_LESSON_REASON } from "@/lib/autoscuole/theory-attendance";
+import { theoryReasonChangeError } from "@/lib/autoscuole/theory-lesson-topics";
 import {
   CONCLUDED_INSTRUCTOR_CHANGE_DAYS,
   isConcludedForInstructorChange,
@@ -1654,6 +1655,9 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           reason: true,
           description: true,
           recurrenceGroupId: true,
+          // REG-1006: argomento e quanti presenti, per il blocco in agenda.
+          topic: { select: { id: true, title: true, chapter: { select: { chapterNumber: true, description: true } } } },
+          _count: { select: { attendance: { where: { status: "present" } } } },
           createdAt: true,
           updatedAt: true,
         },
@@ -1970,7 +1974,15 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
         groupLessonsEnabled: agendaGroupLessonsEnabled,
         followCarRules: agendaFollowCarRules,
         bookingDurations: agendaBookingDurations,
-        instructorBlocks,
+        // REG-1006: argomento appiattito + presenti confermati della lezione teorica.
+        instructorBlocks: instructorBlocks.map(({ topic, _count, ...b }) => ({
+          ...b,
+          topicId: topic?.id ?? null,
+          topic: topic
+            ? { id: topic.id, title: topic.title, chapterNumber: topic.chapter.chapterNumber, chapterTitle: topic.chapter.description }
+            : null,
+          presentCount: _count.attendance,
+        })),
         holidays: holidays.map((h) => ({
           date: h.date.toISOString(),
           label: h.label,
@@ -9272,7 +9284,15 @@ const createInstructorBlockSchema = z.object({
   recurringWeeks: z.number().int().min(2).max(52).optional(),
   /** REG-1004: presenti della lezione teorica (solo sulla prima occorrenza). */
   studentIds: z.array(z.string().uuid()).max(500).optional(),
+  /** REG-1006: argomento di teoria (solo lezioni teoriche), facoltativo. */
+  topicId: z.string().uuid().nullable().optional(),
 });
+
+/** REG-1006: l'argomento esiste ed è un tema di teoria (TOPIC)? */
+async function theoryTopicExists(topicId: string) {
+  const t = await prisma.quizTheoryTopic.findFirst({ where: { id: topicId, kind: "TOPIC" }, select: { id: true } });
+  return Boolean(t);
+}
 
 export async function createInstructorBlock(
   input: z.infer<typeof createInstructorBlockSchema>,
@@ -9281,6 +9301,12 @@ export async function createInstructorBlock(
     const { membership } = await requireServiceAccess("AUTOSCUOLE");
     const payload = createInstructorBlockSchema.parse(input);
     const isOwnerOrAdmin = membership.role === "admin" || isOwner(membership.autoscuolaRole);
+    if (payload.topicId && payload.reason !== THEORY_LESSON_REASON) {
+      return { success: false as const, message: "L'argomento si sceglie solo per una lezione teorica." };
+    }
+    if (payload.topicId && !(await theoryTopicExists(payload.topicId))) {
+      return { success: false as const, message: "Argomento non trovato." };
+    }
 
     let resolvedInstructorId = payload.instructorId;
 
@@ -9404,6 +9430,7 @@ export async function createInstructorBlock(
             endsAt: new Date(endsAt.getTime() + i * WEEK_MS),
             reason: payload.reason ?? null,
             description: payload.description?.trim() || null,
+            topicId: payload.reason === THEORY_LESSON_REASON ? payload.topicId ?? null : null,
             recurrenceGroupId,
           },
         }),
@@ -9436,6 +9463,8 @@ const updateInstructorBlockSchema = z.object({
   description: z.string().max(500).nullable().optional(),
   /** REG-1004: presenti della lezione teorica (sostituzione completa). */
   studentIds: z.array(z.string().uuid()).max(500).optional(),
+  /** REG-1006: argomento della lezione teorica; null lo toglie. */
+  topicId: z.string().uuid().nullable().optional(),
 });
 
 /**
@@ -9456,6 +9485,20 @@ export async function updateInstructorBlock(
     });
     if (!block) {
       return { success: false as const, message: "Blocco non trovato." };
+    }
+
+    // REG-1006: la lezione teorica è un tipo a sé. Il motivo non si cambia:
+    // una lezione resta lezione e un blocco non diventa lezione.
+    const isTheory = block.reason === THEORY_LESSON_REASON;
+    const reasonError = theoryReasonChangeError(block.reason, payload.reason);
+    if (reasonError) return { success: false as const, message: reasonError };
+    if (payload.topicId !== undefined && payload.topicId !== null) {
+      if (!isTheory) {
+        return { success: false as const, message: "L'argomento si sceglie solo per una lezione teorica." };
+      }
+      if (!(await theoryTopicExists(payload.topicId))) {
+        return { success: false as const, message: "Argomento non trovato." };
+      }
     }
 
     // Gli istruttori possono modificare solo i propri blocchi.
@@ -9546,6 +9589,7 @@ export async function updateInstructorBlock(
         ...(payload.description !== undefined
           ? { description: (payload.description ?? "").trim() || null }
           : {}),
+        ...(payload.topicId !== undefined && isTheory ? { topicId: payload.topicId } : {}),
       },
     });
 
