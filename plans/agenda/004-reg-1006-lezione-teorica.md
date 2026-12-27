@@ -25,6 +25,7 @@ argomento dell'Aula collegato (facoltativo, modificabile dopo).
 - Fatto: worktree e piano.
 - In corso: Fase 1, anteprime FATTE (/tmp/hiro-anteprime/reg-1006/1-agenda-varianti.png, 2-pannello-dettaglio.png): varianti A lavagna, B bianco col filo dell'istruttore, C lime tenue; argomento = riga piccola maiuscola «LEZIONE TEORICA» + titolo argomento. Pannello: Quando, blocco orario, Istruttore, Argomento (facoltativo, sotto-pagina con ricerca), Presenti, Nota; Salva nero spento + «Elimina lezione» secondario; niente Motivo.
 - Correzioni già decise (27/12, da applicare alla ripartenza): via l'occhiello maiuscolo «LEZIONE TEORICA» dal blocco in agenda; via il sottotitolo «Ogni lunedì · 8 presenti» sotto il titolo del pannello; pagina Argomento con freccia indietro NUDA senza «Indietro» (come `StepBack` di REG-1005).
-- Prossimo passo: attendere la scelta di Tiziano sulla variante (A/B/C), poi Fase 2.
+- 27/12: Tiziano sceglie lo STILE C (tinta tenue piena + testo scuro della stessa tinta); anteprime in 3 tinte (`3-agenda-tinte.png`: C1 lime, C2 sabbia #efe7d8/#4f3c1c, C3 terracotta #f6dcd2/#6a2c1c), titolo «Lezione teorica», sotto argomento e orario · presenti. Pannello approvato; icona dell'argomento = icona del CAPITOLO (`quizChapterIconSrc(chapterNumber)`, 3D Fluent PNG, stessa di Aula/sala quiz/app) in quadratino #f2f2f2, nella riga Argomento e nella lista (`4-pannello-icone.png`).
+- Prossimo passo: attendere la tinta scelta da Tiziano, poi Fase 2.
 - Decisioni: vedi sopra.
 - File toccati: —
