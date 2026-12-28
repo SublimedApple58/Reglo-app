@@ -119,6 +119,20 @@ describe("bot, base e processo 0 (mappa dei servizi)", () => {
     expect(f.logins()).toBe(1);
   });
 
+  it("PIN accettato e poi ogni app rimanda alla home [VERO 28/12 12:40]: «app-non-disponibili», escalation, un solo rientro", async () => {
+    const { f, s } = await setup({ appNonDisponibili: true });
+    const r = await eseguiFlussoBot(s, "supe", (ctx) => entraInApp(ctx, "supe", "2"));
+    expect(!r.ok && [r.tipo, r.azione]).toEqual(["app-non-disponibili", "agente"]);
+    if (!r.ok) {
+      expect(r.escalation).not.toBeNull();
+      expect(riscontroBot(r.tipo)).toMatchObject({ riprovaDaSolo: false, daGuardare: true });
+    }
+    // Ingresso + PIN + UN rientro: nessun altro tentativo, un login, un PIN.
+    expect(f.hits.filter((h) => h === "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action")).toHaveLength(2);
+    expect(f.hits.filter((h) => h === "POST /SSO/SSOLogin/Pin_executePinValidation.action")).toHaveLength(1);
+    expect(f.logins()).toBe(1);
+  });
+
   it("Portale giù già al posto della home (prima del login): «portale-non-disponibile», credenziali intatte, si riprova più tardi", async () => {
     const { f, s } = await setup({ portaleGiu: true }, { portaleGiuRiprovaMs: 60 * 60_000 });
     const r = await eseguiFlussoBot(s, "servizi", leggiServizi);

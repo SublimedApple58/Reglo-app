@@ -160,9 +160,13 @@ export async function entraInApp(ctx: BotCtx, nome: BotAppNome, passo: string) {
       const e = esitoDelLogin(pin.outcome, pin.message);
       throw new BotStop(e === "login" ? "escalation" : e, `${passo}: PIN ${pin.outcome}`);
     }
+    // [VERO 24/12] dopo il PIN il Portale torna alla home: si rientra UNA volta (è il percorso normale).
+    // [VERO 28/12 12:40–12:55] se anche quel rientro torna alla home, le app non si aprono: stop, nessun altro tentativo.
     if (inHomePubblica(ctx.page)) {
       await entraUnaVolta(ctx, app, `${passo} dopo il PIN`);
       if (await ctx.page.$("input[name='loginView.pin']")) throw new BotStop("escalation", `${passo}: il Portale chiede di nuovo il PIN`);
+      if (inHomePubblica(ctx.page))
+        throw new BotStop("app-non-disponibili", `${passo}: PIN accettato ma «${app.voce}» rimanda alla home pubblica anche dopo il rientro`);
     }
   }
   if (inHomePubblica(ctx.page)) {

@@ -37,6 +37,7 @@ export type CodiceEsito =
   | "pin-mancante"
   | "sessione"
   | "app-scaduta"
+  | "app-non-disponibili"
   | "blocco"
   | "criteri-insufficienti"
   | "finestra-troppo-lunga"
@@ -64,6 +65,12 @@ export const ESITI: Record<CodiceEsito, DefinizioneEsito> = {
   "pin-mancante": { causa: "autoscuola", azione: "stop-credenziali", descrizione: "Il PIN non è stato inserito in Reglo" },
   sessione: { causa: "portale", azione: "login-dopo", descrizione: "Login ricomparso o HOME su `/` con pagina bianca [VERO 24/12 mattina e 18:27]" },
   "app-scaduta": { causa: "portale", azione: "riprova-dopo", descrizione: "L'app rimanda alla home pubblica anche dopo il rientro (scade dopo 10–15 minuti) [VERO 24/12 19:53]" },
+  "app-non-disponibili": {
+    causa: "portale",
+    azione: "agente",
+    descrizione:
+      "Login (e PIN) accettati ma l'app rimanda alla home pubblica anche dopo l'unico rientro: Portale instabile o utenza frenata [VERO 28/12 12:40–12:55, Tiziano a mano: ogni voce di «Accesso ai servizi» e SUPE dopo il PIN tornavano alla home]. Stop, escalation, nessun nuovo tentativo.",
+  },
   blocco: { causa: "portale", azione: "stop-tutto", descrizione: "403 Radware [VERO 24/12 12:38]" },
   "criteri-insufficienti": {
     causa: "reglo",

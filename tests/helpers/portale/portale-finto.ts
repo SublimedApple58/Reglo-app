@@ -39,6 +39,11 @@ export type FintoScenario = {
   /** Portale vero (Tiziano, 24/12): dopo il PIN rimanda alla home. */
   pinHome?: boolean;
   /**
+   * [VERO 28/12 12:40–12:55] PIN accettato, poi ogni ingresso nelle app rimanda alla home pubblica
+   * (anche il rientro dopo il PIN).
+   */
+  appNonDisponibili?: boolean;
+  /**
    * Menu di Richiesta patenti: «scheda» = voce «Sistema Unico Prenotazione Esame» che apre una scheda sua;
    * «home» = bottone «HOME» che apre la home pubblica in una scheda nuova. Assente = nessuna delle due.
    */
@@ -311,6 +316,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         );
       if (req.method === "POST" && path === "/SSO/SSOLogin/DispatcherEntry_executeDispatch.action") {
         // Portale vero 23/12 18:56: «Accesso ai servizi» risponde ma l'ingresso nell'app rimanda alla home pubblica.
+        if (sc.appNonDisponibili && sess!.pinOk) return redirect(PUBLIC_HOME);
         if (sess!.appsDead && sess!.appsDead > 0) {
           sess!.appsDead--;
           return redirect(PUBLIC_HOME);
@@ -327,7 +333,7 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         if (sc.pin === "wrong" || pin !== FINTO_PIN) return send(200, PIN_FORM("PIN errato"));
         sess!.pinOk = true;
         // Portale vero (Tiziano, 24/12): dopo il PIN si torna alla home e si rientra da «Accesso ai servizi».
-        if (sc.pinHome) return redirect(PUBLIC_HOME);
+        if (sc.pinHome || sc.appNonDisponibili) return redirect(PUBLIC_HOME);
         return redirect(sess!.lastApp === "supe" ? SUPE.menu : PATENTI_LANDING());
       }
       if (path === "/RichiestaPatenti/menu/LoadMenu_execute.action" && pinOk) return send(200, APP_HOME(appExtra()));
