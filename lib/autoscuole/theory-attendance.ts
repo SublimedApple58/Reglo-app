@@ -200,25 +200,41 @@ function toChapter(c: { id: string; chapterNumber: number; description: string }
 }
 
 /**
- * REG-1009 — abbina a ogni lezione il quiz in Aula (`QuizSession` mode `AULA`, chiusa) dell'allievo
- * iniziato tra `startsAt − 15 min` e `endsAt`; se più d'uno, l'ultimo. La sessione non registra il
- * docente: basta la finestra, l'allievo non può essere in due lezioni nello stesso momento.
+ * REG-1009 — abbina i quiz in Aula (`QuizSession` mode `AULA`, chiusa) dell'allievo alle sue lezioni.
+ * La sessione non registra il docente: conta l'orario. Ogni quiz va a UNA sola lezione:
+ * 1. quella in cui `startedAt` cade dentro l'orario vero (`startsAt`–`endsAt`); se due si toccano
+ *    (es. 10–11 e 11–12, quiz alle 11:00) vince quella iniziata per ultima;
+ * 2. solo come ripiego, quella che inizia entro 15 minuti (`AULA_PROPOSAL_LEAD_MS`), la più vicina.
+ * Se a una lezione toccano più quiz, l'ultimo.
  */
 export function matchAulaQuizzes<L extends { startsAt: Date; endsAt: Date }>(
   lessons: L[],
   sessions: { id: string; startedAt: Date; correctCount: number; totalQuestions: number }[],
 ): (StudentTheoryLessonAulaQuiz | null)[] {
-  return lessons.map((l) => {
-    const from = l.startsAt.getTime() - AULA_PROPOSAL_LEAD_MS;
-    const to = l.endsAt.getTime();
-    let best: (typeof sessions)[number] | null = null;
-    for (const s of sessions) {
-      const t = s.startedAt.getTime();
-      if (t < from || t > to) continue;
-      if (!best || t > best.startedAt.getTime()) best = s;
+  const best: ((typeof sessions)[number] | null)[] = lessons.map(() => null);
+  for (const s of sessions) {
+    const t = s.startedAt.getTime();
+    let target = -1;
+    // 1. dentro l'orario vero: la lezione iniziata per ultima
+    lessons.forEach((l, i) => {
+      if (l.startsAt.getTime() <= t && t <= l.endsAt.getTime()) {
+        if (target < 0 || l.startsAt.getTime() > lessons[target].startsAt.getTime()) target = i;
+      }
+    });
+    // 2. ripiego: nei 15 minuti prima dell'inizio, la lezione più vicina
+    if (target < 0) {
+      lessons.forEach((l, i) => {
+        const start = l.startsAt.getTime();
+        if (start - AULA_PROPOSAL_LEAD_MS <= t && t < start) {
+          if (target < 0 || start < lessons[target].startsAt.getTime()) target = i;
+        }
+      });
     }
-    return best ? { sessionId: best.id, correctCount: best.correctCount, totalQuestions: best.totalQuestions } : null;
-  });
+    if (target < 0) continue;
+    const cur = best[target];
+    if (!cur || t > cur.startedAt.getTime()) best[target] = s;
+  }
+  return best.map((b) => (b ? { sessionId: b.id, correctCount: b.correctCount, totalQuestions: b.totalQuestions } : null));
 }
 
 /** Le presenze confermate di un allievo, dalla più recente. */

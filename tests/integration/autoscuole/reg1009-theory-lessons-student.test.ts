@@ -204,4 +204,51 @@ describe("GET /me/theory-attendance", () => {
     expect(lessons[1].chapter).toEqual({ id: CH3.id, chapterNumber: 3, title: "Segnali di pericolo" });
     expect(lessons[1].aulaQuiz).toEqual({ sessionId: db.sessions[1].id, correctCount: 9, totalQuestions: 10 });
   });
+
+  it("lezioni attaccate 10–11 e 11–12: ogni quiz va a una sola lezione, prima l'orario vero", async () => {
+    const day = Date.UTC(2026, 11, 20); // 20/12, lezioni passate
+    const at = (h: number) => day + h * H - NOW.getTime();
+    const a = block(at(10)); // 10:00–11:00
+    const b = block(at(11)); // 11:00–12:00
+    for (const x of [a, b]) db.attendance.push({ companyId: C, studentId: ME, status: "present", blockId: x.id });
+    const sess = (h: number, m: number, correctCount: number) =>
+      db.sessions.push({
+        id: `00000000-0000-4000-8000-0000000t${String(db.sessions.length).padStart(4, "0")}`,
+        companyId: C,
+        studentId: ME,
+        mode: "AULA",
+        status: "completed",
+        correctCount,
+        totalQuestions: 10,
+        startedAt: new Date(day + h * H + m * 60_000),
+      });
+    sess(10, 50, 7); // dentro la 10–11 e nei 15 min prima della 11–12: va SOLO alla 10–11
+
+    let lessons: any[] = ((await getAttendance()) as any).body.data.lessons;
+    const byId = (id: string) => lessons.find((l) => l.blockId === id);
+    expect(byId(a.id).aulaQuiz).toEqual({ sessionId: db.sessions[0].id, correctCount: 7, totalQuestions: 10 });
+    expect(byId(b.id).aulaQuiz).toBeNull();
+
+    sess(11, 0, 8); // sul confine: vince la lezione appena iniziata (11–12)
+    lessons = ((await getAttendance()) as any).body.data.lessons;
+    expect(byId(a.id).aulaQuiz.sessionId).toBe(db.sessions[0].id);
+    expect(byId(b.id).aulaQuiz).toEqual({ sessionId: db.sessions[1].id, correctCount: 8, totalQuestions: 10 });
+  });
+
+  it("ripiego dei 15 minuti: un quiz poco prima dell'inizio va alla lezione che sta per iniziare", async () => {
+    const l = block(-2 * D);
+    db.attendance.push({ companyId: C, studentId: ME, status: "present", blockId: l.id });
+    db.sessions.push({
+      id: "00000000-0000-4000-8000-0000000u0001",
+      companyId: C,
+      studentId: ME,
+      mode: "AULA",
+      status: "completed",
+      correctCount: 6,
+      totalQuestions: 10,
+      startedAt: new Date(l.startsAt.getTime() - 10 * 60_000),
+    });
+    const lessons: any[] = ((await getAttendance()) as any).body.data.lessons;
+    expect(lessons[0].aulaQuiz).toEqual({ sessionId: "00000000-0000-4000-8000-0000000u0001", correctCount: 6, totalQuestions: 10 });
+  });
 });
