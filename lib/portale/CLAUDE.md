@@ -41,6 +41,12 @@ Ricognizioni del Portale vero: `~/Developer/reglo/plans/gestionale/ricognizione/
 - Dati: niente nomi, codici fiscali o codici nei log, nei file, nei plans o in chat. I passi riportano solo percorsi e numeri. Le catture si salvano solo mascherate (`catturaMascherata`; il nome dell'autoscuola viene dal Portachiavi).
 - Credenziali e PIN:
   - le credenziali stanno solo cifrate nel DB (`PortaleCredential`);
+  - la chiave `PORTALE_CREDENTIALS_KEY` del dev sta in `.env.local` E nel Portachiavi, servizio `reglo-portale-key-reg882` (account `reg882`), così se il worktree sparisce le credenziali restano leggibili. Il dev si accende con `scripts/gestionale/reg882-dev.sh` (`--sfondo` per nohup, log in `~/.reglo-portale/dev-3882.log`):
+    - se `.env.local` manca o non ha la chiave, la ripesca dal Portachiavi;
+    - se manca nel Portachiavi, ci copia quella di `.env.local`;
+    - se le due sono diverse o mancano entrambe, si ferma. Non crea mai una chiave nuova, perché renderebbe illeggibili le credenziali salvate.
+    - La chiave non si stampa mai.
+    - Gli script `reg882-portale-*.ts` leggono `.env.local`: dopo un worktree ricreato, prima si lancia `reg882-dev.sh`;
   - il PIN sta solo in memoria o nel Portachiavi;
   - al primo «credenziali errate» ci si ferma (`stop-credenziali`).
 - Ritmo:

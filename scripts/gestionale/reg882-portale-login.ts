@@ -12,7 +12,8 @@
  *   npx ts-node --transpile-only --compiler-options '{"module":"commonjs","moduleResolution":"node","target":"ES2021","esModuleInterop":true,"jsx":"react-jsx"}' \
  *   scripts/gestionale/reg882-portale-login.ts [--login] [--company <id>]
  *
- * La chiave PORTALE_CREDENTIALS_KEY sta in .env.local: lo script la carica da lì.
+ * La chiave PORTALE_CREDENTIALS_KEY sta in .env.local: lo script la carica da lì
+ * (se manca, `scripts/gestionale/reg882-dev.sh` la ripesca dal Portachiavi).
  */
 export {};
 
