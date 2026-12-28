@@ -35,11 +35,20 @@ export const BOT_APPS = {
 
 export type BotAppNome = keyof typeof BOT_APPS;
 
+// Stessa etichetta di `segna` (pagina.ts): testo, poi alt o title dell'immagine. [VERO 28/12 12:04] Il logo
+// «Il portale dell'Automobilista» in Richiesta patenti è un link fatto solo di un'immagine: col solo testo il
+// bot non lo vedeva e si fermava (escalation) invece di uscire dall'app.
 const visibile = async (ctx: BotCtx, testo: string) =>
   ctx.page.evaluate((t) => {
-    const norm = (s: string | null) => (s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+    const norm = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+    const label = (e: Element) =>
+      norm(
+        [e.textContent, e.querySelector("img")?.getAttribute("alt"), e.getAttribute("title"), e.querySelector("img")?.getAttribute("title")]
+          .map((x) => String(x ?? "").replace(/\s+/g, " ").trim())
+          .find(Boolean) ?? "",
+      );
     return Array.from(document.querySelectorAll("a, button, [role=button], [role=menuitem]")).some(
-      (e) => (e as HTMLElement).getClientRects().length > 0 && norm(e.textContent) === norm(t),
+      (e) => (e as HTMLElement).getClientRects().length > 0 && label(e) === norm(t),
     );
   }, testo);
 

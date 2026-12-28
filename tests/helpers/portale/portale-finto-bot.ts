@@ -401,7 +401,8 @@ export const PATENTI_BOT = {
   esercitazioni: "/RichiestaPatenti/richiestaEsame/Read_initEsercitazioniGuida.action",
 };
 
-const patentiMenu = () => `<header><a href="${HOME_PUBBLICA}" target="_blank">Il portale dell'Automobilista</a><a href="${PATENTI_BOT.menu}">Home</a></header>
+// [VERO 28/12 12:04] Il logo è un link fatto solo di un'immagine (il nome sta nell'alt).
+const patentiMenu = () => `<header><a href="${HOME_PUBBLICA}" target="_blank"><img alt="Il portale dell'Automobilista" width="120" height="30"></a><a href="${PATENTI_BOT.menu}">Home</a></header>
 <nav>
   <b>Prenotazione</b><a href="/RichiestaPatenti/prenotazionePatente/Insert_initAction.action">Inserimento</a><a href="${PATENTI_BOT.prenotazione}">Gestione</a>
   <b>Richiesta Esame</b><a href="/RichiestaPatenti/richiestaEsame/Insert_initAction.action">Inserimento</a><a href="${PATENTI_BOT.richiestaEsame}">Gestione</a><a href="${PATENTI_BOT.esercitazioni}">Esercitazioni di Guida</a>
