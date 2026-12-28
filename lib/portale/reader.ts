@@ -151,7 +151,15 @@ export type PortaleAfterLoginHelpers = {
    * lettura (`READ_POST_PATH`) e senza parole di scrittura. Uno solo, poi si spegne. Mai sul finto.
    */
   armReadPost?: () => void;
+  /**
+   * TT2112 (via di Hiro/Tiziano del 28/12): UN SOLO «Visualizza» di Prenotazione → Gestione
+   * (`TT2112_VISUALIZZA`), una volta per browser, solo verso `/prenotazionePatente/`. Poi mai più.
+   */
+  armTt2112?: (actionUrl: string, submitName: string) => boolean;
 };
+
+/** «Visualizza» di Prenotazione → Gestione: ammesso UNA volta sola per il TT2112 (28/12). Mai nel bot. */
+export const TT2112_VISUALIZZA = /^action:Select_viewElement$/;
 
 /** Percorsi dei POST di sola lettura ammessi una volta con `armReadPost`. */
 export const READ_POST_PATH = /(ricerc|search|cerca|visualizz|lista|list|find|read|filtr|consult)/i;
@@ -324,6 +332,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   let submitPostPermit: string | null = null;
   let searchPostPermit: { target: string; submit: string } | null = null;
   let readPostUntil = 0;
+  let tt2112Usato = false;
   let pinSubmits = 0;
   /** Passaggi SSO concessi dall'operazione in corso (`helpers.allowDispatch`). */
   let opDispatch = 0;
@@ -682,6 +691,14 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
     },
     armReadPost: () => {
       readPostUntil = Date.now() + 20_000;
+    },
+    armTt2112: (actionUrl: string, submitName: string) => {
+      if (tt2112Usato || !TT2112_VISUALIZZA.test(submitName)) return false;
+      const t = new URL(actionUrl, page.url());
+      if (t.origin !== origin || t.search || !t.pathname.includes("/prenotazionePatente/")) return false;
+      tt2112Usato = true;
+      searchPostPermit = { target: `${t.origin}${t.pathname}`, submit: submitName };
+      return true;
     },
     armSearch: (actionUrl: string, submitName: string) => {
       if (!SEARCH_SUBMIT.test(submitName) && !DETAIL_SUBMIT.test(submitName)) return false;

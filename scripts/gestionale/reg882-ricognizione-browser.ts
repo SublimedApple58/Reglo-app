@@ -135,7 +135,90 @@ async function main() {
       server.close();
       process.exit(0);
     }
-    if (req.method !== "POST" || req.url !== "/giro") return send(404, { errore: "solo /giro e /chiudi" });
+    // «/bot» (piano 017, fase 3, via del 28/12): un flusso del BOT vero sulla stessa sessione, con lo
+    // stesso ritmo dei giri. Fuori escono solo numeri, stati e la forma dei valori (cifre → 9), mai i valori.
+    if (req.method === "POST" && req.url === "/bot") {
+      let raw = "";
+      for await (const c of req) raw += c;
+      let flusso = "";
+      try {
+        flusso = String(JSON.parse(raw).flusso ?? "");
+      } catch {
+        return send(400, { errore: "JSON" });
+      }
+      if (!["servizi", "pratica"].includes(flusso)) return send(400, { errore: "flusso: servizi | pratica" });
+      if (busy) return send(409, { errore: "c'è già un giro in corso" });
+      if (session.stopped) return send(423, { errore: `sessione ferma: ${session.stopped}` });
+      const wait = lastEnd + MIN_GAP_MS - Date.now();
+      if (!finto && wait > 0) return send(429, { errore: `ritmo: prossimo giro tra ${Math.ceil(wait / 60_000)} min` });
+      busy = true;
+      try {
+        const { eseguiFlussoBot } = require("../../lib/portale/bot/esegui");
+        const { leggiServizi } = require("../../lib/portale/bot/flussi/servizi");
+        const { cercaPrenotazioniPatente, cercaPratica } = require("../../lib/portale/bot/flussi/pratica");
+        const forma = (x: unknown) => (x == null || x === "" ? null : String(x).replace(/[A-Za-zÀ-ú]/g, "x").replace(/\d/g, "9"));
+        const corpo =
+          flusso === "servizi"
+            ? async (ctx: any) => {
+                const m = await leggiServizi(ctx);
+                return { app: m.app.length, nomiApp: m.app, mancanti: m.mancanti, ultimoCollegamento: forma(m.ultimoCollegamento) };
+              }
+            : async (ctx: any) => {
+                const oggi = new Date();
+                const da = new Date(oggi.getTime() - 30 * 86_400_000);
+                const pren = await cercaPrenotazioniPatente(ctx, { stato: "RILASCIATA", da, a: oggi });
+                const out: any = { prenotazioniRilasciate30gg: pren.length, statiVisti: [...new Set(pren.map((p: any) => p.stato))] };
+                const conMarca = pren.filter((p: any) => p.marcaOperativa);
+                if (!conMarca.length) return out;
+                const scelta = conMarca[Math.floor(Math.random() * conMarca.length)];
+                const r = await cercaPratica(ctx, { marcaOperativa: scelta.marcaOperativa });
+                out.ricerca = r.esito;
+                if (r.esito === "dettaglio") {
+                  const pr = r.pratica;
+                  out.pratica = {
+                    marcaCoincide: pr.marcaOperativa === scelta.marcaOperativa,
+                    statoRichiesta: pr.statoRichiesta,
+                    tipologiaPagamento: pr.tipologiaPagamento,
+                    estremoPagamento: forma(pr.estremoPagamento),
+                    foglioRosa: { codice: forma(pr.foglioRosa.codice), emissione: forma(pr.foglioRosa.emissione), scadenza: forma(pr.foglioRosa.scadenza) },
+                    durataEsercitazioni: pr.durataEsercitazioni,
+                    datiRichiesta: Object.fromEntries(Object.entries(pr.datiRichiesta).map(([k, v]) => [k, forma(v)])),
+                    abilitazioni: { righe: pr.abilitazioni.length, colonne: pr.abilitazioni[0] ? Object.keys(pr.abilitazioni[0]) : [] },
+                  };
+                } else if (r.esito === "elenco") out.righeElenco = r.righe.length;
+                return out;
+              };
+        const lines: string[] = [];
+        const e = await eseguiFlussoBot(session, flusso, corpo, {
+          nomiDaMascherare: nomi,
+          log: (l: string) => {
+            lines.push(l);
+            console.log(`  bot ${l}`);
+          },
+        });
+        send(200, {
+          ok: e.ok,
+          valore: e.ok ? e.valore : null,
+          tipo: e.ok ? null : e.tipo,
+          azione: e.ok ? null : e.azione,
+          errore: e.ok ? null : e.errore,
+          escalation: e.ok || !e.escalation ? null : { motivo: e.escalation.motivo, percorso: e.escalation.percorso },
+          login: e.login,
+          passi: e.passi,
+          avvisi: e.avvisi,
+          postPassati: e.postPassati,
+          bloccate: e.bloccate,
+          sessioneFerma: session.stopped,
+        });
+      } catch (err: any) {
+        send(500, { errore: err instanceof Error ? err.message.split("\n")[0] : String(err) });
+      } finally {
+        busy = false;
+        lastEnd = Date.now();
+      }
+      return;
+    }
+    if (req.method !== "POST" || req.url !== "/giro") return send(404, { errore: "solo /giro, /bot e /chiudi" });
     let raw = "";
     for await (const c of req) raw += c;
     let body: { dir?: string; clic?: string };

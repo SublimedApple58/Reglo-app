@@ -20,9 +20,9 @@
  * altrimenti stop. Nessun retry. Le tabelle lette restano in memoria: fuori
  * escono solo la struttura mascherata e il riepilogo di numeri.
  */
-import type { Frame, Locator, Page, Response } from "@playwright/test";
+import type { Download, Frame, Locator, Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, DETAIL_SUBMIT, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, DETAIL_SUBMIT, TT2112_VISUALIZZA, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -175,6 +175,8 @@ const TENDINE_LIBERE = "^(stato|tipo|tipologia|uff|ufficio|lingua|supporto|turno
 const TENDINA_VUOTA = "^(selez|seleziona|scegli|-+|tutti|tutte)";
 
 let NIENTE_LOGIN = false;
+/** «Visualizza» del TT2112: una volta sola per processo (via del 28/12). */
+let TT2112_FATTO = false;
 /**
  * Dettagli ammessi per nome SENZA riavviare il browser (la guardia di reader.ts non si ricarica): passano
  * da `armReadPost`, cioè un solo POST verso un percorso di lettura e mai di scrittura. Via di Hiro, 24/12
@@ -1312,6 +1314,78 @@ function makePercorso(opts: PercorsoOpts) {
               await toAreaRiservata(page, step);
               log(`PASSO ${step} → ${new URL(page.url()).pathname}`);
               await scatta(page, "area-riservata");
+              continue;
+            }
+            // «visualizza-tt2112» (via di Hiro/Tiziano, 28/12): UN SOLO clic su «Visualizza» di Prenotazione →
+            // Gestione, con la riga già scelta. Si annota cosa apre (pagina, scheda, PDF, download). Un PDF si
+            // misura solo in memoria (byte, pagine) e non tocca mai il disco; una pagina si cattura mascherata.
+            if (voce === "visualizza-tt2112") {
+              if (TT2112_FATTO) throw new Stop(`${step}: «Visualizza» del TT2112 già usato: una volta sola`);
+              if (!new URL(page.url()).pathname.includes("/prenotazionePatente/")) throw new Stop(`${step}: non sono in Prenotazione → Gestione`);
+              const b = page.locator('input[type=submit][value="Visualizza" i], button[type=submit]:text-is("Visualizza")').first();
+              if (!(await b.count())) throw new Stop(`${step}: bottone «Visualizza» non trovato`);
+              const nome = (await b.getAttribute("name")) ?? "";
+              const azione = await b.evaluate((e) => (e as HTMLInputElement).form?.getAttribute("action") ?? "");
+              if (!TT2112_VISUALIZZA.test(nome)) throw new Stop(`${step}: «Visualizza» ha un altro nome (${nome || "nessuno"}): non si clicca`);
+              if (!helpers.armTt2112?.(azione || page.url(), nome)) throw new Stop(`${step}: «Visualizza» non armato`);
+              TT2112_FATTO = true;
+              const ctxB = page.context();
+              const note: string[] = [];
+              const pdfInfo = (buf: Buffer) => {
+                const t = buf.toString("latin1");
+                const pagine = (t.match(/\/Type\s*\/Page(?![s\w])/g) ?? []).length;
+                return `${buf.length} byte, inizia con %PDF: ${t.startsWith("%PDF") ? "sì" : "no"}, pagine ${pagine || "non contate"}`;
+              };
+              const suRisposta = async (r: Response) => {
+                const ct = r.headers()["content-type"] ?? "";
+                const cd = r.headers()["content-disposition"] ?? "";
+                if (!r.request().isNavigationRequest() && !/pdf|octet/i.test(ct)) return;
+                let extra = "";
+                if (/pdf/i.test(ct)) extra = ` · PDF in memoria: ${await r.body().then(pdfInfo).catch(() => "corpo non leggibile")}`;
+                note.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname} · ${ct.split(";")[0] || "senza tipo"}${cd ? ` · disposition ${cd.split(";")[0]}` : ""}${extra}`);
+              };
+              const suDownload = async (d: Download) => {
+                const ext = (d.suggestedFilename().split(".").pop() ?? "").toLowerCase();
+                try {
+                  const st = await d.createReadStream();
+                  const parti: Buffer[] = [];
+                  for await (const c of st) parti.push(c as Buffer);
+                  note.push(`download .${ext} · ${pdfInfo(Buffer.concat(parti))}`);
+                } catch {
+                  note.push(`download .${ext} · non letto`);
+                }
+                await d.delete().catch(() => null);
+              };
+              const suPagina = (np: Page) => np.on("download", suDownload);
+              ctxB.on("response", suRisposta);
+              ctxB.on("page", suPagina);
+              page.on("download", suDownload);
+              await pause();
+              let opened: Awaited<ReturnType<typeof clickMaybeNewTab>> | null = null;
+              try {
+                opened = await clickMaybeNewTab(page, b);
+              } catch (e) {
+                note.push(`clic: ${e instanceof Error ? e.message.split("\n")[0].slice(0, 120) : "errore"}`);
+              }
+              await page.waitForTimeout(5_000);
+              ctxB.off("response", suRisposta);
+              ctxB.off("page", suPagina);
+              page.off("download", suDownload);
+              const dove = opened ? `${opened.nuova ? "scheda nuova " : ""}${new URL(opened.page.url()).pathname}` : "nessuna navigazione";
+              log(`PASSO ${step} TT2112 → ${dove}`);
+              for (const x of note) log(`TT2112 ${x}`);
+              steps.push({ step, path: opened ? new URL(opened.page.url()).pathname : "", status: opened?.resp?.status() ?? null });
+              if (opened) {
+                const fw = await detectFirewallBlock(opened.page, opened.resp?.status() ?? null);
+                if (fw) throw new Stop(`${step}: ${fw}`);
+                // Una pagina HTML si cattura mascherata; il PDF no (resta solo il conto qui sopra).
+                const ctHtml = await opened.page.evaluate(() => document.contentType).catch(() => "");
+                if (/html/i.test(ctHtml)) {
+                  page = opened.page;
+                  active = opened.page;
+                  await scatta(page, "tt2112-visualizza");
+                } else log(`TT2112 contenuto ${ctHtml || "non HTML"}: nessuna cattura`);
+              }
               continue;
             }
             // «seleziona-riga»: spunta la casella «Sel.» di una riga a CASO (solo un clic locale, nessun invio).
