@@ -1,5 +1,6 @@
 import { prisma } from "@/db/prisma";
 import { DRIVING_EXAM_TYPE } from "@/lib/autoscuole/exam-kind";
+import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
 
 export const DEFAULT_EXAM_PRIORITY_DAYS_BEFORE = 14;
 
@@ -144,25 +145,44 @@ export async function getExamStudentsInScope({
   studentInstructorId: string | null;
   daysBeforeExam?: number;
 }): Promise<string[]> {
-  // Get all students in scope
+  // REG-1007: stesse regole di `getExamPriorityInfo`, ma in tre query in
+  // tutto invece di tre per ogni allievo dell'autoscuola.
   const members = await prisma.companyMember.findMany({
     where: {
       companyId,
       autoscuolaRole: "STUDENT",
       ...(studentInstructorId ? { assignedInstructorId: studentInstructorId } : {}),
     },
-    select: { userId: true },
+    select: { userId: true, examPriorityOverride: true },
   });
+  const forced = members.filter((m) => m.examPriorityOverride === true).map((m) => m.userId);
+  const auto = members.filter((m) => m.examPriorityOverride == null).map((m) => m.userId);
+  if (!auto.length) return forced;
 
-  const examStudentIds: string[] = [];
-  for (const member of members) {
-    const hasPriority = await hasExamPriority(companyId, member.userId, daysBeforeExam);
-    if (hasPriority) {
-      examStudentIds.push(member.userId);
-    }
-  }
-
-  return examStudentIds;
+  const now = new Date();
+  const windowEnd = new Date(now);
+  windowEnd.setDate(windowEnd.getDate() + daysBeforeExam);
+  const [cases, exams] = await Promise.all([
+    prisma.autoscuolaCase.findMany({
+      where: { companyId, studentId: { in: auto }, drivingExamAt: { gte: now, lte: windowEnd } },
+      select: { studentId: true },
+    }),
+    prisma.autoscuolaAppointment.findMany({
+      where: {
+        companyId,
+        studentId: { in: auto },
+        type: DRIVING_EXAM_TYPE,
+        status: "scheduled",
+        startsAt: { gte: now, lte: windowEnd },
+      },
+      select: { studentId: true },
+    }),
+  ]);
+  const detected = new Set<string>([
+    ...cases.map((c) => c.studentId),
+    ...exams.map((a) => a.studentId).filter((id): id is string => !!id),
+  ]);
+  return [...forced, ...auto.filter((id) => detected.has(id))];
 }
 
 /**
@@ -295,3 +315,157 @@ async function getExamEndTimesOnDay(
 
   return result;
 }
+
+/**
+ * REG-1007 punto 1 — i giorni riservati agli esami per un allievo che NON ha
+ * la priorità, su un intervallo di giorni (calendario e orari dell'app, e la
+ * conferma). Stessa regola di `isDayBlockedByExamPriority`, calcolata in
+ * blocco: un giorno è riservato finché almeno un allievo con la priorità (nel
+ * gruppo, se l'allievo è legato a un istruttore) non ha una guida quel giorno.
+ * Il giorno dell'esame, gli orari che iniziano dopo la fine dell'esame sono
+ * liberi: `freeFrom`.
+ *
+ * Restituisce, per ogni giorno («YYYY-MM-DD» di Roma) riservato, `freeFrom`
+ * (null = riservato tutto il giorno). I giorni assenti sono liberi.
+ */
+export type ExamPriorityDayBlock = { freeFrom: Date | null };
+
+export async function examPriorityBlockedDays({
+  companyId,
+  studentInstructorId,
+  days,
+  daysBeforeExam = DEFAULT_EXAM_PRIORITY_DAYS_BEFORE,
+}: {
+  companyId: string;
+  studentInstructorId: string | null;
+  /** Giorni di Roma, «YYYY-MM-DD». */
+  days: string[];
+  daysBeforeExam?: number;
+}): Promise<Map<string, ExamPriorityDayBlock>> {
+  const blocked = new Map<string, ExamPriorityDayBlock>();
+  if (!days.length) return blocked;
+  const examStudentIds = await getExamStudentsInScope({ companyId, studentInstructorId, daysBeforeExam });
+  if (!examStudentIds.length) return blocked;
+
+  const sorted = [...days].sort();
+  const rangeStart = romeDayRange(sorted[0]).start;
+  const rangeEnd = romeDayRange(sorted[sorted.length - 1]).end;
+  const [bookings, examAppointments, cases] = await Promise.all([
+    prisma.autoscuolaAppointment.findMany({
+      where: {
+        companyId,
+        studentId: { in: examStudentIds },
+        status: { in: ["scheduled", "confirmed", "proposal", "checked_in"] },
+        startsAt: { gte: rangeStart, lt: rangeEnd },
+      },
+      select: { studentId: true, startsAt: true },
+    }),
+    prisma.autoscuolaAppointment.findMany({
+      where: {
+        companyId,
+        studentId: { in: examStudentIds },
+        type: DRIVING_EXAM_TYPE,
+        status: { in: ["scheduled", "confirmed", "checked_in"] },
+        startsAt: { gte: rangeStart, lt: rangeEnd },
+      },
+      select: { studentId: true, startsAt: true, endsAt: true },
+    }),
+    prisma.autoscuolaCase.findMany({
+      where: { companyId, studentId: { in: examStudentIds }, drivingExamAt: { gte: rangeStart, lt: rangeEnd } },
+      select: { studentId: true, drivingExamAt: true },
+    }),
+  ]);
+
+  const bookedByDay = new Map<string, Set<string>>();
+  for (const b of bookings) {
+    if (!b.studentId) continue;
+    const day = romeClock(b.startsAt).date;
+    let set = bookedByDay.get(day);
+    if (!set) bookedByDay.set(day, (set = new Set()));
+    set.add(b.studentId);
+  }
+  // Fine dell'esame per giorno e allievo (la più tardi, come prima).
+  const examEndByDay = new Map<string, Map<string, Date>>();
+  const addExamEnd = (studentId: string, startsAt: Date, end: Date) => {
+    const day = romeClock(startsAt).date;
+    let map = examEndByDay.get(day);
+    if (!map) examEndByDay.set(day, (map = new Map()));
+    const prev = map.get(studentId);
+    if (!prev || end > prev) map.set(studentId, end);
+  };
+  for (const a of examAppointments) {
+    if (!a.studentId) continue;
+    addExamEnd(a.studentId, a.startsAt, a.endsAt ?? new Date(a.startsAt.getTime() + 60 * 60 * 1000));
+  }
+  for (const c of cases) {
+    if (!c.drivingExamAt) continue;
+    addExamEnd(c.studentId, c.drivingExamAt, new Date(c.drivingExamAt.getTime() + 60 * 60 * 1000));
+  }
+
+  for (const day of days) {
+    const booked = bookedByDay.get(day);
+    const unbooked = examStudentIds.filter((id) => !booked?.has(id));
+    if (!unbooked.length) continue;
+    const ends = examEndByDay.get(day);
+    let freeFrom: Date | null = null;
+    for (const id of unbooked) {
+      const end = ends?.get(id);
+      if (!end) {
+        freeFrom = null;
+        break;
+      }
+      if (!freeFrom || end > freeFrom) freeFrom = end;
+    }
+    blocked.set(day, { freeFrom });
+  }
+  return blocked;
+}
+
+/** Vero se l'orario che inizia a `startsAt` cade nella parte riservata del giorno. */
+export function isSlotInExamPriorityBlock(block: ExamPriorityDayBlock | undefined, startsAt: Date): boolean {
+  if (!block) return false;
+  return !block.freeFrom || startsAt < block.freeFrom;
+}
+
+/**
+ * Se per questo allievo vale il blocco «giorni riservati agli esami»: acceso,
+ * «blocca chi non ha l'esame» attivo, non in pausa e lui senza priorità.
+ * Restituisce lo scope (istruttore del gruppo o null = tutta l'autoscuola) e i
+ * giorni della finestra, oppure null se non vale.
+ */
+export async function resolveExamPriorityGate({
+  companyId,
+  studentId,
+  limits,
+  isLockedToInstructor,
+  now = new Date(),
+}: {
+  companyId: string;
+  studentId: string;
+  limits: Record<string, unknown>;
+  isLockedToInstructor: boolean;
+  now?: Date;
+}): Promise<{ scopeInstructorId: string | null; daysBeforeExam: number } | null> {
+  if (limits.examPriorityEnabled !== true || limits.examPriorityBlockNonExam !== true) return null;
+  const pausedUntil = typeof limits.examPriorityPausedUntil === "string" ? limits.examPriorityPausedUntil : null;
+  if (pausedUntil && new Date(pausedUntil) > now) return null;
+  const daysBeforeExam =
+    typeof limits.examPriorityDaysBeforeExam === "number" && limits.examPriorityDaysBeforeExam >= 1
+      ? limits.examPriorityDaysBeforeExam
+      : DEFAULT_EXAM_PRIORITY_DAYS_BEFORE;
+  if (await hasExamPriority(companyId, studentId, daysBeforeExam)) return null;
+  let scopeInstructorId: string | null = null;
+  if (isLockedToInstructor) {
+    const member = await prisma.companyMember.findFirst({
+      where: { companyId, userId: studentId, autoscuolaRole: "STUDENT" },
+      select: { assignedInstructorId: true },
+    });
+    scopeInstructorId = member?.assignedInstructorId ?? null;
+  }
+  return { scopeInstructorId, daysBeforeExam };
+}
+
+export const examPriorityDayMessage = (scoped: boolean) =>
+  scoped
+    ? "Questo giorno è riservato agli allievi del tuo gruppo prossimi all'esame. Scegli un altro giorno."
+    : "Questo giorno è riservato agli allievi prossimi all'esame. Scegli un altro giorno.";

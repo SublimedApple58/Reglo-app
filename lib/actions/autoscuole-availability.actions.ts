@@ -11,9 +11,18 @@ import {
   lessonMinutes,
   studentWeeklyUsageByWeek,
   weeklyLimitFrom,
+  weekKeyRome,
   weeklyLimitWeeks,
 } from "@/lib/autoscuole/weekly-lessons";
 import { resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
+import { romeClock } from "@/lib/autoscuole/rome-day";
+import type { DateAvailabilityDayReason } from "@/lib/autoscuole/booking-reject-codes";
+import {
+  examPriorityBlockedDays,
+  isSlotInExamPriorityBlock,
+  resolveExamPriorityGate,
+  type ExamPriorityDayBlock,
+} from "@/lib/autoscuole/exam-priority";
 import {
   applyRangeLocations,
   loadValidRangeLocationIds,
@@ -399,6 +408,16 @@ const addDaysToDateParts = (parts: CalendarDateParts, days: number) => {
     month: date.getUTCMonth() + 1,
     day: date.getUTCDate(),
   };
+};
+
+/** Le date «YYYY-MM-DD» da `from` a `to` compresi. */
+const listDateKeys = (from: CalendarDateParts, to: CalendarDateParts): string[] => {
+  const keys: string[] = [];
+  const toMs = Date.UTC(to.year, to.month - 1, to.day);
+  for (let cur = { ...from }; Date.UTC(cur.year, cur.month - 1, cur.day) <= toMs; cur = addDaysToDateParts(cur, 1)) {
+    keys.push(`${cur.year}-${String(cur.month).padStart(2, "0")}-${String(cur.day).padStart(2, "0")}`);
+  }
+  return keys;
 };
 
 const getDayOfWeekFromDateParts = (parts: CalendarDateParts) =>
@@ -2436,50 +2455,28 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
     };
 
     // Exam priority day-block checker (reusable in both selectedStartsAt and engine paths)
-    const checkExamPriorityDayBlock = async (dayDate: Date, slotStartsAt?: Date): Promise<string | null> => {
-      const companyLimits = (autoscuolaService?.limits ?? {}) as Record<string, unknown>;
-      const examEnabled = companyLimits.examPriorityEnabled === true;
-      const examBlockNonExam = companyLimits.examPriorityBlockNonExam === true;
-      const pausedUntilStr =
-        typeof companyLimits.examPriorityPausedUntil === "string" ? companyLimits.examPriorityPausedUntil : null;
-      const isPaused = Boolean(pausedUntilStr && new Date(pausedUntilStr) > now);
-      if (!examEnabled || !examBlockNonExam || isPaused) return null;
-
-      const examDaysBefore =
-        typeof companyLimits.examPriorityDaysBeforeExam === "number" && companyLimits.examPriorityDaysBeforeExam >= 1
-          ? companyLimits.examPriorityDaysBeforeExam
-          : 14;
-      const { getExamPriorityInfo, isDayBlockedByExamPriority } = await import("@/lib/autoscuole/exam-priority");
-      const selfInfo = await getExamPriorityInfo(membership.companyId, payload.studentId, examDaysBefore);
-      if (selfInfo.active) return null; // this student IS priority → never blocked
-
-      const studentMember = await prisma.companyMember.findFirst({
-        where: {
-          companyId: membership.companyId,
-          userId: payload.studentId,
-          autoscuolaRole: "STUDENT",
-        },
-        select: { assignedInstructorId: true },
-      });
-      const scope = clusterBookingSettings.isLockedToInstructor
-        ? studentMember?.assignedInstructorId ?? null
-        : null;
-      const dayStart = new Date(dayDate);
-      dayStart.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart);
-      dayEnd.setDate(dayEnd.getDate() + 1);
-      const blocked = await isDayBlockedByExamPriority({
+    // REG-1007: stesso calcolo della mappa dei giorni e degli orari
+    // (`examPriorityBlockedDays`), giornata di Roma.
+    const checkExamPriorityDayBlock = async (slotStartsAt: Date): Promise<string | null> => {
+      const { resolveExamPriorityGate, examPriorityBlockedDays, isSlotInExamPriorityBlock, examPriorityDayMessage } =
+        await import("@/lib/autoscuole/exam-priority");
+      const gate = await resolveExamPriorityGate({
         companyId: membership.companyId,
-        studentInstructorId: scope,
-        dayStart,
-        dayEnd,
-        daysBeforeExam: examDaysBefore,
-        slotStartsAt,
+        studentId: payload.studentId,
+        limits: (autoscuolaService?.limits ?? {}) as Record<string, unknown>,
+        isLockedToInstructor: clusterBookingSettings.isLockedToInstructor,
+        now,
       });
-      if (!blocked) return null;
-      return scope
-        ? "Questo giorno è riservato agli allievi del tuo gruppo prossimi all'esame. Scegli un altro giorno."
-        : "Questo giorno è riservato agli allievi prossimi all'esame. Scegli un altro giorno.";
+      if (!gate) return null;
+      const day = romeClock(slotStartsAt).date;
+      const blocks = await examPriorityBlockedDays({
+        companyId: membership.companyId,
+        studentInstructorId: gate.scopeInstructorId,
+        days: [day],
+        daysBeforeExam: gate.daysBeforeExam,
+      });
+      if (!isSlotInExamPriorityBlock(blocks.get(day), slotStartsAt)) return null;
+      return examPriorityDayMessage(Boolean(gate.scopeInstructorId));
     };
 
     if (payload.selectedStartsAt) {
@@ -2523,9 +2520,9 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
       }
 
       // Exam priority per-day block check (selectedStartsAt path)
-      const blockMsg = await checkExamPriorityDayBlock(candidate.start, candidate.start);
+      const blockMsg = await checkExamPriorityDayBlock(candidate.start);
       if (blockMsg) {
-        return { success: false, message: blockMsg };
+        return { success: false, message: blockMsg, code: "EXAM_PRIORITY_DAY" as const };
       }
 
       // Weekly booking limit enforcement — student self-serve path. Stessa
@@ -3708,7 +3705,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
     // REG-705d: con la disponibilità per luogo lo slot porta il suo luogo
     // (`locationId` null = fascia senza luogo, si prenota come sempre) e il nome
     // da mostrare; spenta, la forma della risposta è identica a prima.
-    const data = pickRestrictedWindowSlots(result).map(({ startsAt, endsAt, locationId }) =>
+    const slotData = pickRestrictedWindowSlots(result).map(({ startsAt, endsAt, locationId }) =>
       slotLocationNames
         ? {
             startsAt,
@@ -3718,6 +3715,29 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
           }
         : { startsAt, endsAt },
     );
+
+    // REG-1007 punto 1: niente orari nella parte del giorno riservata agli
+    // allievi prossimi all'esame (la conferma li rifiuterebbe).
+    const examGate = await resolveExamPriorityGate({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits: serviceLimits,
+      isLockedToInstructor: clusterSettings.isLockedToInstructor,
+      now,
+    });
+    const examBlock = examGate
+      ? (
+          await examPriorityBlockedDays({
+            companyId: membership.companyId,
+            studentInstructorId: examGate.scopeInstructorId,
+            days: [payload.date],
+            daysBeforeExam: examGate.daysBeforeExam,
+          })
+        ).get(payload.date)
+      : undefined;
+    const data = examBlock
+      ? slotData.filter((slot) => !isSlotInExamPriorityBlock(examBlock, new Date(slot.startsAt)))
+      : slotData;
 
     await writeAutoscuoleCache(slotsCacheKey, data, 30); // 30s TTL
     return { success: true, data: withinLastMinute(data) };
@@ -3893,6 +3913,9 @@ export async function getDateAvailabilityMap(
 
     const result: Record<string, boolean> = {};
     const instructorsByDate: Record<string, string[]> = {};
+    // REG-1007 punto 2: perché un giorno è spento (solo per `dates[d] === false`,
+    // giorni passati esclusi).
+    const dayReasons: Record<string, DateAvailabilityDayReason> = {};
 
     // No resources → all dates unavailable
     if (!activeInstructorIds.length || (vehiclesEnabled && !activeVehicleIds.length)) {
@@ -3901,10 +3924,11 @@ export async function getDateAvailabilityMap(
       for (;;) {
         const key = `${cur.year}-${String(cur.month).padStart(2, "0")}-${String(cur.day).padStart(2, "0")}`;
         result[key] = false;
+        dayReasons[key] = "no_slots";
         if (Date.UTC(cur.year, cur.month - 1, cur.day) >= toMs) break;
         cur = addDaysToDateParts(cur, 1);
       }
-      return { success: true, data: { dates: result, instructorsByDate } };
+      return { success: true, data: { dates: result, instructorsByDate, dayReasons } };
     }
 
     // Range for resolvers and appointments
@@ -4060,6 +4084,25 @@ export async function getDateAvailabilityMap(
       ...(clusterDurations.length ? clusterDurations : [defaultDuration]),
     );
 
+    // REG-1007 punto 1: giorni riservati agli allievi prossimi all'esame. Prima
+    // il blocco scattava solo alla conferma; ora la mappa li spegne (e la
+    // conferma usa lo stesso calcolo).
+    const examGate = await resolveExamPriorityGate({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits: serviceLimits,
+      isLockedToInstructor: clusterSettings.isLockedToInstructor,
+      now,
+    });
+    const examBlocks = examGate
+      ? await examPriorityBlockedDays({
+          companyId: membership.companyId,
+          studentInstructorId: examGate.scopeInstructorId,
+          days: listDateKeys(fromParts, toParts),
+          daysBeforeExam: examGate.daysBeforeExam,
+        })
+      : new Map<string, ExamPriorityDayBlock>();
+
     // ── Per-day scan (in-memory) ──
     let dateParts = { ...fromParts };
     for (;;) {
@@ -4072,6 +4115,7 @@ export async function getDateAvailabilityMap(
       // Holiday → mark unavailable, skip scan
       if (holidaySet.has(key)) {
         result[key] = false;
+        dayReasons[key] = "holiday";
         if (Date.UTC(dateParts.year, dateParts.month - 1, dateParts.day) >= toMs)
           break;
         dateParts = addDaysToDateParts(dateParts, 1);
@@ -4102,7 +4146,10 @@ export async function getDateAvailabilityMap(
         isPastCutoff = now >= cutoffDeadline;
       }
 
-      if (!isPast && !isBeforeMin && !isPastCutoff && !isBeyondLastMinute) {
+      const examBlock = examBlocks.get(key);
+      let examSkipped = false;
+      if (examBlock && !examBlock.freeFrom) examSkipped = true;
+      else if (!isPast && !isBeforeMin && !isPastCutoff && !isBeyondLastMinute) {
         // Build the union of admissible entry-point minutes across all active
         // instructors using anchor-aware packing on each instructor's free
         // intervals for the day. This ensures the date-availability map stays
@@ -4163,6 +4210,10 @@ export async function getDateAvailabilityMap(
           if (startMs < now.getTime()) continue;
           if (startDate < dateStart || endDate > dateEnd) continue;
           if (overlaps(studentIntervals, startMs, endDate.getTime())) continue;
+          if (isSlotInExamPriorityBlock(examBlock, startDate)) {
+            examSkipped = true;
+            continue;
+          }
 
           // Fascia oraria prioritaria: non scartiamo lo slot fuori fascia, lo
           // marchiamo — così se dentro la fascia non c'è nulla facciamo fallback.
@@ -4254,6 +4305,15 @@ export async function getDateAvailabilityMap(
       }
 
       result[key] = available;
+      if (!available && !isPast) {
+        dayReasons[key] = isBeforeMin
+          ? "before_open"
+          : isPastCutoff
+            ? "cutoff"
+            : examSkipped
+              ? "exam_priority"
+              : "no_slots";
+      }
       if (dayInstructors.size > 0) {
         instructorsByDate[key] = Array.from(dayInstructors);
       }
@@ -4289,10 +4349,24 @@ export async function getDateAvailabilityMap(
       });
     }
 
+    // Settimane piene: i loro giorni si spengono anche in `dates` (la
+    // conferma li rifiuterebbe con WEEKLY_LIMIT_REACHED).
+    if (weeklyLimit) {
+      for (const key of Object.keys(result)) {
+        const [y, m, d] = key.split("-").map(Number);
+        if (!weeklyLimit.weeks[weekKeyRome(new Date(Date.UTC(y, m - 1, d, 12)))]?.full) continue;
+        result[key] = false;
+        delete instructorsByDate[key];
+        const reason = dayReasons[key];
+        if (!reason || reason === "no_slots") dayReasons[key] = "week_full";
+      }
+    }
+
     const dateMapResult = {
       dates: result,
       instructorsByDate,
       holidays: Array.from(holidaySet),
+      dayReasons,
       ...(weeklyLimit ? { weeklyLimit } : {}),
     };
     await writeAutoscuoleCache(dateMapCacheKey, dateMapResult, 60); // 60s TTL
