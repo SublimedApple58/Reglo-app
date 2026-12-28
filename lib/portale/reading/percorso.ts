@@ -1507,7 +1507,18 @@ function makePercorso(opts: PercorsoOpts) {
               primaDellaMaschera = await impronta(page);
               const tm = Date.now();
               await scatta(page, "riga-selezionata");
-              const dopo = await impronta(page);
+              let dopo = await impronta(page);
+              // [VERO 28/12 11:58] Verbali Svolti: la maschera rimette le righe col loro HTML e la radio PERDE la
+              // spunta (selectRowId «sparito», «Selezionare un elemento dall'elenco.» al Dettaglio). Si rispunta la
+              // stessa riga (l'attributo data-reglo-sel resta nell'HTML): un clic locale, nessun invio.
+              if (JSON.stringify(dopo) !== JSON.stringify(primaDellaMaschera)) {
+                const ri = page.locator("[data-reglo-sel='1']").first();
+                if (await ri.count()) {
+                  await ri.check({ timeout: 10_000 });
+                  dopo = await impronta(page);
+                  log(`DIAG ${step} riga rispuntata dopo la maschera: ${confronta(primaDellaMaschera, dopo)}`);
+                }
+              }
               const readyDopo = await page.evaluate(() => `${document.readyState} ajax=${(window as unknown as { jQuery?: { active?: number } }).jQuery?.active ?? "-"}`);
               log(`DIAG ${step} modulo dopo maschera+ripristino: ${confronta(primaDellaMaschera, dopo)}; maschera a +${tm - t0} ms, durata ${Date.now() - tm} ms; ${readyDopo}`);
               log(`DIAG ${step} richieste dopo il clic sulla riga: ${richiesteDiag.length ? richiesteDiag.join(" | ") : "nessuna"}`);
