@@ -16,8 +16,8 @@ describe("catalogo degli esiti", () => {
       expect(r.testo).not.toMatch(/action:|\.action|java|LDAP|403|viewError/i);
     }
   });
-  it("all'agente vanno solo l'ignoto, il CAPTCHA e il login senza motivo noto", () => {
-    expect(codici.filter(daAgente).sort()).toEqual(["captcha", "escalation", "login"]);
+  it("all'agente vanno solo l'ignoto, il CAPTCHA, il login senza motivo noto e le app che rimandano alla home [VERO 28/12]", () => {
+    expect(codici.filter(daAgente).sort()).toEqual(["app-non-disponibili", "captcha", "escalation", "login"]);
   });
   it("gli esiti del Portale si riprovano da soli, quelli delle credenziali no", () => {
     for (const c of ["portale-non-disponibile", "sistema", "dettaglio-non-aperto", "app-scaduta"] as const) expect(riscontroBot(c).riprovaDaSolo).toBe(true);
