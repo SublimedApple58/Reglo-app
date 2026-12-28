@@ -72,6 +72,8 @@ export const INVII_DEL_BOT = {
   prenCandidatoRicerca: "action:Read_paging",
   nuovaPrenotazioneAvanti: "action:SelectSessione_viewPrenotazioneToInsert",
   verbaliRicerca: "action:ReadConseguimento_pagingConseguimento",
+  // [VERO 28/12] «Dettaglio» del verbale (sola lettura, via di Tiziano a armarlo). NON lo vieta INVII_VIETATI.
+  verbaliDettaglio: "action:Select_viewDetailVerbale",
   praticaRicerca: "action:Read_paging",
   prenotazioniPatenteRicerca: "action:Read_paging",
   // [VERO 24/12] Sessioni Quiz Interne e Sessioni Guide - Orali - Scritti: «Ricerca» = `action:Read_paging`.

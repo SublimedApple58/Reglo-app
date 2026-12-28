@@ -14,7 +14,7 @@ import { riscontroBot } from "@/lib/portale/bot/messaggi";
 import { iuvDisaggregati, mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { cercaPratica, cercaPrenotazioniPatente, esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, sessioniGuideOraliScritti, sessioniQuizInterne, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
-import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
+import { verbaliDettaglio, verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { entraInApp } from "@/lib/portale/bot/ingresso";
 import { clicVoce, esitoRicerca, invia, scriviData } from "@/lib/portale/bot/pagina";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
@@ -327,6 +327,24 @@ describe("bot, processo 7 (verbali svolti, solo ricerca)", () => {
     expect(q.ok && q.valore.map((v) => [v.data, v.numero, v.stato])).toEqual([["20/12/2026", "101", "CHIUSO"], ["22/12/2026", "102", "CHIUSO"]]);
     const g = await eseguiFlussoBot(s, "verbali", (ctx) => verbaliSvolti(ctx, { tipoEsame: "GUIDA", da, a }));
     expect(g.ok && g.valore).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("Dettaglio del verbale QUIZ: apre la pagina di sola lettura e ne legge la struttura; nessuna scrittura", async () => {
+    const { f, s } = await setup();
+    const a = new Date("2026-12-24T10:00:00Z");
+    const da = new Date("2026-12-17T10:00:00Z");
+    const d = await eseguiFlussoBot(s, "verbali-dettaglio", (ctx) => verbaliDettaglio(ctx, { tipoEsame: "QUIZ", da, a }));
+    expect(d.ok).toBe(true);
+    if (!d.ok) return;
+    expect(d.valore.aperto).toBe(true);
+    expect(d.valore.verbaliTrovati).toBe(2);
+    // La pagina del Dettaglio ha la tabella dei candidati (solo la forma: colonne + numero di righe).
+    expect(d.valore.tabelle).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ colonne: expect.arrayContaining(["Marca Operativa", "Esito", "Punteggio"]), righe: 2 }),
+      ]),
+    );
     expect(f.scritture).toEqual([]);
   });
 });

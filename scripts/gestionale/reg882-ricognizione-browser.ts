@@ -158,7 +158,8 @@ async function main() {
       } catch {
         return send(400, { errore: "JSON" });
       }
-      if (!["servizi", "pratica", "verbali"].includes(flusso)) return send(400, { errore: "flusso: servizi | pratica | verbali" });
+      if (!["servizi", "pratica", "verbali", "verbali-dettaglio"].includes(flusso))
+        return send(400, { errore: "flusso: servizi | pratica | verbali | verbali-dettaglio" });
       if (busy) return send(409, { errore: "c'è già un giro in corso" });
       if (session.stopped) return send(423, { errore: `sessione ferma: ${session.stopped}` });
       const wait = lastEnd + MIN_GAP_MS - Date.now();
@@ -172,7 +173,7 @@ async function main() {
         const { eseguiFlussoBot } = require("../../lib/portale/bot/esegui");
         const { leggiServizi } = require("../../lib/portale/bot/flussi/servizi");
         const { cercaPrenotazioniPatente, cercaPratica } = require("../../lib/portale/bot/flussi/pratica");
-        const { verbaliSvolti } = require("../../lib/portale/bot/flussi/verbali");
+        const { verbaliSvolti, verbaliDettaglio } = require("../../lib/portale/bot/flussi/verbali");
         const forma = (x: unknown) => (x == null || x === "" ? null : String(x).replace(/[A-Za-zÀ-ú]/g, "x").replace(/\d/g, "9"));
         const corpo =
           flusso === "servizi"
@@ -187,6 +188,14 @@ async function main() {
                 const daV = new Date(oggiV.getTime() - 7 * 86_400_000);
                 const v = await verbaliSvolti(ctx, { tipoEsame: "QUIZ", da: daV, a: oggiV });
                 return { verbaliQuiz7gg: v.length, statiVisti: [...new Set(v.map((x: any) => x.stato))], esami: [...new Set(v.map((x: any) => x.esame))] };
+              }
+            : flusso === "verbali-dettaglio"
+            ? async (ctx: any) => {
+                // Verbali Svolti QUIZ 7 gg → «Dettaglio» del primo verbale (sola lettura). Fuori solo la FORMA.
+                const oggiD = new Date();
+                const daD = new Date(oggiD.getTime() - 7 * 86_400_000);
+                const d = await verbaliDettaglio(ctx, { tipoEsame: "QUIZ", da: daD, a: oggiD });
+                return { aperto: d.aperto, verbaliTrovati: d.verbaliTrovati, tabelle: d.tabelle, messaggi: d.messaggi };
               }
             : async (ctx: any) => {
                 const oggi = new Date();

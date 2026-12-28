@@ -374,6 +374,24 @@ function sessioniInterne(ctx: BotFintoCtx, guide: boolean): BotFintoRisposta {
 
 function verbaliSvolti(ctx: BotFintoCtx): BotFintoRisposta {
   const b = ctx.body;
+  // [VERO 28/12] «Dettaglio» del verbale QUIZ (via di Tiziano): pagina di sola lettura con gli esiti per
+  // candidato. Dati inventati e già mascherati (ESEMPIO). Prima della ricerca perché il POST va allo stesso path.
+  if (b?.has("action:Select_viewDetailVerbale")) {
+    const cand = tabella(
+      ["Marca Operativa", "Cognome", "Nome", "Esito", "Punteggio"],
+      [
+        ["99XX000001", "ESEMPIO", "BETA", "IDONEO", "27/30"],
+        ["99XX000002", "ESEMPIO", "GAMMA", "NON IDONEO", "12/30"],
+      ],
+    );
+    return {
+      status: 200,
+      html: supe(
+        "Dettaglio Verbale - Conseguimento",
+        `<h3>Dati Verbale</h3><table>${riga("Numero Verbale", "101")}${riga("Data", "20/12/2026")}${riga("Tipo Esame", "QUIZ")}</table><h3>Candidati</h3><form method="post" action="${SUPE_BOT.verbaliSvolti}">${cand}${invio("action:Read_backSearch", "Indietro")}</form>`,
+      ),
+    };
+  }
   const filtri = `<table>${riga("Tipo Esame", tendina("sessioneEsameAbilitazioneEPView.tipo", ["QUIZ", "GUIDA", "ORALE", "SCRITTO"]))}${riga("Data Verbale (da)", testo("sessioneEsameAbilitazioneEPView.da"))}${riga("Data Verbale (a)", testo("sessioneEsameAbilitazioneEPView.a"))}${riga("Fascia Oraria", tendina("fo", ["selezionare", "Mattutina", "Pomeridiana"]))}${riga("Numero Verbale", testo("nv"))}${riga("Ufficio Prov.", testo("u", "TO", true))}</table>`;
   let risultati = "";
   if (b?.has("action:ReadConseguimento_pagingConseguimento")) {
@@ -601,7 +619,7 @@ export function botRoute(ctx: BotFintoCtx): BotFintoRisposta | null {
           ),
         };
       }
-      if (/^action:(Create_|Update_|Visualizza_stampa|Select_viewEditingElement|ViewFacsimileEmessa_|Select_viewElement$|Select_newRecuperoCredito|Select_creaAnteprima|SelectCandidato_|Select_viewDetailVerbale)/.test(k)) {
+      if (/^action:(Create_|Update_|Visualizza_stampa|Select_viewEditingElement|ViewFacsimileEmessa_|Select_viewElement$|Select_newRecuperoCredito|Select_creaAnteprima|SelectCandidato_)/.test(k)) {
         ctx.scritture.push(k);
         return { status: 500, html: pagina("Errore", "<p>Il finto non scrive</p>") };
       }
