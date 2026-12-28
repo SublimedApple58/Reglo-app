@@ -9,6 +9,8 @@ When modifying a feature, read its connected features to verify nothing breaks.
 
 - → **Presenze teoria (REG-1004)**: tabella `AutoscuolaTheoryAttendance` agganciata al blocco `theory_lesson` (cascade). `createInstructorBlock`/`updateInstructorBlock` accettano `studentIds`; eliminare una lezione cancella le sue presenze; la GET `students/[id]/quiz` porta anche `theoryLessons` (tab Quiz della scheda allievo). Vedi `features/presenze-teoria.md`.
 
+- → **Blocchi alla prenotazione dell'allievo (REG-1007)**: limite settimanale (`resolveStudentWeeklyLimit`) e giorni riservati agli esami (`examPriorityBlockedDays`) hanno UN solo calcolo per mappa dei giorni, orari, conferma, posti liberati e Passaguida: chi cambia la regola in un punto la cambia per tutti. La settimana è in ora italiana anche per i controlli dello staff (`autoscuole.actions.ts`). I `code` dei rifiuti e `dayReasons` li legge l'app mobile. Vedi `features/student-booking-blocks.md`.
+
 Each entry: **Feature** → list of features it connects to, with reason.
 
 ### Appointments

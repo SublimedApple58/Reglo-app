@@ -2889,6 +2889,9 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
     // REG-840: il debito anche in minuti e l'unità con cui l'app lo scrive.
     let unpaidMinutes: number | null = null;
     let unpaidUnit: "lessons" | "minutes" | null = null;
+    // REG-1007 punto 7: a quante guide (o minuti, come `unpaidUnit`) da pagare
+    // scatta la pausa automatica; null = pausa per debito spenta.
+    let unpaidThreshold: number | null = null;
     if (blockState) {
       const autoBlockSettings = readAutoBlockSettings(limits);
       if (autoBlockSettings.enabled) {
@@ -2922,6 +2925,10 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
         unpaidLessonCount = unpaid.count;
         unpaidMinutes = unpaid.minutes;
         unpaidUnit = autoBlockSettings.unit ?? "lessons";
+        unpaidThreshold =
+          unpaidUnit === "minutes"
+            ? autoBlockSettings.thresholdMinutes ?? autoBlockSettings.threshold * 60
+            : autoBlockSettings.threshold;
       }
     }
     const policy = parseLessonPolicyFromLimits(limits);
@@ -3114,6 +3121,7 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
         unpaidLessonCount,
         unpaidMinutes,
         unpaidUnit,
+        unpaidThreshold,
         // Prenotazione «solo eccezioni»: l'app NON decide da sola, mostra
         // questo. `mode` open/exceptions/closed; `hold` = motivo per cui ora non
         // può prenotare niente; `lastMinuteUntil` = fine della finestra «ultimo
