@@ -1572,6 +1572,65 @@ function makePercorso(opts: PercorsoOpts) {
               log(`PASSO ${step}: valore del candidato A scritto (non mostrato)`);
               continue;
             }
+            // «scrivi:<etichetta>=<valore>»: scrive un valore LETTERALE in un campo di testo (prova a mano del
+            // 28/12: Marca Operativa cercata «a mano come una persona»). Il valore non va mai nel log.
+            const wm = /^scrivi:(.+?)=(.*)$/i.exec(voce);
+            if (wm) {
+              await pause();
+              const ok = await page.evaluate((lab) => {
+                const norm = (x: string | null) => (x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                document.querySelectorAll("[data-reglo-d]").forEach((e) => e.removeAttribute("data-reglo-d"));
+                const all = Array.from(document.querySelectorAll("body *"));
+                const i = all.findIndex((e) => e.children.length === 0 && norm(e.textContent) === norm(lab) && (e as HTMLElement).getClientRects().length > 0);
+                const inp = i >= 0 ? all.slice(i + 1, i + 15).find((e) => e.matches("input[type=text], input:not([type])")) : null;
+                if (!inp) return false;
+                inp.setAttribute("data-reglo-d", "1");
+                return true;
+              }, wm[1].trim());
+              if (!ok) throw new Stop(`${step}: campo «${wm[1].trim()}» non trovato`);
+              await page.locator("[data-reglo-d='1']").first().fill(wm[2]);
+              log(`PASSO ${step}: valore scritto (non mostrato)`);
+              continue;
+            }
+            // «spunta:<etichetta>»: spunta una casella-filtro per etichetta (prova a mano del 28/12:
+            // «Estensione Ricerca Unita' Contabile Non 98»). Solo clic locale, nessun invio.
+            const km = /^spunta:(.+)$/i.exec(voce);
+            if (km) {
+              await pause();
+              const ok = await page.evaluate((lab) => {
+                const norm = (x: string | null | undefined) => (x ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+                document.querySelectorAll("[data-reglo-k]").forEach((e) => e.removeAttribute("data-reglo-k"));
+                const want = norm(lab);
+                const boxes = Array.from(document.querySelectorAll("input[type=checkbox]")).filter(
+                  (e) => (e as HTMLElement).getClientRects().length > 0 && !(e as HTMLInputElement).disabled,
+                ) as HTMLInputElement[];
+                // L'etichetta della casella può stare: in un <label for>, in un <label> che l'avvolge, nella
+                // stessa cella/riga, o nel testo subito prima/dopo (sul vero il testo è DOPO l'input).
+                const etichette = (box: HTMLInputElement) => {
+                  const out: string[] = [];
+                  const id = box.getAttribute("id");
+                  if (id) {
+                    const l = document.querySelector(`label[for="${CSS.escape(id)}"]`);
+                    if (l) out.push(norm(l.textContent));
+                  }
+                  const wrap = box.closest("label");
+                  if (wrap) out.push(norm(wrap.textContent));
+                  const sib = (n: ChildNode | null) => (n && (n.nodeType === Node.TEXT_NODE ? norm(n.textContent) : norm((n as HTMLElement).textContent))) || "";
+                  out.push(sib(box.nextSibling), sib(box.previousSibling));
+                  const cell = box.closest("td, th, li, p, div, span");
+                  if (cell) out.push(norm(cell.textContent));
+                  return out.filter(Boolean);
+                };
+                const box = boxes.find((b) => etichette(b).some((t) => t === want || t.includes(want)));
+                if (!box) return false;
+                box.setAttribute("data-reglo-k", "1");
+                return true;
+              }, km[1].trim());
+              if (!ok) throw new Stop(`${step}: casella «${km[1].trim()}» non trovata`);
+              await page.locator("[data-reglo-k='1']").first().check({ timeout: 10_000 });
+              log(`PASSO ${step}: casella spuntata`);
+              continue;
+            }
             // «indirizzo:<etichetta>»: legge href/onclick del link SENZA cliccarlo. Nel log solo il percorso e i
             // NOMI dei parametri, mai i valori (possono essere codici del candidato). Tiziano, 24/12.
             const am = /^indirizzo:(.+)$/i.exec(voce);
@@ -1658,7 +1717,8 @@ function makePercorso(opts: PercorsoOpts) {
             const nth = /#(\d)$/.exec(voce);
             const etichetta = (ricerca ? voce.replace(/^ricerca:/i, "").trim() : voce).replace(/#\d$/, "").trim();
             if (ricerca && !READ_SUBMIT_LABELS.includes(etichetta.toLowerCase())) throw new Stop(`${step}: ricerca non ammessa`);
-            if (ricerca && ricercheFatte++ > 0) throw new Stop(`${step}: una sola ricerca per giro`);
+            // Prova a mano del 28/12: due «Ricerca» nello stesso giro (senza casella, poi con «Non 98»). Tetto a 2.
+            if (ricerca && ricercheFatte++ >= 2) throw new Stop(`${step}: massimo due ricerche per giro`);
             if (ricerca) {
               // Ricerche e dettagli Struts: solo nomi da lettura (Read…_paging o un dettaglio ammesso).
               const nome = await page.locator(`input[type=submit][value="${etichetta}" i], button[type=submit]`).first().getAttribute("name").catch(() => null);
@@ -1778,6 +1838,11 @@ function makePercorso(opts: PercorsoOpts) {
                 helpers.armReadPost();
               }
             }
+            // Prova a mano del 28/12: per il confronto col bot si annota la richiesta di ricerca (metodo,
+            // percorso, NOMI dei campi, intestazioni scelte). Mai valori, mai Cookie/Authorization.
+            const diagReq = ricerca
+              ? page.waitForRequest((r) => r.method() === "POST" && r.isNavigationRequest(), { timeout: 20_000 }).catch(() => null)
+              : null;
             let opened: Awaited<ReturnType<typeof clickMaybeNewTab>>;
             try {
               opened = await clickMaybeNewTab(page, page.locator("[data-reglo-r='1']").first());
@@ -1793,6 +1858,23 @@ function makePercorso(opts: PercorsoOpts) {
             page = opened.page;
             active = opened.page;
             await noteBlock(opened.resp);
+            if (diagReq) {
+              const rq = await diagReq;
+              if (rq) {
+                const mostra = ["user-agent", "sec-ch-ua", "sec-ch-ua-mobile", "sec-ch-ua-platform", "accept", "accept-language", "accept-encoding", "content-type", "referer", "origin", "sec-fetch-site", "sec-fetch-mode", "sec-fetch-dest", "sec-fetch-user", "upgrade-insecure-requests", "x-requested-with", "cache-control"];
+                const h = await rq.allHeaders().catch(() => rq.headers());
+                const corpo = new URLSearchParams(rq.postData() ?? "");
+                const campi: string[] = [];
+                const seen: Record<string, number> = {};
+                for (const [k] of corpo.entries()) {
+                  const n = (seen[k] = (seen[k] ?? 0) + 1);
+                  campi.push(n > 1 ? `${k}#${n}` : k);
+                }
+                log(`DIAG ${step} invio: POST ${new URL(rq.url()).pathname} · stato ${opened.resp?.status() ?? "?"}`);
+                log(`DIAG ${step} campi (solo nomi, ${campi.length}): ${campi.join(", ") || "(nessuno)"}`);
+                for (const k of mostra) if (k in h) log(`DIAG ${step} intestazione ${k}: ${String(h[k]).slice(0, 200)}`);
+              }
+            }
             const fw = await detectFirewallBlock(page, opened.resp?.status() ?? null);
             if (fw) throw new Stop(`${step}: ${fw}`);
             // Sessione scaduta mentre il browser era fermo: il Portale riporta al login o alla pagina iniziale.
@@ -1812,7 +1894,12 @@ function makePercorso(opts: PercorsoOpts) {
             // Pagina nuova (indirizzo cambiato o scheda nuova): pausa più lunga prima del passo seguente.
             if (opened.nuova || new URL(page.url()).pathname !== pathPrima) await pauseAfterLoad();
             await scatta(page, voce);
-            if (err) throw new Stop(`${step}: messaggio del Portale: ${maskPersonalText(err).slice(0, 160)}`);
+            // Esiti NORMALI del Portale (Tiziano, 28/12): «Nessun elemento presente in archivio» e «unità
+            // contabile … deve essere 98» non sono errori. Si annotano e il giro continua (per fare la
+            // seconda ricerca con la casella); ogni altro messaggio ferma il giro.
+            const esitoNormale = /nessun elemento presente in archivio|non (è|e') presente nessun dato in archivio|unita'? contabile della marca operativa ricercata deve essere 98/i;
+            if (err && esitoNormale.test(err)) log(`PASSO ${step} esito NORMALE del Portale: ${maskPersonalText(err).slice(0, 160)}`);
+            else if (err) throw new Stop(`${step}: messaggio del Portale: ${maskPersonalText(err).slice(0, 160)}`);
           }
           outcome = "completo";
           return;
