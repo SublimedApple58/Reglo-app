@@ -7,6 +7,9 @@ import {
   studentCanTakeLocation,
 } from "@/lib/autoscuole/location-booking";
 import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
+import { buildCompanyBookingDefaults, resolveEffectiveBookingSettings } from "@/lib/autoscuole/instructor-clusters";
+import { buildStudentTakeBlockChecker } from "@/lib/autoscuole/student-weekly-limit";
+import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 
 /**
  * Le guide di Passaguida che un allievo vede in «Prendi»: UNA sola regola per
@@ -73,6 +76,7 @@ export async function listSwapOffersVisibleTo(params: {
       transmission: true,
       bookingBlocked: true,
       bookingBlockUntil: true,
+      weeklyBookingLimitExempt: true,
     },
   });
   if (!viewerMember) return [];
@@ -156,6 +160,19 @@ export async function listSwapOffersVisibleTo(params: {
   });
   const viewerScope = locationCtx.students.get(studentId)?.scope ?? null;
 
+  // REG-1007 punto 6: niente guide che `respondSwapOffer` rifiuterebbe
+  // (settimana piena, crediti che non coprono la durata).
+  const limits = await getCachedCompanyServiceLimits(companyId);
+  const takeBlock = await buildStudentTakeBlockChecker({
+    companyId,
+    studentId,
+    limits,
+    settings: await resolveEffectiveBookingSettings(companyId, studentId, buildCompanyBookingDefaults(limits)),
+    from: new Date(Math.min(...offers.map((o) => o.appointment.startsAt.getTime()))),
+    to: new Date(Math.max(...offers.map((o) => o.appointment.startsAt.getTime()))),
+    weeklyBookingLimitExempt: viewerMember.weeklyBookingLimitExempt === true,
+  });
+
   return offers
     .filter((offer) => !offer.responses.length)
     .filter(
@@ -164,6 +181,7 @@ export async function listSwapOffersVisibleTo(params: {
         studentCanTakeLocation(viewerScope, offer.appointment.locationId, locationCtx.defaultLocationId),
     )
     .filter((offer) => !overlaps(studentAppointments, offer.appointment.startsAt, offer.appointment.endsAt))
+    .filter((offer) => takeBlock(offer.appointment.startsAt, offer.appointment.endsAt) === null)
     .filter(
       (offer) =>
         !settings.vehiclesEnabled ||

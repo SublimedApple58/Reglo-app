@@ -9,6 +9,18 @@ const ME = "00000000-0000-4000-8000-0000000000a1";
 let viewer: Record<string, unknown> | null = null;
 let offers: Array<Record<string, unknown>> = [];
 let myAppointments: Array<{ startsAt: Date; endsAt: Date | null }> = [];
+let takeBlockFor: (startsAt: Date) => string | null = () => null;
+
+jest.mock("@/lib/autoscuole/cached-service", () => ({
+  getCachedCompanyServiceLimits: jest.fn(async () => ({})),
+}));
+jest.mock("@/lib/autoscuole/instructor-clusters", () => ({
+  buildCompanyBookingDefaults: jest.fn(() => ({})),
+  resolveEffectiveBookingSettings: jest.fn(async () => ({})),
+}));
+jest.mock("@/lib/autoscuole/student-weekly-limit", () => ({
+  buildStudentTakeBlockChecker: jest.fn(async () => (startsAt: Date) => takeBlockFor(startsAt)),
+}));
 
 jest.mock("@/lib/actions/autoscuole-settings.actions", () => ({
   getAutoscuolaSettingsForCompany: jest.fn(async () => ({ vehiclesEnabled: true })),
@@ -67,6 +79,7 @@ beforeEach(() => {
     bookingBlockUntil: null,
   };
   myAppointments = [];
+  takeBlockFor = () => null;
   offers = [
     offer("auto-b", { name: "Panda", licenseCategory: "B", transmission: "automatic" }),
     offer("moto-a1", { name: "MT-125", licenseCategory: "A1", transmission: "manual" }, "2026-12-17T09:00:00Z"),
@@ -93,6 +106,12 @@ describe("listSwapOffersVisibleTo", () => {
 
   it("shows nothing to someone who is not a student of the school", async () => {
     viewer = null;
+    const list = await listSwapOffersVisibleTo({ companyId: "c1", studentId: ME, limit: 20, now });
+    expect(list).toEqual([]);
+  });
+
+  it("REG-1007: hides a guida the student could not take (week full or credits)", async () => {
+    takeBlockFor = (startsAt) => (startsAt.toISOString().startsWith("2026-12-17") ? "week_full" : null);
     const list = await listSwapOffersVisibleTo({ companyId: "c1", studentId: ME, limit: 20, now });
     expect(list).toEqual([]);
   });

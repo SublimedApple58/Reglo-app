@@ -14,7 +14,7 @@ import {
   weekKeyRome,
   weeklyLimitWeeks,
 } from "@/lib/autoscuole/weekly-lessons";
-import { resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
+import { buildStudentTakeBlockChecker, resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
 import { romeClock } from "@/lib/autoscuole/rome-day";
 import type { DateAvailabilityDayReason } from "@/lib/autoscuole/booking-reject-codes";
 import {
@@ -4987,8 +4987,30 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
       }
     }
 
+    // REG-1007 punto 6: niente offerte che la conferma rifiuterebbe (settimana
+    // piena, crediti che non coprono la durata). Solo per l'allievo stesso,
+    // come i controlli di `respondWaitlistOffer`.
+    let takeBlock: ((startsAt: Date, endsAt: Date | null) => string | null) | null = null;
+    if (offers.length && isStudent(membership.autoscuolaRole) && membership.userId === payload.studentId) {
+      const offerLimits = (autoscuolaService?.limits ?? {}) as Record<string, unknown>;
+      const offerSettings = await resolveEffectiveBookingSettings(
+        membership.companyId,
+        payload.studentId,
+        buildCompanyBookingDefaults(offerLimits),
+      );
+      takeBlock = await buildStudentTakeBlockChecker({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        limits: offerLimits,
+        settings: offerSettings,
+        from: new Date(Math.min(...offers.map((o) => o.slot.startsAt.getTime()))),
+        to: new Date(Math.max(...offers.map((o) => o.slot.startsAt.getTime()))),
+      });
+    }
+
     const visible = offers
       .filter((offer) => !offer.responses.length)
+      .filter((offer) => !takeBlock || takeBlock(offer.slot.startsAt, offer.slot.endsAt) === null)
       .filter(
         (offer) =>
           !hasAppointmentConflict(
