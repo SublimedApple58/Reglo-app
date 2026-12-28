@@ -28,7 +28,7 @@ import {
 import {
   createSession,
   endSession,
-  generateJoinCode,
+  claimJoinCode,
   getSession,
   openQuestion,
   revealQuestion,
@@ -192,7 +192,7 @@ export async function createAulaTheoryLiveSession(
     const questionIds = rows.slice(0, parsed.count).map((r) => r.id);
     if (questionIds.length === 0) throw new Error("Qui non ci sono ancora domande.");
 
-    const code = generateJoinCode();
+    const code = await claimJoinCode("quiz");
     await createSession({
       code,
       lessonId: null,

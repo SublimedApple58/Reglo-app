@@ -1,6 +1,6 @@
 import "server-only";
 
-import { randomUUID } from "crypto";
+import { randomInt, randomUUID } from "crypto";
 import { getRedis } from "@/lib/cache/redis";
 
 /**
@@ -84,15 +84,50 @@ function redisOrThrow() {
   return redis;
 }
 
-/** Codice join breve, leggibile (no caratteri ambigui). */
+const JOIN_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+/**
+ * Codice join breve, leggibile (no caratteri ambigui): 6 caratteri su 32 simboli
+ * (prima si usava una cifra esadecimale % 32, quindi uscivano solo 16 lettere).
+ */
 export function generateJoinCode(): string {
-  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let code = "";
-  const bytes = randomUUID().replace(/-/g, "");
-  for (let i = 0; i < 6; i++) {
-    code += alphabet[parseInt(bytes[i], 16) % alphabet.length];
-  }
+  for (let i = 0; i < 6; i++) code += JOIN_ALPHABET[randomInt(JOIN_ALPHABET.length)];
   return code;
+}
+
+/** Lezioni v2: quiz e lezione condividono lo stesso spazio di codici (`/aula-live/<code>`). */
+export type AulaCodeKind = "quiz" | "lesson";
+const codeKey = (code: string) => `aula:code:${code}`;
+
+/**
+ * Riserva un codice nuovo con `SET NX`: due sessioni non possono mai avere lo stesso codice.
+ * Salta anche i codici di quiz nati prima del registro (chiave `aula:live:{code}` già presente).
+ */
+export async function claimJoinCode(kind: AulaCodeKind, ttlSeconds = TTL_SECONDS): Promise<string> {
+  const redis = redisOrThrow();
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const code = generateJoinCode();
+    if (kind === "lesson" && (await redis.exists(stateKey(code)))) continue;
+    const ok = await redis.set(codeKey(code), kind, { nx: true, ex: ttlSeconds });
+    if (ok !== "OK") continue;
+    return code;
+  }
+  throw new Error("AULA_CODE_EXHAUSTED");
+}
+
+/** Di che tipo è un codice: dal registro, poi (codici di prima del registro) dallo stato del quiz. */
+export async function readCodeKind(code: string): Promise<AulaCodeKind | null> {
+  const redis = redisOrThrow();
+  const kind = await redis.get<string>(codeKey(code));
+  if (kind === "quiz" || kind === "lesson") return kind;
+  return (await redis.exists(stateKey(code))) ? "quiz" : null;
+}
+
+/** Allunga la vita del codice insieme alla sessione che lo usa. */
+export async function touchJoinCode(code: string, ttlSeconds: number): Promise<void> {
+  const redis = redisOrThrow();
+  await redis.expire(codeKey(code), ttlSeconds);
 }
 
 export async function createSession(input: {

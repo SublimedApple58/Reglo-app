@@ -86,22 +86,51 @@ Regole UI:
 
 ## Stato
 - **Fatto:**
-  - worktree, `pnpm install`, env collegati;
-  - ricognizione del codice;
-  - piano;
-  - variante «capsula unita» (`14-unita-1-normale`, `14-unita-2-sforamento`), in attesa della scelta di Tiziano.
-    Fino ad allora il codice segue le due capsule approvate, e l'unione costa solo il CSS della capsula.
-- **In corso:** Fase 1.
-- **Prossimo passo:** scrivere la migrazione `20261229100000_theory_lessons_v2` in `prisma/schema.prisma`, poi
-  applicarla a mano sul DB di dev con `migrate resolve`, come REG-1006 (il DB dev è condiviso, mai `reset`).
+  - Worktree, `pnpm install`, env collegati, ricognizione del codice, piano.
+  - Variante «capsula unita» (`14-unita-1-normale`, `14-unita-2-sforamento`), in attesa della scelta di Tiziano.
+    Fino ad allora il codice segue le due capsule approvate.
+  - **Fase 1 (fondamenta):**
+    - migrazione `20261229100000_theory_lessons_v2`, applicata a mano sul DB di dev (`db execute` +
+      `migrate resolve`, «up to date»);
+    - schema: `AutoscuolaTheoryRsvp`; sul blocco `topicSource`, `chapterSecs`, `origin`, `aulaStartedAt`,
+      `aulaEndedAt`, `attendanceTakenAt`; `QuizSession.blockId`; `AutoscuolaMessageLog.blockId` con indice
+      `(blockId, kind, studentId)`;
+    - codici di Aula: `generateJoinCode` con 32 simboli veri (`randomInt`), `claimJoinCode(kind)` con `SET NX` sul
+      registro `aula:code:{code}`, `readCodeKind`, `touchJoinCode`. I due avvii di quiz di oggi lo usano;
+    - helper `lib/autoscuole/instructor-commitments.ts`: `findInstructorConflict` (usato da `createInstructorBlock`
+      e `updateInstructorBlock`, messaggi invariati), `listInstructorCommitments` (due query per tutti gli
+      istruttori), `availabilityAt` (puro: `busy` / `freeUntil`), `blockKind`;
+    - D3 sul server (`attendanceWindowOpen`, 30'): PUT dell'appello → `TOO_EARLY`, PATCH del blocco con
+      `studentIds` → `TOO_EARLY`, creazione con presenti su una lezione futura → i presenti non si scrivono;
+    - PUT dell'appello anche a differenza (`{ add, remove }`, `planAttendanceDiff`). `{ studentIds }` resta per
+      l'app di oggi. Ogni salvataggio scrive `attendanceTakenAt`;
+    - test: `tests/unit/aula/fake-redis.ts` (Redis finto per le prossime fasi), `join-codes.test.ts`,
+      `theory-lessons-v2-foundations.test.ts`. Unit 3012/3012; integration 304/307, dove le 3 che falliscono sono
+      di `student-documents.test.ts` (`client.send is not a function` sul mock di R2), un errore già presente che
+      non tocca questi file.
+- **In corso:** niente (fine Fase 1).
+- **Prossimo passo (Fase 2):** `lib/aula/lesson-state.ts` con lo stato Redis `aula:lesson:{code}`
+  (`blockId`, `companyId`, `teacherUserId`, `status`, `topicChapterId`, `topicSource`, `topicSince`, `view`, `endsAt`,
+  `plannedEndsAt`, `rev`, `lastBeatAt`, `quizCode`), più `:chapterSecs`, `:present`, `:console`,
+  `aula:teacher:{userId}`, `aula:student:{userId}`. Le regole pure di durata vanno in
+  `lib/aula/lesson-timing.ts`: allungamento dopo la fine, tetto di 2 h, chiusura forzata, `endsAt` a «Termina».
+  I test usano il Redis finto.
 - **Decisioni:**
-  - **Polling, non real-time** (R0): niente servizi nuovi a pagamento.
+  - **Polling, non real-time** (R0).
   - **`rev` della sessione della lezione** = contatore Redis `INCR` a ogni cambio di `topic`, `endsAt`, quiz o
-    stato. L'hash `snapshotRev` del quiz resta com'è.
-  - **Live Activity**: oggi nel codice non c'è niente di APNs. Il backend prepara la registrazione del token e
-    l'invio `liveactivity`, ma per partire serve una chiave APNs (.p8) in env. Se manca, l'invio è spento e logga.
-    **Chiave da chiedere a Tiziano alla Fase 3** (è un invio esterno).
-  - Android: push solo dati via Expo (nessun suono), con `topic` ed `endsAt`.
-  - **Countdown**: due capsule come nell'anteprima approvata, finché Tiziano non sceglie la variante unita.
-  - **Su staging gli invii esterni non partono** (`externalSendsDisabled`): le push si verificano dai log.
-- **File toccati:** questo piano.
+    stato.
+  - **Live Activity**: nel codice non c'è niente di APNs. Il backend prepara il token e l'invio `liveactivity`,
+    spento finché non c'è una chiave APNs (.p8) in env. **Chiave da chiedere a Tiziano alla Fase 3.**
+  - Android: push solo dati via Expo, con `topic` ed `endsAt`.
+  - **Countdown**: due capsule come l'anteprima approvata, finché Tiziano non sceglie la variante unita.
+  - **Su staging gli invii esterni non partono**: le push si verificano dai log.
+  - D3 in creazione: con una lezione futura i presenti scelti **non si scrivono** e non c'è errore. Nella
+    Fase 6 la UI spegne la riga «Presenti» con «Dalle HH:MM».
+- **File toccati:**
+  - `prisma/schema.prisma`, `prisma/migrations/20261229100000_theory_lessons_v2/`;
+  - `lib/aula/live-state.ts`, `lib/actions/aula.actions.ts`, `lib/actions/aula-decks.actions.ts`;
+  - `lib/autoscuole/instructor-commitments.ts` (nuovo), `lib/autoscuole/theory-attendance.ts`;
+  - `lib/actions/theory-attendance.actions.ts`, `lib/actions/autoscuole.actions.ts`;
+  - `app/api/autoscuole/theory-lessons/[blockId]/attendance/route.ts`;
+  - `tests/unit/aula/{fake-redis.ts,join-codes.test.ts,aula-decks-actions.test.ts}`,
+    `tests/unit/theory-lessons-v2-foundations.test.ts`.

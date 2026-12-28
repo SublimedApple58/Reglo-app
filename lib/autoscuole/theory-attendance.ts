@@ -19,7 +19,38 @@ export type TheoryAttendanceSource = "manual" | "aula_qr";
 /** Dal QR dell'Aula si propone la presenza da 15 minuti prima dell'inizio fino alla fine. */
 export const AULA_PROPOSAL_LEAD_MS = 15 * 60 * 1000;
 
+/** Lezioni v2 (D3): le presenze si segnano da 30 minuti prima dell'inizio, mai su una lezione futura. */
+export const ATTENDANCE_LEAD_MS = 30 * 60 * 1000;
+
+export function attendanceOpensAt(startsAt: Date): Date {
+  return new Date(startsAt.getTime() - ATTENDANCE_LEAD_MS);
+}
+
+/** «18:30» nel fuso dell'autoscuola (il server gira in UTC). */
+export function formatRomeTime(d: Date): string {
+  return d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+}
+
+export function attendanceWindowOpen(startsAt: Date, now: Date): boolean {
+  return now.getTime() >= attendanceOpensAt(startsAt).getTime();
+}
+
 type Existing = { id: string; studentId: string; status: string };
+
+/**
+ * Lezioni v2: appello a differenza. Chi è in `add` diventa `present` (un proposto si conferma),
+ * chi è in `remove` si toglie, tutti gli altri restano com'erano: un check-in arrivato mentre il
+ * pannello era aperto non si perde più. Se un id sta in entrambi vince `remove`.
+ */
+export function planAttendanceDiff(existing: Existing[], addIds: string[], removeIds: string[]) {
+  const remove = new Set(removeIds);
+  const add = new Set(addIds.filter((id) => !remove.has(id)));
+  const byStudent = new Map(existing.map((e) => [e.studentId, e]));
+  const deleteIds = existing.filter((e) => remove.has(e.studentId)).map((e) => e.id);
+  const confirmIds = existing.filter((e) => add.has(e.studentId) && e.status !== "present").map((e) => e.id);
+  const createStudentIds = [...add].filter((id) => !byStudent.has(id));
+  return { deleteIds, confirmIds, createStudentIds };
+}
 
 /**
  * Sostituzione completa (PUT): gli elencati diventano `present`, gli altri si tolgono.
@@ -58,21 +89,16 @@ async function keepCompanyStudents(companyId: string, ids: string[]): Promise<st
   return ids.filter((id) => ok.has(id));
 }
 
-/** Scrive i presenti di una lezione (sostituzione completa) in una transazione. */
-export async function replaceTheoryAttendance(input: {
+type AttendancePlan = ReturnType<typeof planAttendanceReplace>;
+
+async function applyAttendancePlan(input: {
   companyId: string;
   blockId: string;
-  studentIds: string[];
+  plan: AttendancePlan;
   markedByUserId: string;
-  now?: Date;
+  now: Date;
 }) {
-  const now = input.now ?? new Date();
-  const studentIds = await keepCompanyStudents(input.companyId, uniq(input.studentIds));
-  const existing = await prisma.autoscuolaTheoryAttendance.findMany({
-    where: { blockId: input.blockId },
-    select: { id: true, studentId: true, status: true },
-  });
-  const plan = planAttendanceReplace(existing, studentIds);
+  const { plan, now } = input;
   await prisma.$transaction([
     ...(plan.deleteIds.length ? [prisma.autoscuolaTheoryAttendance.deleteMany({ where: { id: { in: plan.deleteIds } } })] : []),
     ...(plan.confirmIds.length
@@ -99,7 +125,47 @@ export async function replaceTheoryAttendance(input: {
           }),
         ]
       : []),
+    // Lezioni v2: l'appello è stato fatto, anche se con zero presenti (che non lasciano righe).
+    prisma.autoscuolaInstructorBlock.update({ where: { id: input.blockId }, data: { attendanceTakenAt: now } }),
   ]);
+}
+
+/** Scrive i presenti di una lezione (sostituzione completa) in una transazione. */
+export async function replaceTheoryAttendance(input: {
+  companyId: string;
+  blockId: string;
+  studentIds: string[];
+  markedByUserId: string;
+  now?: Date;
+}) {
+  const now = input.now ?? new Date();
+  const studentIds = await keepCompanyStudents(input.companyId, uniq(input.studentIds));
+  const existing = await prisma.autoscuolaTheoryAttendance.findMany({
+    where: { blockId: input.blockId },
+    select: { id: true, studentId: true, status: true },
+  });
+  const plan = planAttendanceReplace(existing, studentIds);
+  await applyAttendancePlan({ ...input, plan, now });
+  return plan;
+}
+
+/** Lezioni v2: appello a differenza (`add` / `remove`), in una transazione. */
+export async function applyTheoryAttendanceDiff(input: {
+  companyId: string;
+  blockId: string;
+  add: string[];
+  remove: string[];
+  markedByUserId: string;
+  now?: Date;
+}) {
+  const now = input.now ?? new Date();
+  const add = await keepCompanyStudents(input.companyId, uniq(input.add));
+  const existing = await prisma.autoscuolaTheoryAttendance.findMany({
+    where: { blockId: input.blockId },
+    select: { id: true, studentId: true, status: true },
+  });
+  const plan = planAttendanceDiff(existing, add, uniq(input.remove));
+  await applyAttendancePlan({ ...input, plan, now });
   return plan;
 }
 

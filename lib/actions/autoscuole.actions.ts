@@ -101,7 +101,14 @@ import {
   invalidateAutoscuoleCache,
 } from "@/lib/autoscuole/cache";
 import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
-import { replaceTheoryAttendance, THEORY_LESSON_REASON } from "@/lib/autoscuole/theory-attendance";
+import { findInstructorConflict } from "@/lib/autoscuole/instructor-commitments";
+import {
+  attendanceOpensAt,
+  attendanceWindowOpen,
+  formatRomeTime,
+  replaceTheoryAttendance,
+  THEORY_LESSON_REASON,
+} from "@/lib/autoscuole/theory-attendance";
 import { theoryReasonChangeError } from "@/lib/autoscuole/theory-lesson-chapters";
 import {
   CONCLUDED_INSTRUCTOR_CHANGE_DAYS,
@@ -9362,54 +9369,28 @@ export async function createInstructorBlock(
       const blockStart = new Date(startsAt.getTime() + i * WEEK_MS);
       const blockEnd = new Date(endsAt.getTime() + i * WEEK_MS);
 
-      // Check vs existing appointments
-      const appointmentConflict = await prisma.autoscuolaAppointment.findFirst({
-        where: {
-          companyId: membership.companyId,
-          // REG-591: conta anche quello che l'istruttore accompagna.
-          OR: [
-            { instructorId: targetInstructor.id },
-            { coInstructors: { some: { instructorId: targetInstructor.id } } },
-          ],
-          status: { notIn: ["cancelled"] },
-          startsAt: { lt: blockEnd },
-          endsAt: { gt: blockStart },
-        },
-        select: { id: true, startsAt: true, endsAt: true },
+      const conflict = await findInstructorConflict(prisma, {
+        companyId: membership.companyId,
+        instructorId: targetInstructor.id,
+        start: blockStart,
+        end: blockEnd,
       });
-      if (appointmentConflict) {
+      if (conflict) {
         const dayStr = formatDayItaly(blockStart);
         const requested = `${formatTimeItaly(blockStart)}–${formatTimeItaly(blockEnd)}`;
-        const conflictTime = appointmentConflict.endsAt
-          ? `${formatTimeItaly(appointmentConflict.startsAt)}–${formatTimeItaly(appointmentConflict.endsAt)}`
-          : formatTimeItaly(appointmentConflict.startsAt);
-        return {
-          success: false as const,
-          message: `Impossibile bloccare ${dayStr} ${requested}: c'è una guida programmata alle ${conflictTime}.`,
-        };
-      }
-
-      // Check vs existing blocks
-      const blockConflict = await prisma.autoscuolaInstructorBlock.findFirst({
-        where: {
-          companyId: membership.companyId,
-          instructorId: targetInstructor.id,
-          startsAt: { lt: blockEnd },
-          endsAt: { gt: blockStart },
-        },
-        select: { id: true, startsAt: true, endsAt: true, reason: true },
-      });
-      if (blockConflict) {
-        const dayStr = formatDayItaly(blockStart);
-        const requested = `${formatTimeItaly(blockStart)}–${formatTimeItaly(blockEnd)}`;
-        const conflictTime = `${formatTimeItaly(blockConflict.startsAt)}–${formatTimeItaly(blockConflict.endsAt)}`;
-        const rawReason = blockConflict.reason?.trim();
+        const conflictTime = `${formatTimeItaly(conflict.startsAt)}–${formatTimeItaly(conflict.endsAt)}`;
+        if (conflict.kind === "guida") {
+          return {
+            success: false as const,
+            message: `Impossibile bloccare ${dayStr} ${requested}: c'è una guida programmata alle ${conflictTime}.`,
+          };
+        }
         // Traduci i sentinel-tipo in etichette leggibili (il resto è titolo libero).
         const reasonLabel =
-          rawReason === "theory_lesson" ? "Lezione teorica"
-          : rawReason === "sick_leave" ? "Malattia"
-          : rawReason === "ferie" ? "Ferie"
-          : rawReason;
+          conflict.kind === "lezione" ? "Lezione teorica"
+          : conflict.kind === "malattia" ? "Malattia"
+          : conflict.kind === "ferie" ? "Ferie"
+          : conflict.reason?.trim();
         const conflictLabel = reasonLabel ? `«${reasonLabel}» ${conflictTime}` : conflictTime;
         return {
           success: false as const,
@@ -9436,7 +9417,13 @@ export async function createInstructorBlock(
     );
 
     // REG-1004: i presenti scelti in creazione vanno solo sulla prima occorrenza.
-    if (payload.reason === THEORY_LESSON_REASON && payload.studentIds?.length && blocks[0]) {
+    // Lezioni v2 (D3): solo se la lezione è già nella finestra delle presenze (da 30' prima).
+    if (
+      payload.reason === THEORY_LESSON_REASON &&
+      payload.studentIds?.length &&
+      blocks[0] &&
+      attendanceWindowOpen(blocks[0].startsAt, new Date())
+    ) {
       await replaceTheoryAttendance({
         companyId: membership.companyId,
         blockId: blocks[0].id,
@@ -9540,58 +9527,43 @@ export async function updateInstructorBlock(
         d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
 
       // Stessi controlli di conflitto della creazione, escludendo il blocco stesso.
-      const appointmentConflict = await prisma.autoscuolaAppointment.findFirst({
-        where: {
-          companyId: membership.companyId,
-          // REG-591: conta anche quello che l'istruttore accompagna.
-          OR: [
-            { instructorId: nextInstructorId },
-            { coInstructors: { some: { instructorId: nextInstructorId } } },
-          ],
-          status: { notIn: ["cancelled"] },
-          startsAt: { lt: nextEnd },
-          endsAt: { gt: nextStart },
-        },
-        select: { id: true, startsAt: true, endsAt: true },
+      const conflict = await findInstructorConflict(prisma, {
+        companyId: membership.companyId,
+        instructorId: nextInstructorId,
+        start: nextStart,
+        end: nextEnd,
+        excludeBlockId: block.id,
       });
-      if (appointmentConflict) {
+      if (conflict) {
         const dayStr = formatDayItaly(nextStart);
         const requested = `${formatTimeItaly(nextStart)}–${formatTimeItaly(nextEnd)}`;
-        const conflictTime = appointmentConflict.endsAt
-          ? `${formatTimeItaly(appointmentConflict.startsAt)}–${formatTimeItaly(appointmentConflict.endsAt)}`
-          : formatTimeItaly(appointmentConflict.startsAt);
-        return {
-          success: false as const,
-          message: `Impossibile spostare a ${dayStr} ${requested}: c'è una guida programmata alle ${conflictTime}.`,
-        };
-      }
-
-      const blockConflict = await prisma.autoscuolaInstructorBlock.findFirst({
-        where: {
-          companyId: membership.companyId,
-          instructorId: nextInstructorId,
-          id: { not: block.id },
-          startsAt: { lt: nextEnd },
-          endsAt: { gt: nextStart },
-        },
-        select: { id: true, startsAt: true, endsAt: true, reason: true },
-      });
-      if (blockConflict) {
-        const dayStr = formatDayItaly(nextStart);
-        const requested = `${formatTimeItaly(nextStart)}–${formatTimeItaly(nextEnd)}`;
-        const conflictTime = `${formatTimeItaly(blockConflict.startsAt)}–${formatTimeItaly(blockConflict.endsAt)}`;
-        const rawReason = blockConflict.reason?.trim();
+        const conflictTime = `${formatTimeItaly(conflict.startsAt)}–${formatTimeItaly(conflict.endsAt)}`;
+        if (conflict.kind === "guida") {
+          return {
+            success: false as const,
+            message: `Impossibile spostare a ${dayStr} ${requested}: c'è una guida programmata alle ${conflictTime}.`,
+          };
+        }
         const reasonLabel =
-          rawReason === "theory_lesson" ? "Lezione teorica"
-          : rawReason === "sick_leave" ? "Malattia"
-          : rawReason === "ferie" ? "Ferie"
-          : rawReason;
+          conflict.kind === "lezione" ? "Lezione teorica"
+          : conflict.kind === "malattia" ? "Malattia"
+          : conflict.kind === "ferie" ? "Ferie"
+          : conflict.reason?.trim();
         const conflictLabel = reasonLabel ? `«${reasonLabel}» ${conflictTime}` : conflictTime;
         return {
           success: false as const,
           message: `Impossibile spostare a ${dayStr} ${requested}: si sovrappone al blocco ${conflictLabel}.`,
         };
       }
+    }
+
+    // Lezioni v2 (D3): niente presenze prima di 30' dall'inizio della lezione.
+    if (payload.studentIds?.length && isTheory && !attendanceWindowOpen(nextStart, new Date())) {
+      return {
+        success: false as const,
+        code: "TOO_EARLY" as const,
+        message: `Le presenze si segnano dalle ${formatRomeTime(attendanceOpensAt(nextStart))}.`,
+      };
     }
 
     const updated = await prisma.autoscuolaInstructorBlock.update({

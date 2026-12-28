@@ -210,6 +210,7 @@ model User {
   productFeedback                      ProductFeedback[]
   autoscuolaFormerStudents             AutoscuolaFormerStudent[]
   autoscuolaTheoryAttendances          AutoscuolaTheoryAttendance[]
+  autoscuolaTheoryRsvps                AutoscuolaTheoryRsvp[]
 
   @@index([phone])
   @@index([taxCode], map: "user_tax_code_idx")
@@ -330,6 +331,7 @@ model Company {
   autoscuolaInstructors                AutoscuolaInstructor[]
   autoscuolaInstructorBlocks           AutoscuolaInstructorBlock[]
   autoscuolaTheoryAttendances          AutoscuolaTheoryAttendance[]
+  autoscuolaTheoryRsvps                AutoscuolaTheoryRsvp[]
   autoscuolaVehicles                   AutoscuolaVehicle[]
   autoscuolaAvailabilitySlots          AutoscuolaAvailabilitySlot[]
   autoscuolaWeeklyAvailabilities       AutoscuolaWeeklyAvailability[]
@@ -1167,26 +1169,39 @@ model AutoscuolaInstructor {
 }
 
 model AutoscuolaInstructorBlock {
-  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  companyId         String   @db.Uuid
-  instructorId      String   @db.Uuid
-  startsAt          DateTime @db.Timestamp(6)
-  endsAt            DateTime @db.Timestamp(6)
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId         String    @db.Uuid
+  instructorId      String    @db.Uuid
+  startsAt          DateTime  @db.Timestamp(6)
+  endsAt            DateTime  @db.Timestamp(6)
   reason            String?
   description       String?
-  recurrenceGroupId String?  @db.Uuid
+  recurrenceGroupId String?   @db.Uuid
   /// REG-1006: primo giro (tema dell'Aula), sostituito da `chapterId`: non più scritto né letto.
-  topicId           String?  @db.Uuid
+  topicId           String?   @db.Uuid
   /// REG-1006: argomento della lezione = CAPITOLO ministeriale (solo `reason = "theory_lesson"`), facoltativo.
-  chapterId         String?  @db.Uuid
-  createdAt         DateTime @default(now()) @db.Timestamp(6)
-  updatedAt         DateTime @updatedAt
+  chapterId         String?   @db.Uuid
+  /// Lezioni v2: `chosen` (argomento scelto in agenda) | `live` (preso da Aula). Null = non ancora deciso.
+  topicSource       String?
+  /// Lezioni v2: secondi passati su ogni capitolo in Aula, `{ chapterId: secondi }`, copiati a «Termina».
+  chapterSecs       Json?
+  /// Lezioni v2: `aula` = lezione avviata al volo da Aula (niente promemoria, a «Termina» la fine diventa quella vera).
+  origin            String?
+  /// Lezioni v2: quando la lezione è stata avviata e terminata in Aula.
+  aulaStartedAt     DateTime? @db.Timestamp(6)
+  aulaEndedAt       DateTime? @db.Timestamp(6)
+  /// Lezioni v2: quando è stato salvato l'appello (anche con zero presenti, che non lascia righe).
+  attendanceTakenAt DateTime? @db.Timestamp(6)
+  createdAt         DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt         DateTime  @updatedAt
 
-  company    Company                      @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  instructor AutoscuolaInstructor         @relation(fields: [instructorId], references: [id], onDelete: Cascade)
-  topic      QuizTheoryTopic?             @relation(fields: [topicId], references: [id], onDelete: SetNull)
-  chapter    QuizChapter?                 @relation(fields: [chapterId], references: [id], onDelete: SetNull)
-  attendance AutoscuolaTheoryAttendance[]
+  company      Company                      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  instructor   AutoscuolaInstructor         @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  topic        QuizTheoryTopic?             @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  chapter      QuizChapter?                 @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  attendance   AutoscuolaTheoryAttendance[]
+  rsvps        AutoscuolaTheoryRsvp[]
+  quizSessions QuizSession[]
 
   @@index([companyId, instructorId, startsAt])
   @@index([instructorId, startsAt])
@@ -1209,6 +1224,22 @@ model AutoscuolaTheoryAttendance {
   markedAt       DateTime? @db.Timestamp(6)
   createdAt      DateTime  @default(now()) @db.Timestamp(6)
   updatedAt      DateTime  @updatedAt
+
+  company Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  block   AutoscuolaInstructorBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  student User                      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([blockId, studentId])
+  @@index([companyId, studentId])
+}
+
+/// Lezioni v2 — «Ci sarò» dell'allievo a una lezione teorica. Distinto dalla presenza: niente stati misti.
+model AutoscuolaTheoryRsvp {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId String   @db.Uuid
+  blockId   String   @db.Uuid
+  studentId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamp(6)
 
   company Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
   block   AutoscuolaInstructorBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
@@ -1989,6 +2020,8 @@ model AutoscuolaMessageLog {
   /// … Per i messaggi da regola resta null, la regola dice già tutto.
   kind              String?
   appointmentId     String?  @db.Uuid
+  /// Lezioni v2: lezione teorica del messaggio (anti-doppioni dei promemoria, `kind + blockId + studentId`).
+  blockId           String?  @db.Uuid
   studentId         String?  @db.Uuid
   channel           String
   recipient         String
@@ -2011,6 +2044,7 @@ model AutoscuolaMessageLog {
   @@index([companyId, sentAt(sort: Desc)])
   @@index([ruleId])
   @@index([appointmentId])
+  @@index([blockId, kind, studentId])
 }
 
 model AutoscuolaStudentWeeklyAbsence {
@@ -2145,15 +2179,18 @@ model QuizSession {
   startedAt      DateTime        @default(now()) @db.Timestamp(6)
   completedAt    DateTime?       @db.Timestamp(6)
   timeLimitSec   Int?
+  /// Lezioni v2: lezione teorica in cui è nato il quiz di Aula (null = abbinamento per orario di prima).
+  blockId        String?         @db.Uuid
   createdAt      DateTime        @default(now()) @db.Timestamp(6)
   updatedAt      DateTime        @updatedAt
 
-  company Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  station QuizStation?     @relation(fields: [stationId], references: [id], onDelete: SetNull)
-  chapter QuizChapter?     @relation(fields: [chapterId], references: [id])
-  scheda  QuizScheda?      @relation(fields: [schedaId], references: [id])
-  topic   QuizTheoryTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  block   AutoscuolaInstructorBlock? @relation(fields: [blockId], references: [id], onDelete: SetNull)
+  company Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student User?                      @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  station QuizStation?               @relation(fields: [stationId], references: [id], onDelete: SetNull)
+  chapter QuizChapter?               @relation(fields: [chapterId], references: [id])
+  scheda  QuizScheda?                @relation(fields: [schedaId], references: [id])
+  topic   QuizTheoryTopic?           @relation(fields: [topicId], references: [id], onDelete: SetNull)
   answers QuizAnswer[]
 
   @@index([companyId, studentId])
@@ -2162,6 +2199,7 @@ model QuizSession {
   @@index([studentId, status])
   @@index([stationId])
   @@index([topicId])
+  @@index([blockId])
 }
 
 /// REG-975 — Sala quiz: un PC dell'autoscuola legato per sempre all'autoscuola

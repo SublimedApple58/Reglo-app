@@ -4,6 +4,10 @@ import { z } from "zod";
 import { prisma } from "@/db/prisma";
 import { isOwnerMember, isStaffMember, isStudentMember, ROLE_FORBIDDEN_MESSAGE } from "@/lib/autoscuole/access";
 import {
+  applyTheoryAttendanceDiff,
+  attendanceOpensAt,
+  attendanceWindowOpen,
+  formatRomeTime,
   listStudentTheoryAttendance,
   listUpcomingTheoryLessons,
   readTheoryLessonAttendance,
@@ -28,10 +32,18 @@ export async function getTheoryLessonAttendance(blockId: string) {
   }
 }
 
-const saveSchema = z.object({
-  blockId: z.string().uuid(),
-  studentIds: z.array(z.string().uuid()).max(500),
-});
+const ids = z.array(z.string().uuid()).max(500);
+/** `studentIds` = sostituzione completa (app di oggi); `add`/`remove` = differenza (lezioni v2). */
+const saveSchema = z
+  .object({
+    blockId: z.string().uuid(),
+    studentIds: ids.optional(),
+    add: ids.optional(),
+    remove: ids.optional(),
+  })
+  .refine((v) => v.studentIds !== undefined || v.add !== undefined || v.remove !== undefined, {
+    message: "Nessun presente da salvare.",
+  });
 
 /**
  * Salva i presenti (sostituzione completa: i proposti dal QR elencati si confermano,
@@ -44,18 +56,39 @@ export async function saveTheoryLessonAttendance(input: z.infer<typeof saveSchem
     const payload = saveSchema.parse(input);
     const block = await prisma.autoscuolaInstructorBlock.findFirst({
       where: { id: payload.blockId, companyId: membership.companyId, reason: THEORY_LESSON_REASON },
-      select: { id: true, instructor: { select: { userId: true } } },
+      select: { id: true, startsAt: true, instructor: { select: { userId: true } } },
     });
     if (!block) return { success: false as const, message: "Lezione non trovata." };
     if (!isOwnerMember(membership) && block.instructor.userId !== membership.userId) {
       return { success: false as const, message: "Non puoi modificare le lezioni di altri istruttori." };
     }
-    await replaceTheoryAttendance({
-      companyId: membership.companyId,
-      blockId: block.id,
-      studentIds: payload.studentIds,
-      markedByUserId: membership.userId,
-    });
+    const now = new Date();
+    // Lezioni v2 (D3): niente presenze su una lezione che non è ancora vicina.
+    if (!attendanceWindowOpen(block.startsAt, now)) {
+      return {
+        success: false as const,
+        code: "TOO_EARLY" as const,
+        message: `Le presenze si segnano dalle ${formatRomeTime(attendanceOpensAt(block.startsAt))}.`,
+      };
+    }
+    if (payload.studentIds !== undefined) {
+      await replaceTheoryAttendance({
+        companyId: membership.companyId,
+        blockId: block.id,
+        studentIds: payload.studentIds,
+        markedByUserId: membership.userId,
+        now,
+      });
+    } else {
+      await applyTheoryAttendanceDiff({
+        companyId: membership.companyId,
+        blockId: block.id,
+        add: payload.add ?? [],
+        remove: payload.remove ?? [],
+        markedByUserId: membership.userId,
+        now,
+      });
+    }
     const data = await readTheoryLessonAttendance(membership.companyId, block.id);
     return { success: true as const, data };
   } catch (error) {

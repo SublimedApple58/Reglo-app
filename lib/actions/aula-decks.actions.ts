@@ -9,7 +9,7 @@ import { companyPackageKey, loadPackage, savePackage } from "@/lib/aula/package-
 import { AULA_PACKAGE_VERSION, collectQuizRefIds, slidePackageSchema, slideSchema } from "@/lib/aula/slides";
 import { theoryChapter } from "@/lib/autoscuole/quiz-theory-service";
 import { createAulaLessonFromTheory } from "@/lib/actions/aula.actions";
-import { createSession, generateJoinCode } from "@/lib/aula/live-state";
+import { claimJoinCode, createSession } from "@/lib/aula/live-state";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 
 /**
@@ -128,7 +128,7 @@ export async function createAulaDeckLiveSession(input: z.infer<typeof deckQuizSc
       questionIds = rows.slice(0, parsed.count).map((r) => r.id);
     }
     if (!questionIds.length) throw new Error("Qui non ci sono ancora domande.");
-    const code = generateJoinCode();
+    const code = await claimJoinCode("quiz");
     await createSession({
       code,
       lessonId: lesson.id,
