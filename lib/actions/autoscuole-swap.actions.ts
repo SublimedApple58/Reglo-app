@@ -14,8 +14,6 @@ import {
   formatWeeklyLimit,
   formatWeeklyUsage,
   lessonMinutes,
-  weeklyLimitCountsGroupLessons,
-  weeklyLimitFrom,
 } from "@/lib/autoscuole/weekly-lessons";
 import { formatError } from "@/lib/utils";
 import { requireServiceAccess } from "@/lib/service-access";
@@ -56,7 +54,7 @@ import {
   resolveEffectiveBookingSettings,
   buildCompanyBookingDefaults,
 } from "@/lib/autoscuole/instructor-clusters";
-import { hasExamPriority } from "@/lib/autoscuole/exam-priority";
+import { resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
 import { BOOKING_SOURCE } from "@/lib/autoscuole/booking-source";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
 import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access";
@@ -623,44 +621,35 @@ export async function respondSwapOffer(
           studentId,
           buildCompanyBookingDefaults(limits),
         );
-        if (
-          effective.weeklyBookingLimitEnabled &&
-          acceptingMember?.weeklyBookingLimitExempt !== true
-        ) {
-          let bypass = false;
-          if (limits.examPriorityEnabled === true) {
-            const daysBeforeExam =
-              typeof limits.examPriorityDaysBeforeExam === "number" &&
-              limits.examPriorityDaysBeforeExam >= 1
-                ? limits.examPriorityDaysBeforeExam
-                : 14;
-            bypass = await hasExamPriority(
-              membership.companyId,
-              studentId,
-              daysBeforeExam,
-            );
-          }
-          if (!bypass) {
-            // Guide di guida della settimana della guida scambiata, REG-781.
-            const usage = await countStudentWeeklyLessons({
-              companyId: membership.companyId,
-              studentId,
-              at: offer.appointment.startsAt,
-              excludeAppointmentId: offer.appointmentId,
-              includeGroupLessons: weeklyLimitCountsGroupLessons(limits),
-            });
-            // REG-782: guide o ore (minuti), secondo l'autoscuola o il cluster.
-            const limit = weeklyLimitFrom(effective);
-            const adding = {
-              lessons: 1,
-              minutes: lessonMinutes(offer.appointment.startsAt, offer.appointment.endsAt),
+        // Stessa regola della prenotazione (REG-1007, `resolveStudentWeeklyLimit`).
+        const studentWeekly = await resolveStudentWeeklyLimit({
+          companyId: membership.companyId,
+          studentId,
+          limits,
+          settings: effective,
+          weeklyBookingLimitExempt: acceptingMember?.weeklyBookingLimitExempt === true,
+        });
+        if (studentWeekly) {
+          // Guide di guida della settimana della guida scambiata, REG-781.
+          const usage = await countStudentWeeklyLessons({
+            companyId: membership.companyId,
+            studentId,
+            at: offer.appointment.startsAt,
+            excludeAppointmentId: offer.appointmentId,
+            includeGroupLessons: studentWeekly.includeGroupLessons,
+          });
+          // REG-782: guide o ore (minuti), secondo l'autoscuola o il cluster.
+          const limit = studentWeekly.limit;
+          const adding = {
+            lessons: 1,
+            minutes: lessonMinutes(offer.appointment.startsAt, offer.appointment.endsAt),
+          };
+          if (exceedsWeeklyLimit(limit, usage, adding)) {
+            return {
+              success: false,
+              code: "WEEKLY_LIMIT_REACHED" as const,
+              message: swapWeeklyLimitText(formatWeeklyUsage(limit, usage), formatWeeklyLimit(limit)),
             };
-            if (exceedsWeeklyLimit(limit, usage, adding)) {
-              return {
-                success: false,
-                message: swapWeeklyLimitText(formatWeeklyUsage(limit, usage), formatWeeklyLimit(limit)),
-              };
-            }
           }
         }
       }

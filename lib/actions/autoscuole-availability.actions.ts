@@ -10,10 +10,10 @@ import {
   formatWeeklyLimit,
   lessonMinutes,
   studentWeeklyUsageByWeek,
-  weeklyLimitCountsGroupLessons,
   weeklyLimitFrom,
   weeklyLimitWeeks,
 } from "@/lib/autoscuole/weekly-lessons";
+import { resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
 import {
   applyRangeLocations,
   loadValidRangeLocationIds,
@@ -2528,64 +2528,32 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return { success: false, message: blockMsg };
       }
 
-      // Weekly booking limit enforcement — student self-serve path.
-      // The limit was previously enforced ONLY in createAutoscuolaAppointment
-      // (instructor/web create), so students could exceed it from the app
-      // (e.g. Robatto: 3 guide in una settimana con limite 2). Mirror the same
-      // logic here: effective limit (cluster → company), student exemption and
-      // exam-priority bypass, ISO week (Mon–Sun UTC) of the selected slot.
-      if (clusterBookingSettings.weeklyBookingLimitEnabled) {
-        const limitMember = await prisma.companyMember.findFirst({
-          where: { companyId: membership.companyId, userId: payload.studentId },
-          select: { weeklyBookingLimitExempt: true },
+      // Weekly booking limit enforcement — student self-serve path. Stessa
+      // regola della mappa dei giorni (REG-1007, `resolveStudentWeeklyLimit`):
+      // limite effettivo (cluster → autoscuola), esenzione e priorità esame.
+      const studentWeekly = await resolveStudentWeeklyLimit({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        limits: preServiceLimits,
+        settings: clusterBookingSettings,
+      });
+      if (studentWeekly) {
+        const usage = await countStudentWeeklyLessons({
+          companyId: membership.companyId,
+          studentId: payload.studentId,
+          at: new Date(candidate.start),
+          includeGroupLessons: studentWeekly.includeGroupLessons,
         });
-        const isLimitExempt = limitMember?.weeklyBookingLimitExempt === true;
-
-        let examPriorityBypass = false;
-        if (preServiceLimits.examPriorityEnabled === true) {
-          const daysBeforeExam =
-            typeof preServiceLimits.examPriorityDaysBeforeExam === "number" &&
-            preServiceLimits.examPriorityDaysBeforeExam >= 1
-              ? preServiceLimits.examPriorityDaysBeforeExam
-              : 14;
-          const { hasExamPriority } = await import("@/lib/autoscuole/exam-priority");
-          examPriorityBypass = await hasExamPriority(
-            membership.companyId,
-            payload.studentId,
-            daysBeforeExam,
-          );
-        }
-
-        const effectiveWeeklyLimit =
-          typeof clusterBookingSettings.weeklyBookingLimit === "number" &&
-          clusterBookingSettings.weeklyBookingLimit >= 1
-            ? clusterBookingSettings.weeklyBookingLimit
-            : null;
-
-        if (!isLimitExempt && !examPriorityBypass && effectiveWeeklyLimit !== null) {
-          const usage = await countStudentWeeklyLessons({
-            companyId: membership.companyId,
-            studentId: payload.studentId,
-            at: new Date(candidate.start),
-            includeGroupLessons: weeklyLimitCountsGroupLessons(preServiceLimits),
-          });
-          // REG-782: limite a guide o a ore, secondo l'autoscuola o il cluster.
-          const weeklyLimit = weeklyLimitFrom({
-            ...clusterBookingSettings,
-            weeklyBookingLimit: effectiveWeeklyLimit,
-          });
-          const adding = {
-            lessons: 1,
-            minutes: lessonMinutes(new Date(candidate.start), new Date(candidate.end)),
+        const adding = {
+          lessons: 1,
+          minutes: lessonMinutes(new Date(candidate.start), new Date(candidate.end)),
+        };
+        if (exceedsWeeklyLimit(studentWeekly.limit, usage, adding)) {
+          return {
+            success: false,
+            message: `Hai raggiunto il limite di ${formatWeeklyLimit(studentWeekly.limit)} a settimana. Non puoi prenotare altre guide per questa settimana.`,
+            code: "WEEKLY_LIMIT_REACHED" as const,
           };
-
-          if (exceedsWeeklyLimit(weeklyLimit, usage, adding)) {
-            return {
-              success: false,
-              message: `Hai raggiunto il limite di ${formatWeeklyLimit(weeklyLimit)} a settimana. Non puoi prenotare altre guide per questa settimana.`,
-              code: "WEEKLY_LIMIT_REACHED" as const,
-            };
-          }
         }
       }
 
@@ -3047,27 +3015,29 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
     // REG-782: limite a guide o a ore (minuti), secondo l'autoscuola o il cluster.
     const weeklyLimit = weeklyLimitFrom({ ...clusterSettings, weeklyBookingLimit: effectiveLimit });
 
-    if (weeklyBookingLimitEnabled) {
-      const memberRecord = await prisma.companyMember.findFirst({
-        where: { companyId: membership.companyId, userId: payload.studentId },
-        select: { weeklyBookingLimitExempt: true },
+    // Stessa regola della conferma (REG-1007, `resolveStudentWeeklyLimit`):
+    // esenti e allievi con priorità esami non hanno limite.
+    const studentWeekly = await resolveStudentWeeklyLimit({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits,
+      settings: clusterSettings,
+      studentHasExamPriority,
+    });
+    if (studentWeekly) {
+      // Guide di guida della settimana corrente (lun–dom, ora italiana), REG-781.
+      const usage = await countStudentWeeklyLessons({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        at: new Date(),
+        includeGroupLessons: studentWeekly.includeGroupLessons,
       });
-      // Bypass weekly limit: exempt members OR students with exam priority
-      if (!memberRecord?.weeklyBookingLimitExempt && !studentHasExamPriority) {
-        // Guide di guida della settimana corrente (lun–dom), REG-781.
-        const usage = await countStudentWeeklyLessons({
-          companyId: membership.companyId,
-          studentId: payload.studentId,
-          at: new Date(),
-          includeGroupLessons: weeklyLimitCountsGroupLessons(limits),
-        });
-        weeklyBookingCount = usage.lessons;
-        weeklyBookingMinutes = usage.minutes;
-        // A ore: raggiunto se non ci sta più nemmeno la guida più corta.
-        const durations = clusterSettings.bookingSlotDurations;
-        const shortest = durations.length ? Math.min(...durations) : 60;
-        weeklyLimitReached = exceedsWeeklyLimit(weeklyLimit, usage, { lessons: 1, minutes: shortest });
-      }
+      weeklyBookingCount = usage.lessons;
+      weeklyBookingMinutes = usage.minutes;
+      // A ore: raggiunto se non ci sta più nemmeno la guida più corta.
+      const durations = clusterSettings.bookingSlotDurations;
+      const shortest = durations.length ? Math.min(...durations) : 60;
+      weeklyLimitReached = exceedsWeeklyLimit(studentWeekly.limit, usage, { lessons: 1, minutes: shortest });
     }
 
     // REG-784: crediti per prenotare. `insufficient` = non ci sta nemmeno la
@@ -4298,39 +4268,25 @@ export async function getDateAvailabilityMap(
     // di far arrivare l'allievo al rifiuto della conferma. Stesse esenzioni
     // della prenotazione (allievo esente, priorità esame).
     let weeklyLimit: ReturnType<typeof weeklyLimitWeeks> | undefined;
-    if (
-      clusterSettings.weeklyBookingLimitEnabled &&
-      typeof clusterSettings.weeklyBookingLimit === "number" &&
-      clusterSettings.weeklyBookingLimit >= 1
-    ) {
-      const limitMember = await prisma.companyMember.findFirst({
-        where: { companyId: membership.companyId, userId: payload.studentId },
-        select: { weeklyBookingLimitExempt: true },
+    const studentWeekly = await resolveStudentWeeklyLimit({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits: serviceLimits,
+      settings: clusterSettings,
+    });
+    if (studentWeekly) {
+      const usageByWeek = await studentWeeklyUsageByWeek({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        from: rangeStart,
+        to: new Date(Date.UTC(toParts.year, toParts.month - 1, toParts.day, 12)),
+        includeGroupLessons: studentWeekly.includeGroupLessons,
       });
-      let bypass = limitMember?.weeklyBookingLimitExempt === true;
-      if (!bypass && serviceLimits.examPriorityEnabled === true) {
-        const daysBeforeExam =
-          typeof serviceLimits.examPriorityDaysBeforeExam === "number" &&
-          serviceLimits.examPriorityDaysBeforeExam >= 1
-            ? serviceLimits.examPriorityDaysBeforeExam
-            : 14;
-        const { hasExamPriority } = await import("@/lib/autoscuole/exam-priority");
-        bypass = await hasExamPriority(membership.companyId, payload.studentId, daysBeforeExam);
-      }
-      if (!bypass) {
-        const usageByWeek = await studentWeeklyUsageByWeek({
-          companyId: membership.companyId,
-          studentId: payload.studentId,
-          from: rangeStart,
-          to: new Date(Date.UTC(toParts.year, toParts.month - 1, toParts.day, 12)),
-          includeGroupLessons: weeklyLimitCountsGroupLessons(serviceLimits),
-        });
-        const durations = clusterSettings.bookingSlotDurations;
-        weeklyLimit = weeklyLimitWeeks(weeklyLimitFrom(clusterSettings), usageByWeek, {
-          lessons: 1,
-          minutes: durations.length ? Math.min(...durations) : 60,
-        });
-      }
+      const durations = clusterSettings.bookingSlotDurations;
+      weeklyLimit = weeklyLimitWeeks(studentWeekly.limit, usageByWeek, {
+        lessons: 1,
+        minutes: durations.length ? Math.min(...durations) : 60,
+      });
     }
 
     const dateMapResult = {
@@ -4461,6 +4417,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
     if (membership.userId !== payload.studentId && !isOwner(membership.autoscuolaRole) && membership.role !== "admin") {
       return { success: false, message: "Puoi rispondere solo alle offerte per il tuo profilo." };
     }
+    let acceptSettings: Awaited<ReturnType<typeof resolveEffectiveBookingSettings>> | null = null;
     if (payload.response === "accept") {
       const bookingAccess = await ensureStudentCanBookFromApp({
         companyId: membership.companyId,
@@ -4471,6 +4428,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       if (!bookingAccess.allowed) {
         return { success: false, message: bookingAccess.message, ...("code" in bookingAccess ? { code: bookingAccess.code } : {}) };
       }
+      acceptSettings = bookingAccess.settings;
     }
 
     // REG-837: lo slot liberato è di tutti gli allievi idonei, senza guardare
@@ -4597,6 +4555,34 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
     const assignedVehicleIds = [assignment.vehicleId, assignment.followVehicleId].filter(
       (id): id is string => !!id,
     );
+
+    // REG-1007: il posto liberato rispetta il limite settimanale come ogni
+    // prenotazione dell'allievo (prima no). La lista delle offerte non le
+    // propone già più; questa è la rete di sicurezza.
+    if (isStudent(membership.autoscuolaRole) && acceptSettings) {
+      const studentWeekly = await resolveStudentWeeklyLimit({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        limits: (autoscuolaService?.limits ?? {}) as Record<string, unknown>,
+        settings: acceptSettings,
+      });
+      if (studentWeekly) {
+        const usage = await countStudentWeeklyLessons({
+          companyId: membership.companyId,
+          studentId: payload.studentId,
+          at: offer.slot.startsAt,
+          includeGroupLessons: studentWeekly.includeGroupLessons,
+        });
+        const adding = { lessons: 1, minutes: lessonMinutes(offer.slot.startsAt, offer.slot.endsAt) };
+        if (exceedsWeeklyLimit(studentWeekly.limit, usage, adding)) {
+          return {
+            success: false,
+            message: `Hai raggiunto il limite di ${formatWeeklyLimit(studentWeekly.limit)} a settimana. Non puoi prenotare altre guide per questa settimana.`,
+            code: "WEEKLY_LIMIT_REACHED" as const,
+          };
+        }
+      }
+    }
 
     // REG-784: anche il posto liberato si paga coi crediti.
     if (isStudent(membership.autoscuolaRole)) {
