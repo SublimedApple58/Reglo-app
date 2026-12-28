@@ -48,6 +48,7 @@ describe("esiti del login e del PIN", () => {
 describe("messaggi noti del Portale", () => {
   it.each([
     ["Per l'operazione richiesta è necessario popolare in alternativa o la Marca Operativa, o la Patente, o il CodiceFiscale", "criteri-insufficienti"],
+    ["L'unita' contabile della marca operativa ricercata deve essere 98", "unita-contabile-non-98"],
     ["Inserire almeno uno tra Id. Richiesta, codice IUV, Id. Carrello ed Estremo Pagamento. In alternativa, inserire un intervallo di tempo di una settimana", "finestra-troppo-lunga"],
     ["Il Portale dell'Automobilista non è momentaneamente disponibile", "portale-non-disponibile"],
     ["Verifica il captcha per poter visualizzare la lista", "captcha"],

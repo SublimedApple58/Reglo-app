@@ -278,9 +278,9 @@ type CampoTrovato = { ok: true; tipo: string; bloccato: boolean } | { ok: false;
  * oppure l'ultimo testo visibile che lo precede nella pagina (le pagine Struts mettono l'etichetta
  * nella cella prima del campo). Le voci delle tendine non contano come etichette.
  */
-async function segnaCampo(page: Page, etichetta: string, n: number): Promise<CampoTrovato> {
+async function segnaCampo(page: Page, etichetta: string, n: number, casella = false): Promise<CampoTrovato> {
   return page.evaluate(
-    ({ etichetta, n }) => {
+    ({ etichetta, n, casella }) => {
       const norm = (t: string | null | undefined) =>
         (t ?? "")
           .replace(/\s+/g, " ")
@@ -301,7 +301,8 @@ async function segnaCampo(page: Page, etichetta: string, n: number): Promise<Cam
           continue;
         }
         const el = node as Element;
-        if (!el.matches("input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=radio]):not([type=checkbox]), select, textarea")) continue;
+        const sel = casella ? "input[type=checkbox]" : "input:not([type=hidden]):not([type=submit]):not([type=button]):not([type=radio]):not([type=checkbox]), select, textarea";
+        if (!el.matches(sel)) continue;
         if (!(el as HTMLElement).getClientRects().length) continue;
         const id = el.getAttribute("id");
         const lab = id ? document.querySelector(`label[for="${CSS.escape(id)}"]`) : null;
@@ -313,8 +314,17 @@ async function segnaCampo(page: Page, etichetta: string, n: number): Promise<Cam
       el.setAttribute("data-reglo-campo", "1");
       return { ok: true as const, tipo: el.tagName === "SELECT" ? "select" : (el.type || "text"), bloccato: el.disabled || el.readOnly };
     },
-    { etichetta, n },
+    { etichetta, n, casella },
   );
+}
+
+/** Spunta una casella per etichetta (stessa regola delle etichette dei campi). Solo filtri di ricerca. */
+export async function spunta(ctx: BotCtx, etichetta: string, passo: string, n = 1) {
+  const c = await segnaCampo(ctx.page, etichetta, n, true);
+  if (!c.ok) throw new BotStop("escalation", `${passo}: casella «${etichetta}» ${c.why}`);
+  if (c.bloccato) throw new BotStop("escalation", `${passo}: casella «${etichetta}» bloccata`);
+  await ctx.page.locator("[data-reglo-campo='1']").first().check({ timeout: 10_000 });
+  ctx.log(`${passo}: «${etichetta}» spuntata`);
 }
 
 /** Scrive in un campo di testo per etichetta. Il valore non va mai nei log. */

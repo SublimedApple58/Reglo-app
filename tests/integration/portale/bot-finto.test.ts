@@ -199,6 +199,17 @@ describe("bot, processo 6 (pratica e prenotazioni)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("marca di un'unità contabile non 98: una seconda ricerca con «Estensione Ricerca Unita' Contabile Non 98», poi il dettaglio", async () => {
+    const { f, s } = await setup({ bot: { unitaNon98: true } });
+    const r = await eseguiFlussoBot(s, "pratica", (ctx) => cercaPratica(ctx, { marcaOperativa: "99XX000001" }));
+    expect(r.ok).toBe(true);
+    if (r.ok && r.valore.esito === "dettaglio") expect(r.valore.pratica.foglioRosa.codice).toBe("FR0000001");
+    else throw new Error("atteso il dettaglio");
+    expect(r.passi.some((p) => /unità contabile.*spuntata/.test(p))).toBe(true);
+    expect(altriPost(f)).toEqual(["POST /RichiestaPatenti/richiestaEsame/Read_paging.action", "POST /RichiestaPatenti/richiestaEsame/Read_paging.action"]);
+    expect(f.scritture).toEqual([]);
+  });
+
   it("pratica che non c'è: «nessuna», senza errore", async () => {
     const { s } = await setup();
     const r = await eseguiFlussoBot(s, "pratica", (ctx) => cercaPratica(ctx, { marcaOperativa: "99XX999999" }));

@@ -53,6 +53,7 @@ export function riscontroBot(tipo: CodiceEsito): RiscontroBot {
     case "non-prenotabile":
       return titolare("Candidato già prenotato", "Il candidato ha già una prenotazione sul Portale: non se ne può aprire un'altra da qui.");
     case "criteri-insufficienti":
+    case "unita-contabile-non-98":
     case "finestra-troppo-lunga":
     case "vietato":
     case "captcha":

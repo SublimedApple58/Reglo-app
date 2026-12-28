@@ -33,6 +33,8 @@ export type BotFintoOpzioni = {
   righeMaiViste?: boolean;
   /** Tabelle su più pagine: Verifica Pagamenti «Pagina 1 di 2» [VERO 24/12, 11 righe], Situazione Candidati «Pagina 1 di 3» [FINTO]. */
   piuPagine?: boolean;
+  /** Richiesta Esame: la Marca Operativa cercata è di un'unità contabile diversa da 98 [VERO 28/12 14:54]. */
+  unitaNon98?: boolean;
 };
 
 export type BotFintoRisposta = { status: number; html: string; location?: string };
@@ -432,7 +434,7 @@ function richiestaEsame(ctx: BotFintoCtx): BotFintoRisposta {
       `${msg}<form method="post" action="${PATENTI_BOT.richiestaEsamePaging}"><table>
       ${riga("Codice Operatore", testo("co", "TO0000", true))}${riga("Marca Operativa/Protocollo Richiesta", testo("richiestaPerEsameView.richiestaFrom.marcaOperativa"))}${riga("Patente", testo("richiestaPerEsameView.richiestaFrom.patente"))}${riga("Codice Fiscale", testo("richiestaPerEsameView.richiestaFrom.theAnagrafica.codiceFiscale"))}${riga("Cognome", testo("cg"))}
       ${riga("Stato Richiesta", tendina("richiestaPerEsameView.richiestaFrom.theTipoStatoRichiesta.codiceStatoRichiesta", ["Selezionare Stato Richiesta", "ANNULLATO AG-AU CON CREDITO", "ANNULLATO UP CON CREDITO", "PAGAMENTO DA RIPETERE", "ATTESA CERTIFICATO MEDICO"]))}
-      ${riga("Data Inserimento (da)", testo("d1"))}${riga("Data Inserimento (a)", testo("d2"))}</table>
+      ${riga("Data Inserimento (da)", testo("d1"))}${riga("Data Inserimento (a)", testo("d2"))}${riga("Estensione Ricerca Unita' Contabile Non 98", `<input type="checkbox" name="richiestaPerEsameView.estensioneUC" value="true">`)}</table>
       ${invio("action:Read_paging", "Ricerca")}${invio("action:Read_pagingRicercaRecuperoCredito", "Ricerca per rec. credito")}${invio("action:Read_clearSearch", "Annulla")}</form>`,
     );
   if (!b?.has("action:Read_paging")) return { status: 200, html: modulo() };
@@ -446,6 +448,10 @@ function richiestaEsame(ctx: BotFintoCtx): BotFintoRisposta {
       status: 200,
       html: modulo(`<div class="errorMessage">Per l'operazione richiesta è necessario popolare in alternativa o la Marca Operativa, o la Patente, o il CodiceFiscale, o i DatiAnagrafici (Cognome, DataNascita, Luogo di nascita)</div>`),
     };
+  // [VERO 28/12 14:54] marca di un'unità contabile diversa da 98 senza la casella di estensione:
+  // messaggio del Portale. [FINTO] con la casella spuntata si apre il dettaglio (mai provato sul vero).
+  if (marcaCercata && ctx.opzioni.unitaNon98 && !b.has("richiestaPerEsameView.estensioneUC"))
+    return { status: 200, html: modulo(`<div class="errorMessage">L'unita' contabile della marca operativa ricercata deve essere 98</div>`) };
   const p = PRATICHE[marca];
   // Stato Richiesta come filtro in più: la pratica finta è ATTIVO, quindi ogni stato cercato non la trova.
   if (!p || (stato && !/^Selezionare/.test(stato))) return { status: 200, html: modulo(nessunDato) };

@@ -9,7 +9,7 @@
  * e «Ristampa», «Modifica», «Anteprima Patente», «Visualizza» (TT2112, serve un via), «Nuovo rec. credito».
  */
 import { voceApp } from "../ingresso";
-import { altrePagine, BotStop, campiLetti, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, campiLetti, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spunta, tabellaCon, tabelle, type BotCtx } from "../pagina";
 import { dataPortale, INVII_DEL_BOT } from "../regole";
 
 export type PraticaLetta = {
@@ -67,6 +67,8 @@ const v = (c: Record<string, string>, k: string) => {
  * con più risultati un elenco [FINTO: mai visto sul vero].
  * La ricerca per sole date è rifiutata dal Portale [VERO 24/12 18:0x]: il bot non la fa.
  */
+export const CASELLA_NON_98 = "Estensione Ricerca Unita' Contabile Non 98";
+
 export async function cercaPratica(ctx: BotCtx, q: ChiavePratica): Promise<RicercaPratica> {
   const campi = campiChiavePratica(q as Partial<{ marcaOperativa: string; patente: string; codiceFiscale: string }>);
   if (!campi) throw new BotStop("criteri-insufficienti", "6: manca Marca Operativa, Patente o Codice Fiscale (il Portale rifiuta la ricerca)");
@@ -75,7 +77,22 @@ export async function cercaPratica(ctx: BotCtx, q: ChiavePratica): Promise<Ricer
   for (const [etichetta, valore] of campi) await compila(ctx, etichetta, valore, "6 chiave");
   if (q.statoRichiesta) await scegli(ctx, "Stato Richiesta", q.statoRichiesta, "6 stato");
   await invia(ctx, "Ricerca", INVII_DEL_BOT.praticaRicerca, "6 ricerca");
-  const e = await esitoRicerca(ctx, "6 ricerca");
+  let e: Awaited<ReturnType<typeof esitoRicerca>>;
+  try {
+    e = await esitoRicerca(ctx, "6 ricerca");
+  } catch (err) {
+    // [VERO 28/12 14:54] Marca Operativa presa da Prenotazione → Gestione (RILASCIATA): il Portale
+    // risponde «L'unita' contabile della marca operativa ricercata deve essere 98». Nel modulo c'è la
+    // casella «Estensione Ricerca Unita' Contabile Non 98» [VERO 28/12 14:49, solo vista].
+    // Una sola seconda ricerca con la casella spuntata: è un altro criterio, non un nuovo tentativo.
+    // [FINTO] che con la casella il Portale apra il dettaglio: MAI provato sul vero.
+    if (!(err instanceof BotStop) || err.tipo !== "unita-contabile-non-98" || !("marcaOperativa" in q)) throw err;
+    for (const [etichetta, valore] of campi) await compila(ctx, etichetta, valore, "6 chiave");
+    if (q.statoRichiesta) await scegli(ctx, "Stato Richiesta", q.statoRichiesta, "6 stato");
+    await spunta(ctx, CASELLA_NON_98, "6 unità contabile");
+    await invia(ctx, "Ricerca", INVII_DEL_BOT.praticaRicerca, "6 ricerca non 98");
+    e = await esitoRicerca(ctx, "6 ricerca non 98");
+  }
   if (e.vuota) return { esito: "nessuna" };
   const c = await campiLetti(ctx);
   // Il modulo di ricerca ha anche lui «Stato Richiesta»: il dettaglio si riconosce dal titolo o dal foglio rosa.

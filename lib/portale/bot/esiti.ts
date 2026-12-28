@@ -40,6 +40,7 @@ export type CodiceEsito =
   | "app-non-disponibili"
   | "blocco"
   | "criteri-insufficienti"
+  | "unita-contabile-non-98"
   | "finestra-troppo-lunga"
   | "dettaglio-non-aperto"
   | "non-prenotabile"
@@ -72,6 +73,12 @@ export const ESITI: Record<CodiceEsito, DefinizioneEsito> = {
       "Login (e PIN) accettati ma l'app rimanda alla home pubblica anche dopo l'unico rientro: Portale instabile o utenza frenata [VERO 28/12 12:40–12:55, Tiziano a mano: ogni voce di «Accesso ai servizi» e SUPE dopo il PIN tornavano alla home]. Stop, escalation, nessun nuovo tentativo.",
   },
   blocco: { causa: "portale", azione: "stop-tutto", descrizione: "403 Radware [VERO 24/12 12:38]" },
+  "unita-contabile-non-98": {
+    causa: "reglo",
+    azione: "errore-nostro",
+    descrizione:
+      "Richiesta Esame → Gestione: «L'unita' contabile della marca operativa ricercata deve essere 98» [VERO 28/12 14:54]. Il bot rifà la ricerca UNA volta con «Estensione Ricerca Unita' Contabile Non 98» spuntata (filtro, non retry); se torna ancora, si ferma qui",
+  },
   "criteri-insufficienti": {
     causa: "reglo",
     azione: "errore-nostro",
@@ -127,6 +134,8 @@ export function esitoDelLogin(outcome: string | undefined, messaggio: string | n
 export const MESSAGGI_NOTI: { re: RegExp; esito: CodiceEsito }[] = [
   // [VERO 24/12] Richiesta Esame → Gestione con le sole date.
   { re: /necessario popolare in alternativa o la Marca Operativa/i, esito: "criteri-insufficienti" },
+  // [VERO 28/12 14:54] Richiesta Esame, ricerca per Marca Operativa.
+  { re: /unita'? contabile della marca operativa ricercata deve essere 98/i, esito: "unita-contabile-non-98" },
   // [VERO 24/12] I miei pagamenti con 8 giorni o con i filtri di default.
   { re: /intervallo di tempo di una settimana/i, esito: "finestra-troppo-lunga" },
   { re: /Il Portale dell.Automobilista non (è|e') momentaneamente disponibile/i, esito: "portale-non-disponibile" },

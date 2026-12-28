@@ -174,7 +174,9 @@ async function main() {
                 const out: any = { prenotazioniRilasciate30gg: pren.length, statiVisti: [...new Set(pren.map((p: any) => p.stato))] };
                 const conMarca = pren.filter((p: any) => p.marcaOperativa);
                 if (!conMarca.length) return out;
-                const scelta = conMarca[Math.floor(Math.random() * conMarca.length)];
+                // 28/12 15:15: sempre la PRIMA marca dell'elenco (non più a caso), così il giro dopo rifà la stessa.
+                const scelta = conMarca[0];
+                out.marcaScelta = `1/${conMarca.length}`;
                 const r = await cercaPratica(ctx, { marcaOperativa: scelta.marcaOperativa });
                 out.ricerca = r.esito;
                 if (r.esito === "dettaglio") {
