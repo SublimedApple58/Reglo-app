@@ -127,6 +127,7 @@ import {
   isBookingBlockExpired,
 } from "@/lib/autoscuole/booking-block";
 import { releaseExpiredManualBlocks } from "@/lib/autoscuole/booking-block-expiry";
+import { resolveStudentBookingPause, studentBookingPauseCode } from "@/lib/autoscuole/student-booking-pause";
 import {
   buildStudentBookingPolicy,
   canStudentUseBookingChannel,
@@ -707,52 +708,20 @@ const ensureStudentCanBookFromApp = async ({
     getCachedCompanyServiceLimits(companyId),
   ]);
 
-  // Blocco automatico per debito: se attivo, riconcilia lo stato dell'allievo con
-  // il suo debito corrente PRIMA di controllare il blocco, così l'enforcement
-  // scatta esattamente al momento della prenotazione (non solo quando il titolare
-  // apre la lista allievi). Query extra solo quando la feature è accesa.
-  // Blocco manuale a tempo (REG-442): se la scadenza è passata il blocco non
-  // vale più — rilascialo qui, così l'automatismo per debito (sotto) torna
-  // padrone della riga invece di vedere un blocco "manual" intoccabile.
-  const blockExpired = studentMembership
-    ? isBookingBlockExpired(studentMembership)
-    : false;
-  if (blockExpired) {
-    await releaseExpiredManualBlocks({ companyId, userId: studentId });
-  }
-  let bookingBlocked = studentMembership
-    ? isBookingBlockActive(studentMembership)
-    : false;
-  let blockReason: string | null = bookingBlocked ? studentMembership?.bookingBlockReason ?? null : null;
-  if (studentMembership) {
-    const autoBlockSettings = readAutoBlockSettings(limits);
-    if (autoBlockSettings.enabled) {
-      const unpaid = await getStudentUnpaidTotals(companyId, studentId);
-      const reconciled = await reconcileUnpaidAutoBlock({
-        companyId,
-        userId: studentId,
-        state: {
-          bookingBlocked: blockExpired ? false : studentMembership.bookingBlocked,
-          bookingBlockReason: blockExpired
-            ? null
-            : (studentMembership.bookingBlockReason as
-                | "manual"
-                | "unpaid_threshold"
-                | null) ?? null,
-          unpaidBlockClearedAtCount: studentMembership.unpaidBlockClearedAtCount ?? null,
-          unpaidBlockClearedAtMinutes: studentMembership.unpaidBlockClearedAtMinutes ?? null,
-        },
-        unpaid,
-        settings: autoBlockSettings,
-      });
-      bookingBlocked = reconciled.bookingBlocked;
-      blockReason = reconciled.bookingBlocked ? reconciled.bookingBlockReason ?? null : null;
-    }
-  }
-  if (bookingBlocked) {
+  // Pausa delle prenotazioni (segreteria o debito): stessa regola che svuota
+  // le liste delle offerte (REG-1007, `resolveStudentBookingPause`). Rilascia
+  // la pausa a tempo scaduta (REG-442) e riallinea la pausa per debito al
+  // momento della prenotazione.
+  const pause = await resolveStudentBookingPause({
+    companyId,
+    studentId,
+    member: studentMembership,
+    limits,
+  });
+  if (pause.paused) {
     return {
       allowed: false as const,
-      code: blockReason === "unpaid_threshold" ? ("UNPAID_THRESHOLD" as const) : ("BOOKING_SUSPENDED" as const),
+      code: studentBookingPauseCode(pause),
       message:
         "Le tue prenotazioni sono temporaneamente sospese. Contatta la segreteria.",
     };
@@ -4903,6 +4872,16 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
     const offerPolicy = offerPolicies.get(payload.studentId);
     if (!offerPolicy || !canStudentUseBookingChannel(offerPolicy, "slot_fill")) {
       return { success: true, data: [] };
+    }
+    // REG-1007: allievo in pausa (segreteria o debito) → nessuna offerta, con la
+    // stessa regola che alla conferma darebbe BOOKING_SUSPENDED / UNPAID_THRESHOLD.
+    // Il titolare che guarda per conto dell'allievo non passa dalla pausa, come all'accept.
+    if (membership.userId === payload.studentId) {
+      const pause = await resolveStudentBookingPause({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+      });
+      if (pause.paused) return { success: true, data: [] };
     }
 
     // REG-837: le offerte si vedono senza guardare le disponibilità indicate.

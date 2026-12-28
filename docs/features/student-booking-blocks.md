@@ -16,6 +16,10 @@ Contratto dell'app: `reglo-mobile` `plans/booking/003-contratto-backend-blocchi.
   `examPriorityBlockedDays` (giorni riservati su un intervallo, giornata di Roma, `freeFrom` = fine dell'esame il
   giorno dell'esame), `isSlotInExamPriorityBlock`, `resolveExamPriorityGate`, `examPriorityDayMessage`.
 - `lib/autoscuole/booking-reject-codes.ts` — elenco dei codici e dei motivi dei giorni.
+- `lib/autoscuole/student-booking-pause.ts` — `resolveStudentBookingPause`: la pausa delle prenotazioni (segreteria o
+  debito) in un posto solo. La usano la conferma (`ensureStudentCanBookFromApp` → `BOOKING_SUSPENDED` /
+  `UNPAID_THRESHOLD`, Passaguida «accetta») e le liste delle offerte. Rilascia la pausa a tempo scaduta e riallinea la
+  pausa per debito al debito di adesso (scrive sul DB come faceva già la conferma).
 - `lib/actions/autoscuole-availability.actions.ts` — `getDateAvailabilityMap`, `getAllAvailableSlots`,
   `createBookingRequest`, `getBookingOptions`, `getWaitlistOffers`, `respondWaitlistOffer`, `ensureStudentCanBookFromApp`.
 - `lib/actions/autoscuole-swap.actions.ts` (`respondSwapOffer`), `lib/autoscuole/swap-visibility.ts` (lista + recupero casella).
@@ -29,6 +33,12 @@ Contratto dell'app: `reglo-mobile` `plans/booking/003-contratto-backend-blocchi.
   no). La lista nasconde i posti di settimane piene e quelli che i crediti non coprono. I giorni riservati agli esami
   non toccano i posti liberati (la conferma non li controlla).
 - **Passaguida**: la lista nasconde le guide di settimane piene o non coperte dai crediti.
+- **Pausa attiva** (segreteria o debito): `GET /api/autoscuole/waitlist/offers`, `GET /api/autoscuole/swap/offers` e il
+  recupero della casella (`/api/autoscuole/notifications`, che chiama le stesse due funzioni) tornano **vuoti**, con la
+  stessa regola della conferma. Prima Passaguida guardava solo il blocco salvato (la pausa per debito non ancora
+  riallineata passava) e i posti liberati non guardavano la pausa: l'allievo vedeva le guide e riceveva
+  `BOOKING_SUSPENDED` dopo «Prendila». Il titolare che apre le offerte per conto dell'allievo non passa dalla pausa,
+  come all'accept. Passaguida «accetta» con pausa per debito ora dà `UNPAID_THRESHOLD` (prima `BOOKING_SUSPENDED`).
 
 ## Campi per l'app (additivi)
 - `date-availability.data.dayReasons?: Record<"YYYY-MM-DD", "week_full" | "exam_priority" | "cutoff" | "before_open" |

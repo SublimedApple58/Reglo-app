@@ -10,10 +10,23 @@ let viewer: Record<string, unknown> | null = null;
 let offers: Array<Record<string, unknown>> = [];
 let myAppointments: Array<{ startsAt: Date; endsAt: Date | null }> = [];
 let takeBlockFor: (startsAt: Date) => string | null = () => null;
+let schoolLimits: Record<string, unknown> = {};
+let unpaid = { count: 0, minutes: 0 };
 
 jest.mock("@/lib/autoscuole/cached-service", () => ({
-  getCachedCompanyServiceLimits: jest.fn(async () => ({})),
+  getCachedCompanyServiceLimits: jest.fn(async () => schoolLimits),
 }));
+jest.mock("@/lib/autoscuole/unpaid-auto-block", () => {
+  const actual = jest.requireActual("@/lib/autoscuole/unpaid-auto-block");
+  return {
+    ...actual,
+    getStudentUnpaidTotals: jest.fn(async () => unpaid),
+    reconcileUnpaidAutoBlock: jest.fn(async ({ state, unpaid: u, settings }) => {
+      const decision = actual.resolveUnpaidAutoBlock(state, u, settings);
+      return decision.changed ? decision : state;
+    }),
+  };
+});
 jest.mock("@/lib/autoscuole/instructor-clusters", () => ({
   buildCompanyBookingDefaults: jest.fn(() => ({})),
   resolveEffectiveBookingSettings: jest.fn(async () => ({})),
@@ -80,6 +93,8 @@ beforeEach(() => {
   };
   myAppointments = [];
   takeBlockFor = () => null;
+  schoolLimits = {};
+  unpaid = { count: 0, minutes: 0 };
   offers = [
     offer("auto-b", { name: "Panda", licenseCategory: "B", transmission: "automatic" }),
     offer("moto-a1", { name: "MT-125", licenseCategory: "A1", transmission: "manual" }, "2026-12-17T09:00:00Z"),
@@ -112,6 +127,14 @@ describe("listSwapOffersVisibleTo", () => {
 
   it("REG-1007: hides a guida the student could not take (week full or credits)", async () => {
     takeBlockFor = (startsAt) => (startsAt.toISOString().startsWith("2026-12-17") ? "week_full" : null);
+    const list = await listSwapOffersVisibleTo({ companyId: "c1", studentId: ME, limit: 20, now });
+    expect(list).toEqual([]);
+  });
+
+  it("REG-1007: shows nothing to a student paused for debt (same rule as the confirmation)", async () => {
+    // La riga non è ancora bloccata: la pausa scatta dal debito, come alla conferma.
+    schoolLimits = { autoBookingBlockEnabled: true, autoBookingBlockThreshold: 2 };
+    unpaid = { count: 2, minutes: 120 };
     const list = await listSwapOffersVisibleTo({ companyId: "c1", studentId: ME, limit: 20, now });
     expect(list).toEqual([]);
   });

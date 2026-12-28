@@ -1,6 +1,6 @@
 import { prisma } from "@/db/prisma";
 import { getAutoscuolaSettingsForCompany } from "@/lib/actions/autoscuole-settings.actions";
-import { isBookingBlockActive } from "@/lib/autoscuole/booking-block";
+import { resolveStudentBookingPause, STUDENT_BOOKING_PAUSE_SELECT } from "@/lib/autoscuole/student-booking-pause";
 import { vehicleServesLicense } from "@/lib/autoscuole/license";
 import {
   loadLocationAssignmentContext,
@@ -74,16 +74,17 @@ export async function listSwapOffersVisibleTo(params: {
       assignedInstructor: { select: { autonomousMode: true } },
       licenseCategory: true,
       transmission: true,
-      bookingBlocked: true,
-      bookingBlockUntil: true,
+      ...STUDENT_BOOKING_PAUSE_SELECT,
       weeklyBookingLimitExempt: true,
     },
   });
   if (!viewerMember) return [];
 
-  // Allievo con prenotazioni bloccate dal titolare: non può prendere guide
-  // (vedi respondSwapOffer). Un blocco a tempo scaduto (REG-442) non conta.
-  if (isBookingBlockActive(viewerMember)) return [];
+  // Allievo in pausa (segreteria o debito): non può prendere guide (vedi
+  // respondSwapOffer). Stessa regola della conferma (REG-1007,
+  // `resolveStudentBookingPause`): pausa a tempo scaduta rilasciata, pausa per
+  // debito riallineata al debito di adesso.
+  if ((await resolveStudentBookingPause({ companyId, studentId, member: viewerMember })).paused) return [];
 
   // Allievo in un gruppo autonomo: solo le guide cedute dai compagni del gruppo.
   const viewerClusterInstructorId =

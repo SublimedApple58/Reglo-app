@@ -47,7 +47,6 @@ import {
   INSTRUCTOR_SWAP_BLOCK_MESSAGES,
   SWAP_BLOCK_MESSAGES,
 } from "@/lib/autoscuole/swap-rules";
-import { isBookingBlockActive } from "@/lib/autoscuole/booking-block";
 import { filterStudentsByBookingChannel } from "@/lib/autoscuole/student-booking-policy-loader";
 import {
   isStudentInManualFullCluster,
@@ -55,6 +54,11 @@ import {
   buildCompanyBookingDefaults,
 } from "@/lib/autoscuole/instructor-clusters";
 import { resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
+import {
+  resolveStudentBookingPause,
+  STUDENT_BOOKING_PAUSE_SELECT,
+  studentBookingPauseCode,
+} from "@/lib/autoscuole/student-booking-pause";
 import { BOOKING_SOURCE } from "@/lib/autoscuole/booking-source";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
 import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access";
@@ -557,18 +561,22 @@ export async function respondSwapOffer(
           licenseCategory: true,
           transmission: true,
           weeklyBookingLimitExempt: true,
-          bookingBlocked: true,
-          bookingBlockUntil: true,
+          ...STUDENT_BOOKING_PAUSE_SELECT,
         },
       });
 
       // Blocco prenotazioni (toggle titolare dal dettaglio allievo): accettare uno
       // scambio riassegna la guida a questo allievo — è a tutti gli effetti una
       // prenotazione, quindi va rifiutata come nel flusso di booking normale.
-      if (acceptingMember && isBookingBlockActive(acceptingMember)) {
+      // Stessa regola della lista e della prenotazione (REG-1007,
+      // `resolveStudentBookingPause`): anche la pausa per debito.
+      const acceptPause = acceptingMember
+        ? await resolveStudentBookingPause({ companyId: membership.companyId, studentId, member: acceptingMember })
+        : null;
+      if (acceptPause?.paused) {
         return {
           success: false,
-          code: "BOOKING_SUSPENDED" as const,
+          code: studentBookingPauseCode(acceptPause),
           message: SWAP_ERRORS.blocked,
         };
       }
