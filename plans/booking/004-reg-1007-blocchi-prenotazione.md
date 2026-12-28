@@ -27,8 +27,18 @@ Niente migrazioni, niente job Trigger.dev.
 8. **Test, docs, ship staging** — test unitari, `docs/features/*` aggiornati, merge origin/staging, ship, verifica deploy.
 
 ## Stato
-- Fatto: ricognizione, worktree `reglo-worktrees/reg-1007` su `feat/reg-1007-blocchi-prenotazione` (da origin/staging 59f981e4).
-- In corso: attesa ok di Tiziano sul piano.
-- Prossimo passo: Fase 1 dopo l'ok.
-- Decisioni: (in attesa) posti liberati e limite settimanale, vedi domanda nel messaggio.
-- File toccati: solo questo piano.
+- Fatto: fasi 1-8. Staging = `48a2d2c7`, deploy Vercel success (28/12/2026). Contratto per il mobile in
+  `/tmp/hiro-anteprime/reg-1007/esito.md` e `docs/features/student-booking-blocks.md`.
+- In corso: niente.
+- Prossimo passo: QA su staging con un allievo (calendario, orari e conferma con priorità esami e limite settimanale),
+  poi rilascio in produzione solo col via di Tiziano (cherry-pick su `origin/main` se su staging c'è lavoro altrui).
+  Niente migrazioni né job Trigger.
+- Decisioni:
+  - Posti liberati sotto limite settimanale anche alla conferma (Tiziano, 28/12).
+  - Posti liberati senza controllo dei giorni riservati agli esami, come la loro conferma.
+  - Giorni oltre «ultimo minuto» = `no_slots`.
+  - Giorni passati senza motivo.
+  - Settimane piene spente anche in `dates`.
+- File toccati: `lib/autoscuole/{weekly-lessons,student-weekly-limit,exam-priority,booking-reject-codes,swap-visibility,slot-assignment}.ts`,
+  `lib/actions/{autoscuole-availability,autoscuole-swap,autoscuole}.actions.ts`, test (`weekly-lessons`, `exam-priority-days`,
+  `student-weekly-limit`, integration `swap-visibility`), docs (`student-booking-blocks.md`, `booking-engine.md`, INDEX, impact-map).
