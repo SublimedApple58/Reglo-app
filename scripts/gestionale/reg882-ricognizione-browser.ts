@@ -153,7 +153,7 @@ async function main() {
       } catch {
         return send(400, { errore: "JSON" });
       }
-      if (!["servizi", "pratica"].includes(flusso)) return send(400, { errore: "flusso: servizi | pratica" });
+      if (!["servizi", "pratica", "verbali"].includes(flusso)) return send(400, { errore: "flusso: servizi | pratica | verbali" });
       if (busy) return send(409, { errore: "c'è già un giro in corso" });
       if (session.stopped) return send(423, { errore: `sessione ferma: ${session.stopped}` });
       const wait = lastEnd + MIN_GAP_MS - Date.now();
@@ -167,12 +167,21 @@ async function main() {
         const { eseguiFlussoBot } = require("../../lib/portale/bot/esegui");
         const { leggiServizi } = require("../../lib/portale/bot/flussi/servizi");
         const { cercaPrenotazioniPatente, cercaPratica } = require("../../lib/portale/bot/flussi/pratica");
+        const { verbaliSvolti } = require("../../lib/portale/bot/flussi/verbali");
         const forma = (x: unknown) => (x == null || x === "" ? null : String(x).replace(/[A-Za-zÀ-ú]/g, "x").replace(/\d/g, "9"));
         const corpo =
           flusso === "servizi"
             ? async (ctx: any) => {
                 const m = await leggiServizi(ctx);
                 return { app: m.app.length, nomiApp: m.app, mancanti: m.mancanti, ultimoCollegamento: forma(m.ultimoCollegamento) };
+              }
+            : flusso === "verbali"
+            ? async (ctx: any) => {
+                // Verbali Svolti - Cons., QUIZ negli ultimi 7 giorni (solo ricerca, sola lettura).
+                const oggiV = new Date();
+                const daV = new Date(oggiV.getTime() - 7 * 86_400_000);
+                const v = await verbaliSvolti(ctx, { tipoEsame: "QUIZ", da: daV, a: oggiV });
+                return { verbaliQuiz7gg: v.length, statiVisti: [...new Set(v.map((x: any) => x.stato))], esami: [...new Set(v.map((x: any) => x.esame))] };
               }
             : async (ctx: any) => {
                 const oggi = new Date();
