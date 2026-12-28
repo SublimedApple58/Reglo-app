@@ -46,9 +46,9 @@ async function visibleText(page: Page) {
   return page.evaluate(() => (document.body?.innerText ?? "").slice(0, 4000)).catch(() => "");
 }
 
-/** User agent di un Chrome desktop normale (stessa versione del Chromium di Playwright), mai «HeadlessChrome». */
-const DESKTOP_UA =
-  "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36";
+// Nessuna maschera dello User-Agent (Tiziano, 28/12): il browser dichiara quello che è. Sul Portale vero
+// gira in modalità visibile (headful), così lo UA e `sec-ch-ua` sono quelli di un Chromium normale, senza
+// «HeadlessChrome» e senza finti valori. Non si nasconde l'automazione: è un'autoscuola autorizzata.
 
 /**
  * POST automatici del sensore del firewall del Portale (es. `/c99a4269-…`):
@@ -77,26 +77,55 @@ export function exactText(text: string) {
  * attesa, così i test restano veloci.
  */
 export const RITMO_UMANO_MS: readonly [number, number] = [2_000, 6_000];
-export async function ritmoUmano(page: Page, range: readonly [number, number] = RITMO_UMANO_MS) {
-  let remoto = false;
+/** Pausa DOPO ogni pagina nuova (Tiziano, 28/12): un umano guarda la pagina prima di agire. Più lunga del ritmo pre-azione. */
+export const PAUSA_CARICAMENTO_MS: readonly [number, number] = [4_000, 8_000];
+/** Ritardo per tasto nella scrittura a mano (Tiziano, 28/12): nei campi si digita, non si incolla di colpo. */
+export const RITARDO_TASTO_MS: readonly [number, number] = [55, 150];
+
+function portaleRemoto(page: Page) {
   try {
     const u = new URL(page.url());
-    remoto = (u.protocol === "http:" || u.protocol === "https:") && u.hostname !== "127.0.0.1" && u.hostname !== "localhost";
+    return (u.protocol === "http:" || u.protocol === "https:") && u.hostname !== "127.0.0.1" && u.hostname !== "localhost";
   } catch {
-    remoto = false; // about:blank, url vuoto: non è il Portale vero, nessuna attesa
+    return false; // about:blank, url vuoto: non è il Portale vero, nessuna attesa
   }
+}
+
+export async function ritmoUmano(page: Page, range: readonly [number, number] = RITMO_UMANO_MS) {
   const [min, max] = range;
-  if (!remoto || max <= 0) return;
+  if (!portaleRemoto(page) || max <= 0) return;
   await page.waitForTimeout(min + Math.floor(Math.random() * Math.max(1, max - min)));
+}
+
+/** Pausa dopo il caricamento di una pagina. Sul finto/localhost è 0, così i test restano veloci. */
+export async function pausaDopoCaricamento(page: Page) {
+  return ritmoUmano(page, PAUSA_CARICAMENTO_MS);
+}
+
+/**
+ * Scrive un valore in un campo come una persona: carattere per carattere, con un piccolo ritardo tra i
+ * tasti (sul Portale vero), non un `fill` istantaneo. Il valore non si logga mai. Sul finto/localhost il
+ * ritardo è 0. Prima porta il focus col mouse (click sull'elemento) e svuota il campo.
+ */
+export async function scriviUmano(page: Page, target: import("@playwright/test").Locator, valore: string) {
+  const remoto = portaleRemoto(page);
+  await target.click({ timeout: 15_000 }).catch(() => null);
+  await target.fill("").catch(() => null);
+  await target.pressSequentially(valore, remoto ? { delay: RITARDO_TASTO_MS[0] + Math.floor(Math.random() * (RITARDO_TASTO_MS[1] - RITARDO_TASTO_MS[0])) } : undefined);
 }
 
 export async function clickAndWait(page: Page, target: import("@playwright/test").Locator, timeout = 60_000) {
   await ritmoUmano(page);
+  // Movimento del mouse sull'elemento prima del clic (come una persona). Playwright poi clicca con eventi
+  // di mouse veri. Se l'hover fallisce (elemento che apre una nuova scheda, ecc.) si clicca comunque.
+  await target.hover({ timeout: 5_000 }).catch(() => null);
   const nav = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout }).catch(() => null);
   await target.click({ timeout: 15_000, noWaitAfter: true });
   const res = await nav;
   await page.waitForLoadState("load").catch(() => null);
   await page.waitForTimeout(1_000);
+  // Pausa dopo il caricamento della pagina nuova (0 sul finto).
+  await pausaDopoCaricamento(page);
   return res;
 }
 
@@ -334,7 +363,7 @@ export type PortaleBrowser = {
   close: () => Promise<void>;
 };
 
-const ctxOptions = { locale: "it-IT", userAgent: DESKTOP_UA, viewport: { width: 1280, height: 800 }, timezoneId: "Europe/Rome" };
+const ctxOptions = { locale: "it-IT", viewport: { width: 1280, height: 800 }, timezoneId: "Europe/Rome" };
 
 /**
  * Apre il browser del Portale con la guardia di rete (vedi in cima al file).
@@ -376,11 +405,14 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   const { chromium } = await import("@playwright/test");
   let context: BrowserContext;
   let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null;
+  // Sul Portale vero: visibile (headful), così è un Chromium normale (niente «HeadlessChrome» in `sec-ch-ua`,
+  // Tiziano 28/12). Sul finto in locale: headless, così i test restano veloci e senza finestre.
+  const headless = origin !== PORTALE_ORIGIN;
   if (opts.profileDir) {
     fs.mkdirSync(opts.profileDir, { recursive: true });
-    context = await chromium.launchPersistentContext(opts.profileDir, { headless: true, ...ctxOptions });
+    context = await chromium.launchPersistentContext(opts.profileDir, { headless, ...ctxOptions });
   } else {
-    browser = await chromium.launch({ headless: true });
+    browser = await chromium.launch({ headless });
     context = await browser.newContext({ ...ctxOptions, ...(opts.storageState ? { storageState: opts.storageState } : {}) });
   }
   const page = context.pages()[0] ?? (await context.newPage());
@@ -491,8 +523,8 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       const opened = await openLoginPage();
       if (!opened.ok) return { ...r, outcome: opened.outcome, message: opened.message };
 
-      await page.fill(SEL.username, secret.username);
-      await page.fill(SEL.password, secret.password);
+      await scriviUmano(page, page.locator(SEL.username), secret.username);
+      await scriviUmano(page, page.locator(SEL.password), secret.password);
       secret = null;
 
       loginPostArmed = true;
@@ -668,7 +700,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
     let pin = opts.pinProvider?.() ?? null;
     if (!pin) return { ok: false, outcome: "pin-unavailable", message: "PIN non disponibile." };
     pinSubmits++;
-    await field.fill(pin);
+    await scriviUmano(p, p.locator("input[name='loginView.pin']").first(), pin);
     pin = null;
     pinPostPermit = `${target.origin}${target.pathname}`;
     ssoHandoffUntil = Date.now() + 20_000;

@@ -22,7 +22,7 @@
  */
 import type { Download, Frame, Locator, Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, DETAIL_SUBMIT, TT2112_GENERA, TT2112_VISUALIZZA, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, scriviUmano, SEARCH_SUBMIT, DETAIL_SUBMIT, TT2112_GENERA, TT2112_VISUALIZZA, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -1598,7 +1598,7 @@ function makePercorso(opts: PercorsoOpts) {
                 return true;
               }, wm[1].trim());
               if (!ok) throw new Stop(`${step}: campo «${wm[1].trim()}» non trovato`);
-              await page.locator("[data-reglo-d='1']").first().fill(wm[2]);
+              await scriviUmano(page, page.locator("[data-reglo-d='1']").first(), wm[2]);
               log(`PASSO ${step}: valore scritto (non mostrato)`);
               continue;
             }

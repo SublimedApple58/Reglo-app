@@ -79,7 +79,7 @@ async function main() {
   if (finto && !/^http:\/\/127\.0\.0\.1:\d+$/.test(origin!)) throw new Error("--origin vale solo per il Portale finto su 127.0.0.1");
   if (fs.existsSync(CONTROL_FILE)) throw new Error(`C'è già un browser della ricognizione (${CONTROL_FILE}): mai due insieme.`);
 
-  const { PortaleSession, memoryStore } = require("../../lib/portale/session");
+  const { PortaleSession, memoryStore, fileStore } = require("../../lib/portale/session");
   // Il codice dei giri si ricarica a ogni giro: una correzione allo strumento non chiede di riavviare
   // il browser (e quindi un login in più). La sessione e il browser restano quelli.
   const percorsoPath = require.resolve("../../lib/portale/reading/percorso");
@@ -91,14 +91,20 @@ async function main() {
   const nomi = nomiDaMascherare();
   if (!finto && !nomi.length) throw new Error(`Manca il nome dell'autoscuola da coprire (Portachiavi «${KEYCHAIN_NOMI}» o PORTALE_NOMI_MASCHERA): non si parte.`);
 
-  const profileDir = fs.mkdtempSync(nodePath.join(os.tmpdir(), "reglo-ricognizione-"));
+  // (A) Sessione salvata (Tiziano 28/12): sul Portale vero il profilo del browser è PERSISTENTE e fuori dal
+  // repo (~/.reglo-portale/profilo-ricognizione, 700), così cookie e sessione sopravvivono a riavvii del
+  // browser e ricariche del codice: si riapre e si è già dentro. Lo store su file tiene solo l'indirizzo dei
+  // servizi e gli istanti (600). Sul finto: profilo usa-e-getta e store in memoria, nessuna traccia.
+  const PROFILO_VERO = nodePath.join(os.homedir(), ".reglo-portale", "profilo-ricognizione");
+  const SESSIONE_VERO = nodePath.join(os.homedir(), ".reglo-portale", "sessione-ricognizione.json");
+  const profileDir = finto ? fs.mkdtempSync(nodePath.join(os.tmpdir(), "reglo-ricognizione-")) : PROFILO_VERO;
+  fs.mkdirSync(profileDir, { recursive: true });
   fs.chmodSync(profileDir, 0o700);
   const session = new PortaleSession({
     companyId: COMPANY,
     origin,
     profileDir,
-    // La sessione vive nel profilo del browser: lo store tiene solo l'indirizzo dei servizi, in memoria.
-    store: memoryStore(),
+    store: finto ? memoryStore() : fileStore(SESSIONE_VERO),
     screenshots: false,
     pinProvider: finto ? () => "000000" : pinFromKeychain,
     maxPinSubmits: 1,
@@ -116,10 +122,11 @@ async function main() {
     if (closing) return;
     closing = true;
     await session.close().catch(() => null);
-    fs.rmSync(profileDir, { recursive: true, force: true });
+    // Sul vero il profilo NON si cancella: la sessione deve sopravvivere alla chiusura del browser (A).
+    if (finto) fs.rmSync(profileDir, { recursive: true, force: true });
     fs.rmSync(CONTROL_FILE, { force: true });
     await prisma?.$disconnect().catch(() => null);
-    console.log("browser chiuso, profilo cancellato");
+    console.log(finto ? "browser chiuso, profilo temporaneo cancellato" : "browser chiuso; profilo e sessione salvati (si riapre già dentro)");
   };
   const token = crypto.randomBytes(24).toString("hex");
 
@@ -290,7 +297,7 @@ async function main() {
     const porta = server.address().port;
     fs.mkdirSync(nodePath.dirname(CONTROL_FILE), { recursive: true, mode: 0o700 });
     fs.writeFileSync(CONTROL_FILE, JSON.stringify({ porta, token, pid: process.pid }), { mode: 0o600 });
-    console.log(`browser della ricognizione pronto su 127.0.0.1:${porta} (token in ${CONTROL_FILE}); profilo temporaneo creato; nomi da coprire: ${nomi.length} (solo in memoria)`);
+    console.log(`browser della ricognizione pronto su 127.0.0.1:${porta} (token in ${CONTROL_FILE}); profilo ${finto ? "temporaneo" : "persistente (sessione salvata)"}; nomi da coprire: ${nomi.length} (solo in memoria)`);
   });
   for (const sig of ["SIGINT", "SIGTERM"]) {
     process.on(sig, async () => {

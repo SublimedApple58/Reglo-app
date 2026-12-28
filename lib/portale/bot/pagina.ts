@@ -12,7 +12,7 @@
  */
 import type { Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, PUBLIC_HOME_PATH, ritmoUmano, type PortaleAfterLoginHelpers } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, pausaDopoCaricamento, PUBLIC_HOME_PATH, ritmoUmano, scriviUmano, type PortaleAfterLoginHelpers } from "@/lib/portale/reader";
 import { maskPersonalText } from "@/lib/portale/reading/percorso";
 import { TABLE_EXTRACTOR, type PortaleTable } from "@/lib/portale/reading/parse";
 
@@ -168,6 +168,7 @@ export async function clicVoce(ctx: BotCtx, etichetta: string, passo: string, o:
   const soloLocale = t.tag === "a" && (!t.href.trim() || t.href.trim().startsWith("#") || /^javascript:void/i.test(t.href.trim()));
   if (o.senzaPagina || soloLocale) {
     await ritmoUmano(ctx.page);
+    await el.hover({ timeout: 5_000 }).catch(() => null);
     await el.click({ timeout: 15_000 });
     await ctx.page.waitForTimeout(600);
     ctx.log(`${passo}: «${etichetta}» aperto`);
@@ -209,12 +210,14 @@ export async function invia(ctx: BotCtx, etichetta: string, nome: string | null,
     // Ricerca che aggiorna la tabella senza cambiare pagina (Portale dei pagamenti) [FINTO: sul vero
     // la ricerca è un GET, non si sa se con cambio di pagina].
     await ritmoUmano(ctx.page);
+    await el.hover({ timeout: 5_000 }).catch(() => null);
     const nav = ctx.page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 8_000 }).catch(() => null);
     await el.click({ timeout: 15_000, noWaitAfter: true });
     const resp = await nav;
     await ctx.page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => null);
     await ctx.page.waitForTimeout(500);
     await controlla(ctx, resp, passo);
+    await pausaDopoCaricamento(ctx.page);
     ctx.log(`${passo}: «${etichetta}» → ${percorso(ctx.page)}`);
     return resp;
   }
@@ -328,7 +331,9 @@ export async function spunta(ctx: BotCtx, etichetta: string, passo: string, n = 
   if (!c.ok) throw new BotStop("escalation", `${passo}: casella «${etichetta}» ${c.why}`);
   if (c.bloccato) throw new BotStop("escalation", `${passo}: casella «${etichetta}» bloccata`);
   await ritmoUmano(ctx.page);
-  await ctx.page.locator("[data-reglo-campo='1']").first().check({ timeout: 10_000 });
+  const casella = ctx.page.locator("[data-reglo-campo='1']").first();
+  await casella.hover({ timeout: 5_000 }).catch(() => null);
+  await casella.check({ timeout: 10_000 });
   ctx.log(`${passo}: «${etichetta}» spuntata`);
 }
 
@@ -339,7 +344,7 @@ export async function compila(ctx: BotCtx, etichetta: string, valore: string, pa
   if (c.tipo === "select") throw new BotStop("escalation", `${passo}: «${etichetta}» è una tendina`);
   if (c.bloccato) throw new BotStop("escalation", `${passo}: campo «${etichetta}» bloccato`);
   await ritmoUmano(ctx.page);
-  await ctx.page.locator("[data-reglo-campo='1']").first().fill(valore);
+  await scriviUmano(ctx.page, ctx.page.locator("[data-reglo-campo='1']").first(), valore);
   ctx.log(`${passo}: «${etichetta}» compilato`);
 }
 
@@ -365,8 +370,12 @@ export async function scriviData(ctx: BotCtx, etichetta: string, gma: string, pa
       (el as HTMLInputElement).value = v;
       el.dispatchEvent(new Event("change", { bubbles: true }));
     }, valore);
-  } else {
+  } else if (c.tipo === "date") {
+    // Campo `type=date` (Portale dei pagamenti): il date picker nativo non si digita a mano in modo
+    // affidabile (pressSequentially non imposta il valore). Si usa `fill`, che lo compila correttamente.
     await loc.fill(valore);
+  } else {
+    await scriviUmano(ctx.page, loc, valore);
   }
   ctx.log(`${passo}: «${etichetta}» compilato`);
 }

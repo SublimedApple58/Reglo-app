@@ -92,6 +92,46 @@ export function memoryStore(): PortaleSessionStore & { data: Map<string, Portale
   };
 }
 
+/**
+ * Sessione salvata su disco (Tiziano, 28/12): cookie e indirizzo dei servizi sopravvivono al riavvio del
+ * browser e alla ricarica del codice. Si riapre e si è già dentro; il login si rifà solo se il Portale
+ * dice che la sessione è scaduta. Il file (JSON, una riga per companyId) sta FUORI dal repo, con permessi
+ * 600; va insieme a un profilo del browser persistente (`profileDir` fisso), che tiene davvero i cookie.
+ * Niente dati personali: solo cookie di sessione, indirizzo dei servizi e istanti.
+ */
+export function fileStore(filePath: string): PortaleSessionStore {
+  const leggi = (): Record<string, PortaleSessionState> => {
+    try {
+      return JSON.parse(fs.readFileSync(filePath, "utf8")) as Record<string, PortaleSessionState>;
+    } catch {
+      return {};
+    }
+  };
+  const scrivi = (tutto: Record<string, PortaleSessionState>) => {
+    fs.mkdirSync(path.dirname(filePath), { recursive: true });
+    const tmp = `${filePath}.tmp`;
+    fs.writeFileSync(tmp, JSON.stringify(tutto), { mode: 0o600 });
+    fs.chmodSync(tmp, 0o600);
+    fs.renameSync(tmp, filePath);
+    fs.chmodSync(filePath, 0o600);
+  };
+  return {
+    load: async (c) => leggi()[c] ?? null,
+    save: async (c, s) => {
+      const tutto = leggi();
+      tutto[c] = s;
+      scrivi(tutto);
+    },
+    clear: async (c) => {
+      const tutto = leggi();
+      if (c in tutto) {
+        delete tutto[c];
+        scrivi(tutto);
+      }
+    },
+  };
+}
+
 export type PortaleOperation<T> = (page: Page, helpers: PortaleAfterLoginHelpers) => Promise<T>;
 
 export type PortaleOpResult<T> = {
