@@ -7,7 +7,7 @@ import {
   formatWeeklyLimit,
   formatWeeklyUsage,
   lessonMinutes,
-  weekBoundsUtc,
+  weekBoundsRome,
   weeklyLimitCountsGroupLessons,
   weeklyLimitFrom,
 } from "@/lib/autoscuole/weekly-lessons";
@@ -5061,7 +5061,7 @@ export async function createAutoscuolaAppointmentBatch(
             const limit = weeklyLimitFrom(effective);
             const weekBuckets = new Map<string, { lessons: number; minutes: number }>();
             for (const entry of parsedEntries) {
-              const key = weekBoundsUtc(entry.startsAt).weekStart.toISOString();
+              const key = weekBoundsRome(entry.startsAt).weekStart.toISOString();
               const bucket = weekBuckets.get(key) ?? { lessons: 0, minutes: 0 };
               bucket.lessons += 1;
               bucket.minutes += lessonMinutes(entry.startsAt, entry.endsAt);
@@ -6016,8 +6016,8 @@ export async function rescheduleAutoscuolaAppointment(
     // "Gli allievi non possono spostare le guide dalla app."
 
     // Weekly limit: only re-check when the new slot falls into a different ISO week.
-    const oldWeekStart = weekBoundsUtc(oldStartsAt).weekStart;
-    const newWeekStart = weekBoundsUtc(newStart).weekStart;
+    const oldWeekStart = weekBoundsRome(oldStartsAt).weekStart;
+    const newWeekStart = weekBoundsRome(newStart).weekStart;
     const weekChanged = oldWeekStart.getTime() !== newWeekStart.getTime();
 
     // Waterfall: the student's cluster (assigned autonomous instructor) wins

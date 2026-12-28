@@ -2,6 +2,7 @@ import { prisma as defaultPrisma } from "@/db/prisma";
 
 import { exceedsWeeklyLimit, lessonMinutes, type WeeklyLimit } from "./weekly-limit";
 import { ANY_EXAM_TYPES, isAnyExam } from "@/lib/autoscuole/exam-kind";
+import { addRomeDays, romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
 
 /**
  * REG-781 — il conteggio settimanale delle guide di un allievo, in un posto
@@ -16,21 +17,25 @@ import { ANY_EXAM_TYPES, isAnyExam } from "@/lib/autoscuole/exam-kind";
  * Le assenze contano (la guida era prenotata). Restituisce sia il numero sia i
  * minuti, così il limite «a ore» (REG-779, punto 3) userà la stessa funzione.
  *
- * La settimana va da lunedì 00:00 a lunedì 00:00 in UTC, come prima.
+ * La settimana va da lunedì 00:00 a lunedì 00:00 ora italiana (REG-1007: prima
+ * era UTC e la prima ora del lunedì contava nella settimana prima).
  */
 
 // REG-1005: nessuno dei due esami conta (teoria compresa).
 const EXAM_TYPES = [...ANY_EXAM_TYPES];
 
-/** Lunedì 00:00 UTC della settimana di `date`, e il lunedì dopo. */
-export function weekBoundsUtc(date: Date): { weekStart: Date; weekEnd: Date } {
-  const weekStart = new Date(date);
-  const day = weekStart.getUTCDay();
-  weekStart.setUTCDate(weekStart.getUTCDate() + (day === 0 ? -6 : 1 - day));
-  weekStart.setUTCHours(0, 0, 0, 0);
-  const weekEnd = new Date(weekStart);
-  weekEnd.setUTCDate(weekEnd.getUTCDate() + 7);
-  return { weekStart, weekEnd };
+/** Lunedì 00:00 (ora italiana, ora legale compresa) della settimana di `date`, e il lunedì dopo. */
+export function weekBoundsRome(date: Date): { weekStart: Date; weekEnd: Date } {
+  const monday = romeMondayOf(date);
+  return { weekStart: romeDayRange(monday).start, weekEnd: romeDayRange(addRomeDays(monday, 7)).start };
+}
+
+/** «YYYY-MM-DD» del lunedì (calendario di Roma) della settimana di `date`. */
+function romeMondayOf(date: Date): string {
+  const day = romeClock(date).date;
+  const [y, m, d] = day.split("-").map(Number);
+  const weekday = new Date(Date.UTC(y, m - 1, d)).getUTCDay(); // 0 = domenica
+  return addRomeDays(day, weekday === 0 ? -6 : 1 - weekday);
 }
 
 /** Impostazione dell'autoscuola (`CompanyService.limits`): assente = sì. */
@@ -73,7 +78,7 @@ export async function countStudentWeeklyLessons({
   includeGroupLessons?: boolean;
   client?: WeeklyLessonsClient;
 }): Promise<{ lessons: number; minutes: number }> {
-  const { weekStart, weekEnd } = weekBoundsUtc(at);
+  const { weekStart, weekEnd } = weekBoundsRome(at);
   const rows = await client.autoscuolaAppointment.findMany({
     where: {
       companyId,
@@ -91,16 +96,16 @@ export async function countStudentWeeklyLessons({
   return { lessons: rows.length, minutes };
 }
 
-/** «YYYY-MM-DD» del lunedì (UTC) della settimana di `date`: la chiave di una settimana. */
-export function weekKeyUtc(date: Date): string {
-  return weekBoundsUtc(date).weekStart.toISOString().slice(0, 10);
+/** «YYYY-MM-DD» del lunedì (ora italiana) della settimana di `date`: la chiave di una settimana. */
+export function weekKeyRome(date: Date): string {
+  return romeMondayOf(date);
 }
 
 export type WeeklyUsage = { lessons: number; minutes: number };
 
 /**
  * Quanto ha già prenotato l'allievo in ogni settimana tra `from` e `to`
- * (settimane intere, lunedì–lunedì UTC), con le stesse regole di
+ * (settimane intere, lunedì–lunedì ora italiana), con le stesse regole di
  * `countStudentWeeklyLessons`. Solo le settimane con almeno una guida.
  * Serve al calendario dell'app per spegnere i giorni delle settimane piene.
  */
@@ -124,7 +129,7 @@ export async function studentWeeklyUsageByWeek({
       companyId,
       studentId,
       status: { notIn: ["cancelled"] },
-      startsAt: { gte: weekBoundsUtc(from).weekStart, lt: weekBoundsUtc(to).weekEnd },
+      startsAt: { gte: weekBoundsRome(from).weekStart, lt: weekBoundsRome(to).weekEnd },
       ...(includeGroupLessons ? {} : { groupLessonId: null }),
       NOT: { type: { in: EXAM_TYPES } },
     },
@@ -132,7 +137,7 @@ export async function studentWeeklyUsageByWeek({
   });
   const byWeek: Record<string, WeeklyUsage> = {};
   for (const row of rows) {
-    const key = weekKeyUtc(row.startsAt);
+    const key = weekKeyRome(row.startsAt);
     const usage = (byWeek[key] ??= { lessons: 0, minutes: 0 });
     usage.lessons += 1;
     usage.minutes += lessonMinutes(row.startsAt, row.endsAt);
