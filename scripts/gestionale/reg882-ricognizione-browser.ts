@@ -3,8 +3,10 @@
  * REG-882 — BROWSER UNICO della ricognizione (piano 015, fase 0; Tiziano, 24/12).
  *
  * Un solo browser e una sola sessione per tutta la ricognizione, invece di un browser nuovo a ogni giro:
- * - contesto PERSISTENTE di Playwright, con il profilo in una cartella temporanea (700) che si
- *   cancella alla chiusura (`POST /chiudi`, Ctrl-C o SIGTERM);
+ * - contesto PERSISTENTE di Playwright. Sul Portale VERO il profilo sta in ~/.reglo-portale/
+ *   profilo-ricognizione (700) e NON si cancella alla chiusura: la sessione (cookie + indirizzo dei
+ *   servizi in ~/.reglo-portale/sessione-ricognizione.json, 600) sopravvive a riavvii e ricariche del
+ *   codice, così si riapre e si è già dentro (Tiziano, 28/12). Sul finto profilo temporaneo usa-e-getta;
  * - cookie e sessione riusati; ogni giro riprende dalla scheda e dalla pagina dove si era fermato
  *   il giro prima (niente home, niente HOME se la pagina è già del Portale);
  * - login SOLO se la sessione è davvero scaduta: se in un giro il Portale riporta al login, UN login
