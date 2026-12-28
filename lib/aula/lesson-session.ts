@@ -54,6 +54,9 @@ import {
 import { THEORY_LESSON_REASON, attendanceOpensAt } from "@/lib/autoscuole/theory-attendance";
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
+import { chapterById, chapterByNumber } from "@/lib/aula/lesson-live";
+import { lessonQrToken } from "@/lib/aula/lesson-qr";
+import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
 
 /**
  * Lezioni di teoria v2 — la sessione della lezione in Aula (spec 009 §7, Fase 2 del piano aula/002).
@@ -112,37 +115,11 @@ async function invalidateAgenda(companyId: string) {
 const firstStartFrom = (list: Commitment[], from: Date) =>
   list.find((c) => c.startsAt.getTime() >= from.getTime()) ?? null;
 
-// ── Capitoli (tabella piccola e fissa: si tiene in memoria) ─────────────────
-
-type ChapterInfo = { id: string; number: number; title: string };
-const chapterCache = new Map<string, ChapterInfo>();
-
-async function chapterById(id: string): Promise<ChapterInfo | null> {
-  const hit = chapterCache.get(id);
-  if (hit) return hit;
-  const row = await prisma.quizChapter.findUnique({
-    where: { id },
-    select: { id: true, chapterNumber: true, description: true },
-  });
-  if (!row) return null;
-  const info = { id: row.id, number: row.chapterNumber, title: row.description };
-  chapterCache.set(id, info);
-  return info;
-}
+// ── Capitoli ────────────────────────────────────────────────────────────────
 
 async function resolveChapter(input: { chapterId?: string | null; chapterNumber?: number | null }) {
   if (input.chapterId) return chapterById(input.chapterId);
-  if (input.chapterNumber) {
-    for (const c of chapterCache.values()) if (c.number === input.chapterNumber) return c;
-    const row = await prisma.quizChapter.findUnique({
-      where: { chapterNumber: input.chapterNumber },
-      select: { id: true, chapterNumber: true, description: true },
-    });
-    if (!row) return null;
-    const info = { id: row.id, number: row.chapterNumber, title: row.description };
-    chapterCache.set(row.id, info);
-    return info;
-  }
+  if (input.chapterNumber) return chapterByNumber(input.chapterNumber);
   return null;
 }
 
@@ -275,6 +252,10 @@ async function openSession(input: {
     throw new LessonError("LESSON_TAKEN", 409);
   }
   try {
+    const instructor = await prisma.autoscuolaInstructor.findUnique({
+      where: { id: input.instructorId },
+      select: { name: true },
+    });
     await createLessonState(
       {
         code,
@@ -282,6 +263,7 @@ async function openSession(input: {
         companyId: input.teacher.companyId,
         teacherUserId: input.teacher.userId,
         instructorId: input.instructorId,
+        instructorName: instructor?.name ?? null,
         origin: input.origin,
         topicChapterId: input.topicChapterId,
         topicSource: input.topicSource,
@@ -484,6 +466,8 @@ async function snapshot(state: LessonState, now: Date, extra: { tabId?: string; 
       : null,
     present: { count: x.present.length, students: x.present.map((p) => ({ userId: p.userId, name: p.name })) },
     quiz: state.quizCode ? { code: state.quizCode } : null,
+    /** QR della sala d'attesa e di «Mostra QR»: ruota ogni 30 s (`/aula-live/<code>?t=<token>`). */
+    qr: state.status === "RUNNING" ? lessonQrToken(state.code, now.getTime()) : null,
     /** `mine` = questa scheda guida la lezione; `other` = un'altra scheda («La lezione è aperta in un'altra scheda»). */
     console: extra.tabId ? (x.consoleTabId === null || x.consoleTabId === extra.tabId ? "mine" : "other") : null,
     warning: extra.warning ?? null,
@@ -582,6 +566,7 @@ async function extendAndWarn(state: LessonState, now: Date): Promise<{ state: Le
     });
     if (finalEnds) {
       updated = await patchLessonState(state.code, { endsAt: finalEnds.getTime() }, now.getTime());
+      notifyLessonChanged(state.code);
       await invalidateAgenda(state.companyId);
       commitments = await list(prisma);
       next = firstStartFrom(commitments, startedAt);
@@ -634,6 +619,7 @@ export async function signalLessonChapter(
   await markChapterOpened(code, chapter.id, t, lessonTtlSeconds(state, t));
   if (state.topicSource !== "chosen" && state.topicChapterId !== chapter.id) {
     state = await patchLessonState(code, { topicChapterId: chapter.id, topicSource: "live", topicSince: t }, t);
+    notifyLessonChanged(code);
   }
   return snapshot(state, now, { tabId: input.tabId });
 }
@@ -682,6 +668,7 @@ export async function patchLessonEndsAt(teacher: AulaTeacher, code: string, inpu
     { endsAt: endsAt.getTime(), plannedEndsAt: endsAt.getTime() },
     now.getTime(),
   );
+  notifyLessonChanged(code);
   await invalidateAgenda(state.companyId);
   return snapshot(updated, now);
 }
@@ -698,7 +685,7 @@ export type LessonSummary = {
 };
 
 /** Chiusura forzata alla lettura (D14): niente job, niente sessioni appese se Trigger è fermo. */
-async function closeIfExpired(state: LessonState, now: Date): Promise<LessonState> {
+export async function closeIfExpired(state: LessonState, now: Date): Promise<LessonState> {
   if (state.status !== "RUNNING") return state;
   const { lastBeatAt } = await readLessonExtras(state.code);
   const expired = shouldForceClose({
@@ -778,6 +765,7 @@ async function closeLesson(
       topicChapterId,
       topicSource,
     });
+    notifyLessonChanged(state.code);
     if (block) await invalidateAgenda(state.companyId);
 
     const presentCount = block
@@ -848,7 +836,10 @@ export async function syncLessonFromAgenda(
       patch.endsAt = change.endsAt.getTime();
       patch.plannedEndsAt = change.endsAt.getTime();
     }
-    if (Object.keys(patch).length) await patchLessonState(code, patch, now.getTime());
+    if (Object.keys(patch).length) {
+      await patchLessonState(code, patch, now.getTime());
+      notifyLessonChanged(code);
+    }
   } catch (error) {
     console.error("[aula-lesson] sync dall'agenda non riuscito", error);
   }
@@ -862,7 +853,53 @@ export async function endLessonForDeletedBlock(blockId: string, now = new Date()
     const state = await getLessonState(code);
     if (!state || state.status !== "RUNNING") return;
     await markLessonEnded(code, now.getTime());
+    notifyLessonChanged(code);
   } catch (error) {
     console.error("[aula-lesson] chiusura per blocco eliminato non riuscita", error);
+  }
+}
+
+// ── Quiz dentro la lezione (§3.7) ───────────────────────────────────────────
+
+/** La lezione aperta del docente in questo momento (per legarle un quiz), già chiusa se scaduta. */
+export async function teacherRunningLesson(teacherUserId: string, companyId: string, now = new Date()) {
+  const state = await liveTeacherLesson(teacherUserId, now);
+  return state && state.companyId === companyId ? state : null;
+}
+
+/**
+ * Il quiz appena creato nasce legato alla lezione: `quizCode` nello stato (sale `rev`), invito ai collegati e,
+ * se il quiz è su un solo capitolo, quel capitolo vale come «aperto» per l'argomento live.
+ */
+export async function linkQuizToLesson(
+  lesson: LessonState,
+  quizCode: string,
+  chapterId: string | null,
+  now = new Date(),
+): Promise<void> {
+  const t = now.getTime();
+  const patch: Partial<LessonState> = { quizCode };
+  if (chapterId) {
+    await markChapterOpened(lesson.code, chapterId, t, lessonTtlSeconds(lesson, t));
+    if (lesson.topicSource !== "chosen" && lesson.topicChapterId !== chapterId) {
+      Object.assign(patch, { topicChapterId: chapterId, topicSource: "live" as const, topicSince: t });
+    }
+  }
+  await patchLessonState(lesson.code, patch, t);
+  notifyLessonChanged(lesson.code);
+  inviteConnectedToQuiz(lesson.code, quizCode);
+}
+
+/** Quiz chiuso: la lezione torna «Sei in lezione» (sale `rev`). */
+export async function unlinkQuizFromLesson(blockId: string, quizCode: string, now = new Date()): Promise<void> {
+  try {
+    const code = await blockLessonCode(blockId);
+    if (!code) return;
+    const state = await getLessonState(code);
+    if (!state || state.status !== "RUNNING" || state.quizCode !== quizCode) return;
+    await patchLessonState(code, { quizCode: null }, now.getTime());
+    notifyLessonChanged(code);
+  } catch (error) {
+    console.error("[aula-lesson] scollegamento del quiz non riuscito", error);
   }
 }

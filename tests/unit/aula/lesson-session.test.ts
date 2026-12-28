@@ -9,6 +9,10 @@ jest.mock("@/lib/cache/redis", () => ({ getRedis: () => fake }));
 jest.mock("@/db/prisma", () => ({
   prisma: new Proxy({}, { get: (_t, key: string) => (fdb.db as Record<string, unknown>)[key] }),
 }));
+jest.mock("@/lib/aula/lesson-push", () => ({
+  notifyLessonChanged: jest.fn(),
+  inviteConnectedToQuiz: jest.fn(),
+}));
 jest.mock("@/lib/autoscuole/cache", () => ({
   AUTOSCUOLE_CACHE_SEGMENTS: { AGENDA: "agenda", PAYMENTS: "payments" },
   invalidateAutoscuoleCache: jest.fn(async () => undefined),

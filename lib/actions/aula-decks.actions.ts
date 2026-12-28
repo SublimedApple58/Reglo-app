@@ -10,6 +10,7 @@ import { AULA_PACKAGE_VERSION, collectQuizRefIds, slidePackageSchema, slideSchem
 import { theoryChapter } from "@/lib/autoscuole/quiz-theory-service";
 import { createAulaLessonFromTheory } from "@/lib/actions/aula.actions";
 import { claimJoinCode, createSession } from "@/lib/aula/live-state";
+import { linkQuizToLesson, teacherRunningLesson } from "@/lib/aula/lesson-session";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
 
 /**
@@ -129,17 +130,25 @@ export async function createAulaDeckLiveSession(input: z.infer<typeof deckQuizSc
     }
     if (!questionIds.length) throw new Error("Qui non ci sono ancora domande.");
     const code = await claimJoinCode("quiz");
+    const running = await teacherRunningLesson(membership.userId, membership.companyId);
     await createSession({
       code,
       lessonId: lesson.id,
       companyId: membership.companyId,
       title: lesson.title,
       chapterId: lesson.chapterId ?? null,
+      blockId: running?.blockId ?? null,
       teacherId: membership.userId,
       mode: parsed.mode,
       questionIds,
       now: Date.now(),
     });
+    // Le presentazioni del docente non contano per l'argomento (§7): il quiz si lega alla lezione e basta.
+    if (running) {
+      await linkQuizToLesson(running, code, null).catch((e) =>
+        console.error("[aula-lesson] quiz non legato alla lezione", e),
+      );
+    }
     return { success: true as const, data: { code } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };

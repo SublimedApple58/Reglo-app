@@ -1,0 +1,279 @@
+jest.mock("server-only", () => ({}));
+
+import { createFakeRedis, type FakeRedis } from "./fake-redis";
+import { createFakeLessonDb, type FakeLessonDb } from "./fake-lesson-db";
+
+let fake: FakeRedis;
+let fdb: FakeLessonDb;
+const membership = { userId: "s1", companyId: "", role: "member", autoscuolaRole: "STUDENT" as string };
+
+jest.mock("@/lib/cache/redis", () => ({ getRedis: () => fake }));
+jest.mock("@/db/prisma", () => ({
+  prisma: new Proxy({}, { get: (_t, key: string) => (fdb.db as Record<string, unknown>)[key] }),
+}));
+jest.mock("@/lib/service-access", () => ({ requireServiceAccess: jest.fn(async () => ({ membership })) }));
+jest.mock("@/lib/autoscuole/fascicolo/app-block", () => {
+  class AppBlockedError extends Error {
+    code = "APP_BLOCKED";
+  }
+  return { AppBlockedError, assertStudentAppNotBlocked: jest.fn(async () => undefined) };
+});
+jest.mock("@/lib/aula/lesson-push", () => ({ notifyLessonChanged: jest.fn(), inviteConnectedToQuiz: jest.fn() }));
+jest.mock("@/lib/autoscuole/cache", () => ({
+  AUTOSCUOLE_CACHE_SEGMENTS: { AGENDA: "agenda", PAYMENTS: "payments" },
+  invalidateAutoscuoleCache: jest.fn(async () => undefined),
+}));
+
+import { lessonQrToken, verifyLessonQrToken } from "@/lib/aula/lesson-qr";
+import {
+  checkInToLesson,
+  connectFromLessonQuiz,
+  leaveTheoryLive,
+  myTheoryLive,
+  registerLiveActivityToken,
+  setTheoryLessonGoing,
+} from "@/lib/aula/lesson-student";
+import {
+  linkQuizToLesson,
+  signalLessonChapter,
+  startAgendaLesson,
+  startLessonNow,
+  terminateLesson,
+  unlinkQuizFromLesson,
+  type AulaTeacher,
+} from "@/lib/aula/lesson-session";
+import { getLessonState, listActivityTokens, studentLessonCode } from "@/lib/aula/lesson-state";
+import { appJoinLive, AulaAppError } from "@/lib/aula/live-app";
+import { claimJoinCode, createSession } from "@/lib/aula/live-state";
+import { pickWeakChapters } from "@/lib/autoscuole/theory-attendance";
+import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
+
+const at = (hhmm: string, ss = "00") => new Date(`2026-12-29T${hhmm}:${ss}+01:00`);
+const tick = (hhmm: string, ss = "00") => {
+  const d = at(hhmm, ss);
+  jest.setSystemTime(d);
+  return d;
+};
+
+const COMPANY = "c0000000-0000-4000-8000-000000000001";
+const OTHER = "c0000000-0000-4000-8000-000000000002";
+const luca: AulaTeacher = { userId: "u-luca", companyId: COMPANY, isOwner: false };
+let lucaId: string;
+let ch3: string;
+let req = 0;
+const rid = () => `request-${++req}-xxxxxxxx`;
+
+async function expectAppError(p: Promise<unknown>, code: string, extra?: Record<string, unknown>) {
+  try {
+    await p;
+  } catch (e) {
+    expect(e).toBeInstanceOf(AulaAppError);
+    expect((e as AulaAppError).code).toBe(code);
+    if (extra) expect((e as AulaAppError).extra).toMatchObject(extra);
+    return;
+  }
+  throw new Error(`atteso ${code}, nessun errore`);
+}
+
+/** Lezione al volo delle 17:00 di Luca, con il token del QR di adesso. */
+async function openLesson(now = tick("17:00")) {
+  const r = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, now);
+  return { ...r, token: lessonQrToken(r.code, now.getTime()).token };
+}
+
+beforeAll(() => {
+  process.env.AULA_QR_SECRET = "segreto-di-prova";
+});
+
+beforeEach(() => {
+  jest.useFakeTimers({ doNotFake: ["nextTick", "setImmediate"] });
+  tick("17:00");
+  fake = createFakeRedis();
+  fdb = createFakeLessonDb();
+  membership.userId = "s1";
+  membership.companyId = COMPANY;
+  membership.autoscuolaRole = "STUDENT";
+  fdb.companies.push({ id: COMPANY, name: "Autoscuola Centro", maintenanceScope: null });
+  fdb.companies.push({ id: OTHER, name: "Autoscuola Lido", maintenanceScope: null });
+  fdb.users.push({ id: "s1", name: "Sara Bianchi", firstName: "Sara", lastName: "Bianchi" });
+  lucaId = fdb.addInstructor({ companyId: COMPANY, userId: "u-luca", name: "Luca Ferrari" }).id;
+  ch3 = fdb.addChapter({ chapterNumber: 3, description: "Segnali di pericolo" }).id;
+});
+
+afterEach(() => jest.useRealTimers());
+
+describe("QR che ruota", () => {
+  it("vale nella sua finestra e in quella dopo, poi no", () => {
+    const t0 = at("17:00", "05").getTime();
+    const { token } = lessonQrToken("ABC234", t0);
+    expect(verifyLessonQrToken("ABC234", token, t0)).toBe(true);
+    expect(verifyLessonQrToken("ABC234", token, t0 + 30_000)).toBe(true);
+    expect(verifyLessonQrToken("ABC234", token, t0 + 61_000)).toBe(false);
+    expect(verifyLessonQrToken("XYZ234", token, t0)).toBe(false);
+    expect(verifyLessonQrToken("ABC234", null, t0)).toBe(false);
+  });
+});
+
+describe("check-in", () => {
+  it("registra la presenza confermata, collega e risponde con topic, endsAt e rev", async () => {
+    const { code, token, blockId } = await openLesson();
+    const live = await checkInToLesson(code, token, tick("17:00", "20"));
+    expect(live).toMatchObject({
+      code,
+      blockId,
+      title: "Lezione di teoria",
+      topic: null,
+      endsAt: at("18:30").toISOString(),
+      instructor: { name: "Luca Ferrari" },
+    });
+    expect(fdb.attendance).toEqual([
+      expect.objectContaining({ blockId, studentId: "s1", status: "present", source: "aula_checkin" }),
+    ]);
+    expect(await studentLessonCode("s1")).toBe(code);
+    // Rientrare (riapertura dell'app) non chiede di nuovo il QR e non duplica la presenza.
+    await checkInToLesson(code, null, tick("17:20"));
+    expect(fdb.attendance).toHaveLength(1);
+  });
+
+  it("una foto del QR girata dopo un minuto non vale; senza token non si entra", async () => {
+    const { code, token } = await openLesson();
+    await expectAppError(checkInToLesson(code, token, tick("17:01", "05")), "QR_EXPIRED");
+    await expectAppError(checkInToLesson(code, null, at("17:01", "05")), "QR_EXPIRED");
+    expect(fdb.attendance).toHaveLength(0);
+  });
+
+  it("un «proposto» del vecchio QR diventa presente; un presente resta com'era", async () => {
+    const { code, token, blockId } = await openLesson();
+    fdb.attendance.push({ id: "a1", blockId, studentId: "s1", status: "proposed", source: "aula_qr" });
+    await checkInToLesson(code, token, at("17:00", "10"));
+    expect(fdb.attendance[0]).toMatchObject({ status: "present", source: "aula_checkin" });
+  });
+
+  it("altra autoscuola: OTHER_COMPANY, o SWITCH_COMPANY se l'allievo è iscritto anche lì", async () => {
+    const { code, token } = await openLesson();
+    membership.companyId = OTHER;
+    await expectAppError(checkInToLesson(code, token, at("17:00", "10")), "OTHER_COMPANY");
+    fdb.members.push({ userId: "s1", companyId: COMPANY, autoscuolaRole: "STUDENT" });
+    await expectAppError(checkInToLesson(code, token, at("17:00", "10")), "SWITCH_COMPANY", {
+      companyId: COMPANY,
+      companyName: "Autoscuola Centro",
+    });
+  });
+
+  it("lezione finita: SESSION_ENDED; codice di un quiz: IS_QUIZ; staff: NOT_A_STUDENT", async () => {
+    const { code, token } = await openLesson();
+    await terminateLesson(luca, code, tick("17:20"));
+    await expectAppError(checkInToLesson(code, token, at("17:20", "10")), "SESSION_ENDED");
+    const quiz = await claimJoinCode("quiz");
+    await expectAppError(checkInToLesson(quiz, null, at("17:21")), "IS_QUIZ");
+    membership.autoscuolaRole = "INSTRUCTOR";
+    await expectAppError(checkInToLesson(code, token, at("17:21")), "NOT_A_STUDENT");
+  });
+});
+
+describe("theory-live", () => {
+  it("null da scollegati; poi la lezione; con lo stesso rev «unchanged»; il cambio di argomento cambia rev", async () => {
+    const { code, token } = await openLesson();
+    expect(await myTheoryLive(null, at("17:00", "10"))).toEqual({ kind: "none" });
+    await checkInToLesson(code, token, at("17:00", "10"));
+    const first = await myTheoryLive(null, at("17:01"));
+    expect(first.kind).toBe("live");
+    const rev = first.kind === "live" ? first.live.rev : "";
+    expect(await myTheoryLive(rev, at("17:01", "05"))).toEqual({ kind: "unchanged" });
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterNumber: 3 }, tick("17:02"));
+    const after = await myTheoryLive(rev, at("17:02", "05"));
+    expect(after.kind === "live" && after.live.topic).toEqual({
+      chapterId: ch3,
+      number: 3,
+      title: "Segnali di pericolo",
+      icon: "chapter-3",
+      source: "live",
+    });
+    expect(after.kind === "live" && after.live.title).toBe("Segnali di pericolo");
+  });
+
+  it("«Esci dalla lezione»: si scollega, la presenza resta", async () => {
+    const { code, token } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    await leaveTheoryLive();
+    expect(await myTheoryLive(null, at("17:05"))).toEqual({ kind: "none" });
+    expect(fdb.attendance[0]).toMatchObject({ status: "present" });
+  });
+
+  it("dopo la chiusura forzata l'allievo non è più in lezione", async () => {
+    const { code, token } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    expect(await myTheoryLive(null, tick("19:01"))).toEqual({ kind: "none" });
+  });
+
+  it("token della Live Activity solo da collegati", async () => {
+    const { code, token } = await openLesson();
+    await expectAppError(registerLiveActivityToken("ab".repeat(32), at("17:00", "05")), "NOT_IN_LESSON");
+    await checkInToLesson(code, token, at("17:00", "10"));
+    await registerLiveActivityToken("ab".repeat(32), at("17:00", "20"));
+    expect(await listActivityTokens(code)).toEqual({ s1: "ab".repeat(32) });
+    await leaveTheoryLive();
+    expect(await listActivityTokens(code)).toEqual({});
+  });
+});
+
+describe("quiz nella lezione", () => {
+  it("nasce legato: quiz nello stato, argomento dal suo capitolo, invito ai collegati; chiuso torna «in lezione»", async () => {
+    const { code, token, blockId } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    const quizCode = await claimJoinCode("quiz");
+    await createSession({ code: quizCode, lessonId: null, companyId: COMPANY, chapterId: ch3, blockId, teacherId: "u-luca", mode: "LIVE", questionIds: ["q1"], now: Date.now() });
+    const lesson = (await getLessonState(code))!;
+    await linkQuizToLesson(lesson, quizCode, ch3, tick("17:10"));
+    const live = await myTheoryLive(null, at("17:10", "05"));
+    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY" });
+    expect(live.kind === "live" && live.live.topic?.number).toBe(3);
+    expect(inviteConnectedToQuiz).toHaveBeenCalledWith(code, quizCode);
+    expect(notifyLessonChanged).toHaveBeenCalledWith(code);
+    await unlinkQuizFromLesson(blockId, quizCode, tick("17:20"));
+    expect((await getLessonState(code))?.quizCode).toBeNull();
+  });
+
+  it("ritardatario col QR del quiz: presenza `aula_qr` e collegamento", async () => {
+    const { code, blockId } = await openLesson();
+    await connectFromLessonQuiz(blockId, { userId: "s1", companyId: COMPANY }, tick("17:30"));
+    expect(fdb.attendance[0]).toMatchObject({ status: "present", source: "aula_qr" });
+    expect(await studentLessonCode("s1")).toBe(code);
+  });
+
+  it("le app di prima con un codice di lezione: UPDATE_APP", async () => {
+    const { code } = await openLesson();
+    await expectAppError(appJoinLive(code), "UPDATE_APP");
+  });
+});
+
+describe("«Ci sarò»", () => {
+  it("si mette e si toglie fino all'inizio; dopo l'avvio ALREADY_STARTED", async () => {
+    const block = fdb.addBlock({ companyId: COMPANY, instructorId: lucaId, startsAt: at("18:00"), endsAt: at("19:00") });
+    await setTheoryLessonGoing(block.id, true, at("17:00"));
+    await setTheoryLessonGoing(block.id, true, at("17:01"));
+    expect(fdb.rsvps).toHaveLength(1);
+    await setTheoryLessonGoing(block.id, false, at("17:02"));
+    expect(fdb.rsvps).toHaveLength(0);
+    await startAgendaLesson(luca, { blockId: block.id, requestId: rid() }, tick("17:40"));
+    await expectAppError(setTheoryLessonGoing(block.id, true, at("17:41")), "ALREADY_STARTED");
+  });
+
+  it("le lezioni avviate da Aula nascono già iniziate", async () => {
+    const { blockId } = await openLesson();
+    await expectAppError(setTheoryLessonGoing(blockId, true, at("16:00")), "ALREADY_STARTED");
+  });
+
+  it("capitoli da rinforzare: almeno 20 risposte e meno del 75%, i primi 3", () => {
+    expect(
+      pickWeakChapters([
+        { chapterId: "a", answered: 19, correct: 0 },
+        { chapterId: "b", answered: 40, correct: 30 },
+        { chapterId: "c", answered: 40, correct: 29 },
+        { chapterId: "d", answered: 20, correct: 4 },
+        { chapterId: "e", answered: 30, correct: 15 },
+        { chapterId: "f", answered: 30, correct: 20 },
+      ]),
+    ).toEqual(["d", "e", "f"]);
+  });
+});

@@ -116,13 +116,36 @@ Regole UI:
       (argomento e fine); `deleteInstructorBlock` chiude la sessione aperta;
     - test: `tests/unit/aula/lesson-timing.test.ts` (25), `lesson-session.test.ts` (30, Redis finto + DB in memoria
       `fake-lesson-db.ts`). Unit 3067/3067, `tsc` e `eslint` puliti sui file toccati.
-- **In corso:** niente (fine Fase 2).
-- **Prossimo passo (Fase 3):** prima cercare la chiave APNs già esistente (Portachiavi, env di Vercel, account
-  EAS/Expo). Poi `POST /api/aula/lesson/{code}/checkin` (QR HMAC a finestre di 30 s → presenza `aula_checkin` +
-  `connectStudent`, risposta `{ blockId, title, topic, endsAt, instructor }`), `GET /me/theory-live` con `?rev=` → 204,
-  `POST /me/theory-live/leave`. La push di aggiornamento parte da un solo punto: `patchLessonState` (ogni cambio di
-  `topic` / `endsAt`). Se la chiave manca: parte Expo pronta, APNs dietro un flag, e la lista esatta di cosa serve
-  da Tiziano.
+  - **Fase 3 (API allievo e push)**:
+    - chiave APNs cercata solo in lettura e senza aprire contenuti: nessun `.p8` in `~/Developer`, `~/Documents`,
+      `~/Downloads`, `~/Desktop`; niente nel Portachiavi; nessuna variabile APNs negli env locali né fra le 67 di
+      Vercel; su EAS c'è la chiave push di Expo, che non si scarica. **APNs resta dietro il flag, spento**;
+    - `lib/aula/lesson-qr.ts`: QR che ruota (HMAC su `code + finestra di 30 s`, vale anche la finestra prima), segreto
+      `AULA_QR_SECRET` o derivato da `NEXTAUTH_SECRET`; il token è nello snapshot della console (`qr`);
+    - `lib/aula/lesson-live.ts`: la lezione vista dall'allievo (theory-live, check-in, push), `icon` = `chapter-N`
+      o `lavagna`, `rev` = `{code}.{contatore}`;
+    - `lib/aula/lesson-student.ts`: check-in (`present` / `aula_checkin`, `QR_EXPIRED`, `SWITCH_COMPANY`,
+      `OTHER_COMPANY`, `IS_QUIZ`, `SESSION_ENDED`, `TOO_EARLY`, `APP_BLOCKED`), `theory-live`, uscita, token della
+      Live Activity, «ci sarò» (`ALREADY_STARTED`), ritardatario col QR del quiz (`aula_qr`);
+    - `lib/aula/lesson-push.ts` + `lib/push/apns-live-activity.ts`: aggiornamento a ogni cambio di argomento, fine,
+      quiz o stato (Live Activity via APNs su HTTP/2 con JWT ES256; Android push di soli dati via Expo), invito al
+      quiz. Tutto dopo la risposta (`after`). `sendAutoscuolaPushToUsers` ha `platforms` e `silent`;
+    - quiz legato: `AulaLiveState.blockId`, `QuizSession.blockId` nello storico, `linkQuizToLesson` /
+      `unlinkQuizFromLesson` nei due avvii del quiz e alla chiusura; un quiz di teoria su un capitolo vale come
+      capitolo aperto, quello delle presentazioni del docente no;
+    - `appJoinLive` con un codice di lezione → `409 UPDATE_APP`;
+    - prossime lezioni con `going`, `recommended` (§3.10: almeno 20 risposte, sotto il 75%, primi 3), `live`;
+    - route: `POST /api/autoscuole/aula/lesson/[code]/checkin`, `GET /api/autoscuole/me/theory-live`,
+      `POST …/me/theory-live/leave`, `PUT|DELETE …/me/theory-live/activity`,
+      `PUT|DELETE …/me/theory-lessons/[blockId]/going`;
+    - test: `lesson-student.test.ts` (16), `lesson-push.test.ts` (5), test 1009 aggiornato, guardia delle push con
+      la nuova eccezione motivata (`lib/aula/lesson-push.ts`, lista bianca da 9 a 10). Tutta la suite verde, salvo
+      le 3 di `student-documents.test.ts` già rotte prima.
+- **In corso:** niente (fine Fase 3).
+- **Prossimo passo (Fase 4):** Aula, avvio e sala d'attesa. Card protagonista montata con il passaggio di 280 ms,
+  foglio «Chi fa la lezione?» con «Fine prevista» (`instructors-now` + `endsAtRange`), sala d'attesa v2 col QR
+  da `snapshot.qr` (`/aula-live/<code>?t=<token>`) e i nomi in dissolvenza, ripresa da `lesson/current`,
+  «aperta in un'altra scheda». Si parte dalle anteprime v3 e v6 (`01-*`, `02-*`, `11-*`, `12-*`, `15-*`, `16-*`).
 - **Decisioni:**
   - **Polling, non real-time** (R0).
   - **`rev`** = contatore Redis `INCR` (`aula:lesson:{code}:rev`) a ogni cambio di argomento, fine, quiz o stato. La
@@ -143,9 +166,20 @@ Regole UI:
     del server.
   - **Il capitolo si segnala anche col numero** (`chapterNumber`), perché Aula ragiona per `/aula/presenta/{n}`.
   - **Quiz dentro la lezione** (`quizCode`, chiusura del quiz a «Termina»): Fasi 3 e 5.
-  - **Live Activity**: nel codice non c'è niente di APNs. Chiave da cercare e, se manca, chiedere a Tiziano nella
-    Fase 3, senza bloccare il lavoro.
-  - Android: push solo dati via Expo, con `topic` ed `endsAt`.
+  - **Live Activity**: invio APNs pronto ma spento. Si accende con `LIVE_ACTIVITY_PUSH_ENABLED=1` **e** la chiave
+    (`APNS_KEY_P8`, `APNS_KEY_ID`, `APNS_TEAM_ID`; facoltativi `APNS_BUNDLE_ID`, `APNS_ENV=sandbox`). Spento, scrive
+    una riga di prova a secco, senza token né contenuti.
+  - **Android**: push di soli dati via Expo (`theory_live_update` / `theory_live_end`), dietro
+    `THEORY_LIVE_ANDROID_PUSH=1`, spento finché l'app con la notifica fissa non è in giro: una push senza titolo a
+    un'app che non la conosce non deve mai arrivare.
+  - **Invito al quiz**: con la Live Activity spenta, push normale «Il quiz sta iniziando» (`aula_quiz_started`) a
+    tutti i collegati, subito e non da Trigger. Passa da `sendAutoscuolaPushToUsers` (eccezione motivata nella
+    guardia di REG-604): è stato della lezione, non una comunicazione da configurare.
+  - **Check-in**: chi è già collegato a quella lezione rientra senza token (riapertura dell'app). Il codice scritto
+    a mano porta solo al quiz. D11 (`NOT_IN_THEORY`) non è deciso nella spec: il check-in non guarda la fase
+    dell'allievo.
+  - **Pagina web `aula-live` con un codice di lezione**: oggi risponde «sessione non trovata»; la pagina «Apri l'app»
+    (08-B) arriva nella Fase 6.
   - **Su staging gli invii esterni non partono**: le push si verificano dai log.
   - D3 in creazione: con una lezione futura i presenti scelti **non si scrivono** e non c'è errore. Nella
     Fase 6 la UI spegne la riga «Presenti» con «Dalle HH:MM».
@@ -159,3 +193,10 @@ Regole UI:
   - Fase 2: `lib/aula/{lesson-timing,lesson-state,lesson-session,lesson-http,lesson-schemas}.ts`,
     `app/api/aula/lesson/**`, `lib/actions/autoscuole.actions.ts`,
     `tests/unit/aula/{lesson-timing.test.ts,lesson-session.test.ts,fake-lesson-db.ts}`.
+  - Fase 3: `lib/aula/{lesson-qr,lesson-live,lesson-student,lesson-push}.ts`, `lib/push/apns-live-activity.ts`,
+    `lib/aula/{lesson-session,lesson-state,live-app,live-state,live-history}.ts`, `lib/autoscuole/push.ts`,
+    `lib/autoscuole/theory-attendance.ts`, `lib/actions/{aula,aula-decks,theory-attendance}.actions.ts`,
+    `app/api/autoscuole/aula/lesson/**`, `app/api/autoscuole/me/theory-live/**`,
+    `app/api/autoscuole/me/theory-lessons/[blockId]/going/`, `tests/unit/aula/{lesson-student,lesson-push}.test.ts`,
+    `tests/unit/aula/{fake-lesson-db.ts,lesson-session.test.ts}`, `tests/unit/autoscuole/notify-guard.test.ts`,
+    `tests/integration/autoscuole/reg1009-theory-lessons-student.test.ts`.

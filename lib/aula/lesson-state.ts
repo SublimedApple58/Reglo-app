@@ -18,6 +18,7 @@ import { touchJoinCode } from "@/lib/aula/live-state";
  *   aula:lesson:{code}:present      → hash userId → { name, at } dei collegati (check-in, Fase 3)
  *   aula:lesson:{code}:console      → tabId della scheda che guida la lezione (TTL 60 s, rinnovato dal battito)
  *   aula:lesson:{code}:closing      → "1" mentre la chiusura è in corso (una sola chiusura)
+ *   aula:lesson:{code}:la           → hash userId → token push della Live Activity (iOS, Fase 3)
  *   aula:lesson:block:{blockId}     → code: la lezione aperta di quel blocco
  *   aula:lesson:req:{requestId}     → code (o "pending"): avvio idempotente per 60 s
  *   aula:teacher:{userId}           → code: una sola lezione aperta per docente
@@ -46,6 +47,8 @@ export type LessonState = {
   teacherUserId: string;
   /** L'istruttore del blocco in agenda: serve ai conflitti dell'allungamento. */
   instructorId: string;
+  /** Il suo nome, per l'allievo (theory-live, Live Activity). */
+  instructorName?: string | null;
   origin: LessonOrigin;
   status: LessonStatus;
   topicChapterId: string | null;
@@ -77,6 +80,7 @@ const k = {
   chapterSecs: (c: string) => `aula:lesson:${c}:chapterSecs`,
   chapterFirst: (c: string) => `aula:lesson:${c}:chapterFirst`,
   present: (c: string) => `aula:lesson:${c}:present`,
+  activity: (c: string) => `aula:lesson:${c}:la`,
   console: (c: string) => `aula:lesson:${c}:console`,
   closing: (c: string) => `aula:lesson:${c}:closing`,
   block: (blockId: string) => `aula:lesson:block:${blockId}`,
@@ -95,6 +99,7 @@ const sessionKeys = (code: string) => [
   k.chapterSecs(code),
   k.chapterFirst(code),
   k.present(code),
+  k.activity(code),
 ];
 
 function redisOrThrow() {
@@ -358,6 +363,24 @@ export async function disconnectStudent(code: string, userId: string): Promise<v
   await redis.hdel(k.present(code), userId);
   const current = await redis.get<string>(k.student(userId));
   if (current && String(current) === code) await redis.del(k.student(userId));
+}
+
+/** Il token della Live Activity che l'app ha avviato per questa lezione (per la push di aggiornamento). */
+export async function setActivityToken(code: string, userId: string, token: string, ttlSeconds: number) {
+  const redis = redisOrThrow();
+  await redis.hset(k.activity(code), { [userId]: token });
+  await redis.expire(k.activity(code), ttlSeconds);
+}
+
+export async function removeActivityTokens(code: string, userIds: string[]) {
+  if (userIds.length) await redisOrThrow().hdel(k.activity(code), ...userIds);
+}
+
+export async function listActivityTokens(code: string): Promise<Record<string, string>> {
+  const raw = await redisOrThrow().hgetall<Record<string, unknown>>(k.activity(code));
+  const out: Record<string, string> = {};
+  for (const [userId, v] of Object.entries(raw ?? {})) if (v) out[userId] = String(v);
+  return out;
 }
 
 export async function studentLessonCode(userId: string): Promise<string | null> {

@@ -45,6 +45,8 @@ export type AulaLiveState = {
   /** Piano 010: tema e argomento da cui vengono le domande, per lo storico dell'allievo. */
   topicId?: string | null;
   chapterId?: string | null;
+  /** Lezioni v2: la lezione teorica aperta in cui è nato il quiz (invito ai collegati, presenza, storico). */
+  blockId?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   status: AulaLiveStatus;
@@ -137,6 +139,7 @@ export async function createSession(input: {
   title?: string | null;
   topicId?: string | null;
   chapterId?: string | null;
+  blockId?: string | null;
   teacherId: string;
   mode: AulaLiveMode;
   questionIds: string[];
@@ -150,6 +153,7 @@ export async function createSession(input: {
     title: input.title ?? null,
     topicId: input.topicId ?? null,
     chapterId: input.chapterId ?? null,
+    blockId: input.blockId ?? null,
     teacherId: input.teacherId,
     mode: input.mode,
     status: "LOBBY",

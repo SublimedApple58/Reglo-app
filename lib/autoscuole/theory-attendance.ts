@@ -363,13 +363,46 @@ export type UpcomingTheoryLesson = {
   chapter: TheoryLessonChapter | null;
   /** Il blocco non ha ancora un luogo: sempre null finché non arriva `locationId`. */
   location: { id: string; name: string } | null;
+  /** Lezioni v2: l'allievo ha detto «ci sarò». */
+  going: boolean;
+  /** Lezioni v2 (§3.10): l'argomento è tra i capitoli che l'allievo deve rinforzare. */
+  recommended: boolean;
+  /** Lezioni v2: avviata in Aula e non ancora finita (in elenco «in corso», senza «ci sarò»). */
+  live: boolean;
 };
+
+/** §3.10: un capitolo è «da rinforzare» con almeno 20 risposte e meno del 75% giuste; i primi 3. */
+export const WEAK_CHAPTER_MIN_ANSWERS = 20;
+export const WEAK_CHAPTER_MAX_RATE = 0.75;
+export const WEAK_CHAPTER_LIMIT = 3;
+
+export function pickWeakChapters(rows: { chapterId: string; answered: number; correct: number }[]): string[] {
+  return rows
+    .filter((r) => r.answered >= WEAK_CHAPTER_MIN_ANSWERS && r.correct / r.answered < WEAK_CHAPTER_MAX_RATE)
+    .sort((a, b) => a.correct / a.answered - b.correct / b.answered)
+    .slice(0, WEAK_CHAPTER_LIMIT)
+    .map((r) => r.chapterId);
+}
+
+async function weakChapterIds(companyId: string, studentId: string): Promise<string[]> {
+  const rows = await prisma.$queryRaw<{ chapterId: string; answered: bigint; correct: bigint }[]>`
+    SELECT q."chapterId" AS "chapterId", COUNT(*) AS answered, COUNT(*) FILTER (WHERE s."timesCorrect" > 0) AS correct
+    FROM "QuizStudentQuestionStat" s
+    JOIN "QuizQuestion" q ON q.id = s."questionId"
+    WHERE s."companyId" = ${companyId}::uuid AND s."studentId" = ${studentId}::uuid AND q."retiredAt" IS NULL
+    GROUP BY q."chapterId"`;
+  return pickWeakChapters(rows.map((r) => ({ chapterId: r.chapterId, answered: Number(r.answered), correct: Number(r.correct) })));
+}
 
 /**
  * REG-1009 — le prossime lezioni teoriche dell'autoscuola (intera, non la sede): in corso o che
  * iniziano entro 30 giorni, dalla più vicina, massimo 20.
  */
-export async function listUpcomingTheoryLessons(companyId: string, now: Date = new Date()): Promise<UpcomingTheoryLesson[]> {
+export async function listUpcomingTheoryLessons(
+  companyId: string,
+  now: Date = new Date(),
+  studentId?: string,
+): Promise<UpcomingTheoryLesson[]> {
   const until = new Date(now.getTime() + UPCOMING_THEORY_WINDOW_DAYS * 24 * 60 * 60 * 1000);
   const blocks = await prisma.autoscuolaInstructorBlock.findMany({
     where: { companyId, reason: THEORY_LESSON_REASON, endsAt: { gte: now }, startsAt: { lte: until } },
@@ -378,12 +411,25 @@ export async function listUpcomingTheoryLessons(companyId: string, now: Date = n
       startsAt: true,
       endsAt: true,
       description: true,
+      aulaStartedAt: true,
+      aulaEndedAt: true,
       instructor: { select: { id: true, name: true } },
       chapter: chapterSelect,
     },
     orderBy: [{ startsAt: "asc" }, { id: "asc" }],
     take: UPCOMING_THEORY_LIMIT,
   });
+  const [rsvps, weak] = studentId && blocks.length
+    ? await Promise.all([
+        prisma.autoscuolaTheoryRsvp.findMany({
+          where: { studentId, blockId: { in: blocks.map((b) => b.id) } },
+          select: { blockId: true },
+        }),
+        weakChapterIds(companyId, studentId).catch(() => [] as string[]),
+      ])
+    : [[], [] as string[]];
+  const going = new Set(rsvps.map((r) => r.blockId));
+  const weakSet = new Set(weak);
   return blocks.map((b) => ({
     blockId: b.id,
     startsAt: b.startsAt.toISOString(),
@@ -392,6 +438,9 @@ export async function listUpcomingTheoryLessons(companyId: string, now: Date = n
     instructor: { id: b.instructor.id, name: b.instructor.name },
     chapter: toChapter(b.chapter ?? null),
     location: null,
+    going: going.has(b.id),
+    recommended: Boolean(b.chapter && weakSet.has(b.chapter.id)),
+    live: Boolean(b.aulaStartedAt && !b.aulaEndedAt),
   }));
 }
 

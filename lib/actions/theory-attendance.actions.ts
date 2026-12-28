@@ -131,7 +131,7 @@ export async function getMyUpcomingTheoryLessons() {
     if (!isStudentMember(membership)) {
       return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
     }
-    const lessons = await listUpcomingTheoryLessons(membership.companyId);
+    const lessons = await listUpcomingTheoryLessons(membership.companyId, new Date(), membership.userId);
     return { success: true as const, data: { lessons } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };

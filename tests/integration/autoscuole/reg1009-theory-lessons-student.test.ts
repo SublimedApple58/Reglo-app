@@ -21,7 +21,13 @@ const D = 24 * H;
 
 let membership: Record<string, unknown> = {};
 type Block = { id: string; companyId: string; reason: string | null; startsAt: Date; endsAt: Date; description: string | null; chapterId: string | null };
-const db = { blocks: [] as Block[], attendance: [] as any[], sessions: [] as any[] };
+const db = {
+  blocks: [] as Block[],
+  attendance: [] as any[],
+  sessions: [] as any[],
+  rsvps: [] as any[],
+  weak: [] as { chapterId: string; answered: bigint; correct: bigint }[],
+};
 
 jest.mock("next/server", () => ({
   NextResponse: { json: (body: unknown, init?: { status?: number }) => ({ status: init?.status ?? 200, body }) },
@@ -69,6 +75,13 @@ jest.mock("@/db/prisma", () => ({
           .map((b) => ({ block: shapeBlock(b) })),
       ),
     },
+    // Lezioni v2: «ci sarò» e capitoli da rinforzare dell'allievo.
+    autoscuolaTheoryRsvp: {
+      findMany: jest.fn(async ({ where }: any) =>
+        db.rsvps.filter((r) => r.studentId === where.studentId && where.blockId.in.includes(r.blockId)),
+      ),
+    },
+    $queryRaw: jest.fn(async () => db.weak),
     quizSession: {
       findMany: jest.fn(async ({ where }: any) =>
         db.sessions.filter(
@@ -114,6 +127,8 @@ beforeEach(() => {
   db.blocks = [];
   db.attendance = [];
   db.sessions = [];
+  db.rsvps = [];
+  db.weak = [];
   seq = 0;
   membership = student;
 });
@@ -149,9 +164,23 @@ describe("GET /me/theory-lessons/upcoming", () => {
       instructor: INSTR,
       chapter: { id: CH3.id, chapterNumber: 3, title: "Segnali di pericolo" },
       location: null,
+      going: false,
+      recommended: false,
+      live: false,
     });
     expect(lessons[1].chapter).toBeNull();
     expect(lessons[1].location).toBeNull();
+  });
+
+  it("lezioni v2: «ci sarò» dell'allievo e lezione consigliata sui capitoli da rinforzare", async () => {
+    const withChapter = block(2 * D, { chapterId: CH3.id });
+    const plain = block(3 * D);
+    db.rsvps.push({ blockId: plain.id, studentId: ME });
+    db.weak.push({ chapterId: CH3.id, answered: BigInt(40), correct: BigInt(20) });
+    const res: any = await getUpcoming();
+    const byId = Object.fromEntries(res.body.data.lessons.map((l: any) => [l.blockId, l]));
+    expect(byId[withChapter.id]).toMatchObject({ going: false, recommended: true });
+    expect(byId[plain.id]).toMatchObject({ going: true, recommended: false });
   });
 
   it("massimo 20, dalla più vicina", async () => {

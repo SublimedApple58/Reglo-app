@@ -38,6 +38,10 @@ const AMMESSI: Record<string, string> = {
   "lib/backoffice/admin-access.ts":
     "REG-413: link di accesso al pannello per il team Reglo (internalStaffOnly). È autenticazione " +
     "e non c'è un'autoscuola di mezzo: nessun canale da rispettare",
+  "lib/aula/lesson-push.ts":
+    "lezioni v2: aggiornamenti dal vivo della lezione ai soli allievi collegati in aula (argomento, ora di fine, " +
+    "invito al quiz). Devono arrivare in un secondo e sono stato della lezione, non comunicazioni da configurare. " +
+    "La manutenzione la rispetta già sendAutoscuolaPushToUsers",
   "email/index.ts":
     "invito a una company: l'invitato non è ancora un utente dell'autoscuola",
   "lib/actions/autoscuole.actions.ts":
@@ -78,7 +82,7 @@ describe("nessun invio fuori dalla struttura comune", () => {
   it("la lista bianca non cresce di nascosto", () => {
     // Se questo numero cambia, qualcuno ha aggiunto un'eccezione: che sia una
     // scelta vista, non un effetto collaterale.
-    expect(Object.keys(AMMESSI)).toHaveLength(9);
+    expect(Object.keys(AMMESSI)).toHaveLength(10);
     for (const motivo of Object.values(AMMESSI)) {
       expect(motivo.length).toBeGreaterThan(20);
     }

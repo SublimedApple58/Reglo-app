@@ -40,6 +40,10 @@ export function createFakeLessonDb() {
   const appointments: Row[] = [];
   const chapters: Row[] = [];
   const attendance: Row[] = [];
+  const rsvps: Row[] = [];
+  const members: Row[] = [];
+  const companies: Row[] = [];
+  const users: Row[] = [];
 
   const withInstructor = (b: Row) => ({
     ...b,
@@ -51,6 +55,7 @@ export function createFakeLessonDb() {
     autoscuolaInstructor: {
       findMany: async ({ where }: { where: Row }) => instructors.filter((i) => matches(i, where)),
       findFirst: async ({ where }: { where: Row }) => instructors.find((i) => matches(i, where)) ?? null,
+      findUnique: async ({ where }: { where: Row }) => instructors.find((i) => matches(i, where)) ?? null,
     },
     autoscuolaInstructorBlock: {
       findFirst: async ({ where }: { where: Row }) => {
@@ -90,6 +95,45 @@ export function createFakeLessonDb() {
     },
     autoscuolaTheoryAttendance: {
       count: async ({ where }: { where: Row }) => attendance.filter((a) => matches(a, where)).length,
+      findUnique: async ({ where }: { where: { blockId_studentId: Row } }) =>
+        attendance.find((a) => matches(a, where.blockId_studentId)) ?? null,
+      update: async ({ where, data }: { where: { id: string }; data: Row }) => {
+        const a = attendance.find((x) => x.id === where.id)!;
+        Object.assign(a, data);
+        return a;
+      },
+      create: async ({ data }: { data: Row }) => {
+        const row = { id: uuid(), ...data };
+        attendance.push(row);
+        return row;
+      },
+    },
+    autoscuolaTheoryRsvp: {
+      findMany: async ({ where }: { where: Row }) => rsvps.filter((r) => matches(r, where)),
+      upsert: async ({ where, create }: { where: { blockId_studentId: Row }; create: Row }) => {
+        const found = rsvps.find((r) => matches(r, where.blockId_studentId));
+        if (found) return found;
+        const row = { id: uuid(), ...create };
+        rsvps.push(row);
+        return row;
+      },
+      deleteMany: async ({ where }: { where: Row }) => {
+        const before = rsvps.length;
+        for (let i = rsvps.length - 1; i >= 0; i--) if (matches(rsvps[i], where)) rsvps.splice(i, 1);
+        return { count: before - rsvps.length };
+      },
+    },
+    companyMember: {
+      findFirst: async ({ where }: { where: Row }) => {
+        const m = members.find((x) => matches(x, where));
+        return m ? { ...m, company: companies.find((c) => c.id === m.companyId) ?? null } : null;
+      },
+    },
+    company: {
+      findUnique: async ({ where }: { where: { id: string } }) => companies.find((c) => c.id === where.id) ?? null,
+    },
+    user: {
+      findUnique: async ({ where }: { where: { id: string } }) => users.find((u) => u.id === where.id) ?? null,
     },
     $queryRaw: async () => [],
     $transaction: async <T>(run: (tx: unknown) => Promise<T>) => run(db),
@@ -102,6 +146,10 @@ export function createFakeLessonDb() {
     appointments,
     chapters,
     attendance,
+    rsvps,
+    members,
+    companies,
+    users,
     addInstructor: (row: Row): Row & { id: string } => {
       const r = { id: uuid(), status: "active", color: null, ...row };
       instructors.push(r);

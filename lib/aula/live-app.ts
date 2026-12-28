@@ -13,6 +13,7 @@ import { requestOrigin } from "@/lib/request-origin";
 import {
   findParticipantByUser,
   getSession,
+  readCodeKind,
   joinParticipantAsUser,
   setParticipantAway,
   type AulaLiveState,
@@ -58,6 +59,8 @@ export class AulaAppError extends Error {
     readonly code: string,
     readonly status: number,
     message?: string,
+    /** Lezioni v2: campi in più nella risposta (es. `SWITCH_COMPANY` col nome dell'autoscuola). */
+    readonly extra: Record<string, unknown> = {},
   ) {
     super(message ?? code);
     this.name = "AulaAppError";
@@ -107,7 +110,7 @@ export function normalizeCode(raw: string): string {
 }
 
 /** «Mario R.», poi «Mario Rossi», poi il nome mostrato. */
-async function displayNames(userId: string): Promise<string[]> {
+export async function displayNames(userId: string): Promise<string[]> {
   const user = await prisma.user.findUnique({
     where: { id: userId },
     select: { name: true, firstName: true, lastName: true },
@@ -162,6 +165,11 @@ async function appSnapshot(code: string, participant: AulaParticipant): Promise<
 
 export async function appJoinLive(rawCode: string) {
   const code = normalizeCode(rawCode);
+  // Lezioni v2 (R3): le app di prima della v2 conoscono solo i quiz. Con un codice di lezione si dice di aggiornare,
+  // invece di un errore muto. Le app nuove usano `aula/lesson/{code}/checkin`.
+  if ((await readCodeKind(code)) === "lesson") {
+    throw new AulaAppError("UPDATE_APP", 409, "Aggiorna l'app per entrare in lezione.");
+  }
   const { student, session } = await requireStudentFor(code);
   let participant = await findParticipantByUser(code, student.userId);
   if (!participant) {
@@ -174,14 +182,20 @@ export async function appJoinLive(rawCode: string) {
       names: await displayNames(student.userId),
     });
   }
-  // REG-1004: durante una lezione teorica del docente, l'ingresso propone la presenza.
+  // Lezioni v2: il quiz nato in una lezione dà presenza e collegamento (ritardatario col QR del quiz).
+  // REG-1004, ripiego per i quiz fuori dalla lezione: l'ingresso propone la presenza.
   // Non deve mai impedire di entrare nel quiz.
   try {
-    await proposeTheoryAttendanceFromAula({
-      companyId: student.companyId,
-      teacherUserId: session.teacherId,
-      studentUserId: student.userId,
-    });
+    if (session.blockId) {
+      const { connectFromLessonQuiz } = await import("@/lib/aula/lesson-student");
+      await connectFromLessonQuiz(session.blockId, student);
+    } else {
+      await proposeTheoryAttendanceFromAula({
+        companyId: student.companyId,
+        teacherUserId: session.teacherId,
+        studentUserId: student.userId,
+      });
+    }
   } catch (error) {
     console.error("[aula] proposta presenza teoria non riuscita", error);
   }
@@ -225,7 +239,10 @@ const KNOWN: Record<string, number> = {
 /** Errore → `{ success: false, code, message }` con lo stato giusto. */
 export function aulaAppErrorResponse(error: unknown): Response {
   if (error instanceof AulaAppError) {
-    return Response.json({ success: false, code: error.code, message: error.message }, { status: error.status });
+    return Response.json(
+      { success: false, code: error.code, message: error.message, ...error.extra },
+      { status: error.status },
+    );
   }
   if (error instanceof AppBlockedError) {
     return Response.json({ success: false, code: error.code, message: error.message }, { status: 403 });
