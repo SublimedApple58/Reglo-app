@@ -29,6 +29,7 @@ Niente migrazioni, niente job Trigger.dev.
 ## Stato
 - Fatto: fasi 1-8. IN PRODUZIONE 28/12/2026: main = staging = `a560e2ac`, deploy Vercel READY su app.reglo.it (niente migrazioni né Trigger). Contratto per il mobile in
   `/tmp/hiro-anteprime/reg-1007/esito.md` e `docs/features/student-booking-blocks.md`.
+- Correzione «pausa attiva» (liste offerte vuote con la pausa) IN PRODUZIONE 28/12: main = staging = `6a980d62`.
 - In corso: niente.
 - Prossimo passo: OTA mobile della chat mobile che usa i campi nuovi; poi `git worktree remove ../reglo-worktrees/reg-1007` e
   cancellare il ramo locale (rimozione non ancora fatta).
