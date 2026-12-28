@@ -413,6 +413,11 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   if (opts.profileDir) {
     fs.mkdirSync(opts.profileDir, { recursive: true });
     context = await chromium.launchPersistentContext(opts.profileDir, { headless, ...ctxOptions });
+    // Il profilo persistente NON conserva i cookie di SESSIONE (senza scadenza) tra un riavvio e l'altro
+    // (Chromium non li scrive su disco). Per far sopravvivere davvero la sessione a riavvii del browser e
+    // ricariche del codice (A, Tiziano 28/12), si riapplicano i cookie salvati nello storageState del
+    // `fileStore`. Se sono scaduti lato Portale, il primo passo troverà la home pubblica e si farà UN login.
+    if (opts.storageState?.cookies?.length) await context.addCookies(opts.storageState.cookies).catch(() => null);
   } else {
     browser = await chromium.launch({ headless });
     context = await browser.newContext({ ...ctxOptions, ...(opts.storageState ? { storageState: opts.storageState } : {}) });
