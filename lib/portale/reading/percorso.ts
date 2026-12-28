@@ -1307,6 +1307,16 @@ function makePercorso(opts: PercorsoOpts) {
             richiesteDiag.push(`${r.method()} ${new URL(r.url()).pathname.split("/").slice(-2).join("/")} ${r.resourceType()} ${Date.now() % 100000}`);
           };
           await scatta(page, "partenza");
+          // Prova a mano del 28/12: conteggio delle richieste e delle pagine/tab per il confronto col bot
+          // (richieste extra, polling, frame). Contatore di giro, letto sulla ricerca prima di un eventuale 403.
+          const t0giro = Date.now();
+          const richiesteGiro = { tot: 0, tipi: {} as Record<string, number> };
+          const contaReq = (r: import("@playwright/test").Request) => {
+            richiesteGiro.tot++;
+            const t = r.resourceType();
+            richiesteGiro.tipi[t] = (richiesteGiro.tipi[t] ?? 0) + 1;
+          };
+          firstPage.context().on("request", contaReq);
           for (const voce of opts.clic ?? []) {
             const step = `R${n} «${voce}»`;
             // «area-riservata»: dall'app al menu dei servizi senza ripartire dalla home (HOME solo nella home pubblica).
@@ -1874,6 +1884,8 @@ function makePercorso(opts: PercorsoOpts) {
                 log(`DIAG ${step} campi (solo nomi, ${campi.length}): ${campi.join(", ") || "(nessuno)"}`);
                 for (const k of mostra) if (k in h) log(`DIAG ${step} intestazione ${k}: ${String(h[k]).slice(0, 200)}`);
               }
+              const pagineAperte = page.context().pages().filter((p) => !p.isClosed()).length;
+              log(`DIAG ${step} contesto: ${pagineAperte} pagine/tab, ${richiesteGiro.tot} richieste dall'inizio del giro (${Object.entries(richiesteGiro.tipi).map(([k, v]) => `${k}:${v}`).join(", ") || "-"}), ${Math.round((Date.now() - t0giro) / 1000)} s dall'inizio del giro`);
             }
             const fw = await detectFirewallBlock(page, opened.resp?.status() ?? null);
             if (fw) throw new Stop(`${step}: ${fw}`);
