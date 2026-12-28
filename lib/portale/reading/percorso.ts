@@ -22,7 +22,7 @@
  */
 import type { Download, Frame, Locator, Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, DETAIL_SUBMIT, TT2112_VISUALIZZA, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, exactText, PUBLIC_HOME_PATH, runPortaleReader, SEARCH_SUBMIT, DETAIL_SUBMIT, TT2112_GENERA, TT2112_VISUALIZZA, type PortaleAfterLoginHelpers, type PortaleReaderDeps, type PortaleRunResult } from "@/lib/portale/reader";
 import type { PortaleOpResult, PortaleSession } from "@/lib/portale/session";
 import { collectRawFrameInBrowser, isSafeHeader, isSafeLabel, maskFrame, maskHref, shape, type MaskedFrame } from "@/lib/portale/structure";
 
@@ -175,8 +175,9 @@ const TENDINE_LIBERE = "^(stato|tipo|tipologia|uff|ufficio|lingua|supporto|turno
 const TENDINA_VUOTA = "^(selez|seleziona|scegli|-+|tutti|tutte)";
 
 let NIENTE_LOGIN = false;
-/** «Visualizza» del TT2112: una volta sola per processo (via del 28/12). */
-let TT2112_FATTO = false;
+/** TT2112 (via del 28/12): «Visualizza» al massimo 2 volte, «Genera pdf TT2112» una sola, per processo. */
+let TT2112_VISUALIZZA_USATI = 0;
+let TT2112_GENERA_USATO = false;
 /**
  * Dettagli ammessi per nome SENZA riavviare il browser (la guardia di reader.ts non si ricarica): passano
  * da `armReadPost`, cioè un solo POST verso un percorso di lettura e mai di scrittura. Via di Hiro, 24/12
@@ -1320,7 +1321,7 @@ function makePercorso(opts: PercorsoOpts) {
             // Gestione, con la riga già scelta. Si annota cosa apre (pagina, scheda, PDF, download). Un PDF si
             // misura solo in memoria (byte, pagine) e non tocca mai il disco; una pagina si cattura mascherata.
             if (voce === "visualizza-tt2112") {
-              if (TT2112_FATTO) throw new Stop(`${step}: «Visualizza» del TT2112 già usato: una volta sola`);
+              if (TT2112_VISUALIZZA_USATI >= 2) throw new Stop(`${step}: «Visualizza» del TT2112 già usato due volte: basta`);
               if (!new URL(page.url()).pathname.includes("/prenotazionePatente/")) throw new Stop(`${step}: non sono in Prenotazione → Gestione`);
               const b = page.locator('input[type=submit][value="Visualizza" i], button[type=submit]:text-is("Visualizza")').first();
               if (!(await b.count())) throw new Stop(`${step}: bottone «Visualizza» non trovato`);
@@ -1328,7 +1329,7 @@ function makePercorso(opts: PercorsoOpts) {
               const azione = await b.evaluate((e) => (e as HTMLInputElement).form?.getAttribute("action") ?? "");
               if (!TT2112_VISUALIZZA.test(nome)) throw new Stop(`${step}: «Visualizza» ha un altro nome (${nome || "nessuno"}): non si clicca`);
               if (!helpers.armTt2112?.(azione || page.url(), nome)) throw new Stop(`${step}: «Visualizza» non armato`);
-              TT2112_FATTO = true;
+              TT2112_VISUALIZZA_USATI++;
               const ctxB = page.context();
               const note: string[] = [];
               const pdfInfo = (buf: Buffer) => {
@@ -1385,6 +1386,78 @@ function makePercorso(opts: PercorsoOpts) {
                   active = opened.page;
                   await scatta(page, "tt2112-visualizza");
                 } else log(`TT2112 contenuto ${ctHtml || "non HTML"}: nessuna cattura`);
+              }
+              continue;
+            }
+            // «genera-tt2112» (via di Tiziano, 28/12): UN SOLO clic su «Genera pdf TT2112» nel dettaglio aperto da
+            // «Visualizza». Il PDF si salva SOLO nella cartella della ricognizione (600), mai nel log; nessun retry.
+            if (voce === "genera-tt2112") {
+              if (TT2112_GENERA_USATO) throw new Stop(`${step}: «Genera pdf TT2112» già usato: una volta sola`);
+              const b = page.locator('input[type=submit][value="Genera pdf TT2112" i]').first();
+              if (!(await b.count())) throw new Stop(`${step}: bottone «Genera pdf TT2112» non trovato`);
+              const nome = (await b.getAttribute("name")) ?? "";
+              const azione = await b.evaluate((e) => (e as HTMLInputElement).form?.getAttribute("action") ?? "");
+              if (!TT2112_GENERA.test(nome)) throw new Stop(`${step}: il bottone ha un altro nome (${nome || "nessuno"}): non si clicca`);
+              if (!helpers.armTt2112?.(azione || page.url(), nome)) throw new Stop(`${step}: «Genera pdf TT2112» non armato`);
+              TT2112_GENERA_USATO = true;
+              const fsP = await import("fs");
+              const pathP = await import("path");
+              const ctxB = page.context();
+              const note: string[] = [];
+              let salvato = false;
+              const salva = (buf: Buffer, da: string) => {
+                if (salvato || !buf.toString("latin1", 0, 5).startsWith("%PDF")) return;
+                const f = pathP.join(dir, "tt2112.pdf");
+                fsP.writeFileSync(f, buf, { mode: 0o600 });
+                salvato = true;
+                const pagine = (buf.toString("latin1").match(/\/Type\s*\/Page(?![s\w])/g) ?? []).length;
+                note.push(`PDF salvato (${da}): ${buf.length} byte, pagine ${pagine || "non contate"}`);
+              };
+              const suRisposta = async (r: Response) => {
+                const ct = r.headers()["content-type"] ?? "";
+                const cd = r.headers()["content-disposition"] ?? "";
+                if (!r.request().isNavigationRequest() && !/pdf|octet/i.test(ct)) return;
+                note.push(`${r.status()} ${r.request().method()} ${new URL(r.url()).pathname} · ${ct.split(";")[0] || "senza tipo"}${cd ? ` · disposition ${cd.split(";")[0]}` : ""}`);
+                if (/pdf|octet/i.test(ct)) await r.body().then((b) => salva(b, "risposta")).catch(() => null);
+              };
+              const suDownload = async (d: Download) => {
+                try {
+                  const st = await d.createReadStream();
+                  const parti: Buffer[] = [];
+                  for await (const c of st) parti.push(c as Buffer);
+                  salva(Buffer.concat(parti), `download .${(d.suggestedFilename().split(".").pop() ?? "").toLowerCase()}`);
+                } catch {
+                  note.push("download non letto");
+                }
+                await d.delete().catch(() => null);
+              };
+              const suPagina = (np: Page) => np.on("download", suDownload);
+              ctxB.on("response", suRisposta);
+              ctxB.on("page", suPagina);
+              page.on("download", suDownload);
+              await pause();
+              let opened: Awaited<ReturnType<typeof clickMaybeNewTab>> | null = null;
+              try {
+                opened = await clickMaybeNewTab(page, b);
+              } catch (e) {
+                note.push(`clic: ${e instanceof Error ? e.message.split("\n")[0].slice(0, 120) : "errore"}`);
+              }
+              await page.waitForTimeout(8_000);
+              ctxB.off("response", suRisposta);
+              ctxB.off("page", suPagina);
+              page.off("download", suDownload);
+              log(`PASSO ${step} → ${opened ? `${opened.nuova ? "scheda nuova " : ""}${new URL(opened.page.url()).pathname}` : "nessuna navigazione"}; PDF ${salvato ? "salvato" : "NON arrivato"}`);
+              for (const x of note) log(`TT2112 ${x}`);
+              steps.push({ step, path: opened ? new URL(opened.page.url()).pathname : "", status: opened?.resp?.status() ?? null });
+              if (opened) {
+                const fw = await detectFirewallBlock(opened.page, opened.resp?.status() ?? null);
+                if (fw) throw new Stop(`${step}: ${fw}`);
+                const ct = await opened.page.evaluate(() => document.contentType).catch(() => "");
+                if (/html/i.test(ct)) {
+                  page = opened.page;
+                  active = opened.page;
+                  await scatta(page, "tt2112-dopo-genera");
+                }
               }
               continue;
             }

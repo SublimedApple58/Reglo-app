@@ -152,14 +152,21 @@ export type PortaleAfterLoginHelpers = {
    */
   armReadPost?: () => void;
   /**
-   * TT2112 (via di Hiro/Tiziano del 28/12): UN SOLO «Visualizza» di Prenotazione → Gestione
-   * (`TT2112_VISUALIZZA`), una volta per browser, solo verso `/prenotazionePatente/`. Poi mai più.
+   * TT2112 (via di Hiro/Tiziano del 28/12), solo verso `/prenotazionePatente/`, con un tetto per browser:
+   * «Visualizza» (`TT2112_VISUALIZZA`) al massimo 2 volte (il clic di prova e quello per arrivare al PDF),
+   * «Genera pdf TT2112» (`TT2112_GENERA`) una volta sola. Poi mai più.
    */
   armTt2112?: (actionUrl: string, submitName: string) => boolean;
 };
 
-/** «Visualizza» di Prenotazione → Gestione: ammesso UNA volta sola per il TT2112 (28/12). Mai nel bot. */
+/** «Visualizza» di Prenotazione → Gestione: solo per il TT2112 (28/12). Mai nel bot. */
 export const TT2112_VISUALIZZA = /^action:Select_viewElement$/;
+/** «Genera pdf TT2112» nel dettaglio di «Visualizza» [VERO 28/12 10:56]: UNA volta (via di Tiziano, 28/12). Mai nel bot. */
+export const TT2112_GENERA = /^action:Visualizza_stampaDocumentoAgenzia$/;
+const TT2112_TETTO: [RegExp, number][] = [
+  [TT2112_VISUALIZZA, 2],
+  [TT2112_GENERA, 1],
+];
 
 /** Percorsi dei POST di sola lettura ammessi una volta con `armReadPost`. */
 export const READ_POST_PATH = /(ricerc|search|cerca|visualizz|lista|list|find|read|filtr|consult)/i;
@@ -332,7 +339,7 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   let submitPostPermit: string | null = null;
   let searchPostPermit: { target: string; submit: string } | null = null;
   let readPostUntil = 0;
-  let tt2112Usato = false;
+  const tt2112Usati = new Map<string, number>();
   let pinSubmits = 0;
   /** Passaggi SSO concessi dall'operazione in corso (`helpers.allowDispatch`). */
   let opDispatch = 0;
@@ -693,10 +700,12 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
       readPostUntil = Date.now() + 20_000;
     },
     armTt2112: (actionUrl: string, submitName: string) => {
-      if (tt2112Usato || !TT2112_VISUALIZZA.test(submitName)) return false;
+      const tetto = TT2112_TETTO.find(([r]) => r.test(submitName))?.[1] ?? 0;
+      const usati = tt2112Usati.get(submitName) ?? 0;
+      if (usati >= tetto) return false;
       const t = new URL(actionUrl, page.url());
       if (t.origin !== origin || t.search || !t.pathname.includes("/prenotazionePatente/")) return false;
-      tt2112Usato = true;
+      tt2112Usati.set(submitName, usati + 1);
       searchPostPermit = { target: `${t.origin}${t.pathname}`, submit: submitName };
       return true;
     },
