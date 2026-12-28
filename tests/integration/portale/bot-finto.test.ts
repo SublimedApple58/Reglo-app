@@ -340,9 +340,10 @@ describe("bot, processo 7 (verbali svolti, solo ricerca)", () => {
     expect(d.valore.aperto).toBe(true);
     expect(d.valore.verbaliTrovati).toBe(2);
     // La pagina del Dettaglio ha la tabella dei candidati (solo la forma: colonne + numero di righe).
+    // Colonne viste sul vero il 28/12 (candidati dell'aula).
     expect(d.valore.tabelle).toEqual(
       expect.arrayContaining([
-        expect.objectContaining({ colonne: expect.arrayContaining(["Marca Operativa", "Esito", "Punteggio"]), righe: 2 }),
+        expect.objectContaining({ colonne: expect.arrayContaining(["Marca Operativa", "Esito Esame", "Stato Pres."]), righe: 2 }),
       ]),
     );
     expect(f.scritture).toEqual([]);

@@ -377,18 +377,21 @@ function verbaliSvolti(ctx: BotFintoCtx): BotFintoRisposta {
   // [VERO 28/12] «Dettaglio» del verbale QUIZ (via di Tiziano): pagina di sola lettura con gli esiti per
   // candidato. Dati inventati e già mascherati (ESEMPIO). Prima della ricerca perché il POST va allo stesso path.
   if (b?.has("action:Select_viewDetailVerbale")) {
-    const cand = tabella(
-      ["Marca Operativa", "Cognome", "Nome", "Esito", "Punteggio"],
-      [
-        ["99XX000001", "ESEMPIO", "BETA", "IDONEO", "27/30"],
-        ["99XX000002", "ESEMPIO", "GAMMA", "NON IDONEO", "12/30"],
-      ],
-    );
+    // [VERO 28/12 20:45] Colonne vere del Dettaglio verbale QUIZ (candidati dell'aula). Dati inventati e
+    // già mascherati (ESEMPIO / 99XX…). Due righe bastano a provare la lettura della struttura.
+    const colonne = [
+      "Nr.", "Marca Operativa", "Abilitazione", "Num. Domande", "Codice CIA", "Autoscuola", "Cognome", "Nome",
+      "Data di Nascita", "Lingua", "Supporto Audio", "Stato Pres.", "Esito Esame", "Desc. Stato Pres.",
+      "Codice Anomalia", "Matricola", "Data inserimento prenotazione", "Ricezione DR", "Diniego Rilascio",
+      "Stampa Attestato Guide Certificate", "Esercitazioni Guide Completate",
+    ];
+    const r1 = ["1", "99XX000001", "B", "40", "CIA000001", "AUTOSCUOLA ESEMPIO", "ESEMPIO", "BETA", "01/01/1990", "ITA", "No", "PRESENTE", "IDONEO", "-", "-", "MTR000001", "20/12/2026", "-", "-", "-", "-"];
+    const r2 = ["2", "99XX000002", "B", "40", "CIA000002", "AUTOSCUOLA ESEMPIO", "ESEMPIO", "GAMMA", "02/02/1991", "ITA", "No", "PRESENTE", "NON IDONEO", "-", "-", "MTR000002", "20/12/2026", "-", "-", "-", "-"];
     return {
       status: 200,
       html: supe(
         "Dettaglio Verbale - Conseguimento",
-        `<h3>Dati Verbale</h3><table>${riga("Numero Verbale", "101")}${riga("Data", "20/12/2026")}${riga("Tipo Esame", "QUIZ")}</table><h3>Candidati</h3><form method="post" action="${SUPE_BOT.verbaliSvolti}">${cand}${invio("action:Read_backSearch", "Indietro")}</form>`,
+        `<h3>Dati Verbale</h3><table>${riga("Numero Verbale", "101")}${riga("Data", "20/12/2026")}${riga("Tipo Esame", "QUIZ")}</table><h3>Candidati</h3><form method="post" action="${SUPE_BOT.verbaliSvolti}">${tabella(colonne, [r1, r2])}${invio("action:Read_backSearch", "Indietro")}</form>`,
       ),
     };
   }
