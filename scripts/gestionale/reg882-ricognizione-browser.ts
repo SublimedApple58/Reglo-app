@@ -153,6 +153,10 @@ async function main() {
       if (!finto && wait > 0) return send(429, { errore: `ritmo: prossimo giro tra ${Math.ceil(wait / 60_000)} min` });
       busy = true;
       try {
+        // Il codice del bot si ricarica a ogni giro (come quello dei giri): una correzione non chiede un
+        // nuovo browser, cioè un login in più (28/12, dopo la correzione del logo).
+        const cartellaBot = nodePath.join(REPO_ROOT, "lib", "portale", "bot") + nodePath.sep;
+        for (const k of Object.keys(require.cache)) if (k.startsWith(cartellaBot)) delete require.cache[k];
         const { eseguiFlussoBot } = require("../../lib/portale/bot/esegui");
         const { leggiServizi } = require("../../lib/portale/bot/flussi/servizi");
         const { cercaPrenotazioniPatente, cercaPratica } = require("../../lib/portale/bot/flussi/pratica");
