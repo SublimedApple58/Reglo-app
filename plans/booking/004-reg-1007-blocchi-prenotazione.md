@@ -27,12 +27,11 @@ Niente migrazioni, niente job Trigger.dev.
 8. **Test, docs, ship staging** — test unitari, `docs/features/*` aggiornati, merge origin/staging, ship, verifica deploy.
 
 ## Stato
-- Fatto: fasi 1-8. Staging = `48a2d2c7`, deploy Vercel success (28/12/2026). Contratto per il mobile in
+- Fatto: fasi 1-8. IN PRODUZIONE 28/12/2026: main = staging = `a560e2ac`, deploy Vercel READY su app.reglo.it (niente migrazioni né Trigger). Contratto per il mobile in
   `/tmp/hiro-anteprime/reg-1007/esito.md` e `docs/features/student-booking-blocks.md`.
 - In corso: niente.
-- Prossimo passo: QA su staging con un allievo (calendario, orari e conferma con priorità esami e limite settimanale),
-  poi rilascio in produzione solo col via di Tiziano (cherry-pick su `origin/main` se su staging c'è lavoro altrui).
-  Niente migrazioni né job Trigger.
+- Prossimo passo: OTA mobile della chat mobile che usa i campi nuovi; poi `git worktree remove ../reglo-worktrees/reg-1007` e
+  cancellare il ramo locale (rimozione non ancora fatta).
 - Decisioni:
   - Posti liberati sotto limite settimanale anche alla conferma (Tiziano, 28/12).
   - Posti liberati senza controllo dei giorni riservati agli esami, come la loro conferma.
