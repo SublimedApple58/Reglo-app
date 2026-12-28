@@ -69,7 +69,29 @@ export function exactText(text: string) {
  * percorso che fa una persona, con la pagina di provenienza). Ridà la risposta
  * della navigazione principale, `null` se non c'è stata.
  */
+/**
+ * Ritmo da persona: una pausa casuale (di norma 2–6 s) PRIMA di un'azione che parte verso il Portale,
+ * così non si inviano richieste a raffica (il WAF Radware del Portale legge le raffiche come bot; il 403
+ * del 28/12 arrivava dopo più azioni in pochi secondi, mentre a mano il ritmo è lento). Non nasconde
+ * nulla: è l'utenza di un'autoscuola autorizzata che lavora piano. Sul Portale finto (localhost) nessuna
+ * attesa, così i test restano veloci.
+ */
+export const RITMO_UMANO_MS: readonly [number, number] = [2_000, 6_000];
+export async function ritmoUmano(page: Page, range: readonly [number, number] = RITMO_UMANO_MS) {
+  let remoto = false;
+  try {
+    const u = new URL(page.url());
+    remoto = (u.protocol === "http:" || u.protocol === "https:") && u.hostname !== "127.0.0.1" && u.hostname !== "localhost";
+  } catch {
+    remoto = false; // about:blank, url vuoto: non è il Portale vero, nessuna attesa
+  }
+  const [min, max] = range;
+  if (!remoto || max <= 0) return;
+  await page.waitForTimeout(min + Math.floor(Math.random() * Math.max(1, max - min)));
+}
+
 export async function clickAndWait(page: Page, target: import("@playwright/test").Locator, timeout = 60_000) {
+  await ritmoUmano(page);
   const nav = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout }).catch(() => null);
   await target.click({ timeout: 15_000, noWaitAfter: true });
   const res = await nav;

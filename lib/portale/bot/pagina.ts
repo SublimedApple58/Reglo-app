@@ -12,7 +12,7 @@
  */
 import type { Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, PUBLIC_HOME_PATH, type PortaleAfterLoginHelpers } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, PUBLIC_HOME_PATH, ritmoUmano, type PortaleAfterLoginHelpers } from "@/lib/portale/reader";
 import { maskPersonalText } from "@/lib/portale/reading/percorso";
 import { TABLE_EXTRACTOR, type PortaleTable } from "@/lib/portale/reading/parse";
 
@@ -167,6 +167,7 @@ export async function clicVoce(ctx: BotCtx, etichetta: string, passo: string, o:
   // Un link senza indirizzo vero («#», «javascript:void(0)») apre un menu o una finestra, non una pagina.
   const soloLocale = t.tag === "a" && (!t.href.trim() || t.href.trim().startsWith("#") || /^javascript:void/i.test(t.href.trim()));
   if (o.senzaPagina || soloLocale) {
+    await ritmoUmano(ctx.page);
     await el.click({ timeout: 15_000 });
     await ctx.page.waitForTimeout(600);
     ctx.log(`${passo}: «${etichetta}» aperto`);
@@ -207,6 +208,7 @@ export async function invia(ctx: BotCtx, etichetta: string, nome: string | null,
   if (o.senzaPagina) {
     // Ricerca che aggiorna la tabella senza cambiare pagina (Portale dei pagamenti) [FINTO: sul vero
     // la ricerca è un GET, non si sa se con cambio di pagina].
+    await ritmoUmano(ctx.page);
     const nav = ctx.page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 8_000 }).catch(() => null);
     await el.click({ timeout: 15_000, noWaitAfter: true });
     const resp = await nav;
@@ -254,6 +256,7 @@ export async function clicCella(ctx: BotCtx, intestazioni: string[], indice: num
     { want: intestazioni, indice, colonna },
   );
   if (ok !== "ok") throw new BotStop("escalation", `${passo}: ${ok}`);
+  await ritmoUmano(ctx.page);
   await ctx.page.locator("[data-reglo-cella='1']").first().click({ timeout: 15_000 });
   await ctx.page.waitForLoadState("networkidle", { timeout: 15_000 }).catch(() => null);
   await ctx.page.waitForTimeout(600);
@@ -267,6 +270,7 @@ export async function chiudiFinestra(ctx: BotCtx, passo: string) {
     .locator("button.close:visible, button.btn-close:visible, [data-dismiss=modal]:visible, [data-bs-dismiss=modal]:visible, [aria-label*='hiud' i]:visible, [aria-label*='lose' i]:visible")
     .first();
   if (!(await x.count())) throw new BotStop("escalation", `${passo}: nessuna finestra da chiudere`);
+  await ritmoUmano(ctx.page);
   await x.click({ timeout: 10_000 });
   await ctx.page.waitForTimeout(400);
 }
@@ -323,6 +327,7 @@ export async function spunta(ctx: BotCtx, etichetta: string, passo: string, n = 
   const c = await segnaCampo(ctx.page, etichetta, n, true);
   if (!c.ok) throw new BotStop("escalation", `${passo}: casella «${etichetta}» ${c.why}`);
   if (c.bloccato) throw new BotStop("escalation", `${passo}: casella «${etichetta}» bloccata`);
+  await ritmoUmano(ctx.page);
   await ctx.page.locator("[data-reglo-campo='1']").first().check({ timeout: 10_000 });
   ctx.log(`${passo}: «${etichetta}» spuntata`);
 }
@@ -333,6 +338,7 @@ export async function compila(ctx: BotCtx, etichetta: string, valore: string, pa
   if (!c.ok) throw new BotStop("escalation", `${passo}: campo «${etichetta}» ${c.why}`);
   if (c.tipo === "select") throw new BotStop("escalation", `${passo}: «${etichetta}» è una tendina`);
   if (c.bloccato) throw new BotStop("escalation", `${passo}: campo «${etichetta}» bloccato`);
+  await ritmoUmano(ctx.page);
   await ctx.page.locator("[data-reglo-campo='1']").first().fill(valore);
   ctx.log(`${passo}: «${etichetta}» compilato`);
 }
@@ -353,6 +359,7 @@ export async function scriviData(ctx: BotCtx, etichetta: string, gma: string, pa
   const [g, m, a] = gma.split("/");
   const valore = c.tipo === "date" ? `${a}-${m}-${g}` : gma;
   const loc = ctx.page.locator("[data-reglo-campo='1']").first();
+  await ritmoUmano(ctx.page);
   if (c.bloccato) {
     await loc.evaluate((el, v) => {
       (el as HTMLInputElement).value = v;
@@ -375,6 +382,7 @@ export async function scegli(ctx: BotCtx, etichetta: string, voce: string, passo
     return o ? o.value : null;
   }, voce);
   if (valore === null) throw new BotStop("escalation", `${passo}: nella tendina «${etichetta}» manca la voce «${voce}»`);
+  await ritmoUmano(ctx.page);
   await loc.selectOption({ label: await loc.evaluate((s, v) => Array.from((s as HTMLSelectElement).options).find((x) => x.value === v)!.text, valore) });
   // Situazione Candidati: «Tipo Esame» compare dopo la scelta di «Stato Candidati» [VERO 24/12 20:37].
   await ctx.page.waitForTimeout(300);
@@ -519,6 +527,7 @@ export async function spuntaRiga(ctx: BotCtx, intestazioni: string[], indice: nu
     { want: intestazioni, indice },
   );
   if (ok !== "ok") throw new BotStop("escalation", `${passo}: ${ok}`);
+  await ritmoUmano(ctx.page);
   await ctx.page.locator("[data-reglo-riga='1']").first().check({ timeout: 10_000 });
   ctx.log(`${passo}: riga ${indice + 1} spuntata`);
 }
