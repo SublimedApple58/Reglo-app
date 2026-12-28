@@ -191,3 +191,25 @@ describe("timeline — regole", () => {
     expect(items[0].kind).toBe("enrollment");
   });
 });
+
+describe("buildStudentTimeline — presenze di teoria (REG-1010)", () => {
+  it("conta solo le presenze di lezioni già finite", async () => {
+    const { buildStudentTimeline } = await import("@/lib/autoscuole/timeline");
+    const { getCachedCompanyServiceLimits } = await import("@/lib/autoscuole/cached-service");
+    (getCachedCompanyServiceLimits as jest.Mock).mockResolvedValue({ phasesEnabled: ["TEORIA"] });
+    const now = d("2026-12-27T10:00:00Z");
+    const findAttendance = jest.fn().mockResolvedValue([{ block: { startsAt: d("2026-12-20T16:00:00Z") } }]);
+    const fake = {
+      companyMember: { findFirst: jest.fn().mockResolvedValue({ createdAt: d("2026-09-14T00:00:00Z"), dossierActivatedAt: null, dossierRevokedAt: null, studentPhase: "TEORIA", examReady: false, examReadyAt: null, examReadyBy: null, licenseCategory: "B", transmission: null }) },
+      company: { findUnique: jest.fn().mockResolvedValue({ name: "Autoscuola Reglo" }) },
+      autoscuolaLicensePath: { findMany: jest.fn().mockResolvedValue([]) },
+      autoscuolaCase: { findMany: jest.fn().mockResolvedValue([]) },
+      autoscuolaAppointment: { findMany: jest.fn().mockResolvedValue([]) },
+      autoscuolaTheoryAttendance: { findMany: findAttendance },
+    };
+    const res = await buildStudentTimeline("c1", "s1", { viewer: "student", now, prisma: fake as never });
+    expect(findAttendance.mock.calls[0][0].where).toEqual({ companyId: "c1", studentId: "s1", status: "present", block: { endsAt: { lt: now } } });
+    const theory = res?.paths[0].items.find((i) => i.kind === "theory_lessons");
+    expect(theory?.count).toEqual({ done: 1, total: 1 });
+  });
+});

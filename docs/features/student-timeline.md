@@ -26,7 +26,7 @@ Oggi le legge solo l'app (`reglo-mobile`); la web app non le usa.
 |---|---|---|---|---|
 | `enrollment` | sempre | sempre | `case.enrolledAt` o `member.createdAt`, mai dopo la prima guida o esame | `schoolName`, `beforeReglo` |
 | `dossier_complete` | Gestionale acceso e fascicolo attivo (`dossierActiveFor`), solo sul percorso di oggi | `loadAppDossier().complete`: la completezza vera, **mai il via** (`dossierApprovedAt`, che dal REG-981 si dà anche a fascicolo incompleto) | ultima conferma della segreteria (`AutoscuolaDocument.confirmedAt`, `AutoscuolaSignature.reviewedAt`); null se non fatta | `missingCount` = da fare + da rifare (`dossierOutstanding`); 0 con tutto in verifica |
-| `theory_lessons` | almeno una presenza in Aula | esame di teoria superato | ultima presenza | `count` |
+| `theory_lessons` | almeno una presenza in Aula (solo lezioni già finite, REG-1010) | esame di teoria superato | ultima presenza | `count` |
 | `theory_exam` | presenze o esami di teoria registrati; oppure fase TEORIA, o AWAITING con la fase Teoria accesa, se la pratica non è già oltre | esito idoneo (o «prima di Reglo» se la pratica è oltre senza esame registrato) | giorno dell'esame | `attempt`, `outcome`, `timeTbd`, `place`, `ref` |
 | `pink_sheet` | sempre | `pinkSheetIssuedAt`, teoria superata, fase PRATICA/PATENTATO, una guida completata o patente | data di rilascio o dell'esame; altrimenti null con `beforeReglo: true` («Già preso») | `validUntil`, `expired` |
 | `driving_lessons` | sempre | almeno una guida completata | ultima guida completata (non fatta: la prossima prenotata) | `count {done, total}`, `firstAt` (prima guida fatta, o prossima prenotata), `ref`/`instructorName` della prenotata |

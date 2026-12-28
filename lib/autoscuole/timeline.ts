@@ -429,7 +429,9 @@ export async function buildStudentTimeline(
       take: 400,
     }),
     prisma.autoscuolaTheoryAttendance.findMany({
-      where: { companyId, studentId, status: "present" },
+      // REG-1010: solo lezioni già finite; una presenza segnata in anticipo
+      // su una lezione futura non conta nella tappa «Presente a N lezioni».
+      where: { companyId, studentId, status: "present", block: { endsAt: { lt: now } } },
       select: { block: { select: { startsAt: true } } },
       take: 500,
     }),
