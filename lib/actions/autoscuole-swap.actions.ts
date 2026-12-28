@@ -514,7 +514,7 @@ export async function respondSwapOffer(
     });
 
     if (!offer) {
-      return { success: false, message: SWAP_ERRORS.notFound };
+      return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.notFound };
     }
 
     // Defense in depth: never let a swap move a group-lesson seat or an exam,
@@ -523,7 +523,7 @@ export async function respondSwapOffer(
       offer.appointment.groupLessonId ||
       (offer.appointment.type === "group_lesson" || isAnyExam(offer.appointment.type))
     ) {
-      return { success: false, message: SWAP_ERRORS.notTakeable };
+      return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.notTakeable };
     }
 
     // REG-705d: chi accetta deve avere il luogo della guida.
@@ -543,7 +543,7 @@ export async function respondSwapOffer(
           acceptLocationCtx.defaultLocationId,
         )
       ) {
-        return { success: false, message: SWAP_ERRORS.wrongLocation };
+        return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.wrongLocation };
       }
     }
 
@@ -568,6 +568,7 @@ export async function respondSwapOffer(
       if (acceptingMember && isBookingBlockActive(acceptingMember)) {
         return {
           success: false,
+          code: "BOOKING_SUSPENDED" as const,
           message: SWAP_ERRORS.blocked,
         };
       }
@@ -582,7 +583,7 @@ export async function respondSwapOffer(
           select: { assignedInstructorId: true },
         });
         if (offerCreatorMember?.assignedInstructorId !== acceptingMember.assignedInstructorId) {
-          return { success: false, message: SWAP_ERRORS.otherGroup };
+          return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.otherGroup };
         }
       }
 
@@ -600,6 +601,7 @@ export async function respondSwapOffer(
       ) {
         return {
           success: false,
+          code: "SLOT_UNAVAILABLE" as const,
           message: SWAP_ERRORS.wrongVehicle,
         };
       }

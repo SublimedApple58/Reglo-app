@@ -723,6 +723,7 @@ const ensureStudentCanBookFromApp = async ({
   let bookingBlocked = studentMembership
     ? isBookingBlockActive(studentMembership)
     : false;
+  let blockReason: string | null = bookingBlocked ? studentMembership?.bookingBlockReason ?? null : null;
   if (studentMembership) {
     const autoBlockSettings = readAutoBlockSettings(limits);
     if (autoBlockSettings.enabled) {
@@ -745,11 +746,13 @@ const ensureStudentCanBookFromApp = async ({
         settings: autoBlockSettings,
       });
       bookingBlocked = reconciled.bookingBlocked;
+      blockReason = reconciled.bookingBlocked ? reconciled.bookingBlockReason ?? null : null;
     }
   }
   if (bookingBlocked) {
     return {
       allowed: false as const,
+      code: blockReason === "unpaid_threshold" ? ("UNPAID_THRESHOLD" as const) : ("BOOKING_SUSPENDED" as const),
       message:
         "Le tue prenotazioni sono temporaneamente sospese. Contatta la segreteria.",
     };
@@ -762,6 +765,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership?.studentPhase === "AWAITING") {
     return {
       allowed: false as const,
+      code: "PHASE_AWAITING" as const,
       message:
         "Il tuo percorso non è ancora stato attivato dall'autoscuola.",
     };
@@ -769,6 +773,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership?.studentPhase === "TEORIA") {
     return {
       allowed: false as const,
+      code: "PHASE_THEORY" as const,
       message:
         "Le lezioni di guida saranno disponibili dopo l'esame di teoria.",
     };
@@ -783,6 +788,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership?.selfRegistered && !studentMembership.licenseCategory) {
     return {
       allowed: false as const,
+      code: "LICENSE_MISSING" as const,
       message:
         "Seleziona il tuo percorso patente nell'app prima di prenotare le guide.",
     };
@@ -1850,6 +1856,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return {
           success: false,
           message: `Le prenotazioni sono aperte a partire dal ${formatted}.`,
+          code: "BEFORE_OPEN_DATE" as const,
         };
       }
     }
@@ -1882,6 +1889,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return {
           success: false,
           message: "Le prenotazioni per questa data sono chiuse dalle " + cutoffTime + " del giorno prima.",
+          code: "BOOKING_CUTOFF" as const,
         };
       }
     }
@@ -2488,7 +2496,11 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return { success: false, message: "Non puoi prenotare una guida nel passato." };
       }
       if (lastMinuteUntil && bookingAccess.policy && selectedStart.getTime() >= lastMinuteUntil.getTime()) {
-        return { success: false, message: studentLastMinuteOutOfWindowMessage(bookingAccess.policy) };
+        return {
+          success: false,
+          message: studentLastMinuteOutOfWindowMessage(bookingAccess.policy),
+          code: "OUTSIDE_LAST_MINUTE" as const,
+        };
       }
       const selectedStartParts = getZonedParts(selectedStart);
       const candidate = await findCandidateForDay(
@@ -2507,6 +2519,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
             message: `Nessuno slot disponibile per il tipo guida ${getLessonPolicyTypeLabel(
               requestedPolicyType,
             )} nel giorno selezionato.`,
+            code: "SLOT_UNAVAILABLE" as const,
           };
         }
         if (enforceRequiredTypes && missingRequiredTypes.length) {
@@ -2514,9 +2527,10 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
           return {
             success: false,
             message: `Slot non disponibile per i tipi guida obbligatori mancanti (${label}).`,
+            code: "SLOT_UNAVAILABLE" as const,
           };
         }
-        return { success: false, message: "Slot non disponibile." };
+        return { success: false, message: "Slot non disponibile.", code: "SLOT_UNAVAILABLE" as const };
       }
 
       // Exam priority per-day block check (selectedStartsAt path)
@@ -2804,7 +2818,11 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
       },
     };
   } catch (error) {
-    return { success: false, message: formatError(error) };
+    const message = formatError(error);
+    // Il posto preso da un altro mentre si confermava (dentro la transazione).
+    return message === "Slot non disponibile."
+      ? { success: false, message, code: "SLOT_UNAVAILABLE" as const }
+      : { success: false, message };
   }
 }
 
@@ -3251,7 +3269,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
       const minDate = new Date(bookingMinStartDate);
       minDate.setHours(0, 0, 0, 0);
       if (dateStart < minDate) {
-        return { success: false, message: "Data non disponibile per prenotazioni." };
+        return { success: false, message: "Data non disponibile per prenotazioni.", code: "BEFORE_OPEN_DATE" as const };
       }
     }
 
@@ -3267,6 +3285,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
         return {
           success: false,
           message: "Le prenotazioni per questa data sono chiuse dalle " + cutoffTime + " del giorno prima.",
+          code: "BOOKING_CUTOFF" as const,
         };
       }
     }
@@ -4482,7 +4501,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
 
     const now = new Date();
     if (offer.status !== "broadcasted" || offer.expiresAt < now) {
-      return { success: false, message: "Offerta non più valida." };
+      return { success: false, message: "Offerta non più valida.", code: "SLOT_UNAVAILABLE" as const };
     }
 
     // Solo l'allievo stesso risponde all'offerta (prima chiunque nell'autoscuola
@@ -4576,7 +4595,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
     }
 
     if (offer.slot.status !== "open") {
-      return { success: false, message: "Slot non disponibile." };
+      return { success: false, message: "Slot non disponibile.", code: "SLOT_UNAVAILABLE" as const };
     }
 
     if (
@@ -4586,7 +4605,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
         offer.slot.endsAt,
       )
     ) {
-      return { success: false, message: "Hai già una guida in questa fascia oraria." };
+      return { success: false, message: "Hai già una guida in questa fascia oraria.", code: "SLOT_UNAVAILABLE" as const };
     }
     const compatibleRequiredTypes =
       enforceRequiredTypes && missingRequiredTypes.length
@@ -4624,7 +4643,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       studentId: payload.studentId,
     });
     if (!assignment) {
-      return { success: false, message: "Slot non disponibile." };
+      return { success: false, message: "Slot non disponibile.", code: "SLOT_UNAVAILABLE" as const };
     }
     const assignedVehicleIds = [assignment.vehicleId, assignment.followVehicleId].filter(
       (id): id is string => !!id,
@@ -4846,7 +4865,11 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       },
     };
   } catch (error) {
-    return { success: false, message: formatError(error) };
+    const message = formatError(error);
+    // Il posto preso da un altro mentre si confermava (dentro la transazione).
+    return message === "Slot non disponibile."
+      ? { success: false, message, code: "SLOT_UNAVAILABLE" as const }
+      : { success: false, message };
   }
 }
 
