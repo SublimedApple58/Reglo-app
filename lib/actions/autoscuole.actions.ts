@@ -102,6 +102,7 @@ import {
 } from "@/lib/autoscuole/cache";
 import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
 import { findInstructorConflict } from "@/lib/autoscuole/instructor-commitments";
+import { endLessonForDeletedBlock, syncLessonFromAgenda } from "@/lib/aula/lesson-session";
 import {
   attendanceOpensAt,
   attendanceWindowOpen,
@@ -9577,8 +9578,20 @@ export async function updateInstructorBlock(
           ? { description: (payload.description ?? "").trim() || null }
           : {}),
         ...(payload.chapterId !== undefined && isTheory ? { chapterId: payload.chapterId } : {}),
+        // Lezioni v2: un argomento scelto in agenda è `chosen` e da lì Aula non lo cambia più (§5.19).
+        ...(payload.chapterId !== undefined && isTheory
+          ? { topicSource: payload.chapterId ? "chosen" : null }
+          : {}),
       },
     });
+
+    // Lezioni v2: a lezione aperta in Aula vince la scelta della segreteria (argomento e fine).
+    if (isTheory) {
+      await syncLessonFromAgenda(block.id, {
+        ...(payload.chapterId !== undefined ? { chapterId: payload.chapterId } : {}),
+        ...(payload.endsAt !== undefined ? { endsAt: nextEnd } : {}),
+      });
+    }
 
     if (payload.studentIds !== undefined && updated.reason === THEORY_LESSON_REASON) {
       await replaceTheoryAttendance({
@@ -9626,6 +9639,8 @@ export async function deleteInstructorBlock(blockId: string) {
     await prisma.autoscuolaInstructorBlock.delete({
       where: { id: blockId },
     });
+    // Lezioni v2 (§5.5): se la lezione era aperta in Aula, la sessione si chiude e scollega tutti.
+    if (block.reason === THEORY_LESSON_REASON) await endLessonForDeletedBlock(blockId);
 
     await invalidateAgendaAndPaymentsCache(membership.companyId);
 

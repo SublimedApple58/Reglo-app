@@ -61,7 +61,9 @@ Regole UI:
    - Sala d'attesa v2: QR che ruota, nomi in dissolvenza.
    - Ripresa dopo un refresh, «aperta in un'altra scheda».
 5. **Aula: lezione in corso e fine.**
-   - Capsula «Lezione» col menu (Mostra QR, Termina) e countdown, nella testata e nella presentazione:
+   - **Capsula unita** «Lezione · N in aula ⌄ | countdown» (scelta di Tiziano del 29/12), 1:1 con `14-unita-1-normale`
+     e `14-unita-2-sforamento`: menu (Mostra QR, Termina) a sinistra, countdown dentro la stessa capsula a destra,
+     nella testata e nella barra della presentazione, mai sopra le slide:
      - quattro stati;
      - cambio della fine dal countdown;
      - riga d'avviso del conflitto.
@@ -87,50 +89,73 @@ Regole UI:
 ## Stato
 - **Fatto:**
   - Worktree, `pnpm install`, env collegati, ricognizione del codice, piano.
-  - Variante «capsula unita» (`14-unita-1-normale`, `14-unita-2-sforamento`), in attesa della scelta di Tiziano.
-    Fino ad allora il codice segue le due capsule approvate.
-  - **Fase 1 (fondamenta):**
-    - migrazione `20261229100000_theory_lessons_v2`, applicata a mano sul DB di dev (`db execute` +
-      `migrate resolve`, «up to date»);
-    - schema: `AutoscuolaTheoryRsvp`; sul blocco `topicSource`, `chapterSecs`, `origin`, `aulaStartedAt`,
-      `aulaEndedAt`, `attendanceTakenAt`; `QuizSession.blockId`; `AutoscuolaMessageLog.blockId` con indice
-      `(blockId, kind, studentId)`;
-    - codici di Aula: `generateJoinCode` con 32 simboli veri (`randomInt`), `claimJoinCode(kind)` con `SET NX` sul
-      registro `aula:code:{code}`, `readCodeKind`, `touchJoinCode`. I due avvii di quiz di oggi lo usano;
-    - helper `lib/autoscuole/instructor-commitments.ts`: `findInstructorConflict` (usato da `createInstructorBlock`
-      e `updateInstructorBlock`, messaggi invariati), `listInstructorCommitments` (due query per tutti gli
-      istruttori), `availabilityAt` (puro: `busy` / `freeUntil`), `blockKind`;
-    - D3 sul server (`attendanceWindowOpen`, 30'): PUT dell'appello → `TOO_EARLY`, PATCH del blocco con
-      `studentIds` → `TOO_EARLY`, creazione con presenti su una lezione futura → i presenti non si scrivono;
-    - PUT dell'appello anche a differenza (`{ add, remove }`, `planAttendanceDiff`). `{ studentIds }` resta per
-      l'app di oggi. Ogni salvataggio scrive `attendanceTakenAt`;
-    - test: `tests/unit/aula/fake-redis.ts` (Redis finto per le prossime fasi), `join-codes.test.ts`,
-      `theory-lessons-v2-foundations.test.ts`. Unit 3012/3012; integration 304/307, dove le 3 che falliscono sono
-      di `student-documents.test.ts` (`client.send is not a function` sul mock di R2), un errore già presente che
-      non tocca questi file.
-- **In corso:** niente (fine Fase 1).
-- **Prossimo passo (Fase 2):** `lib/aula/lesson-state.ts` con lo stato Redis `aula:lesson:{code}`
-  (`blockId`, `companyId`, `teacherUserId`, `status`, `topicChapterId`, `topicSource`, `topicSince`, `view`, `endsAt`,
-  `plannedEndsAt`, `rev`, `lastBeatAt`, `quizCode`), più `:chapterSecs`, `:present`, `:console`,
-  `aula:teacher:{userId}`, `aula:student:{userId}`. Le regole pure di durata vanno in
-  `lib/aula/lesson-timing.ts`: allungamento dopo la fine, tetto di 2 h, chiusura forzata, `endsAt` a «Termina».
-  I test usano il Redis finto.
+  - **Capsula unita approvata da Tiziano (29/12)**: nella Fase 5 una sola capsula «Lezione + countdown», 1:1 con
+    `14-unita-*`, con gli stati già approvati (grigio, ambra tenue negli ultimi 10', terracotta tenue nell'ultimo
+    minuto, poi «N min oltre»), senza lampeggi. Spec 009 §7 aggiornata.
+  - **Fase 1 (fondamenta)**, commit 5777aa10: migrazione `20261229100000_theory_lessons_v2` (applicata a mano sul DB
+    dev), codici di Aula unici (`claimJoinCode`), `lib/autoscuole/instructor-commitments.ts`, D3 sul server, PUT
+    dell'appello a differenza, Redis finto `tests/unit/aula/fake-redis.ts`.
+  - **Fase 2 (sessione della lezione)**:
+    - `lib/aula/lesson-timing.ts` (puro): limiti della fine all'avvio (30' … min(prossimo impegno, +2 h)) e al cambio
+      (+5' … idem), allungamento di 15' solo dopo la fine (recupera i buchi, fermo al prossimo impegno, tetto fine
+      prevista + 2 h), chiusura forzata, fine scritta a «Termina» / chiusura forzata, argomento finale, secondi
+      accreditabili, finestra dell'avviso;
+    - `lib/aula/lesson-state.ts` (Redis): `aula:lesson:{code}` + `:rev :view :beat :secsAt :chapterSecs
+      :chapterFirst :present :console :closing`, `aula:lesson:block:{id}`, `aula:lesson:req:{requestId}`,
+      `aula:teacher:{userId}`, `aula:student:{userId}`; TTL che segue la fine (non più 6 h fisse);
+      `connectStudent` / `disconnectStudent` già pronti per il check-in della Fase 3;
+    - `lib/aula/lesson-session.ts`: `instructorsNow`, `startAgendaLesson`, `startLessonNow` (transazione con
+      `pg_advisory_xact_lock` per istruttore, idempotenza con `requestId`), `heartbeat` (console, secondi,
+      allungamento con update condizionato, riga d'avviso), `setLessonView`, `takeLessonConsole`,
+      `signalLessonChapter`, `patchLessonEndsAt`, `terminateLesson` con riepilogo, `currentLesson`, chiusura forzata
+      alla lettura, `syncLessonFromAgenda`, `endLessonForDeletedBlock`;
+    - route `app/api/aula/lesson/`: `GET current`, `GET instructors-now`, `POST start`, `POST start-now`,
+      `POST [code]/heartbeat`, `PUT [code]/view`, `POST [code]/chapter`, `POST [code]/console`,
+      `PATCH [code]/ends-at`, `POST [code]/end`; involucro `lib/aula/lesson-http.ts`, corpi `lib/aula/lesson-schemas.ts`;
+    - agenda: `updateInstructorBlock` scrive `topicSource` (`chosen` / null) e riallinea la lezione aperta
+      (argomento e fine); `deleteInstructorBlock` chiude la sessione aperta;
+    - test: `tests/unit/aula/lesson-timing.test.ts` (25), `lesson-session.test.ts` (30, Redis finto + DB in memoria
+      `fake-lesson-db.ts`). Unit 3067/3067, `tsc` e `eslint` puliti sui file toccati.
+- **In corso:** niente (fine Fase 2).
+- **Prossimo passo (Fase 3):** prima cercare la chiave APNs già esistente (Portachiavi, env di Vercel, account
+  EAS/Expo). Poi `POST /api/aula/lesson/{code}/checkin` (QR HMAC a finestre di 30 s → presenza `aula_checkin` +
+  `connectStudent`, risposta `{ blockId, title, topic, endsAt, instructor }`), `GET /me/theory-live` con `?rev=` → 204,
+  `POST /me/theory-live/leave`. La push di aggiornamento parte da un solo punto: `patchLessonState` (ogni cambio di
+  `topic` / `endsAt`). Se la chiave manca: parte Expo pronta, APNs dietro un flag, e la lista esatta di cosa serve
+  da Tiziano.
 - **Decisioni:**
   - **Polling, non real-time** (R0).
-  - **`rev` della sessione della lezione** = contatore Redis `INCR` a ogni cambio di `topic`, `endsAt`, quiz o
-    stato.
-  - **Live Activity**: nel codice non c'è niente di APNs. Il backend prepara il token e l'invio `liveactivity`,
-    spento finché non c'è una chiave APNs (.p8) in env. **Chiave da chiedere a Tiziano alla Fase 3.**
+  - **`rev`** = contatore Redis `INCR` (`aula:lesson:{code}:rev`) a ogni cambio di argomento, fine, quiz o stato. La
+    `view`, il battito e i secondi stanno in chiavi a parte: non toccano `rev` né sovrascrivono lo stato.
+  - **Stati della sessione: solo `RUNNING` ed `ENDED`.** La sala d'attesa è una `view` (`kind: "waiting"`), non uno
+    stato: l'avvio mette la lezione «in corso» (secondo giro). La `view` iniziale è `waiting`.
+  - **«Avvia lezione» da 30' prima** (`attendanceOpensAt`, come D3), non dai 15' di `AULA_PROPOSAL_LEAD_MS`, che
+    resta solo per il vecchio QR.
+  - **Chiusura forzata** = 30' dopo il più tardi tra la fine del momento e l'ultimo battito; tetto fine prevista +
+    2 h + 30'. Prima della fine prevista una console sparita non chiude la lezione.
+  - **«Termina» su una lezione dell'agenda**: mai sotto la fine prevista, ma l'allungamento non usato si toglie
+    (il posto torna prenotabile). Su `origin = aula`: l'ora vera, almeno 15'. Sempre entro il prossimo impegno.
+  - **Riga d'avviso del conflitto**: da 10' prima della fine, per un impegno che inizia entro 30' dalla fine (o
+    dentro lo sforamento). Il DB si guarda solo da quella soglia: prima il battito non fa query.
+  - **Secondi per capitolo**: la console manda i secondi in primo piano per capitolo e il server ne accredita al
+    massimo il tempo reale dall'ultimo accredito. In background l'accredito si sposta senza contare niente.
+  - **`instructors-now`** aggiunge `endsAtRange { min, max }` per istruttore: il campo «Fino alle…» usa i limiti
+    del server.
+  - **Il capitolo si segnala anche col numero** (`chapterNumber`), perché Aula ragiona per `/aula/presenta/{n}`.
+  - **Quiz dentro la lezione** (`quizCode`, chiusura del quiz a «Termina»): Fasi 3 e 5.
+  - **Live Activity**: nel codice non c'è niente di APNs. Chiave da cercare e, se manca, chiedere a Tiziano nella
+    Fase 3, senza bloccare il lavoro.
   - Android: push solo dati via Expo, con `topic` ed `endsAt`.
-  - **Countdown**: due capsule come l'anteprima approvata, finché Tiziano non sceglie la variante unita.
   - **Su staging gli invii esterni non partono**: le push si verificano dai log.
   - D3 in creazione: con una lezione futura i presenti scelti **non si scrivono** e non c'è errore. Nella
     Fase 6 la UI spegne la riga «Presenti» con «Dalle HH:MM».
 - **File toccati:**
-  - `prisma/schema.prisma`, `prisma/migrations/20261229100000_theory_lessons_v2/`;
-  - `lib/aula/live-state.ts`, `lib/actions/aula.actions.ts`, `lib/actions/aula-decks.actions.ts`;
-  - `lib/autoscuole/instructor-commitments.ts` (nuovo), `lib/autoscuole/theory-attendance.ts`;
-  - `lib/actions/theory-attendance.actions.ts`, `lib/actions/autoscuole.actions.ts`;
-  - `app/api/autoscuole/theory-lessons/[blockId]/attendance/route.ts`;
-  - `tests/unit/aula/{fake-redis.ts,join-codes.test.ts,aula-decks-actions.test.ts}`,
+  - Fase 1: `prisma/schema.prisma`, `prisma/migrations/20261229100000_theory_lessons_v2/`, `lib/aula/live-state.ts`,
+    `lib/actions/aula.actions.ts`, `lib/actions/aula-decks.actions.ts`, `lib/autoscuole/instructor-commitments.ts`,
+    `lib/autoscuole/theory-attendance.ts`, `lib/actions/theory-attendance.actions.ts`,
+    `lib/actions/autoscuole.actions.ts`, `app/api/autoscuole/theory-lessons/[blockId]/attendance/route.ts`,
+    `tests/unit/aula/{fake-redis.ts,join-codes.test.ts,aula-decks-actions.test.ts}`,
     `tests/unit/theory-lessons-v2-foundations.test.ts`.
+  - Fase 2: `lib/aula/{lesson-timing,lesson-state,lesson-session,lesson-http,lesson-schemas}.ts`,
+    `app/api/aula/lesson/**`, `lib/actions/autoscuole.actions.ts`,
+    `tests/unit/aula/{lesson-timing.test.ts,lesson-session.test.ts,fake-lesson-db.ts}`.

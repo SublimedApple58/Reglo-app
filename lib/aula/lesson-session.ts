@@ -1,0 +1,868 @@
+import "server-only";
+
+import { prisma } from "@/db/prisma";
+import { claimJoinCode } from "@/lib/aula/live-state";
+import {
+  addChapterSeconds,
+  blockLessonCode,
+  claimBlock,
+  claimClosing,
+  claimConsole,
+  claimStartRequest,
+  claimTeacher,
+  createLessonState,
+  getLessonState,
+  lastSecondsCreditAt,
+  lessonTtlSeconds,
+  markChapterOpened,
+  markLessonEnded,
+  patchLessonState,
+  readLessonExtras,
+  recordBeat,
+  releaseBlock,
+  releaseClosing,
+  releaseTeacher,
+  settleStartRequest,
+  teacherLessonCode,
+  writeView,
+  type LessonOrigin,
+  type LessonState,
+  type LessonView,
+  type TopicSource,
+} from "@/lib/aula/lesson-state";
+import {
+  LESSON_TIMING,
+  checkEndsAt,
+  closingEndsAt,
+  conflictWarningDue,
+  creditableSeconds,
+  extendedEndsAt,
+  finalTopicChapter,
+  floorToMinute,
+  patchEndsAtRange,
+  shouldForceClose,
+  startEndsAtRange,
+  type EndsAtRange,
+} from "@/lib/aula/lesson-timing";
+import {
+  availabilityAt,
+  findInstructorConflict,
+  listInstructorCommitments,
+  type Commitment,
+  type CommitmentKind,
+} from "@/lib/autoscuole/instructor-commitments";
+import { THEORY_LESSON_REASON, attendanceOpensAt } from "@/lib/autoscuole/theory-attendance";
+import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
+import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
+
+/**
+ * Lezioni di teoria v2 — la sessione della lezione in Aula (spec 009 §7, Fase 2 del piano aula/002).
+ * Avvio dall'agenda e al volo, fine prevista e allungamento, battito della console, argomento live, «Termina» e
+ * chiusura forzata alla lettura. Lo stato vive in Redis (`lesson-state.ts`), le regole di durata sono pure
+ * (`lesson-timing.ts`), qui si legano al DB.
+ */
+
+export type LessonErrorCode =
+  | "NOT_FOUND"
+  | "FORBIDDEN"
+  | "NOT_OWNER"
+  | "NOT_INSTRUCTOR"
+  | "INSTRUCTOR_BUSY"
+  | "TOO_LITTLE_TIME"
+  | "INVALID_ENDS_AT"
+  | "TEACHER_HAS_LESSON"
+  | "LESSON_TAKEN"
+  | "TOO_EARLY"
+  | "LESSON_OVER"
+  | "SESSION_ENDED"
+  | "CONSOLE_TAKEN"
+  | "CHAPTER_NOT_FOUND"
+  | "START_IN_PROGRESS";
+
+export class LessonError extends Error {
+  constructor(
+    public readonly code: LessonErrorCode,
+    public readonly status: number,
+    public readonly extra: Record<string, unknown> = {},
+  ) {
+    super(code);
+    this.name = "LessonError";
+  }
+}
+
+/** Chi guida la lezione: dal contesto di `requireAulaTeacher`. */
+export type AulaTeacher = { userId: string; companyId: string; isOwner: boolean };
+
+const iso = (ms: number | Date | null | undefined) =>
+  ms === null || ms === undefined ? null : new Date(ms).toISOString();
+
+const rangeJson = (r: EndsAtRange | null) => (r ? { min: r.min.toISOString(), max: r.max.toISOString() } : null);
+
+const lockInstructor = (tx: { $queryRaw: typeof prisma.$queryRaw }, instructorId: string) =>
+  tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext(${`aula-instructor:${instructorId}`}))::text`;
+
+async function invalidateAgenda(companyId: string) {
+  await invalidateAutoscuoleCache({
+    companyId,
+    segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
+  });
+}
+
+/** Il primo impegno che inizia da `from` in poi. */
+const firstStartFrom = (list: Commitment[], from: Date) =>
+  list.find((c) => c.startsAt.getTime() >= from.getTime()) ?? null;
+
+// ── Capitoli (tabella piccola e fissa: si tiene in memoria) ─────────────────
+
+type ChapterInfo = { id: string; number: number; title: string };
+const chapterCache = new Map<string, ChapterInfo>();
+
+async function chapterById(id: string): Promise<ChapterInfo | null> {
+  const hit = chapterCache.get(id);
+  if (hit) return hit;
+  const row = await prisma.quizChapter.findUnique({
+    where: { id },
+    select: { id: true, chapterNumber: true, description: true },
+  });
+  if (!row) return null;
+  const info = { id: row.id, number: row.chapterNumber, title: row.description };
+  chapterCache.set(id, info);
+  return info;
+}
+
+async function resolveChapter(input: { chapterId?: string | null; chapterNumber?: number | null }) {
+  if (input.chapterId) return chapterById(input.chapterId);
+  if (input.chapterNumber) {
+    for (const c of chapterCache.values()) if (c.number === input.chapterNumber) return c;
+    const row = await prisma.quizChapter.findUnique({
+      where: { chapterNumber: input.chapterNumber },
+      select: { id: true, chapterNumber: true, description: true },
+    });
+    if (!row) return null;
+    const info = { id: row.id, number: row.chapterNumber, title: row.description };
+    chapterCache.set(row.id, info);
+    return info;
+  }
+  return null;
+}
+
+// ── Istruttori ──────────────────────────────────────────────────────────────
+
+/** Fine della finestra in cui si guardano gli impegni: fine giornata di Roma, o adesso + 2 h se è più in là. */
+function availabilityHorizon(now: Date): Date {
+  const dayEnd = romeDayRange(romeClock(now).date).end;
+  const cap = new Date(now.getTime() + LESSON_TIMING.maxSpanMs + 60_000);
+  return dayEnd.getTime() > cap.getTime() ? dayEnd : cap;
+}
+
+/**
+ * `GET instructors-now`: chi è disponibile adesso e fino a quando. Il titolare vede tutti gli istruttori attivi,
+ * l'istruttore solo sé stesso. Mai il nome dell'allievo di una guida. `endsAtRange` sono i limiti del campo
+ * «Fino alle…», così Aula non propone mai un orario che il server rifiuterebbe.
+ */
+export async function instructorsNow(teacher: AulaTeacher, now: Date) {
+  const instructors = await prisma.autoscuolaInstructor.findMany({
+    where: {
+      companyId: teacher.companyId,
+      status: { not: "inactive" },
+      ...(teacher.isOwner ? {} : { userId: teacher.userId }),
+    },
+    select: { id: true, name: true, color: true, userId: true },
+    orderBy: { name: "asc" },
+  });
+  const horizon = availabilityHorizon(now);
+  const commitments = await listInstructorCommitments(prisma, {
+    companyId: teacher.companyId,
+    instructorIds: instructors.map((i) => i.id),
+    from: now,
+    to: horizon,
+  });
+  const rows = instructors.map((i) => {
+    const a = availabilityAt(commitments.get(i.id) ?? [], now, horizon);
+    return {
+      id: i.id,
+      name: i.name,
+      color: i.color,
+      isMe: i.userId === teacher.userId,
+      freeUntil: iso(a.freeUntil),
+      busy: a.busy ? { kind: a.busy.kind, until: a.busy.until.toISOString() } : null,
+      endsAtRange: a.busy ? null : rangeJson(startEndsAtRange(now, a.freeUntil)),
+    };
+  });
+  // Il titolare-istruttore trova sé stesso in cima.
+  rows.sort((a, b) => Number(b.isMe) - Number(a.isMe));
+  return { now: now.toISOString(), instructors: rows };
+}
+
+async function resolveInstructor(teacher: AulaTeacher, instructorId: string | undefined) {
+  if (!instructorId) {
+    const own = await prisma.autoscuolaInstructor.findFirst({
+      where: { companyId: teacher.companyId, userId: teacher.userId, status: { not: "inactive" } },
+      select: { id: true, userId: true },
+    });
+    if (!own) throw new LessonError("NOT_INSTRUCTOR", 403);
+    return own;
+  }
+  const target = await prisma.autoscuolaInstructor.findFirst({
+    where: { id: instructorId, companyId: teacher.companyId, status: { not: "inactive" } },
+    select: { id: true, userId: true },
+  });
+  if (!target) throw new LessonError("NOT_FOUND", 404);
+  // Come `createInstructorBlock`: solo il titolare crea lezioni per altri istruttori.
+  if (!teacher.isOwner && target.userId !== teacher.userId) throw new LessonError("NOT_OWNER", 403);
+  return target;
+}
+
+// ── Avvio ────────────────────────────────────────────────────────────────────
+
+/** La lezione aperta del docente, chiusa alla lettura se è scaduta; ripulisce un puntatore rimasto senza stato. */
+async function liveTeacherLesson(userId: string, now: Date): Promise<LessonState | null> {
+  const code = await teacherLessonCode(userId);
+  if (!code) return null;
+  const state = await getLessonState(code);
+  if (!state || state.status === "ENDED") {
+    await releaseTeacher(userId, code);
+    return null;
+  }
+  const fresh = await closeIfExpired(state, now);
+  return fresh.status === "RUNNING" ? fresh : null;
+}
+
+/** Avvio idempotente: la stessa richiesta (doppio clic, due schede) riceve la stessa lezione. */
+async function idempotent(
+  teacher: AulaTeacher,
+  requestId: string,
+  run: () => Promise<{ code: string; blockId: string }>,
+): Promise<{ code: string; blockId: string }> {
+  const key = `${teacher.userId}:${requestId}`;
+  const claim = await claimStartRequest(key);
+  if (!claim.fresh) {
+    if (!claim.code) throw new LessonError("START_IN_PROGRESS", 409);
+    const state = await getLessonState(claim.code);
+    if (state) return { code: state.code, blockId: state.blockId };
+    throw new LessonError("START_IN_PROGRESS", 409);
+  }
+  try {
+    const result = await run();
+    await settleStartRequest(key, result.code);
+    return result;
+  } catch (error) {
+    await settleStartRequest(key, null);
+    throw error;
+  }
+}
+
+async function openSession(input: {
+  teacher: AulaTeacher;
+  blockId: string;
+  instructorId: string;
+  origin: LessonOrigin;
+  topicChapterId: string | null;
+  topicSource: TopicSource | null;
+  endsAt: Date;
+  now: Date;
+}): Promise<{ code: string; blockId: string }> {
+  const now = input.now.getTime();
+  const ttl = lessonTtlSeconds({ plannedEndsAt: input.endsAt.getTime(), status: "RUNNING" }, now);
+  const code = await claimJoinCode("lesson", ttl);
+  const other = await claimTeacher(input.teacher.userId, code, ttl);
+  if (other) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: other });
+  const blockOther = await claimBlock(input.blockId, code, ttl);
+  if (blockOther) {
+    await releaseTeacher(input.teacher.userId, code);
+    const existing = await getLessonState(blockOther);
+    if (existing?.teacherUserId === input.teacher.userId) return { code: blockOther, blockId: input.blockId };
+    throw new LessonError("LESSON_TAKEN", 409);
+  }
+  try {
+    await createLessonState(
+      {
+        code,
+        blockId: input.blockId,
+        companyId: input.teacher.companyId,
+        teacherUserId: input.teacher.userId,
+        instructorId: input.instructorId,
+        origin: input.origin,
+        topicChapterId: input.topicChapterId,
+        topicSource: input.topicSource,
+        topicSince: input.topicChapterId ? now : null,
+        startedAt: now,
+        endsAt: input.endsAt.getTime(),
+        plannedEndsAt: input.endsAt.getTime(),
+      },
+      now,
+    );
+  } catch (error) {
+    await releaseBlock(input.blockId, code);
+    await releaseTeacher(input.teacher.userId, code);
+    throw error;
+  }
+  return { code, blockId: input.blockId };
+}
+
+/**
+ * «Avvia lezione» su una lezione dell'agenda: da 30' prima dell'inizio fino alla fine. L'istruttore della lezione,
+ * o il titolare per tutte. La fine prevista è quella del blocco.
+ */
+export async function startAgendaLesson(
+  teacher: AulaTeacher,
+  input: { blockId: string; requestId: string },
+  now: Date,
+) {
+  return idempotent(teacher, input.requestId, async () => {
+    const block = await prisma.autoscuolaInstructorBlock.findFirst({
+      where: { id: input.blockId, companyId: teacher.companyId, reason: THEORY_LESSON_REASON },
+      select: {
+        id: true,
+        instructorId: true,
+        startsAt: true,
+        endsAt: true,
+        chapterId: true,
+        topicSource: true,
+        aulaStartedAt: true,
+        aulaEndedAt: true,
+        attendanceTakenAt: true,
+        instructor: { select: { userId: true } },
+      },
+    });
+    if (!block) throw new LessonError("NOT_FOUND", 404);
+    if (!teacher.isOwner && block.instructor.userId !== teacher.userId) throw new LessonError("FORBIDDEN", 403);
+
+    const t = now.getTime();
+    // Come le presenze (D3): «Avvia lezione» c'è da 30' prima dell'inizio.
+    const opensAt = attendanceOpensAt(block.startsAt);
+    if (t < opensAt.getTime()) throw new LessonError("TOO_EARLY", 409, { opensAt: opensAt.toISOString() });
+    if (block.aulaEndedAt || t > block.endsAt.getTime()) throw new LessonError("LESSON_OVER", 409);
+
+    const existingCode = await blockLessonCode(block.id);
+    if (existingCode) {
+      const existing = await getLessonState(existingCode);
+      if (existing && (await closeIfExpired(existing, now)).status === "RUNNING") {
+        if (existing.teacherUserId === teacher.userId) return { code: existing.code, blockId: block.id };
+        throw new LessonError("LESSON_TAKEN", 409);
+      }
+    }
+    const mine = await liveTeacherLesson(teacher.userId, now);
+    if (mine) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: mine.code });
+
+    const topicSource: TopicSource | null = block.chapterId ? "chosen" : null;
+    await prisma.autoscuolaInstructorBlock.update({
+      where: { id: block.id },
+      data: {
+        aulaStartedAt: block.aulaStartedAt ?? now,
+        // Avviare in Aula apre il registro delle presenze (§5.6 / D4), anche se poi nessuno entra.
+        attendanceTakenAt: block.attendanceTakenAt ?? now,
+        ...(block.chapterId && !block.topicSource ? { topicSource: "chosen" } : {}),
+      },
+    });
+    return openSession({
+      teacher,
+      blockId: block.id,
+      instructorId: block.instructorId,
+      origin: "agenda",
+      topicChapterId: block.chapterId,
+      topicSource,
+      endsAt: block.endsAt,
+      now,
+    });
+  });
+}
+
+/**
+ * «Avvia una lezione» fuori agenda (`start-now`): nella stessa transazione, con il lock dell'istruttore, si
+ * ricontrollano gli impegni, si crea il blocco `origin = aula` senza argomento e si avvia la sessione.
+ */
+export async function startLessonNow(
+  teacher: AulaTeacher,
+  input: { instructorId?: string; endsAt: Date; requestId: string },
+  now: Date,
+) {
+  return idempotent(teacher, input.requestId, async () => {
+    const mine = await liveTeacherLesson(teacher.userId, now);
+    if (mine) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: mine.code });
+    const instructor = await resolveInstructor(teacher, input.instructorId);
+    const horizon = availabilityHorizon(now);
+
+    const block = await prisma.$transaction(async (tx) => {
+      await lockInstructor(tx, instructor.id);
+      const list =
+        (
+          await listInstructorCommitments(tx, {
+            companyId: teacher.companyId,
+            instructorIds: [instructor.id],
+            from: now,
+            to: horizon,
+          })
+        ).get(instructor.id) ?? [];
+      const a = availabilityAt(list, now, horizon);
+      if (a.busy) {
+        throw new LessonError("INSTRUCTOR_BUSY", 409, { kind: a.busy.kind, until: a.busy.until.toISOString() });
+      }
+      const range = startEndsAtRange(now, a.freeUntil);
+      if (!range) throw new LessonError("TOO_LITTLE_TIME", 409, { freeUntil: iso(a.freeUntil) });
+      const check = checkEndsAt(input.endsAt, range);
+      if (!check.ok) {
+        // Nel frattempo l'istruttore ha ricevuto un impegno prima della fine scelta: Aula aggiorna riga e campo.
+        if (check.reason === "TOO_LATE" && a.freeUntil && input.endsAt.getTime() > a.freeUntil.getTime()) {
+          throw new LessonError("INSTRUCTOR_BUSY", 409, {
+            kind: firstStartFrom(list, now)?.kind ?? null,
+            freeUntil: a.freeUntil.toISOString(),
+            endsAtRange: rangeJson(range),
+          });
+        }
+        throw new LessonError("INVALID_ENDS_AT", 400, { endsAtRange: rangeJson(range) });
+      }
+      return tx.autoscuolaInstructorBlock.create({
+        data: {
+          companyId: teacher.companyId,
+          instructorId: instructor.id,
+          startsAt: floorToMinute(now),
+          endsAt: check.endsAt,
+          reason: THEORY_LESSON_REASON,
+          origin: "aula",
+          aulaStartedAt: now,
+          attendanceTakenAt: now,
+        },
+        select: { id: true, endsAt: true },
+      });
+    });
+
+    try {
+      const opened = await openSession({
+        teacher,
+        blockId: block.id,
+        instructorId: instructor.id,
+        origin: "aula",
+        topicChapterId: null,
+        topicSource: null,
+        endsAt: block.endsAt,
+        now,
+      });
+      await invalidateAgenda(teacher.companyId);
+      return opened;
+    } catch (error) {
+      // Senza sessione il blocco «al volo» non ha senso: si toglie, così l'agenda resta com'era.
+      await prisma.autoscuolaInstructorBlock.delete({ where: { id: block.id } }).catch(() => undefined);
+      throw error;
+    }
+  });
+}
+
+// ── Lettura e snapshot ──────────────────────────────────────────────────────
+
+async function loadOwned(teacher: AulaTeacher, code: string, now: Date): Promise<LessonState> {
+  const state = await getLessonState(code);
+  if (!state || state.companyId !== teacher.companyId) throw new LessonError("NOT_FOUND", 404);
+  if (state.teacherUserId !== teacher.userId) throw new LessonError("FORBIDDEN", 403);
+  return closeIfExpired(state, now);
+}
+
+async function loadRunning(teacher: AulaTeacher, code: string, now: Date): Promise<LessonState> {
+  const state = await loadOwned(teacher, code, now);
+  if (state.status !== "RUNNING") throw new LessonError("SESSION_ENDED", 409);
+  return state;
+}
+
+export type LessonWarning = { kind: CommitmentKind; startsAt: string } | null;
+
+async function snapshot(state: LessonState, now: Date, extra: { tabId?: string; warning?: LessonWarning } = {}) {
+  const x = await readLessonExtras(state.code);
+  const chapter = state.topicChapterId ? await chapterById(state.topicChapterId) : null;
+  return {
+    code: state.code,
+    blockId: state.blockId,
+    status: state.status,
+    origin: state.origin,
+    rev: state.rev,
+    now: now.toISOString(),
+    startedAt: iso(state.startedAt),
+    endsAt: iso(state.endsAt),
+    plannedEndsAt: iso(state.plannedEndsAt),
+    view: x.view,
+    topic: chapter
+      ? { chapterId: chapter.id, number: chapter.number, title: chapter.title, source: state.topicSource ?? "live" }
+      : null,
+    present: { count: x.present.length, students: x.present.map((p) => ({ userId: p.userId, name: p.name })) },
+    quiz: state.quizCode ? { code: state.quizCode } : null,
+    /** `mine` = questa scheda guida la lezione; `other` = un'altra scheda («La lezione è aperta in un'altra scheda»). */
+    console: extra.tabId ? (x.consoleTabId === null || x.consoleTabId === extra.tabId ? "mine" : "other") : null,
+    warning: extra.warning ?? null,
+  };
+}
+
+export type LessonSnapshot = Awaited<ReturnType<typeof snapshot>>;
+
+/** `GET lesson/current`: la lezione aperta del docente, con tutto ciò che serve per riprendere dopo un refresh. */
+export async function currentLesson(teacher: AulaTeacher, now: Date, tabId?: string) {
+  const state = await liveTeacherLesson(teacher.userId, now);
+  if (!state || state.companyId !== teacher.companyId) return null;
+  return snapshot(state, now, { tabId });
+}
+
+// ── Battito, vista, capitolo, console ───────────────────────────────────────
+
+/**
+ * Battito della console (ogni ~20 s in primo piano, al massimo una volta al minuto in background).
+ * - Solo la scheda col permesso scrive; le altre ricevono `console: "other"`.
+ * - Secondi per capitolo solo in primo piano, mai più del tempo reale dall'ultimo accredito.
+ * - Dalla soglia dei 10' prima della fine guarda gli impegni: riga d'avviso e, finita la fine, allungamento di 15'
+ *   alla volta, fermo all'inizio del prossimo impegno.
+ */
+export async function heartbeat(
+  teacher: AulaTeacher,
+  code: string,
+  input: { tabId: string; foreground: boolean; secs: Record<string, number> },
+  now: Date,
+) {
+  let state = await loadOwned(teacher, code, now);
+  if (state.status !== "RUNNING") return snapshot(state, now, { tabId: input.tabId });
+  const holder = await claimConsole(code, input.tabId);
+  if (holder !== input.tabId) return snapshot(state, now, { tabId: input.tabId });
+
+  const t = now.getTime();
+  const ttl = lessonTtlSeconds(state, t);
+  await recordBeat(code, t, ttl);
+  const lastCredit = (await lastSecondsCreditAt(code)) ?? state.startedAt;
+  const credit = input.foreground ? creditableSeconds(input.secs, t - lastCredit) : {};
+  // Anche in background si sposta l'ultimo accredito: il tempo con la scheda nascosta non si recupera dopo.
+  await addChapterSeconds(code, credit, t, ttl);
+
+  let warning: LessonWarning = null;
+  if (conflictWarningDue(now, new Date(state.endsAt))) {
+    const result = await extendAndWarn(state, now);
+    state = result.state;
+    warning = result.warning;
+  }
+  return snapshot(state, now, { tabId: input.tabId, warning });
+}
+
+async function extendAndWarn(state: LessonState, now: Date): Promise<{ state: LessonState; warning: LessonWarning }> {
+  const startedAt = new Date(state.startedAt);
+  const capWindow = new Date(state.plannedEndsAt + LESSON_TIMING.maxOverrunMs + LESSON_TIMING.extendStepMs);
+  const list = async (db: Parameters<typeof listInstructorCommitments>[0]) =>
+    (
+      await listInstructorCommitments(db, {
+        companyId: state.companyId,
+        instructorIds: [state.instructorId],
+        from: startedAt,
+        to: capWindow,
+        excludeBlockId: state.blockId,
+      })
+    ).get(state.instructorId) ?? [];
+
+  let commitments = await list(prisma);
+  let next = firstStartFrom(commitments, startedAt);
+  const currentEnds = new Date(state.endsAt);
+  const wanted = extendedEndsAt({
+    now,
+    endsAt: currentEnds,
+    plannedEndsAt: new Date(state.plannedEndsAt),
+    nextCommitmentAt: next?.startsAt ?? null,
+  });
+
+  let updated = state;
+  if (wanted.getTime() > currentEnds.getTime()) {
+    // Update condizionato: col lock dell'istruttore si ricontrolla che `[endsAt, nuova fine)` sia ancora libero.
+    const finalEnds = await prisma.$transaction(async (tx) => {
+      await lockInstructor(tx, state.instructorId);
+      const conflict = await findInstructorConflict(tx, {
+        companyId: state.companyId,
+        instructorId: state.instructorId,
+        start: currentEnds,
+        end: wanted,
+        excludeBlockId: state.blockId,
+      });
+      const target =
+        conflict && conflict.startsAt.getTime() < wanted.getTime()
+          ? new Date(Math.max(currentEnds.getTime(), conflict.startsAt.getTime()))
+          : wanted;
+      if (target.getTime() <= currentEnds.getTime()) return null;
+      await tx.autoscuolaInstructorBlock.update({ where: { id: state.blockId }, data: { endsAt: target } });
+      return target;
+    });
+    if (finalEnds) {
+      updated = await patchLessonState(state.code, { endsAt: finalEnds.getTime() }, now.getTime());
+      await invalidateAgenda(state.companyId);
+      commitments = await list(prisma);
+      next = firstStartFrom(commitments, startedAt);
+    }
+  }
+
+  // La riga «Alle 19:30 hai una guida» per un impegno entro 30' dalla fine (o già dentro lo sforamento).
+  const blocking =
+    next && next.startsAt.getTime() <= updated.endsAt + LESSON_TIMING.conflictWindowMs
+      ? { kind: next.kind, startsAt: next.startsAt.toISOString() }
+      : null;
+  return { state: updated, warning: blocking };
+}
+
+/** `PUT view`: dove si trova la console (schermata, capitolo, slide), per riprendere dopo un refresh. */
+export async function setLessonView(teacher: AulaTeacher, code: string, input: { tabId: string; view: LessonView }, now: Date) {
+  const state = await loadRunning(teacher, code, now);
+  const holder = await claimConsole(code, input.tabId);
+  if (holder !== input.tabId) throw new LessonError("CONSOLE_TAKEN", 409);
+  await writeView(code, input.view, lessonTtlSeconds(state, now.getTime()));
+  return { ok: true as const };
+}
+
+/** «Continua qui»: questa scheda prende la guida della lezione; l'altra passa a `console: "other"`. */
+export async function takeLessonConsole(teacher: AulaTeacher, code: string, tabId: string, now: Date) {
+  const state = await loadRunning(teacher, code, now);
+  await claimConsole(code, tabId, true);
+  return snapshot(state, now, { tabId });
+}
+
+/**
+ * Segnale del capitolo (`POST chapter`): aprire o presentare un capitolo, o un quiz su quel solo capitolo.
+ * Con `topicSource = chosen` cambia solo il tempo; altrimenti il capitolo diventa l'argomento live. `null` (uscita
+ * dai capitoli) non azzera l'argomento.
+ */
+export async function signalLessonChapter(
+  teacher: AulaTeacher,
+  code: string,
+  input: { tabId: string; chapterId?: string | null; chapterNumber?: number | null },
+  now: Date,
+) {
+  let state = await loadRunning(teacher, code, now);
+  const holder = await claimConsole(code, input.tabId);
+  if (holder !== input.tabId) throw new LessonError("CONSOLE_TAKEN", 409);
+  if (!input.chapterId && !input.chapterNumber) return snapshot(state, now, { tabId: input.tabId });
+
+  const chapter = await resolveChapter(input);
+  if (!chapter) throw new LessonError("CHAPTER_NOT_FOUND", 404);
+  const t = now.getTime();
+  await markChapterOpened(code, chapter.id, t, lessonTtlSeconds(state, t));
+  if (state.topicSource !== "chosen" && state.topicChapterId !== chapter.id) {
+    state = await patchLessonState(code, { topicChapterId: chapter.id, topicSource: "live", topicSince: t }, t);
+  }
+  return snapshot(state, now, { tabId: input.tabId });
+}
+
+// ── Fine prevista ───────────────────────────────────────────────────────────
+
+/**
+ * `PATCH ends-at`: il docente cambia la fine dal countdown. Da adesso + 5' fino al prossimo impegno, tetto
+ * adesso + 2 h. La nuova fine diventa anche la fine prevista (da lì riparte l'allungamento).
+ */
+export async function patchLessonEndsAt(teacher: AulaTeacher, code: string, input: { endsAt: Date }, now: Date) {
+  const state = await loadRunning(teacher, code, now);
+  const to = new Date(now.getTime() + LESSON_TIMING.maxSpanMs + 60_000);
+
+  const endsAt = await prisma.$transaction(async (tx) => {
+    await lockInstructor(tx, state.instructorId);
+    const list =
+      (
+        await listInstructorCommitments(tx, {
+          companyId: state.companyId,
+          instructorIds: [state.instructorId],
+          from: now,
+          to,
+          excludeBlockId: state.blockId,
+        })
+      ).get(state.instructorId) ?? [];
+    const next = firstStartFrom(list, now);
+    const range = patchEndsAtRange(now, next?.startsAt ?? null);
+    const check = checkEndsAt(input.endsAt, range);
+    if (!check.ok) {
+      if (next && (check.reason === "NO_ROOM" || input.endsAt.getTime() > next.startsAt.getTime())) {
+        throw new LessonError("INSTRUCTOR_BUSY", 409, {
+          kind: next.kind,
+          freeUntil: next.startsAt.toISOString(),
+          endsAtRange: rangeJson(range),
+        });
+      }
+      throw new LessonError("INVALID_ENDS_AT", 400, { endsAtRange: rangeJson(range) });
+    }
+    await tx.autoscuolaInstructorBlock.update({ where: { id: state.blockId }, data: { endsAt: check.endsAt } });
+    return check.endsAt;
+  });
+
+  const updated = await patchLessonState(
+    code,
+    { endsAt: endsAt.getTime(), plannedEndsAt: endsAt.getTime() },
+    now.getTime(),
+  );
+  await invalidateAgenda(state.companyId);
+  return snapshot(updated, now);
+}
+
+// ── Chiusura ─────────────────────────────────────────────────────────────────
+
+export type LessonSummary = {
+  presentCount: number;
+  startedAt: string;
+  endedAt: string;
+  endsAt: string;
+  chapters: { chapterId: string; number: number; title: string; secs: number }[];
+  topic: { chapterId: string; number: number; title: string; source: TopicSource } | null;
+};
+
+/** Chiusura forzata alla lettura (D14): niente job, niente sessioni appese se Trigger è fermo. */
+async function closeIfExpired(state: LessonState, now: Date): Promise<LessonState> {
+  if (state.status !== "RUNNING") return state;
+  const { lastBeatAt } = await readLessonExtras(state.code);
+  const expired = shouldForceClose({
+    now,
+    endsAt: new Date(state.endsAt),
+    plannedEndsAt: new Date(state.plannedEndsAt),
+    lastBeatAt: lastBeatAt ? new Date(lastBeatAt) : null,
+  });
+  if (!expired) return state;
+  const closed = await closeLesson(state, "forced", now);
+  return closed.state;
+}
+
+async function closeLesson(
+  state: LessonState,
+  kind: "terminate" | "forced",
+  now: Date,
+): Promise<{ state: LessonState; summary: LessonSummary | null }> {
+  if (!(await claimClosing(state.code))) {
+    // Un'altra richiesta la sta chiudendo: si legge com'è.
+    return { state: (await getLessonState(state.code)) ?? state, summary: null };
+  }
+  try {
+    const extras = await readLessonExtras(state.code);
+    const startedAt = new Date(state.startedAt);
+    const block = await prisma.autoscuolaInstructorBlock.findUnique({
+      where: { id: state.blockId },
+      select: { id: true, chapterId: true, topicSource: true },
+    });
+
+    let endsAt = new Date(state.endsAt);
+    let topicChapterId = state.topicChapterId;
+    let topicSource = state.topicSource;
+    if (block) {
+      const list =
+        (
+          await listInstructorCommitments(prisma, {
+            companyId: state.companyId,
+            instructorIds: [state.instructorId],
+            from: startedAt,
+            to: new Date(state.plannedEndsAt + LESSON_TIMING.maxOverrunMs + LESSON_TIMING.extendStepMs),
+            excludeBlockId: state.blockId,
+          })
+        ).get(state.instructorId) ?? [];
+      endsAt = closingEndsAt({
+        kind,
+        origin: state.origin,
+        now,
+        startedAt,
+        endsAt: new Date(state.endsAt),
+        plannedEndsAt: new Date(state.plannedEndsAt),
+        lastBeatAt: extras.lastBeatAt ? new Date(extras.lastBeatAt) : null,
+        nextCommitmentAt: firstStartFrom(list, startedAt)?.startsAt ?? null,
+      });
+      // Argomento finale: quello scelto resta; se il blocco era vuoto vince il capitolo con più tempo.
+      const final = block.chapterId ? null : finalTopicChapter(extras.chapterSecs, extras.chapterFirst);
+      if (block.chapterId) {
+        topicChapterId = block.chapterId;
+        topicSource = (block.topicSource as TopicSource | null) ?? "chosen";
+      } else if (final) {
+        topicChapterId = final;
+        topicSource = "live";
+      }
+      await prisma.autoscuolaInstructorBlock.update({
+        where: { id: block.id },
+        data: {
+          aulaEndedAt: now,
+          endsAt,
+          ...(Object.keys(extras.chapterSecs).length ? { chapterSecs: extras.chapterSecs } : {}),
+          ...(final ? { chapterId: final, topicSource: "live" } : {}),
+        },
+      });
+    }
+
+    const ended = await markLessonEnded(state.code, now.getTime(), {
+      endsAt: endsAt.getTime(),
+      topicChapterId,
+      topicSource,
+    });
+    if (block) await invalidateAgenda(state.companyId);
+
+    const presentCount = block
+      ? await prisma.autoscuolaTheoryAttendance.count({ where: { blockId: block.id, status: "present" } })
+      : 0;
+    const chapterIds = Object.keys(extras.chapterSecs).sort(
+      (a, b) => (extras.chapterFirst[a] ?? Infinity) - (extras.chapterFirst[b] ?? Infinity),
+    );
+    const chapters = (
+      await Promise.all(
+        chapterIds.map(async (id) => {
+          const c = await chapterById(id);
+          return c ? { chapterId: c.id, number: c.number, title: c.title, secs: extras.chapterSecs[id] } : null;
+        }),
+      )
+    ).filter((c): c is NonNullable<typeof c> => Boolean(c));
+    const topicInfo = topicChapterId ? await chapterById(topicChapterId) : null;
+    return {
+      state: ended,
+      summary: {
+        presentCount,
+        startedAt: startedAt.toISOString(),
+        endedAt: now.toISOString(),
+        endsAt: endsAt.toISOString(),
+        chapters,
+        topic: topicInfo
+          ? { chapterId: topicInfo.id, number: topicInfo.number, title: topicInfo.title, source: topicSource ?? "live" }
+          : null,
+      },
+    };
+  } finally {
+    await releaseClosing(state.code);
+  }
+}
+
+/** «Termina lezione»: scollega tutti, scrive fine, argomento e secondi sul blocco, restituisce il riepilogo. */
+export async function terminateLesson(teacher: AulaTeacher, code: string, now: Date) {
+  const state = await loadOwned(teacher, code, now);
+  if (state.status !== "RUNNING") throw new LessonError("SESSION_ENDED", 409);
+  const { summary } = await closeLesson(state, "terminate", now);
+  if (!summary) throw new LessonError("SESSION_ENDED", 409);
+  return summary;
+}
+
+// ── Agenda → lezione aperta (§5.19, §5.5) ───────────────────────────────────
+
+/**
+ * La segreteria cambia argomento o fine in agenda a lezione aperta: vince la sua scelta. Mai un errore verso
+ * l'agenda: se Redis non risponde, la lezione si riallinea alla chiusura (che rilegge il blocco).
+ */
+export async function syncLessonFromAgenda(
+  blockId: string,
+  change: { chapterId?: string | null; endsAt?: Date },
+  now = new Date(),
+): Promise<void> {
+  try {
+    const code = await blockLessonCode(blockId);
+    if (!code) return;
+    const state = await getLessonState(code);
+    if (!state || state.status !== "RUNNING") return;
+    const patch: Partial<LessonState> = {};
+    if (change.chapterId !== undefined) {
+      patch.topicChapterId = change.chapterId;
+      patch.topicSource = change.chapterId ? "chosen" : null;
+      patch.topicSince = change.chapterId ? now.getTime() : null;
+    }
+    if (change.endsAt && change.endsAt.getTime() !== state.endsAt) {
+      patch.endsAt = change.endsAt.getTime();
+      patch.plannedEndsAt = change.endsAt.getTime();
+    }
+    if (Object.keys(patch).length) await patchLessonState(code, patch, now.getTime());
+  } catch (error) {
+    console.error("[aula-lesson] sync dall'agenda non riuscito", error);
+  }
+}
+
+/** La lezione eliminata dall'agenda mentre è aperta: Aula chiude la sessione e scollega tutti (§5.5). */
+export async function endLessonForDeletedBlock(blockId: string, now = new Date()): Promise<void> {
+  try {
+    const code = await blockLessonCode(blockId);
+    if (!code) return;
+    const state = await getLessonState(code);
+    if (!state || state.status !== "RUNNING") return;
+    await markLessonEnded(code, now.getTime());
+  } catch (error) {
+    console.error("[aula-lesson] chiusura per blocco eliminato non riuscita", error);
+  }
+}
