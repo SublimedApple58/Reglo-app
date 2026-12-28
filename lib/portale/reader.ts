@@ -405,9 +405,11 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   const { chromium } = await import("@playwright/test");
   let context: BrowserContext;
   let browser: Awaited<ReturnType<typeof chromium.launch>> | null = null;
-  // Sul Portale vero: visibile (headful), così è un Chromium normale (niente «HeadlessChrome» in `sec-ch-ua`,
-  // Tiziano 28/12). Sul finto in locale: headless, così i test restano veloci e senza finestre.
-  const headless = origin !== PORTALE_ORIGIN;
+  // Headless/headful = interruttore (Tiziano, 28/12): DEFAULT HEADLESS (su Railway è più semplice), headful
+  // solo sul vero con PORTALE_HEADFUL=1. In entrambi i casi ONESTO: nessuna maschera dello UA (headless
+  // dichiara «HeadlessChrome», ed è la verità). Il finto in locale resta sempre headless (test veloci).
+  const headful = origin === PORTALE_ORIGIN && process.env.PORTALE_HEADFUL === "1";
+  const headless = !headful;
   if (opts.profileDir) {
     fs.mkdirSync(opts.profileDir, { recursive: true });
     context = await chromium.launchPersistentContext(opts.profileDir, { headless, ...ctxOptions });

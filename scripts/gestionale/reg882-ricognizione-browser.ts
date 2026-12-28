@@ -77,6 +77,9 @@ async function main() {
   const args = process.argv.slice(2);
   const oi = args.indexOf("--origin");
   const origin = oi >= 0 ? args[oi + 1] : undefined;
+  // Interruttore headless/headful (Tiziano, 28/12): default headless; headful solo col flag --headful
+  // (o PORTALE_HEADFUL=1). Lo legge openPortaleBrowser in reader.ts.
+  if (args.includes("--headful")) process.env.PORTALE_HEADFUL = "1";
   const finto = Boolean(origin);
   if (finto && !/^http:\/\/127\.0\.0\.1:\d+$/.test(origin!)) throw new Error("--origin vale solo per il Portale finto su 127.0.0.1");
   if (fs.existsSync(CONTROL_FILE)) throw new Error(`C'è già un browser della ricognizione (${CONTROL_FILE}): mai due insieme.`);
