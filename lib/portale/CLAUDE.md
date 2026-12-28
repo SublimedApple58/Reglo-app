@@ -47,6 +47,7 @@ Ricognizioni del Portale vero: `~/Developer/reglo/plans/gestionale/ricognizione/
     - se le due sono diverse o mancano entrambe, si ferma. Non crea mai una chiave nuova, perché renderebbe illeggibili le credenziali salvate.
     - La chiave non si stampa mai.
     - Gli script `reg882-portale-*.ts` leggono `.env.local`: dopo un worktree ricreato, prima si lancia `reg882-dev.sh`;
+  - utente e password del Portale stanno anche nel Portachiavi (`reglo-portale-utente-reg882`, `reglo-portale-password-reg882`, account `portale`). `scripts/gestionale/reg882-credenziali-da-portachiavi.ts` li salva nel DB dev come la pagina Impostazioni › Portale (`savePortaleCredential`, PIN escluso). `reg882-dev.sh` lo lancia con `--se-serve`, che scrive solo se la riga manca o non si decifra;
   - il PIN sta solo in memoria o nel Portachiavi;
   - al primo «credenziali errate» ci si ferma (`stop-credenziali`).
 - Ritmo:

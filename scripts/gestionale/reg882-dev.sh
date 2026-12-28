@@ -53,6 +53,14 @@ unset DA_ENV DA_PC
 
 [ -e .env.dev ] || { echo "Manca .env.dev (symlink relativo a ../../reglo/.env.dev)." >&2; exit 1; }
 
+# Credenziali del Portale: se nel DB dev mancano o non si decifrano, si
+# rimettono dal Portachiavi (utente e password, mai il PIN). Mai stampate.
+if security find-generic-password -s reglo-portale-password-reg882 -a portale >/dev/null 2>&1; then
+  DOTENV_CONFIG_PATH=.env.dev NODE_OPTIONS=--require=dotenv/config npx ts-node --transpile-only \
+    --compiler-options '{"module":"commonjs","moduleResolution":"node","target":"ES2021","esModuleInterop":true}' \
+    scripts/gestionale/reg882-credenziali-da-portachiavi.ts --se-serve 2>&1 | grep -v dotenv || true
+fi
+
 if lsof -nP -iTCP:"$PORTA" -sTCP:LISTEN >/dev/null 2>&1; then
   echo "Qualcosa è già in ascolto su :$PORTA: non lo tocco."
   exit 0
