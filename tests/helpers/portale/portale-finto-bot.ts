@@ -125,16 +125,25 @@ const SITUAZIONE: { esame: "TEORIA" | "GUIDA"; abil: string; candidati: string[]
   { esame: "GUIDA", abil: "B", candidati: [["99XX000005", "ESEMPIO", "EPSILON", "XMPEPS93A01L219X", "04/11/2026", "04/05/2027", "B", "GUIDA"]] },
 ];
 
+const SC = "richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean";
+
 function situazione(ctx: BotFintoCtx): BotFintoRisposta {
   const b = ctx.body;
+  // [VERO 28/12 11:35] Con PRENOTATI, dopo la prima Ricerca: date della sessione e Tipo Esame QUIZ/GUIDA/ORALE/SCRITTO,
+  // niente Stato Richiesta.
+  const prenotati = b?.get(`${SC}.indicatoreStatoCandidati`) === "PRENOTATI";
+  const altriPrenotati = `
+    ${riga("Data Sess. (da)", testo(`${SC}.dataFrom`, b?.get(`${SC}.dataFrom`) ?? ""))}
+    ${riga("Data Sess. (a)", testo(`${SC}.dataTo`, b?.get(`${SC}.dataTo`) ?? ""))}
+    ${riga("Tipo Esame", tendina(`${SC}.indicatoreTipoProvaEsame`, ["QUIZ", "GUIDA", "ORALE", "SCRITTO"], b?.get(`${SC}.indicatoreTipoProvaEsame`) ?? undefined))}`;
   const filtri = `<table>
     ${riga("Tipo Sessione", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoSessione", ["Selezionare", "CONSEGUIMENTO"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoSessione") ?? undefined))}
     ${riga("Conseguimento Esame", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreConseguimentoEsame", ["Selezionare", "PATENTE", "CQC"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreConseguimentoEsame") ?? undefined))}
     ${riga("Ufficio Prov.", testo("uff", "TO", true))}
     ${riga("Stato Candidati", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoCandidati", ["Selezionare", "DA PRENOTARE", "PRENOTATI"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoCandidati") ?? undefined, `onchange="document.getElementById('altri').style.display=''"`))}
-    <tbody id="altri" style="${b ? "" : "display:none"}">
+    <tbody id="altri" style="${b ? "" : "display:none"}">${prenotati ? altriPrenotati : `
     ${riga("Stato Richiesta", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta", ["ATTIVA", "SCADUTA"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta") ?? undefined))}
-    ${riga("Tipo Esame", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare", ["TEORIA", "GUIDA"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare") ?? undefined))}
+    ${riga("Tipo Esame", tendina("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare", ["TEORIA", "GUIDA"], b?.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare") ?? undefined))}`}
     </tbody></table>`;
   if (b?.has("action:SelectSituazioneCandidati_viewElementSituazioneCandidati")) {
     const sel = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.selectRowId");
@@ -154,12 +163,24 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
   let risultati = "";
   if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati") && ctx.opzioni.messaggioIgnoto)
     risultati = `<div class="errorMessage">Elaborazione interrotta per il candidato ESEMPIO ALFA (XMPLFA90A01L219X): codice anomalia 77</div>`;
-  else if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")) {
+  else if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati") && prenotati) {
+    // [VERO 28/12] senza date: testo semplice; GUIDA ±7/±30: nessun dato. QUIZ con un gruppo [FINTO: righe mai viste].
+    const tipoP = b.get(`${SC}.indicatoreTipoProvaEsame`) ?? "";
+    if (!b.get(`${SC}.dataFrom`) || !b.get(`${SC}.dataTo`)) risultati = `<p>I campi ''Data Sess. (da)'' e ''Data Sess. (a)'' sono obbligatori</p>`;
+    else if (tipoP !== "QUIZ") risultati = nessunDato;
+    else {
+      const g = SITUAZIONE[0];
+      risultati = `<form method="post" action="${SUPE_BOT.situazioneDettaglio}"><input type="hidden" name="tipoEsame" value="TEORIA">${tabella(
+        ["Sel.", "Uff. Prov.", "Autoscuola", "Tipo Esame", "Abilitazione Richiesta", "Nr. Candidati", "Stato Candidati"],
+        [[`<input type="radio" name="${SC}.selectRowId" value="0">`, "TO", "TO0000", "QUIZ", g.abil, "1", "PRENOTATI"]],
+      )}${invio("action:SelectSituazioneCandidati_viewElementSituazioneCandidati", "Dettaglio")}</form>`;
+    }
+  } else if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati")) {
     const tipo = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreTipoProvaEsameDaPrenotare") ?? "TEORIA";
     const statoC = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoCandidati") ?? "";
     const scadute = b.get("richiestaEmissioneDocumentoAbilitazioneEPView.situazioneCandidatiBean.indicatoreStatoRichiesta") === "SCADUTA";
-    // PRENOTATI: un gruppo solo (TEORIA B, 1 candidato) [FINTO]; Stato Richiesta SCADUTA: nessun dato [FINTO].
-    const gruppi = scadute ? [] : statoC === "PRENOTATI" ? SITUAZIONE.filter((g) => g.esame === tipo).slice(0, 1).map((g) => ({ ...g, candidati: g.candidati.slice(0, 1) })) : SITUAZIONE.filter((g) => g.esame === tipo);
+    // Stato Richiesta SCADUTA: nessun dato [FINTO].
+    const gruppi = scadute ? [] : SITUAZIONE.filter((g) => g.esame === tipo);
     risultati = gruppi.length
       ? `<form method="post" action="${SUPE_BOT.situazioneDettaglio}"><input type="hidden" name="tipoEsame" value="${tipo}">
         ${tabella(

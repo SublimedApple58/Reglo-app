@@ -471,10 +471,17 @@ describe("bot, pagine e campi ricogniti che mancavano (piano 016, fase 3)", () =
     if (!x.ok) expect(JSON.stringify({ ...x.escalation, catturaPng: null })).not.toMatch(/ISTRUTTORE UNO|99XX000001/);
   });
 
-  it("Situazione Candidati con Stato Richiesta: PRENOTATI, ATTIVA; SCADUTA = nessun gruppo", async () => {
+  it("Situazione Candidati: PRENOTATI con le date obbligatorie [VERO 28/12]; SCADUTA = nessun gruppo", async () => {
     const { s } = await setup();
-    const p = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "TEORIA", statoRichiesta: "ATTIVA" }));
+    const oggi = new Date();
+    const da = new Date(oggi.getTime() - 30 * 86_400_000);
+    const a = new Date(oggi.getTime() + 30 * 86_400_000);
+    const p = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "QUIZ", da, a }));
     expect(p.ok && p.valore.map((g) => [g.abilitazione, g.candidati, g.stato])).toEqual([["B", 1, "PRENOTATI"]]);
+    // Le date compaiono dopo una prima ricerca (testo «sono obbligatori»): due ricerche, entrambe letture.
+    expect(p.postPassati.filter((x) => /pagingSituazioneCandidati/.test(x))).toHaveLength(2);
+    const g = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da, a }));
+    expect(g.ok && g.valore).toEqual([]);
     const sc = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA", statoRichiesta: "SCADUTA" }));
     expect(sc.ok && sc.valore).toEqual([]);
   });

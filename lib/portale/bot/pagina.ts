@@ -332,6 +332,11 @@ export async function compila(ctx: BotCtx, etichetta: string, valore: string, pa
  * (Portale dei pagamenti [VERO 24/12]). Campi a sola lettura con calendario: valore scritto via
  * script con l'evento `change` [FINTO].
  */
+/** C'è un campo con questa etichetta nella pagina? (Nessun clic, nessun valore letto.) */
+export async function campoPresente(ctx: BotCtx, etichetta: string, n = 1): Promise<boolean> {
+  return (await segnaCampo(ctx.page, etichetta, n)).ok;
+}
+
 export async function scriviData(ctx: BotCtx, etichetta: string, gma: string, passo: string, n = 1) {
   const c = await segnaCampo(ctx.page, etichetta, n);
   if (!c.ok) throw new BotStop("escalation", `${passo}: campo data «${etichetta}» ${c.why}`);

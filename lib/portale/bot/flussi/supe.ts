@@ -7,22 +7,39 @@
  * ripete la prima voce di ogni sezione: per la voce vera si usa la seconda [VERO 24/12].
  */
 import { voceApp } from "../ingresso";
-import { altrePagine, BotStop, campiLetti, clicVoce, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, campiLetti, campoPresente, clicVoce, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
 import { dataPortale, INVII_DEL_BOT } from "../regole";
 
 // ------------------------------------------------------------------ Situazione Candidati
 
-export type FiltriSituazione = {
-  statoCandidati: "DA PRENOTARE" | "PRENOTATI";
-  /** Compare dopo la scelta dello stato [VERO 24/12 20:37]. */
-  tipoEsame?: "TEORIA" | "GUIDA";
-  conseguimento?: "PATENTE" | "CQC";
-  /**
-   * Compare con Tipo Esame dopo la scelta dello stato [VERO 24/12 14:12: voce ATTIVA vista; SCADUTA è la
-   * seconda voce della tendina]. Senza, il Portale tiene la sua predefinita.
-   */
-  statoRichiesta?: "ATTIVA" | "SCADUTA";
-};
+export type FiltriSituazione =
+  | {
+      statoCandidati: "DA PRENOTARE";
+      /** Compare dopo la scelta dello stato [VERO 24/12 20:37]. */
+      tipoEsame?: "TEORIA" | "GUIDA";
+      conseguimento?: "PATENTE" | "CQC";
+      /**
+       * Compare con Tipo Esame dopo la scelta dello stato [VERO 24/12 14:12: voce ATTIVA vista; SCADUTA è la
+       * seconda voce della tendina]. Senza, il Portale tiene la sua predefinita.
+       */
+      statoRichiesta?: "ATTIVA" | "SCADUTA";
+    }
+  | {
+      /**
+       * [VERO 28/12 11:35–11:47] Con PRENOTATI il modulo è diverso: niente «Stato Richiesta», date
+       * «Data Sess. (da)/(a)» OBBLIGATORIE («I campi ''Data Sess. (da)'' e ''Data Sess. (a)'' sono obbligatori»)
+       * e «Tipo Esame» con QUIZ, GUIDA, ORALE, SCRITTO (`indicatoreTipoProvaEsame`). GUIDA ±7 e ±30 giorni:
+       * «Non è presente nessun dato in archivio…». Le righe con PRENOTATI non si sono ancora viste.
+       */
+      statoCandidati: "PRENOTATI";
+      tipoEsame?: "QUIZ" | "GUIDA" | "ORALE" | "SCRITTO";
+      conseguimento?: "PATENTE" | "CQC";
+      da: Date;
+      a: Date;
+    };
+
+/** [VERO 28/12 11:35] Testo del Portale con PRENOTATI e senza date (testo semplice, non un riquadro d'errore). */
+const DATE_SESSIONE_OBBLIGATORIE = /I campi\W+Data Sess\. \(da\)\W+e\W+Data Sess\. \(a\)\W+sono obbligatori/i;
 
 export type GruppoSituazione = { indice: number; ufficio: string; tipoEsame: string; abilitazione: string; candidati: number; stato: string };
 
@@ -34,8 +51,22 @@ async function ricercaSituazione(ctx: BotCtx, f: FiltriSituazione): Promise<Grup
   await scegli(ctx, "Tipo Sessione", "CONSEGUIMENTO", "2 filtri");
   await scegli(ctx, "Conseguimento Esame", f.conseguimento ?? "PATENTE", "2 filtri");
   await scegli(ctx, "Stato Candidati", f.statoCandidati, "2 filtri");
-  if (f.statoRichiesta) await scegli(ctx, "Stato Richiesta", f.statoRichiesta, "2 filtri");
-  if (f.tipoEsame) await scegli(ctx, "Tipo Esame", f.tipoEsame, "2 filtri");
+  if (f.statoCandidati === "PRENOTATI") {
+    // [VERO 28/12 11:35] Le date si sono viste solo dopo una prima Ricerca, insieme al testo delle date
+    // obbligatorie. Se non ci sono: UNA ricerca (lettura), si controlla quel testo, poi si compila.
+    if (!(await campoPresente(ctx, "Data Sess. (da)"))) {
+      await invia(ctx, "Ricerca", INVII_DEL_BOT.situazioneRicerca, "2 ricerca senza date");
+      const testo = await ctx.page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
+      if (!DATE_SESSIONE_OBBLIGATORIE.test(testo) || !(await campoPresente(ctx, "Data Sess. (da)")))
+        throw new BotStop("escalation", "2: con PRENOTATI non compaiono le date della sessione");
+    }
+    await scriviData(ctx, "Data Sess. (da)", dataPortale(f.da), "2 filtri");
+    await scriviData(ctx, "Data Sess. (a)", dataPortale(f.a), "2 filtri");
+    if (f.tipoEsame) await scegli(ctx, "Tipo Esame", f.tipoEsame, "2 filtri");
+  } else {
+    if (f.statoRichiesta) await scegli(ctx, "Stato Richiesta", f.statoRichiesta, "2 filtri");
+    if (f.tipoEsame) await scegli(ctx, "Tipo Esame", f.tipoEsame, "2 filtri");
+  }
   await invia(ctx, "Ricerca", INVII_DEL_BOT.situazioneRicerca, "2 ricerca");
   const e = await esitoRicerca(ctx, "2 ricerca");
   if (e.vuota) return [];
