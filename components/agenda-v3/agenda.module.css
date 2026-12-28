@@ -364,6 +364,13 @@
 .muted {
   color: var(--ink2);
 }
+/* REG-1009: riga grigia sotto un campo (es. «La nota la vedono anche gli allievi») */
+.fieldHint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink2);
+}
 .small {
   display: block;
   font-size: 14px;

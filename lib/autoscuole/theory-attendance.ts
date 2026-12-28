@@ -178,13 +178,48 @@ export async function readTheoryLessonAttendance(companyId: string, blockId: str
   };
 }
 
+export type TheoryLessonChapter = { id: string; chapterNumber: number; title: string };
+export type StudentTheoryLessonAulaQuiz = { sessionId: string; correctCount: number; totalQuestions: number };
+
 export type StudentTheoryLesson = {
   blockId: string;
   startsAt: string;
   endsAt: string;
   description: string | null;
   instructor: { id: string; name: string };
+  /** REG-1009: capitolo della lezione (REG-1006), stessa forma del bootstrap dell'agenda. */
+  chapter: TheoryLessonChapter | null;
+  /** REG-1009: il quiz in Aula fatto dall'allievo durante la lezione (l'ultimo), se c'è. */
+  aulaQuiz: StudentTheoryLessonAulaQuiz | null;
 };
+
+const chapterSelect = { select: { id: true, chapterNumber: true, description: true } } as const;
+
+function toChapter(c: { id: string; chapterNumber: number; description: string } | null): TheoryLessonChapter | null {
+  return c ? { id: c.id, chapterNumber: c.chapterNumber, title: c.description.trim() } : null;
+}
+
+/**
+ * REG-1009 — abbina a ogni lezione il quiz in Aula (`QuizSession` mode `AULA`, chiusa) dell'allievo
+ * iniziato tra `startsAt − 15 min` e `endsAt`; se più d'uno, l'ultimo. La sessione non registra il
+ * docente: basta la finestra, l'allievo non può essere in due lezioni nello stesso momento.
+ */
+export function matchAulaQuizzes<L extends { startsAt: Date; endsAt: Date }>(
+  lessons: L[],
+  sessions: { id: string; startedAt: Date; correctCount: number; totalQuestions: number }[],
+): (StudentTheoryLessonAulaQuiz | null)[] {
+  return lessons.map((l) => {
+    const from = l.startsAt.getTime() - AULA_PROPOSAL_LEAD_MS;
+    const to = l.endsAt.getTime();
+    let best: (typeof sessions)[number] | null = null;
+    for (const s of sessions) {
+      const t = s.startedAt.getTime();
+      if (t < from || t > to) continue;
+      if (!best || t > best.startedAt.getTime()) best = s;
+    }
+    return best ? { sessionId: best.id, correctCount: best.correctCount, totalQuestions: best.totalQuestions } : null;
+  });
+}
 
 /** Le presenze confermate di un allievo, dalla più recente. */
 export async function listStudentTheoryAttendance(companyId: string, studentId: string): Promise<StudentTheoryLesson[]> {
@@ -198,18 +233,83 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
           endsAt: true,
           description: true,
           instructor: { select: { id: true, name: true } },
+          chapter: chapterSelect,
         },
       },
     },
     orderBy: { block: { startsAt: "desc" } },
     take: 500,
   });
-  return rows.map(({ block }) => ({
+  const blocks = rows.map((r) => r.block);
+  let quizzes: (StudentTheoryLessonAulaQuiz | null)[] = blocks.map(() => null);
+  if (blocks.length) {
+    const minStart = Math.min(...blocks.map((b) => b.startsAt.getTime())) - AULA_PROPOSAL_LEAD_MS;
+    const maxEnd = Math.max(...blocks.map((b) => b.endsAt.getTime()));
+    const sessions = await prisma.quizSession.findMany({
+      where: {
+        companyId,
+        studentId,
+        mode: "AULA",
+        status: "completed",
+        startedAt: { gte: new Date(minStart), lte: new Date(maxEnd) },
+      },
+      select: { id: true, startedAt: true, correctCount: true, totalQuestions: true },
+      take: 1000,
+    });
+    quizzes = matchAulaQuizzes(blocks, sessions);
+  }
+  return blocks.map((block, i) => ({
     blockId: block.id,
     startsAt: block.startsAt.toISOString(),
     endsAt: block.endsAt.toISOString(),
     description: block.description,
     instructor: { id: block.instructor.id, name: block.instructor.name },
+    chapter: toChapter(block.chapter ?? null),
+    aulaQuiz: quizzes[i] ?? null,
+  }));
+}
+
+export const UPCOMING_THEORY_WINDOW_DAYS = 30;
+export const UPCOMING_THEORY_LIMIT = 20;
+
+export type UpcomingTheoryLesson = {
+  blockId: string;
+  startsAt: string;
+  endsAt: string;
+  description: string | null;
+  instructor: { id: string; name: string };
+  chapter: TheoryLessonChapter | null;
+  /** Il blocco non ha ancora un luogo: sempre null finché non arriva `locationId`. */
+  location: { id: string; name: string } | null;
+};
+
+/**
+ * REG-1009 — le prossime lezioni teoriche dell'autoscuola (intera, non la sede): in corso o che
+ * iniziano entro 30 giorni, dalla più vicina, massimo 20.
+ */
+export async function listUpcomingTheoryLessons(companyId: string, now: Date = new Date()): Promise<UpcomingTheoryLesson[]> {
+  const until = new Date(now.getTime() + UPCOMING_THEORY_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+  const blocks = await prisma.autoscuolaInstructorBlock.findMany({
+    where: { companyId, reason: THEORY_LESSON_REASON, endsAt: { gte: now }, startsAt: { lte: until } },
+    select: {
+      id: true,
+      startsAt: true,
+      endsAt: true,
+      description: true,
+      instructor: { select: { id: true, name: true } },
+      chapter: chapterSelect,
+    },
+    orderBy: [{ startsAt: "asc" }, { id: "asc" }],
+    take: UPCOMING_THEORY_LIMIT,
+  });
+  return blocks.map((b) => ({
+    blockId: b.id,
+    startsAt: b.startsAt.toISOString(),
+    endsAt: b.endsAt.toISOString(),
+    description: b.description,
+    instructor: { id: b.instructor.id, name: b.instructor.name },
+    chapter: toChapter(b.chapter ?? null),
+    location: null,
   }));
 }
 

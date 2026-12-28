@@ -5,6 +5,7 @@ import { prisma } from "@/db/prisma";
 import { isOwnerMember, isStaffMember, isStudentMember, ROLE_FORBIDDEN_MESSAGE } from "@/lib/autoscuole/access";
 import {
   listStudentTheoryAttendance,
+  listUpcomingTheoryLessons,
   readTheoryLessonAttendance,
   replaceTheoryAttendance,
   THEORY_LESSON_REASON,
@@ -85,6 +86,20 @@ export async function getMyTheoryAttendance() {
     }
     const lessons = await listStudentTheoryAttendance(membership.companyId, membership.userId);
     return { success: true as const, data: { count: lessons.length, lessons } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+/** REG-1009 — l'allievo: le prossime lezioni teoriche della sua autoscuola (30 giorni, max 20). */
+export async function getMyUpcomingTheoryLessons() {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStudentMember(membership)) {
+      return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    }
+    const lessons = await listUpcomingTheoryLessons(membership.companyId);
+    return { success: true as const, data: { lessons } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }

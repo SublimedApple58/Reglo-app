@@ -20,7 +20,7 @@ import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
 import { TimeAndDuration, dayLabel } from "./WhenFields";
 import { StudentPicker } from "./NewOthers";
-import { PickList, StepBack, TextStep, fail, noteLabel, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
+import { PickList, StepBack, TextStep, THEORY_NOTE_HINT, fail, noteLabel, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
 import { cachedTheoryAttendance, loadTheoryAttendance, presentLabel, setTheoryAttendance, theoryStudentList } from "./theory-attendance";
 import { ChapterStep, ChapterValue, loadTheoryChapters, useTheoryChapters, type TheoryChapter } from "./theory-chapter";
 
@@ -180,7 +180,7 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
         </div>
       </>
     );
-  else if (sub === "nota") body = <TextStep title="Nota" value={curDesc} onChange={setDesc} onBack={() => setSub(null)} />;
+  else if (sub === "nota") body = <TextStep title="Nota" value={curDesc} onChange={setDesc} onBack={() => setSub(null)} hint={THEORY_NOTE_HINT} />;
   else
     body = (
       <>

@@ -180,17 +180,21 @@ export function StepBack({ onClick }: { onClick: () => void }) {
 }
 
 /** Sotto-pagina di testo dello step 2 (Nota, Descrizione): nel modulo resta una riga. */
-export function TextStep({ title, value, onChange, onBack, maxLength = 500 }: { title: string; value: string; onChange: (v: string) => void; onBack: () => void; maxLength?: number }) {
+export function TextStep({ title, value, onChange, onBack, maxLength = 500, hint }: { title: string; value: string; onChange: (v: string) => void; onBack: () => void; maxLength?: number; hint?: string }) {
   return (
     <>
       <Back onClick={onBack} />
       <h2 className={s.ptitle}>{title}</h2>
       <div className={s.sec} style={{ marginTop: 20 }}>
         <TextArea value={value} maxLength={maxLength} placeholder="Facoltativa" autoFocus onChange={(e) => onChange(e.target.value)} />
+        {hint && <p className={s.fieldHint}>{hint}</p>}
       </div>
     </>
   );
 }
+
+/** REG-1009: la nota di una lezione teorica la leggono gli allievi nell'app. */
+export const THEORY_NOTE_HINT = "La nota la vedono anche gli allievi";
 
 /** Testo corto di una nota nella sua riga. */
 export const noteLabel = (v: string) => {

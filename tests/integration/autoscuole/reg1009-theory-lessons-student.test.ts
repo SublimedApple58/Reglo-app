@@ -1,0 +1,207 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- Prisma finto in memoria: argomenti liberi */
+/**
+ * REG-1009 — lezioni di teoria per l'allievo.
+ *  - GET /api/autoscuole/me/theory-attendance → ogni lezione ha `chapter` e `aulaQuiz` (o null)
+ *  - GET /api/autoscuole/me/theory-lessons/upcoming → lezioni dell'autoscuola in corso o entro
+ *    30 giorni, dalla più vicina, massimo 20, `location` sempre null
+ *  - lo staff riceve 403 su entrambe
+ *
+ * Prisma finto in memoria che rispetta i filtri usati (company, reason, finestra di date,
+ * ordine, take): così il test controlla la query vera, non una risposta preconfezionata.
+ */
+
+const C = "00000000-0000-4000-8000-0000000000c1";
+const OTHER_C = "00000000-0000-4000-8000-0000000000c2";
+const ME = "00000000-0000-4000-8000-0000000000a1";
+const CH3 = { id: "00000000-0000-4000-8000-000000000ch3", chapterNumber: 3, description: "Segnali di pericolo " };
+const INSTR = { id: "00000000-0000-4000-8000-0000000000i1", name: "Mario Rossi" };
+const NOW = new Date("2026-12-28T10:00:00.000Z");
+const H = 3600_000;
+const D = 24 * H;
+
+let membership: Record<string, unknown> = {};
+type Block = { id: string; companyId: string; reason: string | null; startsAt: Date; endsAt: Date; description: string | null; chapterId: string | null };
+const db = { blocks: [] as Block[], attendance: [] as any[], sessions: [] as any[] };
+
+jest.mock("next/server", () => ({
+  NextResponse: { json: (body: unknown, init?: { status?: number }) => ({ status: init?.status ?? 200, body }) },
+  after: jest.fn(),
+}));
+jest.mock("@/lib/utils", () => ({ formatError: (e: unknown) => String(e), cn: () => "" }));
+jest.mock("@/lib/service-access", () => ({
+  requireServiceAccess: jest.fn(async () => ({ membership })),
+}));
+
+const inRange = (v: Date, r: any) =>
+  (!r?.gte || v.getTime() >= r.gte.getTime()) && (!r?.lte || v.getTime() <= r.lte.getTime());
+const shapeBlock = (b: Block) => ({
+  id: b.id,
+  startsAt: b.startsAt,
+  endsAt: b.endsAt,
+  description: b.description,
+  instructor: INSTR,
+  chapter: b.chapterId === CH3.id ? CH3 : null,
+});
+
+jest.mock("@/db/prisma", () => ({
+  prisma: {
+    autoscuolaInstructorBlock: {
+      findMany: jest.fn(async ({ where, take }: any) =>
+        db.blocks
+          .filter(
+            (b) =>
+              b.companyId === where.companyId &&
+              b.reason === where.reason &&
+              inRange(b.endsAt, where.endsAt) &&
+              inRange(b.startsAt, where.startsAt),
+          )
+          .sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime())
+          .slice(0, take)
+          .map(shapeBlock),
+      ),
+    },
+    autoscuolaTheoryAttendance: {
+      findMany: jest.fn(async ({ where }: any) =>
+        db.attendance
+          .filter((a) => a.companyId === where.companyId && a.studentId === where.studentId && a.status === where.status)
+          .map((a) => db.blocks.find((b) => b.id === a.blockId)!)
+          .sort((a, b) => b.startsAt.getTime() - a.startsAt.getTime())
+          .map((b) => ({ block: shapeBlock(b) })),
+      ),
+    },
+    quizSession: {
+      findMany: jest.fn(async ({ where }: any) =>
+        db.sessions.filter(
+          (s) =>
+            s.companyId === where.companyId &&
+            s.studentId === where.studentId &&
+            s.mode === where.mode &&
+            s.status === where.status &&
+            inRange(s.startedAt, where.startedAt),
+        ),
+      ),
+    },
+  },
+}));
+
+import { GET as getAttendance } from "@/app/api/autoscuole/me/theory-attendance/route";
+import { GET as getUpcoming } from "@/app/api/autoscuole/me/theory-lessons/upcoming/route";
+
+const student = { companyId: C, userId: ME, role: "member", autoscuolaRole: "STUDENT" };
+const instructor = { companyId: C, userId: "u-i", role: "member", autoscuolaRole: "INSTRUCTOR" };
+const owner = { companyId: C, userId: "u-o", role: "admin", autoscuolaRole: "OWNER" };
+
+let seq = 0;
+const block = (startOffsetMs: number, extra: Partial<Block> = {}): Block => {
+  const startsAt = new Date(NOW.getTime() + startOffsetMs);
+  const b: Block = {
+    id: `00000000-0000-4000-8000-${String(++seq).padStart(12, "0")}`,
+    companyId: C,
+    reason: "theory_lesson",
+    startsAt,
+    endsAt: new Date(startsAt.getTime() + H),
+    description: null,
+    chapterId: null,
+    ...extra,
+  };
+  db.blocks.push(b);
+  return b;
+};
+
+beforeAll(() => jest.useFakeTimers({ now: NOW, doNotFake: ["nextTick", "setImmediate"] }));
+afterAll(() => jest.useRealTimers());
+beforeEach(() => {
+  db.blocks = [];
+  db.attendance = [];
+  db.sessions = [];
+  seq = 0;
+  membership = student;
+});
+
+describe("GET /me/theory-lessons/upcoming", () => {
+  it("staff → 403", async () => {
+    for (const m of [instructor, owner]) {
+      membership = m;
+      const res: any = await getUpcoming();
+      expect(res.status).toBe(403);
+      expect(res.body.success).toBe(false);
+    }
+  });
+
+  it("finestra: in corso sì, finite no, oltre 30 giorni no; solo lezioni teoriche della propria autoscuola", async () => {
+    const ongoing = block(-30 * 60_000, { chapterId: CH3.id, description: "Portate il libro" });
+    block(-2 * H); // finita (endsAt = now − 1h)
+    const later = block(29 * D);
+    block(31 * D); // oltre la finestra
+    block(1 * D, { reason: null }); // blocco qualsiasi
+    block(1 * D, { reason: "ferie" });
+    block(2 * D, { companyId: OTHER_C }); // altra autoscuola
+
+    const res: any = await getUpcoming();
+    expect(res.status).toBe(200);
+    const lessons = res.body.data.lessons;
+    expect(lessons.map((l: any) => l.blockId)).toEqual([ongoing.id, later.id]);
+    expect(lessons[0]).toEqual({
+      blockId: ongoing.id,
+      startsAt: ongoing.startsAt.toISOString(),
+      endsAt: ongoing.endsAt.toISOString(),
+      description: "Portate il libro",
+      instructor: INSTR,
+      chapter: { id: CH3.id, chapterNumber: 3, title: "Segnali di pericolo" },
+      location: null,
+    });
+    expect(lessons[1].chapter).toBeNull();
+    expect(lessons[1].location).toBeNull();
+  });
+
+  it("massimo 20, dalla più vicina", async () => {
+    for (let i = 25; i >= 1; i--) block(i * D);
+    const res: any = await getUpcoming();
+    const lessons = res.body.data.lessons;
+    expect(lessons).toHaveLength(20);
+    const starts = lessons.map((l: any) => Date.parse(l.startsAt));
+    expect(starts).toEqual([...starts].sort((a, b) => a - b));
+    expect(starts[0]).toBe(NOW.getTime() + 1 * D);
+  });
+});
+
+describe("GET /me/theory-attendance", () => {
+  it("staff → 403", async () => {
+    membership = instructor;
+    const res: any = await getAttendance();
+    expect(res.status).toBe(403);
+  });
+
+  it("capitolo valorizzato o null; quiz in aula abbinato alla finestra della lezione", async () => {
+    const withChapter = block(-3 * D, { chapterId: CH3.id });
+    const without = block(-1 * D);
+    for (const b of [withChapter, without]) db.attendance.push({ companyId: C, studentId: ME, status: "present", blockId: b.id });
+    const sess = (startedAt: Date, extra: Record<string, unknown> = {}) =>
+      db.sessions.push({
+        id: `00000000-0000-4000-8000-0000000s${String(db.sessions.length).padStart(4, "0")}`,
+        companyId: C,
+        studentId: ME,
+        mode: "AULA",
+        status: "completed",
+        correctCount: 9,
+        totalQuestions: 10,
+        startedAt,
+        ...extra,
+      });
+    // due quiz nella lezione col capitolo: vince l'ultimo; uno 10 min prima dell'inizio vale
+    sess(new Date(withChapter.startsAt.getTime() - 10 * 60_000), { correctCount: 5 });
+    sess(new Date(withChapter.startsAt.getTime() + 20 * 60_000), { correctCount: 9 });
+    // fuori dalla finestra della seconda lezione: non si abbina
+    sess(new Date(without.startsAt.getTime() - 30 * 60_000));
+
+    const res: any = await getAttendance();
+    expect(res.status).toBe(200);
+    const { count, lessons } = res.body.data;
+    expect(count).toBe(2);
+    expect(lessons.map((l: any) => l.blockId)).toEqual([without.id, withChapter.id]);
+    expect(lessons[0].chapter).toBeNull();
+    expect(lessons[0].aulaQuiz).toBeNull();
+    expect(lessons[1].chapter).toEqual({ id: CH3.id, chapterNumber: 3, title: "Segnali di pericolo" });
+    expect(lessons[1].aulaQuiz).toEqual({ sessionId: db.sessions[1].id, correctCount: 9, totalQuestions: 10 });
+  });
+});

@@ -105,6 +105,7 @@ import {
   type Boot,
   type PanelContent,
   BLOCK_REASONS,
+  THEORY_NOTE_HINT,
 } from "./panel-kit";
 import { StudentPicker } from "./NewOthers";
 import { useTheoryLesson } from "./TheoryLessonPanel";
@@ -1476,6 +1477,7 @@ function useBlock(ctx: Ctx | null): PanelContent | null {
       <div className={s.sec}>
         <p className={s.lbl}>Nota</p>
         <TextArea value={curDesc} maxLength={500} placeholder="Facoltativa" onChange={(e) => setDesc(e.target.value)} />
+        {isTheory && <p className={s.fieldHint}>{THEORY_NOTE_HINT}</p>}
       </div>
       {err && <p className={s.err}>{err}</p>}
     </>

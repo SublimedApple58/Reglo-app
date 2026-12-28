@@ -37,7 +37,7 @@ import { DayRange, EXAM_DURATIONS, RepeatPick, StepDetails, TimeAndDuration, day
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { ChapterStep, ChapterValue, loadTheoryChapters, useTheoryChapters, type TheoryChapter } from "./theory-chapter";
-import { Back, BLOCK_REASONS, ChoiceStep, StepBack, TextStep, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
+import { Back, BLOCK_REASONS, ChoiceStep, StepBack, TextStep, THEORY_NOTE_HINT, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
   boot: Boot;
@@ -808,7 +808,7 @@ export function useNewTheory(c: OtherCtx | null): PanelContent | null {
         </div>
       </>
     );
-  else if (sub === "nota") body = <TextStep title="Nota" value={desc} onChange={setDesc} onBack={() => setSub(null)} />;
+  else if (sub === "nota") body = <TextStep title="Nota" value={desc} onChange={setDesc} onBack={() => setSub(null)} hint={THEORY_NOTE_HINT} />;
   else
     body = (
       <>
