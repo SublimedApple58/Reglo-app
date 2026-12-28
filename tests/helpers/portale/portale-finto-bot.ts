@@ -559,7 +559,21 @@ export function botRoute(ctx: BotFintoCtx): BotFintoRisposta | null {
   // Ogni POST di scrittura arrivato al finto è un errore del bot (la rete dovrebbe bloccarlo prima).
   if (method === "POST" && ctx.body) {
     for (const k of ctx.body.keys()) {
-      if (/^action:(Create_|Select_viewEditingElement|ViewFacsimileEmessa_|Select_viewElement$|Select_newRecuperoCredito|Select_creaAnteprima|SelectCandidato_|Select_viewDetailVerbale)/.test(k)) {
+      // [VERO 28/12 10:56] «Visualizza» di Prenotazione → Gestione apre «Dettaglio Prenotazione Patente
+      // Duplicato/Riclassificazione» (stesso indirizzo `Read_paging.action`) con «Chiudi», «Genera pdf TT2112»
+      // (`Visualizza_stampaDocumentoAgenzia`) e «Anteprima» (`Update_creaAnteprima`). Il bot non ci va mai: resta
+      // una trappola (annotata in `scritture`), ma risponde con la pagina vera e non con un errore.
+      if (k === "action:Select_viewElement" && path.startsWith("/RichiestaPatenti/prenotazionePatente/")) {
+        ctx.scritture.push(k);
+        return {
+          status: 200,
+          html: pagina(
+            "Dettaglio Prenotazione Patente",
+            `<h2>Dettaglio Prenotazione Patente Duplicato/Riclassificazione</h2><h3>Dati pagamento</h3><h3>Marca Operativa e Stato</h3><h3>Dati Richiesta</h3><h3>Dati Anagrafici</h3><h3>Dati Medici</h3><form method="post" action="Read_paging.action"><input type="submit" name="action:Read_backToSearchPage" value="Chiudi"><input type="submit" name="action:Visualizza_stampaDocumentoAgenzia" value="Genera pdf TT2112"><input type="submit" name="action:Update_creaAnteprima" value="Anteprima"></form>`,
+          ),
+        };
+      }
+      if (/^action:(Create_|Update_|Visualizza_stampa|Select_viewEditingElement|ViewFacsimileEmessa_|Select_viewElement$|Select_newRecuperoCredito|Select_creaAnteprima|SelectCandidato_|Select_viewDetailVerbale)/.test(k)) {
         ctx.scritture.push(k);
         return { status: 500, html: pagina("Errore", "<p>Il finto non scrive</p>") };
       }

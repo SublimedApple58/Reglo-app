@@ -78,8 +78,11 @@ describe("link vietati", () => {
 
 describe("invii del bot", () => {
   it("solo quelli dell'elenco, mai Conferma o Visualizza", () => {
+    // [VERO 28/12] Tasti del dettaglio dietro «Visualizza»: anche questi vietati.
+    expect(tastoVietato("Genera pdf TT2112")).toBe(true);
+    expect(tastoVietato("Anteprima")).toBe(true);
     for (const n of Object.values(INVII_DEL_BOT)) expect(invioAmmesso(n)).toBe(true);
-    for (const n of ["action:Create_saveNewElement", "action:Select_viewElement", "action:Select_viewEditingElement", "action:SelectCandidato_viewElementCandidato", "action:Select_newRecuperoCredito"])
+    for (const n of ["action:Create_saveNewElement", "action:Select_viewElement", "action:Select_viewEditingElement", "action:SelectCandidato_viewElementCandidato", "action:Select_newRecuperoCredito", "action:Visualizza_stampaDocumentoAgenzia", "action:Update_creaAnteprima"])
       expect(invioAmmesso(n)).toBe(false);
   });
 });

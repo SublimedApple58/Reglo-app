@@ -28,7 +28,7 @@ export const TASTI_VIETATI: readonly RegExp[] = [
   /^modifica/i,
   /anteprima/i, // «Anteprima Patente» (creaAnteprima)
   /nuovo rec\.? credito|rec\. credito/i,
-  /^visualizza$/i, // Prenotazione → Gestione «Visualizza» (TT2112): solo con un via apposito
+  /^visualizza$/i, // Prenotazione → Gestione «Visualizza»: apre il dettaglio con «Genera pdf TT2112» [VERO 28/12 10:56]; solo con un via apposito
   /esporta|excel|pdf|scarica/i,
   /aggiungi|carrello/i,
   /riscatta|adesione|voucher/i,
@@ -82,6 +82,8 @@ export const INVII_DEL_BOT = {
 } as const;
 
 /** Invii che il bot NON fa mai: se il codice li cercasse, si ferma (difesa in più oltre alla rete). */
+// [VERO 28/12 10:56] Nel dettaglio di «Visualizza»: «Genera pdf TT2112» = `Visualizza_stampaDocumentoAgenzia`
+// (coperto da «stampa»), «Anteprima» = `Update_creaAnteprima` (coperto da «Update_»).
 export const INVII_VIETATI = /^action:(Create_|Update_|Delete_|Insert|.*save|.*Save|.*stampa|.*Stampa|.*crea|.*Crea|Select_viewElement$|Select_newRecuperoCredito|Select_viewEditingElement|SelectCandidato_)/;
 
 export function invioAmmesso(nome: string): boolean {
