@@ -12,19 +12,67 @@
  *    credenziali da sistemare;
  * 4. l'esito decide: fatta, riprogrammata con le attese a scalare, ferma, da sistemare.
  *
- * Fase 2: solo LETTURE. Le scritture (verifica prima di ogni nuovo tentativo, `unknown` → lettura di
- * verifica, mai doppioni) arrivano con la fase 3: fino ad allora `accoda` le rifiuta.
+ * Letture (fase 2) e SCRITTURE (fase 3). Regole delle scritture (piano 018 §3), sempre:
+ * - una scrittura non si rifà MAI senza una verifica: ogni tentativo dopo il primo comincia con una
+ *   lettura di verifica sul Portale («è già arrivata?»); se la verifica non riesce, niente invio;
+ * - esito incerto dopo «Conferma» (o un errore qualsiasi a invio forse partito) → `da-verificare`: da lì
+ *   il tentativo dopo è una verifica, mai un invio, finché la verifica non dice «non fatta»;
+ * - prima di inviare si ricontrolla che i dati in Reglo siano ancora quelli confermati (`dataHash`);
+ *   se sono cambiati ci si ferma e si richiede la conferma;
+ * - mai due scritture della stessa pratica (autoscuola + tipo + allievo) in volo;
+ * - pagamento incerto e non verificabile per un giorno: resta sospeso e si avvisa il titolare.
  * L'interruttore generale è la fase 4.
  */
 import type { CodiceEsito } from "@/lib/portale/bot/esiti";
 import { chiaveOperazione } from "@/lib/portale/coda/chiave";
-import { AVVISO, comportamento, entroOrario, eUrgente, prossimoTentativo, type StatoFinale } from "@/lib/portale/coda/famiglie";
-import { ChiaveOccupata, type CodaRepo, type Operazione, type StatoOperazione } from "@/lib/portale/coda/repo";
+import { ATTESA_MAX_MINUTI, AVVISO, comportamento, dentroOrario, entroOrario, eUrgente, MARGINE, prossimoTentativo, type StatoFinale } from "@/lib/portale/coda/famiglie";
+import { ChiaveOccupata, type CodaRepo, type Operazione, type PrendibileDa, type StatoOperazione } from "@/lib/portale/coda/repo";
 
 /** Esito di un tentativo: il codice viene dal catalogo `bot/esiti.ts`. */
 export type EsitoTentativo = { ok: true; valore: unknown } | { ok: false; codice: CodiceEsito | string; errore: string };
 
-export type MotivoAvviso = "da-sistemare" | "tetto" | "scaduta" | "troppo-a-lungo";
+export type MotivoAvviso =
+  | "da-sistemare"
+  | "tetto"
+  | "scaduta"
+  | "troppo-a-lungo"
+  /** Il Portale ha rifiutato la scrittura (EP…): il dato va corretto. */
+  | "da-correggere"
+  /** I dati in Reglo sono cambiati dopo la conferma: serve una conferma nuova prima di inviare. */
+  | "dati-cambiati"
+  /** Pagamento dall'esito incerto che non si riesce a verificare da un giorno: resta sospeso. */
+  | "pagamento-sospeso"
+  /** Scrittura forse arrivata che la verifica non sa chiarire (errore nostro o sconosciuto): va guardata a mano. */
+  | "verifica-a-mano";
+
+/** Esito di un INVIO (scrittura). */
+export type EsitoInvio =
+  | { esito: "inviata"; valore: unknown }
+  /** Il Portale l'ha rifiutata con un messaggio (EP…): non si riprova, il dato va corretto. */
+  | { esito: "rifiutata"; errore: string }
+  /** «Conferma» premuta e nessuna risposta chiara: forse è arrivata. Mai un rinvio. */
+  | { esito: "incerta"; errore: string }
+  /** Fermi PRIMA di «Conferma» (login, PIN, app, pagina): sicuramente non partita. Codice del catalogo. */
+  | { esito: "non-partita"; codice: CodiceEsito | string; errore: string };
+
+/** Esito di una VERIFICA (lettura «è arrivata?»). */
+export type EsitoVerifica =
+  | { esito: "fatta"; valore: unknown }
+  | { esito: "non-fatta" }
+  /** La verifica stessa non è riuscita: codice del catalogo. Si riprova la VERIFICA, mai l'invio. */
+  | { esito: "non-verificabile"; codice: CodiceEsito | string; errore: string };
+
+/** Chi esegue davvero le scritture (worker: sessione del Portale; prove: finte). */
+export type Scrittore = {
+  /** Impronta dei dati della scrittura com'è OGGI in Reglo; `null` = la pratica non c'è più. */
+  hashAttuale: (op: Operazione) => Promise<string | null>;
+  invia: (op: Operazione, o: { riprendi: boolean }) => Promise<EsitoInvio>;
+  verifica: (op: Operazione, o: { riprendi: boolean }) => Promise<EsitoVerifica>;
+};
+
+/** Pagamento incerto non verificabile da tanto (piano 018 §3, Tiziano #8): sospeso + avviso. */
+export const PAGAMENTO_SOSPESO_MS = 24 * 60 * 60_000;
+export const TIPI_PAGAMENTO = new Set(["pagamento"]);
 
 export type EsecutoreOpzioni = {
   repo: CodaRepo;
@@ -33,6 +81,8 @@ export type EsecutoreOpzioni = {
    * le credenziali risalvate): la sessione, se ferma, si riprende senza chiudere il browser.
    */
   esegui: (op: Operazione, o: { riprendi: boolean }) => Promise<EsitoTentativo>;
+  /** Scritture: senza, `accoda` le rifiuta. */
+  scrittore?: Scrittore;
   /** Quando il titolare ha salvato l'ultima volta le credenziali (sblocca un account fermo per famiglia C). */
   credenzialiAggiornateAt: (companyId: string) => Promise<Date | null>;
   /** Avviso al titolare: SOLO nel Gestionale (piano 018 §6.5). La campanella arriva con la fase 5. */
@@ -55,9 +105,18 @@ export type RichiestaOperazione = {
   studentId?: string | null;
   dataHash?: string | null;
   requestedById?: string | null;
+  /** Invio collegato (le scritture nascono da un `PortaleSubmission`). */
+  submissionId?: string | null;
   urgente?: boolean;
   scadenza?: Date | null;
 };
+
+/** Una scrittura della stessa pratica, con altri dati, è già in volo. */
+export class ScritturaInVolo extends Error {
+  constructor(readonly opId: string) {
+    super("Per questa pratica c'è già un invio in corso o da verificare.");
+  }
+}
 
 export type RiepilogoGiro = { fuoriOrario: boolean; provate: { id: string; companyId: string; esito: string; stato: StatoOperazione }[]; avvisi: number };
 
@@ -79,14 +138,22 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   };
 
   /**
-   * Mette in coda. Due letture uguali si fondono (si ridà quella che c'è; se la nuova è urgente, diventa
-   * urgente anche quella). Le scritture arrivano con la fase 3.
+   * Mette in coda. Due operazioni uguali (stessa chiave) si fondono: si ridà quella che c'è; se la nuova è
+   * urgente, diventa urgente anche quella. Scrittura: servono allievo e `dataHash`, e una scrittura della
+   * stessa pratica con ALTRI dati già in volo blocca la nuova (`ScritturaInVolo`).
    */
   async function accoda(r: RichiestaOperazione): Promise<{ op: Operazione; fusa: boolean }> {
-    if (r.natura === "scrittura") throw new Error("Scritture in coda: non ancora (piano 018, fase 3).");
+    if (r.natura === "scrittura") {
+      if (!o.scrittore) throw new Error("Scritture in coda: nessuno scrittore collegato.");
+      if (!r.studentId || !r.dataHash) throw new Error("Scrittura in coda: servono allievo e dataHash.");
+    }
     const chiave = chiaveOperazione({ natura: r.natura, tipo: r.tipo, parametri: r.parametri ?? null, studentId: r.studentId, dataHash: r.dataHash });
     const esistente = await repo.attivaConChiave(r.companyId, chiave);
     if (esistente) return { op: await segnaSeUrgente(esistente, r.urgente), fusa: true };
+    if (r.natura === "scrittura") {
+      const inVolo = await repo.scrittureAttive(r.companyId, r.tipo, r.studentId!);
+      if (inVolo.length) throw new ScritturaInVolo(inVolo[0].id);
+    }
     try {
       const op = await repo.inserisci(
         {
@@ -98,6 +165,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
           studentId: r.studentId ?? null,
           dataHash: r.dataHash ?? null,
           requestedById: r.requestedById ?? null,
+          submissionId: r.submissionId ?? null,
           urgente: r.urgente ?? false,
           scadenza: r.scadenza ?? null,
         },
@@ -139,19 +207,18 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   }
 
   /**
-   * All'avvio del worker: le letture rimaste «in corso» da un processo interrotto tornano in coda
-   * (rifare una lettura non cambia niente sul Portale). Non contano come un tentativo in più.
+   * All'avvio del worker, le operazioni rimaste «in corso» da un processo interrotto:
+   * - letture → di nuovo in coda (rifarle non cambia niente sul Portale), senza contare il tentativo;
+   * - scritture → `da-verificare`: l'invio può essere partito, il prossimo tentativo è una verifica.
    */
   async function recuperaInterrotte(): Promise<number> {
     const rimaste = await repo.conStato("in-corso");
-    let n = 0;
     for (const op of rimaste) {
-      if (op.natura !== "lettura") continue; // scritture: fase 3 (verifica, mai rinvio)
-      await repo.aggiorna(op.id, { stato: "in-coda", prossimoTentativo: null, tentativi: Math.max(0, op.tentativi - 1) }, now());
-      n++;
+      if (op.natura === "lettura") await repo.aggiorna(op.id, { stato: "in-coda", prossimoTentativo: null, tentativi: Math.max(0, op.tentativi - 1) }, now());
+      else await repo.aggiorna(op.id, { stato: "da-verificare", prossimoTentativo: null, ultimoEsito: "interrotta" }, now());
     }
-    if (n) log(`riprese ${n} letture interrotte`);
-    return n;
+    if (rimaste.length) log(`riprese ${rimaste.length} operazioni interrotte`);
+    return rimaste.length;
   }
 
   /**
@@ -182,6 +249,8 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   async function avvisiTroppoALungo(t: Date): Promise<number> {
     let n = 0;
     for (const op of await repo.attiveNonAvvisate()) {
+      // Pagamento incerto: l'avviso è uno solo, «sospeso» dopo un giorno di verifiche non riuscite.
+      if (op.stato === "da-verificare" && TIPI_PAGAMENTO.has(op.tipo)) continue;
       const ferma = t.getTime() - op.createdAt.getTime();
       if (ferma >= (eUrgente(op, t) ? AVVISO.urgenteMs : AVVISO.normaleMs)) {
         await avvisa(op, "troppo-a-lungo");
@@ -239,6 +308,129 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     return { esito: String(esito.codice), stato: finita.stato };
   }
 
+  /** Prossima verifica di una scrittura incerta: la scala, poi ogni ~60 min (nessun tetto: non la si perde mai). */
+  const prossimaVerifica = (t: Date, tentativi: number) =>
+    prossimoTentativo(t, tentativi, rnd()) ?? dentroOrario(new Date(t.getTime() + ATTESA_MAX_MINUTI * (1 + (rnd() * 2 - 1) * MARGINE) * 60_000));
+
+  /** Esito «non partita» o verifica non riuscita PRIMA di qualunque invio: come una lettura (famiglie). */
+  async function fallitaPrimaDellInvio(op: Operazione, codice: string, t: Date) {
+    const c = comportamento(codice);
+    const base = { ultimoEsito: codice, ultimaFamiglia: c.famiglia };
+    if (c.riprogramma) {
+      const quando = prossimoTentativo(t, op.tentativi, rnd());
+      if (!quando) {
+        const ferma = await repo.aggiorna(op.id, { ...base, stato: "ferma", prossimoTentativo: null }, t);
+        await avvisa(ferma, "tetto");
+        return { esito: codice, stato: ferma.stato };
+      }
+      if (op.scadenza && quando >= op.scadenza) {
+        const scaduta = await repo.aggiorna(op.id, { ...base, stato: "scaduta", prossimoTentativo: null }, t);
+        await avvisa(scaduta, "scaduta");
+        return { esito: codice, stato: scaduta.stato };
+      }
+      await repo.aggiorna(op.id, { ...base, stato: "in-coda", prossimoTentativo: quando }, t);
+      if (c.fermaAccount) await repo.spostaAzienda(op.companyId, quando, op.id, t);
+      log(`scrittura ${breve(op.id)} riprogrammata (${codice}) alle ${quando.toISOString()}`);
+      return { esito: codice, stato: "in-coda" as const };
+    }
+    const stato = STATO_DI[c.statoFinale ?? "ferma"];
+    const finita = await repo.aggiorna(op.id, { ...base, stato, prossimoTentativo: null }, t);
+    if (stato === "da-sistemare") await avvisa(finita, "da-sistemare");
+    log(`scrittura ${breve(op.id)} ${stato} (${codice})`);
+    return { esito: codice, stato: finita.stato };
+  }
+
+  /**
+   * UN tentativo di una scrittura già presa (`in-corso`). `daStato` = lo stato da cui è stata presa.
+   * Ordine fisso: (1) verifica, se c'è già stato un tentativo; (2) controllo dei dati; (3) UN invio.
+   */
+  async function tentativoScrittura(op: Operazione, daStato: PrendibileDa, giaTentata: boolean, riprendi: boolean) {
+    const s = o.scrittore!;
+    const incerta = daStato === "da-verificare";
+
+    // (1) Mai un nuovo invio senza una verifica.
+    if (incerta || giaTentata) {
+      let v: EsitoVerifica;
+      try {
+        v = await s.verifica(op, { riprendi });
+      } catch (e) {
+        v = { esito: "non-verificabile", codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
+      }
+      const t = now();
+      if (v.esito === "fatta") {
+        const fatta = await repo.aggiorna(op.id, { stato: "fatta", ultimoEsito: "verificata", ultimaFamiglia: null, prossimoTentativo: null }, t);
+        log(`scrittura ${breve(op.id)} trovata sul Portale: fatta, nessun invio`);
+        await o.onFatta?.(fatta, v.valore);
+        return { esito: "verificata", stato: fatta.stato };
+      }
+      if (v.esito === "non-verificabile") {
+        if (!incerta) return fallitaPrimaDellInvio(op, String(v.codice), t); // mai partita: come prima
+        const c = comportamento(v.codice);
+        const base = { ultimoEsito: String(v.codice), ultimaFamiglia: c.famiglia };
+        if (c.riprogramma) {
+          // Si riprova la VERIFICA, mai l'invio.
+          const quando = prossimaVerifica(t, op.tentativi);
+          const resta = await repo.aggiorna(op.id, { ...base, stato: "da-verificare", prossimoTentativo: quando }, t);
+          if (c.fermaAccount) await repo.spostaAzienda(op.companyId, quando, op.id, t);
+          if (TIPI_PAGAMENTO.has(op.tipo) && op.primoTentativoAt && t.getTime() - op.primoTentativoAt.getTime() >= PAGAMENTO_SOSPESO_MS) await avvisa(resta, "pagamento-sospeso");
+          log(`verifica di ${breve(op.id)} non riuscita (${v.codice}): si riprova la verifica alle ${quando.toISOString()}`);
+          return { esito: String(v.codice), stato: resta.stato };
+        }
+        if (c.famiglia === "C") {
+          // Credenziali da sistemare: dopo il nuovo salvataggio torna in coda e il primo passo è di nuovo la verifica.
+          const ferma = await repo.aggiorna(op.id, { ...base, stato: "da-sistemare", prossimoTentativo: null }, t);
+          await avvisa(ferma, "da-sistemare");
+          return { esito: String(v.codice), stato: ferma.stato };
+        }
+        // Verifica che il bot non sa fare (D): la scrittura forse è arrivata; la guarda una persona.
+        const ferma = await repo.aggiorna(op.id, { ...base, stato: "ferma", prossimoTentativo: null }, t);
+        await avvisa(ferma, "verifica-a-mano");
+        log(`verifica di ${breve(op.id)} da fare a mano (${v.codice})`);
+        return { esito: String(v.codice), stato: ferma.stato };
+      }
+      log(`verifica di ${breve(op.id)}: non arrivata, si può inviare (una volta)`);
+    }
+
+    // (2) I dati in Reglo sono ancora quelli confermati?
+    const h = await s.hashAttuale(op);
+    if (h !== op.dataHash) {
+      const t = now();
+      const ferma = await repo.aggiorna(op.id, { stato: "ferma", ultimoEsito: h === null ? "dati-assenti" : "dati-cambiati", ultimaFamiglia: null, prossimoTentativo: null }, t);
+      await avvisa(ferma, "dati-cambiati");
+      log(`scrittura ${breve(op.id)} ferma: dati cambiati dopo la conferma`);
+      return { esito: ferma.ultimoEsito!, stato: ferma.stato };
+    }
+
+    // (3) UN invio.
+    let r: EsitoInvio;
+    try {
+      r = await s.invia(op, { riprendi });
+    } catch (e) {
+      // Non si sa se «Conferma» è partita: incerta, mai un rinvio.
+      r = { esito: "incerta", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
+    }
+    const t = now();
+    if (r.esito === "inviata") {
+      const fatta = await repo.aggiorna(op.id, { stato: "fatta", ultimoEsito: "inviata", ultimaFamiglia: null, prossimoTentativo: null }, t);
+      log(`scrittura ${breve(op.id)} inviata al tentativo ${op.tentativi}`);
+      await o.onFatta?.(fatta, r.valore);
+      return { esito: "inviata", stato: fatta.stato };
+    }
+    if (r.esito === "rifiutata") {
+      const dc = await repo.aggiorna(op.id, { stato: "da-correggere", ultimoEsito: "rifiutata", ultimaFamiglia: "D", prossimoTentativo: null }, t);
+      await avvisa(dc, "da-correggere");
+      log(`scrittura ${breve(op.id)} rifiutata dal Portale: da correggere`);
+      return { esito: "rifiutata", stato: dc.stato };
+    }
+    if (r.esito === "incerta") {
+      const quando = prossimaVerifica(t, op.tentativi);
+      const dv = await repo.aggiorna(op.id, { stato: "da-verificare", ultimoEsito: "incerta", ultimaFamiglia: null, prossimoTentativo: quando }, t);
+      log(`scrittura ${breve(op.id)} dall'esito incerto: verifica alle ${quando.toISOString()}, nessun rinvio`);
+      return { esito: "incerta", stato: dv.stato };
+    }
+    return fallitaPrimaDellInvio(op, String(r.codice), t);
+  }
+
   let inGiro: Promise<RiepilogoGiro> | null = null;
 
   /** Un giro della coda. Due giri non si sovrappongono mai (il secondo aspetta il primo e ne ridà l'esito). */
@@ -284,17 +476,26 @@ export function createEsecutore(o: EsecutoreOpzioni) {
         const ultimo = await repo.ultimoTentativoAzienda(companyId);
         if (ultimo && t.getTime() - ultimo.getTime() < ritmoMs) return;
         for (const op of ops) {
-          if (op.scadenza && op.scadenza <= t) {
+          // Una scrittura da verificare non scade: forse è arrivata, va chiarita comunque.
+          if (op.scadenza && op.scadenza <= t && op.stato !== "da-verificare") {
             const scaduta = await repo.aggiorna(op.id, { stato: "scaduta", prossimoTentativo: null }, t);
             log(`scaduta ${breve(op.id)} prima di partire`);
             await avvisa(scaduta, "scaduta");
             continue;
           }
-          const presa = await repo.prendi(op.id, t);
+          // Senza scrittore collegato (worker con le sole letture) le scritture restano dove sono, intatte.
+          if (op.natura === "scrittura" && !o.scrittore) continue;
+          const daStato = op.stato as PrendibileDa;
+          const presa = await repo.prendi(op.id, t, daStato);
           if (!presa) continue;
           // Si riprende la sessione solo su un tentativo deciso dalla coda: dopo un'attesa a scalare
           // (tentativi > 1) o dopo le credenziali risalvate (l'ultimo esito era di famiglia C).
-          const r = await tentativo(presa, presa.tentativi > 1 || presa.ultimaFamiglia === "C");
+          const riprendi = presa.tentativi > 1 || presa.ultimaFamiglia === "C";
+          // `primoTentativoAt` di PRIMA della presa: c'è già stato un tentativo (anche se la scala è ripartita).
+          const r =
+            presa.natura === "scrittura"
+              ? await tentativoScrittura(presa, daStato, op.primoTentativoAt !== null, riprendi || daStato === "da-verificare")
+              : await tentativo(presa, riprendi);
           provate.push({ id: op.id, companyId, ...r });
           return; // una sola per autoscuola per giro
         }

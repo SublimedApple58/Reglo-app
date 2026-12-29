@@ -471,7 +471,9 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
         allowedPosts.push(`POST ${u.pathname} (PIN)`);
         return route.continue();
       }
-      if (method === "POST" && u.origin === origin && req.isNavigationRequest() && Date.now() < ssoHandoffUntil && ssoHandoffLeft > 0) {
+      // Il POST del login non è mai un «passaggio dopo il PIN»: passa solo dal suo permesso, qui sotto
+      // (un login entro 20 s da un PIN risultava «non inviato»: coda, piano 018 fase 3).
+      if (method === "POST" && !isLoginPost && u.origin === origin && req.isNavigationRequest() && Date.now() < ssoHandoffUntil && ssoHandoffLeft > 0) {
         ssoHandoffLeft--;
         allowedPosts.push(`POST ${u.pathname} (passaggio dopo il PIN)`);
         return route.continue();

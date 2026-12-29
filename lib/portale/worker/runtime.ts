@@ -5,8 +5,9 @@
  */
 import { getPortaleCredentialStatus, loadPortaleSecretForReader, recordPortaleCheck } from "@/lib/portale/credentials";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
-import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
+import type { EsitoTentativo, Scrittore } from "@/lib/portale/coda/esecutore";
 import { eseguiLettura } from "@/lib/portale/coda/letture";
+import { inviaSuSessione, verificaSuSessione, type DatiScrittura } from "@/lib/portale/coda/scritture-finto";
 import type { Operazione } from "@/lib/portale/coda/repo";
 import { runPercorsoSuSessione } from "@/lib/portale/reading/percorso";
 import { PortaleSession, type PortaleSessionOptions, type PortaleSessionStore } from "@/lib/portale/session";
@@ -23,6 +24,13 @@ export type PortaleRuntimeOptions = {
   pause?: () => Promise<void>;
   today?: () => Date;
   log?: (line: string) => void;
+  /**
+   * Scritture dalla coda (piano 018, fase 3): dati della scrittura com'è OGGI in Reglo. Lo scrittore
+   * esiste SOLO con il Portale finto (`origin` di loopback): sul Portale vero non c'è.
+   */
+  datiScrittura?: (op: Operazione) => Promise<DatiScrittura | null>;
+  /** Attesa della ricevuta dopo «Conferma» (predefinita 12 s). */
+  attesaConfermaMs?: number;
   /** Solo prove: opzioni in più della sessione (es. `portaleGiuRiprovaMs`). */
   sessione?: Partial<Pick<PortaleSessionOptions, "portaleGiuRiprovaMs" | "minLoginGapMs" | "staleAfterMs">>;
 };
@@ -124,8 +132,38 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
    * `riprendi`: la coda ha deciso questo tentativo dopo la sua attesa; se la sessione era ferma si
    * riprende, senza chiudere il browser né rifare il login qui.
    */
+  /** Prima di ogni passo di una scrittura: consenso e credenziali, poi (se deciso dalla coda) la ripresa della sessione. */
+  const preparaScrittura = async (op: Operazione, riprendi: boolean) => {
+    if (!(await allowed(op.companyId))) return null;
+    const session = entry(op.companyId).session;
+    if (riprendi) await session.riprendi(`tentativo ${op.tentativi} di ${op.tipo}`);
+    return session;
+  };
+  const logDi = (op: Operazione) => (l: string) => log(`[${op.companyId.slice(0, 8)}] ${l}`);
+  const datiScrittura = opts.datiScrittura;
+  const scrittore: Scrittore | undefined =
+    opts.origin && datiScrittura
+      ? {
+          hashAttuale: async (op) => (await datiScrittura(op))?.dataHash ?? null,
+          invia: async (op, o) => {
+            const dati = await datiScrittura(op);
+            if (!dati) return { esito: "non-partita", codice: "vietato", errore: "Dati della scrittura assenti." };
+            const session = await preparaScrittura(op, o.riprendi);
+            if (!session) return { esito: "non-partita", codice: "credenziali", errore: NOT_ALLOWED.errore };
+            return withPin(op.companyId, () => inviaSuSessione(session, dati, { log: logDi(op), attesaConfermaMs: opts.attesaConfermaMs }));
+          },
+          verifica: async (op, o) => {
+            const dati = await datiScrittura(op);
+            if (!dati) return { esito: "non-verificabile", codice: "escalation", errore: "Dati della scrittura assenti: verifica a mano." };
+            const session = await preparaScrittura(op, o.riprendi);
+            if (!session) return { esito: "non-verificabile", codice: "credenziali", errore: NOT_ALLOWED.errore };
+            return withPin(op.companyId, () => verificaSuSessione(session, dati, { log: logDi(op) }));
+          },
+        }
+      : undefined;
+
   const eseguiOperazione = async (op: Operazione, o: { riprendi: boolean }): Promise<EsitoTentativo> => {
-    if (op.natura !== "lettura") return { ok: false, codice: "vietato", errore: "Scritture dalla coda: non ancora (fase 3)." };
+    if (op.natura !== "lettura") return { ok: false, codice: "vietato", errore: "Le scritture passano dallo scrittore, non da qui." };
     // Senza consenso o credenziali non si tenta: per la coda è come una credenziale da sistemare.
     if (!(await allowed(op.companyId))) return { ok: false, codice: "credenziali", errore: NOT_ALLOWED.errore };
     const session = entry(op.companyId).session;
@@ -144,6 +182,7 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
     openSessions: () => [...sessions.entries()].map(([companyId, e]) => ({ companyId, session: e.session })),
     runners,
     eseguiOperazione,
+    scrittore,
     closeAll: async () => {
       await Promise.all([...sessions.values()].map((e) => e.session.close()));
       sessions.clear();

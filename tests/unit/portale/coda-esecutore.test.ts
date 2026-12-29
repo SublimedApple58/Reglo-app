@@ -70,9 +70,9 @@ describe("accoda", () => {
     expect((await b.e.accoda(lettura())).fusa).toBe(false);
   });
 
-  it("le scritture non entrano ancora in coda (fase 3)", async () => {
+  it("senza scrittore collegato le scritture non entrano in coda (dettagli in coda-scritture.test.ts)", async () => {
     const b = banco();
-    await expect(b.e.accoda({ companyId: "c1", natura: "scrittura", tipo: "exam_request", studentId: "s1", dataHash: "h" })).rejects.toThrow(/fase 3/);
+    await expect(b.e.accoda({ companyId: "c1", natura: "scrittura", tipo: "exam_request", studentId: "s1", dataHash: "h" })).rejects.toThrow(/nessuno scrittore/);
   });
 });
 

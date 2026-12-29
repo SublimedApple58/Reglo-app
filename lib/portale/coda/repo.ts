@@ -56,15 +56,20 @@ export interface CodaRepo {
   inserisci(d: NuovaOperazione, now: Date): Promise<Operazione>;
   trova(id: string): Promise<Operazione | null>;
   attivaConChiave(companyId: string, chiave: string): Promise<Operazione | null>;
-  /** `in-coda` con `prossimoTentativo` nullo o già passato. */
+  /** `in-coda` o `da-verificare` (scritture dall'esito incerto) con `prossimoTentativo` nullo o già passato. */
   pronte(now: Date, limite: number): Promise<Operazione[]>;
+  /** Scritture ATTIVE della stessa pratica (autoscuola + tipo + allievo), con qualunque `dataHash`. */
+  scrittureAttive(companyId: string, tipo: string, studentId: string): Promise<Operazione[]>;
   /** Righe in uno stato, per autoscuola (o tutte). */
   conStato(stato: StatoOperazione, companyId?: string): Promise<Operazione[]>;
   /** Attive senza avviso al titolare. */
   attiveNonAvvisate(): Promise<Operazione[]>;
   inCorso(companyId: string): Promise<boolean>;
-  /** Passaggio ATOMICO `in-coda` → `in-corso` (tentativi +1, istanti). `null` = l'ha già presa qualcun altro o non è più in coda. */
-  prendi(id: string, now: Date): Promise<Operazione | null>;
+  /**
+   * Passaggio ATOMICO `daStato` (`in-coda` o `da-verificare`) → `in-corso` (tentativi +1, istanti).
+   * `null` = l'ha già presa qualcun altro o non è più in quello stato.
+   */
+  prendi(id: string, now: Date, daStato?: PrendibileDa): Promise<Operazione | null>;
   /** Con `stato` attivo e la chiave occupata lancia `ChiaveOccupata`. */
   aggiorna(id: string, m: ModificaOperazione, now: Date): Promise<Operazione>;
   /** Le altre operazioni `in-coda` dell'autoscuola non partono prima di `finoA` (403 sull'account). */
@@ -74,6 +79,8 @@ export interface CodaRepo {
 }
 
 const SOLO_ATTIVI = STATI_ATTIVI as readonly string[];
+export type PrendibileDa = "in-coda" | "da-verificare";
+const PRENDIBILI: readonly string[] = ["in-coda", "da-verificare"];
 
 // ———————————————————————————————————————————————————————————————————————
 // In memoria (prove)
@@ -127,8 +134,13 @@ export function memoryCodaRepo(): CodaRepo & { righe: Map<string, Operazione> } 
     },
     async pronte(now, limite) {
       return tutte()
-        .filter((r) => r.stato === "in-coda" && (!r.prossimoTentativo || r.prossimoTentativo <= now))
+        .filter((r) => PRENDIBILI.includes(r.stato) && (!r.prossimoTentativo || r.prossimoTentativo <= now))
         .slice(0, limite)
+        .map(copia);
+    },
+    async scrittureAttive(companyId, tipo, studentId) {
+      return tutte()
+        .filter((r) => r.companyId === companyId && r.natura === "scrittura" && r.tipo === tipo && r.studentId === studentId && statoAttivo(r.stato))
         .map(copia);
     },
     async conStato(stato, companyId) {
@@ -144,9 +156,9 @@ export function memoryCodaRepo(): CodaRepo & { righe: Map<string, Operazione> } 
     async inCorso(companyId) {
       return tutte().some((r) => r.companyId === companyId && r.stato === "in-corso");
     },
-    async prendi(id, now) {
+    async prendi(id, now, daStato = "in-coda") {
       const r = righe.get(id);
-      if (!r || r.stato !== "in-coda") return null;
+      if (!r || r.stato !== daStato) return null;
       r.stato = "in-corso";
       r.tentativi++;
       r.primoTentativoAt ??= now;
@@ -246,11 +258,14 @@ export function prismaCodaRepo(prisma: PrismaLike): CodaRepo {
     },
     async pronte(now, limite) {
       const r = await t.findMany({
-        where: { stato: "in-coda", OR: [{ prossimoTentativo: null }, { prossimoTentativo: { lte: now } }] },
+        where: { stato: { in: PRENDIBILI }, OR: [{ prossimoTentativo: null }, { prossimoTentativo: { lte: now } }] },
         orderBy: [{ urgente: "desc" }, { createdAt: "asc" }],
         take: limite,
       });
       return r.map(daRiga);
+    },
+    async scrittureAttive(companyId, tipo, studentId) {
+      return (await t.findMany({ where: { companyId, natura: "scrittura", tipo, studentId, stato: { in: SOLO_ATTIVI } } })).map(daRiga);
     },
     async conStato(stato, companyId) {
       return (await t.findMany({ where: { stato, ...(companyId ? { companyId } : {}) } })).map(daRiga);
@@ -261,10 +276,10 @@ export function prismaCodaRepo(prisma: PrismaLike): CodaRepo {
     async inCorso(companyId) {
       return (await t.count({ where: { companyId, stato: "in-corso" } })) > 0;
     },
-    async prendi(id, now) {
+    async prendi(id, now, daStato = "in-coda") {
       // Condizionale sullo stato: due giri (o due worker) non prendono mai la stessa riga.
       const { count } = await t.updateMany({
-        where: { id, stato: "in-coda" },
+        where: { id, stato: daStato },
         data: { stato: "in-corso", tentativi: { increment: 1 }, ultimoTentativoAt: now },
       });
       if (count === 0) return null;
