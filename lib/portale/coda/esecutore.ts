@@ -29,6 +29,7 @@
  */
 import type { CodiceEsito } from "@/lib/portale/bot/esiti";
 import { chiaveOperazione } from "@/lib/portale/coda/chiave";
+import { descriviErrore } from "@/lib/portale/coda/db-riprova";
 import { ATTESA_MAX_MINUTI, AVVISO, comportamento, INTERRUTTORE, dentroOrario, entroOrario, eUrgente, MARGINE, prossimoTentativo, type StatoFinale } from "@/lib/portale/coda/famiglie";
 import {
   CHIUSO,
@@ -325,7 +326,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
       esito =
         e instanceof TentativoBloccato
           ? { ok: false, codice: "sistema", errore: e.message }
-          : { ok: false, codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
+          : { ok: false, codice: "escalation", errore: descriviErrore(e) };
       if (!esito.ok) log(`tentativo ${breve(op.id)} finito con un'eccezione: ${esito.errore}`);
     }
     const t = now();
@@ -681,7 +682,7 @@ export function avviaGiri(e: Esecutore, ogniMs: number, log: (l: string) => void
   let fermo = false;
   const tick = () => {
     if (fermo) return;
-    corrente = e.giro().catch((err) => log(`giro della coda non riuscito: ${err instanceof Error ? err.message.split("\n")[0].slice(0, 200) : "errore"}`));
+    corrente = e.giro().catch((err) => log(`giro della coda non riuscito: ${descriviErrore(err)}`));
   };
   const timer = setInterval(tick, ogniMs);
   timer.unref?.();
