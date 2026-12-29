@@ -1,0 +1,34 @@
+import { chromium } from "@playwright/test";
+const B = "https://staging.reglo.it", OUT = "/tmp/hiro-anteprime/lezioni-v2/fix-29-12";
+const browser = await chromium.launch();
+const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+const errors = [];
+page.on("pageerror", (e) => errors.push(String(e)));
+await page.goto(`${B}/it/sign-in`, { waitUntil: "domcontentloaded" });
+await page.fill("#email", "istruttore@reglo.it");
+await page.fill('input[type="password"]', process.env.PW);
+await page.click('button[type="submit"]');
+await page.waitForTimeout(8000);
+await page.goto(`${B}/it/aula`, { waitUntil: "networkidle", timeout: 120000 });
+const cur0 = await page.evaluate(async () => (await (await fetch("/api/aula/lesson/current?tabId=t-pin", { cache: "no-store" })).json())?.data);
+if (cur0) { console.log("lezione già aperta, mi fermo", cur0.code); process.exit(1); }
+await page.screenshot({ path: `${OUT}/debug-home.png` });
+console.log(JSON.stringify(await page.$$eval("button", (bs) => bs.slice(0, 4).map((b) => b.innerText))));
+await page.locator("button", { hasText: /^Avvia una lezione$/ }).click();
+await page.getByText("Fine prevista").waitFor();
+await page.waitForTimeout(1200);
+await page.locator("button", { hasText: /^Avvia la lezione$/ }).click();
+await page.waitForURL(/\/aula\/lezione$/, { timeout: 30000 });
+await page.waitForTimeout(3000);
+await page.screenshot({ path: `${OUT}/02-sala-attesa-codice.png` });
+const pin = await page.evaluate(() => document.querySelector('[aria-label^="Codice "]')?.getAttribute("aria-label"));
+console.log("codice a schermo:", pin);
+const res = await page.evaluate(async () => {
+  const d = (await (await fetch("/api/aula/lesson/current?tabId=t-pin", { cache: "no-store" })).json())?.data;
+  if (!d) return "nessuna";
+  const e = await fetch(`/api/aula/lesson/${d.code}/end`, { method: "POST" });
+  const del = await fetch(`/api/autoscuole/instructor-blocks/${d.blockId}`, { method: "DELETE" });
+  return `${d.code} end ${e.status} delete ${del.status}`;
+});
+console.log("pulizia:", res, "errori:", JSON.stringify(errors));
+await browser.close();

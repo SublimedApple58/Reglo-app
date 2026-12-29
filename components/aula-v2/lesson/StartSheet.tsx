@@ -5,7 +5,8 @@ import { Button, Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { TimePickerInput } from "@/components/ui/time-picker";
-import { LessonApiError, endsAtFrom, lessonApi, newRequestId, romeTime, type InstructorNow, type InstructorsNow } from "./api";
+import { LessonApiError, endsAtFrom, lessonApi, newRequestId, romeTime, type InstructorNow, type InstructorsNow, type LessonSnapshot } from "./api";
+import { useLesson } from "./LessonProvider";
 import { useWait } from "../useWait";
 import l from "./lesson.module.css";
 
@@ -60,12 +61,13 @@ export function StartSheet({
   onClose: () => void;
   /** Scarto dell'orologio del server (ms). */
   offset: number;
-  onStarted: (code: string) => Promise<void>;
+  onStarted: (code: string, ready?: LessonSnapshot | null) => Promise<void>;
 }) {
   const [data, setData] = useState<InstructorsNow | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [until, setUntil] = useState<string | null>(null);
   const wait = useWait();
+  const { tabId } = useLesson();
   const [note, setNote] = useState<string | null>(null);
   const requestId = useRef(newRequestId());
 
@@ -118,8 +120,8 @@ export function StartSheet({
         instructorId: current.id,
         endsAt: endsAtFrom(until, new Date(Date.now() + offset)).toISOString(),
         requestId: requestId.current,
-      });
-      await onStarted(res.code);
+      }, tabId);
+      await onStarted(res.code, res.lesson);
     } catch (e) {
       const err = e instanceof LessonApiError ? e : null;
       if (err?.code === "TEACHER_HAS_LESSON" && typeof err.extra.code === "string") {

@@ -7,7 +7,7 @@ import { Bone, Button, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { useAulaBase } from "../base";
 import { useWait } from "../useWait";
-import { LessonApiError, lessonApi, newRequestId, romeTime } from "./api";
+import { LessonApiError, lessonApi, newRequestId, romeTime, type LessonSnapshot } from "./api";
 import { useLesson } from "./LessonProvider";
 import { AULA_BOOKS_ICON } from "./LessonScreens";
 import { StartSheet } from "./StartSheet";
@@ -112,10 +112,17 @@ export function LessonHero() {
   const [sheet, setSheet] = useState(false);
   const wait = useWait();
 
+  // La sala d'attesa si precarica appena si vede la card (pagina senza dati suoi: la lezione arriva dall'avvio),
+  // così dopo «Avvia la lezione» si apre senza aspettare il server.
+  useEffect(() => {
+    router.prefetch(`${BASE}/lezione`, { kind: "full" } as unknown as Parameters<typeof router.prefetch>[1]);
+  }, [router, BASE]);
+
   // Lezione nuova, foglio chiuso e sala d'attesa arrivano insieme, nella stessa transizione del clic: fino ad allora
   // il bottone resta coi puntini e la card non cambia sotto.
-  const openLesson = async (code: string, after?: () => void) => {
-    const snap = await lessonApi.current(tabId).catch(() => null);
+  const openLesson = async (code: string, after?: () => void, ready?: LessonSnapshot | null) => {
+    // La route d'avvio risponde già con la lezione: si rilegge solo se manca (lezione già aperta altrove).
+    const snap = ready?.code === code ? ready : await lessonApi.current(tabId).catch(() => null);
     startTransition(() => {
       if (snap && snap.code === code) adopt(snap);
       after?.();
@@ -127,8 +134,8 @@ export function LessonHero() {
   const startAgenda = (blockId: string) =>
     wait.run("start", async () => {
       try {
-        const res = await lessonApi.start(blockId, newRequestId());
-        await openLesson(res.code);
+        const res = await lessonApi.start(blockId, newRequestId(), tabId);
+        await openLesson(res.code, undefined, res.lesson);
       } catch (e) {
         if (e instanceof LessonApiError && e.code === "TEACHER_HAS_LESSON" && typeof e.extra.code === "string") {
           await openLesson(e.extra.code);
@@ -279,7 +286,7 @@ export function LessonHero() {
           open={sheet}
           onClose={() => setSheet(false)}
           offset={offset}
-          onStarted={(code) => openLesson(code, () => setSheet(false))}
+          onStarted={(code, ready) => openLesson(code, () => setSheet(false), ready)}
         />
       ) : null}
     </>

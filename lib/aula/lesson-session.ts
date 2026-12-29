@@ -184,14 +184,14 @@ async function resolveInstructor(teacher: AulaTeacher, instructorId: string | un
   if (!instructorId) {
     const own = await prisma.autoscuolaInstructor.findFirst({
       where: { companyId: teacher.companyId, userId: teacher.userId, status: { not: "inactive" } },
-      select: { id: true, userId: true },
+      select: { id: true, userId: true, name: true },
     });
     if (!own) throw new LessonError("NOT_INSTRUCTOR", 403);
     return own;
   }
   const target = await prisma.autoscuolaInstructor.findFirst({
     where: { id: instructorId, companyId: teacher.companyId, status: { not: "inactive" } },
-    select: { id: true, userId: true },
+    select: { id: true, userId: true, name: true },
   });
   if (!target) throw new LessonError("NOT_FOUND", 404);
   // Come `createInstructorBlock`: solo il titolare crea lezioni per altri istruttori.
@@ -244,6 +244,8 @@ async function openSession(input: {
   teacher: AulaTeacher;
   blockId: string;
   instructorId: string;
+  /** Già letto da chi chiama (avvio al volo): niente seconda query. */
+  instructorName?: string | null;
   origin: LessonOrigin;
   topicChapterId: string | null;
   topicSource: TopicSource | null;
@@ -267,10 +269,10 @@ async function openSession(input: {
     throw new LessonError("LESSON_TAKEN", 409);
   }
   try {
-    const instructor = await prisma.autoscuolaInstructor.findUnique({
-      where: { id: input.instructorId },
-      select: { name: true },
-    });
+    const instructor =
+      input.instructorName !== undefined
+        ? { name: input.instructorName }
+        : await prisma.autoscuolaInstructor.findUnique({ where: { id: input.instructorId }, select: { name: true } });
     mark("db-instructor");
     await createLessonState(
       {
@@ -383,11 +385,18 @@ export async function startLessonNow(
   now: Date,
 ) {
   return idempotent(teacher, input.requestId, async () => {
-    const mine = await liveTeacherLesson(teacher.userId, now);
-    mark("redis-teacher-lesson");
+    // Redis e DB in parallelo; se l'istruttore non va, vince comunque la lezione già aperta (come prima).
+    const [mine, found] = await Promise.all([
+      liveTeacherLesson(teacher.userId, now),
+      resolveInstructor(teacher, input.instructorId).then(
+        (v) => ({ ok: true as const, v }),
+        (e: unknown) => ({ ok: false as const, e }),
+      ),
+    ]);
+    mark("redis-teacher-lesson+db-instructor");
     if (mine) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: mine.code });
-    const instructor = await resolveInstructor(teacher, input.instructorId);
-    mark("db-instructor");
+    if (!found.ok) throw found.e;
+    const instructor = found.v;
     const horizon = availabilityHorizon(now);
 
     const block = await prisma.$transaction(async (tx) => {
@@ -440,6 +449,7 @@ export async function startLessonNow(
         teacher,
         blockId: block.id,
         instructorId: instructor.id,
+        instructorName: instructor.name,
         origin: "aula",
         topicChapterId: null,
         topicSource: null,
