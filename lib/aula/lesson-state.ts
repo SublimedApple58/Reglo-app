@@ -37,6 +37,8 @@ export type LessonView = {
   chapterId?: string | null;
   presentationId?: string | null;
   slide?: number | null;
+  /** Percorso di Aula dopo `/aula` (es. `/presenta/2?slide=7`): riaprendo Aula si torna lì. */
+  path?: string | null;
 };
 
 export type LessonState = {
@@ -56,6 +58,8 @@ export type LessonState = {
   /** Quando è stato aperto il capitolo dell'argomento (ms). */
   topicSince: number | null;
   startedAt: number;
+  /** Ora d'inizio della lezione in agenda (ms): «Lezione delle 18:00», «18:00–19:30». */
+  lessonStartsAt?: number;
   endsAt: number;
   plannedEndsAt: number;
   quizCode: string | null;

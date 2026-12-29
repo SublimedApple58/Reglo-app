@@ -20,6 +20,8 @@ jest.mock("@/lib/autoscuole/cache", () => ({
 
 import {
   LessonError,
+  agendaLessonProposal,
+  aulaLessonHome,
   currentLesson,
   endLessonForDeletedBlock,
   heartbeat,
@@ -219,7 +221,13 @@ describe("argomento live", () => {
     const { code } = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
     const s0 = await getLessonState(code);
     const a = await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterNumber: 3 }, tick("17:02"));
-    expect(a.topic).toEqual({ chapterId: ch3, number: 3, title: "Segnali di pericolo", source: "live" });
+    expect(a.topic).toEqual({
+      chapterId: ch3,
+      number: 3,
+      title: "Segnali di pericolo",
+      source: "live",
+      since: at("17:02").toISOString(),
+    });
     expect(a.rev).toBeGreaterThan(s0!.rev);
     const b = await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch5 }, tick("17:10"));
     expect(b.topic?.number).toBe(5);
@@ -409,5 +417,54 @@ describe("collegati", () => {
     expect(left).toBe(a.code);
     expect((await currentLesson(luca, at("17:03")))?.present.count).toBe(0);
     expect((await currentLesson(chiara, at("17:03")))?.present).toEqual({ count: 1, students: [{ userId: "s1", name: "Sara B." }] });
+  });
+});
+
+describe("home di Aula (Fase 4)", () => {
+  const lesson = (instructorId: string, from: string, to: string, extra: Record<string, unknown> = {}) =>
+    fdb.addBlock({ companyId: COMPANY, instructorId, startsAt: at(from), endsAt: at(to), reason: "theory_lesson", ...extra });
+
+  it("propone la lezione da 30' prima fino alla fine, col capitolo scelto e i «ci sarò»", async () => {
+    const b = lesson(lucaId, "18:00", "19:30", { chapterId: ch3 });
+    fdb.rsvps.push({ id: "r1", companyId: COMPANY, blockId: b.id, studentId: "s1" });
+    fdb.rsvps.push({ id: "r2", companyId: COMPANY, blockId: b.id, studentId: "s2" });
+    expect(await agendaLessonProposal(luca, at("17:29"))).toBeNull();
+    expect(await agendaLessonProposal(luca, at("17:30"))).toEqual({
+      blockId: b.id,
+      startsAt: at("18:00").toISOString(),
+      endsAt: at("19:30").toISOString(),
+      instructorName: "Luca Ferrari",
+      chapter: { number: 3, title: "Segnali di pericolo" },
+      going: 2,
+    });
+    expect(await agendaLessonProposal(luca, at("19:30"))).toBeNull();
+  });
+
+  it("l'istruttore vede solo le sue; il titolare tutte; le lezioni al volo e quelle terminate no", async () => {
+    const mine = lesson(lucaId, "18:00", "19:00");
+    lesson(chiaraId, "17:45", "19:00");
+    lesson(lucaId, "17:40", "19:00", { origin: "aula" });
+    lesson(lucaId, "17:50", "19:00", { aulaEndedAt: at("17:55") });
+    expect((await agendaLessonProposal(luca, at("17:58")))?.blockId).toBe(mine.id);
+    expect((await agendaLessonProposal(owner, at("17:58")))?.instructorName).toBe("Chiara Marino");
+  });
+
+  it("avviata da un altro docente: non si propone; avviata da me: la home ha la lezione e niente proposta", async () => {
+    const b = lesson(lucaId, "18:00", "19:00");
+    await startAgendaLesson(owner, { blockId: b.id, requestId: rid() }, tick("17:55"));
+    expect(await agendaLessonProposal(luca, at("17:56"))).toBeNull();
+    const home = await aulaLessonHome(owner, at("17:56"));
+    expect(home.agenda).toBeNull();
+    expect(home.lesson).toMatchObject({ blockId: b.id, lessonStartsAt: at("18:00").toISOString(), instructorName: "Luca Ferrari" });
+  });
+
+  it("il segnale del capitolo dice quale capitolo è aperto anche con l'argomento scelto", async () => {
+    const b = lesson(lucaId, "18:00", "19:00", { chapterId: ch3 });
+    const { code } = await startAgendaLesson(luca, { blockId: b.id, requestId: rid() }, tick("17:55"));
+    const res = await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterNumber: 5 }, tick("18:01"));
+    // L'id viene dalla cache dei capitoli (fra i test può essere quello di un giro prima): conta il numero.
+    expect(res.opened.number).toBe(5);
+    expect(typeof res.opened.chapterId).toBe("string");
+    expect(res.topic).toMatchObject({ number: 3, source: "chosen" });
   });
 });

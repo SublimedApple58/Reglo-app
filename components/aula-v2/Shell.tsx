@@ -8,6 +8,8 @@ import { aulaReturnHref, crossfadeTo } from "./navigation";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "./aula.module.css";
 import { AulaBase, useAulaBase } from "./base";
+import { LessonPill } from "./lesson/LessonPill";
+import l from "./lesson/lesson.module.css";
 
 /**
  * Reglo Aula v2 (REG-978, piano 006). Stessa famiglia della sala quiz:
@@ -43,9 +45,12 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           Aula
           <span className={s.school}>{school}</span>
         </Link>
-        <Button variant="secondary" size="pill" onClick={back}>
-          Torna a Reglo
-        </Button>
+        <div className={l.topRight}>
+          <LessonPill />
+          <Button variant="secondary" size="pill" onClick={back}>
+            Torna a Reglo
+          </Button>
+        </div>
       </header>
       {children}
     </div>

@@ -41,7 +41,8 @@ const AMMESSI: Record<string, string> = {
   "lib/aula/lesson-push.ts":
     "lezioni v2: aggiornamenti dal vivo della lezione ai soli allievi collegati in aula (argomento, ora di fine, " +
     "invito al quiz). Devono arrivare in un secondo e sono stato della lezione, non comunicazioni da configurare. " +
-    "La manutenzione la rispetta già sendAutoscuolaPushToUsers",
+    "La manutenzione la rispetta già sendAutoscuolaPushToUsers. REG-604 (eccezione approvata da Tiziano, 29/12): " +
+    "«Il quiz sta iniziando» parte sempre, senza impostazioni, e solo ai collegati a quella lezione (test in lesson-push)",
   "email/index.ts":
     "invito a una company: l'invitato non è ancora un utente dell'autoscuola",
   "lib/actions/autoscuole.actions.ts":

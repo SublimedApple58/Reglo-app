@@ -28,12 +28,30 @@ import { THEORY_LESSON_REASON, attendanceOpensAt, attendanceWindowOpen } from "@
  * «Esci dalla lezione», token della Live Activity e «Ci sarò». Errori sempre con `code`, come il quiz in aula.
  */
 
-type AppStudent = { userId: string; companyId: string };
+/** `phase`: la fase dell'allievo quando è già letta con l'accesso (D11); senza, si legge dal DB. */
+type AppStudent = { userId: string; companyId: string; phase?: string | null };
 
 async function requireStudent(): Promise<AppStudent> {
   const { membership } = await requireServiceAccess("AUTOSCUOLE");
   if (!isStudentMember(membership)) throw new AulaAppError("NOT_A_STUDENT", 403);
-  return { userId: membership.userId, companyId: membership.companyId };
+  return {
+    userId: membership.userId,
+    companyId: membership.companyId,
+    phase: (membership as { studentPhase?: string | null }).studentPhase ?? null,
+  };
+}
+
+/** D11 (Tiziano, 29/12): alle lezioni di teoria entra dal QR solo chi è in fase Teoria. */
+export const NOT_IN_THEORY_MESSAGE =
+  "La presenza alle lezioni di teoria si segna solo a chi sta facendo la teoria. Se è un errore, chiedi in segreteria.";
+
+async function isInTheory(student: AppStudent): Promise<boolean> {
+  if (student.phase !== undefined) return student.phase === "TEORIA";
+  const member = await prisma.companyMember.findFirst({
+    where: { companyId: student.companyId, userId: student.userId },
+    select: { studentPhase: true },
+  });
+  return member?.studentPhase === "TEORIA";
 }
 
 async function assertAulaOpenFor(companyId: string) {
@@ -79,6 +97,8 @@ export async function checkInToLesson(rawCode: string, token: string | null, now
   if (state.companyId !== student.companyId) throw await otherCompanyError(student.userId, state.companyId);
   if (AULA_RESPECTS_APP_BLOCK) await assertStudentAppNotBlocked(student.companyId, student.userId);
   await assertAulaOpenFor(state.companyId);
+  // D11: in pratica o già patentato niente check-in, con un messaggio da mostrare così com'è.
+  if (!(await isInTheory(student))) throw new AulaAppError("NOT_IN_THEORY", 403, NOT_IN_THEORY_MESSAGE);
 
   const already = await studentLessonCode(student.userId);
   // Il QR fotografato e girato smette di valere in meno di un minuto. Chi è già dentro rientra senza token.
@@ -154,6 +174,8 @@ export async function connectFromLessonQuiz(blockId: string, student: AppStudent
   if (!state || state.status !== "RUNNING" || state.companyId !== student.companyId) return false;
   const block = await prisma.autoscuolaInstructorBlock.findUnique({ where: { id: blockId }, select: { startsAt: true } });
   if (!block || !attendanceWindowOpen(block.startsAt, now)) return false;
+  // D11: chi non è in teoria gioca il quiz, ma non diventa presente né collegato alla lezione.
+  if (!(await isInTheory(student))) return false;
   await markPresentFromAula(state, student, "aula_qr", now);
   await connect(state, student, now);
   return true;

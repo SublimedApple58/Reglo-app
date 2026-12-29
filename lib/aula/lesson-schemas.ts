@@ -28,6 +28,11 @@ export const viewSchema = z.object({
     chapterId: z.string().uuid().nullish(),
     presentationId: z.string().max(64).nullish(),
     slide: z.number().int().min(0).max(10_000).nullish(),
+    path: z
+      .string()
+      .max(300)
+      .regex(/^\/[A-Za-z0-9\-_/?=&.%]*$/)
+      .nullish(),
   }),
 });
 

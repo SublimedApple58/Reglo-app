@@ -1,0 +1,419 @@
+/* Lezioni di teoria v2 in Aula (piano aula/002, Fase 4). Misure 1:1 con le anteprime v3–v6. */
+
+.ease {
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* ── Card protagonista: resta montata, il contenuto passa in 280 ms ───────────────── */
+.morph {
+  position: relative;
+  overflow: hidden;
+  transition: height 260ms cubic-bezier(0.2, 0, 0, 1);
+}
+.layer {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+  padding: 32px 40px 32px 32px;
+}
+.layer > img {
+  width: 132px;
+  height: 132px;
+  flex: none;
+  object-fit: contain;
+}
+.layerOut {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+  animation: swapOut 120ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.layerIn {
+  animation: swapIn 200ms cubic-bezier(0.2, 0, 0, 1) 80ms both;
+}
+@keyframes swapOut {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes swapIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.eyebrow {
+  font-size: 16px;
+  line-height: 22px;
+  color: #222;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.eyebrow span {
+  color: #6a6a6a;
+  font-weight: 400;
+}
+
+/* «Non è questa? Avvia un'altra lezione ›» */
+.quietRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  margin-top: 8px;
+  font: inherit;
+  font-size: 17px;
+  color: #6a6a6a;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  animation: fadeIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.quietRow b {
+  color: #222;
+  font-weight: 600;
+}
+.quietRow:hover b {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.quietRow span {
+  display: flex;
+  color: #929292;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Bottone «Lezione · N in aula ⌄» nella testata ─────────────────────────────── */
+.topRight {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  position: relative;
+}
+.lessonBtn {
+  height: 44px;
+  padding: 0 16px 0 18px;
+  border-radius: 22px;
+  background: #f2f2f2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  border: 0;
+  color: #222;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 200ms cubic-bezier(0.2, 0, 0, 1);
+  animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.lessonBtn:hover {
+  background: #e8e8e8;
+}
+.lessonBtn .n {
+  font-weight: 400;
+  color: #6a6a6a;
+}
+/* Lime pieno, mai a contatto col nero: al massimo una sfumatura verso un lime più scuro. */
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+  background: radial-gradient(circle at 35% 35%, #d4f585 0, #c8f169 45%, #a8d43f 100%);
+  transition: background 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.dotOff {
+  background: #c4c4c4;
+}
+.swapText {
+  display: inline-block;
+  animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 80;
+  min-width: 220px;
+  background: #fff;
+  border: 1px solid #ebebeb;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  transform-origin: top left;
+  animation: menuIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.menuItem {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 16px;
+  color: #222;
+  background: none;
+  border: 0;
+  text-align: left;
+  cursor: pointer;
+}
+.menuItem:hover {
+  background: #f7f7f7;
+}
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ── Foglio «Chi fa la lezione?» ──────────────────────────────────────────────── */
+/* Fino a 7 istruttori in vista (anteprima 11-v5); oltre, la lista scorre e «Fine prevista» e la CTA restano ferme. */
+.insList {
+  margin-top: 8px;
+  max-height: min(476px, calc(100dvh - 340px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.insRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 68px;
+  border: 0;
+  border-bottom: 1px solid #ebebeb;
+  background: none;
+  font: inherit;
+  text-align: left;
+  color: #222;
+  padding: 0;
+  cursor: pointer;
+}
+.insRow:disabled {
+  cursor: default;
+}
+.insRow .t {
+  flex: 1;
+  min-width: 0;
+  font-size: 17px;
+  line-height: 22px;
+}
+.insRow .t small {
+  display: block;
+  font-size: 14px;
+  color: #6a6a6a;
+  margin-top: 1px;
+  transition: color 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.insRow.off .t,
+.insRow.off .av {
+  opacity: 0.45;
+}
+.av {
+  flex: none;
+  font-size: 13px !important;
+  font-weight: 600;
+}
+.radio {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px #b0b0b0;
+  flex: none;
+  transition: box-shadow 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.radioOn {
+  box-shadow: inset 0 0 0 7px #222;
+}
+.endRow {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 72px;
+  margin-top: 8px;
+}
+.endRow .t {
+  flex: 1;
+  font-size: 17px;
+}
+.sheetError {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: #6a6a6a;
+  animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.cta {
+  margin-top: 16px;
+}
+/* Nei fogli la CTA è nera (#222), mai lime. */
+.dark {
+  background: #222 !important;
+  color: #fff !important;
+}
+.dark:hover {
+  background: #000 !important;
+}
+
+/* ── Sala d'attesa ────────────────────────────────────────────────────────────── */
+.waitLeft {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  min-width: 0;
+}
+.waitIcon {
+  width: 220px;
+  height: 220px;
+  flex: none;
+  object-fit: contain;
+}
+.waitTitle {
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 76px;
+  letter-spacing: -2px;
+  margin: 0;
+  text-wrap: balance;
+}
+.qrMeta {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 15px;
+  color: #6a6a6a;
+  line-height: 20px;
+}
+.qrBox {
+  width: 300px;
+  height: 300px;
+}
+.namesGrid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px 28px;
+  margin-top: 16px;
+  font-size: 21px;
+}
+.nameIn {
+  animation: nameIn 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes nameIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* ── Capsula «Lezione ripresa» dopo un refresh ────────────────────────────────── */
+.toast {
+  position: fixed;
+  z-index: 120;
+  left: 50%;
+  top: 24px;
+  transform: translateX(-50%);
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #222;
+  white-space: nowrap;
+  animation: toastIn 260ms cubic-bezier(0.2, 0, 0, 1) both;
+  transition: opacity 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+.toast span {
+  font-weight: 400;
+  color: #6a6a6a;
+}
+.toastGone {
+  opacity: 0;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -8px);
+  }
+}
+
+/* ── «La lezione è aperta in un'altra scheda» ─────────────────────────────────── */
+.otherTab {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.otherBody {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 0 16px;
+}
+.otherInner {
+  text-align: center;
+  max-width: 560px;
+}
+.otherInner img {
+  display: block;
+  margin: 0 auto;
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+}
+
+/* Riprendendo dopo un refresh: la pagina sotto non si vede finché non si arriva alla schermata giusta. */
+.resuming {
+  visibility: hidden;
+}
+
+@media (max-width: 760px) {
+  .layer {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 24px;
+    gap: 16px;
+  }
+  .layer > img {
+    width: 96px;
+    height: 96px;
+  }
+  .waitLeft {
+    gap: 20px;
+  }
+  .waitIcon {
+    width: 96px;
+    height: 96px;
+  }
+  .waitTitle {
+    font-size: 40px;
+    line-height: 44px;
+    letter-spacing: -1px;
+  }
+  .namesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    font-size: 17px;
+  }
+  .lessonBtn .n {
+    display: none;
+  }
+}

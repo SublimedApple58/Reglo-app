@@ -140,6 +140,7 @@ export function TimePickerInput({
   clearLabel = "Azzera",
   freeInput = false,
   variant = "field",
+  prefix = "Fino alle",
   hideIcon = true,
   className,
 }: {
@@ -164,7 +165,12 @@ export function TimePickerInput({
    * sottolinea al passaggio e quando il pannello è aperto. Per gli elenchi di
    * orari dentro le impostazioni («Posti liberi per domani»).
    */
-  variant?: "field" | "text";
+  variant?: "field" | "text" | "until";
+  /**
+   * `until` (Lezioni v2, Aula): «🕒 Fino alle 19:30 ⌄», campo alto 48 col filo grigio, nero quando è aperto.
+   * Il prefisso è `prefix`.
+   */
+  prefix?: string;
   /** Campo compatto senza l'orologio (es. «Dalle … alle …» nei popover). */
   hideIcon?: boolean;
   className?: string;
@@ -235,7 +241,23 @@ export function TimePickerInput({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={handleOpenChange}>
       <PopoverPrimitive.Trigger asChild>
-        {variant === "text" ? (
+        {variant === "until" ? (
+          <button
+            type="button"
+            className={cn(
+              "inline-flex h-12 cursor-pointer select-none items-center gap-2.5 rounded-[12px] border-0 bg-white pl-[18px] pr-3.5 text-[17px] font-semibold tabular-nums text-[#222222] outline-none transition-shadow duration-200",
+              open ? "shadow-[inset_0_0_0_2px_#222222]" : "shadow-[inset_0_0_0_1px_#dddddd] hover:shadow-[inset_0_0_0_1px_#222222]",
+              className,
+            )}
+          >
+            <Clock className="size-[18px] shrink-0 text-[#6a6a6a]" strokeWidth={2} />
+            <span className="font-normal text-[#6a6a6a]">{prefix}</span>
+            {open ? label : (value ?? placeholder ?? "—")}
+            <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cn("transition-transform duration-200", open && "rotate-180")}>
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        ) : variant === "text" ? (
           <button
             type="button"
             className={cn(

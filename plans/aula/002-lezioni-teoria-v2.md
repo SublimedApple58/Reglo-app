@@ -141,11 +141,29 @@ Regole UI:
     - test: `lesson-student.test.ts` (16), `lesson-push.test.ts` (5), test 1009 aggiornato, guardia delle push con
       la nuova eccezione motivata (`lib/aula/lesson-push.ts`, lista bianca da 9 a 10). Tutta la suite verde, salvo
       le 3 di `student-documents.test.ts` già rotte prima.
-- **In corso:** niente (fine Fase 3).
-- **Prossimo passo (Fase 4):** Aula, avvio e sala d'attesa. Card protagonista montata con il passaggio di 280 ms,
-  foglio «Chi fa la lezione?» con «Fine prevista» (`instructors-now` + `endsAtRange`), sala d'attesa v2 col QR
-  da `snapshot.qr` (`/aula-live/<code>?t=<token>`) e i nomi in dissolvenza, ripresa da `lesson/current`,
-  «aperta in un'altra scheda». Si parte dalle anteprime v3 e v6 (`01-*`, `02-*`, `11-*`, `12-*`, `15-*`, `16-*`).
+  - **Fase 4 (Aula: avvio, sala d'attesa, ripresa)**:
+    - `GET /api/aula/lesson/home` (`aulaLessonHome`: lezione aperta + proposta dall'agenda `agendaLessonProposal`,
+      blocchi di teoria da 30' prima, i propri prima); lo snapshot ha `lessonStartsAt`, `instructorName`,
+      `topic.since`; la `view` ha `path` (dove riaprire);
+    - `components/aula-v2/lesson/`: `LessonProvider` (battito, `view` a 1 s, capitolo, secondi per capitolo,
+      ripresa dopo refresh, capsula «Lezione ripresa», «aperta in un'altra scheda»), `LessonHero` (card montata,
+      passaggio 120/260/280 ms, stati in arrivo / nessuna / in corso / argomento), `StartSheet` («Chi fa la
+      lezione?» + «Fine prevista» con `TimePickerInput variant="until"`, lista che scorre oltre 7 istruttori, CTA
+      nera), `WaitingRoom` (`/aula/lezione`: QR che ruota, nomi in dissolvenza, «Chiudi la lezione» con conferma),
+      `LessonPill` nella testata («Mostra QR»), `LessonScreens`;
+    - la presentazione scrive `?slide=N` nell'URL: il refresh torna alla stessa slide;
+    - catture a 1440 in `/tmp/hiro-anteprime/lezioni-v2/fase4/` (01–13), flusso vero su dev;
+    - **D11 decisa da Tiziano (29/12)**: check-in solo con `studentPhase = TEORIA`, altrimenti `NOT_IN_THEORY` 403
+      con messaggio chiaro (`NOT_IN_THEORY_MESSAGE`); col QR del quiz chi non è in teoria gioca ma non diventa
+      presente né collegato. Spec 009 §5.12 e §API aggiornate. Test in `lesson-student.test.ts`;
+    - **REG-604 approvata**: «Il quiz sta iniziando» parte sempre, senza impostazioni, SOLO ai collegati a quella
+      lezione (test: chi è uscito, chi è in un'altra lezione e chi è solo in appello non la ricevono; nessun
+      collegato = nessun invio). Motivazione nella guardia aggiornata. Spec 009 tabella notifiche aggiornata;
+    - test aula + guardia: 705/705; `tsc` ed `eslint` puliti.
+- **In corso:** niente (fine Fase 4).
+- **Prossimo passo (Fase 5):** capsula unita «Lezione + countdown» 1:1 con `14-unita-*` (grigio, ambra tenue negli
+  ultimi 10', terracotta tenue nell'ultimo minuto, «N min oltre»), «Termina» dal menu della capsula con riepilogo
+  e «Lezione finita», cambio della fine (`PATCH ends-at`), riga d'avviso del conflitto, quiz dentro la lezione.
 - **Decisioni:**
   - **Polling, non real-time** (R0).
   - **`rev`** = contatore Redis `INCR` (`aula:lesson:{code}:rev`) a ogni cambio di argomento, fine, quiz o stato. La
@@ -176,8 +194,11 @@ Regole UI:
     tutti i collegati, subito e non da Trigger. Passa da `sendAutoscuolaPushToUsers` (eccezione motivata nella
     guardia di REG-604): è stato della lezione, non una comunicazione da configurare.
   - **Check-in**: chi è già collegato a quella lezione rientra senza token (riapertura dell'app). Il codice scritto
-    a mano porta solo al quiz. D11 (`NOT_IN_THEORY`) non è deciso nella spec: il check-in non guarda la fase
-    dell'allievo.
+    a mano porta solo al quiz. D11 (Tiziano 29/12): solo chi è in fase Teoria, gli altri `NOT_IN_THEORY`.
+  - **Fase 4**: con le lezioni accese la home di Aula non mostra più «Riprendi» (anteprima 10-v4 approvata): da
+    confermare con Tiziano se gli manca. «Chiudi la lezione» nella sala d'attesa = termina dopo una conferma (la
+    schermata «Lezione finita» arriva in Fase 5). «Disponibile per tutto il giorno» prima delle 17, «per tutta la
+    sera» dopo. Il titolare che fa lezione lui stesso vede «Avvia la lezione» senza nome.
   - **Pagina web `aula-live` con un codice di lezione**: oggi risponde «sessione non trovata»; la pagina «Apri l'app»
     (08-B) arriva nella Fase 6.
   - **Su staging gli invii esterni non partono**: le push si verificano dai log.
@@ -200,3 +221,8 @@ Regole UI:
     `app/api/autoscuole/me/theory-lessons/[blockId]/going/`, `tests/unit/aula/{lesson-student,lesson-push}.test.ts`,
     `tests/unit/aula/{fake-lesson-db.ts,lesson-session.test.ts}`, `tests/unit/autoscuole/notify-guard.test.ts`,
     `tests/integration/autoscuole/reg1009-theory-lessons-student.test.ts`.
+  - Fase 4: `lib/aula/{lesson-state,lesson-schemas,lesson-session,lesson-student}.ts`, `app/api/aula/lesson/home/`,
+    `app/[locale]/aula/{layout.tsx,lezione/}`, `components/aula-v2/{Home,Present,Shell}.tsx`,
+    `components/aula-v2/lesson/**`, `components/ui/time-picker.tsx`,
+    `tests/unit/aula/{fake-lesson-db.ts,lesson-session,lesson-student,lesson-push}.test.ts`,
+    `tests/unit/autoscuole/notify-guard.test.ts`; fuori dal repo la spec `plans/allievi/009-…` (§5.12, notifiche, API).

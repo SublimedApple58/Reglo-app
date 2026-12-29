@@ -5,7 +5,13 @@ import { createFakeLessonDb, type FakeLessonDb } from "./fake-lesson-db";
 
 let fake: FakeRedis;
 let fdb: FakeLessonDb;
-const membership = { userId: "s1", companyId: "", role: "member", autoscuolaRole: "STUDENT" as string };
+const membership = {
+  userId: "s1",
+  companyId: "",
+  role: "member",
+  autoscuolaRole: "STUDENT" as string,
+  studentPhase: "TEORIA" as string,
+};
 
 jest.mock("@/lib/cache/redis", () => ({ getRedis: () => fake }));
 jest.mock("@/db/prisma", () => ({
@@ -26,6 +32,7 @@ jest.mock("@/lib/autoscuole/cache", () => ({
 
 import { lessonQrToken, verifyLessonQrToken } from "@/lib/aula/lesson-qr";
 import {
+  NOT_IN_THEORY_MESSAGE,
   checkInToLesson,
   connectFromLessonQuiz,
   leaveTheoryLive,
@@ -70,7 +77,7 @@ async function expectAppError(p: Promise<unknown>, code: string, extra?: Record<
     expect(e).toBeInstanceOf(AulaAppError);
     expect((e as AulaAppError).code).toBe(code);
     if (extra) expect((e as AulaAppError).extra).toMatchObject(extra);
-    return;
+    return e as AulaAppError;
   }
   throw new Error(`atteso ${code}, nessun errore`);
 }
@@ -93,6 +100,7 @@ beforeEach(() => {
   membership.userId = "s1";
   membership.companyId = COMPANY;
   membership.autoscuolaRole = "STUDENT";
+  membership.studentPhase = "TEORIA";
   fdb.companies.push({ id: COMPANY, name: "Autoscuola Centro", maintenanceScope: null });
   fdb.companies.push({ id: OTHER, name: "Autoscuola Lido", maintenanceScope: null });
   fdb.users.push({ id: "s1", name: "Sara Bianchi", firstName: "Sara", lastName: "Bianchi" });
@@ -234,8 +242,29 @@ describe("quiz nella lezione", () => {
     expect((await getLessonState(code))?.quizCode).toBeNull();
   });
 
+  it("D11: in pratica o già patentato niente check-in, con un messaggio chiaro", async () => {
+    const { code, token } = await openLesson();
+    for (const phase of ["PRATICA", "PATENTATO", "AWAITING"]) {
+      membership.studentPhase = phase;
+      const err = await expectAppError(checkInToLesson(code, token, at("17:00", "10")), "NOT_IN_THEORY");
+      expect(err.status).toBe(403);
+      expect(err.message).toBe(NOT_IN_THEORY_MESSAGE);
+    }
+    expect(fdb.attendance).toHaveLength(0);
+    expect(await studentLessonCode("s1")).toBeNull();
+  });
+
+  it("D11: col QR del quiz chi non è in teoria gioca, ma non diventa presente né collegato", async () => {
+    const { blockId } = await openLesson();
+    fdb.members.push({ userId: "s2", companyId: COMPANY, autoscuolaRole: "STUDENT", studentPhase: "PRATICA" });
+    expect(await connectFromLessonQuiz(blockId, { userId: "s2", companyId: COMPANY }, tick("17:30"))).toBe(false);
+    expect(fdb.attendance).toHaveLength(0);
+    expect(await studentLessonCode("s2")).toBeNull();
+  });
+
   it("ritardatario col QR del quiz: presenza `aula_qr` e collegamento", async () => {
     const { code, blockId } = await openLesson();
+    fdb.members.push({ userId: "s1", companyId: COMPANY, autoscuolaRole: "STUDENT", studentPhase: "TEORIA" });
     await connectFromLessonQuiz(blockId, { userId: "s1", companyId: COMPANY }, tick("17:30"));
     expect(fdb.attendance[0]).toMatchObject({ status: "present", source: "aula_qr" });
     expect(await studentLessonCode("s1")).toBe(code);

@@ -51,7 +51,7 @@ import {
   type Commitment,
   type CommitmentKind,
 } from "@/lib/autoscuole/instructor-commitments";
-import { THEORY_LESSON_REASON, attendanceOpensAt } from "@/lib/autoscuole/theory-attendance";
+import { ATTENDANCE_LEAD_MS, THEORY_LESSON_REASON, attendanceOpensAt } from "@/lib/autoscuole/theory-attendance";
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
 import { chapterById, chapterByNumber } from "@/lib/aula/lesson-live";
@@ -236,6 +236,7 @@ async function openSession(input: {
   origin: LessonOrigin;
   topicChapterId: string | null;
   topicSource: TopicSource | null;
+  lessonStartsAt: Date;
   endsAt: Date;
   now: Date;
 }): Promise<{ code: string; blockId: string }> {
@@ -269,6 +270,7 @@ async function openSession(input: {
         topicSource: input.topicSource,
         topicSince: input.topicChapterId ? now : null,
         startedAt: now,
+        lessonStartsAt: input.lessonStartsAt.getTime(),
         endsAt: input.endsAt.getTime(),
         plannedEndsAt: input.endsAt.getTime(),
       },
@@ -344,6 +346,7 @@ export async function startAgendaLesson(
       origin: "agenda",
       topicChapterId: block.chapterId,
       topicSource,
+      lessonStartsAt: block.startsAt,
       endsAt: block.endsAt,
       now,
     });
@@ -405,7 +408,7 @@ export async function startLessonNow(
           aulaStartedAt: now,
           attendanceTakenAt: now,
         },
-        select: { id: true, endsAt: true },
+        select: { id: true, startsAt: true, endsAt: true },
       });
     });
 
@@ -417,6 +420,7 @@ export async function startLessonNow(
         origin: "aula",
         topicChapterId: null,
         topicSource: null,
+        lessonStartsAt: block.startsAt,
         endsAt: block.endsAt,
         now,
       });
@@ -458,11 +462,20 @@ async function snapshot(state: LessonState, now: Date, extra: { tabId?: string; 
     rev: state.rev,
     now: now.toISOString(),
     startedAt: iso(state.startedAt),
+    /** Inizio in agenda: «Lezione delle 18:00» e «18:00–19:30» (per le lezioni vecchie l'avvio). */
+    lessonStartsAt: iso(state.lessonStartsAt ?? state.startedAt),
+    instructorName: state.instructorName ?? null,
     endsAt: iso(state.endsAt),
     plannedEndsAt: iso(state.plannedEndsAt),
     view: x.view,
     topic: chapter
-      ? { chapterId: chapter.id, number: chapter.number, title: chapter.title, source: state.topicSource ?? "live" }
+      ? {
+          chapterId: chapter.id,
+          number: chapter.number,
+          title: chapter.title,
+          source: state.topicSource ?? "live",
+          since: iso(state.topicSince),
+        }
       : null,
     present: { count: x.present.length, students: x.present.map((p) => ({ userId: p.userId, name: p.name })) },
     quiz: state.quizCode ? { code: state.quizCode } : null,
@@ -621,7 +634,8 @@ export async function signalLessonChapter(
     state = await patchLessonState(code, { topicChapterId: chapter.id, topicSource: "live", topicSince: t }, t);
     notifyLessonChanged(code);
   }
-  return snapshot(state, now, { tabId: input.tabId });
+  // `opened`: l'id del capitolo aperto, perché la console conti i secondi su quello (anche se l'argomento è scelto).
+  return { ...(await snapshot(state, now, { tabId: input.tabId })), opened: { chapterId: chapter.id, number: chapter.number } };
 }
 
 // ── Fine prevista ───────────────────────────────────────────────────────────
@@ -903,3 +917,75 @@ export async function unlinkQuizFromLesson(blockId: string, quizCode: string, no
     console.error("[aula-lesson] scollegamento del quiz non riuscito", error);
   }
 }
+
+// ── Home di Aula ────────────────────────────────────────────────────────────
+
+export type AgendaLessonProposal = {
+  blockId: string;
+  startsAt: string;
+  endsAt: string;
+  instructorName: string;
+  chapter: { number: number; title: string } | null;
+  going: number;
+};
+
+/**
+ * La lezione dell'agenda da proporre in cima ad Aula (§3.4): da 30' prima dell'inizio fino alla fine, non ancora
+ * terminata e non avviata da un altro docente. L'istruttore vede le sue, il titolare tutte, con le sue prima.
+ * Fra più lezioni vince quella iniziata (o che inizia) per prima.
+ */
+export async function agendaLessonProposal(teacher: AulaTeacher, now: Date): Promise<AgendaLessonProposal | null> {
+  const blocks = await prisma.autoscuolaInstructorBlock.findMany({
+    where: {
+      companyId: teacher.companyId,
+      reason: THEORY_LESSON_REASON,
+      startsAt: { lte: new Date(now.getTime() + ATTENDANCE_LEAD_MS) },
+      endsAt: { gt: now },
+      aulaEndedAt: null,
+      OR: [{ origin: null }, { origin: { not: "aula" } }],
+      ...(teacher.isOwner ? {} : { instructor: { userId: teacher.userId } }),
+    },
+    select: {
+      id: true,
+      startsAt: true,
+      endsAt: true,
+      instructor: { select: { name: true, userId: true } },
+      chapter: { select: { chapterNumber: true, description: true } },
+      _count: { select: { rsvps: true } },
+    },
+    orderBy: { startsAt: "asc" },
+    take: 10,
+  });
+  const ordered = [...blocks].sort(
+    (a, b) => Number(b.instructor.userId === teacher.userId) - Number(a.instructor.userId === teacher.userId),
+  );
+  for (const b of ordered) {
+    const code = await blockLessonCode(b.id);
+    if (code) {
+      const state = await getLessonState(code);
+      // Avviata da un altro docente: non è da proporre a questo.
+      if (state && state.status === "RUNNING" && state.teacherUserId !== teacher.userId) continue;
+    }
+    return {
+      blockId: b.id,
+      startsAt: b.startsAt.toISOString(),
+      endsAt: b.endsAt.toISOString(),
+      instructorName: b.instructor.name,
+      chapter: b.chapter ? { number: b.chapter.chapterNumber, title: b.chapter.description.trim() } : null,
+      going: b._count.rsvps,
+    };
+  }
+  return null;
+}
+
+/** `GET lesson/home`: la lezione aperta del docente o, senza, quella dell'agenda da avviare. */
+export async function aulaLessonHome(teacher: AulaTeacher, now: Date, tabId?: string) {
+  const lesson = await currentLesson(teacher, now, tabId);
+  return {
+    now: now.toISOString(),
+    lesson,
+    agenda: lesson ? null : await agendaLessonProposal(teacher, now),
+  };
+}
+
+export type AulaLessonHome = Awaited<ReturnType<typeof aulaLessonHome>>;

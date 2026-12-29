@@ -118,6 +118,16 @@ export function AulaPresent({
     });
   }, [i, total, tema, pres, remember]);
 
+  // Lezioni v2: la slide sta nell'indirizzo (senza navigare), così un refresh torna alla stessa slide e la console
+  // la manda come `view` della lezione.
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("slide") === String(i + 1)) return;
+    url.searchParams.set("slide", String(i + 1));
+    url.searchParams.delete("passo");
+    window.history.replaceState(null, "", url);
+  }, [i]);
+
   const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
   const slide = pres.slides[i];
   const slideSources = slide?.kind === "lesson" ? slide.sources : [];

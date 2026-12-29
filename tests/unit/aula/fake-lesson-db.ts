@@ -66,7 +66,24 @@ export function createFakeLessonDb() {
         const b = blocks.find((x) => x.id === where.id);
         return b ? withInstructor(b) : null;
       },
-      findMany: async ({ where }: { where: Row }) => blocks.filter((x) => matches(x, where)).sort(byStart),
+      findMany: async ({ where }: { where: Row }) => {
+        // Filtro sulla relazione `instructor: { userId }` e campi letti dalla home di Aula (nome, capitolo, «ci sarò»).
+        const { instructor: rel, ...rest } = where as { instructor?: { userId?: string } } & Row;
+        return blocks
+          .filter((x) => matches(x, rest))
+          .map((b) => {
+            const ins = instructors.find((i) => i.id === b.instructorId);
+            const ch = chapters.find((c) => c.id === b.chapterId);
+            return {
+              ...b,
+              instructor: { userId: ins?.userId ?? null, name: ins?.name ?? "" },
+              chapter: ch ? { chapterNumber: ch.chapterNumber, description: ch.description } : null,
+              _count: { rsvps: rsvps.filter((r) => r.blockId === b.id).length },
+            };
+          })
+          .filter((b) => !rel?.userId || b.instructor.userId === rel.userId)
+          .sort(byStart);
+      },
       create: async ({ data }: { data: Row }) => {
         const row = { id: uuid(), chapterId: null, topicSource: null, aulaEndedAt: null, ...data };
         blocks.push(row);

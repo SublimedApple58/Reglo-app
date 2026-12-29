@@ -17,7 +17,13 @@ jest.mock("@/lib/autoscuole/push", () => ({ sendAutoscuolaPushToUsers: jest.fn(a
 import { sendAutoscuolaPushToUsers } from "@/lib/autoscuole/push";
 import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
 import { liveActivityPushEnabled, sendLiveActivityPushes } from "@/lib/push/apns-live-activity";
-import { connectStudent, createLessonState, markLessonEnded, setActivityToken } from "@/lib/aula/lesson-state";
+import {
+  connectStudent,
+  createLessonState,
+  disconnectStudent,
+  markLessonEnded,
+  setActivityToken,
+} from "@/lib/aula/lesson-state";
 
 const flush = async () => {
   await Promise.all(pending.splice(0));
@@ -113,5 +119,51 @@ describe("push di aggiornamento della lezione", () => {
         data: expect.objectContaining({ kind: "aula_quiz_started", code: "QUIZ23", lessonCode: CODE }),
       }),
     );
+  });
+
+  it("REG-604: l'invito al quiz va SOLO a chi è collegato a quella lezione, sempre, senza impostazioni", async () => {
+    await lessonWithTwoStudents();
+    // s2 esce dalla lezione; s3 è collegato a un'altra lezione; s4 è presente in appello ma non collegato.
+    await disconnectStudent(CODE, "s2");
+    const now = Date.now();
+    await createLessonState(
+      {
+        code: "ALT234",
+        blockId: "b2",
+        companyId: "c1",
+        teacherUserId: "u-chiara",
+        instructorId: "i2",
+        instructorName: "Chiara Marino",
+        origin: "aula",
+        topicChapterId: null,
+        topicSource: null,
+        topicSince: null,
+        startedAt: now,
+        endsAt: now + 3_600_000,
+        plannedEndsAt: now + 3_600_000,
+      },
+      now,
+    );
+    await connectStudent("ALT234", { userId: "s3", name: "Irene T." }, now, 3600);
+    fdb.attendance.push({ id: "a4", companyId: "c1", blockId: "b1", studentId: "s4", status: "present" });
+
+    for (const android of [false, true]) {
+      jest.mocked(sendAutoscuolaPushToUsers).mockClear();
+      if (android) process.env.THEORY_LIVE_ANDROID_PUSH = "1";
+      inviteConnectedToQuiz(CODE, "QUIZ23");
+      await flush();
+      const calls = jest.mocked(sendAutoscuolaPushToUsers).mock.calls.map((c) => c[0]);
+      expect(calls.length).toBeGreaterThan(0);
+      for (const call of calls) expect(call.userIds).toEqual(["s1"]);
+    }
+  });
+
+  it("REG-604: senza collegati l'invito al quiz non parte", async () => {
+    await lessonWithTwoStudents();
+    await disconnectStudent(CODE, "s1");
+    await disconnectStudent(CODE, "s2");
+    inviteConnectedToQuiz(CODE, "QUIZ23");
+    await flush();
+    expect(sendAutoscuolaPushToUsers).not.toHaveBeenCalled();
   });
 });
