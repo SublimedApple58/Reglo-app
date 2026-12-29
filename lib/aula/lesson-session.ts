@@ -55,6 +55,9 @@ import { ATTENDANCE_LEAD_MS, THEORY_LESSON_REASON, attendanceOpensAt } from "@/l
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
 import { chapterById, chapterByNumber } from "@/lib/aula/lesson-live";
+import { loadLessonSummary, type LessonSummary } from "@/lib/aula/lesson-summary";
+import { endSession, getSession } from "@/lib/aula/live-state";
+import { saveAulaResultsToHistory } from "@/lib/aula/live-history";
 import { lessonQrToken } from "@/lib/aula/lesson-qr";
 import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
 
@@ -80,7 +83,8 @@ export type LessonErrorCode =
   | "SESSION_ENDED"
   | "CONSOLE_TAKEN"
   | "CHAPTER_NOT_FOUND"
-  | "START_IN_PROGRESS";
+  | "START_IN_PROGRESS"
+  | "NOT_ENDED";
 
 export class LessonError extends Error {
   constructor(
@@ -687,16 +691,36 @@ export async function patchLessonEndsAt(teacher: AulaTeacher, code: string, inpu
   return snapshot(updated, now);
 }
 
+/**
+ * `GET [code]/ends-at`: i limiti veri per il campo «Fino alle…» del countdown, letti all'apertura (un tocco sul
+ * countdown non deve mai proporre un orario che il PATCH rifiuterebbe).
+ */
+export async function lessonEndsAtRange(teacher: AulaTeacher, code: string, now: Date) {
+  const state = await loadRunning(teacher, code, now);
+  const to = new Date(now.getTime() + LESSON_TIMING.maxSpanMs + 60_000);
+  const list =
+    (
+      await listInstructorCommitments(prisma, {
+        companyId: state.companyId,
+        instructorIds: [state.instructorId],
+        from: now,
+        to,
+        excludeBlockId: state.blockId,
+      })
+    ).get(state.instructorId) ?? [];
+  const next = firstStartFrom(list, now);
+  const range = patchEndsAtRange(now, next?.startsAt ?? null);
+  return {
+    now: now.toISOString(),
+    endsAt: iso(state.endsAt),
+    endsAtRange: range ? rangeJson(range) : null,
+    next: next ? { kind: next.kind, startsAt: next.startsAt.toISOString() } : null,
+  };
+}
+
 // ── Chiusura ─────────────────────────────────────────────────────────────────
 
-export type LessonSummary = {
-  presentCount: number;
-  startedAt: string;
-  endedAt: string;
-  endsAt: string;
-  chapters: { chapterId: string; number: number; title: string; secs: number }[];
-  topic: { chapterId: string; number: number; title: string; source: TopicSource } | null;
-};
+export type { LessonSummary } from "@/lib/aula/lesson-summary";
 
 /** Chiusura forzata alla lettura (D14): niente job, niente sessioni appese se Trigger è fermo. */
 export async function closeIfExpired(state: LessonState, now: Date): Promise<LessonState> {
@@ -782,34 +806,7 @@ async function closeLesson(
     notifyLessonChanged(state.code);
     if (block) await invalidateAgenda(state.companyId);
 
-    const presentCount = block
-      ? await prisma.autoscuolaTheoryAttendance.count({ where: { blockId: block.id, status: "present" } })
-      : 0;
-    const chapterIds = Object.keys(extras.chapterSecs).sort(
-      (a, b) => (extras.chapterFirst[a] ?? Infinity) - (extras.chapterFirst[b] ?? Infinity),
-    );
-    const chapters = (
-      await Promise.all(
-        chapterIds.map(async (id) => {
-          const c = await chapterById(id);
-          return c ? { chapterId: c.id, number: c.number, title: c.title, secs: extras.chapterSecs[id] } : null;
-        }),
-      )
-    ).filter((c): c is NonNullable<typeof c> => Boolean(c));
-    const topicInfo = topicChapterId ? await chapterById(topicChapterId) : null;
-    return {
-      state: ended,
-      summary: {
-        presentCount,
-        startedAt: startedAt.toISOString(),
-        endedAt: now.toISOString(),
-        endsAt: endsAt.toISOString(),
-        chapters,
-        topic: topicInfo
-          ? { chapterId: topicInfo.id, number: topicInfo.number, title: topicInfo.title, source: topicSource ?? "live" }
-          : null,
-      },
-    };
+    return { state: ended, summary: await loadLessonSummary(ended, now) };
   } finally {
     await releaseClosing(state.code);
   }
@@ -817,11 +814,34 @@ async function closeLesson(
 
 /** «Termina lezione»: scollega tutti, scrive fine, argomento e secondi sul blocco, restituisce il riepilogo. */
 export async function terminateLesson(teacher: AulaTeacher, code: string, now: Date) {
-  const state = await loadOwned(teacher, code, now);
+  let state = await loadOwned(teacher, code, now);
   if (state.status !== "RUNNING") throw new LessonError("SESSION_ENDED", 409);
-  const { summary } = await closeLesson(state, "terminate", now);
+  // Un quiz ancora aperto si chiude prima (Aula l'ha già chiesto), e i risultati si salvano subito: così entrano
+  // in «Lezione finita».
+  if (state.quizCode) {
+    await closeLessonQuiz(state.quizCode);
+    state = (await getLessonState(code)) ?? state;
+  }
+  const { summary } = await closeLesson({ ...state, quizCode: null }, "terminate", now);
   if (!summary) throw new LessonError("SESSION_ENDED", 409);
   return summary;
+}
+
+async function closeLessonQuiz(quizCode: string) {
+  try {
+    const quiz = await getSession(quizCode);
+    if (quiz && quiz.status !== "ENDED") await endSession(quizCode);
+    await saveAulaResultsToHistory(quizCode);
+  } catch (error) {
+    console.error("[aula-lesson] chiusura del quiz a «Termina» non riuscita", quizCode, error);
+  }
+}
+
+/** `GET [code]/summary`: «Lezione finita» anche dopo un refresh (lo stato chiuso resta 2 h). */
+export async function lessonSummary(teacher: AulaTeacher, code: string, now: Date): Promise<LessonSummary> {
+  const state = await loadOwned(teacher, code, now);
+  if (state.status !== "ENDED") throw new LessonError("NOT_ENDED", 409);
+  return loadLessonSummary(state, new Date(state.endedAt ?? now.getTime()));
 }
 
 // ── Agenda → lezione aperta (§5.19, §5.5) ───────────────────────────────────

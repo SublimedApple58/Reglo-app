@@ -1,9 +1,17 @@
 import type { AgendaLessonProposal, AulaLessonHome, LessonSnapshot } from "@/lib/aula/lesson-session";
 import type { LessonView } from "@/lib/aula/lesson-state";
+import type { LessonSummary } from "@/lib/aula/lesson-summary";
 
 /** Lezioni v2 — chiamate della console di Aula (`/api/aula/lesson/*`). Sempre GET/POST in parallelo, mai server action. */
 
-export type { AgendaLessonProposal, AulaLessonHome, LessonSnapshot, LessonView };
+export type { AgendaLessonProposal, AulaLessonHome, LessonSnapshot, LessonSummary, LessonView };
+
+export type EndsAtInfo = {
+  now: string;
+  endsAt: string | null;
+  endsAtRange: { min: string; max: string } | null;
+  next: { kind: string; startsAt: string } | null;
+};
 
 export type InstructorNow = {
   id: string;
@@ -67,7 +75,10 @@ export const lessonApi = {
       chapterNumber,
     }),
   takeConsole: (code: string, tabId: string) => call<LessonSnapshot>("POST", `/${code}/console`, { tabId }),
-  end: (code: string) => call<unknown>("POST", `/${code}/end`),
+  end: (code: string) => call<LessonSummary>("POST", `/${code}/end`),
+  summary: (code: string) => call<LessonSummary>("GET", `/${code}/summary`),
+  endsAtRange: (code: string) => call<EndsAtInfo>("GET", `/${code}/ends-at`),
+  patchEndsAt: (code: string, endsAt: string) => call<LessonSnapshot>("PATCH", `/${code}/ends-at`, { endsAt }),
 };
 
 export const newRequestId = () =>
@@ -78,3 +89,13 @@ export const newRequestId = () =>
 /** «18:30» nel fuso dell'autoscuola. */
 export const romeTime = (iso: string | number | Date) =>
   new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+
+/** «HH:MM» di Roma → istante, a partire da adesso (al massimo 24 h dopo). */
+export function endsAtFrom(hhmm: string, now: Date): Date {
+  const floor = new Date(Math.floor(now.getTime() / 60_000) * 60_000);
+  const [h, m] = hhmm.split(":").map(Number);
+  const [nh, nm] = romeTime(floor).split(":").map(Number);
+  let diff = h * 60 + m - (nh * 60 + nm);
+  if (diff < 0) diff += 24 * 60;
+  return new Date(floor.getTime() + diff * 60_000);
+}

@@ -5,7 +5,7 @@ import { Button, Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { TimePickerInput } from "@/components/ui/time-picker";
-import { LessonApiError, lessonApi, newRequestId, romeTime, type InstructorNow, type InstructorsNow } from "./api";
+import { LessonApiError, endsAtFrom, lessonApi, newRequestId, romeTime, type InstructorNow, type InstructorsNow } from "./api";
 import l from "./lesson.module.css";
 
 /**
@@ -47,16 +47,6 @@ function defaultUntil(range: { min: string; max: string }): string {
   const max = new Date(range.max);
   const down = new Date(Math.floor(max.getTime() / (15 * 60_000)) * 15 * 60_000);
   return romeTime(down.getTime() >= new Date(range.min).getTime() ? down : max);
-}
-
-/** «HH:MM» di Roma → istante, a partire da adesso (al massimo 24 h dopo). */
-function endsAtFrom(hhmm: string, now: Date): Date {
-  const floor = new Date(Math.floor(now.getTime() / 60_000) * 60_000);
-  const [h, m] = hhmm.split(":").map(Number);
-  const [nh, nm] = romeTime(floor).split(":").map(Number);
-  let diff = h * 60 + m - (nh * 60 + nm);
-  if (diff < 0) diff += 24 * 60;
-  return new Date(floor.getTime() + diff * 60_000);
 }
 
 export function StartSheet({

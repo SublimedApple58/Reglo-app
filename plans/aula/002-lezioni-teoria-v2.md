@@ -160,10 +160,55 @@ Regole UI:
       lezione (test: chi è uscito, chi è in un'altra lezione e chi è solo in appello non la ricevono; nessun
       collegato = nessun invio). Motivazione nella guardia aggiornata. Spec 009 tabella notifiche aggiornata;
     - test aula + guardia: 705/705; `tsc` ed `eslint` puliti.
-- **In corso:** niente (fine Fase 4).
-- **Prossimo passo (Fase 5):** capsula unita «Lezione + countdown» 1:1 con `14-unita-*` (grigio, ambra tenue negli
-  ultimi 10', terracotta tenue nell'ultimo minuto, «N min oltre»), «Termina» dal menu della capsula con riepilogo
-  e «Lezione finita», cambio della fine (`PATCH ends-at`), riga d'avviso del conflitto, quiz dentro la lezione.
+- **In corso (Fase 5):**
+  - Fatto all'inizio della fase (commit 30cfcd99): catture della Fase 4 rifatte e affiancate alle anteprime in
+    `/tmp/hiro-anteprime/lezioni-v2/fase4/confronto/`, con le correzioni:
+    - foglio «Chi fa la lezione?» a 600, X nuda, occupati in fondo, fine al quarto d'ora;
+    - `TimePickerInput variant="until"` a colonne larghe sopra il campo, senza OK;
+    - sala d'attesa allineata, menu «Lezione» v3, «altra scheda» senza capsula;
+    - conferma di chiusura come 05-termina;
+    - l'argomento live non si perde tornando alla home, e gli snapshot con `rev` vecchio si scartano.
+  - Decisioni di Hiro (29/12): con le lezioni accese niente «Riprendi» nella home (10-v4); «Chiudi la lezione»
+    con conferma in sala d'attesa.
+  - Passi della Fase 5:
+    1. backend: slide viste per capitolo dalla `view`, riepilogo esteso (quiz della lezione, % giuste, migliori 3,
+       slide, prossima lezione coi «ci saranno», istruttore e orari), `GET [code]/summary`, Termina che chiude
+       prima il quiz aperto e ne salva i risultati;
+    2. capsula unita (`LessonCapsule`): quattro stati, cambio della fine (`PATCH ends-at`), riga d'avviso dal
+       battito, menu con Mostra QR e Termina;
+    3. barra della presentazione: «Quiz su questo argomento», schermo intero a sinistra, capsula `float`;
+    4. Termina (conferma 05, con avviso se c'è un quiz aperto) e «Lezione finita» v3 (`/aula/lezione/finita`);
+    5. sala del quiz in lezione: «N invitati dalla lezione» (04-A);
+    6. test, catture a 1440 affiancate in `fase5/confronto/`, commit.
+  - Fatti i passi 1–5 (29/12):
+    - `lib/aula/lesson-summary.ts`: riepilogo puro (`buildLessonSummary`) + lettura (`loadLessonSummary`): capitoli
+      in ordine di apertura con slide e quiz (% giuste), quiz distinti per inizio + capitolo, migliori 3 per risposte
+      giuste («Davide F.»), durata, slide presentate, prossima lezione di teoria coi «ci saranno» (solo senza quiz);
+    - slide presentate in Redis `aula:lesson:{code}:slides` (campo `percorso#slide`, scritto da `writeView`);
+    - `terminateLesson` chiude prima il quiz aperto e ne salva subito i risultati (`saveAulaResultsToHistory`, già
+      idempotente); `GET [code]/summary` (`NOT_ENDED` se è ancora aperta); `GET [code]/ends-at` coi limiti veri;
+    - capsula unita in `LessonPill` (14-unita): countdown sulla fine **prevista** (`plannedEndsAt`, perché il server
+      allunga `endsAt` a passi di 15'), al minuto, al secondo nell'ultimo; ambra ≤ 10', terracotta nell'ultimo
+      minuto e oltre; tocco = `TimePickerInput` con trigger proprio (limiti riletti all'apertura); riga d'avviso
+      dal battito (resta ferma fra un battito e l'altro); menu Mostra QR + Termina lezione;
+    - conferma «Terminare la lezione?» nel provider (`TerminateSheet`), così vale anche in presentazione;
+    - barra della presentazione: a sinistra dove · (Fonti, Temi in lezione) · Quiz su questo argomento · schermo
+      intero; a destra capsula `float` + Esci (fuori lezione Fonti e Temi restano a destra);
+    - «Lezione finita» v3 su `/aula/lezione/finita?code=…` (`LessonFinished`), coppa 3D copiata dal mobile in
+      `public/images/3d/trofeo-3d.png`, festa da `public/images/v2/3d/festa@2x.png`;
+    - console del quiz in lezione: «Il quiz arriva sui telefoni» e «N in classe · M invitati dalla lezione».
+    - test: 2 nuovi su «Lezione finita» (con e senza quiz) + aggiornato quello dei secondi. Aula 703/703.
+- **Staging:** il via di Hiro c'è, ma solo a fine Fase 5, col flusso avvio → Termina verificato:
+  `migrate:staging` additivo, verifica del deploy vero, Aula di oggi intatta.
+- **Disco:** circa 0,8–1 GB liberi il 29/12 (tolta la `.next` di `reg-1005`, già in prod; macOS aveva svuotato la
+  cache di Playwright, reinstallato solo `chromium-headless-shell`); niente build di produzione in locale; a fine lavoro cancellare `.next` e le catture
+  vecchie.
+- Passo 6 fatto: 13 catture a 1440 (countdown vero: ultimi 10', ultimo minuto, 4 min oltre) e 11 confronti in
+  `/tmp/hiro-anteprime/lezioni-v2/fase5/confronto/`; corretti: «Lezione» nella capsula in presentazione, testo grigio
+  nel foglio Termina, titolo di «Lezione finita» allineato. «Prossima lezione» e la variante coi quiz non si vedono
+  su dev (nessun blocco futuro, nessun allievo dall'app): coperte dai test.
+- **Prossimo passo:** staging della Fase 5, poi Fasi 6–8 di fila (via di Tiziano del 29/12 notte: tutto web e
+  backend su staging, prod e Trigger non si toccano).
 - **Decisioni:**
   - **Polling, non real-time** (R0).
   - **`rev`** = contatore Redis `INCR` (`aula:lesson:{code}:rev`) a ogni cambio di argomento, fine, quiz o stato. La

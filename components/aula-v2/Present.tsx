@@ -7,6 +7,8 @@ import s from "@/components/sala-quiz/sala.module.css";
 import type { LivePresentation } from "@/lib/aula/live-presentation";
 import { SlideView, slideSteps } from "./SlideView";
 import { QuizSheet } from "./QuizSheet";
+import { LessonPill } from "./lesson/LessonPill";
+import { useLessonMaybe } from "./lesson/LessonProvider";
 import { saveResume } from "@/lib/aula/resume";
 import { fitShortLines } from "./fit-text";
 import a from "./aula.module.css";
@@ -36,6 +38,9 @@ export function AulaPresent({
   remember?: boolean;
 }) {
   const router = useRouter();
+  const lessonCtx = useLessonMaybe();
+  const inLesson = !!lessonCtx?.lesson;
+  const busySheet = !!lessonCtx?.confirming;
   const total = pres.slides.length;
   const [i, setI] = useState(Math.min(Math.max(initialSlide, 0), total - 1));
   /** Slide che sta uscendo in dissolvenza (come nel deck). */
@@ -91,7 +96,7 @@ export function AulaPresent({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (index || quizFor || sourcesOpen) return;
+      if (index || quizFor || sourcesOpen || busySheet) return;
       if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(e.key)) {
         e.preventDefault();
         go(1);
@@ -102,7 +107,7 @@ export function AulaPresent({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [go, exit, index, quizFor, sourcesOpen]);
+  }, [go, exit, index, quizFor, sourcesOpen, busySheet]);
 
   // «Riprendi»: a ogni cambio di slide la posizione resta su questo PC.
   useEffect(() => {
@@ -166,6 +171,31 @@ export function AulaPresent({
     };
   }, [i]);
 
+  const sideButtons = (
+    <>
+      {slideSources.length ? (
+        <button type="button" className={cx(a.ctlPill, s.fade)} onClick={() => setSourcesOpen(true)}>
+          Fonti
+        </button>
+      ) : null}
+      {pres.sections.length > 1 ? (
+        <button type="button" className={a.ctlPill} onClick={() => setIndex(true)}>
+          Temi
+        </button>
+      ) : null}
+    </>
+  );
+  const fullscreen = (
+    <button
+      type="button"
+      className={cx(a.ctlPill, a.ctlIcon)}
+      aria-label="Schermo intero"
+      onClick={() => (document.fullscreenElement ? void document.exitFullscreen() : void document.documentElement.requestFullscreen())}
+    >
+      {svg("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", 18)}
+    </button>
+  );
+
   return (
     <div className={s.root}>
       <div className={cx(a.show, awake && a.awake)} onPointerMove={wake}>
@@ -195,9 +225,19 @@ export function AulaPresent({
         </div>
 
         <div className={a.controls}>
-          <div className={a.ctlWhere}>
-            {pres.chapterTitle}
-            {section ? ` · ${section.title}` : ""}
+          <div className={a.ctlLeft}>
+            <span className={a.ctlWhere}>
+              {pres.chapterTitle}
+              {section ? ` · ${section.title}` : ""}
+            </span>
+            {inLesson ? sideButtons : null}
+            {pres.chapterNumber > 0 ? (
+              <button type="button" className={a.ctlPill} onClick={() => setQuizFor({ topicTitle: null, topicSlug: null })}>
+                {svg("M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 18h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z", 18)}
+                Quiz su questo argomento
+              </button>
+            ) : null}
+            {fullscreen}
           </div>
           <div className={a.ctlNav}>
             <button type="button" className={a.ctlRound} aria-label="Slide precedente" disabled={i === 0} onClick={() => go(-1)}>
@@ -211,26 +251,7 @@ export function AulaPresent({
             </button>
           </div>
           <div className={a.ctlRight}>
-            {slideSources.length ? (
-              <button type="button" className={cx(a.ctlPill, s.fade)} onClick={() => setSourcesOpen(true)}>
-                Fonti
-              </button>
-            ) : null}
-            {pres.sections.length > 1 ? (
-              <button type="button" className={a.ctlPill} onClick={() => setIndex(true)}>
-                Temi
-              </button>
-            ) : null}
-            <button
-              type="button"
-              className={cx(a.ctlPill, a.ctlIcon)}
-              aria-label="Schermo intero"
-              onClick={() =>
-                document.fullscreenElement ? void document.exitFullscreen() : void document.documentElement.requestFullscreen()
-              }
-            >
-              {svg("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5", 20)}
-            </button>
+            {inLesson ? <LessonPill float /> : sideButtons}
             <button type="button" className={a.ctlPill} onClick={exit}>
               Esci
             </button>

@@ -85,6 +85,8 @@ const k = {
   chapterFirst: (c: string) => `aula:lesson:${c}:chapterFirst`,
   present: (c: string) => `aula:lesson:${c}:present`,
   activity: (c: string) => `aula:lesson:${c}:la`,
+  /** Slide presentate: campo `percorso#slide` (es. `/presenta/2#7`), per «Lezione finita». */
+  slides: (c: string) => `aula:lesson:${c}:slides`,
   console: (c: string) => `aula:lesson:${c}:console`,
   closing: (c: string) => `aula:lesson:${c}:closing`,
   block: (blockId: string) => `aula:lesson:block:${blockId}`,
@@ -104,6 +106,7 @@ const sessionKeys = (code: string) => [
   k.chapterFirst(code),
   k.present(code),
   k.activity(code),
+  k.slides(code),
 ];
 
 function redisOrThrow() {
@@ -339,7 +342,33 @@ export async function markChapterOpened(code: string, chapterId: string, now: nu
 }
 
 export async function writeView(code: string, view: LessonView, ttlSeconds: number): Promise<void> {
-  await redisOrThrow().set(k.view(code), view, { ex: ttlSeconds });
+  const redis = redisOrThrow();
+  await redis.set(k.view(code), view, { ex: ttlSeconds });
+  const slide = slideKey(view);
+  if (slide) {
+    await redis.hset(k.slides(code), { [slide]: 1 });
+    await redis.expire(k.slides(code), ttlSeconds);
+  }
+}
+
+/** `/presenta/2?slide=7` → `/presenta/2#7`; null se la vista non è una slide. */
+export function slideKey(view: LessonView): string | null {
+  if (view.kind !== "present" || !view.path) return null;
+  const [path, query] = view.path.split("?");
+  const n = view.slide ?? Number(new URLSearchParams(query ?? "").get("slide") ?? "1");
+  if (!Number.isFinite(n) || n < 1) return null;
+  return `${path}#${Math.floor(n)}`;
+}
+
+/** Slide presentate nella lezione, come `{ path, slide }`. */
+export async function readLessonSlides(code: string): Promise<{ path: string; slide: number }[]> {
+  const raw = await redisOrThrow().hgetall<Record<string, unknown>>(k.slides(code));
+  return Object.keys(raw ?? {})
+    .map((key) => {
+      const i = key.lastIndexOf("#");
+      return { path: key.slice(0, i), slide: Number(key.slice(i + 1)) };
+    })
+    .filter((x) => x.path && Number.isFinite(x.slide));
 }
 
 // ── Collegati (il check-in arriva nella Fase 3) ─────────────────────────────

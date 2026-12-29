@@ -149,6 +149,9 @@ export function TimePickerInput({
   prefix = "Fino alle",
   hideIcon = true,
   className,
+  trigger,
+  side,
+  onOpen,
 }: {
   /** Orario corrente "HH:MM" (null/undefined = non impostato, mostra placeholder). */
   value?: string | null;
@@ -180,6 +183,12 @@ export function TimePickerInput({
   /** Campo compatto senza l'orologio (es. «Dalle … alle …» nei popover). */
   hideIcon?: boolean;
   className?: string;
+  /** Trigger proprio (il countdown della lezione in Aula): al posto del campo. */
+  trigger?: React.ReactElement;
+  /** Lato del pannello; di default sotto (`until`: sopra). */
+  side?: "top" | "bottom";
+  /** All'apertura (es. rileggere i limiti dal server). */
+  onOpen?: () => void;
 }) {
   const [open, setOpen] = React.useState(false);
   // `until`: colonne larghe sopra il campo, minuti «:30», niente «OK» (si chiude scegliendo i minuti).
@@ -234,6 +243,7 @@ export function TimePickerInput({
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
+      onOpen?.();
       touchedRef.current = false;
       const start = parseTime(value ?? minTime ?? "09:00");
       setDraft(start);
@@ -249,7 +259,9 @@ export function TimePickerInput({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={handleOpenChange}>
       <PopoverPrimitive.Trigger asChild>
-        {variant === "until" ? (
+        {trigger ? (
+          trigger
+        ) : variant === "until" ? (
           <button
             type="button"
             className={cn(
@@ -305,7 +317,7 @@ export function TimePickerInput({
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
-          side={until ? "top" : "bottom"}
+          side={side ?? (until ? "top" : "bottom")}
           align="end"
           sideOffset={until ? 8 : 4}
           collisionPadding={8}

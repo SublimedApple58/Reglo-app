@@ -8,9 +8,11 @@ import {
   type AgendaLessonProposal,
   type AulaLessonHome,
   type LessonSnapshot,
+  type LessonSummary,
   type LessonView,
 } from "./api";
 import { LessonResumedToast, OtherTabScreen } from "./LessonScreens";
+import { TerminateSheet } from "./TerminateSheet";
 import l from "./lesson.module.css";
 
 /**
@@ -33,6 +35,17 @@ type LessonCtx = {
   adopt: (lesson: LessonSnapshot) => void;
   refresh: () => Promise<void>;
   end: () => Promise<void>;
+  /** «Termina lezione»: chiude (anche il quiz aperto) e porta a «Lezione finita». */
+  terminate: () => Promise<void>;
+  /** Riepilogo dell'ultima lezione chiusa da qui, per «Lezione finita» senza attese. */
+  finished: LessonSummary | null;
+  /** Cambio della fine dal countdown (`PATCH ends-at`). */
+  setEndsAt: (endsAt: string) => Promise<void>;
+  /** Riga d'avviso del conflitto («Alle 19:30 hai una guida»), dall'ultimo battito. */
+  warning: { kind: string; startsAt: string } | null;
+  /** Apre «Terminare la lezione?»; `confirming` = foglio aperto (la presentazione non usa Esc). */
+  askTerminate: () => void;
+  confirming: boolean;
   tabId: string;
 };
 
@@ -107,6 +120,10 @@ export function LessonProvider({
   const [online, setOnline] = useState(true);
   const [otherTab, setOtherTab] = useState(false);
   const [returnTo, setReturnTo] = useState<string | null>(null);
+  const [finished, setFinished] = useState<LessonSummary | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const askTerminate = useCallback(() => setConfirming(true), []);
+  const [warning, setWarning] = useState<{ kind: string; startsAt: string } | null>(null);
   const [tabId] = useState(() => (typeof window === "undefined" ? "ssr" : readTabId()));
 
   // Riaprendo Aula (refresh o scheda richiusa) si torna alla schermata della lezione, senza passare dalla home.
@@ -202,6 +219,11 @@ export function LessonProvider({
       for (const [id, v] of Object.entries(sent)) acc.current[id] = Math.max(0, (acc.current[id] ?? 0) - v);
       failures.current = 0;
       absorb(snap);
+      // L'avviso lo calcola solo il battito: le altre risposte non lo toccano.
+      setWarning((w) => {
+        const next = snap.warning ?? null;
+        return w?.kind === next?.kind && w?.startsAt === next?.startsAt ? w : next;
+      });
     } catch (e) {
       if (e instanceof LessonApiError && (e.code === "SESSION_ENDED" || e.code === "NOT_FOUND" || e.code === "FORBIDDEN")) {
         absorb(null);
@@ -321,8 +343,39 @@ export function LessonProvider({
     if (!c) return;
     await lessonApi.end(c.code);
     setLesson(null);
+    setWarning(null);
     void refresh();
   }, [refresh]);
+
+  const terminate = useCallback(async () => {
+    const c = lessonRef.current;
+    if (!c) return;
+    const summary = await lessonApi.end(c.code);
+    setFinished(summary);
+    setConfirming(false);
+    // La lezione sparisce quando «Lezione finita» è già a schermo (effetto sotto): niente capsula che salta prima.
+    router.push(`${base}/lezione/finita?code=${encodeURIComponent(c.code)}`);
+  }, [router, base]);
+
+  useEffect(() => {
+    if (!finished || !rel.startsWith("/lezione/finita")) return;
+    if (lessonRef.current?.code !== finished.code) return;
+    setLesson(null);
+    setWarning(null);
+    lastRev.current = null;
+    void refresh();
+  }, [finished, rel, refresh]);
+
+  const setEndsAt = useCallback(
+    async (endsAt: string) => {
+      const c = lessonRef.current;
+      if (!c) return;
+      absorb(await lessonApi.patchEndsAt(c.code, endsAt));
+      // La riga d'avviso dipende dalla fine: il battito la ricalcola subito.
+      setWarning(null);
+    },
+    [absorb],
+  );
 
   const takeHere = useCallback(async () => {
     const c = lessonRef.current;
@@ -336,8 +389,43 @@ export function LessonProvider({
   }, [tabId, absorb, router, base, relFull]);
 
   const value = useMemo<LessonCtx>(
-    () => ({ enabled, lesson, agenda, offset, online, returnTo, setReturnTo, adopt, refresh, end, tabId }),
-    [enabled, lesson, agenda, offset, online, returnTo, adopt, refresh, end, tabId],
+    () => ({
+      enabled,
+      lesson,
+      agenda,
+      offset,
+      online,
+      returnTo,
+      setReturnTo,
+      adopt,
+      refresh,
+      end,
+      terminate,
+      finished,
+      setEndsAt,
+      warning,
+      askTerminate,
+      confirming,
+      tabId,
+    }),
+    [
+      enabled,
+      lesson,
+      agenda,
+      offset,
+      online,
+      returnTo,
+      adopt,
+      refresh,
+      end,
+      terminate,
+      finished,
+      setEndsAt,
+      warning,
+      askTerminate,
+      confirming,
+      tabId,
+    ],
   );
 
   return (
@@ -347,6 +435,13 @@ export function LessonProvider({
       </div>
       {toast && lesson ? <LessonResumedToast count={lesson.present.count} onDone={() => setToast(false)} /> : null}
       {otherTab && lesson ? <OtherTabScreen school={school} onContinue={takeHere} /> : null}
+      <TerminateSheet
+        open={confirming && !!lesson}
+        present={lesson?.present.count ?? 0}
+        quizOpen={!!lesson?.quiz}
+        onClose={() => setConfirming(false)}
+        onConfirm={terminate}
+      />
     </Ctx.Provider>
   );
 }

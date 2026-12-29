@@ -34,6 +34,7 @@ import {
   syncLessonFromAgenda,
   takeLessonConsole,
   terminateLesson,
+  lessonSummary,
   type AulaTeacher,
 } from "@/lib/aula/lesson-session";
 import { getLessonState, studentLessonCode, connectStudent } from "@/lib/aula/lesson-state";
@@ -291,8 +292,8 @@ describe("secondi per capitolo", () => {
     await heartbeat(luca, code, { tabId: "tab-aaaaaaaa", foreground: true, secs: { [ch5]: 600 } }, tick("17:01", "50"));
     const summary = await terminateLesson(luca, code, tick("17:20"));
     expect(summary.chapters).toEqual([
-      { chapterId: ch3, number: 3, title: "Segnali di pericolo", secs: 20 },
-      { chapterId: ch5, number: 5, title: "Segnali di obbligo", secs: 30 },
+      { chapterId: ch3, number: 3, title: "Segnali di pericolo", secs: 20, slides: 0, quiz: null },
+      { chapterId: ch5, number: 5, title: "Segnali di obbligo", secs: 30, slides: 0, quiz: null },
     ]);
     expect(fdb.blocks.find((b) => b.id === blockId)?.chapterSecs).toEqual({ [ch3]: 20, [ch5]: 30 });
   });
@@ -466,5 +467,68 @@ describe("home di Aula (Fase 4)", () => {
     expect(res.opened.number).toBe(5);
     expect(typeof res.opened.chapterId).toBe("string");
     expect(res.topic).toMatchObject({ number: 3, source: "chosen" });
+  });
+});
+
+describe("«Lezione finita» (05-lezione-finita-v3)", () => {
+  it("con i quiz: numeri, capitoli con slide e %, i migliori 3; senza prossima lezione", async () => {
+    const { code, blockId } = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterNumber: 3 }, tick("17:00", "05"));
+    for (const n of [1, 2, 3, 3]) {
+      await setLessonView(luca, code, { tabId: "tab-aaaaaaaa", view: { kind: "present", slide: n, path: `/presenta/3?slide=${n}` } }, tick("17:01", String(10 + n)));
+    }
+    fdb.users.push(
+      { id: "s1", name: "Davide Fabbri", firstName: "Davide", lastName: "Fabbri" },
+      { id: "s2", name: "Giulia Longo", firstName: null, lastName: null },
+      { id: "s3", name: "Sofia", firstName: null, lastName: null },
+      { id: "s4", name: "Anna Verdi", firstName: "Anna", lastName: "Verdi" },
+    );
+    const quiz = (studentId: string, chapterId: string, startedAt: Date, correct: number, wrong: number) =>
+      fdb.quizSessions.push({ blockId, mode: "AULA", studentId, chapterId, startedAt, totalQuestions: 10, correctCount: correct, wrongCount: wrong });
+    const q1 = at("17:20");
+    const q2 = at("17:40");
+    quiz("s1", ch3, q1, 9, 1);
+    quiz("s2", ch3, q1, 8, 2);
+    quiz("s3", ch3, q1, 6, 4);
+    quiz("s4", ch3, q1, 2, 8);
+    quiz("s1", ch5, q2, 10, 0);
+    quiz("s3", ch5, q2, 7, 3);
+    fdb.quizSessions.push({ blockId: "altro", mode: "AULA", studentId: "s2", chapterId: ch3, startedAt: q1, totalQuestions: 10, correctCount: 10, wrongCount: 0 });
+    fdb.addBlock({ companyId: COMPANY, instructorId: chiaraId, startsAt: at("18:00", "00"), endsAt: at("19:00") });
+
+    const summary = await terminateLesson(luca, code, tick("17:50"));
+    expect(summary).toMatchObject({ slidesPresented: 3, instructorName: "Luca Ferrari", durationSecs: 50 * 60 });
+    expect(summary.chapters.map((c) => [c.number, c.slides, c.quiz])).toEqual([
+      [3, 3, { questions: 10, correctPct: 63 }],
+      [5, 0, { questions: 10, correctPct: 85 }],
+    ]);
+    expect(summary.quizzes).toEqual({
+      count: 2,
+      correctPct: 70,
+      best: [
+        { studentId: "s1", name: "Davide F.", correct: 19, total: 20 },
+        { studentId: "s3", name: "Sofia", correct: 13, total: 20 },
+        { studentId: "s2", name: "Giulia L.", correct: 8, total: 10 },
+      ],
+    });
+    expect(summary.nextLesson).toBeNull();
+    // Dopo un refresh lo stesso riepilogo, dal GET.
+    await expect(lessonSummary(luca, code, tick("17:55"))).resolves.toMatchObject({ quizzes: { count: 2 }, slidesPresented: 3 });
+  });
+
+  it("senza quiz: durata e slide, e la prossima lezione coi «ci saranno»", async () => {
+    const { code } = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
+    const next = fdb.addBlock({ companyId: COMPANY, instructorId: chiaraId, chapterId: ch5, startsAt: at("19:00"), endsAt: at("20:00") });
+    fdb.addBlock({ companyId: COMPANY, instructorId: chiaraId, startsAt: at("21:00"), endsAt: at("22:00") });
+    fdb.rsvps.push({ id: "r1", blockId: next.id, studentId: "s1" }, { id: "r2", blockId: next.id, studentId: "s2" });
+    await expectLessonError(lessonSummary(luca, code, tick("17:30")), "NOT_ENDED");
+    const summary = await terminateLesson(luca, code, tick("18:34"));
+    expect(summary.quizzes).toBeNull();
+    expect(summary.nextLesson).toMatchObject({
+      blockId: next.id,
+      chapter: { number: 5, title: "Segnali di obbligo" },
+      instructorName: "Chiara Marino",
+      going: 2,
+    });
   });
 });

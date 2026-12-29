@@ -100,30 +100,105 @@
   align-items: center;
   position: relative;
 }
-.lessonBtn {
+.duo {
   height: 44px;
-  padding: 0 16px 0 18px;
   border-radius: 22px;
   background: #f2f2f2;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font: inherit;
+  padding: 4px;
   font-size: 15px;
   font-weight: 600;
-  border: 0;
   color: #222;
-  cursor: pointer;
   white-space: nowrap;
-  transition: background-color 200ms cubic-bezier(0.2, 0, 0, 1);
   animation: fadeIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
-.lessonBtn:hover {
-  background: #e8e8e8;
+.duoFloat {
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
 }
-.lessonBtn .n {
+.dseg {
+  height: 36px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 300ms cubic-bezier(0.2, 0, 0, 1), color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+button.dseg:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+.dseg .n {
   font-weight: 400;
   color: #6a6a6a;
+}
+.sep {
+  width: 1px;
+  height: 20px;
+  background: #dddddd;
+  flex: none;
+  transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.duoTinted .sep {
+  opacity: 0;
+}
+.cdS {
+  width: 232px;
+  font-variant-numeric: tabular-nums;
+}
+.cdStatic {
+  cursor: default;
+}
+.until {
+  font-weight: 400;
+  color: #6a6a6a;
+  transition: color 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.pie {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  flex: none;
+  --pc: #6a6a6a;
+  --pt: #dcdcdc;
+  background: conic-gradient(var(--pc) calc(var(--f) * 1turn), var(--pt) 0);
+}
+.warn,
+button.warn:hover {
+  background: #fbf0dc;
+  color: #7a4a06;
+}
+.warn .until {
+  color: #9a6a24;
+}
+.warn .pie {
+  --pc: #c58a2a;
+  --pt: #efdcb8;
+}
+.over,
+button.over:hover {
+  background: #f9e7df;
+  color: #8f3a1c;
+}
+.over .until {
+  color: #a65a3c;
+}
+.over .pie {
+  --pc: #c2633f;
+  --pt: #eccabd;
+}
+.cdNote {
+  font-size: 14px;
+  color: #9a6a24;
+  margin-right: 4px;
+  animation: fadeIn 300ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 /* Lime pieno, mai a contatto col nero: al massimo una sfumatura verso un lime più scuro. */
 .dot {
@@ -185,6 +260,12 @@
 }
 .chevUp {
   transform: rotate(180deg);
+}
+/* In presentazione la capsula sta in basso: il menu si apre verso l'alto. */
+.menuUp {
+  top: auto;
+  bottom: calc(100% + 10px);
+  transform-origin: bottom right;
 }
 @keyframes menuIn {
   from {
@@ -430,5 +511,97 @@
   }
   .lessonBtn .n {
     display: none;
+  }
+}
+
+/* ── «Lezione finita» (anteprima 05-lezione-finita-v3) ─────────────────────────── */
+.endMain {
+  padding-top: 28px !important;
+}
+.endHead {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.endHead > div {
+  margin-top: -22px;
+}
+.endHead img {
+  width: 132px;
+  height: 132px;
+  object-fit: contain;
+  flex: none;
+}
+.endStats {
+  margin-top: 28px !important;
+}
+.endStats > div {
+  padding: 0 40px;
+}
+.endStats > div:first-child {
+  padding-left: 0;
+}
+.endStats b {
+  font-size: 64px !important;
+  line-height: 72px !important;
+  letter-spacing: -1.5px !important;
+}
+.endStats span {
+  font-size: 18px !important;
+}
+.endCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 72px;
+  margin-top: 40px;
+}
+.endRow {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  min-height: 88px;
+  border-bottom: 1px solid #ebebeb;
+  font-size: 22px;
+}
+.endRow img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+}
+.endRow img.endIconSmall {
+  width: 44px;
+  height: 44px;
+  justify-self: center;
+}
+.endRow small {
+  display: block;
+  font-size: 16px;
+  color: #6a6a6a;
+  margin-top: 3px;
+}
+.endV {
+  color: #6a6a6a;
+  font-size: 20px;
+}
+@media (max-width: 860px) {
+  .endHead img {
+    width: 88px;
+    height: 88px;
+  }
+  .endStats b {
+    font-size: 40px !important;
+    line-height: 48px !important;
+  }
+  .endStats > div {
+    padding: 0 20px;
+  }
+  .endCols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .endRow {
+    font-size: 17px;
+    min-height: 72px;
   }
 }

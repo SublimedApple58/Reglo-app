@@ -44,11 +44,22 @@ export function createFakeLessonDb() {
   const members: Row[] = [];
   const companies: Row[] = [];
   const users: Row[] = [];
+  const quizSessions: Row[] = [];
 
   const withInstructor = (b: Row) => ({
     ...b,
     instructor: { userId: instructors.find((i) => i.id === b.instructorId)?.userId ?? null },
   });
+  const rich = (b: Row) => {
+    const ins = instructors.find((i) => i.id === b.instructorId);
+    const ch = chapters.find((c) => c.id === b.chapterId);
+    return {
+      ...b,
+      instructor: { userId: ins?.userId ?? null, name: ins?.name ?? "" },
+      chapter: ch ? { chapterNumber: ch.chapterNumber, description: ch.description } : null,
+      _count: { rsvps: rsvps.filter((r) => r.blockId === b.id).length },
+    };
+  };
   const byStart = (a: Row, b: Row) => (a.startsAt as Date).getTime() - (b.startsAt as Date).getTime();
 
   const db = {
@@ -60,7 +71,7 @@ export function createFakeLessonDb() {
     autoscuolaInstructorBlock: {
       findFirst: async ({ where }: { where: Row }) => {
         const b = blocks.filter((x) => matches(x, where)).sort(byStart)[0];
-        return b ? withInstructor(b) : null;
+        return b ? rich(b) : null;
       },
       findUnique: async ({ where }: { where: { id: string } }) => {
         const b = blocks.find((x) => x.id === where.id);
@@ -71,16 +82,7 @@ export function createFakeLessonDb() {
         const { instructor: rel, ...rest } = where as { instructor?: { userId?: string } } & Row;
         return blocks
           .filter((x) => matches(x, rest))
-          .map((b) => {
-            const ins = instructors.find((i) => i.id === b.instructorId);
-            const ch = chapters.find((c) => c.id === b.chapterId);
-            return {
-              ...b,
-              instructor: { userId: ins?.userId ?? null, name: ins?.name ?? "" },
-              chapter: ch ? { chapterNumber: ch.chapterNumber, description: ch.description } : null,
-              _count: { rsvps: rsvps.filter((r) => r.blockId === b.id).length },
-            };
-          })
+          .map(rich)
           .filter((b) => !rel?.userId || b.instructor.userId === rel.userId)
           .sort(byStart);
       },
@@ -109,6 +111,10 @@ export function createFakeLessonDb() {
     },
     quizChapter: {
       findUnique: async ({ where }: { where: Row }) => chapters.find((c) => matches(c, where)) ?? null,
+      findMany: async ({ where }: { where: Row }) => chapters.filter((c) => matches(c, where)),
+    },
+    quizSession: {
+      findMany: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)),
     },
     autoscuolaTheoryAttendance: {
       count: async ({ where }: { where: Row }) => attendance.filter((a) => matches(a, where)).length,
@@ -151,6 +157,7 @@ export function createFakeLessonDb() {
     },
     user: {
       findUnique: async ({ where }: { where: { id: string } }) => users.find((u) => u.id === where.id) ?? null,
+      findMany: async ({ where }: { where: Row }) => users.filter((u) => matches(u, where)),
     },
     $queryRaw: async () => [],
     $transaction: async <T>(run: (tx: unknown) => Promise<T>) => run(db),
@@ -167,6 +174,7 @@ export function createFakeLessonDb() {
     members,
     companies,
     users,
+    quizSessions,
     addInstructor: (row: Row): Row & { id: string } => {
       const r = { id: uuid(), status: "active", color: null, ...row };
       instructors.push(r);

@@ -938,6 +938,15 @@
   transform: none;
   pointer-events: auto;
 }
+.ctlLeft {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.ctlLeft > button {
+  flex: none;
+}
 .ctlWhere {
   font-size: 15px;
   color: var(--ink2);
@@ -1544,7 +1553,8 @@
     padding: 16px;
     justify-items: center;
   }
-  .ctlWhere {
+  .ctlWhere,
+  .ctlLeft {
     display: none;
   }
   .ctlRight {
