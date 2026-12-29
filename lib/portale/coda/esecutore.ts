@@ -20,7 +20,11 @@
  * - prima di inviare si ricontrolla che i dati in Reglo siano ancora quelli confermati (`dataHash`);
  *   se sono cambiati ci si ferma e si richiede la conferma;
  * - mai due scritture della stessa pratica (autoscuola + tipo + allievo) in volo;
- * - pagamento incerto e non verificabile per un giorno: resta sospeso e si avvisa il titolare.
+ * - scrittura incerta non chiarita da un giorno (Tiziano #8, per TUTTE le scritture): resta sospesa (le
+ *   verifiche continuano, solo in orario) e si avvisa il titolare; superata la sua scadenza si chiude
+ *   «scaduta» con avviso (esito `scaduta-forse-arrivata`: va controllata a mano);
+ * - ogni tentativo ha un tempo massimo (`durataMaxMs`): oltre, una lettura è un guasto (`sistema`, con la
+ *   sua attesa), un invio è incerto (`da-verificare`), una verifica è non riuscita.
  * L'interruttore generale è la fase 4.
  */
 import type { CodiceEsito } from "@/lib/portale/bot/esiti";
@@ -40,8 +44,8 @@ export type MotivoAvviso =
   | "da-correggere"
   /** I dati in Reglo sono cambiati dopo la conferma: serve una conferma nuova prima di inviare. */
   | "dati-cambiati"
-  /** Pagamento dall'esito incerto che non si riesce a verificare da un giorno: resta sospeso. */
-  | "pagamento-sospeso"
+  /** Scrittura dall'esito incerto non chiarita da un giorno: resta sospesa (Tiziano #8). */
+  | "sospesa"
   /** Scrittura forse arrivata che la verifica non sa chiarire (errore nostro o sconosciuto): va guardata a mano. */
   | "verifica-a-mano";
 
@@ -70,9 +74,30 @@ export type Scrittore = {
   verifica: (op: Operazione, o: { riprendi: boolean }) => Promise<EsitoVerifica>;
 };
 
-/** Pagamento incerto non verificabile da tanto (piano 018 §3, Tiziano #8): sospeso + avviso. */
-export const PAGAMENTO_SOSPESO_MS = 24 * 60 * 60_000;
-export const TIPI_PAGAMENTO = new Set(["pagamento"]);
+/** Scrittura incerta non chiarita da un giorno (piano 018 §3, Tiziano #8): sospesa + avviso. Misurato dal primo tentativo. */
+export const SOSPESA_DOPO_MS = 24 * 60 * 60_000;
+/** Tempo massimo di un tentativo (predefinito): oltre, il tentativo si considera bloccato. */
+export const DURATA_MAX_TENTATIVO_MS = 10 * 60_000;
+
+/** Il tentativo non è finito entro il tempo massimo. */
+class TentativoBloccato extends Error {
+  constructor(ms: number) {
+    super(`tentativo bloccato oltre ${Math.round(ms / 60_000)} min`);
+  }
+}
+
+/**
+ * Corsa contro il tempo massimo. Il lavoro sotto non si può interrompere da qui: resta nella coda della
+ * sessione (un'operazione alla volta) e finisce coi timeout del browser; la coda intanto ha già deciso.
+ */
+function entro<T>(p: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout | undefined;
+  const scade = new Promise<never>((_, rej) => {
+    timer = setTimeout(() => rej(new TentativoBloccato(ms)), ms);
+    timer.unref?.();
+  });
+  return Promise.race([p, scade]).finally(() => clearTimeout(timer));
+}
 
 export type EsecutoreOpzioni = {
   repo: CodaRepo;
@@ -91,6 +116,8 @@ export type EsecutoreOpzioni = {
   onFatta?: (op: Operazione, valore: unknown) => Promise<void> | void;
   /** Distanza minima fra due tentativi della stessa autoscuola (predefinita 5 min, regola del Portale vero). */
   ritmoMs?: number;
+  /** Tempo massimo di un tentativo (predefinito 10 min). */
+  durataMaxMs?: number;
   now?: () => Date;
   /** [0,1): margine ±20% delle attese. */
   rnd?: () => number;
@@ -129,6 +156,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   const now = o.now ?? (() => new Date());
   const rnd = o.rnd ?? Math.random;
   const ritmoMs = o.ritmoMs ?? 5 * 60_000;
+  const durataMaxMs = o.durataMaxMs ?? DURATA_MAX_TENTATIVO_MS;
   const log = o.log ?? (() => undefined);
   const avvisa = async (op: Operazione, motivo: MotivoAvviso) => {
     if (op.avvisatoAt) return;
@@ -249,8 +277,14 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   async function avvisiTroppoALungo(t: Date): Promise<number> {
     let n = 0;
     for (const op of await repo.attiveNonAvvisate()) {
-      // Pagamento incerto: l'avviso è uno solo, «sospeso» dopo un giorno di verifiche non riuscite.
-      if (op.stato === "da-verificare" && TIPI_PAGAMENTO.has(op.tipo)) continue;
+      // Scrittura incerta: l'avviso è uno solo, «sospesa» quando non si è chiarita da un giorno.
+      if (op.stato === "da-verificare") {
+        if (op.primoTentativoAt && t.getTime() - op.primoTentativoAt.getTime() >= SOSPESA_DOPO_MS) {
+          await avvisa(op, "sospesa");
+          n++;
+        }
+        continue;
+      }
       const ferma = t.getTime() - op.createdAt.getTime();
       if (ferma >= (eUrgente(op, t) ? AVVISO.urgenteMs : AVVISO.normaleMs)) {
         await avvisa(op, "troppo-a-lungo");
@@ -264,10 +298,13 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   async function tentativo(op: Operazione, riprendi: boolean) {
     let esito: EsitoTentativo;
     try {
-      esito = await o.esegui(op, { riprendi });
+      esito = await entro(o.esegui(op, { riprendi }), durataMaxMs);
     } catch (e) {
-      // Nel dubbio non si riprova: un'eccezione è un'escalation (famiglia D).
-      esito = { ok: false, codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
+      // Bloccato oltre il tempo massimo: guasto, con la sua attesa. Ogni altra eccezione: escalation (D).
+      esito =
+        e instanceof TentativoBloccato
+          ? { ok: false, codice: "sistema", errore: e.message }
+          : { ok: false, codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
     }
     const t = now();
     if (esito.ok) {
@@ -352,9 +389,13 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     if (incerta || giaTentata) {
       let v: EsitoVerifica;
       try {
-        v = await s.verifica(op, { riprendi });
+        v = await entro(s.verifica(op, { riprendi }), durataMaxMs);
       } catch (e) {
-        v = { esito: "non-verificabile", codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
+        // Verifica bloccata: non riuscita per un guasto (si riprova la verifica). Altro: escalation.
+        v =
+          e instanceof TentativoBloccato
+            ? { esito: "non-verificabile", codice: "sistema", errore: e.message }
+            : { esito: "non-verificabile", codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
       }
       const t = now();
       if (v.esito === "fatta") {
@@ -372,7 +413,6 @@ export function createEsecutore(o: EsecutoreOpzioni) {
           const quando = prossimaVerifica(t, op.tentativi);
           const resta = await repo.aggiorna(op.id, { ...base, stato: "da-verificare", prossimoTentativo: quando }, t);
           if (c.fermaAccount) await repo.spostaAzienda(op.companyId, quando, op.id, t);
-          if (TIPI_PAGAMENTO.has(op.tipo) && op.primoTentativoAt && t.getTime() - op.primoTentativoAt.getTime() >= PAGAMENTO_SOSPESO_MS) await avvisa(resta, "pagamento-sospeso");
           log(`verifica di ${breve(op.id)} non riuscita (${v.codice}): si riprova la verifica alle ${quando.toISOString()}`);
           return { esito: String(v.codice), stato: resta.stato };
         }
@@ -404,8 +444,9 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     // (3) UN invio.
     let r: EsitoInvio;
     try {
-      r = await s.invia(op, { riprendi });
+      r = await entro(s.invia(op, { riprendi }), durataMaxMs);
     } catch (e) {
+      // Bloccato o eccezione: non si sa se «Conferma» è partita. Incerta, mai un rinvio.
       // Non si sa se «Conferma» è partita: incerta, mai un rinvio.
       r = { esito: "incerta", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
     }
@@ -476,9 +517,10 @@ export function createEsecutore(o: EsecutoreOpzioni) {
         const ultimo = await repo.ultimoTentativoAzienda(companyId);
         if (ultimo && t.getTime() - ultimo.getTime() < ritmoMs) return;
         for (const op of ops) {
-          // Una scrittura da verificare non scade: forse è arrivata, va chiarita comunque.
-          if (op.scadenza && op.scadenza <= t && op.stato !== "da-verificare") {
-            const scaduta = await repo.aggiorna(op.id, { stato: "scaduta", prossimoTentativo: null }, t);
+          // Superata la scadenza si chiude «scaduta» con avviso (Tiziano #8), anche una scrittura da verificare:
+          // per quella l'esito dice che forse è arrivata e va controllata a mano.
+          if (op.scadenza && op.scadenza <= t) {
+            const scaduta = await repo.aggiorna(op.id, { stato: "scaduta", prossimoTentativo: null, ...(op.stato === "da-verificare" ? { ultimoEsito: "scaduta-forse-arrivata" } : {}) }, t);
             log(`scaduta ${breve(op.id)} prima di partire`);
             await avvisa(scaduta, "scaduta");
             continue;

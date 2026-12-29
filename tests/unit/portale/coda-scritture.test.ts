@@ -177,15 +177,36 @@ describe("esito incerto dopo «Conferma»", () => {
     expect(b.conta).toMatchObject({ invia: 1, verifica: 1 });
   });
 
-  it("una scrittura da verificare non scade e non si annulla (forse è arrivata)", async () => {
+  it("una scrittura da verificare non si annulla; superata la scadenza si chiude «scaduta» con avviso, segnata «forse arrivata»", async () => {
     const b = banco();
     const { op } = await b.e.accoda({ ...scrittura(), scadenza: new Date(INIZIO.getTime() + 2 * MIN) });
     b.invii.push({ esito: "incerta", errore: "x" });
     await b.e.giro();
     expect(await b.e.annulla(op.id)).toBe(false);
-    b.verifiche.push({ esito: "fatta", valore: null });
     await b.prossimo(op.id);
-    expect((await b.stato(op.id)).stato).toBe("fatta");
+    const s = await b.stato(op.id);
+    expect([s.stato, s.ultimoEsito]).toEqual(["scaduta", "scaduta-forse-arrivata"]);
+    expect(b.avvisi).toEqual(["scaduta"]);
+    expect(b.conta).toMatchObject({ invia: 1, verifica: 0 });
+  });
+
+  it("incerta non chiarita da un giorno (qualunque scrittura) → resta da verificare, UN avviso «sospesa»; verifiche solo in orario", async () => {
+    const b = banco();
+    const { op } = await b.e.accoda(scrittura());
+    b.invii.push({ esito: "incerta", errore: "x" });
+    await b.e.giro();
+    const orari: number[] = [];
+    for (let i = 0; i < 40; i++) {
+      b.verifiche.push({ esito: "non-verificabile", codice: "sistema", errore: "giù" });
+      await b.prossimo(op.id);
+      const p = (await b.stato(op.id)).prossimoTentativo!;
+      const h = Number(new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(p).replace(":", ""));
+      orari.push(h);
+    }
+    expect(orari.every((h) => h >= 900 && h <= 1930)).toBe(true);
+    expect((await b.stato(op.id)).stato).toBe("da-verificare");
+    expect(b.avvisi).toEqual(["sospesa"]);
+    expect(b.conta.invia).toBe(1);
   });
 
   it("verifica che il bot non sa fare (D) → ferma e avviso «da verificare a mano», mai un invio", async () => {
@@ -307,8 +328,59 @@ describe("pagamenti", () => {
     }
     const s = await b.stato(op.id);
     expect(s.stato).toBe("da-verificare");
-    expect(b.avvisi).toEqual(["pagamento-sospeso"]); // nessun «troppo a lungo» al posto suo
+    expect(b.avvisi).toEqual(["sospesa"]); // nessun «troppo a lungo» al posto suo
     expect(b.conta.invia).toBe(1);
+  });
+});
+
+describe("tentativo bloccato oltre il tempo massimo", () => {
+  const bloccato = (cosa: "invia" | "verifica" | "esegui") => {
+    const repo = memoryCodaRepo();
+    const mai = () => new Promise<never>(() => undefined);
+    let t = INIZIO.getTime();
+    const conta = { invia: 0, verifica: 0 };
+    const e = createEsecutore({
+      repo,
+      esegui: async () => (cosa === "esegui" ? mai() : { ok: true, valore: null }),
+      scrittore: {
+        hashAttuale: async () => "h1",
+        invia: async () => (conta.invia++, cosa === "invia" ? mai() : { esito: "incerta", errore: "x" }),
+        verifica: async () => (conta.verifica++, cosa === "verifica" ? mai() : { esito: "fatta", valore: null }),
+      },
+      credenzialiAggiornateAt: async () => null,
+      durataMaxMs: 30,
+      ritmoMs: 0,
+      now: () => new Date(t),
+      rnd: () => 0.5,
+    });
+    return { e, repo, conta, avanti: (ms: number) => void (t += ms) };
+  };
+
+  it("lettura bloccata → guasto (sistema, famiglia A) con la sua attesa", async () => {
+    const b = bloccato("esegui");
+    const { op } = await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "sedute" });
+    await b.e.giro();
+    const s = (await b.repo.trova(op.id))!;
+    expect([s.stato, s.ultimoEsito, s.ultimaFamiglia]).toEqual(["in-coda", "sistema", "A"]);
+    expect(s.prossimoTentativo).toEqual(new Date(INIZIO.getTime() + 5 * MIN));
+  });
+
+  it("invio bloccato → da verificare (forse è partito), mai un rinvio", async () => {
+    const b = bloccato("invia");
+    const { op } = await b.e.accoda(scrittura());
+    await b.e.giro();
+    expect([(await b.repo.trova(op.id))!.stato, (await b.repo.trova(op.id))!.ultimoEsito]).toEqual(["da-verificare", "incerta"]);
+  });
+
+  it("verifica bloccata → resta da verificare, si riprova la verifica, nessun invio", async () => {
+    const b = bloccato("verifica");
+    const { op } = await b.e.accoda(scrittura());
+    await b.e.giro(); // invio incerto
+    b.avanti(5 * MIN);
+    await b.e.giro(); // verifica bloccata
+    const s = (await b.repo.trova(op.id))!;
+    expect([s.stato, s.ultimoEsito]).toEqual(["da-verificare", "sistema"]);
+    expect(b.conta).toEqual({ invia: 1, verifica: 1 });
   });
 });
 
