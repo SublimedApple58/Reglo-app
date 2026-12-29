@@ -328,6 +328,7 @@ model Company {
   portaleConsents                      PortaleConsent[]
   portaleConfig                        PortaleConfig?
   portaleSubmissions                   PortaleSubmission[]
+  portaleOperazioni                    PortaleOperazione[]
   autoscuolaCases                      AutoscuolaCase[]
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
@@ -746,6 +747,62 @@ model PortaleSessionState {
   updatedAt  DateTime @updatedAt
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+}
+
+/// Coda durevole delle operazioni sul Portale dell'Automobilista (REG-882, piano
+/// 018). Sta SOPRA `PortaleSession` (che resta la coda in memoria, «come» si
+/// esegue una singola operazione): questa tabella decide «quando» si prova e cosa
+/// fare dell'esito. L'esecutore del worker prende le righe pronte
+/// (`stato = in-coda` e `prossimoTentativo <= adesso`) una alla volta.
+/// Regole fisse in `lib/portale/coda/` (non configurabili dall'autoscuola).
+model PortaleOperazione {
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId         String    @db.Uuid
+  /// `lettura` | `scrittura`.
+  natura            String
+  /// Tipo operativo. Letture: `aggiorna` | `situazione-candidati` | `sedute` | `verbali` | `pagamenti` | `pratica`. Scritture: `exam_request` | `driving_lessons` | `exam_booking` | `pagamento`.
+  tipo              String
+  /// `in-coda` | `in-corso` | `fatta` | `da-verificare` | `da-sistemare` | `da-correggere` | `ferma` | `scaduta` | `annullata`.
+  stato             String    @default("in-coda")
+  /// Chiave di unicità (`lib/portale/coda/chiave.ts`): lettura = natura+tipo+parametri; scrittura = +allievo+dataHash. Una riga ATTIVA (in-coda|in-corso|da-verificare) con la stessa chiave blocca ogni doppione. Due letture uguali si fondono.
+  chiave            String
+  /// Parametri della lettura o dati della scrittura: per rieseguire, per fondere le letture uguali e per il controllo prima del rinvio.
+  parametri         Json?
+  /// Hash dei dati della scrittura (come `PortaleSubmission.dataHash`): se cambia in Reglo, prima di rinviare si richiede la conferma.
+  dataHash          String?
+  /// Allievo coinvolto (scritture e alcune letture), per ritrovare in coda e per la chiave.
+  studentId         String?   @db.Uuid
+  /// Invio collegato: le scritture nascono da un `PortaleSubmission`.
+  submissionId      String?   @db.Uuid
+  /// Chi l'ha chiesta (per «Annulla» e per gli avvisi). null = lettura automatica di sfondo.
+  requestedById     String?   @db.Uuid
+  /// Il titolare l'ha segnata urgente → in cima e si prova subito (piano 018 §6.4). L'urgenza automatica (scrittura o scadenza < 48 h) si ricava a runtime.
+  urgente           Boolean   @default(false)
+  /// Oltre questa data l'operazione non ha più senso (sessione d'esame, foglio rosa): si chiude «scaduta» e si avvisa il titolare.
+  scadenza          DateTime?
+  /// Tentativi già fatti. Tetto: 5 in 24 h, poi `ferma`.
+  tentativi         Int       @default(0)
+  /// Coda pronta quando `stato = in-coda` e questo è <= adesso. null = pronta subito.
+  prossimoTentativo DateTime?
+  primoTentativoAt  DateTime?
+  ultimoTentativoAt DateTime?
+  /// Esito dell'ultimo tentativo: codice del catalogo (`lib/portale/bot/esiti.ts`).
+  ultimoEsito       String?
+  /// Famiglia dell'ultimo esito: `A` | `B` | `C` | `D` | `E` (`lib/portale/coda/famiglie.ts`).
+  ultimaFamiglia    String?
+  /// Avviso «bloccata troppo a lungo» al titolare già mandato (una volta sola).
+  avvisatoAt        DateTime?
+  createdAt         DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt         DateTime  @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([companyId, stato, prossimoTentativo])
+  @@index([companyId, chiave])
+  @@index([studentId])
+  // NB: la migration aggiunge anche un INDICE UNICO PARZIALE su (companyId, chiave)
+  // per gli stati attivi (in-coda|in-corso|da-verificare): garanzia DB «mai due
+  // operazioni attive con la stessa chiave». Prisma non lo sa esprimere nello schema.
 }
 
 /// La pratica dell'allievo (REG-847, gestionale T-1.5). **Una per percorso

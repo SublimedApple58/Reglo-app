@@ -143,3 +143,9 @@ Regole per chi ci lavora: `lib/portale/CLAUDE.md`. La tabella di copertura ricog
   - cattura PNG con la pagina coperta, solo in memoria.
   Consegna con `onEscalation`, senza nessun nuovo tentativo.
 - **Da ricognire sul vero.** Righe di Sessioni Quiz Interne, Guide - Orali - Scritti ed Esercitazioni di Guida: sul vero si sono viste solo vuote, quindi una tabella piena va all'agente. Gli altri punti aperti stanno nel piano 016.
+
+## Coda delle operazioni (piano 018, in costruzione)
+Coda durevole **sopra** `PortaleSession`: decide *quando* si prova un'operazione (lettura o scrittura) e cosa fare dell'esito. Stato: Fase 1 (modello + regole), non ancora collegata all'esecutore.
+- **Modello**: `PortaleOperazione` (`prisma/schema.prisma`), additivo. Stati `in-coda | in-corso | fatta | da-verificare | da-sistemare | da-correggere | ferma | scaduta | annullata`. Chiave di unicità con indice unico parziale sugli stati attivi (migration `…_reg882_portale_operazione`): mai due operazioni attive con la stessa chiave.
+- **Regole fisse** (`lib/portale/coda/`): `famiglie.ts` classifica ogni esito del catalogo (`bot/esiti.ts`) in A (Portale giù → riprogramma), B (403 → riprogramma + interruttore), C (credenziali → stop + avviso), D (errore nostro/dato → niente retry), E (esito previsto → finita); attese a scalare 5→5→10→15→30→60 (cap 60 min, 7 tentativi); orario 09:00–19:30; interruttore se **tutte** le autoscuole attive falliscono (pausa 15 min); urgenza (titolare o scrittura/scadenza<48 h); avvisi solo nel Gestionale; trasparenza = solo orario. `chiave.ts` calcola la chiave di unicità.
+- **Decisioni di prodotto**: `~/Developer/reglo/plans/gestionale/018-coda-operazioni-portale.md` §6.
