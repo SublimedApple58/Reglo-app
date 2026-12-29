@@ -97,7 +97,13 @@ export function OwnerNotificationsBell() {
         for (const n of next) seenRef.current.add(n.id);
         if (fresh.length) {
           const top = fresh[0];
-          if (top.kind === "consortium_guide_request") {
+          if (top.kind === "portale_operazione" || top.kind === "portale_fatta") {
+            // REG-882 piano 018: avvisi della coda del Portale (solo qui, mai mail o push).
+            toast.info({
+              title: top.kind === "portale_fatta" ? "Portale dell'Automobilista" : "Operazione in attesa",
+              description: String(top.meta?.testo ?? ""),
+            });
+          } else if (top.kind === "consortium_guide_request") {
             toast.info({
               title: "Nuova richiesta guida",
               description: `${String(top.meta?.schoolName ?? "Un'autoscuola")} chiede una guida per ${top.studentName ?? "un allievo"} — ${formatGuida(top.startsAt)}`,
@@ -357,6 +363,34 @@ export function OwnerNotificationsBell() {
                         <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />
                       )}
                     </div>
+                  );
+                }
+                // REG-882 (piano 018 §5): avvisi della coda del Portale. Testo già pronto dal worker;
+                // il tocco porta alla pratica dell'allievo o a Impostazioni › Portale.
+                if (n.kind === "portale_operazione" || n.kind === "portale_fatta") {
+                  const testo = typeof n.meta?.testo === "string" ? n.meta.testo : "";
+                  const href = typeof n.meta?.href === "string" && n.meta.href.startsWith("?") ? n.meta.href : null;
+                  return (
+                    <button
+                      key={n.id}
+                      type="button"
+                      data-testid="bell-portale"
+                      onClick={() => {
+                        if (!href) return;
+                        setOpen(false);
+                        router.push(`/${locale}/user/autoscuole${href}`);
+                      }}
+                      className="relative flex w-full cursor-pointer items-center gap-3.5 px-5 py-3 text-left transition-colors hover:bg-[#f7f7f7]"
+                    >
+                      <span className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-full bg-[#f2f2f2]">
+                        <Image src="/images/3d/cartellina.png" alt="" width={28} height={28} loading="eager" className="size-7 object-contain" />
+                      </span>
+                      <div className="min-w-0 flex-1 pr-4">
+                        <p className="text-[15px] leading-[1.4] text-foreground">{testo}</p>
+                        <p className="mt-0.5 text-[14px] font-normal text-[#6a6a6a]">{relativeTime(n.createdAt)}</p>
+                      </div>
+                      {!n.read && <span className="h-2 w-2 shrink-0 rounded-full bg-brand-edge" />}
+                    </button>
                   );
                 }
                 // Risposta su WhatsApp (REG-500). Ramo esplicito: senza, il

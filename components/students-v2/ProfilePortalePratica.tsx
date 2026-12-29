@@ -341,6 +341,15 @@ function PraticaSheet({
     setConfirm(false);
     if (!r?.ok) return;
   };
+  const coda = sub?.coda?.riga ?? null;
+  const [annulling, setAnnulling] = React.useState(false);
+  const annulla = async () => {
+    if (!sub?.coda) return;
+    setAnnulling(true);
+    await fetch(`/api/autoscuole/portale/operazioni/${sub.coda.id}/annulla`, { method: "POST" }).catch(() => null);
+    await onRefresh();
+    setAnnulling(false);
+  };
   const verify = async () => {
     if (!sub) return;
     onVerify(sub.id);
@@ -352,6 +361,30 @@ function PraticaSheet({
   };
 
   const footer = (() => {
+    // Piano 018 fase 5: l'invio aspetta nella coda del Portale. Una riga, nessun allarme; nera con UNA
+    // azione solo se c'è qualcosa da fare (credenziali).
+    if (view === "running" && coda?.tipo === "azione")
+      return (
+        <>
+          <p className={p.footLead} data-testid="portale-coda-riga">
+            {coda.testo}
+          </p>
+          <Btn variant="primary" size="lg" onClick={onSettings}>
+            {coda.cta.label}
+          </Btn>
+        </>
+      );
+    if (view === "running" && coda?.tipo === "calma")
+      return (
+        <>
+          <p data-testid="portale-coda-riga">{coda.testo}</p>
+          {coda.annullabile ? (
+            <Btn variant="secondary" size="lg" loading={annulling} onClick={annulla} data-testid="portale-coda-annulla">
+              Annulla l&apos;invio
+            </Btn>
+          ) : null}
+        </>
+      );
     if (view === "running")
       return (
         <>
@@ -429,7 +462,7 @@ function PraticaSheet({
         <div ref={body} data-testid="portale-pratica-sheet" data-kind={data.kind} data-view={view}>
           <div key={`${data.kind}:${view}`} className={p.sheetBody}>
             {view === "form" && <FormView data={data} />}
-            {view === "running" && sub && <RunningView sub={sub} />}
+            {view === "running" && sub && <RunningView sub={sub} attesa={coda?.tipo === "calma" || coda?.tipo === "azione"} />}
             {view === "receipt" && sub && <ReceiptView data={data} sub={sub} studentId={studentId} />}
             {view === "fix" && sub && <FixView sub={sub} />}
             {view === "verify" && sub && <VerifyView data={data} sub={sub} />}
@@ -482,13 +515,13 @@ function FormView({ data }: { data: PortalePreviewWithSubmission }) {
 
 type Sub = NonNullable<PortalePreviewWithSubmission["submission"]>;
 
-function RunningView({ sub }: { sub: Sub }) {
+function RunningView({ sub, attesa }: { sub: Sub; attesa: boolean }) {
   const done = sub.steps.filter((s) => s.at).length;
   const current = sub.steps.findIndex((s) => !s.at);
   return (
     <>
       <div className={p.sheetHead}>
-        <h2>Invio in corso</h2>
+        <h2>{attesa ? "Invio in attesa" : "Invio in corso"}</h2>
         <p>Puoi chiudere: l&apos;invio continua e il risultato arriva nel fascicolo.</p>
       </div>
       <div className={p.progress} aria-hidden>
@@ -496,9 +529,9 @@ function RunningView({ sub }: { sub: Sub }) {
       </div>
       <div className={p.steps}>
         {sub.steps.map((s, i) => (
-          <div key={s.key} className={cn(p.step, i > current && current >= 0 && p.stepWait)}>
+          <div key={s.key} className={cn(p.step, (attesa ? i >= current : i > current) && current >= 0 && p.stepWait)}>
             <span className={p.stepGlyph}>
-              {s.at ? <Check /> : i === current ? <span className={p.ring} /> : <i className={p.dot} />}
+              {s.at ? <Check /> : i === current && !attesa ? <span className={p.ring} /> : <i className={p.dot} />}
             </span>
             {s.label}
             <span>{s.at ?? ""}</span>

@@ -1,5 +1,7 @@
 import "server-only";
 
+import { rigaPerInvii } from "@/lib/portale/coda/web";
+import type { RigaDiStato } from "@/lib/portale/coda/vista";
 import { prisma } from "@/db/prisma";
 import type { PortalePreview } from "@/lib/portale/preview";
 
@@ -8,7 +10,7 @@ import { portaleSubmitOrigin } from "./target";
 import { sendLine, sentLabel, submissionView, type PortaleSubmissionView } from "./view";
 
 export type PortalePreviewWithSubmission = PortalePreview & {
-  submission: (PortaleSubmissionView & { paid: string | null; hasReceipt: boolean }) | null;
+  submission: (PortaleSubmissionView & { paid: string | null; hasReceipt: boolean; coda: { id: string; riga: RigaDiStato } | null }) | null;
   sendLine: { lead: string; rest: string } | null;
   /** «Giulia Ferri», per la domanda di conferma. */
   studentName: string | null;
@@ -40,6 +42,9 @@ export async function withSubmissions(
   const cap = (v: string | null | undefined) => (v ? v.toLowerCase().replace(/(^|[\s'-])\S/g, (c) => c.toUpperCase()) : "");
   const studentName = [cap(student?.firstName), cap(student?.lastName)].filter(Boolean).join(" ") || null;
   const names = new Map(users.map((u) => [u.id, u.name && u.name !== "NO_NAME" ? u.name : null]));
+  // Piano 018 fase 5: se l'invio aspetta nella coda del Portale, la sua riga di stato.
+  // La riga della coda è un di più: se non si legge, la pratica si mostra come prima (mai un 500).
+  const inCoda = await rigaPerInvii(companyId, [...latest.values()].map((r) => r.id)).catch(() => new Map<string, never>());
 
   return previews.map((p) => {
     let row = latest.get(p.kind);
@@ -49,7 +54,7 @@ export async function withSubmissions(
       ? submissionView({ ...row, confirmedByName: row.confirmedById ? (names.get(row.confirmedById) ?? null) : null }, p, student?.firstName ?? null)
       : null;
     const paid = p.kind === "exam_request" ? (paymentMode === "pagopa" ? "pagoPA" : "€ 26,20 dal credito") : null;
-    const submission = view && row ? { ...view, paid, hasReceipt: Boolean(row.receiptKey) } : null;
+    const submission = view && row ? { ...view, paid, hasReceipt: Boolean(row.receiptKey), coda: inCoda.get(row.id) ?? null } : null;
     const sentHere = submission?.status === "sent";
     const canSend = Boolean(target) && p.ready && !p.sent && !sentHere && !(submission && ["pending", "unknown"].includes(submission.status));
     return {

@@ -93,18 +93,23 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   let interruttore: import("@/lib/portale/coda/interruttore").InterruttoreStore | undefined;
   if (codaOn) {
     if (!env.DATABASE_URL) throw new Error("PORTALE_CODA=on richiede DATABASE_URL.");
-    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }, { prismaInterruttore }] = await Promise.all([
+    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }, { prismaInterruttore }, { createAvvisiGestionale }] = await Promise.all([
       import("@/db/prisma"),
       import("@/lib/portale/coda/repo"),
       import("@/lib/portale/coda/esecutore"),
       import("@/lib/portale/coda/interruttore"),
+      import("@/lib/portale/coda/avvisi"),
     ]);
+    // Avvisi al titolare solo nella campanella del Gestionale (piano 018 §5); un errore qui non ferma la coda.
+    const avvisi = createAvvisiGestionale(prisma as never);
     interruttore = prismaInterruttore(prisma as never);
     const statoCredenziali = deps.getStatus as (c: string) => Promise<{ updatedAt?: string | null } | null>;
     const esecutore = createEsecutore({
       repo: prismaCodaRepo(prisma as never),
       esegui: runtime.eseguiOperazione,
       interruttore,
+      avvisa: (op, motivo) => avvisi.avvisa(op, motivo).catch(() => log(`[coda] avviso per ${op.id.slice(-8)} non scritto`)),
+      onFatta: (op) => avvisi.onFatta(op).catch(() => log(`[coda] notifica per ${op.id.slice(-8)} non scritta`)),
       credenzialiAggiornateAt: async (c) => {
         const u = (await statoCredenziali(c))?.updatedAt;
         return u ? new Date(u) : null;

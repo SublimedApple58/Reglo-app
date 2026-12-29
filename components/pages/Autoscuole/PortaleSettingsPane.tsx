@@ -28,6 +28,7 @@ import { Btn, FieldInput, Sheet, styles as kit } from "@/components/agenda-v3/ki
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { SettingsPaneActiveContext, writeSettingsUrl } from "@/components/pages/Autoscuole/settings/settings-url";
+import { OperazioniInAttesa } from "@/components/pages/Autoscuole/portale/OperazioniInAttesa";
 
 /** «oggi alle 21:04», «ieri alle 9:10», «il 12 dic alle 8:00». */
 function when(iso: string) {
@@ -358,6 +359,8 @@ export function PortaleSettingsPane() {
               }
             />
           </div>
+
+          <OperazioniInAttesa onAggiornaCredenziali={openEdit} />
 
           {(snapshot?.sections ?? []).map((sec) => (
             <div key={sec.key} className="mt-12" data-testid={`portale-section-${sec.key}`}>

@@ -6,6 +6,8 @@ const subs: Record<string, unknown>[] = [];
 const created: Record<string, unknown>[] = [];
 jest.mock("@/db/prisma", () => ({
   prisma: {
+    portaleOperazione: { findMany: async () => [] },
+    portaleInterruttore: { findUnique: async () => null },
     portaleSubmission: {
       findMany: async () => subs,
       findFirst: async ({ where }: { where: { OR: { status?: string | { in: string[] }; kind?: string }[] } }) =>
