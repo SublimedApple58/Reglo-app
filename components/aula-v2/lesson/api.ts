@@ -57,15 +57,19 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
   return json.data;
 }
 
+/** Avvio riuscito: codice, blocco e la lezione già pronta per la sala d'attesa (null se non si è potuta leggere). */
+type Started = { code: string; blockId: string; lesson?: LessonSnapshot | null };
+
 const q = (tabId: string) => `?tabId=${encodeURIComponent(tabId)}`;
 
 export const lessonApi = {
   home: (tabId: string) => call<AulaLessonHome>("GET", `/home${q(tabId)}`),
   current: (tabId: string) => call<LessonSnapshot | null>("GET", `/current${q(tabId)}`),
   instructorsNow: () => call<InstructorsNow>("GET", "/instructors-now"),
-  start: (blockId: string, requestId: string) => call<{ code: string; blockId: string }>("POST", "/start", { blockId, requestId }),
-  startNow: (input: { instructorId?: string; endsAt: string; requestId: string }) =>
-    call<{ code: string; blockId: string }>("POST", "/start-now", input),
+  start: (blockId: string, requestId: string, tabId: string) =>
+    call<Started>("POST", `/start${q(tabId)}`, { blockId, requestId }),
+  startNow: (input: { instructorId?: string; endsAt: string; requestId: string }, tabId: string) =>
+    call<Started>("POST", `/start-now${q(tabId)}`, input),
   heartbeat: (code: string, input: { tabId: string; foreground: boolean; secs: Record<string, number> }) =>
     call<LessonSnapshot>("POST", `/${code}/heartbeat`, input),
   view: (code: string, tabId: string, view: LessonView) => call<{ ok: true }>("PUT", `/${code}/view`, { tabId, view }),
