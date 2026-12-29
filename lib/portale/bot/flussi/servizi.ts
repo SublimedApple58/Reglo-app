@@ -4,8 +4,8 @@
  * Area riservata → «Accesso ai servizi»: l'elenco delle app si apre nella stessa pagina, senza PIN
  * [VERO 24/12 12:02]. Il bot legge i nomi delle app e controlla che ci siano quelle che usa.
  */
-import { BOT_APPS, vaiAreaRiservata } from "../ingresso";
-import { BotStop, clicVoce, type BotCtx } from "../pagina";
+import { apriServizi, BOT_APPS, vaiAreaRiservata } from "../ingresso";
+import { BotStop, type BotCtx } from "../pagina";
 
 export type MappaServizi = {
   /** Nomi delle app nell'ordine del Portale. */
@@ -22,7 +22,8 @@ export type MappaServizi = {
 
 export async function leggiServizi(ctx: BotCtx): Promise<MappaServizi> {
   await vaiAreaRiservata(ctx, "0");
-  await clicVoce(ctx, "Accesso ai servizi", "0 servizi");
+  // Elenco già aperto (es. lasciato aperto dalla lettura prima): un altro clic lo richiuderebbe [VERO 29/12 11:49].
+  await apriServizi(ctx, BOT_APPS.patenti.voce, "0 servizi");
   // Le app sono i link che seguono «Accesso ai servizi», nello stesso elenco del primo [VERO 24/12 12:02:
   // da «Invio Permessi UCO» a «Rettifica Dati Anagrafici per Rinnovo Patente», poi «Modulistica»].
   const app = await ctx.page.evaluate(() => {

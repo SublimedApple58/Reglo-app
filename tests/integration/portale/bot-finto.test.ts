@@ -83,6 +83,20 @@ describe("bot, base e processo 0 (mappa dei servizi)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[VERO 29/12 11:49] dopo la mappa dei servizi l'elenco resta aperto: il giro dopo NON lo richiude ed entra in SUPE", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r.ok).toBe(true);
+    const r2 = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r2.ok).toBe(true);
+    const da = new Date("2027-01-10T10:00:00Z");
+    const a = new Date("2027-01-17T10:00:00Z");
+    const g = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "GUIDA", da, a }));
+    expect(g.ok && g.valore).toEqual([]);
+    expect(f.logins()).toBe(1);
+    expect(f.scritture).toEqual([]);
+  });
+
   it("blocco al login automatico (niente-login): nessun login, esito «login»", async () => {
     const { f, s } = await setup();
     const dir = path.join(os.homedir(), ".reglo-portale");

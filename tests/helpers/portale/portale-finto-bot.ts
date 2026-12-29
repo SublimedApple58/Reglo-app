@@ -80,11 +80,13 @@ const APP_SERVIZI: [string, string][] = [
   ["Rettifica Dati Anagrafici per Rinnovo Patente", "#"],
 ];
 
+// [VERO 29/12 11:49, ipotesi del giro] «Accesso ai servizi» apre E chiude l'elenco: con l'elenco aperto,
+// un altro clic lo richiude (la voce dell'app sparisce). Il bot clicca solo se l'elenco è chiuso.
 const areaRiservata = (conServizi: boolean) =>
   pagina(
     "Professionista",
     `<h1>Professionista</h1><p>Benvenuto AUTOSCUOLA FINTA</p>
-    <nav><a href="${AREA}">Profilo</a><a href="${AREA}?servizi=1">Accesso ai servizi</a>
+    <nav><a href="${AREA}">Profilo</a><a href="${conServizi ? AREA : `${AREA}?servizi=1`}">Accesso ai servizi</a>
     ${conServizi ? `<ul id="servizi">${APP_SERVIZI.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}
     <a href="#">Modulistica</a></nav>
     <aside><h3>Info collegamento</h3><p>Ultimo collegamento: 24/12/2026 18:21</p></aside>`,
