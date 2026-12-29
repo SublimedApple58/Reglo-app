@@ -16,8 +16,8 @@ import { cn } from "@/lib/utils";
 const POLL_MS = 30_000;
 
 function frase(sw: CodaBackoffice["interruttore"]) {
-  if (sw.stato === "pausa" && sw.manuale) return `In pausa per tutti, messa a mano${sw.aMano ? ` ${sw.aMano.replace(/^alle /, "dalle ")}` : ""}. Riparte solo con «Riapri».`;
-  if (sw.stato === "pausa") return `In pausa per tutti fino ${sw.finoAOra ?? "a nuovo controllo"}: ${sw.motivo ?? "il Portale non risponde"}.`;
+  if (sw.stato === "pausa" && sw.manuale) return `In pausa, messa a mano${sw.aMano ? ` ${sw.aMano.replace(/^alle /, "dalle ")}` : ""}. Riparte solo con «Riapri».`;
+  if (sw.stato === "pausa") return `In pausa ${sw.finoAOra ? `fino ${sw.finoAOra}` : "fino al prossimo controllo"}: ${sw.motivo ?? "il Portale non risponde per nessuna autoscuola"}.`;
   if (sw.stato === "riapertura") return `In riapertura: ${sw.riaperte.length} di ${Math.max(sw.colpite.length, sw.riaperte.length)} autoscuole di nuovo al lavoro.`;
   return "La coda lavora per tutti.";
 }

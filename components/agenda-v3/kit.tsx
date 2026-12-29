@@ -464,6 +464,7 @@ export function Sheet({
   title,
   wide,
   narrow,
+  fit,
   footer,
   children,
 }: {
@@ -474,6 +475,8 @@ export function Sheet({
   wide?: boolean;
   /** Dialog stretto dei filtri (440 px, altezza sul contenuto). */
   narrow?: boolean;
+  /** Altezza sul contenuto (con il tetto di `wide`): il piede sta subito sotto, niente vuoto. */
+  fit?: boolean;
   footer?: React.ReactNode;
   children: React.ReactNode;
 }) {
@@ -484,7 +487,7 @@ export function Sheet({
     <div className={s.layer}>
       <div className={cn(s.scrim, open && s.scrimOpen)} onClick={onClose} />
       <div className={s.sheetWrap}>
-        <section role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, narrow && s.narrow, open && s.sheetOpen)}>
+        <section role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, narrow && s.narrow, fit && s.fit, open && s.sheetOpen)}>
           <div className={cn(s.sh, title && s.lined)}>
             <IconBtn label="Chiudi" onClick={onClose}>
               <IcoClose />

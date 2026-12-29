@@ -618,7 +618,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     if (fam === "A" || fam === "B") {
       const n = s.pauseDiFila + 1;
       const finoA = new Date(dopo.getTime() + durataPausa(n));
-      const ok = await scrivi({ ...s, finoA, pauseDiFila: n, turno: s.turno + 1, motivo: `prova leggera non riuscita (${codice})` }, `prova su ${companyId.slice(0, 8)} non riuscita: pausa fino a ${finoA.toISOString()}`);
+      const ok = await scrivi({ ...s, finoA, pauseDiFila: n, turno: s.turno + 1, motivo: "il Portale non risponde ancora" }, `prova su ${companyId.slice(0, 8)} non riuscita: pausa fino a ${finoA.toISOString()}`);
       if (ok) for (const c of s.colpite) await repo.spostaAzienda(c, finoA, "", dopo);
       return { ...s, stato: "pausa" };
     }
@@ -659,7 +659,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     const n = ricaduta ? s.pauseDiFila + 1 : 1;
     const finoA = new Date(t.getTime() + durataPausa(n));
     const ok = await scrivi(
-      { ...s, stato: "pausa", manuale: false, finoA, daQuando: t, motivo: `tutte le ${v.attive.length} autoscuole attive in errore del Portale`, colpite: v.attive, riaperte: [], pauseDiFila: n, aggiornatoDa: null },
+      { ...s, stato: "pausa", manuale: false, finoA, daQuando: t, motivo: "il Portale non risponde per nessuna autoscuola", colpite: v.attive, riaperte: [], pauseDiFila: n, aggiornatoDa: null },
       `PAUSA per tutti fino a ${finoA.toISOString()} (${v.attive.length} autoscuole, pausa n. ${n})`,
     );
     if (!ok) return;

@@ -453,6 +453,7 @@ function PraticaSheet({
         open={open}
         onClose={onClose}
         wide
+        fit
         footer={
           <div key={view} className={cn(p.foot, p.swap)}>
             {footer}

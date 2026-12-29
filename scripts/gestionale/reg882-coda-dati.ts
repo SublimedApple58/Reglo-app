@@ -125,7 +125,7 @@ async function variante(v: string) {
   if (v === "pausa") {
     const gia = await prisma.portaleInterruttore.findUnique({ where: { id: "portale" } });
     if (gia && !reg.creati.portaleInterruttore?.length) throw new Error("interruttore già usato da altri sul dev: non lo tocco");
-    const data = { stato: "pausa", manuale: false, finoA: new Date(Date.now() + 15 * MIN), daQuando: new Date(), motivo: "tutte le 2 autoscuole attive in errore del Portale", colpite: [COMPANY, "00000000-0000-0000-0000-000000000000"], riaperte: [], pauseDiFila: 1 };
+    const data = { stato: "pausa", manuale: false, finoA: new Date(Date.now() + 15 * MIN), daQuando: new Date(), motivo: "il Portale non risponde per nessuna autoscuola", colpite: [COMPANY, "00000000-0000-0000-0000-000000000000"], riaperte: [], pauseDiFila: 1 };
     await prisma.portaleInterruttore.upsert({ where: { id: "portale" }, create: { id: "portale", ...data }, update: data });
     if (!reg.creati.portaleInterruttore?.length) {
       reg.creati.portaleInterruttore = ["portale"];
