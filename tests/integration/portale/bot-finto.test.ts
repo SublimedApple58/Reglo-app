@@ -50,7 +50,7 @@ beforeAll(() => {
 const LOGIN = "POST /SSO/SSOLogin/Login_initAction.action";
 const SEMPRE_AMMESSI = [LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", "POST /SSO/SSOLogin/Pin_executePinValidation.action"];
 
-async function setup(extra: Partial<FintoScenario> = {}, sessione: { portaleGiuRiprovaMs?: number } = {}) {
+async function setup(extra: Partial<FintoScenario> = {}, sessione: { portaleGiuRiprovaMs?: number; minLoginGapMs?: number; now?: () => number } = {}) {
   finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", bot: true, ...extra });
   session = new PortaleSession({
     ...sessione,
@@ -81,6 +81,48 @@ describe("bot, base e processo 0 (mappa dei servizi)", () => {
     expect(f.logins()).toBe(1);
     expect(altriPost(f)).toEqual([]);
     expect(f.scritture).toEqual([]);
+  });
+
+  it("[VERO 29/12 11:49] dopo la mappa dei servizi l'elenco resta aperto: il giro dopo NON lo richiude ed entra in SUPE", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r.ok).toBe(true);
+    const r2 = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r2.ok).toBe(true);
+    const da = new Date("2027-01-10T10:00:00Z");
+    const a = new Date("2027-01-17T10:00:00Z");
+    const g = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "GUIDA", da, a }));
+    expect(g.ok && g.valore).toEqual([]);
+    expect(f.logins()).toBe(1);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[VERO 29/12 12:13] sessione scaduta dal Portale: l'app porta alla home pubblica da non collegati → «sessione», nessun rientro; il giro dopo fa UN login", async () => {
+    const { f, s } = await setup({}, { minLoginGapMs: 0 });
+    expect((await eseguiFlussoBot(s, "servizi", leggiServizi)).ok).toBe(true);
+    f.expireSessions();
+    const r = await eseguiFlussoBot(s, "supe", (ctx) => entraInApp(ctx, "supe", "2"));
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.tipo).toBe("sessione");
+    const r2 = await eseguiFlussoBot(s, "supe", (ctx) => entraInApp(ctx, "supe", "2"));
+    expect(r2.ok).toBe(true);
+    expect(f.logins()).toBe(2);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[VERO 29/12] sessione ferma da più di 15 min: al giro dopo niente clic per scoprirlo, login diretto", async () => {
+    let t = Date.now();
+    const { f, s } = await setup({}, { minLoginGapMs: 0, now: () => t });
+    expect((await eseguiFlussoBot(s, "servizi", leggiServizi)).ok).toBe(true);
+    t += 16 * 60_000;
+    f.expireSessions();
+    const prima = f.hits.length;
+    const r = await eseguiFlussoBot(s, "servizi", leggiServizi);
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(r.login).toBe("fatto");
+    expect(f.logins()).toBe(2);
+    // Il primo indirizzo dopo la pausa è la home (per il login), non una pagina dell'area riservata.
+    expect(f.hits.slice(prima).find((h) => h.startsWith("GET "))).not.toMatch(/homepage-professionista|servizi/);
   });
 
   it("blocco al login automatico (niente-login): nessun login, esito «login»", async () => {

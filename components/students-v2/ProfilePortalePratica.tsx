@@ -80,7 +80,9 @@ export function PortalePratica({
     };
   }, [studentId, reloadKey]);
 
-  // Mentre un invio è in corso (o si sta cercando sul Portale) la pratica si rilegge in silenzio.
+  // Mentre un invio o una verifica aspettano nella coda la pratica si rilegge in silenzio, ogni 30 s e
+  // solo finché il foglio è aperto: il lavoro lo fa il worker, la pagina legge soltanto lo stato
+  // (regola fissa di Tiziano, 29/12: la coda non fa mai aspettare).
   const [verifying, setVerifying] = React.useState<string | null>(null);
   const busy = Boolean(data?.some((d) => d.submission?.status === "pending")) || verifying !== null;
   React.useEffect(() => {
@@ -92,7 +94,7 @@ export function PortalePratica({
         setData(x);
         if (verifying && x?.every((d) => d.submission?.id !== verifying || d.submission.status !== "unknown")) setVerifying(null);
       });
-    }, 700);
+    }, 30_000);
     return () => {
       live = false;
       window.clearInterval(t);
@@ -238,7 +240,7 @@ export function PortalePratica({
 }
 
 const SUB_STATUS: Record<string, string> = {
-  pending: "Invio in corso",
+  pending: "In attesa, ci pensa Reglo",
   unknown: "Invio da verificare",
   rejected: "Da correggere",
   stopped: "Accesso al Portale fermo",
@@ -247,7 +249,11 @@ const SUB_STATUS: Record<string, string> = {
 /** Una frase sola: fatta, in attesa del passo prima, pronta, o quanti dati mancano. */
 function statusOf(d: PortalePreviewWithSubmission) {
   if (d.sent) return d.sent.label;
-  const sub = d.submission?.status ? SUB_STATUS[d.submission.status] : null;
+  const sub = d.submission?.status
+    ? d.submission.status === "pending" && d.submission.coda?.riga.tipo === "in-corso"
+      ? "Invio in corso, ci pensa Reglo"
+      : SUB_STATUS[d.submission.status]
+    : null;
   if (sub) return sub;
   if (d.waiting) return d.waiting;
   const n = d.issues.filter((i) => i.blocking).length;
@@ -388,9 +394,9 @@ function PraticaSheet({
     if (view === "running")
       return (
         <>
-          <p>Un invio alla volta per autoscuola.</p>
-          <Btn variant="primary" size="lg" loading className={p.dotsBtn} aria-label="Invio in corso">
-            <span />
+          <p data-testid="portale-coda-riga">Ci pensa Reglo: puoi chiudere.</p>
+          <Btn variant="secondary" size="lg" onClick={onClose}>
+            Chiudi
           </Btn>
         </>
       );
@@ -412,11 +418,20 @@ function PraticaSheet({
           </Btn>
         </>
       );
+    if (view === "verify" && verifying === sub?.id)
+      return (
+        <>
+          <p data-testid="portale-verifica-chiesta">Verifica chiesta: ci pensa Reglo, puoi chiudere.</p>
+          <Btn variant="secondary" size="lg" onClick={onClose}>
+            Chiudi
+          </Btn>
+        </>
+      );
     if (view === "verify")
       return (
         <>
           <p>Nessun nuovo invio finché non è chiaro.</p>
-          <Btn variant="primary" size="lg" loading={verifying === sub?.id} onClick={verify}>
+          <Btn variant="primary" size="lg" onClick={verify}>
             Cerca sul Portale
           </Btn>
         </>

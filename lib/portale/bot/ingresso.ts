@@ -130,9 +130,23 @@ export async function vaiAreaRiservata(ctx: BotCtx, passo: string) {
   if (!(await visibile(ctx, "Accesso ai servizi"))) throw new BotStop("escalation", `${passo}: dopo HOME manca «Accesso ai servizi»`);
 }
 
+/**
+ * Apre l'elenco delle app di «Accesso ai servizi» SOLO se non è già aperto. [VERO 29/12 11:49] La lettura
+ * prima (mappa dei servizi) aveva lasciato la pagina sull'area riservata con l'elenco aperto; il clic su
+ * «Accesso ai servizi» del giro dopo l'ha richiuso e la voce dell'app non si vedeva più (escalation).
+ * `voce` = una voce dell'elenco: se si vede, l'elenco è aperto e non si clicca niente.
+ */
+export async function apriServizi(ctx: BotCtx, voce: string, passo: string) {
+  if (await visibile(ctx, voce)) {
+    ctx.log(`${passo}: elenco delle app già aperto`);
+    return;
+  }
+  await clicVoce(ctx, "Accesso ai servizi", passo);
+}
+
 async function entraUnaVolta(ctx: BotCtx, app: BotApp, passo: string) {
   await vaiAreaRiservata(ctx, passo);
-  await clicVoce(ctx, "Accesso ai servizi", `${passo} servizi`);
+  await apriServizi(ctx, app.voce, `${passo} servizi`);
   ctx.helpers.allowDispatch(1);
   try {
     await clicVoce(ctx, app.voce, passo);
@@ -170,6 +184,9 @@ export async function entraInApp(ctx: BotCtx, nome: BotAppNome, passo: string) {
     }
   }
   if (inHomePubblica(ctx.page)) {
+    // [VERO 29/12 12:13] Home pubblica SENZA il bottone HOME dell'area riservata = non più collegati: la
+    // sessione è scaduta (non l'app). Niente rientro: «sessione», la coda riprova con UN login.
+    if (!(await segnaHome(ctx))) throw new BotStop("sessione", `${passo}: «${app.voce}» porta alla home pubblica da non collegati (sessione scaduta)`);
     ctx.log(`${passo}: app scaduta, si rientra una volta`);
     await entraUnaVolta(ctx, app, `${passo} rientro`);
     if (inHomePubblica(ctx.page)) throw new BotStop("app-scaduta", `${passo}: l'ingresso in «${app.voce}» rimanda alla home pubblica`);

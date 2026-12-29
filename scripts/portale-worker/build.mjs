@@ -8,9 +8,12 @@
  */
 import { build } from "esbuild";
 
+// `vero-locale` (piano 018 fase 6) solo con `--vero-locale`: è un avvio del Mac, non del deploy.
+const VERO_LOCALE = process.argv.includes("--vero-locale");
+
 await build({
-  entryPoints: ["scripts/portale-worker/avvio.ts"],
-  outfile: "dist/portale-worker/avvio.cjs",
+  entryPoints: [VERO_LOCALE ? "scripts/portale-worker/vero-locale.ts" : "scripts/portale-worker/avvio.ts"],
+  outfile: VERO_LOCALE ? "dist/portale-worker/vero-locale.cjs" : "dist/portale-worker/avvio.cjs",
   bundle: true,
   platform: "node",
   target: "node22",

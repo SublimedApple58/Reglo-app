@@ -85,31 +85,55 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
     deps = { getStatus: c.getPortaleCredentialStatus, loadSecret: c.loadPortaleSecretForReader, recordCheck: c.recordPortaleCheck };
   }
 
-  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log });
   const codaOn = env.PORTALE_CODA === "on";
+  // Scritture in coda («Invia» della pratica): SOLO col Portale finto (`origin`), dati dall'invio confermato.
+  // Col Portale vero niente scrittore: le scritture restano ferme in coda (pagine vere = W1).
+  const datiScrittura =
+    codaOn && origin && env.DATABASE_URL
+      ? async (op: import("@/lib/portale/coda/repo").Operazione) => {
+          const [{ prisma }, { datiScritturaDaInvio }, { loadPortalePreviews }, { previewHash }] = await Promise.all([
+            import("@/db/prisma"),
+            import("@/lib/portale/coda/invii"),
+            import("@/lib/portale/exam-request/load"),
+            import("@/lib/portale/submit/hash"),
+          ]);
+          const dati = await datiScritturaDaInvio(prisma as never, op);
+          if (!dati || !op.studentId) return null;
+          // L'impronta di OGGI in Reglo: se i dati sono cambiati dopo la conferma, la coda si ferma.
+          const oggi = (await loadPortalePreviews(op.companyId, op.studentId))?.previews.find((p) => p.kind === op.tipo);
+          return oggi ? { ...dati, dataHash: previewHash(oggi) } : null;
+        }
+      : undefined;
+  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log, datiScrittura });
   const giroSec = env.PORTALE_CODA_GIRO_SEC ? Number(env.PORTALE_CODA_GIRO_SEC) : 60;
   if (codaOn && (!Number.isFinite(giroSec) || giroSec < 10 || giroSec > 3600)) throw new Error("PORTALE_CODA_GIRO_SEC non valida (secondi, da 10 a 3600).");
   let giri: { ferma: () => Promise<void> } | null = null;
   let interruttore: import("@/lib/portale/coda/interruttore").InterruttoreStore | undefined;
   if (codaOn) {
     if (!env.DATABASE_URL) throw new Error("PORTALE_CODA=on richiede DATABASE_URL.");
-    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }, { prismaInterruttore }, { createAvvisiGestionale }] = await Promise.all([
+    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }, { prismaInterruttore }, { createAvvisiGestionale }, { specchioInvii, allineaInvio }] = await Promise.all([
       import("@/db/prisma"),
       import("@/lib/portale/coda/repo"),
       import("@/lib/portale/coda/esecutore"),
       import("@/lib/portale/coda/interruttore"),
       import("@/lib/portale/coda/avvisi"),
+      import("@/lib/portale/coda/invii"),
     ]);
     // Avvisi al titolare solo nella campanella del Gestionale (piano 018 §5); un errore qui non ferma la coda.
     const avvisi = createAvvisiGestionale(prisma as never);
     interruttore = prismaInterruttore(prisma as never);
     const statoCredenziali = deps.getStatus as (c: string) => Promise<{ updatedAt?: string | null } | null>;
     const esecutore = createEsecutore({
-      repo: prismaCodaRepo(prisma as never),
+      // Ogni cambio di stato di un'operazione legata a un invio aggiorna l'invio (il fascicolo lo legge da lì).
+      repo: specchioInvii(prismaCodaRepo(prisma as never), prisma as never, (l) => log(`[coda] ${l}`)),
       esegui: runtime.eseguiOperazione,
+      scrittore: runtime.scrittore,
       interruttore,
       avvisa: (op, motivo) => avvisi.avvisa(op, motivo).catch(() => log(`[coda] avviso per ${op.id.slice(-8)} non scritto`)),
-      onFatta: (op) => avvisi.onFatta(op).catch(() => log(`[coda] notifica per ${op.id.slice(-8)} non scritta`)),
+      onFatta: async (op, valore) => {
+        if (op.submissionId) await allineaInvio(prisma as never, op, valore).catch(() => log(`[coda] ricevuta di ${op.id.slice(-8)} non scritta`));
+        await avvisi.onFatta(op).catch(() => log(`[coda] notifica per ${op.id.slice(-8)} non scritta`));
+      },
       credenzialiAggiornateAt: async (c) => {
         const u = (await statoCredenziali(c))?.updatedAt;
         return u ? new Date(u) : null;

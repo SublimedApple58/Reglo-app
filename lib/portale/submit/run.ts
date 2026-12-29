@@ -11,6 +11,7 @@ import type { PortalePreview } from "@/lib/portale/preview";
 import { runPortaleReader, type PortaleReaderDeps } from "@/lib/portale/reader";
 import { TABLE_EXTRACTOR, parseExamRequests, type PortaleTable } from "@/lib/portale/reading/parse";
 
+import { campiDelModulo, codiceFiscaleDi } from "./campi";
 import { portaleSubmitOrigin } from "./target";
 import type { SubmissionStepKey } from "./view";
 
@@ -41,22 +42,6 @@ const FINTO_PIN = () => process.env.PORTALE_FINTO_PIN ?? "000000";
 const CONFIRM_WAIT_MS = Number(process.env.PORTALE_FINTO_CONFIRM_WAIT_MS ?? 12_000);
 
 export { previewHash } from "./hash";
-
-/** Campi che vanno sul form: valorizzati, senza i «Controlli di Reglo». */
-function formFields(preview: PortalePreview) {
-  const out: { name: string; label: string; value: string }[] = [];
-  const seen = new Set<string>();
-  for (const g of preview.groups) {
-    if (g.key === "checks") continue;
-    for (const f of g.fields) {
-      if (!f.value || f.state === "missing" || f.state === "invalid") continue;
-      const name = seen.has(f.key) ? `${g.key}.${f.key}` : f.key;
-      seen.add(f.key);
-      out.push({ name, label: f.label, value: f.value });
-    }
-  }
-  return out;
-}
 
 async function setStep(id: string, steps: { key: SubmissionStepKey; at: string }[], key: SubmissionStepKey) {
   steps.push({ key, at: new Date().toISOString() });
@@ -111,7 +96,7 @@ export async function runPortaleSubmission(submissionId: string) {
       }
       await setStep(submissionId, steps, "access");
 
-      const fields = formFields(preview);
+      const fields = campiDelModulo(preview);
       const campi = fields.map((f) => `${f.name}|${f.label.replace(/[,|]/g, " ")}`).join(",");
       await page.goto(`${origin}/RichiestaPatenti/inserimento.jsp?tipo=${preview.kind}&campi=${encodeURIComponent(campi)}`, { waitUntil: "load" });
       for (const f of fields) await page.fill(`#ins [name="${f.name}"]`, f.value);
@@ -185,7 +170,7 @@ export async function verifyPortaleSubmission(submissionId: string) {
   const origin = portaleSubmitOrigin();
   if (!origin) return;
   const preview = sub.preview as unknown as PortalePreview;
-  const cf = preview.groups.flatMap((g) => g.fields).find((f) => f.key === "taxCode")?.value ?? "";
+  const cf = codiceFiscaleDi(preview);
   let permits = 0;
   let found: ReturnType<typeof parseExamRequests>[number] | null | undefined;
   await runPortaleReader({

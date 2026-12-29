@@ -55,17 +55,19 @@ async function accodaLettura(): Promise<string | null> {
   return j.data.coda && j.data.id ? j.data.id : null;
 }
 
-/** Aspetta la fine della lettura (al massimo 5 minuti). `true` = finita bene. */
-async function attendiLettura(id: string, alive: React.RefObject<boolean>) {
-  for (let i = 0; i < 200 && alive.current; i++) {
-    await new Promise((r) => setTimeout(r, 1_500));
-    const res = await fetch(`/api/autoscuole/portale/aggiorna/${id}`, { cache: "no-store" });
-    if (!res.ok) return false;
-    const j = (await res.json()) as { data: { stato: string; finito: boolean } };
-    if (j.data.finito) return j.data.stato === "fatto";
-  }
-  return false;
+/**
+ * Stato della lettura in coda: `true` = finita (bene o no), `false` = ancora in coda o in corso.
+ * Solo lettura dello stato: la lettura la fa il worker, anche se questa pagina si chiude.
+ */
+async function letturaFinita(id: string) {
+  const res = await fetch(`/api/autoscuole/portale/aggiorna/${id}`, { cache: "no-store" });
+  if (!res.ok) return true;
+  const j = (await res.json()) as { data: { finito: boolean } };
+  return j.data.finito;
 }
+/** Ogni quanto si guarda se la lettura chiesta è arrivata (solo mentre la pagina è aperta). */
+const GUARDA_OGNI_MS = 30_000;
+
 const load = () =>
   fetch("/api/autoscuole/portale/sedute", { cache: "no-store" })
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
@@ -330,14 +332,34 @@ export function SeduteEsamePage() {
   const alive = React.useRef(true);
   React.useEffect(() => () => void (alive.current = false), []);
 
-  // Con il worker del Portale una lettura va in coda e si aspetta che finisca
-  // (tre puntini sul bottone); senza worker si rilegge l'ultima lettura salvata.
+  // Regola fissa (Tiziano, 29/12): la coda non fa MAI aspettare. Con il worker la lettura va in coda,
+  // il bottone torna subito normale e una riga calma dice che i dati arrivano da soli; la pagina guarda
+  // lo stato ogni 30 s solo finché resta aperta (chiuderla non ferma niente). Senza worker si rilegge
+  // l'ultima lettura salvata.
+  const [chiesta, setChiesta] = React.useState<string | null>(null);
+  React.useEffect(() => {
+    if (!chiesta) return;
+    const t = setInterval(async () => {
+      try {
+        if (!(await letturaFinita(chiesta))) return;
+        const d = await load();
+        if (alive.current) {
+          setData(d);
+          setChiesta(null);
+        }
+      } catch {
+        /* si riguarda al giro dopo */
+      }
+    }, GUARDA_OGNI_MS);
+    return () => clearInterval(t);
+  }, [chiesta]);
+
   const refresh = async () => {
     setRefreshing(true);
     try {
       const id = await accodaLettura();
-      if (id && !(await attendiLettura(id, alive))) toast.error({ description: "Il Portale non ha risposto." });
-      if (alive.current) setData(await load());
+      if (id) setChiesta(id);
+      else if (alive.current) setData(await load());
     } catch {
       toast.error({ description: "Il Portale non è raggiungibile ora." });
     } finally {
@@ -378,11 +400,16 @@ export function SeduteEsamePage() {
           <div>
             <div className="flex items-end justify-between gap-4 pt-6 md:pt-3">
               {title}
-              <Button variant="brand" onClick={refresh} loading={refreshing} className="min-w-0">
+              <Button variant="brand" onClick={refresh} loading={refreshing} disabled={Boolean(chiesta)} className="min-w-0">
                 <Refresh />
                 Aggiorna dal Portale
               </Button>
             </div>
+            {chiesta ? (
+              <p className="mt-2 text-[14px] leading-5 text-[#6a6a6a]" data-testid="sedute-aggiornamento-chiesto">
+                Aggiornamento chiesto: i dati arrivano qui da soli, puoi chiudere.
+              </p>
+            ) : null}
 
             <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1">
               <Pill on={filtro.soloLiberi} onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}>

@@ -10,12 +10,8 @@ jest.mock("@/db/prisma", () => ({
     portaleInterruttore: { findUnique: async () => null },
     portaleSubmission: {
       findMany: async () => subs,
-      findFirst: async ({ where }: { where: { OR: { status?: string | { in: string[] }; kind?: string }[] } }) =>
-        subs.find((s) =>
-          where.OR.some((c) =>
-            typeof c.status === "string" ? s.status === c.status : c.status?.in.includes(String(s.status)) && (!c.kind || s.kind === c.kind),
-          ),
-        ) ?? null,
+      findFirst: async ({ where }: { where: { studentId: string; kind: string; status: { in: string[] } } }) =>
+        subs.find((s) => (s.studentId ?? "s1") === where.studentId && s.kind === where.kind && where.status.in.includes(String(s.status))) ?? null,
       create: async ({ data }: { data: Record<string, unknown> }) => {
         const r = { id: `n${created.length}`, ...data };
         created.push(r);
@@ -37,10 +33,8 @@ jest.mock("@/lib/gestionale/route-guard", () => ({
 }));
 jest.mock("@/lib/gestionale/student-access", () => ({ resolveStudentAccess: async () => ({ ok: true, studentId: "s1" }) }));
 jest.mock("@/lib/portale/exam-request/load", () => ({ loadPortalePreviews: async () => ({ previews: [ready()] }) }));
-jest.mock("@/lib/portale/submit/run", () => ({
-  previewHash: jest.requireActual("@/lib/portale/submit/hash").previewHash,
-  runPortaleSubmission: jest.fn(),
-}));
+const accodaInvio = jest.fn(async (_repo: unknown, sub: { id: string }) => ({ id: `op-${sub.id}` }));
+jest.mock("@/lib/portale/coda/invii", () => ({ accodaInvio: (...a: unknown[]) => (accodaInvio as unknown as (...x: unknown[]) => unknown)(...a) }));
 
 import { POST } from "@/app/api/students/[studentUserId]/portale-pratica/invio/route";
 import { previewHash } from "@/lib/portale/submit/hash";
@@ -81,6 +75,7 @@ const env = { ...process.env };
 beforeEach(() => {
   subs.length = 0;
   created.length = 0;
+  accodaInvio.mockClear();
   role = "OWNER";
   process.env = { ...env, PORTALE_FINTO_ORIGIN: "http://127.0.0.1:3883" };
   delete process.env.VERCEL;
@@ -136,16 +131,23 @@ describe("route d'invio", () => {
     expect(created).toHaveLength(0);
   });
 
-  it("un invio alla volta per autoscuola e mai di nuovo una pratica da verificare", async () => {
-    subs.push(sub({ status: "pending", kind: "driving_lessons", studentId: "altro" }));
+  it("mai due invii della stessa pratica; le altre pratiche dell'autoscuola si mettono in fila nella coda", async () => {
+    subs.push(sub({ status: "pending" }));
     expect((await call()).status).toBe(409);
     subs[0] = sub({ status: "unknown" });
     expect((await call()).status).toBe(409);
     expect(created).toHaveLength(0);
+    subs[0] = sub({ status: "pending", kind: "driving_lessons", studentId: "altro" });
+    expect((await call()).status).toBe(200);
+    expect(accodaInvio).toHaveBeenCalledTimes(1);
   });
 
   it("registra l'invio come «finto» con l'impronta dei dati", async () => {
-    expect((await call()).status).toBe(200);
+    const r = (await call()) as unknown as { status: number; body: { id: string; inCoda: boolean } };
+    expect(r.status).toBe(200);
     expect(created[0]).toMatchObject({ mode: "finto", status: "pending", dataHash: previewHash(ready()), confirmedById: "u1" });
+    // Regola fissa (29/12): la richiesta non esegue niente, mette in coda e risponde subito.
+    expect(r.body).toEqual({ id: "n0", inCoda: true });
+    expect(accodaInvio).toHaveBeenCalledWith(expect.anything(), { id: "n0", companyId: "c1", studentId: "s1", kind: "exam_request", dataHash: previewHash(ready()), requestedById: "u1" });
   });
 });
