@@ -249,6 +249,18 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - ← **Tutte le Fasi del gestionale** (fascicolo, cassa, Motorizzazione): ogni route/action/job parte da `requireGestionaleAccess()` / `isGestionaleEnabled()`
 - → **Allievi già iscritti (REG-872)**: l'accensione scrive `gestionaleSince` (una volta) e gira in transazione con `applyGestionaleSwitchOn` (conversione delle pratiche); la card ha anche la scelta `gestionaleExistingStudents`
 
+### Portale dell'Automobilista (REG-882, REG-983)
+- ← **Modulo Gestionale**: pane, route e azioni solo a Gestionale acceso (`requireGestionaleAccess`), solo titolare
+- → **Impostazioni** (`AutoscuoleResourcesPage`): pane «Portale dell'Automobilista»; a Gestionale spento messaggio al posto del vuoto
+- → **Worker del Portale** (piano 013): con `PORTALE_WORKER_URL`/`PORTALE_WORKER_TOKEN` «Aggiorna dal Portale» delle Sedute d'esame mette in coda una lettura (`app/api/autoscuole/portale/aggiorna`); senza, nessun cambiamento
+- → **Consenso (REG-983)**: senza consenso attivo niente credenziali e niente lettore; la revoca cancella `PortaleCredential` (credenziali + lettura)
+- → **Company**: `PortaleSessionState` (stato cifrato della sessione del worker, piano 013 fase 2) cade con l'autoscuola (`onDelete: Cascade`); la revoca del consenso e «Togli credenziali» lo cancellano insieme alle credenziali (store `db`) e dicono al worker di chiudere (`closePortaleWorkerSession`, piano 013 fase 4)
+- → **Pratiche (REG-847)** e **Motorizzazione (piano 003)**: `applyPortaleReading` (piano 014) scrive su `AutoscuolaCase` marca operativa, protocollo, stato del Ministero, foglio rosa e date d'esame (abbinamento marca → CF → nome unico); la scrittura sul Portale va per ora SOLO verso il Portale finto in locale (`lib/portale/submit/target.ts`, plans/gestionale/013)
+- → **Fascicolo web / Allievi v2** (`ProfileFascicolo` → `ProfilePortalePratica`): la richiesta d'esame legge anagrafica (REG-845), documento d'identità (REG-846), certificato medico (REG-851), foto e firma, percorso patente, pratica; se cambiano quei campi va riallineato `lib/portale/exam-request/load.ts`; l'invio (`PortaleSubmission`) congela l'anteprima: se cambia la sua forma va riallineato `lib/portale/submit/{run,view,state}.ts`
+- → **Istruttori e veicoli**: `AutoscuolaInstructor.firstName/lastName` (scheda «Dati», `updateAutoscuolaInstructor`, solo titolare) e `AutoscuolaVehicle.insuranceExpiresAt/revisionExpiresAt` (riga «Scadenze», `updateAutoscuolaVehicle`) per le esercitazioni; `AutoscuoleResourcesPage` li rimappa a mano: un campo nuovo va aggiunto lì
+- → **Agenda / guide** (`AutoscuolaAppointment` completate con tipo extraurbano/autostrada/notturna dopo il foglio rosa): le legge l'anteprima delle esercitazioni; se cambiano i tipi di guida va riallineato `lib/portale/driving-lessons/build.ts`
+- → **Bot del Portale** (`lib/portale/bot/*`, piani 015/016): usa `PortaleSession` e la rete del lettore (`SEARCH_SUBMIT`/`DETAIL_SUBMIT` in `reader.ts`, `catturaMascherata` in `reading/percorso.ts`). Non è ancora collegato a schermate né al worker. Se cambiano gli esiti di login e PIN del lettore va riallineato `bot/esiti.ts` (`esitoDelLogin`); una scoperta nuova di una ricognizione va nel bot, nel finto e nella tabella del piano 016 (`lib/portale/CLAUDE.md`)
+
 ### Allievi già iscritti all'accensione del Gestionale (REG-872)
 - ← **Backoffice** (`updateCompanyService`, `BackofficeGestionaleCard`): scrive `gestionaleSince` e la scelta; unico posto dove si cambia
 - ← **Web app titolare** (`AutoscuoleShell` → `ExistingStudentsDialog` → `chooseExistingStudentsMode`): la scelta, una volta sola, solo se manca

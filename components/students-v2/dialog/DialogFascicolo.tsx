@@ -21,6 +21,7 @@ import { activateFascicolo, deactivateFascicolo } from "@/components/pages/Autos
 import { EntryBody } from "@/components/pages/Autoscuole/fascicolo/FascicoloEntryDialog";
 import type { FascicoloRow, StaffFascicolo } from "@/lib/autoscuole/fascicolo/staff-view";
 import { cn } from "@/lib/utils";
+import { PortalePratica } from "../ProfilePortalePratica";
 import { Layer, type LayerState } from "./ProfileDialog";
 import t from "../tabs.module.css";
 
@@ -203,6 +204,9 @@ export function FascicoloTab({
           )}
         </div>
       )}
+
+      {/* REG-882: la pratica sul Portale (richiesta d'esame, invio, riga della coda). */}
+      <PortalePratica studentId={view.studentId} reloadKey={view} entryKeys={Object.keys(view.entries)} onOpenEntry={onEntry} />
 
       {foot && (
         <div className={t.foot}>

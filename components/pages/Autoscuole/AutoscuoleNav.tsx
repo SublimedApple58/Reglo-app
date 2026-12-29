@@ -71,6 +71,8 @@ export function AutoscuoleNav({
     const ownPage = item.tab === "voice" || item.tab === "road";
     if (ownPage) {
       isActive = pathname.startsWith(`${basePath}/${item.tab}`);
+      // «Sedute d'esame» (?tab=sedute, REG-882) sta sotto Segretaria.
+      if (item.tab === "voice" && isOnAutoscuolePage && currentTab === "sedute") isActive = true;
     } else if (isOnAutoscuolePage) {
       // L'agenda è la landing: attiva anche senza ?tab.
       isActive = currentTab === item.tab || (item.tab === "agenda" && currentTab === null);

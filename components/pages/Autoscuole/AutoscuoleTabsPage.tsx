@@ -23,6 +23,7 @@ import { prefetchStudents } from "@/components/students-v2/students-cache";
 import { SettingsPageSkeleton } from "./settings-v2/PaneSkeleton";
 import { SkList, SkText } from "@/components/ui/skeleton-v2";
 import { StudentsPageSkeleton } from "@/components/students-v2/views";
+import { SeduteEsamePage } from "./portale/SeduteEsamePage";
 
 /** Pagine di prima e del consorzio, mentre arriva il codice: titolo e lo skeleton di tutte le liste. */
 function PageSkeleton() {
@@ -97,7 +98,8 @@ type AutoscuoleTabKey =
   | "agenda"
   | "settings"
   | "scuole"
-  | "fatturazione";
+  | "fatturazione"
+  | "sedute";
 
 const TAB_KEYS: AutoscuoleTabKey[] = [
   "students",
@@ -105,12 +107,13 @@ const TAB_KEYS: AutoscuoleTabKey[] = [
   "settings",
   "scuole",
   "fatturazione",
+  "sedute",
 ];
 
 // Tab esclusive di una modalità: "scuole"/"fatturazione" esistono solo per il
 // consorzio; allievi/segretaria non esistono per il consorzio.
 const CONSORTIUM_ONLY_TABS: AutoscuoleTabKey[] = ["scuole", "fatturazione"];
-const AUTOSCUOLA_ONLY_TABS: AutoscuoleTabKey[] = ["students"];
+const AUTOSCUOLA_ONLY_TABS: AutoscuoleTabKey[] = ["students", "sedute"];
 
 /**
  * REG-780: la vecchia pagina «Pagamenti» (Stripe, prezzi, tabella in euro) è
@@ -228,6 +231,7 @@ export function AutoscuoleTabsPage() {
       settings: [() => import("./AutoscuoleAgendaPage")],
       scuole: [() => import("./AutoscuoleAgendaPage")],
       fatturazione: [() => import("./AutoscuoleAgendaPage")],
+      sedute: [() => import("./AutoscuoleAgendaPage")],
     };
 
     const runPrefetch = () => {
@@ -313,6 +317,7 @@ export function AutoscuoleTabsPage() {
       {activeTab === "settings" ? <AutoscuoleResourcesPage tabs={null} /> : null}
       {activeTab === "scuole" && consortium ? <ConsorzioSchoolsPage /> : null}
       {activeTab === "fatturazione" && consortium ? <ConsorzioBillingPage /> : null}
+      {activeTab === "sedute" ? <SeduteEsamePage /> : null}
     </div>
   );
 }

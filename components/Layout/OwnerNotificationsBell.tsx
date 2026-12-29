@@ -286,7 +286,9 @@ export function OwnerNotificationsBell() {
                           }
                           // la richiesta apre lo slot; le altre notifiche con una guida aprono l'Agenda su quel giorno
                           router.push(
-                            "studentId" in target
+                            "href" in target
+                              ? `/${locale}/user/autoscuole${target.href}`
+                              : "studentId" in target
                               ? `/${locale}/user/autoscuole?tab=students&student=${target.studentId}&pane=${target.pane ?? "fascicolo"}`
                               : "requestId" in target
                               ? `/${locale}/user/autoscuole?tab=agenda&guideRequestId=${target.requestId}`
@@ -384,6 +386,11 @@ function describe(n: NotificationItem): {
       const { title, sub } = todoNoticeText(n.studentName, meta as TodoNoticeMeta);
       return { person: n.studentName ?? "", title, sub: n.resolved ? "Risolta" : sub, requestId: null };
     }
+    // REG-882 (piano 018): avvisi della coda del Portale. Testo già pronto dal worker, niente volto.
+    case "portale_operazione":
+      return { person: null, title: "In attesa sul Portale", sub: typeof meta.testo === "string" ? meta.testo : "", requestId: null };
+    case "portale_fatta":
+      return { person: null, title: "Fatto sul Portale", sub: typeof meta.testo === "string" ? meta.testo : "", requestId: null };
     // Risposta su WhatsApp (REG-500): ramo esplicito, sennò sembrerebbe un annullamento.
     case "whatsapp_reply": {
       const text = typeof meta.text === "string" ? meta.text : "";
@@ -408,12 +415,17 @@ function describe(n: NotificationItem): {
  * La riga di tutte le liste (`DataRow`): volto 48, titolo 600 finché è da leggere
  * (poi 400 grigio), riga grigia, ora a destra.
  */
-type NoticeTarget = { lateId: string } | { requestId: string } | { date: string } | { studentId: string; pane?: "lessons" };
+type NoticeTarget = { lateId: string } | { requestId: string } | { date: string } | { studentId: string; pane?: "lessons" } | { href: string };
+
+const isPortale = (kind: string) => kind === "portale_operazione" || kind === "portale_fatta";
 
 function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: NoticeTarget) => void }) {
   const d = describe(n);
   const day = n.startsAt ? new Date(n.startsAt) : null;
-  const target: NoticeTarget | null = n.kind === LATE_NOTIFICATION_KIND
+  const portaleHref = typeof n.meta?.href === "string" && n.meta.href.startsWith("?") ? n.meta.href : null;
+  const target: NoticeTarget | null = isPortale(n.kind)
+    ? portaleHref ? { href: portaleHref } : null
+    : n.kind === LATE_NOTIFICATION_KIND
     ? !n.resolved && n.appointmentId ? { lateId: n.appointmentId } : n.studentId ? { studentId: n.studentId, pane: "lessons" } : null
     : d.requestId
     ? { requestId: d.requestId }
@@ -428,9 +440,9 @@ function NoticeRow({ n, onOpen }: { n: NotificationItem; onOpen: (target: Notice
         d.person !== null ? (
           <NameAvatar name={d.person || "·"} size={48} />
         ) : (
-          // consorzio: niente volto, ma il testo parte alla stessa altezza delle altre righe
+          // consorzio e Portale: niente volto, ma il testo parte alla stessa altezza delle altre righe
           <span className="grid size-12 shrink-0 place-items-center rounded-full bg-[#f2f2f2] text-ink">
-            <LineIcon name="car" size={22} />
+            <LineIcon name={isPortale(n.kind) ? "document" : "car"} size={22} />
           </span>
         )
       }

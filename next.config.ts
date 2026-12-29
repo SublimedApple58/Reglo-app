@@ -48,9 +48,10 @@ if (r2EndpointPattern) {
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  // libheif-js (dentro heic-convert) è un JS da qualche MB: si carica da
-  // node_modules invece di passare dal bundler.
-  serverExternalPackages: ['heic-convert'],
+  // REG-882: il lettore del Portale usa Playwright solo lato server e solo in
+  // locale (import dinamico): non va impacchettato. libheif-js (dentro
+  // heic-convert) è un JS da qualche MB: si carica da node_modules.
+  serverExternalPackages: ["@playwright/test", "playwright", "playwright-core", "heic-convert"],
   experimental: {
     // Le immagini slide di Reglo Aula passano per una server action come base64;
     // il default di 1MB è troppo basso per le foto. Rete di sicurezza: l'editor

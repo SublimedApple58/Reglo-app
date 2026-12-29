@@ -29,7 +29,7 @@ import { Plus, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { companyAtom } from "@/atoms/company.store";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
 import {
-  isAffiliateWithoutReglo, isConsortium, isRoadEnabled, isSecretaryOnly, isTheoryEnabled } from "@/lib/services";
+  isAffiliateWithoutReglo, isConsortium, isGestionaleEnabled, isRoadEnabled, isSecretaryOnly, isTheoryEnabled } from "@/lib/services";
 import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedSettingsPane";
 
 import { type LineIconName } from "@/components/ui/line-icon";
@@ -82,6 +82,7 @@ import { AspettoSettingsPane } from "./AspettoSettingsPane";
 import { EvaluationSheetPane } from "./EvaluationSheetPane";
 import { RoadSettingsPane } from "./RoadSettingsPane";
 import { SalaQuizSettingsPane } from "./SalaQuizSettingsPane";
+import { PortaleSettingsPane } from "./PortaleSettingsPane";
 import { BusinessInfoPane } from "./tabs/BusinessInfoPane";
 import {
   createAutoscuolaVehicle,
@@ -137,7 +138,7 @@ import { prefetchInstructorsOverview } from "@/components/pages/Autoscuole/instr
 import { VehicleDetails, type VehiclePatch } from "@/components/pages/Autoscuole/vehicles-v2/VehicleDetails";
 
 type ResourceOption = { id: string; name: string };
-type InstructorDetail = { id: string; name: string; status: string; autonomousMode?: boolean; settings?: unknown; color?: string | null; inviteCode?: string | null; _count?: { assignedStudents: number } };
+type InstructorDetail = { id: string; name: string; status: string; autonomousMode?: boolean; settings?: unknown; color?: string | null; inviteCode?: string | null; firstName?: string | null; lastName?: string | null; _count?: { assignedStudents: number } };
 type VehicleDetail = {
   id: string;
   name: string;
@@ -149,6 +150,8 @@ type VehicleDetail = {
   licenseCategory: string;
   transmission: string;
   color?: string | null;
+  insuranceExpiresAt?: Date | string | null;
+  revisionExpiresAt?: Date | string | null;
 };
 
 type VehicleUsageMode = "open" | "pool" | "exclusive";
@@ -297,6 +300,7 @@ type ConfigPane =
   | "evaluation"
   | "road"
   | "salaQuiz"
+  | "portale"
   | "instructors"
   | "vehicles"
   | "aspetto"
@@ -329,6 +333,8 @@ const CONFIG_PANE_GROUPS: Array<
     { key: "road", label: "Reglo Road", icon: "flag" },
     // REG-975: solo con il modulo Teoria acceso (filtrata in `paneGroups`).
     { key: "salaQuiz", label: "Sala quiz", icon: "chart" },
+    // REG-882: solo con il modulo Gestionale acceso (filtrata in `paneGroups`).
+    { key: "portale", label: "Portale dell'Automobilista", icon: "license" },
     { key: "reminders", label: "Promemoria e notifiche", icon: "bell" },
   ],
   [
@@ -419,6 +425,7 @@ const CONFIG_PANE_TITLES: Record<ConfigPane, string> = {
   evaluation: "Pagellino",
   road: "Reglo Road",
   salaQuiz: "Sala quiz",
+  portale: "Portale dell'Automobilista",
   reminders: "Promemoria e notifiche",
   instructors: "Istruttori",
   vehicles: "Veicoli",
@@ -443,6 +450,7 @@ export function AutoscuoleResourcesPage({
   const affiliateReduced = isAffiliateWithoutReglo(company?.services ?? null);
   const roadEnabled = isRoadEnabled(company?.services ?? null);
   const theoryEnabled = isTheoryEnabled(company?.services ?? null);
+  const gestionaleEnabled = isGestionaleEnabled(company?.services ?? null);
   const paneGroups = React.useMemo(() => {
     if (secretaryOnly) {
       // solo Segretaria: il profilo, la Segretaria e le voci dell'abbonamento
@@ -454,14 +462,17 @@ export function AutoscuoleResourcesPage({
     }
     const groups = CONFIG_PANE_GROUPS.map((group) =>
       group.filter(
-        (p) => (p.key !== "road" || roadEnabled) && (p.key !== "salaQuiz" || theoryEnabled),
+        (p) =>
+          (p.key !== "road" || roadEnabled) &&
+          (p.key !== "salaQuiz" || theoryEnabled) &&
+          (p.key !== "portale" || gestionaleEnabled),
       ),
     );
     if (!consortium) return groups;
     return groups.map((group, index) =>
       index === 0 ? [...group, CONSORZIO_BILLING_PANE] : group,
     );
-  }, [secretaryOnly, consortium, roadEnabled, theoryEnabled]);
+  }, [secretaryOnly, consortium, roadEnabled, theoryEnabled, gestionaleEnabled]);
   // REG-778: la sezione vive in `?pane=` (refresh e indietro del browser);
   // senza indicazioni si apre su «Il tuo profilo» (piano 004).
   const urlPane = parseConfigPane(searchParams?.get("pane"));
@@ -701,6 +712,8 @@ export function AutoscuoleResourcesPage({
           autonomousMode: item.autonomousMode,
           settings: item.settings,
           color: item.color ?? null,
+          firstName: item.firstName ?? null,
+          lastName: item.lastName ?? null,
           _count: item._count,
         })),
       );
@@ -721,6 +734,8 @@ export function AutoscuoleResourcesPage({
           licenseCategory: item.licenseCategory ?? "B",
           transmission: item.transmission ?? "manual",
           color: item.color ?? null,
+          insuranceExpiresAt: item.insuranceExpiresAt ?? null,
+          revisionExpiresAt: item.revisionExpiresAt ?? null,
         })),
       );
     }
@@ -1591,6 +1606,8 @@ export function AutoscuoleResourcesPage({
       licenseCategory: res.data.licenseCategory ?? "B",
       transmission: res.data.transmission ?? "manual",
       color: res.data.color ?? null,
+      insuranceExpiresAt: res.data.insuranceExpiresAt ?? null,
+      revisionExpiresAt: res.data.revisionExpiresAt ?? null,
     };
     setVehicles((prev) => prev.map((v) => (v.id === editVehicle.id ? { ...v, ...next } : v)));
     setEditVehicle((prev) => (prev ? { ...prev, ...next } : prev));
@@ -1848,6 +1865,7 @@ export function AutoscuoleResourcesPage({
             instructorWeeklyAvailability={instructorWeeklyAvailability}
             setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
             refreshAgenda={() => loadAvailability(date)}
+            gestionaleEnabled={gestionaleEnabled}
           />
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "bookings"} eager={mountAllPanes}>
@@ -1985,6 +2003,16 @@ export function AutoscuoleResourcesPage({
             <SalaQuizSettingsPane />
           </KeepAlivePane>
         )}
+        <KeepAlivePane active={configTab === "portale"}>
+          {gestionaleEnabled ? (
+            <PortaleSettingsPane />
+          ) : (
+            // Aperta da link con il Gestionale spento: mai una pagina vuota.
+            <p data-testid="portale-gestionale-off" className="mt-2 border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">
+              Il Portale dell&apos;Automobilista si collega dal Gestionale, che per {company?.name ?? "questa autoscuola"} non è attivo.
+            </p>
+          )}
+        </KeepAlivePane>
         <KeepAlivePane active={configTab === "voice"} eager={mountAllPanes}>
           <VoiceSettingsPane />
         </KeepAlivePane>

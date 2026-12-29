@@ -563,6 +563,8 @@
   inset: 0;
   z-index: 61;
   display: grid;
+  /* La colonna non supera lo schermo: a 390 px i fogli larghi (760) si stringono. */
+  grid-template-columns: minmax(0, 1fr);
   place-items: center;
   padding: 24px;
   pointer-events: none;
@@ -588,6 +590,14 @@
 .wide {
   width: 760px;
   height: calc(100dvh - 96px);
+}
+/* Altezza sul contenuto: vale anche sopra .wide (stesso tetto), il corpo scorre solo se serve. */
+.fit {
+  height: auto;
+  max-height: calc(100dvh - 96px);
+}
+.fit .sb {
+  flex: 0 1 auto;
 }
 .narrow {
   width: 440px;

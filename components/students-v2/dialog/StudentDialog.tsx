@@ -55,6 +55,7 @@ import type { TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import { useStudentRoad } from "@/components/pages/Autoscuole/road/StudentRoad";
 import type { Student, StudentsBoot } from "../model";
 import { patchProfile, useStudentProfile } from "../profile-cache";
+import { loadPratica } from "../ProfilePortalePratica";
 import {
   CATEGORY_ORDER,
   PHASE_LABEL,
@@ -612,6 +613,10 @@ export function StudentDialog({
     else q.delete("pane");
     window.history.replaceState(window.history.state, "", `${pathname}?${q.toString()}`);
   }, [pane, isOpen, studentId, pathname]);
+  // REG-882: la pratica del Portale parte con la scheda (solo col Gestionale), come il fascicolo.
+  React.useEffect(() => {
+    if (gestionale) void loadPratica(studentId);
+  }, [studentId, gestionale]);
   const patchLesson = React.useCallback(
     (id: string, patch: Partial<Lesson>) => patchReg((r) => ({ ...r, lessons: r.lessons.map((l) => (l.id === id ? { ...l, ...patch } : l)) })),
     [patchReg],

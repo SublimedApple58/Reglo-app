@@ -27,6 +27,7 @@ import { SpecialDays } from "@/components/pages/Autoscuole/instructors-v2/Specia
 import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/AbsenceTab";
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
+import { InstructorDataTab } from "@/components/pages/Autoscuole/instructors-v2/DataTab";
 import { IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
@@ -39,6 +40,8 @@ export type InstructorDetail = {
   settings?: unknown;
   color?: string | null;
   inviteCode?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
   _count?: { assignedStudents: number };
 };
 
@@ -74,9 +77,11 @@ interface InstructorsTabProps {
   setInstructorWeeklyAvailability: React.Dispatch<React.SetStateAction<Record<string, WeeklyAvailability>>>;
   /** Ricarica gli slot agenda (dopo modifiche a disponibilità/malattia). */
   refreshAgenda: () => void;
+  /** Piano 014: col Gestionale acceso c'è la scheda «Dati» (nome e cognome per il Portale). */
+  gestionaleEnabled?: boolean;
 }
 
-type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice";
+type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice" | "dati";
 
 
 /** Riga dell'elenco come Allievi: volto, nome e una riga sotto (settimana tipo e assenze). */
@@ -106,6 +111,7 @@ export default function InstructorsTab({
   instructorWeeklyAvailability,
   setInstructorWeeklyAvailability,
   refreshAgenda,
+  gestionaleEnabled = false,
 }: InstructorsTabProps) {
   const toast = useFeedbackToast();
   const overview = useInstructorsOverview();
@@ -221,6 +227,13 @@ export default function InstructorsTab({
             ),
             // Chiave e card QR hanno senso solo per chi gestisce i propri allievi.
             codice: picked.autonomousMode ? <CodiceTab instructorId={picked.id} /> : null,
+            dati: gestionaleEnabled ? (
+              <InstructorDataTab
+                instructor={picked}
+                toast={toast}
+                onSaved={(patch) => setInstructors((prev) => prev.map((i) => (i.id === picked.id ? { ...i, ...patch } : i)))}
+              />
+            ) : null,
           }}
         />
       ) : null}
@@ -234,6 +247,7 @@ const TAB_LABELS: Record<DetailTab, string> = {
   ferie: "Ferie",
   autonoma: "Gestione autonoma",
   codice: "Codice",
+  dati: "Dati",
 };
 
 /** La scheda dell'istruttore: lo stesso grande dialog della scheda allievo, con le pill in cima. */

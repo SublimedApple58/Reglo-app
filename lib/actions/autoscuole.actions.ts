@@ -567,6 +567,9 @@ const updateInstructorSchema = z.object({
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/).nullable().optional(),
   settings: instructorSettingsSchema,
   assignStudentIds: z.array(z.string().uuid()).optional(),
+  // Piano 014: nome e cognome separati per le esercitazioni sul Portale (WSDL: max 35).
+  firstName: z.string().trim().max(35).nullable().optional(),
+  lastName: z.string().trim().max(35).nullable().optional(),
 });
 
 const updateVehicleSchema = z.object({
@@ -587,6 +590,9 @@ const updateVehicleSchema = z.object({
   transmission: z.enum(TRANSMISSIONS).optional(),
   // Colore carrozzeria per Reglo Road (REG-638): null = tinta dell'istruttore.
   color: z.enum(CAR_COLOR_KEYS).nullable().optional(),
+  // Piano 014: scadenze (AAAA-MM-GG), null = toglie.
+  insuranceExpiresAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+  revisionExpiresAt: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
 });
 
 const adjustStudentLessonCreditsSchema = z.object({
@@ -8200,6 +8206,8 @@ export async function updateAutoscuolaInstructor(
       payload.userId = undefined;
       payload.autonomousMode = undefined;
       payload.color = undefined;
+      payload.firstName = undefined;
+      payload.lastName = undefined;
     }
 
     if (payload.userId) {
@@ -8227,6 +8235,8 @@ export async function updateAutoscuolaInstructor(
         userId: payload.userId ?? undefined,
         ...(payload.autonomousMode !== undefined ? { autonomousMode: payload.autonomousMode } : {}),
         ...(payload.color !== undefined ? { color: payload.color } : {}),
+        ...(payload.firstName !== undefined ? { firstName: payload.firstName || null } : {}),
+        ...(payload.lastName !== undefined ? { lastName: payload.lastName || null } : {}),
         ...(payload.settings !== undefined ? { settings: payload.settings ?? null } : {}),
       },
     });
@@ -8424,6 +8434,12 @@ export async function updateAutoscuolaVehicle(
         ? { transmission: payload.transmission }
         : {}),
       ...(payload.color !== undefined ? { color: payload.color } : {}),
+      ...(payload.insuranceExpiresAt !== undefined
+        ? { insuranceExpiresAt: payload.insuranceExpiresAt ? new Date(`${payload.insuranceExpiresAt}T00:00:00.000Z`) : null }
+        : {}),
+      ...(payload.revisionExpiresAt !== undefined
+        ? { revisionExpiresAt: payload.revisionExpiresAt ? new Date(`${payload.revisionExpiresAt}T00:00:00.000Z`) : null }
+        : {}),
     };
 
     // No more 1:1 reassign: an instructor may own several exclusive vehicles.

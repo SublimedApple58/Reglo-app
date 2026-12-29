@@ -74,6 +74,7 @@ import { BackofficeCompanyDocumentsDialog } from "@/components/pages/Backoffice/
 import { BackofficeCompanyPlanDialog } from "@/components/pages/Backoffice/BackofficeCompanyPlanDialog";
 import type { BackofficeCompanyLimits } from "@/lib/backoffice/company-limits-schema";
 import { BackofficeGestionaleCard } from "@/components/pages/Backoffice/BackofficeGestionaleCard";
+import { BackofficePortaleCoda } from "@/components/pages/Backoffice/BackofficePortaleCoda";
 import { existingStudentsChoice } from "@/lib/autoscuole/fascicolo/existing-students";
 import {
   DEFAULT_SERVICE_LIMITS,
@@ -1047,6 +1048,9 @@ export default function BackofficeCompaniesPage({
           </p>
         </div>
       </div>
+
+      {/* ── Coda del Portale (REG-882 piano 018): compare solo se ha qualcosa da dire ── */}
+      <BackofficePortaleCoda />
 
       {/* ── Stats ── */}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
