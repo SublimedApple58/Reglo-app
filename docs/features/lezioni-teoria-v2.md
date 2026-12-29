@@ -120,3 +120,19 @@ perché sul DB di staging ci sono contatti non di prova. Le build di sviluppo (`
   card se i dati del layout hanno più di 4 s), al ritorno nella home di Aula, quando la finestra torna in primo piano
   (`visibilitychange` + `focus`) e ogni 30 s a scheda visibile. «Chi fa la lezione?» rilegge gli istruttori a ogni
   apertura (già così).
+
+## Check-in col codice al posto del QR (29/12/2026)
+
+Per chi ha la fotocamera che non va: nella sala d'attesa, sotto il QR, c'è un codice di 6 caratteri («K7M 4QX»,
+48 px, senza riquadro) che ruota col QR.
+
+- **Generazione** (`lib/aula/lesson-qr.ts`):
+  - `pinFor` = HMAC di `pin:{code}:{finestra}`, stessa finestra di 30 s del QR, vale anche quella prima;
+  - alfabeto `ABCDEFGHJKMNPQRSTUVWXYZ23456789` (niente 0/O, 1/I/L);
+  - il codice è nello snapshot della console (`qr.pin`).
+- **Route:** `POST /api/autoscuole/aula/lesson/checkin-code { code }` → `checkInWithPin` in `lib/aula/lesson-student.ts`.
+  - Cerca il codice fra le lezioni aperte dell'autoscuola dell'allievo (blocchi con `aulaStartedAt` e senza `aulaEndedAt` → `blockLessonCode` → stato Redis).
+  - Se non lo trova, guarda le altre autoscuole dove l'allievo è iscritto: se lo trova lì risponde `SWITCH_COMPANY`.
+  - Fa lo stesso passo comune del QR (`admit`: finestra `TOO_EARLY`, presenza `aula_checkin`, collegamento).
+- **Limite:** codice sbagliato o nessuna lezione contano come tentativo nella chiave Redis `aula:pin:fail:{userId}`. Al quinto in 5 minuti risponde `429 TOO_MANY_ATTEMPTS` con `retryAfter` in secondi.
+- **Test:** `tests/unit/aula/lesson-student.test.ts`, blocco «check-in col codice».
