@@ -18,7 +18,16 @@ import l from "./lesson/lesson.module.css";
 
 export { AulaBase, useAulaBase };
 
-export function AulaShell({ school, children }: { school: string; children: ReactNode }) {
+export function AulaShell({
+  school,
+  children,
+  noLesson = false,
+}: {
+  school: string;
+  children: ReactNode;
+  /** Senza la capsula della lezione (schermata «aperta in un'altra scheda», anteprima 16). */
+  noLesson?: boolean;
+}) {
   const BASE = useAulaBase();
   const router = useRouter();
   // «Torna a Reglo»: dissolvenza incrociata verso la pagina da cui si era
@@ -46,7 +55,7 @@ export function AulaShell({ school, children }: { school: string; children: Reac
           <span className={s.school}>{school}</span>
         </Link>
         <div className={l.topRight}>
-          <LessonPill />
+          {noLesson ? null : <LessonPill />}
           <Button variant="secondary" size="pill" onClick={back}>
             Torna a Reglo
           </Button>

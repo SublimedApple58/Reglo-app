@@ -42,6 +42,13 @@ function line(i: InstructorNow, now: Date): string {
 
 const selectable = (i: InstructorNow) => !i.busy && !!i.endsAtRange;
 
+/** Fine proposta: il massimo, sceso al quarto d'ora (19:37 → 19:30), mai sotto il minimo. */
+function defaultUntil(range: { min: string; max: string }): string {
+  const max = new Date(range.max);
+  const down = new Date(Math.floor(max.getTime() / (15 * 60_000)) * 15 * 60_000);
+  return romeTime(down.getTime() >= new Date(range.min).getTime() ? down : max);
+}
+
 /** «HH:MM» di Roma → istante, a partire da adesso (al massimo 24 h dopo). */
 function endsAtFrom(hhmm: string, now: Date): Date {
   const floor = new Date(Math.floor(now.getTime() / 60_000) * 60_000);
@@ -79,7 +86,7 @@ export function StartSheet({
       const still = keep ? list.find((i) => i.id === keep && selectable(i)) : null;
       const chosen = still ?? list.find(selectable) ?? null;
       setPicked(chosen?.id ?? null);
-      setUntil(chosen?.endsAtRange ? romeTime(chosen.endsAtRange.max) : null);
+      setUntil(chosen?.endsAtRange ? defaultUntil(chosen.endsAtRange) : null);
     } catch {
       /* il foglio resta com'era: si riprova alla prossima apertura */
     }
@@ -137,12 +144,12 @@ export function StartSheet({
   };
 
   return (
-    <Sheet open={open} onClose={onClose} label="Chi fa la lezione?">
+    <Sheet plain start open={open} onClose={onClose} label="Chi fa la lezione?">
       <h2 className={s.title}>Chi fa la lezione?</h2>
       <div className={l.insList} data-scroll-ok style={{ minHeight: data ? undefined : 68 * 3 }}>
         {data && now ? (
           <div className={s.fade}>
-            {data.instructors.map((i) => {
+            {[...data.instructors.filter(selectable), ...data.instructors.filter((i) => !selectable(i))].map((i) => {
               const ok = selectable(i);
               const on = i.id === picked;
               return (
@@ -154,7 +161,7 @@ export function StartSheet({
                   aria-pressed={on}
                   onClick={() => {
                     setPicked(i.id);
-                    setUntil(i.endsAtRange ? romeTime(i.endsAtRange.max) : null);
+                    setUntil(i.endsAtRange ? defaultUntil(i.endsAtRange) : null);
                   }}
                 >
                   <NameAvatar name={i.name} instructorId={i.id} size={40} className={l.av} />

@@ -572,6 +572,22 @@
 .sheetBody {
   padding: 0 40px 40px;
 }
+/* Fogli delle lezioni (anteprime 05-termina e 12-fine-prevista): X senza fondo; «Chi fa la lezione?» più largo. */
+.sheetStart {
+  width: 600px;
+}
+.sheetStart .sheetHead {
+  height: 60px;
+}
+.sheetStart .sheetBody {
+  padding-bottom: 28px;
+}
+.sheetPlain .iconBtn {
+  background: transparent;
+}
+.sheetPlain .iconBtn:hover {
+  background: var(--fill);
+}
 
 /* ── Campo di testo ──────────────────────────────────────────────────────── */
 

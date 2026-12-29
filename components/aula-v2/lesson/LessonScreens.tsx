@@ -36,7 +36,7 @@ export function OtherTabScreen({ school, onContinue }: { school: string; onConti
   const [busy, setBusy] = useState(false);
   return (
     <div className={l.otherTab}>
-      <AulaShell school={school}>
+      <AulaShell school={school} noLesson>
         <main className={l.otherBody} style={{ height: "calc(100dvh - 80px)" }}>
           <div className={l.otherInner}>
             {/* eslint-disable-next-line @next/next/no-img-element */}

@@ -201,6 +201,8 @@ export function Sheet({
   children,
   label,
   wide,
+  plain,
+  start,
 }: {
   open: boolean;
   onClose?: () => void;
@@ -209,6 +211,10 @@ export function Sheet({
   label: string;
   /** Foglio largo (la lezione sopra il quiz, REG-978). */
   wide?: boolean;
+  /** X senza fondo, come i fogli delle lezioni (anteprime 05 e 12). */
+  plain?: boolean;
+  /** «Chi fa la lezione?» (anteprima 12): 600 px, testata da 60, 28 sotto. */
+  start?: boolean;
 }) {
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
@@ -242,7 +248,7 @@ export function Sheet({
       <div className={cx(s.scrim, closing && s.closing)} onClick={onClose} />
       <div className={s.sheetWrap}>
         <div
-          className={cx(s.sheet, wide && s.sheetWide, closing && s.closing)}
+          className={cx(s.sheet, wide && s.sheetWide, plain && s.sheetPlain, start && s.sheetStart, closing && s.closing)}
           role="dialog"
           aria-modal="true"
           aria-label={label}

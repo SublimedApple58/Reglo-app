@@ -143,35 +143,48 @@
 }
 .menu {
   position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
+  top: calc(100% + 10px);
+  right: 0;
   z-index: 80;
-  min-width: 220px;
+  min-width: 300px;
   background: #fff;
-  border: 1px solid #ebebeb;
-  border-radius: 12px;
+  border-radius: 16px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
   padding: 8px;
-  transform-origin: top left;
+  transform-origin: top right;
   animation: menuIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
 }
+/* Voci del menu «Lezione» (anteprima 03-v3): titolo 17, riga sotto 14. */
 .menuItem {
-  display: flex;
+  display: block;
   width: 100%;
-  align-items: center;
-  height: 44px;
-  padding: 0 12px;
-  border-radius: 8px;
+  padding: 14px 16px;
+  border-radius: 10px;
   font: inherit;
-  font-size: 16px;
+  font-size: 17px;
+  line-height: 22px;
   color: #222;
   background: none;
   border: 0;
   text-align: left;
   cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.menuItem small {
+  display: block;
+  font-size: 14px;
+  line-height: 18px;
+  color: #6a6a6a;
+  margin-top: 2px;
 }
 .menuItem:hover {
   background: #f7f7f7;
+}
+.chev {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.chevUp {
+  transform: rotate(180deg);
 }
 @keyframes menuIn {
   from {
@@ -271,7 +284,8 @@
 /* ── Sala d'attesa ────────────────────────────────────────────────────────────── */
 .waitLeft {
   display: flex;
-  align-items: center;
+  /* Come l'anteprima 12-v4: il titolo parte all'altezza del bordo alto dell'icona. */
+  align-items: flex-start;
   gap: 36px;
   min-width: 0;
 }
@@ -367,7 +381,8 @@
   flex: 1;
   display: grid;
   place-items: center;
-  padding: 0 16px;
+  /* Come `.screen` dell'anteprima 16: 48 sopra, 72 sotto. */
+  padding: 48px 16px 72px;
 }
 .otherInner {
   text-align: center;

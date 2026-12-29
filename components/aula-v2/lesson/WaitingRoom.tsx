@@ -133,14 +133,14 @@ export function WaitingRoom() {
         </div>
       </div>
 
-      <Sheet open={closing} onClose={() => setClosing(false)} label="Chiudere la lezione?">
+      <Sheet plain open={closing} onClose={() => setClosing(false)} label="Chiudere la lezione?">
         <h2 className={s.title}>Chiudere la lezione?</h2>
-        <p className={s.callout} style={{ marginTop: 8 }}>
+        <p className={s.callout} style={{ marginTop: 12 }}>
           {count
             ? `${count === 1 ? "Chi è entrato resta presente" : `I ${count} entrati restano presenti`}.`
             : "Nessuno è ancora entrato."}
         </p>
-        <div className={l.cta} style={{ marginTop: 24 }}>
+        <div style={{ display: "grid", gap: 8, marginTop: 32 }}>
           <Button
             block
             busy={busy}
@@ -157,6 +157,9 @@ export function WaitingRoom() {
             }}
           >
             Chiudi la lezione
+          </Button>
+          <Button block variant="secondary" onClick={() => setClosing(false)}>
+            Continua
           </Button>
         </div>
       </Sheet>

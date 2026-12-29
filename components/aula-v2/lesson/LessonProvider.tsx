@@ -139,13 +139,21 @@ export function LessonProvider({
   lessonRef.current = lesson;
   const code = lesson && lesson.status === "RUNNING" ? lesson.code : null;
 
+  // Ultimo `rev` accolto: una risposta partita prima (battito lento) non riporta indietro argomento o fine.
+  const lastRev = useRef<{ code: string; rev: number } | null>(null);
   const absorb = useCallback((snap: LessonSnapshot | null) => {
+    setOnline(true);
     if (snap) {
       setOffset(new Date(snap.now).getTime() - Date.now());
+      const last = lastRev.current;
+      if (last && last.code === snap.code && snap.rev < last.rev) return;
+      lastRev.current = { code: snap.code, rev: snap.rev };
       setOtherTab(snap.console === "other");
-    } else setOtherTab(false);
+    } else {
+      lastRev.current = null;
+      setOtherTab(false);
+    }
     setLesson(snap && snap.status === "RUNNING" ? snap : null);
-    setOnline(true);
   }, []);
 
   const refresh = useCallback(async () => {
@@ -285,11 +293,12 @@ export function LessonProvider({
     lessonApi
       .chapter(code, tabId, chapterNumber)
       .then((snap) => {
-        if (cancelled) return;
         chapterIds.current.set(snap.opened.number, snap.opened.chapterId);
+        // L'argomento è del server: si accoglie anche se nel frattempo si è tornati alla home.
+        absorb(snap);
+        if (cancelled) return;
         flush();
         currentChapter.current = snap.opened.chapterId;
-        absorb(snap);
       })
       .catch((e) => {
         if (e instanceof LessonApiError && e.code === "CONSOLE_TAKEN") setOtherTab(true);

@@ -49,7 +49,7 @@ export function LessonPill() {
           {label}
         </span>
         <span className={cx(l.n, s.num)}>· {lesson.present.count} in aula</span>
-        <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cx(l.chev, open && l.chevUp)}>
           <path d="M6 9l6 6 6-6" />
         </svg>
       </button>
@@ -66,6 +66,7 @@ export function LessonPill() {
             }}
           >
             Mostra QR
+            <small>Per chi arriva adesso</small>
           </button>
         </div>
       ) : null}
