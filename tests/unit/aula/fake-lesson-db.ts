@@ -151,6 +151,7 @@ export function createFakeLessonDb() {
         const m = members.find((x) => matches(x, where));
         return m ? { ...m, company: companies.find((c) => c.id === m.companyId) ?? null } : null;
       },
+      findMany: async ({ where }: { where: Row }) => members.filter((x) => matches(x, where)),
     },
     company: {
       findUnique: async ({ where }: { where: { id: string } }) => companies.find((c) => c.id === where.id) ?? null,

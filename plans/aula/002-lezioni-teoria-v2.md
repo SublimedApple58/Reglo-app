@@ -247,7 +247,45 @@ Regole UI:
   `migrate:prod` (2 migrazioni additive), poi web, poi `trigger:deploy:prod` (promemoria spenti = prova a secco),
   poi un secondo deploy di Trigger con `THEORY_V2_REMINDERS = true` dopo un giorno di log. Il mobile deve gestire i
   `kind` nuovi (`theory_lesson_*`) in `NotificationOverlay` e nell'inbox.
-- **Prossimo passo:** prova di Tiziano su staging; poi prod col suo via. (via di Tiziano del 29/12 notte: tutto web e
+- **Correzioni del 29/12 (giorno), IN PAUSA alle ~12:35 (Tiziano chiude il Mac):**
+  - **Su staging** (5b8ea286 build morta per OOM di Vercel, non codice; b8c16a1c `success`):
+    - tre puntini su ogni bottone d'attesa di Aula (`components/aula-v2/useWait.ts`, `BusyLabel.tsx`);
+    - «Ci saranno» solo su lezioni non finite (`lib/autoscuole/theory-lesson-ended.ts`);
+    - Aula sempre allineata all'agenda: rilettura all'ingresso, a visibilità/focus e ogni 30 s, skeleton se il prefetch è vecchio;
+    - misura dei tempi con `Server-Timing` + log `[aula-timing]` sulle route start / start-now.
+  - **Verificato su staging (istruttore@reglo.it):**
+    - «Avvia la lezione»: puntini fissi dal clic all'arrivo, 1227 ms (43 campioni su 43); «Inizia la lezione»: puntini, 273 ms;
+    - cattura `/tmp/hiro-anteprime/lezioni-v2/fix-29-12/01-inizia-lezione-puntini.png`;
+    - lezione di prova TBAMPS chiusa e blocco cancellato.
+    - NB: col titolare risulta aperta 9Y8Q3H (Paolo Esposito, lezione in agenda): non è nostra, non toccata.
+  - **Tempi di «Inizia lezione»:**
+    - la route start-now sul server fa ~95–105 ms in tutto: auth ~20, transazione DB ~32, round-trip Redis da 2–9 ms l'uno, istruttore letto due volte (~5 ms ciascuna);
+    - al client la risposta arriva in ~260–300 ms, ma i puntini durano ~1,2 s;
+    - **la causa sembra il caricamento della pagina `/aula/lezione`** (RSC dinamica: `pageContext` + `currentLesson`), non la route.
+    - Ottimizzazioni ancora da fare:
+      - prefetch di `/aula/lezione` all'apertura del foglio d'avvio, oppure render della sala d'attesa dallo snapshot senza ripassare dal server;
+      - lato route (guadagno ~10 ms): nome dell'istruttore preso da `resolveInstructor`, lettura Redis e istruttore in parallelo.
+    - Il «dopo» non è ancora misurato.
+  - **Codice al posto del QR (commit locale WIP, NON su staging):**
+    - fatto:
+      - `lesson-qr.ts` (`pin` di 6 caratteri, alfabeto `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, stessa finestra di 30 s del QR + quella prima);
+      - `checkInWithPin` in `lesson-student.ts` (stessi controlli, `admit` condiviso col QR, `already`, limite di 5 errori in 5 min → 429);
+      - route `POST /api/autoscuole/aula/lesson/checkin-code`;
+      - codice sotto il QR in `WaitingRoom.tsx` (48 px, «K7M 4QX», dissolvenza 240 ms);
+      - test di Aula 712/712, tsc pulito.
+    - Manca:
+      - eslint sui file nuovi;
+      - doc della feature;
+      - fetch + merge `origin/staging`, ship, verifica del deploy, cattura 1440 della sala d'attesa col codice (HIRO_SHOT);
+      - SPEC per il mobile (contratto già dato a Hiro).
+  - **In coda (rilascio a parte):** lezione avviata al volo (`origin: "aula"`) senza nessun allievo entrato non deve
+    lasciare traccia in agenda alla chiusura. La strada prevista è che, alla chiusura (Termina, chiusura forzata/timeout,
+    cancellazione dalla scheda agenda), il blocco si cancelli se è `origin: "aula"`, non ha presenze né check-in (anche
+    usciti) né join del quiz.
+    - Le lezioni che erano già in agenda non si toccano mai.
+    - A Hiro vanno date prima 3-4 righe sulla strada scelta.
+- **Prossimo passo:** finire il codice al posto del QR (eslint, doc, ship, cattura, SPEC), poi i tempi di «Inizia
+  lezione» (prefetch), poi la correzione in coda sulle lezioni al volo vuote. Prima la prova di Tiziano su staging; poi prod col suo via. (via di Tiziano del 29/12 notte: tutto web e
   backend su staging, prod e Trigger non si toccano).
 - **Decisioni:**
   - **Polling, non real-time** (R0).

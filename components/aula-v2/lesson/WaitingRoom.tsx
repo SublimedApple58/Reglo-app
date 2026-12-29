@@ -105,7 +105,15 @@ export function WaitingRoom() {
                   {url ? <QRCodeSVG value={url} size={300} level="M" marginSize={0} /> : null}
                 </div>
               </div>
-              <div className={l.qrMeta}>Il codice cambia ogni 30 secondi</div>
+              {/* Senza fotocamera si scrive il codice nell'app (Tiziano 29/12/2026): ruota col QR, stessa finestra. */}
+              <div className={cx(l.pin, s.num)} aria-label={`Codice ${lesson.qr?.pin ?? ""}`}>
+                {lesson.qr?.pin ? (
+                  <span key={lesson.qr.pin} className={l.pinIn}>
+                    {lesson.qr.pin.slice(0, 3)} {lesson.qr.pin.slice(3)}
+                  </span>
+                ) : null}
+              </div>
+              <div className={l.qrMeta}>Senza fotocamera, scrivi il codice nell&apos;app. Cambiano ogni 30 secondi.</div>
             </div>
           </div>
 

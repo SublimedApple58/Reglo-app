@@ -30,10 +30,12 @@ jest.mock("@/lib/autoscuole/cache", () => ({
   invalidateAutoscuoleCache: jest.fn(async () => undefined),
 }));
 
-import { lessonQrToken, verifyLessonQrToken } from "@/lib/aula/lesson-qr";
+import { PIN_ALPHABET, lessonQrToken, normalizePin, verifyLessonPin, verifyLessonQrToken } from "@/lib/aula/lesson-qr";
 import {
   NOT_IN_THEORY_MESSAGE,
+  PIN_FAIL_LIMIT,
   checkInToLesson,
+  checkInWithPin,
   connectFromLessonQuiz,
   leaveTheoryLive,
   myTheoryLive,
@@ -309,5 +311,67 @@ describe("«Ci sarò»", () => {
         { chapterId: "f", answered: 30, correct: 20 },
       ]),
     ).toEqual(["d", "e", "f"]);
+  });
+});
+
+describe("check-in col codice (al posto del QR)", () => {
+  const pinAt = (code: string, d: Date) => lessonQrToken(code, d.getTime()).pin;
+
+  it("il codice è di 6 caratteri senza ambigui, ruota col QR e vale anche la finestra prima", () => {
+    const t0 = at("17:00", "05").getTime();
+    const { pin } = lessonQrToken("ABC234", t0);
+    expect(pin).toMatch(new RegExp(`^[${PIN_ALPHABET}]{6}$`));
+    expect(pin).not.toMatch(/[ILO01]/);
+    expect(verifyLessonPin("ABC234", pin, t0 + 30_000)).toBe(true);
+    expect(verifyLessonPin("ABC234", pin, t0 + 61_000)).toBe(false);
+    expect(verifyLessonPin("XYZ234", pin, t0)).toBe(false);
+    expect(normalizePin(` ${pin.slice(0, 3).toLowerCase()} ${pin.slice(3)} `)).toBe(pin);
+    expect(normalizePin("ABC10O")).toBeNull();
+  });
+
+  it("fa lo stesso check-in del QR, senza il codice della lezione; rientrare è un successo con already", async () => {
+    const { code, blockId } = await openLesson();
+    const now = tick("17:00", "20");
+    const r = await checkInWithPin(pinAt(code, at("17:00", "05")), now);
+    expect(r.already).toBe(false);
+    expect(r.live).toMatchObject({ code, blockId, instructor: { name: "Luca Ferrari" } });
+    expect(fdb.attendance).toEqual([
+      expect.objectContaining({ blockId, studentId: "s1", status: "present", source: "aula_checkin" }),
+    ]);
+    expect(await studentLessonCode("s1")).toBe(code);
+    const again = await checkInWithPin(pinAt(code, now), now);
+    expect(again.already).toBe(true);
+    expect(fdb.attendance).toHaveLength(1);
+  });
+
+  it("codice scaduto o sbagliato: CODE_INVALID; nessuna lezione: NO_LESSON; al quinto errore 429", async () => {
+    await expectAppError(checkInWithPin("ABCDEF", tick("16:50")), "NO_LESSON");
+    const { code } = await openLesson();
+    const old = pinAt(code, at("17:00", "05"));
+    await expectAppError(checkInWithPin(old, tick("17:01", "10")), "CODE_INVALID");
+    await expectAppError(checkInWithPin("12", at("17:01", "10")), "CODE_INVALID");
+    // Il NO_LESSON delle 16:50 è già scaduto (5 minuti): qui si contano i due sopra e questi.
+    for (let i = 2; i < PIN_FAIL_LIMIT; i++) await expectAppError(checkInWithPin("ZZZZZZ", at("17:01", "10")), "CODE_INVALID");
+    // Bloccato anche col codice giusto, con i secondi da aspettare.
+    const err = await expectAppError(checkInWithPin(pinAt(code, at("17:01", "10")), at("17:01", "10")), "TOO_MANY_ATTEMPTS");
+    expect(err.status).toBe(429);
+    expect(Number(err.extra.retryAfter)).toBeGreaterThan(0);
+    expect(fdb.attendance).toHaveLength(0);
+  });
+
+  it("lezione di un'altra autoscuola dove l'allievo è iscritto: SWITCH_COMPANY", async () => {
+    const { code } = await openLesson();
+    membership.companyId = OTHER;
+    fdb.members.push({ userId: "s1", companyId: COMPANY, autoscuolaRole: "STUDENT" });
+    await expectAppError(checkInWithPin(pinAt(code, at("17:00", "10")), at("17:00", "10")), "SWITCH_COMPANY", {
+      companyId: COMPANY,
+      companyName: "Autoscuola Centro",
+    });
+  });
+
+  it("stessi controlli del QR: chi non è in teoria non entra", async () => {
+    const { code } = await openLesson();
+    membership.studentPhase = "PRATICA";
+    await expectAppError(checkInWithPin(pinAt(code, at("17:00", "10")), at("17:00", "10")), "NOT_IN_THEORY");
   });
 });

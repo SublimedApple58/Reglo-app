@@ -391,6 +391,27 @@ button.over:hover {
   color: #6a6a6a;
   line-height: 20px;
 }
+/* Il codice al posto del QR: grande e leggibile dal fondo dell'aula, niente riquadri. Cambia in dissolvenza. */
+.pin {
+  margin-top: 22px;
+  height: 56px;
+  text-align: center;
+  font-size: 48px;
+  line-height: 56px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #222;
+  white-space: nowrap;
+}
+.pinIn {
+  display: inline-block;
+  animation: pinIn 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+@keyframes pinIn {
+  from {
+    opacity: 0;
+  }
+}
 .qrBox {
   width: 300px;
   height: 300px;
