@@ -8,6 +8,7 @@ import {
 } from "@/lib/autoscuole/enrollment/guardian-service";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-860 — genitore dei minorenni (decisione 7.6: link senza account). Il
@@ -43,6 +44,7 @@ export async function PUT(request: Request, { params }: Params) {
   if (denied) return denied;
   const access = await resolveStudentAccess(context.membership, (await params).studentUserId);
   if (!access.ok) return access.response;
+  syncTodoAfterChange(context.membership.companyId);
   if (!access.canWrite) return NextResponse.json({ error: "Solo lettura" }, { status: 403 });
 
   const parsed = guardianInputSchema.safeParse(await request.json().catch(() => null));

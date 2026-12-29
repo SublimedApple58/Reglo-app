@@ -8,10 +8,12 @@ import {
   photoToPortalVariant,
   signatureToPortalVariant,
 } from '@/lib/images/portal';
-import { GetObjectCommand, PutObjectCommand } from '@aws-sdk/client-s3';
+import { GetObjectCommand } from '@aws-sdk/client-s3';
 import { randomUUID } from 'crypto';
 import { getSignedAssetUrl } from '@/lib/storage/r2';
 import { saveAvatarVariant } from '@/lib/storage/avatar';
+import { storeViewableUpload } from '@/lib/storage/viewable-upload';
+import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 
 export const runtime = 'nodejs';
 
@@ -22,6 +24,7 @@ const UPLOAD_IMAGE_TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/webp': 'webp',
   'image/heic': 'heic',
+  'image/heif': 'heic',
 };
 
 type Kind = 'photo' | 'signature';
@@ -224,16 +227,14 @@ export async function POST(
       );
     }
 
-    const key = `users/${studentUserId}/${kind}-${randomUUID()}.${extension}`;
-    const original = Buffer.from(await file.arrayBuffer());
-    await getR2Client().send(
-      new PutObjectCommand({
-        Bucket: getR2Bucket(),
-        Key: key,
-        Body: original,
-        ContentType: file.type,
-      })
-    );
+    syncTodoAfterChange(membership.companyId);
+    // Un HEIC resta su R2 com'è, ma la chiave usata è il JPEG accanto (Chrome
+    // non apre l'HEIC): vedi lib/storage/viewable-upload.ts.
+    const { key, buffer: original } = await storeViewableUpload({
+      key: `users/${studentUserId}/${kind}-${randomUUID()}.${extension}`,
+      buffer: Buffer.from(await file.arrayBuffer()),
+      contentType: file.type,
+    });
     if (kind === 'signature') {
       await prisma.user.update({
         where: { id: studentUserId },

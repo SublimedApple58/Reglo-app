@@ -9,11 +9,12 @@
  */
 
 import * as React from "react";
+import { useAtomValue } from "jotai";
+import { companyAtom } from "@/atoms/company.store";
 import { cn } from "@/lib/utils";
-import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
+import { registerInstructorColors, Btn, IconBtn, IcoClock, IcoDots, IcoFilters, IcoNext, IcoPlus, IcoPrev, TextLink, styles as s } from "./kit";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
-import { AgendaFilters, AgendaMenu, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
+import { AgendaFilters, AgendaMenu, ViewMenu, blockDetailsMask, DEFAULT_FILTERS, LegendSheet, applyFilters, buildPrintData, filterCount, readFilters, saveFilters, type Filters } from "./toolbar";
 import { DayNoteDialog } from "@/components/pages/Autoscuole/dialogs/DayNoteDialog";
 import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal";
 import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
@@ -26,6 +27,7 @@ import { SkeletonSwap } from "@/components/ui/skeleton-v2";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
 import { AgendaPanel, type PanelState } from "./DetailPanel";
 import { requestSlot } from "./RequestPanel";
+import { useLateData } from "./LatePanel";
 import { getConsorzioGuideRequest } from "@/lib/actions/consorzio.actions";
 import { NEW_TITLE, type NewType } from "./NewPanel";
 import { loadExtras } from "./detail-data";
@@ -39,6 +41,8 @@ import {
   weekStartFor,
   ymd,
   type Column,
+  COMMITMENTS_COLUMN,
+  type AgendaMode,
 } from "./model";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 
@@ -68,6 +72,23 @@ export function AgendaV3Page() {
   const [view, setView] = React.useState<GridView>(() => (typeof window !== "undefined" && window.innerWidth < 760 ? "day" : "week"));
   const [anchor, setAnchor] = React.useState(initialAnchor);
   const [oneId, setOneId] = React.useState<string | null>(null);
+  // Agenda «Impegni» (REG-1005, opzione A): si sceglie dal menu della vista;
+  // `?agenda=impegni` la apre già lì (link diretti).
+  const [mode, setModeState] = React.useState<AgendaMode>("instructors");
+  /** Dopo il primo cambio d'agenda la griglia sfuma a ogni passaggio (mai al primo disegno). */
+  const [modeSwitched, setModeSwitched] = React.useState(false);
+  React.useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("agenda") === "impegni") setModeState("commitments");
+  }, []);
+  const setMode = React.useCallback((m: AgendaMode) => {
+    setModeState((cur) => {
+      if (cur !== m) setModeSwitched(true);
+      return m;
+    });
+    // nell'agenda Impegni non c'è la settimana di un istruttore
+    if (m === "commitments") setView((v) => (v === "one" ? "week" : v));
+  }, []);
+  const commitments = mode === "commitments";
   const [now, setNow] = React.useState(() => new Date());
   React.useEffect(() => {
     const t = window.setInterval(() => setNow(new Date()), 30_000);
@@ -82,6 +103,8 @@ export function AgendaV3Page() {
     saveFilters(f);
   }, []);
 
+  const stepZoom = React.useRef<((dir: 1 | -1) => void) | null>(null);
+
   // il Giorno legge la settimana a cui appartiene; la Settimana di domenica guarda avanti
   // («7 giorni da oggi»: la settimana parte dal giorno in vista)
   const dataFromKey = ymd(view === "day" ? mondayOf(anchor) : filters.weekMode === "rolling" ? startOfDay(anchor) : weekStartFor(anchor));
@@ -89,15 +112,43 @@ export function AgendaV3Page() {
     const [y, m, d] = dataFromKey.split("-").map(Number);
     return new Date(y, m - 1, d);
   }, [dataFromKey]);
-  const { week, settings, outsideIds, reloadAfterChange } = useAgendaWeek(dataFrom);
+  const { week, settings, outsideIds, reloadAfterChange: reloadWeek } = useAgendaWeek(dataFrom);
+  const { data: late, reload: reloadLate } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  // un annullamento o un'assenza possono finire fra le tardive: si rileggono insieme alla settimana
+  const reloadAfterChange = React.useCallback(async () => {
+    await Promise.all([reloadLate(), reloadWeek()]);
+  }, [reloadLate, reloadWeek]);
   const data = week?.boot ?? null;
+  // veicolo nei blocchi: lo accendono «Veicolo nei blocchi» (Aspetto) o il default di Vista dell'autoscuola
+  const vehicleOnBlocks = settings?.agendaShowVehicle === true || settings?.agendaBlockDetails === true;
+  if (data) registerInstructorColors(data.instructors);
   const nameOrder = useStudentNameOrder();
   const lastColumns = React.useRef<Column[]>([]);
-  const fullModel = React.useMemo(
+  const instructorsModel = React.useMemo(
     () => (week ? buildWeekModel(week, dataFrom, settings, nameOrder, outsideIds) : emptyWeekModel(dataFrom, lastColumns.current)),
     [week, dataFrom, settings, nameOrder, outsideIds],
   );
-  if (week) lastColumns.current = fullModel.columns;
+  if (week) lastColumns.current = instructorsModel.columns;
+  // tutte e due pronte: il passaggio fra le agende non aspetta nessun calcolo
+  const commitmentsModel = React.useMemo(
+    () =>
+      week
+        ? buildWeekModel(week, dataFrom, settings, nameOrder, outsideIds, "commitments")
+        : emptyWeekModel(dataFrom, [{ id: COMMITMENTS_COLUMN, name: "Impegni", color: null }]),
+    [week, dataFrom, settings, nameOrder, outsideIds],
+  );
+  const fullModel = commitments ? commitmentsModel : instructorsModel;
+  // impegni di oggi, per il pallino sul bottone della vista: dai dati già caricati.
+  // Guardando un'altra settimana resta l'ultimo conteggio di oggi, senza nuove letture.
+  const todayKey = ymd(now);
+  const todayLoaded = Boolean(week) && commitmentsModel.days.some((d) => d.ymd === todayKey);
+  const todayCountNow = React.useMemo(() => {
+    const list = commitmentsModel.cells.get(`${COMMITMENTS_COLUMN}|${todayKey}`) ?? [];
+    return new Set(list.map((b) => b.baseKey)).size;
+  }, [commitmentsModel, todayKey]);
+  const lastTodayCount = React.useRef(0);
+  if (todayLoaded) lastTodayCount.current = todayCountNow;
+  const commitmentsToday = todayLoaded ? todayCountNow : lastTodayCount.current;
   const [query, setQuery] = React.useState("");
   const deferredQuery = React.useDeferredValue(query);
   const model = React.useMemo(() => applyFilters(fullModel, data, filters, deferredQuery), [fullModel, data, filters, deferredQuery]);
@@ -132,16 +183,46 @@ export function AgendaV3Page() {
   const [panel, setPanel] = React.useState<PanelState | null>(null);
   const onBlock = React.useCallback((h: BlockHit) => setPanel({ mode: "detail", hit: h }), []);
   const onDrop = React.useCallback(
-    (h: BlockHit, to: Slot, how: "move" | "resize") => setPanel({ mode: "move", hit: h, to, via: how === "resize" ? "resize" : "drag" }),
+    (h: BlockHit, to: Slot, how: "move" | "resize") => {
+      // nell'agenda «Impegni» si sposta solo nel tempo: la colonna è una sola
+      if (to.instructorId === COMMITMENTS_COLUMN && h.instructorId !== COMMITMENTS_COLUMN) return;
+      setPanel({ mode: "move", hit: h, to, via: how === "resize" ? "resize" : "drag" });
+    },
     [],
   );
+  /* agenda Impegni: la bozza sta nella sua colonna, ma il pannello lavora su un istruttore vero
+     (durate, mezzi): il primo, come «Nuovo impegno» dalla toolbar; l'esame parte senza accompagnatore */
+  const firstInsRef = React.useRef("");
+  firstInsRef.current = instructorsModel.columns[0]?.id ?? data?.instructors[0]?.id ?? "";
   const onDraw = React.useCallback(
-    (slot: Slot) => setPanel((p) => ({ mode: "new", seed: { slot, type: p?.mode === "new" ? p.seed.type : "guida" } })),
+    (slot: Slot) => {
+      if (slot.instructorId === COMMITMENTS_COLUMN) {
+        setPanel((p) => ({
+          mode: "new",
+          seed: {
+            slot: { ...slot, instructorId: p?.mode === "new" ? p.seed.slot.instructorId : firstInsRef.current },
+            type: "esame",
+            studentId: p?.mode === "new" ? p.seed.studentId ?? null : null,
+            noEscort: true,
+          },
+        }));
+        return;
+      }
+      setPanel((p) => ({ mode: "new", seed: { slot, type: p?.mode === "new" ? p.seed.type : "guida" } }));
+    },
     [],
   );
   const onDraftChange = React.useCallback(
     (slot: Slot) =>
-      setPanel((p) => (p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p)),
+      setPanel((p) => {
+        if (slot.instructorId === COMMITMENTS_COLUMN) {
+          // la bozza di un impegno si sposta solo nel tempo: l'istruttore del pannello resta
+          if (p?.mode === "new") return { ...p, seed: { ...p.seed, slot: { ...slot, instructorId: p.seed.slot.instructorId } } };
+          if (p?.mode === "move" && p.hit.instructorId === COMMITMENTS_COLUMN) return { ...p, to: slot };
+          return p;
+        }
+        return p?.mode === "move" ? { ...p, to: slot } : p?.mode === "new" ? { ...p, seed: { ...p.seed, slot } } : p?.mode === "request" ? { ...p, slot } : p;
+      }),
     [],
   );
   // richiesta guida del consorzio (`?guideRequestId=` dalla campanella): una volta sola,
@@ -164,15 +245,25 @@ export function AgendaV3Page() {
       setPanel({ mode: "request", req: r.data, slot });
     });
   }, [firstInstructor, oneId]);
+  // «Sposta» su un giorno fuori dalla settimana in vista: l'agenda ci va, così la bozza si vede dove arriva
+  const moveDay = panel?.mode === "move" ? panel.to.day : null;
+  React.useEffect(() => {
+    if (!moveDay) return;
+    if (view === "day" ? moveDay === ymd(anchor) : weekDays.some((d) => d.ymd === moveDay)) return;
+    const [y, m, d] = moveDay.split("-").map(Number);
+    setAnchor(new Date(y, m - 1, d));
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- solo quando cambia il giorno scelto
+  }, [moveDay]);
   const draft = React.useMemo<Draft | null>(() => {
     if (panel?.mode === "move") {
       const k = panel.hit.kind;
       return { ...panel.to, title: panel.hit.title, lock: k === "esame" || k === "blocco" || k === "teoria" ? panel.hit.instructorId : null };
     }
-    if (panel?.mode === "new") return { ...panel.seed.slot, title: NEW_TITLE[panel.seed.type] };
+    if (panel?.mode === "new")
+      return { ...panel.seed.slot, ...(commitments ? { instructorId: COMMITMENTS_COLUMN } : {}), title: NEW_TITLE[panel.seed.type] };
     if (panel?.mode === "request") return { ...panel.slot, title: panel.req.studentName };
     return null;
-  }, [panel]);
+  }, [panel, commitments]);
   const instructorName = React.useCallback(
     (id: string) => model.columns.find((c) => c.id === id)?.name ?? data?.instructors.find((i) => i.id === id)?.name ?? "Istruttore",
     [model, data],
@@ -186,14 +277,20 @@ export function AgendaV3Page() {
     [model],
   );
   /** «Nuova guida» dalla toolbar: bozza di un'ora nel giorno in vista, al prossimo quarto d'ora se è oggi. */
-  const newFromToolbar = (studentId?: string, type: NewType = "guida") => {
+  const newFromToolbar = (studentId?: string, type: NewType = "guida", examKind?: "driving" | "theory") => {
     const todayKey = ymd(now);
     const dayKey = view === "day" ? ymd(anchor) : weekDays.some((d) => d.ymd === todayKey) ? todayKey : weekDays[0]?.ymd ?? todayKey;
     const h0 = model.h0 * 60;
     const nowMin = now.getHours() * 60 + now.getMinutes();
     const startMin = dayKey === todayKey ? Math.min(model.h1 * 60 - 60, Math.max(h0, Math.ceil(nowMin / 15) * 15)) : Math.max(h0, 9 * 60);
+    if (commitments) {
+      // «Nuovo impegno»: oggi è un esame senza accompagnatore; la colonna della bozza è il primo istruttore
+      const first = instructorsModel.columns[0]?.id ?? data?.instructors[0]?.id ?? "";
+      setPanel({ mode: "new", seed: { slot: { instructorId: first, day: dayKey, startMin, endMin: startMin + 60 }, type: "esame", studentId: studentId ?? null, noEscort: true } });
+      return;
+    }
     const instructorId = (view === "one" ? oneId : null) ?? model.columns[0]?.id ?? "";
-    setPanel({ mode: "new", seed: { slot: { instructorId, day: dayKey, startMin, endMin: startMin + 60 }, type, studentId: studentId ?? null } });
+    setPanel({ mode: "new", seed: { slot: { instructorId, day: dayKey, startMin, endMin: startMin + 60 }, type, studentId: studentId ?? null, ...(examKind ? { examKind } : {}) } });
   };
   // «Prenota una guida» dalla scheda allievo (`?newFor=<id>[&newType=esame]`): la
   // Nuova guida con l'allievo già scelto, una volta sola; il parametro esce subito
@@ -206,11 +303,12 @@ export function AgendaV3Page() {
     const id = url.searchParams.get("newFor");
     if (!id) return;
     newForDone.current = true;
-    const type: NewType = url.searchParams.get("newType") === "esame" ? "esame" : "guida";
+    const rawType = url.searchParams.get("newType");
+    const type: NewType = rawType === "esame" || rawType === "esame_teoria" ? "esame" : "guida";
     url.searchParams.delete("newFor");
     url.searchParams.delete("newType");
     window.history.replaceState(null, "", url.toString());
-    newForRef.current(id, type);
+    newForRef.current(id, type, rawType === "esame_teoria" ? "theory" : rawType === "esame" ? "driving" : undefined);
   }, [data, model.columns.length]);
   const appointmentsRef = React.useRef(data?.appointments ?? []);
   appointmentsRef.current = data?.appointments ?? [];
@@ -233,6 +331,7 @@ export function AgendaV3Page() {
     setView("day");
   }, []);
   const onOne = React.useCallback((id: string) => {
+    if (id === COMMITMENTS_COLUMN) return;
     setOneId(id);
     setView("one");
   }, []);
@@ -267,14 +366,12 @@ export function AgendaV3Page() {
           </TextLink>
         )}
         <div className={s.spacer} />
-        <SegmentedControl
-          className={s.segMd}
-          value={view === "one" ? "week" : view}
-          onChange={(v) => setView(v)}
-          options={[
-            { value: "day", label: "Giorno" },
-            { value: "week", label: "Settimana" },
-          ]}
+        <ViewMenu
+          commitments={commitments}
+          period={view === "day" ? "day" : "week"}
+          todayCount={commitmentsToday}
+          onMode={(on) => setMode(on ? "commitments" : "instructors")}
+          onPeriod={(p) => setView(p)}
         />
         <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca allievo o istruttore" ariaLabel="Cerca in agenda" />
         <AgendaFilters
@@ -283,23 +380,27 @@ export function AgendaV3Page() {
           instructors={data?.instructors ?? []}
           vehicles={data?.vehiclesEnabled === false ? [] : data?.vehicles ?? []}
           countFor={(f) => applyFilters(fullModel, data, f, deferredQuery).count}
+          blockDefault={settings?.agendaBlockDetails === true}
+          vehicleDefault={vehicleOnBlocks}
         />
         <IconBtn label="Altro" ref={moreRef} onClick={() => setMenuOpen((o) => !o)}>
           <IcoDots />
         </IconBtn>
         <Btn
           variant="primary"
+          size="lg"
+          className={s.cta}
           onClick={() => newFromToolbar()}
         >
           <IcoPlus />
-          Nuova guida
+          {commitments ? "Nuovo impegno" : "Nuova guida"}
         </Btn>
       </div>
 
-      <div className={s.stage}>
+      <div className={cn(s.stage, modeSwitched && (commitments ? s.modeB : s.modeA))}>
         <SkeletonSwap
           ready={!!week}
-          className="absolute inset-0"
+          className="absolute inset-0 overflow-clip"
           skeleton={<AgendaGridSkeleton view={view} days={view === "day" ? [anchor] : weekDays.map((d) => d.date)} />}
         >
           <Grid
@@ -321,6 +422,9 @@ export function AgendaV3Page() {
             onDraw={onDraw}
             onDraftChange={onDraftChange}
             zoom={filters.zoom}
+            onZoom={(zoom) => setFilters({ ...filters, zoom })}
+            stepZoom={stepZoom}
+            details={blockDetailsMask(filters, settings?.agendaBlockDetails === true, vehicleOnBlocks)}
           />
         </SkeletonSwap>
       </div>
@@ -330,7 +434,7 @@ export function AgendaV3Page() {
         onClose={() => setMenuOpen(false)}
         anchor={moreRef}
         zoom={filters.zoom}
-        onZoom={(zoom) => setFilters({ ...filters, zoom })}
+        onZoom={(dir) => stepZoom.current?.(dir)}
         onDayNote={() => setSheet("note")}
         onHoliday={() => setSheet("holiday")}
         onPrint={() => {
@@ -387,6 +491,7 @@ export function AgendaV3Page() {
         onChanged={reloadAfterChange}
         instructorName={instructorName}
         isOutside={isOutside}
+        late={late}
       />
     </div>
   );

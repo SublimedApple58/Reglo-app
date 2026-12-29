@@ -236,7 +236,7 @@ export default function BackofficeConsorzioDetailPage({ detail }: { detail: Cons
         </div>
         <div className="flex items-center gap-2">
           {pendingInvites > 0 && (
-            <Button variant="outline" onClick={() => setBulkOpen(true)}>
+            <Button variant="secondary" onClick={() => setBulkOpen(true)}>
               Invita i titolari non invitati · {pendingInvites}
             </Button>
           )}
@@ -342,7 +342,7 @@ export default function BackofficeConsorzioDetailPage({ detail }: { detail: Cons
                       )}
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
-                          <Button variant="outline" size="icon" className="h-8 w-8">
+                          <Button variant="secondary" size="icon" className="h-8 w-8">
                             <MoreHorizontal className="h-4 w-4" />
                           </Button>
                         </DropdownMenuTrigger>

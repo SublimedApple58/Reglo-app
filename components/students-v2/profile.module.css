@@ -6,23 +6,12 @@
  * Card d'identità con l'ombra del profilo Airbnb; tessere e card in evidenza
  * piatte come la pagina Account (bordo 1 px #DDDDDD, niente ombra).
  */
-
-.page {
-  /* la shell lascia già il suo spazio sotto la barra: la scheda sale come nell'anteprima */
-  margin-top: -14px;
-  display: grid;
-  grid-template-columns: 360px minmax(0, 1fr);
-  gap: 72px;
-  animation: enter 220ms var(--ease) both;
-}
 @keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
@@ -52,111 +41,69 @@
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-
-/* Identità senza scatola (piano 005, 20/12/2026: la card stretta «metteva ansia»):
-   avatar, nome e patente in colonna con respiro, poi un riepilogo leggero a righe. */
-.idc {
-  display: flex;
-  flex-direction: column;
-  background: none;
-}
-.idLeft {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  min-width: 0;
-}
 .avatar {
   position: relative;
   border-radius: 50%;
 }
 .name {
-  font-size: 32px;
-  line-height: 36px;
+  font-size: 25px;
+  line-height: 30px;
   font-weight: 600;
-  letter-spacing: -0.6px;
-  margin-top: 20px;
+  letter-spacing: -0.4px;
+  margin-top: 12px;
+  max-width: 100%;
   overflow-wrap: anywhere;
 }
-.nameFit {
-  width: 100%;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  overflow-wrap: normal;
-}
-.lic {
-  font-size: 16px;
-  line-height: 20px;
-  color: var(--ink2);
-  margin-top: 6px;
-}
 .flag {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
-  margin-top: 12px;
+  margin-top: 8px;
   display: flex;
   align-items: center;
-  gap: 6px;
-}
-.stats {
-  display: flex;
-  flex-direction: column;
-  margin-top: 28px;
-  border-top: 1px solid var(--line);
+  gap: 4px;
 }
 .st {
   display: flex;
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
+  flex-direction: column;
+  padding: 12px 0;
+  min-width: 0;
+}
+.st + .st {
+  border-top: 1px solid #dddddd;
 }
 .st b {
   display: block;
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 20px;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 26px;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .st > span {
-  font-size: 16px;
-  line-height: 20px;
-  color: var(--ink2);
-}
-
-.acts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 28px;
-}
-.acts > * {
-  min-width: 0;
-}
-.actBtn {
-  height: 48px !important;
-  padding: 0 12px !important;
-  font-size: 16px !important;
-  width: 100%;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  margin-top: 2px;
 }
 
 .facts {
-  margin-top: 32px;
+  /* righe di dettaglio del mobile (`ListSection detail`): icona, testo, filetto */
+  margin-top: 24px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
   font-size: 16px;
 }
 .fact {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   align-items: center;
   min-width: 0;
-  min-height: 22px;
+  min-height: 60px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
 }
 .fact svg {
   flex: none;
@@ -172,15 +119,21 @@
 }
 .inline {
   font: inherit;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-  background: none;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  background: #f2f2f2;
+  color: var(--ink, #222222);
   border: 0;
-  padding: 0;
-  margin-left: 4px;
-  color: var(--ink);
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
   cursor: pointer;
+  transition: background-color 200ms var(--ease, ease), transform 200ms var(--ease, ease);
+  margin-left: 12px;
 }
 
 /* ── colonna destra ─────────────────────────────────────────────────────── */
@@ -188,60 +141,47 @@
 .main {
   min-width: 0;
 }
-.tabs {
-  display: flex;
-  gap: 32px;
-  border-bottom: 1px solid var(--line);
-  margin: 44px 0 32px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-.tab {
-  font: inherit;
-  font-size: 16px;
-  color: var(--ink2);
-  background: none;
-  border: 0;
-  padding: 0 0 16px;
-  position: relative;
-  display: flex;
-  gap: 8px;
-  white-space: nowrap;
-  cursor: pointer;
-}
-.tab .n {
-  color: var(--ink3);
-}
-.tab:hover {
-  color: var(--ink);
-}
-.tabOn {
-  color: var(--ink);
-  font-weight: 500;
-}
-.tabOn .n {
-  color: var(--ink2);
-}
-.tabOn::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 2px;
-  background: var(--ink);
-}
 
 /* ombra corta e morbida delle card di Airbnb (Tiziano, 20/12: «qualcosa con ombra»), bordo appena accennato */
 .hero {
-  border-radius: var(--r);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  border-radius: var(--r-hero);
+  box-shadow: var(--shadow-v2-card);
   padding: 24px 28px;
   display: flex;
   align-items: center;
   gap: 24px;
   margin-bottom: 24px;
+}
+/*
+ * Contenitore che ritira la protagonista (sulla tab Fascicolo, se è «da confermare»):
+ * la riga della griglia scende a 0 e la card sfuma, le pill salgono morbide.
+ * Il margine negativo + padding lascia spazio all'ombra dentro l'overflow.
+ */
+.heroFold {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin: -20px -24px 0;
+  opacity: 1;
+  transition:
+    grid-template-rows 240ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1)),
+    margin-top 240ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1)),
+    opacity 180ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1));
+}
+.heroFold[data-away] {
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.heroFoldIn {
+  min-height: 0;
+  overflow: hidden;
+  padding: 20px 24px 0;
+  transition: padding-top 240ms var(--ease, cubic-bezier(0.33, 1, 0.68, 1));
+}
+/* il padding dell'ombra si ritira insieme al margine: niente rimbalzo delle pill */
+.heroFold[data-away] .heroFoldIn {
+  padding-top: 0;
 }
 .heroTx {
   flex: 1;
@@ -261,66 +201,6 @@
 }
 .heroBtn {
   flex: none;
-}
-
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-.tile {
-  font: inherit;
-  color: inherit;
-  text-align: left;
-  background: var(--bg);
-  border-radius: var(--r);
-  border: 1px solid rgba(0, 0, 0, 0.04);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-  padding: 20px 20px 18px;
-  min-height: 156px;
-  display: flex;
-  flex-direction: column;
-  cursor: pointer;
-  transition: box-shadow 200ms var(--ease), transform 150ms var(--ease);
-}
-.tile:hover {
-  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
-}
-.tile:active {
-  transform: scale(0.99);
-}
-.tile:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-.tileIc {
-  width: 56px;
-  height: 56px;
-  object-fit: contain;
-  margin: -4px 0 auto -4px;
-  user-select: none;
-}
-.tile h3 {
-  margin: 14px 0 0;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.3px;
-}
-.tileSub {
-  font-size: 15px;
-  line-height: 20px;
-  color: var(--ink2);
-  margin-top: 2px;
-  min-height: 20px;
-  display: flex;
-  align-items: center;
-  min-width: 0;
-}
-.tileSub > span {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  min-width: 0;
 }
 .fade {
   animation: fade 200ms var(--ease) both;
@@ -395,8 +275,7 @@
   height: 44px;
   border-radius: 50%;
   border: 0;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  background: var(--bg);
+  background: var(--fill, #f2f2f2);
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -462,10 +341,21 @@
   font-size: 15px;
 }
 .links a {
-  color: var(--ink);
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  text-decoration: none;
+  background: #f2f2f2;
+  color: var(--ink, #222222);
+  border: 0;
+  border-radius: 12px;
+  padding: 0 12px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 200ms var(--ease, ease), transform 200ms var(--ease, ease);
 }
 .msg {
   background: var(--hover);
@@ -512,21 +402,7 @@
 }
 
 /* ── telefono ───────────────────────────────────────────────────────────── */
-
-@media (max-width: 1100px) {
-  .page {
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 40px;
-  }
-  .tiles {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
 @media (max-width: 760px) {
-  .page {
-    display: block;
-    margin-top: 0;
-  }
   .side {
     position: static;
   }
@@ -537,14 +413,6 @@
     font-size: 28px;
     line-height: 32px;
   }
-  .tabs {
-    gap: 24px;
-    margin: 28px 0 20px;
-  }
-  .tab {
-    font-size: 15px;
-    padding-bottom: 12px;
-  }
   .hero {
     display: block;
     padding: 18px 20px;
@@ -554,31 +422,82 @@
     width: 100%;
     margin-top: 14px;
   }
-  .tiles {
-    grid-template-columns: 1fr;
-    gap: 12px;
-  }
-  .tile {
-    min-height: 0;
-    padding: 18px 20px 16px;
-  }
-  .tileIc {
-    width: 48px;
-    height: 48px;
-  }
-  .tile h3 {
-    font-size: 17px;
-    margin-top: 14px;
-  }
-  .tileSub {
-    font-size: 14px;
-    line-height: 18px;
-    align-items: flex-start;
-  }
-  .tileSub > span {
-    white-space: normal;
-  }
   .facts {
     margin-top: 24px;
   }
+}
+
+/* ── piano ui/008: protagonista con l'icona 3D, «Prossime guide» a righe ── */
+.heroArt {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex: none;
+}
+.next {
+  margin-top: 40px;
+}
+
+.inline:hover,
+.links a:hover {
+  background: #e8e8e8;
+}
+@media (min-width: 1024px) {
+  .hero {
+    padding: 12px 16px 12px 20px;
+    gap: 16px;
+    border-radius: var(--r-card);
+    min-height: 80px;
+  }
+  .heroArt {
+    width: 56px;
+    height: 56px;
+  }
+  .heroTx h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .heroTx p {
+    font-size: 14px;
+  }
+}
+
+/* ── Review 23/12/2026: testata senza card, con aria ── */
+.who {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 14px;
+}
+.who .name {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.6px;
+  margin-top: 20px;
+}
+.who .flag {
+  font-size: 15px;
+  line-height: 20px;
+  margin-top: 8px;
+}
+.who + .facts {
+  margin-top: 32px;
+  gap: 20px;
+}
+.who + .facts .fact {
+  align-items: flex-start;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  line-height: 22px;
+}
+.due {
+  margin-bottom: 40px;
+}
+
+/* «Invita su WhatsApp»: sotto lo stato, solo per chi non usa ancora l'app */
+.invite {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
 }

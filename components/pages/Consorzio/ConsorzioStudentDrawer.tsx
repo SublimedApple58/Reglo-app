@@ -321,7 +321,7 @@ export function ConsorzioStudentDrawer({
                           assigned ? null : (
                             <Button
                               type="button"
-                              variant="outline"
+                              variant="secondary"
                               size="sm"
                               tabIndex={pickerOpen ? 0 : -1}
                               disabled={busy}
@@ -526,7 +526,7 @@ export function ConsorzioStudentDrawer({
   const renderCosts = (data: ConsorzioStudentDetail) => (
     <section data-testid="student-costs">
       <p className={sectionLabelClass}>Riepilogo costi</p>
-      <div className="rounded-[14px] border border-[#ebebeb] px-4 py-1">
+      <div>
         {[
           {
             key: "guides",

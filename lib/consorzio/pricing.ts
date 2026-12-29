@@ -1,4 +1,5 @@
 import { CONSORTIUM_LICENSE_CATEGORIES } from "@/lib/autoscuole/license";
+import { isTheoryExam } from "@/lib/autoscuole/exam-kind";
 import { DEFAULT_GUIDE_REQUEST_MIN_LEAD_HOURS } from "@/lib/consorzio/guide-request-lead";
 
 /**
@@ -36,8 +37,10 @@ export type ConsorzioPricing = {
   hourlyByCategory: Partial<Record<string, number>>;
   billingModeByCategory: Partial<Record<string, ConsorzioBillingMode>>;
   courseByCategory: Partial<Record<string, number>>;
-  /** € per esame; null = non impostata (l'esame vale 0). */
+  /** € per esame (di guida); null = non impostata (l'esame vale 0). */
   examFee: number | null;
+  /** REG-1005: € per esame di teoria; null = come l'esame di guida. */
+  examFeeTheory: number | null;
   lateCancellationCutoffHours: number;
   lateCancellationPenaltyPct: number;
   /** Criterio del costo assenza: percentuale della guida o importo fisso. */
@@ -80,6 +83,7 @@ export function parseConsorzioPricing(limits: Record<string, unknown>): Consorzi
     billingModeByCategory,
     courseByCategory: readAmounts(raw.courseByCategory),
     examFee: isAmount(raw.examFee) ? raw.examFee : null,
+    examFeeTheory: isAmount(raw.examFeeTheory) ? raw.examFeeTheory : null,
     lateCancellationCutoffHours:
       typeof raw.lateCancellationCutoffHours === "number"
         ? raw.lateCancellationCutoffHours
@@ -139,8 +143,12 @@ export function coursePrice(
 export const billingMonthOf = (date: Date): string =>
   `${date.getUTCFullYear()}-${String(date.getUTCMonth() + 1).padStart(2, "0")}`;
 
-/** Prezzo di un esame (0 se la tariffa esame non è impostata). */
-export function examPrice(pricing: ConsorzioPricing): number {
+/**
+ * Prezzo di un esame (0 se la tariffa esame non è impostata). REG-1005:
+ * l'esame di teoria ha la sua tariffa; se vuota vale quella della guida.
+ */
+export function examPrice(pricing: ConsorzioPricing, type?: string | null): number {
+  if (isTheoryExam(type) && pricing.examFeeTheory !== null) return pricing.examFeeTheory;
   return pricing.examFee ?? 0;
 }
 

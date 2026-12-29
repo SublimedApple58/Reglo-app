@@ -9,6 +9,8 @@ import { AulaShell, plural, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 import { readResume, resumeHref, type AulaResume } from "@/lib/aula/resume";
 import a from "./aula.module.css";
+import { useLessonMaybe } from "./lesson/LessonProvider";
+import { LessonHero } from "./lesson/LessonHero";
 
 export type HomeChapter = {
   chapterNumber: number;
@@ -39,6 +41,9 @@ export function AulaHome({
     setReady(true);
   }, []);
   const r = saved;
+  // Lezioni v2: chi guida lezioni ha in cima la card della lezione (in arrivo, «Avvia una lezione», in corso).
+  const lessonCtx = useLessonMaybe();
+  const lessons = !!lessonCtx?.enabled;
 
   return (
     <AulaShell school={school}>
@@ -50,7 +55,10 @@ export function AulaHome({
           Le lezioni di teoria, pronte da presentare in classe.
         </p>
 
-        {r ? (
+        {lessons ? (
+          // 10-v4 approvata: senza lezione la protagonista è «Avvia una lezione», senza «Riprendi».
+          <LessonHero />
+        ) : r ? (
           <section className={cx(s.hero, s.heroAction, s.enter, a.swap, !ready && a.swapHidden)} style={cascade(1)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={quizChapterIconSrc(r.chapterNumber) ?? ""} alt="" />
@@ -62,7 +70,7 @@ export function AulaHome({
             </div>
             <div className={s.heroButtons}>
               <Button
-                variant="outline"
+                variant="secondary"
                 onClick={() =>
                   router.push(r.tema ? `${BASE}/argomenti/${r.chapterNumber}/temi/${r.tema}` : `${BASE}/argomenti/${r.chapterNumber}`)
                 }
@@ -83,7 +91,7 @@ export function AulaHome({
               </p>
             </div>
             <div className={s.heroButtons}>
-              <Button variant="outline" onClick={() => router.push(`${BASE}/argomenti/${first.chapterNumber}`)}>
+              <Button variant="secondary" onClick={() => router.push(`${BASE}/argomenti/${first.chapterNumber}`)}>
                 Apri l&apos;argomento
               </Button>
               <Button onClick={() => router.push(`${BASE}/presenta/${first.chapterNumber}`)}>Presenta</Button>

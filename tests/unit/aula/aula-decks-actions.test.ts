@@ -45,7 +45,7 @@ jest.mock("@/lib/aula/package-store", () => ({
 const createSession = jest.fn(async () => {});
 jest.mock("@/lib/aula/live-state", () => ({
   createSession: (...a: unknown[]) => createSession(...(a as [])),
-  generateJoinCode: () => "ABC123",
+  claimJoinCode: async () => "ABC123",
 }));
 jest.mock("@/lib/storage/r2", () => ({ getSignedAssetUrl: jest.fn(async () => "https://firmato") }));
 jest.mock("@/lib/autoscuole/quiz-theory-service", () => ({ theoryChapter: jest.fn() }));

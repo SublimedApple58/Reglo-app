@@ -26,7 +26,8 @@ import {
   updateGroupLesson,
   updateInstructorBlock,
 } from "@/lib/actions/autoscuole.actions";
-import { Btn, FieldButton, Row, Rows, Switch, styles as s } from "./kit";
+import { TimeAndDuration, WhenFields } from "./WhenFields";
+import { Btn, FieldButton, Row, Rows, Switch, styles as s, instructorColor } from "./kit";
 import { hm } from "./model";
 import { sameSlot, type BlockHit, type Slot } from "./Grid";
 import { Back, DAY_LONG, MONTHS, PickList, fail, firstName, pad, type Boot, type PanelContent } from "./panel-kit";
@@ -186,7 +187,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>Istruttore</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
           <PickList
-            items={ids.map((id) => ({ value: id, label: m.instructorName(id), face: true }))}
+            items={ids.map((id) => ({ value: id, label: m.instructorName(id), face: true, color: instructorColor(id) }))}
             value={to.instructorId}
             onPick={(id) => {
               m.onTo({ ...to, instructorId: id });
@@ -202,16 +203,16 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
         <h2 className={s.ptitle}>{noun.short === "Sposta" ? `Sposta ${noun.the}` : noun.short}</h2>
         <p className={s.psub}>Trascinala nell&apos;agenda o scegli qui.</p>
         <div className={s.sec} style={{ marginTop: 24 }}>
-          <p className={s.lbl}>Nuovo orario</p>
-          <FieldButton focus={!changed} onClick={() => setSub("quando")}>
-            <span className={s.num}>{slotLabel(to, true)}</span>
-          </FieldButton>
+          <WhenFields slot={to} onPick={(x) => m.onTo(x)} />
+          <div style={{ marginTop: 24 }}>
+            <TimeAndDuration slot={to} onPick={(x) => m.onTo(x)} />
+          </div>
           {warn}
         </div>
         <Rows>
           <Row
             k="Istruttore"
-            face={{ name: m.instructorName(to.instructorId) }}
+            face={{ name: m.instructorName(to.instructorId), color: instructorColor(to.instructorId) }}
             onClick={canPickInstructor ? () => setSub("istruttore") : undefined}
           >
             {m.instructorName(to.instructorId)}
@@ -237,7 +238,7 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
             <span className={s.num}>{slotLabel(to)}</span>
           </Row>
           {insChanged && (
-            <Row k="Istruttore" face={{ name: m.instructorName(to.instructorId) }}>
+            <Row k="Istruttore" face={{ name: m.instructorName(to.instructorId), color: instructorColor(to.instructorId) }}>
               {m.instructorName(to.instructorId)}
             </Row>
           )}
@@ -252,41 +253,18 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
   return { key: `mv:${hit.key}:${via === "panel" ? "panel" : "drop"}:${sub ?? ""}`, body, footer };
 }
 
-/** Sotto-vista «Nuovo orario» / «Quando»: giorno sul calendario, inizio e fine a quarti d'ora. */
-export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario" }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string }) {
-  const dur = slot.endMin - slot.startMin;
+/** Sotto-vista «Quando»: solo il giorno, sul calendario (l'orario sta nel modulo). */
+export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario", children }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string; children?: React.ReactNode }) {
   return (
     <>
       <Back onClick={onBack} />
       <h2 className={s.ptitle}>{title}</h2>
-      <div className={s.sec} style={{ marginTop: 20 }}>
-        <DatePicker value={slot.day} onChange={(v) => onPick({ ...slot, day: v.slice(0, 10) })} />
+      <div className={s.sec} style={{ marginTop: 12 }}>
+        <WhenFields slot={slot} onPick={onPick} />
       </div>
-      <div className={s.sec}>
-        <div className={s.footRow}>
-          <div style={{ flex: 1 }}>
-            <p className={s.lbl}>Inizio</p>
-            <TimePickerInput
-              value={`${pad(Math.floor(slot.startMin / 60))}:${pad(slot.startMin % 60)}`}
-              onChange={(v) => {
-                const st = toMin(v);
-                onPick({ ...slot, startMin: st, endMin: Math.min(24 * 60, st + dur) });
-              }}
-            />
-          </div>
-          <div style={{ flex: 1 }}>
-            <p className={s.lbl}>Fine</p>
-            <TimePickerInput
-              value={`${pad(Math.floor(slot.endMin / 60))}:${pad(slot.endMin % 60)}`}
-              minTime={hm(slot.startMin + 15)}
-              onChange={(v) => {
-                const f = toMin(v);
-                if (f > slot.startMin) onPick({ ...slot, endMin: f });
-              }}
-            />
-          </div>
-        </div>
-      </div>
+      {children}
     </>
   );
 }
+
+export { WhenFields } from "./WhenFields";

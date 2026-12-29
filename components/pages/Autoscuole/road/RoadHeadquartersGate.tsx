@@ -9,9 +9,8 @@ import { LoadingDots } from "@/components/ui/loading-dots";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { updateDefaultAutoscuolaLocation } from "@/lib/actions/autoscuola-locations.actions";
 import { roadApi, type RoadHeadquartersStatus } from "@/lib/autoscuole/road/client";
-import { cn } from "@/lib/utils";
 import { usePlacesAutocomplete, type PlaceSuggestion } from "../locations/use-places-autocomplete";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 type Picked = {
   address: string;
@@ -251,7 +250,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               type="button"
               onClick={change}
               disabled={saving}
-              className="shrink-0 cursor-pointer select-none px-1.5 py-1 text-[15px] font-semibold text-[#222222] underline underline-offset-2"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
               Cambia
             </button>
@@ -274,7 +273,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
               {places.searching && <LoadingDots className="shrink-0 scale-[0.6] text-[#6a6a6a]" />}
             </div>
             {places.suggestions.length > 0 && (
-              <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-[var(--radius)] bg-white py-2 shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)] animate-in fade-in-0 duration-200">
+              <div className="absolute z-50 mt-2 w-full overflow-hidden rounded-[var(--radius)] bg-white py-2 shadow-[var(--shadow-v2-card)] animate-in fade-in-0 duration-200">
                 {places.suggestions.map((s) => (
                   <button
                     key={s.placeId}
@@ -303,7 +302,7 @@ function HeadquartersRequired({ sedeName, onSaved }: { sedeName: string; onSaved
             </div>
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               data-testid="road-hq-locate"
               onClick={locate}

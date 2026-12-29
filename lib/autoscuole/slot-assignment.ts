@@ -46,9 +46,10 @@ import {
  * context once per range, then evaluate any number of (student, interval)
  * pairs in memory — broadcast/visibility filters reuse the same context.
  *
- * NOT covered on purpose (matches the historical slot-fill semantics): weekly
- * booking limit (documented bypass for bookingSource=slot_fill), booking
- * cutoff, and the student's cluster instructor lock.
+ * NOT covered on purpose (matches the historical slot-fill semantics): booking
+ * cutoff and the student's cluster instructor lock. The weekly booking limit
+ * is checked elsewhere since REG-1007 (`buildStudentTakeBlockChecker` in the
+ * offer list, `resolveStudentWeeklyLimit` on accept).
  */
 
 const AUTOSCUOLA_TIMEZONE = "Europe/Rome";

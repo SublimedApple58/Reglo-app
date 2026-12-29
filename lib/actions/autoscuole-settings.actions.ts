@@ -364,6 +364,9 @@ const autoscuolaSettingsPatchSchema = z
     studentReminderMorningTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
     studentReminderDayBeforeEnabled: z.boolean().optional(),
     studentReminderDayBeforeTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
+    /** REG-1003: promemoria due giorni prima. Spento di default. */
+    studentReminderTwoDaysBeforeEnabled: z.boolean().optional(),
+    studentReminderTwoDaysBeforeTime: z.string().regex(/^\d{2}:\d{2}$/).optional(),
     /** REG-758: avviso «guida fissata» all'allievo. Spento di default. */
     studentCreationNoticeEnabled: z.boolean().optional(),
     /** REG-742: avviso all'istruttore quando un allievo prenota. Spento di default. */
@@ -582,6 +585,8 @@ const autoscuolaSettingsPatchSchema = z
     cancelledLessonBlocks: z.boolean().optional(),
     // Nome del veicolo nei blocchi guida dell'agenda (REG-633).
     agendaShowVehicle: z.boolean().optional(),
+    // Patente («B», «A2») nei blocchi guida dell'agenda web.
+    agendaShowLicense: z.boolean().optional(),
     // REG-638 Reglo Road: segnalazioni personalizzate (oltre alla lista base).
     roadCustomMarkers: z
       .array(
@@ -709,6 +714,8 @@ export type AutoscuolaSettingsData = {
   studentReminderMorningTime: string;
   studentReminderDayBeforeEnabled: boolean;
   studentReminderDayBeforeTime: string;
+  studentReminderTwoDaysBeforeEnabled: boolean;
+  studentReminderTwoDaysBeforeTime: string;
   studentCreationNoticeEnabled: boolean;
   /** REG-767: già risolto (il default quando l'azienda non l'ha cambiato). */
   studentWelcomeWhatsappTemplate: string;
@@ -841,6 +848,10 @@ export type AutoscuolaSettingsData = {
   automaticLessonMarkerColor: string | null;
   cancelledLessonBlocks: boolean;
   agendaShowVehicle: boolean;
+  /** Patente nei blocchi guida dell'agenda web (Aspetto). Accesa finché non la si spegne. */
+  agendaShowLicense: boolean;
+  /** Default dell'autoscuola per veicolo, allievi e note dentro i blocchi dell'agenda (la scelta in «Vista» del singolo utente vince). Si accende solo da DB/backoffice. */
+  agendaBlockDetails: boolean;
   /** REG-638 Reglo Road: sola lettura, si accende dal backoffice. */
   roadEnabled: boolean;
   /** REG-638: segnalazioni personalizzate dell'autoscuola. */
@@ -902,6 +913,11 @@ const resolveAutoscuolaSettingsData = async (
   const studentReminderDayBeforeTime =
     typeof limits.studentReminderDayBeforeTime === "string" && /^\d{2}:\d{2}$/.test(limits.studentReminderDayBeforeTime)
       ? limits.studentReminderDayBeforeTime
+      : "19:00";
+  const studentReminderTwoDaysBeforeEnabled = limits.studentReminderTwoDaysBeforeEnabled === true;
+  const studentReminderTwoDaysBeforeTime =
+    typeof limits.studentReminderTwoDaysBeforeTime === "string" && /^\d{2}:\d{2}$/.test(limits.studentReminderTwoDaysBeforeTime)
+      ? limits.studentReminderTwoDaysBeforeTime
       : "19:00";
   const studentCreationNoticeEnabled = limits.studentCreationNoticeEnabled === true;
   const studentWelcomeWhatsappTemplate = resolveWelcomeTemplate(
@@ -1153,6 +1169,8 @@ const resolveAutoscuolaSettingsData = async (
     studentReminderMorningTime,
     studentReminderDayBeforeEnabled,
     studentReminderDayBeforeTime,
+    studentReminderTwoDaysBeforeEnabled,
+    studentReminderTwoDaysBeforeTime,
     studentCreationNoticeEnabled,
     studentWelcomeWhatsappTemplate,
     messageChannels: messageChannelsForSettings(limits as Record<string, unknown>),
@@ -1281,6 +1299,10 @@ const resolveAutoscuolaSettingsData = async (
     cancelledLessonBlocks: limits.cancelledLessonBlocks === true,
     // REG-633: nasce SPENTO.
     agendaShowVehicle: limits.agendaShowVehicle === true,
+    // Nasce ACCESA (com'è sempre stata).
+    agendaShowLicense: limits.agendaShowLicense !== false,
+    // Contenuto dei blocchi agenda: nasce SPENTO (acceso per Macchiavello, 21/12).
+    agendaBlockDetails: limits.agendaBlockDetails === true,
     // REG-638: modulo Road, nasce SPENTO e si accende solo dal backoffice.
     roadEnabled: limits.roadEnabled === true,
     roadCustomMarkers: parseRoadCustomMarkers(limits.roadCustomMarkers),
@@ -1430,6 +1452,7 @@ export async function getRecentDeliveriesAction(limit = 20) {
       "appointment_reminder_student",
       "morning_reminder_student",
       "day_before_reminder_student",
+      "two_days_before_reminder_student",
       "appointment_reminder_instructor",
       "appointment_cancelled",
       "appointment_rescheduled",
@@ -1983,6 +2006,10 @@ export async function updateAutoscuolaSettings(
         payload.studentReminderDayBeforeEnabled ?? (limits.studentReminderDayBeforeEnabled === true),
       studentReminderDayBeforeTime:
         payload.studentReminderDayBeforeTime ?? (typeof limits.studentReminderDayBeforeTime === "string" ? limits.studentReminderDayBeforeTime : "19:00"),
+      studentReminderTwoDaysBeforeEnabled:
+        payload.studentReminderTwoDaysBeforeEnabled ?? (limits.studentReminderTwoDaysBeforeEnabled === true),
+      studentReminderTwoDaysBeforeTime:
+        payload.studentReminderTwoDaysBeforeTime ?? (typeof limits.studentReminderTwoDaysBeforeTime === "string" ? limits.studentReminderTwoDaysBeforeTime : "19:00"),
       studentCreationNoticeEnabled:
         payload.studentCreationNoticeEnabled ?? (limits.studentCreationNoticeEnabled === true),
       instructorBookingNoticeEnabled:
@@ -2134,6 +2161,7 @@ export async function updateAutoscuolaSettings(
       cancelledLessonBlocks:
         payload.cancelledLessonBlocks ?? limits.cancelledLessonBlocks === true,
       agendaShowVehicle: payload.agendaShowVehicle ?? limits.agendaShowVehicle === true,
+      agendaShowLicense: payload.agendaShowLicense ?? limits.agendaShowLicense !== false,
       roadCustomMarkers: payload.roadCustomMarkers ?? parseRoadCustomMarkers(limits.roadCustomMarkers),
       roadPlanEnabled: payload.roadPlanEnabled ?? limits.roadPlanEnabled !== false,
       roadPlanAlertsEnabled: payload.roadPlanAlertsEnabled ?? limits.roadPlanAlertsEnabled !== false,
@@ -2243,6 +2271,8 @@ export async function updateAutoscuolaSettings(
         studentReminderMorningTime: nextLimits.studentReminderMorningTime,
         studentReminderDayBeforeEnabled: nextLimits.studentReminderDayBeforeEnabled,
         studentReminderDayBeforeTime: nextLimits.studentReminderDayBeforeTime,
+        studentReminderTwoDaysBeforeEnabled: nextLimits.studentReminderTwoDaysBeforeEnabled,
+        studentReminderTwoDaysBeforeTime: nextLimits.studentReminderTwoDaysBeforeTime,
         studentCreationNoticeEnabled: nextLimits.studentCreationNoticeEnabled,
         studentWelcomeWhatsappTemplate: resolveWelcomeTemplate(
           nextLimits.studentWelcomeWhatsappTemplate,
@@ -2337,6 +2367,7 @@ export async function updateAutoscuolaSettings(
         automaticLessonMarkerColor: nextLimits.automaticLessonMarkerColor,
         cancelledLessonBlocks: nextLimits.cancelledLessonBlocks,
         agendaShowVehicle: nextLimits.agendaShowVehicle,
+        agendaShowLicense: nextLimits.agendaShowLicense,
         agendaInstructorOrder: nextLimits.agendaInstructorOrder,
         studentNameOrder: nextLimits.studentNameOrder,
       },

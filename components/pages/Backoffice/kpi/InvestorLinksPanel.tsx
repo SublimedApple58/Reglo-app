@@ -170,7 +170,7 @@ export function InvestorLinksPanel() {
                     <div className="flex shrink-0 items-center gap-1.5">
                       <Button
                         type="button"
-                        variant="outline"
+                        variant="secondary"
                         size="bare"
                         onClick={() => void copy(link)}
                         className="h-9 gap-1.5 px-3.5 text-[12.5px]"

@@ -1,9 +1,12 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
+import { rememberShape } from "@/lib/ui/shape-memory";
 import { AnimatePresence, motion } from "motion/react";
+import React from "react";
 import { cn } from "@/lib/utils";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { DataBody, DataList, DataRow } from "@/components/ui/v2/data";
+import { Toggle } from "@/components/ui/v2/toggle";
 import {
   Select,
   SelectContent,
@@ -20,11 +23,14 @@ import {
   TRANSMISSION_LABELS,
   type Transmission,
 } from "@/lib/autoscuole/license";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
 import { isMotoLicenseCategory } from "@/lib/autoscuole/license";
 import { roadCarImages } from "@/lib/autoscuole/road/symbols";
 import { nearestCarColor } from "@/lib/autoscuole/road/car-colors";
-import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { LineIcon } from "@/components/ui/line-icon";
+import { ProfileDialog, TabsLayer, useAfterZoom, useCloseOnHistory } from "@/components/students-v2/dialog/ProfileDialog";
+import d from "@/components/students-v2/dialog/dialog.module.css";
+import { LeadCard, LeadRow } from "@/components/ui/v2";
 
 type VehicleDetail = {
   id: string;
@@ -48,6 +54,7 @@ type VehicleWeeklyAvailability = {
 type AvailabilityRange = { start: Date; end: Date };
 
 export type VehiclesTabProps = {
+  onReactivate: (vehicleId: string) => Promise<void>;
   vehicles: VehicleDetail[];
   /** Nomi per la colonna «Uso» (Esclusivo · Marco Bianchi). */
   instructors: Array<{ id: string; name: string; color?: string | null }>;
@@ -71,7 +78,7 @@ export type VehiclesTabProps = {
     followCarMotoEnabled?: boolean;
   }) => void;
   openCreateVehicle: () => void;
-  /** Dettaglio veicolo inline (proto veic-detail-view): stato e azioni. */
+  /** Scheda del veicolo aperta nel dialog: stato e azioni. */
   detailView: { vehicleId: string; tab: "disp" | "dettagli" } | null;
   openDetail: (vehicle: VehicleDetail, tab: "disp" | "dettagli") => void;
   closeDetail: () => void;
@@ -81,26 +88,21 @@ export type VehiclesTabProps = {
   availabilityEditor: React.ReactNode;
 };
 
-const LIST_COLS = "md:grid-cols-[1.4fr_.75fr_1.15fr_1.2fr_24px]";
 
-/** Miniatura: l'auto 3D di Reglo Road del colore del veicolo, la moto a linea. */
+/** Miniatura: l'auto 3D di Reglo Road del colore del veicolo, o la moto 3D. `big` = nella scheda. */
 function VehicleThumb({ vehicle, big, tint }: { vehicle: VehicleDetail; big?: boolean; tint?: string | null }) {
   const moto = isMotoLicenseCategory(vehicle.licenseCategory);
   return (
     <span
       className={cn(
         "grid shrink-0 place-items-center overflow-hidden bg-[#f7f7f7]",
-        big ? "h-[84px] w-[112px] rounded-[var(--radius)]" : "h-12 w-16 rounded-[10px]",
+        big ? "h-[150px] w-[212px] rounded-card" : "h-12 w-16 rounded-[10px]",
       )}
     >
       {moto ? (
-        <svg width={big ? 44 : 28} height={big ? 44 : 28} viewBox="0 0 24 24" fill="none" stroke="#222222" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <circle cx="5.5" cy="17" r="3" />
-          <circle cx="18.5" cy="17" r="3" />
-          <path d="M5.5 17 9 10h5l4.5 7M14 10l-1.5-3H10M9 10l3 7" />
-        </svg>
+        <img src="/images/v2/3d/moto@3x.png" alt="" className={big ? "w-[124px]" : "w-[40px]"} />
       ) : (
-        <img src={roadCarImages(vehicle.color ?? nearestCarColor(tint)).threeQuarter} alt="" className={big ? "w-[104px]" : "w-[60px]"} />
+        <img src={roadCarImages(vehicle.color ?? nearestCarColor(tint)).threeQuarter} alt="" className={big ? "w-[190px]" : "w-[60px]"} />
       )}
     </span>
   );
@@ -109,6 +111,7 @@ function VehicleThumb({ vehicle, big, tint }: { vehicle: VehicleDetail; big?: bo
 const transmissionLabel = (t: string) => TRANSMISSION_LABELS[t as Transmission] ?? t;
 
 export default function VehiclesTab({
+  onReactivate,
   vehicles,
   instructors,
   vehicleWeeklyAvailability,
@@ -126,16 +129,15 @@ export default function VehiclesTab({
   detailsForm,
   availabilityEditor,
 }: VehiclesTabProps) {
+  const [reactivating, setReactivating] = React.useState(false);
 
-  const nameOf = (id: string) => instructors.find((i) => i.id === id)?.name ?? "";
   // Senza colore proprio l'auto prende la tinta del suo istruttore, come su Reglo Road.
   const tintOf = (v: VehicleDetail) => instructors.find((i) => i.id === v.assignedInstructorId)?.color ?? null;
-  const usageText = (v: VehicleDetail) =>
-    v.assignedInstructorId
-      ? `Esclusivo · ${nameOf(v.assignedInstructorId) || "istruttore"}`
-      : v.poolInstructorIds.length
-        ? `Pool · ${v.poolInstructorIds.length} ${v.poolInstructorIds.length === 1 ? "istruttore" : "istruttori"}`
-        : "Aperto";
+  const usageText = (v: VehicleDetail) => {
+    if (v.assignedInstructorId) return instructors.find((i) => i.id === v.assignedInstructorId)?.name ?? "Un istruttore";
+    const n = v.poolInstructorIds.length;
+    return n === 1 ? "1 istruttore" : n ? `${n} istruttori` : "Tutti gli istruttori";
+  };
   const hoursText = (v: VehicleDetail): { text: string; strong: boolean } => {
     if (v.status === "inactive") return { text: "Disattivato", strong: true };
     if (v.status === "maintenance") return { text: "In manutenzione", strong: true };
@@ -145,96 +147,43 @@ export default function VehiclesTab({
   };
 
   const detailVehicle = detailView ? vehicles.find((v) => v.id === detailView.vehicleId) ?? null : null;
-  const TABS = [
-    { key: "disp" as const, label: "Disponibilità" },
-    { key: "dettagli" as const, label: "Dettagli" },
-  ];
-
+  // `detailView` resta finché la chiusura non è finita: la scheda non si svuota mentre torna alla riga
+  const [closing, setClosing] = React.useState(false);
+  const origin = React.useRef<HTMLElement | null>(null);
+  const close = React.useCallback(() => setClosing(true), []);
+  useCloseOnHistory(close);
+  const exited = () => {
+    origin.current = null;
+    setClosing(false);
+    closeDetail();
+  };
+  const pick = (v: VehicleDetail, tab: "disp" | "dettagli", row: HTMLElement | null) => {
+    origin.current = row;
+    setClosing(false);
+    openDetail(v, tab);
+  };
+  // lo skeleton della prossima apertura avrà le stesse misure
+  const off = vehicles.filter((v) => v.status !== "active");
+  const hasLead = off.length === 1;
+  React.useEffect(() => {
+    if (vehicles.length) rememberShape("vehicles", { lead: hasLead, n: vehicles.length });
+  }, [vehicles.length, hasLead]);
   const toggleRow = (title: string, description: string, checked: boolean, onToggle: () => void) => (
     <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
       <div className="min-w-0">
-        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
+        <div className="text-[16px] font-semibold leading-5 text-ink">{title}</div>
         <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{description}</div>
       </div>
-      <InlineToggle checked={checked} onChange={onToggle} size="lg" />
+      <Toggle checked={checked} onChange={onToggle} />
     </div>
   );
 
-  return (
-    <div>
-      {/* Lista: resta montata sotto il dettaglio (ritorno immediato). */}
-      <div className={detailVehicle ? "hidden" : undefined}>
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">Veicoli</h2>
-          {vehiclesEnabled ? (
-            <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
-              <IcoPlus size={16} />
-              Aggiungi veicolo
-            </PrimaryButton>
-          ) : null}
-        </div>
-
-        {vehiclesEnabled ? (
-          <div className="mb-12">
-            <div className={cn("hidden h-11 items-center border-b border-[#ebebeb] text-[14px] text-[#6a6a6a] md:grid", LIST_COLS)}>
-              <span>Veicolo</span>
-              <span>Patente</span>
-              <span>Uso</span>
-              <span>Orari</span>
-              <span />
-            </div>
-            {vehicles.map((vehicle) => {
-              const hours = hoursText(vehicle);
-              return (
-                <button
-                  type="button"
-                  key={vehicle.id}
-                  data-testid="vehicle-card"
-                  onClick={() => openDetail(vehicle, "disp")}
-                  className={cn(
-                    "grid min-h-[76px] w-full cursor-pointer grid-cols-[1fr_24px] items-center gap-x-4 border-b border-[#ebebeb] py-3 text-left transition-colors duration-150 hover:bg-[#f7f7f7]",
-                    LIST_COLS,
-                  )}
-                >
-                  <div className={cn("flex min-w-0 items-center gap-4", vehicle.status === "inactive" && "opacity-50")}>
-                    <VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />
-                    <div className="min-w-0">
-                      <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{vehicle.name}</div>
-                      <div className="mt-0.5 truncate text-[14px] leading-[18px] tabular-nums text-[#6a6a6a]">
-                        <span className="hidden md:inline">{vehicle.plate ?? ""}</span>
-                        <span className="md:hidden">
-                          {[vehicle.plate, `${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`, hours.text].filter(Boolean).join(" · ")}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="hidden min-w-0 pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">
-                    {vehicle.licenseCategory} · {transmissionLabel(vehicle.transmission)}
-                  </div>
-                  <div className="hidden min-w-0 truncate pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">{usageText(vehicle)}</div>
-                  <div className={cn("hidden min-w-0 truncate whitespace-nowrap pr-2 text-[14px] leading-5 tabular-nums md:block", hours.strong ? "font-semibold text-[#222222]" : "text-[#6a6a6a]")}>
-                    {hours.text}
-                  </div>
-                  <span className="justify-self-end text-[#222222]">
-                    <IcoChevR size={20} />
-                  </span>
-                </button>
-              );
-            })}
-            {!vehicles.length ? (
-              <div className="border-b border-[#ebebeb] py-6">
-                <div className="text-[16px] text-[#222222]">Nessun veicolo</div>
-                <div className="mt-1 text-[14px] text-[#6a6a6a]">Aggiungi le auto e le moto dell&apos;autoscuola per assegnarle alle guide.</div>
-              </div>
-            ) : null}
-          </div>
-        ) : null}
-
+  const optionsSection = (
         <section>
           {vehiclesEnabled ? <h3 className="mb-2 text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-[#222222]">Opzioni</h3> : null}
           {toggleRow(
             "Modulo veicoli",
-            vehiclesEnabled ? "Le guide si assegnano a un veicolo. Spento, le guide non lo chiedono." : "Le guide non richiedono un veicolo.",
+            "Le guide si assegnano a un veicolo.",
             vehiclesEnabled,
             () => updateVehicleSettings({ vehiclesEnabled: !vehiclesEnabled }),
           )}
@@ -242,9 +191,7 @@ export default function VehiclesTab({
             <>
               {toggleRow(
                 "Scelta libera del percorso patente",
-                licensePathMode === "student_choice"
-                  ? "Chi si registra dall'app sceglie la patente al primo accesso."
-                  : "I nuovi allievi ricevono il percorso qui sotto; si cambia dalla scheda allievo.",
+                "Chi si registra dall'app sceglie la patente al primo accesso.",
                 licensePathMode === "student_choice",
                 () =>
                   updateVehicleSettings({
@@ -262,8 +209,7 @@ export default function VehiclesTab({
                     transition={{ duration: 0.24, ease: [0.2, 0, 0, 1] }}
                   >
                     <div className="border-b border-[#ebebeb] py-6">
-                      <div className="text-[16px] leading-5 text-[#222222]">Percorso patente di default</div>
-                      <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">Per tutti i nuovi allievi, registrati da soli o aggiunti da voi.</div>
+                      <div className="text-[16px] font-semibold leading-5 text-ink">Percorso patente di default</div>
                       <div className="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
                           <div className="mb-2 text-[14px] text-[#222222]">Categoria</div>
@@ -305,40 +251,174 @@ export default function VehiclesTab({
             </>
           ) : null}
         </section>
+  );
+
+  return (
+    <div>
+      <div className={`flex items-center justify-between gap-4 ${vehiclesEnabled ? "-mt-2" : ""}`}>
+        <h2 className="min-w-0 text-t-step tracking-normal text-ink">Veicoli</h2>
+        {vehiclesEnabled ? (
+          <PrimaryButton onClick={openCreateVehicle} testId="add-vehicle">
+            <IcoPlus size={16} />
+            <span className="hidden sm:inline">Aggiungi veicolo</span>
+            <span className="sm:hidden">Aggiungi</span>
+          </PrimaryButton>
+        ) : null}
       </div>
 
-      {detailView && detailVehicle ? (
-        <div data-testid="vehicle-detail">
-          <button
-            type="button"
-            onClick={closeDetail}
-            className="-ml-1 mb-6 inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-          >
-            <IcoChevL size={16} />
-            Veicoli
-          </button>
-          <div className="mb-8 flex items-center gap-6">
-            <VehicleThumb vehicle={detailVehicle} big tint={tintOf(detailVehicle)} />
-            <div className="min-w-0">
-              <h2 className="truncate text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">{detailVehicle.name}</h2>
-              <div className="mt-1.5 truncate text-[16px] tabular-nums text-[#6a6a6a]">
-                {[detailVehicle.plate, detailVehicle.licenseCategory, transmissionLabel(detailVehicle.transmission)].filter(Boolean).join(" · ")}
-              </div>
+      {vehiclesEnabled ? (
+        <DataBody className="mb-[var(--sp-section)]">
+          {/* card solo per un'azione vera: riattivare l'unico mezzo fermo. Gli orari mancanti li dice la riga. */}
+          {hasLead ? (
+            <LeadRow>
+              <LeadCard
+                art="/images/v2/3d/barriera@3x.png"
+                title={`${off[0].name} è fermo`}
+                sub="Non entra nelle guide"
+                cta={off[0].status === "maintenance" ? "Rimetti attivo" : "Riattiva"}
+                ctaVariant="secondary"
+                ctaLoading={reactivating}
+                onCta={async () => {
+                  setReactivating(true);
+                  await onReactivate(off[0].id);
+                  setReactivating(false);
+                }}
+                onClick={() => pick(off[0], "dettagli", null)}
+              />
+            </LeadRow>
+          ) : null}
+          {/* Righe come Allievi: foto, nome e una riga sotto; il resto sta nella scheda. */}
+          {vehicles.length ? (
+            <DataList>
+              {vehicles.map((vehicle) => {
+                const hours = hoursText(vehicle);
+                return (
+                  <DataRow
+                    key={vehicle.id}
+                    testId="vehicle-card"
+                    dimmed={vehicle.status === "inactive"}
+                    face={<VehicleThumb vehicle={vehicle} tint={tintOf(vehicle)} />}
+                    title={vehicle.name}
+                    sub={
+                      <>
+                        {/* lo stato urgente prende il posto della targa */}
+                        {hours.strong ? <span className="text-ink">{hours.text}</span> : vehicle.plate}
+                        {`${hours.strong || vehicle.plate ? " · " : ""}${vehicle.licenseCategory} · ${transmissionLabel(vehicle.transmission)}`}
+                      </>
+                    }
+                    onClick={(row) => pick(vehicle, "disp", row)}
+                  />
+                );
+              })}
+            </DataList>
+          ) : null}
+          {!vehicles.length ? (
+            <div>
+              <div className="text-[16px] text-ink">Nessun veicolo</div>
+              <div className="mt-1 text-[14px] text-ink-2">Aggiungi le auto e le moto dell&apos;autoscuola per assegnarle alle guide.</div>
             </div>
-          </div>
-          <UnderlineTabs
-            size="lg"
-            className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0"
-            items={TABS}
-            value={detailView.tab}
-            onChange={setDetailTab}
-            ariaLabel={detailVehicle.name}
-          />
-          <div key={detailView.tab} className="animate-[settings-fade_200ms_ease-out]">
-            {detailView.tab === "disp" ? <div className="pt-8">{availabilityEditor}</div> : detailsForm}
-          </div>
-        </div>
+          ) : null}
+        </DataBody>
+      ) : (
+        <div className="h-[var(--sp-controls)]" />
+      )}
+
+      {optionsSection}
+
+      {detailView && detailVehicle ? (
+        <VehicleDialog
+          key={detailVehicle.id}
+          vehicle={detailVehicle}
+          tint={tintOf(detailVehicle)}
+          use={usageText(detailVehicle)}
+          open={!closing}
+          origin={origin.current}
+          onClose={close}
+          onExited={exited}
+          tab={detailView.tab}
+          setTab={setDetailTab}
+          availability={availabilityEditor}
+          details={detailsForm}
+        />
       ) : null}
     </div>
+  );
+}
+
+/** La scheda del veicolo: lo stesso grande dialog della scheda allievo. */
+function VehicleDialog({
+  vehicle: v,
+  tint,
+  use,
+  open,
+  origin,
+  onClose,
+  onExited,
+  tab,
+  setTab,
+  availability,
+  details,
+}: {
+  vehicle: VehicleDetail;
+  tint: string | null;
+  use: string;
+  open: boolean;
+  origin: HTMLElement | null;
+  onClose: () => void;
+  onExited: () => void;
+  tab: "disp" | "dettagli";
+  setTab: (tab: "disp" | "dettagli") => void;
+  availability: React.ReactNode;
+  details: React.ReactNode;
+}) {
+  const rest = useAfterZoom();
+  const stopped = v.status === "maintenance" ? "In manutenzione" : v.status === "inactive" ? "Disattivato" : null;
+  return (
+    <ProfileDialog
+      open={open}
+      origin={origin}
+      label={v.name}
+      testId="vehicle-detail"
+      onClose={onClose}
+      onExited={onExited}
+      aside={
+        <>
+          <div className={d.who}>
+            <VehicleThumb vehicle={v} big tint={tint} />
+            <div className={d.name}>{v.name}</div>
+            <div className={d.meta}>{`${v.licenseCategory} · ${transmissionLabel(v.transmission)}`}</div>
+          </div>
+          <div className={cn(d.figures, d.figuresNone)} />
+          <div className={d.facts}>
+            {v.plate ? (
+              <div className={d.fact}>
+                <LineIcon name="license" size={22} />
+                <span className="tabular-nums">{v.plate}</span>
+              </div>
+            ) : null}
+            <div className={d.fact}>
+              <LineIcon name="people" size={22} />
+              <span>{use}</span>
+            </div>
+            {stopped ? (
+              <div className={d.fact}>
+                <LineIcon name="wrench" size={22} />
+                <span>{stopped}</span>
+              </div>
+            ) : null}
+          </div>
+        </>
+      }
+    >
+      <TabsLayer
+        label={v.name}
+        value={tab}
+        onChange={setTab}
+        tabs={[
+          { key: "disp", label: "Disponibilità", content: rest || tab === "disp" ? availability : null },
+          { key: "dettagli", label: "Dettagli", content: rest || tab === "dettagli" ? <div className="-mt-6">{details}</div> : null },
+        ]}
+      />
+    </ProfileDialog>
   );
 }

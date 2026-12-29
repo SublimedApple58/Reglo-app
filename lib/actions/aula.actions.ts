@@ -28,13 +28,14 @@ import {
 import {
   createSession,
   endSession,
-  generateJoinCode,
+  claimJoinCode,
   getSession,
   openQuestion,
   revealQuestion,
   setReviewQuestion,
   startExam,
 } from "@/lib/aula/live-state";
+import { linkQuizToLesson, teacherRunningLesson, unlinkQuizFromLesson } from "@/lib/aula/lesson-session";
 
 /**
  * Reglo Aula — server actions (console docente).
@@ -192,7 +193,9 @@ export async function createAulaTheoryLiveSession(
     const questionIds = rows.slice(0, parsed.count).map((r) => r.id);
     if (questionIds.length === 0) throw new Error("Qui non ci sono ancora domande.");
 
-    const code = generateJoinCode();
+    const code = await claimJoinCode("quiz");
+    // Lezioni v2 (§3.7): con una lezione aperta il quiz nasce legato a lei e invita i collegati.
+    const lesson = await teacherRunningLesson(membership.userId, membership.companyId);
     await createSession({
       code,
       lessonId: null,
@@ -200,11 +203,18 @@ export async function createAulaTheoryLiveSession(
       title,
       topicId,
       chapterId,
+      blockId: lesson?.blockId ?? null,
       teacherId: membership.userId,
       mode: parsed.mode,
       questionIds,
       now: Date.now(),
     });
+    // Un quiz su quel solo capitolo vale come «capitolo aperto» per l'argomento live.
+    if (lesson) {
+      await linkQuizToLesson(lesson, code, chapterId ?? null).catch((e) =>
+        console.error("[aula-lesson] quiz non legato alla lezione", e),
+      );
+    }
     return { success: true as const, data: { code } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
@@ -215,6 +225,7 @@ export async function createAulaTheoryLiveSession(
 async function endAndSave(code: string) {
   const state = await endSession(code);
   scheduleAulaHistorySave(code);
+  if (state.blockId) await unlinkQuizFromLesson(state.blockId, code);
   return state;
 }
 

@@ -29,20 +29,21 @@ describe("cosa resta da fare (REG-981)", () => {
     fields,
     issues: [],
     redo: [],
+    requests: [],
   });
 
   it("le voci in verifica e i documenti in più già ricaricati non sono cose da fare", () => {
     expect(
       dossierOutstanding({
         items: [item("photo_signature", "review"), item("tax_code", "done")],
-        extraDocuments: [{ requirement: "other:x", label: "X", state: "review", redo: null }],
+        extraDocuments: [{ requirement: "other:x", label: "X", state: "review", redo: null, request: null }],
       }),
     ).toEqual({ any: false, todo: [], redo: [], waiting: [] });
   });
 
   it("una voce senza campi ha field null", () => {
     expect(dossierOutstanding({ items: [item("contract", "todo")], extraDocuments: [] }).todo).toEqual([
-      { key: "contract", title: "contract", field: null },
+      { key: "contract", title: "contract", field: null, target: null, requestedAt: null, requestedBy: null, note: null, message: null },
     ]);
   });
 

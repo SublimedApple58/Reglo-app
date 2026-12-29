@@ -35,6 +35,11 @@ async function requireTitolare() {
 
 const studentIdSchema = z.string().uuid();
 
+/** Le schede che si fanno davvero: d'esame e dei 25 argomenti. */
+const SCHEDE_IN_USE = {
+  OR: [{ type: "EXAM" as const }, { type: "CHAPTER" as const, chapter: { chapterNumber: { lte: 25 } } }],
+};
+
 /** Giro di schede attivo (null = schede standard) e quando è stato creato. */
 async function activeSet(companyId: string, studentId: string | null) {
   return prisma.quizSchedaSet.findFirst({
@@ -75,12 +80,15 @@ export async function getSalaQuizSettings() {
       },
     });
     const set = await activeSet(membership.companyId, null);
+    const schedeCount = await prisma.quizScheda.count({ where: { setId: set?.id ?? null, ...SCHEDE_IN_USE } });
     return {
       success: true as const,
       data: {
         available,
         // Solo il titolare (OWNER) rigenera le schede della sala quiz.
         canRegenerateSchede: membership.autoscuolaRole === "OWNER",
+        // 0 = nessuna scheda nel banco: la sezione non si mostra.
+        schedeCount,
         schedeRegeneratedAt: set?.createdAt.toISOString() ?? null,
         stations: stations.map((s) => ({
           id: s.id,
@@ -172,7 +180,7 @@ async function studentSchedeInfo(companyId: string, studentId: string) {
   const set = await activeSet(companyId, studentId);
   const setId = set?.id ?? null;
   const [total, done] = await Promise.all([
-    prisma.quizScheda.count({ where: { setId, OR: [{ type: "EXAM" }, { type: "CHAPTER", chapter: { chapterNumber: { lte: 25 } } }] } }),
+    prisma.quizScheda.count({ where: { setId, ...SCHEDE_IN_USE } }),
     prisma.quizSession.findMany({
       where: {
         companyId,

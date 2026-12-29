@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Allievi v2 — le viste della lista (anteprime l-pratica, l-oggi, l-tardive,
+ * Allievi v2 — le viste della lista (anteprime l-pratica, l-oggi,
  * l-ex, l-attesa, l-selezione). Righe in sola lettura: un tocco apre la scheda;
  * i soli bottoni sono le azioni che la vista chiede (Dai il via, Addebita,
  * Assegna quiz, Assegna nome).
@@ -9,12 +9,17 @@
 
 import * as React from "react";
 
-import { Btn, Face, IcoChev, IcoDots, IcoFilters, IcoPlus, IconBtn } from "@/components/agenda-v3/kit";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { Btn, Face, Row, Rows } from "@/components/agenda-v3/kit";
+import { noticeShort, when, type LateCancellation } from "@/components/agenda-v3/LatePanel";
+import { CloseGlyph } from "@/components/ui/v2/close-glyph";
+import { DataBody, DataList, DataRow, DataSection, MoreRows, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
+import { SkBar, SkBlock, SkCircle, SkList, SkTable, SkText, useSkSync } from "@/components/ui/skeleton-v2";
+import { pathLabel } from "@/lib/autoscuole/license-paths";
 import type { FormerStudentRow } from "@/lib/actions/autoscuole-former-students.actions";
 import type { FascicoloTodo, TodoPerson } from "@/lib/autoscuole/fascicolo/todo";
 import { formatStoredName, formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { cn } from "@/lib/utils";
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
 
 import {
   contactOf,
@@ -24,23 +29,16 @@ import {
   rowSub,
   theoryOf,
   todoOf,
-  type DecidedLate,
-  type LateCancellation,
+  pendingOf,
   type PhaseView,
   type QuizCtx,
   type Student,
 } from "./model";
 import { prefetchProfile } from "./profile-cache";
-import { lastTabs, type TabStub } from "./students-cache";
+import { lastLead, lastTabs, type TabStub } from "./students-cache";
 import s from "./students.module.css";
 
 const PAGE = 50;
-
-const CheckMark = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="m5 12 5 5 9-10" />
-  </svg>
-);
 
 export function Empty({ title, sub }: { title: string; sub?: string }) {
   return (
@@ -51,153 +49,314 @@ export function Empty({ title, sub }: { title: string; sub?: string }) {
   );
 }
 
-/* ── lista di una fase ──────────────────────────────────────────────────── */
+/* ── gli allievi: lista o tabella ───────────────────────────────────────── */
+/*
+ * Regola unica (Tiziano, 24/12/2026; componenti in `components/ui/v2/data.tsx`):
+ * - LISTA dove di ognuno conta un solo dato: In attesa (quando si è iscritto), Teoria (l'esame),
+ *   Patentati, Ex allievi;
+ * - TABELLA dove ci sono più dati da confrontare: Pratica (patente, ore, istruttore, da fare).
+ * Sul telefono è sempre una lista.
+ */
 
-const HEAD_THIRD: Record<PhaseView, string> = {
-  attesa: "Iscrizione",
-  teoria: "Esame di teoria",
-  pratica: "Ore di guida",
-  patentati: "Ore di guida",
-};
+export type Selection = { selected: ReadonlySet<string>; onToggle: (id: string) => void };
 
-export function PhaseList({
-  phase,
-  list,
-  order,
-  instructors,
-  selecting,
-  selected,
-  onToggle,
-  onOpen,
-  emptyTitle,
-}: {
-  phase: PhaseView;
-  list: Student[];
-  order: StudentNameOrder;
-  instructors: Map<string, string>;
-  selecting: boolean;
-  selected: ReadonlySet<string>;
-  onToggle: (id: string) => void;
-  onOpen: (id: string) => void;
-  emptyTitle: string;
-}) {
+/** «Mostra altri 50» in fondo; cambiando vista si riparte dai primi (il componente è della vista). */
+function usePaged(total: number) {
   const [shown, setShown] = React.useState(PAGE);
-  React.useEffect(() => setShown(PAGE), [phase]);
-  if (!list.length) return <Empty title={emptyTitle} />;
-  const visible = list.slice(0, shown);
-  return (
-    <div className={cn(s.list, selecting && s.sel, s.fadeIn)}>
-      <div className={cn(s.lrow, s.lrowHead)} role="presentation">
-        {selecting && <span />}
-        <span />
-        <span>Allievo</span>
-        <span>Contatti</span>
-        <span>{HEAD_THIRD[phase]}</span>
-        <span>Da fare</span>
-        <span />
+  const more =
+    total > shown ? (
+      <div className={s.more}>
+        <Btn variant="secondary" onClick={() => setShown((n) => n + PAGE)}>
+          Mostra altri {Math.min(PAGE, total - shown)}
+        </Btn>
       </div>
-      {visible.map((st) => (
-        <StudentRow
-          key={st.id}
-          st={st}
-          phase={phase}
-          order={order}
-          instructors={instructors}
-          selecting={selecting}
-          on={selected.has(st.id)}
-          onToggle={onToggle}
-          onOpen={onOpen}
-        />
-      ))}
-      {list.length > shown && (
-        <div className={s.more}>
-          <Btn variant="outline" onClick={() => setShown((n) => n + PAGE)}>
-            Mostra altri {Math.min(PAGE, list.length - shown)}
-          </Btn>
-        </div>
-      )}
-    </div>
-  );
+    ) : null;
+  return { shown, more };
 }
+
+type RowFace = { sub: React.ReactNode; value?: React.ReactNode; strong?: boolean };
 
 const StudentRow = React.memo(function StudentRow({
   st,
-  phase,
   order,
-  instructors,
+  look,
   selecting,
   on,
   onToggle,
   onOpen,
 }: {
   st: Student;
-  phase: PhaseView;
   order: StudentNameOrder;
-  instructors: Map<string, string>;
+  look: (st: Student) => RowFace;
   selecting: boolean;
   on: boolean;
-  onToggle: (id: string) => void;
+  onToggle: ((id: string) => void) | null;
   onOpen: (id: string) => void;
 }) {
   const name = nameOf(st, order);
-  const sub = rowSub(st, instructors);
-  const todo = todoOf(st);
-  const third =
-    phase === "teoria" ? (
-      (() => {
-        const t = theoryOf(st);
-        return <span className={cn(s.state, t.strong && s.strong)}>{t.label}</span>;
-      })()
-    ) : phase === "attesa" ? (
-      <span className={s.state}>Iscritto il {dayMonth(st.createdAt)}</span>
-    ) : (
-      (() => {
-        const h = hoursOf(st);
-        return (
-          <span className={cn(s.hrs, s.num)}>
-            {h.label}
-            {/* senza obbligo (consorziata) la barra non ha niente da riempire */}
-            {h.goal && (
-              <span className={s.bar}>
-                <i style={{ width: `${Math.round(h.ratio * 100)}%` }} />
-              </span>
-            )}
-          </span>
-        );
-      })()
-    );
+  const r = look(st);
   return (
-    <button
-      type="button"
-      className={s.lrow}
-      aria-pressed={selecting ? on : undefined}
-      onPointerEnter={selecting ? undefined : () => prefetchProfile(st.id)}
-      onClick={() => (selecting ? onToggle(st.id) : onOpen(st.id))}
-    >
-      {selecting && <span className={cn(s.cb, on && s.cbOn)}>{on && <CheckMark />}</span>}
-      <Face name={name} size={40} />
-      <span style={{ minWidth: 0 }}>
-        <span className={s.nm} style={{ display: "block" }}>
-          {name}
-        </span>
-        <span className={s.sub} style={{ display: "block" }}>
-          {todo ? (
-            <>
-              <span className={cn(s.mobileOnly, todo.strong && s.mobileTodo)}>{todo.label}</span>
-              <span className={s.desktopSub}>{sub || " "}</span>
-            </>
-          ) : (
-            sub || " "
-          )}
-        </span>
-      </span>
-      <span className={s.contact}>{contactOf(st) || "—"}</span>
-      {third}
-      <span className={cn(s.state, todo?.strong && s.strong)}>{todo?.label ?? "—"}</span>
-      <IcoChev className={s.chev} />
-    </button>
+    <DataRow
+      face={<Face name={name} userId={st.id} size={48} />}
+      title={name}
+      sub={r.sub}
+      value={r.value}
+      strong={r.strong}
+      select={onToggle ? { on, onToggle: () => onToggle(st.id), label: `Seleziona ${name}` } : undefined}
+      onHover={selecting ? undefined : () => prefetchProfile(st.id)}
+      onClick={() => (selecting && onToggle ? onToggle(st.id) : onOpen(st.id))}
+    />
   );
 });
+
+function StudentList({
+  list,
+  order,
+  look,
+  select,
+  onOpen,
+  shape,
+}: {
+  list: Student[];
+  order: StudentNameOrder;
+  /** Stabile fra i disegni (fuori dal componente o in memo): le righe non si ridisegnano. */
+  look: (st: Student) => RowFace;
+  select?: Selection;
+  onOpen: (id: string) => void;
+  shape?: string;
+}) {
+  const { shown, more } = usePaged(list.length);
+  const selecting = Boolean(select && select.selected.size > 0);
+  return (
+    <div className={s.fadeIn}>
+      <DataList data-testid="students-list" shape={shape}>
+        {list.slice(0, shown).map((st) => (
+          <StudentRow
+            key={st.id}
+            st={st}
+            order={order}
+            look={look}
+            selecting={selecting}
+            on={select?.selected.has(st.id) ?? false}
+            onToggle={select?.onToggle ?? null}
+            onOpen={onOpen}
+          />
+        ))}
+      </DataList>
+      {more}
+    </div>
+  );
+}
+
+/** Riga grigia: la cosa urgente in nero, poi patente. */
+function pathSub(st: Student, extra?: string | null, first?: string | null) {
+  const todo = [first, urgentOf(st)].filter(Boolean).join(" · ");
+  const rest = [st.licenseCategory ? pathLabel(st) : null, extra].filter(Boolean).join(" · ") || (todo ? "" : contactOf(st));
+  return (
+    <>
+      {todo ? <span className="text-ink">{todo}</span> : null}
+      {todo && rest ? " · " : null}
+      {rest}
+    </>
+  );
+}
+
+/** Guide da pagare in parole, se ne ha. */
+function unpaidOf(st: Student): string | null {
+  const n = st.manualUnpaid ?? 0;
+  if (n <= 0) return null;
+  return st.manualUnpaidLabel || (n === 1 ? "1 guida da pagare" : `${n} guide da pagare`);
+}
+
+/** «Da fare» (Teoria e Pratica) dice anche quante guide ha da pagare (Tiziano, 24/12/2026): prima quelle, poi il resto. */
+const theoryLook = (st: Student): RowFace => {
+  const exam = theoryOf(st);
+  return { sub: pathSub(st, null, unpaidOf(st)), value: exam.label, strong: exam.strong };
+};
+const hoursLook = (st: Student): RowFace => ({ sub: pathSub(st, null, unpaidOf(st)), value: hoursOf(st).label });
+
+/** In Teoria prima gli esami che arrivano, dal più vicino; poi chi deve fissarlo, infine i passati. */
+function byExam(list: Student[]) {
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const rank = (st: Student) => {
+    const at = st.theoryExamAt ? new Date(st.theoryExamAt).getTime() : NaN;
+    return Number.isNaN(at) ? Number.MAX_SAFE_INTEGER - 1 : at < today ? Number.MAX_SAFE_INTEGER : at;
+  };
+  return [...list].sort((a, b) => rank(a) - rank(b));
+}
+
+export function PhaseList({
+  phase,
+  list,
+  sort,
+  order,
+  instructors,
+  select,
+  onOpen,
+  emptyTitle,
+}: {
+  phase: PhaseView;
+  list: Student[];
+  sort: "recent" | "name";
+  order: StudentNameOrder;
+  instructors: Map<string, string>;
+  select?: Selection;
+  onOpen: (id: string) => void;
+  emptyTitle: string;
+}) {
+  const desktop = useIsDesktop();
+  const rows = React.useMemo(() => (phase === "teoria" && sort === "recent" ? byExam(list) : list), [phase, sort, list]);
+  if (!list.length) return <Empty title={emptyTitle} />;
+  if (phase === "pratica" && desktop) return <PracticeTable list={list} order={order} instructors={instructors} select={select} onOpen={onOpen} />;
+  return <StudentList list={rows} order={order} look={phase === "teoria" ? theoryLook : hoursLook} shape={phase === "pratica" ? "allievi-pratica-lista" : undefined} select={select} onOpen={onOpen} />;
+}
+
+/** La Pratica: più dati da confrontare, quindi tabella con le colonne ordinabili. */
+function PracticeTable({
+  list,
+  order,
+  instructors,
+  select,
+  onOpen,
+}: {
+  list: Student[];
+  order: StudentNameOrder;
+  instructors: Map<string, string>;
+  select?: Selection;
+  onOpen: (id: string) => void;
+}) {
+  const { shown, more } = usePaged(list.length);
+  const cols = React.useMemo(() => {
+    const instructorOf = (st: Student) => (st.assignedInstructorId ? instructors.get(st.assignedInstructorId) ?? "" : "");
+    // mai una colonna di soli vuoti: Istruttore e Da fare ci sono solo se servono a qualcuno
+    const showInstructor = list.some((st) => instructorOf(st));
+    const showTodo = list.some((st) => unpaidOf(st) || urgentOf(st));
+    const c: Array<DataCol<Student>> = [
+      {
+        key: "name",
+        label: "Allievo",
+        width: showTodo ? "26%" : "34%",
+        sortBy: (st) => nameOf(st, order).toLocaleLowerCase("it"),
+        cell: (st) => (
+          <PersonCell
+            face={<Face name={nameOf(st, order)} userId={st.id} size={40} />}
+            name={nameOf(st, order)}
+            select={select ? { on: select.selected.has(st.id), onToggle: () => select.onToggle(st.id), label: `Seleziona ${nameOf(st, order)}` } : undefined}
+          />
+        ),
+      },
+      { key: "path", label: "Patente", width: "15%", muted: true, sortBy: (st) => (st.licenseCategory ? pathLabel(st) : "~"), cell: (st) => (st.licenseCategory ? pathLabel(st) : "—") },
+      { key: "progress", label: "Ore di guida", width: "13%", sortBy: (st) => hoursOf(st).ratio, cell: (st) => <span className="tabular-nums">{hoursOf(st).label}</span> },
+    ];
+    if (showInstructor) c.push({ key: "instructor", label: "Istruttore", width: showTodo ? "17%" : undefined, muted: true, sortBy: (st) => instructorOf(st).toLocaleLowerCase("it") || "~", cell: (st) => instructorOf(st) || "—" });
+    if (showTodo)
+      c.push({
+        key: "todo",
+        label: "Da fare",
+        // prima chi ha più guide da pagare, poi le altre urgenze
+        sortBy: (st) => ((st.manualUnpaid ?? 0) > 0 ? -(st.manualUnpaid ?? 0) : urgentOf(st) ? 0 : 1),
+        cell: (st) => {
+          const unpaid = unpaidOf(st);
+          if (unpaid) return unpaid;
+          const todo = urgentOf(st);
+          if (!todo) return null;
+          return (
+            <>
+              {isGoodNews(st) ? <span aria-hidden className={cn(s.okDot, "mr-2 inline-block align-middle")} /> : null}
+              {todo}
+            </>
+          );
+        },
+        sub: (st) => (unpaidOf(st) ? urgentOf(st) : null),
+      });
+    return c;
+  }, [list, order, instructors, select]);
+  return (
+    <div className={s.fadeIn}>
+      <DataTable
+        testId="students-table"
+        shape="allievi-pratica"
+        cols={cols}
+        rows={list}
+        rowKey={studentKey}
+        limit={shown}
+        onRow={(st) => onOpen(st.id)}
+        onHover={(st) => prefetchProfile(st.id)}
+        select={select}
+      />
+      {more}
+    </div>
+  );
+}
+const studentKey = (st: Student) => st.id;
+
+/** Una buona notizia (pronto per l'esame): il pallino lime davanti, il solo accento della riga. */
+function isGoodNews(st: Student) {
+  return !st.bookingBlocked && !st.neverAccessed && Boolean(st.examReady) && st.studentPhase === "PRATICA";
+}
+
+/** La cosa urgente della riga (blocco, mai entrato, pronto per l'esame); le guide da pagare le dice `unpaidOf`, prima di questa. */
+function urgentOf(st: Student): string | null {
+  if (st.bookingBlocked)
+    return st.bookingBlockReason === "unpaid_threshold" ? "Bloccato per guide non pagate" : "Prenotazioni bloccate";
+  if (st.neverAccessed) return "Non usa ancora l'app";
+  if (st.examReady && st.studentPhase === "PRATICA") return "Pronto per l'esame";
+  return null;
+}
+
+/* ── Testa della lista: UNA card protagonista (gerarchia del mobile); i numeri stanno nelle capsule ── */
+
+function examWhen(at: Date) {
+  const now = new Date();
+  const a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const b = new Date(at.getFullYear(), at.getMonth(), at.getDate()).getTime();
+  const days = Math.round((b - a) / 86_400_000);
+  if (days <= 0) return "oggi";
+  if (days === 1) return "domani";
+  return "il " + at.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
+}
+
+function soonestExam(list: Student[]) {
+  const now = Date.now();
+  let best: { st: Student; at: Date } | null = null;
+  for (const st of list) {
+    // chi ha già passato la teoria (idoneo → Pratica, REG-1005) non è «all'esame»
+    if (!st.theoryExamAt || (st.studentPhase && st.studentPhase !== "TEORIA")) continue;
+    const at = new Date(st.theoryExamAt);
+    const d = at.getTime() - now;
+    if (Number.isNaN(d) || d < -12 * 3_600_000 || d > 30 * 86_400_000) continue;
+    if (!best || at < best.at) best = { st, at };
+  }
+  return best;
+}
+
+/** La card c'è? (lo skeleton la ricorda per la prossima apertura) */
+export function hasLead(students: Student[]) {
+  return soonestExam(students) !== null;
+}
+
+/**
+ * In cima solo una cosa che si FA, mai un filtro (review 1b, 23/12/2026): l'esame di teoria più vicino,
+ * che apre la scheda di quell'allievo. «Pronti per l'esame» e «Guide da pagare» sono filtri: stanno nel
+ * pulsante filtri (24/12/2026).
+ */
+export function StudentsLead({ students, order, onOpen }: { students: Student[]; order: StudentNameOrder; onOpen: (id: string) => void }) {
+  const exam = React.useMemo(() => soonestExam(students), [students]);
+  if (!exam) return null;
+  const first = nameOf(exam.st, order).split(" ")[0];
+  return (
+    <div className={s.lead}>
+      <button type="button" className={s.leadMain} onClick={() => onOpen(exam.st.id)}>
+        <img src="/images/3d/esame-3d.png" alt="" className={s.leadArt} draggable={false} />
+        <span className={s.leadTx}>
+          <span className={s.leadTitle}>{`${first} all’esame di teoria ${examWhen(exam.at)}`}</span>
+          <span className={s.leadSub}>{[rowSub(exam.st, new Map()), "esame di teoria"].filter(Boolean).join(" · ")}</span>
+        </span>
+      </button>
+    </div>
+  );
+}
 
 /* ── In attesa: licenze quiz ────────────────────────────────────────────── */
 
@@ -227,6 +386,7 @@ export function SeatsBar({ quiz }: { quiz: QuizCtx }) {
 
 export function AwaitingList({
   list,
+  filtered,
   order,
   quiz,
   granting,
@@ -234,302 +394,139 @@ export function AwaitingList({
   onOpen,
 }: {
   list: Student[];
+  /** Ricerca o filtri accesi: il vuoto non vuol dire che non c'è nessuno. */
+  filtered: boolean;
   order: StudentNameOrder;
   quiz: QuizCtx | null;
   granting: string | null;
   onGrant: (id: string) => void;
   onOpen: (id: string) => void;
 }) {
+  if (!list.length && filtered) return <Empty title="Nessun allievo con questi criteri" />;
   if (!list.length) return <Empty title="Nessun allievo in attesa" sub="Chi si iscrive dall'app e aspetta una licenza quiz compare qui." />;
   const noSeats = quiz !== null && quiz.available <= 0;
   return (
-    <div className={cn(s.list, s.fadeIn)}>
-      {list.map((st) => {
-        const name = nameOf(st, order);
-        return (
-          <div
-            key={st.id}
-            className={cn(s.trow, s.trowClick)}
-            style={{ gridTemplateColumns: "40px minmax(0,1fr) 200px auto" }}
-            role="button"
-            tabIndex={0}
-            onClick={() => onOpen(st.id)}
-            onKeyDown={(e) => (e.key === "Enter" ? onOpen(st.id) : undefined)}
-          >
-            <Face name={name} size={40} />
-            <span style={{ minWidth: 0 }}>
-              <span className={s.nm} style={{ display: "block" }}>
-                {name}
-              </span>
-              <span className={s.sub} style={{ display: "block" }}>
-                {[st.licenseCategory, st.transmission === "automatic" ? "automatico" : st.transmission ? "manuale" : null]
-                  .filter(Boolean)
-                  .join(" · ") || contactOf(st)}
-              </span>
-            </span>
-            <span className={s.state}>Iscritto il {dayMonth(st.createdAt)}</span>
-            <span className={s.trowActs} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-              <Btn
-                variant="primary"
-                className={s.smBtn}
-                disabled={noSeats}
-                loading={granting === st.id}
-                title={noSeats ? "Nessuna licenza disponibile" : undefined}
-                onClick={() => onGrant(st.id)}
-              >
-                Assegna quiz
-              </Btn>
-            </span>
-          </div>
-        );
-      })}
+    <div className={s.fadeIn}>
+      <DataList>
+        {list.map((st) => {
+          const name = nameOf(st, order);
+          return (
+            <DataRow
+              key={st.id}
+              face={<Face name={name} userId={st.id} size={48} />}
+              title={name}
+              sub={`Iscritto il ${dayMonth(st.createdAt)}${st.licenseCategory ? ` · ${pathLabel(st)}` : ""}`}
+              onHover={() => prefetchProfile(st.id)}
+              onClick={() => onOpen(st.id)}
+              action={
+                <Btn
+                  variant="secondary"
+                  className={s.smBtn}
+                  disabled={noSeats}
+                  loading={granting === st.id}
+                  title={noSeats ? "Nessuna licenza disponibile" : undefined}
+                  onClick={() => onGrant(st.id)}
+                >
+                  Assegna quiz
+                </Btn>
+              }
+            />
+          );
+        })}
+      </DataList>
     </div>
   );
 }
 
-/* ── Da fare oggi ───────────────────────────────────────────────────────── */
+/* ── Da fare ────────────────────────────────────────────────────────────── */
 
+/** Una sezione di «Da fare»: vuota, non c'è. */
+function TodoSection({ title, label, rows }: { title: string; label: string; rows: React.ReactElement[] }) {
+  return (
+    <DataSection title={title} n={rows.length}>
+      <MoreRows rows={rows} label={label} />
+    </DataSection>
+  );
+}
+
+/**
+ * Una lista sola, tre sezioni (Tiziano, 24/12/2026): i fascicoli su cui tocca
+ * all'autoscuola, le tardive da decidere e, in fondo, chi è «In sospeso»
+ * (`pendingOf`). Tutte e tre fanno il numero della pill.
+ */
 export function TodayView({
+  gestionale,
   todo,
   failed,
+  late,
   order,
   onRetry,
   onOpen,
   onGiveGo,
-  onBlock,
+  onLate,
 }: {
+  gestionale: boolean;
   todo: FascicoloTodo | null;
   failed: boolean;
+  late: LateCancellation[];
   order: StudentNameOrder;
   onRetry: () => void;
   onOpen: (id: string) => void;
   onGiveGo: (people: TodoPerson[]) => void;
-  onBlock: (p: TodoPerson) => void;
+  onLate: (id: string) => void;
 }) {
-  if (!todo) {
-    if (failed)
-      return (
+  const unread = gestionale && !todo && failed;
+  const person = (kind: string, p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
+    const name = formatStudentName(p, order) || p.name;
+    return <DataRow key={`${kind}:${p.studentId}`} face={<Face name={name} userId={p.studentId} size={48} />} title={name} sub={sub} action={action} onClick={() => onOpen(p.studentId)} />;
+  };
+  const files = todo
+    ? [
+        ...todo.ready.map((p) =>
+          person(
+            "go",
+            p,
+            "Fascicolo completo",
+            <Btn variant="secondary" className={s.smBtn} onClick={() => onGiveGo([p])}>
+              Dai il via
+            </Btn>,
+          ),
+        ),
+        ...todo.toReview.map((p) => person("review", p, p.reason)),
+        ...todo.expiring.map((p) => person(`expiry:${p.what}`, p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>)),
+      ]
+    : [];
+  const pendingRows = todo ? pendingOf(todo).map((p) => person("pending", p, p.why)) : [];
+  const lateRows = late.map((c) => {
+    const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo";
+    return (
+      <DataRow
+        key={c.id}
+        face={<Face name={name} userId={c.studentId} size={48} />}
+        title={name}
+        sub={`Guida ${when(c.startsAt).toLowerCase()} · ${noticeShort(c).toLowerCase()}`}
+        wrap="phone"
+        chevron
+        onClick={() => onLate(c.id)}
+      />
+    );
+  });
+  if (!unread && !files.length && !lateRows.length && !pendingRows.length) return <Empty title="Niente da fare oggi" sub="Fascicoli da approvare e cancellazioni tardive compaiono qui." />;
+  return (
+    <>
+      {unread ? (
         <div className={s.empty}>
-          <b>Non siamo riusciti a leggere le cose da fare</b>
+          <b>Non siamo riusciti a leggere i fascicoli</b>
           <span style={{ marginBottom: 16 }}>Controlla la connessione e riprova.</span>
-          <Btn variant="outline" onClick={onRetry}>
+          <Btn variant="secondary" onClick={onRetry}>
             Riprova
           </Btn>
         </div>
-      );
-    return <GroupSkeleton />;
-  }
-  const { ready, notReady, toReview, expiring, sentBack } = todo;
-  if (!ready.length && !notReady.length && !toReview.length && !expiring.length && !sentBack.length)
-    return <Empty title="Niente da fare oggi" sub="Fascicoli da guardare e scadenze compaiono qui." />;
-  const nm = (p: TodoPerson) => formatStudentName(p, order) || p.name;
-  const person = (p: TodoPerson, sub: React.ReactNode, actions?: React.ReactNode) => {
-    const name = nm(p);
-    const body = (
-      <>
-        <Face name={name} size={40} />
-        <span style={{ minWidth: 0 }}>
-          <span className={s.nm} style={{ display: "block" }}>
-            {name}
-          </span>
-          <span className={s.sub} style={{ display: "block" }}>
-            {sub}
-          </span>
-        </span>
-      </>
-    );
-    return actions ? (
-      <div
-        key={p.studentId}
-        className={cn(s.trow, s.trowClick)}
-        role="button"
-        tabIndex={0}
-        onClick={() => onOpen(p.studentId)}
-        onKeyDown={(e) => (e.key === "Enter" ? onOpen(p.studentId) : undefined)}
-      >
-        {body}
-        <span className={s.trowActs} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-          {actions}
-        </span>
-      </div>
-    ) : (
-      <button key={p.studentId} type="button" className={s.trow} onClick={() => onOpen(p.studentId)}>
-        {body}
-        <IcoChev className={s.chev} />
-      </button>
-    );
-  };
-  return (
-    <div className={cn(s.list, s.fadeIn)}>
-      {ready.length > 0 && (
-        <div className={s.hero}>
-          <div className={s.heroTx}>
-            <h3>{ready.length === 1 ? "1 fascicolo pronto" : `${ready.length} fascicoli pronti`}</h3>
-            <div className={s.heroSub}>Tutto confermato: puoi dare il via alle guide</div>
-          </div>
-          <Btn variant="primary" size="lg" onClick={() => onGiveGo(ready)}>
-            {ready.length === 1 ? "Dai il via" : "Dai il via a tutti"}
-          </Btn>
-        </div>
-      )}
-      {ready.length > 0 && <Group title="Pronti" n={ready.length} />}
-      {ready.map((p) =>
-        person(
-          p,
-          "Fascicolo completo",
-          <Btn variant="outline" className={s.smBtn} onClick={() => onGiveGo([p])}>
-            Dai il via
-          </Btn>,
-        ),
-      )}
-      {toReview.length > 0 && <Group title="Da guardare" n={toReview.length} />}
-      {toReview.map((p) => person(p, p.reason))}
-      {expiring.length > 0 && <Group title="In scadenza" n={expiring.length} />}
-      {expiring.map((p) => person(p, <span className={p.strong ? s.strong : undefined}>{`${p.what} · ${p.when}`}</span>))}
-      {notReady.length > 0 && <Group title="Via in sospeso" n={notReady.length} />}
-      {notReady.map((p) => person(p, p.what))}
-      {sentBack.length > 0 && <Group title="In attesa dell'allievo" n={sentBack.length} />}
-      {sentBack.map((p) =>
-        person(
-          p,
-          `${p.what} · ${p.since.toLowerCase()}`,
-          p.canRevoke ? (
-            <Btn variant="secondary" className={s.smBtn} onClick={() => onBlock(p)}>
-              Blocca app
-            </Btn>
-          ) : undefined,
-        ),
-      )}
-    </div>
-  );
-}
-
-function Group({ title, n }: { title: string; n?: number }) {
-  return (
-    <div className={s.grp}>
-      <b>{title}</b>
-      {n != null && <span className={s.num}>{n}</span>}
-    </div>
-  );
-}
-
-/* ── Cancellazioni tardive ─────────────────────────────────────────────── */
-
-const WEEKDAY_DATE = (iso: string) => {
-  const d = new Date(iso);
-  const day = d.toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
-  const time = d.toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" });
-  return `${day}, ${time}`;
-};
-const notice = (c: LateCancellation) => {
-  if (c.kind === "no_show") return "non si è presentato";
-  if (c.timeDeltaMinutes == null) return "annullata in ritardo";
-  const m = Math.abs(c.timeDeltaMinutes);
-  const h = Math.floor(m / 60);
-  return h > 0 ? `annullata ${h === 1 ? "1 ora" : `${h} ore`} prima` : `annullata ${m} minuti prima`;
-};
-
-const DECIDED: Record<string, string> = {
-  charged: "Addebitata",
-  dismissed: "Non addebitata",
-};
-
-export function LateView({
-  items,
-  decided = [],
-  order,
-  busy,
-  onResolve,
-  onOpen,
-}: {
-  items: LateCancellation[];
-  /** Già decise, ultimi 60 giorni: sola lettura, un tocco apre la scheda. */
-  decided?: DecidedLate[];
-  order: StudentNameOrder;
-  busy: string | null;
-  onResolve: (id: string, action: "charge" | "dismiss") => void;
-  onOpen: (id: string) => void;
-}) {
-  if (!items.length && !decided.length) return <Empty title="Tutto in ordine" sub="Nessuna cancellazione tardiva da decidere." />;
-  return (
-    <div className={cn(s.list, s.fadeIn)}>
-      {items.length > 0 && (
-        <div className={s.grp} style={{ marginTop: 28 }}>
-          <b>Da decidere</b>
-          <span className={s.num}>{items.length}</span>
-        </div>
-      )}
-      {items.map((c) => {
-        const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo sconosciuto";
-        const extra = [
-          c.studentLateCancellationsCount > 1 ? `${c.studentLateCancellationsCount} tardive in 4 settimane` : null,
-          c.creditApplied ? "coperta da credito" : null,
-        ].filter(Boolean);
-        return (
-          <div
-            key={c.id}
-            className={cn(s.trow, s.trowClick)}
-            style={{ gridTemplateColumns: "40px minmax(0,1fr) auto" }}
-            role="button"
-            tabIndex={0}
-            onClick={() => onOpen(c.studentId)}
-            onKeyDown={(e) => (e.key === "Enter" ? onOpen(c.studentId) : undefined)}
-          >
-            <Face name={name} size={40} />
-            <span style={{ minWidth: 0 }}>
-              <span className={s.nm} style={{ display: "block" }}>
-                {name}
-              </span>
-              <span className={s.sub} style={{ display: "block" }}>
-                Guida di {WEEKDAY_DATE(c.startsAt)} · {notice(c)}
-                {extra.length ? ` · ${extra.join(" · ")}` : ""}
-              </span>
-            </span>
-            <span className={s.trowActs} onClick={(e) => e.stopPropagation()} onKeyDown={(e) => e.stopPropagation()}>
-              <Btn variant="secondary" className={s.smBtn} disabled={busy === c.id} onClick={() => onResolve(c.id, "dismiss")}>
-                {c.creditApplied ? "Restituisci il credito" : "Non addebitare"}
-              </Btn>
-              <Btn variant="primary" className={s.smBtn} loading={busy === c.id} onClick={() => onResolve(c.id, "charge")}>
-                {c.creditApplied ? "Trattieni il credito" : "Addebita"}
-              </Btn>
-            </span>
-          </div>
-        );
-      })}
-      {decided.length > 0 && (
-        <>
-          <div className={s.grp}>
-            <b>Decise</b>
-            <span className={s.num}>{decided.length}</span>
-          </div>
-          {decided.map((c) => {
-            const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo sconosciuto";
-            const what = c.kind === "no_show" ? "assente" : "annullata in ritardo";
-            const outcome = c.creditRefunded ? "Credito restituito" : DECIDED[c.action];
-            return (
-              <button
-                key={c.id}
-                type="button"
-                className={cn(s.trow, s.trowClick)}
-                style={{ gridTemplateColumns: "40px minmax(0,1fr) auto", width: "100%", textAlign: "left" }}
-                onClick={() => onOpen(c.studentId)}
-              >
-                <Face name={name} size={40} />
-                <span style={{ minWidth: 0 }}>
-                  <span className={s.nm} style={{ display: "block" }}>
-                    {name}
-                  </span>
-                  <span className={s.sub} style={{ display: "block" }}>
-                    Guida di {WEEKDAY_DATE(c.startsAt)} · {what}
-                  </span>
-                </span>
-                <span className={s.state}>{outcome}</span>
-              </button>
-            );
-          })}
-        </>
-      )}
-    </div>
+      ) : null}
+      <TodoSection title="Fascicoli da approvare" label="Mostra tutti" rows={files} />
+      <TodoSection title="Cancellazioni tardive" label="Mostra tutte" rows={lateRows} />
+      <TodoSection title="In sospeso" label="Mostra tutti" rows={pendingRows} />
+    </>
   );
 }
 
@@ -550,7 +547,7 @@ export function FormerView({
   rows: FormerStudentRow[];
   order: StudentNameOrder;
   openId: string | null;
-  onOpen: (id: string, assignName: boolean) => void;
+  onOpen: (id: string) => void;
   /** Prefetch del dettaglio: aprendo, il foglio è già pieno. */
   onHover?: (id: string) => void;
 }) {
@@ -558,7 +555,7 @@ export function FormerView({
   const debtors = rows.filter((r) => r.unpaidCount > 0);
   const unpaid = debtors.reduce((n, r) => n + r.unpaidCount, 0);
   return (
-    <div className={cn(s.list, s.fadeIn)}>
+    <DataBody className={cn("!mt-0", s.fadeIn)}>
       {debtors.length > 0 && (
         <div className={s.hero}>
           <div className={s.heroTx}>
@@ -569,144 +566,149 @@ export function FormerView({
           </div>
         </div>
       )}
-      {rows.map((r) => {
-        const name = r.name ? formatStoredName(r.name, order) : null;
-        const sub = name
-          ? [`Uscito il ${dayMonth(r.leftAt)}`, REASON[r.reason] ?? null]
-              .filter(Boolean)
-              .join(" · ")
-          : r.lastLessonAt
-            ? `Ultima guida il ${dayMonth(r.lastLessonAt)}`
-            : `Uscito il ${dayMonth(r.leftAt)}`;
-        return (
-          <button
-            key={r.userId}
-            type="button"
-            className={cn(s.trow, openId === r.userId && s.trowOn)}
-            onPointerEnter={() => onHover?.(r.userId)}
-            onClick={() => onOpen(r.userId, !name)}
-          >
-            {name ? (
-              <Face name={name} size={40} />
-            ) : (
-              <span className={s.cb} style={{ width: 40, height: 40, borderRadius: 20, boxShadow: "none", background: "#f2f2f2", color: "#6a6a6a" }}>
-                ?
-              </span>
-            )}
-            <span style={{ minWidth: 0 }}>
-              <span className={s.nm} style={{ display: "block" }}>
-                {name ?? "Senza nome"}
-              </span>
-              <span className={s.sub} style={{ display: "block" }}>
-                {sub}
-              </span>
-            </span>
-            {!name ? (
-              <span className={s.link} style={{ fontSize: 15 }}>
-                Assegna nome
-              </span>
-            ) : r.unpaidCount > 0 ? (
-              <span className={cn(s.state, s.strong, s.num)}>
-                {r.unpaidCount === 1 ? "1 guida da pagare" : `${r.unpaidCount} guide da pagare`}
-              </span>
-            ) : (
-              <span className={s.state}>In pari</span>
-            )}
-          </button>
-        );
-      })}
-    </div>
+      <DataList>
+        {rows.map((r) => {
+          const name = r.name ? formatStoredName(r.name, order) : null;
+          const left = `Uscito il ${dayMonth(r.leftAt)}`;
+          return (
+            <DataRow
+              key={r.userId}
+              face={name ? <Face name={name} userId={r.userId} size={48} /> : <span className="grid size-12 place-items-center rounded-full bg-[#f2f2f2] text-[16px] text-ink-2">?</span>}
+              title={name ?? "Senza nome"}
+              sub={name ? [left, REASON[r.reason] ?? null].filter(Boolean).join(" · ") : r.lastLessonAt ? `Ultima guida il ${dayMonth(r.lastLessonAt)}` : left}
+              action={
+                name ? undefined : (
+                  <Btn variant="secondary" className={s.smBtn} onClick={() => onOpen(r.userId)}>
+                    Assegna nome
+                  </Btn>
+                )
+              }
+              value={r.unpaidCount > 0 ? (r.unpaidCount === 1 ? "1 guida da pagare" : `${r.unpaidCount} guide da pagare`) : "In pari"}
+              strong={r.unpaidCount > 0}
+              on={openId === r.userId}
+              onHover={() => onHover?.(r.userId)}
+              onClick={() => onOpen(r.userId)}
+            />
+          );
+        })}
+      </DataList>
+    </DataBody>
   );
 }
 
-/* ── skeleton: la stessa impalcatura delle righe vere ───────────────────── */
+/* ── skeleton: UNO per la pagina, con l'impalcatura vera ────────────────── */
+/*
+ * Review 23/12/2026: la pagina compare subito con lo skeleton completo (card in cima se c'era
+ * all'ultima visita, capsule delle fasi, tabella con intestazione e righe alle stesse misure) e i
+ * dati entrano tutti insieme con `Reveal` (una dissolvenza di 240 ms), mai a scaglioni.
+ */
 
+export const IcoKey = ({ size = 18 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <circle cx="8" cy="15" r="4" />
+    <path d="m10.8 12.2 8.7-8.7M16 7l2.5 2.5M13.5 9.5 15.5 11.5" />
+  </svg>
+);
+
+/** La Pratica vuota: tabella sul desktop, lista sul telefono (la vista con cui si apre la pagina). */
 export function ListSkeleton() {
+  const desktop = useIsDesktop();
+  if (desktop)
+    return (
+      <SkTable
+        shape="allievi-pratica"
+        rows={9}
+        cols={[
+          { label: "Allievo", width: "26%" },
+          { label: "Patente", width: "15%" },
+          { label: "Ore di guida", width: "13%" },
+          { label: "Istruttore", width: "17%" },
+          { label: "Da fare" },
+        ]}
+      />
+    );
+  return <SkList shape="allievi-pratica-lista" n={10} value />;
+}
+
+/** Quello che lo skeleton ricorda dell'ultima visita: fasi e card in cima. */
+export type SkMemory = { tabs: TabStub[]; lead: boolean };
+export const SK_DEFAULT: SkMemory = { tabs: [{ v: "pratica", label: "Pratica" }], lead: false };
+export function skMemory(): SkMemory {
+  return { tabs: lastTabs(), lead: lastLead() };
+}
+
+/** Capsula fantasma larga quanto la vera: stesso testo (trasparente) dentro la stessa classe. */
+function SkPill({ label }: { label: string }) {
   return (
-    <div className={s.list} aria-busy="true" aria-label="Caricamento degli allievi">
-      <div className={cn(s.lrow, s.lrowHead)}>
-        <span />
-        <span>Allievo</span>
-        <span>Contatti</span>
-        <span>Ore di guida</span>
-        <span>Da fare</span>
-        <span />
-      </div>
-      {Array.from({ length: 9 }).map((_, i) => (
-        <div key={i} className={s.lrow} style={{ cursor: "default" }}>
-          <SkCircle size={40} />
-          <span>
-            <SkBar w={[140, 120, 160, 132][i % 4]} h={14} />
-            <SkBar w={[180, 150, 200, 170][i % 4]} h={12} style={{ marginTop: 8 }} />
-          </span>
-          <span className={s.contact}>
-            <SkBar w={150} h={12} />
-          </span>
-          <span className={s.hrs}>
-            <SkBar w={60} h={12} />
-            <SkBar w={120} h={6} />
-          </span>
-          <span className={s.state}>
-            <SkBar w={i % 3 === 0 ? 130 : 16} h={12} />
-          </span>
-          <span />
-        </div>
-      ))}
-    </div>
+    <span
+      aria-hidden
+      className={cn(s.phx, "animate-[v2-pulse_1.4s_ease-in-out_infinite] [animation-delay:var(--sk-sync,0ms)]")}
+      style={{ color: "transparent", background: "#f2f2f2", cursor: "default" }}
+    >
+      {label}
+      <span className={s.num} style={{ color: "transparent" }}>
+        00
+      </span>
+    </span>
   );
 }
 
-function GroupSkeleton() {
-  return (
-    <div className={s.list} aria-busy="true">
-      <div className={s.grp} style={{ marginTop: 28 }}>
-        <SkBar w={90} h={16} />
-      </div>
-      {Array.from({ length: 4 }).map((_, i) => (
-        <div key={i} className={s.trow}>
-          <SkCircle size={40} />
-          <span>
-            <SkBar w={140} h={14} />
-            <SkBar w={200} h={12} style={{ marginTop: 8 }} />
-          </span>
-          <span />
-        </div>
-      ))}
-    </div>
-  );
-}
+/** Bottone solo icona fantasma (lente, filtri, chiave): l'icona al suo posto, un osso tondo da 22. */
+const SkIcon = () => (
+  <span aria-hidden style={{ width: 44, height: 44, flex: "none", display: "grid", placeItems: "center" }}>
+    <SkCircle size={22} />
+  </span>
+);
 
-/** Mentre arriva il codice della pagina: testata, fasi e righe vere, vuote. */
-export function StudentsPageSkeleton() {
-  // sul server (il fallback di next/dynamic si disegna anche lì) niente localStorage
-  const [tabs, setTabs] = React.useState<TabStub[]>([{ v: "pratica", label: "Pratica" }]);
-  React.useEffect(() => setTabs(lastTabs()), []);
+/**
+ * LO skeleton della pagina Allievi (review 1b): testata, capsule, card in cima se c'era, tabella con le
+ * colonne vere. Lo stesso componente fa da fallback del codice e da skeleton della pagina, col respiro
+ * agganciato all'orologio: tra i due non si vede il cambio.
+ */
+export function StudentsSkeleton({ mem }: { mem: SkMemory }) {
+  const sync = useSkSync();
   return (
-    <div className={s.root} aria-busy="true">
+    <div aria-busy="true" aria-label="Caricamento degli allievi" style={sync}>
       <div className={s.head}>
-        <h1 className={s.title}>Allievi</h1>
-        <span aria-hidden style={{ width: 44, height: 44, flex: "none" }} />
-        <Btn variant="outline" className={s.headBtn} tabIndex={-1}>
-          <IcoFilters />
-          <span className={s.label}>Filtri</span>
-        </Btn>
-        <IconBtn label="Altro" className={s.headIcon} tabIndex={-1}>
-          <IcoDots />
-        </IconBtn>
-        <Btn variant="primary" className={s.headBtn} tabIndex={-1}>
-          <IcoPlus />
-          <span className={s.label}>Nuovo allievo</span>
-        </Btn>
+        <span className={s.title} style={{ display: "flex", alignItems: "center", height: 38 }}>
+          <SkBar text="Allievi" h={30} style={{ fontSize: 32, letterSpacing: "-0.6px" }} />
+        </span>
+        <SkIcon />
+        <SkIcon />
+        <SkIcon />
+        <SkBlock className={cn(s.headBtn, "w-[150px] max-[760px]:w-11")} />
       </div>
+      {mem.lead ? (
+        <div className={s.lead} style={{ animation: "none" }}>
+          <div className={s.leadMain} style={{ boxShadow: "none", background: "#fff", outline: "1px solid #ebebeb", cursor: "default" }}>
+            <SkBlock className={cn(s.leadArt, "rounded-[16px]")} />
+            <span className={s.leadTx}>
+              <SkText w="38%" line={24} h={16} className={s.leadTitle} />
+              <SkText w="28%" line={18} h={11} className={s.leadSub} />
+            </span>
+          </div>
+        </div>
+      ) : null}
       <div className={s.phases}>
-        {tabs.map((t) => (
-          <span key={t.v} className={cn(s.phx, t.v === "pratica" && s.on, t.right && s.phRight)}>
-            {t.label}
-            <SkBar w={14} h={12} style={{ alignSelf: "center" }} />
-          </span>
+        {mem.tabs.map((t) => (
+          <SkPill key={t.v} label={t.label} />
         ))}
       </div>
-      <ListSkeleton />
+      <DataBody>
+        <ListSkeleton />
+      </DataBody>
+    </div>
+  );
+}
+
+/** Mentre arriva il codice della pagina: lo stesso skeleton che la pagina mostra mentre arrivano i dati. */
+export function StudentsPageSkeleton() {
+  // sul server (il fallback di next/dynamic si disegna anche lì) niente localStorage
+  const [mem, setMem] = React.useState<SkMemory>(SK_DEFAULT);
+  React.useLayoutEffect(() => setMem(skMemory()), []);
+  return (
+    <div className={s.root} aria-busy="true">
+      <StudentsSkeleton mem={mem} />
     </div>
   );
 }

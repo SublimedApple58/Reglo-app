@@ -9,11 +9,15 @@
  * botto alla chiusura.
  */
 
+import { instructorTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
-import { avatarTone } from "@/lib/ui/avatar-tone";
+import { Button } from "@/components/ui/button";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { LoadingDots } from "@/components/ui/loading-dots";
+import { ToggleGlyph } from "@/components/ui/v2/toggle";
+import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import s from "./agenda.module.css";
 
 export { s as styles };
@@ -37,7 +41,8 @@ const stroke = (size: number, className: string | undefined, d: React.ReactNode,
     {d}
   </svg>
 );
-export const IcoClose = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="M6 6l12 12M18 6 6 18" />);
+/** La X nuda dei pannelli e dei fogli = `CloseX` del mobile (12 × 12, tratto 1,5). `size` resta per compatibilità. */
+export const IcoClose = ({ className }: IconProps) => <CloseGlyph className={className} />;
 export const IcoPrev = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="m15 18-6-6 6-6" />);
 export const IcoNext = ({ size = 20, className }: IconProps) => stroke(size, className, <path d="m9 18 6-6-6-6" />);
 export const IcoChev = ({ size = 18, className }: IconProps) => stroke(size, cn(s.chev, className), <path d="m9 18 6-6-6-6" />);
@@ -49,6 +54,10 @@ export const IcoClock = ({ size = 18, className }: IconProps) =>
   stroke(size, className, <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>, 1.8);
 export const IcoFilters = ({ size = 18, className }: IconProps) =>
   stroke(size, className, <><path d="M4 7h10M18 7h2M4 17h4M12 17h8" /><circle cx="16" cy="7" r="2" /><circle cx="10" cy="17" r="2" /></>, 1.8);
+export const IcoCone = ({ size = 12, className }: IconProps) =>
+  stroke(size, className, <><path d="M16.05 10.966a5 2.5 0 0 1-8.1 0" /><path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04" /><path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z" /><path d="M9.194 6.57a5 2.5 0 0 0 5.61 0" /></>, 1.8);
+export const IcoRoute = ({ size = 12, className }: IconProps) =>
+  stroke(size, className, <><circle cx="6" cy="19" r="3" /><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15" /><circle cx="18" cy="5" r="3" /></>, 1.8);
 export const IcoDots = ({ size = 20, className }: IconProps) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
     <circle cx="5" cy="12" r="1.8" />
@@ -56,7 +65,7 @@ export const IcoDots = ({ size = 20, className }: IconProps) => (
     <circle cx="19" cy="12" r="1.8" />
   </svg>
 );
-const IcoCheck = () => (
+export const IcoCheck = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
     <path d="m5 12 5 5 9-10" />
   </svg>
@@ -64,44 +73,30 @@ const IcoCheck = () => (
 
 /* ── Bottoni ───────────────────────────────────────────────────────────── */
 
-type BtnVariant = "primary" | "secondary" | "outline";
+type BtnVariant = "primary" | "secondary";
+/** Il `Button` unico della web app con le misure del kit: `md` 40, `lg` 48. */
 export const Btn = React.forwardRef<
   HTMLButtonElement,
   React.ButtonHTMLAttributes<HTMLButtonElement> & {
     variant?: BtnVariant;
     size?: "md" | "lg";
     block?: boolean;
-    on?: boolean;
     /** Tre puntini al posto dell'etichetta, larghezza invariata. */
     loading?: boolean;
   }
->(function Btn({ variant = "secondary", size = "md", block, on, loading, className, children, disabled, ...rest }, ref) {
+>(function Btn({ variant = "secondary", size = "md", block, loading, className, children, ...rest }, ref) {
   return (
-    <button
+    <Button
       ref={ref}
       type="button"
-      disabled={disabled || loading}
-      aria-busy={loading || undefined}
-      className={cn(
-        s.btn,
-        s[variant],
-        size === "lg" && s.lg,
-        block && s.block,
-        on && s.on,
-        loading && s.loading,
-        className,
-      )}
+      variant={variant === "primary" ? "default" : "secondary"}
+      size={size === "lg" ? "default" : "sm"}
+      loading={loading}
+      className={cn("gap-2 [&_svg:not([class*='size-'])]:size-[18px]", block && "w-full", className)}
       {...rest}
     >
-      <span className={s.btnLabel}>
-        {children}
-      </span>
-      {loading && (
-        <span className={s.btnDots}>
-          <LoadingDots />
-        </span>
-      )}
-    </button>
+      <span className={s.btnLabel}>{children}</span>
+    </Button>
   );
 });
 
@@ -111,6 +106,22 @@ export const IconBtn = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttri
       <button ref={ref} type="button" aria-label={label} className={cn(s.icon, className)} {...rest}>
         {children}
       </button>
+    );
+  },
+);
+
+/** Bottone solo icona col tooltip nostro (pillola scura): lente, filtri, chiave. */
+export const TipIconBtn = React.forwardRef<HTMLButtonElement, React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string; tip?: string }>(
+  function TipIconBtn({ label, tip, children, ...rest }, ref) {
+    return (
+      <span className={s.tipWrap}>
+        <IconBtn ref={ref} label={label} {...rest}>
+          {children}
+        </IconBtn>
+        <span aria-hidden className={s.tip}>
+          {tip ?? label}
+        </span>
+      </span>
     );
   },
 );
@@ -130,16 +141,33 @@ export const initials = (name: string) =>
     .slice(0, 2)
     .toUpperCase();
 
-export function Face({ name, src, size, className }: { name: string; src?: string | null; size?: number; className?: string }) {
-  const tone = avatarTone(name);
-  const st: React.CSSProperties = {
-    ...(size ? { width: size, height: size, fontSize: Math.round(size * 0.375) } : null),
-    ...(src ? null : { background: tone.bg, color: tone.fg }),
-  };
+/* Colori degli istruttori scelti in Aspetto, per id: li registra la pagina Agenda quando arrivano i dati. */
+const INSTRUCTOR_COLORS = new Map<string, string>();
+export function registerInstructorColors(list: { id: string; color?: string | null }[]) {
+  INSTRUCTOR_COLORS.clear();
+  for (const i of list) if (i.color) INSTRUCTOR_COLORS.set(i.id, i.color);
+}
+export const instructorColor = (id: string | null | undefined) => (id ? INSTRUCTOR_COLORS.get(id) ?? null : null);
+
+/** `color`: colore scelto in Impostazioni → Aspetto (istruttori): la tinta dei suoi blocchi, iniziali scure. */
+export function Face({
+  name,
+  src,
+  userId,
+  size,
+  className,
+  color,
+}: {
+  name: string;
+  src?: string | null;
+  /** Chi è: con l'id la foto, se c'è, arriva da sola. */
+  userId?: string | null;
+  size?: number;
+  className?: string;
+  color?: string | null;
+}) {
   return (
-    <span className={cn(s.face, className)} style={st} aria-hidden>
-      {src ? <img src={src} alt="" /> : initials(name)}
-    </span>
+    <NameAvatar name={name} src={src} userId={userId} size={size ?? "css"} tone={color ? instructorTone(color) : undefined} className={cn(s.face, className)} />
   );
 }
 
@@ -153,24 +181,27 @@ export function Row({
   sub,
   onClick,
   wrap,
+  right,
 }: {
   /** Testo lungo: va a capo invece dei puntini. */
   wrap?: boolean;
   k: React.ReactNode;
   children: React.ReactNode;
-  face?: { name: string; src?: string | null };
+  face?: { name: string; src?: string | null; color?: string | null };
   sub?: React.ReactNode;
   onClick?: () => void;
+  /** Comando a destra (una riga che non si apre): sempre un bottone secondario. */
+  right?: React.ReactNode;
 }) {
   const inner = (
     <>
       <span className={s.k}>{k}</span>
-      {face && <Face name={face.name} src={face.src} />}
+      {face && <Face name={face.name} src={face.src} color={face.color} />}
       <span className={cn(s.v, wrap && s.vWrap)}>
         {children}
         {sub && <small className={s.small}>{sub}</small>}
       </span>
-      {onClick && <IcoChev />}
+      {right ?? (onClick && <IcoChev />)}
     </>
   );
   return onClick ? (
@@ -240,7 +271,7 @@ export function Switch({ checked, onChange, children }: { checked: boolean; onCh
   return (
     <button type="button" role="switch" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
       <span className={s.grow}>{children}</span>
-      <span className={s.sw} />
+      <ToggleGlyph checked={checked} />
     </button>
   );
 }
@@ -255,7 +286,7 @@ export function Check({
   checked: boolean;
   onChange: (v: boolean) => void;
   children: React.ReactNode;
-  face?: { name: string; src?: string | null };
+  face?: { name: string; src?: string | null; color?: string | null };
   /** Casella a sinistra del testo (Impostazioni › canali dei promemoria). */
   leading?: boolean;
 }) {
@@ -266,7 +297,7 @@ export function Check({
   );
   return (
     <button type="button" role="checkbox" aria-checked={checked} className={cn(s.ck, checked && s.on)} onClick={() => onChange(!checked)}>
-      {face && <Face name={face.name} src={face.src} />}
+      {face && <Face name={face.name} src={face.src} color={face.color} />}
       {leading && box}
       <span className={s.grow}>{children}</span>
       {!leading && box}
@@ -324,6 +355,28 @@ function usePortal() {
   const [el, setEl] = React.useState<HTMLElement | null>(null);
   React.useEffect(() => setEl(document.body), []);
   return el;
+}
+
+/**
+ * Menu e fogli stanno nella pagina solo da aperti (e finché dura l'uscita, `ms`):
+ * uno chiuso ma presente fa credere agli altri strati che ci sia ancora qualcosa
+ * sopra, e Esc non li chiude. L'entrata parte nello stesso fotogramma del tocco.
+ */
+function usePresence(open: boolean, ref: React.RefObject<HTMLElement | null>, ms: number) {
+  const [linger, setLinger] = React.useState(open);
+  const [shown, setShown] = React.useState(false);
+  React.useLayoutEffect(() => {
+    if (open) {
+      ref.current?.getBoundingClientRect(); // fissa lo stato di partenza della transizione
+      setLinger(true);
+      setShown(true);
+      return;
+    }
+    setShown(false);
+    const t = window.setTimeout(() => setLinger(false), ms);
+    return () => window.clearTimeout(t);
+  }, [open, ref, ms]);
+  return { present: open || linger, shown: open && shown };
 }
 
 /* ── Pannello laterale ancorato (440) ──────────────────────────────────── */
@@ -441,7 +494,7 @@ export function SidePanel({
   }, [open, contentKey, children, footer, right]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <aside ref={aside} className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
+    <aside ref={aside} data-side-panel={open ? "open" : "closed"} className={cn(s.layer, s.panel, open && s.panelOpen)} style={top != null || z != null ? { ...(top != null ? { top, bottom: 0 } : {}), ...(z != null ? { zIndex: z } : {}) } : undefined} aria-hidden={!open}>
       <div className={s.ph}>
         <IconBtn label="Chiudi" onClick={onClose}>
           <IcoClose />
@@ -482,12 +535,14 @@ export function Sheet({
 }) {
   useEscape(open, onClose);
   const host = usePortal();
-  if (!host) return null;
+  const box = React.useRef<HTMLElement>(null);
+  const { present, shown } = usePresence(open, box, 280);
+  if (!host || !present) return null;
   return createPortal(
     <div className={s.layer}>
-      <div className={cn(s.scrim, open && s.scrimOpen)} onClick={onClose} />
+      <div className={cn(s.scrim, shown && s.scrimOpen)} onClick={onClose} />
       <div className={s.sheetWrap}>
-        <section role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, narrow && s.narrow, fit && s.fit, open && s.sheetOpen)}>
+        <section ref={box} role="dialog" aria-modal="true" aria-hidden={!open} className={cn(s.sheet, wide && s.wide, narrow && s.narrow, fit && s.fit, shown && s.sheetOpen)}>
           <div className={cn(s.sh, title && s.lined)}>
             <IconBtn label="Chiudi" onClick={onClose}>
               <IcoClose />
@@ -520,11 +575,14 @@ export function Menu({
   const host = usePortal();
   const ref = React.useRef<HTMLDivElement>(null);
   const [pos, setPos] = React.useState<{ top: number; right: number }>({ top: 0, right: 0 });
+  const { present, shown } = usePresence(open, ref, 220);
 
   React.useLayoutEffect(() => {
     if (!open || !anchor.current) return;
     const r = anchor.current.getBoundingClientRect();
-    setPos({ top: r.bottom + 8, right: window.innerWidth - r.right });
+    // da telefono il bottone non è sul bordo: il menu si sposta quanto basta per restare intero nello schermo
+    const max = window.innerWidth - (ref.current?.offsetWidth ?? 0) - 16;
+    setPos({ top: r.bottom + 8, right: Math.max(0, Math.min(window.innerWidth - r.right, max)) });
   }, [open, anchor]);
 
   React.useEffect(() => {
@@ -538,10 +596,10 @@ export function Menu({
     return () => window.removeEventListener("pointerdown", h, true);
   }, [open, onClose, anchor]);
 
-  if (!host) return null;
+  if (!host || !present) return null;
   return createPortal(
     <div className={s.layer}>
-      <div ref={ref} role="menu" aria-hidden={!open} className={cn(s.menu, open && s.menuOpen)} style={pos}>
+      <div ref={ref} role="menu" aria-hidden={!open} className={cn(s.menu, shown && s.menuOpen)} style={pos}>
         {children}
       </div>
     </div>,

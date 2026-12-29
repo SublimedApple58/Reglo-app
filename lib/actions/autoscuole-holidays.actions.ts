@@ -435,6 +435,47 @@ export async function createHolidayRange(
   }
 }
 
+/**
+ * REG-1005 — quante guide cadono nei giorni di una chiusura (stesso filtro di
+ * `createHolidayRange` con `cancelAppointments`: non annullate, non in corso,
+ * da oggi in poi). Il pannello lo chiede prima di chiudere: se ce ne sono,
+ * domanda se annullarle o lasciarle in agenda. Solo lettura.
+ */
+export async function countHolidayRangeAppointments(input: { from: string; to: string }) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (membership.role !== "admin" && !isOwner(membership.autoscuolaRole)) {
+      return { success: false as const, message: "Solo il titolare può gestire i giorni festivi." };
+    }
+    const payload = z.object({ from: z.string().min(1), to: z.string().min(1) }).parse(input);
+    const parse = (v: string) => {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(v);
+      return m ? new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]))) : null;
+    };
+    const a = parse(payload.from);
+    const b = parse(payload.to);
+    if (!a || !b) return { success: false as const, message: "Date non valide." };
+    let start = a <= b ? a : b;
+    const end = a <= b ? b : a;
+    const now = new Date();
+    const today = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    if (start < today) start = today;
+    const endExclusive = new Date(end);
+    endExclusive.setUTCDate(endExclusive.getUTCDate() + 1);
+    if (endExclusive <= start) return { success: true as const, data: { count: 0 } };
+    const count = await prisma.autoscuolaAppointment.count({
+      where: {
+        companyId: membership.companyId,
+        startsAt: { gte: start, lt: endExclusive },
+        status: { notIn: ["cancelled", "checked_in"] },
+      },
+    });
+    return { success: true as const, data: { count } };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
 export async function deleteHoliday(
   input: z.infer<typeof deleteHolidaySchema>,
 ) {

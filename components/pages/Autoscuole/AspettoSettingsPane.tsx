@@ -1,10 +1,13 @@
 "use client";
 
+import { refreshSettings } from "@/components/agenda-v3/agenda-cache";
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import { Reorder, useDragControls } from "motion/react";
 
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import {
@@ -21,12 +24,11 @@ import {
   STUDENT_NAME_ORDER_HINTS,
   type StudentNameOrder,
 } from "@/lib/autoscuole/student-name-order";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { INSTRUCTOR_COLOR_CHOICES } from "@/lib/autoscuole/instructor-colors";
 import { ColorSwatchPicker } from "@/components/ui/color-swatch-picker";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { SkBar } from "@/components/ui/skeleton-v2";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AgendaColorPanel, ChangeLink, Swatch } from "@/components/pages/Autoscuole/settings-v2/AgendaColorPanel";
@@ -152,13 +154,17 @@ function InstructorOrderRow<T extends AspettoInstructor>({
 export function AspettoSettingsPane<T extends AspettoInstructor>({
   instructors,
   changeInstructorColor,
+  waitingInstructors = false,
 }: {
   instructors: T[];
+  /** L'elenco sta ancora arrivando: lo skeleton del riquadro aspetta anche lui. */
+  waitingInstructors?: boolean;
   changeInstructorColor: (instructor: T, color: string | null) => Promise<void>;
 }) {
   const toast = useFeedbackToast();
 
   const [loading, setLoading] = React.useState(true);
+  const waiting = loading || waitingInstructors;
   const [criterion, setCriterion] = React.useState<AgendaColorCriterion>(DEFAULT_AGENDA_COLOR_CRITERION);
   const [overrides, setOverrides] = React.useState<AgendaColorOverrides>({});
   const [exceptions, setExceptions] = React.useState<AgendaColorExceptions>(() => asAgendaColorExceptions(null));
@@ -169,6 +175,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   const [markerColor, setMarkerColor] = React.useState<string | null>(null);
   const [cancelledBlocks, setCancelledBlocks] = React.useState(false);
   // REG-633: veicolo nei blocchi, solo col modulo veicoli attivo.
+  const [showLicense, setShowLicense] = React.useState(true);
   const [showVehicle, setShowVehicle] = React.useState(false);
   const [vehiclesEnabled, setVehiclesEnabled] = React.useState(false);
   // Ordine custom delle colonne istruttore (REG-449). Vuoto = alfabetico.
@@ -183,7 +190,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   React.useEffect(() => {
     let active = true;
     const load = async () => {
-      const res = await getAutoscuolaSettings();
+      const res = await readSettings("settings");
       if (!active) return;
       if (res.success && res.data) {
         setCriterion(res.data.agendaColorCriterion);
@@ -193,6 +200,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         setMarkerEnabled(res.data.automaticLessonMarker);
         setMarkerColor(res.data.automaticLessonMarkerColor);
         setCancelledBlocks(res.data.cancelledLessonBlocks);
+        setShowLicense(res.data.agendaShowLicense);
         setShowVehicle(res.data.agendaShowVehicle);
         setVehiclesEnabled(res.data.vehiclesEnabled);
         setOrder(res.data.agendaInstructorOrder);
@@ -231,6 +239,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     set(pick(res.data));
+    void refreshSettings();
   };
 
   // Colore del bordo: il selettore aspetta la promise (trigger attenuato).
@@ -241,6 +250,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     setMarkerColor(res.data.automaticLessonMarkerColor);
+    void refreshSettings();
   };
 
   // Pannello colori: criterio, colori ed eccezioni in una sola richiesta.
@@ -261,6 +271,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
     setCriterion(res.data.agendaColorCriterion);
     setOverrides(res.data.agendaColorOverrides);
     setExceptions(res.data.agendaColorExceptions);
+    void refreshSettings();
     return true;
   };
 
@@ -284,6 +295,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     setOrder(res.data.agendaInstructorOrder);
+    void refreshSettings();
   };
 
   // Fine trascinamento: `rows` è già l'ordine nuovo; si persiste solo se è
@@ -316,6 +328,7 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       return;
     }
     setOrder(res.data.agendaInstructorOrder);
+    void refreshSettings();
   };
 
   // Colore mostrato: custom oppure palette posizionale ALFABETICA (come in
@@ -330,28 +343,12 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
   const effectiveHex = (instructor: AspettoInstructor) =>
     instructor.color ?? INSTRUCTOR_COLOR_CHOICES[(alphaIndexById.get(instructor.id) ?? 0) % 8].hex;
 
-  if (loading) {
-    // Impalcatura vera: titoli e righe con le stesse misure.
-    return (
-      <div aria-busy>
-        <div className="mt-2 mb-2"><SkBar w={96} h={20} /></div>
-        {Array.from({ length: 4 }).map((_, i) => (
-          <div key={i} className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
-            <div className="min-w-0 flex-1">
-              <SkBar w={200} h={14} />
-              <SkBar w="60%" h={12} className="mt-2.5" />
-            </div>
-            <SkBar w={44} h={26} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   return (
-    <div data-testid="aspetto-settings-pane" className={FADE}>
+    <div data-testid="aspetto-settings-pane">
       {/* ── Agenda ── */}
-      <section className="mt-2">
+      <section>
         <SectionHead title="Agenda" />
         <SettingRow
           testId="agenda-color-setting"
@@ -364,11 +361,10 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="automatic-marker-setting"
           title="Guide con mezzi automatici"
-          sub="Tengono il loro colore e hanno in più un bordo."
+          sub="Hanno un bordo in più."
           right={
-            <InlineToggle
+            <Toggle
               checked={markerEnabled}
-              size="lg"
               onChange={() =>
                 void saveNow("marker", !markerEnabled, markerEnabled, setMarkerEnabled, { automaticLessonMarker: !markerEnabled }, (d) => d.automaticLessonMarker)
               }
@@ -396,13 +392,25 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="cancelled-blocks-setting"
           title="Guide annullate non ancora sostituite"
-          sub="Restano in agenda come blocco rigato finché qualcuno non prende l'orario."
+          sub="Restano in agenda, barrate."
           right={
-            <InlineToggle
+            <Toggle
               checked={cancelledBlocks}
-              size="lg"
               onChange={() =>
                 void saveNow("cancelled", !cancelledBlocks, cancelledBlocks, setCancelledBlocks, { cancelledLessonBlocks: !cancelledBlocks }, (d) => d.cancelledLessonBlocks)
+              }
+            />
+          }
+        />
+
+        <SettingRow
+          testId="agenda-license-setting"
+          title="Patente nei blocchi"
+          right={
+            <Toggle
+              checked={showLicense}
+              onChange={() =>
+                void saveNow("license", !showLicense, showLicense, setShowLicense, { agendaShowLicense: !showLicense }, (d) => d.agendaShowLicense)
               }
             />
           }
@@ -412,11 +420,9 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
           <SettingRow
             testId="agenda-vehicle-setting"
             title="Veicolo nei blocchi"
-            sub="Sotto il nome dell'allievo il mezzo della guida; per le moto anche l'auto al seguito."
             right={
-              <InlineToggle
+              <Toggle
                 checked={showVehicle}
-                size="lg"
                 onChange={() =>
                   void saveNow("vehicle", !showVehicle, showVehicle, setShowVehicle, { agendaShowVehicle: !showVehicle }, (d) => d.agendaShowVehicle)
                 }
@@ -432,7 +438,6 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         <SettingRow
           testId="student-name-order-setting"
           title="Come si scrive il nome"
-          sub="Vale in agenda, nella lista Allievi e nelle schede, e decide l'ordine."
           right={
             <SegmentedControl<StudentNameOrder>
               value={nameOrder}
@@ -453,7 +458,6 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
       <section className="mt-12" data-testid="agenda-instructor-order">
         <SectionHead
           title="Istruttori in agenda"
-          sub="Trascina per cambiare l'ordine delle colonne. Il colore li riconosce in agenda, negli avatar e in stampa."
         />
         {rows.length === 0 ? (
           <div className="py-6 text-[14px] text-[#6a6a6a]">Nessun istruttore attivo.</div>
@@ -501,5 +505,12 @@ export function AspettoSettingsPane<T extends AspettoInstructor>({
         save={saveColors}
       />
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!waiting} skeleton={<PaneSkeleton pane="aspetto" />}>
+      {!waiting ? body() : null}
+    </Reveal>
   );
 }

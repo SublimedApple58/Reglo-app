@@ -77,7 +77,7 @@ export function BackofficePortaleCoda() {
             ) : null
           ) : conferma ? (
             <>
-              <Button variant="outline" className="h-11" onClick={() => setConferma(false)} disabled={busy}>
+              <Button variant="secondary" className="h-11" onClick={() => setConferma(false)} disabled={busy}>
                 Annulla
               </Button>
               <Button className="h-11 min-w-[176px]" onClick={() => void cambia("pausa")} disabled={busy} data-testid="backoffice-portale-pausa-conferma">
@@ -85,7 +85,7 @@ export function BackofficePortaleCoda() {
               </Button>
             </>
           ) : (
-            <Button variant="outline" className="h-11" onClick={() => setConferma(true)} data-testid="backoffice-portale-pausa">
+            <Button variant="secondary" className="h-11" onClick={() => setConferma(true)} data-testid="backoffice-portale-pausa">
               Metti in pausa
             </Button>
           )}

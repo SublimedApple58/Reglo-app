@@ -66,7 +66,7 @@ export function AulaChapter({
           {!empty ? (
             <Button onClick={() => router.push(`${BASE}/presenta/${chapterNumber}`)}>Presenta l&apos;argomento</Button>
           ) : null}
-          <Button variant={empty ? "primary" : "outline"} onClick={() => setQuiz(true)}>
+          <Button variant={empty ? "primary" : "secondary"} onClick={() => setQuiz(true)}>
             Quiz in classe
           </Button>
           {!empty ? (
@@ -170,7 +170,7 @@ export function AulaChapter({
           >
             Duplica
           </Button>
-          <Button variant="outline" onClick={() => setDup(false)}>
+          <Button variant="secondary" onClick={() => setDup(false)}>
             Annulla
           </Button>
         </div>

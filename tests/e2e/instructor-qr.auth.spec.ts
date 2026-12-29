@@ -31,7 +31,8 @@ test.describe("Card QR istruttore", () => {
         break;
       }
       withoutCodice++;
-      await page.getByTestId("instructor-detail").getByRole("button", { name: "Istruttori" }).click();
+      await page.getByTestId("instructor-detail").getByRole("button", { name: "Chiudi" }).click();
+      await expect(page.getByTestId("instructor-detail")).toHaveCount(0);
     }
     expect(withCodice, "serve almeno un istruttore in gestione autonoma").toBe(1);
     console.log(`istruttori senza scheda Codice prima di quello autonomo: ${withoutCodice}`);

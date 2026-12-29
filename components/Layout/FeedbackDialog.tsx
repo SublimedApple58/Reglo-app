@@ -221,7 +221,7 @@ export function FeedbackDialog({
               </a>
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="bare"
                 onClick={close}
                 className="flex-1 py-3 text-sm"
@@ -291,7 +291,7 @@ export function FeedbackDialog({
               </a>
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="bare"
                 onClick={close}
                 className="px-[22px] py-3 text-sm"

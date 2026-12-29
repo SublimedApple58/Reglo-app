@@ -4,6 +4,7 @@ import { z } from "zod";
 import { signAsStudent, studentContractState } from "@/lib/autoscuole/enrollment/student-contract-service";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-858 — «Contratto e privacy» dell'allievo (T-1.16). Niente codice SMS
@@ -35,6 +36,7 @@ export async function POST(request: Request, { params }: Params) {
   if (denied) return denied;
   const access = await resolveStudentAccess(context.membership, (await params).studentUserId);
   if (!access.ok) return access.response;
+  syncTodoAfterChange(context.membership.companyId);
   if (!access.isSelf) return NextResponse.json({ error: "Firma solo l'allievo." }, { status: 403 });
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));

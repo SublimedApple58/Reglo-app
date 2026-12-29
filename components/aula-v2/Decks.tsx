@@ -111,7 +111,7 @@ export function AulaDecks({
           <Button busy={busy === "del"} onClick={() => void remove()}>
             Elimina
           </Button>
-          <Button variant="outline" onClick={() => setDel(null)}>
+          <Button variant="secondary" onClick={() => setDel(null)}>
             Annulla
           </Button>
         </div>
@@ -263,7 +263,7 @@ export function AulaDeckEditor({
         </div>
         <span className={a.edPresentLabel}>
           <Button
-            variant="outline"
+            variant="secondary"
             size="small"
             busy={busy === "present"}
             onClick={() =>
@@ -482,7 +482,7 @@ export function AulaDeckEditor({
         </p>
         <div className={a.dialogBtns}>
           <Button onClick={() => router.push(`${BASE}/presentazioni`)}>Esci senza salvare</Button>
-          <Button variant="outline" onClick={() => setLeaving(false)}>
+          <Button variant="secondary" onClick={() => setLeaving(false)}>
             Resta
           </Button>
         </div>
@@ -510,7 +510,7 @@ export function AulaDeckEditor({
           >
             Elimina
           </Button>
-          <Button variant="outline" onClick={() => setAskDelete(false)}>
+          <Button variant="secondary" onClick={() => setAskDelete(false)}>
             Annulla
           </Button>
         </div>

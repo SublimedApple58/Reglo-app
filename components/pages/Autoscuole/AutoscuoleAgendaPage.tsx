@@ -1,5 +1,6 @@
 "use client";
 
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 import { useLessonCreditsConfirm } from "@/components/pages/Autoscuole/dialogs/LessonCreditsConfirmDialog";
 import React from "react";
 import Link from "next/link";
@@ -24,7 +25,7 @@ import {
   type ExamOutcomeRow,
 } from "@/components/pages/Autoscuole/ExamOutcomePanel";
 import { asExamOutcome, canRecordExamOutcome } from "@/lib/autoscuole/exam-outcome";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -152,7 +153,7 @@ import {
   type AgendaColorExceptions,
   type AgendaColorOverrides,
 } from "@/lib/autoscuole/agenda-color-criterion";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { LockedToolbarTip } from "@/components/pages/Autoscuole/locked/LockedToolbarTip";
 import { LockedPlusItem, type PlusTipKey } from "@/components/pages/Autoscuole/locked/LockedPlusTip";
@@ -282,7 +283,7 @@ type ExamGroup = {
 // keep the exam slot visible/manageable but must be excluded from the real
 // student list, counts and the manage panel. See materializeExamSlot (backend).
 const isExamPlaceholder = (a: AppointmentRow) =>
-  a.type === "esame" && a.student.id.startsWith("exam-empty");
+  isAnyExam(a.type) && a.student.id.startsWith("exam-empty");
 
 /**
  * Sorgente alternativa dell'agenda (REG-429).
@@ -353,6 +354,8 @@ export type AgendaBootstrapPayload = {
     phone?: string | null;
     licenseCategory?: string | null;
     transmission?: string | null;
+    /** Fase dell'allievo (TEORIA, PRATICA…): l'elenco dei presenti alla teoria mette prima la Teoria. */
+    studentPhase?: "AWAITING" | "TEORIA" | "PRATICA" | "PATENTATO";
     assignedInstructorId?: string | null;
     lastInstructorId?: string | null;
     // Ultimo veicolo con cui l'allievo ha guidato (REG-586): precompila il
@@ -371,6 +374,10 @@ export type AgendaBootstrapPayload = {
   lastVehicleByInstructor?: Array<{ instructorId: string; vehicleId: string }>;
   vehiclesEnabled?: boolean;
   followCarRules?: Record<string, { enabled: boolean }>;
+  /** Agenda v3: durate prenotabili (autoscuola + istruttori in gestione autonoma). */
+  bookingDurations?: { company: number[]; byInstructor: Record<string, number[]> };
+  /** Chi guarda: l'istruttore semplice sposta solo le sue guide (null = tutte, "" = nessuna). */
+  viewer?: { moveOnlyInstructorId: string | null };
   groupLessonsEnabled?: boolean;
   holidays?: Array<{ date: string; label: string | null }>;
   /** REG-632: note del giorno, solo per l'ufficio. */
@@ -1192,6 +1199,8 @@ export function AutoscuoleAgendaPage({
   const agendaZoomFactor = agendaZoom;
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const PIXELS_PER_MINUTE = BASE_PIXELS_PER_MINUTE * agendaZoomFactor;
+  /** A schermo intero il testo dei blocchi cresce con lo zoom (`--agenda-fs-scale`). */
+  const blockTextScale = isAgendaFullscreen ? Math.max(AGENDA_FS_SCALE_MIN, agendaZoomFactor) : 1;
   // eslint-disable-next-line @typescript-eslint/no-shadow
   const calendarHeight = totalMinutes * PIXELS_PER_MINUTE;
   const agendaFrameClass = isAgendaFullscreen
@@ -1439,6 +1448,8 @@ export function AutoscuoleAgendaPage({
   // REG-633: nome del veicolo nei blocchi guida (spento finché i settings non
   // arrivano, come gli altri setting di resa).
   const [agendaShowVehicle, setAgendaShowVehicle] = React.useState(false);
+  // Patente nei blocchi (Aspetto): accesa finché non la si spegne.
+  const [agendaShowLicense, setAgendaShowLicense] = React.useState(true);
   const showVehicleOnBlocks = agendaShowVehicle && vehiclesEnabled;
   // REG-624: la nota sul blocco annullato è dell'ufficio (titolare e segreteria).
   const [officeNotes, setOfficeNotes] = React.useState(false);
@@ -1449,6 +1460,7 @@ export function AutoscuoleAgendaPage({
       if (active && res.success && res.data) {
         setCancelledBlocksEnabled(res.data.cancelledLessonBlocks);
         setAgendaShowVehicle(res.data.agendaShowVehicle);
+        setAgendaShowLicense(res.data.agendaShowLicense);
         setAgendaColorCriterion(res.data.agendaColorCriterion);
         setAgendaColorOverrides(res.data.agendaColorOverrides);
         setAgendaColorExceptions(res.data.agendaColorExceptions);
@@ -1675,7 +1687,7 @@ export function AutoscuoleAgendaPage({
     guideRequestLoadedRef.current = null;
     const url = new URL(window.location.href);
     url.searchParams.delete("guideRequestId");
-    window.history.replaceState(null, "", url.toString());
+    window.history.replaceState(null, url.toString());
   }, []);
   const [blockCreating, setBlockCreating] = React.useState(false);
   // Lo stesso dialog "blocco istruttore" serve due eventi: "generic" = Evento
@@ -1722,7 +1734,7 @@ export function AutoscuoleAgendaPage({
     // `gl-empty:` row (0 participants).
     const glMap = new Map<string, AppointmentRow[]>();
     for (const a of appointments) {
-      if (a.type === "esame" && a.status !== "cancelled") {
+      if (isAnyExam(a.type) && a.status !== "cancelled") {
         // Group by time AND instructor: an exam session is one accompanying
         // instructor + N students. Two exams at the same time with DIFFERENT
         // instructors must stay separate (own card on each instructor column) —
@@ -3797,14 +3809,14 @@ export function AutoscuoleAgendaPage({
     [instructorColorMap],
   );
 
-  // Student license path shown on agenda blocks ("B", "AM", "B autom.", …).
+  // Student license path shown on agenda blocks ("B", "AM", …).
   // Appointment rows carry only name/email, so resolve via the bootstrap
   // students directory (same User-id space).
   const studentLicenseById = React.useMemo(() => {
     const map = new Map<string, string>();
     for (const s of students) {
       if (!s.licenseCategory) continue;
-      map.set(s.id, licenseBlockTag(s.licenseCategory, s.transmission));
+      map.set(s.id, licenseBlockTag(s.licenseCategory));
     }
     return map;
   }, [students]);
@@ -3828,7 +3840,7 @@ export function AutoscuoleAgendaPage({
       if (history) {
         const path = pathForDate(history, item.startsAt);
         if (path?.licenseCategory) {
-          return licenseBlockTag(path.licenseCategory, path.transmission);
+          return licenseBlockTag(path.licenseCategory);
         }
       }
       return studentLicenseById.get(item.student.id) ?? null;
@@ -4176,7 +4188,7 @@ export function AutoscuoleAgendaPage({
         const licenseByStudentId = new Map(studentLicenseById);
         for (const st of data.students ?? []) {
           if (!st.licenseCategory) continue;
-          licenseByStudentId.set(st.id, licenseBlockTag(st.licenseCategory, st.transmission));
+          licenseByStudentId.set(st.id, licenseBlockTag(st.licenseCategory));
         }
         return buildExamPrintDays(data.appointments ?? [], {
           licenseByStudentId,
@@ -4206,9 +4218,9 @@ export function AutoscuoleAgendaPage({
             />
           )}
           {tabs}
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-3 md:flex-nowrap md:gap-3">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-3 md:justify-end md:gap-3">
           {/* Date nav */}
-          <div className="flex w-full min-w-0 items-center gap-1 md:w-auto">
+          <div className="flex w-full min-w-0 items-center gap-1 md:w-auto md:shrink-0">
             <button type="button"
               className="flex size-10 shrink-0 cursor-pointer md:size-[30px] items-center justify-center rounded-full text-[#555] transition-colors hover:bg-[#f2f2f2]"
               onClick={() => viewMode === "week" ? setWeekStart((prev) => addDays(prev, -7)) : setDayFocus((prev) => addDays(prev, -1))}>
@@ -4328,7 +4340,7 @@ export function AutoscuoleAgendaPage({
                       aria-label="Riduci altezza righe"
                       onClick={() => setAgendaZoom((z) => z - AGENDA_ZOOM_STEP)}
                       disabled={agendaZoom <= AGENDA_ZOOM_MIN}
-                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#b0b0b0] text-[#222222] transition-[border-color,opacity] duration-200 hover:border-[#222222] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[#b0b0b0]"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[#f2f2f2]"
                     >
                       <ZoomOut className="size-4" strokeWidth={1.6} />
                     </button>
@@ -4340,7 +4352,7 @@ export function AutoscuoleAgendaPage({
                       aria-label="Aumenta altezza righe"
                       onClick={() => setAgendaZoom((z) => z + AGENDA_ZOOM_STEP)}
                       disabled={agendaZoom >= AGENDA_ZOOM_MAX}
-                      className="flex size-8 cursor-pointer items-center justify-center rounded-full border border-[#b0b0b0] text-[#222222] transition-[border-color,opacity] duration-200 hover:border-[#222222] disabled:cursor-default disabled:opacity-30 disabled:hover:border-[#b0b0b0]"
+                      className="flex size-8 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] text-[#222222] transition-[background-color,opacity] duration-200 hover:bg-[#e8e8e8] disabled:cursor-default disabled:opacity-30 disabled:hover:bg-[#f2f2f2]"
                     >
                       <ZoomIn className="size-4" strokeWidth={1.6} />
                     </button>
@@ -4707,7 +4719,7 @@ export function AutoscuoleAgendaPage({
             <button
               type="button"
               onClick={() => setOutOfAvailSheetOpen(true)}
-              className="flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full bg-[#222222] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+              className="flex shrink-0 cursor-pointer select-none items-center justify-center rounded-full bg-brand px-4 py-2 text-[13px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
             >
               Gestisci
             </button>
@@ -5271,7 +5283,7 @@ export function AutoscuoleAgendaPage({
                           const top = offsetMin * PIXELS_PER_MINUTE;
                           const height = durMin * PIXELS_PER_MINUTE;
                           const statusMeta = getStatusMeta(item.status, item, new Date(nowTick));
-                          const isExamInstr = item.type === "esame";
+                          const isExamInstr = isAnyExam(item.type);
                           const isGroupLessonInstr = item.type === "group_lesson";
                           // REG-585: colleghi con cui la guida è condivisa, visti da
                           // questa colonna. Qui lo spazio è poco: solo l'icona, i nomi
@@ -5279,7 +5291,8 @@ export function AutoscuoleAgendaPage({
                           const sharedWithInstr = sharedWithNames(item, instr.instructorId);
                           const isCompact = height <= 40;
                           const isTinyInstr = height < AGENDA_TINY_BLOCK_PX;
-                          const licenseTag = licenseTagFor(item);
+                          const colorTag = licenseTagFor(item);
+                          const licenseTag = agendaShowLicense ? colorTag : null;
                           const vehicleLabelInstr = showVehicleOnBlocks ? agendaVehicleLabel(item) : null;
                           // Moto lesson type: individual lessons carry it on the
                           // appointment; group-moto lessons carry it on the container
@@ -5291,7 +5304,18 @@ export function AutoscuoleAgendaPage({
                           const hasNotesInstr = noteTextInstr.length > 0;
                           // Righe di nota che entrano nello spazio residuo del blocco
                           // (multi-riga fino a riempire; "…" solo su ciò che non ci sta).
-                          const headerPxInstr = 14 + 11 + (!isCompact && licenseTag ? 12 : 0) + (!isCompact && vehicleLabelInstr ? 11 : 0) + (motoTypeLabelInstr ? 20 : 0) + 6;
+                          // Il veicolo ha la sua riga ogni volta che ci sta intera (dopo
+                          // nome e orario); la patente la tiene se entra anche lei, altrimenti
+                          // va sulla riga dell'orario.
+                          const vehicleNeedInstr =
+                            (isCompact ? 4 : 8) +
+                            (12.5 + 10 + 10.7 + (consortiumStatusLabel(item.status, statusMeta) ? 11.25 : 0)) * blockTextScale;
+                          const showVehicleRowInstr = Boolean(vehicleLabelInstr) && vehicleNeedInstr <= height;
+                          const showLicenseRowInstr =
+                            !isCompact &&
+                            Boolean(licenseTag) &&
+                            (!showVehicleRowInstr || vehicleNeedInstr + 11.25 * blockTextScale <= height);
+                          const headerPxInstr = 14 + 11 + (showLicenseRowInstr ? 12 : 0) + (showVehicleRowInstr ? 11 : 0) + (motoTypeLabelInstr ? 20 : 0) + 6;
                           // REG-764: se non entra nemmeno una riga la nota non si mostra (resta
                           // al passaggio del mouse): prima schiacciava la riga dell'orario.
                           const noteFillLinesInstr = hasNotesInstr ? Math.max(0, Math.floor((height - headerPxInstr) / 10)) : 0;
@@ -5304,7 +5328,7 @@ export function AutoscuoleAgendaPage({
                             !isExamInstr &&
                             !isGroupLessonInstr &&
                             !usesStatusTint(statusLcInstr)
-                              ? guideBlockColorStyle(item, licenseTag)
+                              ? guideBlockColorStyle(item, colorTag)
                               : null;
                           const instrCardClass = isExamInstr
                             ? "bg-[#F5F0FF] [--agenda-card-shadow:rgba(139,92,246,0.22)]"
@@ -5347,11 +5371,11 @@ export function AutoscuoleAgendaPage({
                                       {sharedWithInstr.length ? <Link2 className="size-2.5 shrink-0" strokeWidth={2.6} aria-hidden /> : null}
                                       <span className="truncate">{isExamInstr ? "🎓 " : ""}{isGroupLessonInstr ? item.student.firstName : formatStudentNameShort(item.student, studentNameOrder)}</span>
                                     </div>
-                                    <div className={cn("shrink-0 text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{isCompact && licenseTag ? ` · ${licenseTag}` : ""}{isCompact && vehicleLabelInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
-                                    {!isCompact && licenseTag ? (
+                                    <div className={cn("shrink-0 text-[8px] truncate", isExamInstr ? "text-violet-600" : isGroupLessonInstr ? glTintInstr.time : "text-muted-foreground")}>{isExamInstr ? "Esame · " : isGroupLessonInstr ? `${glTintInstr.label} · ` : ""}{isRoadLesson(item) ? "Road · " : ""}{formatTimeRange(start, end)}{licenseTag && !showLicenseRowInstr ? ` · ${licenseTag}` : ""}{vehicleLabelInstr && !showVehicleRowInstr ? ` · ${vehicleLabelInstr}` : ""}</div>
+                                    {showLicenseRowInstr ? (
                                       <div className={cn("text-[9px] font-semibold truncate", isExamInstr ? "text-violet-700" : "text-foreground/70")}>Patente {licenseTag}</div>
                                     ) : null}
-                                    {!isCompact && vehicleLabelInstr ? (
+                                    {showVehicleRowInstr ? (
                                       <div className={cn("truncate text-[8.5px] font-medium", isExamInstr ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>{vehicleLabelInstr}</div>
                                     ) : null}
                                     {motoTypeLabelInstr ? (
@@ -5398,12 +5422,12 @@ export function AutoscuoleAgendaPage({
                                 </div>
                                 {!isGroupLessonInstr && (
                                   <div className="mt-3 grid grid-cols-2 gap-2">
-                                    {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
-                                    {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
-                                    <Button type="button" variant="outline" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
+                                    {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
+                                    {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
+                                    <Button type="button" variant="secondary" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
                                   </div>
                                 )}
-                                {canRescheduleAppointment(item) && !isGroupLessonInstr ? <Button type="button" variant="outline" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
+                                {canRescheduleAppointment(item) && !isGroupLessonInstr ? <Button type="button" variant="secondary" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
                               {isGroupLessonInstr ? (
                                 <Button type="button" size="sm" className="mt-1 w-full" disabled={isPendingAction} onClick={() => item.groupLessonId && setManageGroupLessonId(item.groupLessonId)}>Gestisci guida di gruppo</Button>
                               ) : (
@@ -5867,11 +5891,12 @@ export function AutoscuoleAgendaPage({
                       const top = offsetMinutes * PIXELS_PER_MINUTE;
                       const height = durationMinutes * PIXELS_PER_MINUTE;
                       const statusMeta = getStatusMeta(item.status, item, new Date(nowTick));
-                      const isExamDay = item.type === "esame";
+                      const isExamDay = isAnyExam(item.type);
                       const isGroupLessonDay = item.type === "group_lesson";
                       const isCompact = height <= 56;
                       const isTinyDay = height < AGENDA_TINY_BLOCK_PX;
-                      const licenseTag = licenseTagFor(item);
+                      const colorTag = licenseTagFor(item);
+                      const licenseTag = agendaShowLicense ? colorTag : null;
                       // In vista "colonne per Veicolo" il mezzo è già l'intestazione.
                       const vehicleLabelDay = showVehicleOnBlocks && !columnsByVehicle ? agendaVehicleLabel(item) : null;
                       const effMotoTypeDay = isGroupLessonDay ? (item.groupLessonMotoType ?? null) : (item.motoLessonType ?? null);
@@ -5890,8 +5915,20 @@ export function AutoscuoleAgendaPage({
                       // entrano: orario, patente/veicolo, colleghi, tipo moto, nota.
                       // La prima che non entra chiude la fila (mai righe a metà). Le
                       // altezze sono quelle delle righe qui sotto (leading-tight).
-                      const padYDay = isTinyDay ? 0 : height < 44 ? 6 : isCompact ? 12 : 16;
-                      const gapDay = isCompact ? 2 : 4;
+                      // Il veicolo ha una riga sua, prima della patente: se coi margini
+                      // normali non entrano tutte e due, il blocco usa quelli stretti; se
+                      // non basta, la patente va sulla riga dell'orario.
+                      const rowsNeedDay = (padY: number, gap: number, withLicense: boolean) =>
+                        padY +
+                        gap * (withLicense ? 3 : 2) +
+                        ((isCompact ? 12.5 : 13.75) + 13.75 + 12.5 + (withLicense ? 12.5 : 0)) * blockTextScale;
+                      const ownLicenseDay = !isCompact && Boolean(licenseTag);
+                      const snugDay =
+                        isCompact || (Boolean(vehicleLabelDay) && rowsNeedDay(16, 4, ownLicenseDay) > height + 0.5);
+                      const padYDay = isTinyDay ? 0 : height < 44 ? 6 : snugDay ? 12 : 16;
+                      const gapDay = snugDay ? 2 : 4;
+                      const showVehicleRowDay =
+                        Boolean(vehicleLabelDay) && rowsNeedDay(padYDay, gapDay, false) <= height + 0.5;
                       const availDay = height - padYDay + 0.5;
                       let usedDay = isCompact ? 12.5 : 13.75;
                       let rowsOpenDay = true;
@@ -5905,14 +5942,15 @@ export function AutoscuoleAgendaPage({
                         return true;
                       };
                       const showTimeDay = takeRowDay(true, 13.75);
-                      const wantsLicenseRowDay = !isCompact && Boolean(licenseTag || vehicleLabelDay);
-                      const showLicenseRowDay = takeRowDay(wantsLicenseRowDay, 12.5);
+                      if (showVehicleRowDay) takeRowDay(true, 12.5);
+                      const showLicenseRowDay =
+                        ownLicenseDay &&
+                        (!showVehicleRowDay || rowsNeedDay(padYDay, gapDay, true) <= height + 0.5) &&
+                        takeRowDay(true, 12.5);
                       const showSharedDay = takeRowDay(sharedWithDay.length > 0, 12.5);
                       const showMotoDay = takeRowDay(Boolean(motoTypeLabelDay), 16);
                       const noteFillLinesDay =
                         hasNotesDay && rowsOpenDay ? Math.max(0, Math.floor((availDay - usedDay - gapDay) / 13.75)) : 0;
-                      // Patente e veicolo senza riga propria stanno su quella dell'orario.
-                      const licenseInlineDay = !showLicenseRowDay;
                       const isPendingAction = pendingEventActionId === item.id;
                       const glTintDay = groupLessonTint(item);
                       // Guide normali: colore da criterio (durata/patente) + overrides
@@ -5922,7 +5960,7 @@ export function AutoscuoleAgendaPage({
                         !isExamDay &&
                         !isGroupLessonDay &&
                         !usesStatusTint(statusLcDay)
-                          ? guideBlockColorStyle(item, licenseTag)
+                          ? guideBlockColorStyle(item, colorTag)
                           : null;
                       const dayCardClass = isExamDay
                         ? "bg-[#F5F0FF] [--agenda-card-shadow:rgba(139,92,246,0.22)]"
@@ -5942,7 +5980,7 @@ export function AutoscuoleAgendaPage({
                               type="button"
                               className={cn(
                                 "agenda-card group absolute left-1 right-1 z-10 box-border flex flex-col rounded-[10px] text-left text-[11px] transition-[box-shadow,transform] duration-200 ease-out hover:-translate-y-0.5 hover:z-30",
-                                isTinyDay ? "px-1.5 py-0" : height < 44 ? "px-1.5 py-[3px]" : isCompact ? "p-1.5" : "p-2",
+                                isTinyDay ? "px-1.5 py-0" : height < 44 ? "px-1.5 py-[3px]" : isCompact ? "p-1.5" : snugDay ? "px-2 py-1.5" : "p-2",
                                 isPendingAction ? "pointer-events-none opacity-75" : "",
                                 dayCardClass,
                               )}
@@ -5961,7 +5999,7 @@ export function AutoscuoleAgendaPage({
                                 if (hasNotesDay) setHoveredNoteId((c) => (c === item.id ? null : c));
                               }}
                             >
-                              <div className={cn("flex h-full flex-col overflow-hidden", isCompact ? "gap-0.5" : "gap-1", !showTimeDay ? "justify-center" : "")}>
+                              <div className={cn("flex h-full flex-col overflow-hidden", snugDay ? "gap-0.5" : "gap-1", !showTimeDay ? "justify-center" : "")}>
                               {isPendingAction ? (
                                 <>
                                   <div className="flex items-center justify-between gap-2">
@@ -5983,21 +6021,18 @@ export function AutoscuoleAgendaPage({
                                     {formatTimeRange(start, end)}
                                     {!isCompact ? ` · ${Math.round(diffMinutes(end, start))}m` : ""}
                                     {!isExamDay && !isGroupLessonDay ? ` · ${item.type}` : ""}
-                                    {licenseInlineDay && licenseTag ? ` · ${licenseTag}` : ""}
-                                    {licenseInlineDay && vehicleLabelDay ? ` · ${vehicleLabelDay}` : ""}
+                                    {licenseTag && !showLicenseRowDay ? ` · ${licenseTag}` : ""}
+                                    {vehicleLabelDay && !showVehicleRowDay ? ` · ${vehicleLabelDay}` : ""}
                                   </div>
                                   ) : null}
-                                  {/* Il blocco da un'ora non ha posto per una riga in più:
-                                      il veicolo sta sulla riga della patente. */}
                                   {showLicenseRowDay ? (
                                     <div className={cn("shrink-0 truncate whitespace-nowrap text-[10px] leading-tight", isExamDay ? "text-violet-700" : "text-foreground/70")}>
-                                      {licenseTag ? <span className="font-semibold">Patente {licenseTag}</span> : null}
-                                      {licenseTag && vehicleLabelDay ? <span className="opacity-60"> · </span> : null}
-                                      {vehicleLabelDay ? (
-                                        <span className={cn("font-medium", isExamDay ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>
-                                          {vehicleLabelDay}
-                                        </span>
-                                      ) : null}
+                                      <span className="font-semibold">Patente {licenseTag}</span>
+                                    </div>
+                                  ) : null}
+                                  {showVehicleRowDay ? (
+                                    <div className={cn("shrink-0 truncate whitespace-nowrap text-[10px] font-medium leading-tight", isExamDay ? "text-violet-700/80" : "text-foreground/60")} data-agenda-vehicle>
+                                      {vehicleLabelDay}
                                     </div>
                                   ) : null}
                                   {/* REG-585: lo stesso blocco sta anche nella colonna dei colleghi. */}
@@ -6060,12 +6095,12 @@ export function AutoscuoleAgendaPage({
                             </div>
                             {!isGroupLessonDay && (
                               <div className="mt-3 grid grid-cols-2 gap-2">
-                                {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
-                                {!isProposalStatus(item) && <Button type="button" variant="outline" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
-                                <Button type="button" variant="outline" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
+                                {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "checked_in")}>Presente</Button>}
+                                {!isProposalStatus(item) && <Button type="button" variant="secondary" size="sm" disabled={!canUpdateStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "no_show")}>Assente</Button>}
+                                <Button type="button" variant="secondary" size="sm" disabled={!canCompleteStatus(item) || isPendingAction} onClick={() => handleStatusUpdate(item.id, "completed")}>Completa</Button>
                               </div>
                             )}
-                            {canRescheduleAppointment(item) && !isGroupLessonDay ? <Button type="button" variant="outline" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
+                            {canRescheduleAppointment(item) && !isGroupLessonDay ? <Button type="button" variant="secondary" size="sm" className="mt-2 w-full" disabled={isPendingAction} onClick={() => handleOpenEdit(item)}>Modifica</Button> : null}
                               {isGroupLessonDay ? (
                                 <Button type="button" size="sm" className="mt-1 w-full" disabled={isPendingAction} onClick={() => item.groupLessonId && setManageGroupLessonId(item.groupLessonId)}>Gestisci guida di gruppo</Button>
                               ) : (
@@ -6330,7 +6365,7 @@ export function AutoscuoleAgendaPage({
                 {conflictStep.freeCount > 0 ? (
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     disabled={creating}
                     onClick={() => handleConflictConfirm(true)}
                   >
@@ -6414,7 +6449,7 @@ export function AutoscuoleAgendaPage({
                 <span className="truncate text-[10.5px] font-medium text-[#929292]">Più guide in una volta sola</span>
               </span>
             </span>
-            <InlineToggle checked={multiMode} size="sm" />
+            <Toggle checked={multiMode} />
           </div>
 
           {!multiMode && (
@@ -6522,7 +6557,7 @@ export function AutoscuoleAgendaPage({
                 <button
                   type="button"
                   onClick={addEntry}
-                  className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-full border border-dashed border-[#dddddd] px-3 py-2 text-[12px] font-semibold text-[#555555] transition-colors hover:border-[#929292] hover:text-[#222222]"
+                  className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "w-full")}
                 >
                   <Plus className="size-3.5" />
                   Aggiungi guida
@@ -6985,7 +7020,7 @@ export function AutoscuoleAgendaPage({
           </p>
           <div className="flex flex-col gap-2 pt-2">
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               disabled={blockDeleting !== null}
               onClick={async () => {
@@ -7002,7 +7037,7 @@ export function AutoscuoleAgendaPage({
               Solo questo evento
             </Button>
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               className="text-red-600 border-red-200 hover:bg-red-50 hover:text-red-700"
               disabled={blockDeleting !== null}
@@ -7416,12 +7451,7 @@ export function AutoscuoleAgendaPage({
                       type="button"
                       onClick={() => setExamPanelBrowseOpen((v) => !v)}
                       disabled={examAddable.length === 0}
-                      className={cn(
-                        "inline-flex cursor-pointer select-none items-center gap-2 rounded-full border-[1.5px] px-[22px] py-[11px] text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                        examPanelBrowseOpen
-                          ? "border-[#222222] bg-[#f7f7f7] text-foreground"
-                          : "border-[#dddddd] text-foreground hover:border-[#222222] hover:bg-[#f7f7f7]",
-                      )}
+                      className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "h-12", examPanelBrowseOpen && "bg-[#e8e8e8]")}
                     >
                       <Plus className="size-4" strokeWidth={2} />
                       {examAddable.length > 0 ? `Sfoglia allievi · ${examAddable.length}` : "Tutti gli allievi aggiunti"}
@@ -7434,7 +7464,7 @@ export function AutoscuoleAgendaPage({
                         <button
                           type="button"
                           onClick={() => { setExamPanelBrowseOpen(false); setExamOutcomeOpen((v) => !v); }}
-                          className="ml-2 inline-flex cursor-pointer select-none items-center gap-[9px] rounded-full bg-[#222222] px-5 py-3 text-sm font-semibold text-white shadow-cta transition-colors hover:bg-black"
+                          className="ml-2 inline-flex cursor-pointer select-none items-center gap-[9px] rounded-full bg-brand px-5 py-3 text-sm font-semibold text-brand-on transition-colors hover:bg-brand-hover"
                         >
                           <Check className="size-4" strokeWidth={2.2} />
                           Registra esito
@@ -7446,7 +7476,7 @@ export function AutoscuoleAgendaPage({
                         <button
                           type="button"
                           onClick={() => { setExamPanelBrowseOpen(false); setExamOutcomeOpen((v) => !v); }}
-                          className="ml-2 inline-flex cursor-pointer select-none items-center gap-2 rounded-full border-[1.5px] border-[#dddddd] px-[22px] py-[11px] text-sm font-semibold text-[#6a6a6a] transition-colors hover:border-[#222222] hover:bg-[#f7f7f7]"
+                          className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "ml-2 h-12")}
                         >
                           <Check className="size-4 text-[#1a7f50]" strokeWidth={2.2} />
                           Esiti registrati
@@ -7590,7 +7620,7 @@ export function AutoscuoleAgendaPage({
                                 type="button"
                                 disabled={examPanelPending}
                                 onClick={() => setExamDraftStudentIds((prev) => (prev.includes(s.id) ? prev : [...prev, s.id]))}
-                                className="flex min-w-[88px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-full border-[1.5px] border-[#dddddd] px-3 py-1.5 text-[13px] font-semibold text-foreground transition-colors hover:border-[#222222] hover:bg-[#f7f7f7] disabled:opacity-50"
+                                className={buttonVariants({ variant: "secondary", size: "sm" })}
                               >
                                 <Plus className="size-3.5" strokeWidth={2} /> Aggiungi
                               </button>
@@ -7707,7 +7737,7 @@ export function AutoscuoleAgendaPage({
                       <button
                         type="button"
                         onClick={() => setExamForm((f) => ({ ...f, studentIds: [...f.studentIds, st.id] }))}
-                        className="flex min-w-[88px] shrink-0 cursor-pointer select-none items-center justify-center gap-1 rounded-full border-[1.5px] border-[#dddddd] px-3 py-1.5 text-[13px] font-semibold text-[#222222] transition-colors hover:border-[#222222] hover:bg-[#f7f7f7]"
+                        className={buttonVariants({ variant: "secondary", size: "sm" })}
                       >
                         <Plus className="size-3.5" strokeWidth={2} /> Aggiungi
                       </button>
@@ -7789,7 +7819,7 @@ export function AutoscuoleAgendaPage({
             onClick={() => setExamForm((f) => ({ ...f, timeSet: !f.timeSet }))}
           >
             <span className="text-[13px] font-medium text-[#555555]">{examForm.timeSet ? "Orario specificato" : "Orario da definire"}</span>
-            <InlineToggle checked={examForm.timeSet} size="sm" />
+            <Toggle checked={examForm.timeSet} />
           </div>
           {examForm.timeSet && (
             <DurationField
@@ -7865,12 +7895,7 @@ export function AutoscuoleAgendaPage({
               type="button"
               onClick={() => setExamBrowseOpen((v) => !v)}
               disabled={examAddableCount === 0}
-              className={cn(
-                "inline-flex cursor-pointer select-none items-center gap-2 self-start rounded-full border-[1.5px] px-[18px] py-[9px] text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-                examBrowseOpen
-                  ? "border-[#222222] bg-[#f7f7f7] text-[#222222]"
-                  : "border-[#dddddd] text-[#222222] hover:border-[#222222] hover:bg-[#f7f7f7]",
-              )}
+              className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "self-start", examBrowseOpen && "bg-[#e8e8e8]")}
             >
               <Plus className="size-4" strokeWidth={2} />
               {examAddableCount > 0 ? `Sfoglia allievi · ${examAddableCount}` : "Tutti gli allievi aggiunti"}
@@ -8029,7 +8054,7 @@ export function AutoscuoleAgendaPage({
                 onClick={() => setBlockForm((f) => ({ ...f, recurring: !f.recurring }))}
               >
                 <span className="text-[13px] font-medium text-[#555555]">Evento ricorrente</span>
-                <InlineToggle checked={blockForm.recurring} size="sm" />
+                <Toggle checked={blockForm.recurring} />
               </div>
               {blockForm.recurring && (
                 <div className="flex items-center gap-2">
@@ -8188,7 +8213,6 @@ export function AutoscuoleAgendaPage({
           <AlertDialogFooter>
             <AlertDialogCancel>Annulla</AlertDialogCancel>
             <AlertDialogAction
-              className="bg-[#222222] hover:bg-[#000000]"
               onClick={() => {
                 setPastConfirmOpen(false);
                 // REG-590: riprende il flusso da cui è partita la domanda.

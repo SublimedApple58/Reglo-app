@@ -4,10 +4,56 @@
 Nuovo tipo di evento in agenda: un blocco legato a un istruttore che occupa una
 fascia oraria e la rende **indisponibile in modo duro**. In quella fascia gli
 allievi non vedono slot prenotabili e non è possibile inserire guide, esami o
-guide di gruppo sovrapposte per quell'istruttore. Si crea **solo da web app**
-(titolare/segreteria) da due punti: il menu **＋** in alto a destra e il popover
-di **prenotazione veloce** (clic sulla colonna dell'istruttore). Ha durata
-(`DurationField`) e ricorrenza settimanale, niente allievi/argomento/note.
+guide di gruppo sovrapposte per quell'istruttore. Si crea dal web (Agenda v3:
+pill «Teoria» del pannello Nuovo, REG-1006) e dall'app (istruttore per sé, titolare per
+chiunque). Ha durata, ricorrenza settimanale e descrizione facoltativa.
+
+**Presenti (REG-1004)**: si segnano in creazione e nel pannello della lezione,
+e il QR del quiz in Aula li propone. Vedi `features/presenze-teoria.md`.
+
+## Tipo a sé (REG-1006, 27/12/2026)
+- **Agenda v3**: blocco lime tenue pieno col testo verde scuro del brand
+  (`.kTeoria`, variante C1 scelta da Tiziano), niente icone. Titolo «Lezione
+  teorica», sotto l'argomento (`.evTopic`), poi «orario · N presenti».
+  L'esame di teoria non ha più il libro (solo la tinta viola).
+- **Pannello Nuovo**: pill «Teoria» (Guida · Gruppo · Esame · Teoria · Blocco),
+  modulo unico `useNewTheory` (`NewOthers.tsx`): Quando + orario, Istruttore,
+  Argomento, Presenti, Nota, «Ripeti ogni settimana». «Lezione teorica» non è più
+  fra le scelte di Blocco.
+- **Pannello dedicato** `TheoryLessonPanel.tsx`: niente «Motivo». Quando +
+  blocco orario, Istruttore (cambiabile solo da titolare/admin), Argomento,
+  Presenti, Nota; tutto in attesa, scrive «Salva» (nera, spenta finché non cambi);
+  «Elimina lezione» secondario.
+- **Aspetto in agenda** (`.kTeoria`): righe diagonali lime sottilissime su lime
+  tenue, testo verde scuro, nessuna icona né bordo (variante B scelta da Tiziano
+  il 27/12), uguale in Giorno, Settimana e nei blocchi corti.
+- **Argomento** = CAPITOLO ministeriale (gli «argomenti» di Aula e sala quiz),
+  facoltativo e modificabile dopo: colonna `chapterId` → `QuizChapter`,
+  `onDelete SetNull` (solo i 25 capitoli con icona, fuori i demo). Icona = icona
+  3D del capitolo (`quizChapterIconSrc`), nuda. Sotto-pagina `theory-chapter.tsx`:
+  ricerca, «Nessun argomento», «Fatti di recente» (ultime lezioni dell'autoscuola
+  con argomento, max 5), «Tutti gli argomenti» (sottotitolo «Capitolo N»).
+  La colonna `topicId` (→ `QuizTheoryTopic`, primo giro sui temi) resta nel DB
+  ma non è più né scritta né letta.
+- **Motivo bloccato** (`theoryReasonChangeError`, `lib/autoscuole/theory-lesson-chapters.ts`):
+  una lezione non diventa un altro evento e un evento non diventa lezione.
+
+### API (web + app)
+- `GET /api/autoscuole/theory-lessons/chapters` (staff) → `{ recent, all }`, voci
+  `{ id, chapterNumber, title, lastLessonAt? }`.
+- `POST /api/autoscuole/instructor-blocks`: `chapterId?: uuid|null` (solo con
+  `reason: "theory_lesson"`, altrimenti 400).
+- `PATCH /api/autoscuole/instructor-blocks/[id]`: `chapterId?: uuid|null` (null
+  toglie), `instructorId?: uuid` (solo lezioni, solo titolare/admin, rifà i
+  conflitti sul nuovo istruttore); `reason` che cambia tipo → errore.
+- `GET /api/autoscuole/instructor-blocks`: ogni blocco ha `chapterId` e
+  `chapter { id, chapterNumber, description } | null`.
+- Bootstrap agenda (`instructorBlocks`): `chapterId`, `chapter { id,
+  chapterNumber, title } | null`, `presentCount` (presenze confermate).
+
+**Migrazioni** (additive): `20261227200000_theory_lesson_topic` (`topicId`, non
+più usata) e `20261227210000_theory_lesson_chapter` (`chapterId UUID` nullable +
+indice + FK `ON DELETE SET NULL`).
 
 ## Data model
 Riusa `AutoscuolaInstructorBlock` (stessa tabella di Malattia/Ferie/blocco
@@ -53,7 +99,7 @@ delete (istruttore solo i propri, titolare tutti). Esposto anche via
     generico.
 
 ## Colour palette (shared web ↔ mobile)
-Indaco: sfondo `#E6E9FF`, testo `#3730a3`, accento `#4F46E5`. Su **web** con
+(Storico: oggi web v3 e mobile sono neutri.) Indaco: sfondo `#E6E9FF`, testo `#3730a3`, accento `#4F46E5`. Su **web** con
 righe diagonali (hatch CSS, `repeating-linear-gradient`); su **mobile** tinta
 piena (RN non ha il pattern a righe). Distinta dalle tinte già in uso: esame
 `#F5F0FF`, gruppo auto `#ECFDF5`, gruppo moto `#FFEDD5`, blocco generico grigio.
@@ -70,3 +116,8 @@ piena (RN non ha il pattern a righe). Distinta dalle tinte già in uso: esame
   `features/instructor-hours.md`.
 - **Mobile** — visualizza e **crea** la teorica (istruttore per sé); vedi
   `reglo-mobile/docs/features/lezione-teorica.md`.
+
+## Lezioni di teoria v2 (29/12/2026)
+- Il blocco porta lo stato della lezione in Aula (`aulaStartedAt`, `aulaEndedAt`, `origin`, `topicSource`, `chapterSecs`, `aulaTopics`, `attendanceTakenAt`) e i «ci sarò» (`AutoscuolaTheoryRsvp`). In agenda il blocco dice «Teoria · N» con N = chi ha detto «ci sarò», finché non ci sono presenti.
+- `updateInstructorBlock` riallinea la lezione aperta in Aula (argomento e fine); `deleteInstructorBlock` la chiude.
+Dettagli: [lezioni-teoria-v2.md](lezioni-teoria-v2.md).

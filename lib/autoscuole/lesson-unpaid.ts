@@ -1,3 +1,4 @@
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
 /**
  * "Guida da pagare non saldata": definizione UNICA (REG-634).
  *
@@ -61,7 +62,7 @@ export const UNPAID_LESSON_SELECT = {
 } as const;
 
 /** Tipi che non usano mai crediti: posti in guida di gruppo ed esami. */
-const NO_CREDIT_TYPES = ["group_lesson", "esame"];
+const NO_CREDIT_TYPES: string[] = ["group_lesson", ...ANY_EXAM_TYPES];
 
 export function isCompanyManualMode(config: {
   enabled: boolean;

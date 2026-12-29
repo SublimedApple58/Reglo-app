@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Button } from "@/components/ui/button";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { cn } from "@/lib/utils";
@@ -60,11 +61,14 @@ export function RoundIcon({
   onClick,
   children,
   className,
+  disabled,
 }: {
   label: string;
   onClick: () => void;
   children: React.ReactNode;
   className?: string;
+  /** Spento davvero (niente fuoco né clic), non solo sbiadito. */
+  disabled?: boolean;
 }) {
   return (
     <button
@@ -72,8 +76,9 @@ export function RoundIcon({
       aria-label={label}
       title={label}
       onClick={onClick}
+      disabled={disabled}
       className={cn(
-        "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors duration-150 hover:bg-[#f7f7f7] active:scale-95",
+        "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-[background-color,opacity,transform] duration-150 hover:bg-[#f7f7f7] active:scale-95 disabled:pointer-events-none disabled:opacity-30",
         className,
       )}
     >
@@ -101,7 +106,10 @@ export const IcoCopy = ({ size = 18 }: { size?: number }) =>
 export const IcoChevL = ({ size = 18 }: { size?: number }) => svg(<path d="m15 18-6-6 6-6" />, size);
 export const IcoChevR = ({ size = 18 }: { size?: number }) => svg(<path d="m9 18 6-6-6-6" />, size);
 
-/** Comando a testo sottolineato delle righe (Modifica, Rimuovi…), coi tre puntini mentre lavora. */
+/** Il bersaglio resta alto 44: si allarga sopra e sotto senza spostare la riga. */
+export const ROW_LINK = "relative text-[14px] font-semibold leading-5 before:absolute before:-inset-x-2 before:-inset-y-3";
+
+/** Comando delle righe (Modifica, Rimuovi…): link sottolineato 14/600, come le Impostazioni account di Airbnb (Tiziano, 25/12/2026); coi tre puntini mentre lavora. */
 export function RowLink({
   children,
   onClick,
@@ -116,24 +124,9 @@ export function RowLink({
   disabled?: boolean;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      disabled={busy || disabled}
-      aria-busy={busy || undefined}
-      className={cn(
-        "relative shrink-0 cursor-pointer whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2 disabled:cursor-default",
-        disabled && !busy && "opacity-40",
-        className,
-      )}
-    >
-      <span className={busy ? "opacity-0" : undefined}>{children}</span>
-      {busy ? (
-        <span className="absolute inset-0 grid place-items-center">
-          <LoadingDots className="scale-[0.6]" />
-        </span>
-      ) : null}
-    </button>
+    <Button type="button" variant="link" size="bare" onClick={onClick} loading={busy} disabled={disabled} className={cn(ROW_LINK, className)}>
+      {children}
+    </Button>
   );
 }
 
@@ -150,8 +143,8 @@ export function SectionHead({ title, sub, action }: { title: string; sub?: strin
   );
 }
 
-/** Bottone secondario vero (bordo #222), come «Aggiungi malattia». */
-export function OutlineButton({
+/** Il `Button` secondario da 40 delle testate di sezione («Aggiungi malattia»). */
+export function SecondaryButton({
   children,
   onClick,
   className,
@@ -161,27 +154,18 @@ export function OutlineButton({
   className?: string;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98]${className ? ` ${className}` : ""}`}
-    >
+    <Button type="button" variant="secondary" size="sm" onClick={onClick} className={className}>
       {children}
-    </button>
+    </Button>
   );
 }
 
-/** CTA nera della testata («Aggiungi istruttore»). */
+/** CTA primaria della testata («Aggiungi istruttore»). */
 export function PrimaryButton({ children, onClick, testId }: { children: React.ReactNode; onClick: () => void; testId?: string }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      data-testid={testId}
-      className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] bg-[#222222] px-6 text-[16px] font-semibold text-white transition-[background-color,transform] duration-150 hover:bg-black active:scale-[0.98]"
-    >
+    <Button type="button" onClick={onClick} data-testid={testId}>
       {children}
-    </button>
+    </Button>
   );
 }
 

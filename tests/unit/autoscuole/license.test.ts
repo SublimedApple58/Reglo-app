@@ -273,9 +273,9 @@ describe("nomi delle due CQC (REG-766)", () => {
   });
 
   it("etichetta dei blocchi in agenda", () => {
-    expect(licenseBlockTag("B", "automatic")).toBe("B autom.");
-    expect(licenseBlockTag("CQC", "automatic")).toBe("CQC merci");
-    expect(licenseBlockTag("CQCP", "manual")).toBe("CQC persone");
+    expect(licenseBlockTag("B")).toBe("B");
+    expect(licenseBlockTag("CQC")).toBe("CQC merci");
+    expect(licenseBlockTag("CQCP")).toBe("CQC persone");
   });
 
   it("ogni categoria ha la sua etichetta nei selettori", () => {

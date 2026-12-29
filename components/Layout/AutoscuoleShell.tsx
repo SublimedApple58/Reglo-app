@@ -1,27 +1,34 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
+import { loadInstructorColors } from "@/components/ui/instructor-colors-store";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { rememberAppUrl } from "@/lib/ui/settings-return";
+import { PrefetchKind } from "next/dist/client/components/router-reducer/router-reducer-types";
+import {
+  goToSection,
+  mainReturn,
+  rememberMain,
+  restoreScroll,
+  SECTION_IN_MS,
+  SECTION_OUT_MS,
+  sectionArrived,
+  sectionKind,
+  usePendingSection,
+  useSettingsCover,
+  COVER_OUT_MS,
+  type SectionKind,
+} from "@/lib/ui/section-nav";
+import { SecondaryHeader } from "@/components/Layout/SecondaryHeader";
+import { SettingsPageSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
 import { useLocale } from "next-intl";
 import { useAtomValue, useSetAtom } from "jotai";
-import { Plus, Check, Menu } from "lucide-react";
+import { IconCheck, IconChevronDown, IconKey, IconNews, IconPlus, IconSchool, IconSpeakerphone, IconStar } from "@tabler/icons-react";
 
-// Icone del menu hamburger 1:1 dal proto (user-menu-dropdown)
-import {
-  BellProtoIcon,
-  ClockProtoIcon,
-  KeyProtoIcon,
-  GearProtoIcon,
-  HelpCircleProtoIcon,
-  LogoutProtoIcon,
-  StarProtoIcon,
-  UserProtoIcon,
-  UsersProtoIcon,
-} from "@/components/ui/proto-icons";
+import { LineIcon } from "@/components/ui/line-icon";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { MENU_CARD, MENU_ITEM, MENU_LINE, MENU_SEPARATOR, MENU_TITLE, MENU_TRANSITION } from "@/components/ui/v2/menu";
 
 import { companyAtom, companyListAtom, companyRefreshAtom } from "@/atoms/company.store";
 import { userSessionAtom } from "@/atoms/user.store";
@@ -63,25 +70,21 @@ import { LockedMenuItem } from "@/components/pages/Autoscuole/locked/LockedMenuI
 import { cn } from "@/lib/utils";
 import { StudentNameOrderProvider } from "@/components/pages/Autoscuole/student-name-order-context";
 
-// Sezione "Novità" del menu utente (riattivata 2026-07-21).
-const SHOW_NOVITA = true;
+// L'ultima novità già vista su questo dispositivo: spegne il puntino lime nel menu.
+const NOVITA_SEEN_KEY = "reglo-novita-seen";
 
 // Annuncio "Richieste agenda in pausa": compare una volta al primo accesso web
 // (titolari/segretarie). Bumpando questa chiave si ri-mostra a tutti.
 const AGENDA_PAUSE_NEWS_KEY = "reglo-news-seen:agenda-pausa-2026-07";
 
-function companyInitials(name: string | null | undefined) {
-  const trimmed = (name ?? "").trim();
-  if (!trimmed) return "R";
-  const words = trimmed.split(/\s+/).filter(Boolean);
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-}
-
 export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   const company = useAtomValue(companyAtom);
   const companyList = useAtomValue(companyListAtom);
   const setCompanyRefresh = useSetAtom(companyRefreshAtom);
+  // i colori degli istruttori per i volti, una volta per autoscuola
+  React.useEffect(() => {
+    if (company?.id) loadInstructorColors(company.id);
+  }, [company?.id]);
   const session = useAtomValue(userSessionAtom);
   const router = useRouter();
   const pathname = usePathname();
@@ -90,10 +93,62 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   // L'agenda è la landing (nessun ?tab) oltre che ?tab=agenda.
   const tabParam = searchParams.get("tab");
   const isAgenda = tabParam === "agenda" || (tabParam === null && /\/user\/autoscuole\/?$/.test(pathname ?? ""));
-  // «Fatto» delle Impostazioni torna qui (lib/ui/settings-return.ts)
+  // Sezioni secondarie: via la testata, resta solo «Fatto» (lib/ui/section-nav.ts).
+  // Durante il passaggio comanda la sezione chiesta: la testata cambia al tocco.
+  const locale = useLocale();
+  const home = `/${locale}/user/autoscuole`;
+  const search = searchParams.size ? `?${searchParams.toString()}` : "";
+  const urlKind = sectionKind(pathname ?? "", search);
+  const pendingSection = usePendingSection();
+  const secondary = (pendingSection?.kind ?? urlKind) === "secondary";
+  // Impostazioni: lo skeleton totale entra al tocco e copre il montaggio della pagina.
+  const cover = useSettingsCover();
+  const covered = cover !== null;
+  const coveredRef = React.useRef(covered);
+  coveredRef.current = covered;
+  const mainRef = React.useRef<HTMLElement>(null);
+  const shownKind = React.useRef<SectionKind>(urlKind);
+  React.useLayoutEffect(() => {
+    const arrived = sectionArrived(window.location.pathname, window.location.search);
+    const changed = shownKind.current !== urlKind;
+    shownKind.current = urlKind;
+    if (arrived) {
+      if (arrived.y) restoreScroll(arrived.y);
+      else window.scrollTo(0, 0);
+    }
+    // solo opacità, sul contenitore: niente si rimonta e niente si sposta
+    if ((arrived || changed) && !coveredRef.current)
+      mainRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: SECTION_IN_MS,
+        easing: "cubic-bezier(0.2, 0, 0, 1)",
+      });
+  }, [pathname, search, urlKind]);
+  // CTA nera nelle secondarie (globals.css): su <html> per pannelli e dialog, che stanno in un portale.
+  React.useLayoutEffect(() => {
+    document.documentElement.dataset.section = urlKind;
+    return () => {
+      delete document.documentElement.dataset.section;
+    };
+  }, [urlKind]);
   React.useEffect(() => {
-    rememberAppUrl(window.location.pathname, window.location.search);
-  }, [pathname, searchParams]);
+    rememberMain(window.location.pathname, window.location.search);
+  }, [pathname, search]);
+  // «Fatto» deve tornare subito: la schermata di partenza è già pronta.
+  React.useEffect(() => {
+    if (urlKind === "secondary") router.prefetch(mainReturn(home).href, { kind: PrefetchKind.FULL });
+  }, [urlKind, home, router]);
+  // Le secondarie si scaricano appena ci si avvicina al menu: al tocco sono già lì.
+  const warmSections = () => {
+    for (const path of ["?tab=settings", "/ore-guida", "/assistenza"])
+      router.prefetch(`${home}${path}`, { kind: PrefetchKind.FULL });
+    router.prefetch(`${home}/utenti`);
+    void import("@/components/pages/Autoscuole/AutoscuoleResourcesPage").catch(() => undefined);
+  };
+  const openSection = (path: string) => goToSection(router, `${home}${path}`);
+  const done = () => {
+    const back = mainReturn(home);
+    goToSection(router, back.href, back.y);
+  };
   const [agendaStoredMode, setAgendaStoredMode] = React.useState("instructor");
   React.useEffect(() => {
     if (!isAgenda) return;
@@ -106,7 +161,15 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     return () => { window.removeEventListener("storage", handler); clearInterval(interval); };
   }, [isAgenda]);
   const isWideLayout = isAgenda && agendaStoredMode !== "classic";
-  const [novitaEntry, setNovitaEntry] = React.useState<NovitaEntryKey | null>(null);
+  const [novitaEntry, setNovitaEntry] = React.useState<NovitaEntryKey | "list" | null>(null);
+  const [novitaSeen, setNovitaSeen] = React.useState(true);
+  React.useEffect(() => {
+    try {
+      setNovitaSeen(localStorage.getItem(NOVITA_SEEN_KEY) === NOVITA_ENTRIES[0].key);
+    } catch {
+      /* storage non disponibile: niente puntino */
+    }
+  }, []);
   const [comunicatoOpen, setComunicatoOpen] = React.useState(false);
   const [feedbackOpen, setFeedbackOpen] = React.useState(false);
   // Annuncio "Richieste agenda in pausa": null = chiuso, "splash" = auto-show al
@@ -224,11 +287,8 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
     [existingStudentsKey],
   );
 
-  const initials = companyInitials(company?.name);
-
   // Reglo Aula: spazio a parte (non una tab), dal menu. Stesso gate delle
   // azioni (`lib/aula/access.ts`): `aulaEnabled` + titolare/istruttore.
-  const locale = useLocale();
   const aulaHref = `/${locale}/aula`;
   const aulaRole = company?.autoscuolaRole ?? null;
   const aulaVisible =
@@ -241,10 +301,25 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
-      {/* Top nav 84px — logo sx, tri-tab centrale, avatar + hamburger dx */}
-      <header className="sticky top-0 z-30 h-16 w-full border-b border-[#EBEBEB] bg-white md:h-[84px]">
-        <div className="mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-stretch px-4 md:grid-cols-[1fr_auto_1fr] lg:px-10">
+    <div data-section={urlKind} className="flex min-h-screen flex-col bg-white">
+      {/* Testata 84 px — logo e autoscuola a sinistra, tab al centro, campanella e menu a destra.
+          Nelle sezioni secondarie sopra c'è `SecondaryHeader`; la fascia nel flusso resta uguale. */}
+      <header
+        className={cn(
+          "sticky top-0 z-30 h-16 w-full border-b bg-white transition-[border-color] duration-200 ease-v2 md:h-[84px]",
+          secondary ? "border-transparent" : "border-line",
+        )}
+      >
+        <SecondaryHeader shown={secondary} onDone={done} />
+        <div
+          aria-hidden={secondary}
+          inert={secondary}
+          className={cn(
+            "transition-opacity duration-200 ease-v2",
+            secondary && "pointer-events-none opacity-0",
+            "mx-auto grid h-full max-w-[1440px] grid-cols-[1fr_auto] items-stretch px-4 md:grid-cols-[1fr_auto_1fr] lg:px-10",
+          )}
+        >
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/user/autoscuole" className="flex items-center">
@@ -257,83 +332,43 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
               />
             </Link>
             {/* Nome dell'autoscuola → cambio autoscuola */}
-            <DropdownMenu>
+            <DropdownMenu animateOnHover={false}>
               <DropdownMenuTrigger asChild>
                 <button
                   type="button"
-                  className="ml-3.5 hidden h-[22px] max-w-[260px] cursor-pointer items-center truncate border-l border-[#DDDDDD] pl-4 text-[16px] font-normal text-[#6a6a6a] transition-colors hover:text-[#222222] md:flex"
+                  className="group ml-3.5 hidden h-[22px] max-w-[280px] cursor-pointer items-center gap-1 border-l border-line-strong pl-4 text-[16px] font-normal text-ink-2 transition-colors duration-200 ease-v2 hover:text-ink md:flex"
                 >
-                  {company?.name ?? "Autoscuola"}
+                  <span className="truncate">{company?.name ?? "Autoscuola"}</span>
+                  <IconChevronDown aria-hidden size={16} stroke={1.6} className="flex-none transition-transform duration-200 ease-v2 group-data-[state=open]:rotate-180" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                align="end"
-                sideOffset={10}
-                className="w-72 rounded-xl border-border p-4 text-center shadow-dropdown"
+                align="start"
+                sideOffset={14}
+                transition={MENU_TRANSITION}
+                className={cn(MENU_CARD, "w-80 origin-top-left")}
               >
-                <div className="mx-auto mb-2.5 flex h-16 w-16 items-center justify-center overflow-hidden rounded-full" style={company?.logoUrl ? undefined : { background: avatarTone(company?.name).bg, color: avatarTone(company?.name).fg }}>
-                  {company?.logoUrl ? (
-                    <Image
-                      src={company.logoUrl}
-                      alt={company.name ?? "Autoscuola"}
-                      width={64}
-                      height={64}
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <span className="text-xl font-medium tracking-[-0.5px]">{initials}</span>
-                  )}
-                </div>
-                <div className="mb-3 text-[17px] font-semibold text-foreground">
-                  {company?.name ?? "Reglo"}
-                </div>
-                <div className="-mx-2 mb-3 border-t border-[#ededed]" />
-                <div className="mb-2 text-left text-[14px] font-normal text-[#6a6a6a]">
-                  Le tue autoscuole
-                </div>
-                <div className="flex flex-col gap-1">
-                  {companyList.map((entry) => (
-                    <DropdownMenuItem
-                      key={entry.id}
-                      onClick={() => handleCompanySwitch(entry.id)}
-                      className="cursor-pointer gap-3 rounded-lg p-2"
-                    >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full" style={entry.logoUrl ? undefined : { background: avatarTone(entry.name).bg, color: avatarTone(entry.name).fg }}>
-                        {entry.logoUrl ? (
-                          <Image
-                            src={entry.logoUrl}
-                            alt={entry.name}
-                            width={36}
-                            height={36}
-                            className="h-full w-full object-cover"
-                          />
-                        ) : (
-                          <span className="text-xs font-medium">
-                            {companyInitials(entry.name)}
-                          </span>
-                        )}
-                      </div>
-                      <span className="flex-1 truncate text-left text-[15px] font-normal">
-                        {entry.name}
-                      </span>
-                      {entry.id === company?.id && <Check className="h-4 w-4 text-foreground" />}
-                    </DropdownMenuItem>
-                  ))}
+                <div className={MENU_TITLE}>Le tue autoscuole</div>
+                {companyList.map((entry) => (
                   <DropdownMenuItem
-                    className="cursor-pointer gap-3 rounded-lg p-2"
-                    onClick={() => router.push("/select-company")}
+                    key={entry.id}
+                    onClick={() => handleCompanySwitch(entry.id)}
+                    className={cn(MENU_ITEM, "h-14")}
                   >
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#DDDDDD] bg-white">
-                      <Plus className="h-4 w-4 text-foreground" />
-                    </div>
-                    <span className="flex-1 truncate text-left text-[15px] font-normal text-[#6a6a6a]">
-                      Nuova autoscuola
+                    <NameAvatar name={entry.name} src={entry.logoUrl} size={32} />
+                    <span className={cn("flex-1 truncate text-left", entry.id === company?.id && "font-medium")}>
+                      {entry.name}
                     </span>
+                    {entry.id === company?.id && <IconCheck aria-hidden size={20} stroke={1.8} className="flex-none text-ink" />}
                   </DropdownMenuItem>
-                </div>
+                ))}
+                <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                <DropdownMenuItem className={MENU_ITEM} onClick={() => router.push("/select-company")}>
+                  <IconPlus aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                  <span className="flex-1 truncate text-left">Nuova autoscuola</span>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-
           </div>
 
           {/* Tab centrali */}
@@ -341,11 +376,11 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
             {shellActive && <AutoscuoleNav />}
           </div>
 
-          {/* Avatar sede + hamburger */}
+          {/* Campanella + menu */}
           <div className="flex items-center justify-end gap-3">
-            {/* Campanella notifiche titolare (annullamenti allievi) */}
+            {/* Campanella notifiche titolare (annullamenti allievi, consorzio) */}
             {shellActive && <OwnerNotificationsBell />}
-            {/* Hamburger → menu sezioni secondarie.
+            {/* Menu → sezioni secondarie.
 
                 `modal={false}` non è un dettaglio: da modale, Radix mette
                 `pointer-events: none` sul body e lascia vivo solo il proprio
@@ -356,234 +391,152 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
             {session ? (
               <DropdownMenu
                 modal={false}
+                animateOnHover={false}
                 onOpenChange={(open) => {
-                  if (open && aulaVisible) router.prefetch(aulaHref);
+                  if (!open) return;
+                  if (aulaVisible) router.prefetch(aulaHref);
+                  warmSections();
                 }}
               >
                 <DropdownMenuTrigger asChild>
+                  {/* Il tondo con le iniziali dell'autoscuola di sempre (Tiziano, 24/12/2026: la capsula
+                      con hamburger e volto non gli piaceva), con la tinta viva del DS v2 */}
                   <button
                     type="button"
-                    className="relative flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[15px] font-medium transition-[filter] hover:brightness-95"
-                    style={{ background: avatarTone(company?.name).bg, color: avatarTone(company?.name).fg }}
+                    className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-[filter,transform] duration-200 ease-v2 hover:brightness-95 active:scale-[0.96]"
                     aria-label="Menu"
+                    onPointerEnter={warmSections}
                   >
-                    {initials}
+                    <NameAvatar name={company?.name} size={40} />
                     {supportUnread > 0 && (
-                      <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full border-2 border-white bg-[#222222]" />
+                      <span className="absolute right-0 top-0 h-2.5 w-2.5 rounded-full bg-ink ring-2 ring-white" />
                     )}
                   </button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent
                   align="end"
                   sideOffset={10}
-                  className="w-72 rounded-xl border-border p-2 shadow-dropdown"
+                  transition={MENU_TRANSITION}
+                  className={cn(MENU_CARD, "w-[300px] origin-top-right")}
                 >
+                  {/* Quattro gruppi, come il menu del profilo di Airbnb (Tiziano, 24/12/2026).
+                      1. Gli strumenti di ogni giorno. */}
                   {aulaVisible ? (
-                    <>
-                      <DropdownMenuItem
-                        onSelect={() => {
-                          rememberAulaReturn();
-                          crossfadeTo(() => router.push(aulaHref));
-                        }}
-                        className="cursor-pointer gap-3 rounded-lg px-3 py-2"
-                      >
-                        <Image
-                          src="/images/nav/aula-3d.png"
-                          alt=""
-                          width={28}
-                          height={28}
-                          className="-my-0.5 block h-7 w-7 object-contain"
-                        />
-                        <span className="text-[15px] font-normal">Reglo Aula</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
-                    </>
-                  ) : null}
                   <DropdownMenuItem
-                    onClick={() => router.push("/user/autoscuole?tab=settings")}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
+                    onSelect={() => {
+                      rememberAulaReturn();
+                      crossfadeTo(() => router.push(aulaHref));
+                    }}
+                    className={MENU_ITEM}
                   >
-                    <GearProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-normal">Impostazioni dell&apos;account</span>
+                    <IconSchool aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                    <span>Reglo Aula</span>
+                  </DropdownMenuItem>
+                  ) : null}
+                  {!secretaryOnly &&
+                    (affiliateReduced ? (
+                      <LockedMenuItem feature="oreGuida" icon={<LineIcon name="clock" size={22} />} />
+                    ) : (
+                      <DropdownMenuItem onClick={() => openSection("/ore-guida")} className={MENU_ITEM}>
+                        <LineIcon name="clock" size={22} />
+                        <span>Ore guida</span>
+                      </DropdownMenuItem>
+                    ))}
+                  {!secretaryOnly &&
+                    (affiliateReduced ? (
+                      <LockedMenuItem feature="comunicato" icon={<IconSpeakerphone aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />} />
+                    ) : (
+                      <DropdownMenuItem onClick={() => setComunicatoOpen(true)} className={MENU_ITEM}>
+                        <IconSpeakerphone aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                        <span>Invia comunicato</span>
+                      </DropdownMenuItem>
+                    ))}
+                  {aulaVisible || !secretaryOnly ? <DropdownMenuSeparator className={MENU_LINE} /> : null}
+                  {/* 2. Come è fatta l'autoscuola e chi ci lavora. */}
+                  <DropdownMenuItem onClick={() => openSection("?tab=settings")} className={MENU_ITEM}>
+                    <LineIcon name="sliders" size={22} />
+                    <span>Impostazioni dell&apos;account</span>
                   </DropdownMenuItem>
                   {affiliateReduced ? (
-                    <LockedMenuItem
-                      feature="utenti"
-                      icon={<UsersProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                    />
+                    <LockedMenuItem feature="utenti" icon={<LineIcon name="people" size={22} />} />
                   ) : (
-                    <DropdownMenuItem
-                      onClick={() => router.push("/admin/users")}
-                      className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                    >
-                      <UsersProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                      <span className="text-[15px] font-normal">Utenti</span>
+                    <DropdownMenuItem onClick={() => openSection("/utenti")} className={MENU_ITEM}>
+                      <LineIcon name="people" size={22} />
+                      <span>Utenti</span>
                     </DropdownMenuItem>
                   )}
                   {/* "Chiave di accesso" esiste solo nella vista ridotta: la
                       funzione non c'è ancora nell'app, nel prototipo è una
                       voce bloccata e Tiziano ha chiesto di tenerla (25/09). */}
                   {affiliateReduced ? (
-                    <LockedMenuItem
-                      feature="chiave"
-                      icon={<KeyProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                    />
+                    <LockedMenuItem feature="chiave" icon={<IconKey aria-hidden size={22} stroke={1.6} />} />
                   ) : null}
-                  {!secretaryOnly &&
-                    (affiliateReduced ? (
-                      <LockedMenuItem
-                        feature="oreGuida"
-                        icon={<ClockProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                      />
-                    ) : (
-                      <DropdownMenuItem
-                        onClick={() => router.push("/user/autoscuole/ore-guida")}
-                        className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                      >
-                        <ClockProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        <span className="text-[15px] font-normal">Ore guida</span>
-                      </DropdownMenuItem>
-                    ))}
-                  {!secretaryOnly &&
-                    (affiliateReduced ? (
-                      <LockedMenuItem
-                        feature="comunicato"
-                        icon={<BellProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                      />
-                    ) : (
-                      <DropdownMenuItem
-                        onClick={() => setComunicatoOpen(true)}
-                        className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                      >
-                        <BellProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                        <span className="text-[15px] font-normal">Invia comunicato</span>
-                      </DropdownMenuItem>
-                    ))}
+                  <DropdownMenuSeparator className={MENU_LINE} />
+                  {/* 3. Reglo: cosa c'è di nuovo, aiuto, un parere. */}
                   <DropdownMenuItem
-                    onClick={() => router.push("/user/autoscuole/assistenza")}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
+                    onClick={() => {
+                      setNovitaSeen(true);
+                      try {
+                        localStorage.setItem(NOVITA_SEEN_KEY, NOVITA_ENTRIES[0].key);
+                      } catch {
+                        /* storage non disponibile: il puntino torna */
+                      }
+                      setNovitaEntry("list");
+                    }}
+                    className={MENU_ITEM}
                   >
-                    <HelpCircleProtoIcon className="h-[18px] w-[18px]" />
-                    <span className="text-[15px] font-normal">Centro assistenza</span>
+                    <IconNews aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                    <span className="flex-1 text-left">Novità</span>
+                    {novitaSeen ? null : <span role="status" aria-label="C'è una novità" className="size-2 flex-none rounded-full bg-brand" />}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => openSection("/assistenza")} className={MENU_ITEM}>
+                    <LineIcon name="chatDots" size={22} />
+                    <span className="flex-1 text-left">Centro assistenza</span>
                     {supportUnread > 0 && (
-                      <span className="ml-auto flex h-5 min-w-5 items-center justify-center rounded-full bg-brand px-1.5 text-[12px] font-semibold text-[#222222]">
-                        {supportUnread > 9 ? "9+" : supportUnread}
+                      <span className="text-t-meta tabular-nums text-ink">
+                        {supportUnread > 9 ? "9+" : supportUnread} da leggere
                       </span>
                     )}
                   </DropdownMenuItem>
                   {affiliateReduced ? (
-                    <LockedMenuItem
-                      feature="feedback"
-                      icon={<StarProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />}
-                    />
+                    <LockedMenuItem feature="feedback" icon={<IconStar aria-hidden size={22} stroke={1.6} />} />
                   ) : (
-                    <DropdownMenuItem
-                      onClick={() => setFeedbackOpen(true)}
-                      className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                    >
-                      <StarProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                      <span className="text-[15px] font-normal">Lascia un feedback</span>
+                    <DropdownMenuItem onClick={() => setFeedbackOpen(true)} className={MENU_ITEM}>
+                      <IconStar aria-hidden size={22} stroke={1.6} className="flex-none text-ink" />
+                      <span>Lascia un feedback</span>
                     </DropdownMenuItem>
                   )}
-                  <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
-                  {/*
-                    Teaser di chiusura del menu. **Sono due, e si scambiano.**
-
-                    Nel prototipo il referral sta in `sc-if oreUnlocked` e il
-                    boost in `sc-if menuLocked`: chi Reglo non ce l'ha non vede
-                    "guadagna il 10%" — che presuppone di essere già cliente —
-                    ma l'invito a scoprire cosa si sta perdendo. Sostituirlo per
-                    tutti toglierebbe il referral alle autoscuole clienti, che
-                    nel prototipo lo tengono.
-                  */}
+                  {/* Solo per la consorziata senza Reglo: l'invito ad attivarlo. */}
                   {affiliateReduced ? (
-                    <a
-                      href={ATTIVA_REGLO_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="flex cursor-pointer items-center justify-between gap-3.5 rounded-lg px-3 py-2.5 text-left transition-colors hover:bg-[#f7f7f7]"
-                    >
-                      <div className="min-w-0 flex-1 text-left">
-                        <div className="mb-1 whitespace-nowrap text-[15px] font-semibold text-foreground">
-                          Dai un boost all&apos;autoscuola!
+                    <>
+                      <DropdownMenuSeparator className={MENU_LINE} />
+                      <a
+                        href={ATTIVA_REGLO_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex cursor-pointer items-center justify-between gap-3.5 px-[18px] py-3 text-left transition-colors duration-200 ease-v2 hover:bg-tile"
+                      >
+                        <div className="min-w-0 flex-1 text-left">
+                          <div className="text-t-row text-ink">Dai un boost all&apos;autoscuola!</div>
+                          <div className="mt-0.5 text-[13px] leading-[18px] text-ink-2">
+                            Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai perdendo.
+                          </div>
                         </div>
-                        <div className="text-[13px] font-normal leading-[1.45] text-[#6a6a6a]">
-                          Agenda che si riempie da sola, zero telefonate. Guarda cosa ti stai
-                          perdendo.
-                        </div>
-                      </div>
-                      <Image
-                        src="/images/menu/dai-un-boost.png"
-                        alt=""
-                        width={72}
-                        height={72}
-                        className="h-[72px] w-[72px] shrink-0 self-center object-contain"
-                      />
-                    </a>
-                  ) : (
-                    <div className="flex cursor-default items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left">
-                      <div className="min-w-0 flex-1 text-left">
-                        <div className="mb-0.5 text-[15px] font-semibold text-foreground">
-                          Inizia a guadagnare
-                        </div>
-                        <div className="text-[13px] font-normal leading-snug text-[#6a6a6a]">
-                          Fai conoscere Reglo ad un&apos;altra autoscuola e ricevi il 10%.
-                        </div>
-                      </div>
-                      <Image
-                        src="/images/menu/inizia-guadagnare.png"
-                        alt=""
-                        width={64}
-                        height={64}
-                        className="h-16 w-16 shrink-0 object-contain"
-                      />
-                    </div>
-                  )}
-                  {/* Novità: timeline changelog — nascosta temporaneamente (2026-07-12,
-                      richiesta utente); per riattivarla rimetti SHOW_NOVITA a true. */}
-                  {SHOW_NOVITA && (
-                  <>
-                  <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
-                  <div className="px-3 pb-1 pt-1.5">
-                    <div className="mb-2.5 text-left text-[14px] font-normal text-[#6a6a6a]">
-                      Novità
-                    </div>
-                    <div className="relative flex flex-col">
-                      <div className="absolute bottom-[15px] left-[6px] top-[15px] w-0 border-l-[1.5px] border-dotted border-[#d4d4d4]" />
-                      {NOVITA_ENTRIES.map((item) => (
-                        <DropdownMenuItem
-                          key={item.key}
-                          onClick={() =>
-                            item.key === "agenda-pausa"
-                              ? setAgendaNewsView("splash")
-                              : setNovitaEntry(item.key)
-                          }
-                          className="-mx-1.5 flex cursor-pointer items-start gap-3 rounded-[9px] px-1.5 py-[7px]"
-                        >
-                          <span
-                            className={cn(
-                              "relative z-[1] mt-0.5 h-[13px] w-[13px] shrink-0 rounded-full border-2",
-                              item.latest
-                                ? "border-brand bg-brand"
-                                : "border-[#c4c4c4] bg-white",
-                            )}
-                          />
-                          <span className="text-left text-[14px] font-normal leading-tight text-foreground">
-                            {item.title}
-                          </span>
-                        </DropdownMenuItem>
-                      ))}
-                    </div>
-                  </div>
-                  </>
-                  )}
-                  <DropdownMenuSeparator className="my-2 bg-[#ededed]" />
-                  <DropdownMenuItem
-                    onClick={() => signOutUser()}
-                    className="cursor-pointer gap-3 rounded-lg px-3 py-2.5"
-                  >
-                    <LogoutProtoIcon className="h-[18px] w-[18px]" strokeWidth={1.8} />
-                    <span className="text-[15px] font-normal">Esci</span>
+                        <Image
+                          src="/images/menu/dai-un-boost.png"
+                          alt=""
+                          width={64}
+                          height={64}
+                          className="size-16 shrink-0 self-center object-contain"
+                        />
+                      </a>
+                    </>
+                  ) : null}
+                  <DropdownMenuSeparator className={MENU_LINE} />
+                  {/* 4. Uscire, da solo in fondo. */}
+                  <DropdownMenuItem onClick={() => signOutUser()} className={MENU_ITEM}>
+                    <LineIcon name="logout" size={22} />
+                    <span>Esci</span>
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -593,15 +546,51 @@ export function AutoscuoleShell({ children }: { children: React.ReactNode }) {
       </header>
 
       {/* Main content */}
-      <main className={`mx-auto flex w-full min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-6 md:pb-10 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-12 ${isWideLayout ? "max-w-[1920px]" : "max-w-[1440px]"}`}>
+      <main
+        ref={mainRef}
+        style={pendingSection && !covered ? { opacity: 0, transition: `opacity ${SECTION_OUT_MS}ms cubic-bezier(0.2, 0, 0, 1)` } : undefined}
+        className={cn(
+          "mx-auto flex w-full min-w-0 flex-1 flex-col gap-6 px-4 pt-5 pb-[calc(88px+env(safe-area-inset-bottom))] md:pt-6 md:pb-10 lg:gap-8 lg:px-10 lg:pt-8 lg:pb-12",
+          // 13 = quanto la barra secondaria sporge dalla fascia nel flusso; 28 sotto il filo
+          secondary && !pendingSection && "md:pt-[41px] lg:pt-[41px]",
+          isWideLayout ? "max-w-[1920px]" : "max-w-[1440px]",
+        )}
+      >
         <StudentNameOrderProvider>{children}</StudentNameOrderProvider>
       </main>
 
+      {cover ? (
+        <div
+          aria-hidden
+          data-testid="settings-cover"
+          className="fixed inset-0 z-[25] animate-[v2-reveal_110ms_cubic-bezier(0.2,0,0,1)_both]"
+        >
+          <div
+            style={{
+              opacity: cover.leaving ? 0 : 1,
+              transition: `opacity ${COVER_OUT_MS}ms cubic-bezier(0.25,0.1,0.25,1)`,
+              pointerEvents: cover.leaving ? "none" : undefined,
+            }}
+          >
+            <SettingsPageSkeleton pane={cover.pane} />
+          </div>
+        </div>
+      ) : null}
+
       {/* Tab bar in basso sotto md (design-system §8b) */}
-      {shellActive && <AutoscuoleNav variant="bottom" />}
+      {shellActive && <AutoscuoleNav variant="bottom" hidden={secondary} />}
 
       {/* Dialog dal menu hamburger */}
-      <NovitaDialog entry={novitaEntry} onClose={() => setNovitaEntry(null)} />
+      <NovitaDialog
+        entry={novitaEntry}
+        onEntry={(key) => {
+          if (key === "agenda-pausa") {
+            setNovitaEntry(null);
+            setAgendaNewsView("splash");
+          } else setNovitaEntry(key);
+        }}
+        onClose={() => setNovitaEntry(null)}
+      />
       <AgendaPauseNewsDialog
         open={agendaNewsView !== null}
         startWith={agendaNewsView ?? "splash"}

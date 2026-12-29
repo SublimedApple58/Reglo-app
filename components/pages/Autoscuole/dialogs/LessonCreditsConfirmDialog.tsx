@@ -67,7 +67,7 @@ export function useLessonCreditsConfirm() {
         </div>
         <AlertDialogFooter className="mt-2">
           <AlertDialogCancel onClick={() => close(false)}>Annulla</AlertDialogCancel>
-          <AlertDialogAction className="bg-[#222222] hover:bg-[#000000]" onClick={() => close(true)}>
+          <AlertDialogAction onClick={() => close(true)}>
             Prenota comunque
           </AlertDialogAction>
         </AlertDialogFooter>

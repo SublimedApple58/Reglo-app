@@ -18,7 +18,7 @@ const shot = async (page: Page, name: string) => {
 
 test("mappa live: una sede e i luoghi col loro segnaposto", async ({ page }) => {
   await page.goto("/it/user/autoscuole/road");
-  const map = page.getByTestId("road-live-map");
+  const map = page.getByTestId("road-map");
   await expect(map).toBeVisible({ timeout: 60_000 });
   const live = await page.evaluate(async () => (await fetch("/api/autoscuole/road/live", { cache: "no-store" })).json());
   const places = (live.data?.places ?? []) as Array<{ name: string }>;
@@ -26,7 +26,6 @@ test("mappa live: una sede e i luoghi col loro segnaposto", async ({ page }) => 
   await expect(map.locator(".road-sede")).toHaveCount(live.data?.base ? 1 : 0, { timeout: 30_000 });
   await expect(map.locator(".road-luogo")).toHaveCount(places.length, { timeout: 30_000 });
   for (const p of places) await expect(map.locator(".road-luogo", { hasText: p.name })).toHaveCount(1);
-  if (places.length) await expect(map.getByText("Luogo", { exact: true })).toBeVisible();
 
   // Allontana finché sede e luoghi stanno insieme nell'inquadratura.
   for (let i = 0; i < 2; i++) await page.getByRole("button", { name: "Allontana" }).click();
@@ -40,9 +39,7 @@ test("dettaglio guida: la partenza non è la sede", async ({ page }) => {
   const item = (res.data?.items ?? []).find((i: { distanceMeters?: number | null }) => (i.distanceMeters ?? 0) > 200);
   test.skip(!item, "nessuna guida registrata su staging");
   await page.goto(`/it/user/autoscuole/road/${item.id}?from=history`);
-  const start = page.locator(".road-start-lab");
-  await expect(start).toBeVisible({ timeout: 60_000 });
-  await expect(start).toContainText("Partenza");
+  await expect(page.locator(".road-start")).toBeVisible({ timeout: 60_000 });
   await expect(page.locator(".road-sede")).toHaveCount(0);
   await page.waitForTimeout(2_000);
   await shot(page, "06-web-dettaglio-partenza");

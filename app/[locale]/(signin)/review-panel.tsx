@@ -86,7 +86,7 @@ const ReviewPanel = () => {
   // v2 (Airbnb): foto col raggio unico e UNA card bianca sopra, niente
   // riquadro vetro con dentro altri riquadri.
   return (
-    <div className="relative flex-1 overflow-hidden rounded-[var(--radius)] bg-[#222222]">
+    <div className="relative flex-1 overflow-hidden rounded-hero bg-[#222222]">
       <Image
         src="/images/auth/login-hero.jpg"
         alt="Il team di un'autoscuola al lavoro con Reglo"
@@ -111,7 +111,7 @@ const ReviewPanel = () => {
           pausedRef.current = false;
         }}
         onClick={() => goTo((index + 1) % REVIEWS.length)}
-        className="absolute bottom-8 left-1/2 flex min-h-[208px] w-[440px] max-w-[calc(100%-64px)] -translate-x-1/2 cursor-pointer flex-col rounded-[var(--radius)] bg-white px-6 pb-5 pt-6 shadow-[0_6px_20px_rgba(0,0,0,0.2)]"
+        className="absolute bottom-8 left-1/2 flex min-h-[208px] w-[440px] max-w-[calc(100%-64px)] -translate-x-1/2 cursor-pointer flex-col rounded-card bg-white px-6 pb-5 pt-6 shadow-[var(--shadow-float)]"
       >
         <div className="flex gap-[3px]" aria-label="5 stelle su 5">
           <Star />

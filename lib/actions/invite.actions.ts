@@ -1,6 +1,7 @@
 'use server';
 
 import { auth, signIn } from '@/auth';
+import { getActiveCompanyContext } from '@/lib/company-context';
 import { prisma } from '@/db/prisma';
 import { sendCompanyInviteEmail } from '@/email';
 import { routing } from '@/i18n/routing';
@@ -31,7 +32,8 @@ export async function createCompanyInvite(
   try {
     const payload = createCompanyInviteSchema.parse(input);
     const session = await auth();
-    const userId = session?.user?.id;
+    // App del titolare (piano mobile titolare/001 fase 7): niente cookie, l'utente arriva dal token dell'app.
+    const userId = session?.user?.id ?? (await getActiveCompanyContext().catch(() => null))?.membership.userId;
 
     if (!userId) {
       throw new Error('User is not authenticated');
@@ -186,7 +188,7 @@ export async function cancelCompanyInvite(
   try {
     const payload = cancelCompanyInviteSchema.parse(input);
     const session = await auth();
-    const userId = session?.user?.id;
+    const userId = session?.user?.id ?? (await getActiveCompanyContext().catch(() => null))?.membership.userId;
 
     if (!userId) {
       throw new Error('User is not authenticated');

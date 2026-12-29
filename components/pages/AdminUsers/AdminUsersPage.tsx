@@ -1,13 +1,19 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
 import React from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
-import { FadeIn } from "@/components/ui/fade-in";
-import { PageHeader } from "@/components/ui/page-header";
+import { ExpandingSearch } from "@/components/ui/expanding-search";
+import { LineIcon } from "@/components/ui/line-icon";
+import { DataBody, DataList, DataRow, DataTable, PersonCell } from "@/components/ui/v2/data";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { CloseGlyph, EmptyState } from "@/components/ui/v2";
+import { IcoDots, IconBtn } from "@/components/agenda-v3/kit";
+import { UserFilters, type UserSort } from "@/components/pages/AdminUsers/UserFilters";
+import { MENU_CARD, MENU_ITEM, MENU_SEPARATOR } from "@/components/ui/v2/menu";
+import { IconChevronLeft, IconChevronRight, IconPlus } from "@tabler/icons-react";
 import { DetailPanel } from "@/components/ui/detail-panel";
 import { AdminUsersInviteDialog } from "@/components/pages/AdminUsers/AdminUsersInviteDialog";
 import { AdminUsersCreateDialog } from "@/components/pages/AdminUsers/AdminUsersCreateDialog";
@@ -22,22 +28,8 @@ import {
   resendCompanyInvite,
 } from "@/lib/actions/invite.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { LoadingDots } from "@/components/ui/loading-dots";
-import { UserPhotoCircle } from "@/components/ui/user-photo";
 import { cn } from "@/lib/utils";
-import {
-  ArrowDownAZ,
-  Bell,
-  ChevronLeft,
-  ChevronRight,
-  ListFilter,
-  MailPlus,
-  MoreHorizontal,
-  Search,
-  Trash2,
-  UserPlus,
-  X,
-} from "lucide-react";
+import { Bell } from "lucide-react";
 import { TRANSMISSION_LABELS, type Transmission } from "@/lib/autoscuole/license";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -113,47 +105,12 @@ const ROLE_OPTIONS: AutoscuolaRole[] = [
   "STUDENT",
 ];
 
-const AVATAR_COLORS = ["#222222", "#3f3f3f", "#6a6a6a", "#460479", "#428bff", "#1a7f50", "#c13515", "#b45309"];
 
 
 
-const initialsOf = (name: string) => {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return "U";
-  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-  return `${parts[0].charAt(0)}${parts[parts.length - 1].charAt(0)}`.toUpperCase();
-};
-
-function RolePill({ role }: { role: AutoscuolaRole }) {
-  const isStudent = role === "STUDENT";
-  return (
-    <span
-      className={cn(
-        "whitespace-nowrap rounded-[20px] border px-2.5 py-[3px] text-xs font-semibold",
-        isStudent
-          ? "border-[#e5e5e5] bg-[#f7f7f7] text-[#6a6a6a]"
-          : "border-[#d4d4d4] bg-[#f0f0f0] text-navy-900",
-      )}
-    >
-      {ROLE_LABELS[role]}
-    </span>
-  );
-}
-
-function StatusPill({ status }: { status: "active" | "invited" }) {
-  return status === "active" ? (
-    <span className="whitespace-nowrap rounded-[20px] border border-[#c5e8d4] bg-[#f0faf4] px-2.5 py-[3px] text-xs font-semibold text-[#1a7f50]">
-      Attivo
-    </span>
-  ) : (
-    <span className="whitespace-nowrap rounded-[20px] border border-[#f0e060] bg-[#fffce0] px-2.5 py-[3px] text-xs font-semibold text-[#7a6a00]">
-      Invitato
-    </span>
-  );
-}
 
 const panelInputClass =
-  "w-full rounded-[14px] border-0 bg-white px-3.5 py-2.5 text-sm font-medium text-foreground shadow-clay-sink outline-none transition focus:shadow-clay-focus";
+  "h-12 w-full rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] text-ink outline-none transition-colors duration-150 hover:border-ink focus:border-ink";
 
 // ─── Main component ──────────────────────────────────────────────────────────
 
@@ -172,7 +129,7 @@ export function AdminUsersPage({
   total: number;
   initialQuery: string;
   roleFilter: AutoscuolaRole | null;
-  sort: "recent" | "name";
+  sort: UserSort;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -231,6 +188,15 @@ export function AdminUsersPage({
     });
   };
 
+  // Ricerca mentre si scrive (350 ms dopo l'ultimo tasto), come le liste v2
+  const submitRef = React.useRef(submitSearch);
+  submitRef.current = submitSearch;
+  React.useEffect(() => {
+    if (searchValue.trim() === (initialQuery ?? "").trim()) return;
+    const t = window.setTimeout(() => submitRef.current(), 350);
+    return () => window.clearTimeout(t);
+  }, [searchValue, initialQuery]);
+
   const closeSearch = () => {
     setSearchOpen(false);
     setSearchValue("");
@@ -250,10 +216,10 @@ export function AdminUsersPage({
     });
   };
 
-  const toggleSort = () => {
+  const setSort = (next: UserSort) => {
     pushParams((params) => {
-      if (sort === "name") params.delete("sort");
-      else params.set("sort", "name");
+      if (next === "name") params.set("sort", "name");
+      else params.delete("sort");
       params.set("page", "1");
     });
   };
@@ -277,257 +243,152 @@ export function AdminUsersPage({
     });
   }, [users]);
 
+  const searching = searchOpen || searchValue.length > 0;
+  const invited = users.filter((u) => u.status === "invited").length;
+  // niente colonna vuota (es. filtro «Istruttore»)
+  const anyLicense = users.some((u) => (u.autoscuolaRole ?? "STUDENT") === "STUDENT" && licenseLabelOf(u));
+  const licenseOf = (u: (typeof users)[number]) => ((u.autoscuolaRole ?? "STUDENT") === "STUDENT" ? licenseLabelOf(u) : null);
+  // gli inviti da accettare in cima
+  const sorted = [...users.filter((u) => u.status === "invited"), ...users.filter((u) => u.status !== "invited")];
+
   return (
     <div className="w-full" data-testid="admin-users-page">
-      <FadeIn className="mx-auto max-w-7xl space-y-5">
-        <PageHeader
-          title="Utenti"
-          subtitle={`Sono registrati in autoscuola un totale di ${total} ${total === 1 ? "utente" : "utenti"}`}
-        />
+      {/* una sola dissolvenza al posto dello skeleton (`loading.tsx`), senza spostamenti */}
+      <div className="v2-reveal page-in-shell page-list">
+        {/* Testata come Allievi: titolo 32, ricerca che si allarga, filtri e azioni a destra */}
+        <div className="flex min-h-12 items-center gap-3 max-sm:flex-wrap max-sm:gap-2">
+          <h1 className="mr-1 whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Utenti</h1>
+          <span aria-hidden className="mr-auto" />
+          {/* sul telefono due righe: titolo e azioni, poi ricerca e filtri */}
+          <span aria-hidden className="order-2 hidden basis-full max-sm:block" />
+          <ExpandingSearch
+            className="max-sm:order-3"
+            value={searchValue}
+            onChange={setSearchValue}
+            open={searchOpen}
+            onOpenChange={(o) => {
+              setSearchOpen(o);
+              if (!o && !searchValue && initialQuery) closeSearch();
+            }}
+            placeholder="Cerca per nome o email"
+            ariaLabel="Cerca utenti"
+          />
+          <span className={cn("max-sm:order-4", searching && "max-sm:hidden")}>
+            <UserFilters
+              sort={sort}
+              onSort={setSort}
+              role={roleFilter}
+              onRole={setRoleFilter}
+              roles={ROLE_OPTIONS.map((value) => ({ value, label: ROLE_LABELS[value] }))}
+            />
+          </span>
+          {isAdmin && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <IconBtn label="Altre azioni">
+                  <IcoDots />
+                </IconBtn>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" sideOffset={8} className={cn(MENU_CARD, "w-[260px]")}>
+                <DropdownMenuItem onClick={() => setInviteOpen(true)} className={MENU_ITEM}>
+                  <LineIcon name="mail" size={22} />
+                  Invita utente
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setPushOpen(true)} className={MENU_ITEM}>
+                  <LineIcon name="bell" size={22} />
+                  Invia notifica push
+                </DropdownMenuItem>
+                <DropdownMenuSeparator className={MENU_SEPARATOR} />
+                <DropdownMenuItem onClick={() => setClearPushOpen(true)} className={cn(MENU_ITEM, "text-danger [&_svg]:text-danger")}>
+                  <LineIcon name="trash" size={22} />
+                  Reset push token
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
+          {isAdmin && (
+            <span data-page-cta className="contents">
+              <Button type="button" onClick={() => setCreateOpen(true)}>
+                <IconPlus aria-hidden size={20} stroke={1.8} />
+                Crea utente
+              </Button>
+            </span>
+          )}
+        </div>
+        {/* niente contatori sotto il titolo: solo gli inviti, che sono una cosa da fare */}
+        {invited ? (
+          <p className="mt-1 text-t-meta tabular-nums text-ink">{invited === 1 ? "1 invito da accettare" : `${invited} inviti da accettare`}</p>
+        ) : null}
 
-        {/* Toolbar */}
-        <div className="relative flex min-h-[42px] flex-nowrap items-center gap-2.5">
-          {/* Pagination */}
-          <div className="flex shrink-0 select-none items-center gap-2 text-[13px] font-medium text-[#929292]">
+        {/* Più dati da confrontare (ruolo, patente, invito): tabella; sul telefono la lista. Restano visibili (attenuati) durante il refetch */}
+        <DataBody className={cn("transition-opacity duration-200 ease-v2", isRefetching && "pointer-events-none opacity-60")}>
+          {users.length ? (
+            <>
+              <DataTable
+                className="max-lg:hidden"
+                testId="admin-users-table"
+                shape="utenti"
+                rows={sorted}
+                rowKey={(u) => u.id}
+                onRow={openDetail}
+                cols={[
+                  { key: "name", label: "Utente", width: "50%", cell: (u) => <PersonCell face={<NameAvatar name={u.name} userId={u.id} size={40} />} name={u.name} /> },
+                  { key: "role", label: "Ruolo", width: "22%", cell: (u) => ROLE_LABELS[u.autoscuolaRole ?? "STUDENT"] },
+                  ...(anyLicense ? [{ key: "license", label: "Patente", muted: true, cell: licenseOf }] : []),
+                  // «Attivo» è la regola: la colonna c'è solo con un invito aperto
+                  ...(invited ? [{ key: "status", label: "Stato", cell: (u: (typeof users)[number]) => (u.status === "invited" ? "Invito da accettare" : null) }] : []),
+                ]}
+              />
+              <DataList className="lg:hidden">
+                {sorted.map((u) => (
+                  <DataRow
+                    key={u.id}
+                    face={<NameAvatar name={u.name} userId={u.id} size={48} />}
+                    title={u.name}
+                    // nome e UNA riga (ruolo · patente, o l'invito in nero); l'email sta nel dettaglio
+                    sub={
+                      <>
+                        {ROLE_LABELS[u.autoscuolaRole ?? "STUDENT"]}
+                        {u.status === "invited" ? <span className="text-ink"> · Invito da accettare</span> : licenseOf(u) ? ` · ${licenseOf(u)}` : null}
+                      </>
+                    }
+                    onClick={() => openDetail(u)}
+                  />
+                ))}
+              </DataList>
+            </>
+          ) : (
+            <EmptyState icon="persone" title="Nessun utente" text={initialQuery ? `Nessun risultato per «${initialQuery}».` : undefined} />
+          )}
+        </DataBody>
+
+        {/* Pagine: in fondo, come una tabella di Airbnb */}
+        {totalPages > 1 && (
+          <div className="mt-8 flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => goToPage(page - 1)}
               disabled={page <= 1}
               aria-label="Pagina precedente"
-              className="cursor-pointer px-0.5 text-[#929292] transition-colors hover:text-foreground disabled:cursor-default disabled:opacity-40"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile disabled:cursor-default disabled:text-ink-off disabled:hover:bg-transparent"
             >
-              <ChevronLeft className="size-4" strokeWidth={1.8} />
+              <IconChevronLeft aria-hidden size={20} stroke={1.6} />
             </button>
-            <span>
-              {String(page).padStart(2, "0")} / {Math.max(totalPages, 1)}
+            <span className="text-t-meta tabular-nums text-ink">
+              {page} di {Math.max(totalPages, 1)}
             </span>
             <button
               type="button"
               onClick={() => goToPage(page + 1)}
               disabled={page >= totalPages}
               aria-label="Pagina successiva"
-              className="cursor-pointer px-0.5 text-[#929292] transition-colors hover:text-navy-900 disabled:cursor-default disabled:opacity-40"
+              className="flex size-10 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile disabled:cursor-default disabled:text-ink-off disabled:hover:bg-transparent"
             >
-              <ChevronRight className="size-4" strokeWidth={1.8} />
+              <IconChevronRight aria-hidden size={20} stroke={1.6} />
             </button>
           </div>
-
-          <div className="flex-1" />
-
-          {/* Ordina A-Z */}
-          <button
-            type="button"
-            onClick={toggleSort}
-            title={sort === "name" ? "Ordina per più recenti" : "Ordina A-Z"}
-            aria-pressed={sort === "name"}
-            className={cn(
-              "relative flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 rounded-full px-3 transition-colors hover:bg-[#f0f0f0]",
-              sort === "name" && "bg-[#f0f0f0]",
-            )}
-          >
-            <ArrowDownAZ className="size-4 text-[#888888]" strokeWidth={1.7} />
-            <span className="text-[13px] font-medium text-[#555555]">A-Z</span>
-            {sort === "name" && (
-              <span className="absolute right-0.5 top-0.5 h-[7px] w-[7px] rounded-full bg-navy-900" />
-            )}
-          </button>
-
-          {/* Filtri ruolo */}
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <button
-                type="button"
-                className="relative flex h-[34px] shrink-0 cursor-pointer select-none items-center justify-center gap-1.5 rounded-full px-3 transition-colors hover:bg-[#f0f0f0]"
-              >
-                <ListFilter className="size-4 text-[#888888]" strokeWidth={1.7} />
-                <span className="text-[13px] font-medium text-[#555555]">Filtri</span>
-                {roleFilter && (
-                  <span className="absolute right-0.5 top-0.5 h-[7px] w-[7px] rounded-full bg-navy-900" />
-                )}
-              </button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-[190px]">
-              {ROLE_OPTIONS.map((role) => (
-                <DropdownMenuItem
-                  key={role}
-                  onClick={() => setRoleFilter(roleFilter === role ? null : role)}
-                  className="flex items-center justify-between text-[13px] font-medium"
-                >
-                  {ROLE_LABELS[role]}
-                  {roleFilter === role && (
-                    <span className="h-[7px] w-[7px] rounded-full bg-navy-900" />
-                  )}
-                </DropdownMenuItem>
-              ))}
-              {roleFilter && (
-                <>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem
-                    onClick={() => setRoleFilter(null)}
-                    className="text-[13px] font-medium text-navy-900"
-                  >
-                    Rimuovi filtri
-                  </DropdownMenuItem>
-                </>
-              )}
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          {/* Crea utente */}
-          {isAdmin && (
-            <button
-              type="button"
-              title="Crea utente"
-              onClick={() => setCreateOpen(true)}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#929292] transition-colors hover:text-foreground"
-            >
-              <UserPlus className="size-[21px]" strokeWidth={1.9} />
-            </button>
-          )}
-
-          {/* Search: icona → pillola espansa */}
-          {!searchOpen ? (
-            <button
-              type="button"
-              title="Cerca utenti"
-              onClick={() => setSearchOpen(true)}
-              className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#929292] transition-colors hover:text-foreground"
-            >
-              <Search className="size-[19px]" strokeWidth={1.7} />
-            </button>
-          ) : (
-            <div className="absolute right-0 top-1/2 z-[5] flex -translate-y-1/2 items-center gap-3 bg-white pl-4">
-              <div className="flex min-w-[200px] max-w-[280px] items-center gap-2 rounded-[50px] border-[1.5px] border-[#222222] bg-white px-3.5 py-[9px]">
-                <Search className="size-[15px] shrink-0 text-[#929292]" strokeWidth={1.6} />
-                <input
-                  autoFocus
-                  placeholder="Cerca utenti"
-                  value={searchValue}
-                  onChange={(e) => setSearchValue(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") submitSearch();
-                    if (e.key === "Escape") closeSearch();
-                  }}
-                  className="min-w-0 flex-1 border-none bg-transparent text-sm font-medium text-foreground outline-none placeholder:text-[#929292]"
-                />
-              </div>
-              <button
-                type="button"
-                onClick={closeSearch}
-                className="shrink-0 cursor-pointer select-none text-sm font-semibold text-foreground hover:underline"
-              >
-                Annulla
-              </button>
-            </div>
-          )}
-
-          {/* Altre azioni admin */}
-          {isAdmin && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <button
-                  type="button"
-                  title="Altre azioni"
-                  className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center text-[#929292] transition-colors hover:text-foreground"
-                >
-                  <MoreHorizontal className="size-[21px]" strokeWidth={1.9} />
-                </button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" className="w-[210px]">
-                <DropdownMenuItem
-                  onClick={() => setInviteOpen(true)}
-                  className="gap-2.5 text-[13px] font-medium"
-                >
-                  <MailPlus className="size-4 text-[#6a6a6a]" strokeWidth={1.7} />
-                  Invita utente
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onClick={() => setPushOpen(true)}
-                  className="gap-2.5 text-[13px] font-medium"
-                >
-                  <Bell className="size-4 text-[#6a6a6a]" strokeWidth={1.7} />
-                  Invia notifica push
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem
-                  onClick={() => setClearPushOpen(true)}
-                  className="gap-2.5 text-[13px] font-medium text-[#c13515]"
-                >
-                  <Trash2 className="size-4" strokeWidth={1.7} />
-                  Reset push token
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
-        </div>
-
-        {/* Rows — restano visibili (attenuate) durante il refetch */}
-        <div
-          className={cn(
-            "border-t border-[#f0f0f0] transition-opacity duration-200",
-            isRefetching && "pointer-events-none opacity-60",
-          )}
-        >
-          {users.length ? (
-            users.map((user) => (
-              <div
-                key={user.id}
-                className="grid grid-cols-[minmax(0,1.3fr)_minmax(0,1.6fr)_150px_100px_100px] items-center gap-3 border-b border-[#f0f0f0] py-3.5 transition-colors hover:bg-[#fafafa] max-lg:grid-cols-[minmax(0,1.5fr)_110px_100px]"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <UserPhotoCircle userId={user.id} size={36}>
-                    <div
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full"
-                      style={{ backgroundColor: avatarTone(user.name).bg, color: avatarTone(user.name).fg }}
-                    >
-                      <span className="text-xs font-medium">{initialsOf(user.name)}</span>
-                    </div>
-                  </UserPhotoCircle>
-                  <div className="min-w-0">
-                    <div className="overflow-hidden text-ellipsis whitespace-nowrap text-sm font-semibold text-foreground">
-                      {user.name}
-                    </div>
-                    <div className="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-medium text-[#929292] lg:hidden">
-                      {user.email}
-                    </div>
-                  </div>
-                </div>
-                <div className="overflow-hidden text-ellipsis whitespace-nowrap pr-3 text-[13px] font-medium text-[#6a6a6a] max-lg:hidden">
-                  {user.email}
-                </div>
-                <div className="flex min-w-0 flex-col items-start gap-1">
-                  <RolePill role={user.autoscuolaRole ?? "STUDENT"} />
-                  {(user.autoscuolaRole ?? "STUDENT") === "STUDENT" && licenseLabelOf(user) && (
-                    <span className="max-w-full truncate text-[11px] font-medium text-[#929292]">
-                      {licenseLabelOf(user)}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center">
-                  <StatusPill status={user.status} />
-                </div>
-                <div className="flex justify-end">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => openDetail(user)}
-                    className="select-none text-[13px] font-medium"
-                  >
-                    Dettaglio
-                  </Button>
-                </div>
-              </div>
-            ))
-          ) : (
-            <div className="py-16 text-center">
-              <Search className="mx-auto mb-3 size-8 text-[#dddddd]" strokeWidth={2} />
-              <div className="mb-1 text-sm font-semibold text-foreground">Nessun risultato</div>
-              <div className="text-[13px] font-medium text-[#929292]">Nessun utente trovato</div>
-            </div>
-          )}
-        </div>
-      </FadeIn>
+        )}
+      </div>
 
       {/* ── Detail panel utente ── */}
       <DetailPanel
@@ -775,31 +636,23 @@ function UserDetailPanelContent({
   return (
     <div>
       {/* Header centrato come il panel Allievi */}
-      <div className="border-b border-[#dddddd] px-6 pb-5 pt-6">
+      <div className="px-6 pb-2 pt-6">
         <div className="relative flex flex-col items-center pt-2 text-center">
           <button
             type="button"
             onClick={onClose}
             aria-label="Chiudi"
-            className="absolute right-0 top-0 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#f7f7f7] transition-colors hover:bg-[#f2f2f2]"
+            className="absolute -right-2 -top-2 flex size-10 cursor-pointer items-center justify-center text-ink transition-opacity duration-200 ease-v2 hover:opacity-60"
           >
-            <X className="size-3.5 text-[#6a6a6a]" strokeWidth={1.8} />
+            <CloseGlyph size={14} />
           </button>
-          <UserPhotoCircle userId={user.id} size={64}>
-            <div
-              className="flex h-16 w-16 items-center justify-center rounded-full"
-              style={{ backgroundColor: avatarTone(user.name).bg, color: avatarTone(user.name).fg }}
-            >
-              <span className="text-lg font-medium">{initialsOf(user.name)}</span>
-            </div>
-          </UserPhotoCircle>
+          <NameAvatar name={user.name} userId={user.id} size={64} />
           <div className="mt-3">
-            <div className="text-lg font-bold tracking-[-0.2px] text-foreground">{user.name}</div>
-            <div className="mt-0.5 text-[13px] font-medium text-[#929292]">{user.email}</div>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5">
-            <RolePill role={user.autoscuolaRole ?? "STUDENT"} />
-            <StatusPill status={user.status} />
+            <div className="text-t-title text-ink">{user.name}</div>
+            <div className="mt-1 text-[14px] leading-[18px] text-ink-2">
+              {ROLE_LABELS[user.autoscuolaRole ?? "STUDENT"]}
+              {user.status === "invited" ? <span className="text-ink"> · Invito da accettare</span> : null}
+            </div>
           </div>
         </div>
       </div>
@@ -808,11 +661,7 @@ function UserDetailPanelContent({
         {isInvited ? (
           <>
             <div>
-              <div className="mb-4 text-xs font-semibold text-[#929292]">Invito in attesa</div>
-              <p className="text-[13px] font-medium leading-relaxed text-[#6a6a6a]">
-                L&apos;utente non ha ancora accettato l&apos;invito ricevuto via email. Puoi
-                reinviarlo oppure annullarlo.
-              </p>
+              <p className="text-center text-[16px] leading-5 text-ink-2">Invito mandato a {user.email}</p>
             </div>
             {isAdmin && (
               <div className="flex flex-col gap-2">
@@ -826,7 +675,7 @@ function UserDetailPanelContent({
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="secondary"
                   onClick={() => setCancelOpen(true)}
                   disabled={cancelling}
                   className="w-full"
@@ -840,10 +689,9 @@ function UserDetailPanelContent({
           <>
             {/* Anagrafica */}
             <div>
-              <div className="mb-4 text-xs font-semibold text-[#929292]">Anagrafica</div>
-              <div className="space-y-4">
+                            <div className="space-y-4">
                 <div>
-                  <div className="mb-1.5 text-[13px] font-semibold text-foreground">Nome e cognome</div>
+                  <div className="mb-1.5 text-[14px] leading-[18px] text-ink-2">Nome e cognome</div>
                   <input
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -853,20 +701,17 @@ function UserDetailPanelContent({
                   />
                 </div>
                 <div>
-                  <div className="mb-1.5 text-[13px] font-semibold text-foreground">Email</div>
-                  <div className="text-sm font-medium text-[#6a6a6a]">{user.email}</div>
-                  <div className="mt-1 text-xs font-medium text-[#b2b2b2]">
-                    L&apos;email non è modificabile.
-                  </div>
+                  <div className="mb-1.5 text-[14px] leading-[18px] text-ink-2">Email</div>
+                  <div className="text-[16px] leading-5 text-ink">{user.email}</div>
                 </div>
                 <div>
-                  <div className="mb-1.5 text-[13px] font-semibold text-foreground">Ruolo autoscuola</div>
+                  <div className="mb-1.5 text-[14px] leading-[18px] text-ink-2">Ruolo autoscuola</div>
                   <Select
                     value={role}
                     onValueChange={(v) => setRole(v as AutoscuolaRole)}
                     disabled={!isAdmin}
                   >
-                    <SelectTrigger className="h-11 w-full rounded-[14px] border-0 bg-white text-sm font-medium shadow-clay-sink focus-visible:shadow-clay-focus data-[state=open]:shadow-clay-focus">
+                    <SelectTrigger className="h-12 w-full rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] font-normal shadow-none hover:border-ink data-[state=open]:border-ink">
                       <SelectValue />
                     </SelectTrigger>
                     {/* Il DetailPanel è z-[200]: col default z-50 il menu si apre
@@ -879,7 +724,7 @@ function UserDetailPanelContent({
                     </SelectContent>
                   </Select>
                   {!isAdmin && (
-                    <div className="mt-1 text-xs font-medium text-[#b2b2b2]">
+                    <div className="mt-1.5 text-[14px] leading-[18px] text-ink-2">
                       Solo i titolari possono modificare nome e ruolo.
                     </div>
                   )}
@@ -900,29 +745,14 @@ function UserDetailPanelContent({
 
             {/* Azioni */}
             {isAdmin && (
-              <div className="border-t border-[#f2f2f2] pt-6">
-                <div className="mb-4 text-xs font-semibold text-[#929292]">Azioni</div>
-                <div className="space-y-3.5">
-                  <button
-                    type="button"
-                    onClick={handleTestPush}
-                    disabled={testPushing}
-                    className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#222222] underline decoration-[1.5px] underline-offset-[3px] hover:decoration-2 disabled:opacity-60"
-                  >
-                    {testPushing ? (
-                      <LoadingDots className="min-h-[19px] scale-[0.8]" />
-                    ) : (
-                      "Invia notifica di prova"
-                    )}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleteOpen(true)}
-                    disabled={deleting}
-                    className="flex cursor-pointer items-center gap-2 text-[13px] font-semibold text-[#c13515] hover:underline disabled:opacity-60"
-                  >
+              <div className="pt-2">
+                <div className="flex flex-col gap-2">
+                  <Button type="button" variant="secondary" onClick={handleTestPush} loading={testPushing} className="w-full">
+                    Invia notifica di prova
+                  </Button>
+                  <Button type="button" variant="secondary" onClick={() => setDeleteOpen(true)} disabled={deleting} className="w-full text-danger">
                     Elimina utente
-                  </button>
+                  </Button>
                 </div>
               </div>
             )}

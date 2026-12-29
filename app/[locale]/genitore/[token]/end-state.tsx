@@ -1,3 +1,4 @@
+import { Icon3D } from "@/components/ui/v2/icon-3d";
 import { FadeStyles } from "./parts";
 
 /**
@@ -46,6 +47,7 @@ export function EndState({
         className="guardian-fade mx-auto flex w-full max-w-[480px] flex-1 flex-col items-center justify-center px-[30px] pb-20 text-center"
         data-testid={`guardian-end-${state}`}
       >
+        <Icon3D name={state === "adult" ? "torta" : "busta"} size={96} className="mb-6" />
         <h1 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">{text.title}</h1>
         <p className="mt-2 text-[16px] font-normal leading-[22px] text-[#6a6a6a]">{text.sub}</p>
       </section>

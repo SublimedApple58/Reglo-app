@@ -2,6 +2,7 @@ import { prisma } from "@/db/prisma";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import { pickActiveCase } from "@/lib/autoscuole/cases";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
 
 export const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -15,7 +16,7 @@ export const LESSON_POLICY_TYPES = [
   "altro",
 ] as const;
 
-export const LESSON_ALL_ALLOWED_TYPES = [...LESSON_POLICY_TYPES, "guida", "esame"] as const;
+export const LESSON_ALL_ALLOWED_TYPES = [...LESSON_POLICY_TYPES, "guida", ...ANY_EXAM_TYPES] as const;
 
 export type LessonPolicyType = (typeof LESSON_POLICY_TYPES)[number];
 
@@ -42,7 +43,7 @@ const BOOKING_SLOT_DURATION_SET = new Set<number>(BOOKING_SLOT_DURATION_OPTIONS)
 
 const LESSON_POLICY_TYPE_SET = new Set<string>(LESSON_POLICY_TYPES);
 const LESSON_ALL_ALLOWED_TYPE_SET = new Set<string>(LESSON_ALL_ALLOWED_TYPES);
-const EXCLUDED_DRIVING_LESSON_TYPES = new Set<string>(["esame"]);
+const EXCLUDED_DRIVING_LESSON_TYPES = new Set<string>(ANY_EXAM_TYPES);
 
 const WEEKDAY_TO_INDEX: Record<string, number> = {
   Sun: 0,
@@ -297,7 +298,8 @@ export const getLessonPolicyTypeLabel = (type: string) => {
     parcheggio: "Parcheggio",
     altro: "Altro",
     guida: "Guida",
-    esame: "Esame",
+    esame: "Esame di guida",
+    esame_teoria: "Esame di teoria",
   };
   return labels[normalized] ?? type;
 };
@@ -326,7 +328,8 @@ export const getStudentLessonPolicyCoverage = async ({
   // REG-847, modulo «Gestionale» acceso: la pratica del percorso aperto, e le
   // guide NON si filtrano per `caseId` (nessuna guida e' mai legata a una
   // pratica: il filtro azzererebbe le guide fatte di chi ha una pratica, cioe'
-  // di tutti). A modulo spento: la regola di prima, filtro compreso.
+  // di tutti). A modulo spento: la regola di prima, filtro compreso; ma mai per
+  // una pratica collegata al percorso, che nasce solo per tenere una data.
   const gestionale = await isGestionaleEnabled(companyId);
   const cases = await prisma.autoscuolaCase.findMany({
     where: { companyId, studentId },
@@ -348,7 +351,7 @@ export const getStudentLessonPolicyCoverage = async ({
       companyId,
       studentId,
       status: "completed",
-      ...(activeCase && !gestionale ? { caseId: activeCase.id } : {}),
+      ...(activeCase && !gestionale && !activeCase.licensePathId ? { caseId: activeCase.id } : {}),
     },
     select: {
       type: true,

@@ -14,8 +14,6 @@ import {
   formatWeeklyLimit,
   formatWeeklyUsage,
   lessonMinutes,
-  weeklyLimitCountsGroupLessons,
-  weeklyLimitFrom,
 } from "@/lib/autoscuole/weekly-lessons";
 import { formatError } from "@/lib/utils";
 import { requireServiceAccess } from "@/lib/service-access";
@@ -49,14 +47,18 @@ import {
   INSTRUCTOR_SWAP_BLOCK_MESSAGES,
   SWAP_BLOCK_MESSAGES,
 } from "@/lib/autoscuole/swap-rules";
-import { isBookingBlockActive } from "@/lib/autoscuole/booking-block";
 import { filterStudentsByBookingChannel } from "@/lib/autoscuole/student-booking-policy-loader";
 import {
   isStudentInManualFullCluster,
   resolveEffectiveBookingSettings,
   buildCompanyBookingDefaults,
 } from "@/lib/autoscuole/instructor-clusters";
-import { hasExamPriority } from "@/lib/autoscuole/exam-priority";
+import { resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
+import {
+  resolveStudentBookingPause,
+  STUDENT_BOOKING_PAUSE_SELECT,
+  studentBookingPauseCode,
+} from "@/lib/autoscuole/student-booking-pause";
 import { BOOKING_SOURCE } from "@/lib/autoscuole/booking-source";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
 import { ROLE_FORBIDDEN_MESSAGE, isStudentMember } from "@/lib/autoscuole/access";
@@ -70,6 +72,7 @@ import {
   swapOfferPushText,
   swapWeeklyLimitText,
 } from "@/lib/autoscuole/swap-texts";
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 const AUTOSCUOLA_TIMEZONE = "Europe/Rome";
 
@@ -515,16 +518,16 @@ export async function respondSwapOffer(
     });
 
     if (!offer) {
-      return { success: false, message: SWAP_ERRORS.notFound };
+      return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.notFound };
     }
 
     // Defense in depth: never let a swap move a group-lesson seat or an exam,
     // even for offers created before this guard existed (see createSwapOffer).
     if (
       offer.appointment.groupLessonId ||
-      ["group_lesson", "esame"].includes(offer.appointment.type)
+      (offer.appointment.type === "group_lesson" || isAnyExam(offer.appointment.type))
     ) {
-      return { success: false, message: SWAP_ERRORS.notTakeable };
+      return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.notTakeable };
     }
 
     // REG-705d: chi accetta deve avere il luogo della guida.
@@ -544,7 +547,7 @@ export async function respondSwapOffer(
           acceptLocationCtx.defaultLocationId,
         )
       ) {
-        return { success: false, message: SWAP_ERRORS.wrongLocation };
+        return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.wrongLocation };
       }
     }
 
@@ -558,17 +561,22 @@ export async function respondSwapOffer(
           licenseCategory: true,
           transmission: true,
           weeklyBookingLimitExempt: true,
-          bookingBlocked: true,
-          bookingBlockUntil: true,
+          ...STUDENT_BOOKING_PAUSE_SELECT,
         },
       });
 
       // Blocco prenotazioni (toggle titolare dal dettaglio allievo): accettare uno
       // scambio riassegna la guida a questo allievo — è a tutti gli effetti una
       // prenotazione, quindi va rifiutata come nel flusso di booking normale.
-      if (acceptingMember && isBookingBlockActive(acceptingMember)) {
+      // Stessa regola della lista e della prenotazione (REG-1007,
+      // `resolveStudentBookingPause`): anche la pausa per debito.
+      const acceptPause = acceptingMember
+        ? await resolveStudentBookingPause({ companyId: membership.companyId, studentId, member: acceptingMember })
+        : null;
+      if (acceptPause?.paused) {
         return {
           success: false,
+          code: studentBookingPauseCode(acceptPause),
           message: SWAP_ERRORS.blocked,
         };
       }
@@ -583,7 +591,7 @@ export async function respondSwapOffer(
           select: { assignedInstructorId: true },
         });
         if (offerCreatorMember?.assignedInstructorId !== acceptingMember.assignedInstructorId) {
-          return { success: false, message: SWAP_ERRORS.otherGroup };
+          return { success: false, code: "SLOT_UNAVAILABLE" as const, message: SWAP_ERRORS.otherGroup };
         }
       }
 
@@ -601,6 +609,7 @@ export async function respondSwapOffer(
       ) {
         return {
           success: false,
+          code: "SLOT_UNAVAILABLE" as const,
           message: SWAP_ERRORS.wrongVehicle,
         };
       }
@@ -622,44 +631,35 @@ export async function respondSwapOffer(
           studentId,
           buildCompanyBookingDefaults(limits),
         );
-        if (
-          effective.weeklyBookingLimitEnabled &&
-          acceptingMember?.weeklyBookingLimitExempt !== true
-        ) {
-          let bypass = false;
-          if (limits.examPriorityEnabled === true) {
-            const daysBeforeExam =
-              typeof limits.examPriorityDaysBeforeExam === "number" &&
-              limits.examPriorityDaysBeforeExam >= 1
-                ? limits.examPriorityDaysBeforeExam
-                : 14;
-            bypass = await hasExamPriority(
-              membership.companyId,
-              studentId,
-              daysBeforeExam,
-            );
-          }
-          if (!bypass) {
-            // Guide di guida della settimana della guida scambiata, REG-781.
-            const usage = await countStudentWeeklyLessons({
-              companyId: membership.companyId,
-              studentId,
-              at: offer.appointment.startsAt,
-              excludeAppointmentId: offer.appointmentId,
-              includeGroupLessons: weeklyLimitCountsGroupLessons(limits),
-            });
-            // REG-782: guide o ore (minuti), secondo l'autoscuola o il cluster.
-            const limit = weeklyLimitFrom(effective);
-            const adding = {
-              lessons: 1,
-              minutes: lessonMinutes(offer.appointment.startsAt, offer.appointment.endsAt),
+        // Stessa regola della prenotazione (REG-1007, `resolveStudentWeeklyLimit`).
+        const studentWeekly = await resolveStudentWeeklyLimit({
+          companyId: membership.companyId,
+          studentId,
+          limits,
+          settings: effective,
+          weeklyBookingLimitExempt: acceptingMember?.weeklyBookingLimitExempt === true,
+        });
+        if (studentWeekly) {
+          // Guide di guida della settimana della guida scambiata, REG-781.
+          const usage = await countStudentWeeklyLessons({
+            companyId: membership.companyId,
+            studentId,
+            at: offer.appointment.startsAt,
+            excludeAppointmentId: offer.appointmentId,
+            includeGroupLessons: studentWeekly.includeGroupLessons,
+          });
+          // REG-782: guide o ore (minuti), secondo l'autoscuola o il cluster.
+          const limit = studentWeekly.limit;
+          const adding = {
+            lessons: 1,
+            minutes: lessonMinutes(offer.appointment.startsAt, offer.appointment.endsAt),
+          };
+          if (exceedsWeeklyLimit(limit, usage, adding)) {
+            return {
+              success: false,
+              code: "WEEKLY_LIMIT_REACHED" as const,
+              message: swapWeeklyLimitText(formatWeeklyUsage(limit, usage), formatWeeklyLimit(limit)),
             };
-            if (exceedsWeeklyLimit(limit, usage, adding)) {
-              return {
-                success: false,
-                message: swapWeeklyLimitText(formatWeeklyUsage(limit, usage), formatWeeklyLimit(limit)),
-              };
-            }
           }
         }
       }

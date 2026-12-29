@@ -87,7 +87,7 @@ export function StudentFascicoloTab({
       return (
         <div className="flex flex-col items-start gap-4" data-testid="fascicolo-error">
           <p className="text-[15px] font-medium text-[#6a6a6a]">{error}</p>
-          <Button type="button" variant="outline" size="bare" className={fascicoloButtonClass} onClick={() => void load()}>
+          <Button type="button" variant="secondary" size="bare" className={fascicoloButtonClass} onClick={() => void load()}>
             Riprova
           </Button>
         </div>
@@ -101,7 +101,7 @@ export function StudentFascicoloTab({
   const blockButton = view.canRevoke ? (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       size="bare"
       className={fascicoloButtonClass}
       data-testid="fascicolo-block-app"
@@ -156,7 +156,8 @@ export function StudentFascicoloTab({
                     data-testid="fascicolo-lead-cta"
                     onClick={() => setOpenEntry(lead.entry)}
                   >
-                    {lead.cta}
+                    {/* qui si è già nel fascicolo: con più voci si apre la prima */}
+                    {view.reviews.length > 1 ? "Conferma le voci" : lead.cta}
                   </Button>
                   {blockButton}
                 </>

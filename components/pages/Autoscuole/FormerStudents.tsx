@@ -1,9 +1,11 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
-import { Archive, Check, ChevronRight, PencilLine, UserRound } from "lucide-react";
+import { Archive, Check, PencilLine, UserRound } from "lucide-react";
 
+import { useIsDesktop } from "@/lib/ui/use-is-desktop";
+import { DataList, DataRow, DataTable, PersonCell } from "@/components/ui/v2/data";
 import { cn } from "@/lib/utils";
 import { DetailPanel } from "@/components/ui/detail-panel";
 import { LoadingDots } from "@/components/ui/loading-dots";
@@ -54,26 +56,19 @@ const shortDate = (iso: string | null) =>
 const licenseLabel = (row: Pick<FormerStudentRow, "licenseCategory" | "transmission">) =>
   row.licenseCategory ? pathLabel(row) : null;
 
-const initialsOf = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((p) => p.charAt(0).toUpperCase())
-    .join("");
-
 /** Link-azione dell'archivio: nero sottolineato, non il blu delle schede attive. */
 const inkLinkClass =
   "cursor-pointer text-[13px] font-medium text-[#222222] underline decoration-[#cfcfcf] underline-offset-[3px] transition-colors hover:decoration-[#222222] disabled:cursor-default disabled:opacity-50";
 
 export function FormerAvatar({ name, size = 40 }: { name: string | null; size?: number }) {
+  if (name) return <NameAvatar name={name} size={size} />;
   return (
     <div
       aria-hidden
       className="flex shrink-0 items-center justify-center rounded-full bg-[#f2f2f2] font-medium text-[#6a6a6a]"
-      style={{ width: size, height: size, fontSize: size >= 72 ? 24 : 12, ...(name ? { background: avatarTone(name).bg, color: avatarTone(name).fg } : null) }}
+      style={{ width: size, height: size }}
     >
-      {name ? initialsOf(name) : <UserRound className="text-[#b0b0b0]" style={{ width: size * 0.42, height: size * 0.42 }} strokeWidth={1.6} />}
+      <UserRound className="text-[#b0b0b0]" style={{ width: size * 0.42, height: size * 0.42 }} strokeWidth={1.6} />
     </div>
   );
 }
@@ -156,76 +151,74 @@ export function FormerStudentsSummary({ rows }: { rows: FormerStudentRow[] }) {
 export function FormerStudentsRows({
   rows,
   onOpen,
-  listButtonClass,
 }: {
   rows: FormerStudentRow[];
   onOpen: (userId: string, opts?: { assignName?: boolean }) => void;
-  listButtonClass: string;
 }) {
+  const desktop = useIsDesktop();
+  const archive = (row: FormerStudentRow) => [licenseLabel(row), `${lessonsLabel(row.lessonsCount)} in archivio`].filter(Boolean).join(" · ");
+  const assign = (row: FormerStudentRow) =>
+    row.name ? null : (
+      <button
+        type="button"
+        data-testid="former-assign-name-link"
+        className={inkLinkClass}
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpen(row.userId, { assignName: true });
+        }}
+      >
+        Assegna nome
+      </button>
+    );
   return (
     <div data-testid="former-students-list">
-      {rows.map((row) => {
-        const license = licenseLabel(row);
-        return (
-          <div
-            key={row.userId}
-            data-testid="former-student-row"
-            role="button"
-            tabIndex={0}
-            onClick={() => onOpen(row.userId)}
-            onKeyDown={(e) => {
-              if (e.target !== e.currentTarget) return;
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                onOpen(row.userId);
-              }
-            }}
-            className="grid cursor-pointer grid-cols-[2.2fr_1.1fr_1fr_1fr_24px] items-center gap-3 border-t border-[#ebebeb] px-6 py-4 outline-none transition-colors duration-200 ease-out hover:bg-[#f7f7f7] focus-visible:bg-[#f7f7f7]"
-          >
-            <div className="flex min-w-0 items-center gap-3">
-              <FormerAvatar name={row.name} />
-              <div className="min-w-0">
-                <div className="flex items-center gap-2">
-                  {row.name ? (
-                    <span className="truncate text-[15px] font-medium text-[#222222]">{row.name}</span>
-                  ) : (
-                    <>
-                      <span className="truncate text-[15px] italic text-[#929292]">{NAMELESS}</span>
-                      <button
-                        type="button"
-                        data-testid="former-assign-name-link"
-                        className={inkLinkClass}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpen(row.userId, { assignName: true });
-                        }}
-                      >
-                        Assegna nome
-                      </button>
-                    </>
-                  )}
-                </div>
-                <p className="mt-0.5 truncate text-[13px] text-[#6a6a6a]">
-                  {[license, `${row.lessonsCount} ${row.lessonsCount === 1 ? "guida" : "guide"} in archivio`].filter(Boolean).join(" · ")}
-                </p>
-              </div>
-            </div>
-            <div>
-              <FormerReasonChip reason={row.reason} />
-              <p className="mt-1 text-[12px] font-medium text-[#929292]">il {shortDate(row.leftAt)}</p>
-            </div>
-            <div>
-              <p className="text-[12px] font-medium text-[#929292]">Ultima guida</p>
-              <p className="text-[13px] font-medium text-foreground">{shortDate(row.lastLessonAt)}</p>
-            </div>
-            <Balance row={row} />
-            <div className="flex justify-end">
-              {/* UI v2: la riga intera apre la scheda, resta solo il chevron. */}
-              <ChevronRight className="size-5 text-[#929292]" strokeWidth={1.6} aria-hidden />
-            </div>
-          </div>
-        );
-      })}
+      {desktop ? (
+        <DataTable<FormerStudentRow>
+          rows={rows}
+          rowKey={(row) => row.userId}
+          rowTestId="former-student-row"
+          onRow={(row) => onOpen(row.userId)}
+          cols={[
+            {
+              key: "name",
+              label: "Ex allievo",
+              width: "40%",
+              cell: (row) => (
+                <PersonCell
+                  face={<FormerAvatar name={row.name} />}
+                  name={
+                    row.name ?? (
+                      <>
+                        <span className="text-ink-2">{NAMELESS}</span> {assign(row)}
+                      </>
+                    )
+                  }
+                  sub={archive(row)}
+                />
+              ),
+            },
+            { key: "left", label: "Uscita", width: "22%", cell: (row) => <FormerReasonChip reason={row.reason} />, sub: (row) => `il ${shortDate(row.leftAt)}` },
+            { key: "last", label: "Ultima guida", width: "18%", muted: true, cell: (row) => shortDate(row.lastLessonAt) },
+            { key: "balance", label: "Pagamenti", right: true, cell: (row) => <Balance row={row} /> },
+          ]}
+        />
+      ) : (
+        <DataList>
+          {rows.map((row) => (
+            <DataRow
+              key={row.userId}
+              testId="former-student-row"
+              face={<FormerAvatar name={row.name} size={48} />}
+              title={row.name ?? <span className="text-ink-2">{NAMELESS}</span>}
+              sub={`Uscito il ${shortDate(row.leftAt)} · ${archive(row)}`}
+              action={assign(row) ?? undefined}
+              value={<Balance row={row} />}
+              onClick={() => onOpen(row.userId)}
+            />
+          ))}
+        </DataList>
+      )}
     </div>
   );
 }
@@ -246,7 +239,8 @@ const STATUS_LABELS: Record<string, string> = {
 
 const TYPE_LABELS: Record<string, string> = {
   guida: "Guida",
-  esame: "Esame",
+  esame: "Esame di guida",
+  esame_teoria: "Esame di teoria",
   manovre: "Manovre",
   urbano: "Urbano",
   extraurbano: "Extraurbano",

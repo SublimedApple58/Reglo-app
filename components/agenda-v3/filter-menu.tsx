@@ -12,7 +12,26 @@
 
 import * as React from "react";
 
-import { Btn, Check, IcoFilters, Menu, MenuItem, MenuSep, Sheet, TextLink, styles as s } from "./kit";
+import { cn } from "@/lib/utils";
+
+import { Btn, Check, IcoCheck, IcoFilters, Menu, MenuItem, MenuSep, Sheet, TextLink, TipIconBtn, styles as s } from "./kit";
+
+/**
+ * «Filtri» di tutta la web app: solo icona, come la lente della ricerca. Ogni
+ * cosa che filtra mostra lo stato attivo: col numero dei filtri nel pallino
+ * lime, il solo tocco di lime (review 1b).
+ */
+export const FilterIconButton = React.forwardRef<
+  HTMLButtonElement,
+  React.ButtonHTMLAttributes<HTMLButtonElement> & { count: number; label?: string }
+>(function FilterIconButton({ count, label = "Filtri", className, ...rest }, ref) {
+  return (
+    <TipIconBtn ref={ref} label={count > 0 ? `${label}: ${count} attivi` : label} tip={label} className={cn(s.fbtn, className)} {...rest}>
+      <IcoFilters size={20} />
+      {count > 0 ? <span className={s.fbadge}>{count}</span> : null}
+    </TipIconBtn>
+  );
+});
 
 export type FilterEntry = {
   key: string;
@@ -22,6 +41,8 @@ export type FilterEntry = {
   active: boolean;
   /** Separatore prima della voce (es. «Vista» dell'Agenda). */
   sepBefore?: boolean;
+  /** Si accende e si spegne sul posto, senza dialog: il menu resta aperto e a destra c'è la casella. `summary` = quanti sono. */
+  toggle?: () => void;
 };
 
 export function FilterMenuButton({
@@ -30,49 +51,54 @@ export function FilterMenuButton({
   onClearAll,
   label = "Filtri",
   className,
-  labelClassName,
 }: {
   entries: FilterEntry[];
   onPick: (key: string) => void;
   onClearAll: () => void;
   label?: string;
   className?: string;
-  /** Classe dell'etichetta (Allievi la nasconde sul telefono). */
-  labelClassName?: string;
 }) {
   const [open, setOpen] = React.useState(false);
   const ref = React.useRef<HTMLButtonElement>(null);
-  const active = entries.some((e) => e.active);
+  const count = entries.filter((e) => e.active).length;
+  const active = count > 0;
   const close = React.useCallback(() => setOpen(false), []);
   return (
     <>
-      <Btn
+      <FilterIconButton
         ref={ref}
-        variant="outline"
-        className={[s.fbtn, className].filter(Boolean).join(" ")}
+        count={count}
+        label={label}
+        className={className}
         aria-haspopup="menu"
         aria-expanded={open}
         data-testid="filters-button"
         onClick={() => setOpen((o) => !o)}
-      >
-        <IcoFilters />
-        <span className={labelClassName}>{label}</span>
-        {active && <span className={s.fdot} aria-label="Filtri attivi" />}
-      </Btn>
+      />
       <Menu open={open} onClose={close} anchor={ref}>
         <div className={s.fmenu}>
           {entries.map((e) => (
             <React.Fragment key={e.key}>
               {e.sepBefore && <MenuSep />}
-              <MenuItem
-                onClick={() => {
-                  setOpen(false);
-                  onPick(e.key);
-                }}
-                trailing={<span className={s.fsum}>{e.summary}</span>}
-              >
-                {e.label}
-              </MenuItem>
+              {e.toggle ? (
+                <button type="button" role="menuitemcheckbox" aria-checked={e.active} className={cn(s.mi, e.active && s.on)} onClick={e.toggle}>
+                  <span className={s.grow}>{e.label}</span>
+                  <span className={s.fsum}>{e.summary}</span>
+                  <span className={s.box}>
+                    <IcoCheck />
+                  </span>
+                </button>
+              ) : (
+                <MenuItem
+                  onClick={() => {
+                    setOpen(false);
+                    onPick(e.key);
+                  }}
+                  trailing={<span className={s.fsum}>{e.summary}</span>}
+                >
+                  {e.label}
+                </MenuItem>
+              )}
             </React.Fragment>
           ))}
           {active && (
@@ -142,7 +168,7 @@ export function FilterDialog({
   );
 }
 
-export type FilterOption = { value: string; label: string; face?: boolean };
+export type FilterOption = { value: string; label: string; face?: boolean; color?: string | null };
 
 /**
  * Elenco a caselle. `selected` vuoto = «Tutti» (nessun filtro), come in prod:
@@ -166,7 +192,7 @@ export function FilterChecklist({
         {allLabel}
       </Check>
       {options.map((o) => (
-        <Check key={o.value} face={o.face ? { name: o.label } : undefined} checked={selected.includes(o.value)} onChange={() => flip(o.value)}>
+        <Check key={o.value} face={o.face ? { name: o.label, color: o.color } : undefined} checked={selected.includes(o.value)} onChange={() => flip(o.value)}>
           {o.label}
         </Check>
       ))}

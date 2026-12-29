@@ -13,8 +13,9 @@ test.setTimeout(240_000);
 test.use({ launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } });
 
 async function waitSnapped(page: Page) {
+  // l'aggancio parte 350 ms dopo l'ultimo punto
+  await page.waitForTimeout(600);
   await expect(page.getByTestId("road-exam-snap")).toBeHidden({ timeout: 60_000 });
-  await expect(page.getByTestId("road-exam-editor")).toContainText("Segue le strade.", { timeout: 60_000 });
 }
 
 test("percorsi d'esame: disegna, salva, riapri e archivia", async ({ page }) => {
@@ -23,10 +24,10 @@ test("percorsi d'esame: disegna, salva, riapri e archivia", async ({ page }) => 
   await page.goto("/it/user/autoscuole/road?view=routes");
   const section = page.getByTestId("road-exam-routes");
   await expect(section).toBeVisible({ timeout: 60_000 });
-  await section.getByTestId("road-exam-new").click();
+  await page.getByTestId("road-exam-new").click();
 
   await expect(page.getByTestId("road-exam-editor")).toBeVisible({ timeout: 60_000 });
-  const map = page.getByTestId("road-exam-map");
+  const map = page.getByTestId("road-map");
   await expect(map.locator("canvas")).toBeVisible({ timeout: 60_000 });
   await page.waitForTimeout(1500);
   const box = (await map.boundingBox())!;
@@ -54,7 +55,8 @@ test("percorsi d'esame: disegna, salva, riapri e archivia", async ({ page }) => 
   const row = page.getByTestId("road-exam-route-row").filter({ hasText: name });
   await expect(row).toBeVisible({ timeout: 60_000 });
 
-  await row.getByRole("link", { name: `Modifica ${name}` }).click();
+  await row.getByTestId("road-exam-more").click();
+  await page.getByRole("menuitem", { name: "Modifica" }).click();
   await expect(page.getByTestId("road-exam-editor")).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("road-exam-row")).toHaveCount(2, { timeout: 60_000 });
   await expect(page.getByLabel("Nome")).toHaveValue(name);
@@ -62,7 +64,10 @@ test("percorsi d'esame: disegna, salva, riapri e archivia", async ({ page }) => 
   await expect(page).toHaveURL(/view=routes/, { timeout: 60_000 });
   await expect(page.getByTestId("road-exam-routes")).toBeVisible({ timeout: 60_000 });
   // Gli archiviati restano nascosti finché non si apre «Archiviati».
-  await expect(page.getByTestId("road-exam-route-row").filter({ hasText: name })).toHaveCount(0);
+  const archived = page.getByTestId("road-exam-archived");
+  await expect(archived.getByTestId("road-exam-route-row").filter({ hasText: name })).toHaveCount(1);
+  await expect(page.getByTestId("road-exam-route-row").filter({ hasText: name })).toHaveCount(1);
+  expect(await archived.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(2);
 });
 
 test("scorciatoia: «Usa come percorso d'esame» dallo Storico", async ({ page }) => {

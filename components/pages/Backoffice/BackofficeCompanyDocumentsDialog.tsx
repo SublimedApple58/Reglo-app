@@ -242,7 +242,7 @@ export function BackofficeCompanyDocumentsDialog({
                     />
                     <Button
                       size="sm"
-                      variant="outline"
+                      variant="secondary"
                       disabled={uploadingKind !== null}
                       onClick={() => inputRefs[section.kind].current?.click()}
                     >

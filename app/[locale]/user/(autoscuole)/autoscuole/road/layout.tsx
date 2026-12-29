@@ -1,10 +1,15 @@
 import { RoadHeadquartersGate } from "@/components/pages/Autoscuole/road/RoadHeadquartersGate";
+import { RoadShell } from "@/components/pages/Autoscuole/road/RoadShell";
 
-/** Pagine Road (REG-656): senza l'indirizzo della sede il titolare viene fermato. */
+/**
+ * Pagine Road: una cornice sola (piano road/012), che resta montata passando da
+ * una pagina all'altra. Senza l'indirizzo della sede (REG-656) il titolare
+ * viene fermato.
+ */
 export default function AutoscuoleRoadLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      {children}
+      <RoadShell>{children}</RoadShell>
       <RoadHeadquartersGate />
     </>
   );

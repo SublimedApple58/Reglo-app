@@ -38,16 +38,18 @@ import {
 import { ExceptionsList, toExceptions } from "@/components/pages/Autoscuole/tabs/BookingsTab";
 import { updateAutoscuolaInstructor, type getAutoscuolaStudentsWithProgress } from "@/lib/actions/autoscuole.actions";
 import type { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { NameAvatar } from "@/components/ui/name-avatar";
-import { UserPhotoCircle, useUserPhotoUrl } from "@/components/ui/user-photo";
-import { SkBar, SkCircle } from "@/components/ui/skeleton-v2";
+import { useUserPhotoUrl } from "@/components/ui/user-photo";
+import { SkList } from "@/components/ui/skeleton-v2";
+import { DataRow, MoreRows } from "@/components/ui/v2/data";
 import { PROTO_INPUT } from "@/components/ui/proto-styles";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { Btn, Check, Choice, IcoSearch, SidePanel } from "@/components/agenda-v3/kit";
-import { IcoChevL, IcoChevR, OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { Btn, Check, Choice, IcoSearch } from "@/components/agenda-v3/kit";
+import { DialogPanel } from "@/components/students-v2/dialog/ProfileDialog";
+import { IcoChevL, IcoChevR, SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, TIME_FIELD, Tiles } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
 import type { InstructorDetail } from "@/components/pages/Autoscuole/tabs/InstructorsTab";
@@ -248,13 +250,11 @@ function WeeklyLimitInput({
 
 function StudentAvatar({ student, size = 40 }: { student: StudentEntry; size?: number }) {
   return (
-    <UserPhotoCircle userId={student.id} size={size}>
-      <NameAvatar name={fullName(student)} size={size} />
-    </UserPhotoCircle>
+    <NameAvatar name={fullName(student)} userId={student.id} size={size} />
   );
 }
 
-/** Riga del pannello «Assegna allievi»: avatar 40, nome, patente (e chi lo segue), casella. */
+/** Riga del pannello «Assegna allievi», al passo delle liste: avatar 48, nome, patente (e chi lo segue), casella. */
 function PickRow({
   student,
   sub,
@@ -268,10 +268,10 @@ function PickRow({
 }) {
   const photo = useUserPhotoUrl(student.id);
   return (
-    <div className="border-b border-[#ebebeb] py-2.5">
+    <div className="v2-item [&>*]:w-full">
       <Check checked={checked} onChange={onToggle}>
         <span className="flex items-center gap-4">
-          <NameAvatar name={fullName(student)} src={photo} size={40} />
+          <NameAvatar name={fullName(student)} src={photo} size={48} />
           <span className="min-w-0">
             <span className="block truncate text-[16px] leading-5 text-[#222222]">{fullName(student)}</span>
             {sub ? <span className="mt-0.5 block truncate text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</span> : null}
@@ -539,7 +539,6 @@ export function AutonomaTab({
       : MODE_TEXT[modeValue] ?? modeValue;
 
   // ── Allievi assegnati ──
-  const [showAll, setShowAll] = React.useState(false);
   const [removing, setRemoving] = React.useState<string | null>(null);
   const assigned = React.useMemo(
     () =>
@@ -554,7 +553,6 @@ export function AutonomaTab({
     assignedCount === 0
       ? `Nessun allievo seguito da ${first}`
       : `${assignedCount} ${assignedCount === 1 ? "allievo seguito" : "allievi seguiti"} da ${first}`;
-  const visible = showAll ? assigned : assigned.slice(0, 5);
 
   const applyAssignment = (nextIds: string[]) => {
     setAssignedIds(nextIds);
@@ -636,8 +634,8 @@ export function AutonomaTab({
     <div data-testid="instructor-autonoma">
       <SettingRow
         title="Modalità autonoma"
-        sub="L'istruttore gestisce da solo i suoi allievi e le sue regole di prenotazione dall'app."
-        right={<InlineToggle checked={autonomous} onChange={toggleAutonomous} size="lg" />}
+        sub="Gestisce da solo allievi e prenotazioni dall'app."
+        right={<Toggle checked={autonomous} onChange={toggleAutonomous} />}
       />
 
       {/* Orario di lavoro: sempre visibile, anche a modalità spenta */}
@@ -706,19 +704,14 @@ export function AutonomaTab({
             <SectionHead title="Guide" />
             <div className="border-b border-[#ebebeb] py-6">
               <div className="text-[16px] leading-5 text-[#222222]">Durate proponibili</div>
-              <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
-                Le durate che l&apos;istruttore può proporre agli allievi. Almeno una.
-              </div>
               <Tiles items={DURATIONS} selected={durations} onToggle={toggleDuration} cols={DURATIONS.length} label={(m) => `${m} min`} />
             </div>
             <SettingRow
               title="Solo orari tondi"
-              sub="Le guide iniziano solo allo scoccare dell'ora (16:00, 17:00)."
               right={
-                <InlineToggle
+                <Toggle
                   checked={settings.roundedHoursOnly === true}
                   onChange={() => saveSetting("roundedHoursOnly", settings.roundedHoursOnly !== true)}
-                  size="lg"
                 />
               }
             />
@@ -728,7 +721,6 @@ export function AutonomaTab({
           <section className="mt-12">
             <SectionHead
               title="Prenotazioni"
-              sub="«Autoscuola» segue la regola dell'autoscuola; «Sì» e «No» valgono solo per questo istruttore."
             />
             <SettingRow
               title="Prenotazione degli allievi dall'app"
@@ -841,44 +833,29 @@ export function AutonomaTab({
             <SectionHead
               title="Allievi assegnati"
               sub={assignedSub}
-              action={<OutlineButton onClick={openAssign}>Assegna allievi</OutlineButton>}
+              action={<SecondaryButton onClick={openAssign}>Assegna allievi</SecondaryButton>}
             />
             {!studentsLoaded ? (
-              <div aria-hidden>
-                {Array.from({ length: Math.min(5, Math.max(1, assignedCount)) }, (_, i) => (
-                  <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb] py-3">
-                    <SkCircle size={40} />
-                    <div className="flex-1 space-y-2">
-                      <SkBar w={140} h={12} />
-                      <SkBar w={90} h={10} />
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <SkList n={Math.min(5, Math.max(1, assignedCount))} className="!mb-0" />
             ) : (
               <div className={FADE}>
-                {visible.map((s) => {
-                  const lic = licenseText(s);
-                  return (
-                    <div key={s.id} className="flex items-center gap-4 border-b border-[#ebebeb] py-3">
-                      <StudentAvatar student={s} />
-                      <div className="min-w-0 flex-1">
-                        <div className="truncate text-[16px] leading-5 text-[#222222]">{fullName(s)}</div>
-                        {lic ? <div className="mt-0.5 truncate text-[14px] leading-[18px] text-[#6a6a6a]">{lic}</div> : null}
-                      </div>
-                      <RowLink onClick={() => void removeStudent(s.id)} busy={removing === s.id} disabled={removing !== null}>
-                        Togli
-                      </RowLink>
-                    </div>
-                  );
-                })}
-                {assigned.length > 5 ? (
-                  <div className="border-b border-[#ebebeb] py-5">
-                    <RowLink onClick={() => setShowAll((v) => !v)}>
-                      {showAll ? "Mostra meno" : `Mostra tutti e ${assigned.length}`}
-                    </RowLink>
-                  </div>
-                ) : null}
+                <div className="v2-section border-b border-[#ebebeb] pb-6">
+                  <MoreRows
+                    rows={assigned.map((s) => (
+                      <DataRow
+                        key={s.id}
+                        face={<StudentAvatar student={s} size={48} />}
+                        title={fullName(s)}
+                        sub={licenseText(s)}
+                        action={
+                          <RowLink onClick={() => void removeStudent(s.id)} busy={removing === s.id} disabled={removing !== null}>
+                            Togli
+                          </RowLink>
+                        }
+                      />
+                    ))}
+                  />
+                </div>
               </div>
             )}
             <SettingRow
@@ -906,7 +883,7 @@ export function AutonomaTab({
         ? createPortal(
             <>
               {/* Prenotazione degli allievi dall'app */}
-              <SidePanel
+              <DialogPanel
                 open={actorsOpen}
                 onClose={() => setActorsOpen(false)}
                 contentKey={`actors-${actorsView}`}
@@ -982,10 +959,10 @@ export function AutonomaTab({
                     );
                   })()
                 )}
-              </SidePanel>
+              </DialogPanel>
 
               {/* Modalità prenotazione */}
-              <SidePanel
+              <DialogPanel
                 open={modeOpen}
                 onClose={() => setModeOpen(false)}
                 contentKey="mode"
@@ -997,7 +974,7 @@ export function AutonomaTab({
                 }
               >
                 <div>
-                  <PanelTitle title="Modalità prenotazione" sub={`Come si prenotano le guide di ${first}.`} />
+                  <PanelTitle title="Modalità prenotazione" />
                   <div className="mt-4">
                     <Choice
                       value={dMode}
@@ -1010,10 +987,10 @@ export function AutonomaTab({
                     />
                   </div>
                 </div>
-              </SidePanel>
+              </DialogPanel>
 
               {/* Assegna allievi */}
-              <SidePanel
+              <DialogPanel
                 open={assignOpen}
                 onClose={() => setAssignOpen(false)}
                 contentKey="assign"
@@ -1033,7 +1010,7 @@ export function AutonomaTab({
                 }
               >
                 <div>
-                  <PanelTitle title="Assegna allievi" sub={`Scegli chi segue ${first}`} />
+                  <PanelTitle title="Assegna allievi" />
                   <label className="mt-5 flex h-12 items-center gap-2.5 rounded-full border border-[#b0b0b0] px-4 transition-colors focus-within:border-[#222222]">
                     <IcoSearch size={18} className="text-[#6a6a6a]" />
                     <input
@@ -1048,17 +1025,7 @@ export function AutonomaTab({
                     {assignQuery.trim() ? "Risultati" : "Suggeriti"}
                   </div>
                   {!studentsLoaded ? (
-                    <div aria-hidden>
-                      {Array.from({ length: 6 }, (_, i) => (
-                        <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb] py-3.5">
-                          <SkCircle size={40} />
-                          <div className="flex-1 space-y-2">
-                            <SkBar w={140} h={12} />
-                            <SkBar w={90} h={10} />
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <SkList n={6} className="!my-0" />
                   ) : pickList.length ? (
                     pickList.map((s) => {
                       const other = otherName(s);
@@ -1081,7 +1048,7 @@ export function AutonomaTab({
                     <p className="py-6 text-[14px] text-[#6a6a6a]">Nessun allievo trovato.</p>
                   )}
                 </div>
-              </SidePanel>
+              </DialogPanel>
             </>,
             host,
           )
@@ -1234,7 +1201,7 @@ function ParcoAllievi({
   };
 
   return createPortal(
-    <div className="fixed inset-0 z-[80] overflow-hidden bg-white" role="dialog" aria-modal="true" aria-label="Parco Allievi">
+    <div className="fixed inset-0 z-[80] overflow-hidden bg-white" role="dialog" data-state="open" aria-modal="true" aria-label="Parco Allievi">
       {/* Testata */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-[5] flex items-start justify-between px-7 py-[22px]">
         <div className="pointer-events-auto">
@@ -1293,7 +1260,7 @@ function ParcoAllievi({
                   }}
                 >
                   {"add" in it ? (
-                    <div className="flex size-full items-center justify-center rounded-full bg-white shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222]">
+                    <div className="flex size-full items-center justify-center rounded-full bg-[#f2f2f2] transition-colors duration-200 hover:bg-[#e8e8e8]">
                       <Plus className="size-[26px] text-[#222222]" strokeWidth={2} />
                     </div>
                   ) : (
@@ -1310,7 +1277,7 @@ function ParcoAllievi({
       {detail && (
         <div
           key={detail.id}
-          className="absolute bottom-10 left-1/2 z-20 w-[360px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius)] border border-black/[0.04] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] animate-in fade-in duration-200"
+          className="absolute bottom-10 left-1/2 z-20 w-[360px] max-w-[calc(100vw-32px)] -translate-x-1/2 rounded-[var(--radius)] border border-black/[0.04] bg-white p-6 shadow-[var(--shadow-v2-card)] animate-in fade-in duration-200"
         >
           <div className="flex items-center gap-4">
             <StudentAvatar student={detail} size={56} />
@@ -1328,9 +1295,9 @@ function ParcoAllievi({
             </button>
           </div>
           <div className="mt-5">
-            <OutlineButton onClick={toggleDetail} className="w-full justify-center">
+            <SecondaryButton onClick={toggleDetail} className="w-full justify-center">
               {detailAssigned ? `Togli a ${firstName}` : "Assegna di nuovo"}
-            </OutlineButton>
+            </SecondaryButton>
           </div>
         </div>
       )}

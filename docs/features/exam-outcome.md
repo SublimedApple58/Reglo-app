@@ -1,5 +1,7 @@
 # Esito esame
 
+> **REG-1005 (26/12/2026)**: gli esiti valgono anche sull'esame di teoria (`type = "esame_teoria"`) e c'è il terzo esito **assente**. Teoria idonea → PRATICA + foglio rosa; respinto → push `exam_failed`; un esame con esito non si annulla. Dettagli in [exam-kind.md](exam-kind.md).
+
 Registra se un allievo è stato **idoneo** o **respinto** all'esame, e il numero
 della patente conseguita. Richiesta partita dal consorzio (Federica) ma decisa
 come funzione **generale**: in produzione ci sono 476 esami su 8 autoscuole.

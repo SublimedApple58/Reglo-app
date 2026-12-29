@@ -147,7 +147,7 @@ export function CreateInstructorPanel({
       }
     >
       <div data-testid="create-instructor-panel">
-        <PanelTitle title="Aggiungi istruttore" sub="Potrà entrare subito nell'app con email e password." />
+        <PanelTitle title="Aggiungi istruttore" />
         <Stack>
           <StackInput label="Nome e cognome" value={name} onChange={(e) => setName(e.target.value)} autoComplete="off" />
           <StackInput label="Email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="off" />
@@ -163,7 +163,7 @@ export function CreateInstructorPanel({
               <button
                 type="button"
                 onClick={() => setShow((v) => !v)}
-                className="shrink-0 cursor-pointer text-[14px] font-semibold text-[#222222] underline underline-offset-2"
+                className="shrink-0 cursor-pointer rounded-[8px] bg-[#f2f2f2] px-2.5 py-1 text-[13px] font-semibold text-[#222222] hover:bg-[#e8e8e8]"
               >
                 {show ? "Nascondi" : "Mostra"}
               </button>

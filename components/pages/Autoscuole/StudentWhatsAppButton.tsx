@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
 import React from "react";
 import Link from "next/link";
 import { useLocale } from "next-intl";
@@ -61,7 +62,12 @@ function loadContext(): Promise<WelcomeContext | null> {
 export function useWhatsAppWelcomeContext(enabled = true) {
   const [context, setContext] = React.useState<WelcomeContext | null | undefined>(() => contextValue);
   React.useEffect(() => {
-    if (!enabled || contextValue !== undefined) return;
+    if (!enabled) return;
+    // può essere arrivato fra il primo disegno e qui (o mentre era spento): senza questo resterebbe «in caricamento» per sempre
+    if (contextValue !== undefined) {
+      setContext(contextValue);
+      return;
+    }
     let alive = true;
     void loadContext().then((value) => {
       if (alive) setContext(value);
@@ -79,18 +85,11 @@ export function useWelcomeSettingsHref() {
   return `/${locale}/user/autoscuole?tab=settings&pane=reminders#${WELCOME_SECTION_ANCHOR}`;
 }
 
-// UI v2: bottone secondario Airbnb (grigio pieno, raggio unico), niente capsula in rilievo.
-const headerButtonClass = cn(
-  "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-[var(--radius)] bg-[#f2f2f2] px-3.5",
-  "text-[14px] font-medium text-[#222222]",
-  "transition-[transform,background-color] duration-200 ease-out",
-  "hover:bg-[#ebebeb] active:scale-[0.98]",
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/20",
-);
+const headerButtonClass = buttonVariants({ variant: "secondary", size: "sm" });
 
 const primaryButtonClass = cn(
-  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] bg-[#222222] px-6",
-  "text-[15px] font-semibold text-white transition-colors duration-200 ease-out hover:bg-[#2b2b2b]",
+  "inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] bg-cta px-6",
+  "text-[15px] font-semibold text-cta-on transition-colors duration-200 ease-out hover:bg-cta-hover",
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#222222]/30 focus-visible:ring-offset-2",
 );
 

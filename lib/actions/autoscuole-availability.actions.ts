@@ -1,5 +1,6 @@
 "use server";
 
+import { syncLateAfterChange } from "@/lib/autoscuole/late-notifications";
 import { isBookableLessonDuration } from "@/lib/autoscuole/lesson-duration";
 
 import { APP_BLOCKED_CODE, APP_BLOCKED_MESSAGE, isStudentAppBlocked } from "@/lib/autoscuole/fascicolo/app-block";
@@ -9,10 +10,19 @@ import {
   formatWeeklyLimit,
   lessonMinutes,
   studentWeeklyUsageByWeek,
-  weeklyLimitCountsGroupLessons,
   weeklyLimitFrom,
+  weekKeyRome,
   weeklyLimitWeeks,
 } from "@/lib/autoscuole/weekly-lessons";
+import { buildStudentTakeBlockChecker, resolveStudentWeeklyLimit } from "@/lib/autoscuole/student-weekly-limit";
+import { romeClock } from "@/lib/autoscuole/rome-day";
+import type { DateAvailabilityDayReason } from "@/lib/autoscuole/booking-reject-codes";
+import {
+  examPriorityBlockedDays,
+  isSlotInExamPriorityBlock,
+  resolveExamPriorityGate,
+  type ExamPriorityDayBlock,
+} from "@/lib/autoscuole/exam-priority";
 import {
   applyRangeLocations,
   loadValidRangeLocationIds,
@@ -117,6 +127,7 @@ import {
   isBookingBlockExpired,
 } from "@/lib/autoscuole/booking-block";
 import { releaseExpiredManualBlocks } from "@/lib/autoscuole/booking-block-expiry";
+import { resolveStudentBookingPause, studentBookingPauseCode } from "@/lib/autoscuole/student-booking-pause";
 import {
   buildStudentBookingPolicy,
   canStudentUseBookingChannel,
@@ -166,6 +177,7 @@ import {
   resolveSlotAssignmentForStudent,
 } from "@/lib/autoscuole/slot-assignment";
 import { ROLE_FORBIDDEN_MESSAGE, isStaffMember } from "@/lib/autoscuole/access";
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
 
 const slotSchema = z.object({
   ownerType: z.enum(["student", "instructor", "vehicle"]),
@@ -262,6 +274,7 @@ const WEEKDAY_TO_INDEX: Record<string, number> = {
 };
 
 const invalidateAgendaAndPaymentsCache = async (companyId: string) => {
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [
@@ -396,6 +409,16 @@ const addDaysToDateParts = (parts: CalendarDateParts, days: number) => {
     month: date.getUTCMonth() + 1,
     day: date.getUTCDate(),
   };
+};
+
+/** Le date «YYYY-MM-DD» da `from` a `to` compresi. */
+const listDateKeys = (from: CalendarDateParts, to: CalendarDateParts): string[] => {
+  const keys: string[] = [];
+  const toMs = Date.UTC(to.year, to.month - 1, to.day);
+  for (let cur = { ...from }; Date.UTC(cur.year, cur.month - 1, cur.day) <= toMs; cur = addDaysToDateParts(cur, 1)) {
+    keys.push(`${cur.year}-${String(cur.month).padStart(2, "0")}-${String(cur.day).padStart(2, "0")}`);
+  }
+  return keys;
 };
 
 const getDayOfWeekFromDateParts = (parts: CalendarDateParts) =>
@@ -685,49 +708,20 @@ const ensureStudentCanBookFromApp = async ({
     getCachedCompanyServiceLimits(companyId),
   ]);
 
-  // Blocco automatico per debito: se attivo, riconcilia lo stato dell'allievo con
-  // il suo debito corrente PRIMA di controllare il blocco, così l'enforcement
-  // scatta esattamente al momento della prenotazione (non solo quando il titolare
-  // apre la lista allievi). Query extra solo quando la feature è accesa.
-  // Blocco manuale a tempo (REG-442): se la scadenza è passata il blocco non
-  // vale più — rilascialo qui, così l'automatismo per debito (sotto) torna
-  // padrone della riga invece di vedere un blocco "manual" intoccabile.
-  const blockExpired = studentMembership
-    ? isBookingBlockExpired(studentMembership)
-    : false;
-  if (blockExpired) {
-    await releaseExpiredManualBlocks({ companyId, userId: studentId });
-  }
-  let bookingBlocked = studentMembership
-    ? isBookingBlockActive(studentMembership)
-    : false;
-  if (studentMembership) {
-    const autoBlockSettings = readAutoBlockSettings(limits);
-    if (autoBlockSettings.enabled) {
-      const unpaid = await getStudentUnpaidTotals(companyId, studentId);
-      const reconciled = await reconcileUnpaidAutoBlock({
-        companyId,
-        userId: studentId,
-        state: {
-          bookingBlocked: blockExpired ? false : studentMembership.bookingBlocked,
-          bookingBlockReason: blockExpired
-            ? null
-            : (studentMembership.bookingBlockReason as
-                | "manual"
-                | "unpaid_threshold"
-                | null) ?? null,
-          unpaidBlockClearedAtCount: studentMembership.unpaidBlockClearedAtCount ?? null,
-          unpaidBlockClearedAtMinutes: studentMembership.unpaidBlockClearedAtMinutes ?? null,
-        },
-        unpaid,
-        settings: autoBlockSettings,
-      });
-      bookingBlocked = reconciled.bookingBlocked;
-    }
-  }
-  if (bookingBlocked) {
+  // Pausa delle prenotazioni (segreteria o debito): stessa regola che svuota
+  // le liste delle offerte (REG-1007, `resolveStudentBookingPause`). Rilascia
+  // la pausa a tempo scaduta (REG-442) e riallinea la pausa per debito al
+  // momento della prenotazione.
+  const pause = await resolveStudentBookingPause({
+    companyId,
+    studentId,
+    member: studentMembership,
+    limits,
+  });
+  if (pause.paused) {
     return {
       allowed: false as const,
+      code: studentBookingPauseCode(pause),
       message:
         "Le tue prenotazioni sono temporaneamente sospese. Contatta la segreteria.",
     };
@@ -740,6 +734,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership?.studentPhase === "AWAITING") {
     return {
       allowed: false as const,
+      code: "PHASE_AWAITING" as const,
       message:
         "Il tuo percorso non è ancora stato attivato dall'autoscuola.",
     };
@@ -747,6 +742,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership?.studentPhase === "TEORIA") {
     return {
       allowed: false as const,
+      code: "PHASE_THEORY" as const,
       message:
         "Le lezioni di guida saranno disponibili dopo l'esame di teoria.",
     };
@@ -761,6 +757,7 @@ const ensureStudentCanBookFromApp = async ({
   if (studentMembership?.selfRegistered && !studentMembership.licenseCategory) {
     return {
       allowed: false as const,
+      code: "LICENSE_MISSING" as const,
       message:
         "Seleziona il tuo percorso patente nell'app prima di prenotare le guide.",
     };
@@ -1828,6 +1825,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return {
           success: false,
           message: `Le prenotazioni sono aperte a partire dal ${formatted}.`,
+          code: "BEFORE_OPEN_DATE" as const,
         };
       }
     }
@@ -1860,6 +1858,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return {
           success: false,
           message: "Le prenotazioni per questa data sono chiuse dalle " + cutoffTime + " del giorno prima.",
+          code: "BOOKING_CUTOFF" as const,
         };
       }
     }
@@ -2433,50 +2432,28 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
     };
 
     // Exam priority day-block checker (reusable in both selectedStartsAt and engine paths)
-    const checkExamPriorityDayBlock = async (dayDate: Date, slotStartsAt?: Date): Promise<string | null> => {
-      const companyLimits = (autoscuolaService?.limits ?? {}) as Record<string, unknown>;
-      const examEnabled = companyLimits.examPriorityEnabled === true;
-      const examBlockNonExam = companyLimits.examPriorityBlockNonExam === true;
-      const pausedUntilStr =
-        typeof companyLimits.examPriorityPausedUntil === "string" ? companyLimits.examPriorityPausedUntil : null;
-      const isPaused = Boolean(pausedUntilStr && new Date(pausedUntilStr) > now);
-      if (!examEnabled || !examBlockNonExam || isPaused) return null;
-
-      const examDaysBefore =
-        typeof companyLimits.examPriorityDaysBeforeExam === "number" && companyLimits.examPriorityDaysBeforeExam >= 1
-          ? companyLimits.examPriorityDaysBeforeExam
-          : 14;
-      const { getExamPriorityInfo, isDayBlockedByExamPriority } = await import("@/lib/autoscuole/exam-priority");
-      const selfInfo = await getExamPriorityInfo(membership.companyId, payload.studentId, examDaysBefore);
-      if (selfInfo.active) return null; // this student IS priority → never blocked
-
-      const studentMember = await prisma.companyMember.findFirst({
-        where: {
-          companyId: membership.companyId,
-          userId: payload.studentId,
-          autoscuolaRole: "STUDENT",
-        },
-        select: { assignedInstructorId: true },
-      });
-      const scope = clusterBookingSettings.isLockedToInstructor
-        ? studentMember?.assignedInstructorId ?? null
-        : null;
-      const dayStart = new Date(dayDate);
-      dayStart.setHours(0, 0, 0, 0);
-      const dayEnd = new Date(dayStart);
-      dayEnd.setDate(dayEnd.getDate() + 1);
-      const blocked = await isDayBlockedByExamPriority({
+    // REG-1007: stesso calcolo della mappa dei giorni e degli orari
+    // (`examPriorityBlockedDays`), giornata di Roma.
+    const checkExamPriorityDayBlock = async (slotStartsAt: Date): Promise<string | null> => {
+      const { resolveExamPriorityGate, examPriorityBlockedDays, isSlotInExamPriorityBlock, examPriorityDayMessage } =
+        await import("@/lib/autoscuole/exam-priority");
+      const gate = await resolveExamPriorityGate({
         companyId: membership.companyId,
-        studentInstructorId: scope,
-        dayStart,
-        dayEnd,
-        daysBeforeExam: examDaysBefore,
-        slotStartsAt,
+        studentId: payload.studentId,
+        limits: (autoscuolaService?.limits ?? {}) as Record<string, unknown>,
+        isLockedToInstructor: clusterBookingSettings.isLockedToInstructor,
+        now,
       });
-      if (!blocked) return null;
-      return scope
-        ? "Questo giorno è riservato agli allievi del tuo gruppo prossimi all'esame. Scegli un altro giorno."
-        : "Questo giorno è riservato agli allievi prossimi all'esame. Scegli un altro giorno.";
+      if (!gate) return null;
+      const day = romeClock(slotStartsAt).date;
+      const blocks = await examPriorityBlockedDays({
+        companyId: membership.companyId,
+        studentInstructorId: gate.scopeInstructorId,
+        days: [day],
+        daysBeforeExam: gate.daysBeforeExam,
+      });
+      if (!isSlotInExamPriorityBlock(blocks.get(day), slotStartsAt)) return null;
+      return examPriorityDayMessage(Boolean(gate.scopeInstructorId));
     };
 
     if (payload.selectedStartsAt) {
@@ -2488,7 +2465,11 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
         return { success: false, message: "Non puoi prenotare una guida nel passato." };
       }
       if (lastMinuteUntil && bookingAccess.policy && selectedStart.getTime() >= lastMinuteUntil.getTime()) {
-        return { success: false, message: studentLastMinuteOutOfWindowMessage(bookingAccess.policy) };
+        return {
+          success: false,
+          message: studentLastMinuteOutOfWindowMessage(bookingAccess.policy),
+          code: "OUTSIDE_LAST_MINUTE" as const,
+        };
       }
       const selectedStartParts = getZonedParts(selectedStart);
       const candidate = await findCandidateForDay(
@@ -2507,6 +2488,7 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
             message: `Nessuno slot disponibile per il tipo guida ${getLessonPolicyTypeLabel(
               requestedPolicyType,
             )} nel giorno selezionato.`,
+            code: "SLOT_UNAVAILABLE" as const,
           };
         }
         if (enforceRequiredTypes && missingRequiredTypes.length) {
@@ -2514,75 +2496,44 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
           return {
             success: false,
             message: `Slot non disponibile per i tipi guida obbligatori mancanti (${label}).`,
+            code: "SLOT_UNAVAILABLE" as const,
           };
         }
-        return { success: false, message: "Slot non disponibile." };
+        return { success: false, message: "Slot non disponibile.", code: "SLOT_UNAVAILABLE" as const };
       }
 
       // Exam priority per-day block check (selectedStartsAt path)
-      const blockMsg = await checkExamPriorityDayBlock(candidate.start, candidate.start);
+      const blockMsg = await checkExamPriorityDayBlock(candidate.start);
       if (blockMsg) {
-        return { success: false, message: blockMsg };
+        return { success: false, message: blockMsg, code: "EXAM_PRIORITY_DAY" as const };
       }
 
-      // Weekly booking limit enforcement — student self-serve path.
-      // The limit was previously enforced ONLY in createAutoscuolaAppointment
-      // (instructor/web create), so students could exceed it from the app
-      // (e.g. Robatto: 3 guide in una settimana con limite 2). Mirror the same
-      // logic here: effective limit (cluster → company), student exemption and
-      // exam-priority bypass, ISO week (Mon–Sun UTC) of the selected slot.
-      if (clusterBookingSettings.weeklyBookingLimitEnabled) {
-        const limitMember = await prisma.companyMember.findFirst({
-          where: { companyId: membership.companyId, userId: payload.studentId },
-          select: { weeklyBookingLimitExempt: true },
+      // Weekly booking limit enforcement — student self-serve path. Stessa
+      // regola della mappa dei giorni (REG-1007, `resolveStudentWeeklyLimit`):
+      // limite effettivo (cluster → autoscuola), esenzione e priorità esame.
+      const studentWeekly = await resolveStudentWeeklyLimit({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        limits: preServiceLimits,
+        settings: clusterBookingSettings,
+      });
+      if (studentWeekly) {
+        const usage = await countStudentWeeklyLessons({
+          companyId: membership.companyId,
+          studentId: payload.studentId,
+          at: new Date(candidate.start),
+          includeGroupLessons: studentWeekly.includeGroupLessons,
         });
-        const isLimitExempt = limitMember?.weeklyBookingLimitExempt === true;
-
-        let examPriorityBypass = false;
-        if (preServiceLimits.examPriorityEnabled === true) {
-          const daysBeforeExam =
-            typeof preServiceLimits.examPriorityDaysBeforeExam === "number" &&
-            preServiceLimits.examPriorityDaysBeforeExam >= 1
-              ? preServiceLimits.examPriorityDaysBeforeExam
-              : 14;
-          const { hasExamPriority } = await import("@/lib/autoscuole/exam-priority");
-          examPriorityBypass = await hasExamPriority(
-            membership.companyId,
-            payload.studentId,
-            daysBeforeExam,
-          );
-        }
-
-        const effectiveWeeklyLimit =
-          typeof clusterBookingSettings.weeklyBookingLimit === "number" &&
-          clusterBookingSettings.weeklyBookingLimit >= 1
-            ? clusterBookingSettings.weeklyBookingLimit
-            : null;
-
-        if (!isLimitExempt && !examPriorityBypass && effectiveWeeklyLimit !== null) {
-          const usage = await countStudentWeeklyLessons({
-            companyId: membership.companyId,
-            studentId: payload.studentId,
-            at: new Date(candidate.start),
-            includeGroupLessons: weeklyLimitCountsGroupLessons(preServiceLimits),
-          });
-          // REG-782: limite a guide o a ore, secondo l'autoscuola o il cluster.
-          const weeklyLimit = weeklyLimitFrom({
-            ...clusterBookingSettings,
-            weeklyBookingLimit: effectiveWeeklyLimit,
-          });
-          const adding = {
-            lessons: 1,
-            minutes: lessonMinutes(new Date(candidate.start), new Date(candidate.end)),
+        const adding = {
+          lessons: 1,
+          minutes: lessonMinutes(new Date(candidate.start), new Date(candidate.end)),
+        };
+        if (exceedsWeeklyLimit(studentWeekly.limit, usage, adding)) {
+          return {
+            success: false,
+            message: `Hai raggiunto il limite di ${formatWeeklyLimit(studentWeekly.limit)} a settimana. Non puoi prenotare altre guide per questa settimana.`,
+            code: "WEEKLY_LIMIT_REACHED" as const,
           };
-
-          if (exceedsWeeklyLimit(weeklyLimit, usage, adding)) {
-            return {
-              success: false,
-              message: `Hai raggiunto il limite di ${formatWeeklyLimit(weeklyLimit)} a settimana. Non puoi prenotare altre guide per questa settimana.`,
-              code: "WEEKLY_LIMIT_REACHED" as const,
-            };
-          }
         }
       }
 
@@ -2836,7 +2787,11 @@ export async function createBookingRequest(input: z.infer<typeof bookingRequestS
       },
     };
   } catch (error) {
-    return { success: false, message: formatError(error) };
+    const message = formatError(error);
+    // Il posto preso da un altro mentre si confermava (dentro la transazione).
+    return message === "Slot non disponibile."
+      ? { success: false, message, code: "SLOT_UNAVAILABLE" as const }
+      : { success: false, message };
   }
 }
 
@@ -2903,6 +2858,9 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
     // REG-840: il debito anche in minuti e l'unità con cui l'app lo scrive.
     let unpaidMinutes: number | null = null;
     let unpaidUnit: "lessons" | "minutes" | null = null;
+    // REG-1007 punto 7: a quante guide (o minuti, come `unpaidUnit`) da pagare
+    // scatta la pausa automatica; null = pausa per debito spenta.
+    let unpaidThreshold: number | null = null;
     if (blockState) {
       const autoBlockSettings = readAutoBlockSettings(limits);
       if (autoBlockSettings.enabled) {
@@ -2936,6 +2894,10 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
         unpaidLessonCount = unpaid.count;
         unpaidMinutes = unpaid.minutes;
         unpaidUnit = autoBlockSettings.unit ?? "lessons";
+        unpaidThreshold =
+          unpaidUnit === "minutes"
+            ? autoBlockSettings.thresholdMinutes ?? autoBlockSettings.threshold * 60
+            : autoBlockSettings.threshold;
       }
     }
     const policy = parseLessonPolicyFromLimits(limits);
@@ -3044,27 +3006,29 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
     // REG-782: limite a guide o a ore (minuti), secondo l'autoscuola o il cluster.
     const weeklyLimit = weeklyLimitFrom({ ...clusterSettings, weeklyBookingLimit: effectiveLimit });
 
-    if (weeklyBookingLimitEnabled) {
-      const memberRecord = await prisma.companyMember.findFirst({
-        where: { companyId: membership.companyId, userId: payload.studentId },
-        select: { weeklyBookingLimitExempt: true },
+    // Stessa regola della conferma (REG-1007, `resolveStudentWeeklyLimit`):
+    // esenti e allievi con priorità esami non hanno limite.
+    const studentWeekly = await resolveStudentWeeklyLimit({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits,
+      settings: clusterSettings,
+      studentHasExamPriority,
+    });
+    if (studentWeekly) {
+      // Guide di guida della settimana corrente (lun–dom, ora italiana), REG-781.
+      const usage = await countStudentWeeklyLessons({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        at: new Date(),
+        includeGroupLessons: studentWeekly.includeGroupLessons,
       });
-      // Bypass weekly limit: exempt members OR students with exam priority
-      if (!memberRecord?.weeklyBookingLimitExempt && !studentHasExamPriority) {
-        // Guide di guida della settimana corrente (lun–dom), REG-781.
-        const usage = await countStudentWeeklyLessons({
-          companyId: membership.companyId,
-          studentId: payload.studentId,
-          at: new Date(),
-          includeGroupLessons: weeklyLimitCountsGroupLessons(limits),
-        });
-        weeklyBookingCount = usage.lessons;
-        weeklyBookingMinutes = usage.minutes;
-        // A ore: raggiunto se non ci sta più nemmeno la guida più corta.
-        const durations = clusterSettings.bookingSlotDurations;
-        const shortest = durations.length ? Math.min(...durations) : 60;
-        weeklyLimitReached = exceedsWeeklyLimit(weeklyLimit, usage, { lessons: 1, minutes: shortest });
-      }
+      weeklyBookingCount = usage.lessons;
+      weeklyBookingMinutes = usage.minutes;
+      // A ore: raggiunto se non ci sta più nemmeno la guida più corta.
+      const durations = clusterSettings.bookingSlotDurations;
+      const shortest = durations.length ? Math.min(...durations) : 60;
+      weeklyLimitReached = exceedsWeeklyLimit(studentWeekly.limit, usage, { lessons: 1, minutes: shortest });
     }
 
     // REG-784: crediti per prenotare. `insufficient` = non ci sta nemmeno la
@@ -3126,6 +3090,7 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
         unpaidLessonCount,
         unpaidMinutes,
         unpaidUnit,
+        unpaidThreshold,
         // Prenotazione «solo eccezioni»: l'app NON decide da sola, mostra
         // questo. `mode` open/exceptions/closed; `hold` = motivo per cui ora non
         // può prenotare niente; `lastMinuteUntil` = fine della finestra «ultimo
@@ -3281,7 +3246,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
       const minDate = new Date(bookingMinStartDate);
       minDate.setHours(0, 0, 0, 0);
       if (dateStart < minDate) {
-        return { success: false, message: "Data non disponibile per prenotazioni." };
+        return { success: false, message: "Data non disponibile per prenotazioni.", code: "BEFORE_OPEN_DATE" as const };
       }
     }
 
@@ -3297,6 +3262,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
         return {
           success: false,
           message: "Le prenotazioni per questa data sono chiuse dalle " + cutoffTime + " del giorno prima.",
+          code: "BOOKING_CUTOFF" as const,
         };
       }
     }
@@ -3735,7 +3701,7 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
     // REG-705d: con la disponibilità per luogo lo slot porta il suo luogo
     // (`locationId` null = fascia senza luogo, si prenota come sempre) e il nome
     // da mostrare; spenta, la forma della risposta è identica a prima.
-    const data = pickRestrictedWindowSlots(result).map(({ startsAt, endsAt, locationId }) =>
+    const slotData = pickRestrictedWindowSlots(result).map(({ startsAt, endsAt, locationId }) =>
       slotLocationNames
         ? {
             startsAt,
@@ -3745,6 +3711,29 @@ export async function getAllAvailableSlots(input: z.infer<typeof availableSlotsS
           }
         : { startsAt, endsAt },
     );
+
+    // REG-1007 punto 1: niente orari nella parte del giorno riservata agli
+    // allievi prossimi all'esame (la conferma li rifiuterebbe).
+    const examGate = await resolveExamPriorityGate({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits: serviceLimits,
+      isLockedToInstructor: clusterSettings.isLockedToInstructor,
+      now,
+    });
+    const examBlock = examGate
+      ? (
+          await examPriorityBlockedDays({
+            companyId: membership.companyId,
+            studentInstructorId: examGate.scopeInstructorId,
+            days: [payload.date],
+            daysBeforeExam: examGate.daysBeforeExam,
+          })
+        ).get(payload.date)
+      : undefined;
+    const data = examBlock
+      ? slotData.filter((slot) => !isSlotInExamPriorityBlock(examBlock, new Date(slot.startsAt)))
+      : slotData;
 
     await writeAutoscuoleCache(slotsCacheKey, data, 30); // 30s TTL
     return { success: true, data: withinLastMinute(data) };
@@ -3920,6 +3909,9 @@ export async function getDateAvailabilityMap(
 
     const result: Record<string, boolean> = {};
     const instructorsByDate: Record<string, string[]> = {};
+    // REG-1007 punto 2: perché un giorno è spento (solo per `dates[d] === false`,
+    // giorni passati esclusi).
+    const dayReasons: Record<string, DateAvailabilityDayReason> = {};
 
     // No resources → all dates unavailable
     if (!activeInstructorIds.length || (vehiclesEnabled && !activeVehicleIds.length)) {
@@ -3928,10 +3920,11 @@ export async function getDateAvailabilityMap(
       for (;;) {
         const key = `${cur.year}-${String(cur.month).padStart(2, "0")}-${String(cur.day).padStart(2, "0")}`;
         result[key] = false;
+        dayReasons[key] = "no_slots";
         if (Date.UTC(cur.year, cur.month - 1, cur.day) >= toMs) break;
         cur = addDaysToDateParts(cur, 1);
       }
-      return { success: true, data: { dates: result, instructorsByDate } };
+      return { success: true, data: { dates: result, instructorsByDate, dayReasons } };
     }
 
     // Range for resolvers and appointments
@@ -4087,6 +4080,25 @@ export async function getDateAvailabilityMap(
       ...(clusterDurations.length ? clusterDurations : [defaultDuration]),
     );
 
+    // REG-1007 punto 1: giorni riservati agli allievi prossimi all'esame. Prima
+    // il blocco scattava solo alla conferma; ora la mappa li spegne (e la
+    // conferma usa lo stesso calcolo).
+    const examGate = await resolveExamPriorityGate({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits: serviceLimits,
+      isLockedToInstructor: clusterSettings.isLockedToInstructor,
+      now,
+    });
+    const examBlocks = examGate
+      ? await examPriorityBlockedDays({
+          companyId: membership.companyId,
+          studentInstructorId: examGate.scopeInstructorId,
+          days: listDateKeys(fromParts, toParts),
+          daysBeforeExam: examGate.daysBeforeExam,
+        })
+      : new Map<string, ExamPriorityDayBlock>();
+
     // ── Per-day scan (in-memory) ──
     let dateParts = { ...fromParts };
     for (;;) {
@@ -4099,6 +4111,7 @@ export async function getDateAvailabilityMap(
       // Holiday → mark unavailable, skip scan
       if (holidaySet.has(key)) {
         result[key] = false;
+        dayReasons[key] = "holiday";
         if (Date.UTC(dateParts.year, dateParts.month - 1, dateParts.day) >= toMs)
           break;
         dateParts = addDaysToDateParts(dateParts, 1);
@@ -4129,7 +4142,10 @@ export async function getDateAvailabilityMap(
         isPastCutoff = now >= cutoffDeadline;
       }
 
-      if (!isPast && !isBeforeMin && !isPastCutoff && !isBeyondLastMinute) {
+      const examBlock = examBlocks.get(key);
+      let examSkipped = false;
+      if (examBlock && !examBlock.freeFrom) examSkipped = true;
+      else if (!isPast && !isBeforeMin && !isPastCutoff && !isBeyondLastMinute) {
         // Build the union of admissible entry-point minutes across all active
         // instructors using anchor-aware packing on each instructor's free
         // intervals for the day. This ensures the date-availability map stays
@@ -4190,6 +4206,10 @@ export async function getDateAvailabilityMap(
           if (startMs < now.getTime()) continue;
           if (startDate < dateStart || endDate > dateEnd) continue;
           if (overlaps(studentIntervals, startMs, endDate.getTime())) continue;
+          if (isSlotInExamPriorityBlock(examBlock, startDate)) {
+            examSkipped = true;
+            continue;
+          }
 
           // Fascia oraria prioritaria: non scartiamo lo slot fuori fascia, lo
           // marchiamo — così se dentro la fascia non c'è nulla facciamo fallback.
@@ -4281,6 +4301,15 @@ export async function getDateAvailabilityMap(
       }
 
       result[key] = available;
+      if (!available && !isPast) {
+        dayReasons[key] = isBeforeMin
+          ? "before_open"
+          : isPastCutoff
+            ? "cutoff"
+            : examSkipped
+              ? "exam_priority"
+              : "no_slots";
+      }
       if (dayInstructors.size > 0) {
         instructorsByDate[key] = Array.from(dayInstructors);
       }
@@ -4295,38 +4324,37 @@ export async function getDateAvailabilityMap(
     // di far arrivare l'allievo al rifiuto della conferma. Stesse esenzioni
     // della prenotazione (allievo esente, priorità esame).
     let weeklyLimit: ReturnType<typeof weeklyLimitWeeks> | undefined;
-    if (
-      clusterSettings.weeklyBookingLimitEnabled &&
-      typeof clusterSettings.weeklyBookingLimit === "number" &&
-      clusterSettings.weeklyBookingLimit >= 1
-    ) {
-      const limitMember = await prisma.companyMember.findFirst({
-        where: { companyId: membership.companyId, userId: payload.studentId },
-        select: { weeklyBookingLimitExempt: true },
+    const studentWeekly = await resolveStudentWeeklyLimit({
+      companyId: membership.companyId,
+      studentId: payload.studentId,
+      limits: serviceLimits,
+      settings: clusterSettings,
+    });
+    if (studentWeekly) {
+      const usageByWeek = await studentWeeklyUsageByWeek({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        from: rangeStart,
+        to: new Date(Date.UTC(toParts.year, toParts.month - 1, toParts.day, 12)),
+        includeGroupLessons: studentWeekly.includeGroupLessons,
       });
-      let bypass = limitMember?.weeklyBookingLimitExempt === true;
-      if (!bypass && serviceLimits.examPriorityEnabled === true) {
-        const daysBeforeExam =
-          typeof serviceLimits.examPriorityDaysBeforeExam === "number" &&
-          serviceLimits.examPriorityDaysBeforeExam >= 1
-            ? serviceLimits.examPriorityDaysBeforeExam
-            : 14;
-        const { hasExamPriority } = await import("@/lib/autoscuole/exam-priority");
-        bypass = await hasExamPriority(membership.companyId, payload.studentId, daysBeforeExam);
-      }
-      if (!bypass) {
-        const usageByWeek = await studentWeeklyUsageByWeek({
-          companyId: membership.companyId,
-          studentId: payload.studentId,
-          from: rangeStart,
-          to: new Date(Date.UTC(toParts.year, toParts.month - 1, toParts.day, 12)),
-          includeGroupLessons: weeklyLimitCountsGroupLessons(serviceLimits),
-        });
-        const durations = clusterSettings.bookingSlotDurations;
-        weeklyLimit = weeklyLimitWeeks(weeklyLimitFrom(clusterSettings), usageByWeek, {
-          lessons: 1,
-          minutes: durations.length ? Math.min(...durations) : 60,
-        });
+      const durations = clusterSettings.bookingSlotDurations;
+      weeklyLimit = weeklyLimitWeeks(studentWeekly.limit, usageByWeek, {
+        lessons: 1,
+        minutes: durations.length ? Math.min(...durations) : 60,
+      });
+    }
+
+    // Settimane piene: i loro giorni si spengono anche in `dates` (la
+    // conferma li rifiuterebbe con WEEKLY_LIMIT_REACHED).
+    if (weeklyLimit) {
+      for (const key of Object.keys(result)) {
+        const [y, m, d] = key.split("-").map(Number);
+        if (!weeklyLimit.weeks[weekKeyRome(new Date(Date.UTC(y, m - 1, d, 12)))]?.full) continue;
+        result[key] = false;
+        delete instructorsByDate[key];
+        const reason = dayReasons[key];
+        if (!reason || reason === "no_slots") dayReasons[key] = "week_full";
       }
     }
 
@@ -4334,6 +4362,7 @@ export async function getDateAvailabilityMap(
       dates: result,
       instructorsByDate,
       holidays: Array.from(holidaySet),
+      dayReasons,
       ...(weeklyLimit ? { weeklyLimit } : {}),
     };
     await writeAutoscuoleCache(dateMapCacheKey, dateMapResult, 60); // 60s TTL
@@ -4449,7 +4478,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
 
     const now = new Date();
     if (offer.status !== "broadcasted" || offer.expiresAt < now) {
-      return { success: false, message: "Offerta non più valida." };
+      return { success: false, message: "Offerta non più valida.", code: "SLOT_UNAVAILABLE" as const };
     }
 
     // Solo l'allievo stesso risponde all'offerta (prima chiunque nell'autoscuola
@@ -4458,6 +4487,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
     if (membership.userId !== payload.studentId && !isOwner(membership.autoscuolaRole) && membership.role !== "admin") {
       return { success: false, message: "Puoi rispondere solo alle offerte per il tuo profilo." };
     }
+    let acceptSettings: Awaited<ReturnType<typeof resolveEffectiveBookingSettings>> | null = null;
     if (payload.response === "accept") {
       const bookingAccess = await ensureStudentCanBookFromApp({
         companyId: membership.companyId,
@@ -4468,6 +4498,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       if (!bookingAccess.allowed) {
         return { success: false, message: bookingAccess.message, ...("code" in bookingAccess ? { code: bookingAccess.code } : {}) };
       }
+      acceptSettings = bookingAccess.settings;
     }
 
     // REG-837: lo slot liberato è di tutti gli allievi idonei, senza guardare
@@ -4541,7 +4572,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
     }
 
     if (offer.slot.status !== "open") {
-      return { success: false, message: "Slot non disponibile." };
+      return { success: false, message: "Slot non disponibile.", code: "SLOT_UNAVAILABLE" as const };
     }
 
     if (
@@ -4551,7 +4582,7 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
         offer.slot.endsAt,
       )
     ) {
-      return { success: false, message: "Hai già una guida in questa fascia oraria." };
+      return { success: false, message: "Hai già una guida in questa fascia oraria.", code: "SLOT_UNAVAILABLE" as const };
     }
     const compatibleRequiredTypes =
       enforceRequiredTypes && missingRequiredTypes.length
@@ -4589,11 +4620,39 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       studentId: payload.studentId,
     });
     if (!assignment) {
-      return { success: false, message: "Slot non disponibile." };
+      return { success: false, message: "Slot non disponibile.", code: "SLOT_UNAVAILABLE" as const };
     }
     const assignedVehicleIds = [assignment.vehicleId, assignment.followVehicleId].filter(
       (id): id is string => !!id,
     );
+
+    // REG-1007: il posto liberato rispetta il limite settimanale come ogni
+    // prenotazione dell'allievo (prima no). La lista delle offerte non le
+    // propone già più; questa è la rete di sicurezza.
+    if (isStudent(membership.autoscuolaRole) && acceptSettings) {
+      const studentWeekly = await resolveStudentWeeklyLimit({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        limits: (autoscuolaService?.limits ?? {}) as Record<string, unknown>,
+        settings: acceptSettings,
+      });
+      if (studentWeekly) {
+        const usage = await countStudentWeeklyLessons({
+          companyId: membership.companyId,
+          studentId: payload.studentId,
+          at: offer.slot.startsAt,
+          includeGroupLessons: studentWeekly.includeGroupLessons,
+        });
+        const adding = { lessons: 1, minutes: lessonMinutes(offer.slot.startsAt, offer.slot.endsAt) };
+        if (exceedsWeeklyLimit(studentWeekly.limit, usage, adding)) {
+          return {
+            success: false,
+            message: `Hai raggiunto il limite di ${formatWeeklyLimit(studentWeekly.limit)} a settimana. Non puoi prenotare altre guide per questa settimana.`,
+            code: "WEEKLY_LIMIT_REACHED" as const,
+          };
+        }
+      }
+    }
 
     // REG-784: anche il posto liberato si paga coi crediti.
     if (isStudent(membership.autoscuolaRole)) {
@@ -4783,7 +4842,11 @@ export async function respondWaitlistOffer(input: z.infer<typeof respondOfferSch
       },
     };
   } catch (error) {
-    return { success: false, message: formatError(error) };
+    const message = formatError(error);
+    // Il posto preso da un altro mentre si confermava (dentro la transazione).
+    return message === "Slot non disponibile."
+      ? { success: false, message, code: "SLOT_UNAVAILABLE" as const }
+      : { success: false, message };
   }
 }
 
@@ -4809,6 +4872,16 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
     const offerPolicy = offerPolicies.get(payload.studentId);
     if (!offerPolicy || !canStudentUseBookingChannel(offerPolicy, "slot_fill")) {
       return { success: true, data: [] };
+    }
+    // REG-1007: allievo in pausa (segreteria o debito) → nessuna offerta, con la
+    // stessa regola che alla conferma darebbe BOOKING_SUSPENDED / UNPAID_THRESHOLD.
+    // Il titolare che guarda per conto dell'allievo non passa dalla pausa, come all'accept.
+    if (membership.userId === payload.studentId) {
+      const pause = await resolveStudentBookingPause({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+      });
+      if (pause.paused) return { success: true, data: [] };
     }
 
     // REG-837: le offerte si vedono senza guardare le disponibilità indicate.
@@ -4901,8 +4974,30 @@ export async function getWaitlistOffers(input: z.infer<typeof getWaitlistOffersS
       }
     }
 
+    // REG-1007 punto 6: niente offerte che la conferma rifiuterebbe (settimana
+    // piena, crediti che non coprono la durata). Solo per l'allievo stesso,
+    // come i controlli di `respondWaitlistOffer`.
+    let takeBlock: ((startsAt: Date, endsAt: Date | null) => string | null) | null = null;
+    if (offers.length && isStudent(membership.autoscuolaRole) && membership.userId === payload.studentId) {
+      const offerLimits = (autoscuolaService?.limits ?? {}) as Record<string, unknown>;
+      const offerSettings = await resolveEffectiveBookingSettings(
+        membership.companyId,
+        payload.studentId,
+        buildCompanyBookingDefaults(offerLimits),
+      );
+      takeBlock = await buildStudentTakeBlockChecker({
+        companyId: membership.companyId,
+        studentId: payload.studentId,
+        limits: offerLimits,
+        settings: offerSettings,
+        from: new Date(Math.min(...offers.map((o) => o.slot.startsAt.getTime()))),
+        to: new Date(Math.max(...offers.map((o) => o.slot.startsAt.getTime()))),
+      });
+    }
+
     const visible = offers
       .filter((offer) => !offer.responses.length)
+      .filter((offer) => !takeBlock || takeBlock(offer.slot.startsAt, offer.slot.endsAt) === null)
       .filter(
         (offer) =>
           !hasAppointmentConflict(
@@ -6192,7 +6287,7 @@ export async function getOutOfAvailabilityAppointments(
     const appointments = await prisma.autoscuolaAppointment.findMany({
       where: {
         companyId,
-        type: { not: "esame" },
+        type: { notIn: [...ANY_EXAM_TYPES] },
         startsAt: { gt: new Date() },
         status: { in: ["scheduled", "confirmed", "checked_in"] },
         availabilityOverrideApproved: false,

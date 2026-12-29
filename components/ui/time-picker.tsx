@@ -53,6 +53,7 @@ function TimeColumn({
   onSelect,
   format,
   layoutKey,
+  large = false,
 }: {
   values: number[];
   selected: number;
@@ -61,6 +62,8 @@ function TimeColumn({
   format: (value: number) => string;
   /** Id univoco per colonna: la pill near-black SCIVOLA tra i valori (layoutId). */
   layoutKey: string;
+  /** Colonna larga del campo `until` (anteprima 12 di Aula): voci alte 40, testo 16. */
+  large?: boolean;
 }) {
   const listRef = React.useRef<HTMLDivElement>(null);
   const selectedRef = React.useRef<HTMLButtonElement>(null);
@@ -81,13 +84,15 @@ function TimeColumn({
 
   // Se tutti i valori ci stanno nel pannello (item h-8 = 32px + py-1 = 8px)
   // la colonna si stringe sul contenuto; altezza fissa solo quando scrolla.
-  const needsScroll = values.length * 32 + 8 > 224;
+  const needsScroll = large ? values.length * 42 + 16 > 224 : values.length * 32 + 8 > 224;
 
   return (
     <div
       ref={listRef}
       className={cn(
-        "relative overflow-y-auto px-1 py-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+        "relative overflow-y-auto [-ms-overflow-style:none]",
+        large ? "flex flex-1 flex-col gap-0.5 p-2" : "px-1 py-1",
+        " [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
         needsScroll ? "h-[224px]" : "max-h-[224px]",
       )}
     >
@@ -102,7 +107,8 @@ function TimeColumn({
             disabled={isDisabled}
             onClick={() => onSelect(value)}
             className={cn(
-              "relative flex h-9 w-[52px] cursor-pointer select-none items-center justify-center rounded-[8px] text-[14px] font-normal",
+              "relative flex cursor-pointer select-none items-center justify-center rounded-[8px] font-normal tabular-nums",
+              large ? "h-10 w-full shrink-0 text-[16px]" : "h-9 w-[52px] text-[14px]",
               !isSelected && !isDisabled && "hover:bg-[#f5f5f5]",
               isDisabled && "cursor-not-allowed",
             )}
@@ -117,7 +123,7 @@ function TimeColumn({
             <span
               className={cn(
                 "relative z-10 transition-colors duration-150",
-                isSelected ? "text-white" : isDisabled ? "text-[#cccccc]" : "text-[#222222]",
+                isSelected ? cn("text-white", large && "font-semibold") : isDisabled ? (large ? "text-[#c4c4c4]" : "text-[#cccccc]") : "text-[#222222]",
               )}
             >
               {format(value)}
@@ -140,8 +146,12 @@ export function TimePickerInput({
   clearLabel = "Azzera",
   freeInput = false,
   variant = "field",
+  prefix = "Fino alle",
   hideIcon = true,
   className,
+  trigger,
+  side,
+  onOpen,
 }: {
   /** Orario corrente "HH:MM" (null/undefined = non impostato, mostra placeholder). */
   value?: string | null;
@@ -164,12 +174,25 @@ export function TimePickerInput({
    * sottolinea al passaggio e quando il pannello è aperto. Per gli elenchi di
    * orari dentro le impostazioni («Posti liberi per domani»).
    */
-  variant?: "field" | "text";
+  variant?: "field" | "text" | "until";
+  /**
+   * `until` (Lezioni v2, Aula): «🕒 Fino alle 19:30 ⌄», campo alto 48 col filo grigio, nero quando è aperto.
+   * Il prefisso è `prefix`.
+   */
+  prefix?: string;
   /** Campo compatto senza l'orologio (es. «Dalle … alle …» nei popover). */
   hideIcon?: boolean;
   className?: string;
+  /** Trigger proprio (il countdown della lezione in Aula): al posto del campo. */
+  trigger?: React.ReactElement;
+  /** Lato del pannello; di default sotto (`until`: sopra). */
+  side?: "top" | "bottom";
+  /** All'apertura (es. rileggere i limiti dal server). */
+  onOpen?: () => void;
 }) {
   const [open, setOpen] = React.useState(false);
+  // `until`: colonne larghe sopra il campo, minuti «:30», niente «OK» (si chiude scegliendo i minuti).
+  const until = variant === "until";
   const [draft, setDraft] = React.useState(() => parseTime(value ?? minTime ?? "09:00"));
   const columnId = React.useId();
   // Con value null il pannello apre su un orario di comodo: senza interazione
@@ -220,6 +243,7 @@ export function TimePickerInput({
 
   const handleOpenChange = (nextOpen: boolean) => {
     if (nextOpen) {
+      onOpen?.();
       touchedRef.current = false;
       const start = parseTime(value ?? minTime ?? "09:00");
       setDraft(start);
@@ -235,7 +259,25 @@ export function TimePickerInput({
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={handleOpenChange}>
       <PopoverPrimitive.Trigger asChild>
-        {variant === "text" ? (
+        {trigger ? (
+          trigger
+        ) : variant === "until" ? (
+          <button
+            type="button"
+            className={cn(
+              "inline-flex h-12 cursor-pointer select-none items-center gap-2.5 rounded-[12px] border-0 bg-white pl-[18px] pr-3.5 text-[17px] font-semibold tabular-nums text-[#222222] outline-none transition-shadow duration-200",
+              open ? "shadow-[inset_0_0_0_2px_#222222]" : "shadow-[inset_0_0_0_1px_#dddddd] hover:shadow-[inset_0_0_0_1px_#222222]",
+              className,
+            )}
+          >
+            <Clock className="size-[18px] shrink-0 text-[#6a6a6a]" strokeWidth={2} />
+            <span className="font-normal text-[#6a6a6a]">{prefix}</span>
+            {open ? label : (value ?? placeholder ?? "—")}
+            <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={cn("transition-transform duration-200", open && "rotate-180")}>
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        ) : variant === "text" ? (
           <button
             type="button"
             className={cn(
@@ -275,16 +317,20 @@ export function TimePickerInput({
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content
-          side="bottom"
+          side={side ?? (until ? "top" : "bottom")}
           align="end"
-          sideOffset={4}
+          sideOffset={until ? 8 : 4}
           collisionPadding={8}
           onOpenAutoFocus={(e) => {
             if (!freeInput) return;
             e.preventDefault();
             inputRef.current?.focus();
           }}
-          className="pointer-events-auto z-[200] rounded-xl border border-[#ebebeb] bg-white shadow-dropdown outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1"
+          className={cn(
+            "pointer-events-auto z-[200] rounded-xl border border-[#ebebeb] bg-white outline-none",
+            until ? "w-[232px] shadow-[0_1px_3px_rgba(0,0,0,0.05),0_8px_24px_rgba(0,0,0,0.12)]" : "shadow-dropdown",
+            "data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-1 data-[side=top]:slide-in-from-bottom-1",
+          )}
         >
           {freeInput && (
             <div className="border-b border-[#ebebeb] px-2 pb-2 pt-2">
@@ -359,6 +405,7 @@ export function TimePickerInput({
               }}
               format={pad}
               layoutKey={`${columnId}-h`}
+              large={until}
             />
             <TimeColumn
               values={minutes}
@@ -369,12 +416,19 @@ export function TimePickerInput({
                 setDraft((prev) => ({ ...prev, minute }));
                 setTyped(`${pad(draft.hour)}:${pad(minute)}`);
                 setTypedError(false);
+                if (until) {
+                  const next = `${pad(draft.hour)}:${pad(minute)}`;
+                  touchedRef.current = false;
+                  setOpen(false);
+                  if (next !== value) onChange(next);
+                }
               }}
-              format={pad}
+              format={until ? (m) => `:${pad(m)}` : pad}
               layoutKey={`${columnId}-m`}
+              large={until}
             />
           </div>
-          <div
+          {until ? null : <div
             className={cn(
               "flex items-center border-t border-[#ebebeb] px-2 py-1.5",
               onClear ? "justify-between" : "justify-end",
@@ -396,11 +450,11 @@ export function TimePickerInput({
             <button
               type="button"
               onClick={() => handleOpenChange(false)}
-              className="cursor-pointer rounded-[8px] bg-[#222222] px-3.5 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-black"
+              className="cursor-pointer rounded-[8px] bg-cta px-3.5 py-1.5 text-[13px] font-semibold text-cta-on transition-colors hover:bg-cta-hover"
             >
               OK
             </button>
-          </div>
+          </div>}
         </PopoverPrimitive.Content>
       </PopoverPrimitive.Portal>
     </PopoverPrimitive.Root>

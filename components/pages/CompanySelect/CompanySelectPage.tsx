@@ -1,6 +1,7 @@
 "use client";
 
-import { avatarTone } from "@/lib/ui/avatar-tone";
+import { DataBody, DataList, DataRow } from "@/components/ui/v2/data";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import { useRouter } from "next/navigation";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -17,7 +18,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { createCompanyForUser, setActiveCompany } from "@/lib/actions/company.actions";
-import { ChevronRight, Plus } from "lucide-react";
+import { Plus } from "lucide-react";
 
 type CompanyOption = {
   id: string;
@@ -32,13 +33,6 @@ type CompanySelectPageProps = {
   activeCompanyId: string | null;
   locale: string;
 };
-
-function initialsOf(name: string) {
-  const words = name.trim().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return "R";
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
-  return (words[0][0] + words[words.length - 1][0]).toUpperCase();
-}
 
 export function CompanySelectPage({
   companies,
@@ -96,51 +90,30 @@ export function CompanySelectPage({
         Puoi cambiarla quando vuoi dal menu in alto.
       </p>
 
-      <div className="mt-8 flex flex-col">
-        {companies.map((company) => (
-          <button
-            key={company.id}
-            type="button"
-            disabled={pending !== null}
-            onClick={() => handleSelect(company.id)}
-            className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7] disabled:cursor-default"
-          >
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full" style={company.logoUrl ? undefined : { background: avatarTone(company.name).bg, color: avatarTone(company.name).fg }}>
-              {company.logoUrl ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={company.logoUrl} alt="" className="h-full w-full object-cover" />
-              ) : (
-                <span className="text-[15px] font-medium">{initialsOf(company.name)}</span>
-              )}
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block truncate text-[16px] text-[#222222]">{company.name}</span>
-              <span className="block text-[14px] text-[#6a6a6a]">
-                {company.id === activeCompanyId ? "Aperta ora" : company.role === "admin" ? "Titolare" : "Membro"}
+      <DataBody>
+        <DataList>
+          {companies.map((company) => (
+            <DataRow
+              key={company.id}
+              face={<NameAvatar name={company.name} src={company.logoUrl} size={48} />}
+              title={company.name}
+              sub={company.id === activeCompanyId ? "Aperta ora" : company.role === "admin" ? "Titolare" : "Membro"}
+              value={pending === company.id ? <LoadingDots className="text-[#222222]" /> : undefined}
+              disabled={pending !== null}
+              onClick={() => handleSelect(company.id)}
+            />
+          ))}
+          <DataRow
+            face={
+              <span className="flex size-12 items-center justify-center rounded-full bg-[#f2f2f2]">
+                <Plus className="h-5 w-5 text-[#222222]" strokeWidth={1.5} />
               </span>
-            </span>
-            {pending === company.id ? (
-              <LoadingDots className="text-[#222222]" />
-            ) : (
-              <ChevronRight className="h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
-            )}
-          </button>
-        ))}
-
-        <div className="my-2 h-px bg-[#EBEBEB]" />
-
-        <button
-          type="button"
-          onClick={() => setCreateOpen(true)}
-          className="-mx-3 flex min-h-[72px] items-center gap-4 rounded-xl px-3 text-left transition-colors duration-200 hover:bg-[#F7F7F7]"
-        >
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#DDDDDD] bg-white">
-            <Plus className="h-5 w-5 text-[#222222]" strokeWidth={1.5} />
-          </span>
-          <span className="flex-1 text-[16px] text-[#222222]">Nuova autoscuola</span>
-          <ChevronRight className="h-5 w-5 shrink-0 text-[#222222]" strokeWidth={1.5} />
-        </button>
-      </div>
+            }
+            title="Nuova autoscuola"
+            onClick={() => setCreateOpen(true)}
+          />
+        </DataList>
+      </DataBody>
 
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
         <DialogContent className="sm:max-w-md">

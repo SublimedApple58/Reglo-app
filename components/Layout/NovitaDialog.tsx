@@ -4,19 +4,22 @@ import React from "react";
 import { useRouter } from "next/navigation";
 import { Lightbulb } from "lucide-react";
 import { createPortal } from "react-dom";
+import { IconChevronLeft } from "@tabler/icons-react";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { Button } from "@/components/ui/button";
 
 export type NovitaEntryKey = "qr-istruttore" | "pagellino" | "foto-firma" | "agenda-pausa" | "veicoli" | "istruttori";
 
 // "agenda-pausa" non è gestita da NovitaDialog: la voce apre il dialog dedicato
 // AgendaPauseNewsDialog (splash + video). Lo shell la intercetta prima.
-export const NOVITA_ENTRIES: Array<{ key: NovitaEntryKey; title: string; latest?: boolean }> = [
-  { key: "qr-istruttore", title: "Card QR dell'istruttore", latest: true },
-  { key: "pagellino", title: "Pagellino personalizzabile" },
-  { key: "foto-firma", title: "Foto e firme digitali" },
-  { key: "agenda-pausa", title: "Richieste agenda in pausa" },
-  { key: "veicoli", title: "Modulo veicoli (moto)" },
-  { key: "istruttori", title: "Gestione autonoma degli istruttori" },
+/** Dalla più recente: la prima accende il puntino del menu finché non si apre l'elenco. */
+export const NOVITA_ENTRIES: Array<{ key: NovitaEntryKey; title: string; date: string }> = [
+  { key: "qr-istruttore", title: "Card QR dell'istruttore", date: "13 settembre 2026" },
+  { key: "pagellino", title: "Pagellino personalizzabile", date: "13 settembre 2026" },
+  { key: "foto-firma", title: "Foto e firme digitali", date: "4 agosto 2026" },
+  { key: "agenda-pausa", title: "Richieste agenda in pausa", date: "17 luglio 2026" },
+  { key: "veicoli", title: "Modulo veicoli (moto)", date: "12 luglio 2026" },
+  { key: "istruttori", title: "Gestione autonoma degli istruttori", date: "10 luglio 2026" },
 ];
 
 function StepRow({ num, children }: { num: number; children: React.ReactNode }) {
@@ -69,9 +72,12 @@ function GoButton({ label, onClick, className }: { label: string; onClick: () =>
  */
 export function NovitaDialog({
   entry,
+  onEntry,
   onClose,
 }: {
-  entry: NovitaEntryKey | null;
+  /** `list` = l'elenco (la voce «Novità» del menu), poi una scheda per volta. */
+  entry: NovitaEntryKey | "list" | null;
+  onEntry: (entry: NovitaEntryKey | "list") => void;
   onClose: () => void;
 }) {
   const router = useRouter();
@@ -95,7 +101,7 @@ export function NovitaDialog({
   return createPortal(
     <div
       onClick={onClose}
-      className="fixed inset-0 z-[600] flex items-center justify-center bg-black/[0.42] px-6 py-8"
+      className="v2-enter fixed inset-0 z-[600] flex items-center justify-center bg-black/[0.42] px-6 py-8"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -104,8 +110,19 @@ export function NovitaDialog({
         aria-modal="true"
         data-testid="novita-dialog"
       >
-        <div className="flex shrink-0 items-center justify-between border-b border-[#f0f0f0] bg-white px-6 py-[17px]">
-          <span className="text-[13px] font-semibold leading-[normal] tracking-[0.2px] text-[#929292]">Novità</span>
+        <div className={`flex shrink-0 items-center justify-between px-8 ${entry === "list" ? "pb-4 pt-7" : "border-b border-[#f0f0f0] py-[17px]"}`}>
+          {entry === "list" ? (
+            <h2 className="text-[26px] font-semibold leading-8 tracking-[-0.4px] text-ink">Novità</h2>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onEntry("list")}
+              aria-label="Torna alle novità"
+              className="-ml-2 grid size-9 cursor-pointer place-items-center rounded-full text-ink transition-colors duration-200 hover:bg-tile"
+            >
+              <IconChevronLeft aria-hidden size={22} stroke={1.8} />
+            </button>
+          )}
           <button
             type="button"
             onClick={onClose}
@@ -118,7 +135,14 @@ export function NovitaDialog({
           </button>
         </div>
 
-        <div className={`overflow-y-auto px-8 pt-7 ${entry === "pagellino" || entry === "qr-istruttore" ? "pb-[34px]" : "pb-9"}`}>
+        <div className={`overflow-y-auto px-8 ${entry === "list" ? "pt-0" : "pt-7"} ${entry === "pagellino" || entry === "qr-istruttore" ? "pb-[34px]" : "pb-9"}`}>
+          {entry === "list" && (
+            <DataList className="v2-enter !mt-0">
+              {NOVITA_ENTRIES.map((item) => (
+                <DataRow key={item.key} title={item.title} sub={item.date} onClick={() => onEntry(item.key)} />
+              ))}
+            </DataList>
+          )}
           {entry === "qr-istruttore" && (
             <>
               <div className="mb-1.5 text-[13px] font-semibold leading-[normal] text-[#929292]">13 settembre 2026</div>

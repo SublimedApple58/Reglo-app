@@ -94,10 +94,11 @@ export function SedeCoverCard({ name, coverPhotoUrl, onChange }: Props) {
     }
   };
 
-  const frame = "relative aspect-[3/2] w-full overflow-hidden rounded-[var(--radius)] bg-[#f7f7f7] sm:aspect-auto sm:h-[200px] sm:w-[300px]";
+  // Copertina della sede del mobile (`LocationsScreen`): larga quanto la colonna, raggio delle card.
+  const frame = "relative aspect-[3/2] w-full overflow-hidden rounded-card bg-[#f7f7f7] sm:aspect-auto sm:h-[300px]";
 
   return (
-    <div className="w-full shrink-0 sm:w-[300px]" data-testid="sede-cover-card">
+    <div className="w-full" data-testid="sede-cover-card">
       {coverPhotoUrl ? (
         <>
           <div className={frame}>
@@ -133,7 +134,7 @@ export function SedeCoverCard({ name, coverPhotoUrl, onChange }: Props) {
           ) : (
             <span className="block text-[14px] leading-5 text-[#6a6a6a]">
               <ImageIcon className="mx-auto size-7 text-[#222222]" strokeWidth={1.5} />
-              <span className="mt-2 block text-[16px] font-semibold text-[#222222] underline underline-offset-2">
+              <span className="mt-2 block text-[16px] font-semibold text-[#222222]">
                 Carica una foto
               </span>
               <span className="mt-1 block">La copertina che gli istruttori vedono nell&apos;app</span>

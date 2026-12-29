@@ -2,23 +2,41 @@ import {
   countStudentWeeklyLessons,
   countsTowardWeeklyLimit,
   studentWeeklyUsageByWeek,
-  weekBoundsUtc,
-  weekKeyUtc,
+  weekBoundsRome,
+  weekKeyRome,
   weeklyLimitWeeks,
   weeklyLimitCountsGroupLessons,
 } from "@/lib/autoscuole/weekly-lessons";
 
-/** REG-781: conteggio settimanale unico (solo guide di guida). */
-describe("weekBoundsUtc", () => {
-  it("parte dal lunedì 00:00 UTC e dura 7 giorni", () => {
-    const { weekStart, weekEnd } = weekBoundsUtc(new Date("2026-11-26T15:30:00Z")); // giovedì
-    expect(weekStart.toISOString()).toBe("2026-11-23T00:00:00.000Z");
-    expect(weekEnd.toISOString()).toBe("2026-11-30T00:00:00.000Z");
+/** REG-781: conteggio settimanale unico (solo guide di guida). REG-1007: settimana in ora italiana. */
+describe("weekBoundsRome", () => {
+  it("parte dal lunedì 00:00 di Roma (inverno: 23:00 UTC della domenica) e dura 7 giorni", () => {
+    const { weekStart, weekEnd } = weekBoundsRome(new Date("2026-11-26T15:30:00Z")); // giovedì
+    expect(weekStart.toISOString()).toBe("2026-11-22T23:00:00.000Z");
+    expect(weekEnd.toISOString()).toBe("2026-11-29T23:00:00.000Z");
   });
 
-  it("la domenica appartiene alla settimana iniziata il lunedì prima", () => {
-    const { weekStart } = weekBoundsUtc(new Date("2026-11-29T20:00:00Z"));
-    expect(weekStart.toISOString()).toBe("2026-11-23T00:00:00.000Z");
+  it("la domenica sera appartiene alla settimana iniziata il lunedì prima", () => {
+    const { weekStart } = weekBoundsRome(new Date("2026-11-29T20:00:00Z")); // dom 21:00 a Roma
+    expect(weekStart.toISOString()).toBe("2026-11-22T23:00:00.000Z");
+  });
+
+  it("lunedì 00:30 di Roma è già la settimana nuova (inverno)", () => {
+    const at = new Date("2026-11-29T23:30:00Z"); // lun 30/11 00:30 a Roma
+    expect(weekKeyRome(at)).toBe("2026-11-30");
+    expect(weekBoundsRome(at).weekStart.toISOString()).toBe("2026-11-29T23:00:00.000Z");
+  });
+
+  it("lunedì 00:30 di Roma è già la settimana nuova (estate)", () => {
+    const at = new Date("2026-06-28T22:30:00Z"); // lun 29/06 00:30 a Roma
+    expect(weekKeyRome(at)).toBe("2026-06-29");
+    expect(weekBoundsRome(at).weekStart.toISOString()).toBe("2026-06-28T22:00:00.000Z");
+  });
+
+  it("la settimana del cambio d'ora dura 167 ore (marzo)", () => {
+    const { weekStart, weekEnd } = weekBoundsRome(new Date("2027-03-25T10:00:00Z"));
+    expect(weekStart.toISOString()).toBe("2027-03-21T23:00:00.000Z");
+    expect(weekEnd.toISOString()).toBe("2027-03-28T22:00:00.000Z");
   });
 });
 
@@ -80,10 +98,10 @@ describe("countStudentWeeklyLessons", () => {
       companyId: "c1",
       studentId: "s1",
       status: { notIn: ["cancelled"] },
-      NOT: { type: { equals: "esame", mode: "insensitive" } },
+      NOT: { type: { in: ["esame", "esame_teoria"] } },
       startsAt: {
-        gte: new Date("2026-11-23T00:00:00.000Z"),
-        lt: new Date("2026-11-30T00:00:00.000Z"),
+        gte: new Date("2026-11-22T23:00:00.000Z"),
+        lt: new Date("2026-11-29T23:00:00.000Z"),
       },
     });
     expect(where.id).toBeUndefined();
@@ -124,9 +142,9 @@ describe("studentWeeklyUsageByWeek + weeklyLimitWeeks", () => {
   ];
   const client = { autoscuolaAppointment: { findMany: jest.fn().mockResolvedValue(rows) } } as never;
 
-  it("la chiave della settimana è il lunedì UTC", () => {
-    expect(weekKeyUtc(new Date("2026-12-06T22:00:00Z"))).toBe("2026-11-30");
-    expect(weekKeyUtc(new Date("2026-12-07T00:00:00Z"))).toBe("2026-12-07");
+  it("la chiave della settimana è il lunedì di Roma", () => {
+    expect(weekKeyRome(new Date("2026-12-06T22:00:00Z"))).toBe("2026-11-30"); // dom 23:00 a Roma
+    expect(weekKeyRome(new Date("2026-12-06T23:00:00Z"))).toBe("2026-12-07"); // lun 00:00 a Roma
   });
 
   it("raggruppa per settimana e chiede settimane intere", async () => {
@@ -143,8 +161,8 @@ describe("studentWeeklyUsageByWeek + weeklyLimitWeeks", () => {
     });
     const where = (client as { autoscuolaAppointment: { findMany: jest.Mock } }).autoscuolaAppointment.findMany.mock
       .calls[0][0].where;
-    expect(where.startsAt.gte.toISOString()).toBe("2026-11-30T00:00:00.000Z");
-    expect(where.startsAt.lt.toISOString()).toBe("2026-12-21T00:00:00.000Z");
+    expect(where.startsAt.gte.toISOString()).toBe("2026-11-29T23:00:00.000Z");
+    expect(where.startsAt.lt.toISOString()).toBe("2026-12-20T23:00:00.000Z");
     expect(where.status).toEqual({ notIn: ["cancelled"] });
   });
 

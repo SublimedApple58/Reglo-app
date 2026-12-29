@@ -26,7 +26,10 @@ test("punti critici web: lista, dettaglio, guida e ritorno", async ({ page }) =>
   const detail = page.getByTestId("road-hotspot-detail");
   await expect(detail).toBeVisible();
   await expect(detail).toContainText("Allievi che ci sbagliano");
-  await expect(page.getByTestId("road-hotspot-session")).toHaveCount(5);
+  // tante righe quante le guide contate in alto (il periodo di 90 giorni le fa calare col tempo)
+  await expect(page.getByTestId("road-hotspot-session").first()).toBeVisible({ timeout: 30_000 });
+  const sessions = await page.getByTestId("road-hotspot-session").count();
+  await expect(detail).toContainText(new RegExp(`${sessions}\\s*guid`));
 
   await detail.getByRole("button", { name: "Tutti i punti" }).click();
   await expect(page.getByTestId("road-hotspots-list")).toBeVisible();

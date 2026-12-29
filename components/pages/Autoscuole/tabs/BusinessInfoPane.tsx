@@ -1,5 +1,9 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
+import { NameAvatar } from "@/components/ui/name-avatar";
 import React from "react";
 import { useAtom } from "jotai";
 import { Camera } from "lucide-react";
@@ -8,11 +12,10 @@ import { cn } from "@/lib/utils";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { Button } from "@/components/ui/button";
-import { FadeIn } from "@/components/ui/fade-in";
-import { Skeleton } from "@/components/ui/skeleton";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { companyAtom } from "@/atoms/company.store";
-import { getCurrentCompany, updateCompanyName } from "@/lib/actions/company.actions";
-import { getMyProfile, updateProfile } from "@/lib/actions/user.actions";
+import { updateCompanyName } from "@/lib/actions/company.actions";
+import { updateProfile } from "@/lib/actions/user.actions";
 import { MaintenanceSection } from "@/components/pages/Autoscuole/settings/MaintenanceSection";
 
 type FieldId = "nome" | "autoscuola" | "telefono";
@@ -21,7 +24,6 @@ type FieldDef = {
   id: FieldId;
   label: string;
   value: string;
-  sub?: string;
 };
 
 /** Maschera un'email come nel proto: r***7@gmail.com */
@@ -53,7 +55,7 @@ export function BusinessInfoPane() {
 
   React.useEffect(() => {
     let active = true;
-    Promise.all([getCurrentCompany(), getMyProfile()]).then(([companyRes, profileRes]) => {
+    Promise.all([readSettings("company"), readSettings("profile")]).then(([companyRes, profileRes]) => {
       if (!active) return;
       if (companyRes.success && companyRes.data) {
         setCompanyName(companyRes.data.name ?? "");
@@ -73,19 +75,6 @@ export function BusinessInfoPane() {
     };
   }, []);
 
-  const initials = React.useMemo(() => {
-    const source = companyName || profile?.name || "";
-    return (
-      source
-        .replace(/[^A-Za-zÀ-ÿ ]/g, "")
-        .trim()
-        .split(/\s+/)
-        .map((w) => w[0])
-        .slice(0, 2)
-        .join("")
-        .toUpperCase() || "AU"
-    );
-  }, [companyName, profile?.name]);
 
   const handlePhotoChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -164,33 +153,8 @@ export function BusinessInfoPane() {
     }
   };
 
-  if (loading) {
-    return (
-      <div>
-        <div className="mb-10 flex justify-center">
-          <Skeleton className="size-[132px] rounded-full" />
-        </div>
-        <div className="flex flex-col">
-          {[0, 1, 2, 3].map((i) => (
-            <div
-              key={i}
-              className={cn(
-                "flex items-start justify-between gap-6 py-5",
-                i < 3 && "border-b border-[#ebebeb]",
-              )}
-            >
-              <div className="min-w-0 flex-1">
-                <Skeleton className="h-4 w-40 max-w-full" />
-                <Skeleton className="mt-2.5 h-3.5 w-56 max-w-full" />
-              </div>
-              <Skeleton className="h-4 w-16 shrink-0" />
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   const fields: FieldDef[] = [
     { id: "nome", label: "Nome e cognome", value: profile?.name ?? "" },
     { id: "autoscuola", label: "Nome Autoscuola", value: companyName },
@@ -198,14 +162,13 @@ export function BusinessInfoPane() {
       id: "telefono",
       label: "Numero di telefono",
       value: profile?.phone ?? "",
-      sub: "Recapito dove (se attivata la segreteria AI) possono contattarti allievi o persone interessate.",
     },
   ];
 
   return (
-    <FadeIn>
+    <div>
       {/* ── Foto profilo ── */}
-      <div className="mb-10 flex justify-center">
+      <div className="mb-4 flex justify-start">
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
@@ -227,9 +190,7 @@ export function BusinessInfoPane() {
               className="size-[132px] rounded-full object-cover"
             />
           ) : (
-            <span className="flex size-[132px] items-center justify-center rounded-full bg-navy-900 text-[30px] font-semibold tracking-[-1px] text-white">
-              {initials}
-            </span>
+            <NameAvatar name={companyName || profile?.name} size={132} />
           )}
           {/* Pill dal proto (photoBtnStyle): niente bordo, all'hover si aggiunge
               un ring 1px #d9d9d9 dentro la box-shadow */}
@@ -258,7 +219,7 @@ export function BusinessInfoPane() {
             >
               {isEditing ? (
                 <div className="w-full">
-                  <p className="mb-2.5 text-base font-normal text-[#222222]">{field.label}</p>
+                  <p className="mb-2.5 text-[16px] font-semibold leading-5 text-ink">{field.label}</p>
                   <input
                     autoFocus
                     value={draft}
@@ -291,25 +252,14 @@ export function BusinessInfoPane() {
                   </div>
                 </div>
               ) : (
-                <div className="flex w-full items-start justify-between">
-                  <div>
-                    <p className="text-base font-normal text-[#222222]">{field.label}</p>
-                    <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
+                <div className="flex w-full items-start justify-between gap-6">
+                  <div className="min-w-0">
+                    <p className="text-[16px] font-semibold leading-5 text-ink">{field.label}</p>
+                    <p className="mt-1 text-[14px] leading-[18px] text-ink-2">
                       {hasValue ? field.value : "Non fornito"}
                     </p>
-                    {field.sub && (
-                      <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-                        {field.sub}
-                      </p>
-                    )}
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => startEdit(field)}
-                    className="ml-6 shrink-0 cursor-pointer whitespace-nowrap text-base font-semibold text-foreground underline underline-offset-2 hover:decoration-2"
-                  >
-                    {hasValue ? "Modifica" : "Aggiungi"}
-                  </button>
+                  <RowLink onClick={() => startEdit(field)}>{hasValue ? "Modifica" : "Aggiungi"}</RowLink>
                 </div>
               )}
             </div>
@@ -320,12 +270,9 @@ export function BusinessInfoPane() {
         <div className="border-b border-[#ebebeb] py-6">
           <div className="flex w-full items-start justify-between">
             <div>
-              <p className="text-base font-normal text-[#222222]">Indirizzo email</p>
-              <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
+              <p className="text-[16px] font-semibold leading-5 text-ink">Indirizzo email</p>
+              <p className="mt-1 text-[14px] leading-[18px] text-ink-2">
                 {profile?.email ? maskEmail(profile.email) : "Non fornito"}
-              </p>
-              <p className="mt-1 max-w-[520px] text-sm font-normal leading-[1.45] text-[#6a6a6a]">
-                L&apos;email è il tuo identificativo di accesso: per modificarla contatta l&apos;assistenza Reglo.
               </p>
             </div>
           </div>
@@ -334,6 +281,13 @@ export function BusinessInfoPane() {
         {/* REG-773: in fondo all'account, lontano dai campi di tutti i giorni. */}
         {company?.name && <MaintenanceSection companyName={company.name} />}
       </div>
-    </FadeIn>
+    </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="business" />}>
+      {!loading ? body() : null}
+    </Reveal>
   );
 }

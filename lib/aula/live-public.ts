@@ -82,6 +82,8 @@ export type LiveSnapshot = {
   code: string;
   /** Da dove vengono le domande (REG-978); null per le sessioni vecchie. */
   title: string | null;
+  /** Lezioni v2 (08-B): il quiz è dentro una lezione teorica (la presenza però si segna solo dall'app). */
+  inLesson?: boolean;
   /** Nomi di chi è entrato, in ordine alfabetico (REG-978: la console li mostra). */
   names: string[];
   /** LIVE, domanda aperta: quanti hanno già risposto. */
@@ -333,6 +335,7 @@ async function buildLiveModeSnapshot(
   return {
     code: session.code,
     title: session.title ?? null,
+    inLesson: Boolean(session.blockId),
     names: namesOf(participants),
     answeredCount,
     summary: session.status === "ENDED" ? await buildSummary(code, session, participants, !participantId) : null,
@@ -479,6 +482,7 @@ async function buildExamSnapshot(
   return {
     code: session.code,
     title: session.title ?? null,
+    inLesson: Boolean(session.blockId),
     names: namesOf(participants),
     answeredCount: null,
     summary: ended ? await buildSummary(code, session, participants, !participantId) : null,

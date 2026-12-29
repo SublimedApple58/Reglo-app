@@ -1,18 +1,21 @@
 "use client";
 
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
+import { readSettings } from "@/lib/autoscuole/settings-read";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 
-import { Skeleton } from "@/components/ui/skeleton";
+import { DataList, DataRow } from "@/components/ui/v2/data";
+
 import { IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
 import { SettingRow } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { OutlineButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { getAutoscuolaSettings, updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
+import { SecondaryButton, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { updateAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import {
   locationsByLicenseEnabled,
   parseLicenseTransmissions,
 } from "@/lib/autoscuole/location-for-license";
-import { FadeIn } from "@/components/ui/fade-in";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { LocationPanel, type LocationFormValues, type LocationPanelState } from "./LocationPanel";
 import { SedeCoverCard } from "./SedeCoverCard";
@@ -70,14 +73,15 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
 
   const load = useCallback(async () => {
     try {
-      const res = await fetch("/api/autoscuole/locations", { cache: "no-store" });
-      const json = await res.json();
+      const [json, settings] = await Promise.all([
+        fetch("/api/autoscuole/locations", { cache: "no-store" }).then((res) => res.json()),
+        readSettings("settings"),
+      ]);
       if (!json.success) {
         toast.error({ description: json.message ?? "Errore nel caricamento." });
         return;
       }
       setLocations(json.data ?? []);
-      const settings = await getAutoscuolaSettings();
       if (settings.success && settings.data) {
         setByLicenseStored(settings.data.locationsByLicense);
         // Stesso oggetto se i valori non cambiano: `load` dipende da `toast`, e
@@ -293,28 +297,13 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
     />
   );
 
-  if (loading) {
-    return (
-      <div>
-        <Skeleton className="h-[26px] w-24" />
-        <div className="mt-4 flex flex-col gap-10 sm:flex-row">
-          <Skeleton className="h-[200px] w-full rounded-[var(--radius)] sm:w-[300px]" />
-          <div className="flex-1">
-            <Skeleton className="h-5 w-28" />
-            <Skeleton className="mt-2 h-4 w-64" />
-            <Skeleton className="mt-10 h-5 w-24" />
-            <Skeleton className="mt-2 h-4 w-20" />
-          </div>
-        </div>
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   // ── Onboarding: sede non ancora impostata/configurata (proto #config-tab-sede) ──
   if (!sede || !sedeConfigured) {
     return (
       <>
-        <FadeIn className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-10 text-center">
+        <div className="flex min-h-[60vh] flex-col items-center justify-center px-5 py-10 text-center">
           <Image
             src="/images/settings/sede-autoscuola.png"
             alt=""
@@ -332,7 +321,7 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
           <Button type="button" size="bare" onClick={startEditSede} className="px-[26px] py-[13px] text-[15px]">
             Imposta la sede
           </Button>
-        </FadeIn>
+        </div>
         {panel}
       </>
     );
@@ -341,11 +330,11 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
   const sedeAddress = sede.isPrecise && sede.address ? sede.address : "posizione generica";
 
   return (
-    <FadeIn>
-      {/* ── Sede: foto a sinistra, righe a destra (a 390 px la foto sta sopra) ── */}
-      <section className="mt-2">
-        <SectionHead title="Sede" />
-        <div className="mt-4 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-10">
+    <div>
+      {/* ── Sede: copertina larga in alto e righe sotto, come la «Sede principale» del mobile ── */}
+      <section>
+        <SectionHead title="Sede principale" />
+        <div className="mt-4 flex flex-col gap-6">
           <SedeCoverCard
             name={sede.name}
             coverPhotoUrl={sede.coverPhotoUrl ?? null}
@@ -373,54 +362,52 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
       {/* ── Luoghi guida: righe di solo testo ── */}
       <section className="mt-12">
         <SectionHead
-          title="Luoghi guida"
-          sub="Dove le guide possono partire, oltre alla sede."
+          title="Altri luoghi"
           action={
-            <OutlineButton onClick={() => setEditing({ mode: "custom" })}>
+            <SecondaryButton onClick={() => setEditing({ mode: "custom" })}>
               <IcoPlus size={16} />
               Aggiungi luogo
-            </OutlineButton>
+            </SecondaryButton>
           }
         />
         {customs.length === 0 ? (
-          <p className="border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">
+          <p className="py-5 text-[14px] leading-5 text-[#6a6a6a]">
             Ancora nessuno: un parcheggio, un punto di ritrovo o un&apos;area di esercitazione.
           </p>
         ) : (
-          customs.map((loc) => (
-            <div
-              key={loc.id}
-              data-testid={`location-row-${loc.id}`}
-              className="flex items-center gap-4 border-b border-[#ebebeb] py-5"
-            >
-              <div className="min-w-0 flex-1">
-                <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{loc.name}</div>
-                <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a] [overflow-wrap:anywhere]">
-                  {addressLabel(loc)}
-                </div>
-                {byLicense ? (
-                  <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]" data-testid="location-licenses">
-                    {licenseText(loc, true)}
-                  </div>
-                ) : null}
-              </div>
-              <RowLink onClick={() => setEditing({ mode: "custom", initial: editInitial(loc) })}>Modifica</RowLink>
-              <button
-                type="button"
-                aria-label={`Altre azioni per ${loc.name}`}
-                aria-haspopup="menu"
-                onClick={(e) => {
-                  const same = menuOpen && menuFor?.id === loc.id;
-                  menuAnchor.current = e.currentTarget;
-                  setMenuFor(loc);
-                  setMenuOpen(!same);
-                }}
-                className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-              >
-                <IcoDots />
-              </button>
-            </div>
-          ))
+          <DataList className="!-mt-1">
+            {customs.map((loc) => (
+              <DataRow
+                key={loc.id}
+                testId={`location-row-${loc.id}`}
+                title={loc.name}
+                sub={
+                  <>
+                    {addressLabel(loc)}
+                    {byLicense ? <span data-testid="location-licenses"> · {licenseText(loc, true)}</span> : null}
+                  </>
+                }
+                wrap
+                onClick={() => setEditing({ mode: "custom", initial: editInitial(loc) })}
+                action={
+                  <button
+                    type="button"
+                    aria-label={`Altre azioni per ${loc.name}`}
+                    aria-haspopup="menu"
+                    onClick={(e) => {
+                      const same = menuOpen && menuFor?.id === loc.id;
+                      menuAnchor.current = e.currentTarget;
+                      setMenuFor(loc);
+                      setMenuOpen(!same);
+                    }}
+                    className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#ebebeb]"
+                  >
+                    <IcoDots />
+                  </button>
+                }
+              />
+            ))}
+          </DataList>
         )}
       </section>
 
@@ -429,11 +416,6 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
         <SectionHead title="Opzioni" />
         <SettingRow
           title="Luoghi diversi per patente"
-          sub={
-            byLicense
-              ? "Ogni luogo fa le sue patenti e il suo cambio; le guide si precompilano nel luogo giusto."
-              : "Ogni luogo vale per tutte le patenti."
-          }
           right={
             <RowSwitch
               checked={byLicense}
@@ -476,6 +458,13 @@ export function LocationsSection({ consortium = false }: { consortium?: boolean 
       </Menu>
 
       {panel}
-    </FadeIn>
+    </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="locations" />}>
+      {loading ? null : body()}
+    </Reveal>
   );
 }

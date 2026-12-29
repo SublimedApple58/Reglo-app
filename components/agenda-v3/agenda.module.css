@@ -19,14 +19,19 @@
   --line-strong: #dddddd;
   --field: #b0b0b0;
   --bg: #ffffff;
+  /* uguali all'app: ore non disponibili e linea dell'ora (`V2.onBrand`, `V2.brand`, `V2.bg`) */
+  --off: #f7f7f7;
+  --now-line: var(--brand-on);
+  --now-dot: var(--brand);
+  --now-ring: var(--bg);
   --r: var(--radius);
   --danger: #c13515;
   --ok-soft: color-mix(in oklch, #3e8e41 14%, white);
   --ko-soft: color-mix(in oklch, var(--danger) 12%, white);
-  --sh-card: 0 0 0 1px rgba(0, 0, 0, 0.035), 0 6px 24px rgba(0, 0, 0, 0.11);
-  --sh-float: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --sh-card: var(--shadow-v2-card);
+  --sh-float: var(--shadow-float);
   --ease: cubic-bezier(0.2, 0, 0, 1);
-  --gutter: 48px;
+  --gutter: 28px;
 
   /* L'Agenda sta in una sola altezza sotto la testata, a tutta larghezza (i
      margini sono i suoi 48 px, non quelli del main della shell): scorre solo
@@ -62,86 +67,24 @@
 
 /* ── Bottoni ─────────────────────────────────────────────────────────────── */
 
-.btn {
-  height: 44px;
-  border-radius: var(--r);
-  font: inherit;
-  font-weight: 600;
-  font-size: 15px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 0 18px;
-  border: 0;
-  cursor: pointer;
-  white-space: nowrap;
-  position: relative;
-  color: var(--ink);
-  transition:
-    transform 160ms var(--ease),
-    background-color 200ms var(--ease),
-    box-shadow 200ms var(--ease),
-    color 200ms var(--ease);
-}
-.btn:active {
-  transform: scale(0.97);
-}
-.lg {
-  height: 56px;
-  font-size: 17px;
-  padding: 0 28px;
-}
-.block {
-  width: 100%;
-}
-.primary {
-  background: var(--ink);
-  color: #fff;
-}
-.primary:hover {
-  background: #000;
-}
-.secondary {
-  background: var(--fill);
-}
-.secondary:hover {
-  background: var(--fill-pressed);
-}
-.outline {
-  background: #fff;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-}
-.outline:hover {
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-.outline.on {
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-.btn:disabled,
-.dim {
-  background: var(--line-strong);
-  color: var(--ink3);
-  cursor: default;
-  transform: none;
-}
+/* Il bottone è `components/ui/button.tsx` (`Btn` del kit lo riusa): qui solo i nudi e i link. */
 .icon {
   width: 44px;
   height: 44px;
-  border-radius: var(--r);
+  border-radius: var(--r, var(--radius, 12px));
   display: grid;
   place-items: center;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--ink, #222222);
   cursor: pointer;
   flex: none;
   transition:
-    background-color 200ms var(--ease),
-    transform 160ms var(--ease);
+    background-color 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1)),
+    transform 160ms var(--ease, cubic-bezier(0.2, 0, 0, 1));
 }
 .icon:hover {
-  background: var(--hover);
+  background: var(--hover, #f7f7f7);
 }
 .icon:active {
   transform: scale(0.92);
@@ -154,31 +97,22 @@
   font: inherit;
   font-weight: 500;
   font-size: 16px;
-  color: var(--ink);
+  color: var(--ink, #222222);
   text-decoration: underline;
-  text-decoration-color: var(--line-strong);
+  text-decoration-color: var(--line-strong, #dddddd);
   text-underline-offset: 4px;
   cursor: pointer;
-  transition: text-decoration-color 200ms var(--ease);
+  transition: text-decoration-color 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1));
 }
 .link:hover {
-  text-decoration-color: var(--ink);
+  text-decoration-color: var(--ink, #222222);
 }
-/* etichetta e puntini nello stesso posto: la larghezza del bottone non cambia */
+/* etichetta: `TypeFade` sfuma solo lei */
 .btnLabel {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: opacity 160ms var(--ease);
-}
-.btnDots {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-}
-.loading .btnLabel {
-  opacity: 0;
+  transition: opacity 160ms var(--ease, cubic-bezier(0.2, 0, 0, 1));
 }
 
 /* ── Avatar ──────────────────────────────────────────────────────────────── */
@@ -190,7 +124,7 @@
   background: var(--line);
   display: grid;
   place-items: center;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 15px;
   flex: none;
   color: var(--ink);
@@ -209,29 +143,30 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 24px var(--gutter) 16px;
+  /* bassa apposta: l'altezza serve alle ore (Tiziano, 24/12) */
+  padding: 16px var(--gutter) 12px;
 }
 .titles {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  /* larghezza fissa: le frecce non si spostano cambiando settimana; il testo non si taglia mai */
-  min-width: 300px;
+  /* la data sta attaccata alle frecce: un solo gruppo di navigazione (Tiziano, 21/12) */
   flex: none;
-  height: 60px;
-  margin-right: 8px;
+  height: 48px;
+  /* sul bordo del testo dei giorni: colonna delle ore (52) + margine della testata (10) */
+  margin-left: 62px;
 }
 .period {
-  font-size: 26px;
-  line-height: 32px;
+  font-size: 22px;
+  line-height: 28px;
   font-weight: 600;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.3px;
   margin: 0;
   white-space: nowrap;
 }
 .daynote {
-  font-size: 15px;
-  line-height: 20px;
+  font-size: 14px;
+  line-height: 18px;
   color: var(--ink2);
   margin-top: 2px;
   white-space: nowrap;
@@ -257,8 +192,20 @@
   flex: 1;
   min-height: 0;
   position: relative;
+  /* aperta (Tiziano, 24/12, proposta A): niente card, la griglia sta sul bianco della pagina. MAI
+     `overflow: clip/hidden` con angoli tondi qui: costa un fotogramma da 70–230 ms a ogni partenza dello
+     scorrimento. Lo zoom tra le viste lo ritaglia, dritto, il contenitore dentro (AgendaV3Page) */
   margin: 0 var(--gutter);
-  border-top: 1px solid var(--line);
+}
+/* in fondo linee e blocchi sfumano, mai tagliati di netto */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 28px;
+  z-index: 8;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), #fff);
 }
 
 /* ── Pannello laterale ancorato (dettaglio, creazione, esame, sposta) ───── */
@@ -417,6 +364,13 @@
 .muted {
   color: var(--ink2);
 }
+/* REG-1009: riga grigia sotto un campo (es. «La nota la vedono anche gli allievi») */
+.fieldHint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink2);
+}
 .small {
   display: block;
   font-size: 14px;
@@ -448,7 +402,7 @@
   font-size: 16px;
   color: var(--ink);
   text-align: left;
-  transition: box-shadow 200ms var(--ease);
+  transition: box-shadow 180ms var(--ease);
 }
 .field:hover {
   box-shadow: inset 0 0 0 1px var(--ink);
@@ -467,7 +421,7 @@
   color: var(--ink);
 }
 .field input::placeholder {
-  color: var(--ink2);
+  color: var(--ink3, #929292);
 }
 .grow {
   flex: 1;
@@ -540,33 +494,6 @@
 .on .box svg {
   opacity: 1;
 }
-.sw {
-  width: 48px;
-  height: 30px;
-  border-radius: 15px;
-  background: var(--line-strong);
-  position: relative;
-  flex: none;
-  transition: background-color 220ms var(--ease);
-}
-.sw::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
-  transition: transform 220ms var(--ease);
-}
-.on .sw {
-  background: var(--ink);
-}
-.on .sw::after {
-  transform: translateX(18px);
-}
 .opt {
   display: flex;
   align-items: center;
@@ -611,7 +538,7 @@
   --line-strong: #dddddd;
   --field: #b0b0b0;
   --r: var(--radius);
-  --sh-float: 0 1px 3px rgba(0, 0, 0, 0.05), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --sh-float: var(--shadow-float);
   --ease: cubic-bezier(0.2, 0, 0, 1);
   color: var(--ink);
   font-family: var(--font-geist-sans), "Figtree", system-ui, sans-serif;
@@ -647,7 +574,7 @@
   max-width: 100%;
   max-height: calc(100dvh - 48px);
   background: #fff;
-  border-radius: 24px;
+  border-radius: 20px;
   box-shadow: var(--sh-float);
   display: flex;
   flex-direction: column;
@@ -708,7 +635,7 @@
   left: 0;
   right: 0;
   text-align: center;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 600;
   margin: 0;
   pointer-events: none;
@@ -765,7 +692,7 @@
   column-gap: 32px;
 }
 
-/* ── Menu «…» (come Aula) ────────────────────────────────────────────────── */
+/* ── Menu «…» = RegloMenu del mobile (card 16, righe 48 a filo, voce 16/400) ── */
 
 .menu {
   position: fixed;
@@ -773,8 +700,8 @@
   min-width: 320px;
   background: #fff;
   border-radius: 16px;
-  box-shadow: var(--sh-float);
-  padding: 8px;
+  box-shadow: var(--shadow-menu, 0 8px 28px rgba(0, 0, 0, 0.16));
+  padding: 8px 0;
   opacity: 0;
   transform: scale(0.96);
   transform-origin: top right;
@@ -798,49 +725,36 @@
 .mi {
   display: flex;
   align-items: center;
-  gap: 14px;
   width: 100%;
   text-align: left;
   border: 0;
   background: transparent;
   font: inherit;
   font-size: 16px;
+  line-height: 20px;
   color: var(--ink);
-  padding: 12px 14px;
-  border-radius: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  gap: 12px;
   cursor: pointer;
   transition: background-color 160ms var(--ease);
 }
 .mi:hover {
-  background: var(--fill);
+  background: #f7f7f7;
 }
 .msep {
   height: 1px;
   background: var(--line);
-  margin: 8px 6px;
+  margin: 6px 0;
 }
 
 /* ── Segmentato grande (52 px) dentro pannello e fogli ───────────────────── */
 
-.segLg {
-  height: 52px;
-  padding: 4px !important;
-}
-.segLg button {
-  height: 44px !important;
-  font-size: 16px !important;
-}
-
-/* segmentato della toolbar (44 px, come l'anteprima) */
+/* segmentato della toolbar: quello unico (40 px), con le due voci larghe uguali */
 .segMd {
-  height: 44px;
-  width: 219px;
-  padding: 4px !important;
+  width: 208px;
 }
 .segMd button {
-  height: 36px !important;
-  font-size: 15px !important;
-  padding: 0 18px !important;
   flex: 1 1 0;
 }
 
@@ -848,28 +762,28 @@
 .days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 8px;
+  gap: 6px;
 }
+/* pill dei giorni = `UnderlineTabs`: spenta grigia, accesa nera piena */
 .day {
-  height: 48px;
+  height: 40px;
+  padding: 0;
   border: 0;
-  border-radius: var(--r);
-  background: #fff;
+  border-radius: 20px;
+  background: #f0f0f0;
   display: grid;
   place-items: center;
   font: inherit;
-  font-size: 15px;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  color: var(--ink2);
+  font-size: 14px;
+  color: var(--ink);
   cursor: pointer;
   transition:
-    box-shadow 200ms var(--ease),
+    background-color 200ms var(--ease),
     color 200ms var(--ease);
 }
 .dayOn {
-  box-shadow: inset 0 0 0 1.5px var(--ink);
-  color: var(--ink);
-  font-weight: 500;
+  background: var(--ink);
+  color: #fff;
 }
 .two {
   display: grid;
@@ -892,11 +806,15 @@
   overscroll-behavior: contain;
   /* le colonne arrivano coi dati: niente ancoraggio, lo scorrimento resta dov'è */
   overflow-anchor: none;
-  scroll-snap-type: x proximity;
-  scroll-padding-left: 64px;
+  /* a riposo le colonne sono sempre intere */
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 52px;
   transition:
     opacity 220ms var(--ease),
     transform 260ms var(--ease);
+}
+.free {
+  scroll-snap-type: none;
 }
 .viewHidden {
   opacity: 0;
@@ -914,7 +832,7 @@
   transform: scale(0.94);
 }
 .cal {
-  --hcw: 64px;
+  --hcw: 52px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -927,7 +845,6 @@
   z-index: 6;
   display: flex;
   background: #fff;
-  border-bottom: 1px solid var(--line);
 }
 .corner {
   position: sticky;
@@ -938,6 +855,7 @@
   background: #fff;
 }
 .cbody {
+  padding-bottom: 28px;
   display: flex;
   position: relative;
 }
@@ -972,27 +890,34 @@
   position: relative;
   flex: 1 0 var(--cw);
   min-width: var(--cw);
-  border-left: 1px solid var(--line);
-  background-image:
-    repeating-linear-gradient(180deg, var(--line) 0 1px, transparent 1px var(--hh)),
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 calc(var(--hh) / 2),
-      #f6f6f6 calc(var(--hh) / 2) calc(var(--hh) / 2 + 1px),
-      transparent calc(var(--hh) / 2 + 1px) var(--hh)
-    );
+  border-left: 1px solid transparent;
   cursor: crosshair;
 }
+/* solo la riga dell'ora, coi margini dei blocchi: si ferma in ogni colonna, non incrocia e non sporge.
+   Sta SOPRA il grigio delle ore non disponibili e sotto i blocchi, come nell'app */
+.col::after {
+  content: "";
+  position: absolute;
+  inset: 0 var(--inset, 3px);
+  background: linear-gradient(180deg, var(--line) 0 1px, transparent 1px) 0 0 / 100% var(--hh) repeat-y;
+  pointer-events: none;
+}
 .holiday {
-  background: repeating-linear-gradient(135deg, #fff 0 7px, #f5f5f5 7px 8px);
   cursor: default;
 }
-.off {
+/* ore non disponibili e festivi, identici all'app (`offTint` di WeeklyAgendaView): grigio piatto, spigoli vivi */
+.off,
+.holiday::before {
+  content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  background: repeating-linear-gradient(135deg, transparent 0 7px, #f3f3f3 7px 8px);
+  left: var(--inset, 3px);
+  right: var(--inset, 3px);
+  background: var(--off);
   pointer-events: none;
+}
+.holiday::before {
+  top: 0;
+  bottom: 0;
 }
 .ih {
   flex: 1 0 var(--cw);
@@ -1000,30 +925,30 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 64px;
-  padding: 0 14px;
-  border-left: 1px solid var(--line);
+  height: 71px;
+  padding: 0 8px;
+  border: 0;
   font-size: 16px;
-  font-weight: 500;
+  font-weight: 400;
   white-space: nowrap;
   overflow: hidden;
   cursor: pointer;
   background: transparent;
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
   color: var(--ink);
   font-family: inherit;
+  letter-spacing: inherit;
   text-align: left;
+  border-radius: var(--r);
+  scroll-snap-align: start;
   transition: background-color 200ms var(--ease);
 }
 .ih:hover {
   background: var(--hover);
 }
 .ih .face {
-  width: 32px;
-  height: 32px;
-  font-size: 12px;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
 }
 .ihName {
   overflow: hidden;
@@ -1033,51 +958,58 @@
   display: flex;
   flex-direction: column;
   flex: 1 0 auto;
-  scroll-snap-align: start;
+  position: relative;
 }
+/* il giorno è il titolo del gruppo: sotto ha il suo filo, coi margini dei blocchi, poi gli istruttori */
 .dl {
+  position: relative;
   display: flex;
-  height: 52px;
-  padding: 14px 14px 0;
-  border-left: 1px solid var(--line-strong);
+  align-items: center;
+  height: 42px;
+  padding: 0 10px;
   cursor: zoom-in;
-  transition: background-color 200ms var(--ease);
   white-space: nowrap;
   overflow: clip;
 }
-.dl:hover {
-  background: var(--hover);
+.dl::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 0;
+  height: 1px;
+  border-radius: 1px;
+  background: var(--line-strong);
+  transition: background-color 200ms var(--ease);
+}
+.dl:hover::after {
+  background: var(--ink);
 }
 .stick {
   position: sticky;
-  left: 80px;
+  left: 62px;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 8px;
   min-width: 0;
 }
-.dname {
-  font-size: 15px;
-  color: var(--ink2);
-}
+.dname,
 .dnum {
-  font-size: 22px;
+  font-size: 18px;
   font-weight: 600;
-  letter-spacing: -0.4px;
+  letter-spacing: -0.3px;
 }
 .dnum i {
   font-style: normal;
   display: inline-grid;
   place-items: center;
-  min-width: 34px;
-  height: 30px;
-  padding: 0 6px;
-  border-radius: var(--r);
-  margin-left: -6px;
+  height: 28px;
 }
 .today .dnum i {
+  padding: 0 9px;
+  border-radius: 14px;
   background: var(--brand);
-  color: var(--ink);
+  color: var(--brand-on);
 }
 .dnote {
   font-size: 14px;
@@ -1088,67 +1020,111 @@
 }
 .subs {
   display: flex;
+  padding-top: 10px;
 }
+/* settimana: volto sopra e nome sotto, così nella colonna stretta il nome ci sta intero */
 .subs .ih {
-  height: 44px;
-  font-size: 14px;
-  gap: 8px;
-  padding: 0 10px;
+  flex-direction: column;
+  justify-content: center;
+  height: 54px;
+  font-size: 13px;
+  line-height: 16px;
+  gap: 3px;
+  padding: 0 4px 3px;
+  text-align: center;
+}
+.subs .ihName {
+  max-width: 100%;
 }
 .subs .ih .face {
-  width: 24px;
-  height: 24px;
-  font-size: 10px;
+  width: 28px;
+  height: 28px;
+  font-size: 11px;
 }
-.subs .ih:first-child {
-  border-left-color: var(--line-strong);
+/* agenda Impegni: senza sottocolonne la testata del giorno prenderebbe la larghezza dal testo;
+   stessa base della colonna sotto, così filo e righe stanno sulla stessa x al pixel */
+.dgFit {
+  flex: 1 0 var(--cw);
+  min-width: var(--cw);
+}
+.dgFit .dl::after {
+  /* +1: la colonna ha un bordo sinistro trasparente, le righe delle ore partono dopo */
+  left: calc(var(--inset, 3px) + 1px);
+  right: var(--inset, 3px);
 }
 .dgBody {
   display: flex;
   flex: 1 0 auto;
   position: relative;
 }
-.dgBody .col:first-child {
-  border-left-color: var(--line-strong);
-}
 /* settimana di un istruttore: gruppo = istruttore, sottocolonne = giorni */
+/* fra un giorno e l'altro (mai fra istruttori): un respiro bianco col filo in mezzo, dalla testata
+   al fondo della griglia (Tiziano, 24/12) */
+.dg + .dg,
+.dgBody + .dgBody {
+  margin-left: var(--dgap);
+}
+.dg + .dg::before,
+.dgBody + .dgBody::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--dgap) / -2);
+  width: 1px;
+  background: var(--line-strong);
+  pointer-events: none;
+}
+.dg + .dg::before {
+  top: 7px;
+}
 .one .dl {
   cursor: default;
+  height: 56px;
+}
+.one .dl:hover::after {
+  background: var(--line-strong);
+}
+.one .subs {
+  padding-top: 8px;
 }
 .one .stick {
-  align-items: center;
+  gap: 12px;
 }
 .one .dl .face {
-  width: 28px;
-  height: 28px;
-  font-size: 11px;
+  width: 36px;
+  height: 36px;
+  font-size: 13px;
 }
 .one .dl b {
-  font-size: 17px;
+  font-size: 18px;
+  letter-spacing: -0.2px;
   font-weight: 600;
 }
-.one .dl .link {
-  min-height: 0;
-  font-size: 15px;
+.one .allBtn {
   margin-left: 8px;
 }
 .one .subs .ih {
   flex-direction: row;
-  gap: 6px;
+  justify-content: flex-start;
+  height: 42px;
+  padding: 0 10px;
+  font-size: 15px;
+  gap: 8px;
   cursor: zoom-in;
 }
 .one .subs .ih i {
   font-style: normal;
   display: inline-grid;
   place-items: center;
-  min-width: 28px;
   height: 26px;
-  padding: 0 4px;
-  border-radius: var(--r);
   font-weight: 600;
 }
 .one .subs .ihToday i {
+  padding: 0 8px;
+  border-radius: 13px;
   background: var(--brand);
+  color: var(--brand-on);
 }
 .one .subs .ih small {
   font-size: 13px;
@@ -1161,46 +1137,47 @@
   display: flex;
   flex: 1 0 var(--cw);
 }
-/* ombra a destra quando c'è altro da scorrere */
-.edge {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 24px;
-  pointer-events: none;
-  z-index: 8;
-  opacity: 0;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), #fff);
-  transition: opacity 200ms var(--ease);
-}
-.edgeOn {
-  opacity: 1;
-}
-
 /* ── Blocchi ─────────────────────────────────────────────────────────────── */
 .ev {
+  /* `--t`: la tinta del blocco (Aspetto agenda). Ombra e riga dell'orario nascono da lei. */
+  --t: #8a8a8a;
+  --sh-ev:
+    0 1px 2px oklch(from var(--t) 0.45 min(c, 0.08) h / 0.16),
+    0 4px 12px -2px oklch(from var(--t) 0.55 min(c, 0.12) h / 0.26);
+  --sh-ev-up:
+    0 2px 4px oklch(from var(--t) 0.45 min(c, 0.08) h / 0.18),
+    0 10px 22px -4px oklch(from var(--t) 0.52 min(c, 0.12) h / 0.42);
   position: absolute;
   left: var(--inset, 3px);
   right: var(--inset, 3px);
   border-radius: var(--r);
-  padding: 7px 10px;
+  padding: 8px 12px;
   overflow: hidden;
   cursor: pointer;
   z-index: 2;
   color: var(--ink);
+  box-shadow: var(--sh-ev);
   transition:
-    transform 160ms var(--ease),
+    transform 200ms var(--ease),
     box-shadow 200ms var(--ease),
-    opacity 200ms var(--ease);
+    opacity 200ms var(--ease),
+    padding 180ms var(--ease);
 }
 .ev:hover {
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  box-shadow: var(--sh-ev-up);
 }
 .evN {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 18px;
+  letter-spacing: -0.25px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.evTopic {
+  font-size: 13px;
+  line-height: 16px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1208,26 +1185,57 @@
 .evS {
   font-size: 13px;
   line-height: 17px;
-  color: rgba(34, 34, 34, 0.72);
+  color: oklch(from var(--t) 0.4 min(c, 0.07) h);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.short {
-  padding-top: 5px;
+.evD {
+  font-size: 12px;
+  line-height: 16px;
+  color: oklch(from var(--t) 0.4 min(c, 0.07) h);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.short .evN {
-  display: inline;
+/* riga comparsa con lo zoom */
+.evDin {
+  animation: evIn 180ms var(--ease) both;
 }
-.short .evS {
-  display: inline;
-  margin-left: 6px;
+.tight {
+  padding-block: 5px;
+}
+.evMoto {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.evMoto svg {
+  flex: none;
+}
+/* mezz'ora: nome e orario su due righe strette, centrate (Tiziano, 24/12: l'orario non si taglia) */
+.ev.short {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 0;
+}
+.ev.short .evN {
+  font-size: 13px;
+  line-height: 14px;
+}
+.ev.short .evS {
+  font-size: 11.5px;
+  line-height: 13px;
 }
 .wkv .ev {
-  padding: 6px 8px;
+  padding: 7px 8px;
+}
+.wkv .ev.tight {
+  padding-block: 4px;
 }
 .kAssente {
-  background: var(--fill) !important;
+  background: #e9e9e9 !important;
   color: var(--ink2);
 }
 .kAssente .evN,
@@ -1235,20 +1243,33 @@
   color: var(--ink2);
 }
 .kAltre {
-  background: var(--fill) !important;
+  background: #e9e9e9 !important;
 }
 .kRifiutata {
   background: var(--ko-soft) !important;
 }
 .wkv .evN {
   font-size: 13px;
+  line-height: 17px;
 }
-.wkv .short .evS {
-  display: none;
+.wkv .evS {
+  /* «10:00–11:00 · B» intero nella colonna più stretta: usa parte del margine destro */
+  margin-right: -5px;
+  font-size: 11.5px;
+  line-height: 16px;
+  letter-spacing: -0.4px;
+}
+/* sigle lunghe (A2, AM, BE, B96): un filo più strette, mai i puntini al posto della patente */
+.wkv .ev .evTag {
+  margin-right: -7px;
+  font-size: 10.5px;
+  letter-spacing: -0.5px;
 }
 /* blocchi bassi (es. pausa di 15 min): una sola riga centrata, testo più piccolo */
 .ev.tiny {
   display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
   align-items: center;
   padding-block: 0;
 }
@@ -1263,53 +1284,92 @@
   text-decoration: line-through;
 }
 .kAnnullata {
-  background: #fff !important;
-  box-shadow: inset 0 0 0 1px var(--line-strong);
-  color: var(--ink3);
+  background: #ececec !important;
+  box-shadow: none;
+  color: var(--ink2);
+}
+.kAnnullata .evN {
+  font-weight: 400;
 }
 .kAnnullata .evS {
-  color: var(--ink3);
+  color: var(--ink2);
 }
 .kBlocco {
-  background: repeating-linear-gradient(135deg, #f4f4f4 0 6px, #e9e9e9 6px 7px);
+  background: #e6e6e6;
+  box-shadow: none;
   color: var(--ink2);
 }
 .kBlocco .evN,
 .kBlocco .evS {
   color: var(--ink2);
 }
+/* lezione teorica (REG-1006, variante C1): tinta lime tenue piena, testo verde scuro del brand.
+   Mai accanto al nero: niente bordi né segni scuri. */
 .kTeoria {
-  background: var(--fill);
+  --t: color-mix(in srgb, var(--brand) 70%, #5a7a20);
+  --teoria-ink: var(--brand-on);
+  /* REG-1006 variante B (Tiziano 27/12): righe diagonali lime sottilissime su lime tenue,
+     da «evento speciale»; uguali in Giorno, Settimana e nei blocchi corti. */
+  background: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--brand) 72%, #fff) 0 1.5px,
+    color-mix(in srgb, var(--brand) 32%, #fff) 1.5px 8px
+  );
+  color: var(--teoria-ink);
 }
+.kTeoria .evS,
+.kTeoria .evD,
+.kTeoria .evTopic {
+  color: color-mix(in srgb, var(--teoria-ink) 82%, #fff);
+}
+/* proposta e fuori orario: il tratteggio è un'informazione, leggero e in tinta */
 .kProposta {
   background: #fff !important;
-  outline: 1.5px dashed var(--ink);
+  outline: 1.5px dashed var(--field);
   outline-offset: -1.5px;
 }
 .kFuori {
-  outline: 1.5px dashed var(--ink);
+  outline: 1.5px dashed oklch(from var(--t) 0.58 min(c, 0.1) h);
   outline-offset: -1.5px;
 }
+/* adesso, identico all'app (WeeklyAgendaView, SchoolDayColumns): filo verde scuro e pallino lime con
+   l'anello bianco, dentro la colonna e sopra i blocchi */
 .nowL {
   position: absolute;
-  left: 0;
-  right: 0;
+  left: calc(var(--inset, 3px) + 1px);
+  right: var(--inset, 3px);
+  /* filo da 1,5 px: Chrome arrotonda i riquadri al pixel intero, il riempimento no */
   height: 2px;
-  background: var(--brand);
-  z-index: 3;
+  margin-top: -1px;
+  background: linear-gradient(180deg, var(--now-line) 1.5px, transparent 1.5px);
+  z-index: 4;
   pointer-events: none;
 }
 .nowL::before {
   content: "";
   position: absolute;
-  left: -5px;
-  top: -4px;
-  width: 10px;
-  height: 10px;
+  left: 0;
+  top: -5.25px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: var(--brand);
+  border: 2px solid var(--now-ring);
+  background: var(--now-dot) padding-box;
 }
 /* primo caricamento: stessa impalcatura, blocchi che compaiono in dissolvenza */
+/* cambio automatico (Aspetto): un filo interno nel colore scelto. Sta sopra al blocco, così l'ombra
+   (riposo, passaggio, aperto) resta quella di tutti */
+.auto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--auto);
+  pointer-events: none;
+}
+.auto.kFuori {
+  outline-offset: -4.5px;
+}
 .evIn {
   animation: evIn 180ms var(--ease) both;
 }
@@ -1320,11 +1380,13 @@
 }
 
 /* ── Fase 5: blocco aperto e pannello di dettaglio ──────────────────────── */
-.sel {
+/* aperto nel pannello: si alza, senza contorni */
+.ev.sel {
   box-shadow:
-    0 0 0 2px #fff,
-    0 0 0 4px var(--ink) !important;
-  z-index: 3;
+    0 2px 6px oklch(from var(--t) 0.4 min(c, 0.08) h / 0.24),
+    0 14px 28px -4px oklch(from var(--t) 0.52 min(c, 0.13) h / 0.48);
+  transform: scale(1.04);
+  z-index: 4;
 }
 .list .it {
   display: flex;
@@ -1367,25 +1429,9 @@ button.it:active {
   font-weight: 600;
 }
 /* presenza: selettore incassato con tinta tenue verde/rosa */
-.presYes > span[aria-hidden],
-.outYes > span[aria-hidden] {
-  background: var(--ok-soft) !important;
-  box-shadow: none !important;
-}
-.presNo > span[aria-hidden],
-.outNo > span[aria-hidden] {
-  background: var(--ko-soft) !important;
-  box-shadow: none !important;
-}
 .segOut {
   width: 184px;
   flex: none;
-  height: 44px;
-  padding: 4px !important;
-}
-.segOut button {
-  height: 36px !important;
-  font-size: 15px !important;
 }
 .who {
   margin: 10px 0 0;
@@ -1452,6 +1498,60 @@ button.it:active {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* nota del singolo allievo (gruppi): sotto il nome, allineata al testo */
+.snote {
+  padding-left: 50px;
+}
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 180ms var(--ease), opacity 180ms var(--ease);
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.foldOn {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.snoteAdd {
+  min-height: 32px;
+  font-size: 14px;
+}
+.snoteText {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  margin: 0;
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink2);
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.snoteText:hover {
+  color: var(--ink);
+}
+.snoteEdit {
+  padding: 8px 2px 4px;
+}
+.snoteArea {
+  min-height: 72px;
+  font-size: 15px;
+}
+.snoteActs {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
 .segOut.segFull {
   width: 100%;
   margin-top: 12px;
@@ -1473,7 +1573,7 @@ button.it:active {
 /* bozza grigia neutra: mai lime */
 .ev.draft {
   background: var(--fill);
-  box-shadow: inset 0 0 0 1px var(--line-strong);
+  box-shadow: var(--sh-ev);
   color: var(--ink2);
   z-index: 4;
   cursor: grab;
@@ -1486,9 +1586,7 @@ button.it:active {
   color: var(--ink2);
 }
 .ev.draftLive {
-  box-shadow:
-    inset 0 0 0 1px var(--line-strong),
-    0 8px 24px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--sh-float);
   cursor: grabbing;
   pointer-events: none;
   transition:
@@ -1556,6 +1654,13 @@ button.it:active {
   white-space: pre-line;
 }
 
+/* schermi stretti: il titolo torna al margine e cede il posto ai comandi */
+@media (max-width: 1100px) {
+  .titles {
+    margin-left: 0;
+  }
+}
+
 /* ── telefono (390 px): la toolbar va a capo, pannello a tutta larghezza ── */
 @media (max-width: 760px) {
   .root {
@@ -1571,12 +1676,24 @@ button.it:active {
     height: auto;
     margin-right: 0;
   }
-  .period {
-    font-size: 26px;
-    line-height: 32px;
-  }
   .spacer {
     display: none;
+  }
+  /* frecce, Oggi e la CTA sulla prima riga; vista, ricerca e filtri sotto */
+  .spacer ~ *:not(.cta) {
+    order: 1;
+  }
+  .cta {
+    margin-left: auto;
+  }
+  /* si stringe: i comandi restano su una riga */
+  .segMd {
+    flex: 1 1 140px;
+    max-width: 190px;
+  }
+  /* la griglia finisce sopra la barra delle schede */
+  .stage {
+    margin-bottom: calc(64px + env(safe-area-inset-bottom));
   }
   .panel {
     width: 100vw;
@@ -1606,18 +1723,29 @@ button.seatHead {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.fdot {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #222;
-  box-shadow: 0 0 0 2px #fff;
-}
+/* «Filtri» = bottone solo icona come la lente (review Tiziano 23/12/2026).
+   Filtri attivi: SOLO il numerino lime (review 1b: il lime è un dettaglio
+   minuscolo, mai lo sfondo di bottoni, righe o superfici). */
 .fbtn {
   position: relative;
+}
+.fbadge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--brand-on);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 2px #fff;
+  pointer-events: none;
 }
 .flist {
   display: flex;
@@ -1642,4 +1770,624 @@ button.seatHead {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+/* Tooltip nostro (non quello nativo): pillola scura sotto il bottone, dopo 400 ms. */
+.tipWrap {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+.tip {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  z-index: 40;
+  transform: translate(-50%, -2px);
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #222222;
+  color: #fff;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 150ms cubic-bezier(0.2, 0, 0, 1),
+    transform 150ms cubic-bezier(0.2, 0, 0, 1);
+}
+.tipWrap:hover .tip,
+.tipWrap:has(:focus-visible) .tip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 400ms;
+}
+.tipWrap:has([aria-expanded="true"]) .tip {
+  opacity: 0;
+  transition-delay: 0ms;
+}
+
+/* ── Esito d'esame (REG-1005, variante B): spunta e X sulla riga ─────────── */
+
+.outFace {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+}
+.outBadge {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 2px #fff;
+  animation: outPop 220ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.outBadge svg {
+  width: 12px;
+  height: 12px;
+}
+.outBadge.ok {
+  background: var(--brand);
+  color: var(--brand-on);
+}
+.outBadge.ko {
+  background: var(--ko-soft);
+  color: var(--ko);
+}
+.outBadge.ab {
+  background: #f2f2f2;
+  color: #6a6a6a;
+}
+@keyframes outPop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.outActs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  animation: outIn 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+@keyframes outIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.outBtn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease, cubic-bezier(0.2, 0, 0, 1)),
+    background-color 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1)),
+    filter 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1));
+}
+.outBtn:active {
+  transform: scale(0.92);
+}
+.outBtn svg {
+  width: 19px;
+  height: 19px;
+}
+.outBtn.yes {
+  background: var(--brand-soft);
+  color: var(--brand-on);
+}
+.outBtn.yes:hover {
+  background: var(--brand);
+}
+.outBtn.no {
+  background: var(--ko-soft);
+  color: var(--ko);
+}
+.outBtn.no:hover {
+  filter: brightness(0.97) saturate(1.2);
+}
+.outBtn.more {
+  width: 36px;
+  height: 36px;
+  color: var(--ink);
+}
+.outBtn.more:hover {
+  background: #f2f2f2;
+}
+.outBtn:disabled {
+  cursor: default;
+}
+.outUndo {
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: #c4c4c4;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.outDots {
+  display: inline-flex;
+  gap: 3px;
+  padding: 0 12px;
+  color: var(--ink);
+}
+.outDots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  display: block;
+  animation: outDot 900ms ease-in-out infinite;
+}
+.outDots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+.outDots i:nth-child(3) {
+  animation-delay: 300ms;
+}
+@keyframes outDot {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+.outSub {
+  animation: outIn 200ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+
+/* ── Conflitto con un allievo nel blocco (REG-1005): solo avviso ─────────── */
+
+.evWarn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--danger);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.evWarnI {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  color: var(--danger);
+}
+.evN .evWarnI {
+  display: inline-block;
+  margin: -2px 4px 0 0;
+  vertical-align: middle;
+}
+.warnTxt {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 19px;
+  color: var(--danger);
+}
+.warnTxt svg {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  margin-top: 2px;
+}
+
+/* ── Bottone della vista (REG-1005, opzione A) ─────────────────────────────── */
+
+.vmBtn {
+  position: relative;
+}
+.vmLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vmLabel svg {
+  width: 16px;
+  height: 16px;
+  transform: none;
+}
+.vmDotCorner {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+.vmItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.vmDot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand);
+  animation: outPop 220ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.vmHead {
+  padding: 10px 18px 2px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.vmCheck {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  display: inline-flex;
+}
+.vmCheck svg {
+  width: 20px;
+  height: 20px;
+}
+.vmCount {
+  color: var(--ink2);
+}
+/* passando da un'agenda all'altra la griglia sfuma, senza rimontare niente */
+.modeA,
+.modeB {
+  animation: modeFade 180ms var(--ease, cubic-bezier(0.2, 0, 0, 1)) both;
+}
+.modeB {
+  animation-name: modeFadeB;
+}
+@keyframes modeFade {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modeFadeB {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ── «Quando» (REG-1005): il «Quando?» di Airbnb / calendario v2 del mobile ── */
+.wfCal {
+  margin-top: 8px;
+}
+.wfMonth {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.wfNav {
+  display: flex;
+  gap: 4px;
+  margin-right: -8px;
+}
+.wfNavBtn {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 200ms var(--ease);
+}
+.wfNavBtn:hover {
+  background: var(--hover);
+}
+.wfNavBtn:disabled {
+  color: var(--line-strong);
+  background: transparent;
+  cursor: default;
+}
+.wfWeek,
+.wfGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+.wfWeek {
+  height: 32px;
+  align-items: center;
+  margin-top: 4px;
+}
+.wfWeek span {
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink2);
+}
+.wfDay {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.wfDay span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 500;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease),
+    box-shadow 200ms var(--ease);
+}
+.wfDay:hover span {
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.wfDayOn span,
+.wfDayOn:hover span {
+  background: var(--brand);
+  color: var(--brand-on);
+  font-weight: 600;
+  box-shadow: none;
+}
+/* intervallo di giorni: banda lime tenue fra i due giorni pieni */
+.wfDayIn {
+  background: color-mix(in srgb, var(--brand) 32%, #fff);
+}
+.wfDayFrom {
+  background: linear-gradient(90deg, transparent 50%, color-mix(in srgb, var(--brand) 32%, #fff) 50%);
+}
+.wfDayTo {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--brand) 32%, #fff) 50%, transparent 50%);
+}
+.wfDay {
+  transition: background 200ms var(--ease);
+}
+.wfRangeTxt {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: var(--ink2);
+}
+/* freccia indietro dello step 2: nuda, niente tondo né fondo */
+.stepBack {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: 0 0 8px -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: opacity 200ms var(--ease);
+}
+.stepBack:hover {
+  opacity: 0.6;
+}
+/* step 2 dei pannelli «Nuovo»: più fitto, sta senza scorrere a 1440×900 */
+.stepForm .row {
+  min-height: 56px;
+}
+.stepForm .rows {
+  margin-top: 16px;
+}
+.stepForm .sec {
+  margin-top: 20px;
+}
+.trBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* un solo campo per l'intervallo, come la riga «Quando» sopra */
+.trField {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 16px;
+  border-radius: var(--r);
+  box-shadow: inset 0 0 0 1px var(--field);
+  transition: box-shadow 200ms var(--ease);
+}
+.trField:focus-within,
+.trField:has([data-state="open"]) {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+.trTime {
+  height: 40px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.trDash {
+  color: var(--ink3);
+  font-size: 17px;
+}
+.trDur {
+  margin-left: auto;
+  font-size: 15px;
+  color: var(--ink2);
+}
+.wfChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wfChip {
+  height: 40px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 20px;
+  background: var(--fill);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+.wfChip:hover {
+  background: var(--fill-pressed);
+}
+.wfChip:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.wfChipOn,
+.wfChipOn:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* ── REG-1006: argomento della lezione teorica ─────────────────────────────
+   righe ariose come le righe Profilo di Airbnb: 72 px, icona 3D nuda 36 px,
+   16 px tra icona e testo, 2 px tra titolo e sottotitolo, 32 px tra le sezioni */
+/* figure del banco con il fondo bianco: multiply le rende nude sul bianco, come in Aula */
+.topicIco {
+  flex: none;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  user-select: none;
+}
+.topicVal {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+}
+.topicValT {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topicList {
+  margin-top: 12px;
+}
+.topicSec {
+  margin: 32px 0 4px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  color: var(--ink2);
+}
+.topicIt {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 72px;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 150ms var(--ease);
+}
+.topicIt:active {
+  opacity: 0.6;
+}
+.topicTx {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.topicT {
+  font-size: 16px;
+  line-height: 20px;
+}
+.topicIt[aria-pressed="true"] .topicT {
+  font-weight: 600;
+}
+.topicS {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--ink2);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topicTick {
+  flex: none;
+  color: var(--ink);
+}
+
+/* Lezioni v2 — appello della lezione teorica (anteprima 06-appello-C) */
+.rollSec {
+  margin-top: 20px;
+}
+.rollSec:first-child {
+  margin-top: 0;
+}
+.rollHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rollNote {
+  font-weight: 400;
+  color: var(--ink2);
+}
+.rollAll {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2f2f2;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.rollAll:hover {
+  background: #ebebeb;
 }

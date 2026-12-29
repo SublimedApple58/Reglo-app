@@ -45,7 +45,8 @@ export type FascicoloTodo = {
   /** Aspettano il via ma il fascicolo non è completo: il via resta spento (REG-965). */
   notReady: Array<TodoPerson & { what: string }>;
   toReview: Array<TodoPerson & { reason: string }>;
-  expiring: Array<TodoPerson & { what: string; when: string; strong: boolean }>;
+  /** `date` (`YYYY-MM-DD`) serve alla campanella: la riga dice «quando», la notifica il giorno. */
+  expiring: Array<TodoPerson & { what: string; when: string; strong: boolean; date: string }>;
   /**
    * Rimandate all'allievo: `what` = cosa e perché, `since` = «Oggi», «Ieri», «Da 3 giorni».
    * `canRevoke` (REG-981): ha il via, la segreteria glielo può togliere.
@@ -108,7 +109,7 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
   const ready: FascicoloTodo["ready"] = [];
   const notReady: FascicoloTodo["notReady"] = [];
   const toReview: FascicoloTodo["toReview"] = [];
-  const dated: Array<FascicoloTodo["expiring"][number] & { date: string }> = [];
+  const expiring: FascicoloTodo["expiring"] = [];
   const waiting: Array<FascicoloTodo["sentBack"][number] & { day: string }> = [];
 
   const inWindow = (date: string | null, window: number): date is string => {
@@ -118,6 +119,9 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
   };
 
   for (const student of students) {
+    // Piano 012 (Tiziano, 26/12/2026): un già iscritto «non disturbarli» senza
+    // attivazione né richieste non sta nei «Da fare», scadenze comprese.
+    if (student.view.scope === "off") continue;
     const person: TodoPerson = {
       studentId: student.view.studentId,
       name: student.view.studentName,
@@ -140,7 +144,7 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
     else if (student.view.lead.kind === "go") notReady.push({ ...person, what: missingLine(student.view) });
 
     const add = (what: string, date: string, feminine: boolean) =>
-      dated.push({ ...person, what, date, ...expiryLabel(date, today, feminine) });
+      expiring.push({ ...person, what, date, ...expiryLabel(date, today, feminine) });
 
     // Il certificato serve per presentare la domanda: con il foglio rosa già
     // segnato la sua scadenza non è più una cosa da fare.
@@ -163,9 +167,7 @@ export function buildFascicoloTodo(students: FascicoloTodoStudent[], now: Date =
   }
 
   const byName = (a: TodoPerson, b: TodoPerson) => a.name.localeCompare(b.name, "it");
-  const expiring = dated
-    .sort((a, b) => a.date.localeCompare(b.date) || byName(a, b))
-    .map(({ date: _date, ...item }) => item);
+  expiring.sort((a, b) => a.date.localeCompare(b.date) || byName(a, b));
   ready.sort(byName);
   notReady.sort(byName);
   toReview.sort(byName);

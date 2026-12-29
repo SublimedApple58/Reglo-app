@@ -1,5 +1,6 @@
 "use server";
 
+import { syncLateAfterChange } from "@/lib/autoscuole/late-notifications";
 import { prisma as defaultPrisma } from "@/db/prisma";
 import { sendDynamicEmail } from "@/email";
 // REG-604: nome, orario e punto di invio unico.
@@ -14,6 +15,7 @@ import {
   invalidateAutoscuoleCache,
 } from "@/lib/autoscuole/cache";
 import { refundLessonCreditIfEligible, refundAppointmentCredit } from "@/lib/autoscuole/payments";
+import { ANY_EXAM_TYPES, isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 // Operational cancellation. When a lesson can no longer take place for an
 // organizational reason (owner deletes it, the instructor/vehicle is made
@@ -352,6 +354,7 @@ export async function operationallyCancelAppointment({
     });
   }
 
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
@@ -414,7 +417,7 @@ export async function removeAppointmentFromRecord({
   if (!appointment) {
     return { success: false, message: "Guida non trovata." };
   }
-  if (appointment.type === "esame" || appointment.type === "group_lesson") {
+  if (isAnyExam(appointment.type) || appointment.type === "group_lesson") {
     return {
       success: false,
       message: "Questo tipo di evento non può essere rimosso da qui.",
@@ -470,6 +473,7 @@ export async function removeAppointmentFromRecord({
     }
   });
 
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
@@ -557,7 +561,7 @@ export async function annulFutureAppointment({
   if (!appointment) {
     return { success: false, message: "Guida non trovata." };
   }
-  if (appointment.type === "esame" || appointment.type === "group_lesson") {
+  if (isAnyExam(appointment.type) || appointment.type === "group_lesson") {
     return {
       success: false,
       message: "Esami e guide di gruppo si annullano dai loro flussi dedicati.",
@@ -676,6 +680,7 @@ export async function annulFutureAppointment({
     });
   }
 
+  syncLateAfterChange(companyId);
   await invalidateAutoscuoleCache({
     companyId,
     segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],
@@ -711,7 +716,7 @@ export async function hardCleanupAppointmentsByStudent({
       studentId,
       status: { in: [...ACTIVE_CANCELLABLE_STATUSES] },
       startsAt: { gt: now },
-      type: { notIn: ["esame", "group_lesson"] },
+      type: { notIn: [...ANY_EXAM_TYPES, "group_lesson"] },
     },
     select: { id: true },
   });
@@ -841,6 +846,7 @@ export async function cancelOpenLessonsForDeletedStudent({
   // Future lessons already invalidated the cache inside operationallyCancelAppointment;
   // do it for the companies that only had past "da confermare" lessons.
   for (const companyId of pastCompanies) {
+    syncLateAfterChange(companyId);
     await invalidateAutoscuoleCache({
       companyId,
       segments: [AUTOSCUOLE_CACHE_SEGMENTS.AGENDA, AUTOSCUOLE_CACHE_SEGMENTS.PAYMENTS],

@@ -22,6 +22,7 @@ import { LiveExam } from "./LiveExam";
 import { LiveOne } from "./LiveOne";
 import { LiveReview } from "./LiveReview";
 import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
+import { useLessonMaybe } from "./lesson/LessonProvider";
 
 const POLL_MS = 1500;
 
@@ -87,6 +88,9 @@ export function AulaLiveRoom({ code }: { code: string }) {
   };
 
   const n = snap?.participantCount ?? 0;
+  // Quiz della lezione in corso (04-quiz-lezione-A): i collegati hanno già l'invito sul telefono.
+  const lessonCtx = useLessonMaybe();
+  const invited = lessonCtx?.lesson?.quiz?.code === code ? lessonCtx.lesson.present.count : null;
   const total = snap?.totalQuestions ?? 0;
   const modeLine = snap?.mode === "EXAM" ? "tutte insieme" : "una alla volta";
   const status = snap?.status;
@@ -107,7 +111,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
         ) : null}
       </div>
       <Button
-        variant="outline"
+        variant="secondary"
         size="pill"
         onClick={() => (ended || gone || (status === "LOBBY" && n === 0) ? void close() : setClosing(true))}
       >
@@ -168,13 +172,15 @@ export function AulaLiveRoom({ code }: { code: string }) {
               <div className={a.joinCols}>
                 <div>
                   <h1 className={cx(s.largeTitle, a.conTitle)}>
-                    Entrate dal telefono
+                    {invited !== null ? "Il quiz arriva sui telefoni" : "Entrate dal telefono"}
                   </h1>
                   <p className={cx(s.callout, a.conLead)}>
-                    Inquadrate il codice con la fotocamera, oppure andate su
+                    {invited !== null
+                      ? "Chi è in lezione ha già l'invito sul telefono. Gli altri inquadrano il codice, oppure vanno su"
+                      : "Inquadrate il codice con la fotocamera, oppure andate su"}
                   </p>
                   <p className={a.joinUrl}>
-                    <b>{origin ? aulaJoinLabel(origin) : "\u00a0"}</b> e scrivete
+                    <b>{origin ? aulaJoinLabel(origin) : "\u00a0"}</b> {invited !== null ? "e scrivono" : "e scrivete"}
                   </p>
                   <div className={cx(a.joinCode, s.num)}>
                     {code.slice(0, 3)} {code.slice(3)}
@@ -187,7 +193,15 @@ export function AulaLiveRoom({ code }: { code: string }) {
                 </div>
               </div>
               <div className={a.names}>
-                <h2 className={s.section}>{n ? `${n} in classe` : "Ancora nessuno in classe"}</h2>
+                <h2 className={s.section}>
+                  {n ? `${n} in classe` : "Ancora nessuno in classe"}
+                  {invited ? (
+                    <span className={s.num} style={{ fontWeight: 400, color: "var(--ink2)" }}>
+                      {" "}
+                      · {invited} {invited === 1 ? "invitato" : "invitati"} dalla lezione
+                    </span>
+                  ) : null}
+                </h2>
                 <div className={a.namesGrid} data-scroll-ok>
                   {snap.names.map((x) => (
                     <span key={x} className={s.fade}>
@@ -330,7 +344,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
           <Button busy={ending === "busy"} onClick={() => void end()}>
             Termina il quiz
           </Button>
-          <Button variant="outline" onClick={() => setEnding(false)}>
+          <Button variant="secondary" onClick={() => setEnding(false)}>
             Continua il quiz
           </Button>
         </div>
@@ -345,7 +359,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
           <Button busy={busy} onClick={() => void close()}>
             Chiudi il quiz
           </Button>
-          <Button variant="outline" onClick={() => setClosing(false)}>
+          <Button variant="secondary" onClick={() => setClosing(false)}>
             Continua il quiz
           </Button>
         </div>

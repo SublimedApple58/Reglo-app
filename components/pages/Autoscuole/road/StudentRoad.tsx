@@ -1,5 +1,6 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
 import React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -94,6 +95,17 @@ function useOpenSessionHref() {
   });
 }
 
+/** «Apri su Road»: porta al dettaglio della guida, da cui si torna alla scheda. */
+export function StudentRoadLink({ item, all, className, children }: { item: RoadStudentItem; all: RoadStudentItem[]; className?: string; children: React.ReactNode }) {
+  const open = useOpenSessionHref();
+  const { href, onClick } = open(item, all);
+  return (
+    <Link href={href} onClick={onClick} data-testid="lesson-road-open-cover" className={className}>
+      {children}
+    </Link>
+  );
+}
+
 /**
  * La card Road in cima alla tab «Guide»: compatta di default, un clic la apre
  * sulla mappa grande (ogni percorso si clicca e porta alla guida in Road).
@@ -126,7 +138,7 @@ export function StudentRoadCard({
   if (!items.length) {
     return (
       <section
-        className="flex items-stretch gap-4 rounded-[var(--radius)] bg-white p-3 shadow-clay-raise"
+        className="flex items-stretch gap-4 rounded-card bg-white p-3 shadow-[var(--shadow-v2-card)]"
         data-testid="student-road-card"
       >
         <RoadVoidArt />
@@ -157,7 +169,7 @@ export function StudentRoadCard({
   };
 
   return (
-    <section className="overflow-hidden rounded-[var(--radius)] bg-white shadow-clay-raise" data-testid="student-road-card">
+    <section className="overflow-hidden rounded-card bg-white shadow-[var(--shadow-v2-card)]" data-testid="student-road-card">
       <button
         type="button"
         onClick={toggle}
@@ -683,7 +695,7 @@ export function LessonRoadSection({
           href={href}
           onClick={onClick}
           data-testid="lesson-road-open"
-          className="ml-auto inline-flex min-h-11 items-center whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2"
+          className={buttonVariants({ variant: "secondary", size: "sm", className: "ml-auto" })}
         >
           Apri in Road
         </Link>
@@ -788,7 +800,7 @@ function LessonRouteMap({
 
   return (
     <div
-      className="relative h-[200px] overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-[#f7f7f7]"
+      className="relative h-[200px] overflow-hidden rounded-card bg-[#f7f7f7]"
       data-testid="lesson-road-map"
     >
       <RoadMarkerStyles />

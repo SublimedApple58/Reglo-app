@@ -1,5 +1,10 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { releaseSettingsCover } from "@/lib/ui/section-nav";
+import { PaneSkeleton, SETTINGS_COLUMN, SETTINGS_NAV_ROW, SETTINGS_ROWS_FIRST } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
+import { setInstructorColor } from "@/components/ui/instructor-colors-store";
 import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import {
   LEGACY_INSTRUCTORS_EXCEPTIONS,
@@ -16,10 +21,10 @@ import {
 import type { ChannelKey } from "@/components/pages/Autoscuole/settings/ChannelToggles";
 import { invalidateWhatsAppWelcomeContext } from "@/components/pages/Autoscuole/StudentWhatsAppButton";
 import Image from "next/image";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useAtomValue } from "jotai";
-import { Plus, ChevronLeft, ChevronRight, FileText, KeyRound, Monitor, Route, X, type LucideIcon } from "lucide-react";
+import { Plus, ChevronLeft, ChevronRight, X } from "lucide-react";
 
 import { companyAtom } from "@/atoms/company.store";
 import { LicenseCategorySelectItems } from "./LicenseCategorySelectItems";
@@ -27,23 +32,9 @@ import {
   isAffiliateWithoutReglo, isConsortium, isGestionaleEnabled, isRoadEnabled, isSecretaryOnly, isTheoryEnabled } from "@/lib/services";
 import { LockedSettingsPane } from "@/components/pages/Autoscuole/locked/LockedSettingsPane";
 
-import {
-  BellProtoIcon,
-  CalendarProtoIcon,
-  CardProtoIcon,
-  CarProtoIcon,
-  FoldedMapIcon,
-  NotepadProtoIcon,
-  PaletteProtoIcon,
-  PhoneProtoIcon,
-  UserProtoIcon,
-  UserRoundProtoIcon,
-  UsersProtoIcon,
-  type ProtoIcon,
-  StarProtoIcon,
-} from "@/components/ui/proto-icons";
+import { type LineIconName } from "@/components/ui/line-icon";
+import { ListRow, ListSection } from "@/components/ui/v2";
 import { ConsorzioFatturazionePane } from "@/components/pages/Consorzio/ConsorzioFatturazionePane";
-import { settingsReturnUrl } from "@/lib/ui/settings-return";
 import {
   AbbonamentoPane,
   DocumentiPane,
@@ -59,7 +50,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ToggleChip } from "@/components/ui/toggle-chip";
 import { FieldGroup } from "@/components/ui/field-group";
 import {
   LICENSE_CATEGORIES,
@@ -68,7 +58,7 @@ import {
   TRANSMISSION_LABELS,
   type LicenseCategory,
 } from "@/lib/autoscuole/license";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { LoadingDots } from "@/components/ui/loading-dots";
@@ -95,14 +85,10 @@ import { SalaQuizSettingsPane } from "./SalaQuizSettingsPane";
 import { PortaleSettingsPane } from "./PortaleSettingsPane";
 import { BusinessInfoPane } from "./tabs/BusinessInfoPane";
 import {
-  getAutoscuolaInstructors,
-  getAutoscuolaVehicles,
   createAutoscuolaVehicle,
   updateAutoscuolaVehicle,
-  getAutoscuolaVehicleWeeklyAvailabilities,
   setAutoscuolaVehicleWeeklyAvailability,
   deleteAutoscuolaVehicleWeeklyAvailability,
-  getAutoscuolaInstructorWeeklyAvailabilities,
   setAutoscuolaInstructorWeeklyAvailability,
   deleteAutoscuolaInstructorWeeklyAvailability,
   updateAutoscuolaInstructor,
@@ -150,38 +136,6 @@ import { type CarColorKey, isCarColorKey } from "@/lib/autoscuole/road/car-color
 import { VehicleColorField } from "@/components/pages/Autoscuole/road/VehicleColorField";
 import { prefetchInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
 import { VehicleDetails, type VehiclePatch } from "@/components/pages/Autoscuole/vehicles-v2/VehicleDetails";
-import { Skeleton } from "@/components/ui/skeleton";
-import { FadeIn } from "@/components/ui/fade-in";
-
-/**
- * Skeleton locale del contenuto pane dell'overlay Impostazioni: righe flat
- * "titolo + descrizione + toggle tondo" separate da hairline, fedeli alle
- * liste reali delle pane (header/sidebar/titolo restano visibili).
- */
-function SettingsPaneSkeleton() {
-  return (
-    <div className="max-w-[640px]">
-      <Skeleton className="mb-8 h-4 w-[420px] max-w-full" />
-      <div className="flex flex-col">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <div
-            key={i}
-            className={cn(
-              "flex items-start justify-between gap-6 py-5",
-              i < 4 && "border-b border-[#ebebeb]",
-            )}
-          >
-            <div className="min-w-0 flex-1">
-              <Skeleton className="h-4 w-44 max-w-full" />
-              <Skeleton className="mt-2.5 h-3.5 w-72 max-w-full" />
-            </div>
-            <Skeleton className="mt-0.5 h-5 w-9 shrink-0 rounded-full" />
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
 
 type ResourceOption = { id: string; name: string };
 type InstructorDetail = { id: string; name: string; status: string; autonomousMode?: boolean; settings?: unknown; color?: string | null; inviteCode?: string | null; firstName?: string | null; lastName?: string | null; _count?: { assignedStudents: number } };
@@ -356,42 +310,42 @@ type ConfigPane =
 
 // Dipendenze dati per pane: chi legge i settings autoscuola, chi le risorse
 // (istruttori/veicoli/slot). Business e Fatturazione si caricano da sole.
-const PANES_NEEDING_SETTINGS: ConfigPane[] = ["bookings", "policy", "reminders", "locations", "vehicles"];
-const PANES_NEEDING_RESOURCES: ConfigPane[] = ["instructors", "vehicles", "aspetto"];
+const PANES_NEEDING_SETTINGS: ConfigPane[] = ["bookings", "policy", "reminders", "vehicles"];
+const PANES_NEEDING_RESOURCES: ConfigPane[] = ["instructors", "vehicles"];
 
 // Icone 1:1 dal proto (components/ui/proto-icons.tsx): lucide ha varianti
 // diverse dagli SVG del proto per quasi tutte le voci della sidebar.
 const CONFIG_PANE_GROUPS: Array<
-  Array<{ key: ConfigPane; label: string; icon: LucideIcon | ProtoIcon; badge?: string }>
+  Array<{ key: ConfigPane; label: string; icon: LineIconName }>
 > = [
   // Piano 004: l'Area personale è dentro le Impostazioni (Tiziano, 20/12/2026):
   // «Il tuo profilo» in testa, Abbonamento e Contratto in fondo, come su Airbnb.
   [
-    { key: "profilo", label: "Il tuo profilo", icon: UserProtoIcon },
-    { key: "business", label: "Informazioni aziendali", icon: UserRoundProtoIcon },
-    { key: "locations", label: "Sede e luoghi", icon: FoldedMapIcon },
+    { key: "profilo", label: "Il tuo profilo", icon: "person" },
+    { key: "business", label: "Informazioni aziendali", icon: "info" },
+    { key: "locations", label: "Sede e luoghi", icon: "pin" },
   ],
   [
-    { key: "bookings", label: "Prenotazioni e allievi", icon: CalendarProtoIcon },
-    { key: "policy", label: "Policy tipi guida", icon: NotepadProtoIcon },
-    { key: "evaluation", label: "Pagellino", icon: StarProtoIcon },
+    { key: "bookings", label: "Prenotazioni e allievi", icon: "calendar" },
+    { key: "policy", label: "Policy tipi guida", icon: "sliders" },
+    { key: "evaluation", label: "Pagellino", icon: "clipboard" },
     // REG-638: solo con il modulo Road acceso (filtrata in `paneGroups`).
-    { key: "road", label: "Reglo Road", icon: Route },
+    { key: "road", label: "Reglo Road", icon: "flag" },
     // REG-975: solo con il modulo Teoria acceso (filtrata in `paneGroups`).
-    { key: "salaQuiz", label: "Sala quiz", icon: Monitor },
+    { key: "salaQuiz", label: "Sala quiz", icon: "chart" },
     // REG-882: solo con il modulo Gestionale acceso (filtrata in `paneGroups`).
-    { key: "portale", label: "Portale dell'Automobilista", icon: KeyRound },
-    { key: "reminders", label: "Promemoria e notifiche", icon: BellProtoIcon },
+    { key: "portale", label: "Portale dell'Automobilista", icon: "license" },
+    { key: "reminders", label: "Promemoria e notifiche", icon: "bell" },
   ],
   [
-    { key: "instructors", label: "Istruttori", icon: UsersProtoIcon },
-    { key: "vehicles", label: "Veicoli", icon: CarProtoIcon },
-    { key: "aspetto", label: "Aspetto", icon: PaletteProtoIcon },
+    { key: "instructors", label: "Istruttori", icon: "people" },
+    { key: "vehicles", label: "Veicoli", icon: "car" },
+    { key: "aspetto", label: "Aspetto", icon: "palette" },
   ],
-  [{ key: "voice", label: "Segretaria", icon: PhoneProtoIcon }],
+  [{ key: "voice", label: "Segretaria", icon: "phone" }],
   [
-    { key: "abbonamento", label: "Abbonamento", icon: CardProtoIcon },
-    { key: "documenti", label: "Contratto e fattura", icon: FileText },
+    { key: "abbonamento", label: "Abbonamento", icon: "card" },
+    { key: "documenti", label: "Contratto e fattura", icon: "document" },
   ],
 ];
 
@@ -421,7 +375,7 @@ const AFFILIATE_OPEN_PANES: ConfigPane[] = ["business", ...PERSONAL_PANES];
 const CONSORZIO_BILLING_PANE = {
   key: "consorzioBilling" as ConfigPane,
   label: "Fatturazione e pagamenti",
-  icon: CardProtoIcon,
+  icon: "wallet" as LineIconName,
 };
 
 /**
@@ -476,7 +430,7 @@ const CONFIG_PANE_TITLES: Record<ConfigPane, string> = {
   instructors: "Istruttori",
   vehicles: "Veicoli",
   aspetto: "Aspetto",
-  voice: "Segretaria AI",
+  voice: "Segretaria",
 };
 
 export function AutoscuoleResourcesPage({
@@ -485,8 +439,6 @@ export function AutoscuoleResourcesPage({
   tabs?: React.ReactNode;
 } = {}) {
   const toast = useFeedbackToast();
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
   const company = useAtomValue(companyAtom);
   // Modalità "solo Segretaria": l'overlay Impostazioni mostra solo il pane
@@ -598,6 +550,8 @@ export function AutoscuoleResourcesPage({
   const [studentReminderMorningTime, setStudentReminderMorningTime] = React.useState("08:00");
   const [studentReminderDayBeforeEnabled, setStudentReminderDayBeforeEnabled] = React.useState(false);
   const [studentReminderDayBeforeTime, setStudentReminderDayBeforeTime] = React.useState("19:00");
+  const [studentReminderTwoDaysBeforeEnabled, setStudentReminderTwoDaysBeforeEnabled] = React.useState(false);
+  const [studentReminderTwoDaysBeforeTime, setStudentReminderTwoDaysBeforeTime] = React.useState("19:00");
   const [studentCreationNoticeEnabled, setStudentCreationNoticeEnabled] = React.useState(false);
   const [studentWelcomeWhatsappTemplate, setStudentWelcomeWhatsappTemplate] =
     React.useState(DEFAULT_WELCOME_TEMPLATE);
@@ -743,10 +697,10 @@ export function AutoscuoleResourcesPage({
 
   const loadResources = React.useCallback(async () => {
     const [instructorRes, vehicleRes, instrWeeklyRes, vehicleWeeklyRes] = await Promise.all([
-      getAutoscuolaInstructors(),
-      getAutoscuolaVehicles(),
-      getAutoscuolaInstructorWeeklyAvailabilities(),
-      getAutoscuolaVehicleWeeklyAvailabilities(),
+      readSettings("instructors"),
+      readSettings("vehicles"),
+      readSettings("instructor-weeks"),
+      readSettings("vehicle-weeks"),
     ]);
 
     if (instructorRes.success && instructorRes.data) {
@@ -822,7 +776,8 @@ export function AutoscuoleResourcesPage({
       setHasLoadedOnce(true);
       // Dal frame successivo monta anche i pannelli non visitati, così le loro
       // fetch partono in background e il cambio sezione è istantaneo.
-      setTimeout(() => setMountAllPanes(true), 150);
+      // A bassa priorità e dopo l'ingresso della pagina: non toglie fotogrammi alla dissolvenza.
+      setTimeout(() => React.startTransition(() => setMountAllPanes(true)), 400);
     },
     [toast],
   );
@@ -846,7 +801,7 @@ export function AutoscuoleResourcesPage({
   }, [affiliateReduced, configTab]);
 
   const loadSettings = React.useCallback(async () => {
-    const res = await getAutoscuolaSettings();
+    const res = await readSettings("settings");
     if (!res.success || !res.data) {
       toast.error({
         description: res.message ?? "Impossibile caricare le impostazioni autoscuola.",
@@ -863,6 +818,8 @@ export function AutoscuoleResourcesPage({
     setStudentReminderMorningTime(res.data.studentReminderMorningTime ?? "08:00");
     setStudentReminderDayBeforeEnabled(res.data.studentReminderDayBeforeEnabled ?? false);
     setStudentReminderDayBeforeTime(res.data.studentReminderDayBeforeTime ?? "19:00");
+    setStudentReminderTwoDaysBeforeEnabled(res.data.studentReminderTwoDaysBeforeEnabled ?? false);
+    setStudentReminderTwoDaysBeforeTime(res.data.studentReminderTwoDaysBeforeTime ?? "19:00");
     setStudentCreationNoticeEnabled(res.data.studentCreationNoticeEnabled ?? false);
     setStudentWelcomeWhatsappTemplate(
       res.data.studentWelcomeWhatsappTemplate ?? DEFAULT_WELCOME_TEMPLATE,
@@ -982,7 +939,7 @@ export function AutoscuoleResourcesPage({
     if (!company || affiliateReduced) return;
     const primary: Array<Promise<void>> = [];
     if (PANES_NEEDING_SETTINGS.includes(configTab)) primary.push(ensureSettings());
-    if (PANES_NEEDING_RESOURCES.includes(configTab)) primary.push(ensureResources());
+    if (PANES_NEEDING_RESOURCES.includes(configTab) || configTab === "aspetto") primary.push(ensureResources());
     Promise.allSettled(primary).then(() => {
       ensureSettings();
       ensureResources();
@@ -996,7 +953,7 @@ export function AutoscuoleResourcesPage({
   React.useEffect(() => {
     if (!company || affiliateReduced) return;
     if (PANES_NEEDING_SETTINGS.includes(configTab)) ensureSettings();
-    if (PANES_NEEDING_RESOURCES.includes(configTab)) ensureResources();
+    if (PANES_NEEDING_RESOURCES.includes(configTab) || configTab === "aspetto") ensureResources();
   }, [company, affiliateReduced, configTab, ensureSettings, ensureResources]);
 
   // ── Auto-save Impostazioni (pattern unico di tutte le pane) ────────────────
@@ -1309,6 +1266,8 @@ export function AutoscuoleResourcesPage({
     studentReminderMorningTime?: string;
     studentReminderDayBeforeEnabled?: boolean;
     studentReminderDayBeforeTime?: string;
+    studentReminderTwoDaysBeforeEnabled?: boolean;
+    studentReminderTwoDaysBeforeTime?: string;
     studentCreationNoticeEnabled?: boolean;
     slotFillChannels?: ChannelValue[];
     studentReminderChannels?: ChannelValue[];
@@ -1330,6 +1289,8 @@ export function AutoscuoleResourcesPage({
       studentReminderMorningTime,
       studentReminderDayBeforeEnabled,
       studentReminderDayBeforeTime,
+      studentReminderTwoDaysBeforeEnabled,
+      studentReminderTwoDaysBeforeTime,
       studentCreationNoticeEnabled,
       slotFillChannels,
       studentReminderChannels,
@@ -1349,6 +1310,10 @@ export function AutoscuoleResourcesPage({
       setStudentReminderDayBeforeEnabled(patch.studentReminderDayBeforeEnabled);
     if (patch.studentReminderDayBeforeTime !== undefined)
       setStudentReminderDayBeforeTime(patch.studentReminderDayBeforeTime);
+    if (patch.studentReminderTwoDaysBeforeEnabled !== undefined)
+      setStudentReminderTwoDaysBeforeEnabled(patch.studentReminderTwoDaysBeforeEnabled);
+    if (patch.studentReminderTwoDaysBeforeTime !== undefined)
+      setStudentReminderTwoDaysBeforeTime(patch.studentReminderTwoDaysBeforeTime);
     if (patch.studentCreationNoticeEnabled !== undefined)
       setStudentCreationNoticeEnabled(patch.studentCreationNoticeEnabled);
     if (patch.slotFillChannels !== undefined) setSlotFillChannels(patch.slotFillChannels);
@@ -1379,6 +1344,12 @@ export function AutoscuoleResourcesPage({
       ...(patch.studentReminderDayBeforeTime !== undefined
         ? { studentReminderDayBeforeTime: patch.studentReminderDayBeforeTime }
         : {}),
+      ...(patch.studentReminderTwoDaysBeforeEnabled !== undefined
+        ? { studentReminderTwoDaysBeforeEnabled: patch.studentReminderTwoDaysBeforeEnabled }
+        : {}),
+      ...(patch.studentReminderTwoDaysBeforeTime !== undefined
+        ? { studentReminderTwoDaysBeforeTime: patch.studentReminderTwoDaysBeforeTime }
+        : {}),
       ...(patch.studentCreationNoticeEnabled !== undefined
         ? { studentCreationNoticeEnabled: patch.studentCreationNoticeEnabled }
         : {}),
@@ -1398,6 +1369,8 @@ export function AutoscuoleResourcesPage({
       setStudentReminderMorningTime(prev.studentReminderMorningTime);
       setStudentReminderDayBeforeEnabled(prev.studentReminderDayBeforeEnabled);
       setStudentReminderDayBeforeTime(prev.studentReminderDayBeforeTime);
+      setStudentReminderTwoDaysBeforeEnabled(prev.studentReminderTwoDaysBeforeEnabled);
+      setStudentReminderTwoDaysBeforeTime(prev.studentReminderTwoDaysBeforeTime);
       setStudentCreationNoticeEnabled(prev.studentCreationNoticeEnabled);
       setSlotFillChannels(prev.slotFillChannels);
       setStudentReminderChannels(prev.studentReminderChannels);
@@ -1427,6 +1400,7 @@ export function AutoscuoleResourcesPage({
     }
     if (flag === "studentReminderMorningEnabled") setStudentReminderMorningEnabled(on);
     if (flag === "studentReminderDayBeforeEnabled") setStudentReminderDayBeforeEnabled(on);
+    if (flag === "studentReminderTwoDaysBeforeEnabled") setStudentReminderTwoDaysBeforeEnabled(on);
     if (flag === "studentCreationNoticeEnabled") setStudentCreationNoticeEnabled(on);
     if (flag === "instructorReminderEnabled") setInstructorReminderEnabled(on);
     if (res.data?.messageChannels) setMessageChannels(res.data.messageChannels);
@@ -1580,6 +1554,7 @@ export function AutoscuoleResourcesPage({
       toast.error({ description: res.message ?? "Errore salvataggio colore." });
       return;
     }
+    setInstructorColor(instructor.id, color);
     setInstructors((prev) =>
       prev.map((item) => (item.id === instructor.id ? { ...item, color } : item)),
     );
@@ -1667,25 +1642,21 @@ export function AutoscuoleResourcesPage({
     toast.success({ description: "Veicolo disattivato." });
   };
 
-  const handleReactivateVehicle = async () => {
-    if (!editVehicle) return;
-    setSavingEditVehicle(true);
-    const res = await updateAutoscuolaVehicle({
-      vehicleId: editVehicle.id,
-      status: "active",
-    });
-    setSavingEditVehicle(false);
+  const reactivateVehicle = async (id: string) => {
+    const res = await updateAutoscuolaVehicle({ vehicleId: id, status: "active" });
     if (!res.success || !res.data) {
       toast.error({ description: res.message ?? "Impossibile riattivare il veicolo." });
       return;
     }
-    setVehicles((prev) =>
-      prev.map((v) =>
-        v.id === editVehicle.id ? { ...v, status: "active" } : v,
-      ),
-    );
-    setEditVehicle((prev) => (prev ? { ...prev, status: "active" } : prev));
+    setVehicles((prev) => prev.map((v) => (v.id === id ? { ...v, status: "active" } : v)));
+    setEditVehicle((prev) => (prev?.id === id ? { ...prev, status: "active" } : prev));
     toast.success({ description: "Veicolo riattivato." });
+  };
+  const handleReactivateVehicle = async () => {
+    if (!editVehicle) return;
+    setSavingEditVehicle(true);
+    await reactivateVehicle(editVehicle.id);
+    setSavingEditVehicle(false);
   };
 
   const openAvailabilityDialog = (vehicle: VehicleDetail) => setAvailVehicle(vehicle);
@@ -1748,6 +1719,19 @@ export function AutoscuoleResourcesPage({
     paneLocked ||
     ((!PANES_NEEDING_SETTINGS.includes(configTab) || settingsLoaded) &&
       (!PANES_NEEDING_RESOURCES.includes(configTab) || hasLoadedOnce));
+  // Lo skeleton del guscio va via a pagina disegnata: due fotogrammi dopo, così
+  // la dissolvenza non parte mentre il montaggio tiene ancora il thread.
+  React.useEffect(() => {
+    if (!paneReady) return;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(releaseSettingsCover);
+    });
+    return () => {
+      cancelAnimationFrame(first);
+      cancelAnimationFrame(second);
+    };
+  }, [paneReady]);
 
   // Le sezioni impostazioni (Promemoria/Policy/Sede) sono rese una alla
   // volta come pannello dell'overlay.
@@ -1762,6 +1746,8 @@ export function AutoscuoleResourcesPage({
             studentReminderMorningTime={studentReminderMorningTime}
             studentReminderDayBeforeEnabled={studentReminderDayBeforeEnabled}
             studentReminderDayBeforeTime={studentReminderDayBeforeTime}
+            studentReminderTwoDaysBeforeEnabled={studentReminderTwoDaysBeforeEnabled}
+            studentReminderTwoDaysBeforeTime={studentReminderTwoDaysBeforeTime}
             studentCreationNoticeEnabled={studentCreationNoticeEnabled}
             studentWelcomeWhatsappTemplate={studentWelcomeWhatsappTemplate}
             saveStudentWelcomeWhatsappTemplate={saveStudentWelcomeWhatsappTemplate}
@@ -1795,100 +1781,61 @@ export function AutoscuoleResourcesPage({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white"
+      // Sezione secondaria: sotto `SecondaryHeader`, che è del guscio.
+      className="fixed inset-x-0 bottom-0 top-[var(--secondary-bar)] z-20 flex flex-col overflow-hidden bg-white"
       data-testid="autoscuole-settings-page"
     >
       {tabs}
-      {/* ── Header overlay ── */}
-      <div className="h-[72px] shrink-0 border-b border-[#dddddd]">
-        {/* Header full-width: il logo si allinea alla sidebar ancorata a sinistra (Airbnb) */}
-        <div className="flex h-full items-center justify-between px-4 lg:px-10">
-        <Image
-          src="/images/nav/logo-reglo-tight.png"
-          alt="Reglo"
-          width={30}
-          height={30}
-          className="select-none object-contain"
-        />
-        <button
-          type="button"
-          onClick={() => router.push(settingsReturnUrl() ?? `${pathname}?tab=agenda`)}
-          className="h-10 cursor-pointer select-none rounded-[var(--radius)] bg-[#f7f7f7] px-4 text-[14px] font-medium text-foreground transition-colors duration-200 hover:bg-[#ebebeb]"
-        >
-          Fatto
-        </button>
-        </div>
-      </div>
-
       {/* Layout Airbnb: sidebar ancorata al bordo sinistro (divider full-height),
           contenuto centrato nello spazio rimanente — regge ogni larghezza schermo. */}
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden lg:flex-row">
           {/* ── Sidebar ── */}
-          <div className="min-h-0 shrink-0 lg:w-[400px] lg:overflow-y-auto lg:border-r lg:border-[#ebebeb] lg:px-10 lg:py-12">
+          <div className="min-h-0 shrink-0 lg:w-[clamp(360px,27.8vw,476px)] lg:overflow-y-auto lg:border-r lg:border-line lg:px-10 lg:pb-12 lg:pt-9 xl:px-[67px]">
             {/* REG-778: sotto lg le sezioni sono una tab bar come le altre. */}
             <UnderlineTabs
               ariaLabel="Sezioni delle impostazioni"
               testId="settings-pane-tabs"
-              className="px-4 lg:hidden"
+              className="px-4 pt-3 lg:hidden"
               items={paneGroups.flat().map((pane) => ({ key: pane.key, label: pane.label }))}
               value={configTab}
               onChange={goToPane}
             />
-            <h1 className="mb-8 hidden whitespace-nowrap text-[28px] font-semibold leading-8 tracking-[-0.6px] text-foreground lg:block">
-              Impostazioni dell&apos;account
-            </h1>
-            <nav className="hidden lg:flex lg:flex-col lg:gap-0.5">
-              {paneGroups.map((group, groupIndex) => (
-                <React.Fragment key={groupIndex}>
-                  {groupIndex > 0 && <div className="my-2 hidden h-px bg-[#ebebeb] lg:mx-4 lg:block" />}
-                  {group.map((pane) => {
-                    const active = configTab === pane.key;
-                    // Consorziata senza Reglo: nel menu le voci restano
-                    // **normali**, nere e cliccabili — nel prototipo il blocco
-                    // si vede solo aprendo la sezione, non sulla voce. Il
-                    // lucchetto qui faceva sembrare mezza app spenta prima
-                    // ancora di guardarla (REG-429).
-                    return (
-                      <button
-                        key={pane.key}
-                        type="button"
-                        onClick={() => goToPane(pane.key)}
-                        className={cn(
-                          "flex shrink-0 cursor-pointer select-none items-center gap-3 whitespace-nowrap rounded-[var(--radius)] px-4 py-2.5 text-[14px] text-[#222222] transition-colors duration-200 lg:h-14 lg:gap-4 lg:py-0 lg:text-[16px]",
-                          active ? "bg-[#f7f7f7] font-semibold" : "font-normal hover:bg-[#f7f7f7]",
-                        )}
-                      >
-                        <pane.icon className="size-5 shrink-0 lg:size-6" strokeWidth={1.6} />
-                        {pane.label}
-                        {"badge" in pane && pane.badge ? (
-                          <span className="-ml-1 grid h-5 place-items-center rounded-[10px] bg-[#222222] px-2 text-[11px] font-semibold text-white lg:-ml-2">
-                            {pane.badge}
-                          </span>
-                        ) : null}
-                      </button>
-                    );
-                  })}
-                </React.Fragment>
-              ))}
+            {/* Piano ui/009: navigazione laterale da desktop, senza la card del profilo del telefono. */}
+            <h1 className="hidden text-t-step tracking-normal text-ink lg:block">Impostazioni</h1>
+            {/* Lista piatta come le Impostazioni di Airbnb (Tiziano, 23/12/2026): nessun titolo di gruppo. */}
+            <nav className="hidden lg:block" aria-label="Sezioni">
+              <ListSection nav className="mt-6">
+                {paneGroups.flat().map((pane) => (
+                  <ListRow
+                    key={pane.key}
+                    icon={pane.icon}
+                    label={pane.label}
+                    onClick={() => goToPane(pane.key)}
+                    aria-current={configTab === pane.key ? "page" : undefined}
+                    chevron={false}
+                    className={cn(SETTINGS_NAV_ROW, configTab === pane.key && "bg-fill hover:bg-fill [&_span]:font-semibold")}
+                  />
+                ))}
+              </ListSection>
             </nav>
           </div>
 
           {/* ── Content ── */}
           <div ref={contentScrollRef} className="relative min-h-0 min-w-0 flex-1 overflow-y-auto">
-            <div className="mx-auto w-full max-w-[860px] px-6 py-8 lg:px-8 lg:py-12">
+            {/* Una sola colonna da 695 per tutti i riquadri: il titolo non salta da una voce all'altra. */}
+            <div className={SETTINGS_COLUMN}>
             {/* Istruttori e Veicoli v2 disegnano da sé la testata (titolo + ricerca e CTA). */}
             {!(configTab === "instructors" && (instructorsDetailOpen || !paneLocked)) &&
-              !(configTab === "vehicles" && (vehicleDetail !== null || !paneLocked)) && (
-              <h2 className="mb-10 text-[32px] font-semibold leading-9 tracking-[-0.6px] text-foreground">
+              !(configTab === "vehicles" && !paneLocked) && (
+              <h2 className={`text-t-step tracking-normal text-ink ${SETTINGS_ROWS_FIRST.has(configTab) ? "" : "mb-6"}`}>
                 {CONFIG_PANE_TITLES[configTab]}
               </h2>
             )}
-            {!paneReady && <SettingsPaneSkeleton />}
             {paneLocked ? (
               <LockedSettingsPane pane={configTab} onDetailOpenChange={setInstructorsDetailOpen} />
             ) : (
-            <div className={paneReady ? undefined : "hidden"}>
-          <FadeIn>
+            // skeleton del riquadro toccato, poi una sola dissolvenza; i riquadri restano montati
+            <Reveal ready={paneReady} skeleton={<PaneSkeleton pane={configTab} />} keepMounted>
         <KeepAlivePane active={configTab === "profilo"} eager>
           <ProfiloPane />
         </KeepAlivePane>
@@ -1918,7 +1865,6 @@ export function AutoscuoleResourcesPage({
             instructorWeeklyAvailability={instructorWeeklyAvailability}
             setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
             refreshAgenda={() => loadAvailability(date)}
-            onDetailOpenChange={setInstructorsDetailOpen}
             gestionaleEnabled={gestionaleEnabled}
           />
         </KeepAlivePane>
@@ -2004,6 +1950,7 @@ export function AutoscuoleResourcesPage({
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "vehicles"} eager={mountAllPanes}>
           <VehiclesTab
+            onReactivate={reactivateVehicle}
             vehicles={vehicles}
             instructors={instructors}
             vehicleWeeklyAvailability={vehicleWeeklyAvailability}
@@ -2038,6 +1985,7 @@ export function AutoscuoleResourcesPage({
         </KeepAlivePane>
         <KeepAlivePane active={configTab === "aspetto"} eager={mountAllPanes}>
           <AspettoSettingsPane
+            waitingInstructors={!hasLoadedOnce}
             instructors={instructors}
             changeInstructorColor={changeInstructorColor}
           />
@@ -2068,8 +2016,7 @@ export function AutoscuoleResourcesPage({
         <KeepAlivePane active={configTab === "voice"} eager={mountAllPanes}>
           <VoiceSettingsPane />
         </KeepAlivePane>
-          </FadeIn>
-            </div>
+            </Reveal>
             )}
           </div>
         </div>

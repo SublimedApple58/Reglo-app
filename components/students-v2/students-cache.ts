@@ -2,7 +2,7 @@
 
 /**
  * Allievi v2 — dati della lista: una GET (`/api/autoscuole/students/bootstrap`)
- * e «Da fare oggi» (`/api/autoscuole/fascicolo-todo`), in parallelo.
+ * e «Da fare» (`/api/autoscuole/fascicolo-todo`), in parallelo.
  *
  * La cache vive nel modulo, una per autoscuola: tornando sulla scheda Allievi la
  * lista è già lì (niente skeleton) e si aggiorna sotto senza toccare lo schermo
@@ -128,11 +128,11 @@ export function useStudentsData(companyId: string | null, gestionale: boolean, a
 
 /* ── fasi dell'ultima visita, per lo skeleton (niente salti all'arrivo dei dati) ── */
 
-export type TabStub = { v: string; label: string; right?: boolean };
-const TABS_KEY = "reglo-students-v2-tabs";
+export type TabStub = { v: string; label: string };
+const TABS_KEY = "reglo-students-v2-tabs-2";
 export function rememberTabs(tabs: TabStub[]) {
   try {
-    window.localStorage.setItem(TABS_KEY, JSON.stringify(tabs.map(({ v, label, right }) => ({ v, label, right }))));
+    window.localStorage.setItem(TABS_KEY, JSON.stringify(tabs.map(({ v, label }) => ({ v, label }))));
   } catch {
     /* solo una comodità */
   }
@@ -150,4 +150,21 @@ export function lastTabs(): TabStub[] {
     /* niente in memoria */
   }
   return [{ v: "pratica", label: "Pratica" }];
+}
+
+/* La card in cima c'era all'ultima visita? Lo skeleton la disegna solo se sì: all'arrivo non si sposta niente. */
+const LEAD_KEY = "reglo-students-v2-lead";
+export function rememberLead(has: boolean) {
+  try {
+    window.localStorage.setItem(LEAD_KEY, has ? "1" : "0");
+  } catch {
+    /* solo una comodità */
+  }
+}
+export function lastLead(): boolean {
+  try {
+    return window.localStorage.getItem(LEAD_KEY) === "1";
+  } catch {
+    return false;
+  }
 }

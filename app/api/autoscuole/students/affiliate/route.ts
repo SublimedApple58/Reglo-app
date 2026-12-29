@@ -19,8 +19,6 @@ export async function GET() {
     data: {
       students: res.data.students,
       former: [],
-      late: [],
-      lateDecided: [],
       quiz: null,
       instructors: [],
       locations: [],

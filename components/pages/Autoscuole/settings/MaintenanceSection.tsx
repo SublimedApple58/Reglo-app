@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { RowLink } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { activateCompanyMaintenance } from "@/lib/actions/maintenance.actions";
 import { confirmsCompanyName, type MaintenanceScope } from "@/lib/maintenance";
@@ -62,20 +63,14 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
   return (
     <>
       <div className="py-6">
-        <div className="flex w-full items-center justify-between gap-6">
+        <div className="flex w-full items-start justify-between gap-6">
           <div className="min-w-0">
-            <p className="text-base font-normal text-[#222222]">Modalità manutenzione</p>
-            <p className="mt-1 text-sm font-normal text-[#6a6a6a]">
+            <p className="text-[16px] font-semibold leading-5 text-ink">Modalità manutenzione</p>
+            <p className="mt-1 text-[14px] leading-[18px] text-ink-2">
               Blocca subito l&apos;accesso all&apos;account. Solo Reglo può riattivarlo.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            className="shrink-0 cursor-pointer whitespace-nowrap text-base font-semibold text-[#222222] underline underline-offset-2 hover:decoration-2"
-          >
-            Attiva
-          </button>
+          <RowLink onClick={() => setOpen(true)}>Attiva</RowLink>
         </div>
       </div>
 
@@ -158,7 +153,7 @@ export function MaintenanceSection({ companyName }: { companyName: string }) {
                 setOpen(false);
                 reset();
               }}
-              className="h-12 px-5 text-[16px] underline underline-offset-2"
+              className="h-12 px-5 text-[16px]"
             >
               Annulla
             </Button>

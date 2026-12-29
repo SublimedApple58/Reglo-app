@@ -1,5 +1,6 @@
 "use client";
 
+import { Icon3D } from "@/components/ui/v2/icon-3d";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 
@@ -164,6 +165,7 @@ export default function InviteAcceptWrapper({
     return (
       <AuthShell locale={locale} withPanel={false}>
         <div className="invite-fade w-full">
+          <Icon3D name="busta" size={72} className="mb-6" />
           <h1 className={TITLE_CLASS}>Invito non disponibile</h1>
           <p className={SUB_CLASS}>
             Forse è scaduto o è già stato usato. Chiedi all&apos;autoscuola di mandartene uno nuovo.
@@ -213,7 +215,7 @@ export default function InviteAcceptWrapper({
                 </p>
                 <a
                   href={`${base}/sign-in?callbackUrl=${encodeURIComponent(`${base}/invite/${token}`)}`}
-                  className="flex h-12 w-full items-center justify-center rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
+                  className="flex h-12 w-full items-center justify-center rounded-[var(--radius)] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
                 >
                   Accedi
                 </a>

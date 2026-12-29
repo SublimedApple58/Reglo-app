@@ -1,10 +1,12 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import { Reorder, useDragControls } from "motion/react";
 
 import {
-  getEvaluationSheet,
   saveEvaluationSheet,
 } from "@/lib/actions/autoscuole-evaluation.actions";
 import {
@@ -14,12 +16,11 @@ import {
   MAX_EVALUATION_LABEL_LENGTH,
   type EvaluationScale,
 } from "@/lib/autoscuole/evaluation-sheet";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { SkBar } from "@/components/ui/skeleton-v2";
-import { Btn, IcoDots, Menu, MenuItem } from "@/components/agenda-v3/kit";
-import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { Btn } from "@/components/agenda-v3/kit";
+import { IcoChevR, RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton, FloatingField } from "@/components/pages/Autoscuole/settings-v2/AddButton";
 import { cn } from "@/lib/utils";
@@ -86,13 +87,11 @@ function ItemRow({
   item,
   locked,
   onEdit,
-  onMenu,
   onDragEnd,
 }: {
   item: Item;
   locked: boolean;
   onEdit: () => void;
-  onMenu: (anchor: HTMLElement) => void;
   onDragEnd: () => void;
 }) {
   // dragListener={false} + controls sulla maniglia: il trascinamento parte solo da lì.
@@ -104,7 +103,7 @@ function ItemRow({
       dragControls={controls}
       onDragEnd={onDragEnd}
       data-testid="evaluation-item-row"
-      className="relative list-none border-b border-[#ebebeb] bg-white"
+      className="relative list-none rounded-[14px] bg-white transition-colors duration-150 ease-v2 hover:bg-tile"
       whileDrag={{ scale: 1.01, boxShadow: "0 6px 16px rgba(0,0,0,0.12)", zIndex: 1 }}
     >
       <div className="flex items-center gap-4 py-4">
@@ -119,19 +118,15 @@ function ItemRow({
         >
           <IcoGrip />
         </button>
-        <div className="min-w-0 flex-1">
-          <div className="truncate text-[16px] leading-5 text-[#222222]">{item.label}</div>
-          <div className="mt-0.5 text-[14px] leading-[18px] text-[#6a6a6a]">{item.scaleMax} stelline</div>
-        </div>
-        <RowLink onClick={onEdit}>Modifica</RowLink>
-        <button
-          type="button"
-          aria-label={`Altre azioni per ${item.label}`}
-          aria-haspopup="menu"
-          onClick={(e) => onMenu(e.currentTarget)}
-          className="grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-        >
-          <IcoDots />
+        {/* riga del mobile: il tocco sul testo apre la voce, chevron a destra */}
+        <button type="button" onClick={onEdit} className="-my-2 flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-[12px] py-2 text-left">
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[16px] leading-5 text-ink">{item.label}</span>
+            <span className="mt-0.5 block text-[14px] leading-[18px] text-ink-2">{item.scaleMax} stelline</span>
+          </span>
+          <span className="shrink-0 text-ink-2">
+            <IcoChevR size={20} />
+          </span>
         </button>
       </div>
     </Reorder.Item>
@@ -166,14 +161,11 @@ export function EvaluationSheetPane() {
   const [dScale, setDScale] = React.useState<EvaluationScale>(DEFAULT_EVALUATION_SCALE);
   const [panelSaving, setPanelSaving] = React.useState(false);
 
-  const menuAnchor = React.useRef<HTMLElement | null>(null);
-  const [menuFor, setMenuFor] = React.useState<Item | null>(null);
-  const [menuOpen, setMenuOpen] = React.useState(false);
 
   React.useEffect(() => {
     let alive = true;
     (async () => {
-      const res = await getEvaluationSheet();
+      const res = await readSettings("evaluation");
       if (!alive) return;
       if (res.success) {
         const list = res.data.items.map((i) => ({ key: i.id, id: i.id, label: i.label, scaleMax: asScale(i.scaleMax) }));
@@ -269,50 +261,19 @@ export function EvaluationSheetPane() {
 
   const full = items.length >= MAX_EVALUATION_ITEMS;
 
-  if (loading) {
-    return (
-      <div aria-busy className="mt-2">
-        <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
-          <div className="flex-1">
-            <SkBar w={88} h={14} />
-            <SkBar w={360} h={12} className="mt-2 max-w-full" />
-          </div>
-          <SkBar w={44} h={26} />
-        </div>
-        <div className="mt-12">
-          <SkBar w={64} h={20} />
-          <SkBar w={180} h={12} className="mt-2" />
-          {[0, 1, 2, 3, 4].map((i) => (
-            <div key={i} className="flex items-center gap-4 border-b border-[#ebebeb] py-4">
-              <div className="w-5" />
-              <div className="flex-1">
-                <SkBar w={200} h={14} />
-                <SkBar w={72} h={12} className="mt-1.5" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
-  }
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   return (
-    <div className={cn("mt-2", FADE)} data-testid="evaluation-pane">
+    <div data-testid="evaluation-pane">
       <SettingRow
         testId="evaluation-enabled-row"
         title="Pagellino"
-        sub={
-          enabled
-            ? "A fine guida l'istruttore valuta le voci che la guida ha toccato."
-            : "Spento: gli istruttori non valutano le guide. Le valutazioni già salvate restano leggibili."
-        }
-        right={<InlineToggle checked={enabled} size="lg" onChange={() => void toggle()} />}
+        right={<Toggle checked={enabled} onChange={() => void toggle()} />}
       />
 
       <section className="mt-12">
         <SectionHead
           title="Voci"
-          sub={items.length > 1 ? "Trascina per cambiare l'ordine." : undefined}
           action={
             <AddButton testId="evaluation-add-item" disabled={full} onClick={() => openPanel(null)}>
               Aggiungi voce
@@ -337,12 +298,6 @@ export function EvaluationSheetPane() {
                 locked={busy}
                 onEdit={() => openPanel(item)}
                 onDragEnd={() => void saveOrder()}
-                onMenu={(anchor) => {
-                  const same = menuOpen && menuFor?.key === item.key;
-                  menuAnchor.current = anchor;
-                  setMenuFor(item);
-                  setMenuOpen(!same);
-                }}
               />
             ))}
           </Reorder.Group>
@@ -352,16 +307,6 @@ export function EvaluationSheetPane() {
         ) : null}
       </section>
 
-      <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={menuAnchor}>
-        <MenuItem
-          onClick={() => {
-            setMenuOpen(false);
-            if (menuFor && !busy) void remove(menuFor);
-          }}
-        >
-          Elimina voce
-        </MenuItem>
-      </Menu>
 
       <SettingsSidePanel
         open={panelOpen}
@@ -411,8 +356,29 @@ export function EvaluationSheetPane() {
             </span>
             <EmptyStars total={dScale} />
           </div>
+          {/* un solo comando per riga (piano ui/009): «Elimina» sta qui, non nei tre puntini della riga */}
+          {editing ? (
+            <Btn
+              variant="secondary"
+              className="mt-8"
+              disabled={busy}
+              onClick={() => {
+                setPanelOpen(false);
+                void remove(editing);
+              }}
+            >
+              Elimina voce
+            </Btn>
+          ) : null}
         </div>
       </SettingsSidePanel>
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="evaluation" />}>
+      {!loading ? body() : null}
+    </Reveal>
   );
 }

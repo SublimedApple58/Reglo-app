@@ -1,17 +1,23 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import {
   createSalaQuizPairingCode,
-  getSalaQuizSettings,
   regenerateSalaQuizSchede,
   revokeSalaQuizStation,
 } from "@/lib/actions/sala-quiz.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SkBar } from "@/components/ui/skeleton-v2";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
+import { DataList, DataRow } from "@/components/ui/v2/data";
+import { Button } from "@/components/ui/button";
+import { IconDeviceDesktop } from "@tabler/icons-react";
+import { LineIcon } from "@/components/ui/line-icon";
 import { RowLink, SectionHead } from "@/components/pages/Autoscuole/instructors-v2/shared";
-import { FADE, PanelTitle, SettingRow, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { FADE, PanelTitle, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { AddButton } from "@/components/pages/Autoscuole/settings-v2/AddButton";
 
 type Station = {
@@ -31,7 +37,12 @@ function dayLabel(iso: string) {
   return `il ${new Intl.DateTimeFormat("it-IT", { timeZone: "Europe/Rome", day: "numeric", month: "short" }).format(d).replace(/\.$/, "")}`;
 }
 
-const quizCount = (n: number) => `${n === 1 ? "1 quiz" : `${n} quiz`} negli ultimi 7 giorni`;
+/** «5 quiz in 7 giorni · usata oggi». */
+const stationLine = (st: Station) =>
+  [st.quizzesThisWeek ? `${st.quizzesThisWeek} quiz in 7 giorni` : null, st.lastSeenAt ? `usata ${dayLabel(st.lastSeenAt)}` : "mai usata"]
+    .filter(Boolean)
+    .join(" · ")
+    .replace(/^./, (c) => c.toUpperCase());
 
 /**
  * Impostazioni › Sala quiz v2 (piano 004 fase 9, tavole 06–07; REG-975 per la
@@ -44,7 +55,7 @@ export function SalaQuizSettingsPane() {
   const [stations, setStations] = React.useState<Station[] | null>(null);
   const [error, setError] = React.useState<string | null>(null);
   const [origin, setOrigin] = React.useState("");
-  const [schede, setSchede] = React.useState<{ canRegenerate: boolean; regeneratedAt: string | null } | null>(null);
+  const [schede, setSchede] = React.useState<{ canRegenerate: boolean; count: number; regeneratedAt: string | null } | null>(null);
 
   // Pannello «Collega una postazione»: il codice si crea all'apertura.
   const [pairOpen, setPairOpen] = React.useState(false);
@@ -60,10 +71,10 @@ export function SalaQuizSettingsPane() {
   const [regenerating, setRegenerating] = React.useState(false);
 
   const load = React.useCallback(async () => {
-    const res = await getSalaQuizSettings();
+    const res = await readSettings("sala-quiz");
     if (res.success) {
       setStations(res.data.stations);
-      setSchede({ canRegenerate: res.data.canRegenerateSchede, regeneratedAt: res.data.schedeRegeneratedAt });
+      setSchede({ canRegenerate: res.data.canRegenerateSchede, count: res.data.schedeCount, regeneratedAt: res.data.schedeRegeneratedAt });
       setError(null);
     } else setError(res.message ?? "Impossibile caricare le postazioni.");
   }, []);
@@ -144,28 +155,28 @@ export function SalaQuizSettingsPane() {
   const left = code ? Math.max(0, Math.round((code.expiresAt - now) / 1000)) : 0;
 
   return (
+    <Reveal ready={Boolean(url && (stations || error))} skeleton={<PaneSkeleton pane="salaQuiz" />} keepMounted>
     <div data-testid="sala-quiz-settings-pane">
-      {/* ── Card in evidenza: l'indirizzo da aprire sul PC ── */}
+      {/* ── Riga-card del mobile: l'indirizzo da aprire sul PC, con i due comandi veri ── */}
       <div
         data-testid="sala-quiz-address"
-        className="mt-2 flex flex-col gap-5 rounded-[var(--radius)] border border-[rgba(0,0,0,0.04)] bg-white p-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)] sm:flex-row sm:items-center sm:gap-7 sm:p-7"
+        className="mt-2 flex flex-col gap-4 rounded-card bg-white p-3 pr-5 shadow-[var(--shadow-v2-card)] sm:flex-row sm:items-center"
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/images/3d/aula-quiz-classe-3d.png" alt="" width={96} height={96} className="size-24 shrink-0 object-contain" />
+        <span className="flex size-16 shrink-0 items-center justify-center rounded-[14px] bg-[#f7f7f7]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/3d/aula-quiz-classe-3d.png" alt="" width={48} height={48} className="size-12 object-contain" />
+        </span>
         <div className="min-w-0 flex-1">
-          <div className="text-[14px] leading-[18px] text-[#6a6a6a]">Apri sul PC della sala</div>
-          <div className="mb-1.5 mt-1 min-h-7 break-all text-[22px] font-medium leading-7 tracking-[-0.3px] text-[#222222]">
-            {url ? <span className={FADE}>{displayUrl}</span> : <SkBar w={280} h={18} className="mt-1.5 max-w-full" />}
+          <div className="min-h-5 truncate text-[16px] font-semibold leading-5 text-ink">
+            <a href={url || undefined} target="_blank" rel="noopener noreferrer" className="hover:underline">
+              {displayUrl}
+            </a>
           </div>
-          <div className="text-[14px] leading-[18px] text-[#6a6a6a]">A schermo intero (F11) gli allievi vedono solo i quiz.</div>
         </div>
-        <div className="flex shrink-0 flex-row-reverse items-center justify-end gap-4 sm:flex-col sm:items-end sm:gap-2.5">
-          <RowLink onClick={copy} disabled={!url}>
+        <div className="flex shrink-0 items-center gap-2">
+          <Button size="sm" disabled={!url} onClick={copy}>
             Copia indirizzo
-          </RowLink>
-          <Btn size="lg" disabled={!url} onClick={() => window.open(url, "_blank", "noopener,noreferrer")}>
-            Apri
-          </Btn>
+          </Button>
         </div>
       </div>
 
@@ -173,7 +184,6 @@ export function SalaQuizSettingsPane() {
       <section className="mt-12">
         <SectionHead
           title="Postazioni"
-          sub="Dopo 3 minuti senza nessuno, il profilo collegato si chiude."
           action={
             <AddButton testId="sala-quiz-new-code" disabled={!stations} onClick={openPairing}>
               Collega postazione
@@ -181,29 +191,25 @@ export function SalaQuizSettingsPane() {
           }
         />
         {error ? (
-          <p className="border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a]">{error}</p>
-        ) : !stations ? (
-          <div aria-busy>
-            {[0, 1].map((i) => (
-              <div key={i} className="border-b border-[#ebebeb] py-6">
-                <SkBar w={64} h={14} />
-                <SkBar w={180} h={12} className="mt-2" />
-              </div>
-            ))}
-          </div>
-        ) : stations.length === 0 ? (
-          <p className={`border-b border-[#ebebeb] py-5 text-[14px] leading-5 text-[#6a6a6a] ${FADE}`}>
+          <p className="py-5 text-[14px] leading-5 text-[#6a6a6a]">{error}</p>
+        ) : !stations ? null : stations.length === 0 ? (
+          <p className={`py-5 text-[14px] leading-5 text-[#6a6a6a] ${FADE}`}>
             Nessuna postazione collegata.
           </p>
         ) : (
-          <div className={FADE}>
+          <DataList className="!-mt-1">
             {stations.map((st) => (
-              <SettingRow
+              <DataRow
                 key={st.id}
                 testId="sala-quiz-station-row"
-                title={<span className="block truncate">{st.name}</span>}
-                sub={quizCount(st.quizzesThisWeek)}
-                right={
+                face={
+                  <span className="grid size-12 place-items-center rounded-[12px] bg-[#f2f2f2] text-ink">
+                    <IconDeviceDesktop aria-hidden size={24} stroke={1.6} />
+                  </span>
+                }
+                title={st.name}
+                sub={stationLine(st)}
+                action={
                   <RowLink
                     onClick={() => {
                       setRevokeFor(st);
@@ -215,24 +221,30 @@ export function SalaQuizSettingsPane() {
                 }
               />
             ))}
-          </div>
+          </DataList>
         )}
       </section>
 
-      {/* ── Schede ── */}
-      {schede?.canRegenerate ? (
-        <section className={`mt-12 ${FADE}`}>
+      {/* ── Schede: solo se ce ne sono, con quante e quando ── */}
+      {schede?.canRegenerate && schede.count > 0 ? (
+        <section className={`mt-12 ${FADE}`} data-testid="sala-quiz-schede">
           <SectionHead title="Schede" />
-          <SettingRow
-            testId="sala-quiz-schede"
-            title="Schede della sala"
-            sub={`${schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}. ` : ""}Le usa chi si allena senza profilo: rigenerale ogni tanto, così nessuno impara le risposte a memoria.`}
-            right={
-              <span data-testid="sala-quiz-schede-regenerate">
-                <RowLink onClick={() => setSchedeOpen(true)}>Rigenera</RowLink>
-              </span>
-            }
-          />
+          <DataList className="!-mt-1">
+            <DataRow
+              face={
+                <span className="grid size-12 place-items-center rounded-[12px] bg-[#f2f2f2] text-ink">
+                  <LineIcon name="clipboard" size={24} />
+                </span>
+              }
+              title={schede.count === 1 ? "1 scheda" : `${schede.count} schede`}
+              sub={schede.regeneratedAt ? `Rigenerate ${dayLabel(schede.regeneratedAt)}` : "D'esame e per argomento"}
+              action={
+                <span data-testid="sala-quiz-schede-regenerate">
+                  <RowLink onClick={() => setSchedeOpen(true)}>Rigenera</RowLink>
+                </span>
+              }
+            />
+          </DataList>
         </section>
       ) : null}
 
@@ -314,5 +326,6 @@ export function SalaQuizSettingsPane() {
         </Btn>
       </Sheet>
     </div>
+    </Reveal>
   );
 }

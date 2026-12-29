@@ -12,7 +12,7 @@ import {
   type BandLocationSnapshot,
 } from "@/lib/actions/autoscuole-band-location.actions";
 import { Button } from "@/components/ui/button";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 
 export type BandMenuLocation = {
   id: string;
@@ -281,7 +281,7 @@ export function BandLocationMenu({
                 className="inline-flex cursor-pointer items-center gap-[7px] text-[#222222]"
               >
                 Ogni {weekday}
-                <InlineToggle checked={everyWeekday} size="sm" decorative />
+                <Toggle checked={everyWeekday} decorative />
               </button>
             )}
           </div>

@@ -1,10 +1,9 @@
-import { PutObjectCommand } from "@aws-sdk/client-s3";
 import { NextResponse } from "next/server";
 
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
 import { documentsBucket, newDocumentKey } from "@/lib/storage/document-files";
-import { getR2Client } from "@/lib/storage/r2";
+import { storeViewableUpload } from "@/lib/storage/viewable-upload";
 
 /**
  * REG-965 — carica dal web l'immagine (fronte o retro) di un documento del
@@ -21,7 +20,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const WEB_DOCUMENT_MAX_BYTES = 4 * 1024 * 1024;
-const WEB_DOCUMENT_TYPES = new Set(["image/jpeg", "image/png", "image/webp"]);
+// HEIC/HEIF (es. Safari sul Mac) si accetta: si salva l'originale e si usa il JPEG accanto.
+const WEB_DOCUMENT_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "image/heif"]);
 
 export async function POST(request: Request, { params }: { params: Promise<{ studentUserId: string }> }) {
   const { denied, context } = await guardGestionaleRoute();
@@ -33,17 +33,14 @@ export async function POST(request: Request, { params }: { params: Promise<{ stu
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
   if (!(file instanceof File) || !WEB_DOCUMENT_TYPES.has(file.type) || file.size < 1 || file.size > WEB_DOCUMENT_MAX_BYTES) {
-    return NextResponse.json({ error: "File non valido: un'immagine JPEG, PNG o WebP fino a 4 MB" }, { status: 400 });
+    return NextResponse.json({ error: "File non valido: un'immagine JPEG, PNG, WebP o HEIC fino a 4 MB" }, { status: 400 });
   }
 
-  const key = newDocumentKey(context.membership.companyId, access.studentId, file.type);
-  await getR2Client().send(
-    new PutObjectCommand({
-      Bucket: documentsBucket(),
-      Key: key,
-      Body: Buffer.from(await file.arrayBuffer()),
-      ContentType: file.type,
-    }),
-  );
+  const { key } = await storeViewableUpload({
+    key: newDocumentKey(context.membership.companyId, access.studentId, file.type),
+    buffer: Buffer.from(await file.arrayBuffer()),
+    contentType: file.type,
+    bucket: documentsBucket(),
+  });
   return NextResponse.json({ key }, { headers: { "Cache-Control": "no-store" } });
 }

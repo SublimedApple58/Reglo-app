@@ -118,6 +118,8 @@ Schema accetta `AWAITING | TEORIA | PRATICA | PATENTATO`. Validazione contro `li
 
 Se transizione **verso** `AWAITING/TEORIA` e ci sono `AutoscuolaAppointment` futuri non cancellati per lo studente, **rifiuta** ("Cancellale prima di cambiare fase"). Set `phaseClassifiedAt = now`.
 
+**Data dell'esame di teoria** (`theoryExamDate`, 23/12/2026). Sta sulla pratica corrente (`findCurrentCase`) e si scrive prima della fase. Senza pratica (allievo creato dalla segreteria) la pratica nasce col percorso aperto, anche a modulo «Gestionale» spento: prima la data si perdeva in silenzio. Data non valida, o patentato senza pratica: errore e niente cambia. La risposta porta la data salvata (`data.theoryExamAt`), che la scheda mostra. A modulo spento una pratica collegata al percorso non filtra le guide in `getStudentLessonPolicyCoverage`.
+
 ## Booking guard
 
 `ensureStudentCanBookFromApp` blocca:

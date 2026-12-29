@@ -23,6 +23,7 @@ export const DOCUMENT_CONTENT_TYPES: Record<string, string> = {
   'image/jpeg': 'jpg',
   'image/png': 'png',
   'image/heic': 'heic',
+  'image/heif': 'heic',
   'image/webp': 'webp',
   'application/pdf': 'pdf',
 };
@@ -35,10 +36,14 @@ export const documentKeyPrefix = (companyId: string, studentId: string) =>
 export const newDocumentKey = (companyId: string, studentId: string, contentType: string) =>
   `${documentKeyPrefix(companyId, studentId)}${randomUUID()}.${DOCUMENT_CONTENT_TYPES[contentType]}`;
 
-/** La chiave è di questo allievo in questa autoscuola (e non esce dalla cartella). */
+/**
+ * La chiave è di questo allievo in questa autoscuola (e non esce dalla
+ * cartella). `-view.jpg` è il JPEG salvato accanto a un HEIC arrivato con un
+ * altro nome (`lib/storage/viewable-upload.ts`).
+ */
 export const isDocumentKeyOf = (key: string, companyId: string, studentId: string) =>
   key.startsWith(documentKeyPrefix(companyId, studentId)) &&
-  /^[0-9a-f-]{36}\.(jpg|png|heic|webp|pdf)$/.test(key.slice(documentKeyPrefix(companyId, studentId).length));
+  /^[0-9a-f-]{36}(\.(jpg|png|heic|webp|pdf)|-view\.jpg)$/.test(key.slice(documentKeyPrefix(companyId, studentId).length));
 
 /** URL firmato per caricare (PUT) un file: tipo e dimensione fissati nella firma. */
 export const presignDocumentUpload = (key: string, contentType: string, size: number) =>

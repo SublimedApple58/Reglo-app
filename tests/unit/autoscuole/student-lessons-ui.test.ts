@@ -1,6 +1,9 @@
 // `@/lib/utils` importa `query-string` (solo ESM): qui non serve.
 jest.mock("query-string", () => ({}));
 
+// Il volto unico (`NameAvatar`) legge le foto con una server action: qui non serve.
+jest.mock("@/lib/actions/user-photos.actions", () => ({}));
+
 import * as React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
@@ -53,10 +56,11 @@ describe("LessonRow", () => {
       }),
     );
 
-  it("porta la data intera in data-date e a schermo solo il giorno", () => {
+  it("porta la data intera in data-date e a schermo giorno, mese e giorno della settimana", () => {
     const html = render({});
     expect(html).toContain('data-date="2026-12-02"');
     expect(html).toContain(">2</b>");
+    expect(html).toContain(">dic<");
     expect(html).toContain(">mer<");
   });
 

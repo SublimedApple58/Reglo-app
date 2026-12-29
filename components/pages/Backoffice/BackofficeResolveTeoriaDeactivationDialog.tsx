@@ -215,7 +215,7 @@ export function BackofficeResolveTeoriaDeactivationDialog({
           </p>
           <div className="flex items-center gap-2">
             <Button
-              variant="outline"
+              variant="secondary"
               size="sm"
               onClick={() => onOpenChange(false)}
               disabled={isSubmitting}

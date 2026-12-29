@@ -233,7 +233,7 @@ export function HolidayModal({
             <div className="flex flex-col gap-2">
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 className="w-full"
                 disabled={pending && pendingAction !== "keep"}
                 loading={pendingAction === "keep"}

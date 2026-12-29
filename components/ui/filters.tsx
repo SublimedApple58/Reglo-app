@@ -184,7 +184,7 @@ export default function Filters({
             })}
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setActiveFilter(null)}>
+            <Button variant="secondary" onClick={() => setActiveFilter(null)}>
               Annulla
             </Button>
             <Button onClick={handleSave}>Salva</Button>

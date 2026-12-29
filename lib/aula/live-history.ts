@@ -88,6 +88,8 @@ async function saveOne(
         mode: "AULA",
         topicId: session.topicId ?? null,
         chapterId: session.chapterId ?? null,
+        // Lezioni v2: il quiz sa a quale lezione appartiene (l'abbinamento per orario resta il ripiego).
+        blockId: session.blockId ?? null,
         questionIds,
         status: "completed",
         totalQuestions: questionIds.length,

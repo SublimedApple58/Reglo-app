@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/db/prisma";
+import { syncLateWhenDue } from "@/lib/autoscuole/late-notifications";
+import { syncTodoWhenDue } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 import { isInstructor, isOwner } from "@/lib/autoscuole/roles";
@@ -21,10 +23,13 @@ import { staffDisplayNames } from "@/lib/autoscuole/staff-display-name";
 import {
   FASCICOLO_APPROVED_KIND,
   FASCICOLO_REVOKED_KIND,
+  FASCICOLO_ACTIVATED_KIND,
   FASCICOLO_REDO_KIND,
   loadFascicoloNotifications,
 } from "@/lib/autoscuole/fascicolo/notifications";
 import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
+import { ANY_EXAM_TYPES, examKindOf, isAnyExam } from "@/lib/autoscuole/exam-kind";
+import { EXAM_FAILED_KIND } from "@/lib/autoscuole/exam-result-notifications";
 
 /**
  * Server-side notification aggregator.
@@ -39,7 +44,7 @@ import { isGestionaleEnabled } from "@/lib/autoscuole/gestionale";
  */
 export async function GET(request: Request) {
   try {
-    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    const { membership, company } = await requireServiceAccess("AUTOSCUOLE");
     const { searchParams } = new URL(request.url);
     const limit = Math.min(50, Math.max(1, Number(searchParams.get("limit")) || 20));
     // I kind che questa build sa mostrare: `?supports=a&supports=b` oppure,
@@ -169,7 +174,8 @@ export async function GET(request: Request) {
             instructorName: appt.instructor?.name ?? "",
             cancellationKind: appt.cancellationKind ?? "manual_cancel",
             // REG-604: l'inbox rende l'orario solo se c'è.
-            isExam: appt.type === "esame",
+            isExam: isAnyExam(appt.type),
+            examKind: examKindOf(appt.type),
             timeSet: appt.endsAt !== null,
           },
           createdAt: (appt.cancelledAt ?? appt.updatedAt).toISOString(),
@@ -361,7 +367,8 @@ export async function GET(request: Request) {
             oldStartsAt: appt.rescheduledFromStartsAt?.toISOString() ?? "",
             // REG-604: senza questi due l'inbox scrive "00:00" su un esame
             // senza orario. Li manda anche la push, questa è la via di recupero.
-            isExam: appt.type === "esame",
+            isExam: isAnyExam(appt.type),
+            examKind: examKindOf(appt.type),
             timeSet: appt.endsAt !== null,
           },
           createdAt: appt.rescheduledAt!.toISOString(),
@@ -374,7 +381,7 @@ export async function GET(request: Request) {
         where: {
           companyId,
           studentId: userId,
-          type: "esame",
+          type: { in: [...ANY_EXAM_TYPES] },
           status: { notIn: ["cancelled"] },
           startsAt: { gte: new Date() },
           createdAt: { gte: since },
@@ -390,11 +397,42 @@ export async function GET(request: Request) {
             appointmentId: exam.id,
             startsAt: exam.startsAt.toISOString(),
             isExam: true,
+            examKind: examKindOf(exam.type),
             timeSet: exam.endsAt !== null,
             reason: "created",
           },
           createdAt: exam.createdAt.toISOString(),
         });
+      }
+
+      // 7-ter. REG-1005 (D5): esame respinto, solo per le build che lo
+      // dichiarano (`?supports=exam_failed`). Le altre vedono la push del
+      // sistema ma non saprebbero disegnare la riga.
+      if (supportedKinds.has(EXAM_FAILED_KIND)) {
+        const failedExams = await prisma.autoscuolaAppointment.findMany({
+          where: {
+            companyId,
+            studentId: userId,
+            type: { in: [...ANY_EXAM_TYPES] },
+            examOutcome: "respinto",
+            examOutcomeAt: { gte: since },
+          },
+          orderBy: { examOutcomeAt: "desc" },
+          take: limit,
+          select: { id: true, type: true, startsAt: true, examOutcomeAt: true },
+        });
+        for (const exam of failedExams) {
+          notifications.push({
+            id: `exam_failed_${exam.id}`,
+            kind: EXAM_FAILED_KIND,
+            data: {
+              appointmentId: exam.id,
+              examKind: examKindOf(exam.type),
+              startsAt: exam.startsAt.toISOString(),
+            },
+            createdAt: (exam.examOutcomeAt ?? exam.startsAt).toISOString(),
+          });
+        }
       }
 
       // 7-bis. REG-965: le notifiche del fascicolo, solo per le app che le
@@ -404,7 +442,8 @@ export async function GET(request: Request) {
       if (
         (supportedKinds.has(FASCICOLO_REDO_KIND) ||
           supportedKinds.has(FASCICOLO_APPROVED_KIND) ||
-          supportedKinds.has(FASCICOLO_REVOKED_KIND)) &&
+          supportedKinds.has(FASCICOLO_REVOKED_KIND) ||
+          supportedKinds.has(FASCICOLO_ACTIVATED_KIND)) &&
         (await isGestionaleEnabled(companyId))
       ) {
         notifications.push(
@@ -637,6 +676,9 @@ export async function GET(request: Request) {
       // Ricostruito on-demand (nessuna tabella Notification): stesso conteggio
       // del cron. Solo per i ruoli owner (OWNER / INSTRUCTOR_OWNER).
       if (isOwner(role)) {
+        // «Da fare»: chi usa solo l'app riceve comunque la push delle scadenze (qui non si aggiungono righe)
+        syncTodoWhenDue(company);
+        syncLateWhenDue(companyId);
         const nudge = await getExamReadyNudgeForCompany({ prisma, companyId, now: new Date() });
         if (nudge.count > 0) {
           notifications.push({
@@ -645,6 +687,41 @@ export async function GET(request: Request) {
             data: { count: nudge.count },
             createdAt: (nudge.earliestReadyAt ?? new Date()).toISOString(),
           });
+        }
+
+        // App del titolare (piano mobile titolare/001 fase 4): gli annullamenti fatti dagli allievi, le stesse
+        // righe della campanella del web (`AutoscuolaNotification`, kind `student_cancellation`). Solo per le app
+        // che conoscono il kind (`?supports=student_cancellation`). Letto/non letto resta del telefono.
+        if (supportedKinds.has("student_cancellation")) {
+          const cancellations = await prisma.autoscuolaNotification.findMany({
+            where: { companyId, kind: "student_cancellation", createdAt: { gte: since } },
+            select: {
+              id: true,
+              appointmentId: true,
+              studentId: true,
+              studentName: true,
+              startsAt: true,
+              instructorName: true,
+              createdAt: true,
+            },
+            orderBy: { createdAt: "desc" },
+            take: limit,
+          });
+          for (const row of cancellations) {
+            if (!row.startsAt) continue;
+            notifications.push({
+              id: `student_cancellation_${row.id}`,
+              kind: "student_cancellation",
+              data: {
+                appointmentId: row.appointmentId,
+                startsAt: row.startsAt.toISOString(),
+                studentId: row.studentId,
+                studentName: row.studentName?.trim() || "Un allievo",
+                instructorName: row.instructorName ?? null,
+              },
+              createdAt: row.createdAt.toISOString(),
+            });
+          }
         }
       }
     }

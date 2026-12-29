@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   salaApi,
@@ -501,14 +502,14 @@ export function TopBar({
       </div>
       {student ? (
         <div className={s.who}>
-          <span className={s.face}>{student.initials || "•"}</span>
+          <NameAvatar name={student.name} size={40} />
           <span className={s.whoName}>{student.name}</span>
           <Button variant="secondary" size="pill" onClick={onLogout} testId="sala-logout">
             Esci
           </Button>
         </div>
       ) : onLink ? (
-        <Button variant="outline" size="pill" onClick={onLink}>
+        <Button variant="secondary" size="pill" onClick={onLink}>
           Collega il tuo profilo
         </Button>
       ) : null}

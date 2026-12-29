@@ -1,7 +1,8 @@
 "use client";
 
 import * as React from "react";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Button } from "@/components/ui/button";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { ColorSwatchPicker } from "@/components/ui/color-swatch-picker";
 import { Btn } from "@/components/agenda-v3/kit";
@@ -17,6 +18,7 @@ import {
   type AgendaColorExceptions,
   type AgendaColorOverrides,
 } from "@/lib/autoscuole/agenda-color-criterion";
+import { ROW_LINK } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import { FADE, PanelTitle, SettingsSidePanel } from "@/components/pages/Autoscuole/settings-v2/atoms";
 import { cn } from "@/lib/utils";
 
@@ -24,18 +26,9 @@ import { cn } from "@/lib/utils";
 export const ChangeLink = React.forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<"button"> & { saving?: boolean }>(
   function ChangeLink({ className, saving, children = "Cambia", ...props }, ref) {
     return (
-      <button
-        ref={ref}
-        type="button"
-        {...props}
-        className={cn(
-          "shrink-0 cursor-pointer whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness,opacity] duration-150 hover:decoration-2 disabled:cursor-default",
-          saving && "opacity-40",
-          className,
-        )}
-      >
+      <Button ref={ref} type="button" variant="link" size="bare" loading={saving} {...props} className={cn(ROW_LINK, className)}>
         {children}
-      </button>
+      </Button>
     );
   },
 );
@@ -160,7 +153,6 @@ export function AgendaColorPanel({
       <div data-testid="agenda-color-panel">
         <PanelTitle
           title="Colore delle guide"
-          sub="Le guide normali in agenda. Esami, gruppi e blocchi hanno sempre il loro colore."
         />
         <div className="mt-6">
           <SegmentedControl<AgendaColorCriterion>
@@ -200,9 +192,8 @@ export function AgendaColorPanel({
               <div key={exc.key} data-testid={`color-exception-${exc.key}`} className="border-b border-[#ebebeb] py-5">
                 <div className="flex items-center justify-between gap-4">
                   <span className="text-[16px] leading-5 text-[#222222]">{exc.label}</span>
-                  <InlineToggle
+                  <Toggle
                     checked={enabled}
-                    size="lg"
                     onChange={() => setDraft((d) => ({ ...d, exceptions: { ...d.exceptions, [exc.key]: !enabled } }))}
                   />
                 </div>

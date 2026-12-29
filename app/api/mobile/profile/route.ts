@@ -44,7 +44,7 @@ async function nameLockedFor(userId: string, companyId: string | null): Promise<
   if (!policy) return false;
   const member = await prisma.companyMember.findFirst({
     where: { companyId, userId },
-    select: { autoscuolaRole: true, createdAt: true },
+    select: { autoscuolaRole: true, createdAt: true, dossierActivatedAt: true },
   });
   return member?.autoscuolaRole === "STUDENT" && dossierActiveFor(member, policy);
 }

@@ -14,9 +14,11 @@ import {
 } from "@/lib/autoscuole/lesson-unpaid";
 import {
   asFormerStudentReason,
+  dedupeFormerStudents,
   FORMER_STUDENT_NAME_MAX_LENGTH,
   type FormerStudentReason,
 } from "@/lib/autoscuole/former-students";
+import { isAnyExam } from "@/lib/autoscuole/exam-kind";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // REG-629: ex allievi. Li vede solo l'ufficio (titolare e segreteria): servono a
@@ -166,7 +168,7 @@ export async function getAutoscuolaFormerStudents() {
           unpaidCount,
         };
       });
-    return { success: true as const, data };
+    return { success: true as const, data: dedupeFormerStudents(data) };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }
@@ -205,7 +207,7 @@ export async function getAutoscuolaFormerStudentDetail(userId: string) {
     let completedCount = 0;
     let drivenMinutes = 0;
     for (const l of lessons) {
-      if (["completed", "checked_in"].includes(l.status) && l.type !== "esame") {
+      if (["completed", "checked_in"].includes(l.status) && !isAnyExam(l.type)) {
         completedCount += 1;
         if (l.endsAt) drivenMinutes += Math.round((l.endsAt.getTime() - l.startsAt.getTime()) / 60000);
       }

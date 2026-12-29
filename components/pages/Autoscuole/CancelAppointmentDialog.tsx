@@ -9,7 +9,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { cn } from "@/lib/utils";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import { formatStoredName } from "@/lib/autoscuole/student-name-order";
@@ -234,7 +234,7 @@ export function CancelAppointmentDialog({
                 </span>
               </div>
               <div className="mt-3 flex items-start gap-3 rounded-[12px] border border-[#ececf1] p-3">
-                <InlineToggle checked={refundCredit} onChange={() => setRefundCredit((v) => !v)} />
+                <Toggle checked={refundCredit} onChange={() => setRefundCredit((v) => !v)} />
                 <div>
                   <p className="text-[13.5px] font-semibold text-foreground">
                     Restituisci anche il credito a {student}
@@ -295,7 +295,7 @@ export function CancelAppointmentDialog({
       ? `Mancano ${formatCountdown(now, target.startsAt)} alla guida (sotto il limite di ${cutoffHours ?? "?"}h). Di norma l'allievo perde il credito.`
       : coverage === "money"
         ? `Mancano ${formatCountdown(now, target.startsAt)} (sotto il limite di ${cutoffHours ?? "?"}h). L'allievo dovrebbe pagare comunque la guida.`
-        : `Mancano ${formatCountdown(now, target.startsAt)} alla guida (sotto il limite di ${cutoffHours ?? "?"}h). Di norma la guida viene addebitata all'allievo.`;
+        : `Mancano ${formatCountdown(now, target.startsAt)} alla guida (sotto il limite di ${cutoffHours ?? "?"}h). Di norma la guida resta da pagare.`;
 
   return (
     <Dialog open onOpenChange={(o) => !o && !busy && onClose()}>
@@ -360,7 +360,7 @@ export function CancelAppointmentDialog({
               <OptionRow
                 selected={lateOutcome === "penalize"}
                 onClick={() => setLateOutcome("penalize")}
-                title={coverage === "credit" ? "Trattieni il credito" : "Addebita la guida"}
+                title={coverage === "credit" ? "Trattieni il credito" : "Segna da pagare"}
                 sub={
                   coverage === "credit"
                     ? "Segui la regola: l'allievo perde la guida."
@@ -370,7 +370,7 @@ export function CancelAppointmentDialog({
               <OptionRow
                 selected={lateOutcome === "waive"}
                 onClick={() => setLateOutcome("waive")}
-                title={coverage === "credit" ? "Restituisci il credito" : "Non addebitare"}
+                title={coverage === "credit" ? "Restituisci il credito" : "Non far pagare"}
                 sub={
                   coverage === "credit"
                     ? `Condoni: ${student} riavrà il credito della guida.`

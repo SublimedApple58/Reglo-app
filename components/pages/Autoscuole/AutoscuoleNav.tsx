@@ -12,21 +12,22 @@ import { cn } from "@/lib/utils";
 
 /**
  * Top nav del redesign Airbnb: tab centrali con icona 3D sopra la label e
- * underline nera sull'attiva (stile tri-tab category picker). Dashboard non
+ * underline nera sull'attiva (stile tri-tab category picker). Icone 3D del set
+ * mobile (`public/images/v2/3d`, Tiziano 22/12/2026): agenda, persone, telefono; Road = lo spillo (l'auto rossa è solo dei veicoli). Dashboard non
  * esiste più: la landing è l'Agenda. Configurazione/Pagamenti/Utenti vivono
  * nel menu hamburger della shell.
  */
 const navItems = [
-  { label: "Agenda", tab: "agenda", icon: "/images/nav/agenda-3d.png" },
-  { label: "Allievi", tab: "students", icon: "/images/nav/allievi-3d.png" },
+  { label: "Agenda", tab: "agenda", icon: "/images/v2/3d/agenda@3x.png" },
+  { label: "Allievi", tab: "students", icon: "/images/v2/3d/persone@3x.png" },
   // Reglo Road (REG-638): solo se il modulo è acceso dal backoffice.
   { label: "Road", tab: "road", icon: "/images/nav/road-3d.png" },
-  { label: "Segretaria", tab: "voice", icon: "/images/nav/segretaria-3d.png" },
+  { label: "Segretaria", tab: "voice", icon: "/images/v2/3d/telefono@3x.png" },
 ] as const;
 
 // Modalità consorzio: stessa shell, tab dedicate (l'agenda è identica).
 const consortiumNavItems = [
-  { label: "Agenda", tab: "agenda", icon: "/images/nav/agenda-3d.png" },
+  { label: "Agenda", tab: "agenda", icon: "/images/v2/3d/agenda@3x.png" },
   { label: "Autoscuole", tab: "scuole", icon: "/images/nav/autoscuole-3d.png" },
   { label: "Fatturazione", tab: "fatturazione", icon: "/images/nav/fatturazione-3d.png" },
 ] as const;
@@ -36,7 +37,14 @@ const consortiumNavItems = [
  * `variant="bottom"`: barra fissa in basso sotto `md`, come una tab bar di
  * app (design-system §8b).
  */
-export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" }) {
+export function AutoscuoleNav({
+  variant = "top",
+  hidden = false,
+}: {
+  variant?: "top" | "bottom";
+  /** Sezioni secondarie: la barra in basso si toglie (resta montata). */
+  hidden?: boolean;
+}) {
   const pathname = usePathname() ?? "";
   const searchParams = useSearchParams();
   const locale = useLocale();
@@ -80,7 +88,12 @@ export function AutoscuoleNav({ variant = "top" }: { variant?: "top" | "bottom" 
     return (
       <nav
         aria-label="Navigazione principale"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+        aria-hidden={hidden}
+        inert={hidden}
+        className={cn(
+          "fixed inset-x-0 bottom-0 z-30 border-t border-border bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-opacity duration-200 ease-v2 md:hidden",
+          hidden && "pointer-events-none opacity-0",
+        )}
       >
         <div className="mx-auto flex h-16 max-w-md items-stretch">
           {items.map((item) => {

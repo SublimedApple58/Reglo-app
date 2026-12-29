@@ -109,6 +109,20 @@ export function loadSettings() {
   return settingsPromise;
 }
 
+const settingsListeners = new Set<(s: AgendaSettings) => void>();
+export function onSettings(cb: (s: AgendaSettings) => void) {
+  settingsListeners.add(cb);
+  return () => void settingsListeners.delete(cb);
+}
+/** Dopo un salvataggio in «Aspetto»: l'Agenda prende le preferenze nuove senza ricaricare la pagina. */
+export async function refreshSettings() {
+  const r = await getJson("/api/autoscuole/settings").catch(() => null);
+  if (!r?.body?.success || !r.body.data) return;
+  settingsCache = r.body.data as AgendaSettings;
+  settingsPromise = Promise.resolve(settingsCache);
+  settingsListeners.forEach((cb) => cb(settingsCache!));
+}
+
 /* ── avvio anticipato ──────────────────────────────────────────────────── */
 
 const FILTERS_KEY = "reglo-agenda-v3-filters";
@@ -141,6 +155,18 @@ export function prefetchAgenda() {
   }
 }
 
+/* ── zoom delle ore ────────────────────────────────────────────────────── */
+
+/** Altezza di un'ora al 100%. */
+export const HOUR_PX = 64;
+/** I livelli dello zoom (px l'ora): compatto, normale, veicolo da 50 minuti in su, veicolo da 45. */
+export const HOUR_LEVELS = [45, 64, 77, 86];
+/** Il livello più vicino, a rapporto: salire e scendere si sentono uguali. */
+export const nearestLevel = (px: number) => HOUR_LEVELS.reduce((a, b) => (Math.abs(Math.log(b / px)) < Math.abs(Math.log(a / px)) ? b : a));
+/** Il livello dopo (`dir` 1) o prima (−1); agli estremi resta lì. */
+export const nextLevel = (px: number, dir: 1 | -1) =>
+  HOUR_LEVELS[Math.min(HOUR_LEVELS.length - 1, Math.max(0, HOUR_LEVELS.indexOf(nearestLevel(px)) + dir))];
+
 /* ── impalcatura dell'ultima visita, per lo skeleton ───────────────────── */
 
 /** Impalcatura della griglia: colonne, ore, altezza dell'ora e nomi (che danno la larghezza alle testate). */
@@ -170,4 +196,33 @@ export function lastLayout(): AgendaLayout {
     /* niente in memoria */
   }
   return DEFAULT_LAYOUT;
+}
+
+/* ── colonne della griglia (Grid.tsx e AgendaSkeleton.tsx) ─────────────── */
+
+/** Larghezza minima di una colonna: Settimana, Giorno; e la colonna delle ore. */
+export const CW_WEEK = 93;
+export const CW_DAY = 184;
+export const HCW = 52;
+/** Settimana: il respiro fra un giorno e l'altro, col filo verticale in mezzo (`--dgap`). */
+export const DAY_GAP = 20;
+/** Il giorno per esteso è il titolo del gruppo in Settimana; con un istruttore solo la colonna è stretta. */
+const DAY_NAMES = ["Domenica", "Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"];
+export const dayName = (d: Date, long = true) => (long ? DAY_NAMES[d.getDay()] : DAY_NAMES[d.getDay()].slice(0, 3));
+
+/**
+ * Colonne sempre intere dentro il contenitore: la larghezza minima cresce quanto
+ * basta perché ce ne stiano un numero tondo. Arrotonda a 1/64 px (l'unità del
+ * layout del browser), così la somma non sborda mai. `perDay` = istruttori per
+ * giorno in Settimana: conta anche i respiri fra i giorni che stanno in vista.
+ */
+/** `total` (agenda Impegni, REG-1005): le colonne sono poche e riempiono la larghezza invece di lasciare un vuoto. */
+export function fitColumns(view: HTMLElement, min: number, perDay = 0, total = 0) {
+  const room = view.clientWidth - HCW;
+  if (room <= 0) return;
+  const gaps = (n: number) => (perDay > 0 ? Math.floor((n - 1) / perDay) * DAY_GAP : 0);
+  let n = Math.max(1, Math.floor(room / min));
+  while (n > 1 && n * min + gaps(n) > room) n -= 1;
+  if (total > 0) n = Math.min(n, total);
+  view.style.setProperty("--fit", `${Math.floor(((room - gaps(n)) / n) * 64) / 64}px`);
 }

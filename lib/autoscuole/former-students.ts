@@ -42,6 +42,26 @@ export function realStudentName(name: string | null | undefined): string | null 
 }
 
 /**
+ * Una persona, una riga. Chi si iscrive e cancella l'account più volte lascia un
+ * account anonimo ogni volta: contatti spariti, resta solo il nome. Le uscite con
+ * lo stesso nome si uniscono, ma solo quelle SENZA guide: un omonimo con uno
+ * storico (o un debito) resta sempre visibile. Resta la riga con le guide, o in
+ * mancanza la prima dell'elenco (la più recente). Senza nome non si unisce niente.
+ */
+export function dedupeFormerStudents<T extends { name: string | null; lessonsCount: number }>(rows: T[]): T[] {
+  const keyOf = (r: T) => realStudentName(r.name)?.toLowerCase().replace(/\s+/g, " ") ?? null;
+  const withLessons = new Set(rows.filter((r) => r.lessonsCount > 0).map(keyOf));
+  const seen = new Set<string>();
+  return rows.filter((r) => {
+    const key = keyOf(r);
+    if (!key || r.lessonsCount > 0) return true;
+    if (withLessons.has(key) || seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+/**
  * Archivia come ex allievo ogni iscrizione da ALLIEVO dell'utente (limitata a
  * `companyIds` se passato). Va chiamata PRIMA di cancellare le CompanyMember,
  * dentro la stessa transazione. Idempotente: se l'allievo era già ex (è

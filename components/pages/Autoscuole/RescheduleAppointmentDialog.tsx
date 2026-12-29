@@ -283,7 +283,7 @@ export function RescheduleAppointmentDialog({
         <DialogFooter className="gap-2 p-6 sm:gap-2">
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={() => onOpenChange(false)}
             disabled={pending}
           >

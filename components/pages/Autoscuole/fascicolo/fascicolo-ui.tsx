@@ -3,13 +3,14 @@
 /* eslint-disable @next/next/no-img-element */
 
 import * as React from "react";
-import { ChevronRight, Undo2 } from "lucide-react";
+import { ChevronRight, FileText, Undo2 } from "lucide-react";
 
 import { Skeleton } from "@/components/ui/skeleton";
+import { fileKindOfUrl } from "@/lib/files/file-kind";
 import { cn } from "@/lib/utils";
 
 /**
- * REG-865 / REG-868 — i pezzi comuni di «Fascicolo» e «Da fare oggi», 1:1 con
+ * REG-865 / REG-868 — i pezzi comuni di «Fascicolo» e «Da fare», 1:1 con
  * le anteprime approvate (`plans/gestionale/anteprime-approvate/reg-844`,
  * `base-web.css`): un solo raggio da 18 px per card, campi, finestre e
  * miniature; bottoni a capsula alti 44; righe da 60 con il filo sottile;
@@ -43,7 +44,7 @@ export function FascicoloLeadCard({
   testId?: string;
 }) {
   return (
-    <div data-testid={testId} className="rounded-[18px] bg-white p-[22px] shadow-clay-raise">
+    <div data-testid={testId} className="rounded-card bg-white p-[22px] shadow-[var(--shadow-v2-card)]">
       <div className="flex items-center gap-[18px]">
         <img
           src={icon === "chiave" ? "/images/3d/chiave-3d.png" : "/images/3d/cartellina.png"}
@@ -107,6 +108,9 @@ export function FascicoloSection({
 /** Miniatura del documento (54×36) o della foto (tonda, 36). */
 export function FascicoloThumb({ url, shape }: { url: string | null; shape: "card" | "round" }) {
   const [loaded, setLoaded] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
+  // PDF, file non immagine o immagine che non si apre: l'icona del file, mai un riquadro vuoto.
+  const asFile = Boolean(url) && (failed || fileKindOfUrl(url!) !== "image");
   return (
     <span
       aria-hidden
@@ -115,11 +119,16 @@ export function FascicoloThumb({ url, shape }: { url: string | null; shape: "car
         shape === "round" ? "w-9 rounded-full" : "w-[54px] rounded-[8px]",
       )}
     >
-      {url ? (
+      {url && asFile ? (
+        <span className="flex size-full items-center justify-center">
+          <FileText className="size-4 text-[#6a6a6a]" strokeWidth={1.6} />
+        </span>
+      ) : url ? (
         <img
           src={url}
           alt=""
           onLoad={() => setLoaded(true)}
+          onError={() => setFailed(true)}
           className={cn(
             "size-full object-cover transition-opacity duration-200",
             FASCICOLO_EASE,

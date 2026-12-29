@@ -164,7 +164,7 @@ export function OutOfAvailabilitySheet({
 
                 <div className="flex flex-wrap gap-2">
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
                     className="text-xs text-red-600 hover:text-red-700"
                     disabled={isLoading}

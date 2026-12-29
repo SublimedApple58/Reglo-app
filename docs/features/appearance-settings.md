@@ -85,14 +85,16 @@ una guida moto con altri mezzi diventa «Moto + moto extra + Auto al seguito»
 (`agendaVehicleLabel` in `lib/autoscuole/agenda-vehicle-label.ts`, stessa
 etichetta della home istruttore mobile).
 
-- **Web** (`AutoscuoleAgendaPage`): colonne istruttore della Settimana e vista
-  Giorno, per chiunque apra l'agenda web (titolare e segreteria). Settimana,
-  blocco alto: riga propria sotto «Patente X»; vista Giorno: sulla riga della
-  patente («Patente B · Fiat Panda»), perché nel blocco da un'ora una riga in
-  più non entra; blocco basso (compatto), in entrambe: accodato alla riga
-  dell'orario come la patente. Tooltip (`title`) del blocco con il veicolo in
-  coda. Nella vista «colonne per Veicolo» del consorzio non si ripete (il mezzo
-  è già l'intestazione).
+- **Web**, Agenda v3 (`components/agenda-v3/`): accende la riga «Veicolo delle
+  guide» di Vista (la scelta del singolo utente vince), in tutte e tre le viste.
+- **Web**, agenda di consorzi e affiliate (`AutoscuoleAgendaPage`): colonne
+  istruttore e vista Giorno.
+- In entrambe (25/12/2026) il veicolo ha una riga sua ogni volta che nome, orario
+  e veicolo entrano interi nell'altezza del blocco: a zoom 100% da un'ora in su.
+  Nei blocchi più bassi: v3 solo nome e orario; agenda di consorzi e affiliate,
+  accodato all'orario. Lì la patente ha una riga sua solo se entra anche lei,
+  altrimenti va sulla riga dell'orario. Nella vista «colonne per Veicolo» del
+  consorzio non si ripete (il mezzo è già l'intestazione).
 - **Mobile**: `DayItinerary` (durata · veicolo) e griglia `WeeklyAgendaView`
   (terza riga, solo nei blocchi da un'ora in su). Allievo escluso. Interruttore
   in `Altro → Aspetto agenda`, sezione «Veicolo».
@@ -100,6 +102,16 @@ etichetta della home istruttore mobile).
   `PATCH /api/autoscuole/agenda-colors` (`updateAgendaColorSettings`, mobile,
   titolari e istruttori).
 - Test: `tests/unit/autoscuole/agenda-vehicle-label.test.ts`.
+
+## Patente nei blocchi (24/12/2026)
+
+Riga «Patente nei blocchi» (on/off, `agendaShowLicense`, **default acceso**). Spenta,
+i blocchi guida dell'agenda web (v3 e agenda di prima) non scrivono «B», «A2»…;
+il colore per patente resta. I titoli degli esami («Esame B») non cambiano. Solo
+web: l'app non la legge.
+
+Ogni salvataggio del pannello chiama `refreshSettings()` (`agenda-cache.ts`): l'Agenda
+v3 prende le preferenze nuove senza ricaricare la pagina.
 
 ## Data model
 
@@ -117,6 +129,8 @@ etichetta della home istruttore mobile).
 - Ordine del nome allievo: `studentNameOrder` (`"nome_cognome"` default |
   `"cognome_nome"`) nello stesso JSON `limits`, normalizzato da
   `asStudentNameOrder`. Nessuna migrazione.
+- Patente nei blocchi: `agendaShowLicense` (boolean, default `true`) nello stesso
+  JSON `limits`. Nessuna migrazione.
 - Veicolo nei blocchi: `agendaShowVehicle` (boolean, default `false`) nello
   stesso JSON `limits` (REG-633). Nessuna migrazione.
 
@@ -138,8 +152,8 @@ etichetta della home istruttore mobile).
 
 - Criterio `"patente"`: SOLO le guide individuali normali prendono il colore
   della patente della guida, risolta via `licenseTagFor`/`studentLicenseById`
-  (categoria allievo + suffisso " autom."). Il suffisso " autom." NON cambia
-  colore (REG-622): una B automatica è una B, la distingue il bordo (vedi
+  (categoria allievo). Il cambio automatico NON cambia
+  colore e non si scrive (REG-622): una B automatica è una B, la distingue il bordo (vedi
   sotto). Famiglie: B blu, BE indaco, AM lime,
   A1 smeraldo, A2 arancio, A rosa, C ambra, D fucsia, ADR ardesia, patente non
   impostata grigio. **REG-461**: una voce per OGNI patente gestita (anche
@@ -176,7 +190,8 @@ etichetta della home istruttore mobile).
   collassare le patenti moto in un colore unico). Match in
   `guideBlockColorStyle` via `studentColorFlagsById`
   (directory allievi: `licenseCategory`/`isMotoLicenseCategory`, `examReady`).
-- **REG-622 — guide con mezzi automatici: bordo, non colore** (2026-10-18).
+- **REG-622 — guide con mezzi automatici: un segno, non il colore** (2026-10-18; dal
+  24/12/2026 «autom.» non si scrive più sui blocchi: lo dice solo il bordo, 1,5 px nell'Agenda v3).
   Prima avevano un ciano pieno (eccezione `automatic` nel criterio durata, voce
   `autom` nel criterio patente). Ora prendono il colore normale come tutte e,
   se è acceso "Contrassegna le guide con mezzi automatici" (sezione propria in

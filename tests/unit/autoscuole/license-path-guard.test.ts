@@ -55,6 +55,10 @@ const AMMESSI: Record<string, string> = {
     "dati di prova solo-dev del fascicolo (REG-865) su un'autoscuola usa-e-getta: crea da zero " +
     "membro E riga del percorso con gli stessi valori; in pulizia stacca lo specchio prima di " +
     "cancellare i percorsi, poi cancella tutto",
+  "scripts/gestionale/reg882-demo-autoscuola.ts":
+    "autoscuola demo solo-dev del Portale (REG-882) con allievi inventati: crea da zero membro " +
+    "E riga del percorso con gli stessi valori e la lega subito; in pulizia stacca lo specchio " +
+    "prima di cancellare i percorsi, poi cancella tutto",
 };
 
 const SORGENTI = ["lib", "app", "scripts"];

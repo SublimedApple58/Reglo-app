@@ -1,5 +1,5 @@
 import { prisma as defaultPrisma } from "@/db/prisma";
-import { externalSendsDisabled } from "@/lib/app-env";
+import { pushSendsDisabled } from "@/lib/app-env";
 import { filterUsersReachableDuringMaintenance } from "@/lib/autoscuole/maintenance-gate";
 
 type PrismaClientLike = typeof defaultPrisma;
@@ -32,6 +32,10 @@ type SendAutoscuolaPushOptions = {
   title: string;
   body: string;
   data?: PushPayloadData;
+  /** Lezioni v2: solo questi sistemi (es. `["android"]` per la notifica fissa della lezione). */
+  platforms?: string[];
+  /** Lezioni v2: push di soli dati, senza titolo, testo né suono (l'app aggiorna la sua notifica). */
+  silent?: boolean;
 };
 
 type ExpoResponseEntry = {
@@ -64,9 +68,11 @@ export async function sendAutoscuolaPushToUsers({
   title,
   body,
   data,
+  platforms,
+  silent = false,
 }: SendAutoscuolaPushOptions) {
-  // Staging (or kill switch): never push to the real devices behind the copied DB.
-  if (externalSendsDisabled()) {
+  // Kill switch only: push is open on staging too (test devices only, checked 29/12/2026).
+  if (pushSendsDisabled()) {
     console.info("[app-env] external sends disabled — skipping push", {
       companyId,
       recipients: userIds.length,
@@ -114,6 +120,7 @@ export async function sendAutoscuolaPushToUsers({
     where: {
       userId: { in: Array.from(new Set(reachableUserIds)) },
       disabledAt: null,
+      ...(platforms?.length ? { platform: { in: platforms } } : {}),
     },
     select: {
       id: true,
@@ -177,14 +184,11 @@ export async function sendAutoscuolaPushToUsers({
 
   const batches = chunk(validTokens, EXPO_BATCH_SIZE);
   for (const batch of batches) {
-    const messages = batch.map((to) => ({
-      to,
-      title,
-      body,
-      data,
-      sound: "default",
-      priority: "high" as const,
-    }));
+    const messages = batch.map((to) =>
+      silent
+        ? { to, data, priority: "high" as const, _contentAvailable: true }
+        : { to, title, body, data, sound: "default", priority: "high" as const },
+    );
 
     try {
       const response = await fetch(EXPO_PUSH_ENDPOINT, {

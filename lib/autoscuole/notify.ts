@@ -110,6 +110,9 @@ export type NotifyInput = {
   /** Payload della push. `kind` viene aggiunto da qui, non va ripetuto. */
   data?: Record<string, unknown>;
   appointmentId?: string | null;
+  /** Lezioni v2: la lezione teorica (registro e anti-doppioni) e campi in più del registro. */
+  blockId?: string | null;
+  logExtra?: Record<string, string | number | null>;
   /** Oggetto dell'email, se diverso dal titolo (che porta l'emoji). */
   emailSubject?: string;
 };
@@ -162,6 +165,8 @@ export async function notifyAutoscuolaUser(input: NotifyInput): Promise<void> {
         recipient: input.recipient.userId,
         appointmentId: input.appointmentId ?? null,
         studentId: input.audience === "student" ? input.recipient.userId : null,
+        blockId: input.blockId ?? null,
+        extra: input.logExtra,
         body: input.body,
       },
       "autoscuola in manutenzione",
@@ -184,6 +189,8 @@ export async function notifyAutoscuolaUser(input: NotifyInput): Promise<void> {
     kind: input.kind,
     appointmentId: input.appointmentId ?? null,
     studentId: input.audience === "student" ? input.recipient.userId : null,
+    blockId: input.blockId ?? null,
+    extra: input.logExtra,
     body: input.body,
   };
 

@@ -206,6 +206,7 @@ export function ExamPrintSheet({
                               Orario da definire
                             </span>
                           )}
+                          <div className="mt-0.5 text-[11px] text-[#6a6a6a]">{row.kindLabel}</div>
                         </td>
                       )}
                       {showInstructorCol && (

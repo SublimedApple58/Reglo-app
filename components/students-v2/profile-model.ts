@@ -1,19 +1,26 @@
 /**
  * Allievi v2, scheda allievo (piano plans/ui/003-allievi-v2.md, fase 4) — tipi
- * del profilo e le parole della Panoramica (testi delle tessere, card in
+ * del profilo e le parole della Panoramica (testi delle righe, card in
  * evidenza). Niente React qui. Le regole sono quelle della scheda di oggi
  * (`AutoscuoleStudentsPage`, «Riepilogo»).
  */
 
+import type { ExamResultSummary, NextExamSummary } from "@/lib/autoscuole/student-exams";
 import type { StudentLicensePathDto } from "@/lib/actions/autoscuole-license-paths.actions";
 import { blockUntilInstantToDateLabel } from "@/lib/autoscuole/booking-block";
 import { formatCreditDelta, formatCredits, type LessonCreditUnit } from "@/lib/autoscuole/lesson-credit-unit";
 import { isLessonUnpaid } from "@/lib/autoscuole/lesson-unpaid";
+import { LICENSE_CATEGORIES, type LicenseCategory } from "@/lib/autoscuole/license";
 import { pathLabel } from "@/lib/autoscuole/license-paths";
 import { lessonMinutes } from "@/lib/autoscuole/weekly-limit";
 import type { StudentAvailabilityPayload } from "@/lib/autoscuole/student-availability-store";
 
 import type { Student, StudentsBoot } from "./model";
+
+/** Le patenti nell'ordine in cui si pensano (moto, auto, camion, bus, qualifiche). */
+export const CATEGORY_ORDER: LicenseCategory[] = ["AM", "A1", "A2", "A", "B1", "B", "BE", "C1", "C1E", "C", "CE", "D1", "D1E", "D", "DE", "CQC", "CQCP", "ADR", "AMQ"].filter(
+  (c): c is LicenseCategory => (LICENSE_CATEGORIES as readonly string[]).includes(c),
+);
 
 export type Phase = "AWAITING" | "TEORIA" | "PRATICA" | "PATENTATO";
 
@@ -56,6 +63,8 @@ export type Register = {
   groupLessonsOptIn?: boolean;
   quizSeatGrantedAt?: string | null;
   theoryExamAt?: string | null;
+  /** La pratica in corso, se c'è. */
+  activeCase?: { id: string } | null;
   nextExam?: {
     appointmentId: string;
     startsAt: string;
@@ -64,6 +73,11 @@ export type Register = {
     examiners: string[];
     instructorName: string | null;
   } | null;
+  /** REG-1005: prossimo esame per tipo, esiti col tentativo, foglio rosa della pratica. */
+  nextTheoryExam?: NextExamSummary | null;
+  nextDrivingExam?: NextExamSummary | null;
+  examResults?: ExamResultSummary[];
+  pinkSheet?: { issuedAt: string | null; expiresAt: string | null } | null;
   licensePaths?: StudentLicensePathDto[];
   summary: {
     completedLessons: number;
@@ -162,22 +176,29 @@ export const hoursNum = (minutes: number) => {
   return Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",");
 };
 
-/** «2/6» nella card, «2 di 6 ore» nelle tessere. Senza obbligo in ore: le guide. */
+/** «2/6» nella card, «2 di 6 ore» nelle tessere. Obbligo raggiunto: solo quante ne ha fatte. Senza obbligo in ore: le guide. */
 export function hoursFigure(summary: Register["summary"] | Student["summary"]) {
   if (summary.requiredMinutes != null && summary.completedMinutes != null) {
     const done = hoursNum(summary.completedMinutes);
     const req = hoursNum(summary.requiredMinutes);
+    const over = summary.requiredMinutes > 0 && summary.completedMinutes >= summary.requiredMinutes;
+    const unit = done === "1" ? "ora" : "ore";
     return {
-      short: `${done}/${req}`,
+      done: over,
+      short: over ? done : `${done}/${req}`,
+      value: over ? `${done} ${unit}` : `${done} di ${req}`,
       label: "Ore di guida",
-      long: `${done} di ${req} ore`,
+      long: over ? `${done} ${unit} di guida` : `${done} di ${req} ore`,
       ratio: summary.requiredMinutes > 0 ? Math.min(1, summary.completedMinutes / summary.requiredMinutes) : 0,
     };
   }
+  const over = summary.requiredLessons > 0 && summary.completedLessons >= summary.requiredLessons;
   return {
-    short: summary.requiredLessons > 0 ? `${summary.completedLessons}/${summary.requiredLessons}` : String(summary.completedLessons),
+    done: over,
+    value: summary.requiredLessons > 0 && !over ? `${summary.completedLessons} di ${summary.requiredLessons}` : String(summary.completedLessons),
+    short: summary.requiredLessons > 0 && !over ? `${summary.completedLessons}/${summary.requiredLessons}` : String(summary.completedLessons),
     label: "Guide fatte",
-    long: summary.requiredLessons > 0 ? `${summary.completedLessons} di ${summary.requiredLessons} guide` : `${summary.completedLessons} guide`,
+    long: summary.requiredLessons > 0 && !over ? `${summary.completedLessons} di ${summary.requiredLessons} guide` : `${summary.completedLessons} guide`,
     ratio: summary.requiredLessons > 0 ? Math.min(1, summary.completedLessons / summary.requiredLessons) : 0,
   };
 }
@@ -264,8 +285,12 @@ export function placesLine(st: Student | null, availability: StudentAvailability
   return when ? `Disponibile ${when}` : "Disponibilità da indicare";
 }
 
+/** Usa l'app: è entrato almeno una volta (registro) o la lista ha un suo ultimo accesso. */
+export const usesApp = (reg: Register | null, neverAccessed: boolean) =>
+  Boolean(reg?.student.activatedAt) || (!neverAccessed && !reg?.student.loginPhone);
+
 export function contactsLine(reg: Register, neverAccessed: boolean) {
-  const inApp = reg.student.activatedAt ? "Nell'app" : neverAccessed ? "Mai entrato" : reg.student.loginPhone ? "Primo accesso da fare" : "Nell'app";
+  const inApp = usesApp(reg, neverAccessed) ? "Usa l'app" : "Non usa ancora l'app";
   return reg.student.phone ? `${inApp} · ${reg.student.phone}` : `${inApp} · manca il telefono`;
 }
 

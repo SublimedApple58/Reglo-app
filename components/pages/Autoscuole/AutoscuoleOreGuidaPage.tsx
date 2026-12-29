@@ -1,23 +1,26 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+import { EmptyState } from "@/components/ui/v2";
+import { IconDownload } from "@tabler/icons-react";
 import React from "react";
-import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
 import { isAffiliateWithoutReglo } from "@/lib/services";
 import { LockedSection, LOCKED_SECTIONS } from "./locked/LockedSection";
-import { FadeIn } from "@/components/ui/fade-in";
-import { Skeleton } from "@/components/ui/skeleton";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { DatePickerInput } from "@/components/ui/date-picker";
 import { cn } from "@/lib/utils";
 import type { InstructorHoursRange } from "@/lib/actions/autoscuole.actions";
 import { sumOccupancy, type AgendaOccupancy } from "@/lib/autoscuole/agenda-occupancy";
 import { buildOreGuidaCsv, downloadCsv } from "./ore-guida-export";
+import { DataBody, DataList, DataRow, DataTable, PersonCell, type DataCol } from "@/components/ui/v2/data";
+import { NameAvatar } from "@/components/ui/name-avatar";
+import { Reveal, SkBlock, SkGhost, SkList, SkTable, useSkSync } from "@/components/ui/skeleton-v2";
+import { rememberShape, useShape } from "@/lib/ui/shape-memory";
 
 /**
  * Ore guida — overlay standalone (proto `section-ore`): raggiungibile SOLO
@@ -157,8 +160,6 @@ const formatMeasuredUntil = (iso: string) => {
   return `il ${date.toLocaleDateString("it-IT", { day: "numeric", month: "short" })} alle ${time}`;
 };
 
-const BAR_MAX_HEIGHT = 52;
-const BAR_MIN_HEIGHT = 8;
 
 type Meta = { measuredUntil: string | null; partial: boolean };
 
@@ -176,7 +177,6 @@ export function AutoscuoleOreGuidaPage() {
 
 function AutoscuoleOreGuidaPageInner() {
 
-  const router = useRouter();
   const [preset, setPreset] = React.useState<PresetKey>("settimana");
   const [range, setRange] = React.useState<Range>(() => presetRange("settimana"));
   const [data, setData] = React.useState<InstructorHoursRange[] | null>(null);
@@ -214,18 +214,34 @@ function AutoscuoleOreGuidaPageInner() {
   const entries = React.useMemo(() => data ?? [], [data]);
   const label = periodLabel(range, preset);
   const teamTotalMinutes = entries.reduce((sum, e) => sum + e.total.totalMinutes, 0);
-  const teamTheoryMinutes = entries.reduce((sum, e) => sum + e.total.theoryMinutes, 0);
-  const lateList = entries.filter((e) => e.total.lateCancellationMinutes > 0);
+  const teamGuides = entries.reduce((sum, e) => sum + e.total.appointmentCount, 0);
+  const teamOutsideMinutes = entries.reduce((sum, e) => sum + e.total.outsideWorkingHoursMinutes, 0);
   const teamOccupancy = React.useMemo(
     () => sumOccupancy(entries.map((e) => e.occupancy)),
     [entries],
   );
   // Scala comune a tutte le card: barre alte uguali vogliono dire ore uguali,
   // altrimenti l'istruttore fermo sembra pieno quanto quello che lavora.
-  const barFullMinutes = React.useMemo(() => {
-    const max = Math.max(0, ...entries.flatMap((e) => e.buckets.map((b) => b.totalMinutes)));
-    return max > 0 ? max : 60;
+  // «Giorno per giorno» del mobile: le ore svolte di tutta l'autoscuola per giorno (o settimana) del periodo
+  const teamBuckets = React.useMemo(() => {
+    const first = entries[0]?.buckets ?? [];
+    return first.map((b, i) => ({
+      key: b.key,
+      label: b.label,
+      minutes: entries.reduce((sum, e) => sum + (e.buckets[i]?.totalMinutes ?? 0), 0),
+    }));
   }, [entries]);
+  // i bucket sono giorni o settimane (lunedì): due date consecutive a 7 giorni = settimane
+  const teamWeekly = React.useMemo(() => {
+    const b = entries[0]?.buckets ?? [];
+    if (b.length < 2) return false;
+    return (Date.parse(b[1].startDate) - Date.parse(b[0].startDate)) / 86_400_000 >= 6;
+  }, [entries]);
+
+  React.useEffect(() => {
+    if (!entries.length) return;
+    rememberShape("ore-guida", { chart: teamTotalMinutes > 0 && teamBuckets.length > 0 });
+  }, [entries, teamTotalMinutes, teamBuckets.length]);
 
   const handleExport = () => {
     if (!entries.length) return;
@@ -237,50 +253,25 @@ function AutoscuoleOreGuidaPageInner() {
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden bg-white"
+      // Sezione secondaria: sotto `SecondaryHeader`, che è del guscio.
+      className="fixed inset-x-0 bottom-0 top-[var(--secondary-bar)] z-20 flex flex-col overflow-hidden bg-white"
       data-testid="autoscuole-ore-guida-page"
     >
-      {/* ── Header overlay ── */}
-      <div className="h-[72px] shrink-0 border-b border-[#dddddd]">
-        {/* Stesso container della top bar principale: logo sempre nello stesso punto */}
-        <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-4 lg:px-10">
-          <Image
-            src="/images/nav/logo-reglo-tight.png"
-            alt="Reglo"
-            width={30}
-            height={30}
-            className="select-none object-contain"
-          />
-          <button
-            type="button"
-            onClick={() => router.push("/user/autoscuole")}
-            className="cursor-pointer select-none rounded-[var(--radius)] bg-[#f2f2f2] px-[22px] py-2 text-sm font-medium text-foreground transition-colors hover:bg-[#e8e8e8]"
-          >
-            Fatto
-          </button>
-        </div>
-      </div>
-
       {/* ── Contenuto ── */}
       <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-[1280px] px-6 py-12 lg:px-10">
+        <div className="page-frame page-list pb-12 pt-5 md:pt-7">
           {/* Titolo + totale team + export */}
-          <div className="flex flex-wrap items-end justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             {/* UI v2: niente contatori sotto il titolo; il totale sta nella barra del periodo. */}
-            <h1 className="text-2xl font-semibold tracking-[-0.3px] text-foreground">Ore guida</h1>
-            <button
-              type="button"
-              onClick={handleExport}
-              disabled={!entries.length}
-              className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-[var(--radius)] bg-white px-4 text-[14px] font-medium text-[#222222] shadow-[inset_0_0_0_1px_#dddddd] transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_#222222] disabled:cursor-not-allowed disabled:opacity-40"
-            >
-              <Download className="size-3.5" strokeWidth={2} />
+            <h1 className="text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Ore guida</h1>
+            <Button type="button" variant="secondary" onClick={handleExport} disabled={!entries.length}>
+              <IconDownload aria-hidden size={20} stroke={1.6} />
               Esporta
-            </button>
+            </Button>
           </div>
 
           {/* ── Filtro periodo ── */}
-          <div className="mb-6 mt-5 flex flex-wrap items-center gap-3 border-y border-[#f0f0f0] py-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <SegmentedControl value={preset} onChange={onPreset} options={PRESETS} />
             <div className="flex items-center gap-1">
               <button
@@ -322,334 +313,177 @@ function AutoscuoleOreGuidaPageInner() {
                 />
               </div>
             )}
-            <span className="ml-auto whitespace-nowrap text-[15px] text-[#222222]">
-              Totale {formatMinutesAsHours(teamTotalMinutes)}
-              {teamTheoryMinutes > 0 ? (
-                <span className="text-[#6a6a6a]"> · Teoria {formatMinutesAsHours(teamTheoryMinutes)}</span>
-              ) : null}
-            </span>
           </div>
 
-          {entries.length > 0 && <AgendaOccupancyBand occupancy={teamOccupancy} meta={meta} />}
-
-          {data === null && loading ? (
-            <div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
-              {[0, 1, 2].map((i) => (
-                <HoursCardSkeleton key={i} />
-              ))}
-            </div>
-          ) : !entries.length ? (
-            <div className="flex items-center justify-center rounded-[var(--radius)] border border-[#ebebeb] p-10 text-[15px] text-[#6a6a6a]">
-              Nessun istruttore trovato.
-            </div>
-          ) : (
-            <FadeIn>
-              <div
-                className={cn(
-                  "grid gap-3.5 transition-opacity sm:grid-cols-2 xl:grid-cols-3",
-                  loading && "opacity-60",
-                )}
-              >
-                {entries.map((entry) => (
-                  <InstructorHoursCard
-                    key={entry.instructorId}
-                    entry={entry}
-                    periodLabel={label}
-                    barFullMinutes={barFullMinutes}
-                  />
+          {/* Piano ui/009: cruscotto da desktop. Numeri in riga (senza card), grafico largo, tabella istruttori. */}
+          <Reveal ready={data !== null || !loading} skeleton={<HoursSkeleton />}>
+          <DataBody>
+          {data !== null ? (
+            <div>
+              <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
+                {[
+                  { v: formatMinutesAsHours(teamTotalMinutes), l: "Svolte" },
+                  { v: String(teamGuides), l: teamGuides === 1 ? "Guida" : "Guide" },
+                  {
+                    v: teamOccupancy.availableMinutes > 0 && meta.measuredUntil !== null ? formatMinutesAsHours(teamOccupancy.busyMinutes) : "—",
+                    l: "In agenda",
+                  },
+                  // solo se qualcuno ne ha, come la colonna
+                  ...(teamOutsideMinutes > 0 ? [{ v: formatMinutesAsHours(teamOutsideMinutes), l: "Fuori orario" }] : []),
+                ].map((st, i) => (
+                  <div key={st.l}>
+                    <div className={cn("font-semibold tabular-nums text-ink", i === 0 ? "text-[40px] leading-[48px] tracking-[-1px]" : "text-[28px] leading-[48px] tracking-[-0.6px]")}>{st.v}</div>
+                    <div className="mt-0.5 text-[14px] leading-[18px] text-ink-2">{st.l}</div>
+                  </div>
                 ))}
-                {lateList.length > 0 && <LateCancellationsCard entries={lateList} />}
               </div>
-            </FadeIn>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Banda "Agenda occupata" (REG-444): quante delle ore che gli istruttori
- * dichiarano in agenda sono davvero prese. Il rapporto è sui TOTALI, non la
- * media dei rapporti, così un istruttore con due ore dichiarate non pesa come
- * uno che ne ha quaranta.
- */
-function AgendaOccupancyBand({
-  occupancy,
-  meta,
-}: {
-  occupancy: AgendaOccupancy;
-  meta: Meta;
-}) {
-  const freeMinutes = Math.max(0, occupancy.availableMinutes - occupancy.busyMinutes);
-  const percent = Math.round(occupancy.ratio * 100);
-  const notStarted = meta.measuredUntil === null;
-  const hasAvailability = occupancy.availableMinutes > 0;
-
-  return (
-    <div className="mb-3.5 flex flex-col items-stretch gap-4 rounded-[var(--radius)] border border-[#ebebeb] bg-white px-4 py-4 md:flex-row md:items-start md:gap-10 md:px-[22px] md:py-[18px]">
-      <div className="md:w-[250px] md:flex-none">
-        <div className="text-[15px] text-[#222222]">
-          Agenda occupata
-        </div>
-        <div className="mt-[7px] text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
-          {notStarted || !hasAvailability ? "—" : `${percent}%`}
-        </div>
-        <div className="mt-1.5 text-[14px] text-[#6a6a6a]">
-          {notStarted
-            ? "Il periodo non è ancora iniziato"
-            : hasAvailability
-              ? `${formatMinutesAsHours(occupancy.busyMinutes)} occupate su ${formatMinutesAsHours(occupancy.availableMinutes)} disponibili`
-              : "Nessuna fascia di disponibilità in agenda nel periodo"}
-        </div>
-      </div>
-      {notStarted ? (
-        // Barra, legenda e spiegazioni su un periodo che deve ancora arrivare
-        // sarebbero solo rumore: non c'è niente da misurare, e basta dirlo.
-        <p className="min-w-0 flex-1 text-[14px] md:pt-2 leading-[1.5] text-[#6a6a6a]">
-          {"L'occupazione si misura sulle ore già trascorse. Scegli un periodo che è già cominciato per vedere quante delle ore dichiarate in agenda sono state occupate."}
-        </p>
-      ) : (
-      <div className="min-w-0 flex-1 md:pt-1">
-        <div className="flex h-2.5 overflow-hidden rounded-full bg-[#f0f0f0]">
-          <span
-            className="block h-full bg-[#222222]"
-            style={{ width: `${Math.min(100, percent)}%` }}
-          />
-        </div>
-        <div className="mt-[11px] flex flex-wrap gap-x-5 gap-y-1.5 text-[14px] text-[#6a6a6a]">
-          <span>
-            <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#222222]" />
-            Occupate{" "}
-            <b className="font-normal text-[#222222]">
-              {formatMinutesAsHours(occupancy.busyMinutes)}
-            </b>
-          </span>
-          <span>
-            <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] bg-[#ebebeb]" />
-            Libere <b className="font-normal text-[#222222]">{formatMinutesAsHours(freeMinutes)}</b>
-          </span>
-          {occupancy.outsideMinutes > 0 && (
-            <span>
-              <span className="mr-1.5 inline-block size-2 translate-y-px rounded-[2px] border border-dashed border-[#c4c4c4]" />
-              Fuori fascia{" "}
-              <b className="font-normal text-[#222222]">
-                {formatMinutesAsHours(occupancy.outsideMinutes)}
-              </b>
-            </span>
-          )}
-        </div>
-        <p className="mt-3.5 max-w-[700px] text-[13px] leading-[1.5] text-[#6a6a6a]">
-          Contano solo le ore già trascorse
-          {meta.partial && meta.measuredUntil
-            ? ` (fino a ${formatMeasuredUntil(meta.measuredUntil)})`
-            : ""}
-          . Occupate: guide, esami e guide di gruppo non annullati. Disponibili: le fasce in agenda
-          meno ferie, malattia, teoria, blocchi e chiusure.
-          {occupancy.outsideMinutes > 0 && " Le ore fuori fascia restano fuori dal rapporto."}
-        </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Riga "Agenda occupata" dentro la card del singolo istruttore. */
-function InstructorOccupancyRow({ occupancy }: { occupancy: AgendaOccupancy }) {
-  const percent = Math.round(occupancy.ratio * 100);
-
-  // Tre stati diversi, e vanno detti diversamente: chi non ha proprio fasce in
-  // agenda, chi le aveva ma se le è mangiate tutte fra ferie e malattia, e chi
-  // ha ore vere da riempire.
-  if (occupancy.availableMinutes <= 0) {
-    const allBlocked = occupancy.declaredMinutes > 0;
-    return (
-      <div className="mt-auto border-t border-[#ebebeb] pt-3">
-        <div className="flex items-baseline justify-between gap-2">
-          <span className="text-[14px] text-[#6a6a6a]">Agenda occupata</span>
-          <span className="shrink-0 text-[14px] text-[#6a6a6a]">
-            {allBlocked ? "Non disponibile" : "Nessuna fascia"}
-          </span>
-        </div>
-        <div className="mt-1.5 text-[13px] text-[#6a6a6a]">
-          {allBlocked
-            ? "Le fasce del periodo sono coperte da ferie, malattia o blocchi."
-            : "Non ha fasce di disponibilità in agenda nel periodo."}
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="mt-auto border-t border-[#ebebeb] pt-3">
-      <div className="flex items-baseline justify-between gap-2">
-        <span className="text-[14px] text-[#6a6a6a]">Agenda occupata</span>
-        <span className="shrink-0 text-[14px] text-[#222222]">{percent}%</span>
-      </div>
-      <div className="mt-[7px] h-1.5 overflow-hidden rounded-full bg-[#f0f0f0]">
-        <span
-          className="block h-full bg-[#222222]"
-          style={{ width: `${Math.min(100, percent)}%` }}
-        />
-      </div>
-      <div className="mt-1.5 text-[13px] text-[#6a6a6a]">
-        {formatMinutesAsHours(occupancy.busyMinutes)} su{" "}
-        {formatMinutesAsHours(occupancy.availableMinutes)} disponibili
-        {occupancy.outsideMinutes > 0 &&
-          ` · ${formatMinutesAsHours(occupancy.outsideMinutes)} fuori fascia`}
-      </div>
-    </div>
-  );
-}
-
-function HoursCardSkeleton() {
-  const barHeights = [45, 70, 55, 90, 60, 30, 18];
-  return (
-    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
-      <Skeleton className="mb-3 h-5 w-36" />
-      <Skeleton className="h-8 w-16" />
-      <Skeleton className="mb-4 mt-2 h-3.5 w-28" />
-      <div className="mb-2 flex h-[52px] items-end gap-[3px]">
-        {barHeights.map((height, i) => (
-          <Skeleton
-            key={i}
-            className="flex-1 rounded-b-none rounded-t-[3px]"
-            style={{ height: `${height}%` }}
-          />
-        ))}
-      </div>
-      <div className="mt-3 border-t border-[#ebebeb] pt-3">
-        <div className="flex items-center justify-between">
-          <Skeleton className="h-4 w-28" />
-          <Skeleton className="h-4 w-8" />
-        </div>
-        <Skeleton className="mt-[7px] h-1.5 w-full rounded-full" />
-      </div>
-    </div>
-  );
-}
-
-/**
- * Quante etichette stanno sotto le barre senza accavallarsi. Con sette bucket
- * ci stanno tutte; con tredici settimane no, e mostrarne una ogni tot è meglio
- * che stamparle tutte illeggibili.
- */
-const labelEvery = (count: number) => (count <= 7 ? 1 : Math.ceil(count / 7));
-
-/** Card istruttore: nome, totale del periodo, barre, riga "Agenda occupata". */
-function InstructorHoursCard({
-  entry,
-  periodLabel,
-  barFullMinutes,
-}: {
-  entry: InstructorHoursRange;
-  periodLabel: string;
-  barFullMinutes: number;
-}) {
-  const step = labelEvery(entry.buckets.length);
-  return (
-    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
-      <div className="mb-2 text-base font-semibold text-[#222222]">{entry.instructorName}</div>
-      <div className="mb-4">
-        <span className="text-[30px] font-semibold leading-none tracking-[-1px] text-[#222222]">
-          {formatMinutesAsHours(entry.total.totalMinutes)}
-        </span>
-        <div className="mt-[5px] text-[14px] text-[#6a6a6a]">{periodLabel}</div>
-        {entry.total.theoryMinutes > 0 && (
-          <div className="mt-1 text-[14px] text-[#6a6a6a]">
-            Teoria · {formatMinutesAsHours(entry.total.theoryMinutes)}
-          </div>
-        )}
-      </div>
-      <div className="mb-2 flex h-[52px] items-end gap-[3px]">
-        {entry.buckets.map((bucket) => {
-          const height =
-            bucket.totalMinutes <= 0
-              ? 3
-              : Math.min(
-                  BAR_MAX_HEIGHT,
-                  Math.max(
-                    BAR_MIN_HEIGHT,
-                    Math.round((bucket.totalMinutes / barFullMinutes) * BAR_MAX_HEIGHT),
-                  ),
-                );
-          return (
-            <div
-              key={bucket.key}
-              title={
-                bucket.totalMinutes > 0
-                  ? `${bucket.label}: ${formatMinutesAsHours(bucket.totalMinutes)}`
-                  : undefined
-              }
-              className={cn(
-                "min-w-[2px] flex-1 rounded-t-[3px]",
-                bucket.totalMinutes > 0 ? "bg-[#222222]" : "bg-[#f7f7f7]",
-              )}
-              style={{ height: `${height}px` }}
-            />
-          );
-        })}
-      </div>
-      <div className="mb-3.5 flex text-[10px] font-medium text-[#c1c1c1]">
-        {entry.buckets.map((bucket, i) => (
-          <span key={bucket.key} className="min-w-0 flex-1 truncate text-center">
-            {i % step === 0 ? bucket.label : ""}
-          </span>
-        ))}
-      </div>
-      <InstructorOccupancyRow occupancy={entry.occupancy} />
-    </div>
-  );
-}
-
-/** Card "Cancellazioni tardive" del proto: ore del periodo per istruttore, in rosso. */
-function LateCancellationsCard({ entries }: { entries: InstructorHoursRange[] }) {
-  const [infoOpen, setInfoOpen] = React.useState(false);
-  return (
-    <div className="flex flex-col rounded-[var(--radius)] border border-[#ebebeb] bg-white p-5">
-      <div className="mb-4 flex items-center gap-1.5">
-        <span className="text-base font-semibold text-[#222222]">Cancellazioni tardive</span>
-        <span
-          className="relative inline-flex items-center"
-          onMouseEnter={() => setInfoOpen(true)}
-          onMouseLeave={() => setInfoOpen(false)}
-          onClick={() => setInfoOpen((prev) => !prev)}
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 14 14"
-            fill="none"
-            className="flex-none cursor-pointer"
-          >
-            <circle cx="7" cy="7" r="6" stroke="#b0b0b0" strokeWidth="1.2" />
-            <path d="M7 6.2v3.3" stroke="#b0b0b0" strokeWidth="1.4" strokeLinecap="round" />
-            <circle cx="7" cy="4.2" r="0.85" fill="#b0b0b0" />
-          </svg>
-          {infoOpen && (
-            <div className="absolute bottom-[calc(100%+8px)] left-1/2 z-[300] w-[235px] -translate-x-1/2 rounded-[8px] bg-[#222222] px-[11px] py-[9px] text-[11.5px] font-normal leading-[1.45] text-white shadow-[0_4px_14px_rgba(0,0,0,0.18)]">
-              <b className="font-semibold">Cancellazioni tardive:</b> non dipende dagli istruttori,
-              sono gli allievi che annullano la guida oltre il preavviso.
-              <span className="absolute left-1/2 top-full -translate-x-1/2 border-[5px] border-transparent border-t-[#222222]" />
+              {teamTotalMinutes > 0 && teamBuckets.length > 0 ? (
+                <div className="mt-12">
+                  <DayByDay buckets={teamBuckets} weekly={teamWeekly} />
+                </div>
+              ) : null}
             </div>
+          ) : null}
+
+          {!entries.length ? (
+            <EmptyState icon="persone" title="Nessun istruttore" text="Quando aggiungi un istruttore, qui trovi le sue ore." />
+          ) : (
+            <>
+              <HoursTable entries={entries} dimmed={loading} />
+              <DataList className={cn("md:hidden", loading && "opacity-60")}>
+                {entries.map((entry) => (
+                  <DataRow key={entry.instructorId} face={<NameAvatar name={entry.instructorName} instructorId={entry.instructorId} size={48} />} title={entry.instructorName} sub={hoursLine(entry)} />
+                ))}
+              </DataList>
+            </>
           )}
-        </span>
+          </DataBody>
+          </Reveal>
+        </div>
       </div>
+    </div>
+  );
+}
+
+
+
+/** Lo skeleton totale: numeri, grafico e tabella con le misure dell'ultima volta. */
+function HoursSkeleton() {
+  const shape = useShape("ore-guida", { chart: false });
+  return (
+    <DataBody style={useSkSync()}>
       <div>
-        {entries.map((entry) => (
-          <div
-            key={entry.instructorId}
-            className="flex items-center justify-between gap-3 border-t border-[#ebebeb] py-[11px] first:border-t-0"
-          >
-            <span className="min-w-0 truncate text-sm font-semibold text-[#222222]">
-              {entry.instructorName}
-            </span>
-            <span className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-[#c0444a]">
-              {formatMinutesAsHours(entry.total.lateCancellationMinutes)}
-            </span>
+        <div className="grid grid-cols-2 gap-y-6 md:grid-cols-4">
+          {["Svolte", "Guide", "In agenda"].map((l, i) => (
+            <div key={l}>
+              <div className={cn("font-semibold", i === 0 ? "text-[40px] leading-[48px] tracking-[-1px]" : "text-[28px] leading-[48px] tracking-[-0.6px]")}>
+                <SkGhost className="align-top">{i === 1 ? "24" : "24h"}</SkGhost>
+              </div>
+              <div className="mt-0.5 text-[14px] leading-[18px]">
+                <SkGhost className="align-top">{l}</SkGhost>
+              </div>
+            </div>
+          ))}
+        </div>
+        {shape.chart ? (
+          <div className="mt-12">
+            <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px]">
+              <SkGhost className="align-top">Giorno per giorno</SkGhost>
+            </div>
+            <SkBlock className="mt-5 h-[180px] w-full" />
+            <div className="mt-2 h-[18px]" />
+          </div>
+        ) : null}
+      </div>
+      <SkTable
+        shape="ore-guida-tabella"
+        className="max-md:hidden"
+        rows={6}
+        cols={[{ label: "Istruttore", width: "34%" }, ...["Svolte", "Guide", "In agenda"].map((label) => ({ label, right: true }))]}
+      />
+      <SkList shape="ore-guida-tabella" n={6} className="md:hidden" />
+    </DataBody>
+  );
+}
+
+
+/** «Giorno per giorno» del mobile: barre nere piene, giorni sotto; i giorni vuoti restano senza barra. */
+function DayByDay({ buckets, weekly }: { buckets: Array<{ key: string; label: string; minutes: number }>; weekly: boolean }) {
+  const max = Math.max(60, ...buckets.map((b) => b.minutes));
+  const every = buckets.length <= 7 ? 1 : Math.ceil(buckets.length / 7);
+  return (
+    <div className="w-full">
+      <div className="text-[22px] font-semibold leading-[26px] tracking-[-0.4px] text-ink">{weekly ? "Settimana per settimana" : "Giorno per giorno"}</div>
+      <div className="mt-5 flex h-[180px] items-end gap-2 border-b border-[#ebebeb]">
+        {buckets.map((b) => (
+          // colonne larghe al massimo 48 px: con poche settimane le barre non diventano blocchi
+          <div key={b.key} className="flex min-w-[3px] flex-1 justify-center">
+            <div
+              title={b.minutes > 0 ? `${b.label}: ${formatMinutesAsHours(b.minutes)}` : undefined}
+              className="w-full max-w-[48px] rounded-t-[6px] bg-ink transition-[height] duration-300 ease-v2"
+              style={{ height: b.minutes > 0 ? `${Math.max(6, Math.round((b.minutes / max) * 180))}px` : 0 }}
+            />
           </div>
         ))}
       </div>
+      <div className="mt-2 flex gap-2 text-[12px] text-ink-2">
+        {buckets.map((b, i) => (
+          <span key={b.key} className="min-w-0 flex-1 truncate text-center">
+            {i % every === 0 ? b.label : ""}
+          </span>
+        ))}
+      </div>
     </div>
+  );
+}
+
+/** Sul telefono: svolte, in agenda e teoria in una riga. Il grafico sta in cima, per tutta l'autoscuola. */
+function hoursLine(entry: InstructorHoursRange) {
+  const occ = entry.occupancy;
+  return [
+    `Svolte ${formatMinutesAsHours(entry.total.totalMinutes)}`,
+    occ.availableMinutes > 0 ? `In agenda ${Math.round(occ.ratio * 100)}%` : null,
+    entry.total.theoryMinutes > 0 ? `Teoria ${formatMinutesAsHours(entry.total.theoryMinutes)}` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** Niente da contare: un segno chiaro, i numeri veri restano i soli a farsi leggere. */
+const NONE = <span className="text-ink-3">–</span>;
+
+/** Più numeri da confrontare: tabella, dal più alto. «Fuori orario», «Teoria» e «Annullate tardi» ci sono solo se qualcuno ne ha. */
+function HoursTable({ entries, dimmed }: { entries: InstructorHoursRange[]; dimmed: boolean }) {
+  const h = (m: number) => (m > 0 ? formatMinutesAsHours(m) : NONE);
+  type E = InstructorHoursRange;
+  const num = (key: string, label: string, value: (e: E) => number, cell: (e: E) => React.ReactNode = (e) => h(value(e))): DataCol<E> => ({ key, label, right: true, sortBy: value, cell });
+  const agenda = (e: E) => (e.occupancy.availableMinutes > 0 ? e.occupancy.ratio : -1);
+  const extra = [
+    num("outside", "Fuori orario", (e) => e.total.outsideWorkingHoursMinutes),
+    num("theory", "Teoria", (e) => e.total.theoryMinutes),
+    num("late", "Annullate tardi", (e) => e.total.lateCancellationMinutes),
+  ].filter((c) => entries.some((e) => (c.sortBy!(e) as number) > 0));
+  return (
+    <DataTable<E>
+      testId="ore-guida-table"
+      shape="ore-guida-tabella"
+      className={cn("transition-opacity max-md:hidden", dimmed && "opacity-60")}
+      rows={entries}
+      rowKey={(e) => e.instructorId}
+      initialSort={{ key: "done", dir: -1 }}
+      cols={[
+        {
+          key: "name",
+          label: "Istruttore",
+          width: "34%",
+          sortBy: (e) => e.instructorName.toLocaleLowerCase("it"),
+          cell: (e) => <PersonCell face={<NameAvatar name={e.instructorName} instructorId={e.instructorId} size={40} />} name={e.instructorName} />,
+        },
+        num("done", "Svolte", (e) => e.total.totalMinutes),
+        num("guides", "Guide", (e) => e.total.appointmentCount, (e) => e.total.appointmentCount || NONE),
+        num("agenda", "In agenda", agenda, (e) => (agenda(e) >= 0 ? `${Math.round(e.occupancy.ratio * 100)}%` : NONE)),
+        ...extra,
+      ]}
+    />
   );
 }

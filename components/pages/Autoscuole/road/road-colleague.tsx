@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { RoadApiError } from "@/lib/autoscuole/road/client";
 import { OTHER_INSTRUCTOR_CONFIRM_CODE } from "@/lib/autoscuole/lesson-sheet-text";
-import { Btn, Sheet, TextLink } from "@/components/agenda-v3/kit";
+import { Btn, Sheet } from "@/components/agenda-v3/kit";
 
 /** «Annulla» sull'avviso «Guida di <nome>»: non è un errore da mostrare. */
 export class RoadColleagueCancelled extends Error {}
@@ -83,7 +83,7 @@ export function useRoadColleagueConfirm({
       narrow
       footer={
         <>
-          <TextLink onClick={() => answer(false)}>Annulla</TextLink>
+          <Btn variant="secondary" onClick={() => answer(false)}>Annulla</Btn>
           <Btn variant="primary" onClick={() => answer(true)}>
             Modifica
           </Btn>

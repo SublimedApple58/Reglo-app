@@ -14,13 +14,9 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { SkBar, SkBlock, SkCircle } from "@/components/ui/skeleton-v2";
-import { addDays, lastLayout, type AgendaLayout } from "./agenda-cache";
+import { SkBar, SkBlock, SkCircle, SkGhost } from "@/components/ui/skeleton-v2";
+import { CW_DAY, CW_WEEK, DAY_GAP, HCW, addDays, dayName, fitColumns, lastLayout, type AgendaLayout } from "./agenda-cache";
 import s from "./agenda.module.css";
-
-const SHORT_DAY = ["Dom", "Lun", "Mar", "Mer", "Gio", "Ven", "Sab"];
-const CW_WEEK = 92;
-const CW_DAY = 184;
 
 // blocchi fantasma fissi (ora d'inizio relativa, durata in ore): sempre gli stessi, niente sfarfallio
 const GHOSTS: Array<Array<[number, number]>> = [
@@ -90,6 +86,7 @@ export function AgendaGridSkeleton({
   React.useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    fitColumns(el, cw, view === "day" ? 0 : cols.length);
     const now = new Date();
     const nowMin = now.getHours() * 60 + now.getMinutes();
     el.scrollTop =
@@ -98,14 +95,14 @@ export function AgendaGridSkeleton({
         : Math.max(0, (8 - h0) * HH - 16);
     if (view !== "day") {
       const g = el.querySelector<HTMLElement>("[data-today]");
-      el.scrollLeft = g ? g.offsetLeft - 64 : 0;
+      el.scrollLeft = g ? g.offsetLeft - HCW : 0;
     }
-  }, [todayShown, h0, h1, view, HH]);
+  }, [todayShown, h0, h1, view, HH, cw, cols.length]);
 
   const heads = (big: boolean) =>
     cols.map((c) => (
       <div key={c} className={s.ih} style={{ cursor: "default" }}>
-        <SkCircle size={big ? 32 : 24} />
+        <SkCircle size={big ? 36 : 28} />
         {names?.[c] ? (
           // stessa larghezza del nome vero (testo trasparente), così la colonna non cambia
           <SkBar h={10} text={big ? names[c] : firstName(names[c])} className={s.ihName} />
@@ -117,7 +114,7 @@ export function AgendaGridSkeleton({
 
   return (
     <div ref={ref} className={s.view} style={{ overflow: "hidden" }}>
-      <div className={cn(s.cal, view !== "day" && s.wkv)} style={{ "--cw": `${cw}px`, "--hh": `${HH}px` } as React.CSSProperties}>
+      <div className={cn(s.cal, view !== "day" && s.wkv)} style={{ "--cw": `var(--fit, ${cw}px)`, "--dgap": `${DAY_GAP}px`, "--hh": `${HH}px`, "--inset": view === "day" ? "3px" : "2px" } as React.CSSProperties}>
         <div className={s.chead}>
           <div className={s.corner} />
           {view === "day"
@@ -126,7 +123,7 @@ export function AgendaGridSkeleton({
                 <div key={d.getTime()} className={cn(s.dg, d.getTime() === today && s.today)} data-today={d.getTime() === today ? "" : undefined}>
                   <div className={s.dl} style={{ cursor: "default" }}>
                     <span className={s.stick}>
-                      <span className={s.dname}>{SHORT_DAY[d.getDay()]}</span>
+                      <span className={s.dname}>{dayName(d, cols.length > 1)}</span>
                       <span className={cn(s.dnum, s.num)}>
                         <i>{d.getDate()}</i>
                       </span>
@@ -183,7 +180,7 @@ export function AgendaSkeleton() {
       <div className={s.head}>
         <div className={s.titles}>
           <h1 className={s.period}>
-            <SkBar w={220} h={24} className="inline-block align-middle" />
+            <SkGhost className="align-top">21 – 26 dicembre</SkGhost>
           </h1>
         </div>
         <div className={s.navs}>
@@ -194,13 +191,15 @@ export function AgendaSkeleton() {
             </span>
           ))}
         </div>
-        <SkBlock style={{ width: 69, height: 44 }} />
+        <SkBlock style={{ width: 63, height: 40 }} />
         <div className={s.spacer} />
-        <SkBlock style={{ width: 219, height: 44 }} />
-        <SkBlock style={{ width: 44, height: 44 }} />
-        <SkBlock style={{ width: 91, height: 44 }} />
-        <SkBlock style={{ width: 44, height: 44 }} />
-        <SkBlock style={{ width: 146, height: 44 }} />
+        <SkBlock className="!rounded-full" style={{ width: 208, height: 40 }} />
+        {[0, 1, 2].map((k) => (
+          <span key={k} className="grid size-11 place-items-center">
+            <SkCircle size={20} />
+          </span>
+        ))}
+        <SkBlock className={s.cta} style={{ width: 163, height: 48 }} />
       </div>
       <div className={s.stage}>
         {state && <AgendaGridSkeleton view={state.view} days={state.days} />}

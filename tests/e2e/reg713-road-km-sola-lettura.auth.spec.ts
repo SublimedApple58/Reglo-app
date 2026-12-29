@@ -30,6 +30,6 @@ test("km uguali fra storico e dettaglio, e fermi fra due aperture", async ({ pag
     expect(second.data.track).toEqual(first.data.track);
 
     await page.goto(`/it/user/autoscuole/road/${item.id}?from=history`);
-    await expect(page.getByText(/km/).first()).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByTestId("road-detail").getByText(/km/).first()).toBeVisible({ timeout: 30_000 });
   }
 });

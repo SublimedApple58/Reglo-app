@@ -3,6 +3,7 @@ import AuthShell from '../(signin)/auth-shell';
 import { auth } from '@/auth';
 import { getActiveCompanyContext } from '@/lib/company-context';
 import { signOutUser } from '@/lib/actions/user.actions';
+import { Icon3D } from '@/components/ui/v2/icon-3d';
 
 export const metadata: Metadata = {
   title: 'Accesso riservato',
@@ -33,6 +34,7 @@ export default async function UnauthorizedPage(props: { params: Promise<{ locale
   // niente riquadro grigio per il rimando all'app, niente grassetti nel testo.
   return (
     <AuthShell locale={locale} withPanel={false}>
+      <Icon3D name="chiavi" size={72} className="mb-6" />
       <h1 className="text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Accesso riservato
       </h1>
@@ -49,14 +51,14 @@ export default async function UnauthorizedPage(props: { params: Promise<{ locale
       <form action={signOutUser} className="mt-8 w-full">
         <button
           type="submit"
-          className="flex h-12 w-full cursor-pointer items-center justify-center rounded-[var(--radius)] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-black"
+          className="flex h-12 w-full cursor-pointer items-center justify-center rounded-[var(--radius)] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
         >
           Esci
         </button>
       </form>
 
       {displayName && (
-        <p className="mt-5 w-full text-center text-[14px] font-normal text-[#6a6a6a]">
+        <p className="mt-5 w-full text-[14px] font-normal text-[#6a6a6a]">
           Sei entrato come {displayName}
         </p>
       )}

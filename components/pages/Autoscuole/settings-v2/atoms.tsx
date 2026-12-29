@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 export const TIME_FIELD =
   "h-12 w-auto min-w-[104px] justify-start rounded-[var(--radius)] border border-[#b0b0b0] bg-white px-3.5 text-[16px] tabular-nums text-[#222222] shadow-none transition-colors duration-150 hover:border-[#222222] data-[state=open]:border-[#222222] [&>svg]:hidden";
 
-export const FADE = "animate-[settings-fade_200ms_ease-out]";
+export const FADE = "animate-[settings-fade_240ms_cubic-bezier(0.25,0.1,0.25,1)]";
 
-/** Riga impostazione: titolo 16, sottotitolo 14 attaccato, controllo a destra. */
+/** Riga impostazione (misure di Airbnb): 24 · etichetta 16/20 a 600 · 4 · valore 14/18 grigio · 24, filo; comando a destra all'altezza dell'etichetta. */
 export function SettingRow({
   title,
   sub,
@@ -32,10 +32,10 @@ export function SettingRow({
   testId?: string;
 }) {
   return (
-    <div data-testid={testId} className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 border-b border-[#ebebeb] py-6">
+    <div data-testid={testId} className={cn("flex flex-wrap justify-between gap-x-6 gap-y-4 border-b border-line py-6", sub || children ? "items-start" : "items-center")}>
       <div className="min-w-[220px] flex-1">
-        <div className="text-[16px] leading-5 text-[#222222]">{title}</div>
-        {sub ? <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">{sub}</div> : null}
+        <div className="text-[16px] font-semibold leading-5 text-ink">{title}</div>
+        {sub ? <div className="mt-1 text-[14px] leading-[18px] text-ink-2">{sub}</div> : null}
         {children}
       </div>
       {right}
@@ -102,7 +102,7 @@ export const PanelTitle = ({ title, sub }: { title: string; sub?: string }) => (
 );
 
 
-/** Contatore − + (36 tondo, filo #b0b0b0): valore al centro, tetti spenti. */
+/** Contatore − + (36 tondo, grigio pieno): valore al centro, tetti spenti. */
 export function Stepper({
   value,
   label,
@@ -131,7 +131,7 @@ export function Stepper({
   const canDown = prev !== undefined && (min === undefined || prev >= min);
   const canUp = next !== undefined && (max === undefined || next <= max);
   const btn =
-    "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full border border-[#b0b0b0] bg-white text-[#222222] transition-[border-color,transform] duration-150 hover:border-[#222222] active:scale-95 disabled:cursor-not-allowed disabled:border-[#ebebeb] disabled:text-[#d0d0d0] disabled:hover:border-[#ebebeb] disabled:active:scale-100";
+    "grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-[#f2f2f2] text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#e8e8e8] active:scale-95 disabled:cursor-not-allowed disabled:text-[#c1c1c1] disabled:hover:bg-[#f2f2f2] disabled:active:scale-100";
   return (
     <div role="group" aria-label={ariaLabel} className="inline-flex items-center gap-3">
       <button type="button" aria-label="Meno" disabled={!canDown} onClick={() => canDown && onChange(prev!)} className={btn}>

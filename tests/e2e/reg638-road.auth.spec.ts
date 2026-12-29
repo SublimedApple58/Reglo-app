@@ -32,7 +32,7 @@ test.afterAll(() => {
   run("--cleanup");
 });
 
-test("Dal vivo: auto in guida, card e dettaglio", async ({ page }) => {
+test("Oggi: auto in giro e dettaglio", async ({ page }) => {
   await page.goto("/it/user/autoscuole");
   // la voce «Road» c'è nella barra (modulo acceso) e porta alla pagina
   const navRoad = page.getByRole("link", { name: "Road", exact: true }).first();
@@ -43,39 +43,37 @@ test("Dal vivo: auto in guida, card e dettaglio", async ({ page }) => {
   const rows = page.getByTestId("road-live-row");
   await expect(rows.first()).toBeVisible({ timeout: 30_000 });
   expect(await rows.count()).toBeGreaterThanOrEqual(3);
-  await expect(page.getByTestId("road-live-panel")).toContainText("auto in guida");
-
-  await rows.nth(1).click();
-  const card = page.getByTestId("road-live-card");
-  await expect(card).toContainText("Guida in corso");
-  await expect(card.getByRole("button", { name: "Apri la guida" })).toBeVisible();
+  await expect(page.getByTestId("road-live")).toContainText("In giro adesso");
   // la mappa ha disegnato le auto
   await expect(page.locator(".road-car").first()).toBeAttached({ timeout: 30_000 });
 
-  await card.getByRole("button", { name: "Apri la guida" }).click();
+  // un clic sulla riga apre la guida, senza passaggi in mezzo
+  await rows.nth(1).click();
   await expect(page.getByTestId("road-detail").first()).toBeVisible({ timeout: 30_000 });
   await expect(page.getByTestId("road-detail").first()).toContainText("In corso", { timeout: 30_000 });
   await expect(page.getByTestId("road-detail-markers").first()).toContainText("Semaforo", { timeout: 30_000 });
 });
 
-test("Guide di oggi e Storico aprono il dettaglio", async ({ page }) => {
+test("Oggi e Storico aprono il dettaglio", async ({ page }) => {
   await page.goto("/it/user/autoscuole/road?view=today");
-  const done = page.getByTestId("road-today-row").filter({ hasText: "Completata" }).first();
+  const done = page.getByTestId("road-today-row").filter({ hasText: " km" }).first();
   await expect(done).toBeVisible({ timeout: 60_000 });
   await expect(page.getByTestId("road-today-row").filter({ hasText: "Non registrata" }).first()).toBeVisible();
   await done.click();
   const detail = page.getByTestId("road-detail").first();
-  await expect(detail).toContainText("Completata", { timeout: 30_000 });
+  await expect(detail).toBeVisible({ timeout: 30_000 });
   await expect(detail).toContainText("Pagellino", { timeout: 30_000 });
   await expect(page.getByTestId("road-detail-markers").first()).toContainText("non ha guardato a destra", { timeout: 30_000 });
-  await expect(detail.getByRole("link", { name: "Apri in agenda" })).toHaveAttribute("href", /tab=agenda&date=\d{4}-\d{2}-\d{2}/);
+  await page.getByTestId("road-detail-more").click();
+  await page.getByRole("menuitem", { name: "Apri in agenda" }).click();
+  await expect(page).toHaveURL(/tab=agenda&date=\d{4}-\d{2}-\d{2}/, { timeout: 60_000 });
 
   await page.goto("/it/user/autoscuole/road?view=history");
   const row = page.getByTestId("road-history-row").first();
   await expect(row).toBeVisible({ timeout: 30_000 });
   await row.click();
   await expect(page.getByTestId("road-detail").first()).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole("link", { name: "Storico" })).toBeVisible();
+  await expect(page.getByTestId("road-back")).toBeVisible();
 });
 
 test("Impostazioni › Reglo Road: aggiunge e toglie una segnalazione", async ({ page }) => {

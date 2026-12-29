@@ -80,7 +80,7 @@ export function InstructorLinkLanding({
     <Shell>
       <div data-testid="instructor-link-landing" className="flex flex-1 flex-col items-center justify-center py-8 text-center">
         <div className="relative mb-[22px] size-[104px]">
-          <div className="flex size-[104px] animate-[pop_0.5s_ease-out_both] items-center justify-center rounded-full bg-[#d9f2f4] text-[38px] font-semibold tracking-[-0.5px] text-[#0e7490]">
+          <div className="flex size-[104px] animate-[pop_0.5s_ease-out_both] items-center justify-center rounded-full bg-[#DBF59A] text-[38px] font-semibold tracking-[-0.5px] text-[#3D5A0B]">
             {initials}
           </div>
           <div className="absolute -bottom-1 -right-1 flex size-[34px] items-center justify-center rounded-full border-[3px] border-white bg-[#222222]">
@@ -104,7 +104,7 @@ export function InstructorLinkLanding({
           <a
             href={openUrl}
             data-testid="instructor-link-open-app"
-            className="flex h-[52px] items-center justify-center rounded-[16px] bg-[#222222] text-[16px] font-semibold text-white transition-colors hover:bg-[#2b2b2b]"
+            className="flex h-[52px] items-center justify-center rounded-[16px] bg-brand text-[16px] font-semibold text-brand-on transition-colors hover:bg-brand-hover"
           >
             Apri nell&apos;app Reglo
           </a>

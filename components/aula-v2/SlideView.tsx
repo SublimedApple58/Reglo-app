@@ -180,7 +180,7 @@ export function SlideView({
             Quiz in classe su questo tema
           </button>
           {slide.nextTitle ? (
-            <button type="button" className={cx(a.endBtn, a.endBtnOutline)} onClick={onNext}>
+            <button type="button" className={cx(a.endBtn, a.endBtnSecondary)} onClick={onNext}>
               Avanti: {slide.nextTitle}
             </button>
           ) : null}

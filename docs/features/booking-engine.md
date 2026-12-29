@@ -47,9 +47,10 @@ reali). Ora tutti e tre passano da `lib/autoscuole/slot-assignment.ts`:
   righe slot dell'istruttore/veicoli assegnati (upsert) e ri-verifica i conflitti
   DENTRO la transazione contro gli appuntamenti reali (niente più fiducia nelle
   righe slot stantie).
-- Restano ESCLUSI di proposito (semantica slot_fill storica): limite settimanale
-  (bypass documentato per `bookingSource=slot_fill`), cutoff, lock cluster
-  dell'allievo sull'istruttore assegnato.
+- Restano ESCLUSI di proposito (semantica slot_fill storica): cutoff, lock cluster
+  dell'allievo sull'istruttore assegnato. Il **limite settimanale** invece vale anche
+  qui dal REG-1007 (decisione di Tiziano, 28/12/2026): lista filtrata e rifiuto
+  `WEEKLY_LIMIT_REACHED` all'accept, come Passaguida. Vedi `student-booking-blocks.md`.
 - Fix collaterale: cancellazione/spostamento/annullamento operativo ora riaprono
   anche le righe slot dei veicoli collegati (auto al seguito, moto aggiuntive) —
   prima restavano "booked" per sempre.
@@ -62,6 +63,7 @@ reali). Ora tutti e tre passano da `lib/autoscuole/slot-assignment.ts`:
   - `countStudentWeeklyLessons` restituisce `{ lessons, minutes }`; i minuti sono pronti per il limite a ore.
   - `weekBoundsUtc` calcola la settimana, da lunedì 00:00 UTC.
   - `countsTowardWeeklyLimit` dice se un appuntamento conta.
+  - **Settimana in ora italiana (REG-1007)**: lunedì 00:00 Europe/Rome (`weekBoundsRome`, `weekKeyRome`), prima UTC. Chi decide se il limite vale: `resolveStudentWeeklyLimit` (`student-weekly-limit.ts`).
   - **Settimane piene per l'app (30/11/2026)**: `getDateAvailabilityMap` (`GET /api/autoscuole/date-availability`) aggiunge il campo facoltativo `weeklyLimit: { unit, lessons, minutes, weeks: { "<lunedì YYYY-MM-DD>": { lessons, minutes, full } } }` quando il limite vale per l'allievo (stesse esenzioni della prenotazione: allievo esente, priorità esame). `full` = non ci sta nemmeno la guida più corta. Lo calcolano `studentWeeklyUsageByWeek` + `weeklyLimitWeeks`; l'app allievo spegne i giorni di quelle settimane (`reglo-mobile/docs/features/feedback.md`). Le app vecchie ignorano il campo.
   - La usano tutti i punti che controllano il limite: prenotazione da app, opzioni di prenotazione, creazione dall'ufficio o dall'istruttore, guide in serie, spostamento, scambio.
   - **Gli esami non contano mai**, e prenotare un esame non fa scattare il limite.

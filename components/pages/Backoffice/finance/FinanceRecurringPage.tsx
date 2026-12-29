@@ -275,7 +275,7 @@ function RecurringRow({
         {!muted ? (
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             size="bare"
             onClick={(ev) => {
               ev.stopPropagation();

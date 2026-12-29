@@ -1,10 +1,11 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { rememberShape } from "@/lib/ui/shape-memory";
 import React from "react";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import {
   updateAutoscuolaInstructor,
-  getAutoscuolaInstructors,
 } from "@/lib/actions/autoscuole.actions";
 import { InstructorPublicationEditor } from "@/components/pages/Autoscuole/InstructorPublicationEditor";
 import { groupDaysByRanges, scheduleFromWeekly } from "@/lib/autoscuole/weekly-schedule";
@@ -12,11 +13,12 @@ import { cn } from "@/lib/utils";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { CodiceTab } from "@/components/pages/Autoscuole/instructor-qr/CodiceTab";
 import { type RangeLocationOption } from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
-import { getAutoscuolaLocations } from "@/lib/actions/autoscuola-locations.actions";
-import { getAutoscuolaSettings } from "@/lib/actions/autoscuole-settings.actions";
 import { availabilityByLocationEnabled } from "@/lib/autoscuole/location-availability";
-import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { LineIcon } from "@/components/ui/line-icon";
+import { ProfileDialog, TabsLayer, useAfterZoom, useCloseOnHistory } from "@/components/students-v2/dialog/ProfileDialog";
+import d from "@/components/students-v2/dialog/dialog.module.css";
 import { NameAvatar } from "@/components/ui/name-avatar";
+import { DataBody, DataList, DataRow } from "@/components/ui/v2/data";
 import { ExpandingSearch } from "@/components/ui/expanding-search";
 import { useInstructorPhotoUrl } from "@/components/ui/user-photo";
 import { nextAbsenceLabel, refreshInstructorsOverview, useInstructorsOverview } from "@/components/pages/Autoscuole/instructors-v2/overview";
@@ -26,7 +28,7 @@ import { AbsenceTab } from "@/components/pages/Autoscuole/instructors-v2/Absence
 import { CreateInstructorPanel } from "@/components/pages/Autoscuole/instructors-v2/CreatePanels";
 import { AutonomaTab } from "@/components/pages/Autoscuole/instructors-v2/AutonomaTab";
 import { InstructorDataTab } from "@/components/pages/Autoscuole/instructors-v2/DataTab";
-import { IcoChevL, IcoChevR, IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
+import { IcoPlus, PrimaryButton, weekSummary } from "@/components/pages/Autoscuole/instructors-v2/shared";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -75,60 +77,29 @@ interface InstructorsTabProps {
   setInstructorWeeklyAvailability: React.Dispatch<React.SetStateAction<Record<string, WeeklyAvailability>>>;
   /** Ricarica gli slot agenda (dopo modifiche a disponibilità/malattia). */
   refreshAgenda: () => void;
-  /** Notifica il parent quando si entra/esce dal dettaglio (nasconde il titolo pane). */
-  onDetailOpenChange?: (open: boolean) => void;
   /** Piano 014: col Gestionale acceso c'è la scheda «Dati» (nome e cognome per il Portale). */
   gestionaleEnabled?: boolean;
 }
 
 type DetailTab = "disp" | "malattia" | "ferie" | "autonoma" | "codice" | "dati";
 
-const LIST_COLS = "md:grid-cols-[1.5fr_1.1fr_1fr_24px]";
 
-/** Riga della lista (tavola 1): avatar, nome ed email, settimana tipo, assenze. */
-function InstructorRow({
-  instructor,
-  email,
-  week,
-  absence,
-  onOpen,
-}: {
-  instructor: InstructorDetail;
-  email: string | null | undefined;
-  week: { text: string; todo: boolean };
-  absence: string;
-  onOpen: () => void;
-}) {
+/** Riga dell'elenco come Allievi: volto, nome e una riga sotto (settimana tipo e assenze). */
+function InstructorRow({ instructor, week, absence, onOpen }: { instructor: InstructorDetail; week: { text: string; todo: boolean }; absence: string; onOpen: (row: HTMLElement) => void }) {
   const photo = useInstructorPhotoUrl(instructor.id);
   return (
-    <button
-      type="button"
+    <DataRow
+      testId="instructor-row"
+      face={<NameAvatar name={instructor.name} src={photo} instructorId={instructor.id} size={48} />}
+      title={instructor.name}
+      sub={
+        <>
+          <span className={week.todo ? "text-ink" : undefined}>{week.text}</span>
+          {absence ? ` · ${absence}` : ""}
+        </>
+      }
       onClick={onOpen}
-      data-testid="instructor-row"
-      className={cn(
-        "grid min-h-[76px] w-full cursor-pointer grid-cols-[1fr_24px] items-center gap-x-4 border-b border-[#ebebeb] py-3 text-left transition-colors duration-150 hover:bg-[#f7f7f7]",
-        LIST_COLS,
-      )}
-    >
-      <div className="flex min-w-0 items-center gap-4">
-        <NameAvatar name={instructor.name} src={photo} size={44} />
-        <div className="min-w-0">
-          <div className="truncate text-[16px] font-medium leading-5 text-[#222222]">{instructor.name}</div>
-          <div className="mt-0.5 truncate text-[14px] leading-[18px] text-[#6a6a6a] md:hidden">
-            <span className={week.todo ? "font-semibold text-[#222222]" : undefined}>{week.text}</span>
-            {absence ? ` · ${absence}` : ""}
-          </div>
-          <div className="mt-0.5 hidden truncate text-[14px] leading-[18px] text-[#6a6a6a] md:block">{email ?? " "}</div>
-        </div>
-      </div>
-      <div className={cn("hidden min-w-0 pr-4 text-[14px] leading-5 tabular-nums md:block", week.todo ? "font-semibold text-[#222222]" : "text-[#6a6a6a]")}>
-        {week.text}
-      </div>
-      <div className="hidden min-w-0 pr-4 text-[14px] leading-5 text-[#6a6a6a] md:block">{absence}</div>
-      <span className="justify-self-end text-[#222222]">
-        <IcoChevR size={20} />
-      </span>
-    </button>
+    />
   );
 }
 
@@ -140,20 +111,20 @@ export default function InstructorsTab({
   instructorWeeklyAvailability,
   setInstructorWeeklyAvailability,
   refreshAgenda,
-  onDetailOpenChange,
   gestionaleEnabled = false,
 }: InstructorsTabProps) {
   const toast = useFeedbackToast();
   const overview = useInstructorsOverview();
-  const [selectedId, setSelectedId] = React.useState<string | null>(null);
-  const [tab, setTab] = React.useState<DetailTab>("disp");
   const [query, setQuery] = React.useState("");
   const [adding, setAdding] = React.useState(false);
-
-  const selected = instructors.find((i) => i.id === selectedId) ?? null;
+  // la scheda resta montata finché la chiusura non è finita
+  const [mounted, setMounted] = React.useState<string | null>(null);
+  const [isOpen, setIsOpen] = React.useState(false);
+  const origin = React.useRef<HTMLElement | null>(null);
+  const picked = instructors.find((i) => i.id === mounted) ?? null;
 
   const reloadInstructors = React.useCallback(async () => {
-    const res = await getAutoscuolaInstructors();
+    const res = await readSettings("instructors");
     if (res.success && res.data) setInstructors(res.data);
   }, [setInstructors]);
 
@@ -169,165 +140,188 @@ export default function InstructorsTab({
     return summary ? { text: summary, todo: false } : { text: "Orari da impostare", todo: true };
   };
 
-  const open = (id: string) => {
-    setSelectedId(id);
-    setTab("disp");
-    onDetailOpenChange?.(true);
+  const open = (id: string, row: HTMLElement | null) => {
+    origin.current = row;
+    setMounted(id);
+    setIsOpen(true);
   };
+  const close = React.useCallback(() => setIsOpen(false), []);
+  useCloseOnHistory(close);
   // Dopo «Aggiungi istruttore» si apre la scheda di chi è appena entrato.
   const knownIds = React.useRef<Set<string>>(new Set());
   knownIds.current = new Set(instructors.map((i) => i.id));
   const afterCreate = async () => {
     const before = knownIds.current;
-    const res = await getAutoscuolaInstructors();
+    const res = await readSettings("instructors");
     if (!res.success || !res.data) return;
     setInstructors(res.data);
     void refreshInstructorsOverview();
     const fresh = (res.data as InstructorDetail[]).find((i) => !before.has(i.id));
-    if (fresh) open(fresh.id);
-  };
-  const back = () => {
-    setSelectedId(null);
-    onDetailOpenChange?.(false);
+    if (fresh) open(fresh.id, null);
   };
 
-  // Il colore istruttore si gestisce nel pannello «Aspetto» delle Impostazioni.
-  const TABS = selected
-    ? [
-        { key: "disp" as const, label: "Disponibilità" },
-        { key: "malattia" as const, label: "Malattia" },
-        { key: "ferie" as const, label: "Ferie" },
-        { key: "autonoma" as const, label: "Gestione autonoma" },
-        // Chiave e card QR hanno senso solo per chi gestisce i propri allievi.
-        ...(selected.autonomousMode ? [{ key: "codice" as const, label: "Codice" }] : []),
-        ...(gestionaleEnabled ? [{ key: "dati" as const, label: "Dati" }] : []),
-      ]
-    : [];
-  const activeTab: DetailTab =
-    selected && ((tab === "codice" && !selected.autonomousMode) || (tab === "dati" && !gestionaleEnabled)) ? "disp" : tab;
+  // lo skeleton della prossima apertura avrà le stesse misure
+  React.useEffect(() => {
+    if (instructors.length) rememberShape("instructors", { lead: false, n: instructors.length });
+  }, [instructors.length]);
 
   return (
     <div data-testid="instructors-pane">
       <CreateInstructorPanel open={adding} onClose={() => setAdding(false)} onCreated={afterCreate} toast={toast} />
-      {/* Lista: resta montata sotto il dettaglio, così il ritorno è immediato e la ricerca resta com'era. */}
-      <div className={selected ? "hidden" : undefined}>
-        <div className="mb-8 flex items-center justify-between gap-4">
-          <h2 className="text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">Istruttori</h2>
-          <div className="flex items-center gap-3">
-            <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
-            <PrimaryButton onClick={() => setAdding(true)} testId="add-instructor">
-              <IcoPlus size={16} />
-              <span className="hidden sm:inline">Aggiungi istruttore</span>
-              <span className="sm:hidden">Aggiungi</span>
-            </PrimaryButton>
-          </div>
+      <div className="-mt-2 flex items-center justify-between gap-4">
+        <h2 className="min-w-0 text-t-step tracking-normal text-ink">Istruttori</h2>
+        <div className="flex items-center gap-3">
+          <ExpandingSearch value={query} onChange={setQuery} placeholder="Cerca istruttore" width={260} />
+          <PrimaryButton onClick={() => setAdding(true)} testId="add-instructor">
+            <IcoPlus size={16} />
+            <span className="hidden sm:inline">Aggiungi istruttore</span>
+            <span className="sm:hidden">Aggiungi</span>
+          </PrimaryButton>
         </div>
-        <div className={cn("hidden h-11 items-center border-b border-[#ebebeb] text-[14px] text-[#6a6a6a] md:grid", LIST_COLS)}>
-          <span>Istruttore</span>
-          <span>Settimana tipo</span>
-          <span>Assenze</span>
-          <span />
-        </div>
-        {shown.map((instructor) => (
-          <InstructorRow
-            key={instructor.id}
-            instructor={instructor}
-            email={overview?.emails[instructor.id]}
-            week={weekOf(instructor)}
-            absence={nextAbsenceLabel(overview, instructor.id)}
-            onOpen={() => open(instructor.id)}
-          />
-        ))}
-        {q && !shown.length ? (
-          <div className="py-6 text-[16px] text-[#6a6a6a]">Nessun istruttore per «{query.trim()}».</div>
-        ) : null}
       </div>
+      <DataBody>
+        {q && !shown.length ? (
+          <div className="text-[16px] text-ink-2">Nessun istruttore per «{query.trim()}».</div>
+        ) : (
+          <DataList>
+            {shown.map((instructor) => (
+              <InstructorRow
+                key={instructor.id}
+                instructor={instructor}
+                week={weekOf(instructor)}
+                absence={nextAbsenceLabel(overview, instructor.id)}
+                onOpen={(row) => open(instructor.id, row)}
+              />
+            ))}
+          </DataList>
+        )}
+      </DataBody>
 
-      {selected ? (
-        <InstructorDetailView
-          key={selected.id}
-          instructor={selected}
-          email={overview?.emails[selected.id]}
-          tabs={TABS}
-          activeTab={activeTab}
-          setTab={setTab}
-          onBack={back}
-        >
-          {activeTab === "disp" && (
-            <DisponibilitaTab
-              instructor={selected}
-              weekly={instructorWeeklyAvailability[selected.id] ?? null}
-              setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
-              setInstructors={setInstructors}
-              refreshAgenda={refreshAgenda}
-              toast={toast}
-            />
-          )}
-          {activeTab === "malattia" && <AbsenceTab kind="sick_leave" instructorId={selected.id} refreshAgenda={refreshAgenda} toast={toast} />}
-          {activeTab === "ferie" && <AbsenceTab kind="ferie" instructorId={selected.id} refreshAgenda={refreshAgenda} toast={toast} />}
-          {activeTab === "codice" && <CodiceTab instructorId={selected.id} />}
-          {activeTab === "dati" && (
-            <InstructorDataTab
-              instructor={selected}
-              toast={toast}
-              onSaved={(patch) => setInstructors((prev) => prev.map((i) => (i.id === selected.id ? { ...i, ...patch } : i)))}
-            />
-          )}
-          {activeTab === "autonoma" && (
-            <AutonomaTab
-              key={selected.id}
-              instructor={selected}
-              instructors={instructors}
-              setInstructors={setInstructors}
-              reloadInstructors={reloadInstructors}
-              toast={toast}
-            />
-          )}
-        </InstructorDetailView>
+      {picked ? (
+        <InstructorDialog
+          key={picked.id}
+          instructor={picked}
+          email={overview?.emails[picked.id] ?? null}
+          absence={nextAbsenceLabel(overview, picked.id)}
+          open={isOpen}
+          origin={origin.current}
+          onClose={close}
+          onExited={() => setMounted(null)}
+          content={{
+            disp: (
+              <DisponibilitaTab
+                instructor={picked}
+                weekly={instructorWeeklyAvailability[picked.id] ?? null}
+                setInstructorWeeklyAvailability={setInstructorWeeklyAvailability}
+                setInstructors={setInstructors}
+                refreshAgenda={refreshAgenda}
+                toast={toast}
+              />
+            ),
+            malattia: <AbsenceTab kind="sick_leave" instructorId={picked.id} refreshAgenda={refreshAgenda} toast={toast} />,
+            ferie: <AbsenceTab kind="ferie" instructorId={picked.id} refreshAgenda={refreshAgenda} toast={toast} />,
+            autonoma: (
+              <div className="-mt-6">
+                <AutonomaTab instructor={picked} instructors={instructors} setInstructors={setInstructors} reloadInstructors={reloadInstructors} toast={toast} />
+              </div>
+            ),
+            // Chiave e card QR hanno senso solo per chi gestisce i propri allievi.
+            codice: picked.autonomousMode ? <CodiceTab instructorId={picked.id} /> : null,
+            dati: gestionaleEnabled ? (
+              <InstructorDataTab
+                instructor={picked}
+                toast={toast}
+                onSaved={(patch) => setInstructors((prev) => prev.map((i) => (i.id === picked.id ? { ...i, ...patch } : i)))}
+              />
+            ) : null,
+          }}
+        />
       ) : null}
     </div>
   );
 }
 
-/** Testata della scheda (tavola 2): «‹ Istruttori», avatar 72, nome ed email, schede sottolineate. */
-function InstructorDetailView({
+const TAB_LABELS: Record<DetailTab, string> = {
+  disp: "Disponibilità",
+  malattia: "Malattia",
+  ferie: "Ferie",
+  autonoma: "Gestione autonoma",
+  codice: "Codice",
+  dati: "Dati",
+};
+
+/** La scheda dell'istruttore: lo stesso grande dialog della scheda allievo, con le pill in cima. */
+function InstructorDialog({
   instructor,
   email,
-  tabs,
-  activeTab,
-  setTab,
-  onBack,
-  children,
+  absence,
+  open,
+  origin,
+  onClose,
+  onExited,
+  content,
 }: {
   instructor: InstructorDetail;
-  email: string | null | undefined;
-  tabs: Array<{ key: DetailTab; label: string }>;
-  activeTab: DetailTab;
-  setTab: (t: DetailTab) => void;
-  onBack: () => void;
-  children: React.ReactNode;
+  email: string | null;
+  absence: string;
+  open: boolean;
+  origin: HTMLElement | null;
+  onClose: () => void;
+  onExited: () => void;
+  content: Record<DetailTab, React.ReactNode>;
 }) {
   const photo = useInstructorPhotoUrl(instructor.id);
+  const [tab, setTab] = React.useState<DetailTab>("disp");
+  const rest = useAfterZoom();
+  const keys = (Object.keys(TAB_LABELS) as DetailTab[]).filter((k) => content[k] !== null);
+  const active = keys.includes(tab) ? tab : "disp";
+  const students = instructor.autonomousMode ? instructor._count?.assignedStudents ?? 0 : null;
   return (
-    <div data-testid="instructor-detail">
-      <button
-        type="button"
-        onClick={onBack}
-        className="-ml-1 mb-6 inline-flex h-8 cursor-pointer select-none items-center gap-1.5 rounded-[8px] px-1 text-[14px] font-semibold text-[#222222] transition-colors hover:bg-[#f7f7f7]"
-      >
-        <IcoChevL size={16} />
-        Istruttori
-      </button>
-      <div className="mb-8 flex items-center gap-6">
-        <NameAvatar name={instructor.name} src={photo} size={72} />
-        <div className="min-w-0">
-          <h2 className="truncate text-[32px] font-semibold leading-9 tracking-[-0.6px] text-[#222222]">{instructor.name}</h2>
-          <div className="mt-1.5 truncate text-[16px] text-[#6a6a6a]">{email ?? " "}</div>
-        </div>
-      </div>
-      <UnderlineTabs size="lg" className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0" items={tabs} value={activeTab} onChange={setTab} ariaLabel={instructor.name} />
-      <div>{children}</div>
-    </div>
+    <ProfileDialog
+      open={open}
+      origin={origin}
+      label={instructor.name}
+      testId="instructor-detail"
+      onClose={onClose}
+      onExited={onExited}
+      aside={
+        <>
+          <div className={d.who}>
+            <NameAvatar name={instructor.name} src={photo} instructorId={instructor.id} size={128} />
+            <div className={d.name}>{instructor.name}</div>
+            <div className={d.meta}>Istruttore</div>
+          </div>
+          <div className={cn(d.figures, d.figuresNone)} />
+          <div className={d.facts}>
+            {email ? (
+              <div className={d.fact}>
+                <LineIcon name="mail" size={22} />
+                <span>{email}</span>
+              </div>
+            ) : null}
+            {students !== null ? (
+              <div className={d.fact}>
+                <LineIcon name="people" size={22} />
+                <span>{students === 1 ? "Gestisce 1 allievo" : students ? `Gestisce ${students} allievi` : "Gestisce i suoi allievi"}</span>
+              </div>
+            ) : null}
+            {absence ? (
+              <div className={d.fact}>
+                <LineIcon name="calendar" size={22} />
+                <span>{absence}</span>
+              </div>
+            ) : null}
+          </div>
+        </>
+      }
+    >
+      <TabsLayer
+        label={instructor.name}
+        value={active}
+        onChange={setTab}
+        tabs={keys.map((k) => ({ key: k, label: TAB_LABELS[k], content: rest || k === active ? content[k] : null }))}
+      />
+    </ProfileDialog>
   );
 }
 
@@ -361,7 +355,7 @@ function DisponibilitaTab({
   const [availabilityByLocationStored, setAvailabilityByLocationStored] = React.useState(false);
   React.useEffect(() => {
     let alive = true;
-    void Promise.all([getAutoscuolaLocations(), getAutoscuolaSettings()]).then(([locs, set]) => {
+    void Promise.all([readSettings("locations"), readSettings("settings")]).then(([locs, set]) => {
       if (!alive) return;
       if (locs.success && Array.isArray(locs.data)) {
         setRangeLocations(
@@ -402,11 +396,11 @@ function DisponibilitaTab({
 
   return (
     <div>
-      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 pb-6 pt-8">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4 pb-10">
         <div className="min-w-0 max-w-[420px]">
           <div className="text-[16px] leading-5 text-[#222222]">Chi decide gli orari</div>
           <div className="mt-1 text-[14px] leading-[18px] text-[#6a6a6a]">
-            Con «A pubblicazione» l&apos;istruttore pubblica la sua disponibilità settimana per settimana dall&apos;app.
+            Con «A pubblicazione» li pubblica l&apos;istruttore, ogni settimana.
           </div>
         </div>
         <SegmentedControl

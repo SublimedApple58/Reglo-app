@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Search, X } from "lucide-react";
@@ -44,6 +45,8 @@ export type ExamOutcomeRow = {
 const TONE: Record<ExamOutcome, { border: string; bg: string; ink: string; wash: string }> = {
   idoneo: { border: "#c5e8d4", bg: "#f0faf4", ink: "#1a7f50", wash: "rgba(26,127,80,.07)" },
   respinto: { border: "#fad4cc", bg: "#fff4f2", ink: "#c13515", wash: "rgba(193,53,21,.07)" },
+  // REG-1005: l'assenza è un fatto, non un giudizio: tinta neutra.
+  assente: { border: "#dddddd", bg: "#f7f7f7", ink: "#222222", wash: "rgba(34,34,34,.05)" },
 };
 
 function OutcomeButton({
@@ -264,14 +267,7 @@ export function ExamOutcomePanel({
                     }
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
-                      <span
-                        className={cn(
-                          "flex size-8 shrink-0 select-none items-center justify-center rounded-full bg-[#f2f2f2] text-[11px] font-semibold text-[#555555]",
-                          row.examReady && "ring-2 ring-[#1a7f50]",
-                        )}
-                      >
-                        {row.initials}
-                      </span>
+                      <NameAvatar name={row.name} size={32} className={row.examReady ? "ring-2 ring-[#1a7f50]" : undefined} />
                       <span className="flex min-w-0 flex-col">
                         <span className="truncate text-sm font-medium text-foreground">{row.name}</span>
                         {row.subtitle ? (

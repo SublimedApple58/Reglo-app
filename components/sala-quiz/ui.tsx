@@ -1,5 +1,6 @@
 "use client";
 
+import { Button as BaseButton } from "@/components/ui/button";
 import {
   useCallback,
   useEffect,
@@ -53,14 +54,9 @@ export const IconDelete = () =>
 
 // ── Bottoni ───────────────────────────────────────────────────────────────────
 
-type BtnVariant = "primary" | "brand" | "outline" | "secondary";
-const variantClass: Record<BtnVariant, string> = {
-  primary: s.primary,
-  brand: s.brandBtn,
-  outline: s.outline,
-  secondary: s.secondary,
-};
+type BtnVariant = "primary" | "secondary";
 
+/** Il `Button` unico della web app (colori, stati, puntini) con le misure grandi della sala e dell'Aula. */
 export function Button({
   children,
   variant = "primary",
@@ -85,29 +81,18 @@ export function Button({
   testId?: string;
 }) {
   return (
-    <button
+    <BaseButton
       type={type}
       data-testid={testId}
-      className={cx(
-        s.btn,
-        variantClass[variant],
-        size === "pill" && s.pill,
-        size === "small" && s.small,
-        block && s.block,
-        busy && s.busy,
-        className,
-      )}
-      disabled={disabled || busy}
-      aria-busy={busy || undefined}
+      variant={variant === "primary" ? "default" : "secondary"}
+      size="bare"
+      className={cx(s.btn, size === "pill" && s.pill, size === "small" && s.small, block && s.block, className)}
+      loading={busy}
+      disabled={disabled}
       onClick={onClick}
     >
-      <span className={busy ? s.busyLabel : undefined}>{children}</span>
-      {busy ? (
-        <span className={s.busyDots}>
-          <LoadingDots />
-        </span>
-      ) : null}
-    </button>
+      {children}
+    </BaseButton>
   );
 }
 
@@ -216,6 +201,8 @@ export function Sheet({
   children,
   label,
   wide,
+  plain,
+  start,
 }: {
   open: boolean;
   onClose?: () => void;
@@ -224,6 +211,10 @@ export function Sheet({
   label: string;
   /** Foglio largo (la lezione sopra il quiz, REG-978). */
   wide?: boolean;
+  /** X senza fondo, come i fogli delle lezioni (anteprime 05 e 12). */
+  plain?: boolean;
+  /** «Chi fa la lezione?» (anteprima 12): 600 px, testata da 60, 28 sotto. */
+  start?: boolean;
 }) {
   const [mounted, setMounted] = useState(open);
   const [closing, setClosing] = useState(false);
@@ -257,7 +248,7 @@ export function Sheet({
       <div className={cx(s.scrim, closing && s.closing)} onClick={onClose} />
       <div className={s.sheetWrap}>
         <div
-          className={cx(s.sheet, wide && s.sheetWide, closing && s.closing)}
+          className={cx(s.sheet, wide && s.sheetWide, plain && s.sheetPlain, start && s.sheetStart, closing && s.closing)}
           role="dialog"
           aria-modal="true"
           aria-label={label}

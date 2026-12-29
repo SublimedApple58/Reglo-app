@@ -47,7 +47,7 @@ export function DetailPanel({
       // quello, non il pannello: il layer è ancora nel DOM in questo tick.
       if (
         document.querySelector(
-          "[data-radix-popper-content-wrapper], [role='listbox'], [role='menu'], [role='dialog'][data-state='open']",
+          "[data-radix-popper-content-wrapper], [role='listbox'], [role='menu']:not([aria-hidden='true']), [role='dialog'][data-state='open']",
         )
       )
         return;

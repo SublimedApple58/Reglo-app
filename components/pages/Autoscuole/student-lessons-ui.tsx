@@ -1,8 +1,11 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import { Check, ChevronDown, Users, X } from "lucide-react";
 
+import { LessonTile } from "@/components/ui/v2/lesson-item";
 import { cn } from "@/lib/utils";
 
 /**
@@ -14,13 +17,12 @@ import { cn } from "@/lib/utils";
 
 const EASE_CSS = "ease-[cubic-bezier(0.22,1,0.36,1)]";
 
-/** Capsula bianca in rilievo, 34px: i bottoni secondari dell'elenco guide. */
-export const lessonCapsuleClass =
-  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-white px-[15px] text-[13.5px] font-semibold text-[#222222] shadow-clay-raise-sm transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
+/** Il `Button` secondario dell'elenco guide. */
+export const lessonCapsuleClass = buttonVariants({ variant: "secondary", size: "sm" });
 
-/** Capsula nera con volume, 34px: l'azione principale dentro una guida aperta. */
+/** Capsula lime (CTA primaria), 34px: l'azione principale dentro una guida aperta. */
 export const lessonInkClass =
-  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-[#222222] px-[15px] text-[13.5px] font-semibold text-white shadow-clay-cta transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
+  "inline-flex h-[34px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-full bg-brand px-[15px] text-[13.5px] font-semibold text-brand-on hover:bg-brand-hover transition-transform duration-200 ease-out active:scale-[0.98] disabled:cursor-default disabled:opacity-50";
 
 /** Bottone di solo testo grigio («Modifica», «Annulla»). */
 export const lessonGhostClass =
@@ -98,8 +100,8 @@ export function LessonFilters<T extends string>({
             data-testid={`lesson-filter-${option.value}`}
             onClick={() => onChange(option.value)}
             className={cn(
-              "cursor-pointer whitespace-nowrap text-[14px] transition-colors duration-200 ease-out",
-              active ? "font-semibold text-[#222222]" : "font-medium text-[#929292] hover:text-[#222222]",
+              "cursor-pointer whitespace-nowrap pb-1.5 text-[14px] transition-[color,box-shadow] duration-200 ease-out",
+              active ? "font-semibold text-[#222222] shadow-[inset_0_-2px_0_#222222]" : "font-medium text-[#929292] hover:text-[#222222]",
             )}
           >
             {option.label}
@@ -214,17 +216,7 @@ export function LessonRow({
   }, [open]);
   const body = (
     <>
-      <span className="block tabular-nums">
-        <b
-          className={cn(
-            "block text-[22px] font-semibold leading-none tracking-[-0.2px]",
-            off ? "text-[#a3a3a3]" : "text-[#222222]",
-          )}
-        >
-          {d.getDate()}
-        </b>
-        <span className="mt-1.5 block text-[12.5px] leading-none text-[#8a8a8a]">{DAYS[d.getDay()]}</span>
-      </span>
+      <LessonTile at={d} off={off} />
       <span className="block min-w-0">
         <span
           className={cn(
@@ -232,7 +224,7 @@ export function LessonRow({
             off ? "text-[#a3a3a3] line-through decoration-[#cfcfcf]" : "text-[#222222]",
           )}
         >
-          {title}
+          <span className="capitalize">{DAYS[d.getDay()]}</span> · {title}
         </span>
         {lead}
         {/* REG-833: mai tagliato, il testo lungo va a capo. */}
@@ -289,9 +281,9 @@ export function LessonRow({
     </>
   );
   const rowClass = cn(
-    "grid w-full grid-cols-[46px_minmax(0,1fr)_auto] items-center gap-3.5 pt-[18px] text-left transition-[padding] duration-[260ms]",
+    "grid w-full grid-cols-[56px_minmax(0,1fr)_auto] items-center gap-4 pt-3 text-left transition-[padding] duration-[260ms]",
     EASE_CSS,
-    open ? "pb-2.5" : "pb-[18px]",
+    open ? "pb-2.5" : "pb-3",
   );
   return (
     <div
@@ -316,7 +308,7 @@ export function LessonRow({
       )}
       {children ? (
         <Fold open={open}>
-          <div className="pb-[22px] pl-[60px] max-sm:pl-0">{open || shown ? children() : null}</div>
+          <div className="pb-[22px] pl-[72px] max-sm:pl-0">{open || shown ? children() : null}</div>
         </Fold>
       ) : null}
     </div>
@@ -375,7 +367,6 @@ export function LessonSeat({
   onClick?: () => void;
   testId?: string;
 }) {
-  const initials = typeof name === "string" ? seatInitials(name) : "";
   const nameClass = cn(
     "text-left text-[14.5px] leading-[1.3]",
     free ? "text-[#8a8a8a]" : me ? "font-semibold text-[#222222]" : "text-[#222222]",
@@ -385,19 +376,11 @@ export function LessonSeat({
       className="grid grid-cols-[30px_minmax(0,1fr)_auto] items-center gap-3 border-t border-[#f2f2f2] py-[9px] first:border-t-0"
       data-testid={testId}
     >
-      <span
-        aria-hidden
-        className={cn(
-          "grid size-[30px] place-items-center rounded-full text-[11.5px] font-semibold",
-          free
-            ? "bg-white shadow-[inset_0_0_0_1.5px_#dcdcdc]"
-            : me
-              ? "bg-[#222222] text-white"
-              : "bg-[#f1f1f1] text-[#4a4a4a]",
-        )}
-      >
-        {free ? null : initials}
-      </span>
+      {free || typeof name !== "string" ? (
+        <span aria-hidden className="size-[30px] rounded-full bg-white shadow-[inset_0_0_0_1.5px_#dcdcdc]" />
+      ) : (
+        <NameAvatar name={name} size={30} />
+      )}
       <span className="min-w-0">
         {onClick ? (
           <button

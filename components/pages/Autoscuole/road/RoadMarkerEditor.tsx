@@ -4,7 +4,7 @@ import * as React from "react";
 
 import { roadApi, type RoadMarker } from "@/lib/autoscuole/road/client";
 import { CUSTOM_KIND_PREFIX, ROAD_BASE_MARKERS, type RoadCustomMarker } from "@/lib/autoscuole/road/catalog";
-import { Btn, Choice, IcoPrev, IconBtn, Rows, Row, Sheet, TextArea, TextLink } from "@/components/agenda-v3/kit";
+import { Btn, Choice, IcoPrev, IconBtn, Rows, Row, Sheet, TextArea } from "@/components/agenda-v3/kit";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";
@@ -203,7 +203,7 @@ export function RoadMarkerEditor({
                 );
               }}
             />
-            <Btn variant="outline" block on={moving} aria-pressed={moving} disabled={Boolean(busy)} onClick={onMove} className="!mt-4">
+            <Btn variant="secondary" block aria-pressed={moving} disabled={Boolean(busy)} onClick={onMove} className={cn("mt-4", moving && "shadow-[inset_0_0_0_2px_#222222]")}>
               {moving ? "Clicca sulla mappa" : "Sposta sulla mappa"}
             </Btn>
 
@@ -214,9 +214,9 @@ export function RoadMarkerEditor({
             ) : null}
 
             <div className={cn("flex justify-start", signature ? "mt-3" : "mt-8")}>
-              <TextLink onClick={() => setConfirm(true)} disabled={Boolean(busy)} className="!text-[#c13515]">
+              <Btn onClick={() => setConfirm(true)} disabled={Boolean(busy)} variant="secondary" className="text-[#c13515]">
                 Elimina segnalazione
-              </TextLink>
+              </Btn>
             </div>
           </div>
         )}
@@ -228,7 +228,7 @@ export function RoadMarkerEditor({
         narrow
         footer={
           <>
-            <TextLink onClick={() => setConfirm(false)}>Annulla</TextLink>
+            <Btn variant="secondary" onClick={() => setConfirm(false)}>Annulla</Btn>
             <Btn
               variant="primary"
               loading={busy === "remove"}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import type { scheduleFromWeekly } from "@/lib/autoscuole/weekly-schedule";
 import { WeekEditor } from "@/components/pages/Autoscuole/instructors-v2/WeekEditor";
@@ -71,7 +71,7 @@ export function VehicleAvailability({
                 : `Il veicolo è di ${instructorName} ma ha orari suoi. Accendi perché sia libero quando lo è ${first}.`}
             </div>
           </div>
-          <InlineToggle checked={on} onChange={() => void flip()} size="lg" />
+          <Toggle checked={on} onChange={() => void flip()} />
         </div>
       ) : null}
 
@@ -95,7 +95,6 @@ export function VehicleAvailability({
                 weekly={weekly}
                 toast={toast}
                 locations={null}
-                sub="Quando il veicolo si può prenotare. Ogni giorno può avere più fasce."
                 onSaved={(next) => {
                   onWeeklySaved(next);
                   refreshAgenda();
@@ -114,7 +113,6 @@ export function VehicleAvailability({
                 refreshAgenda={refreshAgenda}
                 toast={toast}
                 locations={null}
-                sub="Orari diversi solo per alcuni giorni, per esempio il tagliando. Tocca un giorno o trascina su più giorni."
               />
             </div>
           </>

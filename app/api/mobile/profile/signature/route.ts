@@ -7,6 +7,7 @@ import { rasterizeSignature } from '@/lib/images/portal';
 import { SIGNATURE_ORIGINAL_SCALE } from '@/lib/portal-image-specs';
 import { PutObjectCommand } from '@aws-sdk/client-s3';
 import { randomUUID } from 'crypto';
+import { syncTodoAfterChange } from '@/lib/autoscuole/fascicolo/todo-notifications';
 import { formatError } from '@/lib/utils';
 
 export const runtime = 'nodejs';
@@ -72,6 +73,7 @@ export async function POST(request: Request) {
       // REG-965: l'ha messa l'allievo dall'app.
       data: { signatureKey: key, signatureUploadedKey: key, signatureUploadedById: mobileToken.userId },
     });
+    syncTodoAfterChange(mobileToken.companyId);
 
     const url = await getSignedAssetUrl(key);
 

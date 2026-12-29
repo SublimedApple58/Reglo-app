@@ -1,11 +1,12 @@
 "use client";
 
+import { buttonVariants } from "@/components/ui/button";
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
-import Link from "next/link";
-import { useLocale } from "next-intl";
 
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import {
@@ -15,7 +16,7 @@ import {
 } from "@/lib/autoscuole/road/catalog";
 import { CUSTOM_MARKER_SYMBOL, ROAD_BASE_SYMBOLS } from "@/lib/autoscuole/road/symbols";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { LoadingDots } from "@/components/ui/loading-dots";
 import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
 import { Btn, IcoDots, IcoPlus, Menu, MenuItem } from "@/components/agenda-v3/kit";
@@ -56,7 +57,6 @@ const EARLY_SUMMARY = {
  */
 export function RoadSettingsPane() {
   const toast = useFeedbackToast();
-  const locale = useLocale();
   const [items, setItems] = React.useState<RoadCustomMarker[] | null>(null);
   const [plan, setPlan] = React.useState<Plan | null>(null);
   const [planSaving, setPlanSaving] = React.useState<PlanKey | null>(null);
@@ -79,7 +79,7 @@ export function RoadSettingsPane() {
 
   React.useEffect(() => {
     let alive = true;
-    void getAutoscuolaSettings().then((res) => {
+    void readSettings("settings").then((res) => {
       if (!alive) return;
       if (res.success && res.data) {
         setItems(res.data.roadCustomMarkers ?? []);
@@ -185,14 +185,14 @@ export function RoadSettingsPane() {
 
   const panelTitle =
     view.kind === "early"
-      ? { title: "Guide partite in anticipo", sub: "Quando finisce una guida partita prima dell'orario." }
+      ? { title: "Guide partite in anticipo" }
       : {
           title: view.kind === "add" ? "Aggiungi segnalazione" : "Rinomina segnalazione",
-          sub: "Compare tra le segnalazioni dell'istruttore in guida.",
         };
   const left = ROAD_CUSTOM_MARKERS_MAX - count;
 
   return (
+    <Reveal ready={items !== null} skeleton={<PaneSkeleton pane="road" />} keepMounted>
     <div data-testid="road-settings-pane">
       {/* REG-656: senza l'indirizzo della sede il titolare viene fermato qui come nelle pagine Road. */}
       <RoadHeadquartersGate />
@@ -202,7 +202,6 @@ export function RoadSettingsPane() {
         <SectionHead title="Il giro" />
         <SettingRow
           title="Proponi il giro della prossima guida"
-          sub="Prima di partire l'istruttore vede le tappe consigliate; in guida una linea le collega e torna in sede."
           right={
             <PlanToggle
               plan={plan}
@@ -215,7 +214,6 @@ export function RoadSettingsPane() {
         />
         <SettingRow
           title={<span className={cn("transition-opacity duration-200", plan && !plan.roadPlanEnabled && "opacity-50")}>Avvisi delle tappe</span>}
-          sub={<span className={cn("transition-opacity duration-200", plan && !plan.roadPlanEnabled && "opacity-50")}>Poco prima di ogni tappa un avviso sullo schermo, senza voce.</span>}
           right={
             <PlanToggle
               plan={plan}
@@ -255,7 +253,6 @@ export function RoadSettingsPane() {
       <section className="mt-12">
         <SectionHead
           title="Segnalazioni"
-          sub={`In guida l'istruttore le segna sul punto esatto del percorso. Queste ${ROAD_BASE_SYMBOLS.length} sono uguali per tutti.`}
         />
         <div className="mt-5 grid grid-cols-3 gap-x-3 gap-y-2 sm:grid-cols-6">
           {ROAD_BASE_SYMBOLS.map((m) => (
@@ -272,14 +269,14 @@ export function RoadSettingsPane() {
       <section className="mt-12" data-testid="road-custom-settings">
         <SectionHead
           title="Le tue segnalazioni"
-          sub={`Fino a ${ROAD_CUSTOM_MARKERS_MAX}, oltre a quelle di base. Rinominarle o toglierle non cambia le guide già fatte.`}
+          sub={`Fino a ${ROAD_CUSTOM_MARKERS_MAX}`}
           action={
             <button
               type="button"
               disabled={!items || full}
               onClick={() => openPanel({ kind: "add" })}
               data-testid="road-custom-add"
-              className="inline-flex h-12 shrink-0 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border border-[#222222] bg-white px-5 text-[16px] font-semibold text-[#222222] transition-[background-color,transform,opacity] duration-150 hover:bg-[#f7f7f7] active:scale-[0.98] disabled:cursor-default disabled:border-[#dddddd] disabled:text-[#b0b0b0] disabled:hover:bg-white disabled:active:scale-100"
+              className={buttonVariants({ variant: "secondary", size: "sm" })}
             >
               <IcoPlus size={16} />
               Aggiungi
@@ -294,7 +291,7 @@ export function RoadSettingsPane() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={CUSTOM_MARKER_SYMBOL} alt="" className="size-10 shrink-0 object-contain" draggable={false} />
-            <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-[#222222]">{item.label}</span>
+            <span className="min-w-0 flex-1 truncate text-[16px] leading-5 text-ink">{item.label}</span>
             <RowLink onClick={() => openPanel({ kind: "rename", id: item.id })} disabled={removing === item.id}>
               Rinomina
             </RowLink>
@@ -315,23 +312,6 @@ export function RoadSettingsPane() {
             </button>
           </div>
         ))}
-      </section>
-
-      {/* ── Percorsi d'esame (REG-716): contenuti di Road, qui solo la strada ── */}
-      <section className="mt-6 border-t border-[#ebebeb]">
-        <SettingRow
-          title="Percorsi d'esame"
-          sub="Si disegnano e si modificano in Road."
-          right={
-            <Link
-              href={`/${locale}/user/autoscuole/road?view=routes`}
-              data-testid="road-settings-exam-routes-link"
-              className="shrink-0 whitespace-nowrap text-[16px] font-semibold text-[#222222] underline decoration-1 underline-offset-2 transition-[text-decoration-thickness] hover:decoration-2"
-            >
-              Apri in Road
-            </Link>
-          }
-        />
       </section>
 
       <Menu open={menuOpen} onClose={() => setMenuOpen(false)} anchor={menuAnchor}>
@@ -357,7 +337,7 @@ export function RoadSettingsPane() {
         }
       >
         <div>
-          <PanelTitle title={panelTitle.title} sub={panelTitle.sub} />
+          <PanelTitle title={panelTitle.title} />
           {view.kind === "early" ? (
             <div role="radiogroup" aria-label="Guide partite in anticipo" className="mt-4">
               <RadioRow
@@ -406,6 +386,7 @@ export function RoadSettingsPane() {
         </div>
       </SettingsSidePanel>
     </div>
+    </Reveal>
   );
 }
 
@@ -430,7 +411,7 @@ function PlanToggle({
       {saving ? <LoadingDots /> : null}
       <div data-testid={testId}>
         {plan ? (
-          <InlineToggle checked={plan[k]} onChange={onToggle} disabled={disabled || saving} size="lg" />
+          <Toggle checked={plan[k]} onChange={onToggle} disabled={disabled || saving} />
         ) : (
           <SkBlock className="h-[26px] w-11 !rounded-full" />
         )}

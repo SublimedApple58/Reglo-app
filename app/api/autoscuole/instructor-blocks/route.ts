@@ -36,6 +36,8 @@ export async function GET(request: Request) {
           : {}),
       },
       orderBy: { startsAt: "asc" },
+      // REG-1006: argomento della lezione teorica = capitolo (numero per l'icona).
+      include: { chapter: { select: { id: true, chapterNumber: true, description: true } } },
     });
 
     return NextResponse.json({ success: true, data: blocks });

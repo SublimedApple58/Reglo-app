@@ -1,11 +1,15 @@
 import { prisma } from "@/db/prisma";
 import { getAutoscuolaSettingsForCompany } from "@/lib/actions/autoscuole-settings.actions";
-import { isBookingBlockActive } from "@/lib/autoscuole/booking-block";
+import { resolveStudentBookingPause, STUDENT_BOOKING_PAUSE_SELECT } from "@/lib/autoscuole/student-booking-pause";
 import { vehicleServesLicense } from "@/lib/autoscuole/license";
 import {
   loadLocationAssignmentContext,
   studentCanTakeLocation,
 } from "@/lib/autoscuole/location-booking";
+import { ANY_EXAM_TYPES } from "@/lib/autoscuole/exam-kind";
+import { buildCompanyBookingDefaults, resolveEffectiveBookingSettings } from "@/lib/autoscuole/instructor-clusters";
+import { buildStudentTakeBlockChecker } from "@/lib/autoscuole/student-weekly-limit";
+import { getCachedCompanyServiceLimits } from "@/lib/autoscuole/cached-service";
 
 /**
  * Le guide di Passaguida che un allievo vede in «Prendi»: UNA sola regola per
@@ -70,15 +74,17 @@ export async function listSwapOffersVisibleTo(params: {
       assignedInstructor: { select: { autonomousMode: true } },
       licenseCategory: true,
       transmission: true,
-      bookingBlocked: true,
-      bookingBlockUntil: true,
+      ...STUDENT_BOOKING_PAUSE_SELECT,
+      weeklyBookingLimitExempt: true,
     },
   });
   if (!viewerMember) return [];
 
-  // Allievo con prenotazioni bloccate dal titolare: non può prendere guide
-  // (vedi respondSwapOffer). Un blocco a tempo scaduto (REG-442) non conta.
-  if (isBookingBlockActive(viewerMember)) return [];
+  // Allievo in pausa (segreteria o debito): non può prendere guide (vedi
+  // respondSwapOffer). Stessa regola della conferma (REG-1007,
+  // `resolveStudentBookingPause`): pausa a tempo scaduta rilasciata, pausa per
+  // debito riallineata al debito di adesso.
+  if ((await resolveStudentBookingPause({ companyId, studentId, member: viewerMember })).paused) return [];
 
   // Allievo in un gruppo autonomo: solo le guide cedute dai compagni del gruppo.
   const viewerClusterInstructorId =
@@ -108,7 +114,7 @@ export async function listSwapOffersVisibleTo(params: {
         // Posti delle guide di gruppo ed esami non si cedono: nascondi anche le
         // offerte vecchie nate prima del controllo in createSwapOffer.
         groupLessonId: null,
-        type: { notIn: ["group_lesson", "esame"] },
+        type: { notIn: ["group_lesson", ...ANY_EXAM_TYPES] },
       },
     },
     include: {
@@ -155,6 +161,19 @@ export async function listSwapOffersVisibleTo(params: {
   });
   const viewerScope = locationCtx.students.get(studentId)?.scope ?? null;
 
+  // REG-1007 punto 6: niente guide che `respondSwapOffer` rifiuterebbe
+  // (settimana piena, crediti che non coprono la durata).
+  const limits = await getCachedCompanyServiceLimits(companyId);
+  const takeBlock = await buildStudentTakeBlockChecker({
+    companyId,
+    studentId,
+    limits,
+    settings: await resolveEffectiveBookingSettings(companyId, studentId, buildCompanyBookingDefaults(limits)),
+    from: new Date(Math.min(...offers.map((o) => o.appointment.startsAt.getTime()))),
+    to: new Date(Math.max(...offers.map((o) => o.appointment.startsAt.getTime()))),
+    weeklyBookingLimitExempt: viewerMember.weeklyBookingLimitExempt === true,
+  });
+
   return offers
     .filter((offer) => !offer.responses.length)
     .filter(
@@ -163,6 +182,7 @@ export async function listSwapOffersVisibleTo(params: {
         studentCanTakeLocation(viewerScope, offer.appointment.locationId, locationCtx.defaultLocationId),
     )
     .filter((offer) => !overlaps(studentAppointments, offer.appointment.startsAt, offer.appointment.endsAt))
+    .filter((offer) => takeBlock(offer.appointment.startsAt, offer.appointment.endsAt) === null)
     .filter(
       (offer) =>
         !settings.vehiclesEnabled ||

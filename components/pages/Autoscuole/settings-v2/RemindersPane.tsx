@@ -17,7 +17,7 @@ import {
   Stepper,
   TIME_FIELD,
 } from "@/components/pages/Autoscuole/settings-v2/atoms";
-import { InlineToggle } from "@/components/ui/inline-toggle";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { SuccessOverlay } from "@/components/ui/success-overlay";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
@@ -68,7 +68,7 @@ const REMINDER_TABS = (
 ).map((tab) => ({ ...tab, testId: `reminders-tab-${tab.key}` }));
 const REMINDER_TAB_KEYS = REMINDER_TABS.map((tab) => tab.key);
 
-type WhenKind = "student-minutes" | "instructor-minutes" | "morning" | "day-before";
+type WhenKind = "student-minutes" | "instructor-minutes" | "morning" | "day-before" | "two-days-before";
 type Message = {
   key: MessageChannelKey;
   title: string;
@@ -84,13 +84,14 @@ const STUDENT_REMINDERS: Message[] = [
   { key: "appointment_reminder_student", title: "Prima della guida", panelSub: "Il promemoria all'allievo prima di ogni guida.", reminder: true, when: "student-minutes" },
   { key: "morning_reminder_student", title: "La mattina della guida", panelSub: "Il promemoria all'allievo la mattina della guida.", reminder: true, when: "morning" },
   { key: "day_before_reminder_student", title: "Il giorno prima", panelSub: "Il promemoria all'allievo il giorno prima della guida.", reminder: true, when: "day-before" },
+  { key: "two_days_before_reminder_student", title: "Due giorni prima", panelSub: "Il promemoria all'allievo due giorni prima della guida.", reminder: true, when: "two-days-before" },
 ];
 const STUDENT_NOTICES: Message[] = [
   { key: "appointment_created", title: "Guida fissata", panelSub: "Più guide fissate di fila arrivano in un messaggio solo." },
   { key: "appointment_cancelled", title: "Guida annullata", panelSub: "L'avviso all'allievo quando una sua guida viene annullata." },
   { key: "appointment_rescheduled", title: "Guida spostata", panelSub: "Anche negli scambi di guida tra due allievi.", note: "anche negli scambi tra allievi" },
   { key: "appointment_location_changed", title: "Cambio di luogo", panelSub: "L'avviso all'allievo quando cambia il luogo della guida." },
-  { key: "exam_scheduled", title: "Esame fissato", panelSub: "L'avviso all'allievo quando gli viene fissato l'esame." },
+  { key: "exam_scheduled", title: "Esame fissato", panelSub: "L'avviso all'allievo quando gli viene fissato un esame, di teoria o di guida." },
 ];
 const INSTRUCTOR_MESSAGES: Message[] = [
   { key: "appointment_reminder_instructor", title: "Prima della guida", panelSub: "Il promemoria all'istruttore prima di ogni sua guida.", reminder: true, when: "instructor-minutes" },
@@ -122,6 +123,7 @@ export type RemindersPaneProps = {
   studentReminderMinutes: string;
   studentReminderMorningTime: string;
   studentReminderDayBeforeTime: string;
+  studentReminderTwoDaysBeforeTime: string;
   studentWelcomeWhatsappTemplate: string;
   saveStudentWelcomeWhatsappTemplate: (next: string | null) => Promise<boolean>;
   instructorReminderMinutes: string;
@@ -134,6 +136,7 @@ export type RemindersPaneProps = {
     instructorReminderMinutes?: number;
     studentReminderMorningTime?: string;
     studentReminderDayBeforeTime?: string;
+    studentReminderTwoDaysBeforeTime?: string;
     studentReminderChannels?: ChannelValue[];
   }) => Promise<void>;
   emptySlotNotificationEnabled: boolean;
@@ -149,6 +152,7 @@ export function RemindersPane({
   studentReminderMinutes,
   studentReminderMorningTime,
   studentReminderDayBeforeTime,
+  studentReminderTwoDaysBeforeTime,
   studentWelcomeWhatsappTemplate,
   saveStudentWelcomeWhatsappTemplate,
   instructorReminderMinutes,
@@ -182,6 +186,7 @@ export function RemindersPane({
     if (kind === "instructor-minutes") return { minutes: Number(instructorReminderMinutes) || 60, time: "" };
     if (kind === "morning") return { minutes: 0, time: studentReminderMorningTime };
     if (kind === "day-before") return { minutes: 0, time: studentReminderDayBeforeTime };
+    if (kind === "two-days-before") return { minutes: 0, time: studentReminderTwoDaysBeforeTime };
     return { minutes: 0, time: "" };
   };
   const whenText = (kind: WhenKind | undefined) => {
@@ -235,6 +240,7 @@ export function RemindersPane({
       if (shown.when === "instructor-minutes") await updateReminderSettings({ instructorReminderMinutes: draft.minutes });
       if (shown.when === "morning") await updateReminderSettings({ studentReminderMorningTime: draft.time });
       if (shown.when === "day-before") await updateReminderSettings({ studentReminderDayBeforeTime: draft.time });
+      if (shown.when === "two-days-before") await updateReminderSettings({ studentReminderTwoDaysBeforeTime: draft.time });
     }
     if (!sameChannels(nextChannels, current)) await updateMessageChannels(shown.key, nextChannels);
     setSaving(false);
@@ -265,7 +271,7 @@ export function RemindersPane({
     <div data-testid="reminders-pane">
       <UnderlineTabs
         size="lg"
-        className="mb-2 -mx-6 px-6 sm:mx-0 sm:px-0"
+        className="mb-8 -mx-6 px-6 sm:mx-0 sm:px-0"
         items={REMINDER_TABS}
         value={tab}
         onChange={setTab}
@@ -309,7 +315,6 @@ export function RemindersPane({
         />
         <SettingRow
           title="Comunicato"
-          sub="Un messaggio a tutti gli allievi o a un gruppo, quando serve."
           right={
             <span data-testid="comunicato-shortcut">
               <RowLink onClick={() => setComunicatoOpen(true)}>Scrivi</RowLink>
@@ -340,8 +345,7 @@ export function RemindersPane({
             <SettingRow
               title={shown.reminder ? "Promemoria attivo" : "Avviso attivo"}
               right={
-                <InlineToggle
-                  size="lg"
+                <Toggle
                   checked={draft.active}
                   onChange={() =>
                     setDraft((d) =>
@@ -449,8 +453,7 @@ function EmptySlotRow({
     <SettingRow
       testId="empty-slot-row"
       title="Posti liberi per domani"
-      sub="La sera prima, se ci sono guide libere."
-      right={<InlineToggle size="lg" checked={enabled} onChange={() => setEnabled((prev) => !prev)} />}
+      right={<Toggle checked={enabled} onChange={() => setEnabled((prev) => !prev)} />}
     >
       <SuccessOverlay
         open={sentOverlay}
@@ -634,7 +637,7 @@ function WelcomeRow({
                 // Il campo non perde il fuoco: cursore intatto.
                 onMouseDown={(e) => e.preventDefault()}
                 onClick={() => insert(p.token)}
-                className="min-h-8 cursor-pointer text-[#222222] underline underline-offset-2 transition-transform duration-150 active:scale-[0.97]"
+                className="inline-flex h-8 cursor-pointer items-center rounded-[10px] bg-[#f2f2f2] px-3 text-[14px] font-semibold text-[#222222] transition-[background-color,transform] duration-150 hover:bg-[#e8e8e8] active:scale-[0.97]"
               >
                 {p.token === "{autoscuola}" && consortium ? "Consorzio" : p.short}
               </button>

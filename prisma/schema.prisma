@@ -209,6 +209,8 @@ model User {
   supportMessages                      SupportMessage[]
   productFeedback                      ProductFeedback[]
   autoscuolaFormerStudents             AutoscuolaFormerStudent[]
+  autoscuolaTheoryAttendances          AutoscuolaTheoryAttendance[]
+  autoscuolaTheoryRsvps                AutoscuolaTheoryRsvp[]
 
   @@index([phone])
   @@index([taxCode], map: "user_tax_code_idx")
@@ -334,6 +336,8 @@ model Company {
   autoscuolaAppointments               AutoscuolaAppointment[]
   autoscuolaInstructors                AutoscuolaInstructor[]
   autoscuolaInstructorBlocks           AutoscuolaInstructorBlock[]
+  autoscuolaTheoryAttendances          AutoscuolaTheoryAttendance[]
+  autoscuolaTheoryRsvps                AutoscuolaTheoryRsvp[]
   autoscuolaVehicles                   AutoscuolaVehicle[]
   autoscuolaAvailabilitySlots          AutoscuolaAvailabilitySlot[]
   autoscuolaWeeklyAvailabilities       AutoscuolaWeeklyAvailability[]
@@ -421,10 +425,17 @@ model AutoscuolaNotification {
   /// { requestId, schoolName, vehicleName }). I campi snapshot sopra restano la
   /// via primaria per i kind legacy.
   meta           Json?
+  /// Solo «Da fare» (kind gestionale_todo): la chiave della cosa ancora aperta.
+  /// Unica per autoscuola; torna null quando si risolve, così può riaprirsi.
+  dedupeKey      String?
+  resolvedAt     DateTime? @db.Timestamp(6)
+  /// «Cancella tutte» su una cosa ancora aperta: nascosta, non cancellata, sennò rinascerebbe.
+  hiddenAt       DateTime? @db.Timestamp(6)
   createdAt      DateTime  @default(now()) @db.Timestamp(6)
 
   company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
 
+  @@unique([companyId, dedupeKey])
   @@index([companyId, createdAt])
   @@index([companyId, readAt])
 }
@@ -561,6 +572,12 @@ model CompanyMember {
   dossierRevokedAt               DateTime?              @db.Timestamp(6)
   dossierRevokedById             String?                @db.Uuid
   dossierRevokeNote              String?
+  /// Piano gestionale/012 — «Attiva il fascicolo» per un già iscritto con la
+  /// scelta «non disturbarli»: da qui il fascicolo vale per lui come per gli
+  /// altri (il cancello resta aperto). Null = non attivato. Si svuota con
+  /// «Disattiva il fascicolo».
+  dossierActivatedAt             DateTime?              @db.Timestamp(6)
+  dossierActivatedById           String?                @db.Uuid
   createdAt                      DateTime               @default(now()) @db.Timestamp(6)
   updatedAt                      DateTime               @updatedAt
 
@@ -1365,23 +1382,86 @@ model AutoscuolaInstructor {
 }
 
 model AutoscuolaInstructorBlock {
-  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  companyId         String   @db.Uuid
-  instructorId      String   @db.Uuid
-  startsAt          DateTime @db.Timestamp(6)
-  endsAt            DateTime @db.Timestamp(6)
+  id                String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId         String    @db.Uuid
+  instructorId      String    @db.Uuid
+  startsAt          DateTime  @db.Timestamp(6)
+  endsAt            DateTime  @db.Timestamp(6)
   reason            String?
   description       String?
-  recurrenceGroupId String?  @db.Uuid
-  createdAt         DateTime @default(now()) @db.Timestamp(6)
-  updatedAt         DateTime @updatedAt
+  recurrenceGroupId String?   @db.Uuid
+  /// REG-1006: primo giro (tema dell'Aula), sostituito da `chapterId`: non più scritto né letto.
+  topicId           String?   @db.Uuid
+  /// REG-1006: argomento della lezione = CAPITOLO ministeriale (solo `reason = "theory_lesson"`), facoltativo.
+  chapterId         String?   @db.Uuid
+  /// Lezioni v2: `chosen` (argomento scelto in agenda) | `live` (preso da Aula). Null = non ancora deciso.
+  topicSource       String?
+  /// Lezioni v2: secondi passati su ogni capitolo in Aula, `{ chapterId: secondi }`, copiati a «Termina».
+  chapterSecs       Json?
+  /// Lezioni v2: capitoli e temi trattati in Aula `[{ chapterId, number, title, secs, slides, topics: [{ slug, title, slides }] }]`, scritti a «Termina».
+  aulaTopics        Json?
+  /// Lezioni v2: `aula` = lezione avviata al volo da Aula (niente promemoria, a «Termina» la fine diventa quella vera).
+  origin            String?
+  /// Lezioni v2: quando la lezione è stata avviata e terminata in Aula.
+  aulaStartedAt     DateTime? @db.Timestamp(6)
+  aulaEndedAt       DateTime? @db.Timestamp(6)
+  /// Lezioni v2: quando è stato salvato l'appello (anche con zero presenti, che non lascia righe).
+  attendanceTakenAt DateTime? @db.Timestamp(6)
+  createdAt         DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt         DateTime  @updatedAt
 
-  company    Company              @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  instructor AutoscuolaInstructor @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  company      Company                      @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  instructor   AutoscuolaInstructor         @relation(fields: [instructorId], references: [id], onDelete: Cascade)
+  topic        QuizTheoryTopic?             @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  chapter      QuizChapter?                 @relation(fields: [chapterId], references: [id], onDelete: SetNull)
+  attendance   AutoscuolaTheoryAttendance[]
+  rsvps        AutoscuolaTheoryRsvp[]
+  quizSessions QuizSession[]
 
   @@index([companyId, instructorId, startsAt])
   @@index([instructorId, startsAt])
   @@index([recurrenceGroupId])
+  @@index([topicId])
+  @@index([chapterId])
+}
+
+/// REG-1004 — presenze degli allievi a una lezione teorica (blocco `reason = "theory_lesson"`).
+/// `status`: `present` (confermata) | `proposed` (dal QR del quiz in Aula, da confermare: non conta).
+/// `source`: `manual` | `aula_qr`. Chi ha segnato e quando: `markedByUserId` / `markedAt`.
+model AutoscuolaTheoryAttendance {
+  id             String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId      String    @db.Uuid
+  blockId        String    @db.Uuid
+  studentId      String    @db.Uuid
+  status         String
+  source         String
+  markedByUserId String?   @db.Uuid
+  markedAt       DateTime? @db.Timestamp(6)
+  createdAt      DateTime  @default(now()) @db.Timestamp(6)
+  updatedAt      DateTime  @updatedAt
+
+  company Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  block   AutoscuolaInstructorBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  student User                      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([blockId, studentId])
+  @@index([companyId, studentId])
+}
+
+/// Lezioni v2 — «Ci sarò» dell'allievo a una lezione teorica. Distinto dalla presenza: niente stati misti.
+model AutoscuolaTheoryRsvp {
+  id        String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId String   @db.Uuid
+  blockId   String   @db.Uuid
+  studentId String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamp(6)
+
+  company Company                   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  block   AutoscuolaInstructorBlock @relation(fields: [blockId], references: [id], onDelete: Cascade)
+  student User                      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+
+  @@unique([blockId, studentId])
+  @@index([companyId, studentId])
 }
 
 model AutoscuolaVehicle {
@@ -2158,6 +2238,8 @@ model AutoscuolaMessageLog {
   /// … Per i messaggi da regola resta null, la regola dice già tutto.
   kind              String?
   appointmentId     String?  @db.Uuid
+  /// Lezioni v2: lezione teorica del messaggio (anti-doppioni dei promemoria, `kind + blockId + studentId`).
+  blockId           String?  @db.Uuid
   studentId         String?  @db.Uuid
   channel           String
   recipient         String
@@ -2180,6 +2262,7 @@ model AutoscuolaMessageLog {
   @@index([companyId, sentAt(sort: Desc)])
   @@index([ruleId])
   @@index([appointmentId])
+  @@index([blockId, kind, studentId])
 }
 
 model AutoscuolaStudentWeeklyAbsence {
@@ -2204,11 +2287,12 @@ model QuizChapter {
   description   String
   createdAt     DateTime @default(now()) @db.Timestamp(6)
 
-  questions    QuizQuestion[]
-  sessions     QuizSession[]
-  schede       QuizScheda[]
-  arguments    QuizArgument[]
-  theoryTopics QuizTheoryTopic[]
+  questions     QuizQuestion[]
+  sessions      QuizSession[]
+  schede        QuizScheda[]
+  arguments     QuizArgument[]
+  theoryTopics  QuizTheoryTopic[]
+  theoryLessons AutoscuolaInstructorBlock[]
 }
 
 model QuizScheda {
@@ -2313,15 +2397,18 @@ model QuizSession {
   startedAt      DateTime        @default(now()) @db.Timestamp(6)
   completedAt    DateTime?       @db.Timestamp(6)
   timeLimitSec   Int?
+  /// Lezioni v2: lezione teorica in cui è nato il quiz di Aula (null = abbinamento per orario di prima).
+  blockId        String?         @db.Uuid
   createdAt      DateTime        @default(now()) @db.Timestamp(6)
   updatedAt      DateTime        @updatedAt
 
-  company Company          @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  student User?            @relation(fields: [studentId], references: [id], onDelete: Restrict)
-  station QuizStation?     @relation(fields: [stationId], references: [id], onDelete: SetNull)
-  chapter QuizChapter?     @relation(fields: [chapterId], references: [id])
-  scheda  QuizScheda?      @relation(fields: [schedaId], references: [id])
-  topic   QuizTheoryTopic? @relation(fields: [topicId], references: [id], onDelete: SetNull)
+  block   AutoscuolaInstructorBlock? @relation(fields: [blockId], references: [id], onDelete: SetNull)
+  company Company                    @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  student User?                      @relation(fields: [studentId], references: [id], onDelete: Restrict)
+  station QuizStation?               @relation(fields: [stationId], references: [id], onDelete: SetNull)
+  chapter QuizChapter?               @relation(fields: [chapterId], references: [id])
+  scheda  QuizScheda?                @relation(fields: [schedaId], references: [id])
+  topic   QuizTheoryTopic?           @relation(fields: [topicId], references: [id], onDelete: SetNull)
   answers QuizAnswer[]
 
   @@index([companyId, studentId])
@@ -2330,6 +2417,7 @@ model QuizSession {
   @@index([studentId, status])
   @@index([stationId])
   @@index([topicId])
+  @@index([blockId])
 }
 
 /// REG-975 — Sala quiz: un PC dell'autoscuola legato per sempre all'autoscuola
@@ -3583,7 +3671,8 @@ model AutoscuolaDossierRedo {
   /// Codici dei motivi rapidi scelti.
   reasons       String[]
   note          String?
-  /// Impronta del contenuto della voce al momento della richiesta.
+  /// Impronta del contenuto della voce al momento della richiesta. Vuota = la
+  /// voce non c'era: è una richiesta «da caricare» (piano gestionale/012).
   snapshot      String
   requestedById String?   @db.Uuid
   requestedAt   DateTime  @default(now()) @db.Timestamp(6)
@@ -3656,12 +3745,13 @@ model QuizTheoryTopic {
   createdAt          DateTime            @default(now()) @db.Timestamp(6)
   updatedAt          DateTime            @updatedAt
 
-  chapter          QuizChapter              @relation(fields: [chapterId], references: [id])
-  publishedVersion QuizTheoryVersion?       @relation("QuizTheoryTopicPublished", fields: [publishedVersionId], references: [id], onDelete: SetNull)
-  versions         QuizTheoryVersion[]      @relation("QuizTheoryTopicVersions")
+  chapter          QuizChapter                 @relation(fields: [chapterId], references: [id])
+  publishedVersion QuizTheoryVersion?          @relation("QuizTheoryTopicPublished", fields: [publishedVersionId], references: [id], onDelete: SetNull)
+  versions         QuizTheoryVersion[]         @relation("QuizTheoryTopicVersions")
   arguments        QuizArgument[]
   companyCopies    QuizTheoryCompanyTopic[]
   quizSessions     QuizSession[]
+  theoryLessons    AutoscuolaInstructorBlock[]
 
   @@unique([chapterId, slug])
   @@index([chapterId, order])

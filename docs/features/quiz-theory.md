@@ -52,6 +52,17 @@ Quiz ministeriali per la teoria della patente. Pool globale di domande condiviso
 | `components/pages/QuizStats/QuizStudentStatsPage.tsx` | Tabella statistiche studenti |
 | `components/Layout/AppSidebar.tsx` | Link "Quiz Patente" nella sidebar |
 
+## Prove che contano (REG-1008, 28/12/2026)
+
+Una prova conta (contatori `QuizStudentQuestionStat`, prontezza, progressi per capitolo, «Ripassa gli errori», storico) **solo se si chiude `completed`**: consegnata/finita con `completeQuiz` o chiusa per troppi errori da `answerQuiz` (`auto_failed`). Abbandonate (`abandoned`) e lasciate a metà (`in_progress`) non contano da nessuna parte. Vale da 28/12/2026 in poi: nessun ricalcolo dei dati vecchi.
+
+- `answerQuiz` scrive solo `QuizAnswer` e i conti della sessione, mai i contatori per domanda; invalida la cache solo quando chiude la sessione per troppi errori.
+- `applySessionStats(tx, sessionId)` (privata in `quiz-service.ts`): alla chiusura, nella stessa transazione, un upsert per domanda con l'ultima risposta data (`answeredAt` più recente). Anonimi della sala quiz: niente.
+- `completeQuiz` e l'auto-fail chiudono con `updateMany({ id, status: "in_progress" })`: con due consegne contemporanee ne passa una («Sessione già completata.»), contatori una volta sola.
+- `quizStudentStats` legge solo sessioni `completed` (`totalSessions`, `recentSessions`, esami); `recentSessions[].chapter` = `{ id, chapterNumber } | null` per SCHEDA e CHAPTER (additivo).
+- «Ricomincia» di una scheda di capitolo nell'app = `abandon` della sessione a metà + `startChapterScheda` (sessione nuova). Il quiz in Aula (`lib/aula/live-history.ts`) non cambia.
+- Test: `tests/integration/autoscuole/reg1008-abandoned-quiz.test.ts`.
+
 ## Quiz Engine
 
 ### Exam (30 domande, 20 min, max 3 errori)

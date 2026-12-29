@@ -14,14 +14,17 @@ import { SegmentedControl } from "@/components/ui/segmented-control";
 import { matchesPersonSearch } from "@/lib/autoscuole/people-search";
 import {
   AGENDA_COLOR_EXCEPTIONS,
+  DEFAULT_AUTOMATIC_MARKER_COLOR,
   DURATION_COLOR_ENTRIES,
   licenseLegendEntries,
 } from "@/lib/autoscuole/agenda-color-criterion";
+import { vividColor } from "@/lib/autoscuole/instructor-colors";
 import type { AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
-import { Btn, Check, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, styles as s } from "./kit";
+import { Btn, Check, IcoDown, IconBtn, Menu, MenuItem, MenuSep, Sheet, Switch, TextLink, TipIconBtn, styles as s } from "./kit";
 import { FilterChecklist, FilterDialog, FilterMenuButton, type FilterEntry } from "./filter-menu";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { TIME_FIELD } from "@/components/pages/Autoscuole/settings-v2/atoms";
+import { HOUR_LEVELS, HOUR_PX, nearestLevel, nextLevel } from "./agenda-cache";
 import { hm, type GridBlock, type WeekModel } from "./model";
 import type { AgendaSettings } from "./use-agenda-data";
 import type { Boot } from "./panel-kit";
@@ -40,6 +43,10 @@ export type Filters = {
   startHour: number;
   endHour: number;
   zoom: number;
+  /** Dentro i blocchi (Vista). Assente = default dell'autoscuola. */
+  blockVeh?: boolean;
+  blockPeople?: boolean;
+  blockNotes?: boolean;
 };
 export const DEFAULT_FILTERS: Filters = {
   offIns: [],
@@ -73,7 +80,11 @@ export function readFilters(): Filters {
       days: days.length ? days : DEFAULT_FILTERS.days,
       startHour: sh,
       endHour: eh,
-      zoom: typeof p.zoom === "number" && p.zoom >= 0.6 && p.zoom <= 1.6 ? p.zoom : 1,
+      // sempre su un livello: le percentuali salvate prima dei livelli vanno al più vicino
+      zoom: typeof p.zoom === "number" && p.zoom >= 0.6 && p.zoom <= 1.6 ? nearestLevel(p.zoom * HOUR_PX) / HOUR_PX : 1,
+      blockVeh: typeof p.blockVeh === "boolean" ? p.blockVeh : undefined,
+      blockPeople: typeof p.blockPeople === "boolean" ? p.blockPeople : undefined,
+      blockNotes: typeof p.blockNotes === "boolean" ? p.blockNotes : undefined,
     };
   } catch {
     return DEFAULT_FILTERS;
@@ -85,6 +96,11 @@ export function saveFilters(f: Filters) {
   } catch {
     /* navigazione privata: i filtri valgono finché resti nella pagina */
   }
+}
+
+/** Righe in più nei blocchi (maschera per la griglia): la scelta dell'utente, altrimenti il default dell'autoscuola. */
+export function blockDetailsMask(f: Filters, autoscuolaDefault: boolean, vehicleDefault: boolean) {
+  return ((f.blockVeh ?? vehicleDefault) ? 1 : 0) | ((f.blockPeople ?? autoscuolaDefault) ? 2 : 0) | ((f.blockNotes ?? autoscuolaDefault) ? 4 : 0);
 }
 
 /** Voci del filtro Tipo: le guide per tipo, poi esami, gruppi, eventi. */
@@ -202,23 +218,29 @@ export function AgendaFilters({
   instructors,
   vehicles,
   countFor,
+  blockDefault = false,
+  vehicleDefault = false,
 }: {
   value: Filters;
   onChange: (f: Filters) => void;
-  instructors: { id: string; name: string }[];
+  instructors: { id: string; name: string; color?: string | null }[];
   vehicles: { id: string; name: string }[];
   countFor: (f: Filters) => number;
+  /** Default dell'autoscuola per le righe dentro i blocchi. */
+  blockDefault?: boolean;
+  /** Veicolo nei blocchi: anche «Veicolo nei blocchi» di Aspetto lo accende. */
+  vehicleDefault?: boolean;
 }) {
   const [open, setOpen] = React.useState<FilterKey | null>(null);
   const [shownKey, setShownKey] = React.useState<FilterKey>("ins");
   const [draft, setDraft] = React.useState<Filters>(value);
   const f = value;
 
-  const insOpts = instructors.map((i) => ({ value: i.id, label: i.name, face: true }));
+  const insOpts = instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }));
   const vehOpts = vehicles.map((v) => ({ value: v.id, label: v.name }));
   const typeOpts = TYPE_FILTERS.map((t) => ({ value: t.label, label: t.label }));
   const stateOpts = STATE_FILTERS.map((t) => ({ value: t.label, label: t.label }));
-  const optsOf: Record<ListKey, { value: string; label: string; face?: boolean }[]> = {
+  const optsOf: Record<ListKey, { value: string; label: string; face?: boolean; color?: string | null }[]> = {
     offIns: insOpts,
     offVeh: vehOpts,
     offTypes: typeOpts,
@@ -275,14 +297,17 @@ export function AgendaFilters({
       ? draft.weekMode === DEFAULT_FILTERS.weekMode &&
         draft.days.join() === DEFAULT_FILTERS.days.join() &&
         draft.startHour === DEFAULT_FILTERS.startHour &&
-        draft.endHour === DEFAULT_FILTERS.endHour
+        draft.endHour === DEFAULT_FILTERS.endHour &&
+        draft.blockVeh === undefined &&
+        draft.blockPeople === undefined &&
+        draft.blockNotes === undefined
       : k === "state"
         ? !draft.offStates.length && draft.cancelled
         : !draft[listOf[k]].length;
   const reset = () =>
     setDraft((d) =>
       k === "view"
-        ? { ...d, weekMode: DEFAULT_FILTERS.weekMode, days: DEFAULT_FILTERS.days, startHour: DEFAULT_FILTERS.startHour, endHour: DEFAULT_FILTERS.endHour }
+        ? { ...d, weekMode: DEFAULT_FILTERS.weekMode, days: DEFAULT_FILTERS.days, startHour: DEFAULT_FILTERS.startHour, endHour: DEFAULT_FILTERS.endHour, blockVeh: undefined, blockPeople: undefined, blockNotes: undefined }
         : k === "state"
           ? { ...d, offStates: [], cancelled: true }
           : { ...d, [listOf[k]]: [] },
@@ -290,7 +315,7 @@ export function AgendaFilters({
 
   return (
     <>
-      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onChange({ ...DEFAULT_FILTERS, zoom: f.zoom, weekMode: f.weekMode, days: f.days, startHour: f.startHour, endHour: f.endHour })} />
+      <FilterMenuButton entries={entries} onPick={pick} onClearAll={() => onChange({ ...DEFAULT_FILTERS, zoom: f.zoom, weekMode: f.weekMode, days: f.days, startHour: f.startHour, endHour: f.endHour, blockVeh: f.blockVeh, blockPeople: f.blockPeople, blockNotes: f.blockNotes })} />
       <FilterDialog
         open={open !== null}
         onClose={() => setOpen(null)}
@@ -353,6 +378,20 @@ export function AgendaFilters({
               />
             </div>
             <p className={s.fhint}>Le guide fuori orario allargano comunque la griglia.</p>
+            <div className={s.fsub}>Dentro i blocchi</div>
+            <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              {vehicles.length > 0 && (
+                <Switch checked={draft.blockVeh ?? vehicleDefault} onChange={(v) => setDraft((d) => ({ ...d, blockVeh: v }))}>
+                  Veicolo delle guide
+                </Switch>
+              )}
+              <Switch checked={draft.blockPeople ?? blockDefault} onChange={(v) => setDraft((d) => ({ ...d, blockPeople: v }))}>
+                Allievi di gruppi ed esami
+              </Switch>
+              <Switch checked={draft.blockNotes ?? blockDefault} onChange={(v) => setDraft((d) => ({ ...d, blockNotes: v }))}>
+                Inizio delle note
+              </Switch>
+            </div>
           </div>
         ) : (
           <div>
@@ -400,11 +439,13 @@ export function AgendaMenu({
   onClose: () => void;
   anchor: React.RefObject<HTMLElement | null>;
   zoom: number;
-  onZoom: (z: number) => void;
+  /** Un livello su o giù: la griglia si anima da sé e poi salva. */
+  onZoom: (dir: 1 | -1) => void;
   onDayNote: () => void;
   onHoliday: () => void;
   onPrint: () => void;
   onLegend: () => void;
+  /** Solo per chi decide (titolare e admin). */
   onFullscreen: () => void;
   fullscreen: boolean;
 }) {
@@ -412,7 +453,14 @@ export function AgendaMenu({
     onClose();
     fn();
   };
-  const pct = Math.round(zoom * 100);
+  // il numero cambia al tocco, la preferenza arriva a griglia ferma
+  const [level, setLevel] = React.useState(() => nearestLevel(zoom * HOUR_PX));
+  React.useEffect(() => setLevel(nearestLevel(zoom * HOUR_PX)), [zoom]);
+  const pct = Math.round((level / HOUR_PX) * 100);
+  const step = (dir: 1 | -1) => () => {
+    setLevel(nextLevel(level, dir));
+    onZoom(dir);
+  };
   return (
     <Menu open={open} onClose={onClose} anchor={anchor}>
       <MenuItem icon={mIco(<path d="M6 4h9l3 3v13H6zM9 10h6M9 14h6" />)} sub="Un promemoria in testa al giorno" onClick={go(onDayNote)}>
@@ -435,13 +483,13 @@ export function AgendaMenu({
         icon={mIco(<path d="M12 4v16M8 8l4-4 4 4M8 16l4 4 4-4" />)}
         trailing={
           <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-            <IconBtn label="Righe più basse" style={{ width: 36, height: 36 }} disabled={pct <= 60} onClick={() => onZoom(Math.max(0.6, Math.round((zoom - 0.1) * 10) / 10))}>
+            <IconBtn label="Righe più basse" style={{ width: 36, height: 36 }} disabled={level === HOUR_LEVELS[0]} onClick={step(-1)}>
               −
             </IconBtn>
             <span className={s.num} style={{ width: 44, textAlign: "center" }}>
               {pct}%
             </span>
-            <IconBtn label="Righe più alte" style={{ width: 36, height: 36 }} disabled={pct >= 160} onClick={() => onZoom(Math.min(1.6, Math.round((zoom + 0.1) * 10) / 10))}>
+            <IconBtn label="Righe più alte" style={{ width: 36, height: 36 }} disabled={level === HOUR_LEVELS[HOUR_LEVELS.length - 1]} onClick={step(1)}>
               +
             </IconBtn>
           </span>
@@ -464,7 +512,7 @@ export function LegendSheet({ open, onClose, settings }: { open: boolean; onClos
       ? licenseLegendEntries(overrides.patente).map((r) => ({ key: r.entry.key, label: r.label, hex: r.overrideHex ?? r.entry.bgHex }))
       : DURATION_COLOR_ENTRIES.map((e) => ({ key: e.key, label: e.label, hex: overrides.durata?.[e.key] ?? e.bgHex }));
   const exc = AGENDA_COLOR_EXCEPTIONS.filter((x) => x.criteria.includes(criterion) && exceptions[x.key]);
-  const sw = (hex: string) => <span className={s.swatch} style={{ background: hex }} />;
+  const sw = (hex: string) => <span className={s.swatch} style={{ background: vividColor(hex) }} />;
   return (
     <Sheet open={open} onClose={onClose}>
       <h2 className={s.stitle}>Legenda colori</h2>
@@ -485,6 +533,12 @@ export function LegendSheet({ open, onClose, settings }: { open: boolean; onClos
             </span>
           </div>
         ))}
+        {settings?.automaticLessonMarker && (
+          <div className={s.it} style={{ cursor: "default" }}>
+            <span className={s.swatch} style={{ background: "#fff", boxShadow: `inset 0 0 0 1.5px ${settings.automaticLessonMarkerColor ?? DEFAULT_AUTOMATIC_MARKER_COLOR}` }} />
+            <span className={s.grow}>Bordo: cambio automatico</span>
+          </div>
+        )}
       </div>
       <p className={s.who}>Criterio e colori si cambiano in Impostazioni → Aspetto.</p>
     </Sheet>
@@ -535,4 +589,83 @@ export function buildPrintData(args: {
     columns,
     totalCount: model.count,
   };
+}
+
+/* ── vista: agenda e periodo in un solo bottone (REG-1005, opzione A) ──────── */
+
+const ViewCheck = ({ on }: { on: boolean }) => (
+  <span className={s.vmCheck} aria-hidden>
+    {on && (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+    )}
+  </span>
+);
+
+/** Pallino lime degli impegni di oggi: lo stesso sul bottone e nel menu. */
+const TodayDot = ({ className, label }: { className?: string; label?: string }) => (
+  <span className={className ? `${s.vmDot} ${className}` : s.vmDot} aria-label={label} aria-hidden={label ? undefined : true} />
+);
+
+/**
+ * Al posto del segmentato «Giorno | Settimana»: un bottone grigio con la vista
+ * in corso e un menu con l'agenda (Istruttori / Impegni) e il periodo. Quando
+ * oggi c'è almeno un impegno e si guarda l'agenda degli istruttori, un pallino
+ * lime sull'angolo del bottone (sul grigio, mai sul testo); nel menu il numero
+ * accanto a «Impegni». Tutto dai dati già caricati.
+ */
+export function ViewMenu({
+  commitments,
+  period,
+  todayCount,
+  onMode,
+  onPeriod,
+}: {
+  commitments: boolean;
+  period: "day" | "week";
+  todayCount: number;
+  onMode: (commitments: boolean) => void;
+  onPeriod: (p: "day" | "week") => void;
+}) {
+  const [open, setOpen] = React.useState(false);
+  const ref = React.useRef<HTMLButtonElement>(null);
+  const periodLabel = period === "day" ? "Giorno" : "Settimana";
+  const pick = (fn: () => void) => () => {
+    setOpen(false);
+    fn();
+  };
+  const dot = !commitments && todayCount > 0;
+  return (
+    <>
+      <Btn ref={ref} className={s.vmBtn} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <span className={s.vmLabel}>
+          {commitments ? `Impegni · ${periodLabel}` : periodLabel}
+          <IcoDown />
+        </span>
+        {dot && <TodayDot className={s.vmDotCorner} label={todayCount === 1 ? "1 impegno oggi" : `${todayCount} impegni oggi`} />}
+      </Btn>
+      <Menu open={open} onClose={() => setOpen(false)} anchor={ref}>
+        <div className={s.vmHead}>Agenda</div>
+        <MenuItem trailing={<ViewCheck on={!commitments} />} sub="Guide, gruppi ed esami accompagnati" onClick={pick(() => onMode(false))}>
+          Istruttori
+        </MenuItem>
+        <MenuItem trailing={<ViewCheck on={commitments} />} sub="Esami senza accompagnatore, visite mediche" onClick={pick(() => onMode(true))}>
+          <span className={s.vmItem}>
+            Impegni
+            {todayCount > 0 && <span className={s.vmCount}>· {todayCount} oggi</span>}
+            {todayCount > 0 && <TodayDot />}
+          </span>
+        </MenuItem>
+        <MenuSep />
+        <div className={s.vmHead}>Periodo</div>
+        <MenuItem trailing={<ViewCheck on={period === "day"} />} onClick={pick(() => onPeriod("day"))}>
+          Giorno
+        </MenuItem>
+        <MenuItem trailing={<ViewCheck on={period === "week"} />} onClick={pick(() => onPeriod("week"))}>
+          Settimana
+        </MenuItem>
+      </Menu>
+    </>
+  );
 }

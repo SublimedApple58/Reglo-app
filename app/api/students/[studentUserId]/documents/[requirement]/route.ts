@@ -13,7 +13,9 @@ import {
 } from "@/lib/autoscuole/documents/service";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
-import { isDocumentKeyOf } from "@/lib/storage/document-files";
+import { documentsBucket, isDocumentKeyOf } from "@/lib/storage/document-files";
+import { ensureViewableKey } from "@/lib/storage/viewable-upload";
+import { syncTodoAfterChange } from "@/lib/autoscuole/fascicolo/todo-notifications";
 
 /**
  * REG-849 — scrive il documento di una voce (`identity`, `health_card`,
@@ -49,6 +51,7 @@ export async function PUT(request: Request, { params }: Params) {
   const { studentUserId, requirement: requirementParam } = await params;
   const access = await resolveStudentAccess(context.membership, studentUserId);
   if (!access.ok) return access.response;
+  syncTodoAfterChange(context.membership.companyId);
   if (!access.canWrite) return NextResponse.json({ error: "Solo lettura" }, { status: 403 });
 
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
@@ -75,6 +78,12 @@ export async function PUT(request: Request, { params }: Params) {
       return NextResponse.json({ error: "File non ancora caricato" }, { status: 409 });
     }
   }
+  // L'app carica direttamente su R2 e dichiara `image/jpeg` anche quando i byte
+  // sono HEIC (iPhone, dalla libreria): si collega il JPEG accanto, l'originale resta.
+  const viewable = async (key: string | null | undefined) =>
+    key ? ensureViewableKey({ key, bucket: documentsBucket() }) : key;
+  body.frontKey = await viewable(body.frontKey);
+  body.backKey = await viewable(body.backKey);
 
   const docs = await prisma.autoscuolaDocument.findMany({
     where: { companyId, studentId: access.studentId },

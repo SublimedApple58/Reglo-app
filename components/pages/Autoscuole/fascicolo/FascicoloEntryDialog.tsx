@@ -4,7 +4,7 @@
 
 import * as React from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { Plus } from "lucide-react";
+import { FileText, Plus } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 
 import { Button } from "@/components/ui/button";
@@ -20,11 +20,12 @@ import type {
   FascicoloUpload,
   FascicoloUploadSlot,
 } from "@/lib/autoscuole/fascicolo/staff-view";
+import { fileKindOfUrl } from "@/lib/files/file-kind";
 import { cn } from "@/lib/utils";
 
 import { requestFascicoloRedo, saveFascicoloEntry, withdrawFascicoloRedo } from "./fascicolo-save";
 import { FASCICOLO_EASE, fascicoloButtonClass, fascicoloRowButtonClass } from "./fascicolo-ui";
-import { UPLOAD_ACCEPT, uploadProblem, type FascicoloFiles } from "./fascicolo-upload";
+import { UPLOAD_ACCEPT, isHeicFile, uploadProblem, type FascicoloFiles } from "./fascicolo-upload";
 
 /**
  * REG-865 — la finestra del documento (anteprima w03): a sinistra l'immagine
@@ -154,7 +155,7 @@ export function EntryBody({
   // Le immagini scelte: restano qui finché non si preme «Salva».
   const [files, setFiles] = React.useState<FascicoloFiles>({});
   const hasFiles = Object.keys(files).length > 0;
-  const [mode, setMode] = React.useState<"data" | "redo">("data");
+  const [mode, setMode] = React.useState<"data" | "redo" | "ask">("data");
   const [withdrawing, setWithdrawing] = React.useState(false);
   const waitingRedo = entry.redo.length > 0;
 
@@ -231,23 +232,27 @@ export function EntryBody({
   })();
 
   return (
-    <div className={cn("grid gap-7", !isDataOnly(entry) && !inPanel && "md:grid-cols-[1.15fr_1fr]", inPanel && "gap-6")}>
+    <div
+      className={cn("grid gap-7", !isDataOnly(entry) && !inPanel && "md:grid-cols-[1.15fr_1fr]", inPanel && "gap-6")}
+      // Nel pannello della scheda l'immagine resta bassa: «Conferma» e «Chiedi di rifare» stanno sopra la piega a 1440×900.
+      style={inPanel ? ({ "--fasc-media-max": "220px" } as React.CSSProperties) : undefined}
+    >
       {inPanel ? (
         <div className="min-w-0">
           <h2 className="text-[28px] font-semibold leading-[34px] tracking-[-0.6px] text-[#222222]">
-            {mode === "redo" ? "Cosa non va?" : entry.title}
+            {mode === "redo" ? "Cosa non va?" : mode === "ask" ? "Chiedi di caricarla" : entry.title}
           </h2>
           <p className="mt-1.5 text-[17px] leading-6 text-[#6a6a6a]">
-            {mode === "redo" ? `${entry.title} · ${studentName}` : studentName}
+            {mode !== "data" ? `${entry.title} · ${studentName}` : studentName}
           </p>
         </div>
       ) : null}
-      {isDataOnly(entry) ? null : entry.uploads.length ? (
+      {isDataOnly(entry) || mode === "ask" ? null : entry.uploads.length ? (
         <UploadMedia
           shape={entry.key === "photo" ? "portrait" : "card"}
           slots={entry.uploads}
           files={files}
-          disabled={saving || mode === "redo"}
+          disabled={saving || mode !== "data"}
           onPick={(slot, file) => setFiles((prev) => ({ ...prev, [slot]: file }))}
         />
       ) : (
@@ -259,16 +264,16 @@ export function EntryBody({
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
             <DialogPrimitive.Title className="text-[22px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#222222]">
-              {mode === "redo" ? "Cosa non va?" : entry.title}
+              {mode === "redo" ? "Cosa non va?" : mode === "ask" ? "Chiedi di caricarla" : entry.title}
             </DialogPrimitive.Title>
             <p className="mt-[3px] text-[14px] font-medium text-[#6a6a6a]">
-              {mode === "redo" ? `${entry.title} · ${studentName}` : studentName}
+              {mode !== "data" ? `${entry.title} · ${studentName}` : studentName}
             </p>
           </div>
           <DialogPrimitive.Close
             aria-label="Chiudi"
             className={cn(
-              "reglo-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white shadow-clay-raise-sm transition-transform duration-200 active:scale-[0.94]",
+              "reglo-focus-ring flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#f2f2f2] transition-transform duration-200 active:scale-[0.94]",
               FASCICOLO_EASE,
             )}
           >
@@ -280,9 +285,9 @@ export function EntryBody({
         )}
 
         <AnimatePresence mode="wait" initial={false}>
-          {mode === "redo" ? (
+          {mode !== "data" ? (
             <motion.div
-              key="redo"
+              key={mode}
               className="flex min-h-0 flex-1 flex-col"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
@@ -291,7 +296,8 @@ export function EntryBody({
             >
               <RedoPanel
                 studentId={studentId}
-                options={entry.redoOptions}
+                ask={mode === "ask"}
+                options={mode === "ask" ? entry.askOptions.map((o) => ({ ...o, reasons: [] })) : entry.redoOptions}
                 onBack={() => setMode("data")}
                 onDone={() => {
                   onSaved();
@@ -347,7 +353,7 @@ export function EntryBody({
         {waitingRedo ? (
           <div data-testid="fascicolo-entry-redo" className="mt-[18px] rounded-[18px] p-4 shadow-clay-sink">
             <p className="text-[14px] font-semibold text-[#222222]">
-              Chiesto di rifare il {entry.redo[0].requestedOn}
+              Chiesto di {entry.redo[0].kind === "missing" ? "caricare" : "rifare"} il {entry.redo[0].requestedOn}
               {entry.redo[0].requestedBy ? ` da ${entry.redo[0].requestedBy}` : ""}
             </p>
             {entry.redo.map((redo) => (
@@ -356,13 +362,13 @@ export function EntryBody({
               </p>
             ))}
             <p className="mt-2 text-[13px] font-medium leading-[1.45] text-[#6a6a6a]">
-              {studentName.split(" ")[0]} ha ricevuto la notifica. Quando la rifà dall&apos;app torna qui da confermare.
+              {studentName.split(" ")[0]} ha ricevuto la notifica. Quando la {entry.redo[0].kind === "missing" ? "carica" : "rifà"} dall&apos;app torna qui da confermare.
             </p>
           </div>
         ) : null}
 
         {/* Il piede c'è solo se ha qualcosa da dire o da fare. */}
-        {(entry.doneLine && !dirty) || waitingRedo || entry.redoOptions.length > 0 || canConfirm ? (
+        {(entry.doneLine && !dirty) || waitingRedo || entry.redoOptions.length > 0 || entry.askOptions.length > 0 || canConfirm ? (
         <div className={footerClass}>
           {entry.doneLine && !dirty ? (
             <p data-testid="fascicolo-entry-done" className="mr-auto text-[13px] font-medium text-[#6a6a6a]">
@@ -372,7 +378,7 @@ export function EntryBody({
           {waitingRedo ? (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               className={fascicoloButtonClass}
               data-testid="fascicolo-entry-withdraw"
@@ -384,7 +390,7 @@ export function EntryBody({
           ) : entry.redoOptions.length ? (
             <Button
               type="button"
-              variant="outline"
+              variant="secondary"
               size="bare"
               className={fascicoloButtonClass}
               data-testid="fascicolo-entry-redo-open"
@@ -392,6 +398,18 @@ export function EntryBody({
               onClick={() => setMode("redo")}
             >
               Chiedi di rifare
+            </Button>
+          ) : entry.askOptions.length ? (
+            <Button
+              type="button"
+              variant="secondary"
+              size="bare"
+              className={fascicoloButtonClass}
+              data-testid="fascicolo-entry-ask-open"
+              disabled={saving}
+              onClick={() => setMode("ask")}
+            >
+              Chiedi di caricarla
             </Button>
           ) : null}
           {/* «Conferma» quando tocca alla segreteria; «Salva» compare solo se cambi qualcosa. */}
@@ -419,14 +437,19 @@ export function EntryBody({
 
 /* ------------------------------------------------------------ da rifare */
 
-/** Motivi rapidi adatti alla voce, nota libera, e via la richiesta all'allievo. */
+/**
+ * Motivi rapidi adatti alla voce, nota libera, e via la richiesta all'allievo.
+ * `ask` (piano 012): la voce manca e si chiede di caricarla, solo con la nota.
+ */
 function RedoPanel({
   studentId,
+  ask = false,
   options,
   onBack,
   onDone,
 }: {
   studentId: string;
+  ask?: boolean;
   options: FascicoloEntry["redoOptions"];
   onBack: () => void;
   onDone: () => void;
@@ -442,7 +465,7 @@ function RedoPanel({
 
   const toggle = (code: string) =>
     setReasons((prev) => (prev.includes(code) ? prev.filter((c) => c !== code) : [...prev, code]));
-  const canSend = reasons.length > 0 || note.trim().length > 0;
+  const canSend = ask || reasons.length > 0 || note.trim().length > 0;
 
   const handleSend = async () => {
     if (!canSend || sending) return;
@@ -472,6 +495,7 @@ function RedoPanel({
         </div>
       ) : null}
 
+      {ask ? null : (
       <div className={cn("divide-y divide-[#efefef]", options.length > 1 ? "mt-3" : "mt-[14px]")} data-testid="fascicolo-redo-reasons">
         {option.reasons.map((reason) => (
           <label
@@ -483,6 +507,7 @@ function RedoPanel({
           </label>
         ))}
       </div>
+      )}
 
       <label htmlFor={noteId} className="mb-[7px] ml-0.5 mt-4 block text-[14px] font-medium text-[#222222]">
         Nota
@@ -511,7 +536,7 @@ function RedoPanel({
           loading={sending}
           onClick={() => void handleSend()}
         >
-          Chiedi di rifare
+          {ask ? "Chiedi di caricarla" : "Chiedi di rifare"}
         </Button>
       </div>
     </>
@@ -761,6 +786,11 @@ function UploadMedia({
   }, [files]);
   React.useEffect(() => () => Object.values(previews).forEach((url) => URL.revokeObjectURL(url)), [previews]);
   const urlOf = (slot: FascicoloUpload) => previews[slot.slot] ?? slot.url;
+  // Un HEIC scelto dal Mac Chrome non lo mostra: lo converte il server al salvataggio.
+  const noteOf = (slot: FascicoloUpload) => {
+    const file = files[slot.slot];
+    return file && isHeicFile(file) ? "Foto HEIC scelta: si vede dopo «Salva»." : undefined;
+  };
 
   const accept = (slot: FascicoloUploadSlot, file: File | null | undefined) => {
     if (!file || disabled) return;
@@ -795,7 +825,7 @@ function UploadMedia({
   const replaceButton = (slot: FascicoloUpload, className?: string) => (
     <Button
       type="button"
-      variant="outline"
+      variant="secondary"
       size="bare"
       className={cn(fascicoloRowButtonClass, className)}
       data-testid={`fascicolo-upload-replace-${slot.slot}`}
@@ -817,7 +847,7 @@ function UploadMedia({
         {photo ? (
           photoUrl ? (
             <DropZone className="relative" disabled={disabled} onFile={(file) => accept("photo", file)}>
-              <MediaFrame key={photoUrl} url={photoUrl} alt={photo.label} className="aspect-[1.586]" fit="contain" />
+              <MediaFrame key={photoUrl} url={photoUrl} note={noteOf(photo)} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
               {/* La foto è in piedi dentro un riquadro largo: l'angolo è libero. */}
               {replaceButton(photo, "absolute bottom-3 right-3")}
             </DropZone>
@@ -834,14 +864,14 @@ function UploadMedia({
             {signatureUrl ? (
               <>
                 <div className="flex min-w-0 flex-1 items-center justify-center">
-                  <img key={signatureUrl} src={signatureUrl} alt={signature.label} className="max-h-[64px] max-w-full object-contain" />
+                  <SmallPreview key={signatureUrl} url={signatureUrl} note={noteOf(signature)} alt={signature.label} />
                 </div>
                 {replaceButton(signature, "shrink-0")}
               </>
             ) : (
               <Button
                 type="button"
-                variant="outline"
+                variant="secondary"
                 size="bare"
                 className={cn(fascicoloRowButtonClass, "mx-auto")}
                 data-testid="fascicolo-upload-add-signature"
@@ -864,7 +894,7 @@ function UploadMedia({
       {input}
       {currentUrl ? (
         <DropZone disabled={disabled} onFile={(file) => accept(current.slot, file)}>
-          <MediaFrame key={currentUrl} url={currentUrl} alt={current.label} className="aspect-[1.586]" fit="contain" />
+          <MediaFrame key={currentUrl} url={currentUrl} note={noteOf(current)} alt={current.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
         </DropZone>
       ) : (
         <EmptyFrame
@@ -905,7 +935,7 @@ function UploadMedia({
                     )}
                   >
                     {url ? (
-                      <img src={url} alt="" className="size-full object-cover" />
+                      <MiniThumb url={url} pending={Boolean(noteOf(slot))} />
                     ) : (
                       <Plus aria-hidden className="size-4 text-[#6a6a6a]" strokeWidth={2} />
                     )}
@@ -975,7 +1005,7 @@ function EmptyFrame({
 }) {
   return (
     <DropZone disabled={disabled} onFile={onFile}>
-      <div className={cn("flex aspect-[1.586] flex-col items-center justify-center gap-3 px-6", FRAME_SURFACE)}>
+      <div className={cn("flex aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)] flex-col items-center justify-center gap-3 px-6", FRAME_SURFACE)}>
         <Button
           type="button"
           size="bare"
@@ -1013,7 +1043,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
 
   if (media.kind === "none" || media.items.length === 0) {
     return (
-      <div className="flex aspect-[1.586] items-center justify-center rounded-[18px] bg-[#F7F7F7]">
+      <div className="flex aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)] items-center justify-center rounded-[18px] bg-[#F7F7F7]">
         <p className="text-[14px] font-medium text-[#6a6a6a]">Nessuna immagine caricata</p>
       </div>
     );
@@ -1023,10 +1053,10 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
     const [photo, ...others] = media.items;
     return (
       <div className="flex flex-col gap-3.5">
-        <MediaFrame url={photo.url} alt={photo.label} className="aspect-[1.586]" fit="contain" />
+        <MediaFrame url={photo.url} alt={photo.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
         {others.map((item) => (
           <div key={item.label} className="flex h-[92px] items-center justify-center rounded-[18px] bg-white px-6 shadow-clay-sink">
-            <img src={item.url} alt={item.label} className="max-h-[64px] max-w-full object-contain" />
+            <SmallPreview url={item.url} alt={item.label} />
           </div>
         ))}
       </div>
@@ -1036,7 +1066,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
   const current = media.items[Math.min(index, media.items.length - 1)];
   return (
     <div>
-      <MediaFrame key={current.url} url={current.url} alt={current.label} className="aspect-[1.586]" fit="contain" />
+      <MediaFrame key={current.url} url={current.url} alt={current.label} className="aspect-[1.586] w-full max-h-[var(--fasc-media-max,none)]" fit="contain" />
       {media.items.length > 1 ? (
         <div className="mt-3.5 flex gap-2.5">
           {media.items.map((item, i) => (
@@ -1052,7 +1082,7 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
                 i === index ? "shadow-[0_0_0_2px_#222222]" : "opacity-70 shadow-[0_0_0_1px_rgba(0,0,0,0.06)] hover:opacity-100",
               )}
             >
-              <img src={item.url} alt="" className="size-full object-cover" />
+              <MiniThumb url={item.url} />
             </button>
           ))}
         </div>
@@ -1061,24 +1091,75 @@ function EntryMedia({ media }: { media: FascicoloMedia }) {
   );
 }
 
-/** L'immagine intera e centrata sul fondo sfumato, con lo skeleton finché carica. */
-function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; className?: string; fit: "contain" | "cover" }) {
+/**
+ * Il file intero sul fondo sfumato, con lo skeleton finché carica. Immagine:
+ * centrata. PDF: l'anteprima del browser e «Apri il file». Altro (es. un HEIC
+ * rimasto) o immagine che non si apre: «Apri il file», mai un vicolo cieco.
+ */
+function MediaFrame({
+  url,
+  alt,
+  className,
+  fit,
+  note,
+}: {
+  url: string;
+  alt: string;
+  className?: string;
+  fit: "contain" | "cover";
+  /** Al posto dell'anteprima (es. un HEIC appena scelto, non ancora salvato). */
+  note?: string;
+}) {
+  const kind = fileKindOfUrl(url);
   const [loaded, setLoaded] = React.useState(false);
   const [failed, setFailed] = React.useState(false);
+  const frame = cn("relative overflow-hidden rounded-[18px] bg-[#F7F7F7]", className);
+
+  if (note) {
+    return (
+      <div className={frame}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-6 text-center">
+          <FileText aria-hidden className="size-6 text-[#6a6a6a]" strokeWidth={1.6} />
+          <p className="text-[14px] font-medium text-[#6a6a6a]">{note}</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (kind === "pdf") {
+    return (
+      <div className={frame}>
+        {!loaded ? <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" /> : null}
+        <iframe
+          src={`${url}#toolbar=0&navpanes=0&view=FitH`}
+          title={alt}
+          onLoad={() => setLoaded(true)}
+          className={cn(
+            "absolute inset-0 size-full bg-white transition-opacity duration-[240ms]",
+            FASCICOLO_EASE,
+            loaded ? "opacity-100" : "opacity-0",
+          )}
+        />
+        <OpenFileButton url={url} className="absolute bottom-3 left-3" />
+      </div>
+    );
+  }
+
+  if (kind === "file" || failed) {
+    return (
+      <div className={frame}>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
+          <FileText aria-hidden className="size-6 text-[#6a6a6a]" strokeWidth={1.6} />
+          <p className="text-[14px] font-medium text-[#6a6a6a]">Anteprima non disponibile</p>
+          <OpenFileButton url={url} />
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden rounded-[18px] bg-[#F7F7F7]",
-        className,
-      )}
-    >
-      {failed ? (
-        <p className="absolute inset-0 flex items-center justify-center px-6 text-center text-[14px] font-medium text-[#6a6a6a]">
-          L&apos;immagine non si apre. Riapri la finestra per riprovare.
-        </p>
-      ) : !loaded ? (
-        <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" />
-      ) : null}
+    <div className={frame}>
+      {!loaded ? <Skeleton className="absolute inset-0 rounded-none bg-black/[0.04]" /> : null}
       <img
         src={url}
         alt={alt}
@@ -1093,4 +1174,32 @@ function MediaFrame({ url, alt, className, fit }: { url: string; alt: string; cl
       />
     </div>
   );
+}
+
+/** «Apri il file» in una scheda nuova: bottone secondario vero, non un testo grigio. */
+function OpenFileButton({ url, className }: { url: string; className?: string }) {
+  return (
+    <Button asChild variant="secondary" size="bare" className={cn(fascicoloRowButtonClass, "inline-flex items-center", className)}>
+      <a href={url} target="_blank" rel="noopener noreferrer" data-testid="fascicolo-open-file">
+        Apri il file
+      </a>
+    </Button>
+  );
+}
+
+/** Miniatura nella fila sotto il riquadro: l'immagine, o l'icona del file. */
+function MiniThumb({ url, pending }: { url: string; pending?: boolean }) {
+  const [failed, setFailed] = React.useState(false);
+  if (pending || failed || fileKindOfUrl(url) !== "image") {
+    return <FileText aria-hidden className="size-4 text-[#6a6a6a]" strokeWidth={1.6} />;
+  }
+  return <img src={url} alt="" onError={() => setFailed(true)} className="size-full object-cover" />;
+}
+
+/** Firma (o altra immagine piccola) nella striscia bianca; un file non immagine si apre a parte. */
+function SmallPreview({ url, alt, note }: { url: string; alt: string; note?: string }) {
+  const [failed, setFailed] = React.useState(false);
+  if (note) return <p className="text-[14px] font-medium text-[#6a6a6a]">{note}</p>;
+  if (failed || fileKindOfUrl(url) !== "image") return <OpenFileButton url={url} />;
+  return <img src={url} alt={alt} onError={() => setFailed(true)} className="max-h-[64px] max-w-full object-contain" />;
 }

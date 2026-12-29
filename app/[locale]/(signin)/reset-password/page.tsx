@@ -6,6 +6,7 @@ import { auth } from '@/auth';
 
 import Shell from '../auth-shell';
 import ResetPasswordForm from './reset-password-form';
+import { Icon3D } from '@/components/ui/v2/icon-3d';
 
 export const metadata: Metadata = {
   title: 'Recupera la password',
@@ -35,6 +36,8 @@ const ResetPasswordPage = async (props: {
 
   return (
     <Shell locale={locale}>
+      {/* icona 3D del benvenuto del mobile, sopra il titolo */}
+      <Icon3D name="busta" size={72} className="mb-6" />
       <h1 className="mb-2 text-[32px] font-semibold leading-[1.15] tracking-[-0.4px] text-[#222222]">
         Recupera la password
       </h1>

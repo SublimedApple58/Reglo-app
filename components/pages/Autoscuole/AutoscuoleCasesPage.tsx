@@ -295,7 +295,7 @@ export function AutoscuoleCasesPage({
               </div>
             </div>
             <DialogFooter>
-              <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>
+              <Button type="button" variant="secondary" onClick={() => setCreateOpen(false)}>
                 Annulla
               </Button>
               <Button type="submit" disabled={!form.studentId}>

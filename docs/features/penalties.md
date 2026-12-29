@@ -33,3 +33,12 @@ Il **preavviso** di un annullamento dell'allievo (tempo fra `startsAt` e `cancel
 - **Payments** — penalty charge via Stripe, tracked in AppointmentPayment
 - **Appointments** — reads cancellation time vs cutoff; il preavviso ricalcolato + badge "Tardiva" vivono nel dettaglio allievo (`record_cleanup` NON è un annullamento con penale)
 - **Communications** — background job triggers processing
+
+## Chi incassa una tardiva (25/12/2026)
+
+`latePaymentOf` (`lib/autoscuole/late-payment.ts`) decide testo e scrittura; `getLateCancellations` lo restituisce come `payment`.
+
+- `manual`: «Segna da pagare» scrive `charged` + `manualPaymentStatus: "unpaid"`, quindi la guida è davvero fra quelle da pagare. Vale anche con i pagamenti automatici accesi, se la guida non è nata con la carta.
+- `card`: la penale la preleva il job (`processAutoscuolaPenaltyCharges`). «Fai pagare» registra solo la decisione (segnarla anche da pagare la farebbe pagare due volte); «Non far pagare» mette `paymentStatus: "waived"` e abbandona i tentativi in sospeso, sennò il job preleverebbe lo stesso.
+- `card_paid`: prelievo fatto o in corso, resta solo «Ho visto»; per ridarla serve un rimborso.
+- `credit`: «Trattieni» o «Restituisci», come prima.

@@ -38,6 +38,7 @@
  * costruzione, non per un numero copiato a mano.
  */
 
+import { MENU_ITEM } from "@/components/ui/v2/menu";
 import * as React from "react";
 import { createPortal } from "react-dom";
 
@@ -193,10 +194,10 @@ export function LockedMenuItem({
           setPinned(true);
           open();
         }}
-        className="cursor-default gap-3 rounded-xl px-3 py-2.5 text-[#9a9a9a] focus:text-[#9a9a9a] [&_svg]:stroke-[#bdbdbd]"
+        className={cn(MENU_ITEM, "cursor-default text-ink-off focus:text-ink-off [&_svg]:text-ink-off")}
       >
         {icon}
-        <span className="text-[15px] font-medium">{label ?? data.title}</span>
+        <span>{label ?? data.title}</span>
         <span className="ml-auto flex shrink-0 items-center">
           <Padlock />
         </span>
@@ -240,8 +241,8 @@ export function LockedMenuItem({
                 target="_blank"
                 rel="noreferrer"
                 className={cn(
-                  "block rounded-[var(--radius)] bg-[#222222] py-3 text-center text-[14px] font-semibold text-white",
-                  "transition-colors hover:bg-[#2b2b2b]",
+                  "block rounded-[var(--radius)] bg-cta py-3 text-center text-[14px] font-semibold text-cta-on",
+                  "transition-colors hover:bg-cta-hover",
                 )}
               >
                 Attiva Reglo

@@ -8,7 +8,7 @@ import { Btn } from "@/components/agenda-v3/kit";
 import { cn } from "@/lib/utils";
 import {
   IcoCopy,
-  OutlineButton,
+  SecondaryButton,
   RowLink,
   SectionHead,
 } from "@/components/pages/Autoscuole/instructors-v2/shared";
@@ -155,7 +155,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
     <div id="istr-tab-codice" data-testid="instructor-codice-tab" className="flex min-w-0 flex-col">
       <style>{PRINT_CSS + FADE_CSS}</style>
 
-      <section className="mt-8">
+      <section>
         <SectionHead
           title="Chiave istruttore"
           sub={`Chi si registra con questa chiave entra nell'autoscuola già assegnato a ${firstName}.`}
@@ -171,10 +171,10 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
           ) : (
             <span aria-hidden className="block h-12 w-[200px] animate-pulse rounded-[var(--radius)] bg-[#f7f7f7]" />
           )}
-          <OutlineButton onClick={copyCode}>
+          <SecondaryButton onClick={copyCode}>
             <IcoCopy />
             {keyCopied ? "Copiata" : "Copia chiave"}
-          </OutlineButton>
+          </SecondaryButton>
         </div>
         <div className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
           <div className="min-w-0 flex-1">
@@ -261,7 +261,7 @@ export function CodiceTab({ instructorId }: { instructorId: string }) {
               <Btn variant="primary" loading={downloading} disabled={!card} onClick={() => void downloadPng()} style={PRIMARY_STYLE}>
                 Scarica PNG
               </Btn>
-              <OutlineButton onClick={() => card && printQrSheet(sheetRef.current)}>Stampa</OutlineButton>
+              <SecondaryButton onClick={() => card && printQrSheet(sheetRef.current)}>Stampa</SecondaryButton>
             </div>
 
             <p className="mt-6 max-w-[420px] text-[14px] leading-5 text-[#6a6a6a]">
@@ -320,7 +320,7 @@ function ScaledCard({
     <div
       aria-hidden={current ? undefined : true}
       className={cn(
-        "absolute left-0 top-0 overflow-hidden rounded-[14px] shadow-[0_6px_16px_rgba(0,0,0,0.12)]",
+        "absolute left-0 top-0 overflow-hidden rounded-[14px] shadow-[var(--shadow-v2-card)]",
         !current && "pointer-events-none",
       )}
       style={{

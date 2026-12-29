@@ -7,8 +7,9 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { BOOKABLE_LESSON_DURATIONS } from "@/lib/autoscuole/lesson-duration";
 import type { AgendaBootstrapPayload } from "@/components/pages/Autoscuole/AutoscuoleAgendaPage";
-import { Face, IcoPrev, TextLink, styles as s } from "./kit";
+import { Face, IcoChev, IcoPrev, TextArea, TextLink, styles as s } from "./kit";
 
 export type Boot = AgendaBootstrapPayload;
 export type Appointment = Boot["appointments"][number];
@@ -62,7 +63,22 @@ export const STATUS_NOTE: Record<string, string> = {
 };
 
 export const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+/** Durate della «Nuova guida»: quelle dell'istruttore in gestione autonoma, poi dell'autoscuola, poi tutte. */
+export const lessonDurations = (boot: Boot | null, instructorId: string): number[] => {
+  const d = boot?.bookingDurations;
+  const own = d?.byInstructor?.[instructorId];
+  if (own?.length) return own;
+  if (d?.company?.length) return d.company;
+  return [...BOOKABLE_LESSON_DURATIONS];
+};
+export const durLabel = (m: number) => (m < 60 ? `${m} min` : m % 60 ? `${Math.floor(m / 60)} h ${m % 60}` : m === 60 ? "1 ora" : `${m / 60} ore`);
+/** Opzioni del segmentato durate: una durata fuori lista compare in fondo, già scelta («personalizzata»). */
+export const durationOptions = (list: number[], dur: number) =>
+  (list.includes(dur) || dur <= 0 ? list : [...list, dur]).map((m) => ({ value: String(m), label: durLabel(m) }));
 export const fail = (r: { success: boolean; message?: string }) => (r.success ? null : r.message ?? "Non è andata. Riprova.");
+
+/** Rete caduta a metà: si dice, e il comando torna libero. */
+export const OFFLINE = () => ({ success: false as const, message: "Non è andata. Controlla la connessione e riprova." });
 
 /* ── pezzi comuni ─────────────────────────────────────────────────────── */
 
@@ -81,7 +97,7 @@ export function PickList<T extends string | null>({
   value,
   onPick,
 }: {
-  items: { value: T; label: string; sub?: string; face?: boolean }[];
+  items: { value: T; label: string; sub?: string; face?: boolean; color?: string | null }[];
   value: T;
   onPick: (v: T) => void;
 }) {
@@ -89,7 +105,7 @@ export function PickList<T extends string | null>({
     <div className={s.list}>
       {items.map((it) => (
         <button key={String(it.value)} type="button" className={cn(s.it, it.value === value && s.itOn)} onClick={() => onPick(it.value)}>
-          {it.face && <Face name={it.label} />}
+          {it.face && <Face name={it.label} color={it.color} />}
           <span className={s.grow}>
             {it.label}
             {it.sub && <small>{it.sub}</small>}
@@ -105,6 +121,86 @@ export function PickList<T extends string | null>({
   );
 }
 
+
+/* ── pannelli «Nuovo» a step (Tiziano, 27/12/2026) ─────────────────────
+   Prima la scelta principale (step 1), poi i dettagli (step 2) che stanno
+   nel pannello senza scorrere a 1440×900: in cima la riga della scelta, che
+   si tocca per cambiarla. Il passaggio è la stessa dissolvenza delle
+   sotto-pagine (cambia la `key` del contenuto). */
+
+/**
+ * Step 1: titolo e voci. Nessuna voce parte scelta (Tiziano 27/12): ognuna ha
+ * il chevron come le righe che aprono qualcosa e il tocco porta allo step 2.
+ * Tornando dallo step 2 la voce scelta resta evidenziata, senza avanzare da sola.
+ */
+export function ChoiceStep<T extends string>({
+  head,
+  title,
+  items,
+  value,
+  onPick,
+}: {
+  head: React.ReactNode;
+  title: string;
+  items: { value: T; label: string; sub?: string }[];
+  /** La voce scelta prima (null all'apertura: niente preselezione). */
+  value: T | null;
+  onPick: (v: T) => void;
+}) {
+  return (
+    <>
+      {head}
+      <div className={s.sec}>
+        <p className={s.lbl}>{title}</p>
+        <div className={s.list}>
+          {items.map((it) => (
+            <button key={it.value} type="button" className={cn(s.it, it.value === value && s.itOn)} onClick={() => onPick(it.value)}>
+              <span className={s.grow}>
+                {it.label}
+                {it.sub && <small>{it.sub}</small>}
+              </span>
+              <IcoChev />
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
+
+/** Freccia nuda in alto a sinistra dello step 2: torna allo step 1. */
+export function StepBack({ onClick }: { onClick: () => void }) {
+  return (
+    <button type="button" className={s.stepBack} aria-label="Indietro" onClick={onClick}>
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M19 12H5M11 18l-6-6 6-6" />
+      </svg>
+    </button>
+  );
+}
+
+/** Sotto-pagina di testo dello step 2 (Nota, Descrizione): nel modulo resta una riga. */
+export function TextStep({ title, value, onChange, onBack, maxLength = 500, hint }: { title: string; value: string; onChange: (v: string) => void; onBack: () => void; maxLength?: number; hint?: string }) {
+  return (
+    <>
+      <Back onClick={onBack} />
+      <h2 className={s.ptitle}>{title}</h2>
+      <div className={s.sec} style={{ marginTop: 20 }}>
+        <TextArea value={value} maxLength={maxLength} placeholder="Facoltativa" autoFocus onChange={(e) => onChange(e.target.value)} />
+        {hint && <p className={s.fieldHint}>{hint}</p>}
+      </div>
+    </>
+  );
+}
+
+/** REG-1009: la nota di una lezione teorica la leggono gli allievi nell'app. */
+export const THEORY_NOTE_HINT = "La nota la vedono anche gli allievi";
+
+/** Testo corto di una nota nella sua riga. */
+export const noteLabel = (v: string) => {
+  const t = v.trim().replace(/\s+/g, " ");
+  return t ? (t.length > 32 ? `${t.slice(0, 31)}…` : t) : null;
+};
 
 /** Motivi dei blocchi: stesse parole nel dettaglio e nella creazione. */
 export const BLOCK_REASONS = [

@@ -59,3 +59,6 @@ export const instructorTintStyles = (hex: string) => ({
     color: instructorColorText(hex),
   } as const,
 });
+
+/** Il colore di «Aspetto agenda» reso vivo e pieno: blocchi dell'Agenda (i volti hanno la loro tinta, più moderata: `lib/ui/avatar-tone.ts`). */
+export const vividColor = (hex: string) => `oklch(from ${hex} 0.875 min(calc(c * 3), 0.11) h)`;

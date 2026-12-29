@@ -1,0 +1,104 @@
+# Lezioni di teoria v2 (dicembre 2026)
+
+La lezione teorica dell'agenda diventa una **sessione viva in Aula**: il docente la avvia, gli allievi entrano dall'app
+col QR che ruota (presenza automatica), l'argomento segue ciò che si proietta, a «Termina» c'è il riepilogo e
+sull'agenda restano presenze, argomento, temi trattati e fine vera.
+
+- Spec di prodotto: `~/Developer/reglo/plans/allievi/009-lezioni-teoria-v2-prodotto.md`.
+- Piano tecnico, con decisioni e stato: `plans/aula/002-lezioni-teoria-v2.md`.
+- Anteprime approvate: `/tmp/hiro-anteprime/lezioni-v2/web/` (01–14).
+- **Nessun interruttore**: il codice è acceso dove arriva (staging dal 29/12/2026). Fanno eccezione le push ad Android
+  (`THEORY_LIVE_ANDROID_PUSH=1`), le Live Activity (`LIVE_ACTIVITY_PUSH_ENABLED=1` + chiave APNs) e i promemoria
+  Trigger (`THEORY_V2_REMINDERS`, Fase 7).
+
+## Dati
+Migrazioni additive `20261229100000_theory_lessons_v2` e `20261229200000_theory_lesson_topics`:
+- `AutoscuolaTheoryRsvp` («ci sarò», unico per blocco + allievo);
+- sul blocco: `topicSource` (`chosen` | `live`), `chapterSecs` (`{ chapterId: secondi }`), `aulaTopics` (capitoli e temi
+  trattati, vedi sotto), `origin` (`aula` = avviata al volo), `aulaStartedAt`, `aulaEndedAt`, `attendanceTakenAt`
+  (registro esistente: Aula avviata o appello salvato);
+- `QuizSession.blockId` (quiz fatto dentro la lezione), `AutoscuolaMessageLog.blockId`;
+- presenze: nuova origine `aula_checkin` (entrato col QR della lezione) accanto a `manual` e `aula_qr`.
+
+Stato vivo in Redis (`lib/aula/lesson-state.ts`): `aula:lesson:{code}` + `:rev :view :beat :secsAt :chapterSecs
+:chapterFirst :present :console :closing :slides`, `aula:lesson:block:{id}`, `aula:teacher:{userId}`,
+`aula:student:{userId}`. TTL che segue la fine. `:slides` = slide viste (`/presenta/2#7`,
+`/presenta/2?tema=dosso#2`) e pagine dei temi (`/argomenti/2/temi/dosso#0`), con la prima volta che si sono viste.
+
+## File
+- Regole pure: `lib/aula/lesson-timing.ts` (fine, allungamento a 15', chiusura forzata, avviso del conflitto),
+  `lib/aula/lesson-summary.ts` (`buildLessonSummary`), `lib/aula/lesson-topics.ts` (`buildCovered`),
+  `lib/aula/lesson-covered.ts` (forma di `aulaTopics`, `parseCovered`).
+- Sessione: `lib/aula/lesson-session.ts` (avvio dall'agenda e al volo, battito, `view`, capitolo, `ends-at`,
+  «Termina» che chiude il quiz aperto e scrive fine, argomento, secondi e temi sul blocco), `lesson-http.ts`,
+  `lesson-schemas.ts`.
+- Allievo: `lib/aula/lesson-qr.ts` (HMAC a finestre di 30 s), `lesson-live.ts`, `lesson-student.ts` (check-in,
+  theory-live, uscita, token della Live Activity, «ci sarò»), `lesson-push.ts`, `lib/push/apns-live-activity.ts`.
+- Aula web: `components/aula-v2/lesson/**` (`LessonProvider`, `LessonHero`, `StartSheet`, `WaitingRoom`, `LessonPill`
+  = capsula unita col countdown, `TerminateSheet`, `LessonFinished`), `components/aula-v2/Present.tsx` (barra),
+  `components/aula-v2/LiveConsole.tsx` (quiz in lezione), `app/[locale]/aula/lezione/{,finita}/`.
+- Browser: `app/[locale]/aula-live/[code]/page.tsx` (codice di lezione → quiz aperto della lezione o
+  `components/aula-v2/LessonOnApp.tsx`), `components/aula-v2/LivePhone.tsx` (quiz in lezione: «Come ti chiami?» e
+  «per la presenza serve l'app», da `snapshot.inLesson`).
+- Agenda web: `components/agenda-v3/TheoryLessonPanel.tsx` (righe «Ci saranno» e «Presenti» con «Dalle HH:MM»,
+  salvataggio delle presenze per differenza), `TheoryRollCall.tsx` (appello 06-C), `theory-attendance.ts`
+  (`rollGroups`), `model.ts` (blocco «Teoria · N» = chi ha detto «ci sarò», finché non ci sono presenti).
+- Scheda allievo: `components/students-v2/dialog/DialogQuiz.tsx` («Lezioni seguite»: icona del capitolo, argomento,
+  origine della presenza, «N volte ha detto «ci sarò» e non è venuto»).
+
+## API
+Aula (docente, sessione web): `GET /api/aula/lesson/{current,home,instructors-now}`, `POST /api/aula/lesson/{start,start-now}`,
+`POST [code]/heartbeat`, `PUT [code]/view`, `POST [code]/chapter`, `POST [code]/console`, `GET|PATCH [code]/ends-at`,
+`POST [code]/end` (riepilogo), `GET [code]/summary`.
+
+App (allievo):
+| Rotta | Cosa |
+|---|---|
+| `POST /api/autoscuole/aula/lesson/[code]/checkin` `{ t }` | entra col QR che ruota: presenza `present` / `aula_checkin`; errori `QR_EXPIRED`, `TOO_EARLY`, `NOT_IN_THEORY`, `SWITCH_COMPANY`, `OTHER_COMPANY`, `IS_QUIZ`, `SESSION_ENDED`, `APP_BLOCKED` |
+| `GET /api/autoscuole/me/theory-live?rev=` | la lezione a cui è collegato (`null` se nessuna), 204 se `rev` uguale |
+| `POST /api/autoscuole/me/theory-live/leave` | esce |
+| `PUT \| DELETE /api/autoscuole/me/theory-live/activity` | token della Live Activity iOS |
+| `PUT \| DELETE /api/autoscuole/me/theory-lessons/[blockId]/going` | «ci sarò» (`ALREADY_STARTED` se è iniziata) |
+| `GET /api/autoscuole/me/theory-lessons/upcoming` | prossime lezioni con `going`, `recommended`, `live` |
+| `GET /api/autoscuole/me/theory-attendance` | lezioni seguite: in più `topics` e `presence` (sotto) |
+
+**Lezioni seguite, campi aggiunti il 29/12/2026** (anche in `GET students/[id]/theory-attendance`):
+- `topics: [{ chapterId, chapterNumber, title, secs, slides, topics: [{ slug, title, slides }] }]`: capitoli trattati
+  dal più seguito (secondi in primo piano, poi slide, poi il primo aperto), ciascuno coi suoi temi dal più
+  presentato. Una lezione mai aperta in Aula ha il solo capitolo scelto, senza temi. La regola dei nomi di §3.9
+  (più temi dello stesso capitolo → il capitolo; un tema solo → il tema) la applica il client.
+- `presence: { source: "aula_checkin" | "aula_qr" | "manual", markedAt, markedBy: { id, name } | null }`.
+
+Staff: `GET /api/autoscuole/theory-lessons/[blockId]/attendance` porta in più `going` (chi ha detto «ci sarò»), `live`,
+`opensAt` (presenze da 30' prima, D3); il `PUT { add, remove }` salva per differenza. `GET students/[id]/quiz` porta
+`theoryNoShows` («ci sarò» senza presenza, contati solo sulle lezioni finite con un registro).
+
+## Promemoria (Fase 7, `lib/autoscuole/theory-lesson-reminders.ts`)
+Solo push + inbox, fissi, rispettano manutenzione e canali dell'allievo (`notifyAutoscuolaUser`, `PUSH_ONLY`).
+| `kind` | A chi | Quando |
+|---|---|---|
+| `theory_lesson_eve` | «ci sarò» | 19:00 del giorno prima (più lezioni → una push) |
+| `theory_lesson_soon` | «ci sarò» arrivati prima dell'ora del promemoria | 2 h prima, mai prima delle 07:30, solo se mancano 30' e la lezione non è avviata |
+| `theory_lesson_review` | presenti | 1 h dopo la fine vera (serve l'argomento) |
+| `theory_lesson_missed` | «ci sarò» assenti, solo con registro | 2 h dopo la fine (serve l'argomento) |
+| `theory_lesson_cancelled` | «ci sarò» | subito da `deleteInstructorBlock` / `deleteInstructorBlockRecurrence` (serie → «N lezioni annullate») |
+| `theory_lesson_moved` | «ci sarò» | subito da `updateInstructorBlock` se cambia `startsAt` |
+
+I primi quattro sono un sotto-task di `trigger/autoscuole-reminders.ts` (`theoryLessonReminders`) dietro
+`THEORY_V2_REMINDERS = false`: spenti scrivono solo `[theory-v2-reminders] prova a secco` (kind, company, blocchi).
+**Non deployati**: il deploy di Trigger va in produzione e parte solo col via di Tiziano. Annullata e spostata
+sono codice web: partono dove arriva il deploy. Anti-doppioni: `AutoscuolaMessageLog` `kind + blockId + studentId`
+con `startsAt` nel payload (`delivery-log.ts` scrive ora `blockId` e i campi `extra`).
+
+`GET me/theory-live`: `quiz.joined` (facoltativo) = quanti sono nel quiz aperto (`countParticipants`, app e browser).
+Non cambia il `rev`: arriva con la prima risposta piena dopo un cambio di stato.
+
+## Invii
+Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
+`DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,
+perché sul DB di staging ci sono contatti non di prova. Le build di sviluppo (`ios:staging`) hanno
+`aps-environment = development`: per le Live Activity su staging serve `APNS_ENV=sandbox`.
+
+## Collegamenti
+- `lezione-teorica.md` (il blocco), `presenze-teoria.md` (registro e origini), `reglo-aula.md` (Aula, quiz in classe),
+  `agenda-v3.md` (pannello e blocco), `allievi-v2.md` (tab Quiz), `notifications.md` (push della lezione).

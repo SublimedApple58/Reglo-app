@@ -27,6 +27,7 @@
  */
 
 import * as React from "react";
+import { buttonVariants } from "@/components/ui/button";
 import Image from "next/image";
 
 import { cn } from "@/lib/utils";
@@ -965,7 +966,7 @@ function CtaRow({ scopriUrl }: { scopriUrl: string }) {
         href={scopriUrl}
         target="_blank"
         rel="noreferrer"
-        className="rounded-[var(--radius)] border-[1.5px] border-[#dddddd] px-5 py-2.5 text-[14px] font-semibold text-[#222222] transition-colors hover:border-[#b5b5b5]"
+        className={buttonVariants({ variant: "secondary", size: "sm" })}
       >
         Scopri di più
       </a>

@@ -3,11 +3,23 @@
 import { tokenRegex } from "@/components/shared/token-input/token-utils";
 import { sendDynamicEmail } from "@/email";
 import { prisma as defaultPrisma } from "@/db/prisma";
-import { deliverWhatsApp } from "@/lib/autoscuole/whatsapp-delivery";
+import { deliverWhatsApp, type WhatsAppDeliveryInput } from "@/lib/autoscuole/whatsapp-delivery";
 // REG-604: i canali li decide un solo modulo, condiviso con i messaggi-evento.
 import { effectiveMessageChannels } from "@/lib/autoscuole/message-channels";
-import { deliverAndLog } from "@/lib/autoscuole/delivery-log";
+import { deliverAndLog, type DeliveryChannel } from "@/lib/autoscuole/delivery-log";
+import { addRomeDays, romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
+import {
+  DAY_AHEAD_DEDUP_HOURS,
+  DAY_AHEAD_REMINDERS,
+  DEFAULT_DAY_AHEAD_TIME,
+  channelsStillToSend,
+  dayAheadTexts,
+  reminderDurationMinutes,
+  romeTimeLabel,
+  type DayAheadKind,
+} from "@/lib/autoscuole/day-ahead-reminder";
 import { deliverToEach } from "@/lib/autoscuole/channel-cascade";
+import { isAnyExam, isTheoryExam } from "@/lib/autoscuole/exam-kind";
 import { sendAutoscuolaPushToUsers } from "@/lib/autoscuole/push";
 import { companyNotClosedToEveryone, isAudienceSilenced } from "@/lib/autoscuole/maintenance-gate";
 import {
@@ -100,6 +112,13 @@ const formatAutoscuolaDateOnly = (value?: Date | string | null) => {
 // convocazione e luogo (autoscuola o piazzale), a volte il giorno stesso.
 const EXAM_REMINDER_SUFFIX =
   "Orario e luogo di presentazione ti verranno comunicati dall'autoscuola.";
+
+/**
+ * REG-1005: «l'esame di teoria» / «l'esame di guida». Per l'esame di teoria
+ * niente WhatsApp: i modelli Meta approvati dicono «esame di guida» (o «guida»)
+ * e uno nuovo va prima approvato. Push ed email portano il testo giusto.
+ */
+const examPhrase = (type: string) => (isTheoryExam(type) ? "l'esame di teoria" : "l'esame di guida");
 
 const DEADLINE_LABELS: Record<string, string> = {
   PINK_SHEET_EXPIRES: "Foglio rosa",
@@ -775,7 +794,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
        * il giorno in cui la adotta, cioè adesso. Il promemoria mattutino e
        * quello del giorno prima partono a ora fissa e restano.
        */
-      if (appointment.type === "esame" && !appointment.endsAt) continue;
+      if (isAnyExam(appointment.type) && !appointment.endsAt) continue;
       const studentProfile = mapStudentFromUser(appointment.student);
       const startsAtLabel = formatAutoscuolaDateTime(appointment.startsAt);
       const durationMinutes = Math.max(
@@ -789,9 +808,10 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
       );
       // Esame: niente orario nel testo (richiesta Macchiavello 31/07) — la
       // convocazione la comunica l'autoscuola, l'orario in agenda è indicativo.
-      const isExam = appointment.type === "esame";
+      const isExam = isAnyExam(appointment.type);
+      const noWhatsApp = isTheoryExam(appointment.type);
       const body = isExam
-        ? `Promemoria: ${formatAutoscuolaDateOnly(appointment.startsAt)} hai l'esame di guida. ${EXAM_REMINDER_SUFFIX}`
+        ? `Promemoria: ${formatAutoscuolaDateOnly(appointment.startsAt)} hai ${examPhrase(appointment.type)}. ${EXAM_REMINDER_SUFFIX}`
         : `Promemoria guida il ${startsAtLabel}. Durata ${durationMinutes} minuti.`;
       // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
       await deliverToEach(studentChannels, {
@@ -822,7 +842,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
                 ),
             }
           : {}),
-        ...(studentProfile.phone
+        ...(studentProfile.phone && !noWhatsApp
           ? {
               whatsapp: () =>
                 deliverWhatsApp(
@@ -880,7 +900,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
       if (!instructor) continue;
       if (!appointment.student) continue; // studentless exam placeholder — nobody to message
       // REG-604: stessa esclusione dell'allievo, stesso motivo (push alle 23:00).
-      if (appointment.type === "esame" && !appointment.endsAt) continue;
+      if (isAnyExam(appointment.type) && !appointment.endsAt) continue;
       const studentProfile = mapStudentFromUser(appointment.student);
       const startsAtLabel = formatAutoscuolaDateTime(appointment.startsAt);
       const durationMinutes = Math.max(
@@ -895,9 +915,10 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
       const studentName = `${studentProfile.firstName} ${studentProfile.lastName}`.trim();
       // REG-604: anche all'istruttore diceva "guida" su un esame. L'orario a
       // lui si può dire — è lui che deve esserci — ma il nome va giusto.
-      const instrIsExam = appointment.type === "esame";
+      const instrIsExam = isAnyExam(appointment.type);
+      const instrNoWhatsApp = isTheoryExam(appointment.type);
       const body = instrIsExam
-        ? `Promemoria esame con ${studentName} il ${startsAtLabel}.`
+        ? `Promemoria ${isTheoryExam(appointment.type) ? "esame di teoria" : "esame"} con ${studentName} il ${startsAtLabel}.`
         : `Promemoria guida con ${studentName} il ${startsAtLabel}. Durata ${durationMinutes} minuti.`;
       // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
       await deliverToEach(instructorChannels, {
@@ -928,7 +949,7 @@ export const processAutoscuolaConfiguredAppointmentReminders = async ({
                 ),
             }
           : {}),
-        ...(instructor.phone
+        ...(instructor.phone && !instrNoWhatsApp
           ? {
               whatsapp: () =>
                 deliverWhatsApp(
@@ -995,12 +1016,8 @@ export const processAutoscuolaMorningReminders = async ({
     select: { companyId: true, limits: true },
   });
 
-  const tz = "Europe/Rome";
-  const nowInTz = new Date(now.toLocaleString("en-US", { timeZone: tz }));
-  const currentHH = String(nowInTz.getHours()).padStart(2, "0");
-  const currentMM = String(nowInTz.getMinutes()).padStart(2, "0");
-  const currentTime = `${currentHH}:${currentMM}`;
-  const todayStr = `${nowInTz.getFullYear()}-${String(nowInTz.getMonth() + 1).padStart(2, "0")}-${String(nowInTz.getDate()).padStart(2, "0")}`;
+  // REG-1003: ora e giorno di Roma veri (prima `+02:00` fisso, sbagliato d'inverno).
+  const { date: todayStr, time: currentTime } = romeClock(now);
 
   const activeStatuses = ["scheduled", "confirmed"];
 
@@ -1019,8 +1036,7 @@ export const processAutoscuolaMorningReminders = async ({
     const studentChannels = effectiveMessageChannels(limits, "morning_reminder_student");
 
     // Get today's appointments (in Europe/Rome timezone)
-    const dayStart = new Date(`${todayStr}T00:00:00+02:00`);
-    const dayEnd = new Date(`${todayStr}T23:59:59+02:00`);
+    const { start: dayStart, end: dayEnd } = romeDayRange(todayStr);
 
     const appointments = await prisma.autoscuolaAppointment.findMany({
       where: {
@@ -1044,7 +1060,6 @@ export const processAutoscuolaMorningReminders = async ({
     for (const appointment of appointments) {
       if (!appointment.student) continue; // studentless exam placeholder — nobody to message
       const studentProfile = mapStudentFromUser(appointment.student);
-      const startsAtLabel = formatAutoscuolaDateTime(appointment.startsAt);
       const durationMinutes = Math.max(
         30,
         Math.round(
@@ -1055,10 +1070,11 @@ export const processAutoscuolaMorningReminders = async ({
         ),
       );
       // Esame: niente orario (vedi EXAM_REMINDER_SUFFIX).
-      const isExam = appointment.type === "esame";
+      const isExam = isAnyExam(appointment.type);
+      const noWhatsApp = isTheoryExam(appointment.type);
       const body = isExam
-        ? `Buongiorno! Oggi hai l'esame di guida. ${EXAM_REMINDER_SUFFIX}`
-        : `Buongiorno! Hai una guida oggi alle ${startsAtLabel.split(" alle ")[1] ?? startsAtLabel}. Durata ${durationMinutes} minuti.`;
+        ? `Buongiorno! Oggi hai ${examPhrase(appointment.type)}. ${EXAM_REMINDER_SUFFIX}`
+        : `Buongiorno! Hai una guida oggi alle ${romeTimeLabel(appointment.startsAt)}. Durata ${durationMinutes} minuti.`;
 
       // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
       await deliverToEach(studentChannels, {
@@ -1089,7 +1105,7 @@ export const processAutoscuolaMorningReminders = async ({
                 ),
             }
           : {}),
-        ...(studentProfile.phone
+        ...(studentProfile.phone && !noWhatsApp
           ? {
               whatsapp: () =>
                 deliverWhatsApp(
@@ -1112,7 +1128,7 @@ export const processAutoscuolaMorningReminders = async ({
                     : {
                         values: {
                           nome: studentProfile.firstName,
-                          ora: startsAtLabel.split(" alle ")[1] ?? startsAtLabel,
+                          ora: romeTimeLabel(appointment.startsAt),
                         },
                       },
                 ),
@@ -1145,10 +1161,11 @@ export const processAutoscuolaMorningReminders = async ({
 };
 
 /**
- * Day-before reminder: at the configured (evening) time, send reminders for
- * all appointments of TOMORROW (scheduled/confirmed). Same fire-once model as
- * the morning reminder: the cron runs every minute and this only fires when
- * the current minute matches the configured time exactly.
+ * Promemoria «il giorno prima» e «due giorni prima» (REG-1003): all'ora scelta
+ * dall'autoscuola, per le guide (scheduled/confirmed) di domani o dopodomani.
+ * Stesso modello del mattino: il cron gira ogni minuto e il promemoria parte
+ * solo nel minuto che coincide con l'ora impostata. Un canale già andato a buon
+ * fine per quella guida non riparte (doppi giri di Trigger).
  */
 export const processAutoscuolaDayBeforeReminders = async ({
   prisma = defaultPrisma,
@@ -1163,151 +1180,166 @@ export const processAutoscuolaDayBeforeReminders = async ({
     select: { companyId: true, limits: true },
   });
 
-  const tz = "Europe/Rome";
-  const nowInTz = new Date(now.toLocaleString("en-US", { timeZone: tz }));
-  const currentHH = String(nowInTz.getHours()).padStart(2, "0");
-  const currentMM = String(nowInTz.getMinutes()).padStart(2, "0");
-  const currentTime = `${currentHH}:${currentMM}`;
-  const tomorrowInTz = new Date(nowInTz);
-  tomorrowInTz.setDate(tomorrowInTz.getDate() + 1);
-  const tomorrowStr = `${tomorrowInTz.getFullYear()}-${String(tomorrowInTz.getMonth() + 1).padStart(2, "0")}-${String(tomorrowInTz.getDate()).padStart(2, "0")}`;
-
+  const clock = romeClock(now);
   const activeStatuses = ["scheduled", "confirmed"];
 
   for (const service of services) {
     const limits = (service.limits ?? {}) as Record<string, unknown>;
-    const enabled = limits.studentReminderDayBeforeEnabled === true;
-    if (!enabled) continue;
+    for (const config of DAY_AHEAD_REMINDERS) {
+      if (limits[config.enabledKey] !== true) continue;
+      const configuredTime = limits[config.timeKey];
+      const reminderTime = typeof configuredTime === "string" ? configuredTime : DEFAULT_DAY_AHEAD_TIME;
+      if (clock.time !== reminderTime) continue;
 
-    const reminderTime = typeof limits.studentReminderDayBeforeTime === "string"
-      ? limits.studentReminderDayBeforeTime
-      : "19:00";
+      const studentChannels = effectiveMessageChannels(limits, config.kind);
+      if (!studentChannels.length) continue;
 
-    // Only fire at the configured time (within a 1-min window)
-    if (currentTime !== reminderTime) continue;
-
-    const studentChannels = effectiveMessageChannels(limits, "day_before_reminder_student");
-
-    // Get tomorrow's appointments (in Europe/Rome timezone)
-    const dayStart = new Date(`${tomorrowStr}T00:00:00+02:00`);
-    const dayEnd = new Date(`${tomorrowStr}T23:59:59+02:00`);
-
-    const appointments = await prisma.autoscuolaAppointment.findMany({
-      where: {
-        companyId: service.companyId,
-        status: { in: activeStatuses },
-        startsAt: { gte: dayStart, lt: dayEnd },
-      },
-      include: {
-        student: {
-          select: {
-            id: true,
-            name: true,
-            email: true,
-            phone: true,
-          },
+      const { start, end } = romeDayRange(addRomeDays(clock.date, config.daysAhead));
+      const appointments = await prisma.autoscuolaAppointment.findMany({
+        where: {
+          companyId: service.companyId,
+          status: { in: activeStatuses },
+          startsAt: { gte: start, lt: end },
         },
-        instructor: { include: { user: { select: { id: true, email: true } } } },
-      },
-    });
-
-    for (const appointment of appointments) {
-      if (!appointment.student) continue; // studentless exam placeholder — nobody to message
-      const studentProfile = mapStudentFromUser(appointment.student);
-      const startsAtLabel = formatAutoscuolaDateTime(appointment.startsAt);
-      const durationMinutes = Math.max(
-        30,
-        Math.round(
-          ((appointment.endsAt?.getTime() ??
-            appointment.startsAt.getTime() + 30 * 60 * 1000) -
-            appointment.startsAt.getTime()) /
-            60000,
-        ),
-      );
-      const timeLabel = startsAtLabel.split(" alle ")[1] ?? startsAtLabel;
-      // Esame: niente orario (vedi EXAM_REMINDER_SUFFIX).
-      const isExam = appointment.type === "esame";
-      const body = isExam
-        ? `Promemoria: domani hai l'esame di guida. ${EXAM_REMINDER_SUFFIX}`
-        : `Promemoria: domani hai una guida alle ${timeLabel}. Durata ${durationMinutes} minuti.`;
-
-      // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
-      await deliverToEach(studentChannels, {
-        ...(appointment.studentId
-          ? {
-              push: () =>
-                deliverAndLog(
-                  {
-                    companyId: service.companyId,
-                    kind: "day_before_reminder_student",
-                    channel: "push",
-                    recipient: appointment.studentId ?? "",
-                    appointmentId: appointment.id,
-                    studentId: appointment.studentId,
-                    body,
-                  },
-                  (to) => sendAutoscuolaPushToUsers({
-                      companyId: service.companyId,
-                      userIds: [to],
-                      title: isExam ? "Esame domani" : "Guida domani",
-                      body,
-                      data: {
-                        kind: "day_before_reminder_student",
-                        appointmentId: appointment.id,
-                        startsAt: appointment.startsAt.toISOString(),
-                      },
-                    }),
-                ),
-            }
-          : {}),
-        ...(studentProfile.phone
-          ? {
-              whatsapp: () =>
-                deliverWhatsApp(
-                  {
-                    companyId: service.companyId,
-                    kind: "day_before_reminder_student",
-                    recipient: studentProfile.phone ?? "",
-                    appointmentId: appointment.id,
-                    studentId: appointment.studentId,
-                    body,
-                  },
-                  isExam
-                    ? {
-                        templateKind: "exam_reminder_student",
-                        values: {
-                          nome: studentProfile.firstName,
-                          data: formatAutoscuolaDateOnly(appointment.startsAt),
-                        },
-                      }
-                    : { values: { nome: studentProfile.firstName, quando: startsAtLabel } },
-                ),
-            }
-          : {}),
-        ...(studentProfile.email
-          ? {
-              email: () =>
-                deliverAndLog(
-                  {
-                    companyId: service.companyId,
-                    kind: "day_before_reminder_student",
-                    channel: "email",
-                    recipient: studentProfile.email ?? "",
-                    appointmentId: appointment.id,
-                    studentId: appointment.studentId,
-                    body,
-                  },
-                  (to) => sendDynamicEmail({
-                      to: to,
-                      subject: isExam ? "Domani hai l'esame — Reglo" : "Domani hai la guida — Reglo",
-                      body,
-                    }),
-                ),
-            }
-          : {}),
+        include: {
+          student: { select: { id: true, name: true, email: true, phone: true } },
+        },
       });
+      if (!appointments.length) continue;
+
+      const sentLogs = await prisma.autoscuolaMessageLog.findMany({
+        where: {
+          companyId: service.companyId,
+          kind: config.kind,
+          status: "sent",
+          appointmentId: { in: appointments.map((a) => a.id) },
+          sentAt: { gte: new Date(now.getTime() - DAY_AHEAD_DEDUP_HOURS * 3600 * 1000) },
+        },
+        select: { appointmentId: true, channel: true },
+      });
+      const alreadySent = new Set(sentLogs.map((log) => `${log.appointmentId}:${log.channel}`));
+
+      for (const appointment of appointments) {
+        if (!appointment.student) continue; // studentless exam placeholder — nobody to message
+        const channels = channelsStillToSend(studentChannels, appointment.id, alreadySent);
+        if (!channels.length) continue;
+        await sendDayAheadReminder({
+          companyId: service.companyId,
+          kind: config.kind,
+          daysAhead: config.daysAhead,
+          channels,
+          appointment: { ...appointment, student: appointment.student },
+        });
+      }
     }
   }
+};
+
+const sendDayAheadReminder = async ({
+  companyId,
+  kind,
+  daysAhead,
+  channels,
+  appointment,
+}: {
+  companyId: string;
+  kind: DayAheadKind;
+  daysAhead: 1 | 2;
+  channels: DeliveryChannel[];
+  appointment: {
+    id: string;
+    studentId: string | null;
+    type: string;
+    startsAt: Date;
+    endsAt: Date | null;
+    student: { id: string; name: string; email: string; phone: string | null };
+  };
+}) => {
+  const studentProfile = mapStudentFromUser(appointment.student);
+  const isExam = isAnyExam(appointment.type);
+  const noWhatsApp = isTheoryExam(appointment.type);
+  const durationMinutes = reminderDurationMinutes(appointment.startsAt, appointment.endsAt);
+  const texts = dayAheadTexts({ daysAhead, isExam, theory: noWhatsApp, startsAt: appointment.startsAt, durationMinutes });
+  const { body } = texts;
+  const quando = formatAutoscuolaDateTime(appointment.startsAt);
+
+  // WhatsApp: modelli Meta già approvati. Il giorno prima ha il suo («domani»);
+  // due giorni prima usa quello «prima della guida», che porta data e durata.
+  const whatsapp: WhatsAppDeliveryInput = isExam
+    ? {
+        templateKind: "exam_reminder_student" as const,
+        values: { nome: studentProfile.firstName, data: formatAutoscuolaDateOnly(appointment.startsAt) },
+      }
+    : daysAhead === 1
+      ? { values: { nome: studentProfile.firstName, quando } }
+      : {
+          templateKind: "appointment_reminder_student" as const,
+          values: { nome: studentProfile.firstName, quando, durata: String(durationMinutes) },
+        };
+
+  // REG-767: su tutti i canali accesi per questa comunicazione, niente cascata.
+  await deliverToEach(channels, {
+    ...(appointment.studentId
+      ? {
+          push: () =>
+            deliverAndLog(
+              {
+                companyId,
+                kind,
+                channel: "push",
+                recipient: appointment.studentId ?? "",
+                appointmentId: appointment.id,
+                studentId: appointment.studentId,
+                body,
+              },
+              (to) => sendAutoscuolaPushToUsers({
+                  companyId,
+                  userIds: [to],
+                  title: texts.title,
+                  body,
+                  data: {
+                    kind,
+                    appointmentId: appointment.id,
+                    startsAt: appointment.startsAt.toISOString(),
+                  },
+                }),
+            ),
+        }
+      : {}),
+    ...(studentProfile.phone && !noWhatsApp
+      ? {
+          whatsapp: () =>
+            deliverWhatsApp(
+              {
+                companyId,
+                kind,
+                recipient: studentProfile.phone ?? "",
+                appointmentId: appointment.id,
+                studentId: appointment.studentId,
+                body,
+              },
+              whatsapp,
+            ),
+        }
+      : {}),
+    ...(studentProfile.email
+      ? {
+          email: () =>
+            deliverAndLog(
+              {
+                companyId,
+                kind,
+                channel: "email",
+                recipient: studentProfile.email ?? "",
+                appointmentId: appointment.id,
+                studentId: appointment.studentId,
+                body,
+              },
+              (to) => sendDynamicEmail({ to, subject: texts.subject, body }),
+            ),
+        }
+      : {}),
+  });
 };
 
 export const processAutoscuolaPenaltyCharges = async ({

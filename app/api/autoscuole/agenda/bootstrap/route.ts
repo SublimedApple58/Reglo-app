@@ -7,7 +7,8 @@ import {
 } from "@/lib/autoscuole/cache";
 import { getAutoscuolaAgendaBootstrapAction } from "@/lib/actions/autoscuole.actions";
 import { withOfficeNotes } from "@/lib/autoscuole/cancelled-lesson-blocks";
-import { isOwner, isStudent } from "@/lib/autoscuole/roles";
+import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
+import { prisma } from "@/db/prisma";
 import { withPerfJson } from "@/lib/perf";
 import { requireServiceAccess } from "@/lib/service-access";
 
@@ -45,6 +46,19 @@ export async function GET(request: Request) {
     const officeNotes =
       searchParams.get("officeNotes") === "1" &&
       (isOwner(membership.autoscuolaRole) || membership.role === "admin");
+    // Chi guarda, fuori dalla cache (che è per autoscuola): l'istruttore semplice
+    // sposta solo le sue guide, stessa regola di rescheduleAutoscuolaAppointment.
+    // `moveOnlyInstructorId`: null = sposta tutto; "" = nessun profilo, niente da spostare.
+    const viewerPromise: Promise<{ moveOnlyInstructorId: string | null }> =
+      isInstructor(membership.autoscuolaRole) && membership.role !== "admin"
+        ? prisma.autoscuolaInstructor
+            .findFirst({
+              where: { companyId: membership.companyId, userId: membership.userId, status: { not: "inactive" } },
+              select: { id: true },
+            })
+            .then((own) => ({ moveOnlyInstructorId: own?.id ?? "" }))
+            .catch(() => ({ moveOnlyInstructorId: "" }))
+        : Promise.resolve({ moveOnlyInstructorId: null });
     const filters = {
       from,
       to,
@@ -79,16 +93,19 @@ export async function GET(request: Request) {
         cacheHit: true,
         body: {
           success: true,
-          data: withOfficeNotes(
-            {
-              ...cached,
-              meta: {
-                ...cached.meta,
-                cache: true,
+          data: {
+            ...withOfficeNotes(
+              {
+                ...cached,
+                meta: {
+                  ...cached.meta,
+                  cache: true,
+                },
               },
-            },
-            officeNotes,
-          ),
+              officeNotes,
+            ),
+            viewer: await viewerPromise,
+          },
         },
       };
     }
@@ -127,7 +144,7 @@ export async function GET(request: Request) {
       cacheHit: false,
       body: {
         success: true,
-        data: withOfficeNotes(payload, officeNotes),
+        data: { ...withOfficeNotes(payload, officeNotes), viewer: await viewerPromise },
       },
     };
   });

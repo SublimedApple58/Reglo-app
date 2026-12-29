@@ -1,15 +1,16 @@
 "use client";
 
+import { readSettings } from "@/lib/autoscuole/settings-read";
+import { PaneSkeleton } from "@/components/pages/Autoscuole/settings-v2/PaneSkeleton";
+import { Reveal } from "@/components/ui/skeleton-v2";
 import React from "react";
 import Image from "next/image";
 
 import {
-  getAutoscuolaSettings,
   updateAutoscuolaSettings,
 } from "@/lib/actions/autoscuole-settings.actions";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { InlineToggle } from "@/components/ui/inline-toggle";
-import { SkBar } from "@/components/ui/skeleton-v2";
+import { Toggle } from "@/components/ui/v2/toggle";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { RowLink, SectionHead, compressDays, labelToMm, mmToLabel } from "@/components/pages/Autoscuole/instructors-v2/shared";
@@ -111,27 +112,6 @@ function TextArea({
   );
 }
 
-function PaneSkeleton() {
-  return (
-    <div aria-hidden>
-      {[0, 1].map((s) => (
-        <div key={s} className={s ? "mt-12" : "mt-2"}>
-          <SkBar w={120} h={22} />
-          {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} className="flex items-start justify-between gap-6 border-b border-[#ebebeb] py-6">
-              <div className="space-y-2">
-                <SkBar w={180} h={14} />
-                <SkBar w={300} h={12} />
-              </div>
-              <SkBar w={48} h={28} />
-            </div>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
 // ─── Main component ───────────────────────────────────────────────────────────
 
 /**
@@ -219,7 +199,7 @@ export function VoiceSettingsPane() {
   React.useEffect(() => {
     let active = true;
     const load = async () => {
-      const res = await getAutoscuolaSettings();
+      const res = await readSettings("settings");
       if (!active) return;
       if (res.success && res.data) {
         const d = res.data;
@@ -393,10 +373,10 @@ export function VoiceSettingsPane() {
 
   // ── Render ──
 
-  if (loading) return <PaneSkeleton />;
-
+  // il corpo si disegna solo a dati pronti: uno stato di caricamento solo, una sola dissolvenza
+  const body = () => {
   if (!voiceFeatureEnabled) {
-    return <VoiceInactiveState />;
+    return <VoiceInactiveState hideTitle />;
   }
 
   const lineaAttiva = voiceAssistantEnabled;
@@ -445,7 +425,7 @@ export function VoiceSettingsPane() {
   const greeting = voiceCustomGreeting.trim();
   const phone = voiceHandoffPhone?.trim();
 
-  const panelBody: Record<PanelKind, { title: string; sub: string; body: React.ReactNode }> = {
+  const panelBody: Record<PanelKind, { title: string; sub?: string; body: React.ReactNode }> = {
     handoff: {
       title: "Numero di trasferimento",
       sub: "Fuori orario e quando serve una persona, la chiamata passa qui.",
@@ -496,14 +476,12 @@ export function VoiceSettingsPane() {
     },
     greeting: {
       title: "Saluto",
-      sub: "La prima frase di ogni chiamata, dopo l'avviso legale.",
       body: (
         <div>
           <div className="mt-2">
             <SettingRow
               title="Saluto personalizzato"
-              sub="Se lo spegni usa il saluto standard."
-              right={<InlineToggle checked={dGreetingOn} onChange={() => setDGreetingOn((v) => !v)} size="lg" />}
+              right={<Toggle checked={dGreetingOn} onChange={() => setDGreetingOn((v) => !v)} />}
             />
           </div>
           {dGreetingOn ? (
@@ -525,14 +503,13 @@ export function VoiceSettingsPane() {
     },
     transfer: {
       title: "Trasferimento a una persona",
-      sub: "Durante la chiamata passa al numero di trasferimento quando serve.",
       body: (
         <div>
           <div className="mt-2">
             <SettingRow
               title="Trasferisci durante la chiamata"
               sub={phone ? `Al ${phone}.` : "Serve il numero di trasferimento."}
-              right={<InlineToggle checked={dTransferOn} onChange={() => setDTransferOn((v) => !v)} size="lg" />}
+              right={<Toggle checked={dTransferOn} onChange={() => setDTransferOn((v) => !v)} />}
             />
           </div>
           {dTransferOn ? (
@@ -554,7 +531,6 @@ export function VoiceSettingsPane() {
     },
     instructions: {
       title: "Istruzioni",
-      sub: "Tono, regole e informazioni che la segretaria deve seguire.",
       body: (
         <div className="mt-6">
           <TextArea
@@ -574,24 +550,24 @@ export function VoiceSettingsPane() {
 
   return (
     <div data-testid="voice-settings-pane" className={FADE}>
-      <section className="mt-2">
+      <section>
         <SectionHead title="Linea" />
         <SettingRow
           testId="voice-line"
           title="Linea attiva"
-          sub={voiceDisplayNumber ? `Risponde alle chiamate al ${voiceDisplayNumber}.` : "Risponde alle chiamate."}
+          sub={voiceDisplayNumber || undefined}
           right={
-            <InlineToggle checked={!deactivateOpen} onChange={() => setDeactivateOpen(true)} size="lg" />
+            <Toggle checked={!deactivateOpen} onChange={() => setDeactivateOpen(true)} />
           }
         />
         <SettingRow
           title="Numero di trasferimento"
-          sub={phone ? `${phone} · fuori orario e quando serve una persona` : "Nessun numero."}
+          sub={phone ? phone : "Nessun numero."}
           right={<RowLink onClick={() => openPanel("handoff")}>Modifica</RowLink>}
         />
         <SettingRow
           title="Orari di ufficio"
-          sub={`${daysText(voiceOfficeDays)}, ${mmToLabel(voiceOfficeStartMinutes)}–${mmToLabel(voiceOfficeEndMinutes)}. Fuori orario la chiamata passa al numero di trasferimento.`}
+          sub={`${daysText(voiceOfficeDays)}, ${mmToLabel(voiceOfficeStartMinutes)}–${mmToLabel(voiceOfficeEndMinutes)}`}
           right={<RowLink onClick={() => openPanel("hours")}>Modifica</RowLink>}
         />
       </section>
@@ -601,32 +577,27 @@ export function VoiceSettingsPane() {
         <SettingRow
           testId="voice-action-faq"
           title="Rispondere alle domande"
-          sub="Orari, prezzi e documenti, dalle informazioni dell'autoscuola."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("action-faq", voiceAllowedActions.includes("faq"))}
               onChange={() => toggleAction("faq")}
-              size="lg"
             />
           }
         />
         <SettingRow
           testId="voice-action-lesson-info"
           title="Dare informazioni sulle lezioni"
-          sub="Corsi, lezioni di teoria e guide."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("action-lesson_info", voiceAllowedActions.includes("lesson_info"))}
               onChange={() => toggleAction("lesson_info")}
-              size="lg"
             />
           }
         />
         <SettingRow
           testId="voice-booking"
           title="Prenotare guide"
-          sub="Fissa la guida direttamente in agenda."
-          right={<InlineToggle checked={shown("booking", voiceBookingEnabled)} onChange={toggleBooking} size="lg" />}
+          right={<Toggle checked={shown("booking", voiceBookingEnabled)} onChange={toggleBooking} />}
         />
       </section>
 
@@ -636,10 +607,9 @@ export function VoiceSettingsPane() {
           title="Avviso legale"
           sub="All'inizio dice che risponde un'intelligenza artificiale."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("legal", voiceLegalGreetingEnabled)}
               onChange={() => toggleFlag("legal", { voiceLegalGreetingEnabled: !voiceLegalGreetingEnabled })}
-              size="lg"
             />
           }
         />
@@ -670,25 +640,21 @@ export function VoiceSettingsPane() {
         <SectionHead title="Registrazioni" />
         <SettingRow
           title="Registra l'audio"
-          sub="Salva la registrazione di ogni chiamata."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("recording", voiceRecordingEnabled)}
               onChange={() => toggleFlag("recording", { voiceRecordingEnabled: !voiceRecordingEnabled })}
-              size="lg"
             />
           }
         />
         <SettingRow
           title="Trascrivi le chiamate"
-          sub="Salva il testo della conversazione."
           right={
-            <InlineToggle
+            <Toggle
               checked={shown("transcription", voiceTranscriptionEnabled)}
               onChange={() =>
                 toggleFlag("transcription", { voiceTranscriptionEnabled: !voiceTranscriptionEnabled })
               }
-              size="lg"
             />
           }
         />
@@ -738,5 +704,12 @@ export function VoiceSettingsPane() {
 
       {tutorial}
     </div>
+  );
+  };
+
+  return (
+    <Reveal ready={!loading} skeleton={<PaneSkeleton pane="voice" />}>
+      {!loading ? body() : null}
+    </Reveal>
   );
 }

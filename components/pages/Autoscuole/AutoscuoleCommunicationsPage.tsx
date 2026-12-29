@@ -161,7 +161,7 @@ export function AutoscuoleCommunicationsPage({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Button
-                    variant="outline"
+                    variant="secondary"
                     size="sm"
                     onClick={() => {
                       setIsCreating(false);

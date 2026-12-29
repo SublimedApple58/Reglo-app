@@ -10,7 +10,8 @@ import {
 } from "@/lib/actions/autoscuole-availability.actions";
 import { rangesForWeekday } from "@/lib/autoscuole/weekly-schedule";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Btn, Check, SidePanel } from "@/components/agenda-v3/kit";
+import { Btn, Check } from "@/components/agenda-v3/kit";
+import { DialogPanel } from "@/components/students-v2/dialog/ProfileDialog";
 import { RangeLocationSelect, type RangeLocationOption } from "@/components/pages/Autoscuole/locations/RangeLocationSelect";
 import type { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { cn } from "@/lib/utils";
@@ -84,7 +85,7 @@ export function SpecialDays({
   toast,
   locations,
   ownerType = "instructor",
-  sub = "Orari diversi solo per alcuni giorni. Tocca un giorno o trascina su più giorni.",
+  sub = "Tocca un giorno o trascina su più giorni.",
 }: {
   /** Id del proprietario: istruttore, o veicolo con `ownerType="vehicle"`. */
   instructorId: string;
@@ -351,18 +352,21 @@ export function SpecialDays({
         <RoundIcon
           label="Mese precedente"
           onClick={() => setMonthOffset((m) => Math.max(0, m - 1))}
-          className={cn("size-10 border border-[#dddddd]", monthOffset <= 0 && "pointer-events-none opacity-30")}
+          className="size-10 bg-[#f2f2f2] hover:bg-[#e8e8e8]"
+          disabled={monthOffset <= 0}
         >
           <IcoChevL />
         </RoundIcon>
         <b className="text-[18px] font-semibold text-[#222222]">
           {MONTHS[view.getMonth()]} {view.getFullYear()}
         </b>
-        <RoundIcon label="Mese successivo" onClick={() => setMonthOffset((m) => m + 1)} className="size-10 border border-[#dddddd]">
+        <RoundIcon label="Mese successivo" onClick={() => setMonthOffset((m) => m + 1)} className="size-10 bg-[#f2f2f2] hover:bg-[#e8e8e8]">
           <IcoChevR />
         </RoundIcon>
       </div>
-      <div className="grid select-none grid-cols-7 border-l border-t border-[#ebebeb]" style={{ touchAction: "none" }}>
+      {/* mese chiuso in una card: angoli del DS, le linee finiscono dentro */}
+      <div className="overflow-hidden rounded-card border border-[#ebebeb] bg-white">
+      <div className="-mb-px -mr-px grid select-none grid-cols-7" style={{ touchAction: "none" }}>
         {WEEK_HEAD.map((d) => (
           <div key={d} className="flex h-9 items-center border-b border-r border-[#ebebeb] px-2.5 text-[12px] text-[#6a6a6a]">
             {d}
@@ -423,9 +427,10 @@ export function SpecialDays({
           );
         })}
       </div>
+      </div>
       {host &&
         createPortal(
-          <SidePanel
+          <DialogPanel
             open={open}
             onClose={close}
             contentKey="special-day"
@@ -437,7 +442,7 @@ export function SpecialDays({
             }
           >
             {panelBody}
-          </SidePanel>,
+          </DialogPanel>,
           host,
         )}
     </section>

@@ -1,6 +1,7 @@
 import "server-only";
 
 import { z } from "zod";
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { assertStudentAppNotBlocked } from "@/lib/autoscuole/fascicolo/app-block";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
@@ -431,18 +432,6 @@ export async function answerQuiz(
           wrongCount: { increment: -delta },
         },
       });
-      if (actor.studentId) {
-        // La domanda è già contata fra quelle risposte: cambia solo l'esito.
-        await prisma.quizStudentQuestionStat.updateMany({
-          where: {
-            companyId: actor.companyId,
-            studentId: actor.studentId,
-            questionId: payload.questionId,
-            ...(delta < 0 ? { timesCorrect: { gt: 0 } } : {}),
-          },
-          data: { timesCorrect: { increment: delta }, lastAnsweredAt: new Date() },
-        });
-      }
     }
   } else {
     await prisma.quizAnswer.create({
@@ -461,31 +450,6 @@ export async function answerQuiz(
         wrongCount: { increment: isCorrect ? 0 : 1 },
       },
     });
-
-    if (actor.studentId) {
-      await prisma.quizStudentQuestionStat.upsert({
-        where: {
-          companyId_studentId_questionId: {
-            companyId: actor.companyId,
-            studentId: actor.studentId,
-            questionId: payload.questionId,
-          },
-        },
-        create: {
-          companyId: actor.companyId,
-          studentId: actor.studentId,
-          questionId: payload.questionId,
-          timesAnswered: 1,
-          timesCorrect: isCorrect ? 1 : 0,
-          lastAnsweredAt: new Date(),
-        },
-        update: {
-          timesAnswered: { increment: 1 },
-          timesCorrect: { increment: isCorrect ? 1 : 0 },
-          lastAnsweredAt: new Date(),
-        },
-      });
-    }
   }
 
   // Auto-fail exam/scheda if too many errors (NOT for SCHEDA_ESAME — continues until end)
@@ -494,14 +458,20 @@ export async function answerQuiz(
     (!changeable && session.mode === "EXAM" && updatedSession.wrongCount > EXAM_MAX_ERRORS) ||
     (session.mode === "SCHEDA" && updatedSession.wrongCount > SCHEDA_MAX_ERRORS);
   if (shouldAutoFail) {
-    await prisma.quizSession.update({
-      where: { id: payload.sessionId },
-      data: { status: "completed", passed: false, completedAt: new Date() },
+    // REG-1008: la chiusura per troppi errori è una prova che conta. Update
+    // condizionato: se una consegna l'ha già chiusa, i contatori li ha già
+    // scritti lei e qui non si conta due volte.
+    const closed = await prisma.$transaction(async (tx) => {
+      const { count } = await tx.quizSession.updateMany({
+        where: { id: payload.sessionId, status: "in_progress" },
+        data: { status: "completed", passed: false, completedAt: new Date() },
+      });
+      if (count === 1) await applySessionStats(tx, payload.sessionId);
+      return count === 1;
     });
     sessionStatus = "auto_failed";
+    if (closed) await invalidateQuizCache(actor);
   }
-
-  await invalidateQuizCache(actor);
 
   // REG-978: «Ripassa il tema» dalla correzione, se il tema c'è.
   const theoryTopic =
@@ -525,6 +495,52 @@ export async function answerQuiz(
 }
 
 // ── Chiusura e abbandono ──────────────────────────────────────────────────────
+
+/**
+ * REG-1008: i contatori per domanda dell'allievo (`quizStudentQuestionStat`)
+ * si scrivono SOLO quando una prova si chiude come `completed` (consegnata,
+ * finita o chiusa per troppi errori), mai a ogni risposta: una prova
+ * abbandonata o lasciata a metà non conta. Una riga per domanda, l'ultima
+ * risposta data. Va chiamata una volta sola per sessione, nella stessa
+ * transazione della transizione `in_progress → completed`.
+ */
+async function applySessionStats(tx: Prisma.TransactionClient, sessionId: string) {
+  const session = await tx.quizSession.findUnique({
+    where: { id: sessionId },
+    select: { companyId: true, studentId: true },
+  });
+  if (!session?.studentId) return;
+  const { companyId, studentId } = session;
+
+  const answers = await tx.quizAnswer.findMany({
+    where: { sessionId },
+    orderBy: { answeredAt: "desc" },
+    select: { questionId: true, isCorrect: true, answeredAt: true },
+  });
+  const latest = new Map<string, (typeof answers)[number]>();
+  for (const a of answers) if (!latest.has(a.questionId)) latest.set(a.questionId, a);
+
+  for (const a of latest.values()) {
+    await tx.quizStudentQuestionStat.upsert({
+      where: {
+        companyId_studentId_questionId: { companyId, studentId, questionId: a.questionId },
+      },
+      create: {
+        companyId,
+        studentId,
+        questionId: a.questionId,
+        timesAnswered: 1,
+        timesCorrect: a.isCorrect ? 1 : 0,
+        lastAnsweredAt: a.answeredAt,
+      },
+      update: {
+        timesAnswered: { increment: 1 },
+        timesCorrect: { increment: a.isCorrect ? 1 : 0 },
+        lastAnsweredAt: a.answeredAt,
+      },
+    });
+  }
+}
 
 export const sessionIdSchema = z.object({ sessionId: z.string().uuid() });
 
@@ -554,9 +570,16 @@ export async function completeQuiz(
         ? session.wrongCount <= SCHEDA_MAX_ERRORS
         : null;
 
-  const updated = await prisma.quizSession.update({
-    where: { id: payload.sessionId },
-    data: { status: "completed", passed, completedAt: new Date() },
+  // REG-1008: chiusura e contatori insieme. Update condizionato: con due
+  // consegne contemporanee passa una sola, e i contatori salgono una volta.
+  const updated = await prisma.$transaction(async (tx) => {
+    const { count } = await tx.quizSession.updateMany({
+      where: { id: payload.sessionId, status: "in_progress" },
+      data: { status: "completed", passed, completedAt: new Date() },
+    });
+    if (count !== 1) throw new Error("Sessione già completata.");
+    await applySessionStats(tx, payload.sessionId);
+    return tx.quizSession.findUniqueOrThrow({ where: { id: payload.sessionId } });
   });
 
   await invalidateQuizCache(actor);
@@ -749,11 +772,16 @@ export async function quizStudentStats(actor: QuizActor) {
     where: {
       companyId: actor.companyId,
       studentId,
-      status: { not: "abandoned" },
+      // REG-1008: contano solo le prove finite (consegnate, finite o chiuse
+      // per troppi errori); abbandonate e a metà non sono nello storico.
+      status: "completed",
     },
     orderBy: { startedAt: "desc" },
     // Piano 010: il tema delle sessioni TOPIC, per lo storico dell'app.
-    include: { topic: { select: { id: true, slug: true, title: true, chapter: { select: { chapterNumber: true } } } } },
+    include: {
+      topic: { select: { id: true, slug: true, title: true, chapter: { select: { chapterNumber: true } } } },
+      chapter: { select: { id: true, chapterNumber: true } },
+    },
   });
 
   const examSessions = sessions.filter((s) => s.mode === "EXAM" && s.status === "completed");
@@ -828,6 +856,11 @@ export async function quizStudentStats(actor: QuizActor) {
     topic: s.topic
       ? { id: s.topic.id, slug: s.topic.slug, title: s.topic.title, chapterNumber: s.topic.chapter.chapterNumber }
       : null,
+    // REG-1008: capitolo di schede di capitolo e quiz per capitolo («Continua a studiare»).
+    chapter:
+      (s.mode === "SCHEDA" || s.mode === "CHAPTER") && s.chapter
+        ? { id: s.chapter.id, chapterNumber: s.chapter.chapterNumber }
+        : null,
   }));
 
   const data = {

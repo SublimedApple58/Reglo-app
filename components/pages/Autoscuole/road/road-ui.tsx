@@ -7,8 +7,7 @@ import { cn } from "@/lib/utils";
 import { SkBlock } from "@/components/ui/skeleton-v2";
 
 /**
- * Pezzi condivisi delle viste Road (Dal vivo, Guide di oggi, Storico,
- * dettaglio). Misure e colori 1:1 dal prototipo approvato `proto/web.html`.
+ * Pezzi condivisi delle viste Road (elenchi, dettaglio, scheda allievo).
  */
 
 // ─── formattazione ──────────────────────────────────────────────────────────
@@ -129,18 +128,6 @@ export function initials(name: string | null | undefined) {
 }
 
 // Tinte di riserva per gli istruttori senza colore scelto (stesse dell'agenda).
-/**
- * Tinta dell'istruttore nelle viste Road (badge con le iniziali, barra di
- * avanzamento, percorsi sulla mappa). Tiziano 31/10: niente colori (né blu né
- * la palette dell'agenda) — un grigio neutro unico; la guida selezionata resta
- * nera e l'istruttore si riconosce dalle iniziali e dal nome.
- */
-export const ROAD_NEUTRAL_TINT = "#717171";
-
-export function instructorTint(_instructor?: { id: string; color: string | null } | null) {
-  return ROAD_NEUTRAL_TINT;
-}
-
 export { pad };
 
 // ─── componenti ─────────────────────────────────────────────────────────────
@@ -186,27 +173,6 @@ export function SentimentBadge({ sentiment, className }: { sentiment: "good" | "
   );
 }
 
-/** «1 positiva · 2 da migliorare» (niente se nessuna segnalazione ha il segno). */
-export function SentimentCounts({ good, bad, className }: { good: number; bad: number; className?: string }) {
-  if (!good && !bad) return null;
-  return (
-    <div className={cn("flex items-center gap-3.5 text-[14px] text-[#6a6a6a]", className)}>
-      {good ? (
-        <span className="flex items-center gap-1.5">
-          <i className="block size-[7px] rounded-full" style={{ background: SENTIMENT_GOOD }} />
-          {good} {good === 1 ? "positiva" : "positive"}
-        </span>
-      ) : null}
-      {bad ? (
-        <span className="flex items-center gap-1.5">
-          <i className="block size-[7px] rounded-full" style={{ background: SENTIMENT_BAD }} />
-          {bad} da migliorare
-        </span>
-      ) : null}
-    </div>
-  );
-}
-
 /** Simbolo 3D su fondo grigio (liste segnalazioni). */
 export function SymbolTile({
   kind,
@@ -214,21 +180,21 @@ export function SymbolTile({
   sentiment,
 }: {
   kind: string;
-  size?: 34 | 40;
+  size?: 34 | 40 | 48;
   sentiment?: "good" | "bad" | null;
 }) {
   return (
     <div
       className={cn(
-        "relative grid shrink-0 place-items-center bg-[#f2f2f2]",
-        size === 40 ? "size-10 rounded-[var(--radius)]" : "size-[34px] rounded-[11px]",
+        "relative grid shrink-0 place-items-center",
+        size === 48 ? "size-12 rounded-[12px] bg-[#f7f7f7]" : size === 40 ? "size-10 rounded-[var(--radius)] bg-[#f2f2f2]" : "size-[34px] rounded-[11px] bg-[#f2f2f2]",
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={roadMarkerSymbol(kind)}
         alt=""
-        className={cn("object-contain", size === 40 ? "size-7" : "size-6")}
+        className={cn("object-contain", size === 48 ? "size-9" : size === 40 ? "size-7" : "size-6")}
         draggable={false}
       />
       {sentiment ? <SentimentBadge sentiment={sentiment} className="absolute -bottom-1 -right-1" /> : null}
@@ -238,92 +204,64 @@ export function SymbolTile({
 
 export type RoadStatusKind = "todo" | "live" | "done" | "missed" | "auto";
 
-/**
- * Stato della guida come testo (REG-716: niente pillole). «Completata» e «In
- * corso» in nero, gli altri in grigio; «In corso» con il pallino rosso.
- */
-export function RoadStatusChip({ kind }: { kind: RoadStatusKind }) {
-  const base = "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap text-[14px]";
-  if (kind === "live")
-    return (
-      <span className={cn(base, "font-medium text-[#222222]")}>
-        <LiveDot />
-        In corso
-      </span>
-    );
-  if (kind === "done") return <span className={cn(base, "font-medium text-[#222222]")}>Completata</span>;
-  if (kind === "auto") return <span className={cn(base, "text-[#6a6a6a]")}>Chiusa in automatico</span>;
-  if (kind === "missed") return <span className={cn(base, "text-[#6a6a6a]")}>Non registrata</span>;
-  return <span className={cn(base, "text-[#6a6a6a]")}>Da iniziare</span>;
-}
+const ZoomGlyph = ({ plus }: { plus?: boolean }) => (
+  <svg width={18} height={18} viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden>
+    <path d={plus ? "M9 3v12M3 9h12" : "M3 9h12"} />
+  </svg>
+);
 
-/** Zoom +/− in basso a destra, sopra l'attribuzione della mappa. */
+/** Zoom +/− in basso a destra. Sul telefono si pizzica: lì coprirebbe solo la mappa. */
 export function ZoomControls({ onIn, onOut }: { onIn: () => void; onOut: () => void }) {
   return (
-    <div className="absolute bottom-11 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[0_0_0_1px_rgba(0,0,0,0.04),0_6px_16px_rgba(0,0,0,0.12)]">
+    <div className={"absolute bottom-4 right-4 z-[3] grid w-11 overflow-hidden rounded-[var(--radius)] bg-white shadow-[var(--shadow-v2-card)] max-md:hidden"}>
       <button
         type="button"
         aria-label="Avvicina"
         onClick={onIn}
-        className="grid h-11 cursor-pointer place-items-center text-xl text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+        className="grid h-11 cursor-pointer place-items-center text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
-        +
+        <ZoomGlyph plus />
       </button>
       <button
         type="button"
         aria-label="Allontana"
         onClick={onOut}
-        className="grid h-11 cursor-pointer place-items-center border-t border-[#ebebeb] text-xl text-[#222222] transition-colors hover:bg-[#f7f7f7]"
+        className="grid h-11 cursor-pointer place-items-center border-t border-[#ebebeb] text-[#222222] transition-colors hover:bg-[#f7f7f7]"
       >
-        –
+        <ZoomGlyph />
       </button>
     </div>
   );
 }
-
-/**
- * Contenitore della mappa: angoli 24px, bordo chiaro, attribuzione
- * OpenFreeMap/OpenStreetMap sempre visibile ma sobria (piccola, fondo bianco
- * semitrasparente), e gli stili dei marker HTML (`.road-*`).
- */
-export const ROAD_MAP_BOX_CLASS = cn(
-  "relative overflow-hidden rounded-[var(--radius)] border border-[#ebebeb] bg-[#f7f7f7]",
-  "[&_.maplibregl-ctrl-attrib]:!m-2 [&_.maplibregl-ctrl-attrib]:!rounded-[10px] [&_.maplibregl-ctrl-attrib]:!bg-white/80",
-  "[&_.maplibregl-ctrl-attrib]:!text-[10.5px] [&_.maplibregl-ctrl-attrib]:!leading-[16px] [&_.maplibregl-ctrl-attrib]:!text-[#555]",
-  "[&_.maplibregl-ctrl-attrib_a]:!text-[#555]",
-);
 
 /** CSS dei marker HTML della mappa (come `.wcar/.wlab/.wsg/.sede` del prototipo). */
 export function RoadMarkerStyles() {
   return (
     <style>{`
 .road-car{width:0;height:0}
-.road-car .halo{position:absolute;left:-40px;top:-40px;width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,rgba(17,17,17,.16) 0%,rgba(17,17,17,.06) 45%,rgba(17,17,17,0) 70%);pointer-events:none}
+.road-car .halo{position:absolute;left:-27px;top:-27px;width:54px;height:54px;border-radius:50%;background:rgba(200,241,105,.5);box-shadow:0 0 0 3px #fff;opacity:0;animation:road-pulse 2.6s cubic-bezier(.2,0,0,1) infinite;pointer-events:none}
+@keyframes road-pulse{0%{transform:scale(.5);opacity:.95}100%{transform:scale(1.25);opacity:0}}
 .road-car .body{position:absolute;left:-15px;top:-23px;width:30px;height:46px;cursor:pointer}
-.road-car .body img{width:30px;display:block;filter:drop-shadow(0 4px 4px rgba(0,0,0,.28))}
-.road-car .lab{position:absolute;left:0;top:-42px;transform:translate(-50%,-50%);white-space:nowrap;height:30px;padding:0 11px 0 4px;border-radius:15px;background:#fff;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.14);color:#111;cursor:pointer;font-family:inherit}
-.road-car .lab i{width:22px;height:22px;border-radius:50%;color:#fff;font-style:normal;font-size:9.5px;font-weight:600;display:grid;place-items:center}
-.road-car.sel .lab{background:#111;color:#fff;z-index:2}
+.road-car .body img{width:30px;display:block;filter:drop-shadow(0 4px 4px rgba(60,44,12,.35))}
+.road-car .lab{position:absolute;left:0;top:32px;transform:translateX(-50%);white-space:nowrap;padding:8px 12px;border-radius:12px;background:#fff;font-size:14px;line-height:18px;font-weight:600;box-shadow:0 0 0 1px rgba(0,0,0,.035),0 6px 24px rgba(60,44,12,.18);color:#222;cursor:pointer;font-family:inherit}
 .road-car .body img,.road-car .halo{transition:filter .3s ease-out,opacity .3s ease-out}
 .road-car.stale .body img{filter:grayscale(1) drop-shadow(0 4px 4px rgba(0,0,0,.2));opacity:.6}
-.road-car.stale .halo{opacity:0}
-.road-sg{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(0,0,0,.16)}
-.road-sg img{width:24px;height:24px;object-fit:contain}
-.road-sg.good{box-shadow:0 0 0 2.5px #16a34a,0 2px 8px rgba(0,0,0,.16)}
-.road-sg.bad{box-shadow:0 0 0 2.5px #dc2626,0 2px 8px rgba(0,0,0,.16)}
-.road-num{display:flex;align-items:center;gap:4px;transform:translateY(-22px)}
-.road-num b{width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:12.5px;font-weight:600;display:grid;place-items:center;border:2.5px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);font-family:inherit}
+.road-car.stale .halo{animation:none;opacity:0}
+.road-sg{position:relative;width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 8px rgba(60,44,12,.28)}
+.road-sg img{width:26px;height:26px;object-fit:contain}
+.road-sg.good::after,.road-sg.bad::after{content:"";position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;border:2.5px solid #fff;background:#3f9a4c}
+.road-sg.bad::after{background:#c13515}
 .road-sede{display:flex;flex-direction:column;align-items:center}
-.road-sede img{width:58px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.2))}
+.road-sede img{width:64px;filter:drop-shadow(0 5px 5px rgba(60,44,12,.22))}
 .road-sede.small img{width:46px}
-.road-sede span{margin-top:-2px;height:26px;padding:0 10px;border-radius:13px;background:#111;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;white-space:nowrap;font-family:inherit}
-.road-start{width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid #111;box-shadow:0 1px 4px rgba(0,0,0,.25)}
-.road-stop{width:12px;height:12px;border-radius:50%;background:#111;border:2.5px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
+/* partenza vuota, arrivo lime: il bordo bianco tiene il lime staccato dalla grafite */
+.road-start{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid #5b5a57;box-shadow:0 0 0 2px #fff,0 1px 5px 2px rgba(60,44,12,.3)}
+.road-end{width:20px;height:20px;border-radius:50%;background:#c8f169;border:4px solid #fff;box-shadow:0 1px 6px rgba(60,44,12,.42)}
+.road-stop{width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(60,44,12,.45)}
 .road-luogo{display:flex;flex-direction:column;align-items:center;transform:translateY(15px);pointer-events:none}
 .road-luogo .pin{width:30px;height:30px;border-radius:50%;background:#fff;color:#3a3a3a;display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(17,17,17,.1),0 2px 8px rgba(0,0,0,.16)}
 .road-luogo .pin svg{width:16px;height:16px}
 .road-luogo span{margin-top:4px;max-width:160px;overflow:hidden;text-overflow:ellipsis;height:22px;line-height:22px;padding:0 9px;border-radius:11px;background:rgba(255,255,255,.94);color:#3a3a3a;font-size:11.5px;font-weight:600;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12);font-family:inherit}
-.road-start-lab{transform:translateY(-16px);height:26px;line-height:26px;padding:0 10px;border-radius:13px;background:#fff;color:#111;font-size:12px;font-weight:600;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.14);font-family:inherit}
 `}</style>
   );
 }
@@ -367,13 +305,13 @@ export function RoadCarThumb({ color, stale, className }: { color?: string | nul
     <span
       aria-hidden
       className={cn(
-        "grid size-14 shrink-0 place-items-center rounded-[var(--radius)] bg-[#f7f7f7] transition-[filter,opacity] duration-300 ease-out",
+        "grid size-12 shrink-0 place-items-center rounded-[var(--radius)] bg-[#f7f7f7] transition-[filter,opacity] duration-300 ease-out",
         stale && "opacity-60 grayscale",
         className,
       )}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={roadCarImages(color).threeQuarter} alt="" className="block w-12" draggable={false} />
+      <img src={roadCarImages(color).threeQuarter} alt="" className="block w-10" draggable={false} />
     </span>
   );
 }

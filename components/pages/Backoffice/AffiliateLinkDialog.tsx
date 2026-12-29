@@ -208,7 +208,7 @@ export function AffiliateLinkDialog({
         </div>
 
         <div className="flex justify-end gap-2 px-6 pb-6">
-          <Button variant="outline" onClick={onClose} disabled={busy}>
+          <Button variant="secondary" onClick={onClose} disabled={busy}>
             Annulla
           </Button>
           <Button onClick={submit} disabled={busy || (mode === "create" && name.trim().length < 2)}>

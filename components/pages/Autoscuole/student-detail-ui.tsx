@@ -1,5 +1,6 @@
 "use client";
 
+import { NameAvatar } from "@/components/ui/name-avatar";
 import { avatarTone } from "@/lib/ui/avatar-tone";
 import * as React from "react";
 
@@ -88,31 +89,7 @@ export function StudentAvatar({
 }) {
   const fetchedPhotoUrl = useUserPhotoUrl(student.id);
   const photoUrl = photoUrlProp ?? fetchedPhotoUrl;
-  if (photoUrl) {
-    return (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img
-        src={photoUrl}
-        alt={formatStudentName(student, nameOrder)}
-        className="shrink-0 rounded-full object-cover"
-        style={{ width: size, height: size }}
-      />
-    );
-  }
-  return (
-    <div
-      className="flex shrink-0 items-center justify-center rounded-full font-medium"
-      style={{
-        width: size,
-        height: size,
-        background: avatarTone(formatStudentName(student, nameOrder)).bg,
-        color: avatarTone(formatStudentName(student, nameOrder)).fg,
-        fontSize: size >= 96 ? 30 : size >= 56 ? 20 : 12,
-      }}
-    >
-      {studentInitials(student, nameOrder)}
-    </div>
-  );
+  return <NameAvatar name={formatStudentName(student, nameOrder)} src={photoUrl} size={size} />;
 }
 
 /** Etichetta di sezione del drawer ("Anagrafica", "Guide"…). */

@@ -714,7 +714,7 @@ function ConfirmDialog({
           </li>
         </ul>
         <div className={p.dlgActs}>
-          <Btn variant="outline" size="lg" className={p.dlgCancel} onClick={onCancel} disabled={sending}>
+          <Btn variant="secondary" size="lg" className={p.dlgCancel} onClick={onCancel} disabled={sending}>
             Annulla
           </Btn>
           <Btn variant="primary" size="lg" loading={sending} onClick={onSend} data-testid="portale-pratica-confirm">

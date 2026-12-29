@@ -326,7 +326,7 @@ export function CancelledLessonBlock({
                 ) : dirty ? (
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="secondary"
                     size="bare"
                     data-testid="cancelled-note-save"
                     loading={saving}

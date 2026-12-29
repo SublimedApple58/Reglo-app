@@ -84,3 +84,59 @@ Il backend accettava e salvava già `instructorId`, sia nel ramo del titolare
 (`createExamEvent`) sia in quello dell'istruttore della rotta (anche
 INSTRUCTOR_OWNER). Era il mobile a non mandarlo: `CreateExamScreen` deve
 passare l'istruttore della colonna.
+
+## App titolare completa: allievi, nuovi utenti, cancellazioni tardive (piano mobile titolare/001 fase 3, 23/12/2026)
+
+Route per l'app del titolare, tutte involucri delle STESSE server action del web (permessi e regole restano nelle
+action; la company è sempre quella della sessione o del token dell'app). Solo commit locali sul branch
+`feat/app-titolare`, non ancora su staging.
+
+- `GET /api/autoscuole/students/:id/owner` (`app/api/autoscuole/students/[id]/owner/route.ts`): in una lettura
+  telefono, fase (+ `phasesEnabled`, `hasQuizSeat`), blocco prenotazioni (`bookingBlocked`, `bookingBlockReason`,
+  `bookingBlockUntil` YYYY-MM-DD), `weeklyBookingLimitExempt`, `assignedInstructorId` + istruttori autonomi, crediti
+  (`available`, `unit`, `label`). Solo titolare/istruttore-titolare/admin (`isOwnerMember`), altrimenti 403.
+- `PATCH` sulla stessa route: UN campo per richiesta (l'app salva al tocco), rimanda lo stato aggiornato.
+  `bookingBlocked`(+`bookingBlockUntil`) → `toggleStudentBookingBlock`; `weeklyBookingLimitExempt` →
+  `toggleWeeklyBookingLimitExempt`; `assignedInstructorId` → `assignStudentToInstructor`; `phone` →
+  `updateStudentPhone`; `creditsDelta`(+`creditsUnit`) → `adjustAutoscuolaStudentLessonCredits` (grant/revoke dal
+  segno); `phase`(+`theoryExamDate`, `grantSeat`) → `updateStudentPhase`.
+- `POST /api/autoscuole/company-users` (`app/api/autoscuole/company-users/route.ts`): «Aggiungi istruttore»
+  (`role: INSTRUCTOR`, nome, email, password) e «Nuovo allievo» (`role: STUDENT`, telefono + `loginWithPhone` o
+  email + password, patente, cambio, fase, istruttore autonomo) → `createCompanyUser`.
+  `createCompanyUser` (`lib/actions/user.actions.ts`) ora riconosce anche l'utente del token dell'app
+  (`getActiveCompanyContext`) quando manca il cookie di sessione: prima da mobile rispondeva «Non autenticato.».
+  Il controllo «solo gli admin della company» è invariato.
+- `POST /api/autoscuole/late-cancellations/:id` `{ action: "charge" | "dismiss" }` → `resolveLateCancellation`.
+  L'elenco da decidere l'app lo legge da `GET /api/autoscuole/students/bootstrap` (`late`), già esistente.
+
+## Comunicato e campanella del titolare nell'app (piano mobile titolare/001 fase 4, 23/12/2026)
+
+- `POST /api/autoscuole/broadcast` (`app/api/autoscuole/broadcast/route.ts`): «Invia comunicato» dell'app, la stessa
+  push del `ComunicatoDialog` del web → `sendBroadcastPush` (solo titolare). Corpo `{ title (80), body (300),
+  role: "OWNER"|"INSTRUCTOR"|"STUDENT"|null, dryRun? }`. Con `dryRun: true` NON invia niente: torna `targeted` e
+  `counts` (`all`, `OWNER`, `INSTRUCTOR`, `STUDENT`, da un `groupBy` dei membri). L'app lo chiama all'apertura della
+  tab Tu per mostrare «Arriva a N persone» senza richieste al tocco. Come sul web, il filtro per ruolo è esatto
+  (`INSTRUCTOR_OWNER` sta solo in «Tutti»).
+- Recupero notifiche (`GET /api/autoscuole/notifications`): per il titolare, se l'app dichiara
+  `supports=student_cancellation`, le righe `AutoscuolaNotification` kind `student_cancellation` degli ultimi 14
+  giorni (le stesse della campanella web, `owner-notifications.md`) con id `student_cancellation_<id>` e
+  `{ appointmentId, startsAt, studentId, studentName, instructorName }`. Letto/non letto resta del telefono (non
+  tocca `readAt` del web).
+
+## Agenda, utenti, abbonamento e Segretaria del titolare nell'app (piano mobile titolare/001 fase 7, 23/12/2026)
+
+Route nuove (involucri delle server action del web, stessi permessi):
+- `POST /api/autoscuole/appointments/dismiss-cancelled` `{ appointmentIds }` (max 20) =
+  `dismissCancelledAppointmentsFromAgenda` («Togli dall'agenda» delle guide annullate da sostituire).
+- `GET /api/autoscuole/company-users` = `getCompanyUsers` senza gli allievi (`{ users, me }`, righe `active` o
+  `invited`); `PATCH|DELETE /api/autoscuole/company-users/:userId` = `updateUser` (solo ruolo OWNER /
+  INSTRUCTOR_OWNER / INSTRUCTOR) e `deleteUser`, con guardia: mai sé stessi né un allievo;
+  `POST /api/autoscuole/company-users/invites` = `createCompanyInvite` (manda l'email d'invito),
+  `DELETE /api/autoscuole/company-users/invites/:inviteId` = `cancelCompanyInvite`.
+- `GET /api/autoscuole/plan` = `getCompanyPlan` (abbonamento in sola lettura).
+
+Per il token dell'app: `requireCompanyAdminContext` (`user.actions.ts`) e `createCompanyInvite`/`cancelCompanyInvite`
+(`invite.actions.ts`) prendono l'utente da `membership.userId` quando manca la sessione col cookie. In
+`getCompanyUsers` il ruolo di un invito senza `autoscuolaRole` si ricava da `role` (admin → OWNER).
+L'app usa anche, senza modifiche, `PUT /api/autoscuole/day-notes`, `GET /api/autoscuole/voice/overview` e
+`GET /api/autoscuole/voice/calls`.
