@@ -184,6 +184,9 @@ export async function entraInApp(ctx: BotCtx, nome: BotAppNome, passo: string) {
     }
   }
   if (inHomePubblica(ctx.page)) {
+    // [VERO 29/12 12:13] Home pubblica SENZA il bottone HOME dell'area riservata = non più collegati: la
+    // sessione è scaduta (non l'app). Niente rientro: «sessione», la coda riprova con UN login.
+    if (!(await segnaHome(ctx))) throw new BotStop("sessione", `${passo}: «${app.voce}» porta alla home pubblica da non collegati (sessione scaduta)`);
     ctx.log(`${passo}: app scaduta, si rientra una volta`);
     await entraUnaVolta(ctx, app, `${passo} rientro`);
     if (inHomePubblica(ctx.page)) throw new BotStop("app-scaduta", `${passo}: l'ingresso in «${app.voce}» rimanda alla home pubblica`);

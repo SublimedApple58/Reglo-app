@@ -167,7 +167,7 @@ export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState"> 
    */
   app?: PortaleApp | null;
   /**
-   * Sessione salvata ferma da più di tanto (predefinito 30 min): la si considera
+   * Sessione ferma da più di tanto (predefinito `SESSIONE_FERMA_DOPO_MS`, 15 min): la si considera
    * morta e NON si fanno controlli con i suoi cookie, si va dritti al login
    * (diagnosi del 24/12: i controlli a vuoto prima del login precedevano il 403).
    */
@@ -175,6 +175,13 @@ export type PortaleSessionOptions = Omit<PortaleBrowserOptions, "storageState"> 
   now?: () => number;
   log?: (line: string) => void;
 };
+
+/**
+ * [VERO 29/12 12:12] Il Portale chiude la sessione dopo ~20 min senza richieste (ferma dalle 11:49, alle 12:12
+ * il clic sull'app portava alla home pubblica da non collegati). Sotto quella soglia con margine: una sessione
+ * ferma da più di 15 min si considera scaduta e si fa il login, senza scoprirlo cliccando. Niente keep-alive.
+ */
+export const SESSIONE_FERMA_DOPO_MS = 15 * 60_000;
 
 export class PortaleSession {
   private tail: Promise<unknown> = Promise.resolve();
@@ -270,7 +277,7 @@ export class PortaleSession {
       let probe: PortaleProbe | null = null;
       let rientro: PortaleProbe["state"] | undefined;
       let login: PortaleOpResult<T>["login"] = "riusata";
-      if (this.servicesUrl && this.lastUsedMs !== null && this.now() - this.lastUsedMs > (this.opts.staleAfterMs ?? 30 * 60_000)) {
+      if (this.servicesUrl && this.lastUsedMs !== null && this.now() - this.lastUsedMs > (this.opts.staleAfterMs ?? SESSIONE_FERMA_DOPO_MS)) {
         this.log(`${name}: sessione ferma da ${Math.round((this.now() - this.lastUsedMs) / 60_000)} min: niente controllo, login`);
         this.servicesUrl = null;
       }
