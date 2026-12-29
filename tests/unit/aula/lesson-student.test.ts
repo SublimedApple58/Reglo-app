@@ -51,7 +51,7 @@ import {
 } from "@/lib/aula/lesson-session";
 import { getLessonState, listActivityTokens, studentLessonCode } from "@/lib/aula/lesson-state";
 import { appJoinLive, AulaAppError } from "@/lib/aula/live-app";
-import { claimJoinCode, createSession } from "@/lib/aula/live-state";
+import { claimJoinCode, createSession, joinParticipant } from "@/lib/aula/live-state";
 import { pickWeakChapters } from "@/lib/autoscuole/theory-attendance";
 import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
 
@@ -234,7 +234,12 @@ describe("quiz nella lezione", () => {
     const lesson = (await getLessonState(code))!;
     await linkQuizToLesson(lesson, quizCode, ch3, tick("17:10"));
     const live = await myTheoryLive(null, at("17:10", "05"));
-    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY" });
+    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY", joined: 0 });
+    // `quiz.joined` (29/12): quanti sono già nel quiz, app e browser insieme.
+    await joinParticipant({ code: quizCode, name: "Davide F." });
+    await joinParticipant({ code: quizCode, name: "Sara R." });
+    const joined = await myTheoryLive(null, at("17:11", "05"));
+    expect(joined.kind === "live" && joined.live.quiz?.joined).toBe(2);
     expect(live.kind === "live" && live.live.topic?.number).toBe(3);
     expect(inviteConnectedToQuiz).toHaveBeenCalledWith(code, quizCode);
     expect(notifyLessonChanged).toHaveBeenCalledWith(code);

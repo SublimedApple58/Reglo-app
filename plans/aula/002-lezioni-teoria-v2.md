@@ -233,7 +233,12 @@ Regole UI:
   - doc: `docs/features/lezioni-teoria-v2.md` (nuovo), note in `presenze-teoria`, `lezione-teorica`, `reglo-aula`,
     INDEX, impact-map; test `tests/unit/aula/lesson-topics.test.ts`, `tests/unit/app/app-env.test.ts`.
     Unit 3104/3105 (fallisce solo il test della foto del Portale, estraneo).
-- **Prossimo passo:** Fase 7 (promemoria Trigger, solo codice), poi 8 (via di Tiziano del 29/12 notte: tutto web e
+- **Fase 7 fatta (29/12):** `lib/autoscuole/theory-lesson-reminders.ts` (sera prima, 2 h prima, ripasso, persa;
+  annullata e spostata dalle azioni dell'agenda, dopo la risposta), sotto-task `theoryLessonReminders` nel cron
+  dietro `THEORY_V2_REMINDERS = false` (prova a secco nei log), registro con `blockId` + `startsAt`. Nessun deploy di
+  Trigger. In più, richiesta della chat mobile: `quiz.joined` in `GET me/theory-live` (test in lesson-student).
+  Test `tests/unit/autoscuole/theory-lesson-reminders.test.ts` (7).
+- **Prossimo passo:** Fase 8 (via di Tiziano del 29/12 notte: tutto web e
   backend su staging, prod e Trigger non si toccano).
 - **Decisioni:**
   - **Polling, non real-time** (R0).

@@ -106,6 +106,10 @@ export function createFakeRedis() {
       const h = e.value as Record<string, unknown>;
       return Object.keys(h).length ? (clone(h) as T) : null;
     },
+    async hlen(key: string): Promise<number> {
+      const e = alive(key);
+      return e ? Object.keys(e.value as Record<string, unknown>).length : 0;
+    },
     async hdel(key: string, ...fields: string[]): Promise<number> {
       const e = alive(key);
       if (!e) return 0;

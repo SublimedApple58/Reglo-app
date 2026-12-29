@@ -103,6 +103,17 @@ import {
 import { isInstructor, isOwner, isStudent } from "@/lib/autoscuole/roles";
 import { findInstructorConflict } from "@/lib/autoscuole/instructor-commitments";
 import { endLessonForDeletedBlock, syncLessonFromAgenda } from "@/lib/aula/lesson-session";
+import { notifyTheoryLessonMoved, prepareTheoryLessonsCancelled } from "@/lib/autoscuole/theory-lesson-reminders";
+
+/** Lezioni v2: le push di «Annullata» e «Spostata» partono dopo la risposta (la segreteria non le aspetta). */
+function sendAfterResponse(label: string, fn: () => Promise<unknown>) {
+  const run = () => fn().catch((error) => console.error(`[${label}]`, error));
+  try {
+    after(run);
+  } catch {
+    void run();
+  }
+}
 import {
   attendanceOpensAt,
   attendanceWindowOpen,
@@ -9595,6 +9606,12 @@ export async function updateInstructorBlock(
       });
     }
 
+    // Lezioni v2: lezione spostata → push a chi ha detto «ci sarò» (l'adesione resta, i promemoria si ricalcolano).
+    if (isTheory && payload.startsAt !== undefined && nextStart.getTime() !== block.startsAt.getTime()) {
+      const previous = block.startsAt;
+      sendAfterResponse("theory-lesson-moved", () => notifyTheoryLessonMoved(block.id, previous));
+    }
+
     if (payload.studentIds !== undefined && updated.reason === THEORY_LESSON_REASON) {
       await replaceTheoryAttendance({
         companyId: membership.companyId,
@@ -9638,9 +9655,12 @@ export async function deleteInstructorBlock(blockId: string) {
       }
     }
 
+    // Lezioni v2 (D12): gli iscritti si leggono prima, la cascade li cancella col blocco.
+    const cancelled = block.reason === THEORY_LESSON_REASON ? await prepareTheoryLessonsCancelled([blockId]) : null;
     await prisma.autoscuolaInstructorBlock.delete({
       where: { id: blockId },
     });
+    if (cancelled) sendAfterResponse("theory-lesson-cancelled", cancelled);
     // Lezioni v2 (§5.5): se la lezione era aperta in Aula, la sessione si chiude e scollega tutti.
     if (block.reason === THEORY_LESSON_REASON) await endLessonForDeletedBlock(blockId);
 
@@ -9756,6 +9776,12 @@ export async function deleteInstructorBlockRecurrence(recurrenceGroupId: string)
       return { success: false as const, message: "Operazione non consentita." };
     }
 
+    // Lezioni v2 (D12): tutta la serie → una push sola per allievo («N lezioni annullate»).
+    const series = await prisma.autoscuolaInstructorBlock.findMany({
+      where: { companyId: membership.companyId, recurrenceGroupId, startsAt: { gte: new Date() }, reason: THEORY_LESSON_REASON },
+      select: { id: true },
+    });
+    const cancelled = series.length ? await prepareTheoryLessonsCancelled(series.map((b) => b.id)) : null;
     const result = await prisma.autoscuolaInstructorBlock.deleteMany({
       where: {
         companyId: membership.companyId,
@@ -9763,6 +9789,7 @@ export async function deleteInstructorBlockRecurrence(recurrenceGroupId: string)
         startsAt: { gte: new Date() },
       },
     });
+    if (cancelled) sendAfterResponse("theory-lesson-cancelled", cancelled);
 
     await invalidateAgendaAndPaymentsCache(membership.companyId);
 

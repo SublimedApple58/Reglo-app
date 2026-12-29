@@ -73,6 +73,26 @@ Staff: `GET /api/autoscuole/theory-lessons/[blockId]/attendance` porta in più `
 `opensAt` (presenze da 30' prima, D3); il `PUT { add, remove }` salva per differenza. `GET students/[id]/quiz` porta
 `theoryNoShows` («ci sarò» senza presenza, contati solo sulle lezioni finite con un registro).
 
+## Promemoria (Fase 7, `lib/autoscuole/theory-lesson-reminders.ts`)
+Solo push + inbox, fissi, rispettano manutenzione e canali dell'allievo (`notifyAutoscuolaUser`, `PUSH_ONLY`).
+| `kind` | A chi | Quando |
+|---|---|---|
+| `theory_lesson_eve` | «ci sarò» | 19:00 del giorno prima (più lezioni → una push) |
+| `theory_lesson_soon` | «ci sarò» arrivati prima dell'ora del promemoria | 2 h prima, mai prima delle 07:30, solo se mancano 30' e la lezione non è avviata |
+| `theory_lesson_review` | presenti | 1 h dopo la fine vera (serve l'argomento) |
+| `theory_lesson_missed` | «ci sarò» assenti, solo con registro | 2 h dopo la fine (serve l'argomento) |
+| `theory_lesson_cancelled` | «ci sarò» | subito da `deleteInstructorBlock` / `deleteInstructorBlockRecurrence` (serie → «N lezioni annullate») |
+| `theory_lesson_moved` | «ci sarò» | subito da `updateInstructorBlock` se cambia `startsAt` |
+
+I primi quattro sono un sotto-task di `trigger/autoscuole-reminders.ts` (`theoryLessonReminders`) dietro
+`THEORY_V2_REMINDERS = false`: spenti scrivono solo `[theory-v2-reminders] prova a secco` (kind, company, blocchi).
+**Non deployati**: il deploy di Trigger va in produzione e parte solo col via di Tiziano. Annullata e spostata
+sono codice web: partono dove arriva il deploy. Anti-doppioni: `AutoscuolaMessageLog` `kind + blockId + studentId`
+con `startsAt` nel payload (`delivery-log.ts` scrive ora `blockId` e i campi `extra`).
+
+`GET me/theory-live`: `quiz.joined` (facoltativo) = quanti sono nel quiz aperto (`countParticipants`, app e browser).
+Non cambia il `rev`: arriva con la prima risposta piena dopo un cambio di stato.
+
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
 `DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,

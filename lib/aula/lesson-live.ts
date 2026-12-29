@@ -1,7 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/db/prisma";
-import { getSession } from "@/lib/aula/live-state";
+import { countParticipants, getSession } from "@/lib/aula/live-state";
 import type { LessonState, TopicSource } from "@/lib/aula/lesson-state";
 
 /**
@@ -59,7 +59,8 @@ export type TheoryLive = {
   startedAt: string;
   endsAt: string;
   topic: TheoryLiveTopic | null;
-  quiz: { code: string; status: string } | null;
+  /** `joined` (dal 29/12, facoltativo per il mobile): quanti sono già nel quiz aperto. */
+  quiz: { code: string; status: string; joined?: number } | null;
   instructor: { name: string } | null;
   /** Cambia a ogni cambio di argomento, fine, quiz o stato: `?rev=` risponde 204 se è uguale. */
   rev: string;
@@ -68,12 +69,13 @@ export type TheoryLive = {
 export const theoryLiveRev = (state: Pick<LessonState, "code" | "rev">) => `${state.code}.${state.rev}`;
 
 export async function buildTheoryLive(state: LessonState): Promise<TheoryLive> {
-  const [chapter, quiz, instructor] = await Promise.all([
+  const [chapter, quiz, instructor, joined] = await Promise.all([
     state.topicChapterId ? chapterById(state.topicChapterId) : Promise.resolve(null),
     state.quizCode ? getSession(state.quizCode) : Promise.resolve(null),
     state.instructorName
       ? Promise.resolve({ name: state.instructorName })
       : prisma.autoscuolaInstructor.findUnique({ where: { id: state.instructorId }, select: { name: true } }),
+    state.quizCode ? countParticipants(state.quizCode).catch(() => null) : Promise.resolve(null),
   ]);
   const topic: TheoryLiveTopic | null = chapter
     ? {
@@ -91,7 +93,10 @@ export async function buildTheoryLive(state: LessonState): Promise<TheoryLive> {
     startedAt: new Date(state.startedAt).toISOString(),
     endsAt: new Date(state.endsAt).toISOString(),
     topic,
-    quiz: quiz && state.quizCode ? { code: state.quizCode, status: quiz.status } : null,
+    quiz:
+      quiz && state.quizCode
+        ? { code: state.quizCode, status: quiz.status, ...(joined !== null ? { joined } : {}) }
+        : null,
     instructor: instructor ? { name: instructor.name } : null,
     rev: theoryLiveRev(state),
   };

@@ -16,6 +16,7 @@ import {
 } from "@/lib/autoscuole/communications";
 import { cleanupAutoscuolaVoiceRetention } from "@/lib/autoscuole/voice";
 import { processAutoscuolaTheoryReminders } from "@/lib/autoscuole/theory-reminders";
+import { processTheoryLessonReminders } from "@/lib/autoscuole/theory-lesson-reminders";
 import { processExamReadyNudge } from "@/lib/autoscuole/exam-ready-nudge";
 import { processAutoscuolaCreationNotices } from "@/lib/autoscuole/creation-notice-queue";
 
@@ -50,6 +51,8 @@ export const autoscuoleReminders = schedules.task({
     await safe("creationNotices", () => processAutoscuolaCreationNotices({ prisma, now }));
     await safe("caseDeadlines", () => processAutoscuolaCaseDeadlines({ prisma }));
     await safe("theoryReminders", () => processAutoscuolaTheoryReminders({ prisma, now }));
+    // Lezioni v2: spenti (`THEORY_V2_REMINDERS = false`), scrivono la prova a secco nei log.
+    await safe("theoryLessonReminders", () => processTheoryLessonReminders({ prisma, now }));
     await safe("examReadyNudge", () => processExamReadyNudge({ prisma, now }));
     if (now.getUTCMinutes() === 0) {
       await safe("voiceRetention", () => cleanupAutoscuolaVoiceRetention({ prisma, now }));

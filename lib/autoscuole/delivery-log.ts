@@ -27,7 +27,11 @@ export type DeliveryAttempt = {
   recipient: string;
   appointmentId?: string | null;
   studentId?: string | null;
+  /** Lezioni v2: la lezione teorica del messaggio (anti-doppioni `kind + blockId + studentId`). */
+  blockId?: string | null;
   body?: string;
+  /** Lezioni v2: campi in più nel payload del registro (es. `startsAt`, argomento: la riga «Annullata»). */
+  extra?: Record<string, string | number | null>;
 };
 
 /**
@@ -49,12 +53,16 @@ const write = async (
         kind: attempt.kind,
         appointmentId: attempt.appointmentId ?? null,
         studentId: attempt.studentId ?? null,
+        blockId: attempt.blockId ?? null,
         channel: attempt.channel,
         recipient: attempt.recipient,
         status,
         error: extra?.error ? extra.error.slice(0, 500) : null,
         providerMessageId: extra?.providerMessageId ?? null,
-        payload: attempt.body ? { body: attempt.body.slice(0, 500) } : undefined,
+        payload:
+          attempt.body || attempt.extra
+            ? { ...(attempt.extra ?? {}), ...(attempt.body ? { body: attempt.body.slice(0, 500) } : {}) }
+            : undefined,
       },
     });
   } catch (error) {

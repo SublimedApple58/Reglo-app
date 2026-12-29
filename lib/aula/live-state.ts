@@ -215,6 +215,11 @@ export async function listParticipants(
   return Object.values(map);
 }
 
+/** Quanti sono entrati nel quiz (app e browser), senza leggere i nomi. */
+export async function countParticipants(code: string): Promise<number> {
+  return (await redisOrThrow().hlen(participantsKey(code))) ?? 0;
+}
+
 /**
  * Join di un partecipante. Nome univoco per sessione: se già preso (da un altro
  * device) viene rifiutato. Rientro: passando un `rejoinToken` valido si riprende
