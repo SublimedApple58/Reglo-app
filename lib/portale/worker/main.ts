@@ -16,6 +16,9 @@
  *   minima fra due letture della stessa autoscuola;
  * - `PORTALE_ORIGIN`: SOLO per il Portale finto in locale, accetta soltanto
  *   indirizzi di loopback. Vuota = Portale vero.
+ * - `PORTALE_CODA` (`on` per accenderla, predefinita spenta) e `PORTALE_CODA_GIRO_SEC`
+ *   (predefinita 60): la coda durevole delle operazioni (piano 018), che il worker smaltisce a giri
+ *   dalla tabella `PortaleOperazione`. Spenta, il worker fa solo i lavori di `/lavori`.
  */
 import http from "http";
 
@@ -84,6 +87,31 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
 
   const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log });
   const worker = createPortaleWorker({ token, ...runtime, letturaIntervalMs: intervalMin * 60_000, log });
+
+  const codaOn = env.PORTALE_CODA === "on";
+  const giroSec = env.PORTALE_CODA_GIRO_SEC ? Number(env.PORTALE_CODA_GIRO_SEC) : 60;
+  if (codaOn && (!Number.isFinite(giroSec) || giroSec < 10 || giroSec > 3600)) throw new Error("PORTALE_CODA_GIRO_SEC non valida (secondi, da 10 a 3600).");
+  let giri: { ferma: () => Promise<void> } | null = null;
+  if (codaOn) {
+    if (!env.DATABASE_URL) throw new Error("PORTALE_CODA=on richiede DATABASE_URL.");
+    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }] = await Promise.all([
+      import("@/db/prisma"),
+      import("@/lib/portale/coda/repo"),
+      import("@/lib/portale/coda/esecutore"),
+    ]);
+    const statoCredenziali = deps.getStatus as (c: string) => Promise<{ updatedAt?: string | null } | null>;
+    const esecutore = createEsecutore({
+      repo: prismaCodaRepo(prisma as never),
+      esegui: runtime.eseguiOperazione,
+      credenzialiAggiornateAt: async (c) => {
+        const u = (await statoCredenziali(c))?.updatedAt;
+        return u ? new Date(u) : null;
+      },
+      log: (l) => log(`[coda] ${l}`),
+    });
+    await esecutore.recuperaInterrotte();
+    giri = avviaGiri(esecutore, giroSec * 1000, (l) => log(`[coda] ${l}`));
+  }
   const server = http.createServer((req, res) => void worker.handler(req, res));
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);
@@ -91,7 +119,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   });
   const address = server.address();
   const boundPort = typeof address === "object" && address ? address.port : port;
-  log(`worker del Portale in ascolto su ${host}:${boundPort} (store ${env.PORTALE_SESSION_STORE}, ${origin ? "Portale FINTO" : "Portale vero"})`);
+  log(`worker del Portale in ascolto su ${host}:${boundPort} (store ${env.PORTALE_SESSION_STORE}, ${origin ? "Portale FINTO" : "Portale vero"}, coda ${codaOn ? `accesa, un giro ogni ${giroSec} s` : "spenta"})`);
 
   let closing: Promise<void> | null = null;
   const close = () => {
@@ -99,6 +127,8 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
       log("chiusura: niente lavori nuovi, chiudo sessioni e browser");
       await new Promise<void>((r) => server.close(() => r()));
       server.closeAllConnections?.();
+      // Il tentativo in corso finisce: non lo si interrompe a metà.
+      await giri?.ferma();
       await runtime.closeAll();
       log("chiuso");
     })();

@@ -5,8 +5,11 @@
  */
 import { getPortaleCredentialStatus, loadPortaleSecretForReader, recordPortaleCheck } from "@/lib/portale/credentials";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
+import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
+import { eseguiLettura } from "@/lib/portale/coda/letture";
+import type { Operazione } from "@/lib/portale/coda/repo";
 import { runPercorsoSuSessione } from "@/lib/portale/reading/percorso";
-import { PortaleSession, type PortaleSessionStore } from "@/lib/portale/session";
+import { PortaleSession, type PortaleSessionOptions, type PortaleSessionStore } from "@/lib/portale/session";
 
 import type { PortaleJob, PortaleJobKind, PortaleJobRunner } from "./server";
 
@@ -20,6 +23,8 @@ export type PortaleRuntimeOptions = {
   pause?: () => Promise<void>;
   today?: () => Date;
   log?: (line: string) => void;
+  /** Solo prove: opzioni in più della sessione (es. `portaleGiuRiprovaMs`). */
+  sessione?: Partial<Pick<PortaleSessionOptions, "portaleGiuRiprovaMs" | "minLoginGapMs" | "staleAfterMs">>;
 };
 
 export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
@@ -32,6 +37,7 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
     if (!e) {
       const pin = { value: null as string | null };
       const session = new PortaleSession({
+        ...opts.sessione,
         companyId,
         origin: opts.origin,
         deps,
@@ -112,6 +118,21 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
 
   const runners: Record<PortaleJobKind, PortaleJobRunner> = { lettura, controllo };
 
+  /**
+   * Coda delle operazioni (piano 018, fase 2): UN tentativo di un'operazione presa dall'esecutore.
+   * Stessi controlli dei lavori (consenso e credenziali, PIN solo per la durata del tentativo).
+   * `riprendi`: la coda ha deciso questo tentativo dopo la sua attesa; se la sessione era ferma si
+   * riprende, senza chiudere il browser né rifare il login qui.
+   */
+  const eseguiOperazione = async (op: Operazione, o: { riprendi: boolean }): Promise<EsitoTentativo> => {
+    if (op.natura !== "lettura") return { ok: false, codice: "vietato", errore: "Scritture dalla coda: non ancora (fase 3)." };
+    // Senza consenso o credenziali non si tenta: per la coda è come una credenziale da sistemare.
+    if (!(await allowed(op.companyId))) return { ok: false, codice: "credenziali", errore: NOT_ALLOWED.errore };
+    const session = entry(op.companyId).session;
+    if (o.riprendi) await session.riprendi(`tentativo ${op.tentativi} di ${op.tipo}`);
+    return withPin(op.companyId, () => eseguiLettura(session, op.tipo, op.parametri, { log: (l) => log(`[${op.companyId.slice(0, 8)}] ${l}`) }));
+  };
+
   return {
     sessionFor: (companyId: string) => entry(companyId).session,
     resetSession: async (companyId: string) => {
@@ -122,6 +143,7 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
     closeSession,
     openSessions: () => [...sessions.entries()].map(([companyId, e]) => ({ companyId, session: e.session })),
     runners,
+    eseguiOperazione,
     closeAll: async () => {
       await Promise.all([...sessions.values()].map((e) => e.session.close()));
       sessions.clear();

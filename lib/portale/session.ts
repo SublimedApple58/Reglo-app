@@ -368,6 +368,21 @@ export class PortaleSession {
     });
   }
 
+  /**
+   * Coda delle operazioni (piano 018): il «fermo» si toglie SOLO quando la coda decide un nuovo
+   * tentativo, dopo la sua attesa a scalare (≥ 5 min), o dopo che il titolare ha risalvato le
+   * credenziali. Browser, cookie e sessione restano quelli di prima (un browser, una sessione):
+   * nessun login qui, e le guardie di `run()` (`minLoginGapMs`, Portale giù) restano valide.
+   */
+  riprendi(motivo: string): Promise<boolean> {
+    return this.enqueue(async () => {
+      if (!this.stopped) return false;
+      this.log(`sessione ripresa dalla coda (${motivo}); era ferma: ${this.stopped}`);
+      this.stopped = null;
+      return true;
+    });
+  }
+
   /** Origine del Portale di questa sessione (vero, o il finto in locale). */
   get origin() {
     return resolveOrigin(this.opts.origin);

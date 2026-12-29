@@ -1,0 +1,171 @@
+/**
+ * REG-882 — coda delle operazioni (piano 018, fase 2) contro il Portale FINTO: esecutore + runtime del
+ * worker + sessione vera col browser. Registro in memoria, niente DB, niente Internet, niente Portale vero.
+ *
+ * Va lanciato con una HOME temporanea (il blocco `~/.reglo-portale/niente-login` vero non si tocca).
+ */
+import fs from "fs";
+import os from "os";
+import path from "path";
+
+import { createEsecutore, type MotivoAvviso } from "@/lib/portale/coda/esecutore";
+import { memoryCodaRepo } from "@/lib/portale/coda/repo";
+import type { PortaleReaderDeps } from "@/lib/portale/reader";
+import { memoryStore } from "@/lib/portale/session";
+import { createPortaleRuntime } from "@/lib/portale/worker/runtime";
+
+import { FINTO_PIN, startPortaleFinto, type FintoScenario, type PortaleFinto } from "../../helpers/portale/portale-finto";
+
+jest.setTimeout(180_000);
+
+const MIN = 60_000;
+const INIZIO = new Date("2026-12-29T10:00:00+01:00");
+
+let credenzialiAt: string | null = null;
+const deps = {
+  getStatus: async () => ({ configured: true, consent: { textVersion: "t", acceptedAt: "", acceptedByName: null }, lastCheckOk: null, updatedAt: credenzialiAt }),
+  loadSecret: async () => ({ username: "UTENTE", password: "segreta", pin: FINTO_PIN }),
+  recordCheck: async () => undefined,
+} as unknown as PortaleReaderDeps;
+
+let finto: PortaleFinto | null = null;
+let runtime: ReturnType<typeof createPortaleRuntime> | null = null;
+
+beforeAll(() => {
+  if (fs.existsSync(path.join(os.homedir(), ".reglo-portale", "niente-login"))) throw new Error("Lanciare con HOME temporanea (HOME=$(mktemp -d))");
+});
+
+afterEach(async () => {
+  await runtime?.closeAll();
+  runtime = null;
+  await finto?.close();
+  finto = null;
+  credenzialiAt = null;
+});
+
+const LOGIN = "POST /SSO/SSOLogin/Login_initAction.action";
+// `/__scenario` è il comando del test al finto, non una richiesta del bot.
+const SEMPRE_AMMESSI = ["POST /__scenario", LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", "POST /SSO/SSOLogin/Pin_executePinValidation.action"];
+
+async function setup(extra: Partial<FintoScenario> = {}) {
+  finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", bot: true, ...extra });
+  // Guardie della sessione sul tempo vero spente: qui il tempo lo decide l'orologio finto della coda.
+  runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, sessione: { portaleGiuRiprovaMs: 0, minLoginGapMs: 0 } });
+  const repo = memoryCodaRepo();
+  let t = INIZIO.getTime();
+  const avvisi: MotivoAvviso[] = [];
+  const e = createEsecutore({
+    repo,
+    esegui: runtime.eseguiOperazione,
+    credenzialiAggiornateAt: async () => (credenzialiAt ? new Date(credenzialiAt) : null),
+    avvisa: (_op, m) => void avvisi.push(m),
+    ritmoMs: 5 * MIN,
+    now: () => new Date(t),
+    rnd: () => 0.5,
+  });
+  const f = finto;
+  return {
+    f,
+    e,
+    repo,
+    avvisi,
+    avanti: (ms: number) => void (t += ms),
+    ora: () => new Date(t),
+    scenario: (s: Record<string, unknown>) => fetch(`${f.origin}/__scenario`, { method: "POST", body: JSON.stringify(s) }),
+    stato: async (id: string) => (await repo.trova(id))!,
+  };
+}
+
+const altriPost = (f: PortaleFinto) => f.hits.filter((h) => h.startsWith("POST ") && !SEMPRE_AMMESSI.includes(h));
+const servizi = { companyId: "c1", natura: "lettura" as const, tipo: "servizi" };
+
+describe("coda sul Portale finto", () => {
+  it("guasto del Portale → riprogrammata; prima dell'ora nessun accesso; all'ora UN login e la lettura riesce", async () => {
+    const b = await setup({ portaleGiu: true });
+    const { op } = await b.e.accoda(servizi);
+    await b.e.giro();
+    let s = await b.stato(op.id);
+    expect([s.stato, s.ultimoEsito, s.ultimaFamiglia]).toEqual(["in-coda", "portale-non-disponibile", "A"]);
+    expect(s.prossimoTentativo).toEqual(new Date(INIZIO.getTime() + 5 * MIN));
+    expect(b.f.logins()).toBe(0);
+
+    await b.scenario({ portaleGiu: false });
+    const accessi = b.f.hits.length;
+    b.avanti(3 * MIN);
+    await b.e.giro();
+    expect(b.f.hits.length).toBe(accessi); // in attesa: zero richieste al Portale
+
+    b.avanti(2 * MIN);
+    await b.e.giro();
+    s = await b.stato(op.id);
+    expect([s.stato, s.tentativi]).toEqual(["fatta", 2]);
+    expect(b.f.logins()).toBe(1);
+    expect(altriPost(b.f)).toEqual([]);
+    expect(b.f.scritture).toEqual([]);
+  });
+
+  it("credenziali rifiutate → «da sistemare», un solo login e poi niente; risalvate dal titolare, riparte da sola", async () => {
+    const b = await setup({ login: "wrong" });
+    const { op } = await b.e.accoda(servizi);
+    await b.e.giro();
+    expect((await b.stato(op.id)).stato).toBe("da-sistemare");
+    expect(b.avvisi).toEqual(["da-sistemare"]);
+    expect(b.f.logins()).toBe(1);
+
+    b.avanti(60 * MIN);
+    await b.e.giro();
+    expect(b.f.logins()).toBe(1); // account fermo: nessun nuovo login
+
+    await b.scenario({ login: "ok" });
+    credenzialiAt = b.ora().toISOString();
+    b.avanti(MIN);
+    await b.e.giro();
+    const s = await b.stato(op.id);
+    expect(s.stato).toBe("fatta");
+    expect(b.f.logins()).toBe(2);
+    expect(b.f.scritture).toEqual([]);
+  });
+
+  it("messaggio del Portale mai visto → escalation (famiglia D): ferma, mai un nuovo tentativo", async () => {
+    const b = await setup({ bot: { messaggioIgnoto: true } });
+    const { op } = await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "situazione-candidati", parametri: { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA" } });
+    await b.e.giro();
+    const s = await b.stato(op.id);
+    expect([s.stato, s.ultimoEsito, s.ultimaFamiglia]).toEqual(["ferma", "escalation", "D"]);
+    const accessi = b.f.hits.length;
+    b.avanti(120 * MIN);
+    await b.e.giro();
+    expect(b.f.hits.length).toBe(accessi);
+    expect(b.avvisi).toEqual([]); // errore nostro o sconosciuto: va a noi, non al titolare
+    expect(b.f.scritture).toEqual([]);
+  });
+
+  it("parametri sbagliati → «vietato» senza aprire la sessione (zero accessi al Portale)", async () => {
+    const b = await setup();
+    const { op } = await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "sedute", parametri: { tipoEsame: "NUOTO" } });
+    await b.e.giro();
+    expect([(await b.stato(op.id)).stato, (await b.stato(op.id)).ultimoEsito]).toEqual(["ferma", "vietato"]);
+    expect(b.f.hits).toEqual([]);
+  });
+
+  it("403 al login → famiglia B: ferma la coda dell'account; dopo l'attesa la sessione si riprende (stesso browser) e la lettura riesce", async () => {
+    const b = await setup({ login: "firewall" });
+    const { op } = await b.e.accoda(servizi);
+    const altra = (await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "sedute", parametri: { tipoEsame: "GUIDA", da: "2027-01-04", a: "2027-01-08" } })).op;
+    await b.e.giro();
+    let s = await b.stato(op.id);
+    expect([s.stato, s.ultimoEsito, s.ultimaFamiglia]).toEqual(["in-coda", "blocco", "B"]);
+    expect((await b.stato(altra.id)).prossimoTentativo).toEqual(s.prossimoTentativo);
+    expect(runtime!.sessionFor("c1").stopped).toBeTruthy();
+    expect(b.f.logins()).toBe(1);
+
+    await b.scenario({ login: "ok" });
+    b.avanti(5 * MIN);
+    await b.e.giro();
+    s = await b.stato(op.id);
+    expect(s.stato).toBe("fatta");
+    expect(runtime!.sessionFor("c1").stopped).toBeNull();
+    expect(b.f.logins()).toBe(2);
+    expect(b.f.scritture).toEqual([]);
+  });
+});

@@ -780,7 +780,7 @@ model PortaleOperazione {
   urgente           Boolean   @default(false)
   /// Oltre questa data l'operazione non ha più senso (sessione d'esame, foglio rosa): si chiude «scaduta» e si avvisa il titolare.
   scadenza          DateTime?
-  /// Tentativi già fatti. Tetto: 5 in 24 h, poi `ferma`.
+  /// Tentativi già fatti. Tetto: 7 (1 + le 6 attese a scalare 5→5→10→15→30→60 min), poi `ferma`.
   tentativi         Int       @default(0)
   /// Coda pronta quando `stato = in-coda` e questo è <= adesso. null = pronta subito.
   prossimoTentativo DateTime?

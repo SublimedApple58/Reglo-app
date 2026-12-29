@@ -6,8 +6,7 @@
  * §6 (decisioni di Tiziano, 29/12/2026). Funzioni pure, provate negli unitari.
  *
  * Questo file dice COSA fare di un esito; l'esecutore del worker (fase 2) lo usa
- * per riprogrammare, fermare, avvisare. Gli orari qui usano l'ora locale: la fase 2
- * fisserà il fuso (Europe/Rome).
+ * per riprogrammare, fermare, avvisare. Gli orari sono sull'ora di Roma (Europe/Rome).
  */
 import type { CodiceEsito } from "@/lib/portale/bot/esiti";
 import { ESITI } from "@/lib/portale/bot/esiti";
@@ -134,20 +133,43 @@ export function attesaMinuti(tentativiFatti: number, rnd = 0.5): number | null {
 // Orario del Portale (Tiziano #3, 29/12): attivo ~09:00–19:30, niente notte,
 // letture di sfondo comprese.
 // ———————————————————————————————————————————————————————————————————————
-export const ORARIO = { apreOra: 9, apreMin: 0, chiudeOra: 19, chiudeMin: 30 } as const;
+export const ORARIO = { apreOra: 9, apreMin: 0, chiudeOra: 19, chiudeMin: 30, fuso: "Europe/Rome" } as const;
 
-export function entroOrario(d: Date): boolean {
-  const min = d.getHours() * 60 + d.getMinutes();
-  return min >= ORARIO.apreOra * 60 + ORARIO.apreMin && min <= ORARIO.chiudeOra * 60 + ORARIO.chiudeMin;
+const FMT_ROMA = new Intl.DateTimeFormat("it-IT", { timeZone: ORARIO.fuso, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+/** Ora e minuti di un istante sull'orologio di Roma (il worker può girare in UTC). */
+export function oraRoma(d: Date): { h: number; m: number } {
+  const parti = FMT_ROMA.formatToParts(d);
+  const h = Number(parti.find((p) => p.type === "hour")?.value ?? 0);
+  const m = Number(parti.find((p) => p.type === "minute")?.value ?? 0);
+  return { h, m };
 }
 
-/** Sposta un istante al prossimo momento in cui il Portale è attivo (apertura di oggi o di domani). */
+const APRE = ORARIO.apreOra * 60 + ORARIO.apreMin;
+const CHIUDE = ORARIO.chiudeOra * 60 + ORARIO.chiudeMin;
+const minutiRoma = (d: Date) => {
+  const { h, m } = oraRoma(d);
+  return h * 60 + m;
+};
+
+export function entroOrario(d: Date): boolean {
+  const min = minutiRoma(d);
+  return min >= APRE && min <= CHIUDE;
+}
+
+/**
+ * Sposta un istante al prossimo momento in cui il Portale è attivo (apertura di oggi o di domani,
+ * ora di Roma). Il salto si calcola sull'orologio di Roma; se una notte di cambio d'ora lo sposta di
+ * un'ora, il secondo giro lo corregge.
+ */
 export function dentroOrario(d: Date): Date {
-  if (entroOrario(d)) return d;
-  const r = new Date(d);
-  const min = d.getHours() * 60 + d.getMinutes();
-  if (min >= ORARIO.chiudeOra * 60 + ORARIO.chiudeMin) r.setDate(r.getDate() + 1);
-  r.setHours(ORARIO.apreOra, ORARIO.apreMin, 0, 0);
+  let r = new Date(d);
+  for (let i = 0; i < 3 && !entroOrario(r); i++) {
+    const min = minutiRoma(r);
+    const salto = min < APRE ? APRE - min : 24 * 60 - min + APRE;
+    r = new Date(r.getTime() + salto * 60_000);
+    r.setSeconds(0, 0);
+  }
   return r;
 }
 

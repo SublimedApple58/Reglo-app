@@ -9,6 +9,7 @@ import {
   comportamento,
   dentroOrario,
   entroOrario,
+  oraRoma,
   eUrgente,
   FAMIGLIA_DI,
   famiglieCoprenoCatalogo,
@@ -78,7 +79,8 @@ describe("attese a scalare (Tiziano 29/12)", () => {
 });
 
 describe("orario del Portale 09:00–19:30", () => {
-  const at = (h: number, m = 0) => new Date(2026, 11, 29, h, m, 0, 0);
+  // Istanti sull'ora di Roma (dicembre = CET, +01:00), qualunque sia il fuso della macchina.
+  const at = (h: number, m = 0, giorno = 29) => new Date(`2026-12-${giorno}T${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:00+01:00`);
   it("dentro e fuori orario", () => {
     expect(entroOrario(at(9, 0))).toBe(true);
     expect(entroOrario(at(19, 30))).toBe(true);
@@ -87,18 +89,21 @@ describe("orario del Portale 09:00–19:30", () => {
     expect(entroOrario(at(3))).toBe(false);
   });
   it("sposta prima dell'apertura all'apertura di oggi, dopo la chiusura a domani", () => {
-    expect(dentroOrario(at(7, 0)).getHours()).toBe(9);
-    expect(dentroOrario(at(7, 0)).getDate()).toBe(29);
-    const notte = dentroOrario(at(22, 0));
-    expect(notte.getHours()).toBe(9);
-    expect(notte.getDate()).toBe(30);
-    expect(dentroOrario(at(11, 15)).getHours()).toBe(11); // dentro orario: invariato
+    expect(dentroOrario(at(7, 0))).toEqual(at(9, 0));
+    expect(dentroOrario(at(22, 0))).toEqual(at(9, 0, 30));
+    expect(dentroOrario(at(11, 15))).toEqual(at(11, 15)); // dentro orario: invariato
+  });
+  it("usa l'ora di Roma anche se l'istante è scritto in UTC", () => {
+    expect(oraRoma(new Date("2026-12-29T08:30:00Z"))).toEqual({ h: 9, m: 30 });
+    expect(entroOrario(new Date("2026-12-29T08:30:00Z"))).toBe(true); // 09:30 a Roma
+    expect(entroOrario(new Date("2026-12-29T18:45:00Z"))).toBe(false); // 19:45 a Roma
+    expect(entroOrario(new Date("2026-07-01T07:30:00Z"))).toBe(true); // 09:30 a Roma (ora legale)
   });
   it("prossimoTentativo resta nell'orario e dà null al tetto", () => {
     const next = prossimoTentativo(at(19, 20), 1, 0.5); // 19:20 + 5 min = 19:25, dentro
     expect(next && entroOrario(next)).toBe(true);
     const tardi = prossimoTentativo(at(19, 29), 3, 0.5); // 19:29 + 10 min → oltre le 19:30 → domani 09:00
-    expect(tardi && tardi.getHours()).toBe(9);
+    expect(tardi).toEqual(at(9, 0, 30));
     expect(prossimoTentativo(at(10), TETTO_TENTATIVI)).toBeNull();
   });
 });
