@@ -115,6 +115,7 @@ export function createFakeLessonDb() {
     },
     quizSession: {
       findMany: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)),
+      count: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)).length,
     },
     autoscuolaTheoryAttendance: {
       count: async ({ where }: { where: Row }) => attendance.filter((a) => matches(a, where)).length,

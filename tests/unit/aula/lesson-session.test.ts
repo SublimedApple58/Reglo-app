@@ -290,6 +290,7 @@ describe("secondi per capitolo", () => {
     // In background il tempo non si conta, né si recupera dopo.
     await heartbeat(luca, code, { tabId: "tab-aaaaaaaa", foreground: false, secs: { [ch3]: 60 } }, tick("17:01", "20"));
     await heartbeat(luca, code, { tabId: "tab-aaaaaaaa", foreground: true, secs: { [ch5]: 600 } }, tick("17:01", "50"));
+    fdb.attendance.push({ blockId, studentId: "s1", status: "present" });
     const summary = await terminateLesson(luca, code, tick("17:20"));
     expect(summary.chapters).toEqual([
       { chapterId: ch3, number: 3, title: "Segnali di pericolo", secs: 20, slides: 0, quiz: null },
@@ -333,9 +334,44 @@ describe("«Termina»", () => {
 
   it("lezione senza capitoli aperti: resta senza argomento", async () => {
     const { code, blockId } = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
+    fdb.attendance.push({ blockId, studentId: "s1", status: "present" });
     const summary = await terminateLesson(luca, code, tick("17:30"));
     expect(summary.topic).toBeNull();
     expect(fdb.blocks.find((b) => b.id === blockId)).toMatchObject({ chapterId: null, topicSource: null });
+  });
+});
+
+describe("lezione al volo senza allievi: nessuna traccia in agenda", () => {
+  it("«Termina» senza nessuno entrato toglie il blocco", async () => {
+    const { code, blockId } = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
+    await terminateLesson(luca, code, tick("17:20"));
+    expect(fdb.blocks.find((b) => b.id === blockId)).toBeUndefined();
+  });
+
+  it("chiusura automatica (console sparita) senza nessuno: anche qui il blocco sparisce", async () => {
+    const { code, blockId } = await startLessonNow(luca, { endsAt: at("17:30"), requestId: rid() }, tick("17:00"));
+    expect(await currentLesson(luca, tick("20:00"))).toBeNull();
+    expect((await getLessonState(code))?.status).toBe("ENDED");
+    expect(fdb.blocks.find((b) => b.id === blockId)).toBeUndefined();
+  });
+
+  it("chi è entrato e poi uscito tiene la lezione; un quiz giocato pure", async () => {
+    const a = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
+    fdb.attendance.push({ blockId: a.blockId, studentId: "s1", status: "present" });
+    await terminateLesson(luca, a.code, tick("17:20"));
+    expect(fdb.blocks.find((b) => b.id === a.blockId)).toMatchObject({ aulaEndedAt: at("17:20") });
+
+    const b = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:30"));
+    fdb.quizSessions.push({ blockId: b.blockId, mode: "AULA", studentId: "s2", chapterId: null, startedAt: at("17:32"), totalQuestions: 10, correctCount: 7, wrongCount: 3 });
+    await terminateLesson(luca, b.code, tick("17:40"));
+    expect(fdb.blocks.find((x) => x.id === b.blockId)).toBeDefined();
+  });
+
+  it("una lezione che era già in agenda resta anche se non entra nessuno", async () => {
+    const block = fdb.addBlock({ companyId: COMPANY, instructorId: lucaId, startsAt: at("17:00"), endsAt: at("18:30") });
+    const { code } = await startAgendaLesson(luca, { blockId: block.id, requestId: rid() }, tick("17:00"));
+    await terminateLesson(luca, code, tick("17:20"));
+    expect(fdb.blocks.find((b) => b.id === block.id)).toMatchObject({ aulaEndedAt: at("17:20") });
   });
 });
 

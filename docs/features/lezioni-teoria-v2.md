@@ -136,3 +136,23 @@ Per chi ha la fotocamera che non va: nella sala d'attesa, sotto il QR, c'è un c
   - Fa lo stesso passo comune del QR (`admit`: finestra `TOO_EARLY`, presenza `aula_checkin`, collegamento).
 - **Limite:** codice sbagliato o nessuna lezione contano come tentativo nella chiave Redis `aula:pin:fail:{userId}`. Al quinto in 5 minuti risponde `429 TOO_MANY_ATTEMPTS` con `retryAfter` in secondi.
 - **Test:** `tests/unit/aula/lesson-student.test.ts`, blocco «check-in col codice».
+
+## Avvio più rapido (29/12/2026)
+
+Prima il clic su «Avvia la lezione» portava alla sala d'attesa in ~1,2 s. Ora ci mette 0,32–0,41 s su staging, con la route a ~100–120 ms lato server.
+
+- `start` / `start-now` rispondono anche con `lesson` (lo snapshot, con `?tabId=`), quindi Aula non fa più il `GET current` dopo l'avvio.
+- `/aula/lezione` non rilegge la lezione sul server: la prende dal `LessonProvider`, e senza lezione è `WaitingRoom` a tornare ad Aula. Per questo `LessonHero` la può prefetchare (`kind: full`) appena si vede la card.
+- `startLessonNow` legge l'istruttore una volta sola, in parallelo con Redis.
+
+## Lezione al volo senza allievi: nessuna traccia in agenda (29/12/2026)
+
+Una lezione avviata al volo da Aula (`origin: "aula"`) crea subito il suo blocco in agenda, perché serve a tenere occupato l'istruttore. Alla chiusura (`closeLesson`: «Termina», chiusura forzata o timeout alla lettura) il blocco si cancella se `leftNoTrace` è vera, cioè se:
+
+- non c'è nessuna riga di presenza (chi è entrato e poi è uscito la riga ce l'ha);
+- nessuna `QuizSession` è legata al blocco;
+- nessun partecipante è nel quiz ancora aperto (se Redis non risponde, la lezione resta).
+
+L'agenda si invalida come prima. Le lezioni nate in agenda non si toccano mai. Se la lezione si chiude cancellandola dalla scheda dell'agenda, il blocco se ne va già da sé (`endLessonForDeletedBlock`).
+
+Test: `tests/unit/aula/lesson-session.test.ts`, blocco «lezione al volo senza allievi».
