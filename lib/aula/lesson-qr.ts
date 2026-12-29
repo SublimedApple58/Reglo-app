@@ -27,10 +27,47 @@ function tokenFor(code: string, window: number): string {
   return createHmac("sha256", secret()).update(`${code}:${window}`).digest("base64url").slice(0, 16);
 }
 
-/** Il token del QR di adesso e fino a quando vale da solo (poi vale ancora una finestra come «precedente»). */
-export function lessonQrToken(code: string, now: number): { token: string; rotatesAt: number } {
+/**
+ * Codice al posto del QR (Tiziano 29/12/2026: fotocamera che non va). 6 caratteri senza quelli ambigui (niente I, L,
+ * O, 0, 1), dalla stessa finestra di 30 s del QR: ruota insieme a lui e vale anche la finestra prima. Diverso dal
+ * token del QR (etichetta propria nell'HMAC), così vederne uno non dice niente dell'altro. Identifica la lezione fra
+ * quelle aperte dell'autoscuola dell'allievo (`checkInWithPin`), senza il codice della lezione.
+ */
+export const PIN_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+export const PIN_LENGTH = 6;
+
+function pinFor(code: string, window: number): string {
+  const bytes = createHmac("sha256", secret()).update(`pin:${code}:${window}`).digest();
+  let out = "";
+  for (let i = 0; i < PIN_LENGTH; i++) out += PIN_ALPHABET[bytes[i] % PIN_ALPHABET.length];
+  return out;
+}
+
+/** Ciò che l'allievo scrive → il codice pulito, o null se non può essere un codice. */
+export function normalizePin(raw: string): string | null {
+  const pin = raw.replace(/[\s-]+/g, "").toUpperCase();
+  if (pin.length !== PIN_LENGTH) return null;
+  for (const ch of pin) if (!PIN_ALPHABET.includes(ch)) return null;
+  return pin;
+}
+
+/** Vero se `pin` è il codice della lezione `code` in questa finestra o in quella prima. */
+export function verifyLessonPin(code: string, pin: string, now: number): boolean {
   const w = windowOf(now);
-  return { token: tokenFor(code, w), rotatesAt: (w + 1) * QR_WINDOW_MS };
+  const given = Buffer.from(pin);
+  return [w, w - 1].some((win) => {
+    const expected = Buffer.from(pinFor(code, win));
+    return expected.length === given.length && timingSafeEqual(expected, given);
+  });
+}
+
+/**
+ * Il token del QR di adesso, il codice da scrivere (`pin`) e fino a quando valgono da soli (poi valgono ancora una
+ * finestra come «precedenti»).
+ */
+export function lessonQrToken(code: string, now: number): { token: string; pin: string; rotatesAt: number } {
+  const w = windowOf(now);
+  return { token: tokenFor(code, w), pin: pinFor(code, w), rotatesAt: (w + 1) * QR_WINDOW_MS };
 }
 
 /** Vero per il token di questa finestra o di quella prima. */

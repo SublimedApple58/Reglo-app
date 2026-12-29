@@ -68,6 +68,11 @@ export function createFakeRedis() {
       e.expiresAt = Date.now() + ms;
       return 1;
     },
+    async ttl(key: string): Promise<number> {
+      const e = alive(key);
+      if (!e) return -2;
+      return e.expiresAt === null ? -1 : Math.ceil((e.expiresAt - Date.now()) / 1000);
+    },
     async incr(key: string): Promise<number> {
       const e = alive(key);
       const next = (Number(e?.value ?? 0) || 0) + 1;

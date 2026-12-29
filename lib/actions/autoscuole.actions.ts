@@ -1,5 +1,6 @@
 "use server";
 
+import { theoryLessonEnded } from "@/lib/autoscuole/theory-lesson-ended";
 import {
   countStudentWeeklyLessons,
   countsTowardWeeklyLimit,
@@ -1684,6 +1685,9 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           chapter: { select: { id: true, chapterNumber: true, description: true } },
           // Lezioni v2 (07-A): quanti hanno detto «ci sarò».
           _count: { select: { attendance: { where: { status: "present" } }, rsvps: true } },
+          // Lezione passata → in agenda niente «ci sarò» (Tiziano 29/12/2026).
+          aulaStartedAt: true,
+          aulaEndedAt: true,
           createdAt: true,
           updatedAt: true,
         },
@@ -2001,8 +2005,9 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
         followCarRules: agendaFollowCarRules,
         bookingDurations: agendaBookingDurations,
         // REG-1006: argomento (capitolo) appiattito + presenti confermati della lezione teorica.
-        instructorBlocks: instructorBlocks.map(({ chapter, _count, ...b }) => ({
+        instructorBlocks: instructorBlocks.map(({ chapter, _count, aulaStartedAt, aulaEndedAt, ...b }) => ({
           ...b,
+          ended: b.reason === "theory_lesson" ? theoryLessonEnded({ endsAt: b.endsAt, aulaStartedAt, aulaEndedAt }) : undefined,
           chapterId: chapter?.id ?? null,
           chapter: chapter ? { id: chapter.id, chapterNumber: chapter.chapterNumber, title: chapter.description } : null,
           presentCount: _count.attendance,

@@ -14,6 +14,7 @@ import { SlideView, type SlideAssets } from "./SlideView";
 import { DeckQuestionSheet, DeckQuizSheet } from "./DeckSheets";
 import { downscaleImage } from "./downscale";
 import a from "./aula.module.css";
+import { useWait } from "./useWait";
 
 export type DeckRow = { id: string; title: string; chapter: string | null; updated: string };
 export type DeckChapter = { chapterNumber: number; description: string };
@@ -28,6 +29,7 @@ export function AulaDecks({
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
+  const wait = useWait();
   const [del, setDel] = useState<DeckRow | null>(null);
   const [busy, setBusy] = useState<"new" | "del" | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +62,7 @@ export function AulaDecks({
   return (
     <AulaShell school={school}>
       <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 8 }}>
-        <AulaBack onClick={() => router.push(BASE)} />
+        <AulaBack onClick={() => wait.go(BASE, BASE)} />
         <h1 className={cx(s.largeTitle, s.enter)} style={{ ...cascade(0), marginTop: 20 }}>
           Le tue presentazioni
         </h1>
@@ -88,12 +90,12 @@ export function AulaDecks({
             {decks.map((d) => (
               <div key={d.id} className={a.deckRow}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <Row text={d.title} value={d.updated} onClick={() => router.push(`${BASE}/presentazioni/${d.id}`)} />
+                  <Row text={d.title} value={d.updated} {...wait.nav(`${BASE}/presentazioni/${d.id}`)} />
                 </div>
                 <MoreMenu
                   right
                   items={[
-                    { label: "Presenta", onClick: () => router.push(`${BASE}/presentazioni/${d.id}/presenta`) },
+                    { label: "Presenta", onClick: () => wait.go("present", `${BASE}/presentazioni/${d.id}/presenta`) },
                     { label: "Elimina", onClick: () => setDel(d) },
                   ]}
                 />
@@ -153,6 +155,7 @@ export function AulaDeckEditor({
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
+  const wait = useWait();
   const [slides, setSlides] = useState<SlideBlock[][]>(initial.length ? initial : [[{ type: "heading", text: name }]]);
   const [assets, setAssets] = useState(initialAssets);
   const [cur, setCur] = useState(0);
@@ -161,7 +164,8 @@ export function AulaDeckEditor({
   const [chapter, setChapter] = useState(initialChapter);
   const [dirty, setDirty] = useState(false);
   const [pickChapter, setPickChapter] = useState(false);
-  const [busy, setBusy] = useState<"save" | "present" | "photo" | "delete" | "quiz" | null>(null);
+  // Attesa unica dei comandi dell'editor (useWait): i puntini restano fino alla pagina d'arrivo, non solo alla risposta.
+  const busy = wait.busy as "save" | "present" | "photo" | "delete" | "quiz" | null;
   const [error, setError] = useState<string | null>(null);
   const [leaving, setLeaving] = useState(false);
   const [askDelete, setAskDelete] = useState(false);
@@ -207,14 +211,7 @@ export function AulaDeckEditor({
     setDirty(false);
     return true;
   };
-  const run = async (what: NonNullable<typeof busy>, fn: () => Promise<void>) => {
-    setBusy(what);
-    try {
-      await fn();
-    } finally {
-      setBusy(null);
-    }
-  };
+  const run = (what: NonNullable<typeof busy>, fn: () => Promise<void>) => wait.run(what, fn);
 
   const onPhoto = (f: File | undefined) => {
     if (!f) return;
@@ -244,7 +241,7 @@ export function AulaDeckEditor({
   return (
     <div className={s.root}>
       <header className={a.edTop}>
-        <AulaBack onClick={() => (dirty ? setLeaving(true) : router.push(`${BASE}/presentazioni`))} />
+        <AulaBack onClick={() => (dirty ? setLeaving(true) : wait.go("back", `${BASE}/presentazioni`))} />
         <div className={a.edName}>
           <input
             className={a.edNameInput}
@@ -481,7 +478,7 @@ export function AulaDeckEditor({
           Le modifiche che non hai salvato si perdono.
         </p>
         <div className={a.dialogBtns}>
-          <Button onClick={() => router.push(`${BASE}/presentazioni`)}>Esci senza salvare</Button>
+          <Button {...wait.nav(`${BASE}/presentazioni`)}>Esci senza salvare</Button>
           <Button variant="secondary" onClick={() => setLeaving(false)}>
             Resta
           </Button>

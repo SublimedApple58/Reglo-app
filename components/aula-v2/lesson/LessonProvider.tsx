@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, startTransition, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import {
   LessonApiError,
@@ -25,6 +25,12 @@ type LessonCtx = {
   enabled: boolean;
   lesson: LessonSnapshot | null;
   agenda: AgendaLessonProposal | null;
+  /**
+   * false = la lezione e l'agenda arrivate col layout sono vecchie (pagina servita dalla cache del router, es. il
+   * prefetch del menu fatto prima di spostare la lezione) e la rilettura è in corso: la card mostra lo skeleton invece
+   * di un «Nessuna lezione» che potrebbe non essere vero.
+   */
+  agendaReady: boolean;
   /** Scarto fra l'orologio del server e quello del PC (ms): i tempi si contano dal server. */
   offset: number;
   online: boolean;
@@ -65,6 +71,8 @@ const BEAT_FG_MS = 20_000;
 const BEAT_BG_MS = 60_000;
 const HOME_POLL_MS = 30_000;
 const WAITING_POLL_MS = 3_000;
+/** Oltre quest'età i dati del layout non vengono dal server adesso ma da una cache del router. */
+const STALE_INITIAL_MS = 4_000;
 
 function readTabId(): string {
   try {
@@ -173,6 +181,7 @@ export function LessonProvider({
     setLesson(snap && snap.status === "RUNNING" ? snap : null);
   }, []);
 
+  const [agendaReady, setAgendaReady] = useState(true);
   const refresh = useCallback(async () => {
     if (!enabled) return;
     try {
@@ -182,8 +191,33 @@ export function LessonProvider({
       setAgenda(home.agenda);
     } catch (e) {
       if (e instanceof LessonApiError && e.code === "NETWORK") setOnline(false);
+    } finally {
+      // Anche senza rete si torna all'ultimo noto: lo skeleton non resta mai per sempre.
+      setAgendaReady(true);
     }
   }, [enabled, tabId, absorb]);
+
+  // L'Aula è sempre allineata all'agenda (Tiziano 29/12/2026: lezione spostata alle 18 → «adesso», Aula aperta senza
+  // ricaricare diceva «Nessuna lezione»). Causa: il menu della web app fa `router.prefetch` di Aula e Next tiene quel
+  // payload (layout compreso, con la lezione letta allora) fino a 5 minuti; qui si rileggeva solo dopo 30 s.
+  // Ora all'ingresso si rilegge sempre; se i dati del layout sono vecchi la card aspetta la risposta con lo skeleton
+  // (prima del primo disegno: niente lampo del dato vecchio), altrimenti resta e cambia in dissolvenza.
+  useLayoutEffect(() => {
+    if (!enabled) return;
+    // Età dei dati del layout sull'orologio del PC (uno scarto di qualche secondo costa al massimo uno skeleton breve).
+    if (initial && Date.now() - new Date(initial.now).getTime() > STALE_INITIAL_MS && !initial.lesson) {
+      setAgendaReady(false);
+    }
+    void refresh();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  // Tornando alla home di Aula (navigazione nel client) si rilegge di nuovo, senza skeleton.
+  const atHome = rel === "";
+  const seenHome = useRef(atHome);
+  useEffect(() => {
+    if (atHome && !seenHome.current) void refresh();
+    seenHome.current = atHome;
+  }, [atHome, refresh]);
 
   // ── Secondi per capitolo (solo in primo piano) ─────────────────────────────
   const chapterIds = useRef(new Map<number, string>());
@@ -263,15 +297,25 @@ export function LessonProvider({
     };
   }, [code, beat, flush]);
 
-  // Senza lezione: la home si rilegge ogni 30 s (alle 17:30 arriva «Avvia lezione»).
+  // Senza lezione: la home si rilegge ogni 30 s a scheda visibile (alle 17:30 arriva «Avvia lezione»), e subito quando
+  // la finestra torna in primo piano (scheda o app cambiata, agenda modificata altrove).
   useEffect(() => {
     if (!enabled || code) return;
-    const t = setInterval(() => void refresh(), HOME_POLL_MS);
-    const onVis = () => document.visibilityState === "visible" && void refresh();
-    document.addEventListener("visibilitychange", onVis);
+    let last = 0;
+    const again = () => {
+      if (document.visibilityState !== "visible") return;
+      // visibilitychange e focus arrivano insieme: una lettura sola.
+      if (Date.now() - last < 1_000) return;
+      last = Date.now();
+      void refresh();
+    };
+    const t = setInterval(again, HOME_POLL_MS);
+    document.addEventListener("visibilitychange", again);
+    window.addEventListener("focus", again);
     return () => {
       clearInterval(t);
-      document.removeEventListener("visibilitychange", onVis);
+      document.removeEventListener("visibilitychange", again);
+      window.removeEventListener("focus", again);
     };
   }, [enabled, code, refresh]);
 
@@ -351,10 +395,13 @@ export function LessonProvider({
     const c = lessonRef.current;
     if (!c) return;
     const summary = await lessonApi.end(c.code);
-    setFinished(summary);
-    setConfirming(false);
     // La lezione sparisce quando «Lezione finita» è già a schermo (effetto sotto): niente capsula che salta prima.
-    router.push(`${base}/lezione/finita?code=${encodeURIComponent(c.code)}`);
+    // Foglio chiuso e pagina nuova nella stessa transizione: «Termina lezione» resta coi puntini fino all'arrivo.
+    startTransition(() => {
+      setFinished(summary);
+      setConfirming(false);
+      router.push(`${base}/lezione/finita?code=${encodeURIComponent(c.code)}`);
+    });
   }, [router, base]);
 
   useEffect(() => {
@@ -393,6 +440,7 @@ export function LessonProvider({
       enabled,
       lesson,
       agenda,
+      agendaReady,
       offset,
       online,
       returnTo,
@@ -412,6 +460,7 @@ export function LessonProvider({
       enabled,
       lesson,
       agenda,
+      agendaReady,
       offset,
       online,
       returnTo,

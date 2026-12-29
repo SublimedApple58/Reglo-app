@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import type { LivePresentation } from "@/lib/aula/live-presentation";
@@ -12,6 +11,8 @@ import { useLessonMaybe } from "./lesson/LessonProvider";
 import { saveResume } from "@/lib/aula/resume";
 import { fitShortLines } from "./fit-text";
 import a from "./aula.module.css";
+import { BusyLabel } from "./BusyLabel";
+import { useWait } from "./useWait";
 
 const svg = (d: string, size = 22) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -37,7 +38,8 @@ export function AulaPresent({
   /** «Riprendi» vale per le lezioni di Reglo; le presentazioni tue non lo salvano. */
   remember?: boolean;
 }) {
-  const router = useRouter();
+  const wait = useWait();
+  const waitGo = wait.go;
   const lessonCtx = useLessonMaybe();
   const inLesson = !!lessonCtx?.lesson;
   const busySheet = !!lessonCtx?.confirming;
@@ -91,8 +93,8 @@ export function AulaPresent({
   );
   const exit = useCallback(() => {
     if (document.fullscreenElement) void document.exitFullscreen();
-    router.push(backHref);
-  }, [router, backHref]);
+    waitGo("exit", backHref);
+  }, [waitGo, backHref]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -252,8 +254,14 @@ export function AulaPresent({
           </div>
           <div className={a.ctlRight}>
             {inLesson ? <LessonPill float /> : sideButtons}
-            <button type="button" className={a.ctlPill} onClick={exit}>
-              Esci
+            <button
+              type="button"
+              className={a.ctlPill}
+              style={{ position: "relative" }}
+              aria-busy={wait.busy === "exit" || undefined}
+              onClick={exit}
+            >
+              <BusyLabel on={wait.busy === "exit"}>Esci</BusyLabel>
             </button>
           </div>
         </div>

@@ -41,6 +41,8 @@ type Lesson = {
   description?: string | null;
   recurrenceGroupId?: string | null;
   chapter?: { id: string; chapterNumber: number; title: string } | null;
+  /** Lezione passata (fine reale, dal bootstrap): niente «Ci saranno». */
+  ended?: boolean;
 };
 
 const minOf = (d: Date) => d.getHours() * 60 + d.getMinutes();
@@ -192,6 +194,10 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const opensAt = att ? att.opensAt : null;
   const tooEarly = opensAt ? Date.now() < new Date(opensAt).getTime() : false;
   const going = att?.going ?? [];
+  // Tiziano 29/12/2026: una lezione passata (fine reale) mostra solo «Presenti»; «Ci saranno» resta per le lezioni
+  // future o in corso. Il dato fresco delle presenze vince su quello del bootstrap.
+  const ended = att ? att.ended : !!b.ended;
+  const showGoing = !ended && going.length > 0;
 
   let body: React.ReactNode;
   if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => setWhen(x)} />;
@@ -290,11 +296,24 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
           <Row k="Argomento" onClick={() => setSub("argomento")}>
             <ChapterValue chapter={curTopic} />
           </Row>
-          {going.length > 0 && (
-            <Row k="Ci saranno" onClick={() => setSub("cisaranno")}>
-              <span className={s.fadeIn}>{presentLabel(going.map((g) => g.studentId), nameOf)}</span>
-            </Row>
-          )}
+          {/* «Ci saranno» si apre e si chiude in altezza: nessun salto delle righe sotto. */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateRows: showGoing ? "1fr" : "0fr",
+              opacity: showGoing ? 1 : 0,
+              transition: "grid-template-rows 240ms cubic-bezier(0.2,0,0,1), opacity 200ms cubic-bezier(0.2,0,0,1)",
+            }}
+            aria-hidden={!showGoing || undefined}
+          >
+            <div style={{ overflow: "hidden", minHeight: 0 }}>
+              {going.length > 0 && (
+                <Row k="Ci saranno" onClick={showGoing ? () => setSub("cisaranno") : undefined}>
+                  <span className={s.fadeIn}>{presentLabel(going.map((g) => g.studentId), nameOf)}</span>
+                </Row>
+              )}
+            </div>
+          </div>
           <Row
             k="Presenti"
             sub={att && proposed.length ? <span className={s.fadeIn}>{proposed.length === 1 ? "1 dal quiz in aula" : `${proposed.length} dal quiz in aula`}</span> : undefined}

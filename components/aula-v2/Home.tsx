@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
 import { Button, Row, RowCard, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
@@ -11,6 +10,7 @@ import { readResume, resumeHref, type AulaResume } from "@/lib/aula/resume";
 import a from "./aula.module.css";
 import { useLessonMaybe } from "./lesson/LessonProvider";
 import { LessonHero } from "./lesson/LessonHero";
+import { useWait } from "./useWait";
 
 export type HomeChapter = {
   chapterNumber: number;
@@ -29,7 +29,7 @@ export function AulaHome({
   decks: number;
 }) {
   const BASE = useAulaBase();
-  const router = useRouter();
+  const wait = useWait();
   const [quiz, setQuiz] = useState(false);
   const first = chapters.find((c) => c.topicCount > 0) ?? null;
   // «Riprendi» sta sul PC: si legge dopo il montaggio. Fino ad allora la card
@@ -71,13 +71,11 @@ export function AulaHome({
             <div className={s.heroButtons}>
               <Button
                 variant="secondary"
-                onClick={() =>
-                  router.push(r.tema ? `${BASE}/argomenti/${r.chapterNumber}/temi/${r.tema}` : `${BASE}/argomenti/${r.chapterNumber}`)
-                }
+                {...wait.nav(r.tema ? `${BASE}/argomenti/${r.chapterNumber}/temi/${r.tema}` : `${BASE}/argomenti/${r.chapterNumber}`)}
               >
                 {r.tema ? "Apri il tema" : "Apri l'argomento"}
               </Button>
-              <Button onClick={() => router.push(resumeHref(BASE, r))}>Riprendi</Button>
+              <Button {...wait.nav(resumeHref(BASE, r))}>Riprendi</Button>
             </div>
           </section>
         ) : first ? (
@@ -91,10 +89,10 @@ export function AulaHome({
               </p>
             </div>
             <div className={s.heroButtons}>
-              <Button variant="secondary" onClick={() => router.push(`${BASE}/argomenti/${first.chapterNumber}`)}>
+              <Button variant="secondary" {...wait.nav(`${BASE}/argomenti/${first.chapterNumber}`)}>
                 Apri l&apos;argomento
               </Button>
-              <Button onClick={() => router.push(`${BASE}/presenta/${first.chapterNumber}`)}>Presenta</Button>
+              <Button {...wait.nav(`${BASE}/presenta/${first.chapterNumber}`)}>Presenta</Button>
             </div>
           </section>
         ) : null}
@@ -112,7 +110,7 @@ export function AulaHome({
             icon="/images/3d/aula-presentazioni-3d.png"
             title="Le tue presentazioni"
             sub={decks ? `${plural(decks, "presentazione", "presentazioni")} con slide e foto tue` : "Slide e foto tue, per ciò che non c'è"}
-            onClick={() => router.push(`${BASE}/presentazioni`)}
+            {...wait.nav(`${BASE}/presentazioni`)}
           />
         </div>
 
@@ -128,7 +126,7 @@ export function AulaHome({
               text={c.description}
               value={c.topicCount ? plural(c.topicCount, "tema", "temi") : "In arrivo"}
               valueInk={c.topicCount > 0}
-              onClick={() => router.push(`${BASE}/argomenti/${c.chapterNumber}`)}
+              {...wait.nav(`${BASE}/argomenti/${c.chapterNumber}`)}
             />
           ))}
         </div>

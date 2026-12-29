@@ -5,6 +5,7 @@ import { ZodError, type ZodTypeAny, type z } from "zod";
 import { requireAulaTeacher } from "@/lib/aula/access";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { LessonError, type AulaTeacher } from "@/lib/aula/lesson-session";
+import { mark, stepTimingHeader, withStepTiming } from "@/lib/aula/step-timing";
 
 /**
  * Lezioni v2 — involucro comune delle route `/api/aula/lesson/*` della console di Aula: accesso del docente,
@@ -61,12 +62,21 @@ export async function readJson<S extends ZodTypeAny>(request: Request, schema: S
 }
 
 /** Esegue la route col docente; ogni risposta `{ success: true, data }`, ogni errore con `code`. */
-export async function lessonRoute<T>(run: (teacher: AulaTeacher) => Promise<T>) {
-  try {
-    const teacher = await requireLessonTeacher();
-    const data = await run(teacher);
-    return NextResponse.json({ success: true, data }, { headers: { "Cache-Control": "no-store" } });
-  } catch (error) {
-    return lessonErrorResponse(error);
-  }
+export async function lessonRoute<T>(run: (teacher: AulaTeacher) => Promise<T>, opts: { log?: string } = {}) {
+  return withStepTiming(async () => {
+    try {
+      const teacher = await requireLessonTeacher();
+      mark("auth");
+      const data = await run(teacher);
+      const timing = stepTimingHeader();
+      if (opts.log) console.log(`[aula-timing] ${opts.log} ${timing}`);
+      return NextResponse.json(
+        { success: true, data },
+        { headers: { "Cache-Control": "no-store", "Server-Timing": timing } },
+      );
+    } catch (error) {
+      if (opts.log) console.log(`[aula-timing] ${opts.log} errore ${stepTimingHeader()}`);
+      return lessonErrorResponse(error);
+    }
+  });
 }

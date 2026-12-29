@@ -1,5 +1,7 @@
 import "server-only";
 
+import { mark } from "@/lib/aula/step-timing";
+
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
 import { loadCovered, type CoveredChapter } from "@/lib/aula/lesson-topics";
@@ -220,6 +222,7 @@ async function idempotent(
 ): Promise<{ code: string; blockId: string }> {
   const key = `${teacher.userId}:${requestId}`;
   const claim = await claimStartRequest(key);
+  mark("redis-request");
   if (!claim.fresh) {
     if (!claim.code) throw new LessonError("START_IN_PROGRESS", 409);
     const state = await getLessonState(claim.code);
@@ -229,6 +232,7 @@ async function idempotent(
   try {
     const result = await run();
     await settleStartRequest(key, result.code);
+    mark("redis-settle");
     return result;
   } catch (error) {
     await settleStartRequest(key, null);
@@ -250,9 +254,12 @@ async function openSession(input: {
   const now = input.now.getTime();
   const ttl = lessonTtlSeconds({ plannedEndsAt: input.endsAt.getTime(), status: "RUNNING" }, now);
   const code = await claimJoinCode("lesson", ttl);
+  mark("redis-code");
   const other = await claimTeacher(input.teacher.userId, code, ttl);
+  mark("redis-teacher");
   if (other) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: other });
   const blockOther = await claimBlock(input.blockId, code, ttl);
+  mark("redis-block");
   if (blockOther) {
     await releaseTeacher(input.teacher.userId, code);
     const existing = await getLessonState(blockOther);
@@ -264,6 +271,7 @@ async function openSession(input: {
       where: { id: input.instructorId },
       select: { name: true },
     });
+    mark("db-instructor");
     await createLessonState(
       {
         code,
@@ -283,6 +291,7 @@ async function openSession(input: {
       },
       now,
     );
+    mark("redis-state");
   } catch (error) {
     await releaseBlock(input.blockId, code);
     await releaseTeacher(input.teacher.userId, code);
@@ -316,6 +325,7 @@ export async function startAgendaLesson(
         instructor: { select: { userId: true } },
       },
     });
+    mark("db-block");
     if (!block) throw new LessonError("NOT_FOUND", 404);
     if (!teacher.isOwner && block.instructor.userId !== teacher.userId) throw new LessonError("FORBIDDEN", 403);
 
@@ -333,7 +343,9 @@ export async function startAgendaLesson(
         throw new LessonError("LESSON_TAKEN", 409);
       }
     }
+    mark("redis-block-code");
     const mine = await liveTeacherLesson(teacher.userId, now);
+    mark("redis-teacher-lesson");
     if (mine) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: mine.code });
 
     const topicSource: TopicSource | null = block.chapterId ? "chosen" : null;
@@ -346,6 +358,7 @@ export async function startAgendaLesson(
         ...(block.chapterId && !block.topicSource ? { topicSource: "chosen" } : {}),
       },
     });
+    mark("db-update");
     return openSession({
       teacher,
       blockId: block.id,
@@ -371,8 +384,10 @@ export async function startLessonNow(
 ) {
   return idempotent(teacher, input.requestId, async () => {
     const mine = await liveTeacherLesson(teacher.userId, now);
+    mark("redis-teacher-lesson");
     if (mine) throw new LessonError("TEACHER_HAS_LESSON", 409, { code: mine.code });
     const instructor = await resolveInstructor(teacher, input.instructorId);
+    mark("db-instructor");
     const horizon = availabilityHorizon(now);
 
     const block = await prisma.$transaction(async (tx) => {
@@ -418,6 +433,7 @@ export async function startLessonNow(
         select: { id: true, startsAt: true, endsAt: true },
       });
     });
+    mark("db-tx");
 
     try {
       const opened = await openSession({
@@ -432,6 +448,7 @@ export async function startLessonNow(
         now,
       });
       await invalidateAgenda(teacher.companyId);
+      mark("cache-agenda");
       return opened;
     } catch (error) {
       // Senza sessione il blocco «al volo» non ha senso: si toglie, così l'agenda resta com'era.

@@ -7,7 +7,8 @@ import { assertStudentAppNotBlocked } from "@/lib/autoscuole/fascicolo/app-block
 import { isEntryClosedByMaintenance, MAINTENANCE_PUBLIC_MESSAGE } from "@/lib/maintenance";
 import { readCodeKind } from "@/lib/aula/live-state";
 import { AULA_RESPECTS_APP_BLOCK, AulaAppError, displayNames, normalizeCode } from "@/lib/aula/live-app";
-import { verifyLessonQrToken } from "@/lib/aula/lesson-qr";
+import { normalizePin, verifyLessonPin, verifyLessonQrToken } from "@/lib/aula/lesson-qr";
+import { getRedis } from "@/lib/cache/redis";
 import { buildTheoryLive, type TheoryLive } from "@/lib/aula/lesson-live";
 import { closeIfExpired } from "@/lib/aula/lesson-session";
 import {
@@ -105,7 +106,11 @@ export async function checkInToLesson(rawCode: string, token: string | null, now
   if (already !== code && !verifyLessonQrToken(code, token, now.getTime())) {
     throw new AulaAppError("QR_EXPIRED", 409);
   }
+  return (await admit(state, student, now)).live;
+}
 
+/** Finestra delle presenze, presenza confermata e collegamento: il passo comune di QR e codice. */
+async function admit(state: LessonState, student: AppStudent, now: Date): Promise<{ live: TheoryLive; wasPresent: boolean }> {
   const block = await prisma.autoscuolaInstructorBlock.findUnique({
     where: { id: state.blockId },
     select: { id: true, startsAt: true },
@@ -115,9 +120,95 @@ export async function checkInToLesson(rawCode: string, token: string | null, now
     throw new AulaAppError("TOO_EARLY", 409, "TOO_EARLY", { opensAt: attendanceOpensAt(block.startsAt).toISOString() });
   }
 
-  await markPresentFromAula(state, student, "aula_checkin", now);
+  const wasPresent = await markPresentFromAula(state, student, "aula_checkin", now);
   await connect(state, student, now);
-  return buildTheoryLive(state);
+  return { live: await buildTheoryLive(state), wasPresent };
+}
+
+// ── Check-in col codice (al posto del QR) ────────────────────────────────────
+
+/** Tentativi sbagliati col codice: 5 in 5 minuti per allievo, poi 429 (contro i tentativi a caso). */
+export const PIN_FAIL_LIMIT = 5;
+export const PIN_FAIL_WINDOW_S = 300;
+const pinFailKey = (userId: string) => `aula:pin:fail:${userId}`;
+
+/** Le lezioni aperte adesso di un'autoscuola (avviate in Aula e non chiuse), lette dallo stato vivo. */
+async function runningLessons(companyId: string, now: Date): Promise<LessonState[]> {
+  const blocks = await prisma.autoscuolaInstructorBlock.findMany({
+    where: {
+      companyId,
+      reason: THEORY_LESSON_REASON,
+      aulaStartedAt: { not: null },
+      aulaEndedAt: null,
+      // Una lezione aperta dura al massimo fino alla fine prevista + 2 h (chiusura forzata poco dopo).
+      endsAt: { gt: new Date(now.getTime() - 3 * 60 * 60_000) },
+    },
+    select: { id: true },
+  });
+  const out: LessonState[] = [];
+  for (const b of blocks) {
+    const code = await blockLessonCode(b.id);
+    const found = code ? await getLessonState(code) : null;
+    if (!found) continue;
+    const state = await closeIfExpired(found, now);
+    if (state.status === "RUNNING") out.push(state);
+  }
+  return out;
+}
+
+/**
+ * `POST /api/autoscuole/aula/lesson/checkin-code { code }` (Tiziano 29/12/2026: la fotocamera non va). Il codice di
+ * 6 caratteri proiettato sotto il QR, che ruota con lui, cerca la lezione fra quelle aperte dell'autoscuola
+ * dell'allievo e fa LO STESSO check-in del QR: stessi controlli, presenza `aula_checkin`, collegamento. Se il codice è
+ * di una lezione di un'altra autoscuola dove l'allievo è iscritto, `SWITCH_COMPANY`. Rientrare è un successo
+ * (`already`). Codice sbagliato o nessuna lezione contano come tentativo: al quinto in 5 minuti, 429.
+ */
+export async function checkInWithPin(rawCode: string, now = new Date()): Promise<{ live: TheoryLive; already: boolean }> {
+  const student = await requireStudent();
+  const redis = getRedis();
+  if (!redis) throw new Error("REDIS_UNAVAILABLE");
+  const key = pinFailKey(student.userId);
+  const fails = Number((await redis.get<number>(key)) ?? 0);
+  if (fails >= PIN_FAIL_LIMIT) {
+    const ttl = await redis.ttl(key);
+    throw new AulaAppError("TOO_MANY_ATTEMPTS", 429, "Troppi tentativi. Riprova tra qualche minuto.", {
+      retryAfter: ttl > 0 ? ttl : PIN_FAIL_WINDOW_S,
+    });
+  }
+  const fail = async (code: "CODE_INVALID" | "NO_LESSON"): Promise<never> => {
+    const n = await redis.incr(key);
+    if (n === 1) await redis.expire(key, PIN_FAIL_WINDOW_S);
+    throw new AulaAppError(
+      code,
+      404,
+      code === "NO_LESSON" ? "Non c'è una lezione aperta adesso." : "Codice non valido o scaduto: controlla quello sullo schermo.",
+    );
+  };
+
+  const pin = normalizePin(rawCode);
+  if (!pin) return fail("CODE_INVALID");
+  const t = now.getTime();
+  const lessons = await runningLessons(student.companyId, now);
+  const state = lessons.find((l) => verifyLessonPin(l.code, pin, t));
+  if (!state) {
+    // Lezione di un'altra autoscuola dove l'allievo è iscritto: propone il cambio, come col QR.
+    const others = await prisma.companyMember.findMany({
+      where: { userId: student.userId, autoscuolaRole: "STUDENT", companyId: { not: student.companyId } },
+      select: { companyId: true },
+    });
+    for (const m of others) {
+      const there = await runningLessons(m.companyId, now);
+      if (there.some((l) => verifyLessonPin(l.code, pin, t))) throw await otherCompanyError(student.userId, m.companyId);
+    }
+    return fail(lessons.length ? "CODE_INVALID" : "NO_LESSON");
+  }
+
+  if (AULA_RESPECTS_APP_BLOCK) await assertStudentAppNotBlocked(student.companyId, student.userId);
+  await assertAulaOpenFor(state.companyId);
+  if (!(await isInTheory(student))) throw new AulaAppError("NOT_IN_THEORY", 403, NOT_IN_THEORY_MESSAGE);
+  const connected = (await studentLessonCode(student.userId)) === state.code;
+  const { live, wasPresent } = await admit(state, student, now);
+  return { live, already: connected || wasPresent };
 }
 
 /** Presenza confermata dal QR (check-in o quiz della lezione). Chi era già `present` resta com'è. */
@@ -126,18 +217,18 @@ export async function markPresentFromAula(
   student: AppStudent,
   source: "aula_checkin" | "aula_qr",
   now: Date,
-) {
+): Promise<boolean> {
   const existing = await prisma.autoscuolaTheoryAttendance.findUnique({
     where: { blockId_studentId: { blockId: state.blockId, studentId: student.userId } },
     select: { id: true, status: true },
   });
-  if (existing?.status === "present") return;
+  if (existing?.status === "present") return true;
   if (existing) {
     await prisma.autoscuolaTheoryAttendance.update({
       where: { id: existing.id },
       data: { status: "present", source, markedAt: now },
     });
-    return;
+    return false;
   }
   await prisma.autoscuolaTheoryAttendance.create({
     data: {
@@ -149,6 +240,7 @@ export async function markPresentFromAula(
       markedAt: now,
     },
   });
+  return false;
 }
 
 async function connect(state: LessonState, student: AppStudent, now: Date) {

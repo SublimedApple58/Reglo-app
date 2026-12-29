@@ -540,12 +540,15 @@ export function buildWeekModel(
       chapter?: { title: string } | null;
       presentCount?: number;
       goingCount?: number;
+      /** Lezione di teoria passata (fine reale): niente «ci sarò» sul blocco. */
+      ended?: boolean;
     };
     const label = blockReasonLabel(b.reason);
     const theory = b.reason === "theory_lesson";
     const present = b.presentCount ?? 0;
-    // Lezioni v2 (07-A): «Teoria · 12» = chi ha detto «ci sarò», finché non ci sono presenti
-    const going = theory && !present ? b.goingCount ?? 0 : 0;
+    // Lezioni v2 (07-A): «Teoria · 12» = chi ha detto «ci sarò», finché non ci sono presenti e solo prima della fine
+    // (Tiziano 29/12/2026: una lezione passata mostra solo i presenti).
+    const going = theory && !present && !b.ended ? b.goingCount ?? 0 : 0;
     place([b.instructorId], toDate(b.startsAt), toDate(b.endsAt), (s, e, whole) => ({
       key: `bl:${b.id}`,
       kind: theory ? "teoria" : "blocco",

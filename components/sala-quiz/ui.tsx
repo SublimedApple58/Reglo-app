@@ -273,6 +273,27 @@ export function Sheet({
 
 // ── Card e righe ──────────────────────────────────────────────────────────────
 
+/** La freccia in fondo alla riga; in attesa i tre puntini al suo posto, stessa misura. */
+function RowEnd({ busy }: { busy?: boolean }) {
+  if (!busy) {
+    return (
+      <span className={s.chev}>
+        <IconChevron />
+      </span>
+    );
+  }
+  return (
+    <span className={s.chev} style={{ position: "relative" }}>
+      <span style={{ visibility: "hidden" }}>
+        <IconChevron />
+      </span>
+      <span style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+        <LoadingDots className="scale-[0.85]" />
+      </span>
+    </span>
+  );
+}
+
 export function RowCard({
   icon,
   title,
@@ -280,6 +301,7 @@ export function RowCard({
   onClick,
   i = 0,
   testId,
+  busy,
 }: {
   icon: string;
   title: string;
@@ -287,6 +309,8 @@ export function RowCard({
   onClick: () => void;
   i?: number;
   testId?: string;
+  /** In attesa (pagina che arriva): i puntini al posto della freccia, niente secondo clic. */
+  busy?: boolean;
 }) {
   return (
     <button
@@ -294,7 +318,8 @@ export function RowCard({
       data-testid={testId}
       className={cx(s.rowcard, s.enter)}
       style={cascade(i)}
-      onClick={onClick}
+      aria-busy={busy || undefined}
+      onClick={busy ? undefined : onClick}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={icon} alt="" />
@@ -302,9 +327,7 @@ export function RowCard({
         <div className={s.rcTitle}>{title}</div>
         <div className={s.rcSub}>{sub}</div>
       </div>
-      <span className={s.chev}>
-        <IconChevron />
-      </span>
+      <RowEnd busy={busy} />
     </button>
   );
 }
@@ -333,6 +356,7 @@ export function Row({
   value,
   valueInk,
   onClick,
+  busy,
 }: {
   n?: number | string;
   /** Icona dell'argomento al posto del numero. */
@@ -341,9 +365,11 @@ export function Row({
   value?: string;
   valueInk?: boolean;
   onClick: () => void;
+  /** In attesa (pagina che arriva): i puntini al posto della freccia, niente secondo clic. */
+  busy?: boolean;
 }) {
   return (
-    <button type="button" className={s.row} onClick={onClick}>
+    <button type="button" className={s.row} aria-busy={busy || undefined} onClick={busy ? undefined : onClick}>
       {icon ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img className={s.chapIcon} src={icon} alt="" width={40} height={40} />
@@ -352,9 +378,7 @@ export function Row({
       ) : null}
       <span className={s.rowD}>{text}</span>
       {value ? <span className={cx(s.rowV, valueInk && s.rowVInk, s.num)}>{value}</span> : null}
-      <span className={s.chev}>
-        <IconChevron />
-      </span>
+      <RowEnd busy={busy} />
     </button>
   );
 }
