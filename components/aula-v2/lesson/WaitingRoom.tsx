@@ -9,6 +9,7 @@ import { Button, Sheet, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "../aula.module.css";
 import { useAulaBase } from "../base";
+import { useWait } from "../useWait";
 import { romeTime } from "./api";
 import { useLesson } from "./LessonProvider";
 import { AULA_BOOKS_ICON } from "./LessonScreens";
@@ -39,7 +40,7 @@ export function WaitingRoom() {
   const { lesson, returnTo, setReturnTo, end } = useLesson();
   const [origin, setOrigin] = useState<string | null>(null);
   const [closing, setClosing] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const wait = useWait();
   // I nomi già in sala al primo disegno entrano a cascata; chi arriva dopo entra da solo.
   const firstNames = useRef<Set<string> | null>(null);
 
@@ -63,10 +64,13 @@ export function WaitingRoom() {
   const url = origin && lesson.qr ? `${origin}/aula-live/${lesson.code}?t=${encodeURIComponent(lesson.qr.token)}` : null;
   const count = lesson.present.count;
 
+  // Il ritorno si azzera dentro la stessa attesa: l'etichetta non cambia sotto i puntini.
   const leave = () => {
     const to = returnTo;
-    setReturnTo(null);
-    router.push(to !== null ? `${BASE}${to}` : BASE);
+    wait.run("leave", () => {
+      setReturnTo(null);
+      router.push(to !== null ? `${BASE}${to}` : BASE);
+    });
   };
 
   return (
@@ -129,7 +133,7 @@ export function WaitingRoom() {
               ? `È già in agenda, dalle ${romeTime(lesson.lessonStartsAt ?? lesson.startedAt ?? Date.now())}${lesson.instructorName ? ` con ${lesson.instructorName}` : ""}.`
               : "Chi arriva dopo trova il codice durante la lezione, con «Mostra QR»."}
           </div>
-          <Button onClick={leave}>{returnTo !== null ? "Torna alla lezione" : "Inizia la lezione"}</Button>
+          <Button busy={wait.busy === "leave"} onClick={leave}>{returnTo !== null ? "Torna alla lezione" : "Inizia la lezione"}</Button>
         </div>
       </div>
 
@@ -143,18 +147,15 @@ export function WaitingRoom() {
         <div style={{ display: "grid", gap: 8, marginTop: 32 }}>
           <Button
             block
-            busy={busy}
+            busy={wait.busy === "close"}
             className={l.dark}
-            onClick={async () => {
-              setBusy(true);
-              try {
+            onClick={() =>
+              wait.run("close", async () => {
                 await end();
                 setReturnTo(null);
                 router.replace(BASE);
-              } finally {
-                setBusy(false);
-              }
-            }}
+              })
+            }
           >
             Chiudi la lezione
           </Button>

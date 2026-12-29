@@ -1,4 +1,5 @@
 import { prisma } from "@/db/prisma";
+import { theoryLessonEnded } from "@/lib/autoscuole/theory-lesson-ended";
 import { parseCovered } from "@/lib/aula/lesson-covered";
 
 /**
@@ -198,6 +199,8 @@ export type TheoryLessonAttendance = {
   live: boolean;
   /** Lezioni v2 (D3): da quando si segnano le presenze (30' prima dell'inizio). */
   opensAt: string;
+  /** Lezione passata (fine reale, `theoryLessonEnded`): si mostrano solo i presenti, mai i «ci saranno». */
+  ended: boolean;
 };
 
 export async function readTheoryLessonAttendance(companyId: string, blockId: string): Promise<TheoryLessonAttendance | null> {
@@ -257,6 +260,7 @@ export async function readTheoryLessonAttendance(companyId: string, blockId: str
       .sort((a, b) => `${a.lastName ?? ""} ${a.firstName ?? a.name}`.localeCompare(`${b.lastName ?? ""} ${b.firstName ?? b.name}`, "it")),
     live: Boolean(block.aulaStartedAt && !block.aulaEndedAt),
     opensAt: attendanceOpensAt(block.startsAt).toISOString(),
+    ended: theoryLessonEnded(block),
   };
 }
 

@@ -11,6 +11,8 @@ import { QuizSheet } from "./QuizSheet";
 import { duplicateAulaChapter } from "@/lib/actions/aula-decks.actions";
 import { aulaErrorMessage } from "@/components/pages/Aula/aula-errors";
 import a from "./aula.module.css";
+import { LoadingDots } from "@/components/ui/loading-dots";
+import { useWait } from "./useWait";
 
 export type ChapterTopic = {
   id: string;
@@ -36,6 +38,7 @@ export function AulaChapter({
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
+  const wait = useWait();
   const [quiz, setQuiz] = useState(false);
   const [dup, setDup] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -46,7 +49,7 @@ export function AulaChapter({
   return (
     <AulaShell school={school}>
       <div className={s.screenHead} style={{ paddingTop: 32, paddingBottom: 8 }}>
-        <AulaBack onClick={() => router.push(BASE)} />
+        <AulaBack onClick={() => wait.go(BASE, BASE)} />
         <h1
           className={cx(s.largeTitle, s.lessonTitle, s.enter)}
           style={{ ...cascade(0), marginTop: 20, display: "flex", alignItems: "center", gap: 16 }}
@@ -64,7 +67,7 @@ export function AulaChapter({
         </p>
         <div className={cx(a.actions, s.enter)} style={{ ...cascade(1), position: "relative", zIndex: 30 }}>
           {!empty ? (
-            <Button onClick={() => router.push(`${BASE}/presenta/${chapterNumber}`)}>Presenta l&apos;argomento</Button>
+            <Button {...wait.nav(`${BASE}/presenta/${chapterNumber}`)}>Presenta l&apos;argomento</Button>
           ) : null}
           <Button variant={empty ? "primary" : "secondary"} onClick={() => setQuiz(true)}>
             Quiz in classe
@@ -97,7 +100,8 @@ export function AulaChapter({
                 <button
                   type="button"
                   className={a.topicOpen}
-                  onClick={() => router.push(`${BASE}/argomenti/${chapterNumber}/temi/${t.slug}`)}
+                  aria-busy={wait.busy === `${BASE}/argomenti/${chapterNumber}/temi/${t.slug}` || undefined}
+                  onClick={() => wait.go(`${BASE}/argomenti/${chapterNumber}/temi/${t.slug}`, `${BASE}/argomenti/${chapterNumber}/temi/${t.slug}`)}
                 >
                   <span className={s.topicThumb}>
                     {t.coverUrl ? (
@@ -115,7 +119,10 @@ export function AulaChapter({
                       className={cx(s.topicSub, s.num)}
                       style={{ display: "block", color: t.baseChanged ? "var(--ink)" : undefined }}
                     >
-                      {t.baseChanged
+                      {/* In attesa del tema: i puntini al posto della riga sotto il titolo. */}
+                      {wait.busy === `${BASE}/argomenti/${chapterNumber}/temi/${t.slug}` ? (
+                        <LoadingDots className="scale-[0.85] origin-left" />
+                      ) : t.baseChanged
                         ? "Reglo l'ha aggiornata"
                         : t.customized
                           ? "La tua versione"
@@ -127,7 +134,7 @@ export function AulaChapter({
                   size="small"
                   variant="secondary"
                   className={a.topicPresent}
-                  onClick={() => router.push(`${BASE}/presenta/${chapterNumber}?tema=${encodeURIComponent(t.slug)}`)}
+                  {...wait.nav(`${BASE}/presenta/${chapterNumber}?tema=${encodeURIComponent(t.slug)}`)}
                 >
                   Presenta
                 </Button>

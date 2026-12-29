@@ -12,6 +12,8 @@ import s from "@/components/sala-quiz/sala.module.css";
 import { AulaBack, AulaShell, useAulaBase } from "./Shell";
 import { QuizSheet } from "./QuizSheet";
 import a from "./aula.module.css";
+import { BusyLabel } from "./BusyLabel";
+import { useWait } from "./useWait";
 
 // ── Testi modificabili ───────────────────────────────────────────────────────
 
@@ -92,6 +94,7 @@ export function AulaTopic({
 }) {
   const BASE = useAulaBase();
   const router = useRouter();
+  const wait = useWait();
   const t = data.topic;
   const mine = lesson.mine;
   const baseChanged = lesson.baseChanged;
@@ -115,7 +118,9 @@ export function AulaTopic({
   );
   const dirty = editing && JSON.stringify(draft) !== JSON.stringify(shown);
   const icon = quizChapterIconSrc(data.chapter.chapterNumber);
-  const present = () => router.push(`${BASE}/presenta/${data.chapter.chapterNumber}?tema=${t.slug}`);
+  const present = () => wait.go("present", `${BASE}/presenta/${data.chapter.chapterNumber}?tema=${t.slug}`);
+  const prevHref = data.prev ? `${BASE}/argomenti/${data.chapter.chapterNumber}/temi/${data.prev.slug}` : null;
+  const nextHref = data.next ? `${BASE}/argomenti/${data.chapter.chapterNumber}/temi/${data.next.slug}` : null;
 
   const startEdit = () => {
     setDraft(shown);
@@ -189,10 +194,14 @@ export function AulaTopic({
                     <button
                       type="button"
                       className={s.topicNavBtn}
-                      onClick={() => router.push(`${BASE}/argomenti/${data.chapter.chapterNumber}/temi/${data.prev!.slug}`)}
+                      style={{ position: "relative" }}
+                      aria-busy={wait.busy === prevHref || undefined}
+                      onClick={() => prevHref && wait.go(prevHref, prevHref)}
                     >
-                      <span>Tema precedente</span>
-                      <b>{data.prev.title}</b>
+                      <BusyLabel on={wait.busy === prevHref}>
+                        <span>Tema precedente</span>
+                        <b>{data.prev.title}</b>
+                      </BusyLabel>
                     </button>
                   ) : (
                     <span />
@@ -201,10 +210,14 @@ export function AulaTopic({
                     <button
                       type="button"
                       className={cx(s.topicNavBtn, s.topicNavNext)}
-                      onClick={() => router.push(`${BASE}/argomenti/${data.chapter.chapterNumber}/temi/${data.next!.slug}`)}
+                      style={{ position: "relative" }}
+                      aria-busy={wait.busy === nextHref || undefined}
+                      onClick={() => nextHref && wait.go(nextHref, nextHref)}
                     >
-                      <span>Tema successivo</span>
-                      <b>{data.next.title}</b>
+                      <BusyLabel on={wait.busy === nextHref}>
+                        <span>Tema successivo</span>
+                        <b>{data.next.title}</b>
+                      </BusyLabel>
                     </button>
                   ) : null}
                 </nav>
@@ -218,7 +231,7 @@ export function AulaTopic({
                   {slideCount} slide fatte da questa lezione: se la cambi, cambiano anche loro.
                 </p>
                 <div style={{ marginTop: 24 }}>
-                  <Button block onClick={present}>
+                  <Button block busy={wait.busy === "present"} onClick={present}>
                     Presenta il tema
                   </Button>
                 </div>
@@ -282,7 +295,9 @@ export function AulaTopic({
             <b>In classe</b>
             <span>{slideCount} slide da questa lezione</span>
           </div>
-          <Button onClick={present}>Presenta</Button>
+          <Button busy={wait.busy === "present"} onClick={present}>
+            Presenta
+          </Button>
         </div>
       )}
 

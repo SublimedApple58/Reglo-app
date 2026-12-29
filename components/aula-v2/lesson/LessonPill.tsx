@@ -6,6 +6,8 @@ import { cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { useAulaBase } from "../base";
+import { BusyLabel } from "../BusyLabel";
+import { useWait } from "../useWait";
 import { endsAtFrom, lessonApi, romeTime, type EndsAtInfo } from "./api";
 import { useLessonMaybe } from "./LessonProvider";
 import l from "./lesson.module.css";
@@ -72,6 +74,7 @@ export function LessonPill({ float = false }: { float?: boolean }) {
   const pathname = usePathname() ?? "";
   const search = useSearchParams();
   const [open, setOpen] = useState(false);
+  const wait = useWait();
   const [range, setRange] = useState<EndsAtInfo | null>(null);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -163,10 +166,17 @@ export function LessonPill({ float = false }: { float?: boolean }) {
             maxTime={maxTime}
             side={float ? "top" : "bottom"}
             onOpen={() => void loadRange()}
-            onChange={(v) => void ctx.setEndsAt(endsAtFrom(v, new Date(Date.now() + ctx.offset)).toISOString())}
+            onChange={(v) =>
+              wait.run("ends", () => ctx.setEndsAt(endsAtFrom(v, new Date(Date.now() + ctx.offset)).toISOString()))
+            }
             trigger={
-              <button type="button" className={cx(l.dseg, l.cdS, l[cd.phase])} aria-label={`Fine della lezione: ${cd.main} ${cd.sub}`}>
-                {cdInner}
+              <button
+                type="button"
+                className={cx(l.dseg, l.cdS, l[cd.phase])}
+                aria-label={`Fine della lezione: ${cd.main} ${cd.sub}`}
+                aria-busy={wait.busy === "ends" || undefined}
+              >
+                <BusyLabel on={wait.busy === "ends"}>{cdInner}</BusyLabel>
               </button>
             }
           />
@@ -180,14 +190,20 @@ export function LessonPill({ float = false }: { float?: boolean }) {
             type="button"
             role="menuitem"
             className={l.menuItem}
-            onClick={() => {
-              setOpen(false);
-              ctx.setReturnTo(here || "");
-              router.push(`${BASE}/lezione`);
-            }}
+            aria-busy={wait.busy === "qr" || undefined}
+            onClick={() =>
+              // Il menu resta aperto coi puntini finché la sala d'attesa non è a schermo.
+              wait.run("qr", () => {
+                setOpen(false);
+                ctx.setReturnTo(here || "");
+                router.push(`${BASE}/lezione`);
+              })
+            }
           >
-            Mostra QR
-            <small>Per chi arriva adesso</small>
+            <BusyLabel on={wait.busy === "qr"}>
+              Mostra QR
+              <small>Per chi arriva adesso</small>
+            </BusyLabel>
           </button>
           <button
             type="button"

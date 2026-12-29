@@ -23,6 +23,7 @@ import { LiveOne } from "./LiveOne";
 import { LiveReview } from "./LiveReview";
 import { aulaJoinLabel, aulaJoinUrl, aulaPublicOrigin } from "@/lib/aula/public-url";
 import { useLessonMaybe } from "./lesson/LessonProvider";
+import { useWait } from "./useWait";
 
 const POLL_MS = 1500;
 
@@ -33,6 +34,7 @@ const POLL_MS = 1500;
 export function AulaLiveRoom({ code }: { code: string }) {
   const BASE = useAulaBase();
   const router = useRouter();
+  const wait = useWait();
   const [snap, setSnap] = useState<LiveSnapshot | null>(null);
   const [gone, setGone] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -81,11 +83,12 @@ export function AulaLiveRoom({ code }: { code: string }) {
     setEnding(false);
   };
 
-  const close = async () => {
-    setBusy(true);
-    if (snap && snap.status !== "ENDED") await endAulaLiveSession(code);
-    router.push(BASE);
-  };
+  // Puntini sul bottone fino ad Aula a schermo (useWait), non solo fino alla chiusura del quiz.
+  const close = () =>
+    wait.run("close", async () => {
+      if (snap && snap.status !== "ENDED") await endAulaLiveSession(code);
+      router.push(BASE);
+    });
 
   const n = snap?.participantCount ?? 0;
   // Quiz della lezione in corso (04-quiz-lezione-A): i collegati hanno già l'invito sul telefono.
@@ -113,7 +116,8 @@ export function AulaLiveRoom({ code }: { code: string }) {
       <Button
         variant="secondary"
         size="pill"
-        onClick={() => (ended || gone || (status === "LOBBY" && n === 0) ? void close() : setClosing(true))}
+        busy={wait.busy === "close" && !closing}
+        onClick={() => (ended || gone || (status === "LOBBY" && n === 0) ? close() : setClosing(true))}
       >
         Chiudi il quiz
       </Button>
@@ -150,7 +154,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
               Ne prepari uno nuovo da un argomento o da un tema.
             </p>
             <div style={{ marginTop: 32 }}>
-              <Button onClick={() => router.push(BASE)}>Torna ad Aula</Button>
+              <Button {...wait.nav(BASE)}>Torna ad Aula</Button>
             </div>
           </main>
         ) : !snap ? (
@@ -329,7 +333,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
                   Approfondisci le domande
                 </Button>
               ) : null}
-              <Button onClick={() => router.push(BASE)}>Chiudi il quiz</Button>
+              <Button {...wait.nav(BASE)}>Chiudi il quiz</Button>
             </div>
           </>
         ) : null}
@@ -356,7 +360,7 @@ export function AulaLiveRoom({ code }: { code: string }) {
           Gli allievi non potranno più rispondere e il quiz non si riapre.
         </p>
         <div className={a.dialogBtns}>
-          <Button busy={busy} onClick={() => void close()}>
+          <Button busy={wait.busy === "close"} onClick={close}>
             Chiudi il quiz
           </Button>
           <Button variant="secondary" onClick={() => setClosing(false)}>

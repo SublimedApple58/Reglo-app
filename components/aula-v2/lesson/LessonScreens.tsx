@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { AulaShell } from "../Shell";
+import { useWait } from "../useWait";
 import l from "./lesson.module.css";
 
 /** Icona di Aula (libri), la stessa del menu della web app. */
@@ -33,7 +34,7 @@ export function LessonResumedToast({ count, onDone }: { count: number; onDone: (
 
 /** Una sola scheda guida la lezione: l'altra mostra questo (anteprima 16). */
 export function OtherTabScreen({ school, onContinue }: { school: string; onContinue: () => Promise<void> }) {
-  const [busy, setBusy] = useState(false);
+  const wait = useWait();
   return (
     <div className={l.otherTab}>
       <AulaShell school={school} noLesson>
@@ -49,15 +50,8 @@ export function OtherTabScreen({ school, onContinue }: { school: string; onConti
             </p>
             <div style={{ marginTop: 28 }}>
               <Button
-                busy={busy}
-                onClick={async () => {
-                  setBusy(true);
-                  try {
-                    await onContinue();
-                  } finally {
-                    setBusy(false);
-                  }
-                }}
+                busy={wait.busy === "here"}
+                onClick={() => wait.run("here", onContinue)}
               >
                 Continua qui
               </Button>

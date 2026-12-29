@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { startTransition, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { quizChapterIconSrc } from "@/lib/autoscuole/quiz-chapter-icons";
-import { Button, cascade, cx } from "@/components/sala-quiz/ui";
+import { Bone, Button, cascade, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import { useAulaBase } from "../base";
+import { useWait } from "../useWait";
 import { LessonApiError, lessonApi, newRequestId, romeTime } from "./api";
 import { useLesson } from "./LessonProvider";
 import { AULA_BOOKS_ICON } from "./LessonScreens";
@@ -106,37 +107,58 @@ const Chevron = () => (
 export function LessonHero() {
   const BASE = useAulaBase();
   const router = useRouter();
-  const { lesson, agenda, offset, adopt, refresh, tabId } = useLesson();
+  const { lesson, agenda, agendaReady, offset, adopt, refresh, tabId } = useLesson();
   const now = useServerNow(offset);
   const [sheet, setSheet] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const wait = useWait();
 
-  const openLesson = async (code: string) => {
+  // Lezione nuova, foglio chiuso e sala d'attesa arrivano insieme, nella stessa transizione del clic: fino ad allora
+  // il bottone resta coi puntini e la card non cambia sotto.
+  const openLesson = async (code: string, after?: () => void) => {
     const snap = await lessonApi.current(tabId).catch(() => null);
-    if (snap && snap.code === code) adopt(snap);
-    router.push(`${BASE}/lezione`);
+    startTransition(() => {
+      if (snap && snap.code === code) adopt(snap);
+      after?.();
+      router.push(`${BASE}/lezione`);
+    });
   };
 
-  const startAgenda = async (blockId: string) => {
-    setBusy(true);
-    try {
-      const res = await lessonApi.start(blockId, newRequestId());
-      await openLesson(res.code);
-    } catch (e) {
-      if (e instanceof LessonApiError && e.code === "TEACHER_HAS_LESSON" && typeof e.extra.code === "string") {
-        await openLesson(e.extra.code);
-      } else {
-        // Avviata da un altro, finita o non ancora aperta: la card si riallinea all'agenda.
-        await refresh();
+  // I puntini restano dal clic fino alla sala d'attesa montata (useWait), non solo fino alla risposta dell'avvio.
+  const startAgenda = (blockId: string) =>
+    wait.run("start", async () => {
+      try {
+        const res = await lessonApi.start(blockId, newRequestId());
+        await openLesson(res.code);
+      } catch (e) {
+        if (e instanceof LessonApiError && e.code === "TEACHER_HAS_LESSON" && typeof e.extra.code === "string") {
+          await openLesson(e.extra.code);
+        } else {
+          // Avviata da un altro, finita o non ancora aperta: la card si riallinea all'agenda.
+          await refresh();
+        }
       }
-    } finally {
-      setBusy(false);
-    }
-  };
+    });
 
   let key: string;
   let body: ReactNode;
-  if (lesson) {
+  if (!agendaReady && !lesson) {
+    // Dati del layout vecchi (cache del router): stessa impalcatura della card finché l'agenda vera non risponde,
+    // poi il contenuto entra col passaggio della card.
+    key = "sync";
+    body = (
+      <>
+        <Bone w={132} h={132} r={24} style={{ flex: "none" }} />
+        <div className={s.heroText}>
+          <Bone w={180} h={16} />
+          <Bone w={340} h={28} style={{ marginTop: 12 }} />
+          <Bone w={280} h={18} style={{ marginTop: 12 }} />
+        </div>
+        <div className={s.heroButtons}>
+          <Bone w={180} h={56} r={12} />
+        </div>
+      </>
+    );
+  } else if (lesson) {
     const topic = lesson.topic;
     const eyebrow = (
       <p className={l.eyebrow}>
@@ -158,10 +180,12 @@ export function LessonHero() {
           </p>
         </div>
         <div className={s.heroButtons}>
-          <Button variant="secondary" onClick={() => router.push(`${BASE}/argomenti/${topic.number}`)}>
+          <Button variant="secondary" busy={wait.busy === "open"} onClick={() => wait.go("open", `${BASE}/argomenti/${topic.number}`)}>
             Apri l&apos;argomento
           </Button>
-          <Button onClick={() => router.push(`${BASE}/presenta/${topic.number}`)}>Presenta</Button>
+          <Button busy={wait.busy === "present"} onClick={() => wait.go("present", `${BASE}/presenta/${topic.number}`)}>
+            Presenta
+          </Button>
         </div>
       </>
     ) : (
@@ -205,11 +229,15 @@ export function LessonHero() {
         </div>
         <div className={s.heroButtons}>
           {agenda.chapter ? (
-            <Button variant="secondary" onClick={() => router.push(`${BASE}/argomenti/${agenda.chapter!.number}`)}>
+            <Button
+              variant="secondary"
+              busy={wait.busy === "open"}
+              onClick={() => wait.go("open", `${BASE}/argomenti/${agenda.chapter!.number}`)}
+            >
               Apri l&apos;argomento
             </Button>
           ) : null}
-          <Button busy={busy} onClick={() => void startAgenda(agenda.blockId)}>
+          <Button busy={wait.busy === "start"} onClick={() => startAgenda(agenda.blockId)}>
             Avvia lezione
           </Button>
         </div>
@@ -240,7 +268,7 @@ export function LessonHero() {
   return (
     <>
       <MorphCard stateKey={key}>{body}</MorphCard>
-      <Collapse open={!lesson && !!agenda}>
+      <Collapse open={agendaReady && !lesson && !!agenda}>
         <button type="button" className={l.quietRow} onClick={() => setSheet(true)}>
           Non è questa? <b>Avvia un&apos;altra lezione</b>
           <Chevron />
@@ -251,10 +279,7 @@ export function LessonHero() {
           open={sheet}
           onClose={() => setSheet(false)}
           offset={offset}
-          onStarted={async (code) => {
-            await openLesson(code);
-            setSheet(false);
-          }}
+          onStarted={(code) => openLesson(code, () => setSheet(false))}
         />
       ) : null}
     </>

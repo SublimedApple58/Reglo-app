@@ -102,3 +102,21 @@ perché sul DB di staging ci sono contatti non di prova. Le build di sviluppo (`
 ## Collegamenti
 - `lezione-teorica.md` (il blocco), `presenze-teoria.md` (registro e origini), `reglo-aula.md` (Aula, quiz in classe),
   `agenda-v3.md` (pannello e blocco), `allievi-v2.md` (tab Quiz), `notifications.md` (push della lezione).
+
+## Correzioni del 29/12/2026 (Aula web e agenda)
+- **Attesa dei bottoni di Aula**: `components/aula-v2/useWait.ts` fa partire chiamata e navigazione in una transizione di
+  React. I tre puntini (`Button busy` → `LoadingDots`) restano dal clic fino alla pagina d'arrivo montata, e il secondo
+  clic è bloccato. Per i bottoni fatti a mano (capsula, menu, «Esci», temi vicini) c'è `components/aula-v2/BusyLabel.tsx`,
+  per le righe e le card che aprono `Row` / `RowCard` con `busy` (i puntini al posto della freccia). Quando il `push`
+  arriva dopo un `await` sta dentro uno `startTransition` (avvio della lezione, Termina), così foglio e card non cambiano
+  sotto i puntini.
+- **«Ci saranno» solo prima della fine**: `lib/autoscuole/theory-lesson-ended.ts` (fine reale: `aulaEndedAt`, oppure la
+  fine del blocco se la lezione non è aperta in Aula). `GET attendance` ha `ended`, il bootstrap dell'agenda ha `ended`
+  sui blocchi di teoria. Una lezione passata: nel pannello solo «Presenti» (la riga «Ci saranno» si chiude in altezza),
+  sul blocco niente «Teoria · N» dei «ci sarò». L'appello (`TheoryRollCall`) tiene il gruppo «Hanno detto «ci sarò»»
+  anche a lezione finita: serve a segnare le presenze dopo.
+- **Aula allineata all'agenda**: il menu della web app fa `router.prefetch` di Aula e Next tiene quel payload (con la
+  lezione letta allora) fino a 5 minuti. `LessonProvider` ora rilegge `lesson/home` all'ingresso (con lo skeleton della
+  card se i dati del layout hanno più di 4 s), al ritorno nella home di Aula, quando la finestra torna in primo piano
+  (`visibilitychange` + `focus`) e ogni 30 s a scheda visibile. «Chi fa la lezione?» rilegge gli istruttori a ogni
+  apertura (già così).

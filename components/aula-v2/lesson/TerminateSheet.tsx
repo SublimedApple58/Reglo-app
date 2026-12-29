@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import { Button, Sheet } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
+import { useWait } from "../useWait";
 import l from "./lesson.module.css";
 
 /** «Terminare la lezione?» (anteprima 05-termina-conferma). Vive nel provider: si apre anche dalla presentazione. */
@@ -19,7 +19,7 @@ export function TerminateSheet({
   onClose: () => void;
   onConfirm: () => Promise<void>;
 }) {
-  const [busy, setBusy] = useState(false);
+  const wait = useWait();
   return (
     <Sheet plain open={open} onClose={onClose} label="Terminare la lezione?">
       <h2 className={s.title}>Terminare la lezione?</h2>
@@ -32,16 +32,9 @@ export function TerminateSheet({
       <div style={{ display: "grid", gap: 8, marginTop: 32 }}>
         <Button
           block
-          busy={busy}
+          busy={wait.busy === "end"}
           className={l.dark}
-          onClick={async () => {
-            setBusy(true);
-            try {
-              await onConfirm();
-            } finally {
-              setBusy(false);
-            }
-          }}
+          onClick={() => wait.run("end", onConfirm)}
         >
           Termina lezione
         </Button>

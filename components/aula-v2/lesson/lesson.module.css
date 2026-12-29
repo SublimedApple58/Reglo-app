@@ -605,3 +605,10 @@ button.over:hover {
     min-height: 72px;
   }
 }
+
+/* Attesa nei bottoni fatti a mano (capsula, menu): i tre puntini al posto del testo, che resta invisibile e tiene la
+   misura (come `Button busy`). Correzione di Tiziano, 29/12/2026. */
+.dseg,
+.menuItem {
+  position: relative;
+}

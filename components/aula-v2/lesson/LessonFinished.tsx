@@ -7,6 +7,7 @@ import { Button, cx } from "@/components/sala-quiz/ui";
 import s from "@/components/sala-quiz/sala.module.css";
 import a from "../aula.module.css";
 import { useAulaBase } from "../base";
+import { useWait } from "../useWait";
 import { lessonApi, romeTime, type LessonSummary } from "./api";
 import { useLessonMaybe } from "./LessonProvider";
 import { AULA_BOOKS_ICON } from "./LessonScreens";
@@ -56,6 +57,7 @@ function Row({ icon, title, sub, value, small }: { icon: string; title: string; 
 export function LessonFinished() {
   const BASE = useAulaBase();
   const router = useRouter();
+  const wait = useWait();
   const code = (useSearchParams()?.get("code") ?? "").toUpperCase();
   const ctx = useLessonMaybe();
   const ready = ctx?.finished && ctx.finished.code === code ? ctx.finished : null;
@@ -197,7 +199,7 @@ export function LessonFinished() {
 
         <div className={a.conBar}>
           <div className={a.conBarText}>Le presenze sono già nel registro della lezione, in agenda.</div>
-          <Button className={l.dark} onClick={() => router.push(BASE)}>
+          <Button className={l.dark} busy={wait.busy === "home"} onClick={() => wait.go("home", BASE)}>
             Torna ad Aula
           </Button>
         </div>

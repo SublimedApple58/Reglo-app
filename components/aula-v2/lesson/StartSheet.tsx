@@ -6,6 +6,7 @@ import s from "@/components/sala-quiz/sala.module.css";
 import { NameAvatar } from "@/components/ui/name-avatar";
 import { TimePickerInput } from "@/components/ui/time-picker";
 import { LessonApiError, endsAtFrom, lessonApi, newRequestId, romeTime, type InstructorNow, type InstructorsNow } from "./api";
+import { useWait } from "../useWait";
 import l from "./lesson.module.css";
 
 /**
@@ -64,7 +65,7 @@ export function StartSheet({
   const [data, setData] = useState<InstructorsNow | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [until, setUntil] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const wait = useWait();
   const [note, setNote] = useState<string | null>(null);
   const requestId = useRef(newRequestId());
 
@@ -104,10 +105,14 @@ export function StartSheet({
 
   const firstName = current?.name.trim().split(/\s+/)[0] ?? "";
 
-  const start = async () => {
+  // Puntini dal clic fino alla sala d'attesa montata (`onStarted` naviga nella stessa transizione).
+  const start = () => {
     if (!current || !until) return;
-    setBusy(true);
     setNote(null);
+    wait.run("start", () => startNow(current, until));
+  };
+
+  const startNow = async (current: InstructorNow, until: string) => {
     try {
       const res = await lessonApi.startNow({
         instructorId: current.id,
@@ -128,8 +133,6 @@ export function StartSheet({
       } else {
         setNote(err?.code === "NETWORK" ? "Senza connessione: riprova tra poco." : "Non è partita. Riprova.");
       }
-    } finally {
-      setBusy(false);
     }
   };
 
@@ -174,7 +177,7 @@ export function StartSheet({
       </div>
       {note ? <p className={l.sheetError}>{note}</p> : null}
       <div className={l.cta}>
-        <Button block busy={busy} disabled={!current || !until} className={l.dark} onClick={() => void start()}>
+        <Button block busy={wait.busy === "start"} disabled={!current || !until} className={l.dark} onClick={start}>
           {firstName && !current?.isMe ? `Avvia la lezione con ${firstName}` : "Avvia la lezione"}
         </Button>
       </div>
