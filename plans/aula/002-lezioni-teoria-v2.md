@@ -238,7 +238,16 @@ Regole UI:
   dietro `THEORY_V2_REMINDERS = false` (prova a secco nei log), registro con `blockId` + `startsAt`. Nessun deploy di
   Trigger. In più, richiesta della chat mobile: `quiz.joined` in `GET me/theory-live` (test in lesson-student).
   Test `tests/unit/autoscuole/theory-lesson-reminders.test.ts` (7).
-- **Prossimo passo:** Fase 8 (via di Tiziano del 29/12 notte: tutto web e
+- **Fase 8 fatta (29/12, ~03:15):** `origin/staging` senza commit nuovi; migrazione `20261229200000_theory_lesson_topics`
+  applicata su staging; push 163b474c..848b0778, Vercel `success`. QA a 1440 col titolare del seed su una lezione di
+  prova (Chiara Marino, 3 «ci sarò», 1 check-in), poi cancellata: agenda, pannello con «Ci saranno», elenco dei
+  nomi, appello 06-C. Catture in `/tmp/hiro-anteprime/lezioni-v2/finale/`. Unico errore in console: il refresh della
+  sessione auth interrotto dalla navigazione (già visto in Fase 5). `.next` cancellata, dev server spento.
+- **Da fare per la produzione (solo col via di Tiziano):** cherry-pick dei commit del task su `origin/main`,
+  `migrate:prod` (2 migrazioni additive), poi web, poi `trigger:deploy:prod` (promemoria spenti = prova a secco),
+  poi un secondo deploy di Trigger con `THEORY_V2_REMINDERS = true` dopo un giorno di log. Il mobile deve gestire i
+  `kind` nuovi (`theory_lesson_*`) in `NotificationOverlay` e nell'inbox.
+- **Prossimo passo:** prova di Tiziano su staging; poi prod col suo via. (via di Tiziano del 29/12 notte: tutto web e
   backend su staging, prod e Trigger non si toccano).
 - **Decisioni:**
   - **Polling, non real-time** (R0).
