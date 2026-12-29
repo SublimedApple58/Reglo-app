@@ -13,10 +13,11 @@
  */
 import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
 import { mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
+import { esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
-import { sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
+import { candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
 import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
-import type { BotCtx } from "@/lib/portale/bot/pagina";
+import { BotStop, type BotCtx } from "@/lib/portale/bot/pagina";
 import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
 import type { PortaleSession } from "@/lib/portale/session";
 
@@ -36,6 +37,11 @@ const data = (p: Parametri, k: string) => {
   if (!d || Number.isNaN(d.getTime())) throw new ParametriNonValidi(`parametro «${k}» non valido`);
   return d;
 };
+const posizione = (p: Parametri, k: string) => {
+  const v = p[k];
+  if (typeof v !== "number" || !Number.isInteger(v) || v < 0 || v > 200) throw new ParametriNonValidi(`parametro «${k}» non valido`);
+  return v;
+};
 const tipoEsame = (p: Parametri): TipoEsame => {
   const v = p.tipoEsame;
   if (typeof v !== "string" || !(TIPI_ESAME as readonly string[]).includes(v)) throw new ParametriNonValidi("parametro «tipoEsame» non valido");
@@ -51,6 +57,51 @@ export const LETTURE: Record<string, Lettura> = {
     prepara: (p) => {
       const f = { tipoEsame: tipoEsame(p), da: data(p, "da"), a: data(p, "a") };
       return (ctx) => sessioniApprovate(ctx, f);
+    },
+  },
+  /**
+   * SUPE › Sessioni approvate → riga `indice` → «Dettaglio»: testata, turni, i NOSTRI candidati (piano 017:
+   * dettaglio della seduta GUIDA). Il risultato resta in memoria: il worker non lo salva.
+   */
+  "dettaglio-seduta": {
+    flusso: "seduta",
+    prepara: (p) => {
+      const f = { tipoEsame: tipoEsame(p), da: data(p, "da"), a: data(p, "a") };
+      const i = posizione(p, "indice");
+      return (ctx) => dettaglioSeduta(ctx, f, i);
+    },
+  },
+  /**
+   * Un NOSTRO candidato di una seduta approvata, scelto per posizione (`seduta`, `candidato`): niente nomi né
+   * codici nei parametri, la chiave del candidato si legge nello stesso giro e resta in memoria.
+   * Passi: Dettaglio della seduta → «Pren. Esame da Candidato» (prenotazione) → con `processo4`
+   * Esercitazioni di Guida (piano 017: dettaglio di un candidato con GUIDA e processo 4).
+   * Esito: solo stati e numeri.
+   */
+  "candidato-seduta": {
+    flusso: "candidato",
+    prepara: (p) => {
+      const f = { tipoEsame: tipoEsame(p), da: data(p, "da"), a: data(p, "a") };
+      const iSeduta = posizione(p, "seduta");
+      const iCandidato = posizione(p, "candidato");
+      const processo4 = p.processo4 === true;
+      return async (ctx) => {
+        const d = await dettaglioSeduta(ctx, f, iSeduta);
+        const c = d.candidati[iCandidato];
+        if (!c) {
+          ctx.log(`2: nessun nostro candidato in posizione ${iCandidato + 1} (${d.candidati.length} nostri)`);
+          return { nostri: d.candidati.length, trovato: false, prenotazione: null, esercitazioni: null };
+        }
+        if (!c.marcaOperativa) throw new BotStop("escalation", "2: nostro candidato senza Marca Operativa (mai visto sul vero)");
+        const pr = await candidatoPrenotazione(ctx, { marcaOperativa: c.marcaOperativa });
+        const es = processo4 ? await esercitazioniGuida(ctx, { cognome: c.cognome, marcaOperativa: c.marcaOperativa }) : null;
+        return {
+          nostri: d.candidati.length,
+          trovato: true,
+          prenotazione: pr ? { stato: pr.stato, nuovaPrenotazione: pr.nuovaPrenotazione, dettaglioPrenotazione: pr.dettaglioPrenotazione } : null,
+          esercitazioni: es ? es.length : null,
+        };
+      };
     },
   },
   /** SUPE › Situazione Candidati (filtri come `FiltriSituazione`; con PRENOTATI le date sono obbligatorie). */

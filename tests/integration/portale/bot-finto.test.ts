@@ -12,6 +12,7 @@ import { eseguiFlussoBot } from "@/lib/portale/bot/esegui";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
 import { riscontroBot } from "@/lib/portale/bot/messaggi";
 import { iuvDisaggregati, mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
+import { eseguiLettura } from "@/lib/portale/coda/letture";
 import { cercaPratica, cercaPrenotazioniPatente, esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, sessioniGuideOraliScritti, sessioniQuizInterne, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
 import { verbaliDettaglio, verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
@@ -320,6 +321,22 @@ describe("bot, processo 2 (SUPE)", () => {
     }
     const g = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "GUIDA", da, a }));
     expect(g.ok && g.valore).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[29/12] coda: dettaglio-seduta e candidato-seduta con processo 4, per posizione, nessun dato di persona nei passi né nell'esito", async () => {
+    const { f, s } = await setup();
+    const filtri = { tipoEsame: "QUIZ", da: "2027-01-10T10:00:00Z", a: "2027-01-17T10:00:00Z" };
+    const d = await eseguiLettura(s, "dettaglio-seduta", { ...filtri, indice: 0 });
+    expect(d.ok).toBe(true);
+    const log: string[] = [];
+    const c = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: 0, candidato: 0, processo4: true }, { log: (l) => log.push(l) });
+    expect(c).toEqual({ ok: true, valore: { nostri: 1, trovato: true, prenotazione: expect.objectContaining({ stato: "APPROVATA" }), esercitazioni: 0 } });
+    expect(JSON.stringify([log, c])).not.toMatch(/ESEMPIO|ALFA|99XX000001|XMPLFA/);
+    const nessuno = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: 0, candidato: 3 });
+    expect(nessuno).toEqual({ ok: true, valore: { nostri: 1, trovato: false, prenotazione: null, esercitazioni: null } });
+    const male = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: "0", candidato: 0 });
+    expect(male).toEqual({ ok: false, codice: "vietato", errore: "parametro «seduta» non valido" });
     expect(f.scritture).toEqual([]);
   });
 
