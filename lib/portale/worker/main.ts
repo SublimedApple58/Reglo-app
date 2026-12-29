@@ -86,23 +86,25 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   }
 
   const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log });
-  const worker = createPortaleWorker({ token, ...runtime, letturaIntervalMs: intervalMin * 60_000, log });
-
   const codaOn = env.PORTALE_CODA === "on";
   const giroSec = env.PORTALE_CODA_GIRO_SEC ? Number(env.PORTALE_CODA_GIRO_SEC) : 60;
   if (codaOn && (!Number.isFinite(giroSec) || giroSec < 10 || giroSec > 3600)) throw new Error("PORTALE_CODA_GIRO_SEC non valida (secondi, da 10 a 3600).");
   let giri: { ferma: () => Promise<void> } | null = null;
+  let interruttore: import("@/lib/portale/coda/interruttore").InterruttoreStore | undefined;
   if (codaOn) {
     if (!env.DATABASE_URL) throw new Error("PORTALE_CODA=on richiede DATABASE_URL.");
-    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }] = await Promise.all([
+    const [{ prisma }, { prismaCodaRepo }, { createEsecutore, avviaGiri }, { prismaInterruttore }] = await Promise.all([
       import("@/db/prisma"),
       import("@/lib/portale/coda/repo"),
       import("@/lib/portale/coda/esecutore"),
+      import("@/lib/portale/coda/interruttore"),
     ]);
+    interruttore = prismaInterruttore(prisma as never);
     const statoCredenziali = deps.getStatus as (c: string) => Promise<{ updatedAt?: string | null } | null>;
     const esecutore = createEsecutore({
       repo: prismaCodaRepo(prisma as never),
       esegui: runtime.eseguiOperazione,
+      interruttore,
       credenzialiAggiornateAt: async (c) => {
         const u = (await statoCredenziali(c))?.updatedAt;
         return u ? new Date(u) : null;
@@ -112,6 +114,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
     await esecutore.recuperaInterrotte();
     giri = avviaGiri(esecutore, giroSec * 1000, (l) => log(`[coda] ${l}`));
   }
+  const worker = createPortaleWorker({ token, ...runtime, interruttore, letturaIntervalMs: intervalMin * 60_000, log });
   const server = http.createServer((req, res) => void worker.handler(req, res));
   await new Promise<void>((resolve, reject) => {
     server.once("error", reject);

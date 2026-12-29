@@ -29,7 +29,17 @@
  */
 import type { CodiceEsito } from "@/lib/portale/bot/esiti";
 import { chiaveOperazione } from "@/lib/portale/coda/chiave";
-import { ATTESA_MAX_MINUTI, AVVISO, comportamento, dentroOrario, entroOrario, eUrgente, MARGINE, prossimoTentativo, type StatoFinale } from "@/lib/portale/coda/famiglie";
+import { ATTESA_MAX_MINUTI, AVVISO, comportamento, INTERRUTTORE, dentroOrario, entroOrario, eUrgente, MARGINE, prossimoTentativo, type StatoFinale } from "@/lib/portale/coda/famiglie";
+import {
+  CHIUSO,
+  PAUSA_MAX_MS,
+  RIAPERTURA_OGNI_MS,
+  durataPausa,
+  valutaFinestra,
+  type EventoTentativo,
+  type InterruttoreStore,
+  type StatoInterruttore,
+} from "@/lib/portale/coda/interruttore";
 import { ChiaveOccupata, type CodaRepo, type Operazione, type PrendibileDa, type StatoOperazione } from "@/lib/portale/coda/repo";
 
 /** Esito di un tentativo: il codice viene dal catalogo `bot/esiti.ts`. */
@@ -118,6 +128,8 @@ export type EsecutoreOpzioni = {
   ritmoMs?: number;
   /** Tempo massimo di un tentativo (predefinito 10 min). */
   durataMaxMs?: number;
+  /** Interruttore generale (fase 4): senza, nessuna pausa globale. */
+  interruttore?: InterruttoreStore;
   now?: () => Date;
   /** [0,1): margine ±20% delle attese. */
   rnd?: () => number;
@@ -145,7 +157,7 @@ export class ScritturaInVolo extends Error {
   }
 }
 
-export type RiepilogoGiro = { fuoriOrario: boolean; provate: { id: string; companyId: string; esito: string; stato: StatoOperazione }[]; avvisi: number };
+export type RiepilogoGiro = { fuoriOrario: boolean; interruttore?: StatoInterruttore["stato"]; provate: { id: string; companyId: string; esito: string; stato: StatoOperazione }[]; avvisi: number };
 
 const STATO_DI: Record<StatoFinale, StatoOperazione> = { fatta: "fatta", "da-sistemare": "da-sistemare", "da-correggere": "da-correggere", ferma: "ferma" };
 
@@ -158,6 +170,15 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   const ritmoMs = o.ritmoMs ?? 5 * 60_000;
   const durataMaxMs = o.durataMaxMs ?? DURATA_MAX_TENTATIVO_MS;
   const log = o.log ?? (() => undefined);
+  /** Tentativi chiusi negli ultimi 15 min (in memoria: dopo un riavvio la finestra riparte vuota). */
+  let eventi: EventoTentativo[] = [];
+  /** Ultima prova leggera per autoscuola: conta per i 5 min come un tentativo. */
+  const ultimaProva = new Map<string, number>();
+  const ultimoAccesso = async (companyId: string) => Math.max((await repo.ultimoTentativoAzienda(companyId))?.getTime() ?? 0, ultimaProva.get(companyId) ?? 0) || null;
+  const registra = (e: EventoTentativo) => {
+    const da = e.at.getTime() - INTERRUTTORE.finestraMs;
+    eventi = [...eventi.filter((x) => x.at.getTime() >= da), e];
+  };
   const avvisa = async (op: Operazione, motivo: MotivoAvviso) => {
     if (op.avvisatoAt) return;
     await repo.aggiorna(op.id, { avvisatoAt: now() }, now());
@@ -305,6 +326,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
         e instanceof TentativoBloccato
           ? { ok: false, codice: "sistema", errore: e.message }
           : { ok: false, codice: "escalation", errore: e instanceof Error ? e.message.split("\n")[0].slice(0, 300) : "errore" };
+      if (!esito.ok) log(`tentativo ${breve(op.id)} finito con un'eccezione: ${esito.errore}`);
     }
     const t = now();
     if (esito.ok) {
@@ -499,6 +521,10 @@ export function createEsecutore(o: EsecutoreOpzioni) {
       await fermoPerCredenziali(op.companyId);
     }
 
+    // Interruttore generale: in pausa nessun tentativo per nessuno (scritture e verifiche comprese).
+    const sw = o.interruttore ? await statoInterruttore(t) : null;
+    if (sw && sw.stato === "pausa") return { fuoriOrario: false, interruttore: "pausa", provate: [], avvisi };
+
     const pronte = (await repo.pronte(t, 500)).sort(
       (a, b) =>
         Number(eUrgente(b, t)) - Number(eUrgente(a, t)) ||
@@ -507,6 +533,11 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     );
     const perAzienda = new Map<string, Operazione[]>();
     for (const op of pronte) perAzienda.set(op.companyId, [...(perAzienda.get(op.companyId) ?? []), op]);
+    // In riapertura lavorano solo le autoscuole già riaperte; ogni 2 min se ne aggiunge una (urgenti prima).
+    if (sw && sw.stato === "riapertura") {
+      const r = await riapriAPocoAPoco(sw, perAzienda, t);
+      for (const c of [...perAzienda.keys()]) if (!r.has(c)) perAzienda.delete(c);
+    }
 
     const provate: RiepilogoGiro["provate"] = [];
     // Autoscuole diverse in parallelo (sessioni e browser separati); dentro un'autoscuola UNA sola.
@@ -514,8 +545,8 @@ export function createEsecutore(o: EsecutoreOpzioni) {
       [...perAzienda.entries()].map(async ([companyId, ops]) => {
         if (await repo.inCorso(companyId)) return;
         if ((await fermoPerCredenziali(companyId)).fermo) return;
-        const ultimo = await repo.ultimoTentativoAzienda(companyId);
-        if (ultimo && t.getTime() - ultimo.getTime() < ritmoMs) return;
+        const ultimo = await ultimoAccesso(companyId);
+        if (ultimo && t.getTime() - ultimo < ritmoMs) return;
         for (const op of ops) {
           // Superata la scadenza si chiude «scaduta» con avviso (Tiziano #8), anche una scrittura da verificare:
           // per quella l'esito dice che forse è arrivata e va controllata a mano.
@@ -539,11 +570,102 @@ export function createEsecutore(o: EsecutoreOpzioni) {
               ? await tentativoScrittura(presa, daStato, op.primoTentativoAt !== null, riprendi || daStato === "da-verificare")
               : await tentativo(presa, riprendi);
           provate.push({ id: op.id, companyId, ...r });
+          registra({ companyId, at: now(), famiglia: (await repo.trova(op.id))?.ultimaFamiglia ?? null });
           return; // una sola per autoscuola per giro
         }
       }),
     );
-    return { fuoriOrario: false, provate, avvisi };
+    if (o.interruttore && provate.length) await valutaInterruttore(now());
+    return { fuoriOrario: false, interruttore: sw?.stato, provate, avvisi };
+  }
+
+  // ——— Interruttore generale (piano 018 §4) ———
+
+  async function scrivi(s: StatoInterruttore, cosa: string) {
+    const ok = await o.interruttore!.scrivi(s);
+    log(ok ? `interruttore: ${cosa}` : `interruttore: ${cosa} non scritto, cambiato nel frattempo (es. a mano): vale quello`);
+    return ok;
+  }
+
+  /**
+   * Stato all'inizio del giro. Fine di una pausa automatica: UN controllo leggero («Accesso ai servizi»)
+   * su UNA autoscuola a turno fra le colpite. Bene → riapertura (quella è la prima riaperta); guasto o
+   * blocco (A/B) → pausa doppia; un problema del solo account (C/D) non dice niente del Portale: al giro
+   * dopo si prova l'autoscuola successiva. Una pausa a mano non finisce da sola.
+   */
+  async function statoInterruttore(t: Date): Promise<StatoInterruttore> {
+    const s = await o.interruttore!.leggi();
+    if (s.stato !== "pausa" || s.manuale || (s.finoA && t < s.finoA)) return s;
+    if (!s.colpite.length) {
+      await scrivi({ ...CHIUSO, pauseDiFila: s.pauseDiFila, ultimaRiapertura: t, versione: s.versione }, "fine pausa, nessuna autoscuola da provare: riaperto");
+      return o.interruttore!.leggi();
+    }
+    const companyId = s.colpite[s.turno % s.colpite.length];
+    const ultimo = await ultimoAccesso(companyId);
+    if (ultimo && t.getTime() - ultimo < ritmoMs) return s; // anche la prova rispetta i 5 min
+    ultimaProva.set(companyId, t.getTime());
+    const prova = { id: `prova-${companyId}`, companyId, natura: "lettura", tipo: "servizi", parametri: null, tentativi: 2 } as unknown as Operazione;
+    let esito: EsitoTentativo;
+    try {
+      esito = await entro(o.esegui(prova, { riprendi: true }), durataMaxMs);
+    } catch (e) {
+      esito = { ok: false, codice: e instanceof TentativoBloccato ? "sistema" : "escalation", errore: "prova" };
+    }
+    const codice = esito.ok ? null : esito.codice;
+    const fam = codice ? comportamento(codice).famiglia : null;
+    const dopo = now();
+    registra({ companyId, at: dopo, famiglia: fam });
+    if (fam === "A" || fam === "B") {
+      const n = s.pauseDiFila + 1;
+      const finoA = new Date(dopo.getTime() + durataPausa(n));
+      const ok = await scrivi({ ...s, finoA, pauseDiFila: n, turno: s.turno + 1, motivo: `prova leggera non riuscita (${codice})` }, `prova su ${companyId.slice(0, 8)} non riuscita: pausa fino a ${finoA.toISOString()}`);
+      if (ok) for (const c of s.colpite) await repo.spostaAzienda(c, finoA, "", dopo);
+      return { ...s, stato: "pausa" };
+    }
+    if (fam) {
+      await scrivi({ ...s, turno: s.turno + 1 }, `prova su ${companyId.slice(0, 8)} non conclusiva (${codice}): al giro dopo un'altra autoscuola`);
+      return { ...s, stato: "pausa" };
+    }
+    await scrivi({ ...s, stato: "riapertura", finoA: null, riaperte: [companyId], ultimaRiapertura: dopo, turno: s.turno + 1 }, `prova su ${companyId.slice(0, 8)} riuscita: riapertura graduale`);
+    return o.interruttore!.leggi();
+  }
+
+  /** Autoscuole ammesse in riapertura: le riaperte, più una nuova ogni 2 min (urgenti prima). Nessuna in attesa → chiuso. */
+  async function riapriAPocoAPoco(s: StatoInterruttore, perAzienda: Map<string, Operazione[]>, t: Date): Promise<Set<string>> {
+    const ammesse = new Set(s.riaperte);
+    const inAttesa = [...perAzienda.entries()]
+      .filter(([c]) => !ammesse.has(c))
+      .sort(([, a], [, b]) => Number(b.some((x) => eUrgente(x, t))) - Number(a.some((x) => eUrgente(x, t))));
+    if (!inAttesa.length) {
+      await scrivi({ ...CHIUSO, pauseDiFila: s.pauseDiFila, ultimaRiapertura: t, versione: s.versione }, "riapertura finita: si lavora per tutti");
+      return ammesse;
+    }
+    if (!s.ultimaRiapertura || t.getTime() - s.ultimaRiapertura.getTime() >= RIAPERTURA_OGNI_MS) {
+      const c = inAttesa[0][0];
+      ammesse.add(c);
+      await scrivi({ ...s, riaperte: [...ammesse], ultimaRiapertura: t }, `riaperta ${c.slice(0, 8)} (${ammesse.size} in tutto)`);
+    }
+    return ammesse;
+  }
+
+  /** Dopo il giro: se tutte le autoscuole attive (≥ 2) hanno fallito per guasto o blocco → pausa per tutti. */
+  async function valutaInterruttore(t: Date) {
+    const v = valutaFinestra(eventi, t);
+    if (!v.scatta) return;
+    const s = await o.interruttore!.leggi();
+    if (s.stato === "pausa") return;
+    // Ricaduta entro un'ora dall'ultima riapertura: la pausa raddoppia (fino a 60 min).
+    const ricaduta = s.ultimaRiapertura && t.getTime() - s.ultimaRiapertura.getTime() < PAUSA_MAX_MS;
+    const n = ricaduta ? s.pauseDiFila + 1 : 1;
+    const finoA = new Date(t.getTime() + durataPausa(n));
+    const ok = await scrivi(
+      { ...s, stato: "pausa", manuale: false, finoA, daQuando: t, motivo: `tutte le ${v.attive.length} autoscuole attive in errore del Portale`, colpite: v.attive, riaperte: [], pauseDiFila: n, aggiornatoDa: null },
+      `PAUSA per tutti fino a ${finoA.toISOString()} (${v.attive.length} autoscuole, pausa n. ${n})`,
+    );
+    if (!ok) return;
+    eventi = [];
+    // Il «riproviamo alle» si sposta alla fine della pausa.
+    for (const c of v.attive) await repo.spostaAzienda(c, finoA, "", t);
   }
 
   return { accoda, giro, annulla, segnaUrgente, recuperaInterrotte };

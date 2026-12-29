@@ -805,6 +805,34 @@ model PortaleOperazione {
   // operazioni attive con la stessa chiave». Prisma non lo sa esprimere nello schema.
 }
 
+/// Interruttore generale del Portale (REG-882, piano 018 fase 4): una riga sola (`id = "portale"`).
+/// Quando TUTTE le autoscuole attive (almeno 2) falliscono per guasto o blocco del Portale nella stessa
+/// finestra di 15 min, la coda si mette in pausa per tutti; alla fine della pausa UN controllo leggero su
+/// un'autoscuola a turno, poi riapertura graduale. Si può anche mettere in pausa o riaprire a mano dal
+/// backoffice. Regole in `lib/portale/coda/interruttore.ts`.
+model PortaleInterruttore {
+  id               String    @id @default("portale")
+  /// `chiuso` (si lavora) | `pausa` | `riapertura` (una autoscuola ogni 2 min, urgenti prima).
+  stato            String    @default("chiuso")
+  /// Pausa messa a mano: dura finché una persona non riapre.
+  manuale          Boolean   @default(false)
+  /// Fine della pausa automatica.
+  finoA            DateTime?
+  motivo           String?
+  daQuando         DateTime?
+  /// companyId delle autoscuole colpite (per il controllo a turno e la riapertura).
+  colpite          Json?
+  /// companyId già riaperte durante la riapertura.
+  riaperte         Json?
+  /// Pause automatiche di fila (la durata raddoppia, fino a 60 min).
+  pauseDiFila      Int       @default(0)
+  turno            Int       @default(0)
+  ultimaRiapertura DateTime?
+  /// Chi l'ha cambiato a mano l'ultima volta (id utente del backoffice), null = la coda.
+  aggiornatoDa     String?
+  updatedAt        DateTime  @updatedAt
+}
+
 /// La pratica dell'allievo (REG-847, gestionale T-1.5). **Una per percorso
 /// patente** (`licensePathId`, unico): F1 (fascicolo) e F3 (Motorizzazione) la
 /// condividono con gli stessi nomi — vedi plans/gestionale/002 §8.2 e 003 §2.3.

@@ -9,6 +9,7 @@ import os from "os";
 import path from "path";
 
 import { createEsecutore, type MotivoAvviso } from "@/lib/portale/coda/esecutore";
+import { memoryInterruttore } from "@/lib/portale/coda/interruttore";
 import { memoryCodaRepo } from "@/lib/portale/coda/repo";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
 import { memoryStore } from "@/lib/portale/session";
@@ -50,24 +51,28 @@ const SEMPRE_AMMESSI = ["POST /__scenario", LOGIN, "POST /SSO/SSOLogin/Dispatche
 async function setup(extra: Partial<FintoScenario> = {}) {
   finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", bot: true, ...extra });
   // Guardie della sessione sul tempo vero spente: qui il tempo lo decide l'orologio finto della coda.
-  runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, sessione: { portaleGiuRiprovaMs: 0, minLoginGapMs: 0 } });
+  runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, sessione: { portaleGiuRiprovaMs: 0, minLoginGapMs: 0 }, log: process.env.CODA_LOG ? (l) => void process.stderr.write(`${l}\n`) : undefined });
   const repo = memoryCodaRepo();
+  const sw = memoryInterruttore();
   let t = INIZIO.getTime();
   const avvisi: MotivoAvviso[] = [];
   const e = createEsecutore({
     repo,
     esegui: runtime.eseguiOperazione,
+    interruttore: sw,
     credenzialiAggiornateAt: async () => (credenzialiAt ? new Date(credenzialiAt) : null),
     avvisa: (_op, m) => void avvisi.push(m),
     ritmoMs: 5 * MIN,
     now: () => new Date(t),
     rnd: () => 0.5,
+    log: process.env.CODA_LOG ? (l) => void process.stderr.write(`${l}\n`) : undefined,
   });
   const f = finto;
   return {
     f,
     e,
     repo,
+    sw,
     avvisi,
     avanti: (ms: number) => void (t += ms),
     ora: () => new Date(t),
@@ -167,5 +172,33 @@ describe("coda sul Portale finto", () => {
     expect(runtime!.sessionFor("c1").stopped).toBeNull();
     expect(b.f.logins()).toBe(2);
     expect(b.f.scritture).toEqual([]);
+  });
+
+  it("interruttore: Portale giù per due autoscuole → pausa per tutti; a fine pausa UNA prova leggera su una sola, poi riapertura graduale", async () => {
+    const b = await setup({ portaleGiu: true });
+    const { op: o1 } = await b.e.accoda(servizi);
+    const { op: o2 } = await b.e.accoda({ ...servizi, companyId: "c2" });
+    await b.e.giro();
+    expect(b.sw.stato().stato).toBe("pausa");
+    const accessi = b.f.hits.length;
+    b.avanti(10 * MIN);
+    await b.e.giro();
+    expect(b.f.hits.length).toBe(accessi); // in pausa: nessun accesso al Portale
+
+    await b.scenario({ portaleGiu: false });
+    b.avanti(5 * MIN);
+    await b.e.giro();
+    const s = b.sw.stato();
+    expect(s.stato).toBe("riapertura");
+    expect(s.riaperte).toHaveLength(1);
+    // Il giro della prova: le operazioni aspettano i 5 min dell'autoscuola provata, l'altra non è ancora riaperta.
+    expect([(await b.stato(o1.id)).stato, (await b.stato(o2.id)).stato]).toEqual(["in-coda", "in-coda"]);
+    for (let i = 0; i < 4; i++) {
+      b.avanti(5 * MIN);
+      await b.e.giro();
+    }
+    expect([(await b.stato(o1.id)).stato, (await b.stato(o2.id)).stato]).toEqual(["fatta", "fatta"]);
+    expect(b.sw.stato().stato).toBe("chiuso");
+    expect(altriPost(b.f)).toEqual([]);
   });
 });

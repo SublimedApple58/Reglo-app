@@ -25,6 +25,8 @@
 import crypto from "crypto";
 import http from "http";
 
+import { pausaAMano, riapriAMano, vistaInterruttore, type InterruttoreStore } from "@/lib/portale/coda/interruttore";
+
 import type { PortaleSession } from "@/lib/portale/session";
 
 export type PortaleJobKind = "lettura" | "controllo";
@@ -58,9 +60,13 @@ export type PortaleWorkerOptions = {
   keepJobs?: number;
   /** Distanza minima fra due letture della stessa autoscuola (predefinita 15 min). */
   letturaIntervalMs?: number;
+  /** Interruttore generale della coda (fase 4): senza, le rotte `/coda/interruttore` rispondono 409. */
+  interruttore?: InterruttoreStore;
   now?: () => number;
   log?: (line: string) => void;
 };
+
+const CHI = /^[a-zA-Z0-9_-]{1,64}$/;
 
 const COMPANY_ID = /^[a-zA-Z0-9-]{1,64}$/;
 const MAX_BODY = 4_096;
@@ -151,6 +157,24 @@ export function createPortaleWorker(opts: PortaleWorkerOptions) {
           })),
           lavori: { inCoda: [...jobs.values()].filter((j) => !j.finito).length, totali: jobs.size },
         });
+      }
+
+      // Interruttore generale a mano (backoffice; la pagina arriva con la fase 5).
+      if (path === "/coda/interruttore" && (req.method === "GET" || req.method === "POST")) {
+        if (!opts.interruttore) return send(409, { error: "Coda spenta: nessun interruttore." });
+        if (req.method === "POST") {
+          const azione = String(body.azione ?? "");
+          const chi = body.chi == null ? null : String(body.chi);
+          if (chi !== null && !CHI.test(chi)) return send(400, { error: "chi non valido." });
+          const at = new Date(now());
+          let ok: boolean;
+          if (azione === "pausa") ok = await pausaAMano(opts.interruttore, { motivo: String(body.motivo ?? "").slice(0, 300), chi, now: at });
+          else if (azione === "riapri") ok = await riapriAMano(opts.interruttore, { chi, now: at });
+          else return send(400, { error: "azione: «pausa» o «riapri»." });
+          if (!ok) return send(409, { error: "L'interruttore è cambiato nel frattempo: ricarica e riprova." });
+          log(`interruttore a mano: ${azione}${chi ? ` (${chi.slice(0, 8)})` : ""}`);
+        }
+        return send(200, vistaInterruttore(await opts.interruttore.leggi()));
       }
 
       if (req.method === "POST" && path === "/salute/portale") {
