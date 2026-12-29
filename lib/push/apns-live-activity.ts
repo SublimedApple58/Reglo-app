@@ -2,7 +2,7 @@ import "server-only";
 
 import { createPrivateKey, createSign } from "crypto";
 import http2 from "http2";
-import { externalSendsDisabled } from "@/lib/app-env";
+import { pushSendsDisabled } from "@/lib/app-env";
 
 /**
  * Push di aggiornamento delle Live Activity iOS, direttamente ad APNs (le push Expo non le coprono).
@@ -40,9 +40,9 @@ export function apnsConfig(): ApnsConfig | null {
   };
 }
 
-/** Acceso solo con l'interruttore, la chiave e fuori da staging. */
+/** Acceso solo con l'interruttore e la chiave (anche su staging, dal 29/12); spento da DISABLE_EXTERNAL_SENDS=1. */
 export function liveActivityPushEnabled(): boolean {
-  return process.env.LIVE_ACTIVITY_PUSH_ENABLED === "1" && apnsConfig() !== null && !externalSendsDisabled();
+  return process.env.LIVE_ACTIVITY_PUSH_ENABLED === "1" && apnsConfig() !== null && !pushSendsDisabled();
 }
 
 let cachedJwt: { token: string; at: number; keyId: string } | null = null;
@@ -81,7 +81,7 @@ export async function sendLiveActivityPushes(pushes: LiveActivityPush[]): Promis
     console.info("[live-activity] invio spento (prova a secco)", {
       count: pushes.length,
       events: [...new Set(pushes.map((p) => p.event))],
-      reason: !cfg ? "chiave APNs assente" : externalSendsDisabled() ? "staging" : "LIVE_ACTIVITY_PUSH_ENABLED spento",
+      reason: !cfg ? "chiave APNs assente" : pushSendsDisabled() ? "DISABLE_EXTERNAL_SENDS" : "LIVE_ACTIVITY_PUSH_ENABLED spento",
     });
     return { sent: 0, failed: 0, invalidTokens: [], dryRun: true };
   }

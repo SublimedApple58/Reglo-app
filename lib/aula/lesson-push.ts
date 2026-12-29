@@ -19,7 +19,7 @@ import {
  *   chiave. Senza Live Activity (permesso negato, sistema vecchio) niente: l'app aperta legge `theory-live`.
  * - **Android**: push di soli dati via Expo (`kind: theory_live_update` / `theory_live_end`), con cui l'app aggiorna la
  *   notifica fissa. Spenta finché l'app non la sa gestire: `THEORY_LIVE_ANDROID_PUSH=1`.
- * - Su staging non parte niente (`externalSendsDisabled`, dentro i due invii).
+ * - Su staging partono anche (dal 29/12); le spegne solo `DISABLE_EXTERNAL_SENDS=1` (`pushSendsDisabled`).
  * Gira dopo la risposta (`after`): la console del docente non aspetta mai le push.
  */
 

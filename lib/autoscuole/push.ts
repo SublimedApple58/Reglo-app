@@ -1,5 +1,5 @@
 import { prisma as defaultPrisma } from "@/db/prisma";
-import { externalSendsDisabled } from "@/lib/app-env";
+import { pushSendsDisabled } from "@/lib/app-env";
 import { filterUsersReachableDuringMaintenance } from "@/lib/autoscuole/maintenance-gate";
 
 type PrismaClientLike = typeof defaultPrisma;
@@ -71,8 +71,8 @@ export async function sendAutoscuolaPushToUsers({
   platforms,
   silent = false,
 }: SendAutoscuolaPushOptions) {
-  // Staging (or kill switch): never push to the real devices behind the copied DB.
-  if (externalSendsDisabled()) {
+  // Kill switch only: push is open on staging too (test devices only, checked 29/12/2026).
+  if (pushSendsDisabled()) {
     console.info("[app-env] external sends disabled — skipping push", {
       companyId,
       recipients: userIds.length,

@@ -29,3 +29,10 @@ export const isStaging = (): boolean => APP_ENV === "staging";
  */
 export const externalSendsDisabled = (): boolean =>
   isStaging() || process.env.DISABLE_EXTERNAL_SENDS === "1";
+
+/**
+ * Push (Expo) e Live Activity (APNs): aperte anche su staging (Tiziano, 29/12/2026), perché i dispositivi
+ * registrati su staging sono solo quelli di prova; mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi
+ * con `externalSendsDisabled()`. `DISABLE_EXTERNAL_SENDS=1` resta l'interruttore d'emergenza ovunque.
+ */
+export const pushSendsDisabled = (): boolean => process.env.DISABLE_EXTERNAL_SENDS === "1";
