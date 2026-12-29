@@ -710,3 +710,11 @@ autoscuole-reminders.ts → communications.ts →
 - ← **Pagina del genitore (REG-861)**: non usa l'API con sessione; scrive il documento del genitore (`kind identity`, `holder guardian`) dalle sue route `app/api/genitore/[token]/**`, con `documentStatus` e la stessa cartella R2 (`documentKeyPrefix`)
 
 - **Impostazioni v2 Istruttori/Veicoli (20/12/2026)** → GET `/api/autoscuole/instructors/overview` (email + malattie/ferie) usata solo dalla lista istruttori; `refreshInstructorsOverview` dopo ogni assenza aggiunta/tolta. Editor settimana e giorni speciali (`instructors-v2/`) scrivono con le stesse action della disponibilità (`setAutoscuolaInstructorWeeklyAvailability`, override giornalieri/ricorrenti): l'app istruttore legge gli stessi dati.
+
+## Lezioni di teoria v2 (29/12/2026)
+- → **Lezione teorica / Agenda v3**: lo stato della lezione in Aula vive sul blocco (`aulaStartedAt`, `aulaEndedAt`, `aulaTopics`, `chapterSecs`, `topicSource`, `origin`); modificare o eliminare il blocco riallinea o chiude la sessione Redis (`syncLessonFromAgenda`, `endLessonForDeletedBlock`). Il bootstrap dell'agenda porta `goingCount` (blocco «Teoria · N»).
+- → **Presenze teoria**: check-in col QR = `present` / `aula_checkin`; il pannello salva per differenza (`PUT { add, remove }`): chi torna alla sostituzione completa cancella i check-in arrivati mentre l'appello era aperto.
+- → **Reglo Aula / quiz in classe**: `AulaLiveState.blockId` e `QuizSession.blockId`; «Termina» chiude il quiz aperto e ne salva i risultati; i codici di quiz e di lezione stanno in un solo spazio (`claimJoinCode`).
+- → **App mobile**: `me/theory-live`, `checkin`, `leave`, `activity`, `going`, `upcoming` (`going`, `recommended`, `live`) e lezioni seguite (`topics`, `presence`). Cambiare la forma di `aulaTopics` (`lib/aula/lesson-covered.ts`) cambia il foglio M11-M.
+- → **Invii**: `pushSendsDisabled()` (solo `DISABLE_EXTERNAL_SENDS=1`) per push e Live Activity, `externalSendsDisabled()` per tutto il resto (su staging chiuso). Vedi `features/lezioni-teoria-v2.md`.
+

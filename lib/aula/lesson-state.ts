@@ -346,27 +346,38 @@ export async function writeView(code: string, view: LessonView, ttlSeconds: numb
   await redis.set(k.view(code), view, { ex: ttlSeconds });
   const slide = slideKey(view);
   if (slide) {
-    await redis.hset(k.slides(code), { [slide]: 1 });
+    // La prima volta che si vede: l'ordine dei temi trattati segue il tempo.
+    await redis.hsetnx(k.slides(code), slide, Date.now());
     await redis.expire(k.slides(code), ttlSeconds);
   }
 }
 
-/** `/presenta/2?slide=7` → `/presenta/2#7`; null se la vista non è una slide. */
+/**
+ * `/presenta/2?slide=7` → `/presenta/2#7`, `/presenta/2?tema=dosso&slide=2` → `/presenta/2?tema=dosso#2`;
+ * la pagina di un tema (`/argomenti/2/temi/dosso`) → `/argomenti/2/temi/dosso#0`. Null per il resto.
+ */
 export function slideKey(view: LessonView): string | null {
-  if (view.kind !== "present" || !view.path) return null;
+  if (!view.path) return null;
   const [path, query] = view.path.split("?");
-  const n = view.slide ?? Number(new URLSearchParams(query ?? "").get("slide") ?? "1");
+  const params = new URLSearchParams(query ?? "");
+  if (view.kind === "chapter") {
+    const m = path.match(/^\/argomenti\/\d+\/temi\/[^/]+$/);
+    return m ? `${path}#0` : null;
+  }
+  if (view.kind !== "present") return null;
+  const n = view.slide ?? Number(params.get("slide") ?? "1");
   if (!Number.isFinite(n) || n < 1) return null;
-  return `${path}#${Math.floor(n)}`;
+  const tema = params.get("tema");
+  return `${path}${tema ? `?tema=${encodeURIComponent(tema)}` : ""}#${Math.floor(n)}`;
 }
 
-/** Slide presentate nella lezione, come `{ path, slide }`. */
-export async function readLessonSlides(code: string): Promise<{ path: string; slide: number }[]> {
+/** Slide presentate (e pagine dei temi aperte) nella lezione, con la prima volta che si sono viste. */
+export async function readLessonSlides(code: string): Promise<{ path: string; slide: number; at: number }[]> {
   const raw = await redisOrThrow().hgetall<Record<string, unknown>>(k.slides(code));
-  return Object.keys(raw ?? {})
-    .map((key) => {
+  return Object.entries(raw ?? {})
+    .map(([key, v]) => {
       const i = key.lastIndexOf("#");
-      return { path: key.slice(0, i), slide: Number(key.slice(i + 1)) };
+      return { path: key.slice(0, i), slide: Number(key.slice(i + 1)), at: Number(v) || 0 };
     })
     .filter((x) => x.path && Number.isFinite(x.slide));
 }

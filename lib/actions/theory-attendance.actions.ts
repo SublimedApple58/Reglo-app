@@ -8,6 +8,7 @@ import {
   attendanceOpensAt,
   attendanceWindowOpen,
   formatRomeTime,
+  countStudentNoShows,
   listStudentTheoryAttendance,
   listUpcomingTheoryLessons,
   readTheoryLessonAttendance,
@@ -91,6 +92,18 @@ export async function saveTheoryLessonAttendance(input: z.infer<typeof saveSchem
     }
     const data = await readTheoryLessonAttendance(membership.companyId, block.id);
     return { success: true as const, data };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+/** Lezioni v2 (scheda allievo, 09): «ci sarò» senza presenza su lezioni con registro. Solo staff. */
+export async function getStudentTheoryNoShows(studentId: string) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (!isStaffMember(membership)) return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
+    const id = z.string().uuid().parse(studentId);
+    return { success: true as const, data: await countStudentNoShows(membership.companyId, id) };
   } catch (error) {
     return { success: false as const, message: formatError(error) };
   }

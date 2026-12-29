@@ -464,8 +464,9 @@ describe("home di Aula (Fase 4)", () => {
     const { code } = await startAgendaLesson(luca, { blockId: b.id, requestId: rid() }, tick("17:55"));
     const res = await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterNumber: 5 }, tick("18:01"));
     // L'id viene dalla cache dei capitoli (fra i test può essere quello di un giro prima): conta il numero.
-    expect(res.opened.number).toBe(5);
-    expect(typeof res.opened.chapterId).toBe("string");
+    const opened = (res as unknown as { opened: { number: number; chapterId: string } }).opened;
+    expect(opened.number).toBe(5);
+    expect(typeof opened.chapterId).toBe("string");
     expect(res.topic).toMatchObject({ number: 3, source: "chosen" });
   });
 });

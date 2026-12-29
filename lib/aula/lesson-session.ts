@@ -1,6 +1,8 @@
 import "server-only";
 
+import type { Prisma } from "@prisma/client";
 import { prisma } from "@/db/prisma";
+import { loadCovered, type CoveredChapter } from "@/lib/aula/lesson-topics";
 import { claimJoinCode } from "@/lib/aula/live-state";
 import {
   addChapterSeconds,
@@ -18,6 +20,7 @@ import {
   markLessonEnded,
   patchLessonState,
   readLessonExtras,
+  readLessonSlides,
   recordBeat,
   releaseBlock,
   releaseClosing,
@@ -787,12 +790,14 @@ async function closeLesson(
         topicChapterId = final;
         topicSource = "live";
       }
+      const covered = await coveredTopics(state, extras.chapterSecs);
       await prisma.autoscuolaInstructorBlock.update({
         where: { id: block.id },
         data: {
           aulaEndedAt: now,
           endsAt,
           ...(Object.keys(extras.chapterSecs).length ? { chapterSecs: extras.chapterSecs } : {}),
+          ...(covered.length ? { aulaTopics: covered as unknown as Prisma.InputJsonValue } : {}),
           ...(final ? { chapterId: final, topicSource: "live" } : {}),
         },
       });
@@ -809,6 +814,23 @@ async function closeLesson(
     return { state: ended, summary: await loadLessonSummary(ended, now) };
   } finally {
     await releaseClosing(state.code);
+  }
+}
+
+/** Capitoli e temi trattati (M11-M): un errore qui non blocca mai la chiusura. */
+async function coveredTopics(state: LessonState, chapterSecs: Record<string, number>): Promise<CoveredChapter[]> {
+  try {
+    const [seen, quizzes] = await Promise.all([
+      readLessonSlides(state.code),
+      state.blockId
+        ? prisma.quizSession.findMany({ where: { blockId: state.blockId, mode: "AULA" }, select: { chapterId: true } })
+        : Promise.resolve([]),
+    ]);
+    const quizChapterIds = [...new Set(quizzes.map((q) => q.chapterId).filter((x): x is string => Boolean(x)))];
+    return await loadCovered({ companyId: state.companyId, seen, chapterSecs, quizChapterIds });
+  } catch (e) {
+    console.warn("[aula] temi trattati non calcolati", e);
+    return [];
   }
 }
 

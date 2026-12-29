@@ -1,4 +1,5 @@
 import { prisma } from "@/db/prisma";
+import { parseCovered } from "@/lib/aula/lesson-covered";
 
 /**
  * REG-1004 — presenze degli allievi alle lezioni teoriche (versione semplice).
@@ -14,7 +15,8 @@ import { prisma } from "@/db/prisma";
 
 export const THEORY_LESSON_REASON = "theory_lesson";
 export type TheoryAttendanceStatus = "present" | "proposed";
-export type TheoryAttendanceSource = "manual" | "aula_qr";
+/** `aula_checkin` = entrato col QR della lezione (lezioni v2); `aula_qr` = proposta dal quiz in aula. */
+export type TheoryAttendanceSource = "manual" | "aula_qr" | "aula_checkin";
 
 /** Dal QR dell'Aula si propone la presenza da 15 minuti prima dell'inizio fino alla fine. */
 export const AULA_PROPOSAL_LEAD_MS = 15 * 60 * 1000;
@@ -190,6 +192,12 @@ export type TheoryLessonAttendance = {
   };
   rows: TheoryLessonAttendanceRow[];
   presentCount: number;
+  /** Lezioni v2: chi ha detto «ci sarò» (anche chi poi è entrato), in ordine di nome. */
+  going: { studentId: string; name: string; firstName: string | null; lastName: string | null }[];
+  /** Lezioni v2: avviata in Aula e non ancora finita. */
+  live: boolean;
+  /** Lezioni v2 (D3): da quando si segnano le presenze (30' prima dell'inizio). */
+  opensAt: string;
 };
 
 export async function readTheoryLessonAttendance(companyId: string, blockId: string): Promise<TheoryLessonAttendance | null> {
@@ -200,7 +208,10 @@ export async function readTheoryLessonAttendance(companyId: string, blockId: str
       startsAt: true,
       endsAt: true,
       description: true,
+      aulaStartedAt: true,
+      aulaEndedAt: true,
       instructor: { select: { id: true, name: true } },
+      rsvps: { select: { student: { select: { id: true, name: true, firstName: true, lastName: true } } } },
       attendance: {
         select: {
           studentId: true,
@@ -226,7 +237,7 @@ export async function readTheoryLessonAttendance(companyId: string, blockId: str
       firstName: a.student.firstName,
       lastName: a.student.lastName,
       status: (a.status === "present" ? "present" : "proposed") as TheoryAttendanceStatus,
-      source: (a.source === "aula_qr" ? "aula_qr" : "manual") as TheoryAttendanceSource,
+      source: (a.source === "aula_qr" || a.source === "aula_checkin" ? a.source : "manual") as TheoryAttendanceSource,
       markedBy: a.markedByUserId ? { id: a.markedByUserId, name: markerName.get(a.markedByUserId) ?? "" } : null,
       markedAt: a.markedAt?.toISOString() ?? null,
     }))
@@ -241,6 +252,11 @@ export async function readTheoryLessonAttendance(companyId: string, blockId: str
     },
     rows,
     presentCount: rows.filter((r) => r.status === "present").length,
+    going: block.rsvps
+      .map((r) => ({ studentId: r.student.id, name: personName(r.student), firstName: r.student.firstName, lastName: r.student.lastName }))
+      .sort((a, b) => `${a.lastName ?? ""} ${a.firstName ?? a.name}`.localeCompare(`${b.lastName ?? ""} ${b.firstName ?? b.name}`, "it")),
+    live: Boolean(block.aulaStartedAt && !block.aulaEndedAt),
+    opensAt: attendanceOpensAt(block.startsAt).toISOString(),
   };
 }
 
@@ -257,6 +273,27 @@ export type StudentTheoryLesson = {
   chapter: TheoryLessonChapter | null;
   /** REG-1009: il quiz in Aula fatto dall'allievo durante la lezione (l'ultimo), se c'è. */
   aulaQuiz: StudentTheoryLessonAulaQuiz | null;
+  /**
+   * Lezioni v2 (M11-M, §3.9): capitoli e temi trattati, dal più presentato. Ogni capitolo ha i suoi `topics`
+   * (temi, dal più presentato; vuoto = solo il capitolo). Lezione mai aperta in Aula: il solo capitolo scelto.
+   */
+  topics: StudentLessonChapter[];
+  /** Lezioni v2 (scheda allievo, 09): come è arrivata la presenza. */
+  presence: {
+    /** `aula_checkin` = in aula col QR della lezione; `aula_qr` = dal quiz in aula; `manual` = appello. */
+    source: "aula_checkin" | "aula_qr" | "manual";
+    markedAt: string | null;
+    markedBy: { id: string; name: string } | null;
+  };
+};
+
+export type StudentLessonChapter = {
+  chapterId: string;
+  chapterNumber: number;
+  title: string;
+  secs: number;
+  slides: number;
+  topics: { slug: string; title: string; slides: number }[];
 };
 
 const chapterSelect = { select: { id: true, chapterNumber: true, description: true } } as const;
@@ -308,6 +345,9 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
   const rows = await prisma.autoscuolaTheoryAttendance.findMany({
     where: { companyId, studentId, status: "present" },
     select: {
+      source: true,
+      markedAt: true,
+      markedByUserId: true,
       block: {
         select: {
           id: true,
@@ -316,6 +356,7 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
           description: true,
           instructor: { select: { id: true, name: true } },
           chapter: chapterSelect,
+          aulaTopics: true,
         },
       },
     },
@@ -340,15 +381,58 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
     });
     quizzes = matchAulaQuizzes(blocks, sessions);
   }
-  return blocks.map((block, i) => ({
-    blockId: block.id,
-    startsAt: block.startsAt.toISOString(),
-    endsAt: block.endsAt.toISOString(),
-    description: block.description,
-    instructor: { id: block.instructor.id, name: block.instructor.name },
-    chapter: toChapter(block.chapter ?? null),
-    aulaQuiz: quizzes[i] ?? null,
-  }));
+  const markerIds = uniq(rows.map((r) => r.markedByUserId ?? ""));
+  const markers = markerIds.length
+    ? await prisma.user.findMany({ where: { id: { in: markerIds } }, select: { id: true, name: true } })
+    : [];
+  const markerName = new Map(markers.map((m) => [m.id, m.name]));
+  return blocks.map((block, i) => {
+    const r = rows[i];
+    return {
+      blockId: block.id,
+      startsAt: block.startsAt.toISOString(),
+      endsAt: block.endsAt.toISOString(),
+      description: block.description,
+      instructor: { id: block.instructor.id, name: block.instructor.name },
+      chapter: toChapter(block.chapter ?? null),
+      aulaQuiz: quizzes[i] ?? null,
+      topics: lessonChapters(block.aulaTopics, toChapter(block.chapter ?? null)),
+      presence: {
+        source: (r.source === "aula_checkin" || r.source === "aula_qr" ? r.source : "manual") as StudentTheoryLesson["presence"]["source"],
+        markedAt: r.markedAt?.toISOString() ?? null,
+        markedBy: r.markedByUserId ? { id: r.markedByUserId, name: markerName.get(r.markedByUserId) ?? "" } : null,
+      },
+    };
+  });
+}
+
+/** Dai temi salvati a «Termina»; senza (lezione fuori da Aula) il capitolo scelto, senza temi. */
+export function lessonChapters(raw: unknown, chosen: TheoryLessonChapter | null): StudentLessonChapter[] {
+  const covered = parseCovered(raw);
+  if (covered && covered.length) {
+    return covered.map((c) => ({ chapterId: c.chapterId, chapterNumber: c.number, title: c.title, secs: c.secs, slides: c.slides, topics: c.topics }));
+  }
+  return chosen ? [{ chapterId: chosen.id, chapterNumber: chosen.chapterNumber, title: chosen.title, secs: 0, slides: 0, topics: [] }] : [];
+}
+
+/**
+ * Scheda allievo (09): quante volte ha detto «ci sarò» e non è venuto, contando SOLO le lezioni finite con un
+ * registro (Aula avviata o appello salvato, §3.9): senza registro non si accusa nessuno.
+ */
+export async function countStudentNoShows(companyId: string, studentId: string, now: Date = new Date()): Promise<number> {
+  const rsvps = await prisma.autoscuolaTheoryRsvp.findMany({
+    where: {
+      companyId,
+      studentId,
+      block: { endsAt: { lt: now }, OR: [{ aulaStartedAt: { not: null } }, { attendanceTakenAt: { not: null } }] },
+    },
+    select: { blockId: true },
+  });
+  if (!rsvps.length) return 0;
+  const present = await prisma.autoscuolaTheoryAttendance.count({
+    where: { studentId, status: "present", blockId: { in: rsvps.map((r) => r.blockId) } },
+  });
+  return rsvps.length - present;
 }
 
 export const UPCOMING_THEORY_WINDOW_DAYS = 30;

@@ -8,6 +8,10 @@ import type { LiveSnapshot } from "@/lib/aula/live-public";
 import a from "./aula.module.css";
 import { QuizFigure } from "./QuizFigure";
 import { useStableImage } from "./useStableImage";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/autoscuole/instructor-link-deeplink";
+
+/** Lo store giusto per il telefono (iPhone o Android); da computer App Store. */
+const appStoreLink = () => (typeof navigator !== "undefined" && /android/i.test(navigator.userAgent) ? PLAY_STORE_URL : APP_STORE_URL);
 
 const POLL_MS = 1500;
 const STORAGE_KEY = (code: string) => `aula:rejoin:${code}`;
@@ -170,9 +174,11 @@ export function AulaLivePhone({ code }: { code: string }) {
   } else if (!me) {
     body = (
       <main className={a.phoneMain}>
-        <h1 className={s.largeTitle}>Entra nel quiz</h1>
+        <h1 className={s.largeTitle}>{snap?.inLesson ? "Come ti chiami?" : "Entra nel quiz"}</h1>
         <p className={s.callout} style={{ marginTop: 8 }}>
-          {snap?.title ? `${snap.title}. ` : ""}Scrivi il nome che vedrà l&apos;istruttore.
+          {snap?.inLesson
+            ? "Il nome lo vede il docente sullo schermo dell'aula."
+            : `${snap?.title ? `${snap.title}. ` : ""}Scrivi il nome che vedrà l'istruttore.`}
         </p>
         <form
           style={{ display: "contents" }}
@@ -183,7 +189,7 @@ export function AulaLivePhone({ code }: { code: string }) {
         >
           <input
             className={a.phoneField}
-            placeholder="Il tuo nome"
+            placeholder={snap?.inLesson ? "Nome e iniziale del cognome" : "Il tuo nome"}
             value={name}
             maxLength={40}
             onChange={(e) => setName(e.target.value)}
@@ -200,6 +206,15 @@ export function AulaLivePhone({ code }: { code: string }) {
               Entra
             </Button>
           </div>
+          {snap?.inLesson ? (
+            <p className={a.phoneAway} style={{ marginTop: 16, textAlign: "center" }}>
+              Così entri nel quiz. Per la presenza alla lezione serve l&apos;app Reglo:{" "}
+              <a href={appStoreLink()} style={{ color: "inherit", textDecoration: "underline" }}>
+                scaricala
+              </a>
+              .
+            </p>
+          ) : null}
         </form>
       </main>
     );

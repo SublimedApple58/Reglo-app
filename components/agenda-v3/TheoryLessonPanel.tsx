@@ -14,7 +14,7 @@ import { isOwner } from "@/lib/autoscuole/roles";
 import { deleteInstructorBlock, deleteInstructorBlockRecurrence, updateInstructorBlock } from "@/lib/actions/autoscuole.actions";
 import type { TheoryLessonAttendance } from "@/lib/autoscuole/theory-attendance";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
-import { Btn, Choice, Row, Rows, Sheet, styles as s, instructorColor } from "./kit";
+import { Btn, Choice, Face, Row, Rows, Sheet, styles as s, instructorColor } from "./kit";
 import { ymd } from "./model";
 import type { BlockHit, Slot } from "./Grid";
 import { WhenPicker } from "./MovePanel";
@@ -23,6 +23,7 @@ import { StudentPicker } from "./NewOthers";
 import { PickList, StepBack, TextStep, THEORY_NOTE_HINT, fail, noteLabel, toDate, whenLabel, type Boot, type PanelContent } from "./panel-kit";
 import { cachedTheoryAttendance, loadTheoryAttendance, presentLabel, setTheoryAttendance, theoryStudentList } from "./theory-attendance";
 import { ChapterStep, ChapterValue, loadTheoryChapters, useTheoryChapters, type TheoryChapter } from "./theory-chapter";
+import { TheoryRollCall, rollGroups, type RollGroups } from "./TheoryRollCall";
 
 export type TheoryCtx = {
   boot: Boot;
@@ -49,7 +50,26 @@ const dateOf = (day: string, min: number) => {
 };
 const sameSlot = (a: Slot, b: Slot) => a.instructorId === b.instructorId && a.day === b.day && a.startMin === b.startMin && a.endMin === b.endMin;
 
-type Sub = null | "quando" | "istruttore" | "argomento" | "presenti" | "nota";
+type Sub = null | "quando" | "istruttore" | "argomento" | "presenti" | "cisaranno" | "nota";
+
+/** Lezioni v2: l'appello aperto rilegge i presenti ogni 10 s (chi entra col QR compare da solo). */
+const ROLL_POLL_MS = 10_000;
+
+const romeHm = (iso: string) => new Date(iso).toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Rome" });
+
+async function putAttendanceDiff(blockId: string, add: string[], remove: string[]): Promise<string | null> {
+  try {
+    const r = await fetch(`/api/autoscuole/theory-lessons/${blockId}/attendance`, {
+      method: "PUT",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ add, remove }),
+    });
+    const j = (await r.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+    return j?.success ? null : j?.message || "Presenze non salvate. Riprova.";
+  } catch {
+    return "Presenze non salvate. Riprova.";
+  }
+}
 
 export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const blockId = ctx?.hit.key.startsWith("bl:") ? ctx.hit.key.slice(3) : null;
@@ -63,6 +83,8 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const [att, setAtt] = React.useState<TheoryLessonAttendance | null | undefined>(undefined);
   const [sub, setSub] = React.useState<Sub>(null);
   const [pickOrder, setPickOrder] = React.useState<string[]>([]);
+  const [groups, setGroups] = React.useState<RollGroups | null>(null);
+  const touched = React.useRef<Set<string>>(new Set());
   const [busy, setBusy] = React.useState<null | "save" | "del">(null);
   const [err, setErr] = React.useState<string | null>(null);
   const [delOpen, setDelOpen] = React.useState(false);
@@ -76,6 +98,8 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
     setSub(null);
     setErr(null);
     setDelScope("one");
+    setGroups(null);
+    touched.current = new Set();
     if (!blockId) return setAtt(undefined);
     setAtt(cachedTheoryAttendance(blockId));
     let live = true;
@@ -84,6 +108,26 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
       live = false;
     };
   }, [blockId]);
+  // Appello aperto: rilegge ogni 10 s; chi è entrato nel frattempo arriva spuntato (se non l'hai toccato tu).
+  React.useEffect(() => {
+    if (!blockId || sub !== "presenti") return;
+    let live = true;
+    const id = setInterval(() => {
+      void loadTheoryAttendance(blockId, true).then((x) => {
+        if (!live || !x) return;
+        setAtt((prev) => {
+          const before = new Set(prev?.rows.map((r) => r.studentId) ?? []);
+          const fresh = x.rows.map((r) => r.studentId).filter((sid) => !before.has(sid) && !touched.current.has(sid));
+          if (fresh.length) setPresent((p) => (p === undefined ? p : [...p, ...fresh.filter((sid) => !p.includes(sid))]));
+          return x;
+        });
+      });
+    }, ROLL_POLL_MS);
+    return () => {
+      live = false;
+      clearInterval(id);
+    };
+  }, [blockId, sub]);
   if (!ctx || !b) return null;
 
   const start = toDate(b.startsAt);
@@ -114,16 +158,21 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
   const save = async () => {
     setBusy("save");
     setErr(null);
-    const e = fail(
-      await updateInstructorBlock({
-        blockId: b.id,
-        ...(timeChanged ? { startsAt: dateOf(slot.day, slot.startMin).toISOString(), endsAt: dateOf(slot.day, slot.endMin).toISOString() } : {}),
-        ...(insChanged ? { instructorId: slot.instructorId } : {}),
-        ...(topicChanged ? { chapterId: topic?.id ?? null } : {}),
-        ...(descChanged ? { description: (desc ?? "").trim() || null } : {}),
-        ...(presentDirty ? { studentIds: curPresent } : {}),
-      }),
-    );
+    // Presenze per differenza (lezioni v2): chi è entrato col QR nel frattempo resta com'è.
+    const add = curPresent.filter((id) => !stored.includes(id) || proposed.some((r) => r.studentId === id));
+    const remove = stored.filter((id) => !curPresent.includes(id));
+    let e: string | null = presentDirty ? await putAttendanceDiff(b.id, add, remove) : null;
+    const blockDirty = slotChanged || topicChanged || descChanged;
+    if (!e && blockDirty)
+      e = fail(
+        await updateInstructorBlock({
+          blockId: b.id,
+          ...(timeChanged ? { startsAt: dateOf(slot.day, slot.startMin).toISOString(), endsAt: dateOf(slot.day, slot.endMin).toISOString() } : {}),
+          ...(insChanged ? { instructorId: slot.instructorId } : {}),
+          ...(topicChanged ? { chapterId: topic?.id ?? null } : {}),
+          ...(descChanged ? { description: (desc ?? "").trim() || null } : {}),
+        }),
+      );
     if (!e && presentDirty) {
       const fresh = await loadTheoryAttendance(b.id, true);
       setTheoryAttendance(b.id, fresh);
@@ -137,7 +186,12 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
     setTopic(undefined);
     setDesc(undefined);
     setPresent(undefined);
+    touched.current = new Set();
   };
+
+  const opensAt = att ? att.opensAt : null;
+  const tooEarly = opensAt ? Date.now() < new Date(opensAt).getTime() : false;
+  const going = att?.going ?? [];
 
   let body: React.ReactNode;
   if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={(x) => setWhen(x)} />;
@@ -176,7 +230,43 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
         <StepBack onClick={() => setSub(null)} />
         <h2 className={s.ptitle}>Presenti</h2>
         <div className={s.sec} style={{ marginTop: 20 }}>
-          <StudentPicker list={theoryStudentList(ctx.boot, ctx.nameOrder, pickOrder, new Set(proposed.map((r) => r.studentId)))} value={curPresent} onChange={setPresent} />
+          {att && groups ? (
+            <TheoryRollCall
+              att={att}
+              groups={groups}
+              list={theoryStudentList(ctx.boot, ctx.nameOrder, [], new Set(proposed.map((r) => r.studentId)))}
+              value={curPresent}
+              nameOf={nameOf}
+              onChange={(ids) => {
+                for (const id of ids) if (!curPresent.includes(id)) touched.current.add(id);
+                for (const id of curPresent) if (!ids.includes(id)) touched.current.add(id);
+                setPresent(ids);
+              }}
+            />
+          ) : (
+            <StudentPicker list={theoryStudentList(ctx.boot, ctx.nameOrder, pickOrder, new Set(proposed.map((r) => r.studentId)))} value={curPresent} onChange={setPresent} />
+          )}
+        </div>
+      </>
+    );
+  else if (sub === "cisaranno")
+    body = (
+      <>
+        <StepBack onClick={() => setSub(null)} />
+        <h2 className={s.ptitle}>Ci saranno</h2>
+        <div className={s.sec} style={{ marginTop: 20 }}>
+          {going.map((g) => {
+            const r = att?.rows.find((x) => x.studentId === g.studentId);
+            return (
+              <div key={g.studentId} className={s.ck} style={{ cursor: "default" }}>
+                <Face name={nameOf(g.studentId)} />
+                <span className={s.grow}>
+                  {nameOf(g.studentId)}
+                  {r && <small className={s.small}>{r.status === "present" ? "Presente" : "In aula"}</small>}
+                </span>
+              </div>
+            );
+          })}
         </div>
       </>
     );
@@ -200,14 +290,20 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
           <Row k="Argomento" onClick={() => setSub("argomento")}>
             <ChapterValue chapter={curTopic} />
           </Row>
+          {going.length > 0 && (
+            <Row k="Ci saranno" onClick={() => setSub("cisaranno")}>
+              <span className={s.fadeIn}>{presentLabel(going.map((g) => g.studentId), nameOf)}</span>
+            </Row>
+          )}
           <Row
             k="Presenti"
             sub={att && proposed.length ? <span className={s.fadeIn}>{proposed.length === 1 ? "1 dal quiz in aula" : `${proposed.length} dal quiz in aula`}</span> : undefined}
             onClick={
-              att === null
+              !att || (tooEarly && !curPresent.length)
                 ? undefined
                 : () => {
                     setPickOrder(curPresent);
+                    setGroups(rollGroups(att, theoryStudentList(ctx.boot, ctx.nameOrder, [], new Set())));
                     setSub("presenti");
                   }
             }
@@ -216,6 +312,8 @@ export function useTheoryLesson(ctx: TheoryCtx | null): PanelContent | null {
               <span style={{ opacity: 0 }}>…</span>
             ) : att === null ? (
               <span className={s.muted}>Non disponibili</span>
+            ) : tooEarly && !curPresent.length && opensAt ? (
+              <span className={`${s.fadeIn} ${s.muted}`}>Dalle {romeHm(opensAt)}</span>
             ) : (
               <span className={s.fadeIn}>{presentLabel(curPresent, nameOf) ?? <span className={s.muted}>Nessuno</span>}</span>
             )}

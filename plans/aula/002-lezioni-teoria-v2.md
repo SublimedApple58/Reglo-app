@@ -211,7 +211,29 @@ Regole UI:
   `20261229100000_theory_lessons_v2` applicata su staging (unica mancante), deploy Vercel `success`; route nuove
   presenti (401 senza sessione); Aula di oggi controllata in sola lettura col titolare del seed (home, argomento,
   presentazione, foglio quiz, API lezioni 200, nessun 5xx). Catture in `fase5/staging/`.
-- **Prossimo passo:** Fase 6, poi 7 e 8 di fila (via di Tiziano del 29/12 notte: tutto web e
+- **Invii su staging (29/12, 02:45, richiesta di Tiziano):** controllato in sola lettura il DB di staging: 155 utenti,
+  129 con email di prova, 26 su domini veri di cui 23 `*.reglo.local` e 3 su domini veri (2 titolari, 1 allievo);
+  90 telefoni, 80 col prefisso del seed ma tutti in forma di cellulare italiano (non si può escludere che qualcuno
+  sia vero); 45 autoscuole, 2 coi nomi di clienti veri; 1 solo dispositivo push, di un utente di prova. Quindi caso
+  (3): aperte SOLO push e Live Activity (`pushSendsDisabled()`, commit 163b474c su staging), mail/SMS/WhatsApp
+  restano chiusi. Le build di sviluppo hanno `aps-environment = development` → su staging serve `APNS_ENV=sandbox`.
+- **Fase 6 fatta (29/12):**
+  - agenda: blocco «Teoria · N» (`goingCount` nel bootstrap); pannello con «Ci saranno» (vista coi nomi),
+    «Presenti» spenta con «Dalle HH:MM» prima della finestra; appello 06-C in `TheoryRollCall.tsx` (In aula con
+    ora e «N · col QR», «Hanno detto «ci sarò»» con «Segna tutti e N», «Altri allievi in teoria» con ricerca),
+    gruppi fissati all'apertura, riletto ogni 10 s (chi entra arriva spuntato, se non l'hai toccato), salvataggio
+    delle presenze per differenza (`PUT { add, remove }`) e del resto con `updateInstructorBlock`;
+  - `GET attendance` con `going`, `live`, `opensAt`; origine `aula_checkin` non più schiacciata su `manual`;
+  - temi trattati: `:slides` tiene tema e prima volta; a «Termina» `loadCovered` → `aulaTopics` sul blocco
+    (migrazione additiva `20261229200000_theory_lesson_topics`, applicata su dev);
+  - lezioni seguite (app e scheda): `topics` + `presence`; scheda allievo 09 con origine a destra e
+    `theoryNoShows`;
+  - browser 08-B: quiz in lezione con «Come ti chiami?» e la nota sull'app (`snapshot.inLesson`); codice di lezione
+    → quiz aperto della lezione, altrimenti `LessonOnApp`;
+  - doc: `docs/features/lezioni-teoria-v2.md` (nuovo), note in `presenze-teoria`, `lezione-teorica`, `reglo-aula`,
+    INDEX, impact-map; test `tests/unit/aula/lesson-topics.test.ts`, `tests/unit/app/app-env.test.ts`.
+    Unit 3104/3105 (fallisce solo il test della foto del Portale, estraneo).
+- **Prossimo passo:** Fase 7 (promemoria Trigger, solo codice), poi 8 (via di Tiziano del 29/12 notte: tutto web e
   backend su staging, prod e Trigger non si toccano).
 - **Decisioni:**
   - **Polling, non real-time** (R0).

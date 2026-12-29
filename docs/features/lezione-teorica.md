@@ -116,3 +116,8 @@ piena (RN non ha il pattern a righe). Distinta dalle tinte già in uso: esame
   `features/instructor-hours.md`.
 - **Mobile** — visualizza e **crea** la teorica (istruttore per sé); vedi
   `reglo-mobile/docs/features/lezione-teorica.md`.
+
+## Lezioni di teoria v2 (29/12/2026)
+- Il blocco porta lo stato della lezione in Aula (`aulaStartedAt`, `aulaEndedAt`, `origin`, `topicSource`, `chapterSecs`, `aulaTopics`, `attendanceTakenAt`) e i «ci sarò» (`AutoscuolaTheoryRsvp`). In agenda il blocco dice «Teoria · N» con N = chi ha detto «ci sarò», finché non ci sono presenti.
+- `updateInstructorBlock` riallinea la lezione aperta in Aula (argomento e fine); `deleteInstructorBlock` la chiude.
+Dettagli: [lezioni-teoria-v2.md](lezioni-teoria-v2.md).

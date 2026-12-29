@@ -1665,7 +1665,8 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           recurrenceGroupId: true,
           // REG-1006: argomento e quanti presenti, per il blocco in agenda.
           chapter: { select: { id: true, chapterNumber: true, description: true } },
-          _count: { select: { attendance: { where: { status: "present" } } } },
+          // Lezioni v2 (07-A): quanti hanno detto «ci sarò».
+          _count: { select: { attendance: { where: { status: "present" } }, rsvps: true } },
           createdAt: true,
           updatedAt: true,
         },
@@ -1988,6 +1989,7 @@ export async function getAutoscuolaAgendaBootstrapAction(input: {
           chapterId: chapter?.id ?? null,
           chapter: chapter ? { id: chapter.id, chapterNumber: chapter.chapterNumber, title: chapter.description } : null,
           presentCount: _count.attendance,
+          goingCount: _count.rsvps,
         })),
         holidays: holidays.map((h) => ({
           date: h.date.toISOString(),

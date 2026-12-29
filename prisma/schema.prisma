@@ -1185,6 +1185,8 @@ model AutoscuolaInstructorBlock {
   topicSource       String?
   /// Lezioni v2: secondi passati su ogni capitolo in Aula, `{ chapterId: secondi }`, copiati a «Termina».
   chapterSecs       Json?
+  /// Lezioni v2: capitoli e temi trattati in Aula `[{ chapterId, number, title, secs, slides, topics: [{ slug, title, slides }] }]`, scritti a «Termina».
+  aulaTopics        Json?
   /// Lezioni v2: `aula` = lezione avviata al volo da Aula (niente promemoria, a «Termina» la fine diventa quella vera).
   origin            String?
   /// Lezioni v2: quando la lezione è stata avviata e terminata in Aula.

@@ -539,15 +539,18 @@ export function buildWeekModel(
       reason: string | null;
       chapter?: { title: string } | null;
       presentCount?: number;
+      goingCount?: number;
     };
     const label = blockReasonLabel(b.reason);
     const theory = b.reason === "theory_lesson";
     const present = b.presentCount ?? 0;
+    // Lezioni v2 (07-A): «Teoria · 12» = chi ha detto «ci sarò», finché non ci sono presenti
+    const going = theory && !present ? b.goingCount ?? 0 : 0;
     place([b.instructorId], toDate(b.startsAt), toDate(b.endsAt), (s, e, whole) => ({
       key: `bl:${b.id}`,
       kind: theory ? "teoria" : "blocco",
-      title: label,
-      titleShort: theory ? "Teoria" : label,
+      title: going ? `${label} · ${going}` : label,
+      titleShort: theory ? (going ? `Teoria · ${going}` : "Teoria") : label,
       range: rangeLabel(s, e, whole),
       startLabel: whole ? "Tutto il giorno" : hm(s),
       appointmentIds: [],

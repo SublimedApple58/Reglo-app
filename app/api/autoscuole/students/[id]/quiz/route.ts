@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 import { getQuizStudentDetailForStaff } from "@/lib/actions/autoscuole-quiz.actions";
 import { getStudentSalaQuiz } from "@/lib/actions/sala-quiz.actions";
-import { getStudentTheoryLessons } from "@/lib/actions/theory-attendance.actions";
+import { getStudentTheoryLessons, getStudentTheoryNoShows } from "@/lib/actions/theory-attendance.actions";
 import { actionHttpStatus } from "@/lib/autoscuole/access";
 
 /**
@@ -18,10 +18,11 @@ import { actionHttpStatus } from "@/lib/autoscuole/access";
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [detail, sala, theory] = await Promise.all([
+  const [detail, sala, theory, noShows] = await Promise.all([
     getQuizStudentDetailForStaff(id),
     getStudentSalaQuiz(id),
     getStudentTheoryLessons(id),
+    getStudentTheoryNoShows(id),
   ]);
   if (!detail.success) {
     return NextResponse.json(detail, { status: actionHttpStatus(detail) });
@@ -32,6 +33,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       detail: detail.data ?? null,
       sala: sala.success ? sala.data : null,
       theoryLessons: theory.success ? theory.data : [],
+      // Lezioni v2 (09): «ci sarò» senza presenza, solo su lezioni con registro.
+      theoryNoShows: noShows.success ? noShows.data : 0,
     },
   });
 }

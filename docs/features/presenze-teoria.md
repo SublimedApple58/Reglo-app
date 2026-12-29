@@ -40,3 +40,9 @@ Fuori: corsi con monte ore, assenti e giustificati, attestati, promemoria, stamp
 - **Reglo Aula** (`reglo-aula.md`): `appJoinLive` propone la presenza; usa `teacherId` della sessione = `AutoscuolaInstructor.userId`.
 - **Allievi web v2** (`allievi-v2.md`): tab «Quiz».
 - **Agenda web v3** (`agenda-v3.md`): creazione e pannello della lezione.
+
+## Lezioni di teoria v2 (29/12/2026)
+- Nuova origine `aula_checkin` (entrato col QR della lezione in Aula, presenza subito confermata). Il PUT accetta anche `{ add, remove }` (differenza: i check-in arrivati intanto restano). D3: presenze solo da 30' prima dell'inizio (`TOO_EARLY`).
+- Pannello della lezione: riga «Ci saranno» (chi ha detto «ci sarò»), «Presenti» spenta con «Dalle HH:MM» prima della finestra, appello a tre gruppi (In aula · Hanno detto «ci sarò» · Altri allievi in teoria) riletto ogni 10 s.
+- Lezioni seguite: in più `topics` (capitoli e temi trattati) e `presence` (origine, ora, chi l'ha segnata); scheda allievo con l'origine a destra e «N volte ha detto «ci sarò» e non è venuto» (`theoryNoShows`).
+Dettagli: [lezioni-teoria-v2.md](lezioni-teoria-v2.md).

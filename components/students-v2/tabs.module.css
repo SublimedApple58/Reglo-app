@@ -471,6 +471,35 @@ button.card:hover {
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
+.qzHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 40px 0 16px;
+}
+.qzHeadNote {
+  font-size: 14px;
+  line-height: 20px;
+  color: #6a6a6a;
+}
+.qzPresence {
+  display: grid;
+  justify-items: end;
+  text-align: right;
+}
+.qzPresence b {
+  font-weight: 500;
+  color: #222;
+  font-size: 14px;
+  line-height: 20px;
+}
+.qzPresence small {
+  font-size: 13px;
+  line-height: 18px;
+  color: #6a6a6a;
+}
 .qzTitle {
   font-size: 22px;
   line-height: 26px;

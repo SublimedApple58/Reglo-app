@@ -26,8 +26,17 @@ import dl from "./dialog.module.css";
 import t from "../tabs.module.css";
 
 type Sala = { code: string | null; schede: { regeneratedAt?: string | null; done: number; total: number } | null } | null;
-type TheoryLesson = { blockId: string; startsAt: string; endsAt: string; instructor: { id: string; name: string } };
-type QuizData = { detail: StudentQuizDetail | null; sala: Sala; theoryLessons?: TheoryLesson[] };
+type TheoryLesson = {
+  blockId: string;
+  startsAt: string;
+  endsAt: string;
+  instructor: { id: string; name: string };
+  chapter?: { chapterNumber: number; title: string } | null;
+  topics?: { chapterNumber: number; title: string; topics: { title: string }[] }[];
+  aulaQuiz?: { correctCount: number; totalQuestions: number } | null;
+  presence?: { source: "aula_checkin" | "aula_qr" | "manual"; markedAt: string | null; markedBy: { name: string } | null };
+};
+type QuizData = { detail: StudentQuizDetail | null; sala: Sala; theoryLessons?: TheoryLesson[]; theoryNoShows?: number };
 
 const cache = new Map<string, { data?: QuizData | null; inflight?: Promise<QuizData | null> }>();
 export function loadQuiz(studentId: string, force = false) {
@@ -83,25 +92,64 @@ const hhmm = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
  * REG-1004 — «Lezioni di teoria»: le presenze confermate, in sola lettura (si cambiano
  * dalla lezione in agenda). Le ultime tre, poi «Vedi tutte» allarga sul posto.
  */
-function TheoryLessons({ lessons, first = false }: { lessons: TheoryLesson[]; first?: boolean }) {
+/** Lezioni v2 (anteprima 09): da dove viene la presenza, in due righe a destra. */
+function presenceLines(l: TheoryLesson): [string, string] | null {
+  const p = l.presence;
+  if (!p) return null;
+  const at = p.markedAt ? hhmm(new Date(p.markedAt)) : null;
+  const quiz = l.aulaQuiz ? `quiz ${l.aulaQuiz.correctCount} su ${l.aulaQuiz.totalQuestions}` : null;
+  if (p.source === "aula_checkin") return ["In aula col QR", [at && `alle ${at}`, quiz].filter(Boolean).join(" · ")];
+  if (p.source === "aula_qr") return ["Dal quiz in aula", [at && `entrato alle ${at}`, quiz].filter(Boolean).join(" · ")];
+  return ["Appello", p.markedBy?.name ? `segnato da ${p.markedBy.name}` : quiz ?? ""];
+}
+
+/** Il titolo della riga: l'argomento con più tempo (regola di §3.9: un tema solo del capitolo → il tema). */
+function lessonTitle(l: TheoryLesson): { title: string; number: number | null } {
+  const top = l.topics?.[0];
+  if (top) return { title: top.topics.length === 1 ? top.topics[0].title : top.title, number: top.chapterNumber };
+  if (l.chapter) return { title: l.chapter.title, number: l.chapter.chapterNumber };
+  return { title: "Lezione di teoria", number: null };
+}
+
+function TheoryLessons({ lessons, noShows = 0, first = false }: { lessons: TheoryLesson[]; noShows?: number; first?: boolean }) {
   const [all, setAll] = React.useState(false);
   if (!lessons.length) return null;
   const now = new Date().getFullYear();
   const shown = all ? lessons : lessons.slice(0, 3);
   return (
     <>
-      <h3 className={t.qzTitle} style={first ? { marginTop: 0 } : undefined}>
-        Lezioni di teoria · {lessons.length}
-      </h3>
+      <div className={t.qzHead} style={first ? { marginTop: 0 } : undefined}>
+        <h3 className={t.qzTitle} style={{ margin: 0 }}>
+          Lezioni seguite · {lessons.length}
+        </h3>
+        {noShows > 0 && (
+          <span className={t.qzHeadNote}>
+            {noShows === 1 ? "1 volta ha detto «ci sarò» e non è venuto" : `${noShows} volte ha detto «ci sarò» e non è venuto`}
+          </span>
+        )}
+      </div>
       <DataList>
         {shown.map((l) => {
           const a = new Date(l.startsAt);
-          const b = new Date(l.endsAt);
+          const { title, number } = lessonTitle(l);
+          const icon = number ? quizChapterIconSrc(number) : null;
+          const lines = presenceLines(l);
+          const day = `${DAYS[a.getDay()]} ${a.getDate()} ${MONTHS[a.getMonth()]}${a.getFullYear() !== now ? ` ${a.getFullYear()}` : ""}`;
           return (
             <DataRow
               key={l.blockId}
-              title={`${DAYS[a.getDay()]} ${a.getDate()} ${MONTHS[a.getMonth()]}${a.getFullYear() !== now ? ` ${a.getFullYear()}` : ""}`}
-              sub={`${hhmm(a)} – ${hhmm(b)} · ${l.instructor.name}`}
+              // eslint-disable-next-line @next/next/no-img-element
+              face={icon ? <img src={icon} alt="" width={44} height={44} style={{ objectFit: "contain" }} /> : undefined}
+              title={title}
+              sub={`${day}, ${hhmm(a)} · ${l.instructor.name}`}
+              value={
+                lines ? (
+                  <span className={t.qzPresence}>
+                    <b>{lines[0]}</b>
+                    {lines[1] ? <small>{lines[1]}</small> : null}
+                  </span>
+                ) : undefined
+              }
             />
           );
         })}
@@ -149,7 +197,7 @@ export function QuizTab({
   if (onlyTheoryLessons || (theoryEnabled === false && data?.theoryLessons?.length))
     return (
       <div className={cn(t.pane, t.qzFade)}>
-        <TheoryLessons first lessons={data?.theoryLessons ?? []} />
+        <TheoryLessons first lessons={data?.theoryLessons ?? []} noShows={data?.theoryNoShows} />
       </div>
     );
   if (theoryEnabled === false)
@@ -173,7 +221,7 @@ export function QuizTab({
             ) : undefined
           }
         />
-        <TheoryLessons lessons={data?.theoryLessons ?? []} />
+        <TheoryLessons lessons={data?.theoryLessons ?? []} noShows={data?.theoryNoShows} />
       </div>
     );
   if (data === undefined || theoryEnabled === null) return null; // lo skeleton lo tiene la scheda (`Reveal`)
@@ -278,7 +326,7 @@ export function QuizTab({
           </DataList>
         </>
       )}
-      <TheoryLessons lessons={data?.theoryLessons ?? []} />
+      <TheoryLessons lessons={data?.theoryLessons ?? []} noShows={data?.theoryNoShows} />
     </div>
   );
 }

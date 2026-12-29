@@ -56,3 +56,14 @@ export function loadTheoryAttendance(blockId: string, force = false): Promise<Th
 
 export const cachedTheoryAttendance = (blockId: string) => cache.get(blockId)?.data;
 export const setTheoryAttendance = (blockId: string, data: TheoryLessonAttendance | null) => cache.set(blockId, { data });
+
+export type RollGroups = { inRoom: string[]; going: string[]; others: string[] };
+
+/** I gruppi all'apertura (puro): chi è nel registro, chi ha detto «ci sarò», gli altri nell'ordine dato. */
+export function rollGroups(att: TheoryLessonAttendance, list: PickStudent[]): RollGroups {
+  const inRoom = att.rows.map((r) => r.studentId);
+  const inSet = new Set(inRoom);
+  const going = att.going.map((g) => g.studentId).filter((id) => !inSet.has(id));
+  const taken = new Set([...inRoom, ...going]);
+  return { inRoom, going, others: list.map((x) => x.id).filter((id) => !taken.has(id)) };
+}

@@ -2341,3 +2341,43 @@ button.seatHead {
   flex: none;
   color: var(--ink);
 }
+
+/* Lezioni v2 — appello della lezione teorica (anteprima 06-appello-C) */
+.rollSec {
+  margin-top: 20px;
+}
+.rollSec:first-child {
+  margin-top: 0;
+}
+.rollHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  margin-bottom: 4px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.rollNote {
+  font-weight: 400;
+  color: var(--ink2);
+}
+.rollAll {
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #f2f2f2;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+.rollAll:hover {
+  background: #ebebeb;
+}

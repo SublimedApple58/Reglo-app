@@ -410,3 +410,8 @@ L'allievo entra nel quiz in classe dall'app con il suo account: niente nome da s
 ## «Com'è andata» anche a fine «tutte insieme» (19/12/2026)
 
 A fine EXAM la console mostra lo stesso blocco «Com'è andata» di «una alla volta» (`LiveConsole.tsx`: % giuste, «X di N con al massimo 1 errore», Classifica, Le più sbagliate). Accanto a «Chiudi il quiz» c'è il secondario «Approfondisci le domande», che apre l'approfondimento di sempre (`LiveReview`, «Media N di T», elenco, foglio, «Rivedi le domande»); il bottone in alto («Com'è andata») riporta indietro. Finita la correzione in sequenza si torna a «Com'è andata». Classifica di EXAM (`buildSummary`): più giuste, poi meno risposte sbagliate (le vuote non pesano), poi il nome; «una alla volta» resta ordinata per giuste e nome. Lo storico AULA non legge questa classifica.
+
+## Lezioni di teoria v2 (29/12/2026)
+- La lezione teorica si avvia e si segue da Aula: card protagonista, «Chi fa la lezione?», sala d'attesa col QR che ruota, capsula unita «Lezione · N in aula | countdown», «Termina» e «Lezione finita».
+- I quiz avviati dentro una lezione portano `blockId` (stato live e `QuizSession`) e lo snapshot pubblico `inLesson`; `/aula-live/<codice di lezione>` porta al quiz aperto della lezione o alla pagina «La lezione si segue dall'app».
+Dettagli: [lezioni-teoria-v2.md](lezioni-teoria-v2.md).
