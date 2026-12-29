@@ -1,18 +1,22 @@
-import { NextResponse, after } from "next/server";
+import { NextResponse } from "next/server";
 import { z } from "zod";
 
 import { prisma } from "@/db/prisma";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { resolveStudentAccess } from "@/lib/gestionale/student-access";
 import { loadPortalePreviews } from "@/lib/portale/exam-request/load";
-import { previewHash, runPortaleSubmission } from "@/lib/portale/submit/run";
+import { accodaInvio } from "@/lib/portale/coda/invii";
+import { prismaCodaRepo } from "@/lib/portale/coda/repo";
+import { previewHash } from "@/lib/portale/submit/hash";
 import { portaleSubmitOrigin } from "@/lib/portale/submit/target";
 
 /**
  * REG-882 I1 — «Invia al Portale». Parte SOLO verso il Portale finto in locale
- * (`portaleSubmitOrigin`): senza, 409 e niente registro. Solo il titolare, un
- * invio alla volta per autoscuola, solo una pratica pronta e non già inviata.
- * Il giro gira dopo la risposta; il fascicolo ne segue i passi con la GET.
+ * (`portaleSubmitOrigin`): senza, 409 e niente registro. Solo il titolare, solo
+ * una pratica pronta e non già inviata.
+ * Piano 018 (regola fissa di Tiziano, 29/12: la coda non fa mai aspettare): qui si scrivono l'invio e
+ * la sua operazione in coda e si risponde SUBITO. Lo esegue il worker, anche a Reglo chiuso; le
+ * pratiche dell'autoscuola vanno sul Portale una alla volta perché la coda le fa in fila.
  */
 export const dynamic = "force-dynamic";
 
@@ -34,8 +38,9 @@ export async function POST(request: Request, { params }: { params: Promise<{ stu
   const preview = loaded?.previews.find((p) => p.kind === parsed.data.kind);
   if (!preview || !preview.ready || preview.sent) return NextResponse.json({ error: "Pratica non pronta" }, { status: 409 });
 
+  // Mai due invii della stessa pratica; le altre pratiche si mettono in fila nella coda.
   const busy = await prisma.portaleSubmission.findFirst({
-    where: { companyId, OR: [{ status: "pending" }, { studentId: access.studentId, kind: preview.kind, status: { in: ["unknown", "sent"] } }] },
+    where: { companyId, studentId: access.studentId, kind: preview.kind, status: { in: ["pending", "unknown", "sent"] } },
     select: { id: true },
   });
   if (busy) return NextResponse.json({ error: "C'è già un invio in corso o da verificare" }, { status: 409 });
@@ -54,6 +59,11 @@ export async function POST(request: Request, { params }: { params: Promise<{ stu
       steps: [],
     },
   });
-  after(() => runPortaleSubmission(sub.id).catch(() => prisma.portaleSubmission.update({ where: { id: sub.id }, data: { status: "stopped", errorCode: "error", finishedAt: new Date() } })));
-  return NextResponse.json({ id: sub.id });
+  try {
+    await accodaInvio(prismaCodaRepo(prisma as never), { id: sub.id, companyId, studentId: access.studentId, kind: preview.kind, dataHash: sub.dataHash, requestedById: context.membership.userId });
+  } catch {
+    await prisma.portaleSubmission.update({ where: { id: sub.id }, data: { status: "stopped", errorCode: "error", finishedAt: new Date() } });
+    return NextResponse.json({ error: "Invio non messo in coda" }, { status: 500 });
+  }
+  return NextResponse.json({ id: sub.id, inCoda: true });
 }

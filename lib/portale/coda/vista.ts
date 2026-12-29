@@ -9,7 +9,7 @@ import type { Operazione } from "@/lib/portale/coda/repo";
 export type StatoInterruttoreVista = { stato: "chiuso" | "pausa" | "riapertura"; finoA: Date | null };
 
 export type RigaDiStato =
-  /** In corso o appena chiesta: i tre puntini dove l'utente l'ha chiesta, nessuna riga. */
+  /** In corso sul Portale: la vista dice «ci pensa Reglo, puoi chiudere» (mai un bottone in attesa). */
   | { tipo: "in-corso" }
   | { tipo: "calma"; testo: string; annullabile: boolean }
   | { tipo: "azione"; testo: string; cta: { label: string; href: "impostazioni-portale" } }
