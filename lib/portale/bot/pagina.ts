@@ -488,6 +488,26 @@ export function leggiConteggio(testo: string): { totale: number; da: number | nu
 }
 
 /**
+ * Solo le frasi di conteggio e di pagina del Portale («20 elementi trovati.», «Pagina 1 di 2»), senza nient'altro
+ * della pagina: vanno nel log di ogni lettura (Tiziano, 29/12) per chiudere i dubbi senza rifare accessi.
+ */
+export function frasiDiConteggio(testo: string): string[] {
+  const out: string[] = [];
+  const c = /(\d+|un solo)\s+element[io]\s+trovat[io][^.\n]{0,60}\.?/i.exec(testo);
+  if (c) out.push(c[0].replace(/\s+/g, " ").trim());
+  const p = /Pagina\s*\d+\s*di\s*\d+/i.exec(testo);
+  if (p) out.push(p[0].replace(/\s+/g, " ").trim());
+  return out;
+}
+
+/** Quante righe ha l'esito di una lettura: un elenco, oppure il primo elenco dentro l'oggetto. */
+export function righeDellEsito(v: unknown): number | null {
+  if (Array.isArray(v)) return v.length;
+  if (v && typeof v === "object") for (const x of Object.values(v)) if (Array.isArray(x)) return x.length;
+  return null;
+}
+
+/**
  * Le righe lette sono TUTTE quelle trovate dal Portale? [VERO 29/12 13:09] «30 sedute approvate»: numero tondo,
  * niente salvato per dire se c'era una seconda pagina. Regola (Tiziano, 29/12): mai dare per buone righe che
  * forse sono solo la prima pagina. Conteggio uguale alle righe = a posto; conteggio assente, diverso o
