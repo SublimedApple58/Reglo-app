@@ -207,7 +207,11 @@ Regole UI:
   `/tmp/hiro-anteprime/lezioni-v2/fase5/confronto/`; corretti: «Lezione» nella capsula in presentazione, testo grigio
   nel foglio Termina, titolo di «Lezione finita» allineato. «Prossima lezione» e la variante coi quiz non si vedono
   su dev (nessun blocco futuro, nessun allievo dall'app): coperte dai test.
-- **Prossimo passo:** staging della Fase 5, poi Fasi 6–8 di fila (via di Tiziano del 29/12 notte: tutto web e
+- **Fase 5 su staging (29/12, 02:30):** commit 1e0f4dd2 spinto in fast-forward su `staging`, migrazione
+  `20261229100000_theory_lessons_v2` applicata su staging (unica mancante), deploy Vercel `success`; route nuove
+  presenti (401 senza sessione); Aula di oggi controllata in sola lettura col titolare del seed (home, argomento,
+  presentazione, foglio quiz, API lezioni 200, nessun 5xx). Catture in `fase5/staging/`.
+- **Prossimo passo:** Fase 6, poi 7 e 8 di fila (via di Tiziano del 29/12 notte: tutto web e
   backend su staging, prod e Trigger non si toccano).
 - **Decisioni:**
   - **Polling, non real-time** (R0).
