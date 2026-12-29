@@ -7,7 +7,7 @@
  * ripete la prima voce di ogni sezione: per la voce vera si usa la seconda [VERO 24/12].
  */
 import { voceApp } from "../ingresso";
-import { altrePagine, BotStop, campiLetti, campoPresente, clicVoce, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
+import { altrePagine, BotStop, controllaConteggio, campiLetti, campoPresente, clicVoce, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
 import { dataPortale, INVII_DEL_BOT } from "../regole";
 
 // ------------------------------------------------------------------ Situazione Candidati
@@ -172,7 +172,9 @@ async function ricercaApprovate(ctx: BotCtx, f: FiltriSedute): Promise<SedutaApp
   const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_APPROVATE);
   if (!t) throw new BotStop("escalation", "2: tabella delle sedute approvate non trovata");
   await altrePagine(ctx, "2 sedute approvate");
-  return righe(t).map((r, indice) => ({
+  const rr = righe(t);
+  await controllaConteggio(ctx, "2 sedute approvate", rr.length);
+  return rr.map((r, indice) => ({
     indice,
     data: r["Data Ses."] ?? "",
     limitePrenotazione: r["Limite Pren."] ?? "",

@@ -214,11 +214,20 @@ function approvate(ctx: BotFintoCtx): BotFintoRisposta {
     ${riga("Ufficio Prov.", testo("u", "TO", true))}${riga("Località", testo("loc"))}</table>`;
   let risultati = "";
   if (b?.has("action:Read_paging")) {
-    const ok = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.indicatoreTipoProvaEsame") === "QUIZ" && /^\d\d\/\d\d\/\d{4}$/.test(b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.dataDisponibiltaEsaminatore") ?? "");
+    const dataDa = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.dataDisponibiltaEsaminatore") ?? "";
+    const ok = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.indicatoreTipoProvaEsame") === "QUIZ" && /^\d\d\/\d\d\/\d{4}$/.test(dataDa);
+    // [FINTO] Dal 01/02/2027 la ricerca trova 45 sedute e ne mostra 30 (forma displaytag su più pagine, MAI vista
+    // sul vero): serve a provare che il bot non dà per buone le righe della prima pagina.
+    const tante = dataDa === "01/02/2027";
+    const elenco = tante ? Array.from({ length: 30 }, () => APPROVATE[0]) : APPROVATE;
+    // [VERO 28/12] sotto la tabella «20 elementi trovati.»
+    const conteggio = tante
+      ? `<span class="pagebanner">45 elementi trovati, visualizzati da 1 a 30.</span><span class="pagelinks">[Primo/Prec] <strong>1</strong>, <a href="#">2</a> [<a href="#">Succ</a>/<a href="#">Ultimo</a>]</span>`
+      : `<span class="pagebanner">${elenco.length === 1 ? "Un solo elemento trovato." : `${elenco.length} elementi trovati.`}</span>`;
     risultati = ok
-      ? `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${tabella(
+      ? `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${conteggio}${tabella(
           ["Sel.", "", "", "Data Ses.", "Limite Pren.", "Esame", "F.O", "Ufficio Prov.", "Loc.", "Aula", "Turni", "Esam.", "Cand. Poss.", "Cand. Pren.", "Desc. Località", "Stato"],
-          APPROVATE.map((r, i) => [`<input type="radio" name="disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova" value="${i}">`, ...r.slice(1)]),
+          elenco.map((r, i) => [`<input type="radio" name="disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova" value="${i}">`, ...r.slice(1)]),
         )}${invio("action:Select_listCandidati", "Dettaglio")}</form>`
       : `<div class="actionMessage">Non è presente nessun dato in archivio per il criterio di ricerca selezionato</div>`;
   }

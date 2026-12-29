@@ -323,6 +323,17 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[29/12] Sessioni Approvate con più righe di quelle mostrate («45 elementi trovati, visualizzati da 1 a 30»): escalation, mai 30 dati per buoni", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "QUIZ", da: new Date("2027-02-01T10:00:00Z"), a: new Date("2027-02-08T10:00:00Z") }));
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.tipo).toBe("escalation");
+      expect(r.errore).toMatch(/45 elementi.*lette 30 righe/);
+    }
+    expect(f.scritture).toEqual([]);
+  });
+
   it("Pren. Esame da Candidato: A con prenotazione APPROVATA e un verbale, B prenotabile senza verbali, sconosciuto = null", async () => {
     const { s } = await setup();
     const a = await eseguiFlussoBot(s, "cand", (ctx) => candidatoPrenotazione(ctx, { marcaOperativa: "99XX000001" }));

@@ -473,6 +473,34 @@ export async function altrePagine(ctx: BotCtx, passo: string): Promise<{ pagina:
   return p;
 }
 
+/**
+ * Riga di conteggio sotto le tabelle del Portale (displaytag): [VERO 28/12] «20 elementi trovati.» (Sessioni
+ * Approvate GUIDA), «3 elementi trovati, elenco completo.» (Prenotazione → Gestione), «Un solo elemento trovato.»
+ * (Verbali). La forma su più pagine («…, visualizzati da 1 a 30») sul vero non si è MAI vista: si riconosce
+ * solo per dire che le righe non sono tutte, mai per sfogliare.
+ */
+export function leggiConteggio(testo: string): { totale: number; da: number | null; a: number | null; completo: boolean } | null {
+  const m = /(\d+|un solo)\s+element[io]\s+trovat[io]/i.exec(testo);
+  if (!m) return null;
+  const totale = /^un solo$/i.test(m[1]) ? 1 : Number(m[1]);
+  const v = /visualizzat[io]\s+da\s+(\d+)\s+a\s+(\d+)/i.exec(testo);
+  return { totale, da: v ? Number(v[1]) : null, a: v ? Number(v[2]) : null, completo: /elenco completo/i.test(testo) };
+}
+
+/**
+ * Le righe lette sono TUTTE quelle trovate dal Portale? [VERO 29/12 13:09] «30 sedute approvate»: numero tondo,
+ * niente salvato per dire se c'era una seconda pagina. Regola (Tiziano, 29/12): mai dare per buone righe che
+ * forse sono solo la prima pagina. Conteggio uguale alle righe = a posto; conteggio assente, diverso o
+ * «visualizzati da … a …» = caso dubbio, escalation all'agente (i bottoni di pagina non si inventano).
+ */
+export async function controllaConteggio(ctx: BotCtx, passo: string, righeLette: number) {
+  const c = leggiConteggio(await testoPagina(ctx.page));
+  if (!c) throw new BotStop("escalation", `${passo}: ${righeLette} righe ma nessuna riga di conteggio («… elementi trovati»): non si sa se sono tutte`);
+  if (c.da !== null || c.totale !== righeLette)
+    throw new BotStop("escalation", `${passo}: il Portale dice ${c.totale} elementi${c.da !== null ? ` (visualizzati da ${c.da} a ${c.a})` : ""}, lette ${righeLette} righe: pagine successive mai ricognite`);
+  ctx.log(`${passo}: ${c.totale} elementi trovati, tutti letti`);
+}
+
 /** Tutte le tabelle visibili della pagina, come testo (intestazioni + celle). */
 export async function tabelle(ctx: BotCtx): Promise<PortaleTable[]> {
   return (await ctx.page.evaluate(TABLE_EXTRACTOR)) as PortaleTable[];
