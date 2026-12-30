@@ -858,7 +858,7 @@ export function useNewTheory(c: OtherCtx | null): PanelContent | null {
 /* ══ Nuova guida di gruppo ═════════════════════════════════════════════ */
 
 type Opted = { id: string; name: string | null; licenseCategory: string | null; transmission: string | null; defaultLocationId?: string | null };
-type GSub = null | "quando" | "istruttore" | "veicolo" | "moto" | "seguito" | "tipo" | "posti" | "allievi" | "luogo";
+type GSub = null | "quando" | "istruttore" | "con" | "veicolo" | "moto" | "seguito" | "tipo" | "posti" | "allievi" | "luogo";
 
 export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   const locations = useOnce(loadLocations, [] as Location[]);
@@ -871,6 +871,8 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   const [motoType, setMotoType] = React.useState<"birilli" | "strada" | null>(null);
   const [capacity, setCapacity] = React.useState(3);
   const [ids, setIds] = React.useState<string[]>([]);
+  /** Colleghi che portano il gruppo con l'istruttore principale (REG-585: nessun tetto). */
+  const [coIds, setCoIds] = React.useState<string[]>([]);
   const [locTouched, setLocTouched] = React.useState<string | null>(null);
   const [invite, setInvite] = React.useState(true);
   const [notes, setNotes] = React.useState("");
@@ -887,6 +889,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
     setMotoType(null);
     setCapacity(3);
     setIds([]);
+    setCoIds([]);
     setLocTouched(null);
     setInvite(true);
     setNotes("");
@@ -902,6 +905,8 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
   if (!c) return null;
   const { boot, slot } = c;
   const ins = slot.instructorId;
+  // il principale non è anche un collega (se lo si sceglie come principale esce dai colleghi)
+  const co = coIds.filter((id) => id !== ins && boot.instructors.some((i) => i.id === id));
   const usable = c.vehiclesEnabled
     ? boot.vehicles.filter((v) => instructorCanUseVehicle({ assignedInstructorId: v.assignedInstructorId ?? null, poolInstructorIds: v.poolInstructorIds ?? [] }, ins))
     : [];
@@ -938,6 +943,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
       startsAt: dateOf(slot.day, slot.startMin).toISOString(),
       endsAt: dateOf(slot.day, slot.endMin).toISOString(),
       instructorId: ins,
+      coInstructorIds: co,
       ...(isMoto
         ? { kind: "moto" as const, vehicleIds: fleetV.map((v) => v.id), followVehicleId: follow?.id, motoLessonType: motoType, capacity }
         : { vehicleId: c.vehiclesEnabled ? vehicle?.id : undefined, capacity }),
@@ -981,6 +987,19 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
     body = pick(
       "Istruttore",
       <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))} value={ins} onPick={close((id: string) => c.onSlot({ ...slot, instructorId: id }))} />,
+    );
+  else if (sub === "con")
+    body = pick(
+      "Altri istruttori",
+      <>
+        {boot.instructors
+          .filter((i) => i.id !== ins)
+          .map((i) => (
+            <Check key={i.id} face={{ name: i.name, color: i.color }} checked={co.includes(i.id)} onChange={(on) => setCoIds(on ? [...co, i.id] : co.filter((x) => x !== i.id))}>
+              {i.name}
+            </Check>
+          ))}
+      </>,
     );
   else if (sub === "veicolo")
     body = pick("Veicolo", <PickList items={cars.map((v) => ({ value: v.id, label: v.name }))} value={vehicleId} onPick={close(setVehicleId)} />);
@@ -1078,6 +1097,11 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
           <Row k="Istruttore" face={{ name: c.instructorName(ins), color: instructorColor(ins) }} onClick={() => setSub("istruttore")}>
             {c.instructorName(ins)}
           </Row>
+          {boot.instructors.length > 1 && (
+            <Row k="Con" face={co.length === 1 ? { name: c.instructorName(co[0]), color: instructorColor(co[0]) } : undefined} onClick={() => setSub("con")}>
+              {co.length ? co.map((id) => c.instructorName(id)).join(", ") : <span className={s.muted}>Nessuno</span>}
+            </Row>
+          )}
           {c.vehiclesEnabled && !isMoto && (
             <Row k="Veicolo" onClick={() => setSub("veicolo")}>
               {vehicle ? vehicle.name : <span className={s.muted}>{cars.length ? "Da scegliere" : "Nessun veicolo per questo istruttore"}</span>}
@@ -1128,7 +1152,7 @@ export function useNewGroup(c: OtherCtx | null): PanelContent | null {
     key: `new:${sub ?? ""}`,
     body,
     footer:
-      sub === "allievi" || sub === "moto" ? (
+      sub === "allievi" || sub === "moto" || sub === "con" ? (
         <Btn variant="primary" size="lg" block onClick={() => setSub(null)}>
           Fatto
         </Btn>
