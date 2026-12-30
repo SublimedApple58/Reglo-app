@@ -11,3 +11,12 @@ export function theoryLessonEnded(
   if (b.aulaStartedAt) return false;
   return new Date(b.endsAt).getTime() <= now.getTime();
 }
+
+/**
+ * La fine reale da dare all'allievo (bug 30/12/2026): chiusa in Aula prima della fine del blocco → `aulaEndedAt`.
+ * Il blocco in agenda resta lungo almeno 15' (`closingEndsAt`), ma l'app divide «In programma» e «Seguite» su
+ * `endsAt`: con la fine del blocco una lezione appena chiusa restava «In programma» fino a quell'ora.
+ */
+export function theoryLessonRealEnd(b: { endsAt: Date; aulaEndedAt?: Date | null }): Date {
+  return b.aulaEndedAt && b.aulaEndedAt.getTime() < b.endsAt.getTime() ? b.aulaEndedAt : b.endsAt;
+}

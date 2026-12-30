@@ -69,6 +69,11 @@ App (allievo):
   (più temi dello stesso capitolo → il capitolo; un tema solo → il tema) la applica il client.
 - `presence: { source: "aula_checkin" | "aula_qr" | "manual", markedAt, markedBy: { id, name } | null }`.
 
+**Fine reale per l'allievo (fix 30/12/2026).** Chiusa in Aula, la lezione tiene in agenda almeno 15' (`closingEndsAt`),
+ma l'app divide «In programma» / «Seguite» su `endsAt`. Quindi `GET me/theory-lessons/upcoming` esclude le lezioni con
+`aulaEndedAt`, e nelle seguite (anche `students/[id]/theory-attendance`) `endsAt` = `theoryLessonRealEnd` (`aulaEndedAt` se
+prima della fine del blocco). Test: `tests/integration/autoscuole/reg1009-theory-lessons-student.test.ts`.
+
 Staff: `GET /api/autoscuole/theory-lessons/[blockId]/attendance` porta in più `going` (chi ha detto «ci sarò»), `live`,
 `opensAt` (presenze da 30' prima, D3); il `PUT { add, remove }` salva per differenza. `GET students/[id]/quiz` porta
 `theoryNoShows` («ci sarò» senza presenza, contati solo sulle lezioni finite con un registro).
