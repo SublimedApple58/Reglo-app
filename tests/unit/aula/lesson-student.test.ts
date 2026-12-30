@@ -218,6 +218,32 @@ describe("theory-live", () => {
     expect(after.kind === "live" && after.live.topic).toMatchObject({ number: 5, theme: null });
   });
 
+  it("instructor (30/12, additivo): { name, id, avatarUrl } del docente della lezione; senza foto avatarUrl null", async () => {
+    const { code, token } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    const live = await myTheoryLive(null, at("17:01"));
+    expect(live.kind === "live" && live.live.instructor).toEqual({ name: "Luca Ferrari", id: lucaId, avatarUrl: null });
+  });
+
+  it("instructor.avatarUrl: la foto del profilo dell'utente collegato all'istruttore", async () => {
+    const marta = fdb.addInstructor({
+      companyId: COMPANY,
+      userId: "u-marta",
+      name: "Marta Neri",
+      user: { image: "https://cdn.example/marta.jpg", imageAvatar: null },
+    }).id;
+    const marta2: AulaTeacher = { userId: "u-marta", companyId: COMPANY, isOwner: false };
+    const now = tick("17:00");
+    const r = await startLessonNow(marta2, { endsAt: at("18:30"), requestId: rid() }, now);
+    await checkInToLesson(r.code, lessonQrToken(r.code, now.getTime()).token, at("17:00", "10"));
+    const live = await myTheoryLive(null, at("17:01"));
+    expect(live.kind === "live" && live.live.instructor).toEqual({
+      name: "Marta Neri",
+      id: marta,
+      avatarUrl: "https://cdn.example/marta.jpg",
+    });
+  });
+
   it("«Esci dalla lezione»: si scollega, la presenza resta", async () => {
     const { code, token } = await openLesson();
     await checkInToLesson(code, token, at("17:00", "10"));
@@ -252,7 +278,7 @@ describe("quiz nella lezione", () => {
     const lesson = (await getLessonState(code))!;
     await linkQuizToLesson(lesson, quizCode, ch3, tick("17:10"));
     const live = await myTheoryLive(null, at("17:10", "05"));
-    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY", joined: 0 });
+    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY", joined: 0, questionCount: 1 });
     // `quiz.joined` (29/12): quanti sono già nel quiz, app e browser insieme.
     await joinParticipant({ code: quizCode, name: "Davide F." });
     await joinParticipant({ code: quizCode, name: "Sara R." });
