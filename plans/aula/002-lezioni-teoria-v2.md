@@ -284,9 +284,11 @@ Regole UI:
     usciti) né join del quiz.
     - Le lezioni che erano già in agenda non si toccano mai.
     - A Hiro vanno date prima 3-4 righe sulla strada scelta.
-- **Prossimo passo:** finire il codice al posto del QR (eslint, doc, ship, cattura, SPEC), poi i tempi di «Inizia
-  lezione» (prefetch), poi la correzione in coda sulle lezioni al volo vuote. Prima la prova di Tiziano su staging; poi prod col suo via. (via di Tiziano del 29/12 notte: tutto web e
-  backend su staging, prod e Trigger non si toccano).
+- **Ripresa del 29/12 pomeriggio:**
+  - codice al posto del QR **su staging** (8e12cac2), cattura `fix-29-12/02-sala-attesa-codice.png`, SPEC data a Hiro;
+  - avvio più rapido **su staging** (dea1cb8c): 1227 → 317–408 ms clic→sala d'attesa;
+  - lezioni al volo senza allievi (`leftNoTrace` in `closeLesson`): fatto, ship in corso.
+- **Prossimo passo:** verifica su staging delle lezioni al volo vuote, poi prova di Tiziano su staging; prod solo col suo via.
 - **Decisioni:**
   - **Polling, non real-time** (R0).
   - **`rev`** = contatore Redis `INCR` (`aula:lesson:{code}:rev`) a ogni cambio di argomento, fine, quiz o stato. La

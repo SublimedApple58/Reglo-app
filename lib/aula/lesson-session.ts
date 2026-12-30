@@ -61,7 +61,7 @@ import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/auto
 import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
 import { chapterById, chapterByNumber } from "@/lib/aula/lesson-live";
 import { loadLessonSummary, type LessonSummary } from "@/lib/aula/lesson-summary";
-import { endSession, getSession } from "@/lib/aula/live-state";
+import { countParticipants, endSession, getSession } from "@/lib/aula/live-state";
 import { saveAulaResultsToHistory } from "@/lib/aula/live-history";
 import { lessonQrToken } from "@/lib/aula/lesson-qr";
 import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
@@ -767,6 +767,22 @@ export async function closeIfExpired(state: LessonState, now: Date): Promise<Les
   return closed.state;
 }
 
+/**
+ * Lezione avviata al volo da Aula in cui non è entrato nessuno (Tiziano 29/12/2026): niente presenze (nemmeno di chi
+ * è entrato e poi uscito: la riga resta), niente quiz giocati, nessuno nel quiz ancora aperto. Alla chiusura il suo
+ * blocco si toglie dall'agenda. Le lezioni nate in agenda non passano mai di qui.
+ */
+async function leftNoTrace(state: LessonState): Promise<boolean> {
+  if (state.origin !== "aula") return false;
+  const [attendance, quizzes, playing] = await Promise.all([
+    prisma.autoscuolaTheoryAttendance.count({ where: { blockId: state.blockId } }),
+    prisma.quizSession.count({ where: { blockId: state.blockId } }),
+    // Nel dubbio (Redis giù) la lezione resta.
+    state.quizCode ? countParticipants(state.quizCode).catch(() => 1) : Promise.resolve(0),
+  ]);
+  return attendance + quizzes + playing === 0;
+}
+
 async function closeLesson(
   state: LessonState,
   kind: "terminate" | "forced",
@@ -787,7 +803,11 @@ async function closeLesson(
     let endsAt = new Date(state.endsAt);
     let topicChapterId = state.topicChapterId;
     let topicSource = state.topicSource;
-    if (block) {
+    const empty = block ? await leftNoTrace(state) : false;
+    if (block && empty) {
+      // Nessuno è entrato: l'evento creato all'avvio sparisce dall'agenda (le righe collegate vanno in cascata).
+      await prisma.autoscuolaInstructorBlock.delete({ where: { id: block.id } }).catch(() => undefined);
+    } else if (block) {
       const list =
         (
           await listInstructorCommitments(prisma, {
