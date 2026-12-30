@@ -436,6 +436,19 @@ describe("bot, processo 1 (Portale dei pagamenti, sola lettura)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[29/12] I Miei Pagamenti: campi data assenti anche dopo aver riaperto la pagina → escalation (caso dubbio), nessun'altra strada", async () => {
+    const { f, s } = await setup();
+    const a = new Date("2026-12-24T10:00:00Z");
+    const ok = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-12-11T10:00:00Z"), a }));
+    expect(ok.ok).toBe(true);
+    await fetch(`${f.origin}/__scenario`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bot: { pagamentiCampiPerAperture: 1 } }) });
+    const r = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-12-11T10:00:00Z"), a }));
+    expect(!r.ok && r.tipo).toBe("escalation");
+    if (!r.ok) expect(r.errore).toMatch(/finestra 2: campi data assenti anche dopo aver riaperto «I Miei Pagamenti» \(caso dubbio\)/);
+    expect(altriPost(f).filter((p) => !p.includes("/__scenario"))).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+
   it("I Miei Pagamenti a finestre di 7 giorni; un intervallo troppo lungo non parte", async () => {
     const { f, s } = await setup();
     const a = new Date("2026-12-24T10:00:00Z");
@@ -444,6 +457,8 @@ describe("bot, processo 1 (Portale dei pagamenti, sola lettura)", () => {
     if (!r.ok) return;
     expect(r.valore.finestre).toBe(3);
     expect(r.valore.richieste).toHaveLength(21);
+    // [VERO 29/12 14:04] dopo ogni ricerca i campi data spariscono: il bot riapre «I Miei Pagamenti» dal menu.
+    expect(r.passi.filter((p) => /campi data assenti dopo la ricerca/.test(p))).toHaveLength(2);
     expect(new Set(r.valore.richieste.map((x) => x.stato))).toEqual(new Set(["PAGATA", "BRUCIATA"]));
     const lungo = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-10-01T10:00:00Z"), a }));
     expect(lungo.ok).toBe(false);
