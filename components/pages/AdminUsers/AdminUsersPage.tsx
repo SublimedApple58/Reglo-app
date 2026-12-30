@@ -18,6 +18,7 @@ import { DetailPanel } from "@/components/ui/detail-panel";
 import { AdminUsersInviteDialog } from "@/components/pages/AdminUsers/AdminUsersInviteDialog";
 import { AdminUsersCreateDialog } from "@/components/pages/AdminUsers/AdminUsersCreateDialog";
 import { updateUser, deleteUser } from "@/lib/actions/user.actions";
+import { removalImpactText, type RemovalImpact } from "@/lib/autoscuole/instructor-removal-impact";
 import {
   sendTestPushToStudent,
   sendBroadcastPush,
@@ -554,6 +555,25 @@ function UserDetailPanelContent({
   const [cancelOpen, setCancelOpen] = React.useState(false);
 
   const isInvited = user.status === "invited";
+  const isInstructorRow =
+    !isInvited && (user.autoscuolaRole === "INSTRUCTOR" || user.autoscuolaRole === "INSTRUCTOR_OWNER");
+  // REG-1012: guide ed esami che l'eliminazione annullerebbe. Chiesti all'apertura
+  // della scheda, così il dialogo li ha già quando si tocca «Elimina utente».
+  const [removalImpact, setRemovalImpact] = React.useState<RemovalImpact | null>(null);
+  React.useEffect(() => {
+    if (!isInstructorRow) return;
+    let alive = true;
+    fetch(`/api/autoscuole/company-users/${user.id}`, { cache: "no-store" })
+      .then((r) => r.json())
+      .then((res: { success: boolean; data?: RemovalImpact }) => {
+        if (alive && res.success && res.data) setRemovalImpact(res.data);
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [isInstructorRow, user.id]);
+  const impactText = removalImpact ? removalImpactText(removalImpact) : null;
   const dirty = name.trim() !== user.name || role !== (user.autoscuolaRole ?? "STUDENT");
 
   const handleSave = async () => {
@@ -768,7 +788,7 @@ function UserDetailPanelContent({
             <AlertDialogDescription>
               {(user.autoscuolaRole ?? "STUDENT") === "STUDENT"
                 ? "L'allievo verrà rimosso dall'autoscuola e passerà tra gli Ex allievi: nome, guide e saldo restano visibili all'ufficio."
-                : "L'utente verrà rimosso dall'autoscuola. L'operazione non è reversibile."}
+                : impactText ?? "L'utente verrà rimosso dall'autoscuola. L'operazione non è reversibile."}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
