@@ -17,7 +17,7 @@ import { maskPersonalText } from "@/lib/portale/reading/percorso";
 import { TABLE_EXTRACTOR, type PortaleTable } from "@/lib/portale/reading/parse";
 
 import { esitoDelMessaggio, type CodiceEsito } from "./esiti";
-import { invioAmmesso, linkVietato, NESSUN_DATO, paginaPortaleNonDisponibile, SERVIZIO_NON_DISPONIBILE, tastoVietato } from "./regole";
+import { FRASE_NESSUN_RISULTATO_NEL_TESTO, invioAmmesso, linkVietato, nessunRisultato, paginaPortaleNonDisponibile, SERVIZIO_NON_DISPONIBILE, tastoVietato } from "./regole";
 
 /**
  * Perché il bot si è fermato: un codice del catalogo unico (`esiti.ts`), che dice anche cosa fa chi lo
@@ -601,8 +601,9 @@ export async function messaggi(ctx: BotCtx): Promise<string[]> {
     .catch(() => [] as string[]);
   const body = await testoPagina(ctx.page);
   // [VERO 24/12] «Nessun elemento presente in archivio…» può stare in un semplice paragrafo.
-  const vuoto = /nessun elemento presente in archivio[^.\n]*|non (è|e') presente nessun dato in archivio[^.\n]*/i.exec(body)?.[0];
-  if (vuoto && !list.some((m) => m.includes(vuoto))) list.push(vuoto);
+  const vuoto = FRASE_NESSUN_RISULTATO_NEL_TESTO.exec(body)?.[0];
+  // La frase intera, anche se il riquadro che la contiene ha altro testo: quel resto, se è un errore, ferma comunque.
+  if (vuoto && !list.includes(vuoto)) list.push(vuoto);
   return [...new Set(list)].map((m) => maskPersonalText(m).slice(0, 240));
 }
 
@@ -612,13 +613,14 @@ export async function messaggi(ctx: BotCtx): Promise<string[]> {
  */
 export async function esitoRicerca(ctx: BotCtx, passo: string): Promise<{ vuota: boolean; messaggi: string[] }> {
   const m = await messaggi(ctx);
-  const vuota = m.some((x) => NESSUN_DATO.test(x));
-  const errori = m.filter((x) => !NESSUN_DATO.test(x) && !/campi non obbligatori/i.test(x));
+  const frase = m.map(nessunRisultato).find(Boolean) ?? null;
+  const errori = m.filter((x) => !nessunRisultato(x) && !/campi non obbligatori/i.test(x));
   const errorePortale = await ctx.page.$(".errorMessage:visible, .actionError:visible, .swal2-icon-error:visible").catch(() => null);
   if (errori.length && errorePortale) {
     // Messaggi noti del Portale → il loro esito; ogni altro messaggio → escalation all'agente (decisione 9).
     const noto = errori.map(esitoDelMessaggio).find(Boolean) ?? null;
     throw new BotStop(noto ?? "escalation", `${passo}: messaggio del Portale: ${errori[0]}`);
   }
-  return { vuota, messaggi: m };
+  if (frase) ctx.log(`${passo}: nessun risultato («${frase}»)`);
+  return { vuota: frase !== null, messaggi: m };
 }

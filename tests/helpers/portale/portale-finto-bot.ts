@@ -37,6 +37,13 @@ export type BotFintoOpzioni = {
   pagamentiCampiPerAperture?: number;
   /** Richiesta Esame: la Marca Operativa cercata è di un'unità contabile diversa da 98 [VERO 28/12 14:54]. */
   unitaNon98?: boolean;
+  /**
+   * Situazione Candidati PRENOTATI GUIDA: una pagina mai vista [FINTO, come il 30/12 12:47 sul vero: «tabella di
+   * Situazione Candidati non trovata»]: un testo sconosciuto e una tabella con colonne diverse, con dati di persone.
+   */
+  situazionePrenotatiIgnota?: boolean;
+  /** I Miei Pagamenti: dopo la ricerca né tabella né «nessun elemento…», ma una frase mai vista [FINTO]. */
+  pagamentiRispostaIgnota?: boolean;
 };
 
 export type BotFintoRisposta = { status: number; html: string; location?: string };
@@ -173,6 +180,11 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
     // [VERO 28/12] senza date: testo semplice; GUIDA ±7/±30: nessun dato. QUIZ con un gruppo [FINTO: righe mai viste].
     const tipoP = b.get(`${SC}.indicatoreTipoProvaEsame`) ?? "";
     if (!b.get(`${SC}.dataFrom`) || !b.get(`${SC}.dataTo`)) risultati = `<p>I campi ''Data Sess. (da)'' e ''Data Sess. (a)'' sono obbligatori</p>`;
+    else if (tipoP === "GUIDA" && ctx.opzioni.situazionePrenotatiIgnota)
+      risultati = `<p>Candidati prenotati dall'autoscuola AUTOSCUOLA FINTA nel periodo</p>${tabella(
+        ["Marca Operativa", "Cognome", "Nome", "Codice Fiscale", "Data Sess."],
+        [["TO1234567", "ESEMPIO", "ALFA", "XMPLFA90A01L219X", "05/01/2027"]],
+      )}<p>Un solo elemento trovato.</p>`;
     else if (tipoP !== "QUIZ") risultati = nessunDato;
     else {
       const g = SITUAZIONE[0];
@@ -595,7 +607,9 @@ function mieiPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
   const senzaCampi = ctx.opzioni.pagamentiCampiPerAperture !== undefined && (apertureMiei.get(ctx.opzioni) ?? 0) > ctx.opzioni.pagamentiCampiPerAperture;
   if (cercato) {
     const giorni = da && a ? Math.round((Date.parse(a) - Date.parse(da)) / 86_400_000) + 1 : 0;
-    if (!da || !a || giorni > 7 || giorni < 1) {
+    if (ctx.opzioni.pagamentiRispostaIgnota) {
+      esito = `<p>La ricerca non ha restituito richieste</p>`;
+    } else if (!da || !a || giorni > 7 || giorni < 1) {
       esito = `<div class="swal2-popup"><div class="swal2-icon swal2-icon-error">✕</div><div class="swal2-html-container">Inserire almeno uno tra Id. Richiesta, codice IUV, Id. Carrello ed Estremo Pagamento. In alternativa, inserire un intervallo di tempo di una settimana</div></div>`;
     } else {
       // Una richiesta inventata per ogni giorno della finestra.

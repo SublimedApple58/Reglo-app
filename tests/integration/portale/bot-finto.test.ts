@@ -520,6 +520,67 @@ describe("bot, esiti noti ed escalation all'agente (piano 016, fase 2)", () => {
     expect(tutto).toContain("codice anomalia 77");
   });
 
+  it("[come il VERO 30/12 12:47] PRENOTATI GUIDA con una pagina mai vista → escalation, testo della pagina salvato MASCHERATO", async () => {
+    const { f, s } = await setup({ bot: { situazionePrenotatiIgnota: true } });
+    const cartella = fs.mkdtempSync(path.join(os.tmpdir(), "esc-"));
+    const oggi = new Date();
+    const r = await eseguiFlussoBot(
+      s,
+      "situazione",
+      (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: new Date(oggi.getTime() - 7 * 86_400_000), a: new Date(oggi.getTime() + 7 * 86_400_000) }),
+      { nomiDaMascherare: NOMI, cartellaEscalation: cartella },
+    );
+    expect(!r.ok && r.tipo).toBe("escalation");
+    if (r.ok) return;
+    expect(r.errore).toBe("2: tabella di Situazione Candidati non trovata");
+    const file = fs.readdirSync(cartella);
+    expect(file).toHaveLength(1);
+    expect(file[0]).toMatch(/^\d{4}-\d{2}-\d{2}T[\d-]+Z-situazione\.txt$/);
+    expect(r.passi).toContain(`escalation: testo della pagina salvato in ${file[0]}`);
+    const testo = fs.readFileSync(path.join(cartella, file[0]), "utf8");
+    // Si vede cosa c'era: intestazioni, frase di conteggio, la forma delle celle, i passi.
+    expect(testo).toContain("motivo: 2: tabella di Situazione Candidati non trovata");
+    expect(testo).toContain("Marca Operativa | Cognome | Nome | Codice Fiscale | Data Sess.");
+    expect(testo).toContain("Un solo elemento trovato.");
+    expect(testo).toContain("xx9999999 | xxxxxxx | xxxx | [CF] | [DATA]");
+    expect(testo).toContain("2 ricerca: «Ricerca»");
+    // Niente dati di persone né il nome dell'autoscuola; niente cattura nel file.
+    expect(testo).not.toMatch(/ESEMPIO|ALFA|XMPLFA90A01L219X|TO1234567|05\/01\/2027|AUTOSCUOLA FINTA|iVBOR/);
+    expect(testo).toContain("[AUTOSCUOLA]");
+    expect(r.escalation?.testo).toContain("Un solo elemento trovato.");
+    // Solo le due ricerche (senza date, poi con le date): letture.
+    expect(altriPost(f)).toEqual(Array(2).fill("POST /prenotazione/richiestaEmissioneDocumentoAbilitazioneEP/Read_initActionSituazioneCandidati.action"));
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("I Miei Pagamenti: né tabella né «nessun elemento…» noto → escalation, MAI «0 richieste»", async () => {
+    const { f, s } = await setup({ bot: { pagamentiRispostaIgnota: true } });
+    const cartella = fs.mkdtempSync(path.join(os.tmpdir(), "esc-"));
+    const a = new Date("2026-12-24T10:00:00Z");
+    const r = await eseguiFlussoBot(s, "pagamenti", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-12-18T10:00:00Z"), a }), { cartellaEscalation: cartella });
+    expect(!r.ok && r.tipo).toBe("escalation");
+    if (!r.ok) expect(r.errore).toBe("1 ricerca 1: né la tabella dei pagamenti né una risposta «nessun risultato» nota");
+    const [file] = fs.readdirSync(cartella);
+    expect(fs.readFileSync(path.join(cartella, file), "utf8")).toContain("La ricerca non ha restituito richieste");
+    expect(altriPost(f)).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("«nessun risultato» noto → esito normale, 0 righe, e il log dice quale frase", async () => {
+    const { s } = await setup();
+    const cartella = fs.mkdtempSync(path.join(os.tmpdir(), "esc-"));
+    const oggi = new Date();
+    const r = await eseguiFlussoBot(
+      s,
+      "situazione",
+      (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: new Date(oggi.getTime() - 7 * 86_400_000), a: new Date(oggi.getTime() + 7 * 86_400_000) }),
+      { cartellaEscalation: cartella },
+    );
+    expect(r.ok && r.valore).toEqual([]);
+    expect(r.passi).toContain("2 ricerca: nessun risultato («Nessun elemento presente in archivio per il criterio di ricerca selezionato»)");
+    expect(fs.readdirSync(cartella)).toEqual([]);
+  });
+
   it("CAPTCHA del Tariffario → «captcha», passa all'agente, nessun POST", async () => {
     const { f, s } = await setup();
     const r = await eseguiFlussoBot(

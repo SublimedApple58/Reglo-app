@@ -512,7 +512,9 @@ const VOCI_PORTALE = new Set(
     "DA PRENOTARE PRENOTATI PRENOTATO ATTIVA ATTIVO SCADUTA SCADUTO APPROVATA APERTA APERTO CHIUSO CHIUSA BLOCCATA BLOCCATO ANNULLATA ANNULLATO " +
     "INSERITA RIFIUTATA RILASCIATA IRREVERSIBILE RIPETERE RIVEDERE PAGATA BRUCIATA CONSEGUIMENTO PATENTE CQC TEORIA GUIDA QUIZ ORALE SCRITTO " +
     "RICHIESTA ATTESA CERTIFICATO MEDICO PAGAMENTO CREDITO AG AU UP U.P. CON DI E NAZIONALE TRENTO BOLZANO SICILIA AOSTA FVG SI NO PAGOPA " +
-    "PIN SSO LDAP HTTP ERRORE ATTENZIONE AVVISO SUPE CIA UMC CML ID IUV IVA"
+    "PIN SSO LDAP HTTP ERRORE ATTENZIONE AVVISO SUPE CIA UMC CML ID IUV IVA " +
+    // I segnaposto delle maschere («[CF]», «[DATA]»…): restano quelli, non diventano «[[NOME]]».
+    "CF EMAIL TEL DATA CODICE UTENZA PIVA NOME AUTOSCUOLA"
   ).split(/\s+/),
 );
 export function mascheraMaiuscole(t: string): string {
@@ -2164,3 +2166,52 @@ export async function runPercorsoSuSessione(
 }
 /** Solo per le prove locali della copertura (nessun uso nel prodotto). */
 export const __perTest = { maskPageData, unmaskPageData, setNomiFissi, learnNomi, nomeAncoraVisibile, azioniNelleRighe };
+
+/**
+ * Testo della pagina per l'escalation (piano 018, Hiro 30/12): quello che si legge a schermo, MASCHERATO,
+ * da salvare su file per capire una pagina mai vista senza riaprirla sul Portale.
+ * - Celle delle tabelle di risultati (tabella con intestazioni, riga con almeno due celle): solo la forma
+ *   (lettere → x, cifre → 9). Le intestazioni e le righe di una sola cella (i messaggi) restano.
+ * - Valori dei campi, tendine, script e stili: fuori (si prende solo il testo dei nodi visibili).
+ * - Su tutto il resto: `maskPersonalText`, i nomi dell'autoscuola passati da fuori e le parole in
+ *   maiuscolo fuori dal vocabolario del Portale («[NOME]»).
+ */
+export async function testoPaginaMascherato(page: Page, nomiDaMascherare: string[] = [], max = 12_000): Promise<string> {
+  const grezzo = await page.evaluate(() => {
+    const BLOCCHI = new Set(["DIV", "P", "TR", "LI", "UL", "OL", "H1", "H2", "H3", "H4", "H5", "H6", "TABLE", "THEAD", "TBODY", "FORM", "SECTION", "HEADER", "FOOTER", "MAIN", "NAV", "FIELDSET", "LEGEND", "BR", "LABEL"]);
+    const VIA = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "SELECT", "OPTION", "TEXTAREA", "SVG", "TEMPLATE", "IFRAME"]);
+    // Tutto in minuscolo: la forma non deve sembrare un nome in maiuscolo (che diventerebbe «[NOME]»).
+    const forma = (s: string) => s.replace(/[a-zà-ÿA-ZÀ-Ý]/g, "x").replace(/\d/g, "9");
+    const daCoprire = (td: Element) => {
+      const tr = td.closest("tr");
+      const tab = td.closest("table");
+      if (!tr || !tab || td.tagName !== "TD") return false;
+      return tab.querySelector("th") !== null && tr.querySelectorAll(":scope > td").length >= 2;
+    };
+    const out: string[] = [];
+    const visita = (n: Node, coperto: boolean) => {
+      if (n.nodeType === Node.TEXT_NODE) {
+        const t = (n.textContent ?? "").replace(/\s+/g, " ");
+        if (t.trim()) out.push(coperto ? forma(t) : t);
+        return;
+      }
+      if (n.nodeType !== Node.ELEMENT_NODE) return;
+      const el = n as HTMLElement;
+      if (VIA.has(el.tagName) || el.getClientRects().length === 0) return;
+      const copri = coperto || (el.tagName === "TD" && daCoprire(el));
+      if (BLOCCHI.has(el.tagName)) out.push("\n");
+      for (const c of Array.from(el.childNodes)) visita(c, copri);
+      if (el.tagName === "TD" || el.tagName === "TH") out.push(" | ");
+      if (BLOCCHI.has(el.tagName)) out.push("\n");
+      else out.push(" ");
+    };
+    if (document.body) visita(document.body, false);
+    return out.join("");
+  });
+  const righe = grezzo
+    .split("\n")
+    .map((r) => r.replace(/[ \t]+/g, " ").replace(/(\s*\|\s*)+$/, "").trim())
+    .filter(Boolean)
+    .map((r) => mascheraMaiuscole(mascheraTesto(r, nomiDaMascherare)));
+  return righe.join("\n").slice(0, max);
+}

@@ -113,7 +113,10 @@ export async function mieiPagamenti(ctx: BotCtx, q: { da: Date; a: Date; maxFine
     const e = await esitoRicerca(ctx, `1 ricerca ${i + 1}`);
     if (e.vuota) continue;
     const t = tabellaCon(await tabelle(ctx), ["Id. Carrello", "Id. Richiesta", "Cod. Tariffa", "Stato", "Data Creazione"]);
-    for (const r of t ? righe(t) : []) {
+    // [VERO 30/12 12:30] «0 richieste in 2 finestre» senza sapere quale risposta abbia dato il Portale: né una
+    // frase «nessun risultato» nota né la tabella → escalation (testo della pagina salvato), mai zero a caso.
+    if (!t) throw new BotStop("escalation", `1 ricerca ${i + 1}: né la tabella dei pagamenti né una risposta «nessun risultato» nota`);
+    for (const r of righe(t)) {
       const x: RichiestaPagamento = {
         idCarrello: r["Id. Carrello"] ?? "",
         idRichiesta: r["Id. Richiesta"] ?? "",

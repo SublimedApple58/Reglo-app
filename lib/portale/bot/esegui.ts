@@ -55,7 +55,44 @@ export type OpzioniBot = {
   nomiDaMascherare?: string[];
   /** Dove consegnare l'escalation (l'agente supervisore, fase 4 del piano 015). Oggi nessuno: torna a chi chiama. */
   onEscalation?: (e: BotEscalation) => void | Promise<void>;
+  /**
+   * Cartella dove si salva, a ogni escalation, un file di testo con motivo, passi e testo della pagina,
+   * tutto mascherato (Hiro 30/12). Predefinita `~/.reglo-portale/escalation`; `null` = non salvare.
+   */
+  cartellaEscalation?: string | null;
 };
+
+/** Nome del file: ora UTC e flusso, niente dati. */
+function nomeFileEscalation(e: BotEscalation) {
+  return `${e.quando.replace(/[:.]/g, "-")}-${e.flusso.replace(/[^a-z0-9-]+/gi, "_")}.txt`;
+}
+
+/** Il file dell'escalation: solo campi già mascherati (motivo, passi, titolo, messaggi, testo). Mai la cattura. */
+export function testoFileEscalation(e: BotEscalation): string {
+  return [
+    `quando: ${e.quando}`,
+    `flusso: ${e.flusso}`,
+    `esito: ${e.esito}`,
+    `motivo: ${e.motivo}`,
+    `percorso: ${e.percorso ?? "-"}`,
+    `titolo: ${e.titolo ?? "-"}`,
+    `messaggi: ${e.struttura?.messaggi.length ? e.struttura.messaggi.join(" · ") : "-"}`,
+    "",
+    "--- passi ---",
+    ...e.passi,
+    "",
+    "--- testo della pagina (mascherato) ---",
+    e.testo ?? "(nessuna pagina)",
+    "",
+  ].join("\n");
+}
+
+export function salvaEscalation(e: BotEscalation, cartella: string): string {
+  fs.mkdirSync(cartella, { recursive: true, mode: 0o700 });
+  const file = path.join(cartella, nomeFileEscalation(e));
+  fs.writeFileSync(file, testoFileEscalation(e), { mode: 0o600 });
+  return file;
+}
 
 export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, flusso: FlussoBot<T>, o: OpzioniBot = {}): Promise<EsitoBot<T>> {
   const passi: string[] = [];
@@ -117,7 +154,17 @@ export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, 
     log(`STOP ${tipo}: ${errore}`);
     if (daAgente(tipo) && !escalation) await escala(null, tipo, errore);
     const esc = escalation as BotEscalation | null;
-    if (esc) await o.onEscalation?.(esc);
+    if (esc) {
+      const cartella = o.cartellaEscalation === undefined ? path.join(os.homedir(), ".reglo-portale", "escalation") : o.cartellaEscalation;
+      if (cartella) {
+        try {
+          log(`escalation: testo della pagina salvato in ${path.basename(salvaEscalation(esc, cartella))}`);
+        } catch (err) {
+          log(`escalation: testo della pagina NON salvato (${err instanceof Error ? err.message.split("\n")[0] : String(err)})`);
+        }
+      }
+      await o.onEscalation?.(esc);
+    }
     return { ok: false, tipo, azione: ESITI[tipo].azione, errore, escalation: esc, ...comune };
   };
   if (stop) {

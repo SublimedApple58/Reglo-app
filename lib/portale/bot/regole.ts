@@ -115,11 +115,31 @@ export function paginaPortaleNonDisponibile(p: { percorso: string; testo: string
 export const RIPROVA_PORTALE_NON_DISPONIBILE_MS = 30 * 60_000;
 
 /**
- * Risposte «nessun dato» del Portale: NON sono errori, la ricerca è andata e non ha trovato niente.
- * [VERO 24/12]: «Nessun elemento presente in archivio per il criterio di ricerca selezionato»
- * (Esercitazioni di Guida, Richiesta Esame), «Non è presente nessun dato in archivio…» (sedute).
+ * Risposte «nessun risultato» del Portale: NON sono errori, la ricerca è andata e non ha trovato niente.
+ * Valgono SOLO queste frasi, viste sul vero e intere (Hiro 30/12: «nessun risultato» è un esito normale
+ * solo se il messaggio è riconosciuto con certezza; ogni altro testo resta un'escalation):
+ * - [VERO 24/12] «Nessun elemento presente in archivio per il criterio di ricerca selezionato»
+ *   (Esercitazioni di Guida, Richiesta Esame);
+ * - [VERO 24/12, 28/12] «Non è presente nessun dato in archivio per il criterio di ricerca selezionato.»
+ *   (sedute, Situazione Candidati PRENOTATI);
+ * - [VERO 24/12] «Non ci sono verbali associati al candidato.» (Dettaglio Prenotazione).
+ * Prima c'erano anche «nessun dato» e «0 elementi» da soli: troppo larghi («10 elementi trovati»).
  */
-export const NESSUN_DATO = /nessun elemento presente in archivio|non (è|e') presente nessun dato in archivio|nessun dato|0 elementi|non ci sono verbali associati/i;
+const FRASI_NESSUN_RISULTATO = [
+  /^nessun elemento presente in archivio per il criterio di ricerca selezionato\.?$/i,
+  /^non (è|e'|e`) presente nessun dato in archivio per il criterio di ricerca selezionato\.?$/i,
+  /^non ci sono verbali associati al candidato\.?$/i,
+];
+
+/** La frase del Portale se il messaggio è, per intero, una risposta «nessun risultato» nota; sennò null. */
+export function nessunRisultato(messaggio: string): string | null {
+  const m = messaggio.replace(/\s+/g, " ").trim();
+  return FRASI_NESSUN_RISULTATO.some((r) => r.test(m)) ? m : null;
+}
+
+/** Dove cercare la frase anche fuori dai riquadri dei messaggi (un semplice paragrafo [VERO 24/12]). */
+export const FRASE_NESSUN_RISULTATO_NEL_TESTO =
+  /nessun elemento presente in archivio per il criterio di ricerca selezionato\.?|non (è|e'|e`) presente nessun dato in archivio per il criterio di ricerca selezionato\.?|non ci sono verbali associati al candidato\.?/i;
 
 /** Data in formato del Portale (gg/mm/aaaa), nel fuso di Roma. */
 export function dataPortale(d: Date): string {
