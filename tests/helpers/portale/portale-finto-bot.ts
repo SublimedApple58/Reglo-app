@@ -43,9 +43,9 @@ export type BotFintoOpzioni = {
    */
   situazionePrenotatiIgnota?: boolean;
   /**
-   * Sessioni Approvate GUIDA [FINTO, forma del VERO 30/12 14:38]: tre sedute; la 1ª solo con candidati di altre
-   * autoscuole e senza la tabella dei turni riconoscibile («0 turni» sul vero), la 2ª con 0 prenotati, la 3ª
-   * con un nostro candidato.
+   * Sessioni Approvate GUIDA [FINTO, forma del VERO 30/12]: tre sedute con la tabella dei turni vera
+   * («Durata (in min.)»); la 1ª solo con candidati di altre autoscuole, la 2ª con 0 prenotati (sul vero mai vista:
+   * tutte avevano 5–14 prenotati), la 3ª con un nostro candidato.
    */
   seduteGuida?: boolean;
   /** Situazione Candidati PRENOTATI: risponde SEMPRE con la frase dei 7 giorni, anche entro i 7 giorni [FINTO]. */
@@ -185,7 +185,9 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
   if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati") && ctx.opzioni.messaggioIgnoto)
     risultati = `<div class="errorMessage">Elaborazione interrotta per il candidato ESEMPIO ALFA (XMPLFA90A01L219X): codice anomalia 77</div>`;
   else if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati") && prenotati) {
-    // [VERO 28/12] senza date: testo semplice; GUIDA ±7/±30: nessun dato. QUIZ con un gruppo [FINTO: righe mai viste].
+    // [VERO 28/12] senza date: testo semplice. [VERO 30/12 14:26 e 15:18] GUIDA −7…+7 a finestre: un gruppo nella
+    // finestra futura, «nessun dato» nelle altre; colonne vere «Sel. | Uff. Prov. | Autoscuola | Tipo Esame |
+    // Abilitazione Richiesta | Nr. Candidati | Stato Candidati» (le stesse del finto). QUIZ: un gruppo [FINTO].
     const tipoP = b.get(`${SC}.indicatoreTipoProvaEsame`) ?? "";
     // [VERO 30/12 13:46] oltre 7 giorni (da→a più di 6 giorni dopo): stessa frase, testo semplice, niente tabella.
     const giorno = (v: string) => {
@@ -200,6 +202,11 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
         ["Marca Operativa", "Cognome", "Nome", "Codice Fiscale", "Data Sess."],
         [["TO1234567", "ESEMPIO", "ALFA", "XMPLFA90A01L219X", "05/01/2027"]],
       )}<p>Un solo elemento trovato.</p>`;
+    else if (tipoP === "GUIDA" && giorno(b.get(`${SC}.dataFrom`)!) > Date.now() / 86_400_000)
+      risultati = `<form method="post" action="${SUPE_BOT.situazioneDettaglio}"><input type="hidden" name="tipoEsame" value="GUIDA">${tabella(
+        ["Sel.", "Uff. Prov.", "Autoscuola", "Tipo Esame", "Abilitazione Richiesta", "Nr. Candidati", "Stato Candidati"],
+        [[`<input type="radio" name="${SC}.selectRowId" value="0">`, "TO", "TO0000", "GUIDA", "B", "1", "PRENOTATI"]],
+      )}${invio("action:SelectSituazioneCandidati_viewElementSituazioneCandidati", "Dettaglio")}</form>`;
     else if (tipoP !== "QUIZ") risultati = nessunDato;
     else {
       const g = SITUAZIONE[0];
@@ -285,7 +292,7 @@ function approvateDettaglio(ctx: BotFintoCtx): BotFintoRisposta {
       status: 200,
       html: supe(
         "Dettaglio Sessioni Approvate - Conseguimento",
-        `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${testataG}${tabella(["Nr. Turno", "Esaminatore Guida", "Orario"], [["1", "ESAMINATORE UNO", "09:00"]])}${tabella(INTESTAZIONI_CAND, righeCand)}${invio("action:Read_backSearch", "Indietro")}${invio("action:SelectCandidato_viewElementCandidato", "Dettaglio")}</form>`,
+        `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${testataG}${tabella(["Turno", "Esaminatore", "Ufficio Operativo", "Min. Residui", "Durata (in min.)", "Cod. CIA", "Cod. Tipo Seduta", "Categorie Ammesse", "Tipo Ciclomotore"], [["1", "ESAMINATORE UNO", "TO", "15", "60", "", "G", "B", ""]])}${tabella(INTESTAZIONI_CAND, righeCand)}${invio("action:Read_backSearch", "Indietro")}${invio("action:SelectCandidato_viewElementCandidato", "Dettaglio")}</form>`,
       ),
     };
   }

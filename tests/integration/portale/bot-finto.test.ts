@@ -348,8 +348,9 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(c).toEqual({ ok: true, valore: { seduta: 2, nostri: 1, trovato: true, prenotazione: expect.objectContaining({ stato: "APPROVATA" }), esercitazioni: 0 } });
     expect(log).toContain("2 sedute approvate: candidati prenotati per seduta 7,0,2");
     expect(log).toContain("2: sedute da aprire 2 (da 1, al massimo 4, saltate quelle con 0 prenotati)");
-    expect(log).toContain("2: seduta con 0 turni, 0 nostri candidati, 7 di altre autoscuole");
-    expect(log).toContain("2 dettaglio seduta: tabella dei turni non riconosciuta; intestazioni viste: «Nr. Turno | Esaminatore Guida | Orario» «Nr. | Sel. | Marca Operativa | Patente | Abilitazione | Autoscuola | Cognome | Nome | Lingua | Supporto Audio | Turno | Esaminatore | Ente»");
+    // [VERO 30/12] turni GUIDA con «Durata (in min.)»: ora riconosciuti.
+    expect(log).toContain("2: seduta con 1 turni, 0 nostri candidati, 7 di altre autoscuole");
+    expect(log.some((l) => /tabella dei turni non riconosciuta/.test(l))).toBe(false);
     expect(log).toContain("2: nostro candidato trovato nella seduta 3 (1 nostri)");
     expect(log).toContain("2: prenotazione stato APPROVATA, esercitazioni 0");
     // Due dettagli aperti (la seduta con 0 prenotati no), ognuno dopo la sua ricerca.
@@ -596,7 +597,7 @@ describe("bot, esiti noti ed escalation all'agente (piano 016, fase 2)", () => {
     const r = await eseguiFlussoBot(
       s,
       "situazione",
-      (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: new Date(oggi.getTime() - 7 * 86_400_000), a: new Date(oggi.getTime() + 7 * 86_400_000) }),
+      (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: new Date(oggi.getTime() - 3 * 86_400_000), a: new Date(oggi.getTime() + 3 * 86_400_000) }),
       { cartellaEscalation: cartella },
     );
     expect(r.ok && r.valore).toEqual([]);
@@ -714,9 +715,11 @@ describe("bot, pagine e campi ricogniti che mancavano (piano 016, fase 3)", () =
     expect(q.passi).toContain("2: 3 gruppi in 3 finestre");
     // Mai la frase dei 7 giorni: ogni finestra sta nel limite.
     expect(q.passi.join("\n")).not.toMatch(/7 giorni/);
+    // [VERO 30/12] GUIDA: un gruppo nella finestra futura, «nessun dato» nelle altre due; colonne vere nel log.
     const g = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da, a }));
-    expect(g.ok && g.valore).toEqual([]);
-    expect(g.passi.filter((p) => /nessun risultato/.test(p))).toHaveLength(3);
+    expect(g.ok && g.valore.map((x) => [x.tipoEsame, x.abilitazione, x.candidati, x.stato])).toEqual([["GUIDA", "B", 1, "PRENOTATI"]]);
+    expect(g.passi.filter((p) => /nessun risultato/.test(p))).toHaveLength(2);
+    expect(g.passi).toContain("2 ricerca: colonne «Sel. | Uff. Prov. | Autoscuola | Tipo Esame | Abilitazione Richiesta | Nr. Candidati | Stato Candidati»");
     expect(f.scritture).toEqual([]);
   });
 

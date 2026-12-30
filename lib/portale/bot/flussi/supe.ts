@@ -258,7 +258,8 @@ export async function sessioniApprovate(ctx: BotCtx, f: FiltriSedute): Promise<S
 
 export type DettaglioSeduta = {
   testata: Record<string, string>;
-  turni: { turno: string; esaminatore: string; orario: string; minuti: string }[];
+  /** `orario` c'è solo nelle sedute QUIZ [VERO 24/12]; `residui` solo nelle GUIDA [VERO 30/12]. */
+  turni: { turno: string; esaminatore: string; orario: string; minuti: string; residui: string }[];
   /** Solo i NOSTRI candidati: la Marca Operativa è piena solo per l'autoscuola che legge [VERO 24/12 13:48]. */
   candidati: { marcaOperativa: string; cognome: string; nome: string; abilitazione: string; lingua: string; turno: string; esaminatore: string }[];
   /** Righe di altre autoscuole (senza Marca Operativa): solo il numero. */
@@ -277,10 +278,13 @@ export async function dettaglioSeduta(ctx: BotCtx, f: FiltriSedute, indice: numb
   await invia(ctx, "Dettaglio", INVII_DEL_BOT.approvateDettaglio, "2 dettaglio seduta");
   if (/viewErrorSelectingElement/i.test(percorso(ctx.page))) throw new BotStop("dettaglio-non-aperto", "2: il Dettaglio della seduta non si è aperto (viewErrorSelectingElement)");
   const tabs = await tabelle(ctx);
-  const tt = tabellaCon(tabs, ["Turno", "Esaminatore", "Minuti turno"]);
+  // Turni: QUIZ [VERO 24/12 13:48] «… | OrarioInizio Turno | Minuti turno | …»; GUIDA [VERO 30/12 15:23]
+  // «Turno | Esaminatore | Ufficio Operativo | Min. Residui | Durata (in min.) | Cod. CIA | Cod. Tipo Seduta |
+  // Categorie Ammesse | Tipo Ciclomotore».
+  const tt = tabellaCon(tabs, ["Turno", "Esaminatore", "Minuti turno"]) ?? tabellaCon(tabs, ["Turno", "Esaminatore", "Durata (in min.)"]);
   const tc = tabellaCon(tabs, ["Nr.", "Marca Operativa", "Cognome", "Turno"]);
   if (!tc) throw new BotStop("escalation", "2: elenco dei candidati della seduta non trovato");
-  // [VERO 30/12 14:38] seduta GUIDA con «0 turni»: la tabella dei turni non si è riconosciuta. Solo intestazioni nel log.
+  // Turni non riconosciuti (forma nuova): solo le intestazioni nel log, il resto va avanti.
   if (!tt) ctx.log(`2 dettaglio seduta: tabella dei turni non riconosciuta; intestazioni viste: ${tabs.map((x) => `«${x.headers.filter(Boolean).join(" | ")}»`).filter((x) => x !== "«»").join(" ")}`);
   await altrePagine(ctx, "2 candidati della seduta");
   const tutti = righe(tc);
@@ -295,7 +299,13 @@ export async function dettaglioSeduta(ctx: BotCtx, f: FiltriSedute, indice: numb
   for (const [k, v] of Object.entries(c)) if (v) testata[k] = v;
   const out: DettaglioSeduta = {
     testata,
-    turni: (tt ? righe(tt) : []).map((r) => ({ turno: r["Turno"] ?? "", esaminatore: r["Esaminatore"] ?? "", orario: r["OrarioInizio Turno"] ?? r["Orario Inizio Turno"] ?? "", minuti: r["Minuti turno"] ?? "" })),
+    turni: (tt ? righe(tt) : []).map((r) => ({
+      turno: r["Turno"] ?? "",
+      esaminatore: r["Esaminatore"] ?? "",
+      orario: r["OrarioInizio Turno"] ?? r["Orario Inizio Turno"] ?? "",
+      minuti: r["Minuti turno"] ?? r["Durata (in min.)"] ?? "",
+      residui: r["Min. Residui"] ?? "",
+    })),
     candidati: nostri.map((r) => ({
       marcaOperativa: r["Marca Operativa"] ?? "",
       cognome: r["Cognome"] ?? "",
