@@ -11,8 +11,8 @@
  * Tariffario (chiede un CAPTCHA [VERO 24/12]).
  * Solo la PRIMA pagina delle tabelle: i bottoni di pagina non sono ancora stati provati sul vero.
  */
-import { entraInApp } from "../ingresso";
-import { altrePagine, BotStop, chiudiFinestra, clicCella, clicVoce, esitoRicerca, invia, righe, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
+import { entraInApp, visibile } from "../ingresso";
+import { altrePagine, BotStop, campoPresente, chiudiFinestra, clicCella, clicVoce, esitoRicerca, invia, righe, scriviData, tabellaCon, tabelle, type BotCtx } from "../pagina";
 import { dataPortale, finestreDiSetteGiorni } from "../regole";
 
 export type TariffaDaAbbinare = {
@@ -76,6 +76,15 @@ export type RichiestaPagamento = { idCarrello: string; idRichiesta: string; codi
 export type MieiPagamenti = { richieste: RichiestaPagamento[]; finestre: number; pagineNonLette: number };
 
 /**
+ * Menu Pagamenti → «I Miei Pagamenti» [VERO 24/12, 29/12]. Se la voce si vede già (menu aperto) non si
+ * riclicca «Pagamenti», che potrebbe richiuderlo (come «Accesso ai servizi» [VERO 29/12 11:49]).
+ */
+async function apriMieiPagamenti(ctx: BotCtx, passo: string) {
+  if (!(await visibile(ctx, "I Miei Pagamenti"))) await clicVoce(ctx, "Pagamenti", `${passo} menu pagamenti`);
+  await clicVoce(ctx, "I Miei Pagamenti", `${passo} miei pagamenti`);
+}
+
+/**
  * I Miei Pagamenti tra `da` e `a`, a finestre di 7 giorni (dalla più recente), al massimo
  * `maxFinestre` ricerche per flusso (predefinito 5: più passi in un giro, ma non a raffica).
  */
@@ -84,11 +93,19 @@ export async function mieiPagamenti(ctx: BotCtx, q: { da: Date; a: Date; maxFine
   const max = q.maxFinestre ?? 5;
   if (finestre.length > max) throw new BotStop("vietato", `1: ${finestre.length} finestre di 7 giorni, il massimo per flusso è ${max}`);
   await entraInApp(ctx, "pagamenti", "1");
-  await clicVoce(ctx, "Pagamenti", "1 menu pagamenti");
-  await clicVoce(ctx, "I Miei Pagamenti", "1 miei pagamenti");
+  await apriMieiPagamenti(ctx, "1");
   const viste = new Map<string, RichiestaPagamento>();
   let pagineNonLette = 0;
   for (const [i, w] of finestre.entries()) {
+    // [VERO 30/12 14:04 del 29/12] dopo la prima «Avvia Ricerca» la pagina dei risultati NON ha più i campi
+    // data. Strada nota: si riapre «I Miei Pagamenti» dal menu, come all'inizio. Se i campi mancano ancora,
+    // caso dubbio all'agente: niente altre strade.
+    if (i > 0 && !(await campoPresente(ctx, "Data Creazione Richiesta (Da)"))) {
+      ctx.log(`1 finestra ${i + 1}: campi data assenti dopo la ricerca, si riapre «I Miei Pagamenti» dal menu`);
+      await apriMieiPagamenti(ctx, `1 finestra ${i + 1}`);
+      if (!(await campoPresente(ctx, "Data Creazione Richiesta (Da)")))
+        throw new BotStop("escalation", `1 finestra ${i + 1}: campi data assenti anche dopo aver riaperto «I Miei Pagamenti» (caso dubbio)`);
+    }
     await scriviData(ctx, "Data Creazione Richiesta (Da)", dataPortale(w.da), `1 finestra ${i + 1}`);
     await scriviData(ctx, "Data Creazione Richiesta (A)", dataPortale(w.a), `1 finestra ${i + 1}`);
     // Ricerca senza POST [VERO 24/12]: è un modulo in GET, il bot lo controlla prima di premere.

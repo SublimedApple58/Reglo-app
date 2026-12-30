@@ -33,6 +33,8 @@ export type BotFintoOpzioni = {
   righeMaiViste?: boolean;
   /** Tabelle su più pagine: Verifica Pagamenti «Pagina 1 di 2» [VERO 24/12, 11 righe], Situazione Candidati «Pagina 1 di 3» [FINTO]. */
   piuPagine?: boolean;
+  /** I Miei Pagamenti: i campi data compaiono solo nelle prime N aperture della pagina (poi caso dubbio). */
+  pagamentiCampiPerAperture?: number;
   /** Richiesta Esame: la Marca Operativa cercata è di un'unità contabile diversa da 98 [VERO 28/12 14:54]. */
   unitaNon98?: boolean;
 };
@@ -214,11 +216,20 @@ function approvate(ctx: BotFintoCtx): BotFintoRisposta {
     ${riga("Ufficio Prov.", testo("u", "TO", true))}${riga("Località", testo("loc"))}</table>`;
   let risultati = "";
   if (b?.has("action:Read_paging")) {
-    const ok = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.indicatoreTipoProvaEsame") === "QUIZ" && /^\d\d\/\d\d\/\d{4}$/.test(b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.dataDisponibiltaEsaminatore") ?? "");
+    const dataDa = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.dataDisponibiltaEsaminatore") ?? "";
+    const ok = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.indicatoreTipoProvaEsame") === "QUIZ" && /^\d\d\/\d\d\/\d{4}$/.test(dataDa);
+    // [FINTO] Dal 01/02/2027 la ricerca trova 45 sedute e ne mostra 30 (forma displaytag su più pagine, MAI vista
+    // sul vero): serve a provare che il bot non dà per buone le righe della prima pagina.
+    const tante = dataDa === "01/02/2027";
+    const elenco = tante ? Array.from({ length: 30 }, () => APPROVATE[0]) : APPROVATE;
+    // [VERO 28/12] sotto la tabella «20 elementi trovati.»
+    const conteggio = tante
+      ? `<span class="pagebanner">45 elementi trovati, visualizzati da 1 a 30.</span><span class="pagelinks">[Primo/Prec] <strong>1</strong>, <a href="#">2</a> [<a href="#">Succ</a>/<a href="#">Ultimo</a>]</span>`
+      : `<span class="pagebanner">${elenco.length === 1 ? "Un solo elemento trovato." : `${elenco.length} elementi trovati.`}</span>`;
     risultati = ok
-      ? `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${tabella(
+      ? `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${conteggio}${tabella(
           ["Sel.", "", "", "Data Ses.", "Limite Pren.", "Esame", "F.O", "Ufficio Prov.", "Loc.", "Aula", "Turni", "Esam.", "Cand. Poss.", "Cand. Pren.", "Desc. Località", "Stato"],
-          APPROVATE.map((r, i) => [`<input type="radio" name="disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova" value="${i}">`, ...r.slice(1)]),
+          elenco.map((r, i) => [`<input type="radio" name="disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova" value="${i}">`, ...r.slice(1)]),
         )}${invio("action:Select_listCandidati", "Dettaglio")}</form>`
       : `<div class="actionMessage">Non è presente nessun dato in archivio per il criterio di ricerca selezionato</div>`;
   }
@@ -572,11 +583,16 @@ function verificaPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
   };
 }
 
+/** Aperture di «I Miei Pagamenti» (senza ricerca) per scenario: lo scenario è un oggetto nuovo a ogni cambio. */
+const apertureMiei = new WeakMap<BotFintoOpzioni, number>();
+
 function mieiPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
   const da = ctx.query.get("dataCreazioneRichiestaDa") ?? "";
   const a = ctx.query.get("dataCreazioneRichiestaA") ?? "";
   const cercato = ctx.query.has("avvia");
   let esito = "";
+  if (!cercato) apertureMiei.set(ctx.opzioni, (apertureMiei.get(ctx.opzioni) ?? 0) + 1);
+  const senzaCampi = ctx.opzioni.pagamentiCampiPerAperture !== undefined && (apertureMiei.get(ctx.opzioni) ?? 0) > ctx.opzioni.pagamentiCampiPerAperture;
   if (cercato) {
     const giorni = da && a ? Math.round((Date.parse(a) - Date.parse(da)) / 86_400_000) + 1 : 0;
     if (!da || !a || giorni > 7 || giorni < 1) {
@@ -595,10 +611,15 @@ function mieiPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
     status: 200,
     html: pagamenti(
       "I miei pagamenti",
-      `<form method="get" action="${PAGAMENTI_BOT.miei}"><input type="hidden" name="avvia" value="1">
+      // [VERO 29/12 14:04] dopo «Avvia Ricerca» la pagina dei risultati non ripresenta i campi data.
+      `${
+        cercato || senzaCampi
+          ? ""
+          : `<form method="get" action="${PAGAMENTI_BOT.miei}"><input type="hidden" name="avvia" value="1">
       <label for="dcda">Data Creazione Richiesta (Da)</label><input id="dcda" type="date" name="dataCreazioneRichiestaDa" value="${esc(da)}">
       <label for="dca">Data Creazione Richiesta (A)</label><input id="dca" type="date" name="dataCreazioneRichiestaA" value="${esc(a)}">
-      <button type="submit">Avvia Ricerca</button></form>${esito}
+      <button type="submit">Avvia Ricerca</button></form>`
+      }${esito}
       <form method="post" action="/sistema-pagamenti/pagopa/checkout"><button type="submit">Procedi con il pagamento</button></form><button type="button">Elimina voucher</button>`,
     ),
   };

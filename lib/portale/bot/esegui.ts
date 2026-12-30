@@ -19,7 +19,7 @@ import type { PortaleSession } from "@/lib/portale/session";
 
 import { preparaEscalation, type BotEscalation } from "./escalation";
 import { daAgente, ESITI, esitoDelLogin, type AzioneEsito } from "./esiti";
-import { BotStop, type AvvisoBot, type BotCtx, type BotStopTipo } from "./pagina";
+import { BotStop, frasiDiConteggio, righeDellEsito, type AvvisoBot, type BotCtx, type BotStopTipo } from "./pagina";
 
 type Comune = {
   login: "riusata" | "fatto" | "nessuno";
@@ -77,7 +77,13 @@ export async function eseguiFlussoBot<T>(session: PortaleSession, nome: string, 
     `bot-${nome}`,
     async (page, helpers) => {
       try {
-        return await flusso({ page, origin: session.origin, helpers, log, avviso });
+        const valore = await flusso({ page, origin: session.origin, helpers, log, avviso });
+        // Nel log di ogni lettura: la frase di conteggio del Portale e le righe lette (solo numeri, niente dati).
+        const testo = await page.evaluate(() => (document.body?.innerText ?? "").slice(0, 20000)).catch(() => "");
+        const frasi = frasiDiConteggio(testo);
+        const n = righeDellEsito(valore);
+        log(`conteggio: Portale ${frasi.length ? frasi.map((f) => `«${f}»`).join(" ") : "nessuna frase di conteggio"} · righe lette ${n ?? "-"}`);
+        return valore;
       } catch (e) {
         // Il blocco ferma la sessione (lo fa `session.run` vedendo 403/firewall nel messaggio): si rilancia.
         if (e instanceof BotStop && e.tipo !== "blocco") {

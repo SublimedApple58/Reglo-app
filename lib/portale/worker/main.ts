@@ -119,13 +119,15 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
       import("@/lib/portale/coda/avvisi"),
       import("@/lib/portale/coda/invii"),
     ]);
+    const { conRiprovaDb } = await import("@/lib/portale/coda/db-riprova");
     // Avvisi al titolare solo nella campanella del Gestionale (piano 018 §5); un errore qui non ferma la coda.
     const avvisi = createAvvisiGestionale(prisma as never);
-    interruttore = prismaInterruttore(prisma as never);
+    interruttore = conRiprovaDb(prismaInterruttore(prisma as never), (l) => log(`[coda] ${l}`));
     const statoCredenziali = deps.getStatus as (c: string) => Promise<{ updatedAt?: string | null } | null>;
     const esecutore = createEsecutore({
       // Ogni cambio di stato di un'operazione legata a un invio aggiorna l'invio (il fascicolo lo legge da lì).
-      repo: specchioInvii(prismaCodaRepo(prisma as never), prisma as never, (l) => log(`[coda] ${l}`)),
+      // Ogni query della coda: UN nuovo tentativo sul DB se la connessione era caduta [VERO 29/12 13:13].
+      repo: specchioInvii(conRiprovaDb(prismaCodaRepo(prisma as never), (l) => log(`[coda] ${l}`)), prisma as never, (l) => log(`[coda] ${l}`)),
       esegui: runtime.eseguiOperazione,
       scrittore: runtime.scrittore,
       interruttore,

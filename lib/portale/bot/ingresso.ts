@@ -38,7 +38,7 @@ export type BotAppNome = keyof typeof BOT_APPS;
 // Stessa etichetta di `segna` (pagina.ts): testo, poi alt o title dell'immagine. [VERO 28/12 12:04] Il logo
 // «Il portale dell'Automobilista» in Richiesta patenti è un link fatto solo di un'immagine: col solo testo il
 // bot non lo vedeva e si fermava (escalation) invece di uscire dall'app.
-const visibile = async (ctx: BotCtx, testo: string) =>
+export const visibile = async (ctx: BotCtx, testo: string) =>
   ctx.page.evaluate((t) => {
     const norm = (s: string | null | undefined) => (s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
     const label = (e: Element) =>

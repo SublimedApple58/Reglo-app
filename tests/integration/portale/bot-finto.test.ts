@@ -12,6 +12,7 @@ import { eseguiFlussoBot } from "@/lib/portale/bot/esegui";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
 import { riscontroBot } from "@/lib/portale/bot/messaggi";
 import { iuvDisaggregati, mieiPagamenti, verificaPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
+import { eseguiLettura } from "@/lib/portale/coda/letture";
 import { cercaPratica, cercaPrenotazioniPatente, esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { anteprimaPrenotazione, candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, sessioniGuideOraliScritti, sessioniQuizInterne, situazioneCandidati, verbaliCandidato } from "@/lib/portale/bot/flussi/supe";
 import { verbaliDettaglio, verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
@@ -323,6 +324,33 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[29/12] coda: dettaglio-seduta e candidato-seduta con processo 4, per posizione, nessun dato di persona nei passi né nell'esito", async () => {
+    const { f, s } = await setup();
+    const filtri = { tipoEsame: "QUIZ", da: "2027-01-10T10:00:00Z", a: "2027-01-17T10:00:00Z" };
+    const d = await eseguiLettura(s, "dettaglio-seduta", { ...filtri, indice: 0 });
+    expect(d.ok).toBe(true);
+    const log: string[] = [];
+    const c = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: 0, candidato: 0, processo4: true }, { log: (l) => log.push(l) });
+    expect(c).toEqual({ ok: true, valore: { nostri: 1, trovato: true, prenotazione: expect.objectContaining({ stato: "APPROVATA" }), esercitazioni: 0 } });
+    expect(JSON.stringify([log, c])).not.toMatch(/ESEMPIO|ALFA|99XX000001|XMPLFA/);
+    const nessuno = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: 0, candidato: 3 });
+    expect(nessuno).toEqual({ ok: true, valore: { nostri: 1, trovato: false, prenotazione: null, esercitazioni: null } });
+    const male = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: "0", candidato: 0 });
+    expect(male).toEqual({ ok: false, codice: "vietato", errore: "parametro «seduta» non valido" });
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[29/12] Sessioni Approvate con più righe di quelle mostrate («45 elementi trovati, visualizzati da 1 a 30»): escalation, mai 30 dati per buoni", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiFlussoBot(s, "sedute", (ctx) => sessioniApprovate(ctx, { tipoEsame: "QUIZ", da: new Date("2027-02-01T10:00:00Z"), a: new Date("2027-02-08T10:00:00Z") }));
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.tipo).toBe("escalation");
+      expect(r.errore).toMatch(/45 elementi.*lette 30 righe/);
+    }
+    expect(f.scritture).toEqual([]);
+  });
+
   it("Pren. Esame da Candidato: A con prenotazione APPROVATA e un verbale, B prenotabile senza verbali, sconosciuto = null", async () => {
     const { s } = await setup();
     const a = await eseguiFlussoBot(s, "cand", (ctx) => candidatoPrenotazione(ctx, { marcaOperativa: "99XX000001" }));
@@ -408,6 +436,19 @@ describe("bot, processo 1 (Portale dei pagamenti, sola lettura)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[29/12] I Miei Pagamenti: campi data assenti anche dopo aver riaperto la pagina → escalation (caso dubbio), nessun'altra strada", async () => {
+    const { f, s } = await setup();
+    const a = new Date("2026-12-24T10:00:00Z");
+    const ok = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-12-11T10:00:00Z"), a }));
+    expect(ok.ok).toBe(true);
+    await fetch(`${f.origin}/__scenario`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ bot: { pagamentiCampiPerAperture: 1 } }) });
+    const r = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-12-11T10:00:00Z"), a }));
+    expect(!r.ok && r.tipo).toBe("escalation");
+    if (!r.ok) expect(r.errore).toMatch(/finestra 2: campi data assenti anche dopo aver riaperto «I Miei Pagamenti» \(caso dubbio\)/);
+    expect(altriPost(f).filter((p) => !p.includes("/__scenario"))).toEqual([]);
+    expect(f.scritture).toEqual([]);
+  });
+
   it("I Miei Pagamenti a finestre di 7 giorni; un intervallo troppo lungo non parte", async () => {
     const { f, s } = await setup();
     const a = new Date("2026-12-24T10:00:00Z");
@@ -416,6 +457,8 @@ describe("bot, processo 1 (Portale dei pagamenti, sola lettura)", () => {
     if (!r.ok) return;
     expect(r.valore.finestre).toBe(3);
     expect(r.valore.richieste).toHaveLength(21);
+    // [VERO 29/12 14:04] dopo ogni ricerca i campi data spariscono: il bot riapre «I Miei Pagamenti» dal menu.
+    expect(r.passi.filter((p) => /campi data assenti dopo la ricerca/.test(p))).toHaveLength(2);
     expect(new Set(r.valore.richieste.map((x) => x.stato))).toEqual(new Set(["PAGATA", "BRUCIATA"]));
     const lungo = await eseguiFlussoBot(s, "miei", (ctx) => mieiPagamenti(ctx, { da: new Date("2026-10-01T10:00:00Z"), a }));
     expect(lungo.ok).toBe(false);
