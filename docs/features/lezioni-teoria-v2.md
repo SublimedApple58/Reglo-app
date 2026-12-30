@@ -111,6 +111,12 @@ risposta del check-in): il tema aperto dal docente dentro il capitolo dell'argom
 - Ogni cambio di `topicChapterId` (segnale, agenda, quiz su un capitolo) lo azzera, in `patchLessonState`.
 - Le push (Live Activity, Android) non portano il tema: partono al cambio e l'app rilegge `theory-live`.
 
+**Docente e numero di domande (30/12/2026, additivo).** In `buildTheoryLive` (`GET me/theory-live`, risposta del check-in):
+`instructor: { name, id, avatarUrl }`. È l'istruttore del blocco: `id` = `AutoscuolaInstructor.id`. `avatarUrl` è la foto del
+profilo dell'utente collegato (copia 512 px se c'è, URL firmato 1 h), `null` senza utente o foto. Il nome resta quello dello
+stato e il docente si tiene in memoria 10' (polling leggero). `quiz.questionCount` = domande del quiz (`questionIds.length`),
+`quiz` resta `null` senza quiz. Le push (Live Activity, notifica fissa Android) non portano i campi nuovi.
+
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
 `DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,

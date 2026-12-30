@@ -2,6 +2,8 @@ import "server-only";
 
 import { prisma } from "@/db/prisma";
 import { countParticipants, getSession } from "@/lib/aula/live-state";
+import { currentAvatarKey } from "@/lib/images/avatar-variant";
+import { getSignedAssetUrl } from "@/lib/storage/r2";
 import type { LessonState, TopicSource } from "@/lib/aula/lesson-state";
 
 /**
@@ -71,6 +73,32 @@ export type TheoryLiveTopic = {
   theme: ThemeInfo | null;
 };
 
+/** Il docente della lezione (l'istruttore del blocco in agenda): `id` = `AutoscuolaInstructor.id`. */
+export type TheoryLiveInstructor = { name: string; id: string; avatarUrl: string | null };
+
+/**
+ * `theory-live` va in polling: il docente (foto firmata compresa) si tiene in memoria per qualche minuto, molto meno
+ * della durata dell'URL firmato (1 h). Senza utente o senza foto `avatarUrl` è null e l'app mostra le iniziali.
+ */
+const INSTRUCTOR_TTL_MS = 10 * 60_000;
+const instructorCache = new Map<string, { at: number; value: { name: string; avatarUrl: string | null } | null }>();
+
+async function instructorById(id: string): Promise<{ name: string; avatarUrl: string | null } | null> {
+  const hit = instructorCache.get(id);
+  if (hit && Date.now() - hit.at < INSTRUCTOR_TTL_MS) return hit.value;
+  const row = await prisma.autoscuolaInstructor.findUnique({
+    where: { id },
+    select: { name: true, user: { select: { image: true, imageAvatar: true } } },
+  });
+  const image = row?.user?.image ?? null;
+  const avatarUrl = image
+    ? await getSignedAssetUrl(currentAvatarKey(image, row?.user?.imageAvatar) ?? image).catch(() => null)
+    : null;
+  const value = row ? { name: row.name, avatarUrl } : null;
+  instructorCache.set(id, { at: Date.now(), value });
+  return value;
+}
+
 export type TheoryLive = {
   code: string;
   blockId: string;
@@ -79,8 +107,10 @@ export type TheoryLive = {
   endsAt: string;
   topic: TheoryLiveTopic | null;
   /** `joined` (dal 29/12, facoltativo per il mobile): quanti sono già nel quiz aperto. */
-  quiz: { code: string; status: string; joined?: number } | null;
-  instructor: { name: string } | null;
+  /** `questionCount` (dal 30/12, additivo): quante domande ha il quiz. */
+  quiz: { code: string; status: string; joined?: number; questionCount: number } | null;
+  /** `id` e `avatarUrl` dal 30/12 (additivi). */
+  instructor: TheoryLiveInstructor | null;
   /** Cambia a ogni cambio di argomento, fine, quiz o stato: `?rev=` risponde 204 se è uguale. */
   rev: string;
 };
@@ -94,9 +124,7 @@ export async function buildTheoryLive(state: LessonState): Promise<TheoryLive> {
       ? themeBySlug(state.topicChapterId, state.topicThemeSlug).catch(() => null)
       : Promise.resolve(null),
     state.quizCode ? getSession(state.quizCode) : Promise.resolve(null),
-    state.instructorName
-      ? Promise.resolve({ name: state.instructorName })
-      : prisma.autoscuolaInstructor.findUnique({ where: { id: state.instructorId }, select: { name: true } }),
+    instructorById(state.instructorId).catch(() => null),
     state.quizCode ? countParticipants(state.quizCode).catch(() => null) : Promise.resolve(null),
   ]);
   const topic: TheoryLiveTopic | null = chapter
@@ -118,9 +146,22 @@ export async function buildTheoryLive(state: LessonState): Promise<TheoryLive> {
     topic,
     quiz:
       quiz && state.quizCode
-        ? { code: state.quizCode, status: quiz.status, ...(joined !== null ? { joined } : {}) }
+        ? {
+            code: state.quizCode,
+            status: quiz.status,
+            ...(joined !== null ? { joined } : {}),
+            questionCount: quiz.questionIds?.length ?? 0,
+          }
         : null,
-    instructor: instructor ? { name: instructor.name } : null,
+    // Il nome resta quello salvato nello stato all'avvio (come prima); dal DB solo se manca.
+    instructor:
+      state.instructorName || instructor
+        ? {
+            name: state.instructorName || instructor!.name,
+            id: state.instructorId,
+            avatarUrl: instructor?.avatarUrl ?? null,
+          }
+        : null,
     rev: theoryLiveRev(state),
   };
 }
