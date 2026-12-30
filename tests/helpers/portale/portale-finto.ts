@@ -36,6 +36,8 @@ export type FintoScenario = {
    * entrare in SUPE dopo Richiesta patenti) risponde 403 dal firewall.
    */
   serviziBlock?: boolean;
+  /** Da quando si accende (via `/__scenario`), ogni richiesta risponde 403 come il firewall [FINTO: blocco a metà giornata]. */
+  firewallOra?: boolean;
   /** Portale vero (Tiziano, 24/12): dopo il PIN rimanda alla home. */
   pinHome?: boolean;
   /**
@@ -250,6 +252,8 @@ export async function startPortaleFinto(initial: FintoScenario, listenPort = 0):
         Object.assign(sc, next);
         return send(200, JSON.stringify(sc), { "content-type": "application/json" });
       }
+      if (sc.firewallOra)
+        return send(403, page("Request Rejected", "<h1>Request Rejected</h1><p>The requested URL was rejected. Please consult with your administrator.</p>"), { server: "BigIP" });
       if (req.method === "GET" && path === "/web/portale-automobilista/loginspid") {
         return send(200, LOGIN_FORM());
       }

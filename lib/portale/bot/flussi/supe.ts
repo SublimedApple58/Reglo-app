@@ -8,7 +8,7 @@
  */
 import { voceApp } from "../ingresso";
 import { altrePagine, BotStop, controllaConteggio, campiLetti, campoPresente, clicVoce, compila, esitoRicerca, invia, percorso, righe, risultatiMaiVisti, scegli, scriviData, spuntaRiga, tabellaCon, tabelle, vociTendina, type BotCtx } from "../pagina";
-import { dataPortale, INVII_DEL_BOT } from "../regole";
+import { dataPortale, finestreDiSetteGiorni, INVII_DEL_BOT, RANGE_OLTRE_SETTE_GIORNI } from "../regole";
 
 // ------------------------------------------------------------------ Situazione Candidati
 
@@ -30,6 +30,8 @@ export type FiltriSituazione =
        * «Data Sess. (da)/(a)» OBBLIGATORIE («I campi ''Data Sess. (da)'' e ''Data Sess. (a)'' sono obbligatori»)
        * e «Tipo Esame» con QUIZ, GUIDA, ORALE, SCRITTO (`indicatoreTipoProvaEsame`). GUIDA ±7 e ±30 giorni:
        * «Non è presente nessun dato in archivio…». Le righe con PRENOTATI non si sono ancora viste.
+       * [VERO 30/12 13:46] ±7 giorni (15) → «… il range tra loro non può superare 7 giorni.»: il bot cerca a
+       * finestre di 7 giorni (`finestreDiSetteGiorni`, come I Miei Pagamenti), una ricerca per finestra.
        */
       statoCandidati: "PRENOTATI";
       tipoEsame?: "QUIZ" | "GUIDA" | "ORALE" | "SCRITTO";
@@ -41,11 +43,35 @@ export type FiltriSituazione =
 /** [VERO 28/12 11:35] Testo del Portale con PRENOTATI e senza date (testo semplice, non un riquadro d'errore). */
 const DATE_SESSIONE_OBBLIGATORIE = /I campi\W+Data Sess\. \(da\)\W+e\W+Data Sess\. \(a\)\W+sono obbligatori/i;
 
-export type GruppoSituazione = { indice: number; ufficio: string; tipoEsame: string; abilitazione: string; candidati: number; stato: string };
+export type GruppoSituazione = {
+  indice: number;
+  ufficio: string;
+  tipoEsame: string;
+  abilitazione: string;
+  candidati: number;
+  stato: string;
+  /** Solo con PRENOTATI: la finestra di 7 giorni (gg/mm/aaaa–gg/mm/aaaa) in cui è uscita la riga; `indice` vale dentro la finestra. */
+  finestra?: string;
+};
 
 const INTESTAZIONI_SITUAZIONE = ["Sel.", "Tipo Esame", "Abilitazione Richiesta", "Nr. Candidati"];
 
 async function ricercaSituazione(ctx: BotCtx, f: FiltriSituazione): Promise<GruppoSituazione[]> {
+  if (f.statoCandidati !== "PRENOTATI") return ricercaSituazioneUna(ctx, f);
+  // Una ricerca per finestra di 7 giorni, sulla stessa pagina: si ricompilano solo le date.
+  const finestre = finestreDiSetteGiorni(f.da, f.a);
+  const out: GruppoSituazione[] = [];
+  for (const [i, w] of finestre.entries()) {
+    const etichetta = `${dataPortale(w.da)}–${dataPortale(w.a)}`;
+    const gruppi = await ricercaSituazioneUna(ctx, { ...f, da: w.da, a: w.a }, i > 0 ? `2 finestra ${i + 1}` : undefined);
+    out.push(...gruppi.map((g) => ({ ...g, finestra: etichetta })));
+  }
+  if (finestre.length > 1) ctx.log(`2: ${out.length} gruppi in ${finestre.length} finestre`);
+  return out;
+}
+
+async function ricercaSituazioneUna(ctx: BotCtx, f: FiltriSituazione, finestra?: string): Promise<GruppoSituazione[]> {
+  if (finestra) return ricercaPrenotatiAncora(ctx, f as Extract<FiltriSituazione, { statoCandidati: "PRENOTATI" }>, finestra);
   // [VERO 24/12 20:10 e 20:37] «Situazione Candidati» n. 2 → modulo; CONSEGUIMENTO + PATENTE + stato (+ tipo) → Ricerca.
   await voceApp(ctx, "supe", "Situazione Candidati", "2 situazione", { n: 2 });
   await scegli(ctx, "Tipo Sessione", "CONSEGUIMENTO", "2 filtri");
@@ -68,10 +94,35 @@ async function ricercaSituazione(ctx: BotCtx, f: FiltriSituazione): Promise<Grup
     if (f.tipoEsame) await scegli(ctx, "Tipo Esame", f.tipoEsame, "2 filtri");
   }
   await invia(ctx, "Ricerca", INVII_DEL_BOT.situazioneRicerca, "2 ricerca");
-  const e = await esitoRicerca(ctx, "2 ricerca");
+  return risultatiSituazione(ctx, "2 ricerca");
+}
+
+/**
+ * Finestre dopo la prima (PRENOTATI): la pagina dei risultati ripresenta il modulo [FINTO; sul vero da vedere].
+ * Se i campi data non ci sono si riapre «Situazione Candidati» dal menu e si rifanno i filtri (una volta).
+ */
+async function ricercaPrenotatiAncora(ctx: BotCtx, f: Extract<FiltriSituazione, { statoCandidati: "PRENOTATI" }>, passo: string): Promise<GruppoSituazione[]> {
+  if (!(await campoPresente(ctx, "Data Sess. (da)"))) {
+    ctx.log(`${passo}: campi data assenti dopo la ricerca, si riapre «Situazione Candidati»`);
+    return ricercaSituazioneUna(ctx, f);
+  }
+  await scriviData(ctx, "Data Sess. (da)", dataPortale(f.da), `${passo} filtri`);
+  await scriviData(ctx, "Data Sess. (a)", dataPortale(f.a), `${passo} filtri`);
+  await invia(ctx, "Ricerca", INVII_DEL_BOT.situazioneRicerca, `${passo} ricerca`);
+  return risultatiSituazione(ctx, `${passo} ricerca`);
+}
+
+async function risultatiSituazione(ctx: BotCtx, passo: string): Promise<GruppoSituazione[]> {
+  const e = await esitoRicerca(ctx, passo);
   if (e.vuota) return [];
   const t = tabellaCon(await tabelle(ctx), INTESTAZIONI_SITUAZIONE);
-  if (!t) throw new BotStop("escalation", "2: tabella di Situazione Candidati non trovata");
+  if (!t) {
+    // [VERO 30/12 13:46] il limite dei 7 giorni è testo semplice, non un riquadro d'errore: esito noto, niente retry.
+    const testo = await ctx.page.evaluate(() => document.body?.innerText ?? "").catch(() => "");
+    const range = RANGE_OLTRE_SETTE_GIORNI.exec(testo)?.[0];
+    if (range) throw new BotStop("finestra-troppo-lunga", `${passo}: il Portale vuole al massimo 7 giorni («… ${range}»)`);
+    throw new BotStop("escalation", "2: tabella di Situazione Candidati non trovata");
+  }
   await altrePagine(ctx, "2 situazione");
   return righe(t).map((r, indice) => ({
     indice,
@@ -111,6 +162,9 @@ export type CandidatoDaPrenotare = {
  * dimostrata). Il bot lo riconosce e si ferma con «portale», senza riprovare.
  */
 export async function candidatiDelGruppo(ctx: BotCtx, f: FiltriSituazione, indice: number): Promise<CandidatoDaPrenotare[]> {
+  // Il gruppo si sceglie per posizione sulla pagina: con PRENOTATI serve UNA finestra di 7 giorni, prima di ogni clic.
+  if (f.statoCandidati === "PRENOTATI" && finestreDiSetteGiorni(f.da, f.a).length > 1)
+    throw new BotStop("finestra-troppo-lunga", "2: candidati di un gruppo PRENOTATI: al massimo 7 giorni");
   const gruppi = await ricercaSituazione(ctx, f);
   if (!gruppi[indice]) throw new BotStop("escalation", `2: il gruppo ${indice + 1} non c'è (${gruppi.length} gruppi)`);
   await spuntaRiga(ctx, INTESTAZIONI_SITUAZIONE, indice, "2 riga");

@@ -87,7 +87,8 @@ export const ESITI: Record<CodiceEsito, DefinizioneEsito> = {
   "finestra-troppo-lunga": {
     causa: "reglo",
     azione: "errore-nostro",
-    descrizione: "I miei pagamenti con più di 7 giorni: «… un intervallo di tempo di una settimana» [VERO 24/12]",
+    descrizione:
+      "Ricerca con più di 7 giorni: I miei pagamenti «… un intervallo di tempo di una settimana» [VERO 24/12]; Situazione Candidati PRENOTATI «… il range tra loro non può superare 7 giorni.» [VERO 30/12]",
   },
   "dettaglio-non-aperto": {
     causa: "portale",
@@ -138,6 +139,8 @@ export const MESSAGGI_NOTI: { re: RegExp; esito: CodiceEsito }[] = [
   { re: /unita'? contabile della marca operativa ricercata deve essere 98/i, esito: "unita-contabile-non-98" },
   // [VERO 24/12] I miei pagamenti con 8 giorni o con i filtri di default.
   { re: /intervallo di tempo di una settimana/i, esito: "finestra-troppo-lunga" },
+  // [VERO 30/12 13:46] Situazione Candidati PRENOTATI con ±7 giorni (15): testo semplice, niente tabella.
+  { re: /il range tra loro non pu(ò|o'|o) superare 7 giorni/i, esito: "finestra-troppo-lunga" },
   { re: /Il Portale dell.Automobilista non (è|e') momentaneamente disponibile/i, esito: "portale-non-disponibile" },
   { re: /captcha/i, esito: "captcha" },
 ];

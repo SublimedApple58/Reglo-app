@@ -42,6 +42,8 @@ export type BotFintoOpzioni = {
    * Situazione Candidati non trovata»]: un testo sconosciuto e una tabella con colonne diverse, con dati di persone.
    */
   situazionePrenotatiIgnota?: boolean;
+  /** Situazione Candidati PRENOTATI: risponde SEMPRE con la frase dei 7 giorni, anche entro i 7 giorni [FINTO]. */
+  situazioneRangeSempre?: boolean;
   /** I Miei Pagamenti: dopo la ricerca né tabella né «nessun elemento…», ma una frase mai vista [FINTO]. */
   pagamentiRispostaIgnota?: boolean;
 };
@@ -179,7 +181,14 @@ function situazione(ctx: BotFintoCtx): BotFintoRisposta {
   else if (b?.has("action:ReadSituazioneCandidati_pagingSituazioneCandidati") && prenotati) {
     // [VERO 28/12] senza date: testo semplice; GUIDA ±7/±30: nessun dato. QUIZ con un gruppo [FINTO: righe mai viste].
     const tipoP = b.get(`${SC}.indicatoreTipoProvaEsame`) ?? "";
+    // [VERO 30/12 13:46] oltre 7 giorni (da→a più di 6 giorni dopo): stessa frase, testo semplice, niente tabella.
+    const giorno = (v: string) => {
+      const [g, m, aa] = v.split("/");
+      return Date.UTC(Number(aa), Number(m) - 1, Number(g)) / 86_400_000;
+    };
+    const ampiezza = b.get(`${SC}.dataFrom`) && b.get(`${SC}.dataTo`) ? giorno(b.get(`${SC}.dataTo`)!) - giorno(b.get(`${SC}.dataFrom`)!) : 0;
     if (!b.get(`${SC}.dataFrom`) || !b.get(`${SC}.dataTo`)) risultati = `<p>I campi ''Data Sess. (da)'' e ''Data Sess. (a)'' sono obbligatori</p>`;
+    else if (ampiezza > 6 || ctx.opzioni.situazioneRangeSempre) risultati = `<p>I campi ''Data Sess. (da)'' e ''Data Sess. (a)'' sono obbligatori, il range tra loro non può superare 7 giorni.</p>`;
     else if (tipoP === "GUIDA" && ctx.opzioni.situazionePrenotatiIgnota)
       risultati = `<p>Candidati prenotati dall'autoscuola AUTOSCUOLA FINTA nel periodo</p>${tabella(
         ["Marca Operativa", "Cognome", "Nome", "Codice Fiscale", "Data Sess."],

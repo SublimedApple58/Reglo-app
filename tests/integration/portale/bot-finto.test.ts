@@ -664,8 +664,9 @@ describe("bot, pagine e campi ricogniti che mancavano (piano 016, fase 3)", () =
   it("Situazione Candidati: PRENOTATI con le date obbligatorie [VERO 28/12]; SCADUTA = nessun gruppo", async () => {
     const { s } = await setup();
     const oggi = new Date();
-    const da = new Date(oggi.getTime() - 30 * 86_400_000);
-    const a = new Date(oggi.getTime() + 30 * 86_400_000);
+    // Una sola finestra di 7 giorni (−3 … +3).
+    const da = new Date(oggi.getTime() - 3 * 86_400_000);
+    const a = new Date(oggi.getTime() + 3 * 86_400_000);
     const p = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "QUIZ", da, a }));
     expect(p.ok && p.valore.map((g) => [g.abilitazione, g.candidati, g.stato])).toEqual([["B", 1, "PRENOTATI"]]);
     // Le date compaiono dopo una prima ricerca (testo «sono obbligatori»): due ricerche, entrambe letture.
@@ -674,6 +675,51 @@ describe("bot, pagine e campi ricogniti che mancavano (piano 016, fase 3)", () =
     expect(g.ok && g.valore).toEqual([]);
     const sc = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA", statoRichiesta: "SCADUTA" }));
     expect(sc.ok && sc.valore).toEqual([]);
+  });
+
+  it("[VERO 30/12 13:46] PRENOTATI ±7 giorni (15) → tre finestre di 7 giorni, una ricerca per finestra, righe con la loro finestra", async () => {
+    const { f, s } = await setup();
+    const oggi = new Date();
+    const da = new Date(oggi.getTime() - 7 * 86_400_000);
+    const a = new Date(oggi.getTime() + 7 * 86_400_000);
+    const q = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "QUIZ", da, a }));
+    expect(q.ok).toBe(true);
+    if (!q.ok) return;
+    expect(q.valore).toHaveLength(3);
+    expect(new Set(q.valore.map((g) => g.finestra)).size).toBe(3);
+    expect(q.valore.every((g) => /^\d{2}\/\d{2}\/\d{4}–\d{2}\/\d{2}\/\d{4}$/.test(g.finestra ?? ""))).toBe(true);
+    expect(q.passi).toContain("2: 3 gruppi in 3 finestre");
+    // Mai la frase dei 7 giorni: ogni finestra sta nel limite.
+    expect(q.passi.join("\n")).not.toMatch(/7 giorni/);
+    const g = await eseguiFlussoBot(s, "situazione", (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da, a }));
+    expect(g.ok && g.valore).toEqual([]);
+    expect(g.passi.filter((p) => /nessun risultato/.test(p))).toHaveLength(3);
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[VERO 30/12] la frase «il range… non può superare 7 giorni» → esito noto «finestra-troppo-lunga», niente escalation né file", async () => {
+    const { s } = await setup({ bot: { situazioneRangeSempre: true } });
+    const cartella = fs.mkdtempSync(path.join(os.tmpdir(), "esc-"));
+    const oggi = new Date();
+    const r = await eseguiFlussoBot(
+      s,
+      "situazione",
+      (ctx) => situazioneCandidati(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: new Date(oggi.getTime() - 3 * 86_400_000), a: new Date(oggi.getTime() + 3 * 86_400_000) }),
+      { cartellaEscalation: cartella },
+    );
+    expect(!r.ok && [r.tipo, r.azione, r.escalation]).toEqual(["finestra-troppo-lunga", "errore-nostro", null]);
+    if (!r.ok) expect(r.errore).toMatch(/al massimo 7 giorni .*il range tra loro non può superare 7 giorni/);
+    expect(fs.readdirSync(cartella)).toEqual([]);
+  });
+
+  it("candidati di un gruppo PRENOTATI su più di 7 giorni → «finestra-troppo-lunga» prima di ogni clic", async () => {
+    const { f, s } = await setup();
+    const oggi = new Date();
+    const r = await eseguiFlussoBot(s, "situazione", (ctx) =>
+      candidatiDelGruppo(ctx, { statoCandidati: "PRENOTATI", tipoEsame: "QUIZ", da: new Date(oggi.getTime() - 7 * 86_400_000), a: new Date(oggi.getTime() + 7 * 86_400_000) }, 0),
+    );
+    expect(!r.ok && r.tipo).toBe("finestra-troppo-lunga");
+    expect(altriPost(f)).toEqual([]);
   });
 
   it.each([

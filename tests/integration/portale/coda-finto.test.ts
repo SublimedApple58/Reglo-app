@@ -10,6 +10,7 @@ import path from "path";
 
 import { createEsecutore, type MotivoAvviso } from "@/lib/portale/coda/esecutore";
 import { memoryInterruttore } from "@/lib/portale/coda/interruttore";
+import { eseguiLista, type VoceLista } from "@/lib/portale/coda/lista";
 import { memoryCodaRepo } from "@/lib/portale/coda/repo";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
 import { memoryStore } from "@/lib/portale/session";
@@ -200,5 +201,64 @@ describe("coda sul Portale finto", () => {
     expect([(await b.stato(o1.id)).stato, (await b.stato(o2.id)).stato]).toEqual(["fatta", "fatta"]);
     expect(b.sw.stato().stato).toBe("chiuso");
     expect(altriPost(b.f)).toEqual([]);
+  });
+
+  describe("lista di letture (Hiro 30/12): un'escalation salta la lettura, un 403 ferma tutto", () => {
+    const giorno = (n: number) => new Date(INIZIO.getTime() + n * 86_400_000).toISOString().slice(0, 10);
+    const lista = (b: Awaited<ReturnType<typeof setup>>, voci: VoceLista[]) =>
+      eseguiLista(voci, {
+        accoda: async (v) => (await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: v.tipo, parametri: v.parametri })).op,
+        leggi: (id) => b.repo.trova(id),
+        // Un giro della coda ogni 6 minuti, come il worker sul vero.
+        attendi: async () => {
+          b.avanti(6 * MIN);
+          await b.e.giro();
+        },
+        maxAttese: 5,
+      });
+    const logins = (f: PortaleFinto) => f.hits.filter((h) => h === LOGIN).length;
+
+    it("escalation sulla prima lettura → SALTATA; la dopo parte nella stessa sessione (UN login) e riesce", async () => {
+      const b = await setup({ bot: { situazionePrenotatiIgnota: true } });
+      const r = await lista(b, [
+        { tipo: "situazione-candidati", parametri: { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: giorno(-3), a: giorno(3) } },
+        { tipo: "verbali", parametri: { tipoEsame: "GUIDA", da: giorno(-7), a: giorno(0) } },
+      ]);
+      expect(r.fermata).toBeNull();
+      expect(r.risultati.map((x) => x.esito)).toEqual(["saltata", "fatta"]);
+      expect(r.risultati[0].perche).toMatch(/«escalation» \(famiglia D\)/);
+      expect(logins(b.f)).toBe(1);
+      expect(b.f.scritture).toEqual([]);
+    });
+
+    it("«finestra-troppo-lunga» (famiglia D) → saltata anche lei, la lista va avanti", async () => {
+      const b = await setup({ bot: { situazioneRangeSempre: true } });
+      const r = await lista(b, [
+        { tipo: "situazione-candidati", parametri: { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", da: giorno(-3), a: giorno(3) } },
+        { tipo: "verbali", parametri: { tipoEsame: "GUIDA", da: giorno(-7), a: giorno(0) } },
+      ]);
+      expect(r.risultati.map((x) => [x.esito, x.perche.includes("finestra-troppo-lunga")])).toEqual([["saltata", true], ["fatta", false]]);
+      expect(logins(b.f)).toBe(1);
+    });
+
+    it("403 a metà lista → STOP di tutto alla prima: nessun secondo tentativo, le letture dopo non partono", async () => {
+      const b = await setup();
+      const base = lista;
+      let n = 0;
+      // Il firewall si accende quando parte la seconda lettura (la sessione è già aperta: niente login lì).
+      const conBlocco = (voci: VoceLista[]) =>
+        base({ ...b, e: { ...b.e, accoda: async (r: Parameters<typeof b.e.accoda>[0]) => (++n === 2 && (await b.scenario({ firewallOra: true })), b.e.accoda(r)) } } as never, voci);
+      const r = await conBlocco([
+        { tipo: "pagamenti", parametri: { da: giorno(-3), a: giorno(0) } },
+        { tipo: "verbali", parametri: { tipoEsame: "GUIDA", da: giorno(-7), a: giorno(0) } },
+        { tipo: "situazione-candidati", parametri: { statoCandidati: "DA PRENOTARE", tipoEsame: "GUIDA" } },
+      ]);
+      expect(r.risultati.map((x) => x.esito)).toEqual(["fatta", "ferma-tutto", "non-partita"]);
+      expect(r.fermata).toMatch(/^verbali: riprogrammata dopo «blocco» \(famiglia B\)/);
+      const s2 = await b.repo.trova(r.risultati[1].opId!);
+      expect([s2!.tentativi, s2!.ultimaFamiglia]).toEqual([1, "B"]);
+      expect(logins(b.f)).toBe(1);
+      expect(b.f.scritture).toEqual([]);
+    });
   });
 });

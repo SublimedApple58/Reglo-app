@@ -162,6 +162,9 @@ export function piuGiorni(d: Date, giorni: number): Date {
  * I miei pagamenti accetta al massimo 7 giorni compresi gli estremi [VERO 24/12: 18→24 ok, 17→24 rifiutato].
  * Restituisce le finestre [da, a] che coprono l'intervallo, dalla più recente.
  */
+/** [VERO 30/12 13:46] Situazione Candidati PRENOTATI: «… il range tra loro non può superare 7 giorni.» (testo semplice). */
+export const RANGE_OLTRE_SETTE_GIORNI = /il range tra loro non pu(ò|o'|o) superare 7 giorni/i;
+
 export function finestreDiSetteGiorni(da: Date, a: Date): { da: Date; a: Date }[] {
   const out: { da: Date; a: Date }[] = [];
   let fine = a;
