@@ -20,6 +20,7 @@ Reports an instructor's completed driving hours, with the share worked **outside
   - **`keepInHours = false`** (default): `status → cancelled` → la guida esce anche dalle ore (le action filtrano solo `completed`/`checked_in`/`no_show`).
   - **`keepInHours = true`**: **stato invariato** (es. `completed`) → la guida **CONTINUA a contare** nelle ore dell'istruttore anche se è sparita dallo storico allievo e dall'agenda. Il conteggio ore filtra solo per `status`, **non** per `cancellationKind`, quindi non serve alcuna modifica qui. È una **asimmetria voluta**: fuori dallo storico allievo, dentro le ore istruttore (la guida è stata comunque svolta). Vedi `features/appointments.md`.
 - Authorization mirrors the legacy action: instructor sees own; owner/admin sees all (or a specific `instructorId`).
+- **Istruttori eliminati o disattivati (REG-1012, 30/12/2026)**: nella lista del titolare (nessun `instructorId`) entrano lo staff di oggi (attivo + membro come istruttore) **e** chiunque abbia ore nel periodo, anche se poi eliminato (`inactive`, `userId: null`) o disattivato. Filtro unico `ownerHoursInstructorsWhere` in `lib/autoscuole/instructor-hours-scope.ts` (stessi stati contati di qui, guide condivise comprese), usato da entrambe le action. Prima un istruttore eliminato a gennaio spariva anche dalle ore di dicembre. Test `tests/unit/autoscuole/instructor-removal.test.ts`.
 - **No DB migration.** Read-only over `AutoscuolaAppointment`.
 
 ## Ore di lezione teorica (categoria separata)

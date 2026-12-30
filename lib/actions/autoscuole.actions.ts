@@ -288,6 +288,7 @@ import { syncCaseExamDatesFor } from "@/lib/autoscuole/case-exam-sync";
 import { studentExamsOverview } from "@/lib/autoscuole/student-exams";
 import { notifyExamFailed } from "@/lib/autoscuole/exam-result-notifications";
 import { isTheoryEnabled, normalizeCompanyServices } from "@/lib/services";
+import { ownerHoursInstructorsWhere } from "@/lib/autoscuole/instructor-hours-scope";
 import {
   ANY_EXAM_TYPES,
   DRIVING_EXAM_TYPE,
@@ -15018,17 +15019,17 @@ export async function getInstructorDrivingHours(input: {
         targetInstructors = [instr];
       }
     } else if (isOwnerOrAdmin) {
+      // REG-1012: anche chi è stato eliminato o disattivato, se ha ore nel periodo.
+      const weekFrom = new Date(input.weekStart + "T00:00:00Z");
+      const monthFrom = new Date((input.monthStart ?? input.weekStart.slice(0, 7) + "-01") + "T00:00:00Z");
+      const monthTo = new Date(monthFrom);
+      monthTo.setUTCMonth(monthTo.getUTCMonth() + 1);
       targetInstructors = await prisma.autoscuolaInstructor.findMany({
-        where: {
+        where: ownerHoursInstructorsWhere({
           companyId,
-          status: "active",
-          userId: { not: null },
-          user: {
-            companyMembers: {
-              some: { companyId, autoscuolaRole: { in: ["INSTRUCTOR", "INSTRUCTOR_OWNER"] } },
-            },
-          },
-        },
+          start: new Date(Math.min(weekFrom.getTime(), monthFrom.getTime())),
+          end: new Date(Math.max(weekFrom.getTime() + 7 * DAY_MS, monthTo.getTime())),
+        }),
         select: { id: true, name: true, settings: true },
         orderBy: { name: "asc" },
       });
@@ -15437,17 +15438,13 @@ export async function getInstructorDrivingHoursRange(input: {
         targetInstructors = [instr];
       }
     } else if (isOwnerOrAdmin) {
+      // REG-1012: anche chi è stato eliminato o disattivato, se ha ore nel periodo.
       targetInstructors = await prisma.autoscuolaInstructor.findMany({
-        where: {
+        where: ownerHoursInstructorsWhere({
           companyId,
-          status: "active",
-          userId: { not: null },
-          user: {
-            companyMembers: {
-              some: { companyId, autoscuolaRole: { in: ["INSTRUCTOR", "INSTRUCTOR_OWNER"] } },
-            },
-          },
-        },
+          start: new Date(input.from + "T00:00:00Z"),
+          end: new Date(new Date(input.to + "T00:00:00Z").getTime() + DAY_MS),
+        }),
         select: { id: true, name: true, settings: true },
         orderBy: { name: "asc" },
       });

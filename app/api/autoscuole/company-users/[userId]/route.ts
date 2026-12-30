@@ -4,6 +4,10 @@ import { deleteUser, updateUser } from "@/lib/actions/user.actions";
 import { requireServiceAccess } from "@/lib/service-access";
 import { isOwnerMember } from "@/lib/autoscuole/access";
 import { formatError } from "@/lib/utils";
+import {
+  instructorRemovalAppointmentsWhere,
+  splitRemovalImpact,
+} from "@/lib/autoscuole/instructor-removal-impact";
 
 const ROLES = ["OWNER", "INSTRUCTOR_OWNER", "INSTRUCTOR"] as const;
 type StaffRole = (typeof ROLES)[number];
@@ -41,6 +45,32 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ us
     if (!user) return NextResponse.json({ success: false, message: "Utente non trovato." }, { status: 404 });
     const res = await updateUser({ id: userId, name: user.name, email: user.email, autoscuolaRole: role });
     return NextResponse.json(res, { status: res.success ? 200 : 400 });
+  } catch (error) {
+    return NextResponse.json({ success: false, message: formatError(error) }, { status: 400 });
+  }
+}
+
+/**
+ * REG-1012: cosa annulla l'eliminazione di un istruttore (guide ed esami futuri),
+ * per dirlo nel dialogo «Eliminare …?» prima di confermare.
+ */
+export async function GET(_request: Request, { params }: { params: Promise<{ userId: string }> }) {
+  try {
+    const { userId } = await params;
+    const g = await guard(userId);
+    if ("error" in g) return NextResponse.json({ success: false, message: g.error }, { status: g.status });
+    const companyId = g.membership.companyId;
+    const instructor = await prisma.autoscuolaInstructor.findFirst({
+      where: { companyId, userId },
+      select: { id: true },
+    });
+    const rows = instructor
+      ? await prisma.autoscuolaAppointment.findMany({
+          where: instructorRemovalAppointmentsWhere(companyId, instructor.id),
+          select: { type: true },
+        })
+      : [];
+    return NextResponse.json({ success: true, data: splitRemovalImpact(rows.map((r) => r.type)) });
   } catch (error) {
     return NextResponse.json({ success: false, message: formatError(error) }, { status: 400 });
   }
