@@ -8,7 +8,7 @@
  * 1. avvisi al titolare «bloccata troppo a lungo» (una volta per operazione);
  * 2. fuori dall'orario del Portale (09:00–19:30, Roma) niente tentativi, letture di sfondo comprese;
  * 3. per ogni autoscuola al massimo UNA operazione pronta, le urgenti prima; niente se ne ha già una in
- *    corso, se l'ultima è partita da meno di `ritmoMs` (5 min sul vero) o se l'account è fermo per
+ *    corso, se l'ultima è partita da meno di `ritmoMs` (~1 min, decisione di Tiziano 30/12) o se l'account è fermo per
  *    credenziali da sistemare;
  * 4. l'esito decide: fatta, riprogrammata con le attese a scalare, ferma, da sistemare.
  *
@@ -168,7 +168,9 @@ export function createEsecutore(o: EsecutoreOpzioni) {
   const { repo } = o;
   const now = o.now ?? (() => new Date());
   const rnd = o.rnd ?? Math.random;
-  const ritmoMs = o.ritmoMs ?? 5 * 60_000;
+  // Pausa fra due letture della stessa autoscuola: ~1 minuto (Tiziano, 30/12). La protezione contro il 403 sono
+  // i clic distanziati dentro ogni lettura (`ritmoUmano`, 2–6 s), non i minuti fra una lettura e l'altra.
+  const ritmoMs = o.ritmoMs ?? 60_000;
   const durataMaxMs = o.durataMaxMs ?? DURATA_MAX_TENTATIVO_MS;
   const log = o.log ?? (() => undefined);
   /** Tentativi chiusi negli ultimi 15 min (in memoria: dopo un riavvio la finestra riparte vuota). */
@@ -603,7 +605,7 @@ export function createEsecutore(o: EsecutoreOpzioni) {
     }
     const companyId = s.colpite[s.turno % s.colpite.length];
     const ultimo = await ultimoAccesso(companyId);
-    if (ultimo && t.getTime() - ultimo < ritmoMs) return s; // anche la prova rispetta i 5 min
+    if (ultimo && t.getTime() - ultimo < ritmoMs) return s; // anche la prova rispetta la pausa fra le letture
     ultimaProva.set(companyId, t.getTime());
     const prova = { id: `prova-${companyId}`, companyId, natura: "lettura", tipo: "servizi", parametri: null, tentativi: 2 } as unknown as Operazione;
     let esito: EsitoTentativo;

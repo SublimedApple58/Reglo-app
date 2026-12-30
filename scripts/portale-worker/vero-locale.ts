@@ -52,8 +52,8 @@ async function main() {
     PORTALE_SESSION_DIR: path.join(os.homedir(), ".reglo-portale", "sessioni-coda"),
     PORTALE_SESSION_KEY: crypto.randomBytes(32).toString("base64"),
     PORTALE_CODA: "on",
-    // Ritmo del vero: un giro ogni 6 minuti (5–10 min); l'esecutore tiene comunque 5 min fra due tentativi.
-    PORTALE_CODA_GIRO_SEC: process.env.PORTALE_CODA_GIRO_SEC ?? "360",
+    // Pausa fra le letture ~1 minuto (Tiziano, 30/12): un giro al minuto; l'esecutore tiene ~1 min fra due tentativi.
+    PORTALE_CODA_GIRO_SEC: process.env.PORTALE_CODA_GIRO_SEC ?? "60",
   };
   // Regola di oggi (Tiziano, 29/12): al 403 si ferma TUTTO, senza il nuovo tentativo a 5 min che la coda
   // farebbe per la famiglia B. Il worker si chiude, il blocco `niente-login` torna al suo posto.
