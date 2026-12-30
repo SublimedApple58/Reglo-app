@@ -99,10 +99,10 @@ export function WaitingRoom() {
                 </p>
               </div>
             </div>
-            <div>
-              <div className={cx(a.qrCard, s.enter)} style={{ ["--i" as string]: 1 }}>
+            <div className={l.qrCol}>
+              <div className={cx(a.qrCard, l.qrHug, s.enter)} style={{ ["--i" as string]: 1 }}>
                 <div className={l.qrBox}>
-                  {url ? <QRCodeSVG value={url} size={300} level="M" marginSize={0} /> : null}
+                  {url ? <QRCodeSVG value={url} size={250} level="M" marginSize={0} /> : null}
                 </div>
               </div>
               {/* Senza fotocamera si scrive il codice nell'app (Tiziano 29/12/2026): ruota col QR, stessa finestra. */}
