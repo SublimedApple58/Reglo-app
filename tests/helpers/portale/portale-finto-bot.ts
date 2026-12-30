@@ -42,6 +42,12 @@ export type BotFintoOpzioni = {
    * Situazione Candidati non trovata»]: un testo sconosciuto e una tabella con colonne diverse, con dati di persone.
    */
   situazionePrenotatiIgnota?: boolean;
+  /**
+   * Sessioni Approvate GUIDA [FINTO, forma del VERO 30/12 14:38]: tre sedute; la 1ª solo con candidati di altre
+   * autoscuole e senza la tabella dei turni riconoscibile («0 turni» sul vero), la 2ª con 0 prenotati, la 3ª
+   * con un nostro candidato.
+   */
+  seduteGuida?: boolean;
   /** Situazione Candidati PRENOTATI: risponde SEMPRE con la frase dei 7 giorni, anche entro i 7 giorni [FINTO]. */
   situazioneRangeSempre?: boolean;
   /** I Miei Pagamenti: dopo la ricerca né tabella né «nessun elemento…», ma una frase mai vista [FINTO]. */
@@ -238,11 +244,13 @@ function approvate(ctx: BotFintoCtx): BotFintoRisposta {
   let risultati = "";
   if (b?.has("action:Read_paging")) {
     const dataDa = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.dataDisponibiltaEsaminatore") ?? "";
-    const ok = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.indicatoreTipoProvaEsame") === "QUIZ" && /^\d\d\/\d\d\/\d{4}$/.test(dataDa);
+    const tipoS = b.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.indicatoreTipoProvaEsame");
+    const guida = tipoS === "GUIDA" && ctx.opzioni.seduteGuida === true;
+    const ok = (tipoS === "QUIZ" || guida) && /^\d\d\/\d\d\/\d{4}$/.test(dataDa);
     // [FINTO] Dal 01/02/2027 la ricerca trova 45 sedute e ne mostra 30 (forma displaytag su più pagine, MAI vista
     // sul vero): serve a provare che il bot non dà per buone le righe della prima pagina.
     const tante = dataDa === "01/02/2027";
-    const elenco = tante ? Array.from({ length: 30 }, () => APPROVATE[0]) : APPROVATE;
+    const elenco = guida ? SEDUTE_GUIDA : tante ? Array.from({ length: 30 }, () => APPROVATE[0]) : APPROVATE;
     // [VERO 28/12] sotto la tabella «20 elementi trovati.»
     const conteggio = tante
       ? `<span class="pagebanner">45 elementi trovati, visualizzati da 1 a 30.</span><span class="pagelinks">[Primo/Prec] <strong>1</strong>, <a href="#">2</a> [<a href="#">Succ</a>/<a href="#">Ultimo</a>]</span>`
@@ -257,8 +265,31 @@ function approvate(ctx: BotFintoCtx): BotFintoRisposta {
   return { status: 200, html: supe("Ricerca Sessioni Approvate - Conseguimento", `<form method="post" action="${SUPE_BOT.approvate}">${filtri}${invio("action:Read_paging", "Ricerca")}${invio("action:Read_clearSearch", "Annulla")}</form>${risultati}`) };
 }
 
+const SEDUTE_GUIDA = [
+  ["", "", "", "02/01/2027", "27/12/2026", "GUIDA", "M", "TO", "123", "1", "1", "1", "8", "7", "SEDE DI PROVA", "APPROVATA"],
+  ["", "", "", "03/01/2027", "28/12/2026", "GUIDA", "M", "TO", "123", "1", "1", "1", "8", "0", "SEDE DI PROVA", "APPROVATA"],
+  ["", "", "", "04/01/2027", "29/12/2026", "GUIDA", "P", "TO", "123", "1", "1", "1", "8", "2", "SEDE DI PROVA", "APPROVATA"],
+];
+
+const radioCand = (i: number) => `<input type="radio" name="disponibilitaSessioneEsameEPView.prenotazioneCandidatoEP.selectRowId" value="${i}">`;
+const INTESTAZIONI_CAND = ["Nr.", "Sel.", "Marca Operativa", "Patente", "Abilitazione", "Autoscuola", "Cognome", "Nome", "Lingua", "Supporto Audio", "Turno", "Esaminatore", "Ente", ""];
+
 function approvateDettaglio(ctx: BotFintoCtx): BotFintoRisposta {
-  if (ctx.body?.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova") !== "0") return { status: 200, html: supe("Errore", "<p>Selezionare un elemento</p>") };
+  const sel = ctx.body?.get("disponibilitaSessioneEsameEPView.disponibilitaSessioneEsameEPFrom.selectRowIdApprova");
+  if (ctx.opzioni.seduteGuida && sel !== undefined && sel !== null && ["0", "1", "2"].includes(sel)) {
+    // Altre autoscuole: Marca Operativa vuota. Turni in una tabella con intestazioni diverse [FINTO].
+    const altri = (n: number) => Array.from({ length: n }, (_, i) => [String(i + 1), radioCand(i), "", "", "", "TO9999", "ALTRA", "SCUOLA", "ITALIANO", "NO", "1", "ESAMINATORE UNO", "AUT", ""]);
+    const righeCand = sel === "2" ? [["1", radioCand(0), "99XX000001", "", "B", "TO0000", "ESEMPIO", "ALFA", "ITALIANO", "NO", "1", "ESAMINATORE UNO", "AUT", ""], ...altri(1)] : altri(sel === "0" ? 7 : 0);
+    const testataG = `<table>${riga("Tipo Esame", testo("a", "GUIDA", true))}${riga("Data Sess.", testo("c", SEDUTE_GUIDA[Number(sel)][3], true))}</table>`;
+    return {
+      status: 200,
+      html: supe(
+        "Dettaglio Sessioni Approvate - Conseguimento",
+        `<form method="post" action="${SUPE_BOT.approvateDettaglio}">${testataG}${tabella(["Nr. Turno", "Esaminatore Guida", "Orario"], [["1", "ESAMINATORE UNO", "09:00"]])}${tabella(INTESTAZIONI_CAND, righeCand)}${invio("action:Read_backSearch", "Indietro")}${invio("action:SelectCandidato_viewElementCandidato", "Dettaglio")}</form>`,
+      ),
+    };
+  }
+  if (sel !== "0") return { status: 200, html: supe("Errore", "<p>Selezionare un elemento</p>") };
   const testata = `<table>${riga("Tipo Esame", testo("a", "QUIZ", true))}${riga("Ufficio Prov.", testo("b", "TORINO", true))}${riga("Data Sess.", testo("c", "15/01/2027", true))}${riga("Data Limite Pren.", testo("d", "08/01/2027", true))}${riga("Località", testo("e", "SEDE DI PROVA", true))}${riga("Aula", testo("f", "1", true))}${riga("Capienza Aula", testo("h", "30", true))}${riga("Num. Esaminatori", testo("i", "1", true))}${riga("Num. Turni", testo("g", "5", true))}${riga("Tipo Seduta", testo("j", "Q", true))}${riga("Num. Domande", testo("k", "30", true))}${riga("Orario Inizio Primo Turno", testo("l", "08:30", true))}${riga("Giorni limite prenotazione", testo("m", "7", true))}${riga("Indicatore Conto", testo("n", "CONTO STATO", true))}</table>`;
   const turni = tabella(["Turno", "Esaminatore", "Ufficio Operativo", "OrarioInizio Turno", "Minuti turno", "Cod. Tipo Seduta", "Categorie Ammesse", "Desc. Specializzazione", "Num. Domande"], [["1", "ESAMINATORE UNO", "TO", "08:30", "30", "Q", "B", "", "30"], ["2", "ESAMINATORE UNO", "TO", "09:00", "30", "Q", "B", "", "30"]]);
   const cand = tabella(

@@ -43,15 +43,22 @@ export function decisioneDopo(op: Pick<Operazione, "stato" | "ultimoEsito" | "ul
   }
 }
 
-export type VoceLista = { tipo: string; parametri: Record<string, unknown> };
+export type VoceLista = {
+  tipo: string;
+  parametri: Record<string, unknown>;
+  /** La voce non parte se una lettura prima ha già scritto nel log una riga così (es. «nostro candidato trovato»). */
+  saltaSeNelLog?: string;
+};
 
-export type RisultatoVoce = { tipo: string; opId: string | null; esito: "fatta" | "saltata" | "ferma-tutto" | "non-partita"; perche: string };
+export type RisultatoVoce = { tipo: string; opId: string | null; esito: "fatta" | "saltata" | "ferma-tutto" | "non-partita" | "non-serve"; perche: string };
 
 export type DipendenzeLista = {
   accoda: (v: VoceLista) => Promise<{ id: string }>;
   leggi: (id: string) => Promise<Pick<Operazione, "stato" | "ultimoEsito" | "ultimaFamiglia" | "tentativi"> | null>;
   /** Aspetta prima di rileggere (sul vero: qualche secondo; nelle prove: fa girare la coda). */
   attendi: () => Promise<void>;
+  /** Le righe di log scritte dalle letture di questa lista (per `saltaSeNelLog`). */
+  righeDelLog?: () => Promise<string[]>;
   /** Controlli di sicurezza fra un'attesa e l'altra (worker vivo, disco, batteria): un testo = ferma tutto. */
   controlli?: () => Promise<string | null>;
   /** Quante attese al massimo per una lettura (sul vero 90 × 10 s = 15 min) prima di fermare tutto. */
@@ -68,6 +75,14 @@ export async function eseguiLista(voci: VoceLista[], d: DipendenzeLista): Promis
     if (fermata) {
       risultati.push({ tipo: v.tipo, opId: null, esito: "non-partita", perche: "lista fermata prima" });
       continue;
+    }
+    if (v.saltaSeNelLog && d.righeDelLog) {
+      const re = new RegExp(v.saltaSeNelLog, "i");
+      if ((await d.righeDelLog()).some((l) => re.test(l))) {
+        risultati.push({ tipo: v.tipo, opId: null, esito: "non-serve", perche: `già nel log: ${v.saltaSeNelLog}` });
+        log(`non serve: ${v.tipo} (${v.saltaSeNelLog} già nel log)`);
+        continue;
+      }
     }
     const { id } = await d.accoda(v);
     log(`in coda: ${v.tipo} ${id.slice(-8)}`);

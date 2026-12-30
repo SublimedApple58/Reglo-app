@@ -41,4 +41,24 @@ describe("eseguiLista", () => {
     const c = await eseguiLista([{ tipo: "x", parametri: {} }], { accoda: async () => ({ id: "id-x" }), leggi: async () => op("in-corso"), attendi: async () => undefined, controlli: async () => "batteria 12%", maxAttese: 3 });
     expect(c.fermata).toBe("x: batteria 12%");
   });
+
+  it("«saltaSeNelLog»: la voce non parte se la riga è già nel log", async () => {
+    const accodate: string[] = [];
+    const r = await eseguiLista(
+      [
+        { tipo: "a", parametri: {} },
+        { tipo: "b", parametri: {}, saltaSeNelLog: "nostro candidato trovato" },
+      ],
+      {
+        accoda: async (v) => (accodate.push(v.tipo), { id: `id-${v.tipo}` }),
+        leggi: async () => op("fatta", "ok", "E"),
+        attendi: async () => undefined,
+        righeDelLog: async () => ["… 2: nostro candidato trovato nella seduta 3 (1 nostri)"],
+        maxAttese: 2,
+      },
+    );
+    expect(accodate).toEqual(["a"]);
+    expect(r.risultati.map((x) => x.esito)).toEqual(["fatta", "non-serve"]);
+    expect(r.fermata).toBeNull();
+  });
 });

@@ -123,6 +123,8 @@ async function risultatiSituazione(ctx: BotCtx, passo: string): Promise<GruppoSi
     if (range) throw new BotStop("finestra-troppo-lunga", `${passo}: il Portale vuole al massimo 7 giorni («… ${range}»)`);
     throw new BotStop("escalation", "2: tabella di Situazione Candidati non trovata");
   }
+  // Solo le intestazioni (mai i valori): servono a copiare nel finto le colonne viste sul vero [30/12].
+  ctx.log(`${passo}: colonne «${t.headers.filter(Boolean).join(" | ")}»`);
   await altrePagine(ctx, "2 situazione");
   return righe(t).map((r, indice) => ({
     indice,
@@ -228,6 +230,8 @@ async function ricercaApprovate(ctx: BotCtx, f: FiltriSedute): Promise<SedutaApp
   await altrePagine(ctx, "2 sedute approvate");
   const rr = righe(t);
   await controllaConteggio(ctx, "2 sedute approvate", rr.length);
+  // Solo numeri: candidati prenotati per seduta, nell'ordine della pagina (per scegliere dove guardare).
+  ctx.log(`2 sedute approvate: candidati prenotati per seduta ${rr.map((r) => (/^\d+$/.test((r["Cand. Pren."] ?? "").trim()) ? (r["Cand. Pren."] ?? "").trim() : "?")).join(",")}`);
   return rr.map((r, indice) => ({
     indice,
     data: r["Data Ses."] ?? "",
@@ -276,6 +280,8 @@ export async function dettaglioSeduta(ctx: BotCtx, f: FiltriSedute, indice: numb
   const tt = tabellaCon(tabs, ["Turno", "Esaminatore", "Minuti turno"]);
   const tc = tabellaCon(tabs, ["Nr.", "Marca Operativa", "Cognome", "Turno"]);
   if (!tc) throw new BotStop("escalation", "2: elenco dei candidati della seduta non trovato");
+  // [VERO 30/12 14:38] seduta GUIDA con «0 turni»: la tabella dei turni non si è riconosciuta. Solo intestazioni nel log.
+  if (!tt) ctx.log(`2 dettaglio seduta: tabella dei turni non riconosciuta; intestazioni viste: ${tabs.map((x) => `«${x.headers.filter(Boolean).join(" | ")}»`).filter((x) => x !== "«»").join(" ")}`);
   await altrePagine(ctx, "2 candidati della seduta");
   const tutti = righe(tc);
   const nostri = tutti.filter((r) => (r["Marca Operativa"] ?? "").trim());
@@ -303,6 +309,28 @@ export async function dettaglioSeduta(ctx: BotCtx, f: FiltriSedute, indice: numb
   };
   ctx.log(`2: seduta con ${out.turni.length} turni, ${out.candidati.length} nostri candidati, ${out.altriCandidati} di altre autoscuole`);
   return out;
+}
+
+/**
+ * La prima seduta (da `da` in poi) con almeno un NOSTRO candidato, aprendo al massimo `max` dettagli [30/12, per
+ * il processo 4 sul vero]. Si saltano senza aprirle le sedute con «Cand. Pren.» = 0. Ogni dettaglio rifà la
+ * ricerca (strada nota, come `dettaglioSeduta`). Null se nel limite non c'è: nessuna escalation, è un dato.
+ */
+export async function primaSedutaConNostri(ctx: BotCtx, f: FiltriSedute, o: { da: number; max: number }): Promise<{ indice: number; seduta: DettaglioSeduta; aperte: number } | null> {
+  const sedute = await ricercaApprovate(ctx, f);
+  const daAprire = sedute.filter((s) => s.indice >= o.da && s.candidatiPrenotati.trim() !== "0").map((s) => s.indice).slice(0, o.max);
+  ctx.log(`2: sedute da aprire ${daAprire.length} (da ${o.da + 1}, al massimo ${o.max}, saltate quelle con 0 prenotati)`);
+  let aperte = 0;
+  for (const i of daAprire) {
+    const d = await dettaglioSeduta(ctx, f, i);
+    aperte++;
+    if (d.candidati.length) {
+      ctx.log(`2: nostro candidato trovato nella seduta ${i + 1} (${d.candidati.length} nostri)`);
+      return { indice: i, seduta: d, aperte };
+    }
+  }
+  ctx.log(`2: nessun nostro candidato nelle ${aperte} sedute aperte`);
+  return null;
 }
 
 // ------------------------------------------------------------------ Pren. Esame da Candidato

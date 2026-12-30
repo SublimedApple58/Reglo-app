@@ -15,7 +15,7 @@ import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
 import { mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
-import { candidatoPrenotazione, dettaglioSeduta, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
+import { candidatoPrenotazione, dettaglioSeduta, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
 import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { BotStop, type BotCtx } from "@/lib/portale/bot/pagina";
 import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
@@ -82,20 +82,35 @@ export const LETTURE: Record<string, Lettura> = {
     flusso: "candidato",
     prepara: (p) => {
       const f = { tipoEsame: tipoEsame(p), da: data(p, "da"), a: data(p, "a") };
-      const iSeduta = posizione(p, "seduta");
+      // `seduta`: una posizione, oppure "auto" = la prima seduta con un nostro candidato da `daSeduta` in poi,
+      // aprendo al massimo `maxSedute` dettagli (1–6: dentro il tempo massimo di un tentativo).
+      const auto = p.seduta === "auto";
+      const iSeduta = auto ? null : posizione(p, "seduta");
+      const daSeduta = auto && p.daSeduta !== undefined ? posizione(p, "daSeduta") : 0;
+      const maxSedute = auto && p.maxSedute !== undefined ? posizione(p, "maxSedute") : 4;
+      if (auto && (maxSedute < 1 || maxSedute > 6)) throw new ParametriNonValidi("parametro «maxSedute» non valido");
       const iCandidato = posizione(p, "candidato");
       const processo4 = p.processo4 === true;
       return async (ctx) => {
-        const d = await dettaglioSeduta(ctx, f, iSeduta);
+        let d: Awaited<ReturnType<typeof dettaglioSeduta>>;
+        let seduta: number | null = iSeduta;
+        if (auto) {
+          const t = await primaSedutaConNostri(ctx, f, { da: daSeduta, max: maxSedute });
+          if (!t) return { seduta: null, nostri: 0, trovato: false, prenotazione: null, esercitazioni: null };
+          d = t.seduta;
+          seduta = t.indice;
+        } else d = await dettaglioSeduta(ctx, f, iSeduta!);
         const c = d.candidati[iCandidato];
         if (!c) {
           ctx.log(`2: nessun nostro candidato in posizione ${iCandidato + 1} (${d.candidati.length} nostri)`);
-          return { nostri: d.candidati.length, trovato: false, prenotazione: null, esercitazioni: null };
+          return { seduta, nostri: d.candidati.length, trovato: false, prenotazione: null, esercitazioni: null };
         }
         if (!c.marcaOperativa) throw new BotStop("escalation", "2: nostro candidato senza Marca Operativa (mai visto sul vero)");
         const pr = await candidatoPrenotazione(ctx, { marcaOperativa: c.marcaOperativa });
         const es = processo4 ? await esercitazioniGuida(ctx, { cognome: c.cognome, marcaOperativa: c.marcaOperativa }) : null;
+        ctx.log(`2: prenotazione ${pr ? `stato ${pr.stato ?? "-"}` : "non trovata"}${es ? `, esercitazioni ${es.length}` : ""}`);
         return {
+          seduta,
           nostri: d.candidati.length,
           trovato: true,
           prenotazione: pr ? { stato: pr.stato, nuovaPrenotazione: pr.nuovaPrenotazione, dettaglioPrenotazione: pr.dettaglioPrenotazione } : null,

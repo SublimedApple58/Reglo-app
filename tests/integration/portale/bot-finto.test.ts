@@ -331,12 +331,35 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(d.ok).toBe(true);
     const log: string[] = [];
     const c = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: 0, candidato: 0, processo4: true }, { log: (l) => log.push(l) });
-    expect(c).toEqual({ ok: true, valore: { nostri: 1, trovato: true, prenotazione: expect.objectContaining({ stato: "APPROVATA" }), esercitazioni: 0 } });
+    expect(c).toEqual({ ok: true, valore: { seduta: 0, nostri: 1, trovato: true, prenotazione: expect.objectContaining({ stato: "APPROVATA" }), esercitazioni: 0 } });
     expect(JSON.stringify([log, c])).not.toMatch(/ESEMPIO|ALFA|99XX000001|XMPLFA/);
     const nessuno = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: 0, candidato: 3 });
-    expect(nessuno).toEqual({ ok: true, valore: { nostri: 1, trovato: false, prenotazione: null, esercitazioni: null } });
+    expect(nessuno).toEqual({ ok: true, valore: { seduta: 0, nostri: 1, trovato: false, prenotazione: null, esercitazioni: null } });
     const male = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: "0", candidato: 0 });
     expect(male).toEqual({ ok: false, codice: "vietato", errore: "parametro «seduta» non valido" });
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[30/12] candidato-seduta «auto»: salta la seduta con 0 prenotati, apre quella con soli altri, si ferma alla prima con un nostro; processo 4; solo numeri nel log", async () => {
+    const { f, s } = await setup({ bot: { seduteGuida: true } });
+    const filtri = { tipoEsame: "GUIDA", da: "2026-12-30T10:00:00Z", a: "2027-01-05T10:00:00Z" };
+    const log: string[] = [];
+    const c = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: "auto", candidato: 0, processo4: true }, { log: (l) => log.push(l) });
+    expect(c).toEqual({ ok: true, valore: { seduta: 2, nostri: 1, trovato: true, prenotazione: expect.objectContaining({ stato: "APPROVATA" }), esercitazioni: 0 } });
+    expect(log).toContain("2 sedute approvate: candidati prenotati per seduta 7,0,2");
+    expect(log).toContain("2: sedute da aprire 2 (da 1, al massimo 4, saltate quelle con 0 prenotati)");
+    expect(log).toContain("2: seduta con 0 turni, 0 nostri candidati, 7 di altre autoscuole");
+    expect(log).toContain("2 dettaglio seduta: tabella dei turni non riconosciuta; intestazioni viste: «Nr. Turno | Esaminatore Guida | Orario» «Nr. | Sel. | Marca Operativa | Patente | Abilitazione | Autoscuola | Cognome | Nome | Lingua | Supporto Audio | Turno | Esaminatore | Ente»");
+    expect(log).toContain("2: nostro candidato trovato nella seduta 3 (1 nostri)");
+    expect(log).toContain("2: prenotazione stato APPROVATA, esercitazioni 0");
+    // Due dettagli aperti (la seduta con 0 prenotati no), ognuno dopo la sua ricerca.
+    expect(f.hits.filter((h) => h.startsWith("POST ") && /approvateDettaglio|Read_paging\.action/.test(h)).length).toBeGreaterThan(0);
+    expect(JSON.stringify([log, c])).not.toMatch(/ESEMPIO|ALFA|99XX000001|XMPLFA|ALTRA|SCUOLA/);
+    // Nel limite nessuna seduta con nostri → dato, non escalation.
+    const no = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: "auto", maxSedute: 1, candidato: 0 });
+    expect(no).toEqual({ ok: true, valore: { seduta: null, nostri: 0, trovato: false, prenotazione: null, esercitazioni: null } });
+    const fuori = await eseguiLettura(s, "candidato-seduta", { ...filtri, seduta: "auto", maxSedute: 9, candidato: 0 });
+    expect(fuori).toEqual({ ok: false, codice: "vietato", errore: "parametro «maxSedute» non valido" });
     expect(f.scritture).toEqual([]);
   });
 

@@ -11,6 +11,9 @@
  * `niente-login` spetta a chi lo lancia (sempre, anche a fine lista).
  */
 import { execFileSync } from "child_process";
+import fs from "fs";
+import os from "os";
+import path from "path";
 
 import { PrismaClient } from "@prisma/client";
 
@@ -46,6 +49,14 @@ async function main() {
   const companyId = cred.find((c) => c.companyId.startsWith(PILOTA))?.companyId;
   if (!companyId) throw new Error("Autoscuola pilota senza credenziali.");
   const repo = prismaCodaRepo(prisma as never);
+  // Le righe del log del worker scritte da quando parte la lista (per `saltaSeNelLog`).
+  const fileLog = path.join(os.homedir(), ".reglo-portale", "coda-vero-3012.log");
+  const inizio = fs.existsSync(fileLog) ? fs.statSync(fileLog).size : 0;
+  const righeDelLog = async () => {
+    if (!fs.existsSync(fileLog)) return [];
+    const buf = fs.readFileSync(fileLog);
+    return buf.subarray(inizio).toString("utf8").split("\n");
+  };
   const esecutore = createEsecutore({
     repo,
     esegui: async () => {
@@ -57,6 +68,7 @@ async function main() {
     leggi: (id) => repo.trova(id),
     attendi: () => new Promise((ok) => setTimeout(ok, 10_000)),
     controlli,
+    righeDelLog,
     // 90 × 10 s = 15 minuti per lettura (il worker fa un giro ogni 6 minuti).
     maxAttese: 90,
     log: (l) => console.log(`${ora()} ${l}`),
