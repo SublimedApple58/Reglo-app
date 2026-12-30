@@ -57,6 +57,11 @@ export type LessonState = {
   topicSource: TopicSource | null;
   /** Quando è stato aperto il capitolo dell'argomento (ms). */
   topicSince: number | null;
+  /**
+   * Il tema aperto dentro il capitolo dell'argomento (`QuizTheoryTopic.slug`), dal segnale `POST chapter` dell'Aula.
+   * Facoltativo (stati nati prima del 30/12 non l'hanno); un cambio di capitolo lo azzera (`patchLessonState`).
+   */
+  topicThemeSlug?: string | null;
   startedAt: number;
   /** Ora d'inizio della lezione in agenda (ms): «Lezione delle 18:00», «18:00–19:30». */
   lessonStartsAt?: number;
@@ -273,6 +278,14 @@ export async function patchLessonState(
   if (!current) throw new Error("SESSION_NOT_FOUND");
   const rev = await redis.incr(k.rev(code));
   const next: LessonState = { ...current, ...patch, rev };
+  // Il tema vive dentro il capitolo: cambiato il capitolo, il tema di prima non vale più.
+  if (
+    patch.topicChapterId !== undefined &&
+    patch.topicChapterId !== current.topicChapterId &&
+    patch.topicThemeSlug === undefined
+  ) {
+    next.topicThemeSlug = null;
+  }
   const ttl = lessonTtlSeconds(next, now);
   await redis.set(k.state(code), next, { ex: ttl });
   await refreshTtl(code, next, ttl);

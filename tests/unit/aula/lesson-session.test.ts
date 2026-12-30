@@ -38,6 +38,8 @@ import {
   type AulaTeacher,
 } from "@/lib/aula/lesson-session";
 import { getLessonState, studentLessonCode, connectStudent } from "@/lib/aula/lesson-state";
+import { notifyLessonChanged } from "@/lib/aula/lesson-push";
+import { chapterSchema } from "@/lib/aula/lesson-schemas";
 
 const at = (hhmm: string, ss = "00") => new Date(`2026-12-29T${hhmm}:${ss}+01:00`);
 /** Sposta l'orologio (anche quello delle TTL del Redis finto) e restituisce l'istante. */
@@ -250,6 +252,67 @@ describe("argomento live", () => {
     await syncLessonFromAgenda(blockId, { chapterId: ch5 }, tick("17:05"));
     const s = await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterNumber: 3 }, tick("17:06"));
     expect(s.topic).toMatchObject({ number: 5, source: "chosen" });
+  });
+
+  it("il tema aperto: nuovo fa salire rev e manda l'aggiornamento; uguale o assente no; il cambio di capitolo lo azzera", async () => {
+    fdb.addTheme({ chapterId: ch3, slug: "curva-pericolosa", title: "Curva pericolosa" });
+    fdb.addTheme({ chapterId: ch3, slug: "strada-sdrucciolevole", title: "Strada sdrucciolevole" });
+    fdb.addTheme({ chapterId: ch5, slug: "direzione-obbligatoria", title: "Direzione obbligatoria" });
+    const notify = notifyLessonChanged as jest.Mock;
+    const { code } = await startLessonNow(luca, { endsAt: at("18:30"), requestId: rid() }, tick("17:00"));
+    const tab = "tab-aaaaaaaa";
+
+    // Capitolo e tema nello stesso segnale: una sola salita di rev, una sola push.
+    notify.mockClear();
+    const a = await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch3, topicSlug: "curva-pericolosa" }, tick("17:02"));
+    expect((await getLessonState(code))?.topicThemeSlug).toBe("curva-pericolosa");
+    expect(notify).toHaveBeenCalledTimes(1);
+
+    // Stesso tema, o tema assente (si torna al capitolo): niente cambia.
+    notify.mockClear();
+    const b = await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch3, topicSlug: "curva-pericolosa" }, tick("17:03"));
+    const c = await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch3 }, tick("17:04"));
+    expect([b.rev, c.rev]).toEqual([a.rev, a.rev]);
+    expect((await getLessonState(code))?.topicThemeSlug).toBe("curva-pericolosa");
+    expect(notify).not.toHaveBeenCalled();
+
+    // Tema nuovo nello stesso capitolo: rev sale, push.
+    const d = await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch3, topicSlug: "strada-sdrucciolevole" }, tick("17:05"));
+    expect(d.rev).toBeGreaterThan(a.rev);
+    expect((await getLessonState(code))?.topicThemeSlug).toBe("strada-sdrucciolevole");
+    expect(notify).toHaveBeenCalledTimes(1);
+
+    // Tema che non esiste: si ignora, il capitolo vale lo stesso.
+    const e = await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch3, topicSlug: "non-esiste" }, tick("17:06"));
+    expect(e.rev).toBe(d.rev);
+
+    // Cambio di capitolo senza tema: il tema di prima si azzera.
+    await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch5 }, tick("17:08"));
+    expect(await getLessonState(code)).toMatchObject({ topicChapterId: ch5, topicThemeSlug: null });
+
+    // Un tema del capitolo nuovo si riprende subito.
+    await signalLessonChapter(luca, code, { tabId: tab, chapterId: ch5, topicSlug: "direzione-obbligatoria" }, tick("17:09"));
+    expect((await getLessonState(code))?.topicThemeSlug).toBe("direzione-obbligatoria");
+  });
+
+  it("il tema conta solo se è del capitolo che è argomento (argomento scelto)", async () => {
+    fdb.addTheme({ chapterId: ch3, slug: "curva-pericolosa", title: "Curva pericolosa" });
+    fdb.addTheme({ chapterId: ch5, slug: "direzione-obbligatoria", title: "Direzione obbligatoria" });
+    const block = fdb.addBlock({ companyId: COMPANY, instructorId: lucaId, startsAt: at("17:00"), endsAt: at("18:00"), chapterId: ch3 });
+    const { code, blockId } = await startAgendaLesson(luca, { blockId: block.id as string, requestId: rid() }, tick("17:00"));
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch5, topicSlug: "direzione-obbligatoria" }, tick("17:02"));
+    expect((await getLessonState(code))?.topicThemeSlug ?? null).toBeNull();
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch3, topicSlug: "curva-pericolosa" }, tick("17:03"));
+    expect((await getLessonState(code))?.topicThemeSlug).toBe("curva-pericolosa");
+    await syncLessonFromAgenda(blockId, { chapterId: ch5 }, tick("17:05"));
+    expect(await getLessonState(code)).toMatchObject({ topicChapterId: ch5, topicThemeSlug: null });
+  });
+
+  it("la route accetta topicSlug (facoltativo) e resta compatibile senza", () => {
+    expect(chapterSchema.parse({ tabId: "tab-aaaaaaaa", chapterId: ch3, topicSlug: " curva-pericolosa " })).toMatchObject({
+      topicSlug: "curva-pericolosa",
+    });
+    expect(chapterSchema.parse({ tabId: "tab-aaaaaaaa", chapterNumber: 3 }).topicSlug).toBeUndefined();
   });
 
   it("capitolo che non esiste: CHAPTER_NOT_FOUND", async () => {

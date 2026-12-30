@@ -45,6 +45,7 @@ export function createFakeLessonDb() {
   const companies: Row[] = [];
   const users: Row[] = [];
   const quizSessions: Row[] = [];
+  const themes: Row[] = [];
 
   const withInstructor = (b: Row) => ({
     ...b,
@@ -113,6 +114,10 @@ export function createFakeLessonDb() {
       findUnique: async ({ where }: { where: Row }) => chapters.find((c) => matches(c, where)) ?? null,
       findMany: async ({ where }: { where: Row }) => chapters.filter((c) => matches(c, where)),
     },
+    quizTheoryTopic: {
+      findUnique: async ({ where }: { where: { chapterId_slug: Row } }) =>
+        themes.find((t) => matches(t, where.chapterId_slug)) ?? null,
+    },
     quizSession: {
       findMany: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)),
       count: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)).length,
@@ -177,6 +182,7 @@ export function createFakeLessonDb() {
     companies,
     users,
     quizSessions,
+    themes,
     addInstructor: (row: Row): Row & { id: string } => {
       const r = { id: uuid(), status: "active", color: null, ...row };
       instructors.push(r);
@@ -205,6 +211,12 @@ export function createFakeLessonDb() {
     addChapter: (row: Row): Row & { id: string } => {
       const r = { id: uuid(), ...row };
       chapters.push(r);
+      return r;
+    },
+    /** Un tema del capitolo (`QuizTheoryTopic`): `{ chapterId, slug, title }`. */
+    addTheme: (row: Row): Row & { id: string } => {
+      const r = { id: uuid(), ...row };
+      themes.push(r);
       return r;
     },
   };

@@ -38,6 +38,23 @@ export async function chapterByNumber(n: number): Promise<ChapterInfo | null> {
   return info;
 }
 
+export type ThemeInfo = { slug: string; title: string };
+/** Titoli dei temi per `capitolo:slug`: cambiano solo col backoffice, si tengono in memoria (anche i «non c'è»). */
+const themeCache = new Map<string, ThemeInfo | null>();
+
+/** Il tema `slug` del capitolo, o null se non esiste. Titolo di Reglo: è lo stesso per ogni autoscuola. */
+export async function themeBySlug(chapterId: string, slug: string): Promise<ThemeInfo | null> {
+  const key = `${chapterId}:${slug}`;
+  if (themeCache.has(key)) return themeCache.get(key) ?? null;
+  const row = await prisma.quizTheoryTopic.findUnique({
+    where: { chapterId_slug: { chapterId, slug } },
+    select: { slug: true, title: true },
+  });
+  const info = row ? { slug: row.slug, title: row.title.trim() } : null;
+  themeCache.set(key, info);
+  return info;
+}
+
 /** Senza argomento l'app mostra «Lezione di teoria» con la lavagna 3D (§5.15, §5.16). */
 export const NO_TOPIC_TITLE = "Lezione di teoria";
 /** Nome dell'icona 3D che l'app (e il widget della Live Activity) ha in bundle. */
@@ -50,6 +67,8 @@ export type TheoryLiveTopic = {
   title: string;
   icon: string;
   source: TopicSource;
+  /** Il tema aperto dentro il capitolo (dal 30/12, additivo): null se il docente non ne ha aperto uno. */
+  theme: ThemeInfo | null;
 };
 
 export type TheoryLive = {
@@ -69,8 +88,11 @@ export type TheoryLive = {
 export const theoryLiveRev = (state: Pick<LessonState, "code" | "rev">) => `${state.code}.${state.rev}`;
 
 export async function buildTheoryLive(state: LessonState): Promise<TheoryLive> {
-  const [chapter, quiz, instructor, joined] = await Promise.all([
+  const [chapter, theme, quiz, instructor, joined] = await Promise.all([
     state.topicChapterId ? chapterById(state.topicChapterId) : Promise.resolve(null),
+    state.topicChapterId && state.topicThemeSlug
+      ? themeBySlug(state.topicChapterId, state.topicThemeSlug).catch(() => null)
+      : Promise.resolve(null),
     state.quizCode ? getSession(state.quizCode) : Promise.resolve(null),
     state.instructorName
       ? Promise.resolve({ name: state.instructorName })
@@ -84,6 +106,7 @@ export async function buildTheoryLive(state: LessonState): Promise<TheoryLive> {
         title: chapter.title,
         icon: chapterIconName(chapter.number),
         source: state.topicSource ?? "live",
+        theme,
       }
     : null;
   return {

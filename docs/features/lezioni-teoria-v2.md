@@ -93,6 +93,19 @@ con `startsAt` nel payload (`delivery-log.ts` scrive ora `blockId` e i campi `ex
 `GET me/theory-live`: `quiz.joined` (facoltativo) = quanti sono nel quiz aperto (`countParticipants`, app e browser).
 Non cambia il `rev`: arriva con la prima risposta piena dopo un cambio di stato.
 
+**Tema live (30/12/2026, additivo).** `topic.theme: { slug, title } | null` in `GET me/theory-live` (e quindi nella
+risposta del check-in): il tema aperto dal docente dentro il capitolo dell'argomento. Il titolo della lezione
+(`title`) resta il capitolo. Da dove arriva:
+- Aula manda `topicSlug` facoltativo in `POST [code]/chapter` (`lessonApi.chapter`): dal percorso
+  (`/argomenti/N/temi/<slug>`, `/presenta/N?tema=<slug>`, `components/aula-v2/lesson/view-of.ts`) o, mentre si
+  presenta il capitolo intero, dalla sezione della slide (`Present.tsx` → `showTheme` del `LessonProvider`).
+- `signalLessonChapter` lo salva in `LessonState.topicThemeSlug` (Redis, niente colonna) solo se il tema esiste
+  (`themeBySlug`, `QuizTheoryTopic` per `chapterId+slug`, in cache) ed è del capitolo che è argomento (con
+  argomento scelto, un tema di un altro capitolo si ignora). Tema nuovo → sale `rev` + `notifyLessonChanged`; stesso
+  tema o tema assente → niente (tornare al capitolo non lo azzera).
+- Ogni cambio di `topicChapterId` (segnale, agenda, quiz su un capitolo) lo azzera, in `patchLessonState`.
+- Le push (Live Activity, Android) non portano il tema: partono al cambio e l'app rilegge `theory-live`.
+
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
 `DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,
