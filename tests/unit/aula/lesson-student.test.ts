@@ -198,8 +198,24 @@ describe("theory-live", () => {
       title: "Segnali di pericolo",
       icon: "chapter-3",
       source: "live",
+      theme: null,
     });
     expect(after.kind === "live" && after.live.title).toBe("Segnali di pericolo");
+  });
+
+  it("topic.theme: il tema aperto dal docente, { slug, title }; il cambio di capitolo lo riporta a null", async () => {
+    fdb.addTheme({ chapterId: ch3, slug: "curva-pericolosa", title: "Curva pericolosa " });
+    const { code, token } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch3, topicSlug: "curva-pericolosa" }, tick("17:02"));
+    const live = await myTheoryLive(null, at("17:02", "05"));
+    expect(live.kind === "live" && live.live.topic?.theme).toEqual({ slug: "curva-pericolosa", title: "Curva pericolosa" });
+    // Il titolo della lezione resta il capitolo: il tema è un dettaglio in più.
+    expect(live.kind === "live" && live.live.title).toBe("Segnali di pericolo");
+    const ch5 = fdb.addChapter({ chapterNumber: 5, description: "Segnali di obbligo" }).id as string;
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch5 }, tick("17:05"));
+    const after = await myTheoryLive(null, at("17:05", "05"));
+    expect(after.kind === "live" && after.live.topic).toMatchObject({ number: 5, theme: null });
   });
 
   it("«Esci dalla lezione»: si scollega, la presenza resta", async () => {

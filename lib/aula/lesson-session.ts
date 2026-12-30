@@ -59,7 +59,7 @@ import {
 import { ATTENDANCE_LEAD_MS, THEORY_LESSON_REASON, attendanceOpensAt } from "@/lib/autoscuole/theory-attendance";
 import { AUTOSCUOLE_CACHE_SEGMENTS, invalidateAutoscuoleCache } from "@/lib/autoscuole/cache";
 import { romeClock, romeDayRange } from "@/lib/autoscuole/rome-day";
-import { chapterById, chapterByNumber } from "@/lib/aula/lesson-live";
+import { chapterById, chapterByNumber, themeBySlug } from "@/lib/aula/lesson-live";
 import { loadLessonSummary, type LessonSummary } from "@/lib/aula/lesson-summary";
 import { countParticipants, endSession, getSession } from "@/lib/aula/live-state";
 import { saveAulaResultsToHistory } from "@/lib/aula/live-history";
@@ -647,12 +647,14 @@ export async function takeLessonConsole(teacher: AulaTeacher, code: string, tabI
 /**
  * Segnale del capitolo (`POST chapter`): aprire o presentare un capitolo, o un quiz su quel solo capitolo.
  * Con `topicSource = chosen` cambia solo il tempo; altrimenti il capitolo diventa l'argomento live. `null` (uscita
- * dai capitoli) non azzera l'argomento.
+ * dai capitoli) non azzera l'argomento. `topicSlug` (dal 30/12): il tema aperto; se è nuovo e del capitolo
+ * dell'argomento diventa `topicThemeSlug` (sale `rev`, push). Senza tema quello di prima resta; il cambio di
+ * capitolo lo azzera.
  */
 export async function signalLessonChapter(
   teacher: AulaTeacher,
   code: string,
-  input: { tabId: string; chapterId?: string | null; chapterNumber?: number | null },
+  input: { tabId: string; chapterId?: string | null; chapterNumber?: number | null; topicSlug?: string | null },
   now: Date,
 ) {
   let state = await loadRunning(teacher, code, now);
@@ -664,8 +666,19 @@ export async function signalLessonChapter(
   if (!chapter) throw new LessonError("CHAPTER_NOT_FOUND", 404);
   const t = now.getTime();
   await markChapterOpened(code, chapter.id, t, lessonTtlSeconds(state, t));
+  // Il tema conta solo se è del capitolo che resta argomento; uno sconosciuto si ignora (il capitolo vale lo stesso).
+  const theme = input.topicSlug ? await themeBySlug(chapter.id, input.topicSlug) : null;
+  const patch: Partial<LessonState> = {};
   if (state.topicSource !== "chosen" && state.topicChapterId !== chapter.id) {
-    state = await patchLessonState(code, { topicChapterId: chapter.id, topicSource: "live", topicSince: t }, t);
+    Object.assign(patch, { topicChapterId: chapter.id, topicSource: "live" as const, topicSince: t });
+  }
+  const topicAfter = patch.topicChapterId ?? state.topicChapterId;
+  const themeBefore = patch.topicChapterId ? null : (state.topicThemeSlug ?? null);
+  if (theme && topicAfter === chapter.id && theme.slug !== themeBefore) {
+    patch.topicThemeSlug = theme.slug;
+  }
+  if (Object.keys(patch).length) {
+    state = await patchLessonState(code, patch, t);
     notifyLessonChanged(code);
   }
   // `opened`: l'id del capitolo aperto, perché la console conti i secondi su quello (anche se l'argomento è scelto).

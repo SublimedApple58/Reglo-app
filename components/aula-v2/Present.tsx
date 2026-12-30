@@ -136,6 +136,14 @@ export function AulaPresent({
   }, [i]);
 
   const section = [...pres.sections].reverse().find((x) => i >= x.start) ?? null;
+  // Il tema proiettato va all'argomento live della lezione (l'app mostra il tema, non solo il capitolo).
+  const showTheme = lessonCtx?.showTheme;
+  const sectionSlug = section?.slug ?? null;
+  useEffect(() => {
+    if (!showTheme || pres.chapterNumber <= 0) return;
+    showTheme({ chapterNumber: pres.chapterNumber, slug: sectionSlug });
+  }, [showTheme, pres.chapterNumber, sectionSlug]);
+  useEffect(() => (showTheme ? () => showTheme(null) : undefined), [showTheme]);
   const slide = pres.slides[i];
   const slideSources = slide?.kind === "lesson" ? slide.sources : [];
 
