@@ -37,6 +37,8 @@ export type PortaleRuntimeOptions = {
    * cambia l'esito del tentativo (resta escalation, famiglia D).
    */
   onEscalation?: (op: Operazione, e: BotEscalation) => Promise<void>;
+  /** Dati della pratica per la lettura `pratica` (piano 022), sempre dentro l'autoscuola dell'operazione. */
+  datiPratica?: (companyId: string, caseId: string) => Promise<import("@/lib/portale/coda/pratica").DatiPratica | null>;
   /** Solo prove: opzioni in più della sessione (es. `portaleGiuRiprovaMs`). */
   sessione?: Partial<Pick<PortaleSessionOptions, "portaleGiuRiprovaMs" | "minLoginGapMs" | "staleAfterMs">>;
 };
@@ -176,6 +178,7 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
     if (o.riprendi) await session.riprendi(`tentativo ${op.tentativi} di ${op.tipo}`);
     return withPin(op.companyId, () =>
       eseguiLettura(session, op.tipo, op.parametri, {
+        datiPratica: opts.datiPratica ? (caseId) => opts.datiPratica!(op.companyId, caseId) : undefined,
         log: (l) => log(`[${op.companyId.slice(0, 8)}] ${l}`),
         onEscalation: opts.onEscalation
           ? (e) => opts.onEscalation!(op, e).catch(() => log(`[${op.companyId.slice(0, 8)}] escalation NON consegnata al backoffice (errore del DB)`))

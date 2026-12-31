@@ -112,7 +112,15 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
           await createEscalationBackoffice(prisma as never, (l) => log(`[coda] ${l}`))(op, e);
         }
       : undefined;
-  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log, datiScrittura, onEscalation });
+  // Lettura per pratica (piano 022): Marca Operativa e cognome dal DB al momento del tentativo.
+  const datiPratica =
+    codaOn && env.DATABASE_URL
+      ? async (companyId: string, caseId: string) => {
+          const [{ prisma }, { prismaDatiPratica }] = await Promise.all([import("@/db/prisma"), import("@/lib/portale/coda/pratica")]);
+          return prismaDatiPratica(prisma as never)(companyId, caseId);
+        }
+      : undefined;
+  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log, datiScrittura, onEscalation, datiPratica });
   const giroSec = env.PORTALE_CODA_GIRO_SEC ? Number(env.PORTALE_CODA_GIRO_SEC) : 60;
   if (codaOn && (!Number.isFinite(giroSec) || giroSec < 10 || giroSec > 3600)) throw new Error("PORTALE_CODA_GIRO_SEC non valida (secondi, da 10 a 3600).");
   let giri: { ferma: () => Promise<void> } | null = null;
@@ -130,6 +138,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
     ]);
     const { conRiprovaDb } = await import("@/lib/portale/coda/db-riprova");
     const { createRisultatiLetture } = await import("@/lib/portale/coda/risultati");
+    const { applicaPratica } = await import("@/lib/portale/coda/pratica");
     // Risultati delle letture salvati (piano 020): solo con PORTALE_APPLY_READING=1 (regola del 22/12).
     const risultati = createRisultatiLetture(prisma as never, { attivo: env.PORTALE_APPLY_READING === "1", log: (l) => log(`[coda] ${l}`) });
     // Avvisi al titolare solo nella campanella del Gestionale (piano 018 §5); un errore qui non ferma la coda.
@@ -147,6 +156,13 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
       onFatta: async (op, valore) => {
         if (op.submissionId) await allineaInvio(prisma as never, op, valore).catch(() => log(`[coda] ricevuta di ${op.id.slice(-8)} non scritta`));
         await risultati.salva(op, valore).catch(() => log(`[coda] risultato di ${op.tipo} ${op.id.slice(-8)} NON salvato (errore del DB)`));
+        // Lettura per pratica (piano 022): stato e foglio rosa sulla pratica, solo con PORTALE_APPLY_READING=1.
+        if (op.tipo === "pratica" && risultati.attivo) {
+          const caseId = typeof op.parametri?.caseId === "string" ? op.parametri.caseId : "";
+          await applicaPratica(prisma as never, { companyId: op.companyId, caseId, valore: valore as never, lettoAt: new Date(), attivo: true })
+            .then((e) => log(`[coda] pratica ${op.id.slice(-8)}: ${e}`))
+            .catch(() => log(`[coda] pratica ${op.id.slice(-8)} NON aggiornata (errore del DB)`));
+        }
         await avvisi.onFatta(op).catch(() => log(`[coda] notifica per ${op.id.slice(-8)} non scritta`));
       },
       credenzialiAggiornateAt: async (c) => {

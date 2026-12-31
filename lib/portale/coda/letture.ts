@@ -9,7 +9,8 @@
  * Non ancora in coda:
  * - «Aggiorna dal Portale» (`runPercorsoSuSessione`, endpoint `/lavori` del worker): il percorso non
  *   dà ancora un codice del catalogo, va prima allineato;
- * - la ricerca della pratica (servono codice fiscale o Marca Operativa nei parametri).
+ * La lettura `pratica` (piano 022) ha nei parametri solo l'id della pratica: Marca Operativa e cognome
+ * arrivano dal DB (`datiPratica`, solo dentro l'autoscuola dell'operazione) PRIMA di toccare la sessione.
  */
 import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
 import { iuvDisaggregati, mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
@@ -19,11 +20,14 @@ import { candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, primaSeduta
 import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { BotStop, type BotCtx } from "@/lib/portale/bot/pagina";
 import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
+import { letturaPratica, UUID, type LeggiDatiPratica } from "@/lib/portale/coda/pratica";
 import type { PortaleSession } from "@/lib/portale/session";
 
 type Parametri = Record<string, unknown>;
 /** `prepara` controlla i parametri PRIMA di toccare la sessione e dà il flusso da eseguire. */
-type Lettura = { flusso: string; prepara: (p: Parametri) => (ctx: BotCtx) => Promise<unknown> };
+type Flusso = (ctx: BotCtx) => Promise<unknown>;
+type Dipendenze = { datiPratica?: LeggiDatiPratica };
+type Lettura = { flusso: string; prepara: (p: Parametri, d?: Dipendenze) => Flusso | Promise<Flusso> };
 
 const TIPI_ESAME = ["QUIZ", "GUIDA", "ORALE", "SCRITTO"] as const;
 type TipoEsame = (typeof TIPI_ESAME)[number];
@@ -187,6 +191,24 @@ export const LETTURE: Record<string, Lettura> = {
       return (ctx) => mieiPagamenti(ctx, q);
     },
   },
+  /**
+   * Una pratica di Reglo (piano 022): P6 dettaglio, P3 prenotazione, P4 esercitazioni se il foglio rosa è
+   * emesso. Pratica di un'altra autoscuola, inesistente o senza Marca Operativa = errore nostro (chi accoda
+   * filtra prima): `vietato`, mai un tentativo.
+   */
+  pratica: {
+    flusso: "pratica",
+    prepara: async (p, d) => {
+      const caseId = typeof p.caseId === "string" ? p.caseId : "";
+      if (!UUID.test(caseId)) throw new ParametriNonValidi("parametro «caseId» non valido");
+      if (!d?.datiPratica) throw new ParametriNonValidi("lettura «pratica» senza accesso ai dati delle pratiche");
+      const dati = await d.datiPratica(caseId);
+      if (!dati) throw new ParametriNonValidi("pratica non trovata in questa autoscuola");
+      const marcaOperativa = dati.marcaOperativa;
+      if (!marcaOperativa) throw new ParametriNonValidi("pratica senza Marca Operativa");
+      return (ctx) => letturaPratica(ctx, { ...dati, marcaOperativa });
+    },
+  },
   /** PagoPA › IUV Disaggregati: solo la tabella che c'è subito (nessuna ricerca, nessun abbinamento). Hiro 31/12. */
   "iuv-disaggregati": { flusso: "pagamenti", prepara: () => (ctx) => iuvDisaggregati(ctx) },
 };
@@ -197,12 +219,12 @@ export const tipiLettura = () => Object.keys(LETTURE);
  * UN tentativo di una lettura sulla sessione dell'autoscuola. Il codice dell'esito è quello del bot;
  * parametri sbagliati o tipo sconosciuto = `vietato` (errore nostro, famiglia D: mai un nuovo tentativo).
  */
-export async function eseguiLettura(session: PortaleSession, tipo: string, parametri: Parametri | null, o: OpzioniBot = {}): Promise<EsitoTentativo> {
+export async function eseguiLettura(session: PortaleSession, tipo: string, parametri: Parametri | null, o: OpzioniBot & Dipendenze = {}): Promise<EsitoTentativo> {
   const l = Object.prototype.hasOwnProperty.call(LETTURE, tipo) ? LETTURE[tipo] : null;
   if (!l) return { ok: false, codice: "vietato", errore: `lettura sconosciuta: ${tipo}` };
-  let flusso: (ctx: BotCtx) => Promise<unknown>;
+  let flusso: Flusso;
   try {
-    flusso = l.prepara(parametri ?? {});
+    flusso = await l.prepara(parametri ?? {}, { datiPratica: o.datiPratica });
   } catch (e) {
     if (e instanceof ParametriNonValidi) return { ok: false, codice: "vietato", errore: e.message };
     throw e;

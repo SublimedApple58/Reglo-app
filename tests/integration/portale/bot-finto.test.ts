@@ -338,6 +338,38 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[piano 022] coda: lettura «pratica» con il solo id: P6 + P3 + P4, dati dal DB, niente nomi né codici nei passi", async () => {
+    const { f, s } = await setup();
+    const ID = "11111111-2222-4333-8444-555555555555";
+    const chiesti: string[] = [];
+    const datiPratica = async (caseId: string) => (chiesti.push(caseId), caseId === ID ? { marcaOperativa: "99XX000001", cognome: "ESEMPIO" } : null);
+    const log: string[] = [];
+    const r = await eseguiLettura(s, "pratica", { caseId: ID }, { datiPratica, log: (l) => log.push(l) });
+    expect(r).toEqual({
+      ok: true,
+      valore: {
+        trovata: true,
+        statoRichiesta: "ATTIVO",
+        foglioRosa: { codice: "FR0000001", emissione: "10/11/2026", scadenza: "10/11/2027" },
+        prenotazione: { stato: "APPROVATA", prenotabile: false },
+        esercitazioni: 0,
+      },
+    });
+    expect(chiesti).toEqual([ID]);
+    expect(JSON.stringify(log)).not.toMatch(/ESEMPIO|99XX000001|FR0000001/);
+    expect(f.scritture).toEqual([]);
+    // Pratica di un'altra autoscuola o senza Marca: errore nostro, nessun clic sul Portale.
+    const prima = f.hits.length;
+    expect(await eseguiLettura(s, "pratica", { caseId: "99999999-2222-4333-8444-555555555555" }, { datiPratica })).toMatchObject({ ok: false, codice: "vietato" });
+    expect(await eseguiLettura(s, "pratica", { caseId: ID }, { datiPratica: async () => ({ marcaOperativa: null, cognome: "X" }) })).toMatchObject({ ok: false, codice: "vietato" });
+    expect(await eseguiLettura(s, "pratica", { caseId: "non-un-id" }, { datiPratica })).toMatchObject({ ok: false, codice: "vietato" });
+    expect(await eseguiLettura(s, "pratica", { caseId: ID })).toMatchObject({ ok: false, codice: "vietato" });
+    expect(f.hits.length).toBe(prima);
+    // Marca che il Portale non conosce: «non trovata», senza P3 né P4.
+    const n = await eseguiLettura(s, "pratica", { caseId: ID }, { datiPratica: async () => ({ marcaOperativa: "99XX999999", cognome: "ESEMPIO" }) });
+    expect(n).toEqual({ ok: true, valore: { trovata: false, statoRichiesta: null, foglioRosa: null, prenotazione: null, esercitazioni: null } });
+  });
+
   it("[29/12] coda: dettaglio-seduta e candidato-seduta con processo 4, per posizione, nessun dato di persona nei passi né nell'esito", async () => {
     const { f, s } = await setup();
     const filtri = { tipoEsame: "QUIZ", da: "2027-01-10T10:00:00Z", a: "2027-01-17T10:00:00Z" };
