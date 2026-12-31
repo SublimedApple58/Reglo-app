@@ -256,6 +256,7 @@ import {
   getStudentsUnpaidTotals,
   type MemberBlockState,
 } from "@/lib/autoscuole/unpaid-auto-block";
+import { resolveStudentBookingPause } from "@/lib/autoscuole/student-booking-pause";
 import {
   blockUntilDateToInstant,
   bookingBlockStops,
@@ -2595,6 +2596,7 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
           : (m.bookingBlockReason as MemberBlockState["bookingBlockReason"]) ?? null,
         unpaidBlockClearedAtCount: m.unpaidBlockClearedAtCount ?? null,
         unpaidBlockClearedAtMinutes: m.unpaidBlockClearedAtMinutes ?? null,
+        unpaidAutoBlockExempt: m.unpaidAutoBlockExempt,
       });
       blockUntilMap.set(m.userId, expired ? null : m.bookingBlockUntil ?? null);
     }
@@ -3050,6 +3052,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
             null,
         unpaidBlockClearedAtCount: studentMembership.unpaidBlockClearedAtCount ?? null,
         unpaidBlockClearedAtMinutes: studentMembership.unpaidBlockClearedAtMinutes ?? null,
+        unpaidAutoBlockExempt: studentMembership.unpaidAutoBlockExempt,
       },
       unpaid,
       settings: autoBlockSettings,
@@ -3078,6 +3081,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
             ? studentMembership.bookingBlockUntil.toISOString()
             : null,
         weeklyBookingLimitExempt: studentMembership.weeklyBookingLimitExempt,
+        unpaidAutoBlockExempt: studentMembership.unpaidAutoBlockExempt,
         examPriorityOverride: studentMembership.examPriorityOverride,
         examPriorityActive: examPriorityInfo.active,
         examDate: examPriorityInfo.examDate,
@@ -13960,6 +13964,58 @@ export async function toggleWeeklyBookingLimitExempt(
     };
   } catch (error) {
     return { success: false, message: formatError(error) };
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Esenzione dal blocco automatico per pagamenti (Robatto, 31/12/2026)
+// ---------------------------------------------------------------------------
+
+const toggleUnpaidAutoBlockExemptSchema = z.object({
+  studentId: z.string().uuid(),
+  exempt: z.boolean(),
+});
+
+/**
+ * Il titolare esenta un singolo allievo (amici, familiari) dal blocco automatico
+ * per guide da pagare. Accesa: un blocco per debito già in corso si scioglie
+ * subito; spenta: l'allievo torna sotto la regola dell'autoscuola (se è sopra
+ * soglia si riblocca adesso). Il blocco manuale non cambia in nessun caso.
+ * Restituisce lo stato del blocco dopo il riallineamento.
+ */
+export async function toggleUnpaidAutoBlockExempt(
+  input: z.infer<typeof toggleUnpaidAutoBlockExemptSchema>,
+) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (membership.role !== "admin" && membership.autoscuolaRole !== "OWNER") {
+      return { success: false as const, message: "Operazione non consentita." };
+    }
+    const payload = toggleUnpaidAutoBlockExemptSchema.parse(input);
+    const companyId = membership.companyId;
+
+    const updated = await prisma.companyMember.updateMany({
+      where: { companyId, userId: payload.studentId, autoscuolaRole: "STUDENT" },
+      data: { unpaidAutoBlockExempt: payload.exempt },
+    });
+    if (!updated.count) {
+      return { success: false as const, message: "Allievo non trovato." };
+    }
+
+    // Stessa riconciliazione della prenotazione e della home allievo.
+    const pause = await resolveStudentBookingPause({ companyId, studentId: payload.studentId });
+    await invalidateAgendaAndPaymentsCache(companyId);
+
+    return {
+      success: true as const,
+      data: {
+        unpaidAutoBlockExempt: payload.exempt,
+        bookingBlocked: pause.paused,
+        bookingBlockReason: pause.reason,
+      },
+    };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
   }
 }
 

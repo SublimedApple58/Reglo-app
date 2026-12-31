@@ -53,6 +53,8 @@ export type Register = {
   bookingBlockReason?: "manual" | "unpaid_threshold" | null;
   bookingBlockUntil?: string | null;
   weeklyBookingLimitExempt?: boolean;
+  /** Esente dal blocco automatico per pagamenti (titolare). */
+  unpaidAutoBlockExempt?: boolean;
   examPriorityOverride?: boolean | null;
   examPriorityActive?: boolean;
   studentPhase?: Phase;
