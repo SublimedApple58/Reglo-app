@@ -23,7 +23,7 @@ describe("stato dell'ultima lettura", () => {
 
   it("letta: quando e prossimo giro (solo col giro acceso); mai letta", () => {
     const lettoAt = new Date("2026-12-31T08:12:00Z");
-    expect(statoLettura({ ...base, ops: [op({ updatedAt: lettoAt })], lettoAt })).toEqual({ tipo: "letta", testo: "Letti dal Portale oggi alle 9:12 · il prossimo giro domani alle 9:00" });
+    expect(statoLettura({ ...base, ops: [op({ updatedAt: lettoAt })], lettoAt })).toEqual({ tipo: "letta", testo: "Letti dal Portale oggi alle 9:12 · il prossimo giro domani alle 9:00", letti: "oggi alle 9:12" });
     expect(statoLettura({ ...base, giroAcceso: false, participio: "Lette", ops: [], lettoAt }).testo).toBe("Lette dal Portale oggi alle 9:12");
     expect(statoLettura({ ...base, ops: [], lettoAt: null }).tipo).toBe("mai");
   });
@@ -36,7 +36,7 @@ describe("stato dell'ultima lettura", () => {
       ora: new Date("2026-12-31T13:10:00Z"),
       lettoAt: new Date("2026-12-31T08:18:00Z"),
     });
-    expect(s).toEqual({ tipo: "non-riuscita", testo: "L'ultima lettura, oggi alle 14:03, non è riuscita: il Portale non rispondeva. Riproviamo noi alle 14:30." });
+    expect(s).toEqual({ tipo: "non-riuscita", testo: "L'ultima lettura, oggi alle 14:03, non è riuscita: il Portale non rispondeva. Riproviamo noi alle 14:30.", letti: "oggi alle 9:18" });
   });
 
   it("credenziali da sistemare; ferma senza lettura dopo = non riuscita; ferma ma letta dopo = letta", () => {

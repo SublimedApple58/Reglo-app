@@ -23,7 +23,7 @@ import { prefetchStudents } from "@/components/students-v2/students-cache";
 import { SettingsPageSkeleton } from "./settings-v2/PaneSkeleton";
 import { SkList, SkText } from "@/components/ui/skeleton-v2";
 import { StudentsPageSkeleton } from "@/components/students-v2/views";
-import { SeduteEsamePage } from "./portale/SeduteEsamePage";
+import { PortalePage } from "./portale/PortalePage";
 
 /** Pagine di prima e del consorzio, mentre arriva il codice: titolo e lo skeleton di tutte le liste. */
 function PageSkeleton() {
@@ -317,7 +317,7 @@ export function AutoscuoleTabsPage() {
       {activeTab === "settings" ? <AutoscuoleResourcesPage tabs={null} /> : null}
       {activeTab === "scuole" && consortium ? <ConsorzioSchoolsPage /> : null}
       {activeTab === "fatturazione" && consortium ? <ConsorzioBillingPage /> : null}
-      {activeTab === "sedute" ? <SeduteEsamePage /> : null}
+      {activeTab === "sedute" ? <PortalePage /> : null}
     </div>
   );
 }

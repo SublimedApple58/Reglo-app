@@ -3,9 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 
-import { Button } from "@/components/ui/button";
-import { useFeedbackToast } from "@/components/ui/feedback-toast";
-import { SkBar, SkBlock, SkeletonSwap } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
 import {
   filtraSedute,
   giornoIniziale,
@@ -45,36 +43,8 @@ const dayShort = (iso: string) => {
   return `${WD[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`;
 };
 
-let cache: SeduteData | null = null;
-
-/** Mette in coda una lettura sul worker; `null` = niente coda (worker assente, o lettura troppo ravvicinata). */
-async function accodaLettura(): Promise<string | null> {
-  const res = await fetch("/api/autoscuole/portale/aggiorna", { method: "POST", cache: "no-store" });
-  if (!res.ok) throw new Error("aggiorna");
-  const j = (await res.json()) as { data: { coda: boolean; id?: string } };
-  return j.data.coda && j.data.id ? j.data.id : null;
-}
-
-/**
- * Stato della lettura in coda: `true` = finita (bene o no), `false` = ancora in coda o in corso.
- * Solo lettura dello stato: la lettura la fa il worker, anche se questa pagina si chiude.
- */
-async function letturaFinita(id: string) {
-  const res = await fetch(`/api/autoscuole/portale/aggiorna/${id}`, { cache: "no-store" });
-  if (!res.ok) return true;
-  const j = (await res.json()) as { data: { finito: boolean } };
-  return j.data.finito;
-}
-/** Ogni quanto si guarda se la lettura chiesta è arrivata (solo mentre la pagina è aperta). */
-const GUARDA_OGNI_MS = 30_000;
-
-const load = () =>
-  fetch("/api/autoscuole/portale/sedute", { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((j: { data: SeduteData }) => (cache = j.data));
-
 /** Quando cambia la chiave, sfuma solo questo pezzo (240 ms in tutto), senza spostamenti né rimontaggi. */
-function Fade({ swapKey, children, className }: { swapKey: string; children: React.ReactNode; className?: string }) {
+export function Fade({ swapKey, children, className }: { swapKey: string; children: React.ReactNode; className?: string }) {
   const [current, setCurrent] = React.useState(swapKey);
   const [visible, setVisible] = React.useState(true);
   const frozen = React.useRef(children);
@@ -126,7 +96,7 @@ const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
     <path d={dir === "prev" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
   </svg>
 );
-const Refresh = () => (
+export const Refresh = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
     <path d="M20 11a8 8 0 1 0-2.3 5.7M20 5v6h-6" />
   </svg>
@@ -297,23 +267,40 @@ function Day({ iso, list, soloLiberi }: { iso: string; list: SedutaView[]; soloL
   );
 }
 
-export function SeduteEsamePage() {
-  const [data, setData] = React.useState<SeduteData | null>(cache);
-  const [refreshing, setRefreshing] = React.useState(false);
+/** Lo scheletro del corpo della vista (filtri e calendario), sotto la testata comune della pagina Portale. */
+export function SeduteScheletro() {
+  const m = new Date();
+  return (
+    <div>
+      <div className="mt-4 flex items-center gap-2 pb-1">
+        <SkBlock className="h-10 w-[153px]" />
+        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
+        <SkBlock className="h-10 w-[122px]" />
+        <span className="h-10 w-[71px] rounded-[var(--radius)] border border-[#ebebeb]" />
+        <span className="h-10 w-[72px] rounded-[var(--radius)] border border-[#ebebeb]" />
+      </div>
+      <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+        <Calendar month={new Date(m.getFullYear(), m.getMonth(), 1)} onMonth={() => undefined} days={null} selected={null} soloLiberi onSelect={() => undefined} />
+        <DaySkeleton />
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Il corpo di «Sedute d'esame» (piano 021: la testata con titolo, stato della lettura e «Aggiorna dal Portale»
+ * sta in `PortalePage`, comune alle tre viste): filtri, calendario e giorno scelto.
+ */
+export function SeduteVista({ data }: { data: SeduteData }) {
   const [filtro, setFiltro] = React.useState<SeduteFiltro>({ soloLiberi: true, tipo: "tutti" });
   const [selected, setSelected] = React.useState<string | null>(null);
   const [month, setMonth] = React.useState<Date | null>(null);
 
-  React.useEffect(() => {
-    if (!cache) load().then(setData).catch(() => setData({ readAt: null, sedute: [] }));
-  }, []);
-
-  const byType = React.useMemo(() => (data ? filtraSedute(data.sedute, { soloLiberi: false, tipo: filtro.tipo }) : []), [data, filtro.tipo]);
-  const days = React.useMemo(() => (data ? perGiorno(byType) : null), [data, byType]);
+  const byType = React.useMemo(() => filtraSedute(data.sedute, { soloLiberi: false, tipo: filtro.tipo }), [data, filtro.tipo]);
+  const days = React.useMemo(() => perGiorno(byType), [byType]);
 
   // Giorno e mese iniziali: il primo giorno con posti liberi.
   React.useEffect(() => {
-    if (!data) return;
     const visible = filtraSedute(data.sedute, filtro);
     if (selected && visible.some((s) => s.date === selected)) return;
     const first = giornoIniziale(visible.length ? visible : byType, toIso(new Date()));
@@ -325,137 +312,60 @@ export function SeduteEsamePage() {
   }, [data, filtro, byType, selected, month]);
 
   const shownMonth = month ?? new Date(new Date().getFullYear(), new Date().getMonth(), 1);
-  const ready = data !== null;
-  const empty = ready && data.sedute.length === 0;
-
-  const toast = useFeedbackToast();
-  const alive = React.useRef(true);
-  React.useEffect(() => () => void (alive.current = false), []);
-
-  // Regola fissa (Tiziano, 29/12): la coda non fa MAI aspettare. Con il worker la lettura va in coda,
-  // il bottone torna subito normale e una riga calma dice che i dati arrivano da soli; la pagina guarda
-  // lo stato ogni 30 s solo finché resta aperta (chiuderla non ferma niente). Senza worker si rilegge
-  // l'ultima lettura salvata.
-  const [chiesta, setChiesta] = React.useState<string | null>(null);
-  React.useEffect(() => {
-    if (!chiesta) return;
-    const t = setInterval(async () => {
-      try {
-        if (!(await letturaFinita(chiesta))) return;
-        const d = await load();
-        if (alive.current) {
-          setData(d);
-          setChiesta(null);
-        }
-      } catch {
-        /* si riguarda al giro dopo */
-      }
-    }, GUARDA_OGNI_MS);
-    return () => clearInterval(t);
-  }, [chiesta]);
-
-  const refresh = async () => {
-    setRefreshing(true);
-    try {
-      const id = await accodaLettura();
-      if (id) setChiesta(id);
-      else if (alive.current) setData(await load());
-    } catch {
-      toast.error({ description: "Il Portale non è raggiungibile ora." });
-    } finally {
-      if (alive.current) setRefreshing(false);
-    }
-  };
-
-  const dayList = selected && days ? (days.get(selected) ?? []) : [];
-
-  const title = <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-[#222] md:text-[32px]">Sedute d&apos;esame</h1>;
-
-  // Skeleton TOTALE (regola della web app): tutto ciò che dipende dai dati, filtri compresi,
-  // è fantasma finché non arrivano; poi entra tutto con una sola dissolvenza.
-  const skeleton = (
-    <div>
-      <div className="flex items-end justify-between gap-4 pt-6 md:pt-3">
-        {title}
-        <SkBlock className="h-12 w-[210px]" />
-      </div>
-      <div className="mt-6 flex items-center gap-2 pb-1">
-        <SkBlock className="h-10 w-[153px]" />
-        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
-        <SkBlock className="h-10 w-[122px]" />
-        <span className="h-10 w-[71px] rounded-[var(--radius)] border border-[#ebebeb]" />
-        <span className="h-10 w-[72px] rounded-[var(--radius)] border border-[#ebebeb]" />
-      </div>
-      <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
-        <Calendar month={shownMonth} onMonth={() => undefined} days={null} selected={null} soloLiberi onSelect={() => undefined} />
-        <DaySkeleton />
-      </div>
-    </div>
-  );
+  const empty = data.sedute.length === 0;
+  const dayList = selected ? (days.get(selected) ?? []) : [];
 
   return (
-    <div className="mx-auto w-full max-w-[1120px] px-4 pb-16 md:px-10">
-      <SkeletonSwap ready={ready} skeleton={skeleton} className="min-h-[760px]">
-        {ready ? (
-          <div>
-            <div className="flex items-end justify-between gap-4 pt-6 md:pt-3">
-              {title}
-              <Button variant="brand" onClick={refresh} loading={refreshing} disabled={Boolean(chiesta)} className="min-w-0">
-                <Refresh />
-                Aggiorna dal Portale
-              </Button>
-            </div>
-            {chiesta ? (
-              <p className="mt-2 text-[14px] leading-5 text-[#6a6a6a]" data-testid="sedute-aggiornamento-chiesto">
-                Aggiornamento chiesto: i dati arrivano qui da soli, puoi chiudere.
-              </p>
-            ) : null}
+    <div>
+      <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1">
+        <Pill on={filtro.soloLiberi} onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}>
+          {filtro.soloLiberi ? <Check /> : null}
+          Con posti liberi
+        </Pill>
+        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
+        <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
+          Tutti gli esami
+        </Pill>
+        <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
+          Guida
+        </Pill>
+        <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
+          Teoria
+        </Pill>
+      </div>
 
-            <div className="mt-6 flex items-center gap-2 overflow-x-auto pb-1">
-              <Pill on={filtro.soloLiberi} onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}>
-                {filtro.soloLiberi ? <Check /> : null}
-                Con posti liberi
-              </Pill>
-              <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
-              <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
-                Tutti gli esami
-              </Pill>
-              <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
-                Guida
-              </Pill>
-              <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
-                Teoria
-              </Pill>
-            </div>
+      {empty ? (
+        <VuotoPortale titolo="Ancora nessuna seduta" testo="Le sedute arrivano con la prossima lettura del Portale." />
+      ) : (
+        <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+          <Calendar
+            month={shownMonth}
+            onMonth={(delta) => setMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + delta, 1))}
+            days={days}
+            selected={selected}
+            soloLiberi={filtro.soloLiberi}
+            onSelect={setSelected}
+          />
+          {selected ? (
+            <Fade swapKey={`${selected}|${filtro.tipo}|${filtro.soloLiberi}`}>
+              <Day iso={selected} list={dayList} soloLiberi={filtro.soloLiberi} />
+            </Fade>
+          ) : (
+            <div />
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
 
-            {empty ? (
-              <div className="mx-auto mt-20 flex max-w-[420px] flex-col items-center text-center">
-                <Image src="/images/3d/esame-3d.png" alt="" width={96} height={96} className="size-24 object-contain" />
-                <h2 className="mt-5 text-[22px] font-semibold text-[#222]">Ancora nessuna seduta</h2>
-                <p className="mt-2 text-[16px] text-[#6a6a6a]">Le sedute arrivano con la prossima lettura del Portale.</p>
-              </div>
-            ) : (
-              <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
-                <Calendar
-                  month={shownMonth}
-                  onMonth={(delta) => setMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + delta, 1))}
-                  days={days}
-                  selected={selected}
-                  soloLiberi={filtro.soloLiberi}
-                  onSelect={setSelected}
-                />
-                {selected ? (
-                  <Fade swapKey={`${selected}|${filtro.tipo}|${filtro.soloLiberi}`}>
-                    <Day iso={selected} list={dayList} soloLiberi={filtro.soloLiberi} />
-                  </Fade>
-                ) : (
-                  <div />
-                )}
-              </div>
-            )}
-          </div>
-        ) : null}
-      </SkeletonSwap>
+/** Stato vuoto comune alle viste del Portale (nessuna lettura ancora). */
+export function VuotoPortale({ titolo, testo }: { titolo: string; testo: string }) {
+  return (
+    <div className="mx-auto mt-20 flex max-w-[420px] flex-col items-center text-center">
+      <Image src="/images/3d/esame-3d.png" alt="" width={96} height={96} className="size-24 object-contain" />
+      <h2 className="mt-5 text-[22px] font-semibold text-[#222]">{titolo}</h2>
+      <p className="mt-2 text-[16px] text-[#6a6a6a]">{testo}</p>
     </div>
   );
 }

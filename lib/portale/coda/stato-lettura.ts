@@ -20,6 +20,8 @@ export type StatoLettura = {
   /** `letta` · `in-corso` · `non-riuscita` · `credenziali` (serve il titolare) · `mai`. */
   tipo: "letta" | "in-corso" | "non-riuscita" | "credenziali" | "mai";
   testo: string;
+  /** Quando sono stati letti i dati che si vedono («oggi alle 9:18»), se ci sono. */
+  letti?: string | null;
 };
 
 const ATTIVE = ["in-coda", "in-corso", "da-verificare"];
@@ -59,6 +61,11 @@ export function prossimoGiro(ora: Date): string {
  * @param giroAcceso il giro programmato è acceso (allora si dice quando passa).
  */
 export function statoLettura(o: { ops: OpStato[]; lettoAt: Date | string | null; ora: Date; participio: string; giroAcceso: boolean }): StatoLettura {
+  const s = statoSenzaData(o);
+  return { ...s, letti: o.lettoAt ? quando(o.lettoAt, o.ora) : null };
+}
+
+function statoSenzaData(o: { ops: OpStato[]; lettoAt: Date | string | null; ora: Date; participio: string; giroAcceso: boolean }): StatoLettura {
   const ops = [...o.ops].sort((a, b) => d(b.updatedAt).getTime() - d(a.updatedAt).getTime());
   const attiva = ops.find((x) => ATTIVE.includes(x.stato));
   if (attiva) {
