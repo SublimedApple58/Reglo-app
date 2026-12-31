@@ -60,6 +60,9 @@ Ricognizioni del Portale vero: `~/Developer/reglo/plans/gestionale/ricognizione/
 - Mentre gira una sessione sul Portale vero: niente altri browser (prove col finto, e2e, catture); solo codice e unitari (Tiziano, 31/12).
 - Il blocco `~/.reglo-portale/niente-login` ferma i login automatici. I test si lanciano con `HOME=$(mktemp -d)`.
 
+## Codice per il browser
+- Un componente client non importa VALORI da `lib/portale` (anche una funzione pura tira dentro bot e Playwright, e il dev si rompe con «module not found»): solo `import type`, oppure file puri senza import di valori come `lib/portale/vista-allievo-situazione.ts`.
+
 ## Prove
 - Unitarie: `npx jest --config jest.unit.config.ts tests/unit/portale`.
 - Finto: `HOME=$(mktemp -d) PLAYWRIGHT_BROWSERS_PATH=~/Library/Caches/ms-playwright npx jest --config jest.integration.config.ts tests/integration/portale/bot-finto.test.ts`. Una suite col browser alla volta.
