@@ -40,7 +40,7 @@ const AMMESSI: Record<string, number> = {
   // Chiavi dei KPI del backoffice (dominio a sé, non il tipo d'appuntamento).
   "lib/backoffice/kpi-math.ts": 2,
   // Interfaccia web (agenda, scheda allievo, consorzio, demo).
-  "components/agenda-v3/AgendaV3Page.tsx": 6,
+  "components/agenda-v3/AgendaV3Page.tsx": 7,
   "components/agenda-v3/DetailPanel.tsx": 1,
   "components/agenda-v3/Grid.tsx": 2,
   "components/agenda-v3/MovePanel.tsx": 3,
@@ -61,7 +61,13 @@ const AMMESSI: Record<string, number> = {
   "components/pages/Consorzio/ConsorzioStudentDrawer.tsx": 1,
   "components/pages/Consorzio/PricingApplyDialog.tsx": 1,
   "components/pages/QuizStats/QuizStudentStatsPage.tsx": 1,
-  "components/students-v2/dialog/StudentDialog.tsx": 2,
+  "components/students-v2/dialog/StudentDialog.tsx": 3,
+  // REG-882 piano 023: il tipo di pannello «esame» di «Nuovo esame» (guida o teoria si sceglie dentro, in
+  // «Che esame») e la chiave `esame` della vista del Portale; non sono tipi d'appuntamento.
+  "components/students-v2/StudentsV2Page.tsx": 1,
+  "lib/portale/vista-allievo.ts": 1,
+  // REG-1012: testo «1 esame» del dialogo che elimina un istruttore.
+  "lib/autoscuole/instructor-removal-impact.ts": 1,
 };
 
 const elenca = (dir: string): string[] => {

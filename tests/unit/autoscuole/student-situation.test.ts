@@ -99,9 +99,10 @@ describe("il punto della situazione dell'allievo", () => {
     expect(run({ ...all, manualBlock: false }).hero?.kind).toBe("exam");
     expect(run({ ...all, manualBlock: false, hasNextExam: false }).hero?.kind).toBe("exam-outcome");
     expect(run({ examReady: true }).hero).toEqual({ kind: "ready", action: "book-exam" });
-    // da pronto si può togliere, dai Prossimi passi
-    expect(run({ examReady: true }).steps).toContainEqual({ kind: "ready-on", action: "unready" });
-    expect(kinds(run({ examReady: true, manualBlock: true }))).not.toContain("ready-on");
+    // col Gestionale da pronto si può togliere, dai Prossimi passi; spento come prima
+    expect(run({ examReady: true, readyByHand: true }).steps).toContainEqual({ kind: "ready-on", action: "unready" });
+    expect(kinds(run({ examReady: true }))).not.toContain("ready-on");
+    expect(kinds(run({ examReady: true, readyByHand: true, manualBlock: true }))).not.toContain("ready-on");
     expect(run({ hasUpcoming: true }).hero).toEqual({ kind: "lesson", action: "book" });
     expect(run({}).hero).toEqual({ kind: "no-lesson", action: "book" });
     expect(run(all).drives).toBe(true);
@@ -119,10 +120,11 @@ describe("il punto della situazione dell'allievo", () => {
     expect(kinds(run({ phase: "TEORIA", hasSeat: true, manualBlock: true }))).toContain("blocked");
   });
 
-  it("«Segna pronto» solo a ore finite", () => {
-    // «Segna pronto» sempre: è un flag a mano (Tiziano 31/12, piano 023)
-    expect(run({}).steps).toEqual([{ kind: "ready", action: "ready" }]);
+  it("«Segna pronto» solo a ore finite (col Gestionale sempre)", () => {
+    expect(run({}).steps).toEqual([{ kind: "ready", action: null }]);
     expect(run({ hoursDone: true }).steps).toEqual([{ kind: "ready", action: "ready" }]);
+    // col Gestionale «Segna pronto» sempre: è un flag a mano (Tiziano 31/12, piano 023)
+    expect(run({ readyByHand: true }).steps).toEqual([{ kind: "ready", action: "ready" }]);
   });
 
   it("patentato: niente da fare e niente Prenota; quello che c'è già resta", () => {

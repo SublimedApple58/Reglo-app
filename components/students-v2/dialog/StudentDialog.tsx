@@ -719,6 +719,7 @@ export function StudentDialog({
     theoryRetry: Boolean(lastTheory && (lastTheory.outcome === "respinto" || lastTheory.outcome === "assente") && !reg?.nextTheoryExam),
     examReady,
     hoursDone: Boolean(summary?.isCompleted),
+    readyByHand: gestionale,
     hasUpcoming: Boolean(upcoming?.length),
     hasLessons: lessonsAll ? lessonsAll.length > 0 : (row?.summary.completedLessons ?? 0) > 0,
     hasQuizHistory: (quizData.data?.detail?.totalSessions ?? 0) > 0,
@@ -1732,7 +1733,17 @@ export function StudentDialog({
       case "quiz":
         return { title: "Quiz", text: quizData.data?.detail?.examsTaken ? `${quizData.data.detail.examsPassed} ${quizData.data.detail.examsPassed === 1 ? "simulazione passata" : "simulazioni passate"} su ${quizData.data.detail.examsTaken}` : "Ancora nessuna simulazione" };
       case "ready":
-        // «Pronto per l'esame» solo quando lo è (Tiziano 31/12): prima si dice quanto manca
+        // Col Gestionale «Pronto per l'esame» solo quando lo è (Tiziano 31/12): prima si dice quanto manca.
+        // Spento resta com'era.
+        if (!gestionale)
+          return {
+            title: "Pronto per l'esame",
+            text: summary?.isCompleted
+              ? "Ha finito le guide obbligatorie"
+              : remainingMin != null
+                ? remainingMin === 60 ? "Manca 1 ora di guida" : remainingMin < 60 ? `Mancano ${remainingMin} minuti di guida` : `Mancano ${hoursNum(remainingMin)} ore di guida`
+                : `Mancano ${summary?.remaining ?? 0} guide`,
+          };
         return {
           title: summary?.isCompleted
             ? "Ha finito le guide obbligatorie"

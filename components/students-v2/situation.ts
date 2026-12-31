@@ -45,6 +45,11 @@ export type SituationInput = {
   theoryRetry?: boolean;
   examReady: boolean;
   hoursDone: boolean;
+  /**
+   * REG-882 piano 023 (solo col modulo Gestionale): «Pronto per l'esame» è un flag a mano, «Segna pronto»
+   * sempre e da pronto «Segnato pronto · Togli». Spento = come prima (Segna pronto solo a ore finite).
+   */
+  readyByHand?: boolean;
   hasUpcoming: boolean;
   hasLessons: boolean;
   hasQuizHistory: boolean;
@@ -168,8 +173,8 @@ export function studentSituation(i: SituationInput): Situation {
     }
     // «Pronto per l'esame» è un flag a mano (Tiziano 31/12, piano 023): «Segna pronto» sempre, anche con ore mancanti;
     // da pronto la riga «Segnato pronto · Togli» lo spegne.
-    if (hero.kind === "lesson" || hero.kind === "no-lesson") steps.push({ kind: "ready", action: "ready" });
-    if (hero.kind === "ready") steps.push({ kind: "ready-on", action: "unready" });
+    if (hero.kind === "lesson" || hero.kind === "no-lesson") steps.push({ kind: "ready", action: i.readyByHand || i.hoursDone ? "ready" : null });
+    if (hero.kind === "ready" && i.readyByHand) steps.push({ kind: "ready-on", action: "unready" });
   }
   // un blocco si vede sempre: se la protagonista è un'altra, è un passo
   if (i.manualBlock && hero?.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });
