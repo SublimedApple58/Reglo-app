@@ -172,7 +172,7 @@ function RigaEscalation({ e, onChiusa }: { e: EscalationBackoffice; onChiusa: ()
           </span>
         </div>
         <p className="mt-0.5 text-[14px] leading-5 text-[#222222]">{e.motivo}</p>
-        <p className="mt-0.5 break-all text-[13px] leading-[18px] text-[#6a6a6a]">
+        <p className="mt-0.5 [overflow-wrap:anywhere] text-[13px] leading-[18px] text-[#6a6a6a]">
           {[e.esito, e.percorso, e.titolo ? `«${e.titolo}»` : null].filter(Boolean).join(" · ")}
         </p>
         {e.testo || e.passi.length ? (
