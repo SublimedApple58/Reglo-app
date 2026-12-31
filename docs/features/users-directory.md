@@ -50,7 +50,7 @@ Nella lista **Allievi** (`AutoscuoleStudentsPage`) esiste lo stesso toggle A-Z m
 
 ## Connessioni
 
-- **Istruttori**: `deleteUser` di un istruttore → record `AutoscuolaInstructor` `inactive` + `userId: null`, guide future annullate operativamente (`operationallyCancelAppointmentsByResource`).
+- **Istruttori**: `deleteUser` di un istruttore → record `AutoscuolaInstructor` `inactive` + `userId: null`, guide future annullate operativamente (`operationallyCancelAppointmentsByResource`), con notifica agli allievi. **REG-1012**: il dialogo «Eliminare …?» lo dice prima («Ha 12 guide e 2 esami in programma: verranno annullati e gli allievi riceveranno un avviso. Per evitarlo, prima spostali su un altro istruttore dall'agenda.»). Il conteggio arriva da `GET /api/autoscuole/company-users/[userId]`, chiesto all'apertura della scheda; la selezione è la stessa di `deleteUser` (`instructorRemovalAppointmentsWhere` + testo `removalImpactText` in `lib/autoscuole/instructor-removal-impact.ts`). Le ore svolte restano nel report Ore guida (vedi [instructor-hours.md](instructor-hours.md)).
 - **Allievi**: gli allievi si gestiscono SOLO dalla Directory (le vecchie `createAutoscuolaStudent`/`importAutoscuolaStudents` sono disattivate e rimandano alla Directory).
 - **Mobile self-deletion**: usa lo stesso `deleteAndAnonymizeUserAccount`.
 - **Ex allievi (REG-629)**: prima di togliere la membership, l'allievo viene archiviato in `AutoscuolaFormerStudent` (nome, motivo, percorso) e resta visibile all'ufficio nel tab «Ex allievi». La cancellazione azzera anche `signatureKey` e cancella da R2 foto e firma. Vedi [former-students.md](former-students.md).

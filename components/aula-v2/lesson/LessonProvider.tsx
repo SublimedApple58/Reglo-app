@@ -9,11 +9,11 @@ import {
   type AulaLessonHome,
   type LessonSnapshot,
   type LessonSummary,
-  type LessonView,
 } from "./api";
 import { LessonResumedToast, OtherTabScreen } from "./LessonScreens";
 import { TerminateSheet } from "./TerminateSheet";
 import l from "./lesson.module.css";
+import { viewOf } from "./view-of";
 
 /**
  * Lezioni v2 — la lezione vista dalla console di Aula (piano aula/002, Fase 4). Vive nel layout di Aula, quindi resta
@@ -53,6 +53,11 @@ type LessonCtx = {
   askTerminate: () => void;
   confirming: boolean;
   tabId: string;
+  /**
+   * La presentazione dice quale tema sta proiettando (la sezione della slide), così l'argomento live dell'app
+   * scende fino al tema. `slug` null = nessun tema; `null` intero = la presentazione si è chiusa.
+   */
+  showTheme: (theme: { chapterNumber: number; slug: string | null } | null) => void;
 };
 
 const Ctx = createContext<LessonCtx | null>(null);
@@ -84,21 +89,6 @@ function readTabId(): string {
   } catch {
     return `tab-${Math.random().toString(36).slice(2, 10)}${Date.now().toString(36)}`;
   }
-}
-
-/** Dal percorso di Aula alla vista della console. */
-function viewOf(rel: string, slide: number | null): { view: LessonView; chapterNumber: number | null } {
-  const [pathOnly] = rel.split("?");
-  let m = pathOnly.match(/^\/presenta\/(\d+)/);
-  if (m) return { view: { kind: "present", slide, path: rel }, chapterNumber: Number(m[1]) };
-  m = pathOnly.match(/^\/argomenti\/(\d+)/);
-  if (m) return { view: { kind: "chapter", path: rel }, chapterNumber: Number(m[1]) };
-  m = pathOnly.match(/^\/presentazioni\/([^/]+)\/presenta/);
-  if (m) return { view: { kind: "present", presentationId: m[1], slide, path: rel }, chapterNumber: null };
-  if (/^\/live\//.test(pathOnly)) return { view: { kind: "quiz", path: rel }, chapterNumber: null };
-  if (pathOnly === "/lezione") return { view: { kind: "waiting", path: rel }, chapterNumber: null };
-  // La home (e le pagine senza lezione dentro) non si riapre: `path` resta vuoto.
-  return { view: { kind: "home", path: pathOnly === "" ? null : rel }, chapterNumber: null };
 }
 
 export function LessonProvider({
@@ -334,7 +324,10 @@ export function LessonProvider({
   }, [code, waiting, otherTab, tabId, absorb]);
 
   // ── Vista e capitolo: seguono il percorso ──────────────────────────────────
-  const { view, chapterNumber } = useMemo(() => viewOf(relFull, slide), [relFull, slide]);
+  const { view, chapterNumber, themeSlug: urlTheme } = useMemo(() => viewOf(relFull, slide), [relFull, slide]);
+  // Il tema: quello che la presentazione sta proiettando (sezione della slide), altrimenti quello del percorso.
+  const [shown, showTheme] = useState<{ chapterNumber: number; slug: string | null } | null>(null);
+  const topicSlug = (shown && shown.chapterNumber === chapterNumber ? shown.slug : null) ?? urlTheme ?? null;
   const viewKey = JSON.stringify(view);
   useEffect(() => {
     if (!code || otherTab) return;
@@ -357,7 +350,7 @@ export function LessonProvider({
     if (!code || otherTab) return;
     let cancelled = false;
     lessonApi
-      .chapter(code, tabId, chapterNumber)
+      .chapter(code, tabId, chapterNumber, topicSlug)
       .then((snap) => {
         chapterIds.current.set(snap.opened.number, snap.opened.chapterId);
         // L'argomento è del server: si accoglie anche se nel frattempo si è tornati alla home.
@@ -372,7 +365,7 @@ export function LessonProvider({
     return () => {
       cancelled = true;
     };
-  }, [chapterNumber, code, otherTab, tabId, flush, absorb]);
+  }, [chapterNumber, topicSlug, code, otherTab, tabId, flush, absorb]);
 
   const adopt = useCallback(
     (snap: LessonSnapshot) => {
@@ -455,6 +448,7 @@ export function LessonProvider({
       askTerminate,
       confirming,
       tabId,
+      showTheme,
     }),
     [
       enabled,

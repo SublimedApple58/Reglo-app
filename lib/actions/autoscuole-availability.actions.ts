@@ -700,6 +700,7 @@ const ensureStudentCanBookFromApp = async ({
         bookingBlockUntil: true,
         unpaidBlockClearedAtCount: true,
         unpaidBlockClearedAtMinutes: true,
+        unpaidAutoBlockExempt: true,
         studentPhase: true,
         selfRegistered: true,
         licenseCategory: true,
@@ -2826,6 +2827,7 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
           bookingBlockUntil: true,
           unpaidBlockClearedAtCount: true,
           unpaidBlockClearedAtMinutes: true,
+          unpaidAutoBlockExempt: true,
           studentPhase: true,
           selfRegistered: true,
         },
@@ -2883,6 +2885,7 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
               blockState.unpaidBlockClearedAtCount ?? null,
             unpaidBlockClearedAtMinutes:
               blockState.unpaidBlockClearedAtMinutes ?? null,
+            unpaidAutoBlockExempt: blockState.unpaidAutoBlockExempt,
           },
           unpaid,
           settings: autoBlockSettings,
@@ -2894,8 +2897,10 @@ export async function getBookingOptions(input: z.infer<typeof bookingOptionsSche
         unpaidLessonCount = unpaid.count;
         unpaidMinutes = unpaid.minutes;
         unpaidUnit = autoBlockSettings.unit ?? "lessons";
-        unpaidThreshold =
-          unpaidUnit === "minutes"
+        // Esente dal blocco per pagamenti: per lui la pausa per debito non c'è.
+        unpaidThreshold = blockState.unpaidAutoBlockExempt
+          ? null
+          : unpaidUnit === "minutes"
             ? autoBlockSettings.thresholdMinutes ?? autoBlockSettings.threshold * 60
             : autoBlockSettings.threshold;
       }

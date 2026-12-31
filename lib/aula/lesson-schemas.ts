@@ -40,6 +40,8 @@ export const chapterSchema = z.object({
   tabId,
   chapterId: z.string().uuid().nullish(),
   chapterNumber: z.number().int().min(1).max(99).nullish(),
+  /** Il tema aperto nel capitolo (slug di `QuizTheoryTopic`); assente o null = nessun tema. */
+  topicSlug: z.string().trim().min(1).max(160).nullish(),
 });
 
 export const consoleSchema = z.object({ tabId });

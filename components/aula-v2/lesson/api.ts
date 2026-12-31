@@ -73,10 +73,11 @@ export const lessonApi = {
   heartbeat: (code: string, input: { tabId: string; foreground: boolean; secs: Record<string, number> }) =>
     call<LessonSnapshot>("POST", `/${code}/heartbeat`, input),
   view: (code: string, tabId: string, view: LessonView) => call<{ ok: true }>("PUT", `/${code}/view`, { tabId, view }),
-  chapter: (code: string, tabId: string, chapterNumber: number) =>
+  chapter: (code: string, tabId: string, chapterNumber: number, topicSlug: string | null = null) =>
     call<LessonSnapshot & { opened: { chapterId: string; number: number } }>("POST", `/${code}/chapter`, {
       tabId,
       chapterNumber,
+      ...(topicSlug ? { topicSlug } : {}),
     }),
   takeConsole: (code: string, tabId: string) => call<LessonSnapshot>("POST", `/${code}/console`, { tabId }),
   end: (code: string) => call<LessonSummary>("POST", `/${code}/end`),

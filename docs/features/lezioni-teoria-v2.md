@@ -69,6 +69,11 @@ App (allievo):
   (più temi dello stesso capitolo → il capitolo; un tema solo → il tema) la applica il client.
 - `presence: { source: "aula_checkin" | "aula_qr" | "manual", markedAt, markedBy: { id, name } | null }`.
 
+**Fine reale per l'allievo (fix 30/12/2026).** Chiusa in Aula, la lezione tiene in agenda almeno 15' (`closingEndsAt`),
+ma l'app divide «In programma» / «Seguite» su `endsAt`. Quindi `GET me/theory-lessons/upcoming` esclude le lezioni con
+`aulaEndedAt`, e nelle seguite (anche `students/[id]/theory-attendance`) `endsAt` = `theoryLessonRealEnd` (`aulaEndedAt` se
+prima della fine del blocco). Test: `tests/integration/autoscuole/reg1009-theory-lessons-student.test.ts`.
+
 Staff: `GET /api/autoscuole/theory-lessons/[blockId]/attendance` porta in più `going` (chi ha detto «ci sarò»), `live`,
 `opensAt` (presenze da 30' prima, D3); il `PUT { add, remove }` salva per differenza. `GET students/[id]/quiz` porta
 `theoryNoShows` («ci sarò» senza presenza, contati solo sulle lezioni finite con un registro).
@@ -92,6 +97,35 @@ con `startsAt` nel payload (`delivery-log.ts` scrive ora `blockId` e i campi `ex
 
 `GET me/theory-live`: `quiz.joined` (facoltativo) = quanti sono nel quiz aperto (`countParticipants`, app e browser).
 Non cambia il `rev`: arriva con la prima risposta piena dopo un cambio di stato.
+
+**Tema live (30/12/2026, additivo).** `topic.theme: { slug, title } | null` in `GET me/theory-live` (e quindi nella
+risposta del check-in): il tema aperto dal docente dentro il capitolo dell'argomento. Il titolo della lezione
+(`title`) resta il capitolo. Da dove arriva:
+- Aula manda `topicSlug` facoltativo in `POST [code]/chapter` (`lessonApi.chapter`): dal percorso
+  (`/argomenti/N/temi/<slug>`, `/presenta/N?tema=<slug>`, `components/aula-v2/lesson/view-of.ts`) o, mentre si
+  presenta il capitolo intero, dalla sezione della slide (`Present.tsx` → `showTheme` del `LessonProvider`).
+- `signalLessonChapter` lo salva in `LessonState.topicThemeSlug` (Redis, niente colonna) solo se il tema esiste
+  (`themeBySlug`, `QuizTheoryTopic` per `chapterId+slug`, in cache) ed è del capitolo che è argomento (con
+  argomento scelto, un tema di un altro capitolo si ignora). Tema nuovo → sale `rev` + `notifyLessonChanged`; stesso
+  tema o tema assente → niente (tornare al capitolo non lo azzera).
+- Ogni cambio di `topicChapterId` (segnale, agenda, quiz su un capitolo) lo azzera, in `patchLessonState`.
+- Le push (Live Activity, Android) non portano il tema: partono al cambio e l'app rilegge `theory-live`.
+
+**Docente e numero di domande (30/12/2026, additivo).** In `buildTheoryLive` (`GET me/theory-live`, risposta del check-in):
+`instructor: { name, id, avatarUrl }`. È l'istruttore del blocco: `id` = `AutoscuolaInstructor.id`. `avatarUrl` è la foto del
+profilo dell'utente collegato (copia 512 px se c'è, URL firmato 1 h), `null` senza utente o foto. Il nome resta quello dello
+stato e il docente si tiene in memoria 10' (polling leggero). `quiz.questionCount` = domande del quiz (`questionIds.length`),
+`quiz` resta `null` senza quiz. Le push (Live Activity, notifica fissa Android) non portano i campi nuovi.
+
+**Compagni nel quiz (31/12/2026, additivo).** Stesse due risposte: `quiz.participants: [{ id, firstName, avatarUrl }]`.
+Sono gli ultimi compagni entrati nel quiz dall'app, il più recente per primo, al massimo 3 (`QUIZ_PARTICIPANTS_SHOWN`).
+`id` = id utente. `firstName` viene da `User.firstName`, altrimenti dalla prima parola del nome. `avatarUrl` è come
+quello del docente, con nomi e foto in memoria 10'. Chi legge non compare mai, e da questa data `quiz.joined` lo esclude
+anche lui: resta il totale vero, app e browser insieme. Chi entra dal browser conta in `joined` ma non è elencato,
+perché non ha un account. L'ordine viene da `AulaParticipant.joinedAt` (dal 31/12; chi era entrato prima va in coda).
+`rev` riceve un suffisso con la firma dei partecipanti, così cambia a ogni ingresso e `?rev=` torna 204 solo se niente
+è cambiato. Fuori dal quiz `quiz` è `null`. Nelle push non c'è un lettore: `participants` è null, `joined` conta tutti
+e `rev` resta quello della lezione.
 
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo

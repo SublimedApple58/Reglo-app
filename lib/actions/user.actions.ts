@@ -27,6 +27,7 @@ import { deleteAndAnonymizeUserAccount, releaseEmailIfOrphaned } from '@/lib/acc
 import { archiveFormerStudentMemberships } from '@/lib/autoscuole/former-students';
 import { buildPlaceholderEmail } from '@/lib/users/placeholder-email';
 import { normalizeLoginPhone } from '@/lib/users/login-phone';
+import { instructorRemovalAppointmentsWhere } from '@/lib/autoscuole/instructor-removal-impact';
 
 // Sign in the user with credentials
 export async function signInWithCredentials(
@@ -440,13 +441,9 @@ export async function deleteUser(id: string) {
           },
         });
 
+        // REG-1012: stessa selezione del conteggio mostrato nel dialogo.
         const impactedAppointments = await prisma.autoscuolaAppointment.findMany({
-          where: {
-            companyId: context.companyId,
-            instructorId: instructor.id,
-            startsAt: { gt: new Date() },
-            status: { in: ['scheduled', 'confirmed', 'checked_in'] },
-          },
+          where: instructorRemovalAppointmentsWhere(context.companyId, instructor.id),
           select: { id: true },
         });
 

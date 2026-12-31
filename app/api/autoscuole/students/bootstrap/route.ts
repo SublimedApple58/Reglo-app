@@ -47,6 +47,8 @@ export async function GET() {
         settings.success && settings.data
           ? {
               weeklyLimit: settings.data.weeklyBookingLimitEnabled ?? false,
+              // riga «Esente dal blocco per pagamenti»: solo col blocco automatico acceso
+              unpaidAutoBlock: settings.data.autoBookingBlockEnabled === true,
               examPriority: settings.data.examPriorityEnabled ?? false,
               groupLessons: settings.data.groupLessonsEnabled === true,
               availabilityByLocation: settings.data.availabilityByLocation === true,

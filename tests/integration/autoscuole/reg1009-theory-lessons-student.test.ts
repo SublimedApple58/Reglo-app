@@ -20,7 +20,7 @@ const H = 3600_000;
 const D = 24 * H;
 
 let membership: Record<string, unknown> = {};
-type Block = { id: string; companyId: string; reason: string | null; startsAt: Date; endsAt: Date; description: string | null; chapterId: string | null };
+type Block = { id: string; companyId: string; reason: string | null; startsAt: Date; endsAt: Date; description: string | null; chapterId: string | null; aulaEndedAt?: Date | null };
 const db = {
   blocks: [] as Block[],
   attendance: [] as any[],
@@ -44,6 +44,7 @@ const shapeBlock = (b: Block) => ({
   id: b.id,
   startsAt: b.startsAt,
   endsAt: b.endsAt,
+  aulaEndedAt: b.aulaEndedAt ?? null,
   description: b.description,
   instructor: INSTR,
   chapter: b.chapterId === CH3.id ? CH3 : null,
@@ -58,6 +59,7 @@ jest.mock("@/db/prisma", () => ({
             (b) =>
               b.companyId === where.companyId &&
               b.reason === where.reason &&
+              (where.aulaEndedAt !== null || !b.aulaEndedAt) &&
               inRange(b.endsAt, where.endsAt) &&
               inRange(b.startsAt, where.startsAt),
           )
@@ -191,6 +193,31 @@ describe("GET /me/theory-lessons/upcoming", () => {
     const starts = lessons.map((l: any) => Date.parse(l.startsAt));
     expect(starts).toEqual([...starts].sort((a, b) => a - b));
     expect(starts[0]).toBe(NOW.getTime() + 1 * D);
+  });
+});
+
+describe("lezione chiusa in Aula prima della fine del blocco (bug 30/12/2026)", () => {
+  it("non è più «in programma» e tra le seguite ha la fine reale (aulaEndedAt), già passata", async () => {
+    // Avviata da Aula 11' fa, chiusa 1' fa: il blocco resta lungo 15' e finisce fra 4'.
+    const closed = block(-11 * 60_000, { aulaEndedAt: new Date(NOW.getTime() - 60_000) });
+    closed.endsAt = new Date(NOW.getTime() + 4 * 60_000);
+    const open = block(-5 * 60_000); // in corso dall'agenda, mai chiusa
+    db.attendance.push({ companyId: C, studentId: ME, status: "present", blockId: closed.id });
+
+    const up: any = await getUpcoming();
+    expect(up.body.data.lessons.map((l: any) => l.blockId)).toEqual([open.id]);
+
+    const att: any = await getAttendance();
+    const lesson = att.body.data.lessons.find((l: any) => l.blockId === closed.id);
+    expect(lesson.endsAt).toBe(new Date(NOW.getTime() - 60_000).toISOString());
+    expect(Date.parse(lesson.endsAt)).toBeLessThan(NOW.getTime());
+  });
+
+  it("senza chiusura in Aula la fine resta quella del blocco", async () => {
+    const past = block(-3 * H);
+    db.attendance.push({ companyId: C, studentId: ME, status: "present", blockId: past.id });
+    const att: any = await getAttendance();
+    expect(att.body.data.lessons[0].endsAt).toBe(past.endsAt.toISOString());
   });
 });
 

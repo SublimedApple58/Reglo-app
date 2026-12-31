@@ -122,7 +122,7 @@ async function admit(state: LessonState, student: AppStudent, now: Date): Promis
 
   const wasPresent = await markPresentFromAula(state, student, "aula_checkin", now);
   await connect(state, student, now);
-  return { live: await buildTheoryLive(state), wasPresent };
+  return { live: await buildTheoryLive(state, student.userId), wasPresent };
 }
 
 // ── Check-in col codice (al posto del QR) ────────────────────────────────────
@@ -297,7 +297,7 @@ export async function myTheoryLive(
   const state = await myLiveLesson(student, now);
   if (!state) return { kind: "none" };
   if (AULA_RESPECTS_APP_BLOCK) await assertStudentAppNotBlocked(student.companyId, student.userId);
-  const live = await buildTheoryLive(state);
+  const live = await buildTheoryLive(state, student.userId);
   return rev && rev === live.rev ? { kind: "unchanged" } : { kind: "live", live };
 }
 

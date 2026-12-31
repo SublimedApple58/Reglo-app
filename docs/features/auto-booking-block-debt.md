@@ -59,6 +59,31 @@ guide non pagate al momento dello sblocco. L'automatismo riblocca **solo** se:
 
 La logica è una macchina a stati **pura** e testata: `resolveUnpaidAutoBlock`.
 
+### Allievo esente (Robatto, 31/12/2026)
+
+Il watermark non basta per amici e familiari: alla prima guida da pagare in più
+l'allievo si riblocca. Per loro c'è `CompanyMember.unpaidAutoBlockExempt`
+(migrazione `20261231120000_unpaid_auto_block_exempt`, default `false`):
+- **acceso**: la macchina a stati non blocca mai per debito, scioglie subito un
+  blocco `unpaid_threshold` in corso e azzera i watermark (stesso ramo della
+  feature spenta). Il blocco **manuale** resta intoccato;
+- **spento**: torna la regola dell'autoscuola, quindi sopra soglia si riblocca subito.
+
+Interruttore: scheda allievo → foglio «Prenotazioni» → «Esente dal blocco per
+pagamenti» (`StudentDialog.tsx`). Si vede SEMPRE (anche col blocco automatico
+spento: il sottotitolo «Si blocca con le guide da pagare» compare solo se è acceso),
+solo per il titolare o un admin, come l'azione `toggleUnpaidAutoBlockExempt` (`autoscuole.actions.ts`), che
+riallinea subito il blocco e ne restituisce lo stato. Lo stato `unpaidAutoBlockExempt`
+arriva a tutti i punti di riconciliazione (lista e scheda allievi,
+`resolveStudentBookingPause`, `getBookingOptions`), quindi l'app allievo lo
+rispetta senza bisogno di una nuova build. Con l'esenzione, `getBookingOptions`
+dà `unpaidThreshold: null`. L'app titolare non ha l'interruttore.
+
+Blocco a mano sempre disponibile (Tiziano, 31/12/2026): per titolare e admin la
+voce «Prenotazioni» della scheda c'è in ogni fase (anche teoria e in attesa), e il
+foglio di un allievo bloccato per debito ha «Sblocca» (sblocco col watermark: si
+riblocca alla prossima guida da pagare; per non ribloccarlo più c'è l'esenzione).
+
 ## File coinvolti
 
 | File | Ruolo |

@@ -68,6 +68,8 @@ type GroupData = {
   kind: string;
   notes: string | null;
   instructorId: string | null;
+  /** Colleghi che portano il gruppo col principale (REG-585, nessun tetto). */
+  coInstructors?: Array<{ id: string; name: string }>;
   motoLessonType: "birilli" | "strada" | null;
   vehicleId: string | null;
   vehicleName: string | null;
@@ -83,6 +85,7 @@ type Sub =
   | { k: "aggiungi" }
   | { k: "posto"; id: string }
   | { k: "istruttore" }
+  | { k: "con" }
   | { k: "veicolo" }
   | { k: "flotta" }
   | { k: "seguito" }
@@ -104,6 +107,7 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
   // nota del singolo allievo: un posto alla volta, campo che si apre nella riga
   const [seatNote, setSeatNote] = React.useState<string | null>(null);
   const [fleetDraft, setFleetDraft] = React.useState<string[] | null>(null);
+  const [coDraft, setCoDraft] = React.useState<string[] | null>(null);
   const [invitees, setInvitees] = React.useState<Array<{ id: string; name: string | null }> | null>(null);
   const [q, setQ] = React.useState("");
   const [invited, setInvited] = React.useState<number | null>(null);
@@ -156,6 +160,8 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
   const open = Math.max(0, capacity - seats.length);
   const nameOf = (p: Seat) => (p.studentName ? formatStoredName(p.studentName, nameOrder) : "Allievo");
   const insId = data?.instructorId ?? rep.instructor?.id ?? null;
+  const coList = (data?.coInstructors ?? rep.coInstructors ?? []).filter((x) => x.id !== insId);
+  const coName = (id: string) => boot.instructors.find((i) => i.id === id)?.name ?? coList.find((x) => x.id === id)?.name ?? "Istruttore";
   const usable = ctx.vehiclesEnabled
     ? boot.vehicles.filter((v) => !insId || instructorCanUseVehicle({ assignedInstructorId: v.assignedInstructorId ?? null, poolInstructorIds: v.poolInstructorIds ?? [] }, insId))
     : [];
@@ -286,6 +292,27 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
     body = page(
       "Istruttore",
       <PickList items={boot.instructors.map((i) => ({ value: i.id, label: i.name, face: true, color: i.color }))} value={insId ?? ""} onPick={(id) => void update("ins", { instructorId: id })} />,
+    );
+  } else if (sub?.k === "con") {
+    const orig = coList.map((x) => x.id);
+    const cur = coDraft ?? orig;
+    body = page(
+      "Altri istruttori",
+      <>
+        {boot.instructors
+          .filter((i) => i.id !== insId)
+          .map((i) => (
+            <Check key={i.id} face={{ name: i.name, color: i.color }} checked={cur.includes(i.id)} onChange={(on) => setCoDraft(on ? [...cur, i.id] : cur.filter((x) => x !== i.id))}>
+              {i.name}
+            </Check>
+          ))}
+      </>,
+    );
+    const same = cur.length === orig.length && cur.every((id) => orig.includes(id));
+    footer = (
+      <Btn variant="primary" size="lg" block disabled={same} loading={busy === "con"} onClick={() => void update("con", { coInstructorIds: cur })}>
+        Salva
+      </Btn>
     );
   } else if (sub?.k === "veicolo") {
     body = page("Veicolo", <PickList items={cars.map((v) => ({ value: v.id, label: v.name }))} value={data?.vehicleId ?? ""} onPick={(id) => void update("veh", { vehicleId: id })} />);
@@ -448,6 +475,18 @@ export function useGroup(ctx: GroupCtx | null): PanelContent | null {
           <Row k="Istruttore" face={rep.instructor ? { name: rep.instructor.name } : undefined} onClick={() => setSub({ k: "istruttore" })}>
             {rep.instructor?.name ?? "Da scegliere"}
           </Row>
+          {insId && boot.instructors.length > 1 && (
+            <Row
+              k="Con"
+              face={coList.length === 1 ? { name: coName(coList[0].id) } : undefined}
+              onClick={() => {
+                setCoDraft(null);
+                setSub({ k: "con" });
+              }}
+            >
+              {coList.length ? coList.map((x) => coName(x.id)).join(", ") : <span className={s.muted}>Nessuno</span>}
+            </Row>
+          )}
           {ctx.vehiclesEnabled && !moto && (
             <Row k="Veicolo" onClick={() => setSub({ k: "veicolo" })}>
               {data?.vehicleName ?? <span className={s.muted}>Da scegliere</span>}

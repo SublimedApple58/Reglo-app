@@ -256,6 +256,7 @@ import {
   getStudentsUnpaidTotals,
   type MemberBlockState,
 } from "@/lib/autoscuole/unpaid-auto-block";
+import { resolveStudentBookingPause } from "@/lib/autoscuole/student-booking-pause";
 import {
   blockUntilDateToInstant,
   bookingBlockStops,
@@ -288,6 +289,7 @@ import { syncCaseExamDatesFor } from "@/lib/autoscuole/case-exam-sync";
 import { studentExamsOverview } from "@/lib/autoscuole/student-exams";
 import { notifyExamFailed } from "@/lib/autoscuole/exam-result-notifications";
 import { isTheoryEnabled, normalizeCompanyServices } from "@/lib/services";
+import { ownerHoursInstructorsWhere } from "@/lib/autoscuole/instructor-hours-scope";
 import {
   ANY_EXAM_TYPES,
   DRIVING_EXAM_TYPE,
@@ -2594,6 +2596,7 @@ export async function getAutoscuolaStudentsWithProgress(search?: string) {
           : (m.bookingBlockReason as MemberBlockState["bookingBlockReason"]) ?? null,
         unpaidBlockClearedAtCount: m.unpaidBlockClearedAtCount ?? null,
         unpaidBlockClearedAtMinutes: m.unpaidBlockClearedAtMinutes ?? null,
+        unpaidAutoBlockExempt: m.unpaidAutoBlockExempt,
       });
       blockUntilMap.set(m.userId, expired ? null : m.bookingBlockUntil ?? null);
     }
@@ -3049,6 +3052,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
             null,
         unpaidBlockClearedAtCount: studentMembership.unpaidBlockClearedAtCount ?? null,
         unpaidBlockClearedAtMinutes: studentMembership.unpaidBlockClearedAtMinutes ?? null,
+        unpaidAutoBlockExempt: studentMembership.unpaidAutoBlockExempt,
       },
       unpaid,
       settings: autoBlockSettings,
@@ -3077,6 +3081,7 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
             ? studentMembership.bookingBlockUntil.toISOString()
             : null,
         weeklyBookingLimitExempt: studentMembership.weeklyBookingLimitExempt,
+        unpaidAutoBlockExempt: studentMembership.unpaidAutoBlockExempt,
         examPriorityOverride: studentMembership.examPriorityOverride,
         examPriorityActive: examPriorityInfo.active,
         examDate: examPriorityInfo.examDate,
@@ -13963,6 +13968,58 @@ export async function toggleWeeklyBookingLimitExempt(
 }
 
 // ---------------------------------------------------------------------------
+// Esenzione dal blocco automatico per pagamenti (Robatto, 31/12/2026)
+// ---------------------------------------------------------------------------
+
+const toggleUnpaidAutoBlockExemptSchema = z.object({
+  studentId: z.string().uuid(),
+  exempt: z.boolean(),
+});
+
+/**
+ * Il titolare esenta un singolo allievo (amici, familiari) dal blocco automatico
+ * per guide da pagare. Accesa: un blocco per debito già in corso si scioglie
+ * subito; spenta: l'allievo torna sotto la regola dell'autoscuola (se è sopra
+ * soglia si riblocca adesso). Il blocco manuale non cambia in nessun caso.
+ * Restituisce lo stato del blocco dopo il riallineamento.
+ */
+export async function toggleUnpaidAutoBlockExempt(
+  input: z.infer<typeof toggleUnpaidAutoBlockExemptSchema>,
+) {
+  try {
+    const { membership } = await requireServiceAccess("AUTOSCUOLE");
+    if (membership.role !== "admin" && membership.autoscuolaRole !== "OWNER") {
+      return { success: false as const, message: "Operazione non consentita." };
+    }
+    const payload = toggleUnpaidAutoBlockExemptSchema.parse(input);
+    const companyId = membership.companyId;
+
+    const updated = await prisma.companyMember.updateMany({
+      where: { companyId, userId: payload.studentId, autoscuolaRole: "STUDENT" },
+      data: { unpaidAutoBlockExempt: payload.exempt },
+    });
+    if (!updated.count) {
+      return { success: false as const, message: "Allievo non trovato." };
+    }
+
+    // Stessa riconciliazione della prenotazione e della home allievo.
+    const pause = await resolveStudentBookingPause({ companyId, studentId: payload.studentId });
+    await invalidateAgendaAndPaymentsCache(companyId);
+
+    return {
+      success: true as const,
+      data: {
+        unpaidAutoBlockExempt: payload.exempt,
+        bookingBlocked: pause.paused,
+        bookingBlockReason: pause.reason,
+      },
+    };
+  } catch (error) {
+    return { success: false as const, message: formatError(error) };
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Exam priority override
 // ---------------------------------------------------------------------------
 
@@ -15018,17 +15075,17 @@ export async function getInstructorDrivingHours(input: {
         targetInstructors = [instr];
       }
     } else if (isOwnerOrAdmin) {
+      // REG-1012: anche chi è stato eliminato o disattivato, se ha ore nel periodo.
+      const weekFrom = new Date(input.weekStart + "T00:00:00Z");
+      const monthFrom = new Date((input.monthStart ?? input.weekStart.slice(0, 7) + "-01") + "T00:00:00Z");
+      const monthTo = new Date(monthFrom);
+      monthTo.setUTCMonth(monthTo.getUTCMonth() + 1);
       targetInstructors = await prisma.autoscuolaInstructor.findMany({
-        where: {
+        where: ownerHoursInstructorsWhere({
           companyId,
-          status: "active",
-          userId: { not: null },
-          user: {
-            companyMembers: {
-              some: { companyId, autoscuolaRole: { in: ["INSTRUCTOR", "INSTRUCTOR_OWNER"] } },
-            },
-          },
-        },
+          start: new Date(Math.min(weekFrom.getTime(), monthFrom.getTime())),
+          end: new Date(Math.max(weekFrom.getTime() + 7 * DAY_MS, monthTo.getTime())),
+        }),
         select: { id: true, name: true, settings: true },
         orderBy: { name: "asc" },
       });
@@ -15437,17 +15494,13 @@ export async function getInstructorDrivingHoursRange(input: {
         targetInstructors = [instr];
       }
     } else if (isOwnerOrAdmin) {
+      // REG-1012: anche chi è stato eliminato o disattivato, se ha ore nel periodo.
       targetInstructors = await prisma.autoscuolaInstructor.findMany({
-        where: {
+        where: ownerHoursInstructorsWhere({
           companyId,
-          status: "active",
-          userId: { not: null },
-          user: {
-            companyMembers: {
-              some: { companyId, autoscuolaRole: { in: ["INSTRUCTOR", "INSTRUCTOR_OWNER"] } },
-            },
-          },
-        },
+          start: new Date(input.from + "T00:00:00Z"),
+          end: new Date(new Date(input.to + "T00:00:00Z").getTime() + DAY_MS),
+        }),
         select: { id: true, name: true, settings: true },
         orderBy: { name: "asc" },
       });

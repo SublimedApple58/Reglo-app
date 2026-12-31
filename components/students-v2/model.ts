@@ -84,6 +84,8 @@ export type StudentsBoot = {
   } | null;
   settings?: {
     weeklyLimit: boolean;
+    /** Blocco automatico per guide da pagare acceso (`limits.autoBookingBlockEnabled`). */
+    unpaidAutoBlock?: boolean;
     examPriority: boolean;
     groupLessons: boolean;
     availabilityByLocation: boolean;

@@ -1,5 +1,5 @@
 import { prisma } from "@/db/prisma";
-import { theoryLessonEnded } from "@/lib/autoscuole/theory-lesson-ended";
+import { theoryLessonEnded, theoryLessonRealEnd } from "@/lib/autoscuole/theory-lesson-ended";
 import { parseCovered } from "@/lib/aula/lesson-covered";
 
 /**
@@ -357,6 +357,7 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
           id: true,
           startsAt: true,
           endsAt: true,
+          aulaEndedAt: true,
           description: true,
           instructor: { select: { id: true, name: true } },
           chapter: chapterSelect,
@@ -395,7 +396,8 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
     return {
       blockId: block.id,
       startsAt: block.startsAt.toISOString(),
-      endsAt: block.endsAt.toISOString(),
+      // Fine reale: chiusa in Aula prima della fine del blocco → è già «seguita».
+      endsAt: theoryLessonRealEnd(block).toISOString(),
       description: block.description,
       instructor: { id: block.instructor.id, name: block.instructor.name },
       chapter: toChapter(block.chapter ?? null),
@@ -493,7 +495,8 @@ export async function listUpcomingTheoryLessons(
 ): Promise<UpcomingTheoryLesson[]> {
   const until = new Date(now.getTime() + UPCOMING_THEORY_WINDOW_DAYS * 24 * 60 * 60 * 1000);
   const blocks = await prisma.autoscuolaInstructorBlock.findMany({
-    where: { companyId, reason: THEORY_LESSON_REASON, endsAt: { gte: now }, startsAt: { lte: until } },
+    // Chiusa in Aula = finita, anche se il blocco in agenda dura ancora (minimo 15'): non è più «in programma».
+    where: { companyId, reason: THEORY_LESSON_REASON, aulaEndedAt: null, endsAt: { gte: now }, startsAt: { lte: until } },
     select: {
       id: true,
       startsAt: true,

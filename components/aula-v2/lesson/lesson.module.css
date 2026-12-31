@@ -393,11 +393,11 @@ button.over:hover {
 }
 /* Il codice al posto del QR: grande e leggibile dal fondo dell'aula, niente riquadri. Cambia in dissolvenza. */
 .pin {
-  margin-top: 22px;
-  height: 56px;
+  margin-top: 20px;
+  height: 48px;
   text-align: center;
-  font-size: 48px;
-  line-height: 56px;
+  font-size: 40px;
+  line-height: 48px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: #222;
@@ -413,8 +413,17 @@ button.over:hover {
   }
 }
 .qrBox {
-  width: 300px;
-  height: 300px;
+  width: 250px;
+  height: 250px;
+}
+/* Colonna del QR centrata e card che abbraccia il QR: stesso padding su tutti i lati (Tiziano 30/12/2026). */
+.qrCol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.qrHug {
+  width: fit-content;
 }
 .namesGrid {
   display: grid;

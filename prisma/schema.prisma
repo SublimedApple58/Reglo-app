@@ -508,6 +508,11 @@ model CompanyMember {
   /// non usa scadenze. Vedi lib/autoscuole/booking-block-expiry.ts.
   bookingBlockUntil              DateTime?
   weeklyBookingLimitExempt       Boolean                @default(false)
+  /// Esente dal blocco automatico per pagamenti (Robatto, 31/12/2026): il titolare
+  /// lo accende per singoli allievi (amici, familiari) che possono prenotare anche
+  /// con guide da pagare. L'automatismo non li blocca mai e scioglie un loro blocco
+  /// per debito già in corso; il blocco manuale resta. Vedi unpaid-auto-block.ts.
+  unpaidAutoBlockExempt          Boolean                @default(false)
   examPriorityOverride           Boolean?
   assignedInstructorId           String?                @db.Uuid
   /// True when the student joined the autoscuola in autonomy via the mobile
