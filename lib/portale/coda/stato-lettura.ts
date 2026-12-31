@@ -60,12 +60,12 @@ export function prossimoGiro(ora: Date): string {
  * @param participio «Lette» (sedute) o «Letti» (candidati, pagamenti).
  * @param giroAcceso il giro programmato è acceso (allora si dice quando passa).
  */
-export function statoLettura(o: { ops: OpStato[]; lettoAt: Date | string | null; ora: Date; participio: string; giroAcceso: boolean }): StatoLettura {
+export function statoLettura(o: { ops: OpStato[]; lettoAt: Date | string | null; ora: Date; participio: string; giroAcceso: boolean; mai?: string }): StatoLettura {
   const s = statoSenzaData(o);
   return { ...s, letti: o.lettoAt ? quando(o.lettoAt, o.ora) : null };
 }
 
-function statoSenzaData(o: { ops: OpStato[]; lettoAt: Date | string | null; ora: Date; participio: string; giroAcceso: boolean }): StatoLettura {
+function statoSenzaData(o: { ops: OpStato[]; lettoAt: Date | string | null; ora: Date; participio: string; giroAcceso: boolean; mai?: string }): StatoLettura {
   const ops = [...o.ops].sort((a, b) => d(b.updatedAt).getTime() - d(a.updatedAt).getTime());
   const attiva = ops.find((x) => ATTIVE.includes(x.stato));
   if (attiva) {
@@ -87,7 +87,8 @@ function statoSenzaData(o: { ops: OpStato[]; lettoAt: Date | string | null; ora:
     const poi = o.giroAcceso ? "Riproviamo noi al prossimo giro." : "Puoi riprovare con «Aggiorna dal Portale».";
     return { tipo: "non-riuscita", testo: `L'ultima lettura, ${quando(quandoKo, o.ora)}, non è riuscita. ${poi}` };
   }
-  if (!o.lettoAt) return { tipo: "mai", testo: "Ancora nessuna lettura dal Portale." };
+  // `mai`: il testo della pagina che non ha ancora letture (Pagamenti: «Non ancora letti dal Portale», piano 024)
+  if (!o.lettoAt) return { tipo: "mai", testo: o.mai ?? "Ancora nessuna lettura dal Portale." };
   const giro = o.giroAcceso ? ` · il prossimo giro ${prossimoGiro(o.ora)}` : "";
   return { tipo: "letta", testo: `${o.participio} dal Portale ${quando(o.lettoAt, o.ora)}${giro}` };
 }

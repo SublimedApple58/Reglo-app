@@ -250,6 +250,7 @@ Each entry: **Feature** → list of features it connects to, with reason.
 - → **Allievi già iscritti (REG-872)**: l'accensione scrive `gestionaleSince` (una volta) e gira in transazione con `applyGestionaleSwitchOn` (conversione delle pratiche); la card ha anche la scelta `gestionaleExistingStudents`
 
 ### Portale dell'Automobilista (REG-882, REG-983)
+- → **Barra di navigazione** (`AutoscuoleNav`): voce «Pagamenti» (sezione dei versamenti pagoPA, `/user/autoscuole/pagamenti`) solo col modulo Gestionale; se cambia `MieiPagamenti` nel bot va riallineata `reading/pagamenti-da-letture.ts` (`perTariffa`, `richiesta`)
 - ← **Modulo Gestionale**: pane, route e azioni solo a Gestionale acceso (`requireGestionaleAccess`), solo titolare
 - → **Impostazioni** (`AutoscuoleResourcesPage`): pane «Portale dell'Automobilista»; a Gestionale spento messaggio al posto del vuoto
 - → **Worker del Portale** (piano 013): con `PORTALE_WORKER_URL`/`PORTALE_WORKER_TOKEN` `POST /api/autoscuole/portale/aggiorna` mette in coda una lettura; senza, nessun cambiamento (la pagina Sedute d'esame che lo chiamava è stata tolta col piano 023)

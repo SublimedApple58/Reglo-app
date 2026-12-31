@@ -26,6 +26,10 @@ export type PagamentoView = {
   giorno: string | null;
   titolo: string;
   dettaglio: string;
+  /** Codice tariffa («N067»), vuoto se il Portale non lo dà: chiave del gruppo in «Da usare». */
+  codice: string;
+  /** La riga sotto in «Da usare», dove la tariffa è già nel titolo del gruppo: «Richiesta 30418877 · urgente». */
+  richiesta: string;
   gruppo: "da-usare" | "usati" | "altri";
 };
 export type PagamentiData = { readAt: string | null; pagamenti: PagamentoView[]; incompleto: boolean };
@@ -60,10 +64,26 @@ export function pagamentiDaLetture(letture: Lettura[]): PagamentiData {
         giorno: iso(r.dataCreazione),
         titolo: nota ?? "Pagamento sul Portale",
         dettaglio: pezzi.filter(Boolean).join(" · "),
+        codice,
+        richiesta: [`Richiesta ${id}`, si(r.urgente) ? "urgente" : null, si(r.cumulativa) ? "cumulativa" : null].filter(Boolean).join(" · "),
         gruppo,
       });
     }
   }
   const pagamenti = [...visti.values()].sort((a, b) => (b.giorno ?? "").localeCompare(a.giorno ?? "") || b.id.localeCompare(a.id, undefined, { numeric: true }));
   return { readAt: ordinate[0] ? new Date(ordinate[0].lettoAt).toISOString() : null, pagamenti: pagamenti.slice(0, 500), incompleto };
+}
+
+/**
+ * REG-882 piano 024 — «Da usare» per tariffa (anteprima approvata il 31/12): «Diritti per il conseguimento
+ * della patente 3». Prima la tariffa con più pagamenti, poi il nome; dentro, i più recenti in alto (come arrivano).
+ */
+export function perTariffa(l: PagamentoView[]): { codice: string; titolo: string; righe: PagamentoView[] }[] {
+  const m = new Map<string, { codice: string; titolo: string; righe: PagamentoView[] }>();
+  for (const p of l) {
+    const k = p.codice || p.titolo;
+    if (!m.has(k)) m.set(k, { codice: p.codice, titolo: TARIFFE[p.codice] ?? (p.codice ? `Tariffa ${p.codice}` : p.titolo), righe: [] });
+    m.get(k)!.righe.push(p);
+  }
+  return [...m.values()].sort((a, b) => b.righe.length - a.righe.length || a.titolo.localeCompare(b.titolo, "it"));
 }

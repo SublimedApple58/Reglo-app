@@ -4,7 +4,7 @@
  */
 import { prossimoGiro, quando, statoLettura, type OpStato } from "@/lib/portale/coda/stato-lettura";
 import { candidatiDaLetture, finestraLeggibile, nomeEsame, nomePatente } from "@/lib/portale/reading/candidati-da-letture";
-import { pagamentiDaLetture } from "@/lib/portale/reading/pagamenti-da-letture";
+import { pagamentiDaLetture, perTariffa } from "@/lib/portale/reading/pagamenti-da-letture";
 
 // 31/12/2026 15:00 a Roma = 14:00 UTC.
 const ORA = new Date("2026-12-31T14:00:00Z");
@@ -26,6 +26,7 @@ describe("stato dell'ultima lettura", () => {
     expect(statoLettura({ ...base, ops: [op({ updatedAt: lettoAt })], lettoAt })).toEqual({ tipo: "letta", testo: "Letti dal Portale oggi alle 9:12 · il prossimo giro domani alle 9:00", letti: "oggi alle 9:12" });
     expect(statoLettura({ ...base, giroAcceso: false, participio: "Lette", ops: [], lettoAt }).testo).toBe("Lette dal Portale oggi alle 9:12");
     expect(statoLettura({ ...base, ops: [], lettoAt: null }).tipo).toBe("mai");
+    expect(statoLettura({ ...base, ops: [], lettoAt: null, mai: "Non ancora letti dal Portale" }).testo).toBe("Non ancora letti dal Portale");
   });
 
   it("in coda senza tentativi = in corso; riprogrammata dopo il Portale giù = non riuscita con l'ora del nuovo tentativo", () => {
@@ -92,5 +93,29 @@ describe("pagamenti dalle letture", () => {
     const n = pagamentiDaLetture([{ lettoAt: ORA, valore: { richieste: [r("20", "PAGATA", "31/12/2026", { codiceTariffa: "N067" })], finestre: 1, pagineNonLette: 0 } }]);
     expect(n.pagamenti[0]).toMatchObject({ titolo: "Diritti per il conseguimento della patente", dettaglio: "Richiesta 20" });
     expect(pagamentiDaLetture([{ lettoAt: ORA, valore: null }]).pagamenti).toEqual([]);
+  });
+
+  it("«Da usare» per tariffa (piano 024): la più numerosa prima, la riga sotto senza la tariffa", () => {
+    const d = pagamentiDaLetture([
+      {
+        lettoAt: ORA,
+        valore: {
+          richieste: [
+            r("1", "PAGATA", "31/12/2026", { codiceTariffa: "N019" }),
+            r("2", "PAGATA", "31/12/2026", { codiceTariffa: "N067" }),
+            r("3", "PAGATA", "29/12/2026", { codiceTariffa: "N067", urgente: "SI" }),
+            r("4", "PAGATA", "28/12/2026", { codiceTariffa: "N016" }),
+          ],
+          finestre: 1,
+          pagineNonLette: 0,
+        },
+      },
+    ]);
+    const g = perTariffa(d.pagamenti);
+    expect(g.map((x) => [x.titolo, x.righe.map((p) => p.richiesta)])).toEqual([
+      ["Diritti per il conseguimento della patente", ["Richiesta 2", "Richiesta 3 · urgente"]],
+      ["Bollo per la patente", ["Richiesta 1"]],
+      ["Tariffa N016", ["Richiesta 4"]],
+    ]);
   });
 });
