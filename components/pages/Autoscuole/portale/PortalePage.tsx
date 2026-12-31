@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useLocale } from "next-intl";
 
 import { Button } from "@/components/ui/button";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
@@ -17,7 +18,8 @@ import { cn } from "@/lib/utils";
 import { Fade, Refresh, SeduteScheletro, SeduteVista, VuotoPortale } from "./SeduteEsamePage";
 
 /**
- * REG-882 piano 021 — le pagine di dati del Portale sotto «Segretaria» (`?tab=sedute`, `&vista=`):
+ * REG-882 piano 021 — le pagine di dati del Portale nella sezione «Motorizzazione» (`/motorizzazione[/candidati|/pagamenti]`;
+ * i vecchi `?tab=sedute&vista=` rimandano qui):
  * «Sedute d'esame» (tavola B), «Candidati» (gruppi DA PRENOTARE / PRENOTATI) e «Pagamenti» (I miei pagamenti).
  * Anteprima approvata da Hiro il 31/12: `/tmp/hiro-anteprime/reg882/dati/pagine-portale.html`.
  *
@@ -71,15 +73,15 @@ async function finita(id: string) {
   return j.data.finito;
 }
 
-const vistaDaUrl = (): Vista => {
-  if (typeof window === "undefined") return "sedute";
-  const v = new URLSearchParams(window.location.search).get("vista");
-  return v === "candidati" || v === "pagamenti" ? v : "sedute";
+/** Indirizzo pulito della vista: la base è il percorso fino a `/motorizzazione`. */
+const indirizzo = (v: Vista) => {
+  const base = window.location.pathname.replace(/(\/motorizzazione)(\/.*)?$/, "$1");
+  return v === "sedute" ? base : `${base}/${v}`;
 };
 
-export function PortalePage() {
+export function PortalePage({ iniziale = "sedute" }: { iniziale?: Vista }) {
   const toast = useFeedbackToast();
-  const [vista, setVista] = React.useState<Vista>("sedute");
+  const [vista, setVista] = React.useState<Vista>(iniziale);
   const [dati, setDati] = React.useState<Partial<Dati>>(() => ({ ...cache }));
   const [chieste, setChieste] = React.useState<Partial<Record<Vista, string>>>({});
   const [refreshing, setRefreshing] = React.useState(false);
@@ -91,7 +93,6 @@ export function PortalePage() {
   }, []);
 
   React.useEffect(() => {
-    setVista(vistaDaUrl());
     for (const v of VISTE) {
       carica(v.key)
         .then((d) => alive.current && setDati((x) => ({ ...x, [v.key]: d })))
@@ -101,10 +102,8 @@ export function PortalePage() {
 
   const scegli = (v: Vista) => {
     setVista(v);
-    const u = new URL(window.location.href);
-    if (v === "sedute") u.searchParams.delete("vista");
-    else u.searchParams.set("vista", v);
-    window.history.replaceState(window.history.state, "", u.toString());
+    // Le viste restano montate: cambia solo l'indirizzo, senza navigazione.
+    window.history.replaceState(window.history.state, "", indirizzo(v));
   };
 
   // Le letture chieste: la pagina guarda lo stato ogni 30 s finché resta aperta (chiuderla non ferma niente).
@@ -202,11 +201,12 @@ export function PortalePage() {
 }
 
 function RigaStato({ stato }: { stato: StatoLettura }) {
+  const locale = useLocale();
   if (stato.tipo === "credenziali") {
     return (
       <p className="text-[14px] leading-5 text-[#222]" data-testid="portale-stato">
         Il Portale non accetta le credenziali salvate: controllale in{" "}
-        <Link href="?tab=settings&pane=portale" className="underline underline-offset-[3px]">
+        <Link href={`/${locale}/user/autoscuole?tab=settings&pane=portale`} className="underline underline-offset-[3px]">
           Impostazioni › Portale
         </Link>
         .
