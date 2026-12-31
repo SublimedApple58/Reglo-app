@@ -4,6 +4,8 @@ import { loadFascicoloTodo } from "@/lib/autoscuole/fascicolo/load-staff-fascico
 import { syncTodoAfterRead } from "@/lib/autoscuole/fascicolo/todo-notifications";
 import { isOwner } from "@/lib/autoscuole/roles";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
+import { prisma } from "@/db/prisma";
+import { caricaEsamiDaPrenotare } from "@/lib/portale/da-prenotare-db";
 
 /**
  * REG-868 — «Da fare oggi» della segreteria: fascicoli completi che aspettano
@@ -22,8 +24,12 @@ export async function GET() {
   if (!(membership.role === "admin" || isOwner(membership.autoscuolaRole))) {
     return NextResponse.json({ error: "Solo per la segreteria" }, { status: 403 });
   }
-  const todo = await loadFascicoloTodo(context.company);
+  const [todo, esamiDaPrenotare] = await Promise.all([
+    loadFascicoloTodo(context.company),
+    // REG-882 piano 023, fase 4: «Esami da prenotare» dal Portale; se la lettura fallisce, la lista resta com'è
+    caricaEsamiDaPrenotare(prisma, { companyId: context.company.id }).catch(() => [] as string[]),
+  ]);
   // la campanella segue gli stessi dati, senza rileggerli
   syncTodoAfterRead(context.company, todo);
-  return NextResponse.json({ todo }, { headers: { "Cache-Control": "private, no-store" } });
+  return NextResponse.json({ todo: { ...todo, esamiDaPrenotare } }, { headers: { "Cache-Control": "private, no-store" } });
 }

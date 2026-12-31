@@ -9,7 +9,8 @@
  *
  * Piano 023: `pratica prenotato|da-prenotare` (solo dev) aggiunge una lettura `pratica` INVENTATA sulla pratica
  * di Giulia Ferri (allieva di prova di «Fascicolo Prova»): prenotazione dell'esame e guide sul Portale. La pratica
- * non si tocca. Finisce nello stesso registro e `pulisci` la toglie.
+ * non si tocca. Finisce nello stesso registro e `pulisci` la toglie. Fase 4: `pratica da-prenotare Davide Gallo` fa lo
+ * stesso sulla pratica di un altro allievo di prova di «Fascicolo Prova».
  *
  * Piano 023 fase 3: `iscritti` (solo dev) aggiunge una lettura `iscritti-sedute` INVENTATA: una seduta di guida fra
  * 14 giorni con Giulia Ferri, Davide Gallo e Sara Bianchi prenotati (per Marca Operativa). Davide e Sara non hanno
@@ -105,11 +106,14 @@ async function pulisci() {
 }
 
 const ALLIEVA_DEV = "a2f76521-3b77-48dd-b174-1aa3341a5d97";
-async function pratica(variante: string) {
+async function pratica(variante: string, chi?: string[]) {
   const a = await ambiente();
   if (a.nome !== "Fascicolo Prova") throw new Error("solo dev");
   if (variante !== "prenotato" && variante !== "da-prenotare") throw new Error("prenotato | da-prenotare");
-  const c = await prisma.autoscuolaCase.findFirst({ where: { companyId: a.company, studentId: ALLIEVA_DEV }, orderBy: { createdAt: "desc" }, select: { id: true } });
+  // fase 4: un altro allievo di prova per nome (`pratica da-prenotare Davide Gallo`)
+  const altro = chi?.length === 2 ? await prisma.user.findFirst({ where: { firstName: chi[0], lastName: chi[1], companyMembers: { some: { companyId: a.company } } }, select: { id: true } }) : null;
+  if (chi?.length === 2 && !altro) throw new Error("allievo di prova non trovato");
+  const c = await prisma.autoscuolaCase.findFirst({ where: { companyId: a.company, studentId: altro?.id ?? ALLIEVA_DEV }, orderBy: { createdAt: "desc" }, select: { id: true } });
   if (!c) throw new Error("pratica non trovata");
   const reg = fs.existsSync(REG) ? (JSON.parse(fs.readFileSync(REG, "utf8")) as { letture: string[]; operazioni: string[] }) : { letture: [], operazioni: [] };
   const lettoAt = new Date(Date.now() - 20 * MIN);
@@ -120,7 +124,7 @@ async function pratica(variante: string) {
     prenotazione: variante === "prenotato" ? { stato: "APPROVATA", prenotabile: false } : { stato: null, prenotabile: true },
     esercitazioni: variante === "prenotato" ? 6 : 4,
   };
-  const x = await prisma.portaleLettura.create({ data: { companyId: a.company, tipo: "pratica", chiave: `prova-023:pratica:${variante}`, parametri: { caseId: c.id }, valore, lettoAt } });
+  const x = await prisma.portaleLettura.create({ data: { companyId: a.company, tipo: "pratica", chiave: `prova-023:pratica:${variante}:${c.id.slice(0, 8)}`, parametri: { caseId: c.id }, valore, lettoAt } });
   reg.letture.push(x.id);
   fs.mkdirSync(path.dirname(REG), { recursive: true });
   fs.writeFileSync(REG, JSON.stringify(reg, null, 2));
@@ -161,7 +165,7 @@ async function iscritti() {
 }
 
 const cmd = process.argv[2];
-(cmd === "iscritti" ? iscritti() : cmd === "pratica" ? pratica(process.argv[3] ?? "") : cmd === "semina" ? semina() : cmd === "ko" ? ko() : cmd === "pulisci" ? pulisci() : Promise.reject(new Error("semina | ko | pulisci")))
+(cmd === "iscritti" ? iscritti() : cmd === "pratica" ? pratica(process.argv[3] ?? "", process.argv.slice(4)) : cmd === "semina" ? semina() : cmd === "ko" ? ko() : cmd === "pulisci" ? pulisci() : Promise.reject(new Error("semina | ko | pulisci")))
   .catch((e) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

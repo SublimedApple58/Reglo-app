@@ -52,6 +52,11 @@ export type FascicoloTodo = {
    * `canRevoke` (REG-981): ha il via, la segreteria glielo può togliere.
    */
   sentBack: Array<TodoPerson & { what: string; since: string; canRevoke: boolean }>;
+  /**
+   * REG-882 piano 023, fase 4: allievi con «Esame da prenotare» (il Portale dice prenotabile, l'agenda non ha l'esame).
+   * Lo aggiunge la GET `fascicolo-todo`; non entra in `count` (la campanella resta quella dei fascicoli).
+   */
+  esamiDaPrenotare?: string[];
 };
 
 export type FascicoloTodoStudent = {

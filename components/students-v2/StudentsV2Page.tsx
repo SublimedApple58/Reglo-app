@@ -60,7 +60,7 @@ import { FormerDialog, prefetchFormer } from "./dialog/FormerDialog";
 import { StudentDialog } from "./dialog/StudentDialog";
 import { patchBoot, rememberLead, rememberTabs, useStudentsData } from "./students-cache";
 import s from "./students.module.css";
-import { AwaitingList, FormerView, hasLead, IcoKey, PhaseList, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView } from "./views";
+import { AwaitingList, examsToBook, FormerView, hasLead, IcoKey, PhaseList, SeatsBar, skMemory, StudentsLead, StudentsSkeleton, TodayView } from "./views";
 
 const NO_FILTERS: ListFilters = { license: [], transmission: [], location: [], instructor: [], onlyReady: false };
 
@@ -144,6 +144,10 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
     return deferredQuery.trim() ? list.filter((st) => matchesQuery(st, deferredQuery)) : list;
   }, [boot?.students, filters, deferredQuery]);
   const groups = React.useMemo(() => byPhase(visible, sort, order), [visible, sort, order]);
+  const studentMap = React.useMemo(() => new Map((boot?.students ?? []).map((st) => [st.id, st])), [boot?.students]);
+  // REG-882 piano 023, fase 4: «Esame da prenotare» (Portale) per la tabella e per «Da fare»
+  const examToBook = React.useMemo(() => new Set(examsToBook(todo, studentMap).map((st) => st.id)), [todo, studentMap]);
+  const bookExam = React.useCallback((id: string) => router.push(`${pathname}?${new URLSearchParams({ tab: "agenda", newFor: id, newType: "esame" }).toString()}`, { scroll: true }), [router, pathname]);
   const allGroups = React.useMemo(() => byPhase(boot?.students ?? [], "recent", order), [boot?.students, order]);
   const former = React.useMemo(() => {
     const term = deferredQuery.trim().toLowerCase();
@@ -160,14 +164,14 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
   const lateN = late?.pending.length ?? 0;
   const tabs = React.useMemo(() => {
     const t: Array<{ v: View; label: string; n: number | null }> = [];
-    if (gestionale || lateN) t.push({ v: "oggi", label: "Da fare", n: todo ? todo.count + pendingOf(todo).length + lateN : gestionale ? null : lateN });
+    if (gestionale || lateN) t.push({ v: "oggi", label: "Da fare", n: todo ? todo.count + examToBook.size + pendingOf(todo).length + lateN : gestionale ? null : lateN });
     if (theory || allGroups.attesa.length) t.push({ v: "attesa", label: "In attesa", n: groups.attesa.length });
     if (theory || allGroups.teoria.length) t.push({ v: "teoria", label: "Teoria", n: groups.teoria.length });
     t.push({ v: "pratica", label: "Pratica", n: groups.pratica.length });
     if (allGroups.patentati.length) t.push({ v: "patentati", label: "Patentati", n: groups.patentati.length });
     if ((boot?.former.length ?? 0) > 0) t.push({ v: "ex", label: "Ex allievi", n: former.length });
     return t;
-  }, [gestionale, todo, lateN, theory, allGroups, groups, boot?.former.length, former.length]);
+  }, [gestionale, todo, examToBook, lateN, theory, allGroups, groups, boot?.former.length, former.length]);
   // finché i dati non ci sono, le fasi dell'ultima visita: all'arrivo non si sposta niente
   const [skMem] = React.useState(skMemory);
   // una fase che sparisce (es. Patentati vuota) riporta alla Pratica
@@ -424,6 +428,8 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
             gestionale={gestionale}
             late={late?.pending ?? []}
             onLate={setDeciding}
+            students={studentMap}
+            onBookExam={bookExam}
           />
         );
       case "ex":
@@ -452,6 +458,7 @@ export function StudentsV2Page({ affiliate = false }: { affiliate?: boolean } = 
               select={canSelect ? selection : undefined}
               onOpen={openStudent}
               emptyTitle={query.trim() || nFilters ? "Nessun allievo con questi criteri" : EMPTY_TITLES[view]}
+              examToBook={examToBook}
             />
           </DataSection>
         );

@@ -195,6 +195,7 @@ export function PhaseList({
   select,
   onOpen,
   emptyTitle,
+  examToBook,
 }: {
   phase: PhaseView;
   list: Student[];
@@ -204,11 +205,13 @@ export function PhaseList({
   select?: Selection;
   onOpen: (id: string) => void;
   emptyTitle: string;
+  /** REG-882 piano 023: allievi con «Esame da prenotare» (Portale). */
+  examToBook?: ReadonlySet<string>;
 }) {
   const desktop = useIsDesktop();
   const rows = React.useMemo(() => (phase === "teoria" && sort === "recent" ? byExam(list) : list), [phase, sort, list]);
   if (!list.length) return <Empty title={emptyTitle} />;
-  if (phase === "pratica" && desktop) return <PracticeTable list={list} order={order} instructors={instructors} select={select} onOpen={onOpen} />;
+  if (phase === "pratica" && desktop) return <PracticeTable list={list} order={order} instructors={instructors} select={select} onOpen={onOpen} examToBook={examToBook} />;
   return <StudentList list={rows} order={order} look={phase === "teoria" ? theoryLook : hoursLook} shape={phase === "pratica" ? "allievi-pratica-lista" : undefined} select={select} onOpen={onOpen} />;
 }
 
@@ -219,19 +222,23 @@ function PracticeTable({
   instructors,
   select,
   onOpen,
+  examToBook,
 }: {
   list: Student[];
   order: StudentNameOrder;
   instructors: Map<string, string>;
   select?: Selection;
   onOpen: (id: string) => void;
+  examToBook?: ReadonlySet<string>;
 }) {
   const { shown, more } = usePaged(list.length);
   const cols = React.useMemo(() => {
+    // «Esame da prenotare» (Portale) dopo le guide da pagare e prima delle altre urgenze: ha una scadenza
+    const urgent = (st: Student) => (examToBook?.has(st.id) ? "Esame da prenotare" : urgentOf(st));
     const instructorOf = (st: Student) => (st.assignedInstructorId ? instructors.get(st.assignedInstructorId) ?? "" : "");
     // mai una colonna di soli vuoti: Istruttore e Da fare ci sono solo se servono a qualcuno
     const showInstructor = list.some((st) => instructorOf(st));
-    const showTodo = list.some((st) => unpaidOf(st) || urgentOf(st));
+    const showTodo = list.some((st) => unpaidOf(st) || urgent(st));
     const c: Array<DataCol<Student>> = [
       {
         key: "name",
@@ -255,23 +262,23 @@ function PracticeTable({
         key: "todo",
         label: "Da fare",
         // prima chi ha più guide da pagare, poi le altre urgenze
-        sortBy: (st) => ((st.manualUnpaid ?? 0) > 0 ? -(st.manualUnpaid ?? 0) : urgentOf(st) ? 0 : 1),
+        sortBy: (st) => ((st.manualUnpaid ?? 0) > 0 ? -(st.manualUnpaid ?? 0) : urgent(st) ? 0 : 1),
         cell: (st) => {
           const unpaid = unpaidOf(st);
           if (unpaid) return unpaid;
-          const todo = urgentOf(st);
+          const todo = urgent(st);
           if (!todo) return null;
           return (
             <>
-              {isGoodNews(st) ? <span aria-hidden className={cn(s.okDot, "mr-2 inline-block align-middle")} /> : null}
+              {isGoodNews(st) && !examToBook?.has(st.id) ? <span aria-hidden className={cn(s.okDot, "mr-2 inline-block align-middle")} /> : null}
               {todo}
             </>
           );
         },
-        sub: (st) => (unpaidOf(st) ? urgentOf(st) : null),
+        sub: (st) => (unpaidOf(st) ? urgent(st) : null),
       });
     return c;
-  }, [list, order, instructors, select]);
+  }, [list, order, instructors, select, examToBook]);
   return (
     <div className={s.fadeIn}>
       <DataTable
@@ -464,6 +471,8 @@ export function TodayView({
   onOpen,
   onGiveGo,
   onLate,
+  students,
+  onBookExam,
 }: {
   gestionale: boolean;
   todo: FascicoloTodo | null;
@@ -474,6 +483,10 @@ export function TodayView({
   onOpen: (id: string) => void;
   onGiveGo: (people: TodoPerson[]) => void;
   onLate: (id: string) => void;
+  /** Gli allievi della lista, per le righe di «Esami da prenotare». */
+  students: ReadonlyMap<string, Student>;
+  /** «Prenota l'esame»: «Nuovo esame» in agenda con l'allievo. */
+  onBookExam: (id: string) => void;
 }) {
   const unread = gestionale && !todo && failed;
   const person = (kind: string, p: TodoPerson, sub: React.ReactNode, action?: React.ReactNode) => {
@@ -497,6 +510,25 @@ export function TodayView({
       ]
     : [];
   const pendingRows = todo ? pendingOf(todo).map((p) => person("pending", p, p.why)) : [];
+  // REG-882 piano 023, fase 4: chi il Portale dà prenotabile e non ha l'esame in agenda
+  const examRows = examsToBook(todo, students).map((st) => {
+    const name = nameOf(st, order);
+    return (
+      <DataRow
+        key={`exam:${st.id}`}
+        face={<Face name={name} userId={st.id} size={48} />}
+        title={name}
+        sub={examToBookSub(st)}
+        onHover={() => prefetchProfile(st.id)}
+        onClick={() => onOpen(st.id)}
+        action={
+          <Btn variant="secondary" className={s.smBtn} onClick={() => onBookExam(st.id)}>
+            Prenota l&apos;esame
+          </Btn>
+        }
+      />
+    );
+  });
   const lateRows = late.map((c) => {
     const name = c.studentName ? formatStoredName(c.studentName, order) : "Allievo";
     return (
@@ -511,7 +543,7 @@ export function TodayView({
       />
     );
   });
-  if (!unread && !files.length && !lateRows.length && !pendingRows.length) return <Empty title="Niente da fare oggi" sub="Fascicoli da approvare e cancellazioni tardive compaiono qui." />;
+  if (!unread && !files.length && !examRows.length && !lateRows.length && !pendingRows.length) return <Empty title="Niente da fare oggi" sub="Fascicoli da approvare e cancellazioni tardive compaiono qui." />;
   return (
     <>
       {unread ? (
@@ -524,10 +556,26 @@ export function TodayView({
         </div>
       ) : null}
       <TodoSection title="Fascicoli da approvare" label="Mostra tutti" rows={files} />
+      <TodoSection title="Esami da prenotare" label="Mostra tutti" rows={examRows} />
       <TodoSection title="Cancellazioni tardive" label="Mostra tutte" rows={lateRows} />
       <TodoSection title="In sospeso" label="Mostra tutti" rows={pendingRows} />
     </>
   );
+}
+
+/** «Esami da prenotare»: solo gli allievi che la lista conosce, nell'ordine del Portale. */
+export function examsToBook(todo: FascicoloTodo | null, students: ReadonlyMap<string, Student>): Student[] {
+  return (todo?.esamiDaPrenotare ?? []).map((id) => students.get(id)).filter((st): st is Student => Boolean(st));
+}
+
+/** «Patente B · Prenotabile sul Portale · Manca 1 ora di guida» (l'ultima parte solo se mancano ore). */
+function examToBookSub(st: Student): string {
+  const { completedMinutes, requiredMinutes } = st.summary;
+  const left = requiredMinutes != null && completedMinutes != null ? requiredMinutes - completedMinutes : 0;
+  const hours = Math.round((left / 60) * 2) / 2;
+  const missing =
+    left <= 0 ? null : left === 60 ? "Manca 1 ora di guida" : left < 60 ? `Mancano ${left} minuti di guida` : `Mancano ${String(hours).replace(".", ",")} ore di guida`;
+  return [st.licenseCategory ? `Patente ${st.licenseCategory}` : null, "Prenotabile sul Portale", missing].filter(Boolean).join(" · ");
 }
 
 /* ── Ex allievi ─────────────────────────────────────────────────────────── */
