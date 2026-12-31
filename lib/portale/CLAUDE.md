@@ -57,6 +57,7 @@ Ricognizioni del Portale vero: `~/Developer/reglo/plans/gestionale/ricognizione/
   - **UN browser e UNA sessione per tutta la giornata** (regola fissa di Tiziano, ribadita il 28/12/2026 dopo il 403 delle 12:23). Mai riavviare il browser né rifare il login per saltare una pausa, per ricaricare codice o per comodità. Il login si rifà solo se la sessione è davvero scaduta, e una volta sola. Il codice nuovo si carica senza chiudere il browser SOLO nel vecchio lettore della demo (tsx: `percorso.ts` si ricaricava a ogni giro). Il worker della coda (`dist/portale-worker/vero-locale.cjs`, piano 018 fase 6) è un bundle esbuild con la chiave della sessione in memoria: il bot (`/bot`) NON si ricarica, e caricare una correzione vuol dire processo nuovo = browser nuovo = login nuovo (verificato il 31/12). Quindi una correzione al bot si carica alla giornata dopo, oppure col via di Tiziano. Vale anche per il bot in produzione: una sessione riusata, mai un login per giro;
   - al 403 Radware stop di tutto (`blocco`): si chiude senza riprovare;
   - con la pagina «non è momentaneamente disponibile» si aspetta (`portale-non-disponibile`, decisione 8): non è un errore di login.
+- Mentre gira una sessione sul Portale vero: niente altri browser (prove col finto, e2e, catture); solo codice e unitari (Tiziano, 31/12).
 - Il blocco `~/.reglo-portale/niente-login` ferma i login automatici. I test si lanciano con `HOME=$(mktemp -d)`.
 
 ## Prove
