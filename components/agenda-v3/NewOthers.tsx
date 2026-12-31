@@ -190,20 +190,26 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   const seedNoEscort = c?.noEscort === true;
   const seedPortale = c?.portale ?? null;
   const seedDay = c?.slot.day ?? "";
-  React.useEffect(() => {
-    if (!active) return;
-    setKind(seedKind);
-    setIds(seedPortale ? seedPortale.studentIds : seedStudent ? [seedStudent] : []);
-    setNotes("");
-    setEscort(seedNoEscort ? null : undefined);
-    setVehicleId(null);
-    setSub(null);
-    setStep(seedPortale ? 2 : 1);
-    setPicked(Boolean(seedPortale));
-    setErr(null);
-    setSeduta(seedPortale ? { date: seedDay, quando: seedPortale.quando, id: null } : null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- il seme vale all'apertura
-  }, [active, seedStudent, seedKind, seedNoEscort, seedPortale]);
+  // Il seme si applica DURANTE il render dell'apertura (non in un effetto): il primo fotogramma è già il passo
+  // giusto. Con l'effetto «Mettilo in agenda» si apriva sul passo 1 e sfumava al 2 (visto col bundle di
+  // produzione, 31/12).
+  const seedKey = active ? JSON.stringify([seedStudent, seedKind, seedNoEscort, seedPortale]) : null;
+  const [appliedSeed, setAppliedSeed] = React.useState<string | null>(null);
+  if (seedKey !== appliedSeed) {
+    setAppliedSeed(seedKey);
+    if (seedKey !== null) {
+      setKind(seedKind);
+      setIds(seedPortale ? seedPortale.studentIds : seedStudent ? [seedStudent] : []);
+      setNotes("");
+      setEscort(seedNoEscort ? null : undefined);
+      setVehicleId(null);
+      setSub(null);
+      setStep(seedPortale ? 2 : 1);
+      setPicked(Boolean(seedPortale));
+      setErr(null);
+      setSeduta(seedPortale ? { date: seedDay, quando: seedPortale.quando, id: null } : null);
+    }
+  }
   if (!c) return null;
   const { boot, slot } = c;
   const theory = theoryOn && kind === "theory";

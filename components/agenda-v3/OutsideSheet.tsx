@@ -44,11 +44,11 @@ const why = (a: OutOfAvailabilityAppointment) => {
 export function OutsideSheet({
   open,
   onClose,
-  appointments,
+  appointments: liveAppointments,
   onDone,
   onOpenGuide,
-  portale = [],
-  studentOf,
+  portale: livePortale = [],
+  studentOf: liveStudentOf,
   onPlace,
 }: {
   open: boolean;
@@ -62,6 +62,11 @@ export function OutsideSheet({
   /** «Mettilo in agenda»: «Nuovo esame» già compilato con giorno e allievi. */
   onPlace?: (e: EsamePortaleNonInAgenda) => void;
 }) {
+  // Mentre il foglio si chiude il contenuto resta quello di quando era aperto: «Mettilo in agenda» cambia
+  // settimana e i dati sotto cambiano (prima il titolo passava a «0 in sospeso» durante l'uscita).
+  const shown = React.useRef({ appointments: liveAppointments, portale: livePortale, studentOf: liveStudentOf });
+  if (open) shown.current = { appointments: liveAppointments, portale: livePortale, studentOf: liveStudentOf };
+  const { appointments, portale, studentOf } = shown.current;
   const nameOrder = useStudentNameOrder();
   const toast = useFeedbackToast();
   const [busy, setBusy] = React.useState<string | null>(null);

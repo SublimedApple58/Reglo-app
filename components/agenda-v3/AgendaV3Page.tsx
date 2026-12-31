@@ -25,7 +25,7 @@ import { isGestionaleEnabled } from "@/lib/services";
 import { formatStudentName } from "@/lib/autoscuole/student-name-order";
 import { licensePathPhrase } from "@/lib/autoscuole/license";
 import { useAgendaWeek } from "./use-agenda-data";
-import { rememberLayout } from "./agenda-cache";
+import { loadWeek, rememberLayout, weeks } from "./agenda-cache";
 import { AgendaGridSkeleton } from "./AgendaSkeleton";
 import { SkeletonSwap } from "@/components/ui/skeleton-v2";
 import { Grid, type BlockHit, type Draft, type GridView, type Slot } from "./Grid";
@@ -181,6 +181,17 @@ export function AgendaV3Page() {
   const moreRef = React.useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = React.useState(false);
   const [sheet, setSheet] = React.useState<null | "note" | "holiday" | "print" | "legend" | "outside">(null);
+  // Col foglio «in sospeso» aperto si precaricano le settimane degli esami del Portale: «Mettilo in agenda» ci va
+  // e la trova già in memoria (niente scheletro dell'agenda dietro «Nuovo esame»).
+  React.useEffect(() => {
+    if (sheet !== "outside") return;
+    for (const e of portaleSospesi) {
+      const [y, m, d] = e.date.split("-").map(Number);
+      const day = new Date(y, m - 1, d);
+      const from = view === "day" ? mondayOf(day) : filters.weekMode === "rolling" ? startOfDay(day) : weekStartFor(day);
+      if (!weeks.has(ymd(from))) void loadWeek(from).catch(() => {});
+    }
+  }, [sheet, portaleSospesi, view, filters.weekMode]);
   const [printData, setPrintData] = React.useState<AgendaPrintData | null>(null);
   const [outsideList, setOutsideList] = React.useState<OutOfAvailabilityAppointment[]>([]);
   const loadOutside = React.useCallback(async () => {
