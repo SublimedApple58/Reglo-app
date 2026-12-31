@@ -65,3 +65,14 @@ describe("lettura per pratica (piano 022)", () => {
     expect(await prismaDatiPratica(finto({ marcaOperativa: "", student: null }) as never)("c1", ID)).toEqual({ marcaOperativa: null, cognome: "" });
   });
 });
+
+import { attesaRicerca } from "@/lib/portale/reader";
+
+describe("pausa fra due ricerche sul vero (Tiziano, 31/12)", () => {
+  it("almeno 60 s dall'ultima ricerca più un margine fino a 15 s; la prima non aspetta", () => {
+    expect(attesaRicerca(null, 1_000)).toBe(0);
+    expect(attesaRicerca(0, 25_000, 0)).toBe(35_000);
+    expect(attesaRicerca(0, 25_000, 0.999)).toBe(49_985);
+    expect(attesaRicerca(0, 90_000, 0.5)).toBe(0);
+  });
+});

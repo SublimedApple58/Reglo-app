@@ -145,7 +145,11 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
     const avvisi = createAvvisiGestionale(prisma as never);
     interruttore = conRiprovaDb(prismaInterruttore(prisma as never), (l) => log(`[coda] ${l}`));
     const statoCredenziali = deps.getStatus as (c: string) => Promise<{ updatedAt?: string | null } | null>;
+    // Con 60 s fra due ricerche (31/12) una lettura lunga supera i 10 minuti: tetto da env (minuti).
+    const durataMin = env.PORTALE_CODA_TENTATIVO_MIN ? Number(env.PORTALE_CODA_TENTATIVO_MIN) : 10;
+    if (!Number.isFinite(durataMin) || durataMin < 1 || durataMin > 60) throw new Error("PORTALE_CODA_TENTATIVO_MIN non valida (minuti, da 1 a 60).");
     const esecutore = createEsecutore({
+      durataMaxMs: durataMin * 60_000,
       // Ogni cambio di stato di un'operazione legata a un invio aggiorna l'invio (il fascicolo lo legge da lì).
       // Ogni query della coda: UN nuovo tentativo sul DB se la connessione era caduta [VERO 29/12 13:13].
       repo: specchioInvii(conRiprovaDb(prismaCodaRepo(prisma as never), (l) => log(`[coda] ${l}`)), prisma as never, (l) => log(`[coda] ${l}`)),

@@ -82,6 +82,34 @@ export const PAUSA_CARICAMENTO_MS: readonly [number, number] = [4_000, 8_000];
 /** Ritardo per tasto nella scrittura a mano (Tiziano, 28/12): nei campi si digita, non si incolla di colpo. */
 export const RITARDO_TASTO_MS: readonly [number, number] = [55, 150];
 
+/**
+ * Pausa minima fra due RICERCHE (o «Dettaglio») sul Portale vero, anche dentro la stessa lettura (Tiziano,
+ * 31/12, dopo il 403 delle 10:44: due ricerche a 25 s l'una dall'altra). 60 s fissi + margine casuale.
+ */
+export const PAUSA_RICERCA_MS = 60_000;
+export const MARGINE_RICERCA_MS = 15_000;
+
+/** Quanto aspettare prima di una ricerca, data l'ora dell'ultima (null = nessuna ancora). Pura, per le prove. */
+export function attesaRicerca(ultima: number | null, ora: number, caso = Math.random()): number {
+  if (ultima === null) return 0;
+  return Math.max(0, ultima + PAUSA_RICERCA_MS + Math.floor(caso * MARGINE_RICERCA_MS) - ora);
+}
+
+/** Ultima ricerca per browser: vale per tutta la sessione, quindi anche fra una lettura e l'altra. */
+const ultimaRicerca = new WeakMap<object, number>();
+
+/** Prima di ogni ricerca o «Dettaglio» sul vero: aspetta il minimo dall'ultima, poi la segna. Sul finto niente. */
+export async function pausaRicerca(page: Page, log?: (l: string) => void) {
+  if (!portaleRemoto(page)) return;
+  const chiave = page.context();
+  const attesa = attesaRicerca(ultimaRicerca.get(chiave) ?? null, Date.now());
+  if (attesa > 0) {
+    log?.(`pausa di ${Math.round(attesa / 1000)} s prima della ricerca (minimo 60 s fra due ricerche)`);
+    await page.waitForTimeout(attesa);
+  }
+  ultimaRicerca.set(chiave, Date.now());
+}
+
 function portaleRemoto(page: Page) {
   try {
     const u = new URL(page.url());

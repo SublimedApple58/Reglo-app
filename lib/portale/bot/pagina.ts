@@ -12,7 +12,7 @@
  */
 import type { Page, Response } from "@playwright/test";
 
-import { clickAndWait, detectFirewallBlock, pausaDopoCaricamento, PUBLIC_HOME_PATH, ritmoUmano, scriviUmano, type PortaleAfterLoginHelpers } from "@/lib/portale/reader";
+import { clickAndWait, detectFirewallBlock, pausaDopoCaricamento, pausaRicerca, PUBLIC_HOME_PATH, ritmoUmano, scriviUmano, type PortaleAfterLoginHelpers } from "@/lib/portale/reader";
 import { maskPersonalText } from "@/lib/portale/reading/percorso";
 import { TABLE_EXTRACTOR, type PortaleTable } from "@/lib/portale/reading/parse";
 
@@ -206,6 +206,8 @@ export async function invia(ctx: BotCtx, etichetta: string, nome: string | null,
     action.hash = "";
     if (!ctx.helpers.armSearch(action.toString(), nome)) throw new BotStop("vietato", `${passo}: la rete non ammette ${nome}`);
   }
+  // Ogni invio è una ricerca o un «Dettaglio»: sul vero almeno 60 s dall'ultimo (Tiziano, 31/12).
+  await pausaRicerca(ctx.page, (l) => ctx.log(`${passo}: ${l}`));
   if (o.senzaPagina) {
     // Ricerca che aggiorna la tabella senza cambiare pagina (Portale dei pagamenti) [FINTO: sul vero
     // la ricerca è un GET, non si sa se con cambio di pagina].
