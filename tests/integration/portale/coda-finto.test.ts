@@ -12,6 +12,7 @@ import { createEsecutore, type MotivoAvviso } from "@/lib/portale/coda/esecutore
 import { memoryInterruttore } from "@/lib/portale/coda/interruttore";
 import { eseguiLista, type VoceLista } from "@/lib/portale/coda/lista";
 import { memoryCodaRepo } from "@/lib/portale/coda/repo";
+import { createPianificatore } from "@/lib/portale/coda/pianificatore";
 import { createRisultatiLetture } from "@/lib/portale/coda/risultati";
 import { seduteDaLetture } from "@/lib/portale/reading/sedute-da-letture";
 import { sedutePerVista } from "@/lib/portale/reading/sedute-view";
@@ -192,6 +193,33 @@ describe("coda sul Portale finto", () => {
     expect((await b.stato(due.id)).stato).toBe("fatta");
     expect(mem.righe.size).toBe(1);
     expect([...mem.righe.values()][0].operazioneId).toBe(due.id);
+    expect(b.f.scritture).toEqual([]);
+  });
+
+  it("piano 020 fase 3: il giro del mattino mette in coda 8 letture e sul finto riescono tutte, UN login, nessuna scrittura", async () => {
+    const mem = lettureInMemoria();
+    const b = await setup({}, createRisultatiLetture(mem.prisma as never, { attivo: true }));
+    const chieste = new Set<string>();
+    const p = createPianificatore({
+      autoscuole: async () => ["c1"],
+      accoda: async (c, v) => {
+        const r = await b.e.accoda({ companyId: c, natura: "lettura", tipo: v.tipo, parametri: v.parametri });
+        chieste.add(r.op.id);
+        return { fusa: r.fusa };
+      },
+      giaChiesta: async () => false,
+      ora: b.ora,
+    });
+    expect(await p.passa()).toEqual({ fascia: "mattino", accodate: 8, gia: 0 });
+    expect(await p.passa()).toEqual({ fascia: "mattino", accodate: 0, gia: 8 }); // ancora in coda: si fondono
+    for (let i = 0; i < 10; i++) {
+      await b.e.giro();
+      b.avanti(5 * MIN);
+    }
+    const stati = await Promise.all([...chieste].map(async (id) => { const o = await b.stato(id); return `${o.tipo}:${o.stato}:${o.ultimoEsito ?? "-"}`; }));
+    expect(stati.filter((x) => !/:fatta:/.test(x))).toEqual([]);
+    expect(mem.righe.size).toBe(8);
+    expect(b.f.logins()).toBe(1);
     expect(b.f.scritture).toEqual([]);
   });
 

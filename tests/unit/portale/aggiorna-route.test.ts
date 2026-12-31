@@ -1,12 +1,11 @@
 /**
- * REG-882 — «Aggiorna dal Portale» (worker fase 4): route di Reglo. Modulo
- * Gestionale spento = 403 e nessuna chiamata al worker; senza worker o senza
- * consenso niente coda; lo stato di un lavoro solo per la sua autoscuola.
+ * REG-882 — «Aggiorna dal Portale»: route di Reglo. Dal piano 020 (fase 3) le letture vanno nella CODA
+ * (registro `PortaleOperazione`), non più al `/lavori` del worker. Modulo spento = 403; senza worker,
+ * credenziali o consenso niente coda; lo stato di una lettura solo per la sua autoscuola.
  */
 let gestionaleOn = true;
 let credential: { companyId: string } | null = { companyId: "c1" };
 let consent = true;
-const client = { enqueue: jest.fn(), job: jest.fn(), closeSession: jest.fn() };
 let workerOn = true;
 
 jest.mock("next/server", () => ({
@@ -14,33 +13,39 @@ jest.mock("next/server", () => ({
 }));
 jest.mock("@/lib/gestionale/route-guard", () => ({
   guardGestionaleRoute: async () =>
-    gestionaleOn ? { context: { company: { id: "c1" } } } : { denied: { status: 403, body: { error: "Modulo Gestionale non attivo" } } },
+    gestionaleOn ? { context: { company: { id: "c1" }, membership: { userId: "u1" } } } : { denied: { status: 403, body: { error: "Modulo Gestionale non attivo" } } },
 }));
 jest.mock("@/db/prisma", () => ({ prisma: { portaleCredential: { findUnique: async () => credential } } }));
 jest.mock("@/lib/portale/consent", () => ({ hasActivePortaleConsent: async () => consent }));
-jest.mock("@/lib/portale/worker/client", () => ({ portaleWorkerClientFromEnv: () => (workerOn ? client : null) }));
+jest.mock("@/lib/portale/worker/client", () => ({ portaleWorkerClientFromEnv: () => (workerOn ? {} : null) }));
+jest.mock("@/lib/portale/coda/repo", () => {
+  const vero = jest.requireActual("@/lib/portale/coda/repo");
+  const g = globalThis as unknown as { __repo: unknown };
+  g.__repo = vero.memoryCodaRepo();
+  return { ...vero, prismaCodaRepo: () => g.__repo };
+});
 
 import { GET } from "@/app/api/autoscuole/portale/aggiorna/[id]/route";
 import { POST } from "@/app/api/autoscuole/portale/aggiorna/route";
+import type { CodaRepo, Operazione } from "@/lib/portale/coda/repo";
 
-const ID = "11111111-2222-3333-4444-555555555555";
-const get = (id = ID) => GET(new Request("http://x"), { params: Promise.resolve({ id }) }) as unknown as Promise<{ status: number; body: unknown }>;
-const post = () => POST() as unknown as Promise<{ status: number; body: unknown }>;
+const repo = (globalThis as unknown as { __repo: CodaRepo }).__repo;
+type R = { status: number; body: { data?: { coda?: boolean; id?: string; stato?: string; finito?: boolean }; error?: string } };
+const get = (id: string) => GET(new Request("http://x"), { params: Promise.resolve({ id }) }) as unknown as Promise<R>;
+const post = () => POST() as unknown as Promise<R>;
 
 beforeEach(() => {
   gestionaleOn = true;
   credential = { companyId: "c1" };
   consent = true;
   workerOn = true;
-  jest.clearAllMocks();
   jest.spyOn(console, "warn").mockImplementation(() => undefined);
 });
 
 describe("POST /api/autoscuole/portale/aggiorna", () => {
-  it("modulo Gestionale spento: 403, il worker non viene chiamato", async () => {
+  it("modulo Gestionale spento: 403", async () => {
     gestionaleOn = false;
     expect((await post()).status).toBe(403);
-    expect(client.enqueue).not.toHaveBeenCalled();
   });
 
   it("senza worker, senza credenziali o senza consenso: niente coda (la pagina rilegge l'ultima lettura)", async () => {
@@ -52,35 +57,34 @@ describe("POST /api/autoscuole/portale/aggiorna", () => {
     credential = { companyId: "c1" };
     consent = false;
     expect((await post()).body).toEqual({ data: { coda: false } });
-    expect(client.enqueue).not.toHaveBeenCalled();
   });
 
-  it("con tutto: una lettura in coda per la propria autoscuola", async () => {
-    client.enqueue.mockResolvedValue({ ok: true, id: ID });
-    expect((await post()).body).toEqual({ data: { coda: true, id: ID } });
-    expect(client.enqueue).toHaveBeenCalledWith("c1", "lettura");
-  });
-
-  it("troppo presto: niente coda; worker giù: 502", async () => {
-    client.enqueue.mockResolvedValue({ ok: false, reason: "troppo-presto", retryAfterSec: 300 });
-    expect((await post()).body).toEqual({ data: { coda: false, riprovaTraSec: 300 } });
-    client.enqueue.mockResolvedValue({ ok: false, reason: "errore", message: "worker 500" });
-    expect((await post()).status).toBe(502);
+  it("con tutto: due letture `sedute` (GUIDA e QUIZ) urgenti in coda; chiesto di nuovo = le stesse (fuse)", async () => {
+    const r = await post();
+    expect(r.body.data?.coda).toBe(true);
+    const op = (await repo.trova(r.body.data!.id!)) as Operazione;
+    expect([op.companyId, op.natura, op.tipo, op.urgente, op.requestedById, op.stato]).toEqual(["c1", "lettura", "sedute", true, "u1", "in-coda"]);
+    expect(op.parametri).toEqual(expect.objectContaining({ tipoEsame: "QUIZ" }));
+    const altra = await repo.attivaConChiave("c1", op.chiave.replace("tipoEsame=QUIZ", "tipoEsame=GUIDA"));
+    expect(altra?.tipo).toBe("sedute");
+    expect((await post()).body.data?.id).toBe(op.id);
   });
 });
 
 describe("GET /api/autoscuole/portale/aggiorna/:id", () => {
-  it("solo stato e fine, mai l'esito; lavoro di un'altra autoscuola = 404", async () => {
-    client.job.mockResolvedValue({ id: ID, companyId: "c1", stato: "fatto", finito: "2027-01-01", esito: { riepilogo: { x: 1 } } });
-    expect(await get()).toMatchObject({ status: 200, body: { data: { stato: "fatto", finito: true } } });
-    client.job.mockResolvedValue({ id: ID, companyId: "c2", stato: "fatto", finito: "2027-01-01", esito: {} });
-    expect((await get()).status).toBe(404);
+  it("solo stato e fine, mai l'esito; di un'altra autoscuola o non una lettura = 404", async () => {
+    const id = (await post()).body.data!.id!;
+    expect(await get(id)).toMatchObject({ status: 200, body: { data: { stato: "in-coda", finito: false } } });
+    await repo.aggiorna(id, { stato: "fatta" } as never, new Date());
+    expect((await get(id)).body.data).toEqual({ stato: "fatta", finito: true });
+    const altra = await repo.inserisci({ companyId: "c2", natura: "lettura", tipo: "servizi", chiave: "lettura:servizi:", parametri: null } as never, new Date());
+    expect((await get(altra.id)).status).toBe(404);
     expect((await get("../x")).status).toBe(404);
+    expect((await get("00000000-0000-0000-0000-000000000000")).status).toBe(404);
   });
 
   it("modulo spento: 403", async () => {
     gestionaleOn = false;
-    expect((await get()).status).toBe(403);
-    expect(client.job).not.toHaveBeenCalled();
+    expect((await get("00000000-0000-0000-0000-000000000000")).status).toBe(403);
   });
 });

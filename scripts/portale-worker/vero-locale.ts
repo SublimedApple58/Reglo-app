@@ -54,6 +54,10 @@ async function main() {
     PORTALE_CODA: "on",
     // Pausa fra le letture ~1 minuto (Tiziano, 30/12): un giro al minuto; l'esecutore tiene ~1 min fra due tentativi.
     PORTALE_CODA_GIRO_SEC: process.env.PORTALE_CODA_GIRO_SEC ?? "60",
+    // Sul vero niente giro programmato né salvataggio dei dati veri nel DB dev (piano 020; regola del 22/12):
+    // le letture le decide chi lancia il worker, una lista alla volta.
+    PORTALE_GIRO_LETTURE: "off",
+    PORTALE_APPLY_READING: "0",
   };
   // Regola di oggi (Tiziano, 29/12): al 403 si ferma TUTTO, senza il nuovo tentativo a 5 min che la coda
   // farebbe per la famiglia B. Il worker si chiude, il blocco `niente-login` torna al suo posto.

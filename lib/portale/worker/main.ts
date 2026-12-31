@@ -108,6 +108,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   const giroSec = env.PORTALE_CODA_GIRO_SEC ? Number(env.PORTALE_CODA_GIRO_SEC) : 60;
   if (codaOn && (!Number.isFinite(giroSec) || giroSec < 10 || giroSec > 3600)) throw new Error("PORTALE_CODA_GIRO_SEC non valida (secondi, da 10 a 3600).");
   let giri: { ferma: () => Promise<void> } | null = null;
+  let pianificatore: { ferma: () => Promise<void> } | null = null;
   let interruttore: import("@/lib/portale/coda/interruttore").InterruttoreStore | undefined;
   if (codaOn) {
     if (!env.DATABASE_URL) throw new Error("PORTALE_CODA=on richiede DATABASE_URL.");
@@ -148,6 +149,23 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
     });
     await esecutore.recuperaInterrotte();
     giri = avviaGiri(esecutore, giroSec * 1000, (l) => log(`[coda] ${l}`));
+    // Giro programmato delle letture (piano 020 fase 3): spento di default, `PORTALE_GIRO_LETTURE=on`.
+    if (env.PORTALE_GIRO_LETTURE === "on") {
+      const [{ createPianificatore, prismaPianificatore, avviaPianificatore }, { PORTALE_CONSENT_VERSION }, { isGestionaleEnabled, normalizeCompanyServices }] = await Promise.all([
+        import("@/lib/portale/coda/pianificatore"),
+        import("@/lib/portale/consent-text"),
+        import("@/lib/services"),
+      ]);
+      const p = createPianificatore({
+        ...prismaPianificatore(prisma as never, {
+          versioneConsenso: PORTALE_CONSENT_VERSION,
+          gestionaleAcceso: (s) => isGestionaleEnabled(normalizeCompanyServices(s as never)),
+        }),
+        accoda: async (companyId, v) => esecutore.accoda({ companyId, natura: "lettura", tipo: v.tipo, parametri: v.parametri }),
+        log: (l) => log(`[coda] ${l}`),
+      });
+      pianificatore = avviaPianificatore(p, 5 * 60_000, (l) => log(`[coda] ${l}`));
+    }
   }
   const worker = createPortaleWorker({ token, ...runtime, interruttore, letturaIntervalMs: intervalMin * 60_000, log });
   const server = http.createServer((req, res) => void worker.handler(req, res));
@@ -157,7 +175,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
   });
   const address = server.address();
   const boundPort = typeof address === "object" && address ? address.port : port;
-  log(`worker del Portale in ascolto su ${host}:${boundPort} (store ${env.PORTALE_SESSION_STORE}, ${origin ? "Portale FINTO" : "Portale vero"}, coda ${codaOn ? `accesa, un giro ogni ${giroSec} s` : "spenta"})`);
+  log(`worker del Portale in ascolto su ${host}:${boundPort} (store ${env.PORTALE_SESSION_STORE}, ${origin ? "Portale FINTO" : "Portale vero"}, coda ${codaOn ? `accesa, un giro ogni ${giroSec} s${pianificatore ? ", giro delle letture acceso" : ""}` : "spenta"})`);
 
   let closing: Promise<void> | null = null;
   const close = () => {
@@ -166,6 +184,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
       await new Promise<void>((r) => server.close(() => r()));
       server.closeAllConnections?.();
       // Il tentativo in corso finisce: non lo si interrompe a metà.
+      await pianificatore?.ferma();
       await giri?.ferma();
       await runtime.closeAll();
       log("chiuso");
