@@ -164,7 +164,7 @@ function RigaEscalation({ e, onChiusa }: { e: EscalationBackoffice; onChiusa: ()
 
   return (
     <div className="grid gap-x-6 gap-y-1 border-b border-[#ebebeb] py-4 last:border-b-0 sm:grid-cols-[minmax(0,1fr)_auto]" data-testid="backoffice-escalation-riga">
-      <div className="min-w-0">
+      <div className="order-1 min-w-0 sm:order-none">
         <div className="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
           <span className="text-[16px] font-medium leading-5 text-[#222222]">{e.autoscuola}</span>
           <span className="text-[14px] leading-5 text-[#6a6a6a]">
@@ -182,7 +182,7 @@ function RigaEscalation({ e, onChiusa }: { e: EscalationBackoffice; onChiusa: ()
         ) : null}
       </div>
       {!chiudi ? (
-        <div className="mt-2 sm:mt-0">
+        <div className="order-3 mt-2 sm:order-none sm:mt-0">
           <Button variant="secondary" className="h-11 w-full whitespace-nowrap sm:w-auto" onClick={() => setChiudi(true)} data-testid="backoffice-escalation-chiudi">
             Chiudi
           </Button>
@@ -191,24 +191,27 @@ function RigaEscalation({ e, onChiusa }: { e: EscalationBackoffice; onChiusa: ()
         <div className="hidden sm:block" />
       )}
       {testo ? (
-        <pre className="col-span-full mt-2 max-h-[220px] overflow-auto whitespace-pre-wrap rounded-xl bg-[#f7f7f7] px-4 py-3.5 font-mono text-[13px] leading-[19px] text-[#3f3f3f]">
+        <pre
+          className="order-2 col-span-full mt-2 max-h-[220px] overflow-auto whitespace-pre-wrap break-words rounded-xl bg-[#f7f7f7] px-4 py-3.5 text-[13px] leading-[19px] text-[#3f3f3f] sm:order-none"
+          style={{ fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace' }}
+        >
           {[e.testo ?? "", e.passi.length ? `\nUltimi passi:\n${e.passi.join("\n")}` : ""].join("").trim()}
         </pre>
       ) : null}
       {chiudi ? (
-        <div className="col-span-full mt-2 flex flex-col gap-2 sm:flex-row">
+        <div className="order-4 col-span-full mt-2 flex flex-col gap-2 sm:order-none sm:flex-row">
           <input
             value={nota}
             onChange={(ev) => setNota(ev.target.value)}
             maxLength={500}
             placeholder="Nota (facoltativa): cosa abbiamo sistemato"
-            className="h-11 min-w-0 flex-1 rounded-xl border border-[#dddddd] bg-white px-3.5 text-[14px] text-[#222222] outline-none focus:border-[#222222]"
+            className="h-11 w-full min-w-0 shrink-0 rounded-xl sm:w-auto sm:flex-1 border border-[#dddddd] bg-white px-3.5 text-[14px] text-[#222222] outline-none focus:border-[#222222]"
           />
           <div className="flex gap-2 [&>button]:flex-1 sm:[&>button]:flex-none">
             <Button variant="secondary" className="h-11 whitespace-nowrap" onClick={() => setChiudi(false)} disabled={busy}>
               Annulla
             </Button>
-            <Button className="h-11 min-w-[168px] whitespace-nowrap" onClick={() => void conferma()} disabled={busy} data-testid="backoffice-escalation-conferma">
+            <Button className="h-11 min-w-[168px] whitespace-nowrap bg-[#222222] text-white hover:bg-black" onClick={() => void conferma()} disabled={busy} data-testid="backoffice-escalation-conferma">
               {busy ? <LoadingDots /> : "Chiudi l'escalation"}
             </Button>
           </div>
