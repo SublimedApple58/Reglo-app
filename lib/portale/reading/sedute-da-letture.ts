@@ -3,8 +3,8 @@
  * della pagina «Sedute d'esame» (`ExamSessionRow`, le stesse del vecchio lettore). File puro, niente DB.
  *
  * SUPE › Sessioni Approvate [VERO 28–30/12] ha «Cand. Poss.» e «Cand. Pren.» della seduta, non i posti
- * riservati all'autoscuola («Cand. Poss. Aut.» della vecchia tabella). Interpretazione NOSTRA, da confermare
- * con Tiziano (piano 020, domande aperte): posti = possibili, liberi = possibili − prenotati.
+ * riservati all'autoscuola («Cand. Poss. Aut.» della vecchia tabella): posti = possibili, liberi = possibili −
+ * prenotati (confermato da Tiziano il 31/12).
  */
 import type { SedutaApprovata } from "@/lib/portale/bot/flussi/supe";
 

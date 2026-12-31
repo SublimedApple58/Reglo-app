@@ -216,4 +216,10 @@ Decisione di Tiziano del 31/12: a richiesta dalla scheda dell'allievo e, di sfon
 - `runtime.ts` passa `datiPratica` a `eseguiLettura`; `main.ts` lo costruisce col DB quando la coda è accesa.
 - Prove: `tests/unit/portale/coda-pratica.test.ts`, `bot-finto.test.ts` «[piano 022]».
 
+Fase 2 (giro e richiesta):
+- **giro delle pratiche vicine** nel pianificatore (`coda/pianificatore.ts`, acceso con `PORTALE_GIRO_LETTURE=on` come il resto del giro): dalle 09:00, a ogni passaggio, le pratiche non chiuse con Marca Operativa e `theoryExamAt`, `drivingExamAt` o `pinkSheetExpiresAt` da oggi a 14 giorni compresi (`finestraPratiche`, `scegliPratiche`: la data più vicina prima); al massimo `PRATICHE_MAX_GIORNO` = 10 letture automatiche (non urgenti) al giorno per autoscuola, contate dal registro (`praticheAutomatiche`); una pratica già letta oggi, anche a richiesta, si salta senza consumare il tetto. Nel log solo il numero;
+- **`POST /api/autoscuole/portale/pratica`** `{ caseId }`: modulo Gestionale, solo titolare o admin (403 agli altri); pratica di un'altra autoscuola o inesistente 404, senza Marca Operativa 422; senza worker, credenziali o consenso `{ coda: false }`; altrimenti lettura `pratica` URGENTE (fuori dal tetto) e `{ coda: true, id }`, stato con GET `/api/autoscuole/portale/aggiorna/[id]`;
+- `accodaLetturaWeb` (`coda/letture-web.ts`): una lettura uguale già in coda si fonde e, se la chiede il titolare, diventa urgente (vale anche per «Aggiorna dal Portale» delle pagine);
+- Prove: `tests/unit/portale/coda-pianificatore.test.ts` «giro delle pratiche vicine», `tests/unit/portale/pratica-route.test.ts`.
+
 Lettura `pagamento-dettaglio` (31/12, importi chiesti da Tiziano): I Miei Pagamenti, finestra più recente, «+» della prima riga, tiene solo le righe con un importo (mai la causale); nessun importo = escalation. Il «+» sul vero non si è mai aperto: è una lettura di ricognizione, provata solo sul finto.

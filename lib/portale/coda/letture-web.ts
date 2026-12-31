@@ -30,8 +30,9 @@ export async function accodaLetturaWeb(
   now = new Date(),
 ): Promise<Operazione> {
   const chiave = chiaveOperazione({ natura: "lettura", tipo: r.tipo, parametri: r.parametri });
+  const urgente = async (op: Operazione) => (r.urgente && !op.urgente ? repo.aggiorna(op.id, { urgente: true }, now) : op);
   const gia = await repo.attivaConChiave(r.companyId, chiave);
-  if (gia) return gia;
+  if (gia) return urgente(gia);
   try {
     return await repo.inserisci(
       { companyId: r.companyId, natura: "lettura", tipo: r.tipo, chiave, parametri: r.parametri, requestedById: r.requestedById, urgente: r.urgente ?? false },
@@ -41,7 +42,7 @@ export async function accodaLetturaWeb(
     if (!(e instanceof ChiaveOccupata)) throw e;
     const vinta = await repo.attivaConChiave(r.companyId, chiave);
     if (!vinta) throw e;
-    return vinta;
+    return urgente(vinta);
   }
 }
 

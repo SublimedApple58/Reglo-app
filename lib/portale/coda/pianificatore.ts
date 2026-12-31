@@ -11,6 +11,12 @@
  * Le date stanno nei parametri, quindi la chiave di una lettura cambia ogni giorno: la stessa lettura non si
  * chiede due volte nella stessa fascia (anche dopo un riavvio, `giaChiesta` guarda il registro), e due
  * letture uguali in coda si fondono come sempre. Interruttore: `PORTALE_GIRO_LETTURE=on` (spento di default).
+ *
+ * Piano 022 fase 2 — PRATICHE VICINE: una volta al giorno (dalle 09:00, a ogni passaggio si completa ciò che
+ * manca) la lettura `pratica` delle pratiche aperte con Marca Operativa e un esame o la scadenza del foglio rosa
+ * entro 14 giorni, la più vicina per prima; al massimo 10 automatiche al giorno per autoscuola (contano quelle
+ * già accodate oggi dal giro; le richieste del titolare sono urgenti e restano fuori dal tetto). Una pratica già
+ * letta oggi, anche a richiesta, non si rilegge.
  */
 import { chiaveOperazione } from "@/lib/portale/coda/chiave";
 
@@ -67,12 +73,44 @@ export function lettureDellaFascia(fascia: Fascia["nome"], giorno: string): Voce
   ];
 }
 
+/** Tetto delle letture `pratica` automatiche al giorno per autoscuola, e la finestra in giorni (piano 022). */
+export const PRATICHE_MAX_GIORNO = 10;
+export const PRATICHE_GIORNI = 14;
+
+/** La finestra delle pratiche vicine: da mezzanotte di `giorno` alla fine del 14° giorno dopo (UTC, come il DB). */
+export function finestraPratiche(giorno: string): { da: Date; a: Date } {
+  return { da: new Date(`${giorno}T00:00:00Z`), a: new Date(`${piuGiorni(giorno, PRATICHE_GIORNI + 1)}T00:00:00Z`) };
+}
+
+export type PraticaCandidata = {
+  id: string;
+  marcaOperativa: string | null;
+  theoryExamAt: Date | null;
+  drivingExamAt: Date | null;
+  pinkSheetExpiresAt: Date | null;
+};
+
+/** Le pratiche da leggere: con Marca Operativa e una data nella finestra, la più vicina per prima. */
+export function scegliPratiche(righe: PraticaCandidata[], f: { da: Date; a: Date }): string[] {
+  const dentro = (x: Date | null) => (x && x >= f.da && x < f.a ? x.getTime() : null);
+  return righe
+    .filter((r) => Boolean(r.marcaOperativa?.trim()))
+    .map((r) => ({ id: r.id, t: Math.min(...[r.theoryExamAt, r.drivingExamAt, r.pinkSheetExpiresAt].map(dentro).filter((x): x is number => x !== null)) }))
+    .filter((r) => Number.isFinite(r.t))
+    .sort((a, b) => a.t - b.t || a.id.localeCompare(b.id))
+    .map((r) => r.id);
+}
+
 export type DipendenzePianificatore = {
   /** Autoscuole con credenziali, consenso attivo e modulo Gestionale acceso. */
   autoscuole: () => Promise<string[]>;
   accoda: (companyId: string, v: VocePiano) => Promise<{ fusa: boolean }>;
   /** Esiste già un'operazione con questa chiave creata da `dopo` in poi (qualsiasi stato)? */
   giaChiesta: (companyId: string, chiave: string, dopo: Date) => Promise<boolean>;
+  /** Piano 022: gli id delle pratiche vicine (già scelte e in ordine, `scegliPratiche`). Senza, niente pratiche. */
+  praticheVicine?: (companyId: string, giorno: string) => Promise<string[]>;
+  /** Piano 022: quante letture `pratica` NON urgenti ha creato il giro da `dopo` in poi. */
+  praticheAutomatiche?: (companyId: string, dopo: Date) => Promise<number>;
   ora?: () => Date;
   log?: (l: string) => void;
 };
@@ -82,10 +120,13 @@ export function createPianificatore(d: DipendenzePianificatore) {
   const log = d.log ?? (() => undefined);
   return {
     /** Un passaggio: accoda ciò che manca della fascia in corso. Fuori orario non fa niente. */
-    async passa(): Promise<{ fascia: string | null; accodate: number; gia: number }> {
+    async passa(): Promise<{ fascia: string | null; accodate: number; gia: number; pratiche: number }> {
       const t = ora();
       const c = fasciaCorrente(t);
-      if (!c) return { fascia: null, accodate: 0, gia: 0 };
+      if (!c) return { fascia: null, accodate: 0, gia: 0, pratiche: 0 };
+      // Inizio della giornata della coda (09:00 di oggi a Roma): il tetto e «già letta oggi» contano da qui.
+      const inizioGiorno = new Date(t.getTime() - (romaOra(t).minuto - FASCE[0].daMinuto + 1) * 60_000);
+      let pratiche = 0;
       const inizio = new Date(t.getTime() - (c.minutiDallInizio + 1) * 60_000);
       const voci = lettureDellaFascia(c.fascia.nome, c.giorno);
       let accodate = 0;
@@ -106,8 +147,24 @@ export function createPianificatore(d: DipendenzePianificatore) {
           }
         }
         if (qui) log(`giro delle letture (${c.fascia.nome}): ${qui} in coda per ${companyId.slice(0, 8)}`);
+        if (d.praticheVicine && d.praticheAutomatiche) {
+          let posto = PRATICHE_MAX_GIORNO - (await d.praticheAutomatiche(companyId, inizioGiorno));
+          let nuove = 0;
+          for (const caseId of posto > 0 ? await d.praticheVicine(companyId, c.giorno) : []) {
+            if (posto <= 0) break;
+            const v: VocePiano = { tipo: "pratica", parametri: { caseId } };
+            if (await d.giaChiesta(companyId, chiaveOperazione({ natura: "lettura", tipo: v.tipo, parametri: v.parametri }), inizioGiorno)) continue;
+            const r = await d.accoda(companyId, v);
+            if (r.fusa) continue;
+            posto--;
+            nuove++;
+          }
+          pratiche += nuove;
+          // Solo il numero: mai id o dati delle pratiche nel log.
+          if (nuove) log(`giro delle pratiche: ${nuove} in coda per ${companyId.slice(0, 8)}`);
+        }
       }
-      return { fascia: c.fascia.nome, accodate, gia };
+      return { fascia: c.fascia.nome, accodate, gia, pratiche };
     },
   };
 }
@@ -134,7 +191,8 @@ export function avviaPianificatore(p: ReturnType<typeof createPianificatore>, og
 
 type PrismaLike = {
   portaleCredential: { findMany(a: unknown): Promise<unknown[]> };
-  portaleOperazione: { findFirst(a: unknown): Promise<unknown> };
+  portaleOperazione: { findFirst(a: unknown): Promise<unknown>; count?(a: unknown): Promise<number> };
+  autoscuolaCase?: { findMany(a: unknown): Promise<unknown[]> };
 };
 
 /**
@@ -145,8 +203,21 @@ type PrismaLike = {
 export function prismaPianificatore(
   prisma: PrismaLike,
   o: { versioneConsenso: string; gestionaleAcceso: (services: unknown) => boolean },
-): Pick<DipendenzePianificatore, "autoscuole" | "giaChiesta"> {
+): Pick<DipendenzePianificatore, "autoscuole" | "giaChiesta" | "praticheVicine" | "praticheAutomatiche"> {
   return {
+    async praticheVicine(companyId, giorno) {
+      const f = finestraPratiche(giorno);
+      const nella = { gte: f.da, lt: f.a };
+      const righe = (await prisma.autoscuolaCase!.findMany({
+        where: { companyId, status: { not: "closed" }, marcaOperativa: { not: null }, OR: [{ theoryExamAt: nella }, { drivingExamAt: nella }, { pinkSheetExpiresAt: nella }] },
+        select: { id: true, marcaOperativa: true, theoryExamAt: true, drivingExamAt: true, pinkSheetExpiresAt: true },
+        take: 500,
+      })) as PraticaCandidata[];
+      return scegliPratiche(righe, f);
+    },
+    async praticheAutomatiche(companyId, dopo) {
+      return prisma.portaleOperazione.count!({ where: { companyId, natura: "lettura", tipo: "pratica", urgente: false, createdAt: { gte: dopo } } });
+    },
     async autoscuole() {
       const righe = (await prisma.portaleCredential.findMany({
         where: { company: { portaleConsents: { some: { revokedAt: null, textVersion: o.versioneConsenso } } } },
