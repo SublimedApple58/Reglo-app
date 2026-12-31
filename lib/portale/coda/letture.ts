@@ -15,7 +15,7 @@ import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
 import { mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
-import { candidatoPrenotazione, dettaglioSeduta, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
+import { candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
 import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { BotStop, type BotCtx } from "@/lib/portale/bot/pagina";
 import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
@@ -112,6 +112,44 @@ export const LETTURE: Record<string, Lettura> = {
         return {
           seduta,
           nostri: d.candidati.length,
+          trovato: true,
+          prenotazione: pr ? { stato: pr.stato, nuovaPrenotazione: pr.nuovaPrenotazione, dettaglioPrenotazione: pr.dettaglioPrenotazione } : null,
+          esercitazioni: es ? es.length : null,
+        };
+      };
+    },
+  },
+  /**
+   * Un NOSTRO candidato preso da un gruppo di SUPE › Situazione Candidati DA PRENOTARE (piano 020, per il
+   * 31/12): i candidati del gruppo sono tutti dell'autoscuola, quindi la Marca Operativa c'è sempre. Gruppo e
+   * candidato per posizione, niente nomi né codici nei parametri. Passi: ricerca → riga del gruppo →
+   * «Dettaglio» → «Pren. Esame da Candidato» (prenotazione) → con `processo4` Esercitazioni di Guida.
+   * [VERO 24/12 20:43] il Dettaglio di un gruppo GUIDA ha dato `viewErrorSelectingElement` (in sospeso):
+   * il bot lo riconosce (`dettaglio-non-aperto`) e si ferma. Esito: solo stati e numeri.
+   */
+  "candidato-gruppo": {
+    flusso: "candidato",
+    prepara: (p) => {
+      if (p.tipoEsame !== "TEORIA" && p.tipoEsame !== "GUIDA") throw new ParametriNonValidi("parametro «tipoEsame» non valido");
+      const f: FiltriSituazione = { statoCandidati: "DA PRENOTARE", tipoEsame: p.tipoEsame };
+      const iGruppo = posizione(p, "gruppo");
+      const iCandidato = posizione(p, "candidato");
+      const processo4 = p.processo4 === true;
+      return async (ctx) => {
+        const cc = await candidatiDelGruppo(ctx, f, iGruppo);
+        const c = cc[iCandidato];
+        if (!c) {
+          ctx.log(`2: nessun candidato in posizione ${iCandidato + 1} (${cc.length} nel gruppo)`);
+          return { gruppo: iGruppo, candidati: cc.length, trovato: false, prenotazione: null, esercitazioni: null };
+        }
+        if (!c.marcaOperativa) throw new BotStop("escalation", "2: candidato del gruppo senza Marca Operativa (mai visto sul vero)");
+        ctx.log(`2: nostro candidato trovato nel gruppo ${iGruppo + 1} (${cc.length} nel gruppo)`);
+        const pr = await candidatoPrenotazione(ctx, { marcaOperativa: c.marcaOperativa });
+        const es = processo4 ? await esercitazioniGuida(ctx, { cognome: c.cognome, marcaOperativa: c.marcaOperativa }) : null;
+        ctx.log(`2: prenotazione ${pr ? `stato ${pr.stato ?? "-"}` : "non trovata"}${es ? `, esercitazioni ${es.length}` : ""}`);
+        return {
+          gruppo: iGruppo,
+          candidati: cc.length,
           trovato: true,
           prenotazione: pr ? { stato: pr.stato, nuovaPrenotazione: pr.nuovaPrenotazione, dettaglioPrenotazione: pr.dettaglioPrenotazione } : null,
           esercitazioni: es ? es.length : null,

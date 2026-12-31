@@ -340,6 +340,26 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[31/12] coda: candidato-gruppo (DA PRENOTARE) → prenotazione e processo 4 del nostro candidato; Dettaglio in errore = stop; parametri controllati", async () => {
+    const { f, s } = await setup();
+    const log: string[] = [];
+    const c = await eseguiLettura(s, "candidato-gruppo", { tipoEsame: "TEORIA", gruppo: 0, candidato: 0, processo4: true }, { log: (l) => log.push(l) });
+    expect(c).toEqual({ ok: true, valore: { gruppo: 0, candidati: 2, trovato: true, prenotazione: expect.anything(), esercitazioni: 0 } });
+    expect(log).toContain("2: nostro candidato trovato nel gruppo 1 (2 nel gruppo)");
+    expect(log.some((l) => /^2: prenotazione /.test(l))).toBe(true);
+    expect(JSON.stringify([log, c])).not.toMatch(/ESEMPIO|99XX|XMPBTE/);
+    const nessuno = await eseguiLettura(s, "candidato-gruppo", { tipoEsame: "TEORIA", gruppo: 0, candidato: 5 });
+    expect(nessuno).toEqual({ ok: true, valore: { gruppo: 0, candidati: 2, trovato: false, prenotazione: null, esercitazioni: null } });
+    expect(await eseguiLettura(s, "candidato-gruppo", { tipoEsame: "QUIZ", gruppo: 0, candidato: 0 })).toEqual({ ok: false, codice: "vietato", errore: "parametro «tipoEsame» non valido" });
+    expect(f.scritture).toEqual([]);
+  });
+
+  it("[31/12] coda: candidato-gruppo con il Dettaglio in errore (come sul vero il 24/12) = «dettaglio-non-aperto», senza P3/P4", async () => {
+    const ko = await setup({ bot: { dettaglioSituazioneKo: true } });
+    const r = await eseguiLettura(ko.s, "candidato-gruppo", { tipoEsame: "GUIDA", gruppo: 0, candidato: 0, processo4: true });
+    expect(r).toEqual({ ok: false, codice: "dettaglio-non-aperto", errore: expect.any(String) });
+  });
+
   it("[30/12] candidato-seduta «auto»: salta la seduta con 0 prenotati, apre quella con soli altri, si ferma alla prima con un nostro; processo 4; solo numeri nel log", async () => {
     const { f, s } = await setup({ bot: { seduteGuida: true } });
     const filtri = { tipoEsame: "GUIDA", da: "2026-12-30T10:00:00Z", a: "2027-01-05T10:00:00Z" };

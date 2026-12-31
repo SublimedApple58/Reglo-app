@@ -50,7 +50,8 @@ async function main() {
   if (!companyId) throw new Error("Autoscuola pilota senza credenziali.");
   const repo = prismaCodaRepo(prisma as never);
   // Le righe del log del worker scritte da quando parte la lista (per `saltaSeNelLog`).
-  const fileLog = path.join(os.homedir(), ".reglo-portale", "coda-vero-3012.log");
+  // Il log del worker di oggi (`REG882_LOG`, es. coda-vero-3112.log); senza, quello del 30/12.
+  const fileLog = process.env.REG882_LOG ?? path.join(os.homedir(), ".reglo-portale", "coda-vero-3012.log");
   const inizio = fs.existsSync(fileLog) ? fs.statSync(fileLog).size : 0;
   const righeDelLog = async () => {
     if (!fs.existsSync(fileLog)) return [];
@@ -69,7 +70,7 @@ async function main() {
     attendi: () => new Promise((ok) => setTimeout(ok, 10_000)),
     controlli,
     righeDelLog,
-    // 90 × 10 s = 15 minuti per lettura (il worker fa un giro ogni 6 minuti).
+    // 90 × 10 s = 15 minuti per lettura (il worker fa un giro al minuto dal 30/12).
     maxAttese: 90,
     log: (l) => console.log(`${ora()} ${l}`),
   });
