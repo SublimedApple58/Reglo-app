@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils";
 import { Fade, Refresh, SeduteScheletro, SeduteVista, VuotoPortale } from "./SeduteEsamePage";
 
 /**
- * REG-882 piano 021 — le pagine di dati del Portale nella sezione «Motorizzazione» (`/motorizzazione[/candidati|/pagamenti]`;
+ * REG-882 piano 021 — le pagine di dati del Portale nella sezione «Portale» (`/portale[/candidati|/pagamenti]`;
  * i vecchi `?tab=sedute&vista=` rimandano qui):
  * «Sedute d'esame» (tavola B), «Candidati» (gruppi DA PRENOTARE / PRENOTATI) e «Pagamenti» (I miei pagamenti).
  * Anteprima approvata da Hiro il 31/12: `/tmp/hiro-anteprime/reg882/dati/pagine-portale.html`.
@@ -73,9 +73,9 @@ async function finita(id: string) {
   return j.data.finito;
 }
 
-/** Indirizzo pulito della vista: la base è il percorso fino a `/motorizzazione`. */
+/** Indirizzo pulito della vista: la base è il percorso fino a `/portale`. */
 const indirizzo = (v: Vista) => {
-  const base = window.location.pathname.replace(/(\/motorizzazione)(\/.*)?$/, "$1");
+  const base = window.location.pathname.replace(/(\/autoscuole\/portale)(\/.*)?$/, "$1");
   return v === "sedute" ? base : `${base}/${v}`;
 };
 

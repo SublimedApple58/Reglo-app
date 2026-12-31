@@ -24,7 +24,7 @@ const navItems = [
   { label: "Road", tab: "road", icon: "/images/nav/road-3d.png" },
   { label: "Segretaria", tab: "voice", icon: "/images/v2/3d/telefono@3x.png" },
   // Pagine di dati del Portale dell'Automobilista (REG-882, 31/12): solo col modulo Gestionale.
-  { label: "Motorizzazione", tab: "motorizzazione", icon: "/images/v2/3d/timbro@3x.png" },
+  { label: "Portale", tab: "portale", icon: "/images/v2/3d/timbro@3x.png" },
 ] as const;
 
 // Modalità consorzio: stessa shell, tab dedicate (l'agenda è identica).
@@ -66,12 +66,12 @@ export function AutoscuoleNav({
     ? navItems.filter((item) => item.tab === "voice")
     : consortium
       ? consortiumNavItems
-      : navItems.filter((item) => (item.tab !== "road" || roadEnabled) && (item.tab !== "motorizzazione" || gestionale));
+      : navItems.filter((item) => (item.tab !== "road" || roadEnabled) && (item.tab !== "portale" || gestionale));
 
   const resolve = (item: (typeof items)[number]) => {
     let isActive: boolean;
-    // Segretaria, Road e Motorizzazione sono pagine vere (non tab di ?tab=).
-    const ownPage = item.tab === "voice" || item.tab === "road" || item.tab === "motorizzazione";
+    // Segretaria, Road e Portale sono pagine vere (non tab di ?tab=).
+    const ownPage = item.tab === "voice" || item.tab === "road" || item.tab === "portale";
     if (ownPage) {
       isActive = pathname.startsWith(`${basePath}/${item.tab}`);
     } else if (isOnAutoscuolePage) {

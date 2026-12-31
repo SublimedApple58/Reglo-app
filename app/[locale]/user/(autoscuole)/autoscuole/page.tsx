@@ -12,10 +12,10 @@ export default async function AutoscuolePage(props: {
   if (LEGACY_REMOVED_TABS.has(normalizedTab)) {
     notFound();
   }
-  // REG-882: le pagine del Portale sono la sezione «Motorizzazione» (31/12); i vecchi indirizzi rimandano lì.
+  // REG-882: le pagine del Portale sono la sezione «Portale» (31/12); i vecchi indirizzi rimandano lì.
   if (normalizedTab === "sedute") {
     const v = vista === "candidati" || vista === "pagamenti" ? `/${vista}` : "";
-    redirect(`/${locale}/user/autoscuole/motorizzazione${v}`);
+    redirect(`/${locale}/user/autoscuole/portale${v}`);
   }
 
   return <AutoscuoleTabsPage />;
