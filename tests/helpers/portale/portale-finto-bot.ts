@@ -23,6 +23,8 @@ export type BotFintoCtx = {
 };
 
 export type BotFintoOpzioni = {
+  /** [VERO 31/12 09:03] l'elenco di «Accesso ai servizi» senza la voce SUPE; l'avviso sta in «Comunicazione di servizio». */
+  supeAssente?: boolean;
   /** SUPE chiusa: pagina di servizio [VERO 24/12 22:08]. */
   supeChiusa?: boolean;
   /** Il Dettaglio di Situazione Candidati va sempre in errore (come sul vero il 24/12 20:43). */
@@ -99,13 +101,14 @@ const APP_SERVIZI: [string, string][] = [
 
 // [VERO 29/12 11:49, ipotesi del giro] «Accesso ai servizi» apre E chiude l'elenco: con l'elenco aperto,
 // un altro clic lo richiude (la voce dell'app sparisce). Il bot clicca solo se l'elenco è chiuso.
-const areaRiservata = (conServizi: boolean) =>
+const COMUNICAZIONE = "/web/portale-automobilista/comunicazione-di-servizio";
+const areaRiservata = (conServizi: boolean, supeAssente = false) =>
   pagina(
     "Professionista",
     `<h1>Professionista</h1><p>Benvenuto AUTOSCUOLA FINTA</p>
     <nav><a href="${AREA}">Profilo</a><a href="${conServizi ? AREA : `${AREA}?servizi=1`}">Accesso ai servizi</a>
-    ${conServizi ? `<ul id="servizi">${APP_SERVIZI.map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}
-    <a href="#">Modulistica</a></nav>
+    ${conServizi ? `<ul id="servizi">${APP_SERVIZI.filter(([t]) => !supeAssente || t !== "Sistema Unico Prenotazione Esame").map(([t, h]) => `<li><a href="${h}">${t}</a></li>`).join("")}</ul>` : ""}
+    <a href="#">Modulistica</a><a href="${COMUNICAZIONE}">Comunicazione di servizio</a></nav>
     <aside><h3>Info collegamento</h3><p>Ultimo collegamento: 24/12/2026 18:21</p></aside>`,
   );
 
@@ -712,7 +715,13 @@ export function botRoute(ctx: BotFintoCtx): BotFintoRisposta | null {
       }
     }
   }
-  if (path === "/web/portale-automobilista/accesso-ai-servizi" || path === AREA) return { status: 200, html: areaRiservata(path === AREA ? ctx.query.has("servizi") : true) };
+  if (path === "/web/portale-automobilista/accesso-ai-servizi" || path === AREA)
+    return { status: 200, html: areaRiservata(path === AREA ? ctx.query.has("servizi") : true, Boolean(ctx.opzioni.supeAssente)) };
+  if (path === COMUNICAZIONE)
+    return {
+      status: 200,
+      html: pagina("Comunicazione di servizio", `<h1>Comunicazione di servizio</h1><p>${ctx.opzioni.supeAssente ? "Il servizio di prenotazione esami non è disponibile per manutenzione straordinaria fino al 2 gennaio." : "Nessuna comunicazione."}</p>`),
+    };
   if (path === "/sistema-pagamenti/" || path === "/sistema-pagamenti") return { status: 200, html: pagamenti("Portale Pagamenti", "<p>Tariffe Veloci</p>") };
   if (path === PAGAMENTI_BOT.verifica) return verificaPagamenti(ctx);
   if (path === PAGAMENTI_BOT.miei) return mieiPagamenti(ctx);

@@ -24,6 +24,7 @@ export const FAMIGLIA_DI: Record<CodiceEsito, Famiglia> = {
   sistema: "A",
   "app-scaduta": "A",
   "app-non-disponibili": "A",
+  "servizio-assente": "D",
   "dettaglio-non-aperto": "A",
   sessione: "A", // caso di confine: il tentativo dopo fa UN login (login-dopo).
   // B. Blocco del Portale su di noi (403/429) → riprogramma + eventuale interruttore.

@@ -36,6 +36,8 @@ export function riscontroBot(tipo: CodiceEsito): RiscontroBot {
       return portale("Accesso al Portale da rinnovare", "L'accesso al Portale è scaduto. Riproveremo in automatico.");
     case "app-non-disponibili":
       return noi("Servizi del Portale non raggiungibili", "Il Portale dell'Automobilista accetta l'accesso ma rimanda alla pagina iniziale invece di aprire i servizi. Non dipende da Reglo: lo stiamo controllando.");
+    case "servizio-assente":
+      return noi("Servizio del Portale non disponibile", "Il Portale dell'Automobilista oggi non mostra il servizio che serve (per esempio la prenotazione degli esami). Non dipende da Reglo: lo stiamo controllando.");
     case "credenziali":
       return titolare("Credenziali del Portale rifiutate", "Il Portale dell'Automobilista ha rifiutato utente o password. Controllale nelle impostazioni del Gestionale.");
     case "utenza-bloccata":

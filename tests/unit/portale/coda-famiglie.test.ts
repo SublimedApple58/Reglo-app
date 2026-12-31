@@ -29,6 +29,7 @@ describe("famiglie: ogni esito del catalogo ne ha una", () => {
   it("mappa i codici chiave sulle famiglie giuste (piano 018 §2)", () => {
     expect(FAMIGLIA_DI["portale-non-disponibile"]).toBe("A");
     expect(FAMIGLIA_DI["app-non-disponibili"]).toBe("A");
+    expect(FAMIGLIA_DI["servizio-assente"]).toBe("D");
     expect(FAMIGLIA_DI.sessione).toBe("A");
     expect(FAMIGLIA_DI.blocco).toBe("B");
     expect(FAMIGLIA_DI.credenziali).toBe("C");

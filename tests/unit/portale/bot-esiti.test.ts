@@ -17,7 +17,7 @@ describe("catalogo degli esiti", () => {
     }
   });
   it("all'agente vanno solo l'ignoto, il CAPTCHA, il login senza motivo noto e le app che rimandano alla home [VERO 28/12]", () => {
-    expect(codici.filter(daAgente).sort()).toEqual(["app-non-disponibili", "captcha", "escalation", "login"]);
+    expect(codici.filter(daAgente).sort()).toEqual(["app-non-disponibili", "captcha", "escalation", "login", "servizio-assente"]);
   });
   it("gli esiti del Portale si riprovano da soli, quelli delle credenziali no", () => {
     for (const c of ["portale-non-disponibile", "sistema", "dettaglio-non-aperto", "app-scaduta"] as const) expect(riscontroBot(c).riprovaDaSolo).toBe(true);

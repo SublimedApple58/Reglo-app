@@ -176,6 +176,20 @@ describe("bot, base e processo 0 (mappa dei servizi)", () => {
     expect(f.logins()).toBe(1);
   });
 
+  it("[VERO 31/12 09:03] voce SUPE assente dopo «Accesso ai servizi»: «servizio-assente» all'agente col testo dell'avviso, nessun PIN né nuovo tentativo", async () => {
+    const { f, s } = await setup({ bot: { supeAssente: true } });
+    const r = await eseguiFlussoBot(s, "supe", (ctx) => entraInApp(ctx, "supe", "2"));
+    expect(!r.ok && [r.tipo, r.azione]).toEqual(["servizio-assente", "agente"]);
+    if (!r.ok) {
+      expect(r.escalation).not.toBeNull();
+      expect(r.errore).toContain("manutenzione straordinaria fino al 2 gennaio");
+      expect(riscontroBot(r.tipo)).toMatchObject({ riprovaDaSolo: false, daGuardare: true });
+    }
+    expect(f.hits).toContain("GET /web/portale-automobilista/comunicazione-di-servizio");
+    expect(f.hits.filter((h) => h === "POST /SSO/SSOLogin/Pin_executePinValidation.action")).toHaveLength(0);
+    expect(f.logins()).toBe(1);
+  });
+
   it("Portale giù già al posto della home (prima del login): «portale-non-disponibile», credenziali intatte, si riprova più tardi", async () => {
     const { f, s } = await setup({ portaleGiu: true }, { portaleGiuRiprovaMs: 60 * 60_000 });
     const r = await eseguiFlussoBot(s, "servizi", leggiServizi);

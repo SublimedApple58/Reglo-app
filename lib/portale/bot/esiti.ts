@@ -38,6 +38,7 @@ export type CodiceEsito =
   | "sessione"
   | "app-scaduta"
   | "app-non-disponibili"
+  | "servizio-assente"
   | "blocco"
   | "criteri-insufficienti"
   | "unita-contabile-non-98"
@@ -71,6 +72,12 @@ export const ESITI: Record<CodiceEsito, DefinizioneEsito> = {
     azione: "agente",
     descrizione:
       "Login (e PIN) accettati ma l'app rimanda alla home pubblica anche dopo l'unico rientro: Portale instabile o utenza frenata [VERO 28/12 12:40–12:55, Tiziano a mano: ogni voce di «Accesso ai servizi» e SUPE dopo il PIN tornavano alla home]. Stop, escalation, nessun nuovo tentativo.",
+  },
+  "servizio-assente": {
+    causa: "portale",
+    azione: "agente",
+    descrizione:
+      "Login accettato, ma dopo «Accesso ai servizi» la voce dell'app (es. «Sistema Unico Prenotazione Esame») non c'è nell'area riservata [VERO 31/12 09:03 e 09:05]. Servizio fermo o percorso cambiato: stop, escalation all'agente col testo dell'eventuale avviso (pagina e «Comunicazione di servizio»), nessun nuovo tentativo.",
   },
   blocco: { causa: "portale", azione: "stop-tutto", descrizione: "403 Radware [VERO 24/12 12:38]" },
   "unita-contabile-non-98": {

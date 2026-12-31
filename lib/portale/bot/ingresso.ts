@@ -144,9 +144,39 @@ export async function apriServizi(ctx: BotCtx, voce: string, passo: string) {
   await clicVoce(ctx, "Accesso ai servizi", passo);
 }
 
+/** Righe che sembrano un avviso di servizio (fermo, manutenzione…): al massimo 600 caratteri. */
+const PAROLE_AVVISO = /manutenzion|non (è |e' )?disponibil|sospes|interrott|indisponibil|fermo|chius|avviso|comunicazione|attenzione|dal giorno|fino al/i;
+async function righeAvviso(ctx: BotCtx): Promise<string> {
+  const testo = await ctx.page.evaluate(() => (document.body?.innerText ?? "").slice(0, 20000)).catch(() => "");
+  const righe = testo.split("\n").map((r) => r.trim()).filter((r) => r.length > 12 && r.length < 400 && PAROLE_AVVISO.test(r));
+  return [...new Set(righe)].join(" / ").slice(0, 600);
+}
+
+/**
+ * La voce dell'app non c'è dopo «Accesso ai servizi» [VERO 31/12 09:03]: esito riconosciuto, mai un errore
+ * generico. Si legge l'avviso della pagina e, se c'è il link, la «Comunicazione di servizio» (solo lettura:
+ * è un link del menu Professionista); la pagina resta lì, così l'escalation ne salva il testo mascherato.
+ */
+async function servizioAssente(ctx: BotCtx, app: BotApp, passo: string): Promise<never> {
+  const qui = await righeAvviso(ctx);
+  let comunicazione = "";
+  if (await visibile(ctx, "Comunicazione di servizio")) {
+    try {
+      await clicVoce(ctx, "Comunicazione di servizio", `${passo} comunicazione`);
+      comunicazione = await righeAvviso(ctx);
+    } catch (e) {
+      if (e instanceof BotStop && (e.tipo === "blocco" || e.tipo === "vietato")) throw e;
+      comunicazione = "(non aperta)";
+    }
+  }
+  const avviso = [qui && `pagina: ${qui}`, comunicazione && `comunicazione di servizio: ${comunicazione}`].filter(Boolean).join(" | ") || "nessun avviso trovato";
+  throw new BotStop("servizio-assente", `${passo}: «${app.voce}» assente dopo «Accesso ai servizi» (${percorso(ctx.page)}); ${avviso}`);
+}
+
 async function entraUnaVolta(ctx: BotCtx, app: BotApp, passo: string) {
   await vaiAreaRiservata(ctx, passo);
   await apriServizi(ctx, app.voce, `${passo} servizi`);
+  if (!(await visibile(ctx, app.voce))) await servizioAssente(ctx, app, passo);
   ctx.helpers.allowDispatch(1);
   try {
     await clicVoce(ctx, app.voce, passo);
