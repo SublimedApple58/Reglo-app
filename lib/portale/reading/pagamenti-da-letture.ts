@@ -6,6 +6,20 @@
  */
 import type { MieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 
+/**
+ * A cosa serve una tariffa del tariffario NAZIONALE (codice di «Cod. Tariffa»). Il tariffario del Portale sta
+ * dietro un captcha (ricognizione 01-pagopa) e non si è letto: questi codici vengono da fonti pubbliche
+ * raccolte in `plans/gestionale/fonti/ricerca-3-motorizzazione-obblighi.md` §A.3–A.4 (scheda UMC 05/2023,
+ * AUSL Modena 04/2026), DA RIVERIFICARE sul tariffario. Un codice che non è qui resta col suo nome.
+ * Gli importi non si usano: «I miei pagamenti» non li mostra e quelli delle fonti sono datati.
+ */
+export const TARIFFE: Record<string, string> = {
+  N067: "Diritti per il conseguimento della patente",
+  N019: "Bollo per la patente",
+  N004: "Rinnovo della patente",
+  N003: "Duplicato o variazione della patente",
+};
+
 export type PagamentoView = {
   id: string;
   /** Giorno di creazione, ISO. */
@@ -37,12 +51,14 @@ export function pagamentiDaLetture(letture: Lettura[]): PagamentiData {
       if (!id || visti.has(id)) continue;
       const stato = (r.stato ?? "").trim().toUpperCase();
       const gruppo = stato === "PAGATA" ? "da-usare" : stato === "BRUCIATA" ? "usati" : "altri";
-      const ambito = (r.ambito ?? "").trim().toLowerCase();
-      const pezzi = [`Richiesta ${id}`, r.idCarrello?.trim() ? `carrello ${r.idCarrello.trim()}` : null, si(r.urgente) ? "urgente" : null, si(r.cumulativa) ? "cumulativa" : null, gruppo === "altri" && stato ? stato.toLowerCase() : null];
+      // Titolo = a cosa serve il pagamento; sotto una sola riga con la richiesta (il carrello non serve a chi legge).
+      const codice = (r.codiceTariffa ?? "").trim().toUpperCase();
+      const nota = TARIFFE[codice];
+      const pezzi = [`Richiesta ${id}`, !nota && codice ? `tariffa ${codice}` : null, si(r.urgente) ? "urgente" : null, si(r.cumulativa) ? "cumulativa" : null, gruppo === "altri" && stato ? stato.toLowerCase() : null];
       visti.set(id, {
         id,
         giorno: iso(r.dataCreazione),
-        titolo: [`Tariffa ${(r.codiceTariffa ?? "").trim() || "—"}`, ambito || null].filter(Boolean).join(" · "),
+        titolo: nota ?? "Pagamento sul Portale",
         dettaglio: pezzi.filter(Boolean).join(" · "),
         gruppo,
       });

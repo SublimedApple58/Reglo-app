@@ -312,7 +312,7 @@ function CandidatiVista({ data, stato }: { data: CandidatiData; stato?: StatoLet
             }
             sotto={
               lettiPrima(stato) +
-              (scelta === "daPrenotare" ? "Come li conta il Portale, per esame e patente. I nomi restano sul Portale." : "In seduta nei prossimi 7 giorni, per esame e patente.")
+              (scelta === "daPrenotare" ? "Come li conta il Portale, per esame e patente." : "In seduta nei prossimi 7 giorni, per esame e patente.")
             }
           />
           {perEsame.map(([esame, gruppi]) => (

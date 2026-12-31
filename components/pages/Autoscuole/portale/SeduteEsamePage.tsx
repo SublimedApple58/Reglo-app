@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 
 import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
+import { ToggleGlyph } from "@/components/ui/v2/toggle";
 import {
   filtraSedute,
   giornoIniziale,
@@ -272,12 +273,16 @@ export function SeduteScheletro() {
   const m = new Date();
   return (
     <div>
-      <div className="mt-4 flex items-center gap-2 pb-1">
-        <SkBlock className="h-10 w-[153px]" />
-        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
-        <SkBlock className="h-10 w-[122px]" />
-        <span className="h-10 w-[71px] rounded-[var(--radius)] border border-[#ebebeb]" />
-        <span className="h-10 w-[72px] rounded-[var(--radius)] border border-[#ebebeb]" />
+      <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2 pb-1">
+          <SkBlock className="h-10 w-[122px]" />
+          <span className="h-10 w-[71px] rounded-[var(--radius)] border border-[#ebebeb]" />
+          <span className="h-10 w-[72px] rounded-[var(--radius)] border border-[#ebebeb]" />
+        </div>
+        <div className="flex min-h-11 items-center justify-between gap-3 md:justify-start">
+          <SkBar w={140} h={14} />
+          <SkBlock className="h-8 w-12 rounded-full" />
+        </div>
       </div>
       <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
         <Calendar month={new Date(m.getFullYear(), m.getMonth(), 1)} onMonth={() => undefined} days={null} selected={null} soloLiberi onSelect={() => undefined} />
@@ -317,21 +322,30 @@ export function SeduteVista({ data }: { data: SeduteData }) {
 
   return (
     <div>
-      <div className="mt-4 flex items-center gap-2 overflow-x-auto pb-1">
-        <Pill on={filtro.soloLiberi} onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}>
-          {filtro.soloLiberi ? <Check /> : null}
-          Con posti liberi
-        </Pill>
-        <span className="mx-2 h-6 w-px flex-none bg-[#dddddd]" />
-        <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
-          Tutti gli esami
-        </Pill>
-        <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
-          Guida
-        </Pill>
-        <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
-          Teoria
-        </Pill>
+      {/* Un solo gruppo di pill (tipo d'esame); «Solo con posti liberi» è un interruttore a parte (Hiro, 31/12). */}
+      <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="flex items-center gap-2 overflow-x-auto pb-1">
+          <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
+            Tutti gli esami
+          </Pill>
+          <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
+            Guida
+          </Pill>
+          <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
+            Teoria
+          </Pill>
+        </div>
+        <button
+          type="button"
+          role="switch"
+          aria-checked={filtro.soloLiberi}
+          onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}
+          className="reglo-focus-ring flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius)] text-[14px] text-[#222] md:justify-start"
+          data-testid="sedute-solo-liberi"
+        >
+          Solo con posti liberi
+          <ToggleGlyph checked={filtro.soloLiberi} />
+        </button>
       </div>
 
       {empty ? (

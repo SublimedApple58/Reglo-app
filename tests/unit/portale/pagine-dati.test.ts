@@ -86,8 +86,11 @@ describe("pagamenti dalle letture", () => {
       ["11", "2026-12-29", "altri"],
       ["10", "2026-12-28", "usati"],
     ]);
-    expect(d.pagamenti[0]).toMatchObject({ titolo: "Tariffa N001 · nazionale", dettaglio: "Richiesta 12 · carrello C1 · urgente" });
-    expect(d.pagamenti[1].dettaglio).toBe("Richiesta 11 · carrello C1 · annullata");
+    // N001 non è nella mappa: titolo generico e il codice nella riga sotto; niente carrello.
+    expect(d.pagamenti[0]).toMatchObject({ titolo: "Pagamento sul Portale", dettaglio: "Richiesta 12 · tariffa N001 · urgente" });
+    expect(d.pagamenti[1].dettaglio).toBe("Richiesta 11 · tariffa N001 · annullata");
+    const n = pagamentiDaLetture([{ lettoAt: ORA, valore: { richieste: [r("20", "PAGATA", "31/12/2026", { codiceTariffa: "N067" })], finestre: 1, pagineNonLette: 0 } }]);
+    expect(n.pagamenti[0]).toMatchObject({ titolo: "Diritti per il conseguimento della patente", dettaglio: "Richiesta 20" });
     expect(pagamentiDaLetture([{ lettoAt: ORA, valore: null }]).pagamenti).toEqual([]);
   });
 });
