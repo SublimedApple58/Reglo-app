@@ -666,9 +666,15 @@ function mieiPagamenti(ctx: BotFintoCtx): BotFintoRisposta {
       const rows: string[][] = [];
       for (let t = Date.parse(da); t <= Date.parse(a); t += 86_400_000) {
         const d = new Date(t).toISOString().slice(0, 10);
-        rows.push([`C${d.replace(/-/g, "")}`, `R${d.replace(/-/g, "")}`, "N001", "NAZIONALE", "NO", "NO", d.endsWith("5") ? "BRUCIATA" : "PAGATA", d.split("-").reverse().join("/"), "+"]);
+        rows.push([`C${d.replace(/-/g, "")}`, `R${d.replace(/-/g, "")}`, "N001", "NAZIONALE", "NO", "NO", d.endsWith("5") ? "BRUCIATA" : "PAGATA", d.split("-").reverse().join("/"), "§PIU§"]);
       }
-      esito = tabella(["Id. Carrello", "Id. Richiesta", "Cod. Tariffa", "Ambito", "Urgente", "Cumulativa", "Stato", "Data Creazione", ""], rows) + `<p>Pagina 1 di 1</p>`;
+      // [FINTO] il «+» apre in pagina il dettaglio della richiesta: com'è sul vero non si è mai visto.
+      esito =
+        tabella(["Id. Carrello", "Id. Richiesta", "Cod. Tariffa", "Ambito", "Urgente", "Cumulativa", "Stato", "Data Creazione", ""], rows).replace(
+          /§PIU§/g,
+          `<button type="button" onclick="document.getElementById('dettaglio-richiesta').hidden=false">+</button>`,
+        ) +
+        `<div id="dettaglio-richiesta" hidden><p>Causale: AUTOSCUOLA FINTA ROSSI</p><p>Importo tariffa: 26,40 €</p><p>Importo bollo: 16,00 €</p><p>Totale: 42,40 €</p></div><p>Pagina 1 di 1</p>`;
     }
   }
   return {

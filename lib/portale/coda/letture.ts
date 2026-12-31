@@ -13,7 +13,7 @@
  * arrivano dal DB (`datiPratica`, solo dentro l'autoscuola dell'operazione) PRIMA di toccare la sessione.
  */
 import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
-import { iuvDisaggregati, mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
+import { dettaglioPagamento, iuvDisaggregati, mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
 import { candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
@@ -207,6 +207,14 @@ export const LETTURE: Record<string, Lettura> = {
       const marcaOperativa = dati.marcaOperativa;
       if (!marcaOperativa) throw new ParametriNonValidi("pratica senza Marca Operativa");
       return (ctx) => letturaPratica(ctx, { ...dati, marcaOperativa });
+    },
+  },
+  /** PagoPA › I Miei Pagamenti › «+» della prima riga della finestra più recente: gli importi (ricognizione, 31/12). */
+  "pagamento-dettaglio": {
+    flusso: "pagamenti",
+    prepara: (p) => {
+      const q = { da: data(p, "da"), a: data(p, "a") };
+      return (ctx) => dettaglioPagamento(ctx, q);
     },
   },
   /** PagoPA › IUV Disaggregati: solo la tabella che c'è subito (nessuna ricerca, nessun abbinamento). Hiro 31/12. */

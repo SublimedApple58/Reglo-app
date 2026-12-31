@@ -338,6 +338,14 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(f.scritture).toEqual([]);
   });
 
+  it("[31/12] coda: «pagamento-dettaglio» apre il «+» della prima riga e tiene solo gli importi, mai la causale", async () => {
+    const { f, s } = await setup();
+    const r = await eseguiLettura(s, "pagamento-dettaglio", { da: "2026-12-24T00:00:00Z", a: "2026-12-30T00:00:00Z" });
+    expect(r).toEqual({ ok: true, valore: { stato: expect.any(String), codiceTariffa: "N001", importi: ["Importo tariffa: 26,40 €", "Importo bollo: 16,00 €", "Totale: 42,40 €"] } });
+    expect(JSON.stringify(r)).not.toMatch(/ROSSI|AUTOSCUOLA FINTA/);
+    expect(f.scritture).toEqual([]);
+  });
+
   it("[piano 022] coda: lettura «pratica» con il solo id: P6 + P3 + P4, dati dal DB, niente nomi né codici nei passi", async () => {
     const { f, s } = await setup();
     const ID = "11111111-2222-4333-8444-555555555555";

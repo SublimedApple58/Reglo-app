@@ -160,3 +160,48 @@ export async function iuvDisaggregati(ctx: BotCtx): Promise<{ iuv: IuvDisaggrega
   ctx.log(`1: ${iuv.length} IUV disaggregati`);
   return { iuv, altrePagine: Boolean(p && p.di > 1) };
 }
+
+// ------------------------------------------------------------------ Dettaglio di una richiesta (importo)
+
+export type DettaglioPagamento = { stato: string; codiceTariffa: string; importi: string[] };
+
+/** Righe che parlano di importi: «Importo …», «Totale …», cifre in euro. Mai la causale (può avere un nome). */
+const RIGA_IMPORTO = /importo|totale|€|\beur\b|\d+,\d{2}\b/i;
+
+/**
+ * I Miei Pagamenti → ricerca della finestra di 7 giorni più recente → «+» della PRIMA riga (piano 021, importi
+ * chiesti da Tiziano il 31/12). [VERO 24/12] ogni riga ha un «+» per il dettaglio, MAI aperto: cosa mostri non
+ * si sa. È una lettura di ricognizione: si apre il «+» con le regole di sempre (niente link vietati, niente
+ * uscite dal Portale, niente invii) e si tengono solo le righe con un importo. Nessun importo = escalation,
+ * così la pagina (mascherata) arriva all'agente e si impara com'è fatta.
+ */
+export async function dettaglioPagamento(ctx: BotCtx, q: { da: Date; a: Date }): Promise<DettaglioPagamento | null> {
+  const [w] = finestreDiSetteGiorni(q.da, q.a).slice(-1);
+  if (!w) throw new BotStop("vietato", "1: finestra di date vuota");
+  await entraInApp(ctx, "pagamenti", "1");
+  await apriMieiPagamenti(ctx, "1 dettaglio");
+  await scriviData(ctx, "Data Creazione Richiesta (Da)", dataPortale(w.da), "1 dettaglio");
+  await scriviData(ctx, "Data Creazione Richiesta (A)", dataPortale(w.a), "1 dettaglio");
+  await invia(ctx, "Avvia Ricerca", null, "1 dettaglio ricerca", { senzaPagina: true });
+  const e = await esitoRicerca(ctx, "1 dettaglio ricerca");
+  if (e.vuota) {
+    ctx.log("1 dettaglio: nessuna richiesta nella finestra");
+    return null;
+  }
+  const t = tabellaCon(await tabelle(ctx), ["Id. Carrello", "Id. Richiesta", "Cod. Tariffa", "Stato", "Data Creazione"]);
+  if (!t || !t.rows.length) throw new BotStop("escalation", "1 dettaglio: tabella dei pagamenti assente");
+  const r = righe(t)[0];
+  await clicVoce(ctx, "+", "1 dettaglio +");
+  const testo = await ctx.page.evaluate(() => (document.body?.innerText ?? "").slice(0, 20000)).catch(() => "");
+  const importi = [
+    ...new Set(
+      testo
+        .split("\n")
+        .map((x) => x.replace(/\s+/g, " ").trim())
+        .filter((x) => x.length > 0 && x.length < 120 && RIGA_IMPORTO.test(x) && !/causale/i.test(x)),
+    ),
+  ].slice(0, 12);
+  if (!importi.length) throw new BotStop("escalation", "1 dettaglio: aperto il «+» ma nessun importo nella pagina (da ricognire)");
+  ctx.log(`1 dettaglio: ${importi.length} righe con un importo`);
+  return { stato: r["Stato"] ?? "", codiceTariffa: r["Cod. Tariffa"] ?? "", importi };
+}
