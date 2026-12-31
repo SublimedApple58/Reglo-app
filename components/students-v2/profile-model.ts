@@ -60,6 +60,8 @@ export type Register = {
   studentPhase?: Phase;
   examReady?: boolean;
   examReadyAt?: string | null;
+  /** Chi l'ha segnato pronto (nome), se si sa. */
+  examReadyByName?: string | null;
   licenseCategory?: string | null;
   transmission?: string | null;
   groupLessonsOptIn?: boolean;

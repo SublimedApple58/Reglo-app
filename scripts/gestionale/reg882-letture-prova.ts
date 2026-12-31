@@ -6,6 +6,10 @@
  * `~/.reglo-portale/letture-prova.json`; `pulisci` cancella esattamente quelle righe.
  *
  *   DOTENV_CONFIG_PATH=.env.dev|.env.staging npx tsx -r dotenv/config scripts/gestionale/reg882-letture-prova.ts semina|ko|pulisci
+ *
+ * Piano 023: `pratica prenotato|da-prenotare` (solo dev) aggiunge una lettura `pratica` INVENTATA sulla pratica
+ * di Giulia Ferri (allieva di prova di «Fascicolo Prova»): prenotazione dell'esame e guide sul Portale. La pratica
+ * non si tocca. Finisce nello stesso registro e `pulisci` la toglie.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -94,8 +98,31 @@ async function pulisci() {
   fs.rmSync(REG, { force: true });
 }
 
+const ALLIEVA_DEV = "a2f76521-3b77-48dd-b174-1aa3341a5d97";
+async function pratica(variante: string) {
+  const a = await ambiente();
+  if (a.nome !== "Fascicolo Prova") throw new Error("solo dev");
+  if (variante !== "prenotato" && variante !== "da-prenotare") throw new Error("prenotato | da-prenotare");
+  const c = await prisma.autoscuolaCase.findFirst({ where: { companyId: a.company, studentId: ALLIEVA_DEV }, orderBy: { createdAt: "desc" }, select: { id: true } });
+  if (!c) throw new Error("pratica non trovata");
+  const reg = fs.existsSync(REG) ? (JSON.parse(fs.readFileSync(REG, "utf8")) as { letture: string[]; operazioni: string[] }) : { letture: [], operazioni: [] };
+  const lettoAt = new Date(Date.now() - 20 * MIN);
+  const valore = {
+    trovata: true,
+    statoRichiesta: "ATTIVO",
+    foglioRosa: { codice: null, emissione: null, scadenza: null },
+    prenotazione: variante === "prenotato" ? { stato: "APPROVATA", prenotabile: false } : { stato: null, prenotabile: true },
+    esercitazioni: variante === "prenotato" ? 6 : 4,
+  };
+  const x = await prisma.portaleLettura.create({ data: { companyId: a.company, tipo: "pratica", chiave: `prova-023:pratica:${variante}`, parametri: { caseId: c.id }, valore, lettoAt } });
+  reg.letture.push(x.id);
+  fs.mkdirSync(path.dirname(REG), { recursive: true });
+  fs.writeFileSync(REG, JSON.stringify(reg, null, 2));
+  console.log(`pratica ${variante}: una lettura inventata`);
+}
+
 const cmd = process.argv[2];
-(cmd === "semina" ? semina() : cmd === "ko" ? ko() : cmd === "pulisci" ? pulisci() : Promise.reject(new Error("semina | ko | pulisci")))
+(cmd === "pratica" ? pratica(process.argv[3] ?? "") : cmd === "semina" ? semina() : cmd === "ko" ? ko() : cmd === "pulisci" ? pulisci() : Promise.reject(new Error("semina | ko | pulisci")))
   .catch((e) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

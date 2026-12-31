@@ -83,7 +83,11 @@ import {
   type Phase,
   type Register,
 } from "../profile-model";
-import { heroAwayOn, reviewCtaTarget, studentSituation, type SituationAction } from "../situation";
+import { heroAwayOn, reviewCtaTarget, studentSituation, type SituationAction as BaseAction } from "../situation";
+import { aggiornaPraticaDalPortale, usePortaleVista } from "../portale-vista";
+import { situazioneConPortale, type PortaleAction } from "@/lib/portale/vista-allievo-situazione";
+
+type SituationAction = BaseAction | PortaleAction;
 import { patchBoot } from "../students-cache";
 import { AskView, FascicoloTab, EntryView, useFascicolo } from "./DialogFascicolo";
 import {
@@ -438,8 +442,9 @@ export function StudentDialog({
     const r = await setStudentExamReady({ studentId, ready: next });
     setBusy(null);
     if (failMsg(r)) return;
-    const at = (r as { data?: { examReadyAt?: string | null } }).data?.examReadyAt ?? (next ? new Date().toISOString() : null);
-    patchReg((x) => ({ ...x, examReady: next, examReadyAt: at }));
+    const rd = (r as { data?: { examReadyAt?: string | null; examReadyByName?: string | null } }).data;
+    const at = rd?.examReadyAt ?? (next ? new Date().toISOString() : null);
+    patchReg((x) => ({ ...x, examReady: next, examReadyAt: at, examReadyByName: next ? rd?.examReadyByName ?? null : null }));
     patchRow({ examReady: next, examReadyAt: at });
     toast.success({ description: next ? "Segnato pronto per l'esame." : "Tolto dai pronti per l'esame." });
   };
@@ -618,6 +623,8 @@ export function StudentDialog({
   const entered = React.useRef(false);
   const quizData = useQuiz(studentId);
   const fascicolo = useFascicolo(studentId, gestionale, row);
+  // REG-882 piano 023: ciò che dice il Portale (solo col Gestionale; spento = scheda identica a oggi)
+  const portale = usePortaleVista(studentId, gestionale);
   const [evalReady, setEvalReady] = React.useState(evalSheetLoaded);
   React.useEffect(() => {
     let live = true;
@@ -690,7 +697,7 @@ export function StudentDialog({
   const examToRecord =
     isAnyExam(lastDone?.type) && lastDone && !lastDone.examOutcome && canRecordExamOutcome({ type: lastDone.type, status: lastDone.status, studentId, startsAt: lastDone.startsAt }) ? lastDone : null;
   const lastTheory = reg?.examResults?.find((r) => r.kind === "theory") ?? null;
-  const situation = studentSituation({
+  const situation = situazioneConPortale(studentSituation({
     phase,
     quiz,
     hasSeat,
@@ -716,7 +723,7 @@ export function StudentDialog({
     hasLessons: lessonsAll ? lessonsAll.length > 0 : (row?.summary.completedLessons ?? 0) > 0,
     hasQuizHistory: (quizData.data?.detail?.totalSessions ?? 0) > 0,
     now,
-  });
+  }), portale.vista ?? null);
   const { drives, showBookingData } = situation;
   const hours = summary ? hoursFigure(summary) : null;
   // finché non guida, le ore contano solo se ne ha già fatte
@@ -1515,7 +1522,8 @@ export function StudentDialog({
     (!roadOn || road.data !== null) &&
     evalReady &&
     quizData.data !== undefined &&
-    (!gestionale || fascicolo.view !== undefined);
+    (!gestionale || fascicolo.view !== undefined) &&
+    (!gestionale || portale.vista !== undefined);
   if (loaded) entered.current = true;
   const ready = entered.current;
 
@@ -1567,6 +1575,11 @@ export function StudentDialog({
         return book("guida");
       case "ready":
         return void toggleReady(true);
+      case "unready":
+        return void toggleReady(false);
+      case "exam-to-agenda":
+        // l'esame c'è già sul Portale: si mette in agenda (Nuovo esame con l'allievo)
+        return book("esame");
       case "dossier":
         return setTab("fascicolo");
       case "quiz":
@@ -1586,10 +1599,12 @@ export function StudentDialog({
     "book-exam": "Prenota l'esame",
     book: "Prenota guida",
     ready: "Segna pronto",
+    unready: "Togli",
+    "exam-to-agenda": "Mettilo in agenda",
     dossier: "Vedi",
     quiz: "Vedi",
   };
-  const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready" };
+  const ACTION_BUSY: Partial<Record<SituationAction, string>> = { seat: "seat", unblock: "block", ready: "ready", unready: "ready" };
   const theoryAt = reg?.theoryExamAt ?? row?.theoryExamAt ?? null;
   const next = upcoming?.[0] ?? null;
   const dayOf = (iso: string) => weekdayLong(iso).replace(/^./, (c) => c.toLowerCase());
@@ -1646,6 +1661,8 @@ export function StudentDialog({
         return { img: "/images/3d/esame-3d.png", title: "Com'è andato l'esame?", text: examToRecord ? `Era ${dayOf(examToRecord.startsAt)}` : "" };
       case "ready":
         return { img: "/images/3d/esame-3d.png", title: "Pronto per l'esame", text: reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}` : "Manca solo la data" };
+      case "exam-portale":
+        return { img: "/images/3d/esame-3d.png", title: "Esame prenotato sul Portale", text: "Non è ancora in agenda" };
       case "lesson":
         return { img: v2("auto"), title: `Prossima guida ${next ? dayOf(next.startsAt) : ""}`, text: next ? [timeOf(next.startsAt), next.instructorName].filter(Boolean).join(" · ") : "" };
       case "no-lesson":
@@ -1715,14 +1732,34 @@ export function StudentDialog({
       case "quiz":
         return { title: "Quiz", text: quizData.data?.detail?.examsTaken ? `${quizData.data.detail.examsPassed} ${quizData.data.detail.examsPassed === 1 ? "simulazione passata" : "simulazioni passate"} su ${quizData.data.detail.examsTaken}` : "Ancora nessuna simulazione" };
       case "ready":
+        // «Pronto per l'esame» solo quando lo è (Tiziano 31/12): prima si dice quanto manca
         return {
-          title: "Pronto per l'esame",
-          text: summary?.isCompleted
+          title: summary?.isCompleted
             ? "Ha finito le guide obbligatorie"
             : remainingMin != null
               ? remainingMin === 60 ? "Manca 1 ora di guida" : remainingMin < 60 ? `Mancano ${remainingMin} minuti di guida` : `Mancano ${hoursNum(remainingMin)} ore di guida`
               : `Mancano ${summary?.remaining ?? 0} guide`,
+          text: "Poi è pronto per l'esame",
         };
+      case "ready-on":
+        return {
+          title: "Segnato pronto",
+          text: reg?.examReadyAt ? `Dal ${dayMonthLong(reg.examReadyAt)}${reg.examReadyByName ? `, da ${reg.examReadyByName}` : ""}` : "",
+        };
+      case "case-status":
+        return portale.vista?.statoPratica ? { title: "Pratica sul Portale", text: portale.vista.statoPratica.testo } : null;
+      case "exam-portale":
+        return { title: "Esame prenotato sul Portale", text: "Non è ancora in agenda" };
+      case "pink-expired":
+        return portale.vista?.foglioRosa ? { title: "Foglio rosa scaduto", text: `È scaduto ${dayOf(portale.vista.foglioRosa.scadenza)}` } : null;
+      case "pink-expiring":
+        return portale.vista?.foglioRosa ? { title: "Foglio rosa in scadenza", text: `Scade ${dayOf(portale.vista.foglioRosa.scadenza)}` } : null;
+      case "exam-not-booked":
+        return { title: "Esame sul Portale", text: "Non ancora prenotato" };
+      case "guides-not-on-portale": {
+        const n = portale.vista?.guideNonSulPortale ?? 0;
+        return n ? { title: "Guide sul Portale", text: n === 1 ? "1 guida obbligatoria non risulta" : `${n} guide obbligatorie non risultano` } : null;
+      }
     }
   };
   const steps = situation.steps.flatMap((x) => {

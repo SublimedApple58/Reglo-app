@@ -3090,6 +3090,14 @@ export async function getAutoscuolaStudentDrivingRegister(studentId: string) {
         examReadyAt: studentMembership.examReadyAt
           ? studentMembership.examReadyAt.toISOString()
           : null,
+        // Chi l'ha segnato pronto (REG-882 piano 023: «Segnato pronto · Dal …, da …»). Solo nome, dentro l'autoscuola.
+        examReadyByName:
+          studentMembership.examReady && studentMembership.examReadyBy
+            ? (await prisma.companyMember.findFirst({
+                where: { companyId, userId: studentMembership.examReadyBy },
+                select: { user: { select: { name: true } } },
+              }))?.user.name ?? null
+            : null,
         licenseCategory: studentMembership.licenseCategory ?? null,
         transmission: studentMembership.transmission ?? null,
         // Numero di patente: sta sull'ALLIEVO, non sull'esame. Lo storico guide
@@ -14107,6 +14115,10 @@ export async function setStudentExamReady(
       data: {
         examReady: payload.ready,
         examReadyAt: examReadyAt ? examReadyAt.toISOString() : null,
+        // REG-882 piano 023: «Segnato pronto · Dal …, da …»
+        examReadyByName: payload.ready
+          ? (await prisma.user.findUnique({ where: { id: membership.userId }, select: { name: true } }))?.name ?? null
+          : null,
       },
     };
   } catch (error) {

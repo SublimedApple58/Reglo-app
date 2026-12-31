@@ -26,6 +26,7 @@ import type { PortalePreview, PreviewIssue } from "@/lib/portale/preview";
 import type { PortalePreviewWithSubmission } from "@/lib/portale/submit/state";
 import { cn } from "@/lib/utils";
 
+import { aggiornaPraticaDalPortale, usePortaleVista } from "./portale-vista";
 import p from "./pratica.module.css";
 
 type Previews = PortalePreviewWithSubmission[];
@@ -102,6 +103,48 @@ export function PortalePratica({
     };
   }, [busy, studentId, verifying]);
   const refresh = React.useCallback(() => loadPratica(studentId, true).then((x) => setData(x)), [studentId]);
+  // REG-882 piano 023: quando il Portale ha letto la pratica e «Aggiorna dal Portale» (stessa cache della scheda)
+  const { vista } = usePortaleVista(studentId, true);
+  const [reading, setReading] = React.useState(false);
+  const aggiorna = async () => {
+    if (!vista?.praticaId || reading) return;
+    setReading(true);
+    await aggiornaPraticaDalPortale(studentId, vista.praticaId);
+    setReading(false);
+    void refresh();
+  };
+  const lettura = vista?.lettura ?? null;
+  const inLettura = reading || lettura?.stato === "in-corso";
+  const headText = !lettura
+    ? null
+    : inLettura
+      ? "In lettura, puoi chiudere"
+      : lettura.stato === "letta"
+        ? `Letta ${lettura.letta}`
+        : lettura.stato === "mai"
+          ? "Mai letta dal Portale"
+          : lettura.stato === "non-riuscita"
+            ? "Lettura non riuscita: ci pensa Reglo"
+            : lettura.stato === "credenziali"
+              ? "Il Portale non accetta le credenziali"
+              : null;
+  const showBtn = Boolean(lettura && vista?.praticaId && (inLettura || lettura.puoAggiornare));
+  const hasHead = Boolean(headText || showBtn);
+  const head = (
+    <div className={cn(hasHead && p.head)}>
+      <h3 className={p.title}>Pratica sul Portale</h3>
+      {hasHead ? (
+        <div className={p.headSide}>
+          {headText ? <span key={headText} className={p.headText}>{headText}</span> : null}
+          {showBtn ? (
+            <Btn loading={inLettura} disabled={inLettura} onClick={() => void aggiorna()}>
+              Aggiorna dal Portale
+            </Btn>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
 
   const goPane = (pane: string) => {
     const locale = pathname?.split("/")[1] || "it";
@@ -118,8 +161,10 @@ export function PortalePratica({
   if (data === undefined) {
     return (
       <section className={p.section} aria-hidden>
-        <SkBar w={200} h={22} />
-        <div className={p.card} style={{ cursor: "default", marginTop: 16 }}>
+        <div className={cn(hasHead && p.head)}>
+          <SkBar w={200} h={22} />
+        </div>
+        <div className={p.card} style={{ cursor: "default", marginTop: hasHead ? 0 : 16 }}>
           <SkBar w={56} h={56} />
           <div className={p.cardText}>
             <SkBar w={220} h={16} />
@@ -150,7 +195,7 @@ export function PortalePratica({
 
   return (
     <section className={p.section} data-testid="portale-pratica">
-      <h3 className={p.title}>Pratica sul Portale</h3>
+      {head}
       <div
         role="button"
         tabIndex={0}

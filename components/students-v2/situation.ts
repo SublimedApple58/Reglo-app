@@ -70,13 +70,13 @@ export type HeroKind =
   | "no-lesson"
   | "licensed";
 
-export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "dossier" | "quiz";
+export type SituationAction = "entry" | "go" | "seat" | "to-theory" | "to-practice" | "theory-date" | "unblock" | "agenda" | "outcome" | "book-exam" | "book" | "ready" | "unready" | "dossier" | "quiz";
 /**
  * Navigazioni: solo nei passi. «entry» no: apre la conferma della voce
  * (conferma o chiedi di rifare), è l'azione vera della protagonista «da confermare».
  */
 export type HeroAction = Exclude<SituationAction, "agenda" | "dossier" | "quiz">;
-export type StepKind = "review" | "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "dossier";
+export type StepKind = "review" | "blocked" | "unpaid" | "exam" | "exam-outcome" | "book-exam" | "missing" | "go" | "seat" | "more-seats" | "to-practice" | "theory-date" | "quiz" | "ready" | "ready-on" | "dossier";
 
 export type Situation = {
   hero: { kind: HeroKind; action: HeroAction | null } | null;
@@ -166,7 +166,10 @@ export function studentSituation(i: SituationInput): Situation {
       else if (i.examToRecord) steps.push({ kind: "exam-outcome", action: "outcome" });
       else if (i.examReady) steps.push({ kind: "book-exam", action: "book-exam" });
     }
-    if (hero.kind === "lesson" || hero.kind === "no-lesson") steps.push({ kind: "ready", action: i.hoursDone ? "ready" : null });
+    // «Pronto per l'esame» è un flag a mano (Tiziano 31/12, piano 023): «Segna pronto» sempre, anche con ore mancanti;
+    // da pronto la riga «Segnato pronto · Togli» lo spegne.
+    if (hero.kind === "lesson" || hero.kind === "no-lesson") steps.push({ kind: "ready", action: "ready" });
+    if (hero.kind === "ready") steps.push({ kind: "ready-on", action: "unready" });
   }
   // un blocco si vede sempre: se la protagonista è un'altra, è un passo
   if (i.manualBlock && hero?.kind !== "blocked") steps.push({ kind: "blocked", action: "unblock" });

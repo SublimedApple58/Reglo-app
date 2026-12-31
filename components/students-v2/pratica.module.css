@@ -19,6 +19,43 @@
   letter-spacing: -0.4px;
   margin: 0 0 16px;
 }
+/* REG-882 piano 023: titolo + stato della lettura + «Aggiorna dal Portale», staccati di 24 dal contenuto */
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 40px;
+  margin-bottom: 24px;
+}
+.head > .title {
+  margin: 0;
+}
+.headSide {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.headText {
+  font-size: 14px;
+  line-height: 20px;
+  color: #6a6a6a;
+  text-align: right;
+  animation: in 180ms var(--ease) both;
+}
+@media (max-width: 640px) {
+  .head {
+    flex-wrap: wrap;
+  }
+  .headSide {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .headText {
+    text-align: left;
+  }
+}
 
 .card {
   display: flex;
