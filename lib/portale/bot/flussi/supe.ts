@@ -362,8 +362,13 @@ export type IscrittiSeduta = {
  * «Cand. Pren.» > 0, nell'ordine della pagina e al massimo `max`, «Dettaglio» (`Select_listCandidati`, già
  * ammesso come lettura [VERO 24/12 13:48, 28/12 11:29]). Ogni Dettaglio rifà la ricerca (strada nota: «Indietro»
  * è `Read_backSearch`, non ammesso), quindi ogni seduta costa due ricerche, ciascuna dopo `pausaRicerca` (≥60 s).
- * Esito: le sedute aperte con i nostri (anche zero) e quante ne sono rimaste fuori dal tetto. [FINTO] per il giro
- * completo su più sedute; sul vero è stato visto il Dettaglio di una seduta alla volta.
+ * Esito: le sedute aperte con i nostri (anche zero) e quante ne sono rimaste fuori dal tetto.
+ * [VERO 31/12 14:30–14:34, lettura `iscritti-sedute` GUIDA oggi…+7, max 2] ricerca: 10 sedute, tutte con «Cand. Pren.»
+ * > 0; prima seduta: ricerca rifatta (60 s dopo la prima), riga 1 spuntata, «Dettaglio» → `Read_paging.action`,
+ * 1 turno, 0 nostri, 7 di altre autoscuole (Marca vuota per gli altri: confermato); seconda seduta: ricerca rifatta
+ * e riga 2 spuntata, poi il worker è stato spento prima del «Dettaglio» (limite di 15 minuti della lista, ora
+ * corretto). Nessun 403 con 60 s fra le ricerche. Il giro su più sedute fino in fondo e una seduta coi NOSTRI
+ * candidati restano [FINTO].
  */
 export async function iscrittiSedute(ctx: BotCtx, f: FiltriSedute, o: { max: number }): Promise<{ sedute: IscrittiSeduta[]; aperte: number; fuori: number }> {
   const sedute = await ricercaApprovate(ctx, f);

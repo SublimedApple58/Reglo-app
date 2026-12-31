@@ -439,16 +439,21 @@ export async function openPortaleBrowser(opts: PortaleBrowserOptions): Promise<P
   // dichiara «HeadlessChrome», ed è la verità). Il finto in locale resta sempre headless (test veloci).
   const headful = origin === PORTALE_ORIGIN && process.env.PORTALE_HEADFUL === "1";
   const headless = !headful;
+  // [VERO 31/12 14:34] Playwright chiude il browser da solo a SIGTERM/SIGINT/SIGHUP: così il tentativo in corso
+  // moriva a metà (eccezione «browser has been closed» → finta escalation) anche se il worker vuole farlo finire
+  // (`close()` aspetta il giro). Il browser lo chiude solo il worker, in ordine (`runtime.closeAll`); se il
+  // processo muore lo stesso, Chromium si chiude con lui.
+  const segnali = { handleSIGTERM: false, handleSIGINT: false, handleSIGHUP: false } as const;
   if (opts.profileDir) {
     fs.mkdirSync(opts.profileDir, { recursive: true });
-    context = await chromium.launchPersistentContext(opts.profileDir, { headless, ...ctxOptions });
+    context = await chromium.launchPersistentContext(opts.profileDir, { headless, ...segnali, ...ctxOptions });
     // Il profilo persistente NON conserva i cookie di SESSIONE (senza scadenza) tra un riavvio e l'altro
     // (Chromium non li scrive su disco). Per far sopravvivere davvero la sessione a riavvii del browser e
     // ricariche del codice (A, Tiziano 28/12), si riapplicano i cookie salvati nello storageState del
     // `fileStore`. Se sono scaduti lato Portale, il primo passo troverà la home pubblica e si farà UN login.
     if (opts.storageState?.cookies?.length) await context.addCookies(opts.storageState.cookies).catch(() => null);
   } else {
-    browser = await chromium.launch({ headless });
+    browser = await chromium.launch({ headless, ...segnali });
     context = await browser.newContext({ ...ctxOptions, ...(opts.storageState ? { storageState: opts.storageState } : {}) });
   }
   const page = context.pages()[0] ?? (await context.newPage());

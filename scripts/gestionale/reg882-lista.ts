@@ -70,8 +70,10 @@ async function main() {
     attendi: () => new Promise((ok) => setTimeout(ok, 10_000)),
     controlli,
     righeDelLog,
-    // 90 × 10 s = 15 minuti per lettura (il worker fa un giro al minuto dal 30/12).
-    maxAttese: 90,
+    // Tempo massimo di un tentativo del worker vero (`PORTALE_CODA_TENTATIVO_MIN`, 25) + 5 minuti, a passi di 10 s.
+    // [VERO 31/12 14:34] con 15 minuti fissi la lista ha spento il worker durante il secondo «Dettaglio» degli
+    // iscritti (login + 60 s fra le ricerche = ~16 minuti per due sedute).
+    maxAttese: ((Number(process.env.PORTALE_CODA_TENTATIVO_MIN) || 25) + 5) * 6,
     log: (l) => console.log(`${ora()} ${l}`),
   });
   for (const x of r.risultati) console.log(`${ora()} riepilogo: ${x.tipo} ${x.opId?.slice(-8) ?? "-"} ${x.esito} (${x.perche})`);
