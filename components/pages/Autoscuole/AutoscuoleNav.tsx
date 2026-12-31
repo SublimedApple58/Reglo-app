@@ -9,6 +9,8 @@ import { useAtomValue } from "jotai";
 import { companyAtom } from "@/atoms/company.store";
 import { isConsortium, isGestionaleEnabled, isRoadEnabled, isSecretaryOnly } from "@/lib/services";
 import { cn } from "@/lib/utils";
+import { precaricaPagamenti } from "@/components/pages/Autoscuole/pagamenti/pagamenti-dati";
+import * as React from "react";
 
 /**
  * Top nav del redesign Airbnb: tab centrali con icona 3D sopra la label e
@@ -62,6 +64,21 @@ export function AutoscuoleNav({
   const consortium = isConsortium(company?.services ?? null);
   const roadEnabled = isRoadEnabled(company?.services ?? null);
   const gestionale = isGestionaleEnabled(company?.services ?? null);
+  // Pagamenti (REG-882 piano 024): dati chiesti in anticipo appena c'è la barra (a riposo, dopo l'agenda),
+  // e di nuovo al passaggio o al tocco sulla voce se non sono freschi: la prima apertura è istantanea.
+  const companyId = company?.id ?? null;
+  const conPagamenti = gestionale && !secretaryOnly && !consortium;
+  React.useEffect(() => {
+    if (!conPagamenti || !companyId) return;
+    const w = window as Window & { requestIdleCallback?: (cb: () => void, o?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    if (w.requestIdleCallback) {
+      const id = w.requestIdleCallback(() => precaricaPagamenti(companyId), { timeout: 2000 });
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const t = window.setTimeout(() => precaricaPagamenti(companyId), 600);
+    return () => window.clearTimeout(t);
+  }, [conPagamenti, companyId]);
+  const anticipa = (tab: string) => (tab === "pagamenti" && gestionale ? () => precaricaPagamenti(companyId) : undefined);
   const items = secretaryOnly
     ? navItems.filter((item) => item.tab === "voice")
     : consortium
@@ -104,6 +121,8 @@ export function AutoscuoleNav({
               <Link
                 key={item.label}
                 href={href}
+                onPointerEnter={anticipa(item.tab)}
+                onPointerDown={anticipa(item.tab)}
                 aria-current={isActive ? "page" : undefined}
                 className="relative flex min-w-0 flex-1 select-none flex-col items-center justify-center gap-0.5 active:bg-[#f5f5f5]"
               >
@@ -148,6 +167,9 @@ export function AutoscuoleNav({
           <Link
             key={item.label}
             href={href}
+            onPointerEnter={anticipa(item.tab)}
+            onPointerDown={anticipa(item.tab)}
+            onFocus={anticipa(item.tab)}
             className={cn(
               "group flex shrink-0 select-none flex-col items-center justify-center border-b-2 px-4 transition-colors duration-200 sm:px-[22px]",
               isActive ? "border-[#222222]" : "border-transparent hover:border-[#DDDDDD]",

@@ -9,10 +9,14 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import { Reveal, SkBlock, useSkSync } from "@/components/ui/skeleton-v2";
 import type { StatoLettura } from "@/lib/portale/coda/stato-lettura";
-import type { PagamentiData, PagamentoView } from "@/lib/portale/reading/pagamenti-da-letture";
+import type { PagamentoView } from "@/lib/portale/reading/pagamenti-da-letture";
 // file puro senza import di valori: si può usare dal browser (lib/portale/CLAUDE.md)
 import { perTariffa } from "@/lib/portale/reading/pagamenti-da-letture";
 import { cn } from "@/lib/utils";
+import { companyAtom } from "@/atoms/company.store";
+import { useAtomValue } from "jotai";
+
+import { caricaPagamenti, datiPagamenti, type DatiPagamenti } from "./pagamenti-dati";
 
 /**
  * REG-882 piano 024 — sezione «Pagamenti» del modulo Gestionale (anteprima approvata da Tiziano il 31/12,
@@ -22,23 +26,15 @@ import { cn } from "@/lib/utils";
  * né allievi: la lettura del Portale non li dà.
  */
 
-type Dati = PagamentiData & { stato: StatoLettura };
+type Dati = DatiPagamenti;
 type Scelta = PagamentoView["gruppo"];
 
-const URL_DATI = "/api/autoscuole/portale/pagamenti";
 /** Ogni quanto si guarda se la lettura chiesta è arrivata (solo mentre la pagina è aperta). */
 const GUARDA_OGNI_MS = 30_000;
 /** Cambio di «Da usare / Già usati»: esce e rientra in 200 ms in tutto, solo la lista. */
 const FADE_MS = 200;
 const NON_LETTI: StatoLettura = { tipo: "non-riuscita", testo: "Non riesco a mostrare i dati ora: riprova tra poco." };
 const VUOTI: Dati = { readAt: null, pagamenti: [], incompleto: false, stato: NON_LETTI };
-
-// i dati restano fra una visita e l'altra: tornando sulla sezione niente skeleton
-let cache: Dati | null = null;
-const carica = (): Promise<Dati> =>
-  fetch(URL_DATI, { cache: "no-store" })
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then((j: { data: Dati }) => (cache = j.data));
 
 /** Mette in coda la lettura dei pagamenti; `null` = niente coda (worker assente, credenziali o consenso mancanti). */
 async function accoda(): Promise<string | null> {
@@ -61,7 +57,9 @@ const COLONNA = "mx-auto w-full max-w-[1040px]";
 
 export function PagamentiPage() {
   const toast = useFeedbackToast();
-  const [dati, setDati] = React.useState<Dati | null>(cache);
+  const companyId = useAtomValue(companyAtom)?.id ?? null;
+  // presi in anticipo dalla barra: niente skeleton (resta solo come riserva)
+  const [dati, setDati] = React.useState<Dati | null>(() => datiPagamenti(companyId));
   const [chiesta, setChiesta] = React.useState<string | null>(null);
   const [refreshing, setRefreshing] = React.useState(false);
   const [scelta, setScelta] = React.useState<Scelta>("da-usare");
@@ -72,10 +70,12 @@ export function PagamentiPage() {
   }, []);
 
   React.useEffect(() => {
-    carica()
+    if (!companyId) return;
+    // se la barra li sta già chiedendo si aspetta quella risposta; altrimenti si riprendono freschi
+    caricaPagamenti(companyId, !datiPagamenti(companyId))
       .then((d) => alive.current && setDati(d))
       .catch(() => alive.current && setDati((x) => x ?? VUOTI));
-  }, []);
+  }, [companyId]);
 
   // La lettura chiesta: la pagina guarda lo stato ogni 30 s finché resta aperta (chiuderla non ferma niente).
   React.useEffect(() => {
@@ -83,7 +83,8 @@ export function PagamentiPage() {
     const t = setInterval(async () => {
       try {
         if (!(await finita(chiesta))) return;
-        const d = await carica();
+        if (!companyId) return;
+        const d = await caricaPagamenti(companyId, true);
         if (!alive.current) return;
         setDati(d);
         setChiesta(null);
@@ -92,15 +93,15 @@ export function PagamentiPage() {
       }
     }, GUARDA_OGNI_MS);
     return () => clearInterval(t);
-  }, [chiesta]);
+  }, [chiesta, companyId]);
 
   const aggiorna = async () => {
     setRefreshing(true);
     try {
       const id = await accoda();
       if (id) setChiesta(id);
-      else {
-        const d = await carica();
+      else if (companyId) {
+        const d = await caricaPagamenti(companyId, true);
         if (alive.current) setDati(d);
       }
     } catch {
