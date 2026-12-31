@@ -20,6 +20,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { Btn, Sheet, styles as kit } from "@/components/agenda-v3/kit";
 import { SkBar } from "@/components/ui/skeleton-v2";
+import { DataList, DataRow } from "@/components/ui/v2/data";
 import { IcoChevR } from "@/components/pages/Autoscuole/instructors-v2/shared";
 import type { PortalePreview, PreviewIssue } from "@/lib/portale/preview";
 import type { PortalePreviewWithSubmission } from "@/lib/portale/submit/state";
@@ -511,18 +512,15 @@ function FormView({ data }: { data: PortalePreviewWithSubmission }) {
         <section key={g.key} className={p.group}>
           <h3>{g.title}</h3>
           {g.note && <p>{g.note}</p>}
-          <div className={cn(p.grid, g.key.startsWith("lesson:") && p.grid3)}>
+          {/* regole UI v2: i dati del modulo sono righe a colonna singola (etichetta, valore a destra), mai caselle a griglia */}
+          <DataList>
             {g.fields.map((f) => {
               const missing = f.state === "missing" || f.state === "invalid";
               return (
-                <div key={f.key} className={cn(p.field, missing && p.fieldMissing)} data-state={f.state}>
-                  <small>{f.label}</small>
-                  <b>{f.value ?? "Manca"}</b>
-                  {f.note && <span className={p.fieldNote}>{f.note}</span>}
-                </div>
+                <DataRow key={f.key} testId={`portale-campo-${f.key}`} title={f.label} sub={f.note ?? undefined} value={f.value ?? "Manca"} strong={missing} />
               );
             })}
-          </div>
+          </DataList>
         </section>
       ))}
     </>
@@ -625,13 +623,9 @@ function FixView({ sub }: { sub: Sub }) {
       {sub.field && (
         <section className={p.group}>
           <h3>Campo da correggere</h3>
-          <div className={p.grid}>
-            <div className={cn(p.field, p.fieldMissing)}>
-              <small>{sub.field.label}</small>
-              <b>{sub.field.value ?? "Manca"}</b>
-              <span className={p.fieldNote}>{sub.field.note}</span>
-            </div>
-          </div>
+          <DataList>
+            <DataRow title={sub.field.label} sub={sub.field.note ?? undefined} value={sub.field.value ?? "Manca"} strong />
+          </DataList>
         </section>
       )}
     </>

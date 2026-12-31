@@ -1,10 +1,13 @@
 "use client";
 
 import * as React from "react";
-import Image from "next/image";
 
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
+import { SkBar, SkBlock, SkGhost, SkList } from "@/components/ui/skeleton-v2";
+import { DataList, DataRow, DataSection } from "@/components/ui/v2/data";
+import { EmptyState } from "@/components/ui/v2/empty-state";
+import { Icon3D } from "@/components/ui/v2/icon-3d";
+import { Surface } from "@/components/ui/v2/surface";
 import { ToggleGlyph } from "@/components/ui/v2/toggle";
 import {
   filtraSedute,
@@ -20,8 +23,10 @@ import { cn } from "@/lib/utils";
 /**
  * REG-882 — «Sedute d'esame» (tavola B approvata da Tiziano il 23/12):
  * calendario del mese con i posti liberi per l'autoscuola sotto ogni giorno,
- * a destra il giorno scelto con l'unica card in evidenza e le righe delle
- * sedute. Di base solo sedute con posti liberi; filtri per tipo d'esame.
+ * a destra il giorno scelto con l'unica protagonista (`Surface hero`) e le
+ * sedute in `DataList` (regole UI web v2 del 31/12: niente righe fatte a mano,
+ * niente freccia su righe che non si aprono). Di base solo sedute con posti
+ * liberi; segmentato per il tipo d'esame.
  * Dati: GET `/api/autoscuole/portale/sedute` (ultima lettura del Portale).
  */
 
@@ -67,16 +72,6 @@ export function Fade({ swapKey, children, className }: { swapKey: string; childr
   );
 }
 
-const Check = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
-    <path d="M5 12l5 5 9-10" />
-  </svg>
-);
-const Chevron = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#b0b0b0" strokeWidth="2" aria-hidden>
-    <path d="M9 6l6 6-6 6" />
-  </svg>
-);
 const Arrow = ({ dir }: { dir: "prev" | "next" }) => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
     <path d={dir === "prev" ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
@@ -88,22 +83,9 @@ export const Refresh = () => (
   </svg>
 );
 
-const ROW = "grid grid-cols-[1fr_auto_16px] items-center gap-5 border-b border-[#ebebeb] px-4 py-[18px] md:-mx-4";
-
+/** Una seduta: esame e luogo a sinistra, i posti liberi a destra (nero: è il dato da cui si sceglie). */
 function SedutaRow({ s }: { s: SedutaView }) {
-  return (
-    <div className={ROW}>
-      <div className="min-w-0">
-        <div className="text-[16px] text-[#222]">{s.exam}</div>
-        <div className="mt-[3px] truncate text-[14px] text-[#6a6a6a]">{s.where}</div>
-      </div>
-      <div className="text-right">
-        <div className="text-[16px] font-semibold text-[#222]">{s.free > 0 ? posti(s.free) : "Nessun posto libero"}</div>
-        <div className="mt-[3px] text-[14px] text-[#6a6a6a]">su {s.schoolSeats} per l&apos;autoscuola</div>
-      </div>
-      <Chevron />
-    </div>
-  );
+  return <DataRow title={s.exam} sub={`${s.where} · ${s.schoolSeats} per l'autoscuola`} value={s.free > 0 ? posti(s.free) : "Nessun posto libero"} strong={s.free > 0} />;
 }
 
 function Calendar({
@@ -123,43 +105,44 @@ function Calendar({
 }) {
   const lead = (month.getDay() + 6) % 7;
   const count = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
-  const arrow = "reglo-focus-ring grid size-8 place-items-center rounded-full text-[#222] transition-colors duration-200 hover:bg-[#f7f7f7]";
+  // freccia nuda 44 (tondo `tile` solo al passaggio), come le X e le frecce v2
+  const arrow = "reglo-focus-ring grid size-11 place-items-center rounded-full text-ink transition-colors duration-200 ease-v2 hover:bg-tile";
   return (
     <div>
-      <div className="relative mb-4 flex h-5 items-center justify-center">
-        <button type="button" aria-label="Mese precedente" className={cn(arrow, "absolute -top-1.5 left-0")} onClick={() => onMonth(-1)}>
+      <div className="relative mb-3 flex h-11 items-center justify-center">
+        <button type="button" aria-label="Mese precedente" className={cn(arrow, "absolute left-0 top-0")} onClick={() => onMonth(-1)}>
           <Arrow dir="prev" />
         </button>
-        {days ? (
-          <span className="text-[16px] font-semibold text-[#222]">
-            {MO[month.getMonth()][0].toUpperCase() + MO[month.getMonth()].slice(1)} {month.getFullYear()}
-          </span>
-        ) : (
-          <SkBar w={110} h={16} />
-        )}
-        <button type="button" aria-label="Mese successivo" className={cn(arrow, "absolute -top-1.5 right-0")} onClick={() => onMonth(1)}>
+        <span className="text-[16px] font-semibold leading-5 text-ink">
+          {days ? (
+            `${MO[month.getMonth()][0].toUpperCase() + MO[month.getMonth()].slice(1)} ${month.getFullYear()}`
+          ) : (
+            <SkGhost>Gennaio 2027</SkGhost>
+          )}
+        </span>
+        <button type="button" aria-label="Mese successivo" className={cn(arrow, "absolute right-0 top-0")} onClick={() => onMonth(1)}>
           <Arrow dir="next" />
         </button>
       </div>
       <div className="grid grid-cols-7 text-center">
         {DOW.map((d) => (
-          <span key={d} className="pb-2 text-[12px] text-[#6a6a6a]">
+          <span key={d} className="pb-1 text-[14px] leading-5 text-ink-2">
             {d}
           </span>
         ))}
       </div>
       <div className="grid grid-cols-7 text-center">
         {Array.from({ length: lead }, (_, i) => (
-          <div key={`v${i}`} className="h-[66px]" />
+          <div key={`v${i}`} className="h-[62px]" />
         ))}
         {Array.from({ length: count }, (_, i) => {
           const d = i + 1;
           const iso = toIso(new Date(month.getFullYear(), month.getMonth(), d));
           if (!days)
             return (
-              <div key={iso} className="relative flex h-[66px] justify-center">
-                <SkBar w={22} h={14} className="absolute top-4" />
-                <SkBar w={34} h={10} className="absolute bottom-1.5" />
+              <div key={iso} className="relative flex h-[62px] justify-center">
+                <SkBar w={22} h={14} className="absolute top-3" />
+                <SkBar w={40} h={12} className="absolute bottom-1" />
               </div>
             );
           const list = days.get(iso);
@@ -167,7 +150,7 @@ function Calendar({
           const clickable = Boolean(list) && (free > 0 || !soloLiberi);
           const isSel = iso === selected;
           return (
-            <div key={iso} className="relative flex h-[66px] justify-center">
+            <div key={iso} className="relative flex h-[62px] justify-center">
               <button
                 type="button"
                 disabled={!clickable}
@@ -175,18 +158,16 @@ function Calendar({
                 aria-pressed={isSel}
                 aria-label={`${dayShort(iso)}${list ? `, ${free ? posti(free) : "nessun posto libero"}` : ""}`}
                 className={cn(
-                  "reglo-focus-ring absolute top-0.5 grid size-[42px] place-items-center rounded-full text-[14px] transition-colors duration-200",
-                  isSel && "bg-[#222] font-medium text-white",
-                  !isSel && clickable && "font-medium text-[#222] hover:shadow-[inset_0_0_0_1px_#222]",
-                  !list && "font-normal text-[#c8c8c8]",
-                  list && !free && !isSel && "font-normal text-[#b0b0b0] line-through",
+                  "reglo-focus-ring absolute top-0 grid size-10 place-items-center rounded-full text-[15px] transition-colors duration-200 ease-v2",
+                  isSel && "bg-ink font-semibold text-white",
+                  !isSel && clickable && "font-semibold text-ink hover:shadow-[inset_0_0_0_1px_#222222]",
+                  !list && "text-ink-off",
+                  list && !free && !isSel && "text-ink-off line-through",
                 )}
               >
                 {d}
               </button>
-              {list && free > 0 ? (
-                <small className="absolute bottom-1 text-[11px] text-[#6a6a6a]">{free === 1 ? "1 posto" : `${free} posti`}</small>
-              ) : null}
+              {list && free > 0 ? <small className="absolute bottom-0.5 text-[14px] leading-[18px] tabular-nums text-ink-2">{free === 1 ? "1 posto" : `${free} posti`}</small> : null}
             </div>
           );
         })}
@@ -195,31 +176,32 @@ function Calendar({
   );
 }
 
+/** La protagonista del giorno: i posti liberi per l'autoscuola, grandi, e l'icona 3D. Senza CTA: non c'è un'azione vera. */
+function DayHero({ free, line, art }: { free: React.ReactNode; line: React.ReactNode; art?: React.ReactNode }) {
+  return (
+    <Surface tone="hero" className="flex items-center gap-6">
+      <div className="min-w-0 flex-1">
+        <div className="text-[32px] font-semibold leading-10 tracking-[-0.4px] text-ink">{free}</div>
+        <div className="mt-1 text-[14px] leading-5 text-ink-2">{line}</div>
+      </div>
+      {art ?? <Icon3D name="calendario" size={72} />}
+    </Surface>
+  );
+}
+
 function DaySkeleton() {
   return (
-    <div>
-      <SkBar w={260} h={26} />
-      <div className="mt-5 grid grid-cols-[1fr_auto] items-center gap-6 rounded-[var(--radius)] border border-black/[0.04] px-7 py-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-        <div>
-          <SkBar w={220} h={40} />
-          <SkBar w={320} h={14} className="mt-2.5" />
+    <div className="flex flex-col gap-6">
+      <h2 className="text-[22px] font-semibold leading-7">
+        <SkGhost>Martedì 5 gennaio</SkGhost>
+      </h2>
+      <DayHero art={<SkBlock className="size-[72px] flex-none rounded-[16px]" />} free={<SkGhost>5 posti liberi</SkGhost>} line={<SkGhost>per l&apos;autoscuola in 1 seduta · prenoti entro venerdì 1</SkGhost>} />
+      <section className="v2-section">
+        <div className="flex min-h-6 items-center text-[18px] leading-6">
+          <SkGhost>Sedute del giorno</SkGhost>
         </div>
-        <SkBlock className="size-[84px] rounded-2xl" />
-      </div>
-      <SkBar w={120} h={18} className="mb-1 mt-8" />
-      {[230, 200, 250].map((w) => (
-        <div key={w} className={ROW}>
-          <div>
-            <SkBar w={w} h={16} />
-            <SkBar w={w + 30} h={13} className="mt-2" />
-          </div>
-          <div className="flex flex-col items-end">
-            <SkBar w={110} h={16} />
-            <SkBar w={120} h={13} className="mt-2" />
-          </div>
-          <Chevron />
-        </div>
-      ))}
+        <SkList n={2} face="none" value shape="portale-sedute" />
+      </section>
     </div>
   );
 }
@@ -230,42 +212,43 @@ function Day({ iso, list, soloLiberi }: { iso: string; list: SedutaView[]; soloL
   const withFree = list.filter((s) => s.free > 0);
   const deadline = withFree.map((s) => s.deadline).filter((d): d is string => Boolean(d)).sort()[0] ?? null;
   return (
-    <div>
-      <h2 className="text-[22px] font-semibold text-[#222]">{dayTitle(iso)}</h2>
-      <div className="mt-5 grid grid-cols-[1fr_auto] items-center gap-6 rounded-[var(--radius)] border border-black/[0.04] px-7 py-6 shadow-[0_6px_16px_rgba(0,0,0,0.12)]">
-        <div>
-          <div className="text-[32px] font-semibold leading-[40px] tracking-[-0.01em] text-[#222] md:text-[40px] md:leading-[44px]">
-            {free > 0 ? posti(free) : "Nessun posto libero"}
-          </div>
-          <div className="mt-1 text-[14px] text-[#6a6a6a]">
-            {free > 0
-              ? `per l'autoscuola in ${withFree.length === 1 ? "1 seduta" : `${withFree.length} sedute`}${deadline ? ` · prenoti entro ${dayShort(deadline)}` : ""}`
-              : "per l'autoscuola in questo giorno"}
-          </div>
-        </div>
-        <Image src="/images/3d/esame-3d.png" alt="" width={84} height={84} className="size-[84px] object-contain" />
-      </div>
-      <h3 className="mb-1 mt-8 text-[18px] font-semibold text-[#222]">Sedute del giorno</h3>
-      {shown.map((s) => (
-        <SedutaRow key={s.id} s={s} />
-      ))}
+    <div className="flex flex-col gap-6">
+      <h2 className="text-[22px] font-semibold leading-7 text-ink">{dayTitle(iso)}</h2>
+      <DayHero
+        free={free > 0 ? posti(free) : "Nessun posto libero"}
+        line={
+          free > 0
+            ? `per l'autoscuola in ${withFree.length === 1 ? "1 seduta" : `${withFree.length} sedute`}${deadline ? ` · prenoti entro ${dayShort(deadline)}` : ""}`
+            : "per l'autoscuola in questo giorno"
+        }
+      />
+      <DataSection title="Sedute del giorno">
+        <DataList shape="portale-sedute">
+          {shown.map((s) => (
+            <SedutaRow key={s.id} s={s} />
+          ))}
+        </DataList>
+      </DataSection>
     </div>
   );
 }
+
+const FILTRI = "mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between";
+const CORPO = "mt-8 grid grid-cols-1 gap-10 md:grid-cols-[380px_1fr] md:gap-16";
 
 /** Lo scheletro del corpo della vista (filtri e calendario), sotto la testata comune della pagina Portale. */
 export function SeduteScheletro() {
   const m = new Date();
   return (
     <div>
-      <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="h-10 w-full rounded-full bg-[#f2f2f2] md:w-[310px]" />
-        <div className="flex min-h-11 items-center justify-between gap-3 md:justify-start">
-          <SkBar w={140} h={14} />
+      <div className={FILTRI}>
+        <SkBlock className="h-10 w-full rounded-full md:w-[310px]" />
+        <div className="flex min-h-11 items-center justify-between gap-3 text-[14px] md:justify-start">
+          <SkGhost>Solo con posti liberi</SkGhost>
           <SkBlock className="h-8 w-12 rounded-full" />
         </div>
       </div>
-      <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+      <div className={CORPO}>
         <Calendar month={new Date(m.getFullYear(), m.getMonth(), 1)} onMonth={() => undefined} days={null} selected={null} soloLiberi onSelect={() => undefined} />
         <DaySkeleton />
       </div>
@@ -303,8 +286,8 @@ export function SeduteVista({ data }: { data: SeduteData }) {
 
   return (
     <div>
-      {/* Filtro del tipo d'esame = segmentato come Candidati e Pagamenti (regola UI v2: pill per navigare, segmentato per filtrare); «Solo con posti liberi» è un interruttore a parte. */}
-      <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+      {/* Filtro del tipo d'esame = segmentato (pill per navigare, segmentato per filtrare); «Solo con posti liberi» è un interruttore a parte. */}
+      <div className={FILTRI}>
         <SegmentedControl
           className="w-full md:w-auto"
           value={filtro.tipo}
@@ -320,7 +303,7 @@ export function SeduteVista({ data }: { data: SeduteData }) {
           role="switch"
           aria-checked={filtro.soloLiberi}
           onClick={() => setFiltro((f) => ({ ...f, soloLiberi: !f.soloLiberi }))}
-          className="reglo-focus-ring flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius)] text-[14px] text-[#222] md:justify-start"
+          className="reglo-focus-ring flex min-h-11 items-center justify-between gap-3 rounded-[var(--radius)] text-[14px] text-ink md:justify-start"
           data-testid="sedute-solo-liberi"
         >
           Solo con posti liberi
@@ -331,7 +314,7 @@ export function SeduteVista({ data }: { data: SeduteData }) {
       {empty ? (
         <VuotoPortale titolo="Ancora nessuna seduta" testo="Le sedute arrivano con la prossima lettura del Portale." />
       ) : (
-        <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+        <div className={CORPO}>
           <Calendar
             month={shownMonth}
             onMonth={(delta) => setMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + delta, 1))}
@@ -353,13 +336,7 @@ export function SeduteVista({ data }: { data: SeduteData }) {
   );
 }
 
-/** Stato vuoto comune alle viste del Portale (nessuna lettura ancora). */
+/** Stato vuoto comune alle viste del Portale = `EmptyState` v2 col timbro (l'icona della sezione). */
 export function VuotoPortale({ titolo, testo }: { titolo: string; testo: string }) {
-  return (
-    <div className="mx-auto mt-20 flex max-w-[420px] flex-col items-center text-center">
-      <Image src="/images/3d/esame-3d.png" alt="" width={96} height={96} className="size-24 object-contain" />
-      <h2 className="mt-5 text-[22px] font-semibold text-[#222]">{titolo}</h2>
-      <p className="mt-2 text-[16px] text-[#6a6a6a]">{testo}</p>
-    </div>
-  );
+  return <EmptyState icon="timbro" title={titolo} text={testo} className="mt-12" />;
 }

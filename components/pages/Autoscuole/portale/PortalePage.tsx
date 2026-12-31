@@ -7,8 +7,9 @@ import { useLocale } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { SegmentedControl } from "@/components/ui/segmented-control";
-import { Reveal, SkBar } from "@/components/ui/skeleton-v2";
+import { Reveal, SkBar, SkBlock, SkGhost, SkList, useSkSync } from "@/components/ui/skeleton-v2";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { DataBody, DataList, DataRow, DataSection } from "@/components/ui/v2/data";
 import type { StatoLettura } from "@/lib/portale/coda/stato-lettura";
 import type { CandidatiData, GruppoView } from "@/lib/portale/reading/candidati-da-letture";
 import type { PagamentiData, PagamentoView } from "@/lib/portale/reading/pagamenti-da-letture";
@@ -18,26 +19,24 @@ import { cn } from "@/lib/utils";
 import { Fade, Refresh, SeduteScheletro, SeduteVista, VuotoPortale } from "./SeduteEsamePage";
 
 /**
- * REG-882 piano 021 — le pagine di dati del Portale nella sezione «Portale» (`/portale[/candidati|/pagamenti]`;
- * i vecchi `?tab=sedute&vista=` rimandano qui):
- * «Sedute d'esame» (tavola B), «Candidati» (gruppi DA PRENOTARE / PRENOTATI) e «Pagamenti» (I miei pagamenti).
- * Anteprima approvata da Hiro il 31/12: `/tmp/hiro-anteprime/reg882/dati/pagine-portale.html`.
+ * REG-882 piano 021 — la sezione «Portale» (`/portale[/candidati|/pagamenti]`; i vecchi `?tab=sedute&vista=`
+ * rimandano qui): «Sedute d'esame», «Candidati» e «Pagamenti», i dati dell'ultima lettura del Portale.
  *
- * - Testata comune: titolo della vista, riga calma con lo stato dell'ultima lettura, una sola CTA
- *   «Aggiorna dal Portale» (accoda le letture di quella vista e non fa aspettare).
- * - Capsule di sottosezione sempre montate; le tre viste restano montate e i dati partono insieme
- *   (GET in parallelo), così passare da una all'altra non mostra caricamenti.
- * - Skeleton totale per vista finché i suoi dati non arrivano, poi una sola dissolvenza.
+ * Regole UI web v2 (31/12, «Sviluppo Reglo»): testata come Allievi (titolo 32 della sezione, una riga grigia
+ * con lo stato della lettura, UNA CTA lime «Aggiorna dal Portale»), capsule per navigare fra le viste,
+ * segmentato per filtrare dentro la vista, dati solo con `DataSection`/`DataList`/`DataRow`.
+ * Le tre viste restano montate e i dati partono insieme (GET in parallelo): UN solo skeleton totale per la
+ * pagina (testata e capsule comprese) finché non sono arrivati tutti, poi una sola dissolvenza (`Reveal`).
  */
 
 export type Vista = "sedute" | "candidati" | "pagamenti";
 type Dati = { sedute: SeduteData; candidati: CandidatiData; pagamenti: PagamentiData };
 type ConStato<T> = T & { stato?: StatoLettura };
 
-const VISTE: { key: Vista; label: string; titolo: string; url: string }[] = [
-  { key: "sedute", label: "Sedute d'esame", titolo: "Sedute d'esame", url: "/api/autoscuole/portale/sedute" },
-  { key: "candidati", label: "Candidati", titolo: "Candidati", url: "/api/autoscuole/portale/candidati" },
-  { key: "pagamenti", label: "Pagamenti", titolo: "Pagamenti", url: "/api/autoscuole/portale/pagamenti" },
+const VISTE: { key: Vista; label: string; url: string }[] = [
+  { key: "sedute", label: "Sedute d'esame", url: "/api/autoscuole/portale/sedute" },
+  { key: "candidati", label: "Candidati", url: "/api/autoscuole/portale/candidati" },
+  { key: "pagamenti", label: "Pagamenti", url: "/api/autoscuole/portale/pagamenti" },
 ];
 const VUOTI: Dati = {
   sedute: { readAt: null, sedute: [] },
@@ -78,6 +77,9 @@ const indirizzo = (v: Vista) => {
   const base = window.location.pathname.replace(/(\/autoscuole\/portale)(\/.*)?$/, "$1");
   return v === "sedute" ? base : `${base}/${v}`;
 };
+
+/* Cornice di Allievi: colonna unica contenuta e centrata (`--list-max`), margini della shell. */
+const CORNICE = "page-in-shell page-list pb-24 pt-1";
 
 export function PortalePage({ iniziale = "sedute" }: { iniziale?: Vista }) {
   const toast = useFeedbackToast();
@@ -147,55 +149,51 @@ export function PortalePage({ iniziale = "sedute" }: { iniziale?: Vista }) {
     }
   };
 
-  const corrente = VISTE.find((v) => v.key === vista)!;
+  // Un solo stato di caricamento per la pagina: pronta quando ci sono i dati di tutte e tre le viste.
+  const pronta = VISTE.every((v) => Boolean(dati[v.key]));
   const stato = (dati[vista] as ConStato<object> | undefined)?.stato;
   const chiesta = Boolean(chieste[vista]);
 
   return (
-    <div className="mx-auto w-full max-w-[1120px] px-4 pb-8 md:px-10" data-testid="portale-pagine">
-      <div className="flex flex-col gap-3 pt-6 md:flex-row md:items-end md:justify-between md:gap-4 md:pt-3">
-        <div className="min-w-0">
-          <Fade swapKey={vista}>
-            <h1 className="text-[28px] font-semibold tracking-[-0.01em] text-[#222] md:text-[32px]">{corrente.titolo}</h1>
-          </Fade>
-          <div className="mt-1.5 min-h-5">
-            {chiesta ? (
-              <p className="text-[14px] leading-5 text-[#6a6a6a]" data-testid="sedute-aggiornamento-chiesto">
-                Aggiornamento chiesto: i dati arrivano qui da soli, puoi chiudere.
-              </p>
-            ) : stato ? (
-              <Fade swapKey={`${vista}|${stato.testo}`}>
-                <RigaStato stato={stato} />
-              </Fade>
-            ) : (
-              <SkBar w={300} h={14} className="mt-[3px]" />
-            )}
-          </div>
+    <div className={CORNICE} data-testid="portale-pagine">
+      <Reveal ready={pronta} skeleton={<Scheletro vista={vista} />}>
+        <div className="flex min-h-12 flex-wrap items-center gap-3">
+          <h1 className="mr-auto whitespace-nowrap text-[32px] font-semibold leading-[38px] tracking-[-0.6px] text-ink">Portale</h1>
+          <Button onClick={aggiorna} loading={refreshing} disabled={chiesta} className="h-12 px-[22px] text-[16px] max-md:order-last max-md:w-full" data-testid="portale-aggiorna">
+            <Refresh />
+            Aggiorna dal Portale
+          </Button>
         </div>
-        <Button variant="brand" onClick={aggiorna} loading={refreshing} disabled={chiesta} className="min-w-0 w-full md:w-auto" data-testid="portale-aggiorna">
-          <Refresh />
-          Aggiorna dal Portale
-        </Button>
-      </div>
+        <div className="mt-1 min-h-5">
+          {chiesta ? (
+            <p className="text-[14px] leading-5 text-ink-2" data-testid="sedute-aggiornamento-chiesto">
+              Aggiornamento chiesto: i dati arrivano qui da soli, puoi chiudere.
+            </p>
+          ) : stato ? (
+            <Fade swapKey={`${vista}|${stato.testo}`}>
+              <RigaStato stato={stato} />
+            </Fade>
+          ) : null}
+        </div>
 
-      <UnderlineTabs
-        className="mt-5"
-        ariaLabel="Dati dal Portale"
-        testId="portale-viste"
-        items={VISTE.map((v) => ({ key: v.key, label: v.label, testId: `portale-vista-${v.key}` }))}
-        value={vista}
-        onChange={(k) => scegli(k)}
-      />
+        <UnderlineTabs
+          className="mt-5"
+          ariaLabel="Dati dal Portale"
+          testId="portale-viste"
+          items={VISTE.map((v) => ({ key: v.key, label: v.label, testId: `portale-vista-${v.key}` }))}
+          value={vista}
+          onChange={(k) => scegli(k)}
+        />
 
-      {VISTE.map((v) => (
-        <div key={v.key} hidden={v.key !== vista} data-testid={`portale-corpo-${v.key}`}>
-          <Reveal ready={Boolean(dati[v.key])} skeleton={<Scheletro vista={v.key} />}>
+        {VISTE.map((v) => (
+          <div key={v.key} hidden={v.key !== vista} data-testid={`portale-corpo-${v.key}`}>
             {v.key === "sedute" && dati.sedute ? <SeduteVista data={dati.sedute} /> : null}
-            {v.key === "candidati" && dati.candidati ? <CandidatiVista data={dati.candidati} stato={(dati.candidati as ConStato<CandidatiData>).stato} /> : null}
-            {v.key === "pagamenti" && dati.pagamenti ? <PagamentiVista data={dati.pagamenti} stato={(dati.pagamenti as ConStato<PagamentiData>).stato} /> : null}
-          </Reveal>
-        </div>
-      ))}
+            {v.key === "candidati" && dati.candidati ? <CandidatiVista data={dati.candidati} /> : null}
+            {v.key === "pagamenti" && dati.pagamenti ? <PagamentiVista data={dati.pagamenti} /> : null}
+          </div>
+        ))}
+
+      </Reveal>
     </div>
   );
 }
@@ -204,7 +202,7 @@ function RigaStato({ stato }: { stato: StatoLettura }) {
   const locale = useLocale();
   if (stato.tipo === "credenziali") {
     return (
-      <p className="text-[14px] leading-5 text-[#222]" data-testid="portale-stato">
+      <p className="text-[14px] leading-5 text-ink" data-testid="portale-stato">
         Il Portale non accetta le credenziali salvate: controllale in{" "}
         <Link href={`/${locale}/user/autoscuole?tab=settings&pane=portale`} className="underline underline-offset-[3px]">
           Impostazioni › Portale
@@ -213,116 +211,110 @@ function RigaStato({ stato }: { stato: StatoLettura }) {
       </p>
     );
   }
+  // Nero solo ciò che chiede attenzione (lettura non riuscita); il resto è grigio.
   return (
-    <p className={cn("text-[14px] leading-5", stato.tipo === "non-riuscita" ? "text-[#222]" : "text-[#6a6a6a]")} data-testid="portale-stato">
+    <p className={cn("text-[14px] leading-5", stato.tipo === "non-riuscita" ? "text-ink" : "text-ink-2")} data-testid="portale-stato">
       {stato.testo}
     </p>
   );
 }
 
-function Scheletro({ vista }: { vista: Vista }) {
-  if (vista === "sedute") return <SeduteScheletro />;
-  return (
-    <div>
-      <div className="mt-3 h-10 w-[290px] rounded-full bg-[#f2f2f2]" />
-      <div className="mt-6 max-w-[720px]">
-        <SkBar w={260} h={22} />
-        <SkBar w={380} h={13} className="mt-2.5" />
-        <SkBar w={70} h={13} className="mt-8" />
-        <div className="mt-2 border-b border-[#ebebeb]" />
-        {[150, 120, 170, 140].map((w) => (
-          <div key={w} className="flex items-center justify-between border-b border-[#ebebeb] py-[14px]">
-            <div>
-              <SkBar w={w} h={16} />
-              <SkBar w={w + 90} h={13} className="mt-2" />
-            </div>
-            {vista === "candidati" ? <SkBar w={90} h={16} /> : null}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------------ righe comuni */
-
-function Testa({ totale, sotto }: { totale: string; sotto: string }) {
-  return (
-    <>
-      <p className="text-[22px] font-semibold leading-7 text-[#222]">{totale}</p>
-      <p className="mt-1 text-[14px] leading-5 text-[#6a6a6a]">{sotto}</p>
-    </>
-  );
-}
-
-const Gruppo = ({ children }: { children: React.ReactNode }) => (
-  <p className="mt-5 border-b border-[#ebebeb] pb-1.5 text-[14px] font-semibold text-[#6a6a6a]">{children}</p>
+/** Capsula fantasma larga quanto la vera (stessa misura di `UnderlineTabs`). */
+const SkPill = ({ label }: { label: string }) => (
+  <span aria-hidden className="inline-flex h-10 flex-none items-center rounded-[20px] bg-fill px-4 text-[14px] text-transparent">
+    {label}
+  </span>
 );
 
-function Riga({ titolo, sotto, destra }: { titolo: string; sotto: string; destra?: string }) {
+/** LO skeleton della pagina: testata, capsule e corpo della vista aperta, con le stesse misure della vera. */
+function Scheletro({ vista }: { vista: Vista }) {
+  const sync = useSkSync();
   return (
-    <div className={cn("grid items-center gap-5 border-b border-[#ebebeb] py-[14px]", destra ? "grid-cols-[1fr_auto]" : "grid-cols-1")}>
-      <div className="min-w-0">
-        <div className="text-[16px] leading-5 text-[#222]">{titolo}</div>
-        <div className="mt-[3px] truncate text-[14px] leading-[18px] text-[#6a6a6a]">{sotto}</div>
+    <div aria-busy="true" aria-label="Caricamento dei dati del Portale" style={sync}>
+      <div className="flex min-h-12 items-center gap-3">
+        <span className="mr-auto flex h-[38px] items-center">
+          <SkBar text="Portale" h={30} style={{ fontSize: 32, letterSpacing: "-0.6px" }} />
+        </span>
+        <SkBlock className="h-12 w-[226px] rounded-[var(--radius)] max-md:hidden" />
       </div>
-      {destra ? <div className="text-right text-[16px] font-semibold leading-5 text-[#222]">{destra}</div> : null}
+      <div className="mt-1 min-h-5 text-[14px] leading-5">
+        <SkGhost>Lette dal Portale oggi alle 9:12</SkGhost>
+      </div>
+      <div className="mt-5 flex gap-2">
+        {VISTE.map((v) => (
+          <SkPill key={v.key} label={v.label} />
+        ))}
+      </div>
+      {vista === "sedute" ? (
+        <SeduteScheletro />
+      ) : (
+        <>
+          <SkBlock className="mt-6 h-10 w-full rounded-full md:w-[300px]" />
+          <DataBody>
+            <section className="v2-section">
+              <div className="flex min-h-6 items-center text-[18px] leading-6">
+                <SkGhost>Teoria 12</SkGhost>
+              </div>
+              <SkList n={4} face="none" value={vista === "candidati"} shape={`portale-${vista}`} />
+            </section>
+          </DataBody>
+        </>
+      )}
     </div>
   );
 }
 
-/** «Dati letti oggi alle 9:18.» quando l'ultima lettura non è riuscita e si mostrano i dati di prima. */
-const lettiPrima = (stato?: StatoLettura) => (stato && stato.tipo !== "letta" && stato.letti ? `Dati letti ${stato.letti}. ` : "");
+const n = (x: number, uno: string, piu: string) => `${x} ${x === 1 ? uno : piu}`;
+
+function raggruppa<T>(l: T[], k: (x: T) => string): [string, T[]][] {
+  const m = new Map<string, T[]>();
+  for (const x of l) {
+    const c = k(x);
+    if (!m.has(c)) m.set(c, []);
+    m.get(c)!.push(x);
+  }
+  return [...m.entries()];
+}
 
 /* ------------------------------------------------------------------ Candidati */
 
 type SceltaCandidati = "daPrenotare" | "prenotati";
-const n = (x: number, uno: string, piu: string) => `${x} ${x === 1 ? uno : piu}`;
 
-function CandidatiVista({ data, stato }: { data: CandidatiData; stato?: StatoLettura }) {
+function CandidatiVista({ data }: { data: CandidatiData }) {
   const [scelta, setScelta] = React.useState<SceltaCandidati>("daPrenotare");
   const somma = (l: GruppoView[]) => l.reduce((x, g) => x + g.candidati, 0);
   const tot = { daPrenotare: somma(data.daPrenotare), prenotati: somma(data.prenotati) };
-  const lista = data[scelta];
-  const perEsame = raggruppa(lista, (g) => g.esame);
+  const perEsame = raggruppa(data[scelta], (g) => g.esame);
   return (
     <div>
       <SegmentedControl
-        className="mt-3 w-full md:w-auto"
+        className="mt-6 w-full md:w-auto"
         value={scelta}
         onChange={setScelta}
         options={[
           { value: "daPrenotare", label: "Da prenotare", count: tot.daPrenotare },
-          { value: "prenotati", label: "Prenotati", count: tot.prenotati },
+          { value: "prenotati", label: "Prenotati nei 7 giorni", count: tot.prenotati },
         ]}
       />
       {!data.readAt ? (
         <VuotoPortale titolo="Ancora nessun candidato" testo="I candidati arrivano con la prossima lettura del Portale." />
       ) : (
-        <Fade swapKey={scelta} className="mt-6 max-w-[720px]">
-          <Testa
-            totale={
-              scelta === "daPrenotare"
-                ? tot.daPrenotare
-                  ? `${n(tot.daPrenotare, "candidato", "candidati")} da prenotare`
-                  : "Nessun candidato da prenotare"
-                : tot.prenotati
-                  ? `${n(tot.prenotati, "candidato prenotato", "candidati prenotati")}`
-                  : "Nessun candidato prenotato"
-            }
-            sotto={
-              lettiPrima(stato) +
-              (scelta === "daPrenotare" ? "Come li conta il Portale, per esame e patente." : "In seduta nei prossimi 7 giorni, per esame e patente.")
-            }
-          />
-          {perEsame.map(([esame, gruppi]) => (
-            <React.Fragment key={esame}>
-              <Gruppo>{esame}</Gruppo>
-              {gruppi.map((g) => (
-                <Riga key={g.id} titolo={g.patente} sotto={g.dove} destra={n(g.candidati, "candidato", "candidati")} />
+        <Fade swapKey={scelta}>
+          {perEsame.length ? (
+            <DataBody>
+              {perEsame.map(([esame, gruppi]) => (
+                <DataSection key={esame} title={esame} n={somma(gruppi)}>
+                  <DataList shape="portale-candidati">
+                    {gruppi.map((g) => (
+                      <DataRow key={g.id} title={g.patente} sub={g.dove} value={n(g.candidati, "candidato", "candidati")} strong />
+                    ))}
+                  </DataList>
+                </DataSection>
               ))}
-            </React.Fragment>
-          ))}
+            </DataBody>
+          ) : (
+            <VuotoPortale titolo={scelta === "daPrenotare" ? "Nessun candidato da prenotare" : "Nessun candidato prenotato"} testo="Secondo l'ultima lettura del Portale." />
+          )}
         </Fade>
       )}
     </div>
@@ -347,34 +339,22 @@ function nomeGiorno(iso: string | null): string {
   return `${w[0].toUpperCase()}${w.slice(1)} ${d} ${MO[m - 1]}`;
 }
 
-function raggruppa<T>(l: T[], k: (x: T) => string): [string, T[]][] {
-  const m = new Map<string, T[]>();
-  for (const x of l) {
-    const c = k(x);
-    if (!m.has(c)) m.set(c, []);
-    m.get(c)!.push(x);
-  }
-  return [...m.entries()];
-}
-
 type SceltaPagamenti = PagamentoView["gruppo"];
-const TESTI: Record<SceltaPagamenti, { uno: string; piu: string; nessuno: string; sotto: string }> = {
-  "da-usare": { uno: "pagamento da usare", piu: "pagamenti da usare", nessuno: "Nessun pagamento da usare", sotto: "Pagati sul Portale negli ultimi 7 giorni e non ancora abbinati a una pratica." },
-  usati: { uno: "pagamento già usato", piu: "pagamenti già usati", nessuno: "Nessun pagamento già usato", sotto: "Già abbinati a una pratica sul Portale." },
-  altri: { uno: "pagamento in un altro stato", piu: "pagamenti in un altro stato", nessuno: "Nessun pagamento in un altro stato", sotto: "Lo stato del Portale è scritto nella riga." },
+const VUOTO_PAGAMENTI: Record<SceltaPagamenti, string> = {
+  "da-usare": "Nessun pagamento da usare",
+  usati: "Nessun pagamento già usato",
+  altri: "Nessun pagamento in un altro stato",
 };
 
-function PagamentiVista({ data, stato }: { data: PagamentiData; stato?: StatoLettura }) {
+function PagamentiVista({ data }: { data: PagamentiData }) {
   const [scelta, setScelta] = React.useState<SceltaPagamenti>("da-usare");
   const conta = (g: SceltaPagamenti) => data.pagamenti.filter((p) => p.gruppo === g).length;
   const altri = conta("altri");
   const lista = data.pagamenti.filter((p) => p.gruppo === scelta);
-  const t = TESTI[scelta];
-  const sotto = lettiPrima(stato) + t.sotto + (data.incompleto ? " Il Portale aveva altre pagine: qui ci sono le prime." : "");
   return (
     <div>
       <SegmentedControl
-        className="mt-3 w-full md:w-auto"
+        className="mt-6 w-full md:w-auto"
         value={scelta}
         onChange={setScelta}
         options={[
@@ -386,16 +366,23 @@ function PagamentiVista({ data, stato }: { data: PagamentiData; stato?: StatoLet
       {!data.readAt ? (
         <VuotoPortale titolo="Ancora nessun pagamento" testo="I pagamenti arrivano con la prossima lettura del Portale." />
       ) : (
-        <Fade swapKey={scelta} className="mt-6 max-w-[720px]">
-          <Testa totale={lista.length ? n(lista.length, t.uno, t.piu) : t.nessuno} sotto={sotto} />
-          {raggruppa(lista, (p) => p.giorno ?? "").map(([giorno, righe]) => (
-            <React.Fragment key={giorno}>
-              <Gruppo>{nomeGiorno(giorno || null)}</Gruppo>
-              {righe.map((p) => (
-                <Riga key={p.id} titolo={p.titolo} sotto={p.dettaglio} />
+        <Fade swapKey={scelta}>
+          {lista.length ? (
+            <DataBody>
+              {raggruppa(lista, (p) => p.giorno ?? "").map(([giorno, righe]) => (
+                <DataSection key={giorno} title={nomeGiorno(giorno || null)}>
+                  <DataList shape="portale-pagamenti">
+                    {righe.map((p) => (
+                      <DataRow key={p.id} title={p.titolo} sub={p.dettaglio} />
+                    ))}
+                  </DataList>
+                </DataSection>
               ))}
-            </React.Fragment>
-          ))}
+              {data.incompleto ? <p className="text-[14px] leading-5 text-ink-2">Il Portale aveva altre pagine: qui ci sono le prime.</p> : null}
+            </DataBody>
+          ) : (
+            <VuotoPortale titolo={VUOTO_PAGAMENTI[scelta]} testo="Secondo l'ultima lettura del Portale." />
+          )}
         </Fade>
       )}
     </div>
