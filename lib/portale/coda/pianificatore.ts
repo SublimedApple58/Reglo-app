@@ -67,6 +67,9 @@ export function lettureDellaFascia(fascia: Fascia["nome"], giorno: string): Voce
     ...sempre,
     { tipo: "situazione-candidati", parametri: { statoCandidati: "PRENOTATI", tipoEsame: "GUIDA", ...avanti } },
     { tipo: "situazione-candidati", parametri: { statoCandidati: "PRENOTATI", tipoEsame: "QUIZ", ...avanti } },
+    // Piano 023: i nostri iscritti delle sedute (Dettaglio di al massimo 4 sedute con prenotati, 2 ricerche l'una).
+    { tipo: "iscritti-sedute", parametri: { tipoEsame: "GUIDA", ...avanti } },
+    { tipo: "iscritti-sedute", parametri: { tipoEsame: "QUIZ", ...avanti } },
     { tipo: "verbali", parametri: { tipoEsame: "GUIDA", ...indietro } },
     { tipo: "verbali", parametri: { tipoEsame: "QUIZ", ...indietro } },
     { tipo: "pagamenti", parametri: indietro },

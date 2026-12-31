@@ -254,13 +254,32 @@ export function useMove(m: MoveCtx | null): PanelContent | null {
 }
 
 /** Sotto-vista «Quando»: solo il giorno, sul calendario (l'orario sta nel modulo). */
-export function WhenPicker({ slot, onBack, onPick, title = "Nuovo orario", children }: { slot: Slot; onBack: () => void; onPick: (x: Slot) => void; title?: string; children?: React.ReactNode }) {
+export function WhenPicker({
+  slot,
+  onBack,
+  onPick,
+  title = "Nuovo orario",
+  before,
+  hideValue,
+  children,
+}: {
+  slot: Slot;
+  onBack: () => void;
+  onPick: (x: Slot) => void;
+  title?: string;
+  /** Sopra il calendario (REG-882: «Sedute del Portale»): il calendario diventa «Un altro giorno». */
+  before?: React.ReactNode;
+  hideValue?: boolean;
+  children?: React.ReactNode;
+}) {
   return (
     <>
       <Back onClick={onBack} />
       <h2 className={s.ptitle}>{title}</h2>
-      <div className={s.sec} style={{ marginTop: 12 }}>
-        <WhenFields slot={slot} onPick={onPick} />
+      {before}
+      <div className={s.sec} style={{ marginTop: before ? 32 : 12 }}>
+        {before && <p className={s.lbl}>Un altro giorno</p>}
+        <WhenFields slot={slot} onPick={onPick} hideValue={hideValue} />
       </div>
       {children}
     </>

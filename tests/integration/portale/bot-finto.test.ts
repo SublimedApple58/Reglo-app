@@ -378,6 +378,29 @@ describe("bot, processo 2 (SUPE)", () => {
     expect(n).toEqual({ ok: true, valore: { trovata: false, statoRichiesta: null, foglioRosa: null, prenotazione: null, esercitazioni: null } });
   });
 
+  it("[31/12] coda: iscritti-sedute apre solo le sedute con prenotati (tetto `max`), dà Marca Operativa e turno dei nostri, mai nomi; log solo numeri; nessuna scrittura", async () => {
+    const { f, s } = await setup({ bot: { seduteGuida: true } });
+    const filtri = { tipoEsame: "GUIDA", da: "2026-12-30T10:00:00Z", a: "2027-01-05T10:00:00Z" };
+    const log: string[] = [];
+    const r = await eseguiLettura(s, "iscritti-sedute", filtri, { log: (l) => log.push(l) });
+    expect(r.ok).toBe(true);
+    const v = (r as { valore: { sedute: { data: string; nostri: { marcaOperativa: string; turno: string }[] }[]; aperte: number; fuori: number } }).valore;
+    expect(v.aperte).toBe(2);
+    expect(v.fuori).toBe(0);
+    expect(v.sedute.map((x) => x.data)).toEqual(["02/01/2027", "04/01/2027"]);
+    expect(v.sedute[0].nostri).toEqual([]);
+    expect(v.sedute[1].nostri).toEqual([{ marcaOperativa: "99XX000001", turno: "1" }]);
+    expect(JSON.stringify(v)).not.toMatch(/ESEMPIO|ALFA|ALTRA|SCUOLA/);
+    expect(log.join("\n")).not.toMatch(/ESEMPIO|ALFA|99XX/);
+    expect(log).toContain("2: iscritti, 2 sedute aperte, nostri per seduta 0,1");
+    // tetto: una sola seduta aperta, l'altra resta fuori
+    const uno = await eseguiLettura(s, "iscritti-sedute", { ...filtri, max: 1 });
+    expect((uno as { valore: { aperte: number; fuori: number } }).valore).toMatchObject({ aperte: 1, fuori: 1 });
+    expect(await eseguiLettura(s, "iscritti-sedute", { ...filtri, max: 9 })).toEqual({ ok: false, codice: "vietato", errore: "parametro «max» non valido" });
+    expect(f.scritture).toEqual([]);
+    expect(altriPost(f).every((p) => /disponibilitaSessioneEsameEP\/(Read_initActionSessioniQuizApprovate|Read_paging)\.action$/.test(p))).toBe(true);
+  });
+
   it("[29/12] coda: dettaglio-seduta e candidato-seduta con processo 4, per posizione, nessun dato di persona nei passi né nell'esito", async () => {
     const { f, s } = await setup();
     const filtri = { tipoEsame: "QUIZ", da: "2027-01-10T10:00:00Z", a: "2027-01-17T10:00:00Z" };

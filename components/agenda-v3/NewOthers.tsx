@@ -37,6 +37,9 @@ import { DayRange, EXAM_DURATIONS, RepeatPick, StepDetails, TimeAndDuration, day
 import { loadLocations, useOnce, type Location } from "./detail-data";
 import { presentLabel, theoryStudentList } from "./theory-attendance";
 import { ChapterStep, ChapterValue, loadTheoryChapters, useTheoryChapters, type TheoryChapter } from "./theory-chapter";
+import { usePortaleAgenda } from "./portale-agenda";
+import { isGestionaleEnabled } from "@/lib/services";
+import type { SedutaNuovoEsame } from "@/lib/portale/reading/sedute-nuovo-esame";
 import { Back, BLOCK_REASONS, ChoiceStep, StepBack, TextStep, THEORY_NOTE_HINT, noteLabel, DAY_LONG, MONTHS, PickList, durationOptions, fail, lessonDurations, type Boot, type PanelContent } from "./panel-kit";
 
 export type OtherCtx = {
@@ -56,6 +59,8 @@ export type OtherCtx = {
   examKind?: ExamKind;
   /** «Nuovo impegno» (REG-1005): l'esame parte con «Accompagna · Nessuno». */
   noEscort?: boolean;
+  /** REG-882 piano 023: «Mettilo in agenda» (foglio «in sospeso»): allievi e seduta del Portale, già al passo 2. */
+  portale?: { studentIds: string[]; quando: string };
 };
 
 const dateOf = (day: string, min: number) => {
@@ -176,21 +181,29 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   const [err, setErr] = React.useState<string | null>(null);
   const readiness = useQuizReadiness(active && theoryOn);
   const ask = useAsk();
+  // REG-882 piano 023: le sedute del Portale, già in cache dall'apertura dell'agenda
+  const portale = usePortaleAgenda(isGestionaleEnabled(company?.services ?? null));
+  /** Seduta scelta in «Quando» (o arrivata da «Mettilo in agenda»): vale finché il giorno resta il suo. */
+  const [seduta, setSeduta] = React.useState<{ date: string; quando: string; id: string | null } | null>(null);
   const seedStudent = c?.studentId ?? null;
   const seedKind = c?.examKind ?? "driving";
   const seedNoEscort = c?.noEscort === true;
+  const seedPortale = c?.portale ?? null;
+  const seedDay = c?.slot.day ?? "";
   React.useEffect(() => {
     if (!active) return;
     setKind(seedKind);
-    setIds(seedStudent ? [seedStudent] : []);
+    setIds(seedPortale ? seedPortale.studentIds : seedStudent ? [seedStudent] : []);
     setNotes("");
     setEscort(seedNoEscort ? null : undefined);
     setVehicleId(null);
     setSub(null);
-    setStep(1);
-    setPicked(false);
+    setStep(seedPortale ? 2 : 1);
+    setPicked(Boolean(seedPortale));
     setErr(null);
-  }, [active, seedStudent, seedKind, seedNoEscort]);
+    setSeduta(seedPortale ? { date: seedDay, quando: seedPortale.quando, id: null } : null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- il seme vale all'apertura
+  }, [active, seedStudent, seedKind, seedNoEscort, seedPortale]);
   if (!c) return null;
   const { boot, slot } = c;
   const theory = theoryOn && kind === "theory";
@@ -201,6 +214,10 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   };
   const vehicles = c.vehiclesEnabled ? boot.vehicles ?? [] : [];
   const vehicle = vehicles.find((v) => v.id === vehicleId) ?? null;
+  const sedute: SedutaNuovoEsame[] = portale?.sedute[theory ? "theory" : "driving"] ?? [];
+  const sedutaOn = seduta && seduta.date === slot.day ? seduta : null;
+  // la seduta arrivata da «Mettilo in agenda» si spunta nell'elenco se c'è (stesso giorno)
+  const sedutaCheck = sedutaOn ? sedutaOn.id ?? sedute.find((x) => x.date === sedutaOn.date)?.id ?? null : null;
 
   const create = async () => {
     if (!ids.length) return;
@@ -241,7 +258,40 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
   };
 
   let body: React.ReactNode;
-  if (sub === "quando") body = <WhenPicker title="Quando" slot={slot} onBack={() => setSub(null)} onPick={c.onSlot} />;
+  if (sub === "quando")
+    body = (
+      <WhenPicker
+        title="Quando"
+        slot={slot}
+        onBack={() => setSub(null)}
+        onPick={(x) => {
+          setSeduta(null);
+          c.onSlot(x);
+        }}
+        hideValue={Boolean(sedutaCheck)}
+        before={
+          sedute.length > 0 ? (
+            <div className={s.sec} style={{ marginTop: 20 }}>
+              <p className={s.lbl}>Sedute del Portale</p>
+              <PickList<string | null>
+                items={sedute.map((x) => ({ value: x.id, label: x.title, sub: x.sub }))}
+                value={sedutaCheck}
+                onPick={(id) => {
+                  const x = sedute.find((y) => y.id === id);
+                  if (!x) return;
+                  setSeduta({ date: x.date, quando: x.quando, id: x.id });
+                  c.onSlot({ ...slot, day: x.date });
+                  setSub(null);
+                }}
+              />
+              <p className={s.who}>
+                {portale?.sedute.letti ? `Lette dal Portale ${portale.sedute.letti}. ` : ""}L&apos;ora la scegli tu: il Portale dà solo il giorno.
+              </p>
+            </div>
+          ) : undefined
+        }
+      />
+    );
   else if (sub === "istruttore")
     body = (
       <>
@@ -317,12 +367,14 @@ export function useNewExam(c: OtherCtx | null): PanelContent | null {
         onBack={() => setStep(1)}
         slot={slot}
         onDay={() => setSub("quando")}
+        daySub={sedutaOn?.quando}
         onPick={c.onSlot}
         durations={EXAM_DURATIONS}
       >
         <Rows>
           <Row k="Allievi" onClick={() => setSub("allievi")}>
-            {namesLabel(ids, nameOf) ?? <span className={s.muted}>Da scegliere</span>}
+            {/* tutti i nomi, la riga li taglia coi puntini (anteprima REG-882 «Nuovo esame» dal Portale) */}
+            {ids.length ? ids.map(nameOf).join(", ") : <span className={s.muted}>Da scegliere</span>}
           </Row>
           {instructorId ? (
             <Row k="Accompagna" face={{ name: c.instructorName(instructorId), color: instructorColor(instructorId) }} onClick={() => setSub("istruttore")}>

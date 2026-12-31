@@ -16,7 +16,7 @@ import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
 import { dettaglioPagamento, iuvDisaggregati, mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
-import { candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
+import { candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, iscrittiSedute, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
 import { verbaliSvolti } from "@/lib/portale/bot/flussi/verbali";
 import { BotStop, type BotCtx } from "@/lib/portale/bot/pagina";
 import type { EsitoTentativo } from "@/lib/portale/coda/esecutore";
@@ -73,6 +73,20 @@ export const LETTURE: Record<string, Lettura> = {
       const f = { tipoEsame: tipoEsame(p), da: data(p, "da"), a: data(p, "a") };
       const i = posizione(p, "indice");
       return (ctx) => dettaglioSeduta(ctx, f, i);
+    },
+  },
+  /**
+   * Piano 023: i NOSTRI iscritti delle sedute approvate (Marca Operativa e turno, mai nomi), per «Esame del
+   * Portale non in agenda». `max` sedute aperte (1–6, predefinito 4): due ricerche ciascuna, dentro il tempo
+   * massimo di un tentativo sul vero.
+   */
+  "iscritti-sedute": {
+    flusso: "seduta",
+    prepara: (p) => {
+      const f = { tipoEsame: tipoEsame(p), da: data(p, "da"), a: data(p, "a") };
+      const max = p.max !== undefined ? posizione(p, "max") : 4;
+      if (max < 1 || max > 6) throw new ParametriNonValidi("parametro «max» non valido");
+      return (ctx) => iscrittiSedute(ctx, f, { max });
     },
   },
   /**

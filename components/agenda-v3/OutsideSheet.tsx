@@ -5,7 +5,19 @@ import { useFeedbackToast } from "@/components/ui/feedback-toast";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
 import type { OutOfAvailabilityAppointment } from "@/components/pages/Autoscuole/OutOfAvailabilitySheet";
 import { formatStoredName } from "@/lib/autoscuole/student-name-order";
+import type { EsamePortaleNonInAgenda } from "@/lib/portale/reading/esami-non-in-agenda";
+import { examLabel } from "@/lib/autoscuole/exam-kind";
 import { Btn, Face, Sheet, styles as s } from "./kit";
+import { DAY_LONG, MONTHS } from "./panel-kit";
+
+/** Allievo di un esame del Portale: nome già nell'ordine scelto e la riga sotto («Patente B»). */
+export type PortaleStudent = { name: string; sub: string | null };
+
+const dayLong = (iso: string) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  const dt = new Date(y, m - 1, d);
+  return `${DAY_LONG[dt.getDay()].toLowerCase()} ${d} ${MONTHS[m - 1]}`;
+};
 
 const when = (a: OutOfAvailabilityAppointment) => {
   const st = new Date(a.startsAt);
@@ -24,9 +36,10 @@ const why = (a: OutOfAvailabilityAppointment) => {
 };
 
 /**
- * «Guide fuori orario» nello stile v3 (riscontro di Tiziano, 20/12): stesse rotte del foglio
- * di prima (`permanent-cancel`, `approve-override`), una riga per guida, «Cancella» chiede conferma
- * nella riga stessa.
+ * «N in sospeso» (REG-882 piano 023, punto 4 di Tiziano, anteprima approvata il 31/12): un solo foglio con gli
+ * esami prenotati sul Portale che non sono in agenda (per seduta, i nostri allievi, «Mettilo in agenda») e le
+ * «Guide fuori orario» nello stile v3 (riscontro di Tiziano, 20/12), invariate: stesse rotte del foglio di prima
+ * (`permanent-cancel`, `approve-override`), una riga per guida, «Cancella» chiede conferma nella riga stessa.
  */
 export function OutsideSheet({
   open,
@@ -34,12 +47,20 @@ export function OutsideSheet({
   appointments,
   onDone,
   onOpenGuide,
+  portale = [],
+  studentOf,
+  onPlace,
 }: {
   open: boolean;
   onClose: () => void;
   appointments: OutOfAvailabilityAppointment[];
   onDone: () => void;
   onOpenGuide?: (a: OutOfAvailabilityAppointment) => void;
+  /** Esami del Portale non in agenda. */
+  portale?: EsamePortaleNonInAgenda[];
+  studentOf?: (id: string) => PortaleStudent | null;
+  /** «Mettilo in agenda»: «Nuovo esame» già compilato con giorno e allievi. */
+  onPlace?: (e: EsamePortaleNonInAgenda) => void;
 }) {
   const nameOrder = useStudentNameOrder();
   const toast = useFeedbackToast();
@@ -66,11 +87,49 @@ export function OutsideSheet({
   };
 
   const n = appointments.length;
+  const esami = portale.filter((e) => e.studentIds.some((id) => studentOf?.(id)));
+  const total = n + esami.length;
   return (
     <Sheet open={open} onClose={onClose}>
-      <h2 className={s.stitle}>{n === 1 ? "Una guida fuori orario" : `${n} guide fuori orario`}</h2>
-      <div style={{ marginTop: 8 }}>
-        {n === 0 && <p className={s.who}>Nessuna guida fuori orario.</p>}
+      <h2 className={s.stitle}>{`${total} in sospeso`}</h2>
+      {esami.length > 0 && (
+        <div className={s.sec} style={{ marginTop: 24 }}>
+          <p className={s.lbl}>{esami.length === 1 ? "Esame del Portale non in agenda" : "Esami del Portale non in agenda"}</p>
+          {esami.map((e) => {
+            const who = e.studentIds.map((id) => ({ id, st: studentOf?.(id) ?? null })).filter((x) => x.st);
+            return (
+              <div key={e.id} className={s.seat} style={{ paddingTop: 4 }}>
+                <p style={{ margin: 0, fontSize: 16, fontWeight: 500 }}>
+                  {examLabel(e.kind)} · {dayLong(e.date)}
+                </p>
+                <p className={s.who} style={{ margin: "2px 0 6px" }}>
+                  {[e.where, who.length === 1 ? "1 allievo tuo prenotato" : `${who.length} allievi tuoi prenotati`].filter(Boolean).join(" · ")}
+                </p>
+                {who.map(({ id, st }) => {
+                  const name = st!.name;
+                  return (
+                    <div key={id} className={s.seatHead} style={{ padding: "10px 0" }}>
+                      <Face name={name} />
+                      <span style={{ minWidth: 0, flex: 1 }}>
+                        <span className={s.seatName}>{name}</span>
+                        {st!.sub && <small>{st!.sub}</small>}
+                      </span>
+                    </div>
+                  );
+                })}
+                <div style={{ marginTop: 12 }}>
+                  <Btn style={{ width: "100%" }} onClick={() => onPlace?.(e)}>
+                    Mettilo in agenda
+                  </Btn>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      <div className={esami.length > 0 ? s.sec : undefined} style={esami.length > 0 ? undefined : { marginTop: 8 }}>
+        {esami.length > 0 && n > 0 && <p className={s.lbl}>Guide fuori orario</p>}
+        {total === 0 && <p className={s.who}>Niente in sospeso.</p>}
         {appointments.map((a) => {
           const name = formatStoredName(a.studentName, nameOrder);
           const ask = asking === a.id;

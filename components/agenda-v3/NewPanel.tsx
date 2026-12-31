@@ -46,6 +46,8 @@ export type NewSeed = {
   examKind?: "driving" | "theory";
   /** REG-1005: «Nuovo impegno» dall'agenda Impegni: l'esame nasce senza accompagnatore. */
   noEscort?: boolean;
+  /** REG-882 piano 023: «Mettilo in agenda» dal foglio «in sospeso»: allievi prenotati sul Portale e la seduta. */
+  portale?: { studentIds: string[]; quando: string };
 };
 
 export type NewCtx = {
@@ -189,6 +191,7 @@ export function useNew(c: NewCtx | null): PanelContent | null {
           studentId: c.seed.studentId ?? null,
           examKind: c.seed.examKind,
           noEscort: c.seed.noEscort,
+          portale: c.seed.portale,
         }
       : null;
   const exam = useNewExam(other("esame"));

@@ -13,6 +13,8 @@ export type SedutaView = {
   kind: "driving" | "theory" | null;
   exam: string;
   where: string;
+  /** Solo la località («Torino Nord»), per «Nuovo esame». */
+  place: string | null;
   /** Posti liberi per l'autoscuola (posti suoi meno quelli già presi da lei). */
   free: number;
   /** Posti riservati all'autoscuola. */
@@ -21,7 +23,12 @@ export type SedutaView = {
 
 export type SeduteData = { readAt: string | null; sedute: SedutaView[]; stato?: import("@/lib/portale/coda/stato-lettura").StatoLettura };
 
-const title = (s: string) => s.toLowerCase().replace(/(^|[\s'-])\S/g, (c) => c.toUpperCase());
+/** «MOTORIZZAZIONE DI TORINO» → «Motorizzazione di Torino» (articoli e preposizioni minuscoli, tranne in testa). */
+const title = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/(^|[\s'-])\S/g, (c) => c.toUpperCase())
+    .replace(/(?!^)\b(Di|Del|Della|Dei|Da|E|In|Al|Alla|Sul|Sulla)\b/g, (w) => w.toLowerCase());
 
 export function sedutePerVista(rows: ExamSessionRow[]): SedutaView[] {
   return rows
@@ -35,6 +42,7 @@ export function sedutePerVista(rows: ExamSessionRow[]): SedutaView[] {
       where: [r.place ? title(r.place) : null, r.room ? `aula ${r.room}` : null, r.shifts ? (r.shifts === 1 ? "1 turno" : `${r.shifts} turni`) : null]
         .filter(Boolean)
         .join(" · "),
+      place: r.place ? title(r.place) : null,
       free: r.schoolFree!,
       schoolSeats: r.schoolSeats!,
     }))

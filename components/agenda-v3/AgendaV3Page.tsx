@@ -20,6 +20,10 @@ import { HolidayModal } from "@/components/pages/Autoscuole/dialogs/HolidayModal
 import { AgendaPrintDialog, type AgendaPrintData } from "@/components/pages/Autoscuole/AgendaPrintDialog";
 import type { OutOfAvailabilityAppointment } from "@/components/pages/Autoscuole/OutOfAvailabilitySheet";
 import { OutsideSheet } from "./OutsideSheet";
+import { loadPortaleAgenda, usePortaleAgenda } from "./portale-agenda";
+import { isGestionaleEnabled } from "@/lib/services";
+import { formatStudentName } from "@/lib/autoscuole/student-name-order";
+import { licensePathPhrase } from "@/lib/autoscuole/license";
 import { useAgendaWeek } from "./use-agenda-data";
 import { rememberLayout } from "./agenda-cache";
 import { AgendaGridSkeleton } from "./AgendaSkeleton";
@@ -113,11 +117,16 @@ export function AgendaV3Page() {
     return new Date(y, m - 1, d);
   }, [dataFromKey]);
   const { week, settings, outsideIds, reloadAfterChange: reloadWeek } = useAgendaWeek(dataFrom);
-  const { data: late, reload: reloadLate } = useLateData(useAtomValue(companyAtom)?.id ?? null);
+  const company = useAtomValue(companyAtom);
+  const { data: late, reload: reloadLate } = useLateData(company?.id ?? null);
+  // REG-882 piano 023: sedute del Portale ed esami del Portale non in agenda, avviati con l'agenda
+  const gestionale = isGestionaleEnabled(company?.services ?? null);
+  const portale = usePortaleAgenda(gestionale);
   // un annullamento o un'assenza possono finire fra le tardive: si rileggono insieme alla settimana
+  // (e un esame creato esce dai sospesi del Portale)
   const reloadAfterChange = React.useCallback(async () => {
-    await Promise.all([reloadLate(), reloadWeek()]);
-  }, [reloadLate, reloadWeek]);
+    await Promise.all([reloadLate(), reloadWeek(), gestionale ? loadPortaleAgenda(true) : null]);
+  }, [reloadLate, reloadWeek, gestionale]);
   const data = week?.boot ?? null;
   // veicolo nei blocchi: lo accendono «Veicolo nei blocchi» (Aspetto) o il default di Vista dell'autoscuola
   const vehicleOnBlocks = settings?.agendaShowVehicle === true || settings?.agendaBlockDetails === true;
@@ -156,6 +165,12 @@ export function AgendaV3Page() {
   const weekFrom = weekDays[0]?.date ?? dataFrom;
   const weekTo = weekDays[weekDays.length - 1]?.date ?? addDays(dataFrom, 5);
   const outOfAvailability = outsideIds.size;
+  // esami del Portale non in agenda con almeno un allievo che l'agenda conosce
+  const portaleSospesi = React.useMemo(
+    () => (portale?.sospesi ?? []).filter((e) => e.studentIds.some((id) => data?.students.some((st) => st.id === id))),
+    [portale, data],
+  );
+  const inSospeso = outOfAvailability + portaleSospesi.length;
   // impalcatura di questa visita: la prossima volta lo skeleton parte uguale
   React.useEffect(() => {
     if (!week) return;
@@ -353,7 +368,7 @@ export function AgendaV3Page() {
           </IconBtn>
         </div>
         <Btn onClick={() => setAnchor(startOfDay(new Date()))}>Oggi</Btn>
-        {outOfAvailability > 0 && (
+        {inSospeso > 0 && (
           <TextLink
             className={s.notice}
             onClick={() => {
@@ -362,7 +377,7 @@ export function AgendaV3Page() {
             }}
           >
             <IcoClock />
-            {outOfAvailability === 1 ? "1 guida fuori orario" : `${outOfAvailability} guide fuori orario`}
+            {`${inSospeso} in sospeso`}
           </TextLink>
         )}
         <div className={s.spacer} />
@@ -481,6 +496,27 @@ export function AgendaV3Page() {
         onDone={() => {
           void loadOutside();
           void reloadAfterChange();
+        }}
+        portale={portaleSospesi}
+        studentOf={(id) => {
+          const st = data?.students.find((x) => x.id === id);
+          return st ? { name: formatStudentName(st, nameOrder), sub: licensePathPhrase(st.licenseCategory, st.transmission) || null } : null;
+        }}
+        onPlace={(e) => {
+          setSheet(null);
+          const [y, m, d] = e.date.split("-").map(Number);
+          setAnchor(new Date(y, m - 1, d));
+          const ids = e.studentIds.filter((id) => data?.students.some((st) => st.id === id));
+          setPanel({
+            mode: "new",
+            seed: {
+              slot: { instructorId: model.columns[0]?.id ?? data?.instructors[0]?.id ?? "", day: e.date, startMin: 9 * 60, endMin: 10 * 60 },
+              type: "esame",
+              examKind: e.kind,
+              studentId: ids[0] ?? null,
+              portale: { studentIds: ids, quando: ["Seduta del Portale", e.where?.replace(/^(motorizzazione|umc|ufficio motorizzazione)( civile)? di /i, "")].filter(Boolean).join(" · ") },
+            },
+          });
         }}
       />
       <AgendaPanel

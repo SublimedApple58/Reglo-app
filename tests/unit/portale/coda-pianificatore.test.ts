@@ -44,23 +44,23 @@ describe("pianificatore delle letture", () => {
         expect(Object.keys(v.parametri).every((k) => ["tipoEsame", "da", "a", "statoCandidati"].includes(k))).toBe(true);
       }
     }
-    expect(lettureDellaFascia("mattino", "2026-12-31")).toHaveLength(8);
+    expect(lettureDellaFascia("mattino", "2026-12-31")).toHaveLength(10);
     expect(lettureDellaFascia("pomeriggio", "2026-12-31").map((v) => v.tipo)).toEqual(["sedute", "sedute", "situazione-candidati"]);
   });
 
   it("una volta per fascia e per autoscuola; il pomeriggio rifà solo sedute e DA PRENOTARE; fuori orario niente", async () => {
     const b = banco("2026-12-31T08:05:00Z");
-    expect(await b.p.passa()).toEqual({ fascia: "mattino", accodate: 16, gia: 0, pratiche: 0 });
+    expect(await b.p.passa()).toEqual({ fascia: "mattino", accodate: 20, gia: 0, pratiche: 0 });
     b.vai("2026-12-31T09:00:00Z");
-    expect(await b.p.passa()).toEqual({ fascia: "mattino", accodate: 0, gia: 16, pratiche: 0 });
+    expect(await b.p.passa()).toEqual({ fascia: "mattino", accodate: 0, gia: 20, pratiche: 0 });
     b.vai("2026-12-31T13:10:00Z");
     expect(await b.p.passa()).toEqual({ fascia: "pomeriggio", accodate: 6, gia: 0, pratiche: 0 });
     b.vai("2026-12-31T18:45:00Z");
     expect(await b.p.passa()).toEqual({ fascia: null, accodate: 0, gia: 0, pratiche: 0 });
     // Giorno dopo: date nuove = chiavi nuove.
     b.vai("2027-01-01T08:01:00Z");
-    expect((await b.p.passa()).accodate).toBe(16);
-    expect(b.accodate.filter(([c]) => c === "c1aaaaaa-0000").length).toBe(8 + 3 + 8);
+    expect((await b.p.passa()).accodate).toBe(20);
+    expect(b.accodate.filter(([c]) => c === "c1aaaaaa-0000").length).toBe(10 + 3 + 10);
   });
 });
 

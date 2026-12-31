@@ -48,6 +48,10 @@ import {
 import { getAppointmentEvaluation } from "@/lib/actions/autoscuole-evaluation.actions";
 import { asExamOutcome, canRecordExamOutcome, pinkSheetExpiry, type ExamOutcome } from "@/lib/autoscuole/exam-outcome";
 import { examKindOf, examLabel } from "@/lib/autoscuole/exam-kind";
+import { useAtomValue } from "jotai";
+import { companyAtom } from "@/atoms/company.store";
+import { isGestionaleEnabled } from "@/lib/services";
+import { usePortaleVista } from "@/components/students-v2/portale-vista";
 import { normalizeExaminers } from "@/lib/autoscuole/exam-examiners";
 import { formatStudentName, type StudentNameOrder } from "@/lib/autoscuole/student-name-order";
 import { useStudentNameOrder } from "@/components/pages/Autoscuole/student-name-order-context";
@@ -723,6 +727,23 @@ const OutDash = () => outSvg(<path d="M7 12h10" />);
 type ExamSub = null | "accompagna" | "con" | "allievi" | "esaminatori" | "auto";
 const isPlaceholder = (a: Appointment) => String(a.student.id).startsWith("exam-empty");
 
+/**
+ * REG-882 piano 023, fase 3 — riga fissa «Portale · Prenotato / Non ancora prenotato · Letto oggi alle …» nel
+ * dettaglio dell'esame (anteprima approvata). Dalla vista dell'allievo della scheda (stessa GET, in cache).
+ * Niente riga se il Portale non ne sa niente o il modulo è spento.
+ */
+function PortaleExamRow({ studentId }: { studentId: string }) {
+  const company = useAtomValue(companyAtom);
+  const { vista } = usePortaleVista(studentId, isGestionaleEnabled(company?.services ?? null));
+  const stato = vista?.esame === "coincide" ? "Prenotato" : vista?.esame === "solo-agenda" ? "Non ancora prenotato" : null;
+  if (!stato) return null;
+  return (
+    <Row k="Portale" sub={vista?.lettura.letta ? `Letto ${vista.lettura.letta}` : undefined}>
+      {stato}
+    </Row>
+  );
+}
+
 function useExam(ctx: Ctx | null): PanelContent | null {
   const rows = React.useMemo(
     () => (ctx ? ctx.boot.appointments.filter((x) => ctx.hit.ids.includes(x.id)) : []),
@@ -1185,6 +1206,8 @@ function useExam(ctx: Ctx | null): PanelContent | null {
             )}
           </>
         )}
+        {/* REG-882 piano 023: con un allievo solo, ciò che dice il Portale della prenotazione */}
+        {real.length === 1 && start.getTime() >= Date.now() - 86_400_000 && <PortaleExamRow studentId={real[0].student.id} />}
       </Rows>
       <div className={s.sec}>
         <p className={s.lbl}>Nota</p>

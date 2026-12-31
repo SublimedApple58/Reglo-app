@@ -10,6 +10,10 @@
  * Piano 023: `pratica prenotato|da-prenotare` (solo dev) aggiunge una lettura `pratica` INVENTATA sulla pratica
  * di Giulia Ferri (allieva di prova di «Fascicolo Prova»): prenotazione dell'esame e guide sul Portale. La pratica
  * non si tocca. Finisce nello stesso registro e `pulisci` la toglie.
+ *
+ * Piano 023 fase 3: `iscritti` (solo dev) aggiunge una lettura `iscritti-sedute` INVENTATA: una seduta di guida fra
+ * 14 giorni con Giulia Ferri, Davide Gallo e Sara Bianchi prenotati (per Marca Operativa). Davide e Sara non hanno
+ * una Marca: lo script ne scrive una FINTA sulla loro pratica e la registra; `pulisci` rimette il valore di prima.
  */
 import fs from "node:fs";
 import os from "node:os";
@@ -92,7 +96,9 @@ async function ko() {
 async function pulisci() {
   const a = await ambiente();
   if (!fs.existsSync(REG)) return console.log("niente da pulire");
-  const r = JSON.parse(fs.readFileSync(REG, "utf8")) as { letture: string[]; operazioni: string[] };
+  const r = JSON.parse(fs.readFileSync(REG, "utf8")) as { letture: string[]; operazioni: string[]; marche?: { caseId: string; prima: string | null }[] };
+  for (const m of r.marche ?? []) await prisma.autoscuolaCase.updateMany({ where: { id: m.caseId, companyId: a.company }, data: { marcaOperativa: m.prima } });
+  if (r.marche?.length) console.log("marche rimesse", r.marche.length);
   console.log("letture", (await prisma.portaleLettura.deleteMany({ where: { id: { in: r.letture }, companyId: a.company } })).count);
   console.log("operazioni", (await prisma.portaleOperazione.deleteMany({ where: { id: { in: r.operazioni }, companyId: a.company } })).count);
   fs.rmSync(REG, { force: true });
@@ -121,8 +127,41 @@ async function pratica(variante: string) {
   console.log(`pratica ${variante}: una lettura inventata`);
 }
 
+async function iscritti() {
+  const a = await ambiente();
+  if (a.nome !== "Fascicolo Prova") throw new Error("solo dev");
+  const reg = fs.existsSync(REG) ? (JSON.parse(fs.readFileSync(REG, "utf8")) as { letture: string[]; operazioni: string[]; marche?: { caseId: string; prima: string | null }[] }) : { letture: [], operazioni: [] };
+  reg.marche ??= [];
+  const nomi = [["Giulia", "Ferri"], ["Davide", "Gallo"], ["Sara", "Bianchi"]];
+  const marche: string[] = [];
+  for (const [i, [firstName, lastName]] of nomi.entries()) {
+    const u = await prisma.user.findFirst({ where: { firstName, lastName, companyMembers: { some: { companyId: a.company } } }, select: { id: true } });
+    if (!u) throw new Error(`allievo di prova ${i + 1} non trovato`);
+    const c = await prisma.autoscuolaCase.findFirst({ where: { companyId: a.company, studentId: u.id }, orderBy: { createdAt: "desc" }, select: { id: true, marcaOperativa: true } });
+    if (!c) throw new Error(`pratica di prova ${i + 1} non trovata`);
+    if (c.marcaOperativa) marche.push(c.marcaOperativa);
+    else {
+      const finta = `99PR${String(900001 + i)}`;
+      await prisma.autoscuolaCase.update({ where: { id: c.id }, data: { marcaOperativa: finta } });
+      reg.marche.push({ caseId: c.id, prima: null });
+      marche.push(finta);
+    }
+  }
+  const oggi = new Date(new Date().setHours(0, 0, 0, 0)).getTime();
+  const valore = {
+    sedute: [{ data: g2(oggi + 14 * DAY), limitePrenotazione: g2(oggi + 10 * DAY), esame: "GUIDA", fascia: "M", ufficio: "TO", localita: "TO01", descrizioneLocalita: "MOTORIZZAZIONE DI TORINO", nostri: marche.map((m, i) => ({ marcaOperativa: m, turno: String(1 + (i % 2)) })) }],
+    aperte: 1,
+    fuori: 0,
+  };
+  const x = await prisma.portaleLettura.create({ data: { companyId: a.company, tipo: "iscritti-sedute", chiave: "prova-023:iscritti:GUIDA", parametri: { tipoEsame: "GUIDA" }, valore, lettoAt: new Date(Date.now() - 30 * MIN) } });
+  reg.letture.push(x.id);
+  fs.mkdirSync(path.dirname(REG), { recursive: true });
+  fs.writeFileSync(REG, JSON.stringify(reg, null, 2));
+  console.log(`iscritti: una seduta inventata con ${marche.length} allievi, ${reg.marche.length} marche finte scritte`);
+}
+
 const cmd = process.argv[2];
-(cmd === "pratica" ? pratica(process.argv[3] ?? "") : cmd === "semina" ? semina() : cmd === "ko" ? ko() : cmd === "pulisci" ? pulisci() : Promise.reject(new Error("semina | ko | pulisci")))
+(cmd === "iscritti" ? iscritti() : cmd === "pratica" ? pratica(process.argv[3] ?? "") : cmd === "semina" ? semina() : cmd === "ko" ? ko() : cmd === "pulisci" ? pulisci() : Promise.reject(new Error("semina | ko | pulisci")))
   .catch((e) => {
     console.error(e instanceof Error ? e.message : e);
     process.exitCode = 1;

@@ -46,6 +46,7 @@ export function StepDetails({
   choice,
   slot,
   onDay,
+  daySub,
   onPick,
   durations,
   note,
@@ -59,6 +60,8 @@ export function StepDetails({
   choice: { k: string; value: React.ReactNode; face?: { name: string; color?: string | null }; onClick: () => void };
   slot: Slot;
   onDay: () => void;
+  /** Riga grigia sotto il giorno (REG-882: «Seduta del Portale · Torino · 5 posti»). */
+  daySub?: React.ReactNode;
   onPick: (x: Slot) => void;
   durations?: number[];
   /** Settimane di ripetizione (si scelgono nella pagina «Quando», sotto il calendario). */
@@ -75,7 +78,7 @@ export function StepDetails({
         <Row k={choice.k} face={choice.face} onClick={choice.onClick}>
           {choice.value}
         </Row>
-        <Row k="Quando" onClick={onDay}>
+        <Row k="Quando" onClick={onDay} sub={daySub}>
           {dayLabel(slot.day)}
           {repeat && repeat > 1 ? `, per ${repeat} settimane` : ""}
         </Row>
@@ -143,8 +146,8 @@ export function DayRange({ from, to, onChange }: { from: string; to: string; onC
 }
 
 /** Il giorno sul calendario (sotto-vista «Quando» e pannello «Sposta»). */
-export function WhenFields({ slot, onPick }: { slot: Slot; onPick: (x: Slot) => void }) {
-  return <MonthGrid value={slot.day} onPick={(day) => onPick({ ...slot, day })} />;
+export function WhenFields({ slot, onPick, hideValue }: { slot: Slot; onPick: (x: Slot) => void; /** Nessun giorno acceso (scelta una seduta sopra). */ hideValue?: boolean }) {
+  return <MonthGrid value={slot.day} hideValue={hideValue} onPick={(day) => onPick({ ...slot, day })} />;
 }
 
 const toMin = (t: string) => {
@@ -220,7 +223,7 @@ function DurationChips({ slot, onPick, durations }: { slot: Slot; onPick: (x: Sl
 
 /* ── calendario ───────────────────────────────────────────────────────── */
 
-function MonthGrid({ value, to, onPick }: { value: string; /** Fine di un intervallo di giorni (ferie, chiusure). */ to?: string; onPick: (day: string) => void }) {
+function MonthGrid({ value, to, hideValue, onPick }: { value: string; /** Fine di un intervallo di giorni (ferie, chiusure). */ to?: string; hideValue?: boolean; onPick: (day: string) => void }) {
   const [vy, vm] = value.split("-").map(Number);
   const [view, setView] = React.useState({ y: vy, m: vm - 1 });
   // il giorno scelto da fuori (trascinamento sulla griglia) riporta il mese in vista
@@ -269,7 +272,7 @@ function MonthGrid({ value, to, onPick }: { value: string; /** Fine di un interv
           if (d === null) return <span key={`e${i}`} />;
           const iso = isoOf(view.y, view.m, d);
           const end = to ?? value;
-          const on = iso === value || iso === end;
+          const on = !hideValue && (iso === value || iso === end);
           const span = end > value;
           return (
             <button

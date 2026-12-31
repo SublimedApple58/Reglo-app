@@ -343,6 +343,51 @@ export async function primaSedutaConNostri(ctx: BotCtx, f: FiltriSedute, o: { da
   return null;
 }
 
+/** Una seduta approvata con i NOSTRI iscritti (piano 023): solo Marca Operativa e turno, mai nomi. */
+export type IscrittiSeduta = {
+  data: string;
+  limitePrenotazione: string;
+  esame: string;
+  fascia: string;
+  ufficio: string;
+  localita: string;
+  descrizioneLocalita: string;
+  /** I nostri candidati della seduta (Marca Operativa piena [VERO 24/12 13:48]). */
+  nostri: { marcaOperativa: string; turno: string }[];
+};
+
+/**
+ * Piano 023 (via di Tiziano 31/12): gli ISCRITTI nostri delle sedute approvate, per sapere quali allievi sono
+ * prenotati in quale seduta («Esame del Portale non in agenda»). Ricerca delle sedute → per ogni seduta con
+ * «Cand. Pren.» > 0, nell'ordine della pagina e al massimo `max`, «Dettaglio» (`Select_listCandidati`, già
+ * ammesso come lettura [VERO 24/12 13:48, 28/12 11:29]). Ogni Dettaglio rifà la ricerca (strada nota: «Indietro»
+ * è `Read_backSearch`, non ammesso), quindi ogni seduta costa due ricerche, ciascuna dopo `pausaRicerca` (≥60 s).
+ * Esito: le sedute aperte con i nostri (anche zero) e quante ne sono rimaste fuori dal tetto. [FINTO] per il giro
+ * completo su più sedute; sul vero è stato visto il Dettaglio di una seduta alla volta.
+ */
+export async function iscrittiSedute(ctx: BotCtx, f: FiltriSedute, o: { max: number }): Promise<{ sedute: IscrittiSeduta[]; aperte: number; fuori: number }> {
+  const sedute = await ricercaApprovate(ctx, f);
+  const conPrenotati = sedute.filter((s) => s.candidatiPrenotati.trim() !== "0");
+  const daAprire = conPrenotati.slice(0, o.max);
+  ctx.log(`2: iscritti, sedute da aprire ${daAprire.length} su ${sedute.length} (saltate ${sedute.length - conPrenotati.length} con 0 prenotati, fuori dal tetto ${conPrenotati.length - daAprire.length})`);
+  const out: IscrittiSeduta[] = [];
+  for (const s of daAprire) {
+    const d = await dettaglioSeduta(ctx, f, s.indice);
+    out.push({
+      data: s.data,
+      limitePrenotazione: s.limitePrenotazione,
+      esame: s.esame,
+      fascia: s.fascia,
+      ufficio: s.ufficio,
+      localita: s.localita,
+      descrizioneLocalita: s.descrizioneLocalita,
+      nostri: d.candidati.filter((c) => c.marcaOperativa.trim()).map((c) => ({ marcaOperativa: c.marcaOperativa.trim(), turno: c.turno })),
+    });
+  }
+  ctx.log(`2: iscritti, ${out.length} sedute aperte, nostri per seduta ${out.map((x) => x.nostri.length).join(",") || "-"}`);
+  return { sedute: out, aperte: out.length, fuori: conPrenotati.length - daAprire.length };
+}
+
 // ------------------------------------------------------------------ Pren. Esame da Candidato
 
 export type CandidatoPrenotazione = {
