@@ -82,7 +82,7 @@ dà `unpaidThreshold: null`. L'app titolare non ha l'interruttore.
 Blocco a mano sempre disponibile (Tiziano, 31/12/2026): per titolare e admin la
 voce «Prenotazioni» della scheda c'è in ogni fase (anche teoria e in attesa), e il
 foglio di un allievo bloccato per debito ha «Sblocca» (sblocco col watermark: si
-riblocca alla prossima guida da pagare; per non riblocarlo più c'è l'esenzione).
+riblocca alla prossima guida da pagare; per non ribloccarlo più c'è l'esenzione).
 
 ## File coinvolti
 
