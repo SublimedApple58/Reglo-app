@@ -12,6 +12,18 @@ export function lettureAggiornaSedute(ora: Date) {
   return lettureDellaFascia("pomeriggio", romaOra(ora).giorno).filter((v) => v.tipo === "sedute");
 }
 
+export type VistaPortale = "sedute" | "candidati" | "pagamenti";
+
+/**
+ * Piano 021: le letture di «Aggiorna dal Portale» per ogni pagina. Sedute: GUIDA e QUIZ +7; Candidati:
+ * DA PRENOTARE e PRENOTATI GUIDA e QUIZ +7; Pagamenti: ultimi 7 giorni. Stessi parametri del giro del
+ * mattino, così le letture uguali si fondono.
+ */
+export function lettureAggiorna(vista: VistaPortale, ora: Date) {
+  const tipo = vista === "candidati" ? "situazione-candidati" : vista;
+  return lettureDellaFascia("mattino", romaOra(ora).giorno).filter((v) => v.tipo === tipo);
+}
+
 export async function accodaLetturaWeb(
   repo: CodaRepo,
   r: { companyId: string; tipo: string; parametri: Record<string, unknown>; requestedById: string | null; urgente?: boolean },

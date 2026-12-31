@@ -32,7 +32,7 @@ import type { CodaRepo, Operazione } from "@/lib/portale/coda/repo";
 const repo = (globalThis as unknown as { __repo: CodaRepo }).__repo;
 type R = { status: number; body: { data?: { coda?: boolean; id?: string; stato?: string; finito?: boolean }; error?: string } };
 const get = (id: string) => GET(new Request("http://x"), { params: Promise.resolve({ id }) }) as unknown as Promise<R>;
-const post = () => POST() as unknown as Promise<R>;
+const post = (vista?: string) => POST(new Request(`http://x/api/autoscuole/portale/aggiorna${vista ? `?vista=${vista}` : ""}`, { method: "POST" })) as unknown as Promise<R>;
 
 beforeEach(() => {
   gestionaleOn = true;
@@ -68,6 +68,20 @@ describe("POST /api/autoscuole/portale/aggiorna", () => {
     const altra = await repo.attivaConChiave("c1", op.chiave.replace("tipoEsame=QUIZ", "tipoEsame=GUIDA"));
     expect(altra?.tipo).toBe("sedute");
     expect((await post()).body.data?.id).toBe(op.id);
+  });
+});
+
+describe("POST /api/autoscuole/portale/aggiorna?vista= (piano 021)", () => {
+  it("candidati: DA PRENOTARE e PRENOTATI GUIDA e QUIZ; pagamenti: ultimi 7 giorni; vista sconosciuta = 400", async () => {
+    const c = await post("candidati");
+    const op = (await repo.trova(c.body.data!.id!)) as Operazione;
+    expect(op.tipo).toBe("situazione-candidati");
+    expect(await repo.attivaConChiave("c1", op.chiave)).toBeTruthy();
+    const p = await post("pagamenti");
+    const opp = (await repo.trova(p.body.data!.id!)) as Operazione;
+    expect([opp.tipo, opp.urgente]).toEqual(["pagamenti", true]);
+    expect(Object.keys(opp.parametri as object).sort()).toEqual(["a", "da"]);
+    expect((await post("verbali")).status).toBe(400);
   });
 });
 

@@ -19,7 +19,7 @@ export type SedutaView = {
   schoolSeats: number;
 };
 
-export type SeduteData = { readAt: string | null; sedute: SedutaView[] };
+export type SeduteData = { readAt: string | null; sedute: SedutaView[]; stato?: import("@/lib/portale/coda/stato-lettura").StatoLettura };
 
 const title = (s: string) => s.toLowerCase().replace(/(^|[\s'-])\S/g, (c) => c.toUpperCase());
 

@@ -23,6 +23,7 @@ jest.mock("@/db/prisma", () => ({
       upsert: async () => null,
     },
     portaleCredential: { findUnique: async () => ({ snapshot }) },
+    portaleOperazione: { findMany: async () => [] },
   },
 }));
 

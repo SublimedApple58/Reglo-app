@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/db/prisma";
 import { guardGestionaleRoute } from "@/lib/gestionale/route-guard";
 import { lettureDelTipo } from "@/lib/portale/coda/risultati";
+import { statoLetturaDb } from "@/lib/portale/coda/stato-lettura-db";
 import { seduteDaLetture } from "@/lib/portale/reading/sedute-da-letture";
 import { seduteFinte } from "@/lib/portale/reading/sedute-finte";
 import { sedutePerVista, type SeduteData } from "@/lib/portale/reading/sedute-view";
@@ -26,5 +27,7 @@ export async function GET() {
   if (!read && process.env.PORTALE_SEDUTE_FINTE === "1" && !process.env.VERCEL) {
     data = { readAt: new Date().toISOString(), sedute: sedutePerVista(seduteFinte(new Date())) };
   }
-  return NextResponse.json({ data }, { headers: { "Cache-Control": "no-store" } });
+  // Piano 021: lo stato dell'ultima lettura (riga calma sotto il titolo).
+  const stato = await statoLetturaDb(prisma as never, { companyId: context.company.id, tipi: ["sedute"], lettoAt: data.readAt, participio: "Lette" });
+  return NextResponse.json({ data: { ...data, stato } }, { headers: { "Cache-Control": "no-store" } });
 }
