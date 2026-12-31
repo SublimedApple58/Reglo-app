@@ -53,7 +53,7 @@ import {
 } from "@/lib/aula/lesson-session";
 import { getLessonState, listActivityTokens, studentLessonCode } from "@/lib/aula/lesson-state";
 import { appJoinLive, AulaAppError } from "@/lib/aula/live-app";
-import { claimJoinCode, createSession, joinParticipant } from "@/lib/aula/live-state";
+import { claimJoinCode, createSession, joinParticipant, joinParticipantAsUser } from "@/lib/aula/live-state";
 import { pickWeakChapters } from "@/lib/autoscuole/theory-attendance";
 import { inviteConnectedToQuiz, notifyLessonChanged } from "@/lib/aula/lesson-push";
 
@@ -278,7 +278,7 @@ describe("quiz nella lezione", () => {
     const lesson = (await getLessonState(code))!;
     await linkQuizToLesson(lesson, quizCode, ch3, tick("17:10"));
     const live = await myTheoryLive(null, at("17:10", "05"));
-    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY", joined: 0, questionCount: 1 });
+    expect(live.kind === "live" && live.live.quiz).toEqual({ code: quizCode, status: "LOBBY", joined: 0, questionCount: 1, participants: [] });
     // `quiz.joined` (29/12): quanti sono già nel quiz, app e browser insieme.
     await joinParticipant({ code: quizCode, name: "Davide F." });
     await joinParticipant({ code: quizCode, name: "Sara R." });
@@ -289,6 +289,66 @@ describe("quiz nella lezione", () => {
     expect(notifyLessonChanged).toHaveBeenCalledWith(code);
     await unlinkQuizFromLesson(blockId, quizCode, tick("17:20"));
     expect((await getLessonState(code))?.quizCode).toBeNull();
+  });
+
+  it("quiz.participants (31/12): gli ultimi 3 compagni entrati dall'app, chi legge escluso; joined è il totale vero", async () => {
+    const { code, token, blockId } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    const quizCode = await claimJoinCode("quiz");
+    await createSession({ code: quizCode, lessonId: null, companyId: COMPANY, chapterId: ch3, blockId, teacherId: "u-luca", mode: "LIVE", questionIds: ["q1"], now: Date.now() });
+    await linkQuizToLesson((await getLessonState(code))!, quizCode, ch3, tick("17:10"));
+    const empty = await myTheoryLive(null, at("17:10", "05"));
+    expect(empty.kind === "live" && empty.live.quiz).toMatchObject({ joined: 0, participants: [] });
+
+    fdb.users.push(
+      { id: "qp-anna", name: "Anna Verdi", firstName: "Anna", image: "https://cdn.example/anna.jpg", imageAvatar: null },
+      { id: "qp-bruno", name: "Bruno Neri", firstName: "Bruno", image: null, imageAvatar: null },
+      { id: "qp-carla", name: "Carla Rossi", firstName: null, image: null, imageAvatar: null },
+      { id: "qp-dario", name: "Dario Gallo", firstName: "Dario", image: null, imageAvatar: null },
+    );
+    let clock = Date.now();
+    const nowSpy = jest.spyOn(Date, "now").mockImplementation(() => (clock += 1_000));
+    try {
+      for (const id of ["qp-anna", "qp-bruno"]) await joinParticipantAsUser({ code: quizCode, userId: id, names: [id] });
+      await joinParticipant({ code: quizCode, name: "Ospite dal browser" });
+      // chi legge (s1) entra anche lui: non si conta e non compare
+      await joinParticipantAsUser({ code: quizCode, userId: "s1", names: ["Sara B."] });
+      for (const id of ["qp-carla", "qp-dario"]) await joinParticipantAsUser({ code: quizCode, userId: id, names: [id] });
+    } finally {
+      nowSpy.mockRestore();
+    }
+
+    const live = await myTheoryLive(null, at("17:11"));
+    expect(live.kind === "live" && live.live.quiz?.joined).toBe(5);
+    expect(live.kind === "live" && live.live.quiz?.participants).toEqual([
+      { id: "qp-dario", firstName: "Dario", avatarUrl: null },
+      // senza firstName: la prima parola del nome
+      { id: "qp-carla", firstName: "Carla", avatarUrl: null },
+      { id: "qp-bruno", firstName: "Bruno", avatarUrl: null },
+    ]);
+    // il rev cambia quando entra qualcuno, e senza cambi la stessa richiesta risponde «invariato»
+    if (live.kind !== "live") throw new Error("live atteso");
+    expect(live.live.rev).not.toBe(empty.kind === "live" && empty.live.rev);
+    expect((await myTheoryLive(live.live.rev, at("17:11", "05"))).kind).toBe("unchanged");
+    await joinParticipant({ code: quizCode, name: "Altro ospite" });
+    const after = await myTheoryLive(live.live.rev, at("17:11", "10"));
+    expect(after.kind).toBe("live");
+    expect(after.kind === "live" && after.live.quiz?.joined).toBe(6);
+  });
+
+  it("quiz.participants: la foto firmata del profilo; fuori dal quiz quiz è null", async () => {
+    const { code, token, blockId } = await openLesson();
+    const outside = await checkInToLesson(code, token, at("17:00", "10"));
+    expect(outside.quiz).toBeNull();
+    const quizCode = await claimJoinCode("quiz");
+    await createSession({ code: quizCode, lessonId: null, companyId: COMPANY, chapterId: ch3, blockId, teacherId: "u-luca", mode: "LIVE", questionIds: ["q1"], now: Date.now() });
+    await linkQuizToLesson((await getLessonState(code))!, quizCode, ch3, tick("17:10"));
+    fdb.users.push({ id: "qp-elena", name: "Elena Riva", firstName: "Elena", image: "https://cdn.example/elena.jpg", imageAvatar: null });
+    await joinParticipantAsUser({ code: quizCode, userId: "qp-elena", names: ["Elena R."] });
+    // anche la risposta del check-in (chi è già dentro rientra senza token)
+    const live = await checkInToLesson(code, null, at("17:11"));
+    expect(live.quiz?.participants).toEqual([{ id: "qp-elena", firstName: "Elena", avatarUrl: "https://cdn.example/elena.jpg" }]);
+    expect(live.quiz?.joined).toBe(1);
   });
 
   it("D11: in pratica o già patentato niente check-in, con un messaggio chiaro", async () => {
