@@ -13,6 +13,8 @@ import { memoryInterruttore } from "@/lib/portale/coda/interruttore";
 import { eseguiLista, type VoceLista } from "@/lib/portale/coda/lista";
 import { memoryCodaRepo } from "@/lib/portale/coda/repo";
 import { createRisultatiLetture } from "@/lib/portale/coda/risultati";
+import { seduteDaLetture } from "@/lib/portale/reading/sedute-da-letture";
+import { sedutePerVista } from "@/lib/portale/reading/sedute-view";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
 import { memoryStore } from "@/lib/portale/session";
 import { createPortaleRuntime } from "@/lib/portale/worker/runtime";
@@ -179,6 +181,10 @@ describe("coda sul Portale finto", () => {
     expect(r.parametri).toEqual(parametri);
     expect(Array.isArray(r.valore) && (r.valore as unknown[]).length).toBeGreaterThan(0);
     expect(log.some((l) => /^risultato di sedute .{8} salvato \(\d+ righe\)$/.test(l))).toBe(true);
+    // Fase 2: dalla lettura salvata alle righe di «Sedute d'esame».
+    const vista = sedutePerVista(seduteDaLetture([{ valore: r.valore, lettoAt: r.lettoAt as Date }])!.rows);
+    expect(vista.length).toBeGreaterThan(0);
+    expect(vista.every((v) => /^\d{4}-\d{2}-\d{2}$/.test(v.date) && v.free >= 0)).toBe(true);
     // Stessa lettura più tardi: stessa chiave, la riga si riscrive.
     b.avanti(5 * MIN);
     const due = (await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "sedute", parametri })).op;
