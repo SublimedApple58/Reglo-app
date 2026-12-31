@@ -78,3 +78,73 @@ export async function setPortaleInterruttore(azione: "pausa" | "riapri", motivo?
     return { success: false, message: formatError(error) };
   }
 }
+
+/**
+ * REG-882 piano 020 fase 5 — escalation del bot consegnate a noi (agente v1, senza AI). Le aperte dalla più
+ * vecchia, più le ultime 10 chiuse. Tutto già mascherato dal bot; qui niente nomi di allievi.
+ */
+export type EscalationBackoffice = {
+  id: string;
+  autoscuola: string;
+  cosa: string;
+  esito: string;
+  motivo: string;
+  percorso: string | null;
+  titolo: string | null;
+  testo: string | null;
+  passi: string[];
+  quando: string;
+  stato: "aperta" | "chiusa";
+  nota: string | null;
+  chiusa: string | null;
+};
+
+export async function getPortaleEscalationBackoffice(): Promise<{ success: true; data: { aperte: EscalationBackoffice[]; chiuse: EscalationBackoffice[] } } | { success: false; message: string }> {
+  try {
+    await requireGlobalAdmin();
+    const now = new Date();
+    const sel = { id: true, companyId: true, tipo: true, esito: true, motivo: true, percorso: true, titolo: true, testo: true, passi: true, stato: true, nota: true, chiusaAt: true, createdAt: true } as const;
+    const [aperte, chiuse] = await Promise.all([
+      prisma.portaleEscalation.findMany({ where: { stato: "aperta" }, orderBy: { createdAt: "asc" }, take: 100, select: sel }),
+      prisma.portaleEscalation.findMany({ where: { stato: "chiusa" }, orderBy: { chiusaAt: "desc" }, take: 10, select: sel }),
+    ]);
+    const ids = [...new Set([...aperte, ...chiuse].map((e) => e.companyId))];
+    const aziende = ids.length ? await prisma.company.findMany({ where: { id: { in: ids } }, select: { id: true, name: true } }) : [];
+    const nomi = new Map(aziende.map((a) => [a.id, a.name]));
+    const vista = (e: (typeof aperte)[number]): EscalationBackoffice => ({
+      id: e.id,
+      autoscuola: nomi.get(e.companyId) ?? "Autoscuola",
+      cosa: cosaE(e.tipo),
+      esito: e.esito,
+      motivo: e.motivo,
+      percorso: e.percorso,
+      titolo: e.titolo,
+      testo: e.testo,
+      passi: Array.isArray(e.passi) ? (e.passi as unknown[]).map(String) : [],
+      quando: quando(e.createdAt, now),
+      stato: e.stato === "chiusa" ? "chiusa" : "aperta",
+      nota: e.nota,
+      chiusa: e.chiusaAt ? quando(e.chiusaAt, now) : null,
+    });
+    return { success: true, data: { aperte: aperte.map(vista), chiuse: chiuse.map(vista) } };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}
+
+/** Chiude un'escalation (guardata e sistemata nel codice, o da ignorare), con una nota facoltativa. */
+export async function chiudiPortaleEscalation(id: string, nota?: string): Promise<{ success: boolean; message?: string }> {
+  try {
+    await requireGlobalAdmin();
+    if (!/^[0-9a-f-]{36}$/.test(id)) return { success: false, message: "Escalation non trovata." };
+    const ident = await getBackofficeIdentity();
+    const chi = ident?.kind === "personal" ? ident.adminId.slice(0, 64) : "backoffice";
+    const r = await prisma.portaleEscalation.updateMany({
+      where: { id, stato: "aperta" },
+      data: { stato: "chiusa", chiusaAt: new Date(), chiusaDa: chi, nota: (nota ?? "").trim().slice(0, 500) || null },
+    });
+    return r.count ? { success: true } : { success: false, message: "Già chiusa o non trovata: ricarica." };
+  } catch (error) {
+    return { success: false, message: formatError(error) };
+  }
+}

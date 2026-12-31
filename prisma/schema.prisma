@@ -332,6 +332,7 @@ model Company {
   portaleSubmissions                   PortaleSubmission[]
   portaleOperazioni                    PortaleOperazione[]
   portaleLetture                       PortaleLettura[]
+  portaleEscalation                    PortaleEscalation[]
   autoscuolaCases                      AutoscuolaCase[]
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
@@ -844,6 +845,37 @@ model PortaleLettura {
 
   @@unique([companyId, chiave])
   @@index([companyId, tipo, lettoAt])
+}
+
+/// Escalation del bot del Portale consegnate a NOI nel backoffice (REG-882, piano 020 fase 5; agente v1
+/// senza AI). Una riga per escalation di una lettura in coda: tutto già mascherato dal bot (motivo, passi,
+/// testo della pagina), mai nomi, codici fiscali o codici. Il titolare non la vede.
+model PortaleEscalation {
+  id           String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId    String    @db.Uuid
+  operazioneId String?   @db.Uuid
+  /// Tipo della lettura in coda (`sedute`, `pagamenti`, …).
+  tipo         String
+  /// Codice del catalogo (`escalation`, `captcha`, `login`).
+  esito        String
+  flusso       String
+  motivo       String
+  percorso     String?
+  titolo       String?
+  /// Testo della pagina mascherato (`testoPaginaMascherato`).
+  testo        String?
+  passi        Json
+  /// `aperta` | `chiusa`.
+  stato        String    @default("aperta")
+  nota         String?
+  chiusaDa     String?
+  chiusaAt     DateTime?
+  createdAt    DateTime  @default(now()) @db.Timestamp(6)
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@index([stato, createdAt])
+  @@index([companyId, createdAt])
 }
 
 /// Interruttore generale del Portale (REG-882, piano 018 fase 4): una riga sola (`id = "portale"`).

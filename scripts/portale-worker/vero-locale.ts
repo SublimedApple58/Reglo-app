@@ -58,6 +58,8 @@ async function main() {
     // le letture le decide chi lancia il worker, una lista alla volta.
     PORTALE_GIRO_LETTURE: "off",
     PORTALE_APPLY_READING: "0",
+    // Sul vero locale le escalation restano nei file di `~/.reglo-portale/escalation/`, non nel DB dev.
+    PORTALE_ESCALATION_DB: "off",
   };
   // Regola di oggi (Tiziano, 29/12): al 403 si ferma TUTTO, senza il nuovo tentativo a 5 min che la coda
   // farebbe per la famiglia B. Il worker si chiude, il blocco `niente-login` torna al suo posto.

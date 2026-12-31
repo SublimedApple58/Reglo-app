@@ -12,6 +12,7 @@ import { createEsecutore, type MotivoAvviso } from "@/lib/portale/coda/esecutore
 import { memoryInterruttore } from "@/lib/portale/coda/interruttore";
 import { eseguiLista, type VoceLista } from "@/lib/portale/coda/lista";
 import { memoryCodaRepo } from "@/lib/portale/coda/repo";
+import { createEscalationBackoffice } from "@/lib/portale/coda/escalation-backoffice";
 import { createPianificatore } from "@/lib/portale/coda/pianificatore";
 import { createRisultatiLetture } from "@/lib/portale/coda/risultati";
 import { seduteDaLetture } from "@/lib/portale/reading/sedute-da-letture";
@@ -70,10 +71,10 @@ function lettureInMemoria() {
   return { prisma, righe };
 }
 
-async function setup(extra: Partial<FintoScenario> = {}, salvaRisultati?: ReturnType<typeof createRisultatiLetture>) {
+async function setup(extra: Partial<FintoScenario> = {}, salvaRisultati?: ReturnType<typeof createRisultatiLetture>, onEscalation?: ReturnType<typeof createEscalationBackoffice>) {
   finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", bot: true, ...extra });
   // Guardie della sessione sul tempo vero spente: qui il tempo lo decide l'orologio finto della coda.
-  runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, sessione: { portaleGiuRiprovaMs: 0, minLoginGapMs: 0 }, log: process.env.CODA_LOG ? (l) => void process.stderr.write(`${l}\n`) : undefined });
+  runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, sessione: { portaleGiuRiprovaMs: 0, minLoginGapMs: 0 }, onEscalation, log: process.env.CODA_LOG ? (l) => void process.stderr.write(`${l}\n`) : undefined });
   const repo = memoryCodaRepo();
   const sw = memoryInterruttore();
   let t = INIZIO.getTime();
@@ -166,6 +167,22 @@ describe("coda sul Portale finto", () => {
     expect(b.f.hits.length).toBe(accessi);
     expect(b.avvisi).toEqual([]); // errore nostro o sconosciuto: va a noi, non al titolare
     expect(b.f.scritture).toEqual([]);
+  });
+
+  it("piano 020 fase 5: l'escalation arriva nel backoffice (una riga, mascherata, con il testo della pagina); il titolare niente", async () => {
+    const righe: Record<string, unknown>[] = [];
+    const b = await setup({ bot: { messaggioIgnoto: true } }, undefined, createEscalationBackoffice({ portaleEscalation: { create: async (a: unknown) => void righe.push((a as { data: Record<string, unknown> }).data) } }));
+    const { op } = await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "situazione-candidati", parametri: { statoCandidati: "DA PRENOTARE", tipoEsame: "TEORIA" } });
+    await b.e.giro();
+    expect((await b.stato(op.id)).ultimoEsito).toBe("escalation");
+    expect(righe).toHaveLength(1);
+    const r = righe[0];
+    expect([r.companyId, r.operazioneId, r.tipo, r.esito, r.flusso]).toEqual(["c1", op.id, "situazione-candidati", "escalation", "situazione"]);
+    expect(String(r.motivo)).toMatch(/messaggio/i);
+    expect(typeof r.testo === "string" && (r.testo as string).length > 0).toBe(true);
+    expect(Array.isArray(r.passi) && (r.passi as unknown[]).length > 0).toBe(true);
+    expect(String(r.percorso ?? "")).not.toMatch(/\?/); // mai la query
+    expect(b.avvisi).toEqual([]);
   });
 
   it("piano 020: lettura «fatta» → risultato salvato per autoscuola e chiave; la stessa lettura lo riscrive (una riga)", async () => {

@@ -104,7 +104,15 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
           return oggi ? { ...dati, dataHash: previewHash(oggi) } : null;
         }
       : undefined;
-  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log, datiScrittura });
+  // Escalation consegnate al backoffice (piano 020 fase 5): con il DB, salvo `PORTALE_ESCALATION_DB=off`.
+  const onEscalation =
+    codaOn && env.DATABASE_URL && env.PORTALE_ESCALATION_DB !== "off"
+      ? async (op: import("@/lib/portale/coda/repo").Operazione, e: import("@/lib/portale/bot/escalation").BotEscalation) => {
+          const [{ prisma }, { createEscalationBackoffice }] = await Promise.all([import("@/db/prisma"), import("@/lib/portale/coda/escalation-backoffice")]);
+          await createEscalationBackoffice(prisma as never, (l) => log(`[coda] ${l}`))(op, e);
+        }
+      : undefined;
+  const runtime = createPortaleRuntime({ store, origin, deps, pause: overrides.pause, log, datiScrittura, onEscalation });
   const giroSec = env.PORTALE_CODA_GIRO_SEC ? Number(env.PORTALE_CODA_GIRO_SEC) : 60;
   if (codaOn && (!Number.isFinite(giroSec) || giroSec < 10 || giroSec > 3600)) throw new Error("PORTALE_CODA_GIRO_SEC non valida (secondi, da 10 a 3600).");
   let giri: { ferma: () => Promise<void> } | null = null;

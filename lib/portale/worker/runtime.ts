@@ -9,6 +9,7 @@ import type { EsitoTentativo, Scrittore } from "@/lib/portale/coda/esecutore";
 import { eseguiLettura } from "@/lib/portale/coda/letture";
 import { inviaSuSessione, verificaSuSessione, type DatiScrittura } from "@/lib/portale/coda/scritture-finto";
 import type { Operazione } from "@/lib/portale/coda/repo";
+import type { BotEscalation } from "@/lib/portale/bot/escalation";
 import { runPercorsoSuSessione } from "@/lib/portale/reading/percorso";
 import { PortaleSession, type PortaleSessionOptions, type PortaleSessionStore } from "@/lib/portale/session";
 
@@ -31,6 +32,11 @@ export type PortaleRuntimeOptions = {
   datiScrittura?: (op: Operazione) => Promise<DatiScrittura | null>;
   /** Attesa della ricevuta dopo «Conferma» (predefinita 12 s). */
   attesaConfermaMs?: number;
+  /**
+   * Ogni escalation di una lettura in coda (piano 020 fase 5): la consegna al backoffice. Un errore qui non
+   * cambia l'esito del tentativo (resta escalation, famiglia D).
+   */
+  onEscalation?: (op: Operazione, e: BotEscalation) => Promise<void>;
   /** Solo prove: opzioni in più della sessione (es. `portaleGiuRiprovaMs`). */
   sessione?: Partial<Pick<PortaleSessionOptions, "portaleGiuRiprovaMs" | "minLoginGapMs" | "staleAfterMs">>;
 };
@@ -168,7 +174,14 @@ export function createPortaleRuntime(opts: PortaleRuntimeOptions) {
     if (!(await allowed(op.companyId))) return { ok: false, codice: "credenziali", errore: NOT_ALLOWED.errore };
     const session = entry(op.companyId).session;
     if (o.riprendi) await session.riprendi(`tentativo ${op.tentativi} di ${op.tipo}`);
-    return withPin(op.companyId, () => eseguiLettura(session, op.tipo, op.parametri, { log: (l) => log(`[${op.companyId.slice(0, 8)}] ${l}`) }));
+    return withPin(op.companyId, () =>
+      eseguiLettura(session, op.tipo, op.parametri, {
+        log: (l) => log(`[${op.companyId.slice(0, 8)}] ${l}`),
+        onEscalation: opts.onEscalation
+          ? (e) => opts.onEscalation!(op, e).catch(() => log(`[${op.companyId.slice(0, 8)}] escalation NON consegnata al backoffice (errore del DB)`))
+          : undefined,
+      }),
+    );
   };
 
   return {
