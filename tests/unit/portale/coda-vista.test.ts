@@ -2,7 +2,7 @@
  * REG-882 — riga di stato e testi degli avvisi della coda (piano 018 §5, fase 5).
  */
 import { destinazione } from "@/lib/portale/coda/avvisi";
-import { cosaE, quando, rigaDiStato, testoAvviso } from "@/lib/portale/coda/vista";
+import { cosaE, quando, rigaDiStato, testoAvviso, motivoLeggibile } from "@/lib/portale/coda/vista";
 
 const NOW = new Date("2026-12-29T10:00:00+01:00");
 const MIN = 60_000;
@@ -53,5 +53,21 @@ describe("avvisi", () => {
     expect(destinazione({ studentId: "s1", stato: "in-coda" })).toBe("?tab=students&student=s1");
     expect(destinazione({ studentId: "s1", stato: "da-sistemare" })).toBe("?tab=settings&pane=portale");
     expect(destinazione({ studentId: null, stato: "in-coda" })).toBe("?tab=settings&pane=portale");
+  });
+});
+
+describe("motivoLeggibile (escalation nel backoffice)", () => {
+  it("toglie i prefissi dei passi e scrive in italiano normale", () => {
+    expect(motivoLeggibile("pagamenti", "1 ricerca 2: né la tabella dei pagamenti né una risposta «nessun risultato» nota")).toBe(
+      "Pagamenti: la pagina non mostra né la tabella né la frase «nessun risultato»",
+    );
+    expect(motivoLeggibile("verbali", "7: tabella dei verbali non trovata")).toBe("Verbali: la pagina non mostra la tabella dei verbali");
+    expect(motivoLeggibile("candidato-gruppo", "4 esercitazioni: Esercitazioni di Guida: risultati con colonne mai ricognite (Cognome, Data)")).toBe(
+      "Candidato da prenotare: esercitazioni di Guida: ci sono risultati con colonne mai viste prima (Cognome, Data)",
+    );
+    expect(motivoLeggibile("pagamenti", "1 finestra 2: campi data assenti anche dopo aver riaperto «I Miei Pagamenti» (caso dubbio)")).toBe(
+      "Pagamenti: campi data assenti anche dopo aver riaperto «I Miei Pagamenti»",
+    );
+    expect(motivoLeggibile("sedute", "")).toBe("Sedute d'esame");
   });
 });

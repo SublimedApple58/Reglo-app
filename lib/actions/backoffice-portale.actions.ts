@@ -6,7 +6,7 @@ import { getBackofficeIdentity } from "@/lib/backoffice-auth";
 import { STATI_ATTIVI } from "@/lib/portale/coda/famiglie";
 import { pausaAMano, prismaInterruttore, riapriAMano, vistaInterruttore } from "@/lib/portale/coda/interruttore";
 import type { Operazione } from "@/lib/portale/coda/repo";
-import { cosaE, quando, rigaDiStato } from "@/lib/portale/coda/vista";
+import { cosaE, motivoLeggibile, quando, rigaDiStato } from "@/lib/portale/coda/vista";
 import { formatError } from "@/lib/utils";
 
 /**
@@ -116,7 +116,7 @@ export async function getPortaleEscalationBackoffice(): Promise<{ success: true;
       autoscuola: nomi.get(e.companyId) ?? "Autoscuola",
       cosa: cosaE(e.tipo),
       esito: e.esito,
-      motivo: e.motivo,
+      motivo: motivoLeggibile(e.tipo, e.motivo),
       percorso: e.percorso,
       titolo: e.titolo,
       testo: e.testo,

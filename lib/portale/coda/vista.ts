@@ -74,6 +74,9 @@ const COSA: Record<string, string> = {
   "situazione-candidati": "Situazione dei candidati",
   verbali: "Verbali",
   pagamenti: "Pagamenti",
+  "dettaglio-seduta": "Dettaglio della seduta",
+  "candidato-seduta": "Candidato di una seduta",
+  "candidato-gruppo": "Candidato da prenotare",
   exam_request: "Richiesta d'esame",
   driving_lessons: "Guide obbligatorie",
   exam_booking: "Prenotazione d'esame",
@@ -81,6 +84,30 @@ const COSA: Record<string, string> = {
 };
 export function cosaE(tipo: string): string {
   return COSA[tipo] ?? "Operazione sul Portale";
+}
+
+/** Riscritture delle frasi del bot in italiano normale (solo per il backoffice, piano 020 fase 5). */
+const RISCRITTURE: [RegExp, string][] = [
+  [/né la tabella dei pagamenti né una risposta «nessun risultato» nota/, "la pagina non mostra né la tabella né la frase «nessun risultato»"],
+  [/né «nessun dato» né una tabella riconoscibile/, "la pagina non mostra né la frase «nessun dato» né una tabella che conosciamo"],
+  [/risultati con colonne mai ricognite/, "ci sono risultati con colonne mai viste prima"],
+  [/^tabella (.+) non trovata$/, "la pagina non mostra la tabella $1"],
+  [/^elenco (.+) non trovato/, "la pagina non mostra l'elenco $1"],
+  [/\(mai visto sul vero\)/, "(mai visto finora)"],
+  [/\s*\(caso dubbio\)/, ""],
+];
+
+/**
+ * Il motivo di un'escalation in italiano normale: «Pagamenti: la pagina non mostra …» invece di
+ * «1 ricerca 2: né la tabella …». Toglie i prefissi dei passi del bot («1 pagamenti:», «2:»).
+ */
+export function motivoLeggibile(tipo: string, motivo: string): string {
+  let m = motivo.trim();
+  for (let i = 0; i < 3; i++) m = m.replace(/^\d+(?: [^:«»]{0,40})?:\s*/, "");
+  for (const [re, con] of RISCRITTURE) m = m.replace(re, con);
+  m = m.trim();
+  if (!m) return cosaE(tipo);
+  return `${cosaE(tipo)}: ${m.charAt(0).toLowerCase()}${m.slice(1)}`;
 }
 
 export type MotivoAvvisoVista = "troppo-a-lungo" | "tetto" | "scaduta" | "da-sistemare" | "da-correggere" | "dati-cambiati" | "sospesa" | "verifica-a-mano";
