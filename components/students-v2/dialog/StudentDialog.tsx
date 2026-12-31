@@ -9,6 +9,9 @@
 
 import { countsInTotal } from "@/lib/autoscuole/lesson-totals";
 import { LineIcon } from "@/components/ui/line-icon";
+import { useAtomValue } from "jotai";
+import { companyAtom } from "@/atoms/company.store";
+import { isOwner } from "@/lib/autoscuole/roles";
 import * as React from "react";
 import { buttonVariants } from "@/components/ui/button";
 import { usePathname, useRouter } from "next/navigation";
@@ -31,6 +34,7 @@ import {
   setStudentDefaultLocation,
   setStudentExamReady,
   toggleStudentBookingBlock,
+  toggleUnpaidAutoBlockExempt,
   toggleWeeklyBookingLimitExempt,
   updateStudentGroupLessonOptIn,
   updateStudentLicensePath,
@@ -260,6 +264,9 @@ export function StudentDialog({
   const blocked = reg ? Boolean(reg.bookingBlocked) : Boolean(row?.bookingBlocked);
   const blockReason = reg ? reg.bookingBlockReason ?? null : row?.bookingBlockReason ?? null;
   const blockUntil = reg ? reg.bookingBlockUntil ?? null : row?.bookingBlockUntil ?? null;
+  // L'esenzione dal blocco per pagamenti la decide solo il titolare (e l'admin).
+  const company = useAtomValue(companyAtom);
+  const canExemptUnpaid = company?.role === "admin" || isOwner(company?.autoscuolaRole ?? null);
   const examReady = reg ? Boolean(reg.examReady) : Boolean(row?.examReady);
   const photoCached = useUserPhotoUrl(studentId);
   const [photo, setPhoto] = React.useState<string | null>(null);
@@ -459,6 +466,20 @@ export function StudentDialog({
     if (failMsg(r)) return;
     patchReg((x) => ({ ...x, weeklyBookingLimitExempt: next }));
     toast.success({ description: next ? "Esente dal limite settimanale." : "Limite riattivato." });
+  };
+
+  const toggleUnpaidExempt = async (next: boolean) => {
+    if (busy) return;
+    setBusy("unpaidExempt");
+    const r = await toggleUnpaidAutoBlockExempt({ studentId, exempt: next });
+    setBusy(null);
+    if (failMsg(r) || !r.success) return;
+    // Accesa, un blocco per debito si scioglie subito; spenta, l'allievo sopra
+    // soglia si riblocca: la riga «Prenota dall'app» segue lo stato vero.
+    const { bookingBlocked, bookingBlockReason } = r.data;
+    patchReg((x) => ({ ...x, unpaidAutoBlockExempt: next, bookingBlocked, bookingBlockReason }));
+    patchRow({ bookingBlocked, bookingBlockReason });
+    toast.success({ description: next ? "Non verrà bloccato per i pagamenti." : "Blocco per pagamenti riattivato." });
   };
 
   const setPriority = async (v: "auto" | "on" | "off") => {
@@ -1040,6 +1061,12 @@ export function StudentDialog({
                 <Switch checked={Boolean(reg.weeklyBookingLimitExempt)} onChange={(v) => void toggleExempt(v)}>
                   Esente dal limite settimanale
                   <small className={kit.small}>{reg.weeklyBookingLimitExempt ? "Può prenotare oltre il limite" : "Conta nel limite della settimana"}</small>
+                </Switch>
+              )}
+              {settings?.unpaidAutoBlock && canExemptUnpaid && (
+                <Switch checked={Boolean(reg.unpaidAutoBlockExempt)} onChange={(v) => void toggleUnpaidExempt(v)}>
+                  Esente dal blocco per pagamenti
+                  <small className={kit.small}>{reg.unpaidAutoBlockExempt ? "Prenota anche con guide da pagare" : "Si blocca con le guide da pagare"}</small>
                 </Switch>
               )}
               {settings?.groupLessons && (

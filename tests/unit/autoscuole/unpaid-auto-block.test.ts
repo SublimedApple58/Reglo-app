@@ -266,3 +266,55 @@ describe("isLessonUnpaid", () => {
     ).toBe(true);
   });
 });
+
+describe("allievo esente dal blocco per pagamenti (Robatto, 31/12/2026)", () => {
+  const exempt = (state: MemberBlockState): MemberBlockState => ({ ...state, unpaidAutoBlockExempt: true });
+
+  it("non blocca mai l'esente, per quanto alto sia il debito", () => {
+    expect(resolveUnpaidAutoBlock(exempt(unblocked), 3, ON)).toEqual({ changed: false });
+    expect(resolveUnpaidAutoBlock(exempt(unblocked), 40, ON)).toEqual({ changed: false });
+  });
+
+  it("non blocca l'esente neanche a tempo", () => {
+    const minutesOn = { enabled: true, unit: "minutes" as const, threshold: 3, thresholdMinutes: 180 };
+    expect(resolveUnpaidAutoBlock(exempt(unblocked), { count: 10, minutes: 600 }, minutesOn)).toEqual({ changed: false });
+  });
+
+  it("scioglie subito un blocco per debito già in corso", () => {
+    expect(resolveUnpaidAutoBlock(exempt(autoBlocked), 5, ON)).toEqual({
+      changed: true,
+      bookingBlocked: false,
+      bookingBlockReason: null,
+      unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
+    });
+  });
+
+  it("ripulisce un vecchio watermark di sblocco", () => {
+    const dismissed = exempt({ ...unblocked, unpaidBlockClearedAtCount: 4, unpaidBlockClearedAtMinutes: 240 });
+    expect(resolveUnpaidAutoBlock(dismissed, 6, ON)).toEqual({
+      changed: true,
+      bookingBlocked: false,
+      bookingBlockReason: null,
+      unpaidBlockClearedAtCount: null,
+      unpaidBlockClearedAtMinutes: null,
+    });
+  });
+
+  it("non tocca il blocco manuale del titolare (né quello legacy)", () => {
+    expect(resolveUnpaidAutoBlock(exempt(manualBlocked), 5, ON)).toEqual({ changed: false });
+    expect(resolveUnpaidAutoBlock(exempt(legacyBlocked), 5, ON)).toEqual({ changed: false });
+  });
+
+  it("tolta l'esenzione, l'allievo sopra soglia torna bloccato", () => {
+    expect(resolveUnpaidAutoBlock({ ...unblocked, unpaidAutoBlockExempt: false }, 5, ON)).toMatchObject({
+      changed: true,
+      bookingBlocked: true,
+      bookingBlockReason: "unpaid_threshold",
+    });
+  });
+
+  it("gli altri allievi restano sotto la regola dell'autoscuola", () => {
+    expect(resolveUnpaidAutoBlock(unblocked, 3, ON)).toMatchObject({ changed: true, bookingBlocked: true });
+  });
+});

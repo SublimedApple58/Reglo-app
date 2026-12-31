@@ -66,6 +66,12 @@ export type MemberBlockState = {
   unpaidBlockClearedAtCount: number | null;
   /** REG-840: il debito in minuti al momento dello sblocco manuale. */
   unpaidBlockClearedAtMinutes: number | null;
+  /**
+   * Allievo esente dal blocco per pagamenti (`CompanyMember.unpaidAutoBlockExempt`,
+   * deciso dal titolare: amici, familiari). Solo lettura per la macchina a stati:
+   * non viene mai scritto da `reconcileUnpaidAutoBlock`. Assente = non esente.
+   */
+  unpaidAutoBlockExempt?: boolean;
 };
 
 export type AutoBlockDecision =
@@ -133,9 +139,10 @@ export function resolveUnpaidAutoBlock(
     return { changed: false };
   }
 
-  // Feature spenta → l'automatismo rilascia solo i blocchi che ha messo lui e
-  // ripulisce eventuali watermark residui. I blocchi manuali sono già esclusi.
-  if (!settings.enabled) {
+  // Feature spenta, o allievo esente → l'automatismo rilascia solo i blocchi
+  // che ha messo lui e ripulisce eventuali watermark residui. I blocchi manuali
+  // sono già esclusi. L'esente non viene mai bloccato per debito.
+  if (!settings.enabled || state.unpaidAutoBlockExempt) {
     if (state.bookingBlockReason === "unpaid_threshold") {
       return {
         changed: true,
@@ -234,12 +241,12 @@ export async function reconcileUnpaidAutoBlock(params: {
     params.settings,
   );
   if (!decision.changed) return params.state;
-  const next: MemberBlockState = {
+  const next = {
     bookingBlocked: decision.bookingBlocked,
     bookingBlockReason: decision.bookingBlockReason,
     unpaidBlockClearedAtCount: decision.unpaidBlockClearedAtCount,
     unpaidBlockClearedAtMinutes: decision.unpaidBlockClearedAtMinutes,
-  };
+  } satisfies MemberBlockState;
   await prisma.companyMember.updateMany({
     where: {
       companyId: params.companyId,
@@ -248,7 +255,7 @@ export async function reconcileUnpaidAutoBlock(params: {
     },
     data: next,
   });
-  return next;
+  return { ...next, unpaidAutoBlockExempt: params.state.unpaidAutoBlockExempt };
 }
 
 /**

@@ -29,6 +29,8 @@ export type StudentBookingPauseState = {
   bookingBlockUntil: Date | null;
   unpaidBlockClearedAtCount: number | null;
   unpaidBlockClearedAtMinutes: number | null;
+  /** Esente dal blocco per pagamenti (titolare). Assente = non esente. */
+  unpaidAutoBlockExempt?: boolean;
 };
 
 export const STUDENT_BOOKING_PAUSE_SELECT = {
@@ -37,6 +39,7 @@ export const STUDENT_BOOKING_PAUSE_SELECT = {
   bookingBlockUntil: true,
   unpaidBlockClearedAtCount: true,
   unpaidBlockClearedAtMinutes: true,
+  unpaidAutoBlockExempt: true,
 } as const;
 
 export type StudentBookingPause = {
@@ -88,6 +91,7 @@ export async function resolveStudentBookingPause({
         bookingBlockReason: storedReason,
         unpaidBlockClearedAtCount: row.unpaidBlockClearedAtCount ?? null,
         unpaidBlockClearedAtMinutes: row.unpaidBlockClearedAtMinutes ?? null,
+        unpaidAutoBlockExempt: row.unpaidAutoBlockExempt ?? false,
       },
       unpaid,
       settings: autoBlockSettings,

@@ -54,6 +54,20 @@ beforeEach(() => {
 });
 
 describe("resolveStudentBookingPause", () => {
+  it("allievo esente dal blocco per pagamenti: debito oltre soglia ma prenota (Robatto)", async () => {
+    limits = { autoBookingBlockEnabled: true, autoBookingBlockThreshold: 3 };
+    unpaid = { count: 8, minutes: 480 };
+    expect(await resolve(member({ unpaidAutoBlockExempt: true }))).toEqual({ paused: false, reason: null });
+    // già bloccato per debito prima dell'esenzione → si scioglie
+    expect(
+      await resolve(member({ unpaidAutoBlockExempt: true, bookingBlocked: true, bookingBlockReason: "unpaid_threshold" })),
+    ).toEqual({ paused: false, reason: null });
+    // la pausa della segreteria resta
+    expect(
+      await resolve(member({ unpaidAutoBlockExempt: true, bookingBlocked: true, bookingBlockReason: "manual" })),
+    ).toEqual({ paused: true, reason: "manual" });
+  });
+
   it("nessuna pausa", async () => {
     expect(await resolve(member())).toEqual({ paused: false, reason: null });
   });
