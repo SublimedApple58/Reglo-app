@@ -207,3 +207,13 @@ Coda durevole **sopra** `PortaleSession`: decide *quando* si prova un'operazione
   - Pagamenti: `reading/pagamenti-da-letture.ts` (PagoPA › I miei pagamenti): PAGATA = «Da usare», BRUCIATA = «Già usati», altri stati a parte («Altri», solo se ci sono).
 - «Aggiorna dal Portale» = `POST /aggiorna?vista=` (`lettureAggiorna` in `coda/letture-web.ts`: stessi parametri del giro del mattino, così le letture uguali si fondono).
 - Prova: `tests/unit/portale/pagine-dati.test.ts`, `aggiorna-route.test.ts`. Letture inventate per provare e catturare: `scripts/gestionale/reg882-letture-prova.ts semina|ko|pulisci` (dev «Fascicolo Prova», staging «Autoscuola Reglo», mai prod).
+
+## Lettura per pratica (piano 022, 31/12; SOLO Portale finto)
+Decisione di Tiziano del 31/12: a richiesta dalla scheda dell'allievo e, di sfondo, per le pratiche con esame o scadenza del foglio rosa entro 14 giorni (tetto 10 al giorno per autoscuola). Fase 1 (lettura in coda):
+- tipo `pratica` in `lib/portale/coda/letture.ts`, parametri `{ caseId }` e nient'altro: Marca Operativa e cognome li dà `prismaDatiPratica` (`lib/portale/coda/pratica.ts`), SOLO dentro l'autoscuola dell'operazione, prima di toccare la sessione (pratica inesistente, di un'altra autoscuola o senza Marca = `vietato`, nessun clic);
+- `letturaPratica`: P6 `cercaPratica` (stato, foglio rosa) → P3 `candidatoPrenotazione` (stato della prenotazione, prenotabile) → P4 `esercitazioniGuida` solo se il foglio rosa è emesso. Valore: `{ trovata, statoRichiesta, foglioRosa, prenotazione, esercitazioni }`, niente nomi; nei log solo stati e numeri;
+- `applicaPratica` (in `onFatta` del worker, solo con `PORTALE_APPLY_READING=1`): `ministryStatus`, `pinkSheetStatino`, `pinkSheetIssuedAt`, `pinkSheetExpiresAt`, `lastSyncedAt`; le date d'esame NON si toccano (P3 non dà la data);
+- `runtime.ts` passa `datiPratica` a `eseguiLettura`; `main.ts` lo costruisce col DB quando la coda è accesa.
+- Prove: `tests/unit/portale/coda-pratica.test.ts`, `bot-finto.test.ts` «[piano 022]».
+
+Lettura `pagamento-dettaglio` (31/12, importi chiesti da Tiziano): I Miei Pagamenti, finestra più recente, «+» della prima riga, tiene solo le righe con un importo (mai la causale); nessun importo = escalation. Il «+» sul vero non si è mai aperto: è una lettura di ricognizione, provata solo sul finto.
