@@ -120,6 +120,9 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
       import("@/lib/portale/coda/invii"),
     ]);
     const { conRiprovaDb } = await import("@/lib/portale/coda/db-riprova");
+    const { createRisultatiLetture } = await import("@/lib/portale/coda/risultati");
+    // Risultati delle letture salvati (piano 020): solo con PORTALE_APPLY_READING=1 (regola del 22/12).
+    const risultati = createRisultatiLetture(prisma as never, { attivo: env.PORTALE_APPLY_READING === "1", log: (l) => log(`[coda] ${l}`) });
     // Avvisi al titolare solo nella campanella del Gestionale (piano 018 §5); un errore qui non ferma la coda.
     const avvisi = createAvvisiGestionale(prisma as never);
     interruttore = conRiprovaDb(prismaInterruttore(prisma as never), (l) => log(`[coda] ${l}`));
@@ -134,6 +137,7 @@ export async function startPortaleWorkerFromEnv(env: Env = process.env, override
       avvisa: (op, motivo) => avvisi.avvisa(op, motivo).catch(() => log(`[coda] avviso per ${op.id.slice(-8)} non scritto`)),
       onFatta: async (op, valore) => {
         if (op.submissionId) await allineaInvio(prisma as never, op, valore).catch(() => log(`[coda] ricevuta di ${op.id.slice(-8)} non scritta`));
+        await risultati.salva(op, valore).catch(() => log(`[coda] risultato di ${op.tipo} ${op.id.slice(-8)} NON salvato (errore del DB)`));
         await avvisi.onFatta(op).catch(() => log(`[coda] notifica per ${op.id.slice(-8)} non scritta`));
       },
       credenzialiAggiornateAt: async (c) => {

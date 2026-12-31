@@ -331,6 +331,7 @@ model Company {
   portaleConfig                        PortaleConfig?
   portaleSubmissions                   PortaleSubmission[]
   portaleOperazioni                    PortaleOperazione[]
+  portaleLetture                       PortaleLettura[]
   autoscuolaCases                      AutoscuolaCase[]
   autoscuolaLicensePaths               AutoscuolaLicensePath[]
   autoscuolaAppointments               AutoscuolaAppointment[]
@@ -820,6 +821,29 @@ model PortaleOperazione {
   // NB: la migration aggiunge anche un INDICE UNICO PARZIALE su (companyId, chiave)
   // per gli stati attivi (in-coda|in-corso|da-verificare): garanzia DB «mai due
   // operazioni attive con la stessa chiave». Prisma non lo sa esprimere nello schema.
+}
+
+/// Ultimo risultato di una LETTURA della coda del Portale (REG-882, piano 020 fase 1): una riga per autoscuola e
+/// chiave della lettura (tipo + parametri, come `PortaleOperazione.chiave`), riscritta a ogni lettura «fatta».
+/// Niente storico. Si scrive solo con `PORTALE_APPLY_READING=1` (i dati veri della pilota mai nei DB dev/staging).
+model PortaleLettura {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  companyId    String   @db.Uuid
+  /// Tipo della lettura (`lib/portale/coda/letture.ts`): `sedute`, `situazione-candidati`, `verbali`, `pagamenti`, …
+  tipo         String
+  chiave       String
+  parametri    Json?
+  /// Il valore restituito dal flusso del bot (righe lette, solo ciò che il bot già estrae).
+  valore       Json
+  operazioneId String?  @db.Uuid
+  lettoAt      DateTime
+  createdAt    DateTime @default(now()) @db.Timestamp(6)
+  updatedAt    DateTime @updatedAt
+
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+
+  @@unique([companyId, chiave])
+  @@index([companyId, tipo, lettoAt])
 }
 
 /// Interruttore generale del Portale (REG-882, piano 018 fase 4): una riga sola (`id = "portale"`).

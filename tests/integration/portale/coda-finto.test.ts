@@ -12,6 +12,7 @@ import { createEsecutore, type MotivoAvviso } from "@/lib/portale/coda/esecutore
 import { memoryInterruttore } from "@/lib/portale/coda/interruttore";
 import { eseguiLista, type VoceLista } from "@/lib/portale/coda/lista";
 import { memoryCodaRepo } from "@/lib/portale/coda/repo";
+import { createRisultatiLetture } from "@/lib/portale/coda/risultati";
 import type { PortaleReaderDeps } from "@/lib/portale/reader";
 import { memoryStore } from "@/lib/portale/session";
 import { createPortaleRuntime } from "@/lib/portale/worker/runtime";
@@ -49,7 +50,24 @@ const LOGIN = "POST /SSO/SSOLogin/Login_initAction.action";
 // `/__scenario` è il comando del test al finto, non una richiesta del bot.
 const SEMPRE_AMMESSI = ["POST /__scenario", LOGIN, "POST /SSO/SSOLogin/DispatcherEntry_executeDispatch.action", "POST /SSO/SSOLogin/Pin_executePinValidation.action"];
 
-async function setup(extra: Partial<FintoScenario> = {}) {
+/** `PortaleLettura` in memoria (piano 020 fase 1): stesso upsert per (companyId, chiave) del DB. */
+function lettureInMemoria() {
+  const righe = new Map<string, Record<string, unknown>>();
+  const prisma = {
+    portaleLettura: {
+      upsert: async (a: { where: { companyId_chiave: { companyId: string; chiave: string } }; create: Record<string, unknown>; update: Record<string, unknown> }) => {
+        const k = `${a.where.companyId_chiave.companyId}|${a.where.companyId_chiave.chiave}`;
+        righe.set(k, { ...(righe.get(k) ?? a.create), ...a.update });
+        return righe.get(k);
+      },
+      findFirst: async () => null,
+      findMany: async () => [],
+    },
+  };
+  return { prisma, righe };
+}
+
+async function setup(extra: Partial<FintoScenario> = {}, salvaRisultati?: ReturnType<typeof createRisultatiLetture>) {
   finto = await startPortaleFinto({ login: "ok", pin: "ok", supe: "patenti-menu", bot: true, ...extra });
   // Guardie della sessione sul tempo vero spente: qui il tempo lo decide l'orologio finto della coda.
   runtime = createPortaleRuntime({ store: memoryStore(), origin: finto.origin, deps, authWaitMs: 3_000, pause: async () => undefined, sessione: { portaleGiuRiprovaMs: 0, minLoginGapMs: 0 }, log: process.env.CODA_LOG ? (l) => void process.stderr.write(`${l}\n`) : undefined });
@@ -63,6 +81,7 @@ async function setup(extra: Partial<FintoScenario> = {}) {
     interruttore: sw,
     credenzialiAggiornateAt: async () => (credenzialiAt ? new Date(credenzialiAt) : null),
     avvisa: (_op, m) => void avvisi.push(m),
+    onFatta: salvaRisultati ? async (op, v) => void (await salvaRisultati.salva(op, v)) : undefined,
     ritmoMs: 5 * MIN,
     now: () => new Date(t),
     rnd: () => 0.5,
@@ -144,6 +163,41 @@ describe("coda sul Portale finto", () => {
     expect(b.f.hits.length).toBe(accessi);
     expect(b.avvisi).toEqual([]); // errore nostro o sconosciuto: va a noi, non al titolare
     expect(b.f.scritture).toEqual([]);
+  });
+
+  it("piano 020: lettura «fatta» → risultato salvato per autoscuola e chiave; la stessa lettura lo riscrive (una riga)", async () => {
+    const mem = lettureInMemoria();
+    const log: string[] = [];
+    const b = await setup({}, createRisultatiLetture(mem.prisma as never, { attivo: true, log: (l) => void log.push(l), ora: () => new Date("2026-12-31T09:00:00Z") }));
+    const parametri = { tipoEsame: "QUIZ", da: "2026-12-24", a: "2026-12-31" };
+    const { op } = await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "sedute", parametri });
+    await b.e.giro();
+    expect((await b.stato(op.id)).stato).toBe("fatta");
+    expect(mem.righe.size).toBe(1);
+    const r = [...mem.righe.values()][0];
+    expect([r.companyId, r.tipo, r.chiave, r.operazioneId]).toEqual(["c1", "sedute", op.chiave, op.id]);
+    expect(r.parametri).toEqual(parametri);
+    expect(Array.isArray(r.valore) && (r.valore as unknown[]).length).toBeGreaterThan(0);
+    expect(log.some((l) => /^risultato di sedute .{8} salvato \(\d+ righe\)$/.test(l))).toBe(true);
+    // Stessa lettura più tardi: stessa chiave, la riga si riscrive.
+    b.avanti(5 * MIN);
+    const due = (await b.e.accoda({ companyId: "c1", natura: "lettura", tipo: "sedute", parametri })).op;
+    await b.e.giro();
+    expect((await b.stato(due.id)).stato).toBe("fatta");
+    expect(mem.righe.size).toBe(1);
+    expect([...mem.righe.values()][0].operazioneId).toBe(due.id);
+    expect(b.f.scritture).toEqual([]);
+  });
+
+  it("piano 020: senza PORTALE_APPLY_READING il risultato NON si salva (regola del 22/12), la lettura resta «fatta»", async () => {
+    const mem = lettureInMemoria();
+    const log: string[] = [];
+    const b = await setup({}, createRisultatiLetture(mem.prisma as never, { attivo: false, log: (l) => void log.push(l) }));
+    const { op } = await b.e.accoda(servizi);
+    await b.e.giro();
+    expect((await b.stato(op.id)).stato).toBe("fatta");
+    expect(mem.righe.size).toBe(0);
+    expect(log).toEqual([`risultato di servizi ${op.id.slice(-8)} NON salvato (PORTALE_APPLY_READING spento)`]);
   });
 
   it("parametri sbagliati → «vietato» senza aprire la sessione (zero accessi al Portale)", async () => {
