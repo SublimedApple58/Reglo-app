@@ -12,7 +12,7 @@
  * - la ricerca della pratica (servono codice fiscale o Marca Operativa nei parametri).
  */
 import { eseguiFlussoBot, type OpzioniBot } from "@/lib/portale/bot/esegui";
-import { mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
+import { iuvDisaggregati, mieiPagamenti } from "@/lib/portale/bot/flussi/pagamenti";
 import { esercitazioniGuida } from "@/lib/portale/bot/flussi/pratica";
 import { leggiServizi } from "@/lib/portale/bot/flussi/servizi";
 import { candidatiDelGruppo, candidatoPrenotazione, dettaglioSeduta, primaSedutaConNostri, sessioniApprovate, situazioneCandidati, type FiltriSituazione } from "@/lib/portale/bot/flussi/supe";
@@ -187,6 +187,8 @@ export const LETTURE: Record<string, Lettura> = {
       return (ctx) => mieiPagamenti(ctx, q);
     },
   },
+  /** PagoPA › IUV Disaggregati: solo la tabella che c'è subito (nessuna ricerca, nessun abbinamento). Hiro 31/12. */
+  "iuv-disaggregati": { flusso: "pagamenti", prepara: () => (ctx) => iuvDisaggregati(ctx) },
 };
 
 export const tipiLettura = () => Object.keys(LETTURE);
