@@ -61,6 +61,8 @@ export type AulaParticipant = {
   rejoinToken: string;
   /** Piano 010: l'allievo entrato dall'app con il suo account. Assente per chi entra dal web col nome. */
   userId?: string;
+  /** Quando è entrato (ms). Dal 31/12: assente per chi era entrato prima. */
+  joinedAt?: number;
 };
 
 const TTL_SECONDS = 6 * 60 * 60; // 6h: copre l'intera lezione
@@ -249,6 +251,7 @@ export async function joinParticipant(input: {
     participantId: randomUUID(),
     name: input.name.trim(),
     rejoinToken: randomUUID(),
+    joinedAt: Date.now(),
   };
   await redis.hset(participantsKey(input.code), {
     [participant.participantId]: participant,
@@ -283,6 +286,7 @@ export async function joinParticipantAsUser(input: {
     name,
     rejoinToken: randomUUID(),
     userId: input.userId,
+    joinedAt: Date.now(),
   };
   // Due richieste insieme dello stesso utente: vince la prima, l'altra riprende quella.
   const won = await redis.hsetnx(usersKey(input.code), input.userId, participant.participantId);

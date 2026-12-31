@@ -117,6 +117,16 @@ profilo dell'utente collegato (copia 512 px se c'è, URL firmato 1 h), `null` se
 stato e il docente si tiene in memoria 10' (polling leggero). `quiz.questionCount` = domande del quiz (`questionIds.length`),
 `quiz` resta `null` senza quiz. Le push (Live Activity, notifica fissa Android) non portano i campi nuovi.
 
+**Compagni nel quiz (31/12/2026, additivo).** Stesse due risposte: `quiz.participants: [{ id, firstName, avatarUrl }]`.
+Sono gli ultimi compagni entrati nel quiz dall'app, il più recente per primo, al massimo 3 (`QUIZ_PARTICIPANTS_SHOWN`).
+`id` = id utente. `firstName` viene da `User.firstName`, altrimenti dalla prima parola del nome. `avatarUrl` è come
+quello del docente, con nomi e foto in memoria 10'. Chi legge non compare mai, e da questa data `quiz.joined` lo esclude
+anche lui: resta il totale vero, app e browser insieme. Chi entra dal browser conta in `joined` ma non è elencato,
+perché non ha un account. L'ordine viene da `AulaParticipant.joinedAt` (dal 31/12; chi era entrato prima va in coda).
+`rev` riceve un suffisso con la firma dei partecipanti, così cambia a ogni ingresso e `?rev=` torna 204 solo se niente
+è cambiato. Fuori dal quiz `quiz` è `null`. Nelle push non c'è un lettore: `participants` è null, `joined` conta tutti
+e `rev` resta quello della lezione.
+
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
 `DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,
