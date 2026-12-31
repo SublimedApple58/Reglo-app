@@ -179,7 +179,7 @@ export function PortalePage({ iniziale = "sedute" }: { iniziale?: Vista }) {
       </div>
 
       <UnderlineTabs
-        className="mt-6"
+        className="mt-5"
         ariaLabel="Dati dal Portale"
         testId="portale-viste"
         items={VISTE.map((v) => ({ key: v.key, label: v.label, testId: `portale-vista-${v.key}` }))}
@@ -224,14 +224,14 @@ function Scheletro({ vista }: { vista: Vista }) {
   if (vista === "sedute") return <SeduteScheletro />;
   return (
     <div>
-      <div className="mt-4 h-10 w-[290px] rounded-full bg-[#f2f2f2]" />
-      <div className="mt-7 max-w-[720px]">
+      <div className="mt-3 h-10 w-[290px] rounded-full bg-[#f2f2f2]" />
+      <div className="mt-6 max-w-[720px]">
         <SkBar w={260} h={22} />
         <SkBar w={380} h={13} className="mt-2.5" />
-        <SkBar w={70} h={13} className="mt-9" />
+        <SkBar w={70} h={13} className="mt-8" />
         <div className="mt-2 border-b border-[#ebebeb]" />
         {[150, 120, 170, 140].map((w) => (
-          <div key={w} className="flex items-center justify-between border-b border-[#ebebeb] py-[18px]">
+          <div key={w} className="flex items-center justify-between border-b border-[#ebebeb] py-[14px]">
             <div>
               <SkBar w={w} h={16} />
               <SkBar w={w + 90} h={13} className="mt-2" />
@@ -256,12 +256,12 @@ function Testa({ totale, sotto }: { totale: string; sotto: string }) {
 }
 
 const Gruppo = ({ children }: { children: React.ReactNode }) => (
-  <p className="mt-6 border-b border-[#ebebeb] pb-1.5 text-[14px] font-semibold text-[#6a6a6a]">{children}</p>
+  <p className="mt-5 border-b border-[#ebebeb] pb-1.5 text-[14px] font-semibold text-[#6a6a6a]">{children}</p>
 );
 
 function Riga({ titolo, sotto, destra }: { titolo: string; sotto: string; destra?: string }) {
   return (
-    <div className={cn("grid items-center gap-5 border-b border-[#ebebeb] py-4 md:py-[18px]", destra ? "grid-cols-[1fr_auto]" : "grid-cols-1")}>
+    <div className={cn("grid items-center gap-5 border-b border-[#ebebeb] py-[14px]", destra ? "grid-cols-[1fr_auto]" : "grid-cols-1")}>
       <div className="min-w-0">
         <div className="text-[16px] leading-5 text-[#222]">{titolo}</div>
         <div className="mt-[3px] truncate text-[14px] leading-[18px] text-[#6a6a6a]">{sotto}</div>
@@ -288,7 +288,7 @@ function CandidatiVista({ data, stato }: { data: CandidatiData; stato?: StatoLet
   return (
     <div>
       <SegmentedControl
-        className="mt-4 w-full md:w-auto"
+        className="mt-3 w-full md:w-auto"
         value={scelta}
         onChange={setScelta}
         options={[
@@ -299,7 +299,7 @@ function CandidatiVista({ data, stato }: { data: CandidatiData; stato?: StatoLet
       {!data.readAt ? (
         <VuotoPortale titolo="Ancora nessun candidato" testo="I candidati arrivano con la prossima lettura del Portale." />
       ) : (
-        <Fade swapKey={scelta} className="mt-6 max-w-[720px] md:mt-7">
+        <Fade swapKey={scelta} className="mt-6 max-w-[720px]">
           <Testa
             totale={
               scelta === "daPrenotare"
@@ -374,7 +374,7 @@ function PagamentiVista({ data, stato }: { data: PagamentiData; stato?: StatoLet
   return (
     <div>
       <SegmentedControl
-        className="mt-4 w-full md:w-auto"
+        className="mt-3 w-full md:w-auto"
         value={scelta}
         onChange={setScelta}
         options={[
@@ -386,7 +386,7 @@ function PagamentiVista({ data, stato }: { data: PagamentiData; stato?: StatoLet
       {!data.readAt ? (
         <VuotoPortale titolo="Ancora nessun pagamento" testo="I pagamenti arrivano con la prossima lettura del Portale." />
       ) : (
-        <Fade swapKey={scelta} className="mt-6 max-w-[720px] md:mt-7">
+        <Fade swapKey={scelta} className="mt-6 max-w-[720px]">
           <Testa totale={lista.length ? n(lista.length, t.uno, t.piu) : t.nessuno} sotto={sotto} />
           {raggruppa(lista, (p) => p.giorno ?? "").map(([giorno, righe]) => (
             <React.Fragment key={giorno}>

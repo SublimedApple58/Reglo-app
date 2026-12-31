@@ -3,6 +3,7 @@
 import * as React from "react";
 import Image from "next/image";
 
+import { SegmentedControl } from "@/components/ui/segmented-control";
 import { SkBar, SkBlock } from "@/components/ui/skeleton-v2";
 import { ToggleGlyph } from "@/components/ui/v2/toggle";
 import {
@@ -63,22 +64,6 @@ export function Fade({ swapKey, children, className }: { swapKey: string; childr
     <div className={className} style={{ opacity: visible ? 1 : 0, transition: `opacity ${FADE_MS / 2}ms cubic-bezier(0.2,0,0,1)` }}>
       {swapKey === current ? children : frozen.current}
     </div>
-  );
-}
-
-function Pill({ on, children, onClick }: { on: boolean; children: React.ReactNode; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={cn(
-        "reglo-focus-ring inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-[var(--radius)] border px-4 text-[14px] transition-colors duration-200",
-        on ? "border-[#222] bg-[#222] font-medium text-white" : "border-[#dddddd] bg-white text-[#222] hover:border-[#222]",
-      )}
-    >
-      {children}
-    </button>
   );
 }
 
@@ -273,18 +258,14 @@ export function SeduteScheletro() {
   const m = new Date();
   return (
     <div>
-      <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-2 pb-1">
-          <SkBlock className="h-10 w-[122px]" />
-          <span className="h-10 w-[71px] rounded-[var(--radius)] border border-[#ebebeb]" />
-          <span className="h-10 w-[72px] rounded-[var(--radius)] border border-[#ebebeb]" />
-        </div>
+      <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div className="h-10 w-full rounded-full bg-[#f2f2f2] md:w-[310px]" />
         <div className="flex min-h-11 items-center justify-between gap-3 md:justify-start">
           <SkBar w={140} h={14} />
           <SkBlock className="h-8 w-12 rounded-full" />
         </div>
       </div>
-      <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+      <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
         <Calendar month={new Date(m.getFullYear(), m.getMonth(), 1)} onMonth={() => undefined} days={null} selected={null} soloLiberi onSelect={() => undefined} />
         <DaySkeleton />
       </div>
@@ -322,19 +303,18 @@ export function SeduteVista({ data }: { data: SeduteData }) {
 
   return (
     <div>
-      {/* Un solo gruppo di pill (tipo d'esame); «Solo con posti liberi» è un interruttore a parte (Hiro, 31/12). */}
-      <div className="mt-4 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          <Pill on={filtro.tipo === "tutti"} onClick={() => setFiltro((f) => ({ ...f, tipo: "tutti" }))}>
-            Tutti gli esami
-          </Pill>
-          <Pill on={filtro.tipo === "driving"} onClick={() => setFiltro((f) => ({ ...f, tipo: "driving" }))}>
-            Guida
-          </Pill>
-          <Pill on={filtro.tipo === "theory"} onClick={() => setFiltro((f) => ({ ...f, tipo: "theory" }))}>
-            Teoria
-          </Pill>
-        </div>
+      {/* Filtro del tipo d'esame = segmentato come Candidati e Pagamenti (regola UI v2: pill per navigare, segmentato per filtrare); «Solo con posti liberi» è un interruttore a parte. */}
+      <div className="mt-3 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <SegmentedControl
+          className="w-full md:w-auto"
+          value={filtro.tipo}
+          onChange={(tipo) => setFiltro((f) => ({ ...f, tipo }))}
+          options={[
+            { value: "tutti", label: "Tutti gli esami" },
+            { value: "driving", label: "Guida" },
+            { value: "theory", label: "Teoria" },
+          ]}
+        />
         <button
           type="button"
           role="switch"
@@ -351,7 +331,7 @@ export function SeduteVista({ data }: { data: SeduteData }) {
       {empty ? (
         <VuotoPortale titolo="Ancora nessuna seduta" testo="Le sedute arrivano con la prossima lettura del Portale." />
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
+        <div className="mt-6 grid grid-cols-1 gap-10 md:grid-cols-[400px_1fr] md:gap-16">
           <Calendar
             month={shownMonth}
             onMonth={(delta) => setMonth(new Date(shownMonth.getFullYear(), shownMonth.getMonth() + delta, 1))}
