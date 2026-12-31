@@ -7,7 +7,7 @@ import { useLocale } from "next-intl";
 import { useAtomValue } from "jotai";
 
 import { companyAtom } from "@/atoms/company.store";
-import { isConsortium, isGestionaleEnabled, isRoadEnabled, isSecretaryOnly } from "@/lib/services";
+import { isConsortium, isRoadEnabled, isSecretaryOnly } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
 /**
@@ -23,8 +23,6 @@ const navItems = [
   // Reglo Road (REG-638): solo se il modulo è acceso dal backoffice.
   { label: "Road", tab: "road", icon: "/images/nav/road-3d.png" },
   { label: "Segretaria", tab: "voice", icon: "/images/v2/3d/telefono@3x.png" },
-  // Pagine di dati del Portale dell'Automobilista (REG-882, 31/12): solo col modulo Gestionale.
-  { label: "Portale", tab: "portale", icon: "/images/v2/3d/timbro@3x.png" },
 ] as const;
 
 // Modalità consorzio: stessa shell, tab dedicate (l'agenda è identica).
@@ -61,17 +59,17 @@ export function AutoscuoleNav({
   const secretaryOnly = isSecretaryOnly(company?.services ?? null);
   const consortium = isConsortium(company?.services ?? null);
   const roadEnabled = isRoadEnabled(company?.services ?? null);
-  const gestionale = isGestionaleEnabled(company?.services ?? null);
   const items = secretaryOnly
     ? navItems.filter((item) => item.tab === "voice")
     : consortium
       ? consortiumNavItems
-      : navItems.filter((item) => (item.tab !== "road" || roadEnabled) && (item.tab !== "portale" || gestionale));
+      : navItems.filter((item) => item.tab !== "road" || roadEnabled);
 
   const resolve = (item: (typeof items)[number]) => {
     let isActive: boolean;
-    // Segretaria, Road e Portale sono pagine vere (non tab di ?tab=).
-    const ownPage = item.tab === "voice" || item.tab === "road" || item.tab === "portale";
+    // Segretaria e Road sono pagine vere (non tab di ?tab=). Il Portale non ha una pagina sua
+    // (REG-882 piano 023): i suoi dati stanno nella scheda allievo, in agenda e nella lista.
+    const ownPage = item.tab === "voice" || item.tab === "road";
     if (ownPage) {
       isActive = pathname.startsWith(`${basePath}/${item.tab}`);
     } else if (isOnAutoscuolePage) {

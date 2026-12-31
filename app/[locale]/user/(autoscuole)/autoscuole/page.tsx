@@ -5,18 +5,16 @@ const LEGACY_REMOVED_TABS = new Set(["cases", "scadenze", "documents"]);
 
 export default async function AutoscuolePage(props: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ tab?: string; vista?: string }>;
+  searchParams: Promise<{ tab?: string }>;
 }) {
-  const [{ locale }, { tab, vista }] = await Promise.all([props.params, props.searchParams]);
+  const [{ locale }, { tab }] = await Promise.all([props.params, props.searchParams]);
   const normalizedTab = (tab ?? "").trim().toLowerCase();
   if (LEGACY_REMOVED_TABS.has(normalizedTab)) {
     notFound();
   }
-  // REG-882: le pagine del Portale sono la sezione «Portale» (31/12); i vecchi indirizzi rimandano lì.
-  if (normalizedTab === "sedute") {
-    const v = vista === "candidati" || vista === "pagamenti" ? `/${vista}` : "";
-    redirect(`/${locale}/user/autoscuole/portale${v}`);
-  }
+  // REG-882 piano 023: il Portale non ha più una pagina sua (le sedute stanno in «Nuovo esame»
+  // dell'agenda); il vecchio indirizzo `?tab=sedute` rimanda all'agenda.
+  if (normalizedTab === "sedute") redirect(`/${locale}/user/autoscuole?tab=agenda`);
 
   return <AutoscuoleTabsPage />;
 }
