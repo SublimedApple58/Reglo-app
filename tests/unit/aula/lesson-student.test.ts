@@ -52,7 +52,7 @@ import {
   unlinkQuizFromLesson,
   type AulaTeacher,
 } from "@/lib/aula/lesson-session";
-import { getLessonState, listActivityTokens, studentLessonCode } from "@/lib/aula/lesson-state";
+import { getLessonState, listActivityTokens, nextTopicHistory, studentLessonCode } from "@/lib/aula/lesson-state";
 import { buildTheoryLive } from "@/lib/aula/lesson-live";
 import { appJoinLive, AulaAppError } from "@/lib/aula/live-app";
 import { claimJoinCode, createSession, joinParticipant, joinParticipantAsUser } from "@/lib/aula/live-state";
@@ -560,6 +560,34 @@ describe("quizzesDone (01/01/2027): i risultati dei quiz chiusi nella lezione", 
     expect("quizzesDone" in push).toBe(false);
   });
 
+  it("topics (01/01/2027): due argomenti con un quiz chiuso in mezzo; rev cambia; nelle push manca", async () => {
+    fdb.addTheme({ chapterId: ch3, slug: "curva-pericolosa", title: "Curva pericolosa" });
+    const { code, token, blockId } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch3 }, tick("17:02"));
+    // il tema sul capitolo appena aperto completa lo stesso argomento
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch3, topicSlug: "curva-pericolosa" }, tick("17:03"));
+    const quiz = await quizChiuso(blockId, code, ["q1", "q2"], [true, false], "10");
+    await markLessonQuizSaved(blockId, quiz, tick("17:10", "45"));
+    const prima = await myTheoryLive(null, at("17:11"));
+    if (prima.kind !== "live") throw new Error("live atteso");
+    const ch5 = fdb.addChapter({ chapterNumber: 5, description: "Segnali di obbligo" }).id as string;
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch5 }, tick("17:20"));
+    const dopo = await myTheoryLive(prima.live.rev, at("17:20", "05"));
+    if (dopo.kind !== "live") throw new Error("live atteso: rev cambiato");
+    expect(dopo.live.topics).toEqual([
+      {
+        chapterId: ch3, number: 3, title: "Segnali di pericolo", icon: "chapter-3", source: "live",
+        theme: { slug: "curva-pericolosa", title: "Curva pericolosa" }, startedAt: at("17:02").toISOString(),
+      },
+      { chapterId: ch5, number: 5, title: "Segnali di obbligo", icon: "chapter-5", source: "live", theme: null, startedAt: at("17:20").toISOString() },
+    ]);
+    expect(dopo.live.topic).toMatchObject({ number: 5 });
+    expect(dopo.live.quizzesDone!.map((q) => [q.code, q.correct])).toEqual([[quiz, 2]]);
+    const push = await buildTheoryLive((await getLessonState(code))!);
+    expect("topics" in push).toBe(false);
+  });
+
   it("il quiz ancora aperto non è fra i finiti", async () => {
     const { code, token, blockId } = await openLesson();
     await checkInToLesson(code, token, at("17:00", "10"));
@@ -572,5 +600,29 @@ describe("quizzesDone (01/01/2027): i risultati dei quiz chiusi nella lezione", 
     if (live.kind !== "live") throw new Error("live atteso");
     expect(live.live.quiz?.code).toBe(aperto);
     expect(live.live.quizzesDone!.map((d) => d.code)).toEqual([primo]);
+  });
+});
+
+describe("nextTopicHistory (01/01/2027)", () => {
+  const st = (topicChapterId: string | null, topicThemeSlug: string | null = null, topicSince: number | null = 1) => ({
+    topicChapterId, topicThemeSlug, topicSource: "live" as const, topicSince,
+  });
+  it("capitolo nuovo = argomento nuovo; stesso argomento = niente; tema che completa l'ultimo", () => {
+    let h = nextTopicHistory(null, st("A", null, 10), 10);
+    expect(h).toEqual([{ chapterId: "A", themeSlug: null, source: "live", at: 10 }]);
+    h = nextTopicHistory({ ...st("A", null, 10), topicHistory: h }, st("A", null, 10), 20);
+    expect(h).toHaveLength(1);
+    h = nextTopicHistory({ ...st("A", null, 10), topicHistory: h }, st("A", "t1", 10), 30);
+    expect(h).toEqual([{ chapterId: "A", themeSlug: "t1", source: "live", at: 10 }]);
+    h = nextTopicHistory({ ...st("A", "t1", 10), topicHistory: h }, st("A", "t2", 10), 40);
+    expect(h.map((x) => [x.chapterId, x.themeSlug, x.at])).toEqual([["A", "t1", 10], ["A", "t2", 40]]);
+    h = nextTopicHistory({ ...st("A", "t2", 10), topicHistory: h }, st("B", null, 50), 50);
+    h = nextTopicHistory({ ...st("B", null, 50), topicHistory: h }, st("A", "t1", 60), 60);
+    expect(h.map((x) => x.chapterId)).toEqual(["A", "A", "B", "A"]);
+  });
+  it("stato di prima senza cronologia: parte dall'argomento che aveva; senza argomento resta vuota", () => {
+    expect(nextTopicHistory(st("A", "t1", 5), st("B", null, 9), 9).map((x) => [x.chapterId, x.at])).toEqual([["A", 5], ["B", 9]]);
+    expect(nextTopicHistory(null, st(null, null, null), 1)).toEqual([]);
+    expect(nextTopicHistory({ ...st("A"), topicHistory: [{ chapterId: "A", themeSlug: null, source: "live", at: 1 }] }, st(null, null, null), 2)).toHaveLength(1);
   });
 });
