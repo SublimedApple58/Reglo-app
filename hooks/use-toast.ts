@@ -9,10 +9,17 @@ import type {
 } from "@/components/ui/toast"
 
 const TOAST_LIMIT = 1
-const TOAST_REMOVE_DELAY = 1000000
+// Dopo l'uscita (200 ms) il toast chiuso esce anche dallo stato.
+const TOAST_REMOVE_DELAY = 1000
+
+/** Durata breve (toast v2): conferme 3 s, errori 5 s. */
+export const TOAST_DURATION = 3000
+export const TOAST_ERROR_DURATION = 5000
 
 type ToasterToast = ToastProps & {
   id: string
+  /** Cresce a ogni conferma che sostituisce quella aperta: riavvia il timer e sfuma il testo. */
+  swaps?: number
   title?: React.ReactNode
   description?: React.ReactNode
   action?: ToastActionElement
@@ -143,6 +150,38 @@ function dispatch(action: Action) {
 type Toast = Omit<ToasterToast, "id">
 
 function toast({ ...props }: Toast) {
+  // Conferme di fila: si sostituiscono nello stesso toast, senza impilarsi né
+  // rientrare da capo (cambia solo il testo, in dissolvenza).
+  const current = memoryState.toasts.find((t) => t.open)
+  if (current) {
+    const id = current.id
+    const pending = toastTimeouts.get(id)
+    if (pending) {
+      clearTimeout(pending)
+      toastTimeouts.delete(id)
+    }
+    dispatch({
+      type: "UPDATE_TOAST",
+      toast: {
+        // via i campi del toast precedente che il nuovo non ha
+        title: undefined,
+        description: undefined,
+        action: undefined,
+        variant: undefined,
+        duration: undefined,
+        ...props,
+        id,
+        open: true,
+        swaps: (current.swaps ?? 0) + 1,
+      },
+    })
+    return {
+      id,
+      dismiss: () => dispatch({ type: "DISMISS_TOAST", toastId: id }),
+      update: (next: ToasterToast) => dispatch({ type: "UPDATE_TOAST", toast: { ...next, id } }),
+    }
+  }
+
   const id = genId()
 
   const update = (props: ToasterToast) =>
@@ -157,6 +196,7 @@ function toast({ ...props }: Toast) {
     toast: {
       ...props,
       id,
+      swaps: 0,
       open: true,
       onOpenChange: (open) => {
         if (!open) dismiss()

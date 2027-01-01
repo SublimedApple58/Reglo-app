@@ -50,6 +50,7 @@ import {
   LOCKED_FEATURES,
   type LockedFeatureKey,
 } from "./locked-features";
+import { isToastTarget } from "@/lib/ui/toast-guard";
 
 const PADLOCK_SIZE = 15;
 
@@ -167,7 +168,7 @@ export function LockedMenuItem({
     };
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (panelRef.current?.contains(target) || ref.current?.contains(target)) return;
+      if (panelRef.current?.contains(target) || ref.current?.contains(target) || isToastTarget(target)) return;
       close();
     };
     document.addEventListener("keydown", onKey);

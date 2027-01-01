@@ -4,6 +4,7 @@ import * as React from "react"
 import { Drawer as DrawerPrimitive } from "vaul"
 
 import { cn } from "@/lib/utils"
+import { guardToastOutside } from "@/lib/ui/toast-guard";
 
 function Drawer({
   ...props
@@ -48,6 +49,8 @@ function DrawerOverlay({
 function DrawerContent({
   className,
   children,
+  onPointerDownOutside,
+  onInteractOutside,
   ...props
 }: React.ComponentProps<typeof DrawerPrimitive.Content>) {
   return (
@@ -64,8 +67,9 @@ function DrawerContent({
           className
         )}
         {...props}
+        onPointerDownOutside={guardToastOutside(onPointerDownOutside)}
+        onInteractOutside={guardToastOutside(onInteractOutside)}
       >
-        
         {children}
       </DrawerPrimitive.Content>
     </DrawerPortal>
