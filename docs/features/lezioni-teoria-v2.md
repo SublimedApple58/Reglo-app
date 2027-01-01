@@ -127,6 +127,18 @@ perché non ha un account. L'ordine viene da `AulaParticipant.joinedAt` (dal 31/
 è cambiato. Fuori dal quiz `quiz` è `null`. Nelle push non c'è un lettore: `participants` è null, `joined` conta tutti
 e `rev` resta quello della lezione.
 
+**Quiz finiti (01/01/2027, additivo).** Stesse due risposte (solo con un lettore, mai nelle push): `quizzesDone:
+[{ code, startedAt, endedAt, questionCount, correct, skipped?, topicTitle, answers: [{ number, question, given,
+correct, image }] | null }]`, in ordine di inizio. Vengono dalle `QuizSession` `mode: "AULA"` di chi legge con il
+`blockId` della lezione (salvate alla chiusura da `saveAulaResultsToHistory`), anche se l'allievo non era nella pagina.
+Il codice del quiz non sta nel DB: la lezione tiene in Redis `LessonState.quizLinks` (`linkQuizToLesson`:
+`{ code, createdAt, questionCount }`), e `createdAt` coincide con `QuizSession.startedAt`. Così il quiz chiuso tiene lo
+stesso `code` che aveva `quiz.code` da aperto (una sessione senza abbinamento usa il suo id). A salvataggio finito
+`endAndSave` → `scheduleAulaHistorySave(code, onSaved)` → `markLessonQuizSaved` segna il link `saved` e fa salire `rev`:
+l'app rilegge subito. Un quiz salvato a cui l'allievo non ha risposto arriva con `correct: null, skipped: true,
+answers: null`. Il DB si legge solo se la lezione ha almeno un quiz `saved` (il polling resta leggero). Con «Termina»
+la lezione si chiude e `theory-live` non la restituisce più.
+
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
 `DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,
