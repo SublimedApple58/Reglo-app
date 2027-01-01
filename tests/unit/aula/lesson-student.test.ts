@@ -506,6 +506,8 @@ describe("quizzesDone (01/01/2027): i risultati dei quiz chiusi nella lezione", 
     (fdb.db as Record<string, unknown>).quizQuestion = {
       findMany: async ({ where }: { where: { id: { in: string[] } } }) => questions.filter((q) => where.id.in.includes(q.id as string)),
     };
+    const topic = (fdb.db as unknown as Record<string, Record<string, unknown>>).quizTheoryTopic;
+    topic.findMany = async () => [];
     questions = [];
     questions.push(
       { id: "q1", questionText: "Il segnale indica una curva pericolosa a destra", correctAnswer: true, imageKey: "quiz/q1.png" },

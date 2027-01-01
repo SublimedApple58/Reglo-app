@@ -117,9 +117,7 @@ export function createFakeLessonDb() {
     quizTheoryTopic: {
       findUnique: async ({ where }: { where: { chapterId_slug: Row } }) =>
         themes.find((t) => matches(t, where.chapterId_slug)) ?? null,
-      findMany: async ({ where }: { where: Row }) => themes.filter((t) => matches(t, where)),
     },
-
     quizSession: {
       findMany: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)),
       count: async ({ where }: { where: Row }) => quizSessions.filter((q) => matches(q, where)).length,
