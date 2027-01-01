@@ -994,7 +994,15 @@ export async function linkQuizToLesson(
   now = new Date(),
 ): Promise<void> {
   const t = now.getTime();
-  const patch: Partial<LessonState> = { quizCode };
+  const [quiz, current] = await Promise.all([getSession(quizCode), getLessonState(lesson.code)]);
+  const links = (current ?? lesson).quizLinks ?? [];
+  const patch: Partial<LessonState> = {
+    quizCode,
+    quizLinks: [
+      ...links.filter((l) => l.code !== quizCode),
+      { code: quizCode, createdAt: quiz?.createdAt ?? t, questionCount: quiz?.questionIds.length ?? 0 },
+    ],
+  };
   if (chapterId) {
     await markChapterOpened(lesson.code, chapterId, t, lessonTtlSeconds(lesson, t));
     if (lesson.topicSource !== "chosen" && lesson.topicChapterId !== chapterId) {
@@ -1017,6 +1025,30 @@ export async function unlinkQuizFromLesson(blockId: string, quizCode: string, no
     notifyLessonChanged(code);
   } catch (error) {
     console.error("[aula-lesson] scollegamento del quiz non riuscito", error);
+  }
+}
+
+/**
+ * Risultati del quiz chiuso salvati nello storico (dopo `scheduleAulaHistorySave`): il quiz diventa «fatto» in
+ * `quizzesDone` e sale `rev`, così l'app rilegge subito e apre il risultato.
+ */
+export async function markLessonQuizSaved(blockId: string, quizCode: string, now = new Date()): Promise<void> {
+  try {
+    const code = await blockLessonCode(blockId);
+    if (!code) return;
+    const state = await getLessonState(code);
+    if (!state || state.status !== "RUNNING") return;
+    const links = state.quizLinks ?? [];
+    if (!links.some((l) => l.code === quizCode)) return;
+    const t = now.getTime();
+    await patchLessonState(
+      code,
+      { quizLinks: links.map((l) => (l.code === quizCode ? { ...l, endedAt: l.endedAt ?? t, saved: true } : l)) },
+      t,
+    );
+    notifyLessonChanged(code);
+  } catch (error) {
+    console.error("[aula-lesson] quiz salvato non segnato nella lezione", error);
   }
 }
 

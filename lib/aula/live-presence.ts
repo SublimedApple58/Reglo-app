@@ -10,6 +10,10 @@ import type { AulaLiveMode, AulaLiveStatus } from "@/lib/aula/live-state";
  * - "wait" (arancione): non ha ancora risposto alla domanda che conta
  *   (una alla volta: quella aperta; tutte insieme: la domanda minima).
  * - "ok" (verde): ha risposto, o è in attesa che il quiz parta.
+ *
+ * Chi ha risposto a tutte le domande non è mai «away» (01/01/2027): ha finito, anche se poi
+ * esce dalla pagina e il telefono smette di battere. Vale in tutte e due le modalità
+ * (in «una alla volta» solo dopo la risposta all'ultima domanda). La riga ha `done: true`.
  */
 
 /** Oltre questo silenzio del telefono l'allievo è fuori (iOS a volte non manda il beacon). */
@@ -23,6 +27,8 @@ export type LivePresenceRow = {
   state: PresenceState;
   /** Tutte insieme: indice (da 0) della prima domanda senza risposta; null se ha finito. */
   at: number | null;
+  /** Ha risposto a tutte le domande del quiz (tutte e due le modalità): «ha finito», mai rosso. */
+  done: boolean;
 };
 
 export type PresenceInput = {
@@ -31,7 +37,7 @@ export type PresenceInput = {
   questionIds: string[];
   currentQuestionId: string | null;
   participants: { participantId: string; name: string }[];
-  /** questionId → participantId → risposta. Basta la domanda corrente in «una alla volta». */
+  /** questionId → participantId → risposta, per tutte le domande (serve a sapere chi ha finito). */
   answers: Record<string, Record<string, boolean>>;
   seen: Record<string, number>;
   away: Record<string, boolean>;
@@ -45,9 +51,11 @@ export function quizIsOver(status: AulaLiveStatus) {
 
 export function isAway(
   participantId: string,
-  input: Pick<PresenceInput, "seen" | "away" | "now" | "status">,
+  input: Pick<PresenceInput, "seen" | "away" | "now" | "status" | "questionIds" | "answers">,
 ) {
   if (quizIsOver(input.status)) return false;
+  // Ha finito: non è uscito, anche se il telefono tace o ha lasciato la pagina.
+  if (hasFinished(participantId, input.questionIds, input.answers)) return false;
   if (input.away[participantId]) return true;
   const last = input.seen[participantId];
   // Nessun battito ancora (appena entrato): presente.
@@ -67,6 +75,15 @@ export function firstUnanswered(
   return i === -1 ? null : i;
 }
 
+/** Ha risposto a tutte le domande (un quiz senza domande non è «finito» da nessuno). */
+export function hasFinished(
+  participantId: string,
+  questionIds: string[],
+  answers: PresenceInput["answers"],
+) {
+  return questionIds.length > 0 && firstUnanswered(participantId, questionIds, answers) === null;
+}
+
 export function computePresence(input: PresenceInput): {
   participants: LivePresenceRow[];
   /** Tutte insieme, in svolgimento: la domanda più indietro fra i presenti; null se hanno finito tutti. */
@@ -78,6 +95,7 @@ export function computePresence(input: PresenceInput): {
       id: p.participantId,
       name: p.name,
       away: isAway(p.participantId, input),
+      done: hasFinished(p.participantId, input.questionIds, input.answers),
       at: examRunning ? firstUnanswered(p.participantId, input.questionIds, input.answers) : null,
     }))
     .sort((a, b) => a.name.localeCompare(b.name, "it"));
@@ -103,7 +121,7 @@ export function computePresence(input: PresenceInput): {
     else if (examRunning) state = p.at !== null && p.at === minQuestionIndex ? "wait" : "ok";
     else if (input.mode === "LIVE" && input.currentQuestionId && (input.status === "QUESTION_OPEN" || input.status === "QUESTION_REVEALED"))
       state = has(liveQuestion, p.id) ? "ok" : "wait";
-    return { name: p.name, state, at: p.at };
+    return { name: p.name, state, at: p.at, done: p.done };
   });
 
   return { participants, minQuestionIndex };

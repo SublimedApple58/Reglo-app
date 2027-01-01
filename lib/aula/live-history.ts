@@ -122,10 +122,16 @@ async function saveOne(
   }, { timeout: 20_000 });
 }
 
-/** Dopo la risposta al docente: la console non aspetta il salvataggio. Un errore si scrive nei log e basta. */
-export function scheduleAulaHistorySave(code: string) {
+/**
+ * Dopo la risposta al docente: la console non aspetta il salvataggio. Un errore si scrive nei log e basta.
+ * `onSaved` (lezioni v2): a salvataggio finito, il quiz passa fra i `quizzesDone` della lezione.
+ */
+export function scheduleAulaHistorySave(code: string, onSaved?: () => Promise<void>) {
+  // `onSaved` solo se il salvataggio non è fallito (anche quando era già fatto: «tutte insieme» salva alla correzione).
   const run = () =>
-    saveAulaResultsToHistory(code).catch((error) => console.error("[aula-history]", code, error));
+    saveAulaResultsToHistory(code)
+      .then(() => onSaved?.())
+      .catch((error) => console.error("[aula-history]", code, error));
   try {
     after(run);
   } catch {

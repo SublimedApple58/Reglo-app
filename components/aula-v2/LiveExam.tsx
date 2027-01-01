@@ -278,7 +278,7 @@ function PresenceList({
           key={r.name}
           name={r.name}
           state={r.state}
-          meta={!showAt || r.state === "away" ? "" : r.at === null ? "ha finito" : `alla ${r.at + 1}`}
+          meta={r.done ? "ha finito" : !showAt || r.state === "away" ? "" : r.at === null ? "ha finito" : `alla ${r.at + 1}`}
           mark={marks ? (r.state === "away" ? null : (marks.get(r.name) ?? null)) : undefined}
         />
       ))}

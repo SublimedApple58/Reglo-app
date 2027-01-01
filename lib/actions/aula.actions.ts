@@ -35,7 +35,7 @@ import {
   setReviewQuestion,
   startExam,
 } from "@/lib/aula/live-state";
-import { linkQuizToLesson, teacherRunningLesson, unlinkQuizFromLesson } from "@/lib/aula/lesson-session";
+import { linkQuizToLesson, markLessonQuizSaved, teacherRunningLesson, unlinkQuizFromLesson } from "@/lib/aula/lesson-session";
 
 /**
  * Reglo Aula — server actions (console docente).
@@ -224,8 +224,9 @@ export async function createAulaTheoryLiveSession(
 /** Chiude il quiz e, dopo la risposta, salva i risultati degli allievi entrati dall'app (piano 010). */
 async function endAndSave(code: string) {
   const state = await endSession(code);
-  scheduleAulaHistorySave(code);
-  if (state.blockId) await unlinkQuizFromLesson(state.blockId, code);
+  const blockId = state.blockId;
+  scheduleAulaHistorySave(code, blockId ? () => markLessonQuizSaved(blockId, code) : undefined);
+  if (blockId) await unlinkQuizFromLesson(blockId, code);
   return state;
 }
 

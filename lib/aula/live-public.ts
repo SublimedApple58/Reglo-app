@@ -341,11 +341,17 @@ async function buildLiveModeSnapshot(
     summary: session.status === "ENDED" ? await buildSummary(code, session, participants, !participantId) : null,
     status: session.status,
     mode: "LIVE",
+    // Chi ha risposto anche all'ultima domanda ha finito e non va in rosso: solo con l'ultima aperta servono
+    // tutte le risposte (prima nessuno può aver finito). Il telefono non riceve la lista: niente letture in più.
     ...(await presenceFor(
       code,
       session,
       participants,
-      question && currentAnswers ? { [question.id]: currentAnswers } : {},
+      !participantId && question && session.questionIds[session.questionIds.length - 1] === question.id
+        ? { ...(await getAllAnswers(code, session.questionIds.slice(0, -1))), [question.id]: currentAnswers ?? {} }
+        : question && currentAnswers
+          ? { [question.id]: currentAnswers }
+          : {},
       participantId,
     )),
     totalQuestions: session.questionIds.length,

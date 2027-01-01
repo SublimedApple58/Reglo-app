@@ -68,8 +68,22 @@ export type LessonState = {
   endsAt: number;
   plannedEndsAt: number;
   quizCode: string | null;
+  /**
+   * I quiz nati nella lezione (01/01/2027, facoltativo: gli stati di prima non l'hanno). `createdAt` = `startedAt`
+   * delle `QuizSession` salvate alla chiusura: così il quiz finito tiene lo stesso `code` che aveva da aperto.
+   * `saved`: i risultati sono nello storico (da lì in poi chi non ha risposto risulta «non fatto»).
+   */
+  quizLinks?: LessonQuizLink[];
   endedAt: number | null;
   rev: number;
+};
+
+export type LessonQuizLink = {
+  code: string;
+  createdAt: number;
+  questionCount: number;
+  endedAt?: number;
+  saved?: boolean;
 };
 
 export type PresentStudent = { userId: string; name: string; at: number };
