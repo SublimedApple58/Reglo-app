@@ -173,6 +173,11 @@ export type TheoryLive = {
   startedAt: string;
   endsAt: string;
   topic: TheoryLiveTopic | null;
+  /**
+   * Tutti gli argomenti della lezione, in ordine (01/01/2027, additivo): stessi campi di `topic` più `startedAt`.
+   * L'ultimo è quello di adesso. Solo con un lettore (come `quizzesDone`): nelle push manca.
+   */
+  topics?: TheoryLiveTopicItem[] | null;
   /** `joined` (dal 29/12, facoltativo per il mobile): quanti sono già nel quiz aperto. */
   /** `questionCount` (dal 30/12, additivo): quante domande ha il quiz. */
   /**
@@ -197,6 +202,34 @@ export type TheoryLive = {
   /** Cambia a ogni cambio di argomento, fine, quiz o stato: `?rev=` risponde 204 se è uguale. */
   rev: string;
 };
+
+export type TheoryLiveTopicItem = TheoryLiveTopic & { startedAt: string };
+
+/** La cronologia degli argomenti (`LessonState.topicHistory`) nella forma di `topic`. */
+async function topicsOf(state: LessonState): Promise<TheoryLiveTopicItem[]> {
+  const history = state.topicHistory?.length
+    ? state.topicHistory
+    : state.topicChapterId
+      ? [{ chapterId: state.topicChapterId, themeSlug: state.topicThemeSlug ?? null, source: state.topicSource ?? "live", at: state.topicSince ?? state.startedAt }]
+      : [];
+  const items = await Promise.all(
+    history.map(async (h) => {
+      const chapter = await chapterById(h.chapterId);
+      if (!chapter) return null;
+      const theme = h.themeSlug ? await themeBySlug(h.chapterId, h.themeSlug).catch(() => null) : null;
+      return {
+        chapterId: chapter.id,
+        number: chapter.number,
+        title: chapter.title,
+        icon: chapterIconName(chapter.number),
+        source: h.source,
+        theme,
+        startedAt: new Date(h.at).toISOString(),
+      } satisfies TheoryLiveTopicItem;
+    }),
+  );
+  return items.filter((t): t is TheoryLiveTopicItem => t !== null);
+}
 
 export type TheoryLiveQuizDoneAnswer = {
   /** 1-based, in ordine di domanda. */
@@ -319,7 +352,7 @@ export const theoryLiveRev = (state: Pick<LessonState, "code" | "rev">) => `${st
 
 /** `viewerUserId`: l'allievo che legge (escluso dai compagni del quiz). Assente nelle push. */
 export async function buildTheoryLive(state: LessonState, viewerUserId?: string): Promise<TheoryLive> {
-  const [chapter, theme, quiz, instructor, companions, quizzesDone] = await Promise.all([
+  const [chapter, theme, quiz, instructor, companions, quizzesDone, topics] = await Promise.all([
     state.topicChapterId ? chapterById(state.topicChapterId) : Promise.resolve(null),
     state.topicChapterId && state.topicThemeSlug
       ? themeBySlug(state.topicChapterId, state.topicThemeSlug).catch(() => null)
@@ -336,6 +369,12 @@ export async function buildTheoryLive(state: LessonState, viewerUserId?: string)
     viewerUserId
       ? quizzesDoneFor(state, viewerUserId).catch((error) => {
           console.error("[aula-lesson] quiz finiti non letti", error);
+          return null;
+        })
+      : Promise.resolve(undefined),
+    viewerUserId
+      ? topicsOf(state).catch((error) => {
+          console.error("[aula-lesson] argomenti della lezione non letti", error);
           return null;
         })
       : Promise.resolve(undefined),
@@ -358,6 +397,7 @@ export async function buildTheoryLive(state: LessonState, viewerUserId?: string)
     startedAt: new Date(state.startedAt).toISOString(),
     endsAt: new Date(state.endsAt).toISOString(),
     topic,
+    ...(topics !== undefined ? { topics } : {}),
     quiz:
       quiz && state.quizCode
         ? {

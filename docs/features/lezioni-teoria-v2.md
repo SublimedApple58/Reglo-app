@@ -139,6 +139,15 @@ l'app rilegge subito. Un quiz salvato a cui l'allievo non ha risposto arriva con
 answers: null`. Il DB si legge solo se la lezione ha almeno un quiz `saved` (il polling resta leggero). Con «Termina»
 la lezione si chiude e `theory-live` non la restituisce più.
 
+**Cronologia degli argomenti (01/01/2027, additivo).** Stesse due risposte (solo con un lettore, mai nelle push):
+`topics: [{ chapterId, number, title, icon, source, theme, startedAt }]`, cioè gli argomenti trattati in ordine, nella
+forma di `topic` più `startedAt` (la forma che l'app legge già, `lessonTopics` in `lessonLiveModel.ts`). L'ultimo è
+`topic`. Li tiene `LessonState.topicHistory` (Redis), aggiornata da `nextTopicHistory` in `createLessonState` e
+`patchLessonState`. Un cambio di capitolo o di tema aggiunge un argomento. Il tema che arriva sul capitolo appena
+aperto, ancora senza tema, completa l'ultimo argomento invece di aggiungerne uno. Tornare a un argomento di prima ne
+aggiunge uno nuovo. Gli stati nati prima partono dall'argomento che avevano. Ogni cambio di argomento fa già salire
+`rev`.
+
 ## Invii
 Su staging push (Expo) e Live Activity (APNs) partono dal 29/12/2026 (`pushSendsDisabled()` segue solo
 `DISABLE_EXTERNAL_SENDS=1`); mail, SMS, WhatsApp, voce, fatture e Slack restano chiusi da `externalSendsDisabled()`,

@@ -74,9 +74,60 @@ export type LessonState = {
    * `saved`: i risultati sono nello storico (da lì in poi chi non ha risposto risulta «non fatto»).
    */
   quizLinks?: LessonQuizLink[];
+  /** Gli argomenti trattati, in ordine (01/01/2027, facoltativo): `nextTopicHistory` a ogni scrittura. */
+  topicHistory?: LessonTopicEntry[];
   endedAt: number | null;
   rev: number;
 };
+
+/**
+ * Un argomento trattato nella lezione (01/01/2027): capitolo, tema e da quando. `LessonState.topicHistory` li tiene in
+ * ordine, così `theory-live` manda tutto il percorso (`topics`) e non solo l'argomento di adesso.
+ */
+export type LessonTopicEntry = {
+  chapterId: string;
+  themeSlug: string | null;
+  source: TopicSource;
+  at: number;
+};
+
+/**
+ * La cronologia dopo un cambio (pura): un argomento nuovo se cambia capitolo o tema; il tema che arriva sul capitolo
+ * appena aperto (ancora senza tema) completa l'ultimo, senza aggiungerne uno; senza argomento non si aggiunge niente.
+ * Gli stati nati prima non hanno cronologia: parte dall'argomento che avevano.
+ */
+export function nextTopicHistory(
+  before: Pick<LessonState, "topicChapterId" | "topicThemeSlug" | "topicSource" | "topicSince" | "topicHistory"> | null,
+  after: Pick<LessonState, "topicChapterId" | "topicThemeSlug" | "topicSource" | "topicSince">,
+  now: number,
+): LessonTopicEntry[] {
+  const history: LessonTopicEntry[] = [...(before?.topicHistory ?? [])];
+  if (!history.length && before?.topicChapterId) {
+    history.push({
+      chapterId: before.topicChapterId,
+      themeSlug: before.topicThemeSlug ?? null,
+      source: before.topicSource ?? "live",
+      at: before.topicSince ?? now,
+    });
+  }
+  if (!after.topicChapterId) return history;
+  const theme = after.topicThemeSlug ?? null;
+  const last = history[history.length - 1];
+  if (last && last.chapterId === after.topicChapterId) {
+    if (last.themeSlug === theme || theme === null) return history;
+    if (last.themeSlug === null) {
+      history[history.length - 1] = { ...last, themeSlug: theme };
+      return history;
+    }
+  }
+  history.push({
+    chapterId: after.topicChapterId,
+    themeSlug: theme,
+    source: after.topicSource ?? "live",
+    at: last && last.chapterId === after.topicChapterId ? now : (after.topicSince ?? now),
+  });
+  return history;
+}
 
 export type LessonQuizLink = {
   code: string;
@@ -214,7 +265,8 @@ export async function releaseBlock(blockId: string, code: string): Promise<void>
 export async function createLessonState(input: Omit<LessonState, "status" | "rev" | "endedAt" | "quizCode">, now: number) {
   const redis = redisOrThrow();
   const rev = await redis.incr(k.rev(input.code));
-  const state: LessonState = { ...input, status: "RUNNING", quizCode: null, endedAt: null, rev };
+  const base: LessonState = { ...input, status: "RUNNING", quizCode: null, endedAt: null, rev };
+  const state: LessonState = { ...base, topicHistory: nextTopicHistory(null, base, now) };
   const ttl = lessonTtlSeconds(state, now);
   await Promise.all([
     redis.set(k.state(input.code), state, { ex: ttl }),
@@ -300,6 +352,7 @@ export async function patchLessonState(
   ) {
     next.topicThemeSlug = null;
   }
+  next.topicHistory = nextTopicHistory(current, next, now);
   const ttl = lessonTtlSeconds(next, now);
   await redis.set(k.state(code), next, { ex: ttl });
   await refreshTtl(code, next, ttl);
