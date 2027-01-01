@@ -29,6 +29,7 @@ import { createPortal } from "react-dom";
 
 import { ATTIVA_REGLO_URL } from "./locked-features";
 import { cn } from "@/lib/utils";
+import { isToastTarget } from "@/lib/ui/toast-guard";
 
 const NERO = "#222222";
 const TIP_WIDTH = 300;
@@ -376,7 +377,7 @@ export function LockedToolbarTip({
     };
     const onPointerDown = (event: PointerEvent) => {
       const target = event.target as Node;
-      if (panelRef.current?.contains(target) || ref.current?.contains(target)) return;
+      if (panelRef.current?.contains(target) || ref.current?.contains(target) || isToastTarget(target)) return;
       close();
     };
     document.addEventListener("keydown", onKey);

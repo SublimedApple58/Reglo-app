@@ -10,6 +10,7 @@ import a from "./aula.module.css";
 import { AulaBase, useAulaBase } from "./base";
 import { LessonPill } from "./lesson/LessonPill";
 import l from "./lesson/lesson.module.css";
+import { isToastTarget } from "@/lib/ui/toast-guard";
 
 /**
  * Reglo Aula v2 (REG-978, piano 006). Stessa famiglia della sala quiz:
@@ -109,7 +110,7 @@ export function MoreMenu({
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+      if (!ref.current?.contains(e.target as Node) && !isToastTarget(e.target)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("pointerdown", onDown);
