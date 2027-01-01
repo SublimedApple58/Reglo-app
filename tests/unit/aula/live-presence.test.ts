@@ -132,3 +132,54 @@ describe("REG-982 presenza: una alla volta", () => {
     expect(n.Marco.state).toBe("away");
   });
 });
+
+describe("01/01/2027 chi ha finito non è mai «fuori»", () => {
+  const tutte = { q1: { "p-marco": true }, q2: { "p-marco": false }, q3: { "p-marco": true } };
+  const muto = { "p-marco": NOW - 10_000, "p-alessia": NOW, "p-davide": NOW };
+
+  it("tutte insieme: ha finito + telefono muto da 10 s = non away, «ha finito»", () => {
+    const r = computePresence(exam({ answers: tutte, seen: muto }));
+    const m = byName(r).Marco;
+    expect(m.state).toBe("ok");
+    expect(m.done).toBe(true);
+    expect(m.at).toBeNull();
+  });
+
+  it("tutte insieme: ha finito + away:true = non away, e non frena la minima", () => {
+    const r = computePresence(exam({ answers: tutte, away: { "p-marco": true } }));
+    expect(byName(r).Marco.state).toBe("ok");
+    expect(byName(r).Marco.done).toBe(true);
+    expect(r.minQuestionIndex).toBe(0);
+  });
+
+  it("tutte insieme: a metà quiz chi esce resta rosso", () => {
+    const r = computePresence(exam({ answers: { q1: { "p-davide": true } }, away: { "p-davide": true } }));
+    expect(byName(r).Davide.state).toBe("away");
+    expect(byName(r).Davide.done).toBe(false);
+  });
+
+  const last = (over: Partial<PresenceInput> = {}): PresenceInput =>
+    exam({ mode: "LIVE", status: "QUESTION_OPEN", currentQuestionId: "q3", ...over });
+
+  it("una alla volta: risposto all'ultima + telefono muto da 10 s = non away", () => {
+    const r = computePresence(last({ answers: tutte, seen: muto }));
+    expect(byName(r).Marco.state).toBe("ok");
+    expect(byName(r).Marco.done).toBe(true);
+  });
+
+  it("una alla volta: risposto all'ultima + away:true = non away (anche dopo lo svelamento)", () => {
+    for (const status of ["QUESTION_OPEN", "QUESTION_REVEALED"] as const) {
+      const r = computePresence(last({ status, answers: tutte, away: { "p-marco": true } }));
+      expect(byName(r).Marco.state).toBe("ok");
+      expect(byName(r).Marco.done).toBe(true);
+    }
+  });
+
+  it("una alla volta: chi esce fra una domanda e l'altra resta rosso", () => {
+    const r = computePresence(
+      last({ currentQuestionId: "q2", answers: { q1: { "p-marco": true }, q2: { "p-marco": true } }, away: { "p-marco": true } }),
+    );
+    expect(byName(r).Marco.state).toBe("away");
+    expect(byName(r).Marco.done).toBe(false);
+  });
+});

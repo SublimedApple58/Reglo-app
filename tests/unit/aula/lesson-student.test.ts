@@ -44,6 +44,7 @@ import {
 } from "@/lib/aula/lesson-student";
 import {
   linkQuizToLesson,
+  markLessonQuizSaved,
   signalLessonChapter,
   startAgendaLesson,
   startLessonNow,
@@ -52,6 +53,7 @@ import {
   type AulaTeacher,
 } from "@/lib/aula/lesson-session";
 import { getLessonState, listActivityTokens, studentLessonCode } from "@/lib/aula/lesson-state";
+import { buildTheoryLive } from "@/lib/aula/lesson-live";
 import { appJoinLive, AulaAppError } from "@/lib/aula/live-app";
 import { claimJoinCode, createSession, joinParticipant, joinParticipantAsUser } from "@/lib/aula/live-state";
 import { pickWeakChapters } from "@/lib/autoscuole/theory-attendance";
@@ -475,5 +477,98 @@ describe("check-in col codice (al posto del QR)", () => {
     const { code } = await openLesson();
     membership.studentPhase = "PRATICA";
     await expectAppError(checkInWithPin(pinAt(code, at("17:00", "10")), at("17:00", "10")), "NOT_IN_THEORY");
+  });
+});
+
+describe("quizzesDone (01/01/2027): i risultati dei quiz chiusi nella lezione", () => {
+  /** Quiz legato alla lezione, poi chiuso dal docente; `answers` = risposte di s1 salvate nello storico (null = non ha risposto). */
+  async function quizChiuso(blockId: string, code: string, ids: string[], answers: (boolean | null)[] | null, minute: string) {
+    const quizCode = await claimJoinCode("quiz");
+    await createSession({ code: quizCode, lessonId: null, companyId: COMPANY, chapterId: ch3, blockId, teacherId: "u-luca", mode: "EXAM", questionIds: ids, now: Date.now() });
+    await linkQuizToLesson((await getLessonState(code))!, quizCode, ch3, tick(`17:${minute}`));
+    const createdAt = (await getLessonState(code))!.quizLinks!.find((l) => l.code === quizCode)!.createdAt;
+    await unlinkQuizFromLesson(blockId, quizCode, tick(`17:${minute}`, "30"));
+    if (answers) {
+      const given = ids.map((questionId, i) => ({ questionId, studentAnswer: answers[i] })).filter((a) => a.studentAnswer !== null);
+      const correct = given.filter((a) => a.studentAnswer === questions.find((q) => q.id === a.questionId)!.correctAnswer).length;
+      fdb.quizSessions.push({
+        id: `qs-${quizCode}`, companyId: COMPANY, studentId: "s1", mode: "AULA", blockId, status: "completed",
+        topicId: null, chapterId: ch3, questionIds: ids, totalQuestions: ids.length, correctCount: correct,
+        startedAt: new Date(createdAt), completedAt: at(`17:${minute}`, "31"), answers: given,
+      });
+    }
+    return quizCode;
+  }
+
+  let questions: Record<string, unknown>[] = [];
+  beforeEach(() => {
+    // Solo qui: nel DB finto condiviso `quizQuestion` farebbe entrare altri percorsi (groupBy) negli altri test.
+    (fdb.db as Record<string, unknown>).quizQuestion = {
+      findMany: async ({ where }: { where: { id: { in: string[] } } }) => questions.filter((q) => where.id.in.includes(q.id as string)),
+    };
+    questions = [];
+    questions.push(
+      { id: "q1", questionText: "Il segnale indica una curva pericolosa a destra", correctAnswer: true, imageKey: "quiz/q1.png" },
+      { id: "q2", questionText: "Si può sorpassare in curva", correctAnswer: false, imageKey: null },
+      { id: "q3", questionText: "Il triangolo va messo a 50 m", correctAnswer: true, imageKey: null },
+    );
+  });
+
+  it("chiuso dal docente: stesso code, voto e risposte in ordine; sale rev; chi non ha risposto = non fatto", async () => {
+    const { code, token, blockId } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+
+    const primo = await quizChiuso(blockId, code, ["q1", "q2", "q3"], [true, true, null], "10");
+    // Chiuso ma non ancora salvato: niente quiz finiti (nessuna lettura del DB).
+    const prima = await myTheoryLive(null, at("17:10", "40"));
+    if (prima.kind !== "live") throw new Error("live atteso");
+    expect(prima.live.quiz).toBeNull();
+    expect(prima.live.quizzesDone).toEqual([]);
+
+    await markLessonQuizSaved(blockId, primo, tick("17:10", "45"));
+    expect((await myTheoryLive(prima.live.rev, at("17:10", "50"))).kind).toBe("live"); // rev cambiato: niente 204
+    const dopo = await myTheoryLive(null, at("17:10", "50"));
+    if (dopo.kind !== "live") throw new Error("live atteso");
+    expect(dopo.live.quizzesDone).toHaveLength(1);
+    const q = dopo.live.quizzesDone![0];
+    expect(q).toMatchObject({ code: primo, questionCount: 3, correct: 1, topicTitle: "Segnali di pericolo" });
+    expect(q.skipped).toBeUndefined();
+    expect(q.answers).toEqual([
+      { number: 1, question: "Il segnale indica una curva pericolosa a destra", given: true, correct: true, image: null }, // senza R2 nei test la firma non riesce
+      { number: 2, question: "Si può sorpassare in curva", given: true, correct: false, image: null },
+      { number: 3, question: "Il triangolo va messo a 50 m", given: null, correct: true, image: null },
+    ]);
+    expect(Date.parse(q.startedAt)).toBeLessThan(Date.parse(q.endedAt));
+
+    // Secondo quiz: s1 non ha risposto a niente.
+    const secondo = await quizChiuso(blockId, code, ["q2"], null, "20");
+    await markLessonQuizSaved(blockId, secondo, tick("17:20", "45"));
+    const due = await myTheoryLive(null, at("17:20", "50"));
+    if (due.kind !== "live") throw new Error("live atteso");
+    expect(due.live.quizzesDone!.map((d) => [d.code, d.correct, d.skipped ?? false])).toEqual([
+      [primo, 1, false],
+      [secondo, null, true],
+    ]);
+    expect(due.live.quizzesDone![1]).toMatchObject({ questionCount: 1, answers: null });
+    const endedAt = Date.parse(due.live.quizzesDone![1].endedAt);
+    expect(endedAt).toBe(at("17:20", "45").getTime());
+
+    // Nelle push (nessun lettore) il campo manca.
+    const push = await buildTheoryLive((await getLessonState(code))!);
+    expect("quizzesDone" in push).toBe(false);
+  });
+
+  it("il quiz ancora aperto non è fra i finiti", async () => {
+    const { code, token, blockId } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    const primo = await quizChiuso(blockId, code, ["q1"], [true], "10");
+    await markLessonQuizSaved(blockId, primo, tick("17:10", "45"));
+    const aperto = await claimJoinCode("quiz");
+    await createSession({ code: aperto, lessonId: null, companyId: COMPANY, chapterId: ch3, blockId, teacherId: "u-luca", mode: "LIVE", questionIds: ["q2"], now: Date.now() });
+    await linkQuizToLesson((await getLessonState(code))!, aperto, ch3, tick("17:15"));
+    const live = await myTheoryLive(null, at("17:15", "05"));
+    if (live.kind !== "live") throw new Error("live atteso");
+    expect(live.live.quiz?.code).toBe(aperto);
+    expect(live.live.quizzesDone!.map((d) => d.code)).toEqual([primo]);
   });
 });

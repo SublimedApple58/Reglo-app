@@ -189,15 +189,137 @@ export type TheoryLive = {
   } | null;
   /** `id` e `avatarUrl` dal 30/12 (additivi). */
   instructor: TheoryLiveInstructor | null;
+  /**
+   * I quiz finiti della lezione con i risultati di chi legge (01/01/2027, additivo). Solo con un lettore
+   * (`GET /me/theory-live`, check-in): nelle push manca. Il quiz appena chiuso ha lo stesso `code` di `quiz.code`.
+   */
+  quizzesDone?: TheoryLiveQuizDone[] | null;
   /** Cambia a ogni cambio di argomento, fine, quiz o stato: `?rev=` risponde 204 se è uguale. */
   rev: string;
 };
+
+export type TheoryLiveQuizDoneAnswer = {
+  /** 1-based, in ordine di domanda. */
+  number: number;
+  question: string;
+  /** Risposta data; null = non risposta. */
+  given: boolean | null;
+  /** La risposta giusta. */
+  correct: boolean;
+  image: string | null;
+};
+
+export type TheoryLiveQuizDone = {
+  code: string;
+  startedAt: string;
+  endedAt: string;
+  questionCount: number;
+  /** Risposte giuste; null = non ha partecipato (`skipped`). */
+  correct: number | null;
+  skipped?: boolean;
+  topicTitle: string | null;
+  answers: TheoryLiveQuizDoneAnswer[] | null;
+};
+
+/**
+ * I quiz finiti della lezione per `studentId`: le `QuizSession` AULA salvate alla chiusura (`blockId` della
+ * lezione), più i quiz salvati a cui non ha risposto (`skipped`). Il DB si legge solo quando la lezione ha almeno un
+ * quiz salvato (`quizLinks[].saved`): il polling di `theory-live` resta leggero.
+ */
+async function quizzesDoneFor(state: LessonState, studentId: string): Promise<TheoryLiveQuizDone[]> {
+  const links = (state.quizLinks ?? []).filter((l) => l.code !== state.quizCode);
+  if (!links.some((l) => l.saved)) return [];
+  const sessions = await prisma.quizSession.findMany({
+    where: { studentId, mode: "AULA", blockId: state.blockId, status: "completed" },
+    select: {
+      id: true,
+      startedAt: true,
+      completedAt: true,
+      questionIds: true,
+      totalQuestions: true,
+      correctCount: true,
+      topicId: true,
+      chapterId: true,
+      answers: { select: { questionId: true, studentAnswer: true } },
+    },
+    orderBy: { startedAt: "asc" },
+  });
+  const questionIds = [...new Set(sessions.flatMap((q) => q.questionIds))];
+  const topicIds = [...new Set(sessions.map((q) => q.topicId).filter((id): id is string => Boolean(id)))];
+  const [questions, topics] = await Promise.all([
+    questionIds.length
+      ? prisma.quizQuestion.findMany({
+          where: { id: { in: questionIds } },
+          select: { id: true, questionText: true, correctAnswer: true, imageKey: true },
+        })
+      : Promise.resolve([]),
+    topicIds.length
+      ? prisma.quizTheoryTopic.findMany({ where: { id: { in: topicIds } }, select: { id: true, title: true } })
+      : Promise.resolve([]),
+  ]);
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const images = new Map(
+    await Promise.all(
+      questions
+        .filter((q) => q.imageKey)
+        .map(async (q) => [q.id, await getSignedAssetUrl(q.imageKey!).catch(() => null)] as const),
+    ),
+  );
+  const topicTitle = new Map(topics.map((t) => [t.id, t.title.trim()]));
+  const codeByStart = new Map(links.map((l) => [l.createdAt, l.code]));
+
+  const done: (TheoryLiveQuizDone & { at: number })[] = await Promise.all(
+    sessions.map(async (q) => {
+      const at = q.startedAt.getTime();
+      const given = new Map(q.answers.map((a) => [a.questionId, a.studentAnswer]));
+      const chapter = !q.topicId && q.chapterId ? await chapterById(q.chapterId).catch(() => null) : null;
+      return {
+        at,
+        code: codeByStart.get(at) ?? q.id,
+        startedAt: q.startedAt.toISOString(),
+        endedAt: (q.completedAt ?? q.startedAt).toISOString(),
+        questionCount: q.totalQuestions,
+        correct: q.correctCount,
+        topicTitle: (q.topicId ? topicTitle.get(q.topicId) : chapter?.title) ?? null,
+        answers: q.questionIds
+          .filter((id) => byId.has(id))
+          .map((id, i) => {
+            const question = byId.get(id)!;
+            return {
+              number: i + 1,
+              question: question.questionText,
+              given: given.has(id) ? given.get(id)! : null,
+              correct: question.correctAnswer,
+              image: images.get(id) ?? null,
+            };
+          }),
+      };
+    }),
+  );
+  // Quiz salvati a cui non ha risposto: «non fatto» (niente voto, non si apre).
+  const mine = new Set(done.map((d) => d.code));
+  for (const l of links) {
+    if (!l.saved || mine.has(l.code)) continue;
+    done.push({
+      at: l.createdAt,
+      code: l.code,
+      startedAt: new Date(l.createdAt).toISOString(),
+      endedAt: new Date(l.endedAt ?? l.createdAt).toISOString(),
+      questionCount: l.questionCount,
+      correct: null,
+      skipped: true,
+      topicTitle: null,
+      answers: null,
+    });
+  }
+  return done.sort((a, b) => a.at - b.at).map(({ at: _at, ...d }) => d);
+}
 
 export const theoryLiveRev = (state: Pick<LessonState, "code" | "rev">) => `${state.code}.${state.rev}`;
 
 /** `viewerUserId`: l'allievo che legge (escluso dai compagni del quiz). Assente nelle push. */
 export async function buildTheoryLive(state: LessonState, viewerUserId?: string): Promise<TheoryLive> {
-  const [chapter, theme, quiz, instructor, companions] = await Promise.all([
+  const [chapter, theme, quiz, instructor, companions, quizzesDone] = await Promise.all([
     state.topicChapterId ? chapterById(state.topicChapterId) : Promise.resolve(null),
     state.topicChapterId && state.topicThemeSlug
       ? themeBySlug(state.topicChapterId, state.topicThemeSlug).catch(() => null)
@@ -211,6 +333,12 @@ export async function buildTheoryLive(state: LessonState, viewerUserId?: string)
         : countParticipants(state.quizCode)
             .then((joined) => ({ joined, participants: null, sig: null }))
             .catch(() => null),
+    viewerUserId
+      ? quizzesDoneFor(state, viewerUserId).catch((error) => {
+          console.error("[aula-lesson] quiz finiti non letti", error);
+          return null;
+        })
+      : Promise.resolve(undefined),
   ]);
   const joined = companions?.joined ?? null;
   const topic: TheoryLiveTopic | null = chapter
@@ -249,6 +377,7 @@ export async function buildTheoryLive(state: LessonState, viewerUserId?: string)
             avatarUrl: instructor?.avatarUrl ?? null,
           }
         : null,
+    ...(quizzesDone !== undefined ? { quizzesDone } : {}),
     // Chi entra o esce dal quiz cambia `rev` (solo per chi legge: le push restano sul `rev` della lezione).
     rev: companions?.sig ? `${theoryLiveRev(state)}.${companions.sig}` : theoryLiveRev(state),
   };
