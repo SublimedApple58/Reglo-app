@@ -33,6 +33,7 @@ import Image from "next/image";
 
 import { cn } from "@/lib/utils";
 import { ATTIVA_REGLO_URL } from "./locked-features";
+import { isToastTarget } from "@/lib/ui/toast-guard";
 
 const NERO = "#222222";
 const TIP_WIDTH = 300;
@@ -466,7 +467,7 @@ export function LockedPlusItem({
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node;
-      if (panelRef.current?.contains(t) || ref.current?.contains(t)) return;
+      if (panelRef.current?.contains(t) || ref.current?.contains(t) || isToastTarget(t)) return;
       close();
     };
     document.addEventListener("keydown", onKey);

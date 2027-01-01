@@ -19,6 +19,7 @@ import { LoadingDots } from "@/components/ui/loading-dots";
 import { ToggleGlyph } from "@/components/ui/v2/toggle";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 import s from "./agenda.module.css";
+import { isToastTarget, TOAST_SELECTOR } from "@/lib/ui/toast-guard";
 
 export { s as styles };
 
@@ -384,7 +385,7 @@ function usePresence(open: boolean, ref: React.RefObject<HTMLElement | null>, ms
 
 /** Dove un clic NON chiude il pannello: menu, tendine, calendari e fogli aperti sopra. */
 const KEEP_OPEN =
-  "[data-radix-popper-content-wrapper],[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[data-keep-panel],[data-sonner-toaster]";
+  `[data-radix-popper-content-wrapper],[role=dialog],[role=alertdialog],[role=menu],[role=listbox],[data-keep-panel],[data-sonner-toaster],${TOAST_SELECTOR}`;
 
 /**
  * Pannello laterale: si chiude anche con un clic in un punto qualsiasi fuori
@@ -504,7 +505,7 @@ export function SidePanel({
       <div ref={body} className={cn(s.pb, fading && s.fade)}>
         {shown.body}
       </div>
-      {shown.footer && <div className={cn(s.pf, fading && s.fade)}>{shown.footer}</div>}
+      {shown.footer && <div data-panel-footer className={cn(s.pf, fading && s.fade)}>{shown.footer}</div>}
     </aside>
   );
 }
@@ -550,7 +551,7 @@ export function Sheet({
             {title && <h2>{title}</h2>}
           </div>
           <div className={s.sb}>{children}</div>
-          {footer && <div className={s.sf}>{footer}</div>}
+          {footer && <div data-panel-footer className={s.sf}>{footer}</div>}
         </section>
       </div>
     </div>,
@@ -589,7 +590,7 @@ export function Menu({
     if (!open) return;
     const h = (e: PointerEvent) => {
       const t = e.target as Node;
-      if (ref.current?.contains(t) || anchor.current?.contains(t)) return;
+      if (ref.current?.contains(t) || anchor.current?.contains(t) || isToastTarget(t)) return;
       onClose();
     };
     window.addEventListener("pointerdown", h, true);

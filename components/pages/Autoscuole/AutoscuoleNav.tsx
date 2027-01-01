@@ -88,6 +88,7 @@ export function AutoscuoleNav({
     return (
       <nav
         aria-label="Navigazione principale"
+        data-bottom-tabbar
         aria-hidden={hidden}
         inert={hidden}
         className={cn(

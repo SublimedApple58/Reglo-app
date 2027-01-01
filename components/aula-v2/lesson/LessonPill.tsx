@@ -11,6 +11,7 @@ import { useWait } from "../useWait";
 import { endsAtFrom, lessonApi, romeTime, type EndsAtInfo } from "./api";
 import { useLessonMaybe } from "./LessonProvider";
 import l from "./lesson.module.css";
+import { isToastTarget } from "@/lib/ui/toast-guard";
 
 /**
  * La capsula unita della lezione (anteprime 14-unita-1-normale e -2-sforamento): a sinistra
@@ -88,7 +89,7 @@ export function LessonPill({ float = false }: { float?: boolean }) {
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+      if (!ref.current?.contains(e.target as Node) && !isToastTarget(e.target)) setOpen(false);
     };
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("pointerdown", onDown);

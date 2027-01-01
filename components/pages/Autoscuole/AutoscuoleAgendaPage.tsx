@@ -3302,7 +3302,7 @@ export function AutoscuoleAgendaPage({
       notes: "",
     });
     createLocationTouchedRef.current = false;
-    toast.success({ description: res.message ?? "Operazione completata." });
+    toast.success({ description: res.message ?? "Fatto." });
     if (Array.isArray((res as { warnings?: string[] }).warnings) && (res as { warnings?: string[] }).warnings?.length) {
       toast.info({
         description: (res as { warnings?: string[] }).warnings?.join(" "),

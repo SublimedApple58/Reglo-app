@@ -1121,3 +1121,49 @@ tr.v2-row[data-on="true"] + .v2-row[data-on="true"] > :first-child::before {
     inset-inline: -12px;
   }
 }
+
+/* ── Toast v2 (fix/toast-v2, 01/01/2027) ──────────────────────────────────
+   Entrata 240 ms (sale di 8 px e appare), uscita 200 ms (scende e sfuma),
+   curva v2. Una conferma che sostituisce quella aperta sfuma solo il testo.
+   Girano anche con prefers-reduced-motion (regola fissa di Tiziano). */
+.reglo-toast-viewport {
+  transition:
+    left 280ms cubic-bezier(0.2, 0, 0, 1),
+    right 280ms cubic-bezier(0.2, 0, 0, 1),
+    bottom 280ms cubic-bezier(0.2, 0, 0, 1);
+}
+@keyframes reglo-toast-in {
+  from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes reglo-toast-out {
+  from { opacity: 1; transform: translate3d(0, var(--radix-toast-swipe-end-y, 0px), 0); }
+  to { opacity: 0; transform: translate3d(0, calc(var(--radix-toast-swipe-end-y, 0px) + 6px), 0) scale(0.98); }
+}
+@keyframes reglo-toast-msg-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.reglo-toast {
+  will-change: transform, opacity;
+  touch-action: none;
+}
+.reglo-toast[data-state="open"] {
+  animation: reglo-toast-in 240ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.reglo-toast[data-state="closed"] {
+  animation: reglo-toast-out 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.reglo-toast[data-swipe="move"] {
+  transform: translate3d(0, max(0px, var(--radix-toast-swipe-move-y, 0px)), 0);
+}
+.reglo-toast[data-swipe="cancel"] {
+  transform: none;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.reglo-toast[data-swipe="end"] {
+  animation: reglo-toast-out 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+.reglo-toast-msg {
+  animation: reglo-toast-msg-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}

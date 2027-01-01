@@ -5,6 +5,7 @@ import * as SheetPrimitive from "@radix-ui/react-dialog";
 import { CloseGlyph } from "@/components/ui/v2/close-glyph";
 
 import { cn } from "@/lib/utils";
+import { guardToastOutside } from "@/lib/ui/toast-guard";
 
 function Sheet({ ...props }: React.ComponentProps<typeof SheetPrimitive.Root>) {
   return <SheetPrimitive.Root data-slot="sheet" {...props} />;
@@ -48,6 +49,8 @@ function SheetContent({
   className,
   children,
   side = "right",
+  onPointerDownOutside,
+  onInteractOutside,
   ...props
 }: React.ComponentProps<typeof SheetPrimitive.Content> & {
   side?: "top" | "right" | "bottom" | "left";
@@ -70,6 +73,8 @@ function SheetContent({
           className,
         )}
         {...props}
+        onPointerDownOutside={guardToastOutside(onPointerDownOutside)}
+        onInteractOutside={guardToastOutside(onInteractOutside)}
       >
         {children}
         <SheetPrimitive.Close className="absolute top-2.5 right-2.5 flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 hover:bg-[#f7f7f7] focus:outline-hidden disabled:pointer-events-none">

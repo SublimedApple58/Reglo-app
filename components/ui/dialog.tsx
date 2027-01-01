@@ -5,6 +5,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog"
 import { CloseGlyph } from "@/components/ui/v2/close-glyph"
 
 import { cn } from "@/lib/utils"
+import { guardToastOutside } from "@/lib/ui/toast-guard";
 
 const Dialog = DialogPrimitive.Root
 
@@ -35,7 +36,7 @@ const DialogContent = React.forwardRef<
     /** Alza overlay+content sopra host ad alto z-index (es. drawer z-[200]). */
     overlayClassName?: string;
   }
->(({ className, overlayClassName, children, ...props }, ref) => (
+>(({ className, overlayClassName, children, onPointerDownOutside, onInteractOutside, ...props }, ref) => (
   <DialogPortal>
     <DialogOverlay className={overlayClassName} />
     <DialogPrimitive.Content
@@ -46,6 +47,8 @@ const DialogContent = React.forwardRef<
         className
       )}
       {...props}
+      onPointerDownOutside={guardToastOutside(onPointerDownOutside)}
+      onInteractOutside={guardToastOutside(onInteractOutside)}
     >
       {children}
       {/* UI v2: X nuda come nei dialog di Airbnb; al passaggio un tondo grigio tenue */}
@@ -77,6 +80,7 @@ const DialogFooter = ({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
+    data-slot="dialog-footer"
     className={cn(
       "-mx-6 -mb-6 mt-1 flex flex-col-reverse gap-2 border-t border-[#ebebeb] px-6 py-4 sm:flex-row sm:items-center sm:justify-end sm:gap-3",
       className

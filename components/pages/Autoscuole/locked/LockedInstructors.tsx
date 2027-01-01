@@ -29,6 +29,7 @@ import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
 import { ATTIVA_REGLO_URL, SITE_URLS, VIDEO_ISTRUTTORI_URL } from "./locked-features";
 import { UnderlineTabs } from "@/components/ui/underline-tabs";
+import { isToastTarget } from "@/lib/ui/toast-guard";
 
 const NERO = "#222222";
 
@@ -375,7 +376,7 @@ function ColorDotWithPopover({ color }: { color: string }) {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setPos(null);
     const onDown = (e: PointerEvent) => {
       const t = e.target as Node;
-      if (popRef.current?.contains(t) || ref.current?.contains(t)) return;
+      if (popRef.current?.contains(t) || ref.current?.contains(t) || isToastTarget(t)) return;
       setPos(null);
     };
     document.addEventListener("keydown", onKey);

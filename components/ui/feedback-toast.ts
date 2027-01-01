@@ -37,12 +37,13 @@ export function useFeedbackToast() {
     () => ({
       success: (payload: ToastPayload) =>
         toast({
-          title: payload.title ?? "Operazione completata",
+          // toast v2: niente titolo generico, solo il messaggio utile
+          title: payload.title,
           description: payload.description,
         }),
       info: (payload: ToastPayload) =>
         toast({
-          title: payload.title ?? "Informazione",
+          title: payload.title,
           description: payload.description,
         }),
       error: (payload: ToastPayload) => {
@@ -53,7 +54,7 @@ export function useFeedbackToast() {
         }
         return toast({
           variant: "destructive",
-          title: payload.title ?? "Errore",
+          title: payload.title,
           description: payload.description,
         });
       },
