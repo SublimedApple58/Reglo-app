@@ -1,6 +1,7 @@
 import "server-only";
 
 import { prisma } from "@/db/prisma";
+import { parseCovered } from "@/lib/aula/lesson-covered";
 import type { TopicSource } from "@/lib/aula/lesson-state";
 import {
   AULA_QUIZ_SESSION_SELECT,
@@ -18,8 +19,10 @@ import {
  * `theory-live` (`topics`, `quizzesDone`), per `GET /me/theory-attendance`.
  *
  * - `topics`: la cronologia salvata sul blocco a «Termina» (`aulaTopicHistory`). Le lezioni chiuse prima non l'hanno:
- *   resta solo l'argomento del blocco, con l'ora solo se era scelto in agenda (la lezione è partita su quello);
- *   l'ordine dei capitoli di `aulaTopics` è per tempo passato, non per ora, e non si usa per non inventare.
+ *   un argomento solo. Scelto in agenda → quel capitolo, con l'ora d'inizio (la lezione è partita su quello). Preso da
+ *   Aula → il capitolo del blocco o, senza, il più seguito di `aulaTopics` (col tema se ne ha uno solo, regola §3.9),
+ *   senza ora: l'app lo mette all'inizio della lezione. Gli altri capitoli di `aulaTopics` non si mandano: il loro
+ *   ordine è per tempo passato, non per ora, e sarebbe inventato.
  * - `quizzesDone`: dalle `QuizSession` AULA del blocco, che ci sono anche per le lezioni vecchie. Le sessioni di uno
  *   stesso quiz hanno lo stesso `startedAt` (= apertura del quiz): un quiz salvato per i compagni e non per lui è
  *   «non fatto» (`skipped`).
@@ -36,6 +39,8 @@ export type PastLessonBlock = {
   chapterId: string | null;
   topicSource: string | null;
   aulaTopicHistory: unknown;
+  /** I capitoli trattati salvati a «Termina» (`CoveredChapter[]`, dal più seguito). */
+  aulaTopics?: unknown;
 };
 
 /** Un quiz della lezione, visto da tutte le sessioni salvate: quando è stato aperto e chiuso, quante domande. */
@@ -62,10 +67,14 @@ export function mergeLessonQuizzes(mine: TheoryLiveQuizDone[], groups: LessonQui
 async function topicsOfBlock(block: PastLessonBlock): Promise<PastLessonTopic[]> {
   const history = parseTopicHistory(block.aulaTopicHistory);
   if (history) return topicItemsFromHistory(history);
-  if (!block.chapterId) return [];
-  const chapter = await chapterById(block.chapterId).catch(() => null);
+  const covered = parseCovered(block.aulaTopics) ?? [];
+  const chosen = Boolean(block.chapterId) && block.topicSource !== "live";
+  const chapterId = block.chapterId ?? covered[0]?.chapterId ?? null;
+  if (!chapterId) return [];
+  const chapter = await chapterById(chapterId).catch(() => null);
   if (!chapter) return [];
-  const source: TopicSource = block.topicSource === "live" ? "live" : "chosen";
+  const source: TopicSource = chosen ? "chosen" : "live";
+  const themes = chosen ? [] : (covered.find((c) => c.chapterId === chapter.id)?.topics ?? []);
   return [
     {
       chapterId: chapter.id,
@@ -73,7 +82,7 @@ async function topicsOfBlock(block: PastLessonBlock): Promise<PastLessonTopic[]>
       title: chapter.title,
       icon: chapterIconName(chapter.number),
       source,
-      theme: null,
+      theme: themes.length === 1 ? { slug: themes[0].slug, title: themes[0].title } : null,
       ...(source === "chosen" ? { startedAt: (block.aulaStartedAt ?? block.startsAt).toISOString() } : {}),
     },
   ];
@@ -139,7 +148,7 @@ export async function withPastLessonTimelines<L extends { blockId: string; topic
   try {
     const blocks = await prisma.autoscuolaInstructorBlock.findMany({
       where: { companyId, id: { in: lessons.map((l) => l.blockId) } },
-      select: { id: true, startsAt: true, aulaStartedAt: true, chapterId: true, topicSource: true, aulaTopicHistory: true },
+      select: { id: true, startsAt: true, aulaStartedAt: true, chapterId: true, topicSource: true, aulaTopicHistory: true, aulaTopics: true },
     });
     const timelines = await loadPastLessonTimelines(companyId, studentId, blocks);
     return lessons.map(({ topics: _old, ...l }) => ({ ...l, ...(timelines.get(l.blockId) ?? { topics: [], quizzesDone: [] }) }));

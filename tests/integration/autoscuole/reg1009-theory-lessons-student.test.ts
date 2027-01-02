@@ -163,7 +163,7 @@ describe("GET /me/theory-lessons/upcoming", () => {
       startsAt: ongoing.startsAt.toISOString(),
       endsAt: ongoing.endsAt.toISOString(),
       description: "Portate il libro",
-      instructor: INSTR,
+      instructor: { ...INSTR, avatarUrl: null }, // docente senza foto (02/01/2027: avatarUrl additivo)
       chapter: { id: CH3.id, chapterNumber: 3, title: "Segnali di pericolo" },
       location: null,
       going: false,

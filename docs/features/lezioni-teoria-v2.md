@@ -75,8 +75,11 @@ una lezione finita l'app dell'allievo usa la stessa forma della lezione in corso
   qui, i capitoli trattati qui sopra (che restano nella route staff `students/[id]/theory-attendance`, letti dalla
   scheda allievo web). Viene da `AutoscuolaInstructorBlock.aulaTopicHistory` (migrazione `20270102120000_aula_topic_history`),
   cioè `LessonState.topicHistory` copiata a «Termina» (`closeLesson`): in Redis sparisce 2 h dopo la chiusura.
-  Lezioni chiuse prima: solo l'argomento del blocco, con `startedAt` (= `aulaStartedAt` o inizio) solo se scelto in
-  agenda; l'ordine dei capitoli di `aulaTopics` è per tempo passato e non si usa.
+  Lezioni chiuse prima: un argomento solo. Scelto in agenda → quel capitolo con `startedAt` (= `aulaStartedAt` o
+  inizio). Preso da Aula → il capitolo del blocco o, senza, il più seguito di `aulaTopics` (col tema se ne ha uno solo),
+  senza `startedAt` (l'app lo mette all'inizio della lezione); gli altri capitoli no, il loro ordine non è per ora.
+- `instructor.avatarUrl` (02/01/2027, additivo, anche in `me/theory-lessons/upcoming` e nella route staff): la foto
+  firmata del docente del blocco, null senza foto.
 - `quizzesDone` = `TheoryLive.quizzesDone`, dalle `QuizSession` AULA del blocco (ci sono anche per le lezioni vecchie):
   le sue con le risposte (`code` = id della sessione), più quelli salvati solo per i compagni (stesso `startedAt`) come
   `skipped` con `code = "aula-<ms>"`. Sessioni senza `blockId` (molto vecchie) → `[]`, e l'app usa `aulaQuiz`.

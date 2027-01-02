@@ -652,6 +652,20 @@ describe("quizzesDone (01/01/2027): i risultati dei quiz chiusi nella lezione", 
     block.topicSource = "live";
     const [presa] = await withPastLessonTimelines(COMPANY, "s1", [{ blockId, topics: [] }]);
     expect(presa.topics![0]).not.toHaveProperty("startedAt");
+    // Presa in Aula, senza capitolo sul blocco: il più seguito di `aulaTopics`, col tema se ne ha uno solo, senza ora.
+    block.chapterId = null;
+    block.topicSource = null;
+    block.aulaTopics = [
+      { chapterId: ch5, number: 5, title: "Segnali di obbligo", secs: 300, slides: 4, topics: [{ slug: "rotatoria", title: "Rotatoria", slides: 4 }] },
+      { chapterId: ch3, number: 3, title: "Segnali di pericolo", secs: 60, slides: 1, topics: [] },
+    ];
+    const [daAula] = await withPastLessonTimelines(COMPANY, "s1", [{ blockId, topics: [] }]);
+    expect(daAula.topics).toEqual([
+      { chapterId: ch5, number: 5, title: "Segnali di obbligo", icon: "chapter-5", source: "live", theme: { slug: "rotatoria", title: "Rotatoria" } },
+    ]);
+    block.aulaTopics = null;
+    const [niente] = await withPastLessonTimelines(COMPANY, "s1", [{ blockId, topics: [] }]);
+    expect(niente.topics).toEqual([]);
   });
 
   it("il quiz ancora aperto non è fra i finiti", async () => {

@@ -1,6 +1,8 @@
 import { prisma } from "@/db/prisma";
 import { theoryLessonEnded, theoryLessonRealEnd } from "@/lib/autoscuole/theory-lesson-ended";
 import { parseCovered } from "@/lib/aula/lesson-covered";
+import { currentAvatarKey } from "@/lib/images/avatar-variant";
+import { getSignedAssetUrl } from "@/lib/storage/r2";
 
 /**
  * REG-1004 — presenze degli allievi alle lezioni teoriche (versione semplice).
@@ -272,7 +274,8 @@ export type StudentTheoryLesson = {
   startsAt: string;
   endsAt: string;
   description: string | null;
-  instructor: { id: string; name: string };
+  /** `avatarUrl` (02/01/2027, additivo): la foto firmata del docente, null se non ce l'ha (l'app mostra l'iniziale). */
+  instructor: TheoryLessonInstructor;
   /** REG-1009: capitolo della lezione (REG-1006), stessa forma del bootstrap dell'agenda. */
   chapter: TheoryLessonChapter | null;
   /** REG-1009: il quiz in Aula fatto dall'allievo durante la lezione (l'ultimo), se c'è. */
@@ -301,6 +304,30 @@ export type StudentLessonChapter = {
 };
 
 const chapterSelect = { select: { id: true, chapterNumber: true, description: true } } as const;
+
+export type TheoryLessonInstructor = { id: string; name: string; avatarUrl: string | null };
+
+const instructorSelect = {
+  select: { id: true, name: true, user: { select: { image: true, imageAvatar: true } } },
+} as const;
+
+type InstructorRow = { id: string; user: { image: string | null; imageAvatar: string | null } | null };
+
+/** Le foto firmate dei docenti (come `theory-live`): una firma per docente, non per lezione; un errore → iniziale. */
+async function instructorAvatars(rows: InstructorRow[]): Promise<Map<string, string | null>> {
+  const byId = new Map(rows.map((r) => [r.id, r]));
+  const out = new Map<string, string | null>();
+  await Promise.all(
+    [...byId.values()].map(async (r) => {
+      const image = r.user?.image ?? null;
+      const url = image
+        ? await getSignedAssetUrl(currentAvatarKey(image, r.user?.imageAvatar) ?? image).catch(() => null)
+        : null;
+      out.set(r.id, url);
+    }),
+  );
+  return out;
+}
 
 function toChapter(c: { id: string; chapterNumber: number; description: string } | null): TheoryLessonChapter | null {
   return c ? { id: c.id, chapterNumber: c.chapterNumber, title: c.description.trim() } : null;
@@ -359,7 +386,7 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
           endsAt: true,
           aulaEndedAt: true,
           description: true,
-          instructor: { select: { id: true, name: true } },
+          instructor: instructorSelect,
           chapter: chapterSelect,
           aulaTopics: true,
         },
@@ -386,6 +413,7 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
     });
     quizzes = matchAulaQuizzes(blocks, sessions);
   }
+  const avatars = await instructorAvatars(blocks.map((b) => b.instructor));
   const markerIds = uniq(rows.map((r) => r.markedByUserId ?? ""));
   const markers = markerIds.length
     ? await prisma.user.findMany({ where: { id: { in: markerIds } }, select: { id: true, name: true } })
@@ -399,7 +427,7 @@ export async function listStudentTheoryAttendance(companyId: string, studentId: 
       // Fine reale: chiusa in Aula prima della fine del blocco → è già «seguita».
       endsAt: theoryLessonRealEnd(block).toISOString(),
       description: block.description,
-      instructor: { id: block.instructor.id, name: block.instructor.name },
+      instructor: { id: block.instructor.id, name: block.instructor.name, avatarUrl: avatars.get(block.instructor.id) ?? null },
       chapter: toChapter(block.chapter ?? null),
       aulaQuiz: quizzes[i] ?? null,
       topics: lessonChapters(block.aulaTopics, toChapter(block.chapter ?? null)),
@@ -449,7 +477,8 @@ export type UpcomingTheoryLesson = {
   startsAt: string;
   endsAt: string;
   description: string | null;
-  instructor: { id: string; name: string };
+  /** `avatarUrl` (02/01/2027, additivo): come nelle lezioni seguite. */
+  instructor: TheoryLessonInstructor;
   chapter: TheoryLessonChapter | null;
   /** Il blocco non ha ancora un luogo: sempre null finché non arriva `locationId`. */
   location: { id: string; name: string } | null;
@@ -504,7 +533,7 @@ export async function listUpcomingTheoryLessons(
       description: true,
       aulaStartedAt: true,
       aulaEndedAt: true,
-      instructor: { select: { id: true, name: true } },
+      instructor: instructorSelect,
       chapter: chapterSelect,
     },
     orderBy: [{ startsAt: "asc" }, { id: "asc" }],
@@ -521,12 +550,13 @@ export async function listUpcomingTheoryLessons(
     : [[], [] as string[]];
   const going = new Set(rsvps.map((r) => r.blockId));
   const weakSet = new Set(weak);
+  const avatars = await instructorAvatars(blocks.map((b) => b.instructor));
   return blocks.map((b) => ({
     blockId: b.id,
     startsAt: b.startsAt.toISOString(),
     endsAt: b.endsAt.toISOString(),
     description: b.description,
-    instructor: { id: b.instructor.id, name: b.instructor.name },
+    instructor: { id: b.instructor.id, name: b.instructor.name, avatarUrl: avatars.get(b.instructor.id) ?? null },
     chapter: toChapter(b.chapter ?? null),
     location: null,
     going: going.has(b.id),
