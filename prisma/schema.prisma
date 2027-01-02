@@ -1461,6 +1461,8 @@ model AutoscuolaInstructorBlock {
   chapterSecs       Json?
   /// Lezioni v2: capitoli e temi trattati in Aula `[{ chapterId, number, title, secs, slides, topics: [{ slug, title, slides }] }]`, scritti a «Termina».
   aulaTopics        Json?
+  /// Lezioni passate (02/01/2027): la cronologia degli argomenti di Aula `[{ chapterId, themeSlug, source, at }]` (`LessonState.topicHistory`, `at` in ms), scritta a «Termina». Null = lezione chiusa prima.
+  aulaTopicHistory  Json?
   /// Lezioni v2: `aula` = lezione avviata al volo da Aula (niente promemoria, a «Termina» la fine diventa quella vera).
   origin            String?
   /// Lezioni v2: quando la lezione è stata avviata e terminata in Aula.

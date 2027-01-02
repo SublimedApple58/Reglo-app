@@ -15,6 +15,7 @@ import {
   replaceTheoryAttendance,
   THEORY_LESSON_REASON,
 } from "@/lib/autoscuole/theory-attendance";
+import { withPastLessonTimelines } from "@/lib/aula/lesson-past";
 import { requireServiceAccess } from "@/lib/service-access";
 import { formatError } from "@/lib/utils";
 
@@ -130,7 +131,11 @@ export async function getMyTheoryAttendance() {
     if (!isStudentMember(membership)) {
       return { success: false as const, message: ROLE_FORBIDDEN_MESSAGE };
     }
-    const lessons = await listStudentTheoryAttendance(membership.companyId, membership.userId);
+    const lessons = await withPastLessonTimelines(
+      membership.companyId,
+      membership.userId,
+      await listStudentTheoryAttendance(membership.companyId, membership.userId),
+    );
     return { success: true as const, data: { count: lessons.length, lessons } };
   } catch (error) {
     return { success: false as const, message: formatError(error) };

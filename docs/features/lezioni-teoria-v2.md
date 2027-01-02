@@ -60,7 +60,7 @@ App (allievo):
 | `PUT \| DELETE /api/autoscuole/me/theory-live/activity` | token della Live Activity iOS |
 | `PUT \| DELETE /api/autoscuole/me/theory-lessons/[blockId]/going` | «ci sarò» (`ALREADY_STARTED` se è iniziata) |
 | `GET /api/autoscuole/me/theory-lessons/upcoming` | prossime lezioni con `going`, `recommended`, `live` |
-| `GET /api/autoscuole/me/theory-attendance` | lezioni seguite: in più `topics` e `presence` (sotto) |
+| `GET /api/autoscuole/me/theory-attendance` | lezioni seguite: in più `presence`, `topics` e `quizzesDone` come `theory-live` (sotto) |
 
 **Lezioni seguite, campi aggiunti il 29/12/2026** (anche in `GET students/[id]/theory-attendance`):
 - `topics: [{ chapterId, chapterNumber, title, secs, slides, topics: [{ slug, title, slides }] }]`: capitoli trattati
@@ -68,6 +68,19 @@ App (allievo):
   presentato. Una lezione mai aperta in Aula ha il solo capitolo scelto, senza temi. La regola dei nomi di §3.9
   (più temi dello stesso capitolo → il capitolo; un tema solo → il tema) la applica il client.
 - `presence: { source: "aula_checkin" | "aula_qr" | "manual", markedAt, markedBy: { id, name } | null }`.
+
+**Lezioni passate con la cronologia (02/01/2027, solo `GET me/theory-attendance`).** Per «Cosa è successo in aula» di
+una lezione finita l'app dell'allievo usa la stessa forma della lezione in corso:
+- `topics` = `TheoryLive.topics` (`{ chapterId, number, title, icon, source, theme, startedAt }`) e **sostituisce**, solo
+  qui, i capitoli trattati qui sopra (che restano nella route staff `students/[id]/theory-attendance`, letti dalla
+  scheda allievo web). Viene da `AutoscuolaInstructorBlock.aulaTopicHistory` (migrazione `20270102120000_aula_topic_history`),
+  cioè `LessonState.topicHistory` copiata a «Termina» (`closeLesson`): in Redis sparisce 2 h dopo la chiusura.
+  Lezioni chiuse prima: solo l'argomento del blocco, con `startedAt` (= `aulaStartedAt` o inizio) solo se scelto in
+  agenda; l'ordine dei capitoli di `aulaTopics` è per tempo passato e non si usa.
+- `quizzesDone` = `TheoryLive.quizzesDone`, dalle `QuizSession` AULA del blocco (ci sono anche per le lezioni vecchie):
+  le sue con le risposte (`code` = id della sessione), più quelli salvati solo per i compagni (stesso `startedAt`) come
+  `skipped` con `code = "aula-<ms>"`. Sessioni senza `blockId` (molto vecchie) → `[]`, e l'app usa `aulaQuiz`.
+- Se la lettura fallisce la lista arriva senza i due campi. Codice: `lib/aula/lesson-past.ts`.
 
 **Fine reale per l'allievo (fix 30/12/2026).** Chiusa in Aula, la lezione tiene in agenda almeno 15' (`closingEndsAt`),
 ma l'app divide «In programma» / «Seguite» su `endsAt`. Quindi `GET me/theory-lessons/upcoming` esclude le lezioni con

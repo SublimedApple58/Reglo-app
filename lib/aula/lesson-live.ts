@@ -5,7 +5,7 @@ import { prisma } from "@/db/prisma";
 import { countParticipants, getSession, listParticipants } from "@/lib/aula/live-state";
 import { currentAvatarKey } from "@/lib/images/avatar-variant";
 import { getSignedAssetUrl } from "@/lib/storage/r2";
-import type { LessonState, TopicSource } from "@/lib/aula/lesson-state";
+import type { LessonState, LessonTopicEntry, TopicSource } from "@/lib/aula/lesson-state";
 
 /**
  * Lezioni v2 — la lezione vista dall'allievo, una sola forma per tre usi: `GET /me/theory-live`, la risposta del
@@ -212,6 +212,26 @@ async function topicsOf(state: LessonState): Promise<TheoryLiveTopicItem[]> {
     : state.topicChapterId
       ? [{ chapterId: state.topicChapterId, themeSlug: state.topicThemeSlug ?? null, source: state.topicSource ?? "live", at: state.topicSince ?? state.startedAt }]
       : [];
+  return topicItemsFromHistory(history);
+}
+
+/** La cronologia salvata sul blocco a «Termina» (`aulaTopicHistory`), letta con prudenza: null se manca o non è valida. */
+export function parseTopicHistory(raw: unknown): LessonTopicEntry[] | null {
+  if (!Array.isArray(raw)) return null;
+  const out = raw
+    .filter((h): h is LessonTopicEntry => !!h && typeof h === "object" && typeof (h as LessonTopicEntry).chapterId === "string")
+    .map((h) => ({
+      chapterId: h.chapterId,
+      themeSlug: typeof h.themeSlug === "string" && h.themeSlug ? h.themeSlug : null,
+      source: (h.source === "chosen" ? "chosen" : "live") as TopicSource,
+      at: Number(h.at),
+    }))
+    .filter((h) => Number.isFinite(h.at));
+  return out.length ? out : null;
+}
+
+/** Cronologia → argomenti nella forma di `topic` (capitoli e temi dalla memoria); un capitolo sparito si salta. */
+export async function topicItemsFromHistory(history: LessonTopicEntry[]): Promise<TheoryLiveTopicItem[]> {
   const items = await Promise.all(
     history.map(async (h) => {
       const chapter = await chapterById(h.chapterId);
@@ -264,19 +284,60 @@ async function quizzesDoneFor(state: LessonState, studentId: string): Promise<Th
   if (!links.some((l) => l.saved)) return [];
   const sessions = await prisma.quizSession.findMany({
     where: { studentId, mode: "AULA", blockId: state.blockId, status: "completed" },
-    select: {
-      id: true,
-      startedAt: true,
-      completedAt: true,
-      questionIds: true,
-      totalQuestions: true,
-      correctCount: true,
-      topicId: true,
-      chapterId: true,
-      answers: { select: { questionId: true, studentAnswer: true } },
-    },
+    select: AULA_QUIZ_SESSION_SELECT,
     orderBy: { startedAt: "asc" },
   });
+  const codeByStart = new Map(links.map((l) => [l.createdAt, l.code]));
+  const done = (await quizzesDoneFromSessions(sessions)).map((d) => ({ ...d, code: codeByStart.get(Date.parse(d.startedAt)) ?? d.code }));
+  // Quiz salvati a cui non ha risposto: «non fatto» (niente voto, non si apre).
+  const mine = new Set(done.map((d) => d.code));
+  for (const l of links) {
+    if (!l.saved || mine.has(l.code)) continue;
+    done.push({
+      code: l.code,
+      startedAt: new Date(l.createdAt).toISOString(),
+      endedAt: new Date(l.endedAt ?? l.createdAt).toISOString(),
+      questionCount: l.questionCount,
+      correct: null,
+      skipped: true,
+      topicTitle: null,
+      answers: null,
+    });
+  }
+  return done.sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt));
+}
+
+/** I campi di `QuizSession` che servono a `quizzesDoneFromSessions`. */
+export const AULA_QUIZ_SESSION_SELECT = {
+  id: true,
+  startedAt: true,
+  completedAt: true,
+  questionIds: true,
+  totalQuestions: true,
+  correctCount: true,
+  topicId: true,
+  chapterId: true,
+  answers: { select: { questionId: true, studentAnswer: true } },
+} as const;
+
+export type AulaQuizSessionRow = {
+  id: string;
+  startedAt: Date;
+  completedAt: Date | null;
+  questionIds: string[];
+  totalQuestions: number;
+  correctCount: number;
+  topicId: string | null;
+  chapterId: string | null;
+  answers: { questionId: string; studentAnswer: boolean }[];
+};
+
+/**
+ * Le sessioni AULA di un allievo → quiz finiti con le sue risposte (domande e immagini lette una volta per tutte).
+ * `code` = id della sessione: chi ha il codice del quiz in Aula lo sostituisce.
+ */
+export async function quizzesDoneFromSessions(sessions: AulaQuizSessionRow[]): Promise<TheoryLiveQuizDone[]> {
+  if (!sessions.length) return [];
   const questionIds = [...new Set(sessions.flatMap((q) => q.questionIds))];
   const topicIds = [...new Set(sessions.map((q) => q.topicId).filter((id): id is string => Boolean(id)))];
   const [questions, topics] = await Promise.all([
@@ -299,16 +360,13 @@ async function quizzesDoneFor(state: LessonState, studentId: string): Promise<Th
     ),
   );
   const topicTitle = new Map(topics.map((t) => [t.id, t.title.trim()]));
-  const codeByStart = new Map(links.map((l) => [l.createdAt, l.code]));
 
-  const done: (TheoryLiveQuizDone & { at: number })[] = await Promise.all(
+  const done: TheoryLiveQuizDone[] = await Promise.all(
     sessions.map(async (q) => {
-      const at = q.startedAt.getTime();
       const given = new Map(q.answers.map((a) => [a.questionId, a.studentAnswer]));
       const chapter = !q.topicId && q.chapterId ? await chapterById(q.chapterId).catch(() => null) : null;
       return {
-        at,
-        code: codeByStart.get(at) ?? q.id,
+        code: q.id,
         startedAt: q.startedAt.toISOString(),
         endedAt: (q.completedAt ?? q.startedAt).toISOString(),
         questionCount: q.totalQuestions,
@@ -329,23 +387,7 @@ async function quizzesDoneFor(state: LessonState, studentId: string): Promise<Th
       };
     }),
   );
-  // Quiz salvati a cui non ha risposto: «non fatto» (niente voto, non si apre).
-  const mine = new Set(done.map((d) => d.code));
-  for (const l of links) {
-    if (!l.saved || mine.has(l.code)) continue;
-    done.push({
-      at: l.createdAt,
-      code: l.code,
-      startedAt: new Date(l.createdAt).toISOString(),
-      endedAt: new Date(l.endedAt ?? l.createdAt).toISOString(),
-      questionCount: l.questionCount,
-      correct: null,
-      skipped: true,
-      topicTitle: null,
-      answers: null,
-    });
-  }
-  return done.sort((a, b) => a.at - b.at).map(({ at: _at, ...d }) => d);
+  return done.sort((a, b) => Date.parse(a.startedAt) - Date.parse(b.startedAt));
 }
 
 export const theoryLiveRev = (state: Pick<LessonState, "code" | "rev">) => `${state.code}.${state.rev}`;

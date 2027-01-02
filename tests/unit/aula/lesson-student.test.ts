@@ -1,7 +1,7 @@
 jest.mock("server-only", () => ({}));
 
 import { createFakeRedis, type FakeRedis } from "./fake-redis";
-import { createFakeLessonDb, type FakeLessonDb } from "./fake-lesson-db";
+import { createFakeLessonDb, matches, type FakeLessonDb } from "./fake-lesson-db";
 
 let fake: FakeRedis;
 let fdb: FakeLessonDb;
@@ -30,6 +30,7 @@ jest.mock("@/lib/autoscuole/cache", () => ({
   invalidateAutoscuoleCache: jest.fn(async () => undefined),
 }));
 
+import { withPastLessonTimelines } from "@/lib/aula/lesson-past";
 import { PIN_ALPHABET, lessonQrToken, normalizePin, verifyLessonPin, verifyLessonQrToken } from "@/lib/aula/lesson-qr";
 import {
   NOT_IN_THEORY_MESSAGE,
@@ -586,6 +587,71 @@ describe("quizzesDone (01/01/2027): i risultati dei quiz chiusi nella lezione", 
     expect(dopo.live.quizzesDone!.map((q) => [q.code, q.correct])).toEqual([[quiz, 2]]);
     const push = await buildTheoryLive((await getLessonState(code))!);
     expect("topics" in push).toBe(false);
+  });
+
+  it("lezione passata (02/01/2027): a «Termina» la cronologia va sul blocco; /me/theory-attendance manda topics e quizzesDone come theory-live", async () => {
+    fdb.addTheme({ chapterId: ch3, slug: "curva-pericolosa", title: "Curva pericolosa" });
+    const { code, token, blockId } = await openLesson();
+    await checkInToLesson(code, token, at("17:00", "10"));
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch3, topicSlug: "curva-pericolosa" }, tick("17:02"));
+    const mio = await quizChiuso(blockId, code, ["q1", "q2"], [true, false], "10");
+    await markLessonQuizSaved(blockId, mio, tick("17:10", "45"));
+    // Un secondo quiz salvato solo per un compagno: per s1 è «non fatto».
+    const altro = await quizChiuso(blockId, code, ["q1"], null, "12");
+    const altroAt = new Date((await getLessonState(code))!.quizLinks!.find((l) => l.code === altro)!.createdAt);
+    fdb.quizSessions.push({
+      id: "qs-compagno", companyId: COMPANY, studentId: "s2", mode: "AULA", blockId, status: "completed",
+      topicId: null, chapterId: ch3, questionIds: ["q1"], totalQuestions: 1, correctCount: 1,
+      startedAt: altroAt, completedAt: at("17:12", "40"), answers: [{ questionId: "q1", studentAnswer: true }],
+    });
+    const ch5 = fdb.addChapter({ chapterNumber: 5, description: "Segnali di obbligo" }).id as string;
+    await signalLessonChapter(luca, code, { tabId: "tab-aaaaaaaa", chapterId: ch5 }, tick("17:20"));
+    const live = await myTheoryLive(null, at("17:20", "05"));
+    if (live.kind !== "live") throw new Error("live atteso");
+    await terminateLesson(luca, code, tick("17:25"));
+
+    const block = fdb.blocks.find((b) => b.id === blockId)!;
+    expect(block.aulaTopicHistory).toEqual([
+      { chapterId: ch3, themeSlug: "curva-pericolosa", source: "live", at: at("17:02").getTime() },
+      { chapterId: ch5, themeSlug: null, source: "live", at: at("17:20").getTime() },
+    ]);
+
+    // Redis sparito (dopo 2 h): conta solo il DB.
+    const db = fdb.db as unknown as Record<string, Record<string, unknown>>;
+    db.quizSession.groupBy = async ({ where }: { where: Record<string, unknown> }) => {
+      const groups = new Map<string, { blockId: string; startedAt: Date; _max: { completedAt: Date | null; totalQuestions: number } }>();
+      for (const q of fdb.quizSessions.filter((x) => matches(x, where))) {
+        const key = `${q.blockId}:${(q.startedAt as Date).getTime()}`;
+        const g = groups.get(key) ?? { blockId: q.blockId as string, startedAt: q.startedAt as Date, _max: { completedAt: null, totalQuestions: 0 } };
+        const done = q.completedAt as Date;
+        if (!g._max.completedAt || done > g._max.completedAt) g._max.completedAt = done;
+        g._max.totalQuestions = Math.max(g._max.totalQuestions, q.totalQuestions as number);
+        groups.set(key, g);
+      }
+      return [...groups.values()];
+    };
+    const [past] = await withPastLessonTimelines(COMPANY, "s1", [{ blockId, topics: [{ vecchio: true }] }]);
+    expect(past.topics).toEqual(live.live.topics);
+    expect(past.quizzesDone!.map((q) => [q.correct, q.skipped ?? false, q.questionCount])).toEqual([
+      [2, false, 2],
+      [null, true, 1],
+    ]);
+    const [fatto, saltato] = past.quizzesDone!;
+    expect(fatto).toMatchObject({ code: `qs-${mio}`, endedAt: at("17:10", "31").toISOString() });
+    expect(fatto.answers!.map((a) => [a.number, a.given, a.correct])).toEqual([[1, true, true], [2, false, false]]);
+    expect(saltato).toMatchObject({ code: `aula-${altroAt.getTime()}`, startedAt: altroAt.toISOString(), endedAt: at("17:12", "40").toISOString(), answers: null });
+
+    // Lezione chiusa prima (senza cronologia): solo l'argomento del blocco, con l'ora solo se scelto in agenda.
+    block.aulaTopicHistory = null;
+    block.chapterId = ch3;
+    block.topicSource = "chosen";
+    const [vecchia] = await withPastLessonTimelines(COMPANY, "s1", [{ blockId, topics: [] }]);
+    expect(vecchia.topics).toEqual([
+      { chapterId: ch3, number: 3, title: "Segnali di pericolo", icon: "chapter-3", source: "chosen", theme: null, startedAt: (block.startsAt as Date).toISOString() },
+    ]);
+    block.topicSource = "live";
+    const [presa] = await withPastLessonTimelines(COMPANY, "s1", [{ blockId, topics: [] }]);
+    expect(presa.topics![0]).not.toHaveProperty("startedAt");
   });
 
   it("il quiz ancora aperto non è fra i finiti", async () => {

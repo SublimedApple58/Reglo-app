@@ -858,6 +858,8 @@ async function closeLesson(
           endsAt,
           ...(Object.keys(extras.chapterSecs).length ? { chapterSecs: extras.chapterSecs } : {}),
           ...(covered.length ? { aulaTopics: covered as unknown as Prisma.InputJsonValue } : {}),
+          // La cronologia degli argomenti (per «Cosa è successo in aula» delle lezioni passate): Redis dopo 2 h non c'è più.
+          ...(state.topicHistory?.length ? { aulaTopicHistory: state.topicHistory as unknown as Prisma.InputJsonValue } : {}),
           ...(final ? { chapterId: final, topicSource: "live" } : {}),
         },
       });
